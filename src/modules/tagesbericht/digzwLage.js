@@ -1,7 +1,7 @@
 // Z1 · HOTFIX 4 (13.12.2026) — les Lagen (fonctions PURES) de chaque onglet du « Digitaler Zwilling » (clé zwilling:digzw_premium_1213).
 // Rendues par components/DigZwLage.jsx avec le langage commun zwillingRegler/premium/Lage.jsx. Banc : __tests__/hotfix-digzw-1213.test.jsx.
 // Ce qui n'est pas lu est « nicht gemessen » (wert null), jamais 0.
-import { tonVon } from "../zwillingRegler/premium/ton.js";
+import { tonVon } from "../zwillingRegler/premium/ton.js"; import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx";
 
 const zahl = (n) => (n === null || n === undefined ? null : Number(n).toLocaleString("de-DE"));
 const prozent = (q) => (q === null || q === undefined || Number.isNaN(Number(q)) ? null : `${Math.round(Number(q) * 100)} %`);
@@ -283,10 +283,10 @@ export function ablaufLage(lage) {
       satz: pr && w ? `${pr} ${wort(pr, "Ablauf hängt", "Abläufe hängen")} — ein Klick zeigt, was zu tun ist.` : "Ketten von Funktionen: jede Stufe geht an die Person, die die Funktion heute trägt.",
       status: { ton: pr ? "rot" : w ? "orange" : "ok", text: pr ? `${pr} ${wort(pr, "Problem", "Probleme")}` : w ? "Entscheidung offen" : "Ruhig" },
       zahlen: [
-        { key: "warten", label: "wartet auf dich", wert: zahl(w), ton: w ? "orange" : "ok" },
-        { key: "probleme", label: "Probleme", wert: zahl(pr), ton: tonVon(pr, { schwer: true }) },
-        { key: "erledigt", label: "heute erledigt", wert: zahl(er), ton: er ? "ok" : null },
-        { key: "laufend", label: "laufende Abläufe", wert: zahl(lf), ton: lf ? "info" : null },
+        { key: "warten", label: "wartet auf dich", wert: zahl(w), ton: w ? "orange" : "ok", ...(hfTexteAn() ? { ziel: cockpitZiel("warten", w, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
+        { key: "probleme", label: "Probleme", wert: zahl(pr), ton: tonVon(pr, { schwer: true }), ...(hfTexteAn() ? { ziel: cockpitZiel("probleme", pr, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
+        { key: "erledigt", label: "heute erledigt", wert: zahl(er), ton: er ? "ok" : null, ...(hfTexteAn() ? { ziel: cockpitZiel("erledigt", er, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
+        { key: "laufend", label: "laufende Abläufe", wert: zahl(lf), ton: lf ? "info" : null, ...(hfTexteAn() ? { ziel: cockpitZiel("laufend", lf, '[data-digzw="premium"][data-panel="ablauf"]') } : {}) },
       ],
       haupt: w ? { label: "Zu den Entscheidungen", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="ablauf"] [data-cockpit-karte="warten"] button.tb-knopf-prim') }
         : { label: "Neuer Ablauf", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="ablauf"] button') },

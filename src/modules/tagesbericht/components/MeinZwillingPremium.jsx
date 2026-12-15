@@ -10,7 +10,7 @@
 //   · Vertretung : un bloc compact « Ich vertrete » / « Mich vertreten », une ligne par personne (nom affiché seul), jour, rang.
 //  Sans fonction ce jour : la carte calme dit MZ_LEER (le même texte qu'hier). Sous AUS ce fichier n'est jamais rendu.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { MzZahl } from "../../zwillingRegler/premium/kachelKnopf1214.jsx";
 import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
 import StartIcon from "../../smart/components/StartIcon.jsx";
 import { tagLang, viaText } from "../meinZwillingTag.js";
@@ -57,7 +57,7 @@ function Kopf({ funktionen, heute, titel, satz }) {
 function Karte({ titel, anzahl, anker, aktion, children }) {
   return (
     <section className={aktion ? "tb-mzp-karte tb-mzp-karte--aktion" : "tb-mzp-karte"} data-anker={anker} aria-label={tt(titel)}>
-      <div className="tb-mzp-karte-kopf"><h3>{tt(titel)}</h3>{anzahl > 0 ? <span className="tb-mz-zahl">{anzahl}</span> : null}</div>
+      <div className="tb-mzp-karte-kopf"><h3>{tt(titel)}</h3>{anzahl > 0 ? (hfTexteAn() ? <MzZahl anzahl={anzahl} anker={anker} /> : <span className="tb-mz-zahl">{anzahl}</span>) : null}</div>
       {children}
     </section>
   );
