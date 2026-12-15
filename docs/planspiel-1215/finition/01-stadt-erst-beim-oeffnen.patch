@@ -1,0 +1,58 @@
+diff --git a/src/modules/planspiel1215/host/PlanspielTor.jsx b/src/modules/planspiel1215/host/PlanspielTor.jsx
+index 6b17482d49..eeb5cfcbe1 100644
+--- a/src/modules/planspiel1215/host/PlanspielTor.jsx
++++ b/src/modules/planspiel1215/host/PlanspielTor.jsx
+@@ -10,7 +10,11 @@ import { useEffect, useRef, useState } from "react";
+ import { tt } from "../../../i18n.js";
+ import { verlaufAkteur } from "../../../lib/verlauf.js";
+ import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
+-import { PS_CSS, planspielStarten } from "./planspiel.gen.js";
++// La ville (planspiel.gen.js, ≈ 4 Mo) n'est PAS importée ici : chargée à la première ouverture de l'onglet seulement
++// (O12 · finition : avant, elle entrait dans le morceau « tagesbericht » et pesait sur chaque « Mein Tagesbericht », clé AUS
++// comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
++let GEN = null;
++const genLaden = () => (GEN = GEN || import("./planspiel.gen.js").catch((e) => { GEN = null; throw e; }));
+ import { werteAus } from "./werte.js";
+ import { quellenLesen, rechteAus, schritteAus } from "./quellen.js";
+ import { alleLesen } from "./leser.js";
+@@ -50,26 +54,31 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
+ }
+ 
+ let HALTER = null;
+-function stilSetzen() {
+-  if (typeof document === "undefined" || document.getElementById("ps1215-stil")) return;
+-  const s = document.createElement("style"); s.id = "ps1215-stil"; s.textContent = PS_CSS; document.head.appendChild(s);
++function stilSetzen(css) {
++  if (!css || typeof document === "undefined" || document.getElementById("ps1215-stil")) return;
++  const s = document.createElement("style"); s.id = "ps1215-stil"; s.textContent = css; document.head.appendChild(s);
+ }
+ 
+ // `blick` (O6, vues Leitstand / Regler) : "ausnahmen" | "einstellen" | undefined — posé sur app.blick avant le démarrage.
+-export function PlanspielBuehne({ profil, starten = planspielStarten, laden = quellenLesen, zuMeinZwilling = null, blick = undefined }) {
++// `starten` : la porte des bancs (sans elle, la ville générée, chargée à la demande).
++export function PlanspielBuehne({ profil, starten = null, laden = quellenLesen, zuMeinZwilling = null, blick = undefined }) {
+   const ref = useRef(null);
+   useEffect(() => {
+-    stilSetzen();
+     if (!HALTER) { HALTER = document.createElement("div"); HALTER.className = "ps1215"; }
+     if (ref.current) ref.current.appendChild(HALTER);
+     const app = (typeof window !== "undefined" && window.PL_APP) || { profil, leitung: PLANSPIEL_LEITUNG.includes(profil) };
+     app.zuMeinZwilling = zuMeinZwilling;
+     app.blick = blick === "ausnahmen" || blick === "einstellen" ? blick : undefined;
+-    try { starten(HALTER, app); } catch (e) { console.error(e); }
+     let lebt = true;
+-    // les lectures existantes, relues à CHAQUE ouverture de l'onglet : un réglage fait ailleurs se voit ici
+-    Promise.resolve().then(() => appDatenLaden(app, profil, laden)).then(() => { if (lebt) neuMalen(); }, () => {});
+-    try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
++    if (!HALTER.firstChild) HALTER.textContent = tt("Die Stadt wird geladen …");
++    Promise.resolve(starten ? { planspielStarten: starten, PS_CSS: "" } : genLaden()).then((gen) => {
++      if (!lebt) return;
++      stilSetzen(gen.PS_CSS);
++      try { gen.planspielStarten(HALTER, app); } catch (e) { console.error(e); }
++      try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
++      // les lectures existantes, relues à CHAQUE ouverture de l'onglet : un réglage fait ailleurs se voit ici
++      return appDatenLaden(app, profil, laden).then(() => { if (lebt) neuMalen(); }, () => {});
++    }, () => { if (lebt && HALTER && !window.PL_LAEUFT) HALTER.textContent = tt("Die Stadt lädt gerade nicht. Prüfe die Verbindung und öffne den Reiter noch einmal."); });
+     return () => { lebt = false; if (HALTER && HALTER.parentNode) HALTER.parentNode.removeChild(HALTER); };
+   }, [profil, starten, laden, zuMeinZwilling, blick]);
+   return <div ref={ref} className="ps1215-platz" data-anker="planspiel-1215" />;
