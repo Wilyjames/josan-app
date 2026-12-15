@@ -13,7 +13,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import Einstellen from "../Einstellen.jsx";
-import { zeilenFuer, probeMachen, jaMachen, zuruecknehmen, eingabeAus, gesteFuer, TEXT } from "../steuerung.js";
+import { zeilenFuer, probeMachen, jaMachen, zuruecknehmen, eingabeAus, gesteFuer, TEXT, LOHN_GRAU } from "../steuerung.js";
 import { NUR_LESEN } from "../../../gesten/index.js";
 
 const ALLE = { sollRegeln: true, reglerRegeln: true, selbstDarf: true, netzLeitung: true };
@@ -155,6 +155,19 @@ describe("④ la paie reste grise", () => {
       expect((await jaMachen(z, { ok: true, id: "soll", eingabe: { ziel: "glied:6", geste: "ersetzen", wert: 0.5 } }, { profil: "chefin", rechte: ALLE, porten: s.porten })).ok).toBe(false);
     }
     s.alle.forEach((f) => expect(f).not.toHaveBeenCalled());
+  });
+  it("décision REPRISE : Soll Lohn, Frist vorschuss_2t, Vertretung et Träger de la paie gris, avec la phrase simple", async () => {
+    const s = spione();
+    const LOHN = { einstellungen: ["soll.profilziel.lohn", "frist.objektiv.vorschuss_2t", "profil.lohn.vertretung", "profil.lohn.traeger", "netz.funktion.personal_lohn.traeger", "schraube.g6.vorschuss_2t", "profil.lohn.ziel.vorschuss_2t.soll"].map((key) => ({ key, name: key, art: "zahl", heute: 2 })) };
+    for (const z of zeilenFuer(LOHN, "chefin", ALLE)) {
+      expect(z.stand, z.key).toBe("grau");
+      expect(z.warum).toBe("Lohn stellst du im Lohnbereich ein, nicht hier.");
+      expect((await probeMachen(z, 3, { porten: s.porten })).ok).toBe(false);
+    }
+    expect(LOHN_GRAU.satz).toBe("Lohn stellst du im Lohnbereich ein, nicht hier.");
+    s.alle.forEach((f) => expect(f).not.toHaveBeenCalled());
+    const html = r(h(Einstellen, { element: { einstellungen: [{ key: "profil.teamleiter.vertretung", name: "V", art: "wahl", optionen: [{ w: "chefin", n: "GF" }, { w: "lohn", n: "Lohnbuchhaltung" }] }] }, profil: "chefin", rechte: ALLE, porten: {}, offen: "profil.teamleiter.vertretung" }));
+    expect(html.match(/<button[^>]*>Lohnbuchhaltung/)[0]).toMatch(/disabled=""/);
   });
   it("rendu : les lignes grises sont des boutons désactivés", () => {
     const html = r(h(Einstellen, { element: ELEMENT, profil: "chefin", rechte: ALLE, porten: {} }));

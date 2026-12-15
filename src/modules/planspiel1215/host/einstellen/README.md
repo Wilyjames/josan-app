@@ -31,7 +31,10 @@ import Einstellen from "./einstellen/Einstellen.jsx";
 
 ## Ce que fait le composant
 
-- Chaque ligne passe par `zuordnen` (H2) : un geste existant, gris (Lohn, Glied 6, Machbarkeit, Lexoffice : bouton
+- **Paie d'abord** (décision REPRISE/Chefin du 15.12.) : toute clé qui touche la paie (`/lohn|paie|vorschuss|soll\.glied\.6$/`, même motif
+  que `host/gestenBruecke.js`) est grise avec « Lohn stellst du im Lohnbereich ein, nicht hier. » : Soll Lohn, Frist vorschuss_2t,
+  Vertretung et Träger de la paie, même si l'app laisse la Leitung les régler ailleurs. Le choix « lohn » d'une Vertretung est gris aussi.
+- Chaque ligne passe ensuite par `zuordnen` (H2) : un geste existant, gris (Lohn, Glied 6, Machbarkeit, Lexoffice : bouton
   désactivé, jamais cliquable) ou « in der App » (pas de saisie directe ici : on montre où le faire dans l'app).
   Les Fristen du relevé (`frist.<art>.<element>`) vont au geste `fristen` (portée firma).
 - **Probe** : `geste.probe(eingabe, quellen)`. Rien n'est écrit, aucun port n'est appelé.

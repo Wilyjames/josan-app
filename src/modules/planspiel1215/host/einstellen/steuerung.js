@@ -42,14 +42,21 @@ export function normEinstellung(e = {}) {
     min: e.min ?? null,
     max: e.max ?? null,
     schritt: e.schritt ?? e.st ?? null,
-    optionen: opt.map((o) => (o && typeof o === "object" ? { w: o.w ?? o.wert ?? o.n, n: String(o.n ?? o.name ?? o.w), zu: !!o.zu } : { w: o, n: String(o), zu: false })),
+    optionen: opt.map((o) => (o && typeof o === "object" ? { w: o.w ?? o.wert ?? o.n, n: String(o.n ?? o.name ?? o.w), zu: !!o.zu } : { w: o, n: String(o), zu: false }))
+      .map((o) => (LOHN_RE.test(String(o.w)) ? { ...o, zu: true } : o)),   // la paie n'est jamais un choix (ex. Vertretung = lohn)
     regeln: Array.isArray(e.regeln) ? e.regeln : Array.isArray(e.reg) ? e.reg : [],
     fenster: e.fenster ?? e.fen ?? "",
   };
 }
 
-/** Le geste d'une clé : zuordnen (H2), plus les Fristen nommées « frist.<art>.<element> » du relevé. */
+// Décision REPRISE/Chefin du 15.12. : tout ce qui touche la paie reste GRIS ici (Soll Lohn, Frist vorschuss_2t, Vertretung et
+// Träger de la paie), même si l'app laisse la Leitung les régler ailleurs. Même motif que host/gestenBruecke.js (LOHN_RE).
+export const LOHN_RE = /lohn|paie|vorschuss|soll\.glied\.6$/i;
+export const LOHN_GRAU = Object.freeze({ id: "lohn", name: "Lohn", satz: "Lohn stellst du im Lohnbereich ein, nicht hier." });
+
+/** Le geste d'une clé : la paie d'abord (grise), puis zuordnen (H2), plus les Fristen « frist.<art>.<element> » du relevé. */
 export function gesteFuer(key) {
+  if (LOHN_RE.test(String(key || ""))) return { grau: LOHN_GRAU };
   const z = zuordnen(key);
   if (z) return z;
   const m = /^frist\.([a-z]+)\.(.+)$/.exec(String(key || ""));
