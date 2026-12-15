@@ -343,9 +343,28 @@ ${folge.length ? `<div class="pl-sp-chips">${folge.map((f) => `<button class="pl
   function spielBauen(el) { wurzel = el; wurzel.hidden = true; wurzel.addEventListener("click", klick); }
 
   // ---------- les dossiers en route (exemples du monde d'exercice, inventés) : des trains posés devant leur bâtiment ----------
+  // le texte d'un pas, sans son en-tête « Funktion (n WT): »
+  const schrittWort = (roh) => { const mm = /^(.*?)\s*\((\d+) WT\):\s*(.*)$/.exec(roh || ""); return PL.kurz(mm ? mm[3] || mm[1] : roh || "", 96); };
   function dossiers() {
-    return PL.ids().filter((id) => /^dossier\./.test(id)).map((id) => { const aid = id.slice(8), a = ablauf(aid), r = PL.roh(id); if (!a || !r) return null; const m = /Schritt (\d+)/.exec(r.satz || ""), nr = m ? +m[1] : 1, s = PL.ablaufWeg(a)[nr - 1];
-      return { id, ablauf: aid, name: PL.ablaufName(aid), nr, ort: s && s.ort ? s.ort : "netz", profil: s && s.p ? pn(s.p) : PL.funktionName(a.schritte[nr - 1].f), zustand: r.zustand || "ok", text: PL.klar(r.zustandText || "läuft") }; }).filter(Boolean);
+    return PL.ids().filter((id) => /^dossier\./.test(id)).map((id) => { const aid = id.slice(8), a = ablauf(aid), r = PL.roh(id); if (!a || !r) return null; const m = /Schritt (\d+)/.exec(r.satz || ""), nr = m ? +m[1] : 1, w = PL.ablaufWeg(a), s = w[nr - 1], t = PL.ablaufTexte(aid), nx = w[nr] || null;
+      return { id, ablauf: aid, name: PL.ablaufName(aid), nr, von: w.length, ort: s && s.ort ? s.ort : "netz", p: s && !s.lohn && s.p ? s.p : null, profil: s && s.p ? pn(s.p) : PL.funktionName(a.schritte[nr - 1].f), zustand: r.zustand || "ok", text: PL.klar(r.zustandText || "läuft"),
+        schritt: schrittWort(t[nr - 1]), frist: s ? s.frist : null, weiter: nx ? { p: nx.lohn ? "lohn" : nx.p || null, nr: nr + 1, schritt: nx.lohn ? "" : schrittWort(t[nr]), frist: nx.frist } : null }; }).filter(Boolean);
+  }
+  // ---------- ce qui attend un profil : « Du bist dran » ----------
+  //  dran   = les dossiers arrêtés à SON pas (le train est devant son bâtiment) ;
+  //  bald   = les dossiers dont le pas SUIVANT est le sien (le train est encore chez un autre) ;
+  //  karten = la proposition du Regler qui lui est adressée (une carte = une décision).
+  //  Rien n'est compté ici : ce sont les dossiers du monde (dans l'app : la lecture « Läuft gerade » du Netz) et la boucle de réglage de l'app.
+  function anstehend(p) {
+    const D = dossiers(), karten = []; let sl = null; try { sl = M.schleife(); } catch (e) { sl = null; }
+    if (sl && sl.stand === "vorschlag" && sl.hebel && sl.hebel.profil === p) karten.push({ glied: sl.glied, text: sl.hebel.text });
+    const rang = (d) => (d.zustand === "eng" ? 0 : d.zustand === "zb" ? 1 : 2), ord = (l) => l.slice().sort((a, b) => rang(a) - rang(b));
+    return { dran: ord(D.filter((d) => d.p === p)), bald: ord(D.filter((d) => d.p !== p && d.weiter && d.weiter.p === p)), karten };
+  }
+  // tous les profils à la fois (la vue de la Leitung) : qui a quoi devant sa porte
+  function werIstDran() {
+    const je = new Map(); dossiers().forEach((d) => { const k = d.p || "?"; if (!je.has(k)) je.set(k, []); je.get(k).push(d); });
+    return [...je.entries()].map(([p, l]) => ({ p: p === "?" ? null : p, name: p === "?" ? l[0].profil : pn(p), liste: l, eng: l.filter((d) => d.zustand === "eng").length })).sort((a, b) => b.eng - a.eng || b.liste.length - a.liste.length);
   }
 
   // ---------- ce qu'un élément ajoute à sa fiche : jouer, et qui démarre quoi ----------
@@ -380,8 +399,9 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
   // ---------- « Was läuft? » : le Zwilling au travail, selon le cran réglé ----------
   function laeuft(F) {
     const B = PL.blatt, T = [], sG = M.eins("selbst.global"), pr = B.probe(), probt = pr && pr.k === "selbst.global", g = probt ? +String(pr.v)[0] || +pr.v : M.selbstGlobal(), reg = A.goldwert ? A.goldwert("Z-REG-01") : null, D = dossiers(), aus = ausloeser();
-    T.push(`<p class="pl-satz">Der Zwilling erkennt, was passiert, wählt von allein den Ablauf und handelt so weit, wie du es erlaubst.</p>`);
-    T.push(`<h4 class="pl-h4">Wie selbstständig arbeitet dein Zwilling?</h4><div class="pl-leiter" role="radiogroup" aria-label="Selbstständigkeit">${M.STUFEN.map((st) => `<button role="radio" aria-checked="${st.n === g}" class="${st.n === g ? (probt ? "an probe" : "an") : ""}" data-wahl="selbst.global" data-w="${st.n}"><b>${st.n}</b><span><strong>${esc(st.satz)}</strong><em>${esc(M.DU[st.n])}</em></span></button>`).join("")}</div>`);
+    const darf = M.darfStellen();   // seuls la Geschäftsführung et l'Administrator règlent ; les autres profils voient le cran
+    T.push(`<p class="pl-satz">Der Zwilling erkennt, was passiert, wählt von allein den Ablauf und handelt so weit, ${darf ? "wie du es erlaubst" : "wie die Leitung es erlaubt"}.</p>`);
+    T.push(`<h4 class="pl-h4">Wie selbstständig arbeitet ${darf ? "dein" : "der"} Zwilling?</h4><div class="pl-leiter${darf ? "" : " lesen"}" role="radiogroup" aria-label="Selbstständigkeit">${M.STUFEN.map((st) => `<button role="radio" aria-checked="${st.n === g}" class="${st.n === g ? (probt ? "an probe" : "an") : ""}" ${darf ? `data-wahl="selbst.global" data-w="${st.n}"` : `disabled aria-disabled="true"`}><b>${st.n}</b><span><strong>${esc(st.satz)}</strong><em>${esc(M.DU[st.n])}</em></span></button>`).join("")}</div>${darf ? "" : `<p class="pl-nurlesen">${K.bild("schloss", 15)}<span>${esc(M.NUR_LEITUNG)} Du siehst hier die Stufe, die gilt.</span></p>`}`);
     if (probt && sG) T.push(B.probeBlock(sG));
     else if (reg) T.push(`<p class="pl-satz klein">${esc(reg.anzeige || reg.ziel)}</p><p class="pl-hinweis">Stand der App${sG && M.hat(sG) ? ". Nach deiner Änderung zählt die App neu." : "."}</p>`);
     const gr = ["selbst.lohn", "autonomie.garde_fous", "autonomie.grenze.geld", "autonomie.lexoffice_nie", "autonomie.verlauf.stufe3", "autonomie.verlauf.stufe4", "autonomie.grenze.stufe5"].map((k) => M.eins(k)).filter(Boolean);
@@ -402,5 +422,5 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     return T.join("");
   }
 
-  PL.spiel = { bauen: spielBauen, start, ende, taste, laeuft, zusatz, stufeWirkung, dossiers, faktName, faktOrt, ausloeser, aktiv: () => !!LAUF, lauf: () => LAUF, auto: () => auto, geschichte: bauen, startArt, drahtVon, ART_SATZ };
+  PL.spiel = { bauen: spielBauen, start, ende, taste, laeuft, zusatz, stufeWirkung, dossiers, anstehend, werIstDran, faktName, faktOrt, ausloeser, aktiv: () => !!LAUF, lauf: () => LAUF, auto: () => auto, geschichte: bauen, startArt, drahtVon, ART_SATZ };
 })();

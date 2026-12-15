@@ -467,3 +467,55 @@ button.pl-ich-k:hover{background:#16303F;border-color:#2F5068}
   .pl-ich-raster{grid-template-columns:1fr 1fr}
   .pl-balken{grid-template-columns:7rem 1fr 2rem}
 }
+
+/* ---------- « Du bist dran » : ce qui attend un profil, puis ce qui lui arrive ---------- */
+.pl-dran{margin:0 0 .75rem;padding:.75rem .75rem .375rem;border-radius:.875rem;background:linear-gradient(180deg,rgba(255,210,122,.09),rgba(255,210,122,.03));border:1px solid rgba(255,210,122,.5)}
+.pl-dran h4{display:flex;align-items:baseline;gap:.5rem;margin:0 0 .5rem;font-size:1rem;font-weight:700;line-height:1.25;color:#FFE9BF}
+.pl-dran h4 em{margin-left:auto;font-style:normal;font-size:.8125rem;font-weight:700;color:#FFD27A;white-space:nowrap}
+.pl-dran .pl-hinweis{margin:0 0 .375rem}
+.pl-dran.leer{background:#0C1A25;border-color:#1B3144}
+.pl-dran.leer h4{color:#C9DAE6}
+.pl-dran.leer h4 em{color:#8FA9BC}
+.pl-dran.bald{background:#0C1A25;border-color:#1B3144}
+.pl-dran.bald h4{font-size:.9375rem;color:#D5E2EC}
+.pl-dran.bald h4 em{color:#8FA9BC}
+.pl-dz{display:grid;grid-template-columns:1.75rem 1fr;align-items:start;gap:.625rem;width:100%;padding:.5625rem .75rem;border-radius:.6875rem;background:#101F2B;border:1px solid #1C3345;text-align:left;color:#E8F0F6;transition:background .15s ease,border-color .15s ease}
+.pl-dz:hover{background:#16303F;border-color:#2F5570}
+.pl-dz>span{display:grid;gap:.125rem;min-width:0}
+.pl-dz b{font-size:.875rem;font-weight:650;line-height:1.3;color:#F2F7FA}
+.pl-dz span span{font-size:.8125rem;line-height:1.4;color:#B9CEDC}
+.pl-dz em{font-style:normal;font-size:.75rem;font-weight:600;line-height:1.35;color:#8FECC3}
+.pl-dz em:empty{display:none}
+.pl-dz>i{position:relative;width:1.75rem;height:1.75rem;margin-top:.0625rem;border-radius:.5rem;background:#16293A}
+.pl-dz>i.zug::before{content:"";position:absolute;left:.3125rem;right:.3125rem;top:.5625rem;height:.5rem;border-radius:.1875rem;background:#3DDC97}
+.pl-dz>i.zug::after{content:"";position:absolute;left:.4375rem;right:.4375rem;bottom:.3125rem;height:.125rem;border-radius:.0625rem;background:#5C7387}
+.pl-dz>i.karte::before{content:"";position:absolute;inset:.4375rem .375rem;border-radius:.1875rem;background:#F4F8FB}
+.pl-dz>i.blick::before{content:"";position:absolute;inset:.5rem;border-radius:50%;border:.125rem solid #FFB547}
+.pl-dz.spaet{border-color:rgba(255,181,71,.55)}
+.pl-dz.spaet em{color:#FFCF8A}
+.pl-dz.spaet>i.zug::before{background:#FFB547}
+.pl-dz.eng{background:#1F1718;border-color:rgba(255,107,94,.55)}
+.pl-dz.eng em{color:#FF9A91}
+.pl-dz.eng>i.zug::before{background:#FF6B5E}
+.pl-dz.karte em{color:#E9FBFF}
+.pl-dz.blick em{color:#FFCF8A}
+.pl-dz.bald{background:transparent}
+.pl-dz.bald em{color:#8FA9BC}
+.pl-dz.bald>i.zug::before{background:#5C7387}
+
+/* ---------- tous voient, seuls la Geschäftsführung et l'Administrator règlent ---------- */
+.pl-nurlesen{display:flex;gap:.5rem;align-items:flex-start;margin:0 0 .75rem;padding:.625rem .75rem;border-radius:.75rem;background:#0E1D29;border:1px solid #25435A;font-size:.875rem;line-height:1.45;color:#C9DAE6}
+.pl-nurlesen svg{flex:none;margin-top:.125rem}
+.pl-wertfest.lesen{background:#0E1D29;border-color:#25435A;color:#E8F0F6;font-weight:600}
+.pl-leiter.lesen button{cursor:default}
+.pl-leiter.lesen button:hover{background:#101F2B}
+.pl-leiter.lesen button.an:hover{background:rgba(255,210,122,.1)}
+.pl-leiter.lesen button:not(.an){opacity:.62}
+
+/* ---------- « Wer ist gerade dran? » : un profil, ses dossiers ---------- */
+.pl-wer{margin:0 0 .625rem}
+.pl-wer-k{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.25rem;padding:.25rem .125rem;text-align:left;color:#E8F0F6}
+.pl-wer-k b{flex:1;font-size:.875rem;font-weight:700;line-height:1.3}
+.pl-wer-k:hover b{text-decoration:underline}
+.pl-wer-k[disabled]{cursor:default}
+.pl-wer-k[disabled]:hover b{text-decoration:none}

@@ -52,6 +52,9 @@
   const fuer = (ort) => { katalog(); return NACH_ORT.get(ort) || []; };
   const eins = (k) => { katalog(); return NACH_K.get(k) || null; };
   let rolle = "chefin", ebene = null;   // qui règle (le profil choisi), et pour quel niveau quand un réglage en a plusieurs (rw)
+  // règle de la Chefin (15.12.) : chaque profil VOIT ; seuls la Geschäftsführung et l'Administrator RÈGLENT
+  const LEITUNG = ["chefin", "master"], NUR_LEITUNG = "Das stellen nur die Geschäftsführung und der Administrator ein.";
+  const darfStellen = () => LEITUNG.includes(rolle);
   const key = (s) => (s.rw.length > 1 && ebene && ebene !== s.rw[0] ? `${s.k}@${ebene}` : s.k);
   const hat = (s) => Object.keys(MOTOR.w).some((k) => k === s.k || k.startsWith(`${s.k}@`));
   const wert = (s, k) => { const kk = k || key(s); return Object.prototype.hasOwnProperty.call(MOTOR.w, kk) ? MOTOR.w[kk] : kk === s.k ? s.s : null; };
@@ -70,6 +73,7 @@
   // ce que le moteur refuse (le texte de refus réel quand le relevé le donne)
   function pruefen(s, v) {
     if (s.art === "sperre" || s.zu) return PL.klar(s.reg[0] || "Dieser Wert wird hier nicht gestellt.");
+    if (!darfStellen()) return NUR_LEITUNG;
     if (s.prog === false) return "Noch nicht programmiert: im Konzept vorgesehen, die App kennt diese Einstellung noch nicht.";
     if ((s.art === "wahl" || s.art === "stufe") && v != null) { const o = (s.opt || []).find((x) => String(x.w) === String(v)), nein = optSperre(o || { w: v, n: v }); if (nein) return nein; }
     if (s.wer.length && !s.wer.includes(rolle)) return PL.klar(ablText(s, /^Nur |nur die |nur der |darf/i, `Das stellt nur ein: ${s.wer.map(PL.pname).join(", ")}.`));
@@ -155,7 +159,7 @@
   }
   const gliedHebel = (n) => { if (!E) return null; try { return E.regelschleife.gliedHebel(n); } catch (e) { return null; } };
 
-  PL.motor = { MOTOR, echt: !!E, an: (fn) => HOERER.push(fn), katalog, fuer, eins, key, hat, wert, schritt, text, pruefen, optSperre, LOHN_SATZ, MACHBAR_SATZ, speichern, zurueck, allesZurueck,
+  PL.motor = { MOTOR, echt: !!E, an: (fn) => HOERER.push(fn), katalog, fuer, eins, key, hat, wert, schritt, text, pruefen, optSperre, LOHN_SATZ, MACHBAR_SATZ, speichern, zurueck, allesZurueck, darfStellen, LEITUNG, NUR_LEITUNG,
     rolle: (r) => { if (r) rolle = r; return rolle; }, ebene: (e) => { if (e !== undefined) ebene = e; return ebene; },
     start: () => { const ok = echtStarten(); KETTE = null; return ok; }, kette, ketteJetzt, neu: () => { KETTE = null; }, gewichte, sollZeilen, erkennen, ausloeser, ausfall, netz, draht, netzStufe,
     STUFEN, DU, BEREICHE, DOMAENEN, DOM_BEREICH, domStand, schleife, gliedHebel, selbstGlobal, selbstStufe, autopilotAn, stufe5An, version: () => (E ? E.version : null) };
