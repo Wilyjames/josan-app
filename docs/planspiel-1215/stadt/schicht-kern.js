@@ -448,6 +448,7 @@
     Object.keys(ART).forEach((a, i) => ZS.platz("kat.art." + a, 80.5 + i * 8.2, 2.2, 0.4));
     for (let i = 0; i < 11; i += 1) ZS.platz("kat.regel." + (i + 1), 73.6, 0.6, 1.9 + i * 1.08);
     AUTO.forEach((x) => { const p = dialPunkt(x.n, DIAL.r * 0.8); ZS.platz("auto." + x.n, p.x, p.y, p.z); }); ZS.platz("auto.verlauf", 95.2, 1, DIAL.z);
+    plaetzeB();
   }
 
   // ---------------- bauen ----------------
@@ -827,6 +828,7 @@
       const vt = tafel(3.4, 1.2, (c, W, H) => { text(c, "Verlauf (28 Tage)", 10, H * 0.18, 24, "#E9C979", { gewicht: 800 }); text(c, "Stufe 3: ≥ 10 Ausführungen, ≤ 10 % korrigiert", 10, H * 0.52, 18, "#EEF2F7", { max: W - 16 }); text(c, "Stufe 4: ≥ 30, ≤ 5 %, kein Fehler", 10, H * 0.82, 18, "#EEF2F7", { max: W - 16 }); }, { grund: "rgba(12,17,24,0.92)", px: 110 });
       vt.rotation.x = -Math.PI / 3.2; vt.position.set(p.x + 0.4, 0.5, p.z + 1.0); vg.add(vt); add(vg, "auto.verlauf");
     }
+    bauenB(ctx, add);
   }
 
   ZS.schicht({ name: "kern", plaetze, bauen, bezug: (id) => bezug(id), info: (id) => info(id) });
