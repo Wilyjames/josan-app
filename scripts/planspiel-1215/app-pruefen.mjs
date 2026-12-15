@@ -16,6 +16,8 @@
 //  --aus <dir>     : où écrire ERGEBNIS.md, ergebnis.json et les captures (défaut : un dossier temporaire).
 //  --schnell       : sans les histoires (le plus long) ni la passe complète en 390.
 //  --nur-aus       : seulement la partie A (AUS contre la base).
+//  --ohne-geschichten / --nur-geschichten : les histoires (≈ 16 min dans l'app) dans une tournée à part, côte à côte.
+//  --groesse 1440|390 : une seule taille (deux tournées peuvent alors tourner côte à côte) ; l'Einsatzleitung va avec 1440.
 //  Sortie 1 s'il y a du rouge, 2 si le banc n'a pas pu tourner.
 //
 //  Mesures (chacune en 1440 × 900 ET en 390 × 760, sauf mention) :
@@ -44,6 +46,7 @@ export const KARTE_GRUND = Object.freeze({ "tagesbericht:modul": "an", "zwilling
 export const PROFIL_KNOPF = Object.freeze({ chefin: "Geschäftsführung", master: "Administrator", einsatzleiter: "Einsatzleitung", kraftstoff: "Kraftstoff" });
 export const REITER = Object.freeze(["was", "passiert", "stellen", "wenn"]);
 export const GROESSEN = Object.freeze([["1440", 1440, 900], ["390", 390, 760]]);
+const GR = GROESSEN;
 // mots interdits dans ce qui se lit (repris tel quel de plan-pruefen.cjs) ; ce qui ressemble à du code
 export const VERBOTEN = "\\b(Glied(?:er|ern|s)?|Totzeit|Lücke|Regelkreis|Engpass|Quelle|Soll|Median|Beobachter)\\b";
 export const CODE = "[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\\b[A-Z]{2,}(?:_[A-Z0-9]+)+\\b|\\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\\.(?:jsx?|mjs|sql)\\b";
@@ -77,11 +80,11 @@ export function richter() {
 }
 /** Les arguments de la ligne de commande. */
 export function argumente(argv = []) {
-  const a = { app: null, basis: null, aus: null, schnell: false, soll: null, nurAus: false };
+  const a = { app: null, basis: null, aus: null, schnell: false, soll: null, nurAus: false, groesse: null, geschichten: "mit" };
   for (let i = 0; i < argv.length; i += 1) {
     const x = argv[i];
     if (x === "--basis") a.basis = argv[++i] || null; else if (x === "--aus") a.aus = argv[++i] || null; else if (x === "--soll") a.soll = argv[++i] || null;
-    else if (x === "--schnell") a.schnell = true; else if (x === "--nur-aus") a.nurAus = true; else if (!x.startsWith("--") && !a.app) a.app = x;
+    else if (x === "--schnell") a.schnell = true; else if (x === "--nur-aus") a.nurAus = true; else if (x === "--groesse") a.groesse = argv[++i] || null; else if (x === "--ohne-geschichten") a.geschichten = "ohne"; else if (x === "--nur-geschichten") a.geschichten = "nur"; else if (!x.startsWith("--") && !a.app) a.app = x;
   }
   return a;
 }
@@ -237,8 +240,8 @@ async function probeWirkung(page) {
     aus.lohnStufe = M.selbstStufe("lohn"); B.schliessen(); return aus; });
 }
 async function geschichten(page) {
-  return page.evaluate(async () => { const S = PL.spiel, A = PL.A, sp = document.querySelector(".ps1215 .pl-spiel"), aus = { arten: {}, n: 0, schritte: 0, ohne: [], kaputt: [], worte: [], code: [], lohnGespielt: [], entscheidungen: 0, machbar: [] };
-    const L = []; A.ablaeufe().forEach((a) => L.push(`abl:${a.id}`)); PL.ids().filter((id) => /^kette\.[a-z_]+$/.test(id)).forEach((id) => L.push(`kette:${id.slice(6)}`));
+  return page.evaluate(async () => { const S = PL.spiel, A = PL.A, sp = document.querySelector(".ps1215 .pl-spiel"), aus = { arten: {}, n: 0, schritte: 0, ohne: [], kaputt: [], worte: [], code: [], lohnGespielt: [], entscheidungen: 0, machbar: [], draussen: null };
+    const t0 = performance.now(), L = []; A.ablaeufe().forEach((a) => L.push(`abl:${a.id}`)); PL.ids().filter((id) => /^kette\.[a-z_]+$/.test(id)).forEach((id) => L.push(`kette:${id.slice(6)}`));
     A.stadt().konzept.ereignisse.forEach((e) => L.push(`ev:${e.id}`)); A.signale().forEach((s) => L.push(`sig:${s.typ}`)); S.ausloeser().forEach((d) => L.push(`dr:${d.id}`)); PL.Z.SZENARIEN.forEach((s) => L.push(`sz:${s.id}`));
     [...PL.PROFILE, "mitarbeiter", "sakra"].forEach((p) => { L.push(`profil:${p}`); if (p !== "mitarbeiter" && p !== "sakra") L.push(`ausfall:${p}`); }); L.push("kreis", "stunde", "tour");
     PL.ORTE().forEach((o) => { L.push(`warum:${o.id}`, `verlauf:${o.id}`); }); PL.ids().filter((id, n) => !PL.ORT.has(id) && n % 9 === 0).forEach((id) => { L.push(`warum:${id}`, `verlauf:${id}`, `undwenn:${id}`); });
@@ -250,7 +253,8 @@ async function geschichten(page) {
       while (weiter && n < 80) { n += 1; const t = sp.innerText; if (sp.hidden || t.length < 20) aus.kaputt.push(`${k}#${n} vide`); if (__B.kaputt(t)) aus.kaputt.push(`${k}#${n}`); __B.schlecht(t).forEach((x) => aus.worte.push(`${k}#${n} ${x}`)); __B.code(t).forEach((x) => aus.code.push(`${k}#${n} ${x}`));
         const ja = sp.querySelector('[data-sp="ja"]'); if (ja) { (n % 2 ? ja : sp.querySelector('[data-sp="nein"]')).click(); }
         weiter = !!sp.querySelector('[data-sp="weiter"]') && S.taste({ key: "ArrowRight" }); }
-      aus.schritte += n; aus.arten[art].schritte += n; S.ende(); if (S.aktiv()) aus.kaputt.push(`${k} reste ouvert`); }
+      aus.schritte += n; aus.arten[art].schritte += n; S.ende(); if (S.aktiv()) aus.kaputt.push(`${k} reste ouvert`);
+      if (!aus.draussen && !document.querySelector(".ps1215 .pl-spiel")) aus.draussen = { k, pas: n, nach: Math.round((performance.now() - t0) / 1000), seite: document.body.innerText.replace(/\s+/g, " ").slice(0, 160) }; }   // la ville a quitté la page (retour à « Mein Zwilling ») pendant cette histoire
     PL_SEITE.dauerStart(); await new Promise((ok) => setTimeout(ok, 120)); aus.dauer = { laeuft: PL_SEITE.stand().dauer && S.aktiv() }; S.ende(); aus.dauer.aus = !PL_SEITE.stand().dauer && !S.aktiv();
     return aus; });
 }
@@ -298,10 +302,10 @@ async function laufen(opt) {
   let chromium; try { ({ chromium } = req("playwright")); } catch { ({ chromium } = createRequire(import.meta.url)("playwright")); }
   const { createServer } = await import(req.resolve("vite"));
   const AUS = opt.aus || fs.mkdtempSync(path.join(os.tmpdir(), "app-pruefen-")); fs.mkdirSync(AUS, { recursive: true });
-  const server = await createServer({ root: path.resolve(opt.app), configFile: path.join(path.resolve(opt.app), "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
+  const server = await createServer({ root: path.resolve(opt.app), configFile: path.join(path.resolve(opt.app), "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false, watch: { ignored: ["**/*"] } } });
   await server.listen(); const basis = "http://127.0.0.1:" + server.httpServer.address().port;
   let bServer = null, bBasis = null;
-  if (opt.basis) { const bReq = createRequire(path.join(path.resolve(opt.basis), "package.json")); const v = await import(bReq.resolve("vite")); bServer = await v.createServer({ root: path.resolve(opt.basis), configFile: path.join(path.resolve(opt.basis), "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } }); await bServer.listen(); bBasis = "http://127.0.0.1:" + bServer.httpServer.address().port; }
+  if (opt.basis) { const bReq = createRequire(path.join(path.resolve(opt.basis), "package.json")); const v = await import(bReq.resolve("vite")); bServer = await v.createServer({ root: path.resolve(opt.basis), configFile: path.join(path.resolve(opt.basis), "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false, watch: { ignored: ["**/*"] } } }); await bServer.listen(); bBasis = "http://127.0.0.1:" + bServer.httpServer.address().port; }
   const browser = await chromium.launch();
   const SOLL = fs.existsSync(SOLL_DATEI) ? JSON.parse(fs.readFileSync(SOLL_DATEI, "utf8")) : null;
   const R = { app: path.resolve(opt.app), sha: null, basisSha: null, zeiten: {}, laeufe: {} };
@@ -335,10 +339,12 @@ async function laufen(opt) {
     if (an && planspiel) { await page.evaluate(WAECHTER); await page.evaluate(vorspann(VERBOTEN, CODE)); await page.emulateMedia({ reducedMotion: "reduce" }); }
     return { page, fehler, raus };
   };
+  const G = opt.groesse ? GROESSEN.filter((x) => x[0] === String(opt.groesse)) : GROESSEN;
   const schritt = async (name, fn) => { const t = Date.now(); try { return await fn(); } catch (e) { return { __fehler: String(e && e.message || e).slice(0, 400) }; } finally { R.zeiten[name] = Date.now() - t; console.log(" ·", name, `${R.zeiten[name]} ms`); } };
 
+  const nurG = opt.geschichten === "nur";
   // A · AUS (et la base)
-  for (const [g, w, h] of GROESSEN) {
+  for (const [g, w, h] of nurG ? [] : G) {
     R.laeufe[`aus-${g}`] = await schritt(`aus-${g}`, async () => {
       const { page, fehler, raus } = await oeffnen({ an: false, breite: w, hoehe: h });
       const r = await page.evaluate(() => ({ tor: document.querySelectorAll('[data-anker="planspiel-1215.tor"],[data-geste^="planspiel-reiter"]').length, stil: document.querySelectorAll("#ps1215-stil").length, ps: document.querySelectorAll(".ps1215,.ps1215-platz").length, vars: ["PL", "PL_DATEI", "PL_BEREIT", "PL_APP", "PL_SEITE", "PL_LAEUFT"].filter((k) => window[k] !== undefined), mz: document.querySelectorAll('[data-anker="mein-zwilling"],.tb-mz').length, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
@@ -351,23 +357,30 @@ async function laufen(opt) {
     });
   }
   // B · AN, Geschäftsführung, dans les deux tailles
-  for (const [g, w, h] of opt.nurAus ? [] : GROESSEN) {
-    const voll = g === "1440" || !opt.schnell;
+  for (const [g, w, h] of opt.nurAus || nurG ? [] : G) {
+    const voll = g === "1440" || !opt.schnell;   // en 390 aussi : chaque lieu, onglet, élément, ligne, réglage
     R.laeufe[`an-${g}`] = await schritt(`an-${g}`, async () => {
       const t0 = Date.now(); const { page, fehler, raus } = await oeffnen({ profil: "chefin", breite: w, hoehe: h }); const r = { ladeMs: Date.now() - t0 };
       await page.screenshot({ path: path.join(AUS, `an-${g}.png`) });
       r.stadt = await schritt(`stadt-${g}`, () => stadt(page));
       r.ist = await ist(page);
       if (voll) { r.orte = await schritt(`orte-${g}`, () => orte(page)); r.elemente = await schritt(`elemente-${g}`, () => elemente(page)); r.zeilen = await schritt(`zeilen-${g}`, () => zeilen(page)); r.stellen = await schritt(`stellen-${g}`, () => stellen(page)); r.wirkung = await schritt(`wirkung-${g}`, () => probeWirkung(page));
-        if (!opt.schnell) r.geschichten = await schritt(`geschichten-${g}`, () => geschichten(page)); r.seite = await schritt(`seite-${g}`, () => seite(page, "chefin")); }
+        await page.evaluate(() => { try { PL.spiel.ende(); } catch (e) { /* rien en cours */ } try { PL.blatt.schliessen(); PL_SEITE.frage(null); } catch (e) { /* déjà fermé */ } const d = document.querySelector(".ps1215 .pl-decke"); if (d && !d.hidden) document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); });
+        r.seite = await schritt(`seite-${g}`, () => seite(page, "chefin")); }
       r.nachher = await page.evaluate(() => ({ gehalten: Object.keys(PL.motor.MOTOR.w).length, ja: window.__PR.ja.length, speicher: window.__PR.speicher.length, netz: window.__PR.netz, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, text: /undefined|\bNaN\b|\[object /.test(document.body.innerText) }));
       r.nachher.netz = r.nachher.netz.filter((x) => fremd(x[1])); r.fehler = fehler; r.raus = raus; await page.close(); return r;
     });
   }
   // C · AN, Einsatzleitung (voit, ne règle pas)
-  if (!opt.nurAus) R.laeufe.einsatzleiter = await schritt("einsatzleiter", async () => {
+  if (!opt.nurAus && !nurG && G.some((x) => x[0] === "1440")) R.laeufe.einsatzleiter = await schritt("einsatzleiter", async () => {
     const { page, fehler, raus } = await oeffnen({ profil: "einsatzleiter" }); const r = {};
     r.stellen = await stellen(page); r.seite = await seite(page, "einsatzleiter"); r.fehler = fehler; r.raus = raus; await page.close(); return r;
+  });
+  // D · les histoires, dans une page à elles (1440, comme la maquette) : une histoire qui ferait quitter la ville ne gâche rien d'autre
+  if (!opt.nurAus && !opt.schnell && opt.geschichten !== "ohne" && G.some((x) => x[0] === "1440")) R.laeufe.geschichten = await schritt("geschichten-1440", async () => {
+    const { page, fehler, raus } = await oeffnen({ profil: "chefin" }); const r = await geschichten(page);
+    r.nachher = await page.evaluate(() => ({ ja: window.__PR.ja.length, speicher: window.__PR.speicher.length, netz: window.__PR.netz, angehaengt: !!document.querySelector(".ps1215 .pl-spiel") })); r.nachher.netz = r.nachher.netz.filter((x) => fremd(x[1]));
+    r.fehler = fehler; r.raus = raus; await page.close(); return r;
   });
   await browser.close(); await server.close(); if (bServer) await bServer.close();
   R.soll = SOLL ? { quelle: SOLL._quelle, sha: SOLL._sha } : null;
@@ -377,9 +390,10 @@ async function laufen(opt) {
 }
 
 // ---------------------------------------------------------------- le verdict et le rapport
-export function urteilen(R, { schnell = false, nurAus = false } = {}) {
+export function urteilen(R, { schnell = false, nurAus = false, groesse = null, geschichten: geschichtenModus = "mit" } = {}) {
+  const GROESSEN = groesse ? GR.filter((x) => x[0] === String(groesse)) : GR;
   const J = richter(), p = J.pruef, k = (l, n = 4) => (l || []).slice(0, n).map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ¦ ");
-  for (const [g] of GROESSEN) {
+  for (const [g] of geschichtenModus === "nur" ? [] : GROESSEN) {
     const a = R.laeufe[`aus-${g}`] || {};
     if (a.__fehler) { p(false, `${g} · AUS : la tournée`, a.__fehler, "tourne"); continue; }
     p(a.tor === 0 && a.stil === 0 && a.ps === 0 && (a.vars || []).length === 0 && a.mz > 0, `${g} · AUS : « Mein digitaler Zwilling » d'hier, aucun onglet, aucun style, aucune variable de la ville`, `onglets ${a.tor} · style ${a.stil} · .ps1215 ${a.ps} · variables ${(a.vars || []).join(",") || "0"} · écran ${a.mz}`, "0 · 0 · 0 · 0 · ≥ 1");
@@ -390,6 +404,17 @@ export function urteilen(R, { schnell = false, nurAus = false } = {}) {
     p((a.fehler || []).length === 0, `${g} · AUS : erreurs console`, (a.fehler || []).length, 0, k(a.fehler, 3));
     p((a.raus || []).length + (a.netz || []).length === 0, `${g} · AUS : requêtes sortantes (coupées · appels de la page)`, `${(a.raus || []).length} · ${(a.netz || []).length}`, "0 · 0", k([...(a.raus || []), ...(a.netz || [])], 3));
   }
+  const geschichtenUrteil = (gs, g = "1440") => {
+  if (gs && !gs.__fehler) {
+    p((gs.fehler || []).length + (gs.raus || []).length + gs.nachher.netz.length + gs.nachher.ja + gs.nachher.speicher === 0, `${g} · Histoires : erreurs console · requêtes · écritures`, `${(gs.fehler || []).length} · ${(gs.raus || []).length + gs.nachher.netz.length} · ${gs.nachher.ja + gs.nachher.speicher}`, "0 · 0 · 0", k([...(gs.fehler || []), ...(gs.raus || [])], 3));
+    p(gs.ohne.length + gs.kaputt.length === 0, `${g} · Toutes les histoires se jouent jusqu'au bout`, `${gs.n} histoires · ${gs.schritte} pas · ${gs.entscheidungen} décisions`, "aucune cassée", k([...gs.ohne, ...gs.kaputt]));
+    p(gs.lohnGespielt.length + gs.machbar.length === 0, `${g} · Paie jamais jouée · aucune histoire « Machbarkeit »`, `${gs.lohnGespielt.length} · ${gs.machbar.length}`, "0 · 0", k([...gs.lohnGespielt, ...gs.machbar]));
+    p(!gs.draussen, `${g} · Pendant les histoires, la ville reste à l'écran`, gs.draussen ? `quittée après « ${gs.draussen.k} » (pas ${gs.draussen.pas}, ${gs.draussen.nach} s) · page : « ${gs.draussen.seite.slice(0, 90)} »` : "oui", "oui");
+    p(gs.dauer.laeuft && gs.dauer.aus, `${g} · « Zusehen » démarre, s'arrête`, `${gs.dauer.laeuft ? "démarre" : "NON"} · ${gs.dauer.aus ? "s'arrête" : "NON"}`, "oui");
+    p(gs.worte.length + gs.code.length === 0, `${g} · … histoires (mots · noms techniques)`, `${gs.worte.length} · ${gs.code.length}`, "0 · 0", k([...gs.worte, ...gs.code], 3));
+  } else if (gs && gs.__fehler) p(false, `${g} · histoires : la mesure`, gs.__fehler, "tourne");
+  };
+  if (geschichtenModus === "nur") { geschichtenUrteil(R.laeufe.geschichten); if (!R.laeufe.geschichten) p(false, "1440 · histoires", "non jouées", "jouées"); return J; }
   for (const [g] of nurAus ? [] : GROESSEN) {
     const r = R.laeufe[`an-${g}`] || {}; if (r.__fehler) { p(false, `${g} · AN : la tournée`, r.__fehler, "tourne"); continue; }
     const s = r.stadt || {}; if (s.__fehler) { p(false, `${g} · ville`, s.__fehler, "tourne"); continue; }
@@ -432,12 +457,7 @@ export function urteilen(R, { schnell = false, nurAus = false } = {}) {
     }
     if (wi && !wi.__fehler) { p(wi.tabelle >= 1 && wi.gehaltenWaehrend === 0 && wi.gehalten === 0 && wi.chipNach === wi.chipVor, `${g} · Probe d'un Ziel (Bahnhof 3 → 90 %) : effet montré, puis « Nein » : tout revient`, `tableau ${wi.tabelle} lignes · étiquette « ${wi.chipProbe.slice(0, 50)} » → « ${wi.chipNach.slice(0, 50)} » · gardé ${wi.gehalten}`, "effet, puis revenu");
       p(wi.stufen[0][2] === "vorschlag" && wi.stufen[2][2] === "ja" && wi.stufen[3][2] === "allein" && wi.lohnStufe === 1, `${g} · Les 5 crans (moteur, Abläufe) · paie`, `${wi.stufen.map((x) => `${x[0]} → ${x[2]}`).join(" · ")} · paie ${wi.lohnStufe}`, "1–2 vorschlag · 3 ja · 4 allein · paie 1"); }
-    const gs = r.geschichten; if (gs && !gs.__fehler) {
-      p(gs.ohne.length + gs.kaputt.length === 0, `${g} · Toutes les histoires se jouent jusqu'au bout`, `${gs.n} histoires · ${gs.schritte} pas · ${gs.entscheidungen} décisions`, "aucune cassée", k([...gs.ohne, ...gs.kaputt]));
-      p(gs.lohnGespielt.length + gs.machbar.length === 0, `${g} · Paie jamais jouée · aucune histoire « Machbarkeit »`, `${gs.lohnGespielt.length} · ${gs.machbar.length}`, "0 · 0", k([...gs.lohnGespielt, ...gs.machbar]));
-      p(gs.dauer.laeuft && gs.dauer.aus, `${g} · « Zusehen » démarre, s'arrête`, `${gs.dauer.laeuft ? "démarre" : "NON"} · ${gs.dauer.aus ? "s'arrête" : "NON"}`, "oui");
-      p(gs.worte.length + gs.code.length === 0, `${g} · … histoires (mots · noms techniques)`, `${gs.worte.length} · ${gs.code.length}`, "0 · 0", k([...gs.worte, ...gs.code], 3));
-    } else if (gs && gs.__fehler) p(false, `${g} · histoires : la mesure`, gs.__fehler, "tourne");
+    if (g === "1440") geschichtenUrteil(R.laeufe.geschichten, g);
     if (se && !se.__fehler) {
       p(se.ichKnopf === 0 && se.ichNach === "chefin" && se.du.includes(se.pname), `${g} · Profil de la connexion : pas de « Ich bin », PL_SEITE.ich ne change rien, « Du bist … »`, `Ich bin ${se.ichKnopf} · ${se.ichVor} → ${se.ichNach} · « ${se.du.slice(0, 40)} »`, `0 · chefin · ${se.pname}`);
       p(se.fund > 0 && se.fundOeffnet && se.fundLohnGrau > 0 && /stellen/.test(se.stOrt || ""), `${g} · « Alles finden » (« krank ») : ouvre ; paie grise ; réglage → son lieu`, `${se.fund} résultats · ${se.fundOeffnet ? "ouvre" : "NON"} · ${se.fundLohnGrau} paie grises · ${se.stOrt || "—"}`, "ouvre · > 0 · stellen");
@@ -446,7 +466,7 @@ export function urteilen(R, { schnell = false, nurAus = false } = {}) {
     }
   }
   const el = R.laeufe.einsatzleiter || {};
-  if (nurAus) { /* seulement AUS */ } else if (el.__fehler) p(false, "Einsatzleitung : la tournée", el.__fehler, "tourne");
+  if (nurAus || !GROESSEN.some((x) => x[0] === "1440")) { /* seulement AUS, ou sans 1440 */ } else if (el.__fehler) p(false, "Einsatzleitung : la tournée", el.__fehler, "tourne");
   else if (el.stellen) {
     p(el.stellen.darf === false && /Geschäftsführung/.test(el.stellen.rechtZiel || "") && !el.stellen.probeNachRecht, "Einsatzleitung : voit, ne règle pas (refus « nur Geschäftsführung », aucun bloc Probe)", `${el.stellen.darf ? "règle" : "ne règle pas"} · « ${String(el.stellen.rechtZiel).slice(0, 60)} » · Probe ${el.stellen.probeNachRecht ? "ouverte" : "aucune"}`, "refus");
     p(el.stellen.probeOffen === 0 && el.stellen.gehalten === 0 && el.stellen.ja.length + el.stellen.netz.length + el.stellen.speicher.length === 0, "Einsatzleitung : aucun bloc Probe ne s'ouvre, 0 gardé, 0 écriture", `${el.stellen.probiert} tentés · ${el.stellen.probeOffen} blocs Probe · ${el.stellen.gehalten} · ${el.stellen.ja.length + el.stellen.netz.length + el.stellen.speicher.length}`, "0 blocs · 0 · 0");
@@ -454,11 +474,12 @@ export function urteilen(R, { schnell = false, nurAus = false } = {}) {
     p(el.seite.ichKnopf === 0 && el.seite.ichNach === "einsatzleiter" && el.seite.du.includes(el.seite.pname), "Einsatzleitung : profil de la connexion, pas de « Ich bin »", `${el.seite.ichKnopf} · ${el.seite.ichNach} · « ${el.seite.du.slice(0, 40)} »`, "0 · einsatzleiter");
     p((el.fehler || []).length + (el.raus || []).length === 0, "Einsatzleitung : erreurs console · requêtes sortantes", `${(el.fehler || []).length} · ${(el.raus || []).length}`, "0 · 0", k([...(el.fehler || []), ...(el.raus || [])], 3));
   }
-  for (const [n, A] of nurAus ? [] : [["1440", R.abdeckung], ["390", R.abdeckung390]]) {
+  for (const [n, A] of nurAus ? [] : [["1440", R.abdeckung], ["390", R.abdeckung390]].filter((x) => GROESSEN.some((y) => y[0] === x[0]))) {
     if (!A) { p(false, `${n} · Couverture contre la maquette`, "maquette-soll.json absent ou ville non lue", "lue"); continue; }
     for (const x of ["orte", "reiter", "elemente", "zeilen", "stellen"]) p(A[x].fehlt.length === 0, `${n} · Couverture ${x} (maquette → app)`, `${A[x].ist} / ${A[x].soll} · manquent ${A[x].fehlt.length} · en plus ${A[x].extra.length}`, "aucun manquant", k(A[x].fehlt, 5));
   }
   if (schnell) p(true, "Mode --schnell : histoires et passe complète en 390 non jouées", "—", "—");
+  if (!schnell && !nurAus && geschichtenModus !== "ohne" && GROESSEN.some((x) => x[0] === "1440")) p(!!R.laeufe.geschichten && !R.laeufe.geschichten.__fehler, "1440 · Les histoires ont été jouées (comme la maquette : en 1440)", R.laeufe.geschichten ? (R.laeufe.geschichten.__fehler || "oui") : "NON", "oui");
   return J;
 }
 
