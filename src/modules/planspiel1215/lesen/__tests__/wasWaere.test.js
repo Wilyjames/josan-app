@@ -15,6 +15,9 @@ import { fristGefunden } from "../../../zwillingRegler/leitstand/fristenWirken.j
 import { SELBST_STUFEN, vorschauSatz } from "../../../zwillingRegler/selbst/selbst.js";
 import { entwurfAuswerten, ergebnisKurz } from "../../../tagesbericht/netzSteuerung.js";
 import { simuliereEinstellung, STANDARD } from "../../../../lib/zwilling/reglerSimulation.js";
+import { HEBEL, zieleDefinition } from "../../../zwillingRegler/leitstand/ziele.js";
+import { zielHebel, OPTION_ZEILE } from "../../../zwillingRegler/q1Konzept/aktoren.js";
+import { extraZiele } from "../../../zwillingRegler/messung/ziele.js";
 
 const HEUTE = "2026-12-15";
 
@@ -54,7 +57,7 @@ describe("O4 · module pur", () => {
     expect(src).toMatch(/netz_zwilling_verlauf/);
   });
   it("sans source : rien d'inventé — « nicht gelesen », Lohn et Machbarkeit gris", () => {
-    const r = lesenWasWaere({}, { profil: "chefin", heute: HEUTE });
+    const r = lesenWasWaere({}, { heute: HEUTE });
     expect(r.stand.heute).toBe(HEUTE);
     expect(r.eintraege.map((e) => e.id)).toEqual(["grau:lohn", "grau:machbarkeit"]);
     expect(r.eintraege.every((e) => e.grau && e.zeilen.length === 0 && e.darfEinstellen === false)).toBe(true);
@@ -77,7 +80,7 @@ describe("O4 · Soll (sollJeGliederVoll)", () => {
     expect(e.zeilen.some((z) => /Glied 6/.test(z.text))).toBe(false);
     expect(JSON.stringify(e)).not.toMatch(/Freigegeben/);
     expect(e.darfEinstellen).toBe(true);
-    expect(r.nichtGemessen).toEqual([]);   // 2..5 et 7 mesurés ; le 6 n'est jamais listé
+    expect(r.nichtGemessen.filter((n) => n.id.startsWith("soll:"))).toEqual([]);   // 2..5 et 7 mesurés ; le 6 n'est jamais listé
   });
   it("Glied 6 : gris ; Glied 1 : refusé (contrat) ; maillon non mesuré → « nicht gemessen »", () => {
     const r = lesenWasWaere({ leitstand: { soll: SOLL, historie: HISTORIE }, gemessen: [1, 2, 3], versuche: [
@@ -227,6 +230,57 @@ describe("O4 · Netz (entwurfAuswerten + simuliereEinstellung)", () => {
     const s = lesenWasWaere({ versuche: [{ art: "netz", eingabe: { entwurf: ENTWURF } }] }, { heute: HEUTE });
     expect(ein(s, "netz:0").zeilen).toEqual([]);
     expect(s.nichtGemessen.some((n) => n.id === "netz:0:verlauf" && n.grund === "nicht gelesen")).toBe(true);
+  });
+});
+
+describe("O4 · Hebel : HEBEL + ZIEL_HEBEL de l'app, jamais OPTION_ZEILE", () => {
+  const PROFILE = Object.keys(HEBEL);
+  const hebelVon = (r) => r.eintraege.filter((e) => e.art === "hebel");
+  it("52 objectifs avec la mesure (zwilling_messung_lesen), 46 sans — comme profilZieleVoll", () => {
+    let mit = 0, ohne = 0;
+    for (const p of PROFILE) {
+      if (p === "lohn") continue;
+      const a = hebelVon(lesenWasWaere({ messung: { quellen: {} } }, { profil: p, heute: HEUTE }));
+      const b = hebelVon(lesenWasWaere({}, { profil: p, heute: HEUTE }));
+      expect(a.map((e) => e.id)).toEqual([...zieleDefinition(p).ziele, ...extraZiele(p)].map((z) => `hebel:${p}:${z.id}`));
+      expect(b.map((e) => e.id)).toEqual(zieleDefinition(p).ziele.map((z) => `hebel:${p}:${z.id}`));
+      mit += a.length; ohne += b.length;
+    }
+    const lohn = zieleDefinition("lohn").ziele.length;
+    expect(mit + lohn).toBe(52);
+    expect(ohne + lohn).toBe(46);
+    expect(hebelVon(lesenWasWaere({ messung: {} }, { profil: "lohn" }))).toEqual([expect.objectContaining({ id: "hebel:lohn", grau: true, zeilen: [] })]);
+  });
+  it("chaque levier = zielHebel(profil, ziel, { HEBEL[profil], regeln: [] }) ; aucune option de règle ; effet « nicht gemessen »", () => {
+    const nurRegel = new Set(Object.values(OPTION_ZEILE).flatMap((o) => Object.values(o)));
+    for (const p of PROFILE) {
+      if (p === "lohn") continue;
+      const r = lesenWasWaere({ messung: {} }, { profil: p, heute: HEUTE });
+      for (const e of hebelVon(r)) {
+        const id = e.id.split(":").pop();
+        const app = zielHebel(p, id, { profilHebel: HEBEL[p], regeln: [] });
+        expect(e.zeilen.map((z) => [z.text, z.katalog])).toEqual(app.map((h) => [h.text, h.katalog]));
+        expect(app.every((h) => h.quelle !== "regel")).toBe(true);
+        for (const z of e.zeilen) { expect(z.vorher).toBe(null); expect(z.nachher).toBe(null); }
+        expect(e.darfEinstellen).toBe(false);
+        if (e.zeilen.some((z) => !z.grau)) expect(r.nichtGemessen).toContainEqual(expect.objectContaining({ id: `${e.id}:wirkung`, grund: "nicht gemessen" }));
+      }
+      expect(nurRegel.size).toBeGreaterThan(0);
+    }
+    expect(ein(lesenWasWaere({ messung: {} }, { profil: "master" }), "hebel:master:schalter_fiche")).toMatchObject({ ohneHebel: true, zeilen: [] });
+  });
+  it("leviers de paie, de Machbarkeit et de Lexoffice : gris", () => {
+    const chefin = ein(lesenWasWaere({}, { profil: "chefin" }), "hebel:chefin:entscheidung_2t");
+    expect(chefin.zeilen.map((z) => z.grau)).toEqual([true, true]);   // Urlaubsantrag, Vorschuss
+    expect(chefin.satz).toBe("Diese Hebel bleiben grau.");
+    const pm = ein(lesenWasWaere({}, { profil: "projektmanager" }), "hebel:projektmanager:lv_verbrauch");
+    expect(pm.zeilen.find((z) => /Machbarkeit/.test(z.text))).toMatchObject({ grau: true, satz: GRAU[1].satz });
+    expect(pm.satz).not.toMatch(/Machbarkeit/);
+    const ks = ein(lesenWasWaere({}, { profil: "kraftstoff" }), "hebel:kraftstoff:lexoffice");
+    expect(ks.zeilen).toEqual([expect.objectContaining({ text: "An Lexoffice senden", grau: true })]);
+    const andere = ein(lesenWasWaere({}, { profil: "chefin", heute: HEUTE }), "hebel:chefin:lv_takt");   // hebelFuer : un autre bâtiment
+    expect(ein(lesenWasWaere({ hebelFuer: "lnb" }, { profil: "chefin" }), "hebel:lnb:ln_3t").zeilen.map((z) => z.text)).toEqual(["LN freigeben", "LN versenden (Vorschau, Senden)"]);
+    expect(andere.zeilen.map((z) => z.text)).toEqual(["Wochenkontingent freigeben"]);
   });
 });
 

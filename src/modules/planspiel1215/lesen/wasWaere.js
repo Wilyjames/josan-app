@@ -24,6 +24,13 @@
 //        "selbst" { stufe, bereich? }
 //        "netz" { entwurf: { werte, stufen } }
 //      Sans brouillon : les Vertretungen que le Zwilling propose (vorschlagFuer), et les deux gris.
+//   · quellen.hebelFuer  = le profil dont on regarde les leviers (le bâtiment cliqué) ; par défaut le profil qui regarde.
+//      Pas de lecture : les leviers sont des tables du code (HEBEL, leitstand/ziele.js:76 ; ZIEL_HEBEL, q1Konzept/aktoren.js:58),
+//      lus par zieleDefinition + zielHebel, comme « Mein Regelkreis » (ziele.js:332), SANS les options des règles (OPTION_ZEILE) :
+//      « Was wäre, wenn » ne joue que ces leviers (audit REPRISE, befund-profile.json). L'app ne calcule pas l'effet d'un
+//      levier : il est dit « nicht gemessen », jamais inventé.
+//   · quellen.messung    = RPC zwilling_messung_lesen (clé zwilling:messung_alles_1213) : présent → les 6 objectifs ajoutés
+//      (extraZiele, messung/ziele.js), 52 en tout, comme profilZieleVoll (leitstand/ziele.js:267) ; absent → 46.
 //
 //  Sortie : { stand, eintraege: [{ id, art, titel, satz, zeilen: [{ text, vorher, nachher }], grau, stellt, quelle }],
 //             nichtGemessen: [{ id, was, grund }] }
@@ -36,6 +43,9 @@ import { SELBST_BEREICHE, SELBST_STUFEN, vorschauSatz } from "../../zwillingRegl
 import { entwurfAuswerten, ergebnisKurz } from "../../tagesbericht/netzSteuerung.js";
 import { simuliereEinstellung, elementSchutz } from "../../../lib/zwilling/reglerSimulation.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { HEBEL, zieleDefinition } from "../../zwillingRegler/leitstand/ziele.js";
+import { zielHebel } from "../../zwillingRegler/q1Konzept/aktoren.js";
+import { extraZiele } from "../../zwillingRegler/messung/ziele.js";
 
 export const NICHT_GEMESSEN = "nicht gemessen";
 export const NICHT_GELESEN = "nicht gelesen";
@@ -209,6 +219,32 @@ function netzEintrag(i, e, quellen, heute, ng) {
   return { id, art: "netz", titel, satz, zeilen, grau: false, stellt: LEITUNG, quelle: "entwurfAuswerten + simuliereEinstellung (lib/zwilling/reglerSimulation.js)" };
 }
 
+// ------------------------------------------------------------
+//  Leviers d'un profil : HEBEL[profil] + ZIEL_HEBEL, par objectif (zieleDefinition + zielHebel, sans OPTION_ZEILE).
+// ------------------------------------------------------------
+export const LEXOFFICE_SATZ = "Lexoffice läuft nie automatisch: ein Mensch löst es in der App aus.";
+const HEBEL_GRAU = (text) => (/lexoffice/i.test(text) ? LEXOFFICE_SATZ : /machbarkeit/i.test(text) ? GRAU[1].satz : /lohn|vorschuss|urlaub/i.test(text) ? GRAU[0].satz : null);
+
+function hebelEintraege(p, ng, mitMessung) {
+  if (!p || !Object.prototype.hasOwnProperty.call(HEBEL, p)) return [];
+  const titel = `Hebel · ${name(p)}`;
+  if (p === "lohn") return [grauEintrag({ id: "hebel:lohn", art: "hebel", titel, satz: GRAU[0].satz })];
+  const d = zieleDefinition(p);
+  if (!d) return [];
+  const out = [];
+  for (const z of mitMessung ? [...d.ziele, ...extraZiele(p)] : d.ziele) {   // comme profilZieleVoll (ziele.js:267)
+    const hebel = zielHebel(p, z.id, { profilHebel: HEBEL[p], regeln: [] });
+    const zeilen = hebel.map((h) => { const g = HEBEL_GRAU(h.text); return { text: h.text, katalog: h.katalog, vorher: null, nachher: null, grau: !!g, ...(g ? { satz: g } : {}) }; });
+    const spielbar = zeilen.filter((x) => !x.grau);
+    const satz = !zeilen.length ? "Für dieses Ziel gibt es keinen Hebel im Katalog."
+      : `${spielbar.length ? `Hebel: ${spielbar.map((x) => x.text).join(" · ")}. Was ein Hebel bewirkt, rechnet die App noch nicht: ${NICHT_GEMESSEN}.` : "Diese Hebel bleiben grau."}`;
+    if (spielbar.length) ng.push({ id: `hebel:${p}:${z.id}:wirkung`, was: `Wirkung der Hebel · ${z.text}`, grund: NICHT_GEMESSEN });
+    out.push({ id: `hebel:${p}:${z.id}`, art: "hebel", titel: `${titel} · ${z.text}`, satz, zeilen, grau: false, ohneHebel: !zeilen.length,
+      stellt: [], quelle: "HEBEL (leitstand/ziele.js) · ZIEL_HEBEL + zielHebel (q1Konzept/aktoren.js)" });
+  }
+  return out;
+}
+
 /**
  * Le lecteur « Was wäre, wenn? ».
  * @param quellen voir l'en-tête
@@ -242,6 +278,7 @@ export function lesenWasWaere(quellen = {}, { profil = null, heute = null } = {}
       eintraege.push(vertretungEintrag(`vertretung:vorschlag:${o.profil}`, { profil: o.profil, vertretung: o.vorschlag }, matrix, { vorschlag: true }));
     }
   }
+  eintraege.push(...hebelEintraege(typeof q.hebelFuer === "string" ? q.hebelFuer : profil, ng, !!obj(q.messung)));
   for (const g of GRAU) eintraege.push(grauEintrag(g));
   const darf = (e) => typeof profil === "string" && e.stellt.includes(profil);
   return {
