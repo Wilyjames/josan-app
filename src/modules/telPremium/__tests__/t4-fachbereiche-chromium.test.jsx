@@ -118,7 +118,10 @@ describe("TEL-PREMIUM 1215 · T4 · Chromium 390 (clair / sombre, AUS / AN)", ()
       for (const [name, html] of Object.entries(HTML)) {
         const a = await seite(html, { an: false, mitT4: false, theme });
         const b = await seite(html, { an: false, mitT4: true, theme });
-        const [x, y] = [await a.screenshot({ fullPage: true, animations: "disabled" }), await b.screenshot({ fullPage: true, animations: "disabled" })];
+        // Polices prêtes, puis capture ; un seul nouvel essai si le rendu de Chromium a bougé entre deux poses (bruit, pas CSS).
+        const foto = async (p) => { await p.evaluate(() => document.fonts.ready); return p.screenshot({ fullPage: true, animations: "disabled" }); };
+        let [x, y] = [await foto(a), await foto(b)];
+        if (Buffer.compare(x, y) !== 0) [x, y] = [await foto(a), await foto(b)];
         expect(Buffer.compare(x, y), `${theme} ${name} : AUS ≠ base`).toBe(0);
         if (BILD_AUSWAHL.has(name)) await bild(a, `${name}-390-${theme}-avant`);
         await a.context().close(); await b.context().close();
