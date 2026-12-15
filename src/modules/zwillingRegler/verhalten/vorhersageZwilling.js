@@ -9,13 +9,13 @@
 //  L'IST d'une semaine close = les heures des Schichten au statut posé (Erfolgreich, Ausfallschicht…, Problem). Une
 //  Schicht passée SANS statut n'est ni faite ni perdue : l'Ist est alors « unvollständig », l'écart n'est pas dit.
 // ============================================================
-import { datierteSchichten } from "./periodeZwilling.js";
+import { datierteSchichten } from "./periodeZwilling.js"; import { vorhersageWas, vorhersageZahl } from "../../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-08 ; Z-11 ; AUS : « N Schichten », « 1239 », hier)
 
 export const VORHERSAGE_MAX_WOCHEN = 52;
 export const ABWEICHUNG_SCHWELLE = 15;   // % : au-delà, la Vorhersage a manqué l'Ist — dit en orange
 const GELAUFEN = new Set(["Erfolgreich", "Ausfallschicht bezahlt", "Ausfallschicht unbezahlt", "Problem"]);
 const h1 = (min) => Math.round((+min || 0) / 6) / 10;
-const zahl = (n) => String(n).replace(".", ",");
+const zahl = (n) => vorhersageZahl(String(n).replace(".", ","), n);   // Z-11 hotfix:chiffres_zwilling_1215 : « 1.239 » (AUS : « 1239 »)
 const isoOk = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ""));
 export const tagPlus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 export const montagVon = (iso) => { const d = new Date(`${String(iso).slice(0, 10)}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
@@ -106,7 +106,7 @@ export function vorhersageIstBefund({ vorhersagen = null, weeks = null, heute, f
       warum: [`Vorhersage festgehalten am ${kurz(String(v.am || "").slice(0, 10) || v.montag)}${v.wer ? ` von ${v.wer}` : ""}: Plan und Status der Woche zu diesem Zeitpunkt.`, `Ist: ${ist.schichten} Schichten mit Status, nach der Woche gemessen.`], ton: daneben ? "orange" : "ok" });
   }
   const offen = festzuhalten({ vorhersagen: liste, weeks, heute });
-  for (const v of offen) zeilen.push({ key: `f|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: "nicht festgehalten", wer: `${zahl(v.stunden)} Std. vorhergesagt`, was: `${v.schichten} Schichten`, grund: "Noch nicht gespeichert — ohne Festhalten gibt es später keinen Vergleich", ton: "info" });
+  for (const v of offen) zeilen.push({ key: `f|${v.montag}`, tag: `ab ${kurz(v.montag)}`, klein: "nicht festgehalten", wer: `${zahl(v.stunden)} Std. vorhergesagt`, was: vorhersageWas(`${v.schichten} Schichten`, v), grund: "Noch nicht gespeichert — ohne Festhalten gibt es später keinen Vergleich", ton: "info" });
   const verglichen = abw.length;
   const mittel = verglichen ? Math.round(abw.reduce((s, x) => s + x, 0) / verglichen) : null;
   const daneben = zeilen.filter((z) => z.key.startsWith("v|") && z.ton === "orange").length;

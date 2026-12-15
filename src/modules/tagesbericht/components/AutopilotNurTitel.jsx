@@ -5,7 +5,7 @@
 //  Langage premium commun (Zp*, jetons de l'app, échelle --fs-*) ; textes allemands ; aucun nom, aucun id.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { ZpStil, ZpKarte, ZpKopf, ZpListe, ZpZeile } from "../../zwillingRegler/premium/Teile.jsx";
+import { ZpStil, ZpKarte, ZpKopf, ZpListe, ZpZeile } from "../../zwillingRegler/premium/Teile.jsx"; import { schritteLabel } from "../../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-05)
 
 export const NUR_TITEL_TEXT = Object.freeze({
   marke: "Bleibt bei dir",
@@ -23,7 +23,7 @@ export default function AutopilotNurTitel({ schritte = null }) {
     <div className="zp" data-anker="mein-zwilling.nur-titel">
       <ZpStil />
       <ZpKarte ton="akzent" label={tt(T.titel)}>
-        <ZpKopf marke={tt(T.marke)} titel={tt(T.titel)} satz={tt(T.satz)} klein zahl={{ wert: liste.length, label: tt("Schritte") }} />
+        <ZpKopf marke={tt(T.marke)} titel={tt(T.titel)} satz={tt(T.satz)} klein zahl={{ wert: liste.length, label: tt(schritteLabel("Schritte", liste.length)) }} />
         <ZpListe label={tt(T.titel)}>
           {liste.map((x) => (
             <ZpZeile key={String(x.schluessel || `${x.name}#${x.nr}`)} titel={String(x.titel || x.name || "")}

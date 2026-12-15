@@ -1,7 +1,7 @@
 // Z1 · HOTFIX 4 (13.12.2026) — les Lagen (fonctions PURES) de chaque onglet du « Digitaler Zwilling » (clé zwilling:digzw_premium_1213).
 // Rendues par components/DigZwLage.jsx avec le langage commun zwillingRegler/premium/Lage.jsx. Banc : __tests__/hotfix-digzw-1213.test.jsx.
 // Ce qui n'est pas lu est « nicht gemessen » (wert null), jamais 0.
-import { tonVon } from "../zwillingRegler/premium/ton.js"; import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx"; import { teamStunden, offenText } from "../../lib/hotfixZahlen1215.js"; import { uebersichtOffenText } from "../../lib/hotfixRest1215.js";   /* Z 15.12 hotfix:zahlen_1215 : « Stunden » sans heure saisie → nicht gemessen (AUS : hier) */
+import { tonVon } from "../zwillingRegler/premium/ton.js"; import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx"; import { teamStunden, offenText } from "../../lib/hotfixZahlen1215.js"; import { uebersichtOffenText } from "../../lib/hotfixRest1215.js"; import { kalenderStunden, quoteLabel, czWert } from "../../lib/hotfixChiffresZwilling1215.js";   /* REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-01 à Z-03 ; AUS : les valeurs d'hier) · Z 15.12 hotfix:zahlen_1215 : « Stunden » sans heure saisie → nicht gemessen (AUS : hier) */
 
 const zahl = (n) => (n === null || n === undefined ? null : Number(n).toLocaleString("de-DE"));
 const prozent = (q) => (q === null || q === undefined || Number.isNaN(Number(q)) ? null : `${Math.round(Number(q) * 100)} %`);
@@ -48,12 +48,12 @@ export function uebersichtLage(d, gesten = {}) {
     : gesten.kalender ? { label: "Kalender öffnen", onClick: gesten.kalender, anker: "digzw.haupt" } : null;
   return {
     anker: "digzw.lage.uebersicht", ueber: `Übersicht · ${d.periode || ""}`.replace(/ · $/, ""), titel,
-    satz: [ungelesen.length ? `${ungelesen.length} ${wort(ungelesen.length, "Bericht von heute ist", "Berichte von heute sind")} noch ungelesen.` : n && !fehlen ? "Alle Berichte von heute sind gelesen." : "",
+    satz: [ungelesen.length ? czWert(`${ungelesen.length} ${wort(ungelesen.length, "Bericht von heute ist", "Berichte von heute sind")} noch ungelesen.`, `${ungelesen.length} ${wort(ungelesen.length, "Bericht von heute ist", "Berichte von heute sind")} in dieser Sitzung noch nicht geöffnet.`) : n && !fehlen ? czWert("Alle Berichte von heute sind gelesen.", "Alle Berichte von heute sind in dieser Sitzung geöffnet.") : "",
       d.fristen ? `${d.fristen} ${wort(d.fristen, "Frist", "Fristen")} diese Woche.` : ""].filter(Boolean).join(" ") || null,
     status: { ton, text: statusText },
     zahlen: [
       { key: "heute", label: "heute abgegeben", wert: n ? `${ab} / ${n}` : null, ton: n ? (fehlen ? "orange" : "ok") : null },
-      { key: "quote", label: "Erfassungsquote", wert: g ? prozent(g.quote) : null, ton: g && g.quote !== null && g.quote !== undefined ? (g.quote >= 0.95 ? "ok" : g.quote >= 0.8 ? "orange" : "rot") : null },
+      { key: "quote", label: quoteLabel(g), wert: g ? prozent(g.quote) : null, ton: g && g.quote !== null && g.quote !== undefined ? (g.quote >= 0.95 ? "ok" : g.quote >= 0.8 ? "orange" : "rot") : null },
       { key: "offen", label: "offene Tage", wert: zahl(offen), ton: tonVon(offen) },
       { key: "ungedeckt", label: "heute ungedeckt", wert: ung ? zahl(ung.heute) : null, ton: ung ? tonVon(ung.heute, { schwer: true }) : null },
     ],
@@ -75,7 +75,7 @@ export function kalenderLage({ gesamt = null, personen = 0, periode = "" }, gest
       { key: "erfasst", label: "erfasste Tage", wert: g ? zahl(g.erfasst) : null, ton: g ? "info" : null },
       { key: "offen", label: "offene Tage", wert: zahl(offen), ton: tonVon(offen) },
       { key: "ohneZeit", label: "ohne Zeit", wert: g ? zahl(g.ohneZeit) : null, ton: g ? tonVon(g.ohneZeit) : null },
-      { key: "stunden", label: "Stunden", wert: g ? teamStunden(g, stunden) : null },
+      { key: "stunden", label: "Stunden", wert: g ? kalenderStunden(g, () => teamStunden(g, stunden)) : null },
     ],
     haupt: offen && gesten.stand ? { label: "Offene Berichte ansehen", onClick: gesten.stand, anker: "digzw.haupt" }
       : gesten.heute ? { label: "Zu heute", onClick: gesten.heute, anker: "digzw.haupt" } : null,
@@ -90,12 +90,12 @@ export function berichteLage({ heute = [], gesehen = new Set(), personen = 0 }, 
   const ton = !n ? "grau" : ungelesen.length ? "orange" : ab.length === n ? "ok" : "orange";
   return {
     anker: "digzw.lage.berichte", ueber: "Berichte · heute",
-    titel: !n ? "Heute ist noch kein Bericht fällig" : ungelesen.length ? `${ungelesen.length} ${wort(ungelesen.length, "Bericht wartet", "Berichte warten")} auf dich` : "Alle Berichte von heute gelesen",
+    titel: !n ? "Heute ist noch kein Bericht fällig" : ungelesen.length ? `${ungelesen.length} ${wort(ungelesen.length, "Bericht wartet", "Berichte warten")} auf dich` : czWert("Alle Berichte von heute gelesen", "Alle Berichte von heute in dieser Sitzung geöffnet"),
     satz: "Links eine Person wählen, oder der Reihe nach lesen. Schreiben kann nur die Person selbst.",
-    status: { ton, text: ton === "ok" ? "Alles gelesen" : ton === "grau" ? "Noch nichts da" : `${n - ab.length} noch nicht abgegeben`.replace(/^0 noch nicht abgegeben$/, "Ungelesen") },
+    status: { ton, text: ton === "ok" ? czWert("Alles gelesen", "Alles geöffnet") : ton === "grau" ? "Noch nichts da" : `${n - ab.length} noch nicht abgegeben`.replace(/^0 noch nicht abgegeben$/, czWert("Ungelesen", "Noch nicht geöffnet")) },
     zahlen: [
       { key: "ab", label: "heute abgegeben", wert: n ? `${ab.length} / ${n}` : null, ton: n ? (ab.length === n ? "ok" : "orange") : null },
-      { key: "ungelesen", label: "ungelesen", wert: n ? zahl(ungelesen.length) : null, ton: n ? tonVon(ungelesen.length) : null },
+      { key: "ungelesen", label: czWert("ungelesen", "in dieser Sitzung nicht geöffnet"), wert: n ? zahl(ungelesen.length) : null, ton: n ? tonVon(ungelesen.length) : null },
       { key: "personen", label: "Personen", wert: zahl(personen) },
     ],
     haupt: ungelesen.length && gesten.lesen ? { label: `Lesen · ${ungelesen[0].name}`, onClick: () => gesten.lesen(ungelesen[0].profil_id), anker: "digzw.haupt" } : null,

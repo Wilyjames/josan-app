@@ -1,7 +1,7 @@
 // « Mein digitaler Zwilling · Fokus » (hotfix M3 08.12, clé zwilling:mein_fokus_1208) : la logique pure de l'écran
 // (statut de Frist, éléments à plat triés par Frist, compteurs = la liste, groupes par Vorgang). Rendu : components/MeinZwillingFokus.jsx.
 import { tt } from "../../i18n.js";
-import { viaText } from "./meinZwillingTag.js";
+import { viaText } from "./meinZwillingTag.js"; import { fokusWoche } from "../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-04 ; AUS : heute + woche, hier)
 
 export const liste = (v) => (Array.isArray(v) ? v : []);
 export const iso = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x || "")) ? String(x).slice(0, 10) : "");
@@ -81,7 +81,7 @@ export function fokusEintraege({ schritte = [], netz = [], auftraege = [], katal
 /** Les compteurs de la tête : ce qui est listé, rien d'autre. */
 export function fokusZahlen(eintraege) {
   const n = (s) => eintraege.filter((e) => s.includes(e.status)).length;
-  return { offen: eintraege.length, ueberfaellig: n(["ueberfaellig"]), heute: n(["heute"]), woche: n(["heute", "woche"]) };
+  return { offen: eintraege.length, ueberfaellig: n(["ueberfaellig"]), heute: n(["heute"]), woche: fokusWoche(n(["heute", "woche"]), n(["woche"])) };
 }
 
 /** Les cartes par Vorgang, dans l'ordre de la première Frist. */

@@ -18,7 +18,7 @@ import { entscheidungen, entscheidungenFuerOhneVeroeffentlichung, ZWILLING_GESCH
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { nachEffekt, stundenImSpiel } from "../etape5/gesten.js";
 import { schichtStunden, stundenSumme, nachWirkung } from "../etape5/impakt.js";
-import { stundenVon, profilRegelkreis, gliedText } from "../etape4/profilRegelkreis.js";
+import { stundenVon, profilRegelkreis, gliedText, STUNDEN_JE_FALL } from "../etape4/profilRegelkreis.js"; import { stundenVollstaendig, stundenOderNull } from "../../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-09 ; AUS : les sommes d'hier)
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { gleicherName } from "../../../lib/format.js";
@@ -58,7 +58,7 @@ export function profilGewicht({ profil, welt } = {}) {
   const mein = lies(() => entscheidungenFuerOhneVeroeffentlichung(profil, welt));
   const m = schleifenLast(mein);
   const g = schleifenLast([...gemessen(alle), ...gemessen(mein)]);
-  const anteil = g.stunden != null && g.stunden > 0 ? Math.min(100, Math.round(((m.stunden || 0) / g.stunden) * 100)) : null;
+  const anteil = stundenOderNull(g.stunden != null && g.stunden > 0 ? Math.min(100, Math.round(((m.stunden || 0) / g.stunden) * 100)) : null, stundenVollstaendig([...gemessen(alle), ...gemessen(mein)], stundenVon, STUNDEN_JE_FALL));
   const anteilFaelle = g.faelle > 0 ? Math.min(100, Math.round((m.faelle / g.faelle) * 100)) : null;
   const ohne = ({ ids, ...x }) => { void ids; return x; };
   return { gelesen: true, mein: ohne(m), gesamt: ohne(g), anteil, anteilFaelle, glied };
@@ -75,7 +75,7 @@ export function stimmeGesamt({ profil, welt, jetzt = undefined } = {}) {
   const beste = gem[0] || null;
   return {
     anzahl: gem.length, ungemessen: hier.length - gem.length,
-    stunden: bekannt.length ? R1(bekannt.reduce((a, b) => a + b, 0)) : null,
+    stunden: stundenOderNull(bekannt.length ? R1(bekannt.reduce((a, b) => a + b, 0)) : null, stundenVollstaendig(gem, stundenImSpiel, STUNDEN_JE_FALL)),
     beste, schutz: beste && ZWILLING_GESCHUETZT.includes(beste.regel) ? "lohn" : null,
     gewicht: profilGewicht({ profil, welt }),
   };
