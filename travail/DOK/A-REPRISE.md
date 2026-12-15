@@ -1,5 +1,15 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 02:40Z — conseil de DOK sur le Planspiel (donné à la propriétaire)
+- Ne pas construire tout PLANSPIEL-KONZEPT-1215 d'un coup. Ordre conseillé :
+  0. Corrections 1-15 d'abord : sinon le schéma montrera de beaux chiffres faux.
+  1. Maquette HTML « Jetzt, en lecture » (plans A, B, C ; le lundi matin du ch. 16 montré pas à pas), avec la propriétaire, 100 % de ce qui est programmé aujourd'hui, le manquant marqué honnêtement : environ 1 jour.
+  2. Le schéma en lecture dans l'app, sous une clé, avec les données réelles : 3 à 5 jours.
+  3. Leitstand, Mein Zwilling et Regler comme vues du même schéma : environ 1 semaine. Il faut d'abord « un seul état » (ch. 17, étape 2).
+  4. « Und wenn jetzt … ? » sur copie, avec « Übernehmen » : plusieurs semaines. Décision séparée de la propriétaire ; il suppose les étapes 3 à 7 du ch. 17.
+- À retirer du concept, par décision de la propriétaire : la perturbation « Neuer Auftrag » jouée comme « peut-on la prendre », et tout ce qui ressemble à un moteur de faisabilité ou à un engagement de service.
+- « Übernehmen » : seulement au niveau 1 (proposé, confirmé par une personne) tant qu'elle n'a pas décidé autrement par écrit.
+
 ## 15.12 02:31Z — les 11 passations sont sur le bus ; toutes les fenêtres de l'ancien compte sont archivées
 - travail/<NOM>/PASSATION-1215.md : AUTO, AUTO-PLAN, AUTO-GELD, AUTO-KOMM, AUTO-RES, HF-TEXTE, AUTO-VERW, AUTO-LN, FUSION, DOK. AUTO-TERRAIN : en tête de son ETAT-1214.md.
 - Corrections à leurs passations (périmé chez elles) :
