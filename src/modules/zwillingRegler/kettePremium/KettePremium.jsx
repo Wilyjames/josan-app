@@ -11,7 +11,7 @@
 //     en une ligne (« 6 Bedingungen in Ordnung »), avec ce sur quoi elles ont été vérifiées.
 //  Seulement les jetons de la maison (--tbd-*, --fs-*) ; textes allemands ; ni <select> ni date native.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { messungAn } from "../messung/schalter.js";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
@@ -362,9 +362,9 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
       </header>
 
       <ul className="zkp-zahlen" aria-label={tt("Kennzahlen")}>
-        <li className="zkp-zahl"><span>{tt("Beauftragt")}</span><b>{h(basis)}</b><small>{zeitraum ? `${zeitraum.kw}, ${tt("bis heute")}` : tt("im Zeitraum")}</small></li>
-        <li className="zkp-zahl"><span>{tt("Angekommen")}</span><b>{h(letzte ? letzte.wirksam : null)}</b><small>{letzte ? `${tt("bis")} „${tt(letzte.label)}“${basis ? ` · ${pz(letzte.wirksam / basis)}` : ""}` : tt("nichts gemessen")}</small>{offenH > 0 ? <small data-ton="offen">+ {h(offenH)} {tt("noch nicht erfasst")}</small> : null}</li>
-        <li className="zkp-zahl" data-ton={luecke > 0 ? "gefahr" : "ok"}><span>{tt("Lücke (festgestellt)")}</span><b>{h(luecke)}</b><small>{luecke > 0 && basis ? `${pz(luecke / basis)} ${tt("der beauftragten Stunden")}` : tt("Kein festgestellter Verlust")}</small></li>
+        <li className="zkp-zahl"><span>{tt("Beauftragt")}</span><b>{h(basis)}</b><small>{zeitraum ? `${zeitraum.kw}, ${tt("bis heute")}` : tt("im Zeitraum")}{lesbarAn() ? ` · ${tt(messungAn() ? "aus Wochenplan" : "aus Vertrag, sonst Wochenplan")}` : ""}</small></li>
+        <li className="zkp-zahl"><span>{tt("Angekommen")}</span><b>{h(letzte ? letzte.wirksam : null)}</b><small>{letzte ? `${tt("bis")} „${tt(letzte.label)}“${basis ? ` · ${pz(letzte.wirksam / basis)}` : ""}${lesbarAn() && basis ? ` · ${basisText(letzte.wirksam, basis, zeitraum ? zeitraum.kw : "")}` : ""}` : tt("nichts gemessen")}</small>{offenH > 0 ? <small data-ton="offen">+ {h(offenH)} {tt("noch nicht erfasst")}</small> : null}</li>
+        <li className="zkp-zahl" data-ton={luecke > 0 ? "gefahr" : "ok"}><span>{tt("Lücke (festgestellt)")}</span><b>{h(luecke)}</b><small>{luecke > 0 && basis ? `${pz(luecke / basis)} ${tt("der beauftragten Stunden")}${lesbarAn() ? ` · ${basisText(luecke, basis, zeitraum ? zeitraum.kw : "")}` : ""}` : tt("Kein festgestellter Verlust")}</small></li>
         <li className="zkp-zahl" data-ton="engpass"><span>{tt("Engpass")}</span><b>{engpass ? tt(engpass.label) : tt("keiner")}</b><small>{engpass ? <><i>− {h(engpass.verlust)}</i> · {profilText(engpass.profil)}</> : tt("Kein Glied verliert Stunden")}</small></li>
       </ul>
 
@@ -401,8 +401,8 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
                   label={`${tt(g.label)}: ${g.gemessen ? h(g.wirksam) : tt("nicht gemessen")}`} />
                 <span className="zkp-zahl2">
                   {g.gemessen ? <b>{h(g.wirksam)}</b> : <b>{tt(g.status === "nicht_erfasst" ? "noch nicht erfasst" : "nicht gemessen")}</b>}
-                  {g.gemessen && basis && g.nr > 1 ? <small {...(zuSoll != null ? { "data-ton": zuSoll >= 1 ? "gut" : (g.wirksam + (g.offen || 0)) / sollH >= 1 ? "offen" : "schlecht" } : {})}>{pz(g.wirksam / basis)}{sollH ? ` · ${tt("Soll")} ${pz(s.wert)}` : ""}</small> : null}
-                  {g.nr === 1 && g.gemessen ? <small>{tt("100 % · Ausgangsmenge")}</small> : null}
+                  {g.gemessen && basis && g.nr > 1 ? <small {...(zuSoll != null ? { "data-ton": zuSoll >= 1 ? "gut" : (g.wirksam + (g.offen || 0)) / sollH >= 1 ? "offen" : "schlecht" } : {})}>{pz(g.wirksam / basis)}{sollH ? ` · ${tt("Soll")} ${pz(s.wert)}` : ""}{lesbarAn() ? ` · ${basisText(g.wirksam, basis)}` : ""}</small> : null}
+                  {g.nr === 1 && g.gemessen ? <small>{lesbarAn() ? [tt("Ausgangsmenge"), tt(messungAn() ? "aus Wochenplan" : "aus Vertrag, sonst Wochenplan"), zeitraum ? zeitraum.kw : ""].filter(Boolean).join(" · ") : tt("100 % · Ausgangsmenge")}</small> : null}
                   {leer && g.status === "nicht_erfasst" ? <small>{h(g.offen)} {tt("offen")}</small> : null}
                 </span>
                 <span className="zkp-fuss">

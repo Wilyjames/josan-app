@@ -7,7 +7,7 @@
 //  Un clic : « Was hilft? », l'écran où agir, l'origine du Soll et les gestes de la Leitung (porte de l'étape 3).
 //  Le modèle vient de reglerPremium/modell.js#ketteZiele (mesure commune ketteBerechnen, HF1).
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { messungAn } from "../messung/schalter.js";
 import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { SOLL_QUELLEN } from "../stundenKette.js";
@@ -74,7 +74,7 @@ export default function KettenZielBand({ modell, darf = false, setzen, neu = () 
         <div className="zr-glied" data-glied="beauftragt" style={{ cursor: "default" }}>
           <span className="zr-name"><span className="zr-nr">1</span><span><b>{tt("Beauftragt")}</b><small>{tt(profilName("projektmanager"))}</small></span></span>
           <Balken basis={basis} ist={basis || 0} label={`${tt("Beauftragt")}: ${std(basis)}`} />
-          <span className="zr-zahl"><b>{std(basis)}</b><small>100 %</small></span>
+          <span className="zr-zahl"><b>{std(basis)}</b><small>{lesbarAn() ? [tt(messungAn() ? "aus Wochenplan" : "aus Vertrag, sonst Wochenplan"), modell.zeitraum && modell.zeitraum.kw ? modell.zeitraum.kw : ""].filter(Boolean).join(" · ") : "100 %"}</small></span>
           <span className="zr-delta"><b data-ton="leer">{tt("Basis")}</b><small>{tt("jede Stunde zählt")}</small></span>
         </div>
       </li>
@@ -93,7 +93,7 @@ export default function KettenZielBand({ modell, darf = false, setzen, neu = () 
                 label={`${tt(z.label)}: ${leer ? tt(z.status === "nicht_erfasst" ? "noch nicht erfasst" : "nicht gemessen") : anteil(z.istAnteil)}`} />
               <span className="zr-zahl">
                 <b>{leer ? tt(z.status === "nicht_erfasst" ? "noch nicht erfasst" : "nicht gemessen") : anteil(z.istAnteil)}</b>
-                <small>{z.sollAnteil != null ? `${tt("Soll")} ${anteil(z.sollAnteil)}` : tt("ohne Soll")}</small>
+                <small>{z.sollAnteil != null ? `${tt("Soll")} ${anteil(z.sollAnteil)}` : tt("ohne Soll")}</small>{lesbarAn() && !leer ? <small data-lesbar="basis">{basisText(z.istH, basis)}</small> : null}
               </span>
               <span className="zr-delta">
                 {z.deltaH == null ? <b data-ton="leer">—</b> : <b {...(z.deltaH < 0 ? { "data-ton": "gefahr" } : {})}>{signiert(z.deltaH, STD)}</b>}

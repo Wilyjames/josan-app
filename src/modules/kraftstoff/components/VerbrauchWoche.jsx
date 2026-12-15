@@ -14,7 +14,7 @@
 //  Rien n est bloque : un depassement se voit, il ne refuse rien.
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
@@ -62,7 +62,7 @@ export function Schaetzung({ s }) {
     <span className="kfv-schaetz">
       <b className="tnum">{euro(s.eur)}</b>
       <span className="kfv-klein tnum">{`${zahl(s.km)} km · ${zahl(s.liter)} l`}</span>
-      {!s.vollstaendig && <span className="kfv-offen">{`${s.offen} × ${tt(s.grund || SCHAETZ_WORT.nichtBerechnet)}`}</span>}
+      {!s.vollstaendig && <span className="kfv-offen">{`${lesbarAn() ? `${tt("teilweise erfasst")} · ` : ""}${s.offen} × ${tt(s.grund || SCHAETZ_WORT.nichtBerechnet)}`}</span>}
     </span>
   );
 }
