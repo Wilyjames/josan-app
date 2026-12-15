@@ -42,3 +42,13 @@
 .zs-tip .zw-label{color:#E9C979}.zs-tip .zw-pille{align-self:flex-start}
 @media (prefers-reduced-motion:reduce){.zs-tip{transition:none}}
 .zw-gold{display:flex;flex-direction:column;gap:.375rem;padding:.625rem .75rem;border-radius:var(--tbd-r);border:1px solid var(--tbd-line);font-size:var(--fs-xs)}.zw-gold div{display:flex;flex-wrap:wrap;gap:.25rem .5rem;align-items:baseline}.zw-gold small{flex-basis:100%;color:var(--tbd-muted)}
+.zs-plan{position:relative;border-radius:calc(var(--tbd-r-xl) - .25rem);background:#0C1118;overflow:auto;max-height:clamp(30rem,80vh,60rem)}
+.zs-plan-svg{display:block;width:100%;min-width:40rem;height:auto;font-family:var(--tbd-font)}
+.pq{fill:#141B24;stroke:rgba(233,201,121,.35);stroke-width:1}
+.pq-t{fill:#E9C979;font-size:.9375rem;font-weight:800;letter-spacing:.08em}
+.pp{cursor:pointer}.pp circle{fill:#9AA7BC;stroke:#0C1118;stroke-width:1.5}.pp text{fill:#EEF2F7;font-size:.6875rem;font-weight:600;paint-order:stroke;stroke:#0C1118;stroke-width:.1875rem}
+.pp.z-ok circle{fill:#3DDC97}.pp.z-zb circle{fill:#FFB547}.pp.z-eng circle{fill:#FF5A4E}.pp.z-nm circle,.pp.lohn circle{fill:#8A94A3}
+.pp.lohn{cursor:not-allowed;opacity:.6}.pp.aus{opacity:.15}
+.pp:focus{outline:none}.pp:focus-visible circle,.pp:hover circle{stroke:#E9C979;stroke-width:3}
+.zs-plan-hinweis{margin:0;padding:.5rem .75rem;color:#AEB8C6;font-size:var(--fs-xs)}
+.zs-lab:focus-visible{outline:.125rem solid #E9C979;outline-offset:.125rem;border-radius:.25rem}

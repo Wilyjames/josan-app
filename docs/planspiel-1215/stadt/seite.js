@@ -3,7 +3,7 @@
 // « Alles, was dazugehört » (info des couches + registre élément → moteur → écran). Rien n'est calculé ici.
 (() => {
   const A = window.PlanspielAdapter, Z = window.ZS, esc = Z.esc;
-  const S = { sel: null, stufe: 1, sicht: null, plan: null, ansicht: "netz", szen: 0, schritt: -1, spielt: false };
+  const S = { modus: "3d", sel: null, stufe: 1, sicht: null, plan: null, ansicht: "netz", szen: 0, schritt: -1, spielt: false };
   let app, timer = null;
   const ctx = () => ({ A, S, ZS: Z });
 
@@ -51,8 +51,8 @@ ${oeffnet}
   // ---- temps ----
   const szen = () => Z.SZENARIEN[S.szen] || null;
   function zeitAnwenden() {
-    const sz = szen(); if (!sz || S.schritt < 0) { Z.effekte(null); if (!S.sel) Z.fokus(null); return; }
-    const st = sz.schritte[S.schritt]; Z.fokus(st.licht || null); Z.effekte(st.effekte || []);
+    const sz = szen(); if (!sz || S.schritt < 0) { S.licht = null; Z.effekte(null); if (!S.sel) Z.fokus(null); return; }
+    const st = sz.schritte[S.schritt]; S.licht = st.licht || null; Z.fokus(st.licht || null); Z.effekte(st.effekte || []);
   }
   function Zeitleiste() {
     const sz = szen(); if (!sz) return "";
@@ -78,13 +78,43 @@ ${oeffnet}
   function steuer() {
     return `<div class="zw-steuer"><div class="zw-seg" role="group" aria-label="Sicht">${SICHT.map(([k, t]) => `<button data-sicht="${k}" aria-pressed="${S.sicht === k}">${t}</button>`).join("")}</div>
 <div class="zw-seg" role="group" aria-label="Plan">${PLAN.map(([k, t]) => `<button data-plan="${k}" aria-pressed="${S.plan === k}">${t}</button>`).join("")}</div>
+<div class="zw-seg" role="group" aria-label="Darstellung"><button data-modus="3d" aria-pressed="${S.modus === "3d"}">3D-Stadt</button><button data-modus="plan" aria-pressed="${S.modus === "plan"}">Stadtplan</button></div>
 <div class="zw-seg" role="group" aria-label="Ansicht"><button data-ansicht="netz" aria-pressed="${S.ansicht === "netz"}">Netz</button><button data-ansicht="abh" aria-pressed="${S.ansicht === "abh"}">Abhängigkeiten</button></div></div>`;
   }
   function zoomKnoepfe() { return ZOOM.map(([n, t, u]) => `<button data-zoom="${n}" aria-pressed="${S.stufe === n}" title="${u}">${n} · ${t}</button>`).join(""); }
 
+  // ---- plan 2D de secours : vue de dessus de TOUS les ids placés par les couches ; clavier et toucher ----
+  const PX = 13, QUARTIER = [["kern", "Der Zwilling", 0, 0, 100, 16], ["kette", "Die Kette der Stunde · Bedingungen · Profile", 0, 16, 100, 26], ["netz", "Das Netz · Bereiche · Phasen", 0, 43, 100, 27]];
+  function planSvg() {
+    const an = S.sel ? bezug(S.sel) : S.licht ? new Set(S.licht) : null;
+    const pts = [...Z.PLATZ.entries()].filter(([id]) => !id.startsWith("_"));
+    const W = 112 * PX, H = 80 * PX, X = (x) => ((x + 6) * PX).toFixed(1), Y = (z) => ((z + 6) * PX).toFixed(1);
+    let s = `<svg class="zs-plan-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Stadtplan des Zwillings, von oben: ${pts.length} Elemente">`;
+    QUARTIER.forEach(([k, t, x, z, w, d]) => { s += `<rect class="pq pq-${k}" x="${X(x)}" y="${Y(z)}" width="${w * PX}" height="${d * PX}" rx="14"/><text class="pq-t" x="${(+X(x) + 12).toFixed(1)}" y="${(+Y(z) + 22).toFixed(1)}">${esc(t)}</text>`; });
+    pts.forEach(([id, p]) => {
+      const i = info(id) || {}, aus = an && !an.has(id) ? " aus" : "", lohn = i.lohn ? " lohn" : "";
+      const r = /^(g\d|zw\.|rk\.|kat$|prof\.|fn\.|bed\.|bs\.|ber\.)/.test(id) ? 7 : 3.6, wichtig = r > 5;
+      s += `<g class="pp${aus}${lohn} z-${esc(i.zustand || "x")}" ${i.lohn ? 'aria-disabled="true"' : `data-k="${esc(id)}"`} tabindex="0" role="button" aria-label="${esc(i.name || id)}${i.satz ? ": " + esc(i.satz) : ""}"><circle cx="${X(p.x)}" cy="${Y(p.z)}" r="${r}"/>${wichtig ? `<text x="${X(p.x)}" y="${(+Y(p.z) - r - 4).toFixed(1)}" text-anchor="middle">${esc(i.name || id)}</text>` : ""}</g>`;
+    });
+    return s + `</svg>`;
+  }
+  function planZeigen() {
+    const plan = app.querySelector("#zs-plan"), b = app.querySelector("#zs-buehne"); if (!plan) return;
+    plan.hidden = S.modus !== "plan"; b.hidden = S.modus === "plan";
+    if (S.modus === "plan") { Z.plaetzeSammeln(ctx()); plan.innerHTML = planSvg() + `<p class="zs-plan-hinweis">Stadtplan von oben: jedes Element der Stadt, anklickbar und mit der Tastatur erreichbar. Fahren Sie mit dem Finger oder der Maus darüber für die Erklärung.</p>`; }
+  }
+  let tip = null, tipId = null;
+  function tipZeigen(id, x, y, lohn, host) {
+    if (!tip) return; if (!id) { tip.classList.remove("an"); tipId = null; return; }
+    if (tip.parentNode !== host) host.appendChild(tip);
+    if (id !== tipId) { const i = info(id) || { name: id }; tipId = id;
+      tip.innerHTML = `<span class="zw-label">${esc(i.art || "")}</span><b>${esc(i.name || id)}</b>${i.zustand ? `<span class="zw-pille z-${esc(i.zustand)}">${esc(i.zustandText || i.zustand)}</span>` : ""}<p>${esc(i.satz || "")}</p>${(i.fakten || []).slice(0, 2).map(([a, b]) => `<small>${esc(a)}: ${esc(b)}</small>`).join("")}<em>${lohn || i.lohn ? "Lohn bleibt außen: ohne Link" : "Klick: alles, was dazugehört"}</em>`; }
+    const r = host.getBoundingClientRect(); const lx = Math.min(x - r.left + 16, r.width - 300), ly = Math.min(y - r.top + 16, r.height - 170);
+    tip.style.transform = `translate(${Math.max(8, lx)}px, ${Math.max(8, ly)}px)`; tip.classList.add("an");
+  }
   function seite() {
     app.innerHTML = `<div class="zw">${kopf()}${steuer()}
-<div class="zw-buehne"><div class="zs-buehne" id="zs-buehne"><div class="zs-blick"><span class="zs-satz">${satz()}</span></div><div class="zs-zoom" role="group" aria-label="Zoom">${zoomKnoepfe()}</div><span class="zs-hilfe">Ziehen: drehen · Rad oder zwei Finger: zoomen · Klick: alles, was dazugehört</span></div></div>
+<div class="zw-buehne"><div class="zs-plan" id="zs-plan" hidden></div><div class="zs-buehne" id="zs-buehne"><div class="zs-blick"><span class="zs-satz">${satz()}</span></div><div class="zs-zoom" role="group" aria-label="Zoom">${zoomKnoepfe()}</div><span class="zs-hilfe">Ziehen: drehen · Rad oder zwei Finger: zoomen · Klick: alles, was dazugehört</span></div></div>
 <div id="zs-zeit">${Zeitleiste()}</div>
 <section class="zw-abt"><span class="zw-label">Die Sprache der Stadt</span><ul class="zs-grammatik">${GRAMMATIK.map(([c, t]) => `<li><i class="${c}"></i>${t}</li>`).join("")}</ul></section>
 <footer class="zw-fuss"><span>Zahlen: ${esc(A.welt().name)}, ${esc(A.welt().kw)}, gerechnet mit den echten Motoren.</span><span>Im Code: 72 Module · ${A.schalter().gesamt} Schalter <em>(Konzept: 73 / 1017)</em></span><span>Lohn bleibt außen: grau, ohne Link. Personen werden gezählt, nie genannt.</span></footer>
@@ -97,6 +127,8 @@ ${oeffnet}
     app.querySelectorAll("[data-sicht]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sicht === S.sicht)));
     app.querySelectorAll("[data-plan]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.plan === S.plan)));
     app.querySelectorAll("[data-ansicht]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ansicht === S.ansicht)));
+    app.querySelectorAll("[data-modus]").forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.modus === S.modus)); if (b.dataset.modus === "3d") b.disabled = !S.webgl; });
+    if (S.modus === "plan") { const plan = app.querySelector("#zs-plan"); if (plan) { const sv = plan.querySelector("svg"); if (sv) sv.outerHTML = planSvg(); } }
   }
   function waehle(id, { kamera = true } = {}) {
     S.sel = id; S.sicht = null; S.plan = null; S.schritt = -1; S.spielt = false; spielen(); Z.effekte(null);
@@ -108,8 +140,9 @@ ${oeffnet}
     timer = setInterval(() => { const sz = szen(); if (!sz) return; S.schritt += 1; if (S.schritt >= sz.schritte.length) { S.schritt = -1; S.spielt = false; spielen(); } zeitAnwenden(); teilNeu(); }, 2800);
   }
   function klick(e) {
-    const t = e.target.closest("[data-k],[data-zoom],[data-sicht],[data-plan],[data-ansicht],[data-szen],[data-schritt],[data-spiel],[data-zu]");
+    const t = e.target.closest("[data-k],[data-modus],[data-zoom],[data-sicht],[data-plan],[data-ansicht],[data-szen],[data-schritt],[data-spiel],[data-zu]");
     if (!t || !app.contains(t) || t.closest(".zs-labels")) return;
+    if (t.dataset.modus) { if (t.dataset.modus === "3d" && !S.webgl) return; S.modus = t.dataset.modus; if (S.modus === "3d" && !app.querySelector(".zs-gl")) { Z.aufbauen(app.querySelector("#zs-buehne"), ctx()); Z.ansicht(S.ansicht); } planZeigen(); return teilNeu(); }
     if (t.dataset.zu !== undefined) return waehle(null);
     if (t.dataset.k) return waehle(t.dataset.k);
     if (t.dataset.zoom) { S.stufe = +t.dataset.zoom; Z.zoom(S.stufe, S.sel ? Z.wo(S.sel) : null); return teilNeu(); }
@@ -125,20 +158,24 @@ ${oeffnet}
     try {
       await A.laden(); seite();
       Z.pick((id, lohn) => { if (lohn) return; waehle(id && id !== S.sel ? id : null, { kamera: false }); });
-      Z.aufbauen(app.querySelector("#zs-buehne"), ctx()); Z.ansicht(S.ansicht); teilNeu();
-      const tip = document.createElement("div"); tip.className = "zs-tip"; tip.setAttribute("role", "tooltip"); app.querySelector("#zs-buehne").appendChild(tip);
-      let tipId = null;
-      Z.hover((id, x, y, lohn) => {
-        if (!id) { tip.classList.remove("an"); tipId = null; return; }
-        if (id !== tipId) { const i = info(id) || { name: id }; tipId = id;
-          tip.innerHTML = `<span class="zw-label">${esc(i.art || "")}</span><b>${esc(i.name || id)}</b>${i.zustand ? `<span class="zw-pille z-${esc(i.zustand)}">${esc(i.zustandText || i.zustand)}</span>` : ""}<p>${esc(i.satz || "")}</p>${(i.fakten || []).slice(0, 2).map(([a, b]) => `<small>${esc(a)}: ${esc(b)}</small>`).join("")}<em>${lohn || i.lohn ? "Lohn bleibt außen: ohne Link" : "Klick: alles, was dazugehört"}</em>`; }
-        const r = app.querySelector("#zs-buehne").getBoundingClientRect(); const lx = Math.min(x - r.left + 16, r.width - 300), ly = Math.min(y - r.top + 16, r.height - 160);
-        tip.style.transform = `translate(${Math.max(8, lx)}px, ${Math.max(8, ly)}px)`; tip.classList.add("an");
-      });
+      const eng = window.matchMedia && window.matchMedia("(max-width: 48rem)").matches;
+      S.webgl = Z.webgl(); S.modus = !S.webgl || Z.ruhig() || eng ? "plan" : "3d";
+      if (S.webgl) { Z.aufbauen(app.querySelector("#zs-buehne"), ctx()); Z.ansicht(S.ansicht); }
+      planZeigen(); teilNeu();
+      tip = document.createElement("div"); tip.className = "zs-tip"; tip.setAttribute("role", "tooltip");
+      Z.hover((id, x, y, lohn) => tipZeigen(id, x, y, lohn, app.querySelector("#zs-buehne")));
+      Z.fps(() => { const h = app.querySelector(".zs-hilfe"); if (h) h.textContent = "Bewegung angehalten, damit die Stadt flüssig bleibt."; });
     } catch (e) { console.error(e); app.innerHTML = `<p class="zs-fehler">Die Stadt konnte nicht geladen werden: ${esc(e.message)}</p>`; }
     app.addEventListener("click", klick);
     app.addEventListener("input", (e) => { if (e.target.matches("[data-regler]")) { waehle(null, { kamera: false }); S.schritt = +e.target.value; zeitAnwenden(); teilNeu(); const r = app.querySelector("[data-regler]"); if (r) r.focus(); } });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.sel) waehle(null, { kamera: false }); });
+    const host = () => (S.modus === "plan" ? app.querySelector("#zs-plan") : app.querySelector("#zs-buehne"));
+    app.addEventListener("focusin", (e) => { const el = e.target.closest && e.target.closest(".pp[data-k], .pp[aria-disabled], .zs-lab[data-k]"); if (!el) return; const r = el.getBoundingClientRect(); tipZeigen(el.dataset.k || null, r.right, r.top, el.classList.contains("lohn"), host()); });
+    app.addEventListener("focusout", () => tipZeigen(null));
+    app.addEventListener("pointerover", (e) => { const el = e.target.closest && e.target.closest(".pp[data-k]"); if (el) tipZeigen(el.dataset.k, e.clientX, e.clientY, false, host()); });
+    app.addEventListener("pointerdown", (e) => { const el = e.target.closest && e.target.closest(".pp[data-k]"); if (el && e.pointerType === "touch") tipZeigen(el.dataset.k, e.clientX, e.clientY, false, host()); });
+    app.addEventListener("pointerout", (e) => { if (e.target.closest && e.target.closest(".pp")) tipZeigen(null); });
+    app.addEventListener("keydown", (e) => { const el = e.target.closest && e.target.closest(".pp[data-k], .zs-lab[data-k]"); if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); waehle(el.dataset.k, { kamera: S.modus === "3d" }); } });
   }
   start();
 })();

@@ -139,7 +139,7 @@ window.ZS = (() => {
   }
   // étiquette DOM (CSS2D) : cls = "t" (titre) | "zahl" | "klein" | "gross" ; lod = 1 toujours, 2..5 visible à partir de ce cran de zoom
   function label(text, x, y, z, o = {}) {
-    const div = document.createElement("div"); div.className = `zs-lab ${o.cls || "t"}${o.lohn ? " lohn" : ""}`; div.innerHTML = text; if (o.k) div.dataset.k = o.k;
+    const div = document.createElement("div"); div.className = `zs-lab ${o.cls || "t"}${o.lohn ? " lohn" : ""}`; div.innerHTML = text; if (o.k) div.dataset.k = o.k; if (o.k) { div.tabIndex = 0; div.setAttribute("role", "button"); }
     const L = new (T().CSS2DObject)(div); L.position.set(x, y, z); L.userData.lod = o.lod ?? 1; L.userData.labelK = o.k || null; return L;
   }
   const kugel = (x, y, z, r, c, o = {}) => { const m = new (T().Mesh)(new (T().SphereGeometry)(r, 16, 12), mat(farbe(c), { leucht: o.leucht === false ? null : farbe(c), leuchtStaerke: o.leuchtStaerke ?? 1.3, deckkraft: o.deckkraft })); m.position.set(x, y, z); return m; };
@@ -185,21 +185,29 @@ window.ZS = (() => {
     root = new (T().Group)(); scene.add(root);
     root.add(boden(-8, -8, 116, 82, "#121820"));
     raycaster = new (T().Raycaster)(); maus = new (T().Vector2)();
-    for (const s of SCHICHTEN) if (s.plaetze) s.plaetze(ctx);
+    if (!PLATZ.size) for (const s of SCHICHTEN) if (s.plaetze) s.plaetze(ctx);
     for (const s of SCHICHTEN) { const g = new (T().Group)(); g.name = s.name; try { s.bauen({ ...ctx, gruppe: g }); } catch (e) { console.error("Schicht", s.name, e); } root.add(g); }
     labels.domElement.addEventListener("click", klick);
     labels.domElement.addEventListener("pointermove", hover);
+    labels.domElement.addEventListener("pointerdown", hover);
     labels.domElement.addEventListener("pointerleave", () => { if (onHover) onHover(null); });
     window.addEventListener("resize", groesse);
     let last = performance.now();
     const loop = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now; uhr += dt;
       if (zielKamera) { camera.position.lerp(zielKamera.pos, 0.08); controls.target.lerp(zielKamera.ziel, 0.08); if (camera.position.distanceTo(zielKamera.pos) < 0.05) zielKamera = null; }
-      for (const f of TICKS) f(dt, uhr);
+      fpsMessen(dt);
+      if (!gedrosselt) for (const f of TICKS) f(dt, uhr);
       controls.update(); lod(); renderer.render(scene, camera); labels.render(scene, camera);
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+  }
+  // fluidité : moyenne glissante ; sous 30 images/s pendant 2 s, les animations s'arrêtent (la scène reste)
+  let gedrosselt = false, fpsSumme = 0, fpsN = 0, fpsZeit = 0, onFps = null;
+  function fpsMessen(dt) {
+    fpsSumme += dt; fpsN += 1; fpsZeit += dt;
+    if (fpsZeit >= 2) { const fps = fpsN / fpsSumme; fpsSumme = 0; fpsN = 0; fpsZeit = 0; if (!gedrosselt && fps < 30 && uhr > 4) { gedrosselt = true; if (onFps) onFps(fps); } }
   }
   function groesse() { if (!host) return; const W = host.clientWidth, H = host.clientHeight; camera.aspect = W / H; camera.updateProjectionMatrix(); renderer.setSize(W, H); labels.setSize(W, H); }
   // TOUT reste affiché (consigne de la propriétaire) : la hiérarchie se lit par la TAILLE. userData.lod = rang de l'étiquette
@@ -269,7 +277,10 @@ window.ZS = (() => {
   const ebene = (obj, e) => { obj.userData.ebene = e; obj.traverse((c) => { c.userData.ebene = e; }); return obj; };
   const kamera = () => ({ camera, controls });
 
-  return { polylinie, ansicht, ebene, kamera, esc, ruhig, farbe, FARBE, schicht, platz, wo, szenario, tick, SCHICHTEN, SZENARIEN, OBJ, PLATZ,
+  // positions seulement (pour le plan 2D de secours, sans WebGL)
+  function plaetzeSammeln(ctx) { if (PLATZ.size) return; for (const s of SCHICHTEN) if (s.plaetze) { try { s.plaetze(ctx); } catch (e) { console.error(s.name, e); } } }
+  const plaetzeFertig = { an: false };
+  return { plaetzeSammeln, polylinie, ansicht, ebene, kamera, esc, ruhig, farbe, FARBE, schicht, platz, wo, szenario, tick, SCHICHTEN, SZENARIEN, OBJ, PLATZ,
     mat, linienMat, kennung, haus, boden, gleis, ring, bogen, lichter, zug, label, kugel, mast, baum, kran, blitz, karte, hand,
-    aufbauen, fokus, fokusAus, zoom, effekte, pick: (fn) => { onPick = fn; }, hover: (fn) => { onHover = fn; }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
+    aufbauen, fokus, fokusAus, zoom, effekte, pick: (fn) => { onPick = fn; }, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
 })();

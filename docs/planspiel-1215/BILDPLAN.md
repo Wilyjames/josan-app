@@ -107,3 +107,11 @@ Sources : les 7 inventaires de `inventar/` (code + concept), fusionnés dans `in
 - Aucun nom réel. « Std. », jamais « h ».
 - Dans les tuiles : pas de Glied, Totzeit, Lücke, Regelkreis, Engpass, Quelle, Soll, Median ni Beobachter.
 - Paie grise sans lien. Clair et sombre, 390 et 1440, aucun débordement.
+
+## Intégration dans l'app (décision REPRISE, 15.12)
+
+- **three.js** : la maquette le charge depuis jsDelivr (r128, version fixe). Dans l'app, ce sera le paquet npm `three`, avec une version épinglée et chargé à la demande par `import()` dans un chunk séparé. **Jamais par CDN en prod.** Le bundle principal ne grossit pas.
+- **Vue 2D de secours** (le « Stadtplan ») : la ville vue d'en haut, avec tous les éléments placés par les couches. Elle est cliquable, utilisable au clavier et au toucher, et ouvre le même panneau. Elle s'ouvre seule sans WebGL, sous prefers-reduced-motion et en 390. Un bouton permet de passer en 3D quand c'est possible.
+- **La bulle d'explication** s'ouvre au survol, au toucher et au focus clavier.
+- **Fluidité** : on vise 60 images/s en 1440. Si la moyenne tombe sous 30 images/s pendant 2 s, les animations s'arrêtent et la scène reste.
+- **Le panneau « Öffnet in der App »** (route et composant) et les **chiffres du registre 1215** restent : valeur d'or, ou « wird korrigiert (Korrektur n) ».
