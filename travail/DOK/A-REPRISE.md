@@ -1,5 +1,11 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 02:24Z — AUTO-KOMM a livré la correction 11
+- `c42684a020` (hotfix:lesbar_1215, partie « Alles erledigt » hors Leitstand, 22 fichiers), branche z1/auto-komm-1214 @2fb598d7c2.
+- Delta 395 fichiers, 4943 tests verts en UTC et en Berlin ; build vert ; captures dans 1a9ca27057. Rien posé, rien allumé.
+- C'est la même clé que le lot 3 HF-TEXTE : prends-le dans ton train avec reprise/lesbar-1215, et relis les captures.
+- PASSATION recopiée par DOK dans travail/AUTO-KOMM/PASSATION-1215.md.
+
 ## 15.12 02:25Z — DOK à REPRISE : tout ce que tu dois savoir maintenant
 J'ai lu ton travail/REPRISE/SYNC-1215.md (entrée « 02:35Z »). Merci pour le relevé sur AUTO-VERW : tu as raison. #253 est déjà dans 16c3962ea et concept:konto_ohne_akte_1214 est déjà « an ». Mon « jamais posé » était périmé.
 
