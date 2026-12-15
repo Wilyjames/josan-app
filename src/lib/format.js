@@ -1,5 +1,5 @@
 import { activeLocale } from "../i18n.js";
-import { BERLIN_TZ, datumsFormat } from "./dates.js";
+import { BERLIN_TZ, datumsFormat } from "./dates.js"; import { uhrzeitLesenAn, uhrzeitLesen1215 } from "./hotfixUhrzeitLesen1215.js";
 
 export function emLow(e){return String(e||"").trim().toLowerCase();}
 // 02.09.2026, agents — « L'horodatage de la trace perd son année et son
@@ -234,7 +234,7 @@ const DATEI_UMLAUT={ä:"ae",ö:"oe",ü:"ue",Ä:"Ae",Ö:"Oe",Ü:"Ue",ß:"ss"};
 export const dateiSicher=(s)=>String(s==null?"":s).replace(/[äöüÄÖÜß]/g,(c)=>DATEI_UMLAUT[c]).replace(/[^\w.-]+/g,"-");
 export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(/^-(0\.0)$/,"$1").replace(".",",")} h`;   // audit 11.11 (mod-lib K2) : jamais « -0,0 h »
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
-export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":").padStart(5,"0"),m[2].replace(".",":").padStart(5,"0")]:[null,null];}export const uhrzeitGueltig=(u)=>{const t=splitUhrzeit(u).map((x)=>{const m=x&&/^(\d{1,2}):(\d{2})$/.exec(x);return m&&+m[2]<=59&&(+m[1])*60+(+m[2])<=1440?(+m[1])*60+(+m[2]):null;});return t[0]!=null&&t[1]!=null&&t[0]!==t[1]&&!(t[0]===1440&&t[1]===0);};   // audit 11.11 (mod-lib P091-4) : UNE question « cette Uhrzeit est-elle une vraie plage ? » — heures ≤ 24:00, minutes ≤ 59, durée non nulle (ce que la paie compte)   // revue 11.11 (durchfuehrung H2) : « 7:00-15:00 » rend « 07:00 »
+export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":").padStart(5,"0"),m[2].replace(".",":").padStart(5,"0")]:uhrzeitLesenAn()?uhrzeitLesen1215(u):[null,null];}export const uhrzeitGueltig=(u)=>{const t=splitUhrzeit(u).map((x)=>{const m=x&&/^(\d{1,2}):(\d{2})$/.exec(x);return m&&+m[2]<=59&&(+m[1])*60+(+m[2])<=1440?(+m[1])*60+(+m[2]):null;});return t[0]!=null&&t[1]!=null&&t[0]!==t[1]&&!(t[0]===1440&&t[1]===0);};   // audit 11.11 (mod-lib P091-4) : UNE question « cette Uhrzeit est-elle une vraie plage ? » — heures ≤ 24:00, minutes ≤ 59, durée non nulle (ce que la paie compte)   // revue 11.11 (durchfuehrung H2) : « 7:00-15:00 » rend « 07:00 »
 // S065-4 / S064-6 — `fmtH(-30)` rendait « -1:-30 » : `Math.floor` descend sur
 // un negatif et `%` garde le signe du dividende. Le signe se lit AVANT le
 // calcul et se pose une fois, comme `fmtCountdown` le fait depuis le 02.09.

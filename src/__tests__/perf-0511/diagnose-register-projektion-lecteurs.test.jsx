@@ -2218,7 +2218,7 @@ describe("PERF 05.11 · Diagnose — chaque champ lu par l'app survit à la proj
     expect(r.anNichtLeser, "ce qu'un lecteur passe à un non-lecteur (JosanWahl, tt, clean, berlinZeit) : si rien du registre n'y part, épingle-le dans AN_NICHT_LESER").toEqual([...AN_NICHT_LESER].sort());
     // Les non-lecteurs, et tout ce qu'ils importent : aucune clé retirée nommée, même s'ils recevaient un objet du registre.
     const huelle = nichtLeserHuelle();
-    expect(Object.keys(huelle).sort(), "les non-lecteurs et ce qu'ils importent : un fichier de plus est vérifié ci-dessous ; ajoute-le ici").toEqual(["src/i18n.js", "src/lib/dates.js", "src/lib/format.js", "src/modules/gemeinsam/JosanWahl.jsx", "src/modules/gemeinsam/josanWahlOptionen.js"]);
+    expect(Object.keys(huelle).sort(), "les non-lecteurs et ce qu'ils importent : un fichier de plus est vérifié ci-dessous ; ajoute-le ici").toEqual(["src/i18n.js", "src/lib/dates.js", "src/lib/format.js", "src/lib/hotfixUhrzeitLesen1215.js", "src/lib/schalterKarte.js", "src/modules/gemeinsam/JosanWahl.jsx", "src/modules/gemeinsam/josanWahlOptionen.js"]);
     expect(Object.entries(huelle).flatMap(([d, code]) => { const x = releve(d, code); return [...x.zugriffe.map((z) => `${z.wo} : ${z.wer}`), ...x.nackt]; }), "un non-lecteur, ou ce qu'il importe, nomme une clé retirée").toEqual([]);
     // clean, la feuille sûre de ⑥ : une chaîne, quoi qu'on lui donne.
     expect([{}, [], null, undefined, 7, "a  b", GATE.tore[0]].map((x) => typeof CLEAN(x))).toEqual(Array(7).fill("string"));
