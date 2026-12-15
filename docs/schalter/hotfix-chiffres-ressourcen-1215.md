@@ -33,5 +33,8 @@ Origine : audit des chiffres du jumeau sur les données de prod du 15.12.2026 (l
    « überfällig ».
 9. **R9 — Zwilling · Wirtschaft / Defizit** (`verhalten/geldZwilling.js`) : sans aucun Erlös, « 0 € Gewinn », « 0 im
    Minus », « 0 € Verlust » deviennent « – … nicht gemessen ».
+10. **R10 — Zwilling · LN-Postfach / LN-Management** (`verhalten/lnZwilling.js`) : « Kein erwarteter LN offen » (ou « Alle LN
+   geprüft und im Zeitplan ») au-dessus de lignes « ohne Gewohnheit » devient « N LN noch nicht da — Rücklauf nicht
+   gemessen (weniger als 3 frühere Rückläufe) ». Les autres titres, les tuiles et les lignes ne changent pas.
 
 Fichiers existants : lignes COMPLÉTÉES, aucune ajoutée. Aucune mise en page ne change ; seuls des textes et des nombres.

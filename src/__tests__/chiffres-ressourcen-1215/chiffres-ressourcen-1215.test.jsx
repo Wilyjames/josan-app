@@ -104,6 +104,19 @@ describe("hotfix:chiffres_ressourcen_1215 — clé AN, valeurs en or", () => {
     expect(H.lnSchonDa1215({ needsLn: true, lnStatus: "offen" })).toBe(false);
   });
 
+  it("R10 · LN-Postfach : le titre compte les lignes « ohne Gewohnheit » au lieu de « Kein erwarteter LN offen »", () => {
+    const an = lnBefund({ liste: W.lnOhneGewohnheit(), alle: W.lnOhneGewohnheit(), heute: W.HEUTE, postfach: true });
+    expect(an.zeilen.map((z) => z.klein)).toEqual(["ohne Gewohnheit", "ohne Gewohnheit"]);
+    expect(an.titel).toBe("2 LN noch nicht da — Rücklauf nicht gemessen (weniger als 3 frühere Rückläufe)");
+    expect(zahlen(an)).toEqual(["0 jetzt nachfassen", "0 im üblichen Zeitraum"]);
+    karte(PROD);
+    const aus = lnBefund({ liste: W.lnOhneGewohnheit(), alle: W.lnOhneGewohnheit(), heute: W.HEUTE, postfach: true });
+    expect(aus.titel).toBe("Kein erwarteter LN offen");
+    expect(J({ ...an, titel: aus.titel })).toBe(J(aus));   // seul le titre change
+    karte(AN);
+    expect(lnBefund({ liste: [], alle: [], heute: W.HEUTE, postfach: true }).titel).toBe("Kein erwarteter LN offen");   // rien d'attendu : vrai
+  });
+
   it("R9 · Wirtschaft / Defizit : sans aucun Erlös, « nicht gemessen » au lieu de 0 € ; avec Erlös, inchangé", () => {
     const w = wirtschaftBefund({ zeilen: W.OHNE_ERLOES, einsaetze: [], heute: W.HEUTE, von: "2026-12-01", bis: "2026-12-31" });
     expect(w.titel).toBe("Prognose der nächsten 8 Wochen: nicht gemessen — kein Erlös erfasst (2 Baustellen)");
@@ -121,7 +134,7 @@ describe("hotfix:chiffres_ressourcen_1215 — clé AN, valeurs en or", () => {
     for (const x of bad) {
       expect(() => [H.kraftstoffKachel1215(x, x), H.deckungWort1215(x, "a"), H.deckungFuss1215(x, "a"), H.kraftstoffBefund1215(x, x),
         H.unterkunftBefund1215(x, x), H.materialBefund1215(x, x), H.fuhrparkBefund1215(x, x, "fzwartung", x), H.flotteTuev1215(x, x),
-        H.projekteBefund1215(x, 2), H.lnSchonDa1215(x), H.wirtschaftBefund1215(x, 0, 2), H.defizitBefund1215(x, 0, 2)]).not.toThrow();
+        H.projekteBefund1215(x, 2), H.lnSchonDa1215(x), H.lnTitel1215(x), H.wirtschaftBefund1215(x, 0, 2), H.defizitBefund1215(x, 0, 2)]).not.toThrow();
     }
   });
 });

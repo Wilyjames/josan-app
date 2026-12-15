@@ -181,6 +181,20 @@ export function lnSchonDa1215(e) {
   } catch { return false; }
 }
 
+/**
+ * R10 · Le titre du LN-Postfach / LN-Management dit ce qui est compté : « Kein erwarteter LN offen » ou « Alle LN geprüft
+ * und im Zeitplan » au-dessus de lignes « ohne Gewohnheit » (LN pas encore là, Rücklauf inconnu) devient le compte de
+ * ces lignes. Les autres titres comptent déjà leur catégorie : inchangés.
+ */
+export function lnTitel1215(b) {
+  try {
+    if (!b || !ressourcenAn() || !Array.isArray(b.zeilen)) return b;
+    const ohne = b.zeilen.filter((z) => z && z.klein === "ohne Gewohnheit").length;
+    if (!ohne || (b.titel !== "Kein erwarteter LN offen" && b.titel !== "Alle LN geprüft und im Zeitplan")) return b;
+    return { ...b, titel: `${de(ohne)} LN noch nicht da — Rücklauf ${NICHT_GEMESSEN} (weniger als 3 frühere Rückläufe)` };
+  } catch { return b; }
+}
+
 // ------------------------------------------------------------ R9 · Zwilling · Wirtschaft / Defizite (geldZwilling.js)
 /** `mitErloes` : les lignes (Baustellen) qui ont un Erlös ; `alle` : les lignes montrées. Sans aucun Erlös : « nicht gemessen ». */
 export function wirtschaftBefund1215(b, mitErloes, alle) {

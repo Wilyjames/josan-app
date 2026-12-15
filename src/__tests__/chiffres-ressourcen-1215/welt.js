@@ -72,3 +72,10 @@ export const MIT_ERLOES = [
   { baustelle: "Baustelle 1 (erfunden)", erloes: 300, kosten: 100, tage: 3 },
   { baustelle: "Baustelle 2 (erfunden)", erloes: 0, kosten: 50, erloesFehlt: true, tage: 1 },
 ];
+
+// R10 — LN-Postfach : deux jours passés sans LN chez un Auftraggeber sans Rücklauf connu (moins de 3 retours) →
+// des lignes « ohne Gewohnheit » ; hier le titre disait « Kein erwarteter LN offen » au-dessus d'elles.
+export const lnOhneGewohnheit = () => [
+  { key: "g1", dd: new Date(2026, 11, 7), title: "Baustelle Süd (erfunden)", kunde: "Neukunde (erfunden)", needsLn: true, lnStatus: "offen" },
+  { key: "g2", dd: new Date(2026, 11, 8), title: "Baustelle Süd (erfunden)", kunde: "Neukunde (erfunden)", needsLn: true, lnStatus: "offen" },
+];

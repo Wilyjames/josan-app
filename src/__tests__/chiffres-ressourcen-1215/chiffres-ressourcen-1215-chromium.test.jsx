@@ -115,6 +115,20 @@ describe("hotfix:chiffres_ressourcen_1215 · Chromium (390 / 1440, clair / sombr
       }
     });
   }
+  it("R10 · LN-Postfach, clé AN, 1440 clair : le titre compte les lignes « ohne Gewohnheit » (RES_LN_BILD : la capture)", async (ctx) => {
+    if (!c.browser) return ctx.skip(c.grund);
+    const k = { ...PROD, [KEY]: "an" }; _readFromFuerBank(k); SK.schalterLeserSetzen(() => k);
+    const html = panel("Zwilling · LN-Postfach", "zwilling.ln", lnBefund({ liste: W.lnOhneGewohnheit(), alle: W.lnOhneGewohnheit(), heute: W.HEUTE, postfach: true }));
+    _readFromFuerBank(PROD); SK.schalterLeserSetzen(() => PROD);
+    const page = await seite({ breite: 1440, dunkel: false }, huelle(html));
+    const m = await text(page);
+    if (process.env.RES_LN_BILD) await page.screenshot({ path: process.env.RES_LN_BILD, fullPage: true, animations: "disabled" });
+    expect(m.t).toContain("2 LN noch nicht da — Rücklauf nicht gemessen (weniger als 3 frühere Rückläufe)");
+    expect(m.t).not.toContain("Kein erwarteter LN offen");
+    expect(m.doc[0]).toBeLessThanOrEqual(m.doc[1]);
+    expect(page.fehler).toEqual([]);
+    await page.context().close();
+  });
   it("côte-à-côte AUS | AN, 1440 clair : R2 Deckung et R3 Kraftstoff", async (ctx) => {
     if (!c.browser) return ctx.skip(c.grund);
     const kopf = (t) => `<p style="margin:0 0 0.5rem;font:600 0.9rem var(--jf);color:var(--tx)">${t}</p>`;
