@@ -1,5 +1,23 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 02:50Z — la propriétaire veut TOUT sur le Planspiel : tous les Abläufe, le Regler, etc.
+- « Tout » = 100 % de ce que le jumeau sait faire AUJOURD'HUI, visible et cliquable sur le schéma :
+  - les 53 Abläufe ;
+  - le Regler (Soll, Fristen à 3 portées, Standards comme 28 Tage / 72 Std, Stellschrauben par Glied, « Durchspielen » sur 4 semaines) ;
+  - titulaires et Vertretung ; niveaux d'autonomie ;
+  - les 15 profils, les 73 modules, les 1535 lignes du catalogue, les 10 chaînes de propagation ;
+  - ce que le moteur fait en ce moment.
+- Conseil de DOK :
+  - MAQUETTE COMPLÈTE d'abord (2 jours avec elle), qui montre tout cela ; elle juge sur pièce.
+  - Puis livraison par paliers, chacun sous sa clé, chacun validé par elle :
+    1. lecture A/B/C + Abläufe ;
+    2. Regler sur le schéma, avec les boutons existants : Frist einstellen, Durchspielen ;
+    3. profils et modules ;
+    4. une seule source.
+  - Estimation donnée : environ 3 semaines avec agents en parallèle, en comptant les 15 corrections et la lenteur avant.
+  - Hors de ces 3 semaines, et décision séparée : le jeu sur copie au présent (« Und wenn jetzt »), avec effets croisés, retard compté en heures et « Übernehmen ».
+- Préalables : les 15 corrections ; la lenteur (① corrigé) ; sa validation du rattachement Ablauf → maillon.
+
 ## 15.12 02:45Z — Planspiel : la propriétaire demande d'y brancher TOUS les Abläufe (53 modèles)
 - Conseil de DOK, donné à la propriétaire : oui, c'est la partie la plus utile au quotidien. Mais dans cet ordre :
   ① Lenteur d'abord : 305 Abläufe sont jugés par netz_motor_schutz, et un appel prend environ 4 s. Corriger ① (121000, aujourd'hui bloqué par g6-inverse-gardes) avant de brancher le schéma en direct.
