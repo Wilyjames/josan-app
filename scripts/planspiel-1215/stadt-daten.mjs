@@ -114,7 +114,7 @@ const konzept = {
     { nr: 1, t: "Katalog als einzige Verteiltabelle", status: "an" }, { nr: 2, t: "Ein Zustand für alle Module", status: "an" },
     { nr: 3, t: "Die Kette der Stunde gemessen", status: "an" }, { nr: 4, t: "15 Profile als Glieder und Bedingungen", status: "teil" },
     { nr: 5, t: "Zwilling in jedem Modul", status: "teil" }, { nr: 6, t: "Vorschau, Beobachter, Auffälliges", status: "teil" },
-    { nr: 7, t: "Regler, Fristen, ein Simulator, eine Autonomie", status: "teil" }, { nr: 8, t: "Alte Karten und Verteiler entfernt", status: "nein" },
+    { nr: 7, t: "Regler, Fristen, ein Simulator, eine Autonomie", status: "teil" }, { nr: 8, t: "Alte Karten und Verteiler entfernt", status: "teil" },
   ],
   schutz: ["Die Lohnberechnung wird nie geändert", "Jede Aktion über die bestehenden Rechte und mit Spur", "Nur was die App hat, wird gemessen", "Jeder Schalter mit Fiche und Rückweg"],
 };
