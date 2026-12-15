@@ -1,0 +1,293 @@
+From d533fa8ec4b4b1b284f065cdaa77b4e3e35ed983 Mon Sep 17 00:00:00 2001
+From: Z1 <z1@bus>
+Date: Tue, 15 Dec 2026 03:10:27 +0100
+Subject: [PATCH] HOTFIX wirkung_datum, point 2 : les taux de transmission dits
+ comme des rapports historiques
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Sous hotfix:wirkung_datum_1215 :
+- ReglerF2b : « +1 Std. → X +0,8 Std. » devient « Bisher gingen +1 Std. hier mit
+  +0,8 Std. bei „X“ einher (n gemeinsame Wochen) » ; titre « Bisher zusammen mit
+  den Gliedern danach » (au lieu de « Wirkung auf … »), aria idem ;
+- GliederPremium : « +1 Pkt. hier bringt … » devient « Bisher gingen +1 Pkt. hier
+  mit … auf „X“ (n gemeinsame Wochen) einher » ; « Bisheriger Zusammenhang mit der
+  Kette », « ein Zusammenhang, keine Zusage » ; l'en-tête des Stellschrauben ne
+  dit plus « wirkt … auf welche Glieder danach ».
+lernen.js#querwirkung (daté) garde n par maillon hors de la forme { [j]: taux }.
+Lignes complétées, aucune ajoutée. messung/schalterManifest.json régénéré.
+Banc wirkung-datum-worte-1215 : 4 rouges sur 619a6aba91, 7/7 verts, UTC et Berlin.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XpNVG64HdX1ynoRA9PMvkk
+---
+ docs/schalter/hotfix-wirkung-datum-1215.md    |   8 +-
+ .../wirkung-datum-worte-1215.test.jsx         | 105 ++++++++++++++++++
+ .../zwillingRegler/leitstand/ReglerF2b.jsx    |   8 +-
+ .../messung/schalterManifest.json             |   4 +-
+ .../zwillingRegler/q6/WirktAufDatiert.jsx     |  24 ++++
+ src/modules/zwillingRegler/q6/wirkungDatum.js |   4 +-
+ .../reglerPremium/GliederPremium.jsx          |  10 +-
+ 7 files changed, 150 insertions(+), 13 deletions(-)
+ create mode 100644 src/modules/zwillingRegler/__tests__/wirkung-datum-worte-1215.test.jsx
+
+diff --git a/docs/schalter/hotfix-wirkung-datum-1215.md b/docs/schalter/hotfix-wirkung-datum-1215.md
+index 34fdf4ebeb..46533090c3 100644
+--- a/docs/schalter/hotfix-wirkung-datum-1215.md
++++ b/docs/schalter/hotfix-wirkung-datum-1215.md
+@@ -16,6 +16,11 @@ vrai sur S2–S5 : r = −1.
+   gemeinsame Wochen) », « Verknüpft laut Modell (angenommen, nicht gemessen) » ; jamais « wirkt auf ». Ajout : « Ein
+   Zusammenhang, keine Wirkung: ob die Stellschraube wirkt, zeigt nur der Vergleich vorher/nachher. »
+ - Le Soll déduit (`sollJeGliederVoll`, `gliederZiele`, `gesamtZiel` : une série par maillon) ne change pas.
++- (15.12, point 2) Les taux de transmission sont dits comme des RAPPORTS HISTORIQUES, joints par date, avec n semaines
++  communes : ReglerF2b « Bisher gingen +1 Std. hier mit +x Std. bei „X“ einher (n gemeinsame Wochen) » (titre « Bisher
++  zusammen mit den Gliedern danach ») ; GliederPremium « Bisher gingen +1 Pkt. hier mit … auf „X“ (n gemeinsame Wochen)
++  einher » (« Bisheriger Zusammenhang mit der Kette », « ein Zusammenhang, keine Zusage »). Jamais « bringt », « Effekt »,
++  « wirkt ».
+ 
+ ## AUS
+ L'app d'aujourd'hui au caractère près (aucune date attachée, fonctions d'hier).
+@@ -24,4 +29,5 @@ L'app d'aujourd'hui au caractère près (aucune date attachée, fonctions d'hier
+ Regler › Glieder (GliederPremium, ReglerF2b, ReglerVoll) : la ligne « wirkt auf » d'une Stellschraube, les taux « +1 … ».
+ 
+ ## Bancs
+-`src/modules/zwillingRegler/__tests__/wirkung-datum-1215.test.jsx` (le cas de la revue, UTC et Berlin).
++`src/modules/zwillingRegler/__tests__/wirkung-datum-1215.test.jsx` (le cas de la revue, UTC et Berlin) ;
++`src/modules/zwillingRegler/__tests__/wirkung-datum-worte-1215.test.jsx` (les mots des taux).
+diff --git a/src/modules/zwillingRegler/__tests__/wirkung-datum-worte-1215.test.jsx b/src/modules/zwillingRegler/__tests__/wirkung-datum-worte-1215.test.jsx
+new file mode 100644
+index 0000000000..27ac6f1bf5
+--- /dev/null
++++ b/src/modules/zwillingRegler/__tests__/wirkung-datum-worte-1215.test.jsx
+@@ -0,0 +1,105 @@
++// ============================================================
++//  AUTO-TERRAIN · HOTFIX 15.12.2026 — clé hotfix:wirkung_datum_1215, point 2 : les MOTS des taux de transmission.
++//  « +1 Std. → X +0,8 Std. » (ReglerF2b) et « +1 Pkt. hier bringt … » (GliederPremium) disaient un effet promis ; ce
++//  sont des rapports historiques, joints par date : « Bisher gingen +1 … hier mit +x … dort einher (n Wochen) ».
++//   ① AUS (absente / « aus » / « AN ») : les mots d'hier, au caractère près ;
++//   ② AN, GliederPremium : la ligne des points, avec n semaines communes, sans « bringt », « Effekt », « wirkt » ;
++//   ③ AN, ReglerF2b : la phrase des heures depuis le vrai querwirkung (n gardé, forme { [j]: taux } inchangée) ;
++//   ④ fichiers partagés : aucune ligne ajoutée, rien derrière « // ».
++//  Données INVENTÉES (S1…S6 : le cas de la revue, plus Durchgeführt S2–S5 et Freigegeben S5–S6).
++// ============================================================
++import fs from "node:fs";
++import path from "node:path";
++import { describe, it, expect, vi, afterEach } from "vitest";
++import { createElement as h } from "react";
++import { renderToStaticMarkup as r } from "react-dom/server";
++
++const SCHALTER = "hotfix:wirkung_datum_1215";
++const BASIS = { "zwilling:q6_konzept_1213": "an", "zwilling:regler_premium_1213": "an" };
++const S = ["2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30", "2026-12-07"];
++const zeile = (montag, glied, stunden) => ({ montag, glied, stunden });
++const ZEILEN = [
++  ...S.map((m) => zeile(m, 1, 100)),
++  ...[75, 90, 75, 90, 75].map((v, i) => zeile(S[i], 3, v)),
++  ...[35, 60, 35, 60, 35].map((v, i) => zeile(S[i + 1], 5, v)),
++  ...[80, 66, 80, 66].map((v, i) => zeile(S[i + 1], 4, v)),
++  zeile(S[4], 6, 30), zeile(S[5], 6, 30),
++];
++
++async function lade(karte) {
++  vi.resetModules();
++  const ls = new Map();
++  vi.stubGlobal("localStorage", { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; }, clear: () => ls.clear() });
++  const F = await import("../../../data/backendFlag.js");
++  F._readFromFuerBank(karte);
++  const SK = await import("../../../lib/schalterKarte.js");
++  SK.schalterLeserSetzen(() => karte);
++  const K = await import("../leitstand/kette.js");
++  const M = await import("../reglerPremium/modellVoll.js");
++  const L = await import("../leitstand/lernen.js");
++  const { GliedZeile } = await import("../reglerPremium/GliederPremium.jsx");
++  const anteile = K.anteileAusHistorie(ZEILEN);
++  const m = M.gliederZiele(anteile, K.sollJeGliederVoll([], anteile));
++  const g = m.glieder.find((x) => x.nr === 3);
++  const quer = M.querWirkung(anteile, 3);
++  const html = r(h(GliedZeile, { g, offen: true, setOffen: () => {}, fristen: [], zuFrist: () => {}, quer, anteile }));
++  return { html, qw: L.querwirkung(anteile, 3), quer };
++}
++afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
++
++describe("① AUS : les mots d'hier", () => {
++  it("clé absente : « Effekt auf die Kette », « +1 Pkt. hier bringt », « Was auf dieses Glied wirkt »", async () => {
++    const { html } = await lade(BASIS);
++    for (const t of ["Effekt auf die Kette", "+1 Pkt. hier bringt", "Was auf dieses Glied wirkt — und auf welche Glieder danach", "gerechnet aus den letzten 4 gemessenen Wochen"]) expect(html).toContain(t);
++    expect(html).not.toContain("Bisher gingen");
++  });
++  it("« aus » / « AN » / « true » : au caractère près", async () => {
++    const heute = (await lade(BASIS)).html;
++    for (const v of ["aus", "AN", "true"]) expect((await lade({ ...BASIS, [SCHALTER]: v })).html, v).toBe(heute);
++  });
++});
++
++describe("② AN, GliederPremium : un rapport historique", () => {
++  it("« Bisher gingen +1 Pkt. hier mit … auf „X“ (n gemeinsame Wochen) einher » ; jamais un effet", async () => {
++    const { html, quer } = await lade({ ...BASIS, [SCHALTER]: "an" });
++    expect(quer.map((q) => [q.nr, q.n])).toEqual([[4, 4], [5, 4]]);
++    expect(html).toContain("Bisheriger Zusammenhang mit der Kette");
++    expect(html).toMatch(/Bisher gingen \+1 Pkt\. hier mit [^<]* auf „Durchgeführt“ \(4 gemeinsame Wochen\) · [^<]* auf „Nachgewiesen“ \(4 gemeinsame Wochen\) einher/);
++    expect(html).toContain("aus den letzten 4 gemessenen Wochen — ein Zusammenhang, keine Zusage");
++    expect(html).toContain("Was auf dieses Glied eingestellt ist — und womit es bisher zusammenhing");
++    expect(html).not.toMatch(/bringt|Effekt|wirkt auf|Was auf dieses Glied wirkt/);
++    expect(html).not.toMatch(/undefined|NaN|<select|type="date"/);
++  });
++});
++
++describe("③ AN, ReglerF2b : la phrase des heures", () => {
++  it("depuis le vrai querwirkung : taux joint par date, n gardé hors de la forme { [j]: taux }", async () => {
++    const { qw } = await lade({ ...BASIS, [SCHALTER]: "an" });
++    expect(Object.keys(qw)).toEqual(["4", "5", "6"]);   // querwirkung n'a pas de minimum (hier non plus) : Freigegeben, 1 semaine commune — dite
++    expect(qw.wochen).toEqual({ 4: 4, 5: 4, 6: 1 });
++    expect(Object.keys(qw)).not.toContain("wochen");
++    const { querStdSatz } = await import("../q6/WirktAufDatiert.jsx");
++    expect(querStdSatz(5, qw[5], qw.wochen[5])).toBe("Bisher gingen +1 Std. hier mit +0,59 Std. bei „Nachgewiesen“ einher (4 gemeinsame Wochen)");
++    expect(querStdSatz(4, 0.8, 1)).toBe("Bisher gingen +1 Std. hier mit +0,8 Std. bei „Durchgeführt“ einher (1 gemeinsame Woche)");
++  });
++  it("ReglerF2b passe par ces mots sous la clé (titre, aria, ligne), et garde ceux d'hier sinon", () => {
++    const src = fs.readFileSync(path.join(process.cwd(), "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx"), "utf8");
++    expect(src).toContain('{tt(wirkungDatumAn() ? QUER_WORTE.f2bTitel : "Wirkung auf die Glieder danach")}');
++    expect(src).toContain('aria-label={tt(wirkungDatumAn() ? QUER_WORTE.f2bAria : "Wirkung")}');
++    expect(src).toContain("{wirkungDatumAn() ? querStdSatz(j, t, qw.wochen && qw.wochen[j]) : <>+1 Std. → {tt(GLIEDER[Number(j) - 1].label)} +{zahl(t, 2)} Std.</>}");
++  });
++  it("les mots de la clé ne promettent aucun effet", async () => {
++    const { QUER_WORTE } = await import("../q6/WirktAufDatiert.jsx");
++    for (const t of Object.values(QUER_WORTE)) expect(t).not.toMatch(/bringt|Effekt|wirkt|Wirkung/);
++  });
++});
++
++describe("④ fichiers partagés", () => {
++  it("ReglerF2b 364, GliederPremium 181 lignes ; rien derrière « // »", () => {
++    for (const [f, n] of [["leitstand/ReglerF2b.jsx", 364], ["reglerPremium/GliederPremium.jsx", 181]]) {
++      const src = fs.readFileSync(path.join(process.cwd(), "src/modules/zwillingRegler", f), "utf8");
++      expect(src.split("\n").length - 1, f).toBe(n);
++      for (const l of src.split("\n")) { const i = l.indexOf("//"); if (i >= 0) expect(l.slice(i), f).not.toMatch(/QUER_WORTE|querStdSatz|querPktSatz|wirkungDatumAn/); }
++    }
++  });
++});
+diff --git a/src/modules/zwillingRegler/leitstand/ReglerF2b.jsx b/src/modules/zwillingRegler/leitstand/ReglerF2b.jsx
+index c78b0e8fe1..e1fba78672 100644
+--- a/src/modules/zwillingRegler/leitstand/ReglerF2b.jsx
++++ b/src/modules/zwillingRegler/leitstand/ReglerF2b.jsx
+@@ -25,7 +25,7 @@ import { lernenMonat, querwirkung } from "./lernen.js";
+ import { f2bLernenLeser, f2bZusatz } from "./szeneF2b.js";
+ import { q6An } from "../q6/schalter.js";   // Q6 l.209 (HF3, fusion F2B) : effets mesurés par Stellschraube et rejeu sur 4 semaines (AUS : rien)
+ import { wirkungGemessen } from "../q6/wirkung.js";
+-import { WirktAuf } from "../q6/WirktAuf.jsx";
++import { WirktAuf } from "../q6/WirktAuf.jsx"; import { wirkungDatumAn } from "../q6/wirkungDatum.js"; import { QUER_WORTE, querStdSatz } from "../q6/WirktAufDatiert.jsx";
+ import { HebelRejeu } from "../q6/HebelRejeu.jsx";
+ import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213, fusion F2B) ; AUS : {}
+ import { q2An } from "../q2/schalter.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 61 (fusion F2B)
+@@ -163,10 +163,10 @@ export function GliederVoll({ daten, parameter = {}, lesen = null, zuFrist = ()
+                 <div>{s.nieErreicht ? <ZpStatus stand="gefahr">{tt("nie erreicht")}</ZpStatus> : null}{s.vorschlag != null ? <ZpStatus stand="ok">{tt("enger möglich")}: {pz(s.vorschlag)} %</ZpStatus> : null}</div>
+               ) : null}
+               <div>
+-                <p className="zp-marke" style={{ marginBottom: 6 }}>{tt("Wirkung auf die Glieder danach")}</p>
++                <p className="zp-marke" style={{ marginBottom: 6 }}>{tt(wirkungDatumAn() ? QUER_WORTE.f2bTitel : "Wirkung auf die Glieder danach")}</p>
+                 {Object.keys(qw).length ? (
+-                  <ul className="f2b-wirkung" aria-label={tt("Wirkung")} data-querwirkung={g.nr}>
+-                    {Object.entries(qw).slice(0, 3).map(([j, t]) => <li key={j}><ZpStatus stand="info">+1 Std. → {tt(GLIEDER[Number(j) - 1].label)} +{zahl(t, 2)} Std.</ZpStatus></li>)}
++                  <ul className="f2b-wirkung" aria-label={tt(wirkungDatumAn() ? QUER_WORTE.f2bAria : "Wirkung")} data-querwirkung={g.nr}>
++                    {Object.entries(qw).slice(0, 3).map(([j, t]) => <li key={j}><ZpStatus stand="info">{wirkungDatumAn() ? querStdSatz(j, t, qw.wochen && qw.wochen[j]) : <>+1 Std. → {tt(GLIEDER[Number(j) - 1].label)} +{zahl(t, 2)} Std.</>}</ZpStatus></li>)}
+                   </ul>
+                 ) : g.nr === 7 ? <ZpStatus stand="info">{tt("letztes Glied — hier endet die Kette")}</ZpStatus> : <ZpStatus stand="ungemessen">{tt("nicht gemessen")}</ZpStatus>}
+               </div>
+diff --git a/src/modules/zwillingRegler/messung/schalterManifest.json b/src/modules/zwillingRegler/messung/schalterManifest.json
+index 521d69d102..edbf837f90 100644
+--- a/src/modules/zwillingRegler/messung/schalterManifest.json
++++ b/src/modules/zwillingRegler/messung/schalterManifest.json
+@@ -1,7 +1,7 @@
+ {
+  "methode": "Schlüssel, die der Code liest (Migrationen: read_from; App: schalterAn, …_SCHALTER) × Fiche in docs/schalter (Dateiname oder Zitat) × Rückweg in der Fiche (AUS, Rückweg, Inverse).",
+- "schalter": 1011,
+- "mitFiche": 950,
++ "schalter": 1013,
++ "mitFiche": 952,
+  "ohneFiche": [
+   "389a7c2d06",
+   "ddc5fc5d51",
+diff --git a/src/modules/zwillingRegler/q6/WirktAufDatiert.jsx b/src/modules/zwillingRegler/q6/WirktAufDatiert.jsx
+index bd187b8cd0..989e8993bc 100644
+--- a/src/modules/zwillingRegler/q6/WirktAufDatiert.jsx
++++ b/src/modules/zwillingRegler/q6/WirktAufDatiert.jsx
+@@ -45,3 +45,27 @@ export function WirktAufDatiert({ w }) {
+     </small>
+   );
+ }
++
++// ------------------------------------------------------------
++//  Les taux de transmission (lernen.js#querwirkung, modellVoll.js#querWirkung) : des RAPPORTS HISTORIQUES, joints par
++//  date — « bisher gingen +1 … hier mit +x … dort einher (n Wochen) », jamais un effet promis.
++// ------------------------------------------------------------
++export const QUER_WORTE = Object.freeze({
++  f2bTitel: "Bisher zusammen mit den Gliedern danach",
++  f2bAria: "Bisheriger Zusammenhang",
++  premiumKopf: "Was auf dieses Glied eingestellt ist — und womit es bisher zusammenhing",
++  premiumTitel: "Bisheriger Zusammenhang mit der Kette",
++  premiumFuss: "aus den letzten 4 gemessenen Wochen — ein Zusammenhang, keine Zusage",
++});
++const NF2 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
++
++/** ReglerF2b : une ligne « +1 Std. hier » ↔ le maillon `j`, avec le taux `t` et ses `n` semaines communes. */
++export function querStdSatz(j, t, n) {
++  const n0 = Number.isFinite(Number(n)) ? Number(n) : 0;
++  return `${tt("Bisher gingen +1 Std. hier mit")} +${NF2.format(t)} ${tt("Std. bei")} „${name(Number(j))}“ ${tt("einher")} (${wochen(n0)})`;
++}
++
++/** GliederPremium : la phrase des points, `signiert` étant le format signé de l'écran. */
++export function querPktSatz(quer, signiert) {
++  return `${tt("Bisher gingen +1 Pkt. hier mit")} ${(quer || []).map((q) => `${signiert(q.pkt, tt("Pkt."))} ${tt("auf")} „${tt(q.label)}“ (${wochen(Number(q.n) || 0)})`).join(" · ")} ${tt("einher")}`;
++}
+diff --git a/src/modules/zwillingRegler/q6/wirkungDatum.js b/src/modules/zwillingRegler/q6/wirkungDatum.js
+index 139ec02ea5..d47c558572 100644
+--- a/src/modules/zwillingRegler/q6/wirkungDatum.js
++++ b/src/modules/zwillingRegler/q6/wirkungDatum.js
+@@ -76,6 +76,8 @@ export function wirkungDatiert(anteile, nr, hebel = {}, k) {
+ /** lernen.js#querwirkung, joint par date (le maillon 1 vaut 1). `k` : { median, R3 }. */
+ export function querwirkungDatiert(anteile, g, k) {
+   const out = {};
++  const wochen = {};   // { [j]: semaines communes } — non énumérable : la forme { [j]: taux } ne change pas
++  Object.defineProperty(out, "wochen", { value: wochen, enumerable: false });
+   const rg = g === 1 ? null : (datiert(anteile, g) || []);   // un maillon sans série : aucun taux (comme hier, n = 0)
+   for (let j = g + 1; j <= 7; j += 1) {
+     const rj = datiert(anteile, j);
+@@ -83,7 +85,7 @@ export function querwirkungDatiert(anteile, g, k) {
+     const t = [];
+     if (rg) { const m = gemeinsam(rg, rj); m.x.forEach((a, i) => { if (a > 0) t.push(Math.min(1, m.y[i] / a)); }); }
+     else rj.forEach((p) => t.push(Math.min(1, p.wert)));
+-    if (t.length) out[j] = k.R3(k.median(t));
++    if (t.length) { out[j] = k.R3(k.median(t)); wochen[j] = t.length; }
+   }
+   return out;
+ }
+diff --git a/src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx b/src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx
+index 5fd19a3f34..a8f4caf2a6 100644
+--- a/src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx
++++ b/src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx
+@@ -57,12 +57,12 @@ export function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false
+             <div className="zpl-reihe">{g.nieErreicht ? <Marke ton="warn">{tt("Soll seit 8 Wochen nie erreicht")}</Marke> : null}
+               {g.enger ? <Marke ton="ok">{tt("Enger möglich")}{g.vorschlag != null ? `: ${anteil(g.vorschlag)}` : ""}</Marke> : null}</div>
+           ) : null}
+-          <div className="zrv-hebel-kopf"><b>{tt("Stellschrauben")}</b><small>{tt("Was auf dieses Glied wirkt — und auf welche Glieder danach")}</small></div>
++          <div className="zrv-hebel-kopf"><b>{tt("Stellschrauben")}</b><small>{tt(wirkungDatumAn() ? QUER_WORTE.premiumKopf : "Was auf dieses Glied wirkt — und auf welche Glieder danach")}</small></div>
+           {quer ? (
+             <p className="zrv-quer" data-anker="zwilling.regler.glieder.quer">
+-              <b>{tt("Effekt auf die Kette")}</b>
+-              <span>{tt("+1 Pkt. hier bringt")} {quer.map((q) => `${signiert(q.pkt, tt("Pkt."))} ${tt("auf")} „${tt(q.label)}“`).join(" · ")}</span>
+-              <small>{tt("gerechnet aus den letzten 4 gemessenen Wochen")}</small>
++              <b>{tt(wirkungDatumAn() ? QUER_WORTE.premiumTitel : "Effekt auf die Kette")}</b>
++              <span>{wirkungDatumAn() ? querPktSatz(quer, signiert) : <>{tt("+1 Pkt. hier bringt")} {quer.map((q) => `${signiert(q.pkt, tt("Pkt."))} ${tt("auf")} „${tt(q.label)}“`).join(" · ")}</>}</span>
++              <small>{tt(wirkungDatumAn() ? QUER_WORTE.premiumFuss : "gerechnet aus den letzten 4 gemessenen Wochen")}</small>
+             </p>
+           ) : null}
+           {hebel.length ? (
+@@ -178,4 +178,4 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
+     </ReglerHuelle>
+   );
+ }
+-import { q6An } from "../q6/schalter.js"; import { wirkungGemessen } from "../q6/wirkung.js"; import { WirktAuf } from "../q6/WirktAuf.jsx"; import { wirkungDatumAn } from "../q6/wirkungDatum.js"; import { wirkungSatzDatiert } from "../q6/WirktAufDatiert.jsx"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur
++import { q6An } from "../q6/schalter.js"; import { wirkungGemessen } from "../q6/wirkung.js"; import { WirktAuf } from "../q6/WirktAuf.jsx"; import { wirkungDatumAn } from "../q6/wirkungDatum.js"; import { wirkungSatzDatiert, QUER_WORTE, querPktSatz } from "../q6/WirktAufDatiert.jsx"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur
+-- 
+2.43.0
+
