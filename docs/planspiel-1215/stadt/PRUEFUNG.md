@@ -1,11 +1,11 @@
 # Stadt 3D — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 06:28 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
-Couches présentes : kern, kette, netz, wechsel, zeit (fichiers : schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1320 (cliquables : 1316).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 06:34 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Couches présentes : kern, kette, netz, verbindung, wechsel, zeit (fichiers : schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-verbindung.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1320 (cliquables : 1316).
 
 ## Résumé
 
-**Éléments 914/914 · interactions 625/706 · scénarios 21/21 · hiérarchies 11/11 · phases 70/70 · mots obligatoires 27/30 · comptes 27/27 · erreurs console 0 · débordement aucun · plan 2D complet · FPS 1440 1.7.**
+**Éléments 914/914 · interactions 706/706 · scénarios 21/21 · hiérarchies 11/11 · phases 70/70 · mots obligatoires 30/30 · comptes 27/27 · erreurs console 0 · débordement aucun · plan 2D complet · FPS 1440 1.5.**
 
 Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.
 
@@ -21,9 +21,10 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Débordement horizontal 1440 hell | 0 | 0 | OK |
 | Débordement horizontal 390 hell | 0 | 0 | OK |
 | Débordement horizontal 390 dunkel | 0 | 0 | OK |
-| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 1.7 | LENT (rendu logiciel) |
-| Meshes et lignes dans la scène | < 3000 visé | 2981 (? 1 · kern 745 · kette 935 · netz 972 · wechsel 90 · zeit 238) | OK |
-| ZS.STAT (fusion des maillages immobiles par kern.js) | — | {"vorher":2599,"meshes":2382,"zeichnungen":2982} | info |
+| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 1.5 | LENT (rendu logiciel) |
+| fps à mesurer sur machine réelle (GPU) — vérifié à l'intégration (décision REPRISE) ; ici, une animation fautive s'arrête seule, sans erreur | ≥ 30 à 1440 | à mesurer | OUVERT |
+| Meshes et lignes dans la scène | < 3000 visé | 2982 (? 1 · kern 745 · kette 935 · netz 972 · verbindung 1 · wechsel 90 · zeit 238) | OK |
+| ZS.STAT (fusion des maillages immobiles par kern.js) | — | {"vorher":2599,"meshes":2382,"zeichnungen":2983} | info |
 | Clic sur une Wechselwirkung → panneau | ouvert | ww.1014 ouvert | OK |
 
 ## 2. Comptes
@@ -169,30 +170,30 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Groupe | Attendu | Trouvé | État |
 |---|---|---|---|
 | Regelkreis: Soll-Abstieg | 15 | 15 | OK |
-| Regelkreis: Ist-Messung | 16 | 15 | MANQUE 1 |
-| Regelkreis: geschlossene Schleife (K ch. 2) | 7 | 5 | MANQUE 2 |
-| Störung → … → Profil (Krankmeldung) | 24 | 19 | MANQUE 5 |
-| Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt | 17 | 16 | MANQUE 1 |
-| Vorsteuerung | 7 | 4 | MANQUE 3 |
-| Beobachter · Totzeit · Frische | 10 | 9 | MANQUE 1 |
+| Regelkreis: Ist-Messung | 16 | 16 | OK |
+| Regelkreis: geschlossene Schleife (K ch. 2) | 7 | 7 | OK |
+| Störung → … → Profil (Krankmeldung) | 24 | 24 | OK |
+| Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt | 17 | 17 | OK |
+| Vorsteuerung | 7 | 7 | OK |
+| Beobachter · Totzeit · Frische | 10 | 10 | OK |
 | Regelung (Schleife schließen) | 5 | 5 | OK |
-| Fristen | 5 | 3 | MANQUE 2 |
-| Profil, Kacheln, Tempo, Lernen | 8 | 6 | MANQUE 2 |
-| Kette: Bedingungen, Ausnahmen, Module | 19 | 14 | MANQUE 5 |
-| Handlungsketten | 19 | 17 | MANQUE 2 |
-| Netz: Struktur | 17 | 13 | MANQUE 4 |
+| Fristen | 5 | 5 | OK |
+| Profil, Kacheln, Tempo, Lernen | 8 | 8 | OK |
+| Kette: Bedingungen, Ausnahmen, Module | 19 | 19 | OK |
+| Handlungsketten | 19 | 19 | OK |
+| Netz: Struktur | 17 | 17 | OK |
 | Netz: Starten (134 startet) | 11 | 11 | OK |
-| Netz: Melden, weitergeben, schließen | 9 | 8 | MANQUE 1 |
-| Netz: Eskalation | 8 | 7 | MANQUE 1 |
-| Netz: Steuern, sehen, messen, lernen | 29 | 20 | MANQUE 9 |
-| Katalog → Profile (Verteilung) | 28 | 20 | MANQUE 8 |
-| Abwesenheit → Vertretung / Träger | 6 | 5 | MANQUE 1 |
-| Profilschleife: Ziel → Regel → Fakt → Ist | 8 | 2 | MANQUE 6 |
-| Regler: Simulationen | 15 | 11 | MANQUE 4 |
-| Autonomie → wer handelt | 14 | 9 | MANQUE 5 |
-| Anschlüsse: Assistenten ↔ Schleife | 43 | 30 | MANQUE 13 |
-| Module (Kap. 6): Wechselwirkungen in den Vierteln | 24 | 22 | MANQUE 2 |
-| Ein Klick verbindet (Planspiel) | 7 | 4 | MANQUE 3 |
+| Netz: Melden, weitergeben, schließen | 9 | 9 | OK |
+| Netz: Eskalation | 8 | 8 | OK |
+| Netz: Steuern, sehen, messen, lernen | 29 | 29 | OK |
+| Katalog → Profile (Verteilung) | 28 | 28 | OK |
+| Abwesenheit → Vertretung / Träger | 6 | 6 | OK |
+| Profilschleife: Ziel → Regel → Fakt → Ist | 8 | 8 | OK |
+| Regler: Simulationen | 15 | 15 | OK |
+| Autonomie → wer handelt | 14 | 14 | OK |
+| Anschlüsse: Assistenten ↔ Schleife | 43 | 43 | OK |
+| Module (Kap. 6): Wechselwirkungen in den Vierteln | 24 | 24 | OK |
+| Ein Klick verbindet (Planspiel) | 7 | 7 | OK |
 | Drähte (183) | 183 | 183 | OK |
 | Starter (8, Server ohne Browser) | 8 | 8 | OK |
 | Signal → Funktion (Register) | 38 | 38 | OK |
@@ -243,7 +244,7 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Phasen · planspiel | 5 | 5 | OK |
 | Phasen · schicht | 19 | 19 | OK |
 | Phasen · spaeter | 1 | 1 | OK |
-| Mots obligatoires (pflicht) dans la page ou un info() | 30 | 27 | MANQUE 3 |
+| Mots obligatoires (pflicht) dans la page ou un info() | 30 | 30 | OK |
 | Interdits / forme / règles (31) | — | — | à vérifier à l'œil |
 
 ## 6. Couche wechsel — interactions entre quartiers
@@ -420,102 +421,6 @@ Candidats : 166 · dessinés ici : 121 · déjà reliés par une autre couche (n
 | ww.1706 | I-0706 | Ablauf speist dieses Glied / diese … | abl.wochenplan_bestaetigung → g3 | chez kette |
 
 ## 7. Manques, par couche (avec suggestion)
-
-### kern — 22 point(s)
-
-- interaction I-0034 « handeln (menschliche Geste oder Motor, je nach Stufe) » (Regelkreis: geschlossene Schleife (K ch. 2)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0035 « Ereignisse der Module (Plan, Bestätigung, Durchführung, LN, Ist-Zeit, Dokumente, » (Regelkreis: geschlossene Schleife (K ch. 2)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0041 « unqualifizierte Abwesenheit → ‚Abwesenheit ungeklärt‘ (geschützt) » (Störung → … → Profil (Krankmeldung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0054 « 3 Ersatzleute sortiert, bestätigte Schichten unberührt » (Störung → … → Profil (Krankmeldung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0059 « Ereignis geht in die Historie (nie gelöscht) → Vorausblick-Fakten » (Störung → … → Profil (Krankmeldung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0083 « macht einen Fakt ‚dringend‘ (Sortierung) » (Vorsteuerung) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0086 « Störung → Regler → Handlung, bevor das Ist abweicht » (Vorsteuerung) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0113 « Übertragungsrate einer gewonnenen Stunde g → nachgelagerte Glieder » (Profil, Kacheln, Tempo, Lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0123 « übergibt die File (null = nicht gelesen) » (Kette: Bedingungen, Ausnahmen, Module) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0220 « Stufe 5 passt allein 3 Schwellen an (aufgabe_eskalation, nachtrag, nachweis) » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0232 « Glocke dispo:<profil> → Profile der Zeile heute » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0260 « Szenario ‚vertretung‘: Zeilen ohne Empfänger, Last je Profil vorher/nachher » (Abwesenheit → Vertretung / Träger) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0263 « veröffentlicht (deterministische id) → File → je Profil (Katalog + Vertretung) » (Profilschleife: Ziel → Regel → Fakt → Ist) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0270 « Fristen angekreuzt (bis 20) → heute vs simuliert je Modell » (Regler: Simulationen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0288 « schreibt seine Frist neu (Median, begrenzt) → Verlauf ‚von_profil zwilling‘ → Rü » (Autonomie → wer handelt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0315 « Rang der Kandidaten nach Wirkung (unterkunftFehlt, fahrtNachPlanaenderung, mater » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0316 « Achse ‚Notation‘ (Schlüssel aus: HR-Entscheidung) » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0325 « außerhalb der Skala » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0328 « Score, Lücken, schwächste Baustelle → Lage (Radar kurz) » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0336 « unverstandener Satz → pseudonymisiert → umformuliert ‚Verstanden als: …‘ ; nie e » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0369 « ‚Warum?‘ → Ursachenkette bis zum ersten Ereignis (LN verspätet ← Unterschrift fe » (Ein Klick verbindet (Planspiel)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0371 « Herkunft: jede Zahl → Tabelle, Datum, Filter » (Ein Klick verbindet (Planspiel)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-
-
-### wechsel — 59 point(s)
-
-- interaction I-0019 « LN akzeptiert/unterschrieben/abgeleitet → ja, sonst offen ; Etappen verteilen Gl » (Regelkreis: Ist-Messung) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0044 « sid / Baustelle+Tag / betroffen / Person » (Störung → … → Profil (Krankmeldung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0062 « Person ohne Konto → konto_fehlt je Schicht → Bedingung System in Std. → master » (Störung → … → Profil (Krankmeldung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0074 « sofort direkt, mit Glocke » (Ereignisse (Kap. 13): wer wird gleichzeitig benachrichtigt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0085 « Netz-Auto auf Zeile < 4 → ‚wartet auf Ja‘ » (Vorsteuerung) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0095 « Lesung > 30 Min. oder stumme Quelle → ‚veraltet‘ / ‚Quelle antwortet nicht‘ » (Beobachter · Totzeit · Frische) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0103 « wirksame Frist (präziseste Portée) für: Schritte der Abläufe, Vorwarnung, Ziele, » (Fristen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0104 « ‚im Takt‘ vs verspätet » (Fristen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0112 « Karte ‚neues Soll vorgeschlagen‘ (nie allein angewendet) » (Profil, Kacheln, Tempo, Lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0119 « blockiert_h → Gewicht des Bedingungs-Profils » (Kette: Bedingungen, Ausnahmen, Module) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0120 « Klick öffnet die Ansicht des Moduls (onGehZu: plan, unbest, dokumente, unterkunf » (Kette: Bedingungen, Ausnahmen, Module) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0126 « ‚Warum?‘ baut die Ursachenkette bis zur Schicht und ihrem Stand in der Kette » (Kette: Bedingungen, Ausnahmen, Module) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0131 « hält alle Benachrichtigungen zurück (‚N stumm‘) » (Kette: Bedingungen, Ausnahmen, Module) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0143 « Zeile ≥ 3: vom einzigen Ja gedeckt ; ≥ 4: allein → zwilling_autonomie_verlauf » (Handlungsketten) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0152 « kette_schritt_wartet » (Handlungsketten) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0156 « Abwesenheit (Fenster, Status, ‚Kann nicht‘) macht abwesend → Wechsel zur Vertret » (Netz: Struktur) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0157 « zwilling_verteil_profile → Träger des Netzes » (Netz: Struktur) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0168 « Katalogzeile ankert Modell/Regel/Glocke/Ereignis → Empfängerprofile » (Netz: Struktur) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0169 « Recht zu schließen: Träger ODER Profil der Zeile ODER Vertretung ; nie Paie/Geld » (Netz: Struktur) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0189 « erlischt, wenn ihr Fakt weg ist » (Netz: Melden, weitergeben, schließen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0195 « Digest 7 Uhr / still / Ruhezeiten ; Eskalation ≥ 3 klingelt immer » (Netz: Eskalation) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0198 « Stufe je Ablauf/Etappe/Signal/Geste → gedeckelt (Schutz, stufe_max, netz:stufen_ » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0203 « Domäne Abläufe ≥ 4 → Netz-Autopilot » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0206 « Stufe 1 / Einspruch Stufe 2 → Ausführen / Ablehnen / Nicht mehr verfolgen » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0209 « offene Etappen des Netzes in die eine File kopiert → Kompass / Lage / Band » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0212 « vorbereitet bei Fälligkeit (15 Min.) → ‚wartet_auf_ja‘ → Konto Ja/Nein » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0216 « Vorschlag → annehmen → neue feste Aufgabe der Funktion » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0224 « echter Ablauf vs Modell, ‚Warum?‘ → Ablauf-Kontrolle » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0226 « zwilling-kette-woche-mahnen (6:23 Werktage) » (Netz: Steuern, sehen, messen, lernen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0230 « Regel / Netz-Signal → dieselbe Zeile (anker art regel) » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0231 « Modell / Kettenschritt (modell, kette#n) → Zeile → Profil der Etappe » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0236 « eig-Zeile: nur GF darf ändern » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0239 « Zeile → Fachprofil (Kraftstoff → Kraftstoff, LN → LNB, Planung → EL) » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0240 « anderswo betroffene Profile (Material für LN, Unterkunft bei Planänderung, FG be » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0248 « MA/Sakra behalten ihre Akte ; Gemeldetes geht ans Büro » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0254 « eine Benachrichtigung je Ereignis und Profil, gruppiert, erlischt allein, wenn d » (Katalog → Profile (Verteilung)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0261 « Ziel → Liste der Regeln » (Profilschleife: Ziel → Regel → Fakt → Ist) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0262 « der Browser misst → Fakt <regel>:<key> (Titular, Frist, Schlussbedingung) » (Profilschleife: Ziel → Regel → Fakt → Ist) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0264 « Fakten je Regel → erreicht / Abweichung ; nicht erhaltene Regel auf der ganzen F » (Profilschleife: Ziel → Regel → Fakt → Ist) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0266 « Fakt trägt Stunden oder 8 Std. geschätzt (einmal gezählt) » (Profilschleife: Ziel → Regel → Fakt → Ist) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0267 « Aktion nennt ihre Katalogzeile → echte Geste des Moduls » (Profilschleife: Ziel → Regel → Fakt → Ist) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0271 « annehmen: GENAU das Simulierte (PT409 wenn Basis geändert) » (Regler: Simulationen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0276 « n Personen einer Funktion aus dem Plan → Geplant/Bestätigt vorher/nachher, Schic » (Regler: Simulationen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0277 « Stunden/Schichten entfernt, Personen frei, LV, Unterkunft, Fahrzeuge » (Regler: Simulationen) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0285 « bezifferte Optionen » (Autonomie → wer handelt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0286 « vom gemeinsamen Ja gedeckt (Josan-Auftrag, Kette, Band handeln) » (Autonomie → wer handelt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0290 « übersetzt 1/2/4/4 » (Autonomie → wer handelt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0291 « Wahl 1–5 global/Bereich + ‚Ja, so einstellen‘ → alle Aktionszeilen außer Paie un » (Autonomie → wer handelt) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0323 « Zeile eb9e8e1432 ‚Vom Server vorbereitet‘ Stufe 4 → ohne Warten » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0327 « Fakten ‚angenommen und erledigt‘ + bestätigtes Ist → Gerettete Stunden » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0330 « Gewicht, beste Aktion, ‚Warum?‘ » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0332 « in der Lage montiert (ein Empfang) » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0334 « zwei Stimmen nebeneinander (‚Josan denkt mit‘ und Zwilling-Band) » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0335 « zwei Leitstände nebeneinander (Netz und Zwilling) » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0337 « Josan liest/handelt auf Planungsassistent, Erfahrung, Ketten, Relais » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0338 « Entscheidungs-File nährt 10 Abnehmer » (Anschlüsse: Assistenten ↔ Schleife) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0351 « Checkliste/Unterweisung/Aushang ungelesen → Bedingung rot vor der Schicht » (Module (Kap. 6): Wechselwirkungen in den Vierteln) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0363 « NK ↔ Ursache ; Wirksamkeit gemessen (kehrt die Abweichung wieder?) » (Module (Kap. 6): Wechselwirkungen in den Vierteln) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-- interaction I-0370 « Faden des Objekts: die ganze Geschichte einer Person, Schicht, eines Projekts » (Ein Klick verbindet (Planspiel)) — bouts trouvés mais non reliés : ajouter l'id d'en face dans bezug()
-
-
-### toutes — 3 point(s)
-
-- mot obligatoire « gleicher Nenner ; sagen, was gezählt wird (Posten, Blöcke, Stunden) » introuvable (Abdeckung (Korrektur 7))
-- mot obligatoire « 4 gebraucht, 2 frei — 2 fehlen ; Singular ‚1 Person‘ » introuvable (Machbarkeit Material)
-- mot obligatoire « die Ruhezeit wird innerhalb der Kalenderwoche geprüft » introuvable (Machbarkeit (Korrektur 15))
-
 
 ## 8. Captures
 
@@ -974,3 +879,15 @@ Mesuré (couches du 15.12, 07:30) : 192 étiquettes visibles avec les 4 Ebenen p
 
 - `A.gewicht(profil)` : prêt, mais `daten.json` n'a pas encore `gewichte` (il faut que `scripts/planspiel-1215/zahlen.mjs` appelle `profilSollAusGesamt` du code). Aujourd'hui `null` = « nicht gelesen ».
 - Droits réels par utilisateur : la maquette prend le profil du Blick.
+
+
+## 10. Abweichungen — le code fait foi (décision REPRISE), avec un repère « Konzept: … » sur l'élément
+
+| Élément | Concept v3 | Code (dessiné) |
+|---|---|---|
+| `anschl.1` · raccordement 1 (les deux mondes) | en pointillé | en plein : relié (zustand.js, `zwilling:ein_zustand_1213`) |
+| `zeit.montag` · lundi 05:43 | une seule carte vers l'Einsatzleitung | une exception avec 2 à 3 options (ausnahmen.js) |
+| `sicht.leitstand` · Blick Leitstand | une alerte sans action n'est pas montrée | elle reste visible, avec « In die Aufgabenliste » (ausnahmen.js:82) |
+| `ber.*` « Leitung » et « Zwilling » | Bereiche « Wochenplan & Zentrale » et « Terrain » | Bereiche du code (MODUL_KARTE) ; le Terrain est un quartier à part (`ter`) |
+| ch. 8 | les grands groupes (références) | Vorbilder, nicht dargestellt — aucun nom ni logo de marque |
+| `A.gewicht` · poids d'un profil | une épaisseur de fil | lu par le même moteur (profilSollAusGesamt), mais sans valeur d'or au registre Z : affiché « nicht gelesen » |
