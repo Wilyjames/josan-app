@@ -1,6 +1,6 @@
 # Planspiel-Maquette — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 12:47 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 13:12 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
 Couches présentes : essenz, kern, kette, netz, verbindung, wechsel, zeit (fichiers : schicht-essenz.js, schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-stell.js, schicht-verbindung.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1320 (cliquables : 1316).
 
 ## Résumé
@@ -949,3 +949,16 @@ Demande de la Chefin : le schéma ne doit pas être seulement une lecture, mais 
 - **Banc (§0)**, 390 et 1440 : éléments 914/914 · interactions 706/706 · scénarios 21/21 · réglages 1270/1270 ouverts par clic (860 réglés, enregistrés puis annulés ; 151 refusés par une règle ; 259 sous cadenas ; reste 0 dans le moteur de l'exercice) · console 0 · débordement 0.
 - **Trous connus (non inventés).** Les noms allemands affichés des 53 Abläufe, 17 Funktionen, 251 étapes et 46 signaux ne sont pas dans le dépôt : la maquette montre le code, avec la mention « nicht belegt ». L'état réel des clés en production n'est pas lisible : « nicht gelesen ». La colonne « simuliert » n'est pas calculée dans l'Übungswelt.
 - OUVERT : fluidité sur une machine réelle ; Zeitregler (Vorwoche / Woche / nächste) pas encore branché sur des boutons en 2D.
+
+### V18 (15.12.) — « Läuft allein » : les 5 niveaux sur le dessin, tous les Abläufe en circulation
+
+- **Demande de la Chefin.** Voir les 5 niveaux d'autonomie ; voir comment tout roule seul, tous les Abläufe reliés, selon le niveau réglé ; régler sur le dessin ; voir l'effet ; moins chargé ; compréhensible sans être expert.
+- **Nouvel angle « Läuft allein ».** Une jauge à 5 crans sur la tour du Zwilling, avec un mot simple par cran (meldet nur · schlägt vor · fragt dich · macht selbst · lernt dazu) et la phrase de l'app dessous. Les 10 Bereiche au pied du dessin, chacun avec ses 5 crans (« wie überall » ou sa propre Stufe). Lohn : cadenas, Stufe 1, pas de réglage. Les deux clés « Autopilot » et « Autopilot · Netz » en interrupteurs. Rien n'est enregistré sans « Ja, so einstellen » (règle de l'app). Stufe 5 : refus réel « Stufe 5 ist noch nicht freigegeben. ».
+- **Circulation.** Un dossier par Ablauf (53, erfunden), sur ses vraies étapes, Abteilungen et délais. Règle lue dans l'app : dès Stufe 4 le Bereich agit seul, à 3 il prépare et attend un Ja, jusqu'à 2 il propose. Compteurs : étapes sans toi, en attente, libérées par toi. Un « Ja » se donne dossier par dossier. Clic sur une Abteilung : ce qui y attend et les Abläufe qui y passent. Clic sur un point : le trajet du dossier.
+- **Honnêteté.** Tant que les deux clés sont éteintes, le point est en pointillé et l'état dit « liefe allein · Autopilot aus ». Ce qui a été exécuté aujourd'hui dans l'app : « nicht gelesen ». Lohn n'est pas joué : le dossier y reste gris un moment, sans bouton.
+- **Simplification tenue pour l'exercice.** Le niveau d'une étape d'Ablauf = Stufe du Bereich « Abläufe & Netz », sinon la Stufe générale. Les Stufen 0–3 du Netz par Ablauf et les butées par ligne ne sont pas jouées ici (elles restent dans « Einstellen »).
+- **Régler sur le schéma.** Le schéma d'un bâtiment porte une bande « Hier einstellen » : jusqu'à 4 réglages simples, − / +, refus du moteur affiché, suite affichée (« Mitgezogen », « Wirkt auf »), « Rückgängig ».
+- **Entrée simple de « Einstellen ».** Sept questions (« Was willst du tun? ») au lieu de la liste des 1270 ; la liste entière reste derrière un bouton.
+- **Banc (§0)**, 390 et 1440, sur l'état publié : éléments 914/914 · interactions 706/706 · scénarios 21/21 · réglages 1270/1270 · « Läuft allein » : 5 crans, 10 Bereiche, 2 clés, 53 dossiers, une Stufe réglée puis effacée, refus Stufe 5 · console 0 · débordement 0. `essenz-pruefen.cjs` : 130 parcours, 695 étapes, 0 erreur, aux deux tailles (avant le dernier changement de mots).
+- **Ce qui manque encore sur le dessin** : `stadt/LUECKEN-BILD.md` (relevé écran par écran, 25 manques classés). Faits en V18 : n° 1, 2, 4 (file d'attente), 21 (Abläufe en cours). Restent notamment : Soll à chaque halte, Bedingungen, Vertretung dessinée, Fristen à leur place, état du Netz, Zeitraum, Ausnahmen avec options, Mein Zwilling du jour.
+- OUVERT : « écrire dans l'app » = programmation de production, décision demandée à REPRISE, rien de programmé. Sur téléphone, les onglets couvrent le haut du dessin : la jauge est doublée dans le panneau. Fluidité sur une machine réelle non mesurée.

@@ -296,7 +296,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   function fxAlarm(von, nach) { const a = ort(von), b = ort(nach); if (!a || !b) return; const d = bogen(a, b, 150); el("path", { d, fill: "none", stroke: "#FF5A4E", "stroke-width": 10, "stroke-opacity": 0.4, filter: "url(#e2-weich)" }, FXG); const t = el("path", { d, fill: "none", stroke: "#FF8A80", "stroke-width": 3, "stroke-dasharray": "10 7", filter: "url(#e2-glut)" }, FXG); let alt = 0; FX.push((dt) => { alt += dt; t.setAttribute("stroke-dashoffset", (-alt * 60).toFixed(1)); t.setAttribute("opacity", 0.7 + 0.3 * Math.sin(alt * 6)); }); }
   // l'horloge du dessin : les heures roulent, le goulot pulse, les symboles bougent
   let zeit = 0, letzte = 0;
-  function schleife(t) { requestAnimationFrame(schleife); const dt = Math.min(0.1, (t - letzte) / 1000 || 0); letzte = t; if (!SVG || !RAHMEN || RAHMEN.offsetParent === null || document.hidden) return; if (RUHE) return; zeit += dt; STUNDEN(zeit); SCHIMMER(zeit); if (KREIS) KREIS(zeit); if (ALLES) ALLES(zeit); if (VERKEHR) VERKEHR(zeit);
+  function schleife(t) { requestAnimationFrame(schleife); const dt = Math.min(0.1, (t - letzte) / 1000 || 0); letzte = t; if (!SVG || !RAHMEN || RAHMEN.offsetParent === null || document.hidden) return; if (SELBST) { try { SELBST(RUHE ? dt * 0.999 : dt); } catch (e) { /* */ } } if (RUHE) return; zeit += dt; STUNDEN(zeit); SCHIMMER(zeit); if (KREIS) KREIS(zeit); if (ALLES) ALLES(zeit); if (VERKEHR) VERKEHR(zeit);
     const w = Math.sin(zeit * 3.2); SVG.querySelectorAll(".e2-puls").forEach((p) => { p.setAttribute("rx", 34 + 8 * w); p.setAttribute("ry", 17 + 4 * w); p.setAttribute("opacity", 0.55 + 0.4 * w); }); const bk = SVG.querySelector(".e2-bake"); if (bk) bk.setAttribute("opacity", Math.sin(zeit * 2.2) > 0 ? 1 : 0.25);
     for (const f of FX) { try { f(dt); } catch (e) { /* un symbole ne casse jamais le dessin */ } } }
   // mise en lumière : seuls les éléments de l'étape restent pleins
@@ -443,6 +443,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   const SYMBOL = { stunde: ["g-stunde", "Stunde"], zug: ["g-zug", "Ablauf"], signal: ["g-signal", "Signal"], blitz: ["g-blitz", "Störung"], karte: ["g-karte", "Entscheidung"], hand: ["g-hand", "Zwilling handelt"], puls: ["g-puls", "Hier hakt es"], mint: ["g-mint", "gemessen"], grau: ["g-grau", "nicht gemessen"], punkt: ["g-punkt", "noch nicht programmiert"] };
   const BW = {
     stunden: { t: "Stunden", titel: "Die Kette der Stunde", leg: ["stunde", "mint", "grau", "puls"], satz: () => { const k = A.kette(), lg = A.goldwert ? A.goldwert("Z-MON-04") : null; return `Jede Stunde fährt von „${A.glied(1).label}“ bis „${A.glied(7).label}“. ${lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`} · es hakt bei „${A.glied(k.engpass).label}“.`; } },
+    selbst: { t: "Läuft allein", titel: "Alles läuft · nach deiner Stufe", leg: [], satz: () => `${A.ablaeufe().length} Abläufe fahren zugleich durch die Abteilungen. Die Stufe oben am Zwilling bestimmt, was er selbst macht und was auf dich wartet. Stelle sie im Bild um und sieh, was sich ändert.` },
     stoerung: { t: "Störungen", titel: "Eine Störung trifft", leg: ["blitz", "signal", "karte", "hand", "zug", "punkt"], satz: () => "Wähle eine Störung. Du siehst, wo sie trifft, wer es erfährt und was der Zwilling vorschlägt. Er handelt erst nach deinem Ja." },
     ablauf: { t: "Abläufe", titel: "Ein Ablauf fährt", leg: ["zug", "punkt"], satz: () => "Ein Ablauf ist ein Dossier: es fährt als Zug von Abteilung zu Abteilung, jede mit ihrer Frist." },
     zwilling: { t: "Zwilling handelt", titel: "Der Zwilling handelt", leg: ["hand", "punkt"], satz: () => "Was der Zwilling selbst ausführen kann. Jeder Schritt braucht dein Ja; ein Ja für alle gibt es nicht." },
@@ -453,7 +454,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     alles: { t: "Alles", titel: "Der ganze Zwilling", leg: [], satz: () => { const F = familien(); return `${Object.values(F).reduce((a, l) => a + l.length, 0)} Elemente in ${Object.keys(F).length} Familien. Wähle einen Bereich: du siehst, womit er verbunden ist. Dann eine Familie, dann ein Element. Oder suche direkt.`; } },
     regelkreis: { t: "Regelkreis", titel: "Der Regelkreis", leg: ["signal", "blitz", "hand"], satz: () => "Messen, vergleichen, handeln, wieder messen: so hält der Zwilling die Kette am Ziel. Löse eine Störung aus und entscheide selbst." },
   };
-  function blickwinkel(name) { if (!BW[name]) return; if (LAUF) { LAUF = null; clearTimeout(timer); fxLeeren(); fokus(null); zustandZeigen(null); } innenZu(); bw = name; Object.keys(BW).forEach((k) => SVG.classList.toggle(`bw-${k}`, k === name)); if (name !== "alles" || alBer != null) { alBer = null; alFam = null; alSuche = ""; const q = SVG.querySelector("#e2-alquer"); if (q) q.textContent = ""; SVG.querySelectorAll("[data-al]").forEach((g) => g.classList.remove("aus")); } zeichneWahl(); }
+  function blickwinkel(name) { if (!BW[name]) return; if (LAUF) { LAUF = null; clearTimeout(timer); fxLeeren(); fokus(null); zustandZeigen(null); } innenZu(); bw = name; Object.keys(BW).forEach((k) => SVG.classList.toggle(`bw-${k}`, k === name)); if (name !== "alles" || alBer != null) { alBer = null; alFam = null; alSuche = ""; const q = SVG.querySelector("#e2-alquer"); if (q) q.textContent = ""; SVG.querySelectorAll("[data-al]").forEach((g) => g.classList.remove("aus")); } if (name === "selbst") { slStart(); kamera(["zw.tuerme"]); } else if (SELBST) { slStopp(); zustandZeigen(null); } zeichneWahl(); if (name === "selbst") slStand(); }
   function oberflaeche() {
     const b = document.querySelector("#zs-buehne"); if (!b || b.querySelector(".es-ui")) return;
     UI = document.createElement("div"); UI.className = "es-ui"; b.appendChild(UI);
@@ -462,7 +463,11 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
       e.stopPropagation();
       if (d.bw) { stT = null; stG = null; stK = null; stNeu = null; stOrt = null; stVerlauf = false; stNein = ""; stQ = ""; return blickwinkel(d.bw); }
       if (d.stellort) return stOeffnen(d.stellort);
+      if (d.is) return innenSetzen(d.is, d.iv, d.von);
+      if (d.isz !== undefined) { if (MOTOR.v[0]) stZurueck(MOTOR.v[0].nr); isOk = ""; isNein = ""; stBild(null); return innen(d.von); }
       if (d.geste) { const nm = (schichtInfo(d.von) || {}).name || d.von; return starten(`${d.geste === "warum" ? "Warum?" : d.geste === "verlauf" ? "Verlauf" : "Und wenn?"} · ${nm}`, gesteSchritte(d.geste, d.von)); }
+      if (bw === "selbst" && slKlick(d)) return;
+      if (d.salle !== undefined) { stAlle = !stAlle; return zeichneWahl(); }
       if (bw === "einstellen" && stKlick(d)) return;
       if (d.ev) { const ev = A.stadt().konzept.ereignisse.find((x) => x.id === d.ev); return starten(`Störung · ${ev.t}`, stoerungSchritte(ev), "bs.B"); }
       if (d.abl) { const a = A.ablaeufe().find((x) => x.id === d.abl); return starten("Ablauf", ablaufSchritte(a, true)); }
@@ -487,12 +492,15 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     };
     UI.addEventListener("click", klick); RAHMEN.addEventListener("click", (e) => {
       const mehr = e.target.closest(".e2-mehr"); if (mehr) { e.stopPropagation(); return innen(mehr.dataset.von, mehr.dataset.gruppe); }
+      const sk = e.target.closest("[data-sl]"); if (sk) { e.stopPropagation(); return slSetzen(sk.dataset.sl); }
+      const zg = e.target.closest("[data-zug]"); if (zg) { e.stopPropagation(); const z = slZ[+zg.dataset.zug]; if (z) { slAbl = z.a.id; slWegZeigen(); zeichneWahl(); slStand(); } return; }
+      const sn = bw === "selbst" && !INNEN ? e.target.closest(".e2n[data-e^=\"prof.\"], .e2n.lohn") : null; if (sn && !sn.closest("button")) { e.stopPropagation(); slOrt = sn.dataset.e; slAbl = null; slWegZeigen(); zeichneWahl(); slStand(); return; }
       const qr = e.target.closest("g.e2-quer"); if (qr) { e.stopPropagation(); return querListe(+qr.dataset.qa, +qr.dataset.qb); }
       const bn = e.target.closest("g.e2-ber"); if (bn) { e.stopPropagation(); return alWahl(alBer === +bn.dataset.bn ? null : +bn.dataset.bn); }
       const kn = e.target.closest(".e2n[data-k], [data-innen]"); if (kn && !kn.closest("button") && bw === "einstellen" && !INNEN && (stFuer(kn.dataset.k || "").length || stHierher(kn.dataset.k || "").length)) { e.stopPropagation(); return stOeffnen(kn.dataset.k); }
       if (kn && !kn.closest("button")) { e.stopPropagation(); return innen(kn.dataset.innen || kn.dataset.k); }   // un nœud : son schéma s'ouvre
       klick(e); });
-    RAHMEN.addEventListener("keydown", (e) => { const kn = e.target.closest && e.target.closest(".e2n[data-k]"); const qr = e.target.closest && e.target.closest("g.e2-quer"); if (qr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return querListe(+qr.dataset.qa, +qr.dataset.qb); } const mehr = e.target.closest && e.target.closest(".e2-mehr"); if (mehr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return innen(mehr.dataset.von, mehr.dataset.gruppe); }
+    RAHMEN.addEventListener("keydown", (e) => { const sk = e.target.closest && e.target.closest("[data-sl], [data-zug]"); if (sk && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return sk.dispatchEvent(new MouseEvent("click", { bubbles: true })); } const kn = e.target.closest && e.target.closest(".e2n[data-k]"); const qr = e.target.closest && e.target.closest("g.e2-quer"); if (qr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return querListe(+qr.dataset.qa, +qr.dataset.qb); } const mehr = e.target.closest && e.target.closest(".e2-mehr"); if (mehr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return innen(mehr.dataset.von, mehr.dataset.gruppe); }
       const bn = e.target.closest && e.target.closest("g.e2-ber"); if (bn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return alWahl(alBer === +bn.dataset.bn ? null : +bn.dataset.bn); }
       if (kn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); innen(kn.dataset.innen || kn.dataset.k); } if (e.key === "Escape" && INNEN) { e.stopPropagation(); innenZu(); } });
     ganzeStadt(false); blickwinkel("stunden");
@@ -510,7 +518,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   }
   const MOTOR = (() => { let m = { w: {}, v: [] }; try { const r = JSON.parse(localStorage.getItem("planspiel-motor-1215b") || "null"); if (r && r.w && Array.isArray(r.v)) m = r; } catch (e) { /* ohne Speicher */ } return m; })();
   Z.MOTOR = MOTOR; const motorMerken = () => { try { localStorage.setItem("planspiel-motor-1215b", JSON.stringify(MOTOR)); } catch (e) { /* ohne Speicher */ } };
-  let stT = null, stG = null, stK = null, stNeu = null, stOrt = null, stNein = "", stVerlauf = false, stRw = null, stRolle = "chefin", stQ = "", stMehr = false, stGespielt = false;
+  let stT = null, stG = null, stK = null, stNeu = null, stOrt = null, stNein = "", stVerlauf = false, stRw = null, stRolle = "chefin", stQ = "", stMehr = false, stGespielt = false, stAlle = false;
   const stKey = (s) => (s.rw.length > 1 && stRw && stRw !== s.rw[0] ? `${s.k}@${stRw}` : s.k);
   const stHat = (s) => Object.keys(MOTOR.w).some((k) => k === s.k || k.startsWith(`${s.k}@`));
   const stWert = (s, key) => { const k = key || stKey(s); return Object.prototype.hasOwnProperty.call(MOTOR.w, k) ? MOTOR.w[k] : k === s.k ? s.s : null; };
@@ -589,7 +597,11 @@ ${zu ? "" : `<label class="es-suche"><span>${s.netz ? "Grund (nötig, 3 bis 300 
     if (stG) return pool.map(zeile).join("");
     const zeig = (name, l, attr) => { const n = geaendert(l), zu = l.every((s) => s.art === "sperre" || s.zu); return `<button ${attr}><i class="es-p ${zu ? "" : n ? "gold" : "mint"}"></i>${esc(name)}<small>${l.length}${n ? ` · ${n} geändert` : zu ? " · Schloss" : ""}</small></button>`; };
     if (stT) return [...new Set(pool.map((s) => s.g))].map((g) => zeig(g, pool.filter((s) => s.g === g), `data-sg="${esc(g)}"`)).join("");
-    return [...new Set(B.map((s) => s.t))].map((t) => zeig(t, B.filter((s) => s.t === t), `data-sthema="${esc(t)}"`)).join("");
+    const themen = [...new Set(B.map((s) => s.t))].map((t) => zeig(t, B.filter((s) => s.t === t), `data-sthema="${esc(t)}"`)).join("");
+    if (stOrt || stAlle) return (stOrt ? "" : `<button data-salle>← Zurück zu den Fragen</button>`) + themen;
+    // l'entrée simple : une question, pas 1270 réglages
+    const FRAGEN = [["Wie selbstständig soll er arbeiten?", null, "5 Stufen"], ["Ein Ziel (Soll) ändern", "Soll"], ["Eine Frist ändern", "Fristen"], ["Wer macht was, wer vertritt wen?", "Profile und Vertretung"], ["Wer bekommt welche Meldung?", "Verteilung"], ["Einen Ablauf einstellen", "Netz und Abläufe"], ["Etwas ein- oder ausschalten", "Schalter"]];
+    return `<p class="es-leer">Was willst du tun?</p>` + FRAGEN.map(([f, t, k]) => (t ? `<button data-sthema="${esc(t)}"><i class="es-p mint"></i>${esc(f)}<small>${B.filter((s) => s.t === t).length}</small></button>` : `<button data-bw="selbst"><i class="es-p gold"></i>${esc(f)}<small>${k}</small></button>`)).join("") + `<p class="es-leer">Oder tippe im Bild auf ein Gebäude: du siehst nur seine Einstellungen.</p><button data-salle><i class="es-p"></i>Alle Einstellungen nach Thema<small>${B.length}</small></button>`;
   }
   const stBasis = () => (stOrt ? stellKatalog().filter((s) => s.ort.includes(stOrt) || s.el === stOrt) : stellKatalog());
   function stKlick(d) {
@@ -614,6 +626,119 @@ ${zu ? "" : `<label class="es-suche"><span>${s.netz ? "Grund (nötig, 3 bis 300 
   }
   function stOeffnen(id) { blickwinkel("einstellen"); stT = null; stG = null; stK = null; stNeu = null; stVerlauf = false; stQ = ""; stOrt = id; fokus([id, "zw.tuerme"]); zeichneWahl(); }
 
+  // ---------- Läuft allein : tous les Abläufe en circulation, selon le degré d'autonomie réglé sur le dessin ----------
+  // Les 5 niveaux, les 10 Bereiche, le verrou Lohn et les deux clés Autopilot viennent du relevé (ZS_STELL : selbst.*, autopilot.*).
+  // Règle lue dans l'app : « ab Stufe 4 handelt ein Bereich selbst, bei 3 bereitet er vor und wartet auf ein Ja, bis 2 schlägt er vor ».
+  // Les dossiers qui roulent sont des exemples (erfunden) : un par Ablauf, sur ses vraies étapes, ses vraies Abteilungen et ses vrais délais.
+  let SELBST = null, slG = null, slZ = [], slLauf = true, slOrt = null, slAbl = null, slNeu = null, slNein = "", slTakt = 1, slSig = "", slUhr = 0;
+  const slZahl = { allein: 0, du: 0 };
+  const SL_WORT = ["", "meldet nur", "schlägt vor", "fragt dich", "macht selbst", "lernt dazu"];
+  const SL_MODUS = ["", "informiert dich", "schlägt vor", "wartet auf dein Ja", "macht es selbst", "macht es selbst und lernt"];
+  const slS = (k) => stellKatalog().find((x) => x.k === k);
+  const slNum = (k) => { const s = slS(k), v = s ? stWert(s, s.k) : null; return typeof v === "number" ? v : null; };
+  const slGlobal = () => slNum("selbst.global") || 4;
+  const slStufe = () => slNum("selbst.bereich.ablaeufe") || slGlobal();
+  const slAn = (k) => { const s = slS(k), v = s ? stWert(s, s.k) : null; return v === true || v === "an"; };
+  const slSchluessel = () => slAn("autopilot.meister") && slAn("autopilot.domaene.netz");
+  const slBereiche = () => stellKatalog().filter((s) => /^selbst\.bereich\./.test(s.k));
+  const slName = (a) => { const i = schichtInfo(`abl.${a.id}`); return (i && i.name) || a.id; };
+  const slPunkt = (id) => { const p = P.get(id); if (!p) return null; return id === "zw.tuerme" ? { x: p.x, y: p.y - 40 } : { x: p.x, y: p.y }; };
+  function slStart() {
+    if (!slG) { slG = el("g", { id: "e2-selbst" }); SVG.insertBefore(slG, SVG.querySelector("#e2-zustand")); }
+    slG.innerHTML = `<g id="e2-sl-netz"></g><g id="e2-sl-weg"></g><g id="e2-sl-zug"></g><g id="e2-sl-ber"></g><g id="e2-sl-skala"></g>`;
+    const netz = slG.querySelector("#e2-sl-netz"), zg = slG.querySelector("#e2-sl-zug"), kanten = new Map();
+    slZ = A.ablaeufe().map((a, n) => { const halte = a.schritte.map((s) => { const p = abtVon(s.f); return p && hat(p) ? { id: `prof.${p}`, lohn: p === "lohn", frist: s.frist, nr: s.nr } : { id: null, frist: s.frist, nr: s.nr }; });
+      let vor = "zw.tuerme"; halte.forEach((h) => { if (!h.id) return; if (h.id !== vor) { const k = [vor, h.id].sort().join("|"); kanten.set(k, (kanten.get(k) || 0) + 1); } vor = h.id; });
+      const c = el("circle", { r: 5, class: "e2-sl-z", "data-zug": n, tabindex: 0, role: "button", "aria-label": `Dossier · ${slName(a)}`, opacity: 0 }, zg);
+      return { n, a, halte, c, i: -1, ph: "pause", t: n * 0.45, von: null, x: 0, y: 0, lauf: 0 }; });
+    kanten.forEach((z, k) => { const [a, b] = k.split("|").map(slPunkt); if (!a || !b) return; el("path", { d: slBogen(a, b), fill: "none", stroke: "#7FE3FF", "stroke-opacity": Math.min(0.5, 0.1 + z * 0.035).toFixed(2), "stroke-width": Math.min(4, 0.8 + z * 0.22).toFixed(1) }, netz); });
+    slZahl.allein = 0; slZahl.du = 0; slSig = ""; slSkala(); SELBST = slTick;
+  }
+  function slStopp() { SELBST = null; if (slG) slG.textContent = ""; slZ = []; slNeu = null; slNein = ""; slOrt = null; slAbl = null; }
+  const slBogen = (a, b) => `M${a.x.toFixed(1)} ${a.y.toFixed(1)}Q${((a.x + b.x) / 2).toFixed(1)} ${((a.y + b.y) / 2 - 46).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  const slAuf = (a, b, t) => { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 46, u = 1 - t; return { x: u * u * a.x + 2 * u * t * mx + t * t * b.x, y: u * u * a.y + 2 * u * t * my + t * t * b.y }; };
+  function slWeiter(z) { z.i += 1; while (z.i < z.halte.length && !z.halte[z.i].id) z.i += 1; if (z.i >= z.halte.length) { z.ph = "ende"; z.t = 1.6; return; } const ziel = slPunkt(z.halte[z.i].id); if (z.von && Math.abs(z.von.x - ziel.x) < 1 && Math.abs(z.von.y - ziel.y) < 1) return slAnkunft(z); z.ph = "fahrt"; z.t = 0; }
+  function slAnkunft(z) { const h = z.halte[z.i]; z.von = slPunkt(h.id); z.x = z.von.x; z.y = z.von.y; if (h.lohn) { z.ph = "lohn"; z.t = 3; } else if (slStufe() >= 4) { z.ph = "halt"; z.t = 0.9; slZahl.allein += 1; } else z.ph = "wartet"; }
+  function slJa(z) { if (!z || z.ph !== "wartet") return; slZahl.du += 1; z.ph = "halt"; z.t = 0.35; z.ja = true; }
+  function slTick(dt) {
+    if (!slZ.length) return; const d = slLauf ? dt * slTakt : 0, L = slStufe(), key = slSchluessel(), reihe = {};
+    slZ.forEach((z) => {
+      if (z.ph === "pause") { z.t -= d; if (z.t <= 0) { z.lauf += 1; z.i = -1; z.von = slPunkt("zw.tuerme"); z.ja = false; slWeiter(z); } }
+      else if (z.ph === "fahrt") { z.t += d / 2.4; const p = slAuf(z.von, slPunkt(z.halte[z.i].id), Math.min(1, z.t)); z.x = p.x; z.y = p.y; if (z.t >= 1) slAnkunft(z); }
+      else if (z.ph === "halt" || z.ph === "lohn") { z.t -= d; if (z.t <= 0) { z.ja = false; slWeiter(z); } }
+      else if (z.ph === "wartet") { if (L >= 4) { z.ph = "halt"; z.t = 0.6; slZahl.allein += 1; } }
+      else if (z.ph === "ende") { z.t -= d; if (z.t <= 0) { z.ph = "pause"; z.t = 2.5; } }
+      let x = z.x, y = z.y; const c = z.c, wahl = slAbl === z.a.id;
+      if (z.ph === "wartet" || z.ph === "lohn") { const id = z.halte[z.i].id, k = (reihe[id] = (reihe[id] || 0) + 1) - 1; x += 24 + (k % 5) * 11; y += -6 + Math.floor(k / 5) * 11; }
+      c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("opacity", z.ph === "pause" ? 0 : z.ph === "ende" ? Math.max(0, z.t / 1.6).toFixed(2) : 1);
+      const art = z.ph === "wartet" ? "w" : z.ph === "lohn" ? "l" : z.ph === "halt" ? (z.ja ? "j" : key ? "s" : "g") : "f"; if (c.dataset.art !== art) c.dataset.art = art; c.setAttribute("r", wahl ? 8.5 : art === "f" ? 5.2 : 5.8); c.classList.toggle("wahl", wahl);
+    });
+    slUhr += dt; if (slUhr > 0.5) { slUhr = 0; slStand(); }
+  }
+  // l'état écrit sous chaque Abteilung + les compteurs du panneau (texte seulement : les boutons ne bougent pas)
+  function slStand() {
+    const L = slStufe(), key = slSchluessel(), K = {}, w = {}; let warten = 0; slZ.forEach((z) => { if (z.ph === "wartet") { const id = z.halte[z.i].id; w[id] = (w[id] || 0) + 1; warten += 1; } });
+    new Set(slZ.flatMap((z) => z.halte.map((h) => h.id).filter(Boolean))).forEach((id) => { K[id] = id === "prof.lohn" ? ["Lohn · bleibt bei dir", "kommt"] : w[id] ? [`${w[id]} ${w[id] === 1 ? "wartet" : "warten"} auf ${L === 3 ? "dein Ja" : "dich"}`, "jetzt"] : L >= 4 ? [key ? "läuft allein" : "liefe allein · Autopilot aus", key ? "gold" : "kommt"] : ["frei", "ok"]; });
+    const sig = JSON.stringify(K); if (sig !== slSig) { slSig = sig; zustandZeigen(K); }
+    const set = (id, v) => { const e = UI && UI.querySelector(id); if (e && e.textContent !== String(v)) e.textContent = v; }; set("#es-sl-a", slZahl.allein); set("#es-sl-w", warten); set("#es-sl-d", slZahl.du);
+  }
+  // la jauge des 5 niveaux sur la tour, les deux clés, et les 10 Bereiche + Lohn au pied du dessin : on règle ici, sur le dessin
+  function slSkala() {
+    if (!slG) return; const g = slG.querySelector("#e2-sl-skala"), gb = slG.querySelector("#e2-sl-ber"); if (!g) return;
+    const S = slS("selbst.global"), G = slGlobal(), neuG = slNeu && slNeu.k === "selbst.global" ? slNeu.v : null, x0 = TURM.x - 196, y0 = 100, key = slSchluessel(); let h = "";
+    h += `<rect x="${x0}" y="${y0}" width="392" height="${neuG != null || (slNeu && /^autopilot/.test(slNeu.k)) ? 162 : 124}" rx="14" filter="url(#e2-schatten)" fill="url(#e2-kartenglas)" stroke="#9FEAFF" stroke-opacity=".55" stroke-width="1.2"/><text x="${x0 + 16}" y="${y0 + 22}" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#9FB6C6">DER ZWILLING · WIE SELBSTSTÄNDIG · ÜBERALL</text>`;
+    for (let n = 1; n <= 5; n += 1) { const an = n <= G, neu = neuG != null && n <= neuG, x = x0 + 16 + (n - 1) * 73; h += `<g class="e2n e2-sl-k" data-sl="g:${n}" tabindex="0" role="button" aria-pressed="${n === G}" aria-label="Stufe ${n} · ${esc(S.opt[n - 1].n)}"><rect x="${x}" y="${y0 + 32}" width="67" height="46" rx="8" fill="${neuG != null ? (neu ? "#FFB547" : "#10222E") : an ? "#7FE3FF" : "#10222E"}" fill-opacity="${neuG != null ? (neu ? 0.9 : 1) : an ? 0.28 + n * 0.13 : 1}" stroke="${n === (neuG != null ? neuG : G) ? "#FFFFFF" : "#9FEAFF"}" stroke-opacity="${n === (neuG != null ? neuG : G) ? 1 : 0.35}" stroke-width="${n === (neuG != null ? neuG : G) ? 2 : 1}"${n === 5 ? ` stroke-dasharray="4 3"` : ""}/><text x="${x + 33.5}" y="${y0 + 51}" text-anchor="middle" font-size="16" font-weight="800" fill="${(neuG != null ? neu : an) ? "#06141D" : "#9FB6C6"}">${n}</text><text x="${x + 33.5}" y="${y0 + 70}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${(neuG != null ? neu : an) ? "#06141D" : "#9FB6C6"}">${SL_WORT[n]}</text></g>`; }
+    h += `<text x="${x0 + 16}" y="${y0 + 98}" font-size="12.5" font-weight="700" fill="#F2F7FA">${esc(kurz(`Stufe ${neuG != null ? neuG : G} · ${S.opt[(neuG != null ? neuG : G) - 1].n}`, 54))}</text><text x="${x0 + 16}" y="${y0 + 115}" font-size="11.5" fill="${neuG != null ? "#FFD9A0" : "#9FB6C6"}">${neuG != null ? "noch nicht gespeichert" : "Tippe eine Stufe an, um sie zu stellen."}</text>`;
+    // les deux clés Autopilot : petits interrupteurs
+    [["autopilot.meister", "Autopilot"], ["autopilot.domaene.netz", "Autopilot · Netz"]].forEach(([k, t], n) => { const s = slS(k); if (!s) return; const an = slNeu && slNeu.k === k ? slNeu.v : slAn(k), neu = slNeu && slNeu.k === k, x = x0 + 404, y = y0 + 8 + n * 50;
+      h += `<g class="e2n e2-sl-k" data-sl="s:${k}" tabindex="0" role="switch" aria-checked="${an}" aria-label="${esc(t)} (Schlüssel)"><rect x="${x}" y="${y}" width="176" height="42" rx="11" fill="url(#e2-kartenglas)" stroke="${neu ? "#FFB547" : "#9FEAFF"}" stroke-opacity=".5"/><rect x="${x + 10}" y="${y + 11}" width="38" height="20" rx="10" fill="${an ? (neu ? "#FFB547" : "#FFD27A") : "#22343F"}"/><circle cx="${x + (an ? 38 : 20)}" cy="${y + 21}" r="7.5" fill="#F2F7FA"/><text x="${x + 56}" y="${y + 19}" font-size="12" font-weight="700" fill="#F2F7FA">${esc(t)}</text><text x="${x + 56}" y="${y + 33}" font-size="10.5" fill="#9FB6C6">${an ? "an · darf allein handeln" : "aus · nichts läuft allein"}${neu ? " · neu" : ""}</text></g>`; });
+    if (slNeu) { const s = slS(slNeu.k), ob = /^selbst\.global|^autopilot/.test(slNeu.k), x = ob ? x0 + 14 : 398, y = ob ? y0 + 122 : 836; h += `<g class="e2n e2-sl-k" data-sl="ja" tabindex="0" role="button" aria-label="Ja, so einstellen"><rect x="${x}" y="${y}" width="222" height="32" rx="16" fill="#FFD27A"/><text x="${x + 111}" y="${y + 21}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#06141D">Ja, so einstellen</text></g><g class="e2n e2-sl-k" data-sl="nein" tabindex="0" role="button" aria-label="Abbrechen"><rect x="${x + 232}" y="${y}" width="132" height="32" rx="16" fill="#10222E" stroke="#9FEAFF" stroke-opacity=".5"/><text x="${x + 298}" y="${y + 21}" text-anchor="middle" font-size="13" font-weight="700" fill="#F2F7FA">Abbrechen</text></g>${ob ? "" : `<text x="${x + 376}" y="${y + 21}" font-size="12.5" font-weight="700" fill="#FFD9A0">${esc(kurz(`${s.n} → ${stText(s, slNeu.v)}`, 60))}</text>`}`; }
+    if (slNein) h += `<g><rect x="${x0}" y="${y0 + (slNeu ? 170 : 132)}" width="${Math.min(640, 28 + breite(slNein, 12.5))}" height="28" rx="14" fill="#2A1216" stroke="#FF5A4E" stroke-opacity=".8"/><text x="${x0 + 14}" y="${y0 + (slNeu ? 170 : 132) + 18.5}" font-size="12.5" font-weight="700" fill="#FFB0A8">${esc(kurz(slNein, 86))}</text></g>`;
+    g.innerHTML = h;
+    // les Bereiche : une rangée au pied du dessin
+    const B = slBereiche(), bw0 = 128, by0 = 878, bx0 = 398; let hb = `<text x="${bx0}" y="${by0 - 10}" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#9FB6C6">FÜR EINEN BEREICH ANDERS · tippe eine Stufe an, noch einmal = wie überall</text>`;
+    B.forEach((s, n) => { const x = bx0 + (n % 6) * (bw0 + 6), by = by0 + Math.floor(n / 6) * 60, eig = slNum(s.k), neu = slNeu && slNeu.k === s.k ? slNeu.v : undefined, zeig = neu !== undefined ? (typeof neu === "number" ? neu : null) : eig, wert = zeig || G, kb = s.k.split(".")[2];
+      hb += `<g data-e2b="${kb}"><rect x="${x}" y="${by}" width="${bw0}" height="54" rx="11" fill="url(#e2-kartenglas)" stroke="${neu !== undefined ? "#FFB547" : kb === "ablaeufe" ? "#FFD27A" : "#9FEAFF"}" stroke-opacity="${kb === "ablaeufe" || neu !== undefined ? 0.8 : 0.35}"/><text x="${x + 9}" y="${by + 16}" font-size="11.5" font-weight="700" fill="#F2F7FA">${esc(kurz(s.n, 19))}</text>`;
+      for (let k = 1; k <= 5; k += 1) hb += `<g class="e2n e2-sl-k" data-sl="b:${kb}:${k}" tabindex="0" role="button" aria-pressed="${zeig === k}" aria-label="${esc(s.n)} · Stufe ${k}"><rect x="${x + 8 + (k - 1) * 23}" y="${by + 22}" width="20" height="16" rx="4" fill="${k <= wert ? (neu !== undefined ? "#FFB547" : "#7FE3FF") : "#10222E"}" fill-opacity="${k <= wert ? (zeig ? 0.9 : 0.3) : 1}" stroke="#9FEAFF" stroke-opacity="${k === wert ? 0.9 : 0.25}"${k === 5 ? ` stroke-dasharray="3 2"` : ""}/><text x="${x + 18 + (k - 1) * 23}" y="${by + 34}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${k <= wert && zeig ? "#06141D" : "#9FB6C6"}">${k}</text></g>`;
+      hb += `<text x="${x + 9}" y="${by + 49}" font-size="10.5" fill="${zeig ? "#F2F7FA" : "#8FA6BC"}">${zeig ? `eigene Stufe ${zeig}` : `wie überall · ${G}`}</text></g>`; });
+    { const n = B.length, x = bx0 + (n % 6) * (bw0 + 6), by = by0 + Math.floor(n / 6) * 60 - 5; hb += `<g aria-label="Lohn: Stufe 1, bleibt immer bei dir"><title>Lohn bleibt immer bei dir: kein Regler</title><rect x="${x}" y="${by + 5}" width="${bw0}" height="54" rx="11" fill="#0D1820" stroke="#7D8590" stroke-opacity=".6"/><text x="${x + 10}" y="${by + 18}" font-size="11.5" font-weight="700" fill="#8FA0AE">Lohn</text><path d="M${x + 12} ${by + 34}v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#8FA0AE" stroke-width="1.8"/><rect x="${x + 9}" y="${by + 33}" width="16" height="11" rx="2.5" fill="#8FA0AE"/><text x="${x + 32}" y="${by + 42}" font-size="10.5" font-weight="700" fill="#8FA0AE">Stufe 1</text><text x="${x + 10}" y="${by + 57}" font-size="10.5" fill="#8FA0AE">bleibt bei dir</text></g>`; }
+    gb.innerHTML = hb;
+  }
+  function slSetzen(code) {
+    const [art, k, n] = code.split(":"); slNein = ""; stRw = null;
+    if (art === "ja") { if (slNeu) { const s = slS(slNeu.k), nein = stPruefen(s, slNeu.v); if (nein) slNein = nein; else { stSpeichern(s, slNeu.v, "Im Bild gestellt"); slNeu = null; } } }
+    else if (art === "nein") slNeu = null;
+    else { const key = art === "g" ? "selbst.global" : art === "b" ? `selbst.bereich.${k}` : code.slice(2), s = slS(key); if (!s) return; const alt = stWert(s, s.k); let v;
+      if (art === "s") v = !(alt === true || alt === "an"); else { v = +(art === "g" ? k : n); if (art === "b" && alt === v) v = "Wie überall"; }
+      const nein = stPruefen(s, v); if (nein) { slNein = nein; slNeu = null; } else slNeu = v === alt ? null : { k: key, v }; }
+    slSkala(); slSig = ""; zeichneWahl();
+  }
+  function slWegZeigen() { const g = slG && slG.querySelector("#e2-sl-weg"); if (!g) return; g.textContent = ""; const z = slZ.find((x) => x.a.id === slAbl); if (!z) return fokus(slOrt ? [slOrt, "zw.tuerme"] : null); let vor = slPunkt("zw.tuerme"); const ids = ["zw.tuerme"]; z.halte.forEach((h) => { if (!h.id) return; const p = slPunkt(h.id); ids.push(h.id); if (Math.abs(p.x - vor.x) > 1) el("path", { d: slBogen(vor, p), fill: "none", stroke: "#FFFFFF", "stroke-width": 2.4, "stroke-opacity": 0.9, filter: "url(#e2-glut)" }, g); vor = p; }); fokus(ids); }
+  function slPanel() {
+    const L = slStufe(), key = slSchluessel(), eig = slNum("selbst.bereich.ablaeufe"), S = slS("selbst.global"); let karte = "";
+    const zLeg = `<p class="es-sl-leg"><span><i data-art="f"></i>fährt</span><span><i data-art="${key ? "s" : "g"}"></i>${key ? "Zwilling macht es selbst" : "liefe allein · Autopilot aus"}</span><span><i data-art="w"></i>wartet auf dich</span><span><i data-art="l"></i>Lohn · außen</span></p>`;
+    if (slAbl) { const z = slZ.find((x) => x.a.id === slAbl); if (z) { const wo = z.ph === "pause" ? "startet gleich neu" : z.ph === "ende" ? "angekommen" : z.ph === "fahrt" ? `fährt zu ${pname(z.halte[z.i].id.slice(5))}` : z.ph === "wartet" ? `wartet bei ${pname(z.halte[z.i].id.slice(5))}` : z.ph === "lohn" ? "bei Lohn · außerhalb des Zwillings" : `bei ${pname(z.halte[z.i].id.slice(5))}`;
+      karte = `<div class="es-sl-b"><b>${esc(slName(z.a))}</b><p>Dossier Nr. ${z.lauf || 1} (erfunden) · ${esc(wo)}</p>${z.halte.map((h, n) => `<p class="es-sl-s${n === z.i && z.ph !== "pause" && z.ph !== "ende" ? " jetzt" : ""}">${h.nr}. ${h.id ? esc(pname(h.id.slice(5))) : "ohne Abteilung · kein Halt"} <small>${h.frist} ${h.frist === 1 ? "Werktag" : "Werktage"}${h.lohn ? " · Lohn bleibt bei dir" : ""}</small></p>`).join("")}</div>${z.ph === "wartet" ? `<button class="es-haupt" data-slja="${z.n}">Ja · diesen Schritt freigeben</button>` : ""}<div class="es-st-s zwei"><button data-abl="${esc(z.a.id)}">Schritt für Schritt</button><button data-innen="abl.${esc(z.a.id)}">Schema</button></div><button data-slzu>← Alle Abläufe</button>`; } }
+    else if (slOrt) { const p = slOrt.slice(5), lohn = p === "lohn", durch = slZ.filter((z) => z.halte.some((h) => h.id === slOrt)), w = slZ.filter((z) => z.ph === "wartet" && z.halte[z.i].id === slOrt);
+      karte = `<div class="es-sl-b"><b>${esc(pname(p))}</b><p>${lohn ? "Lohn bleibt immer bei dir: der Zwilling zeigt nur, dass ein Dossier dort liegt. Nichts wird hier gespielt." : `Hier ${SL_MODUS[L]} der Zwilling (Stufe ${L}). ${durch.length} von ${slZ.length} Abläufen halten hier.`}</p></div>${lohn ? "" : w.length ? `<p class="es-leer">${w.length} ${w.length === 1 ? "wartet" : "warten"} · jedes Ja einzeln</p>${w.slice(0, 8).map((z) => `<button data-slja="${z.n}"><i class="es-p gold"></i>Ja · ${esc(slName(z.a))}<small>Schritt ${z.halte[z.i].nr}</small></button>`).join("")}` : `<p class="es-leer">Nichts wartet hier.</p>`}<p class="es-leer">Abläufe, die hier halten</p>${durch.map((z) => `<button data-slabl="${esc(z.a.id)}"><i class="es-p"></i>${esc(slName(z.a))}<small>${z.halte.length}</small></button>`).join("")}${lohn ? "" : `<div class="es-st-s zwei"><button data-innen="${esc(slOrt)}">Schema</button><button data-stellort="${esc(slOrt)}">Einstellen · ${stFuer(slOrt).length}</button></div>`}<button data-slzu>← Zurück</button>`; }
+    else karte = `<button data-slnext><i class="es-p gold"></i>Nächstes wartendes Dossier zeigen</button><button data-sthema="Selbstständigkeit" data-slmehr><i class="es-p mint"></i>Mehr: je Zeile, Grenzen, Autopilot<small>${stellKatalog().filter((s) => s.t === "Selbstständigkeit").length}</small></button><p class="es-leer">Tippe auf eine Abteilung oder auf einen Punkt: du siehst, was dort läuft und was wartet.</p>`;
+    return `<div class="es-sl"><div class="es-sl-z"><span><b id="es-sl-a">${slZahl.allein}</b>Schritte ${key ? "allein" : "ohne dich (Übung)"}</span><span><b id="es-sl-w">0</b>warten auf dich</span><span><b id="es-sl-d">${slZahl.du}</b>von dir freigegeben</span></div>
+<div class="es-st-s zwei"><button data-slp aria-pressed="${!slLauf}">${slLauf ? "Anhalten" : "Weiter"}</button><button data-slt>Tempo ×${slTakt}</button></div>
+<div class="es-sl-g" role="group" aria-label="Stufe überall">${[1, 2, 3, 4, 5].map((n) => `<button data-slg="g:${n}" aria-pressed="${n === slGlobal()}"${slNeu && slNeu.k === "selbst.global" && slNeu.v === n ? ` class="neu"` : ""} title="${SL_WORT[n]}">${n}</button>`).join("")}</div>${slNeu ? `<button class="es-haupt" data-slg="ja">Ja, so einstellen · ${esc(kurz(stText(slS(slNeu.k), slNeu.v), 34))}</button><button data-slg="nein">Abbrechen</button>` : ""}${slNein ? `<p class="es-st-nein">${esc(slNein)}</p>` : ""}<div class="es-sl-b"><b>Stufe ${L} · der Zwilling ${SL_MODUS[L]}</b><p>${esc(S.opt[L - 1].n)}.${eig ? " Eigene Stufe für „Abläufe & Netz“." : " Wie überall."} ${L >= 4 ? (key ? "Die Dossiers fahren von Abteilung zu Abteilung, ohne auf dich zu warten." : "Die Übung zeigt, wie es liefe. In der App läuft erst etwas allein, wenn die zwei Schlüssel „Autopilot“ und „Autopilot · Netz“ an sind.") : L === 3 ? "Der Zwilling bereitet jeden Schritt vor und wartet auf dein Ja." : "Die Schritte bleiben bei den Menschen: die Dossiers stauen sich, bis jemand handelt."}</p></div>${zLeg}${karte}
+<p class="es-leer">Übung: ein Dossier je Ablauf (erfunden), auf den echten Schritten, Abteilungen und Fristen. Was heute in der App ausgeführt wurde: nicht gelesen.</p></div>`;
+  }
+  function slKlick(d) {
+    if (d.slg) { slSetzen(d.slg); slStand(); return true; }
+    if (d.slp !== undefined) slLauf = !slLauf; else if (d.slt !== undefined) slTakt = slTakt === 1 ? 3 : 1;
+    else if (d.slja !== undefined) slJa(slZ[+d.slja]);
+    else if (d.slabl) { slAbl = d.slabl; slWegZeigen(); }
+    else if (d.slzu !== undefined) { if (slAbl) slAbl = null; else slOrt = null; slWegZeigen(); }
+    else if (d.slnext !== undefined) { const z = slZ.find((x) => x.ph === "wartet"); if (z) { slAbl = z.a.id; slWegZeigen(); } else slNein = ""; }
+    else if (d.slmehr !== undefined) { blickwinkel("einstellen"); stAlle = true; stT = "Selbstständigkeit"; stG = null; stK = null; stOrt = null; zeichneWahl(); return true; }
+    else return false;
+    slStand(); zeichneWahl(); slStand(); return true;
+  }
+
   function zeichneWahl() {
     if (!UI) return; const ev = A.stadt().konzept.ereignisse, K = A.ketten(), B = BW[bw], k = A.kette();
     const name = (id) => { const i = schichtInfo(id); return (i && i.name) || id; };
@@ -623,6 +748,7 @@ ${zu ? "" : `<label class="es-suche"><span>${s.netz ? "Grund (nötig, 3 bis 300 
       : bw === "mein" ? [...NORD, ...SUED].map(([p]) => (p === "lohn" ? `<button disabled><i class="es-p"></i>${esc(pname(p))}<small>ohne Link</small></button>` : `<button data-prof="${esc(p)}"><i class="es-p" style="background:var(--abt-${p},#9AA7BC)"></i>${esc(pname(p))}<small>${((A.stadt().profile[p] || {}).ziele || []).length} Ziele</small></button>`)).join("")
       : bw === "signale" ? A.signale().map((sg, n) => `<button data-sig="${n}"><i class="es-p ${sg.stand === "zugeordnet" ? "blau" : ""}"></i>${esc(name(`sig.${sg.typ}`))}${sg.stand === "zugeordnet" ? "" : `<small>${esc(sg.stand === "paie" ? "Lohn" : "offen")}</small>`}</button>`).join("")
       : bw === "szenario" ? (Z.SZENARIEN || []).map((x) => `<button data-szen2="${esc(x.id)}"><i class="es-p blau"></i>${esc(x.titel)}<small>${(x.schritte || []).length}</small></button>`).join("")
+      : bw === "selbst" ? slPanel()
       : bw === "einstellen" ? stPanel()
       : bw === "alles" ? `<div id="es-al"></div>`
       : bw === "regelkreis" ? `<button class="es-haupt" data-rk>Störung auslösen</button>` + [["rk.ziel", "Ziel"], ["rk.vergleich", "Vergleich"], ["rk.hebel", "Hebel"], ["rk.stoerung", "Störung"], ["rk.vorsteuerung", "Vorsteuerung"], ["rk.lernen", "Lernen"], ["rk.alarm", "Alarm"]].map(([id, t]) => `<button data-innen="${id}"><i class="es-p"></i>${t}</button>`).join("")
@@ -726,6 +852,22 @@ ${wartet ? `<p class="es-frage">Soll der Zwilling das ausführen?</p><div class=
   const bezugVon = (id) => { const s = new Set(); for (const sch of Z.SCHICHTEN) if (sch.bezug) { try { (sch.bezug(id, CTX) || []).forEach((x) => s.add(x)); } catch (e) { /* */ } } s.delete(id); return [...s]; };
   const kurz = (t, n) => (String(t).length > n ? `${String(t).slice(0, n - 1)}…` : String(t));
   function innenZu() { if (INNEN) { INNEN.remove(); INNEN = null; } }
+  // régler sur le schéma du bâtiment : les premiers réglages simples de l'élément, avec − / + ; le moteur de l'exercice vérifie, garde, et le schéma dit ce qui suit
+  let isFuer = null, isNein = "", isOk = "";
+  const isListe = (id) => stFuer(id).filter((s) => !s.netz && s.prog !== false && !s.zu && (s.art === "zahl" || s.art === "schalter" || (s.art === "stufe" && typeof stWert(s, s.k) === "number"))).slice(0, 4);
+  function innenStell(id) {
+    if (isFuer !== id) { isFuer = id; isNein = ""; isOk = ""; } const l = isListe(id); if (!l.length) return "";
+    return `<div class="e2-i-stell" role="group" aria-label="Hier einstellen"><span class="e2-i-st-t">Hier einstellen</span>${l.map((s) => { const v = stWert(s, s.k), an = v === true || v === "an";
+      return `<div class="e2-i-st${stHat(s) ? " neu" : ""}"><span>${esc(kurz(s.n, 44))}</span><div>${s.art === "schalter" ? `<button data-is="${esc(s.k)}" data-iv="um" data-von="${esc(id)}" role="switch" aria-checked="${an}">${an ? "an" : "aus"} · umschalten</button>` : `<button data-is="${esc(s.k)}" data-iv="-1" data-von="${esc(id)}" aria-label="${esc(s.n)}: weniger">−</button><b>${esc(stText(s, v))}</b><button data-is="${esc(s.k)}" data-iv="1" data-von="${esc(id)}" aria-label="${esc(s.n)}: mehr">+</button>`}</div></div>`; }).join("")}${isNein ? `<p class="es-st-nein">${esc(isNein)}</p>` : ""}${isOk ? `<p class="e2-i-ok">${esc(isOk)} <button data-isz data-von="${esc(id)}">Rückgängig</button></p>` : ""}</div>`;
+  }
+  function innenSetzen(k, iv, id) {
+    const s = stellKatalog().find((x) => x.k === k); if (!s) return; stRw = null; isNein = ""; isOk = ""; const alt = stWert(s, s.k), st = stSchritt(s);
+    const v = s.art === "schalter" ? !(alt === true || alt === "an") : typeof alt === "number" ? Math.round((alt + +iv * st) * 100) / 100 : s.min != null ? s.min : st;
+    if (s.art === "stufe" && (v < (s.min || 1) || v > (s.max || 5))) isNein = `Erlaubt ist Stufe ${s.min || 1} bis ${s.max || 5}.`; else isNein = stPruefen(s, v);
+    if (!isNein) { const folgen = stFolgen(s, v), nm = (x) => (schichtInfo(x) || {}).name || x; stSpeichern(s, v, "Im Schema gestellt"); stBild(s, "gespeichert");
+      isOk = `Gespeichert im Motor der Übung: ${s.n} → ${stText(s, v)}.${s.wirkt.length ? ` Wirkt auf: ${s.wirkt.map(nm).join(", ")}.` : ""}${folgen.length ? ` Mitgezogen: ${folgen.map((x) => x.n).join(", ")}.` : ""}`; }
+    innen(id);
+  }
   function innen(id, nur) {
     if (!RAHMEN || !id) return; clearTimeout(timer); auto = false; innenZu();
     const i = schichtInfo(id) || { name: id, art: "" }, rel = bezugVon(id), GR = {};
@@ -745,7 +887,7 @@ ${nur ? `<text x="${x0 + (links ? 0 : 300)}" y="${y0 - 8}" text-anchor="${links 
     const zeilen = []; { const w = String(i.satz || "").split(" "); let z = ""; w.forEach((x) => { if ((z + " " + x).length > 62) { zeilen.push(z); z = x; } else z = z ? `${z} ${x}` : x; }); if (z) zeilen.push(z); }
     const fakt = (i.fakten || []).slice(0, 2).map(([k2, v]) => `${k2}: ${v}`);
     INNEN = document.createElement("div"); INNEN.className = "e2-innen"; INNEN.setAttribute("role", "dialog"); INNEN.setAttribute("aria-label", i.name || id);
-    INNEN.innerHTML = `<div class="e2-i-kopf">${nur ? `<button data-innen="${esc(id)}">← Zurück zu „${esc(kurz(i.name || id, 26))}“</button>` : `<button data-innen-zu>← Zurück zur Stadt</button>`}${rel.length ? `<button data-links="${esc(id)}">Alle ${rel.length} Verbindungen</button>` : ""}${stFuer(id).length ? `<button data-stellort="${esc(id)}">Einstellen · ${stFuer(id).length}</button>` : ""}<button data-geste="warum" data-von="${esc(id)}">Warum?</button><button data-geste="undwenn" data-von="${esc(id)}">Und wenn?</button><button data-geste="verlauf" data-von="${esc(id)}">Verlauf</button><button class="es-haupt" data-k="${esc(id)}">Fenster der App</button></div>
+    INNEN.innerHTML = `<div class="e2-i-kopf">${nur ? `<button data-innen="${esc(id)}">← Zurück zu „${esc(kurz(i.name || id, 26))}“</button>` : `<button data-innen-zu>← Zurück zur Stadt</button>`}${rel.length ? `<button data-links="${esc(id)}">Alle ${rel.length} Verbindungen</button>` : ""}${stFuer(id).length ? `<button data-stellort="${esc(id)}">Einstellen · ${stFuer(id).length}</button>` : ""}<button data-geste="warum" data-von="${esc(id)}">Warum?</button><button data-geste="undwenn" data-von="${esc(id)}">Und wenn?</button><button data-geste="verlauf" data-von="${esc(id)}">Verlauf</button><button class="es-haupt" data-k="${esc(id)}">Fenster der App</button></div>${nur ? "" : innenStell(id)}
 <svg class="e2-i-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${esc(i.name || id)} und seine Verbindungen">${aussen}
 <ellipse cx="${cx}" cy="${cy + 4}" rx="150" ry="75" fill="${farbe}" fill-opacity=".08"/><ellipse cx="${cx}" cy="${cy + 4}" rx="104" ry="52" fill="none" stroke="${farbe}" stroke-opacity=".4" stroke-width="1.5"/><ellipse class="e2-i-ring" cx="${cx}" cy="${cy + 4}" rx="126" ry="63" fill="none" stroke="${farbe}" stroke-opacity=".25" stroke-width="1.5"/>
 <path d="M${cx - a} ${cy}L${cx} ${cy + b}V${cy + b - h}L${cx - a} ${cy - h}z" fill="#1E3A4E"/><path d="M${cx} ${cy + b}L${cx + a} ${cy}V${cy - h}L${cx} ${cy + b - h}z" fill="#14293A"/><path d="M${cx - a} ${cy - h}L${cx} ${cy - b - h}L${cx + a} ${cy - h}L${cx} ${cy + b - h}z" fill="#2F5870"/>${fen}

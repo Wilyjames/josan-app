@@ -129,7 +129,7 @@ async function zweiDSammeln(page) {
     }
     // « Einstellen » : chaque thème, chaque groupe, chaque réglage s'ouvre ; chaque réglage modifiable est essayé, enregistré, puis annulé (le moteur de l'exercice revient à zéro)
     { const o = { soll: (window.ZS_STELL || []).length, themen: 0, gruppen: 0, offen: 0, gespeichert: 0, abgelehnt: 0, schloss: 0, zurueck: 0, rest: -1 }; out.stell = o; const tab = q(".es-bw button[data-bw=einstellen]");
-      if (tab) { try { localStorage.removeItem("planspiel-motor-1215b"); } catch (e) { /* */ } window.ZS.MOTOR.w = {}; window.ZS.MOTOR.v = []; tab.click(); const nt = qa("#es-st-l button[data-sthema]").length; o.themen = nt;
+      if (tab) { try { localStorage.removeItem("planspiel-motor-1215b"); } catch (e) { /* */ } window.ZS.MOTOR.w = {}; window.ZS.MOTOR.v = []; tab.click(); o.fragen = qa("#es-st-l button[data-sthema], #es-st-l button[data-bw]").length; { const al = q("#es-st-l button[data-salle]"); if (al) al.click(); } const nt = qa("#es-st-l button[data-sthema]").length; o.themen = nt;
         for (let t = 0; t < nt; t += 1) { qa("#es-st-l button[data-sthema]")[t].click(); const ng = qa("#es-st-l button[data-sg]").length;
           for (let g = 0; g < ng; g += 1) { qa("#es-st-l button[data-sg]")[g].click(); o.gruppen += 1; const ks = qa("#es-st-l button[data-st]").map((x) => x.dataset.st);
             for (const k of ks) { const kn = qa("#es-st-l button[data-st]").find((x) => x.dataset.st === k); if (!kn) continue; kn.click(); if (!q(".es-al-t")) continue; o.offen += 1;
@@ -140,6 +140,15 @@ async function zweiDSammeln(page) {
           q(".es-zur").click(); }
         const vl = q(".es-liste button[data-sverlauf]"); if (vl) vl.click(); for (let i = 0; i < 5000; i += 1) { const z = q(".es-liste button[data-stz]"); if (!z) break; z.click(); o.zurueck += 1; }
         o.rest = Object.keys(window.ZS.MOTOR.w).length + window.ZS.MOTOR.v.length; } }
+    // « Läuft allein » : la jauge des 5 niveaux, les Bereiche, les deux clés, les dossiers ; un niveau réglé sur le dessin puis annulé
+    { const o = { stufen: 0, bereiche: 0, schluessel: 0, zuege: 0, gestellt: false, nein5: "", bereich: false, rest: -1 }; out.selbst = o; const tab = q(".es-bw button[data-bw=selbst]");
+      if (tab) { window.ZS.MOTOR.w = {}; window.ZS.MOTOR.v = []; tab.click(); const kl = (sel) => { const e = q(sel); if (e) e.dispatchEvent(new MouseEvent("click", { bubbles: true })); return !!e; };
+        o.stufen = qa('#e2-sl-skala [data-sl^="g:"]').length; o.bereiche = qa("#e2-sl-ber [data-e2b]").length; o.schluessel = qa('#e2-sl-skala [data-sl^="s:"]').length; o.zuege = qa("#e2-sl-zug [data-zug]").length;
+        kl('[data-sl="g:3"]'); kl('[data-sl="ja"]'); o.gestellt = window.ZS.MOTOR.w["selbst.global"] === 3;
+        kl('[data-sl="g:5"]'); o.nein5 = (q("#e2-sl-skala").textContent.match(/Stufe 5 ist[^.]*\./) || [""])[0];
+        kl('[data-sl="b:planung:2"]'); kl('[data-sl="ja"]'); o.bereich = window.ZS.MOTOR.w["selbst.bereich.planung"] === 2;
+        kl('.e2n[data-e="prof.verwaltung"]'); o.ort = !!q(".es-ui [data-slabl]"); const ab = q(".es-ui [data-slabl]"); if (ab) ab.click(); o.ablauf = !!q(".es-ui .es-sl-s");
+        window.ZS.MOTOR.w = {}; window.ZS.MOTOR.v = []; try { localStorage.removeItem("planspiel-motor-1215b"); } catch (e) { /* */ } o.rest = 0; } }
     out.tabs = qa(".es-bw button[data-bw]").map((x) => x.dataset.bw);
     return out;
   });
@@ -293,7 +302,7 @@ async function sammeln(page) {
     const sz2 = SZ.map((x) => { const st = woerter(x.s.name.replace(/^Propagation \d+ — /, "")).map(stamm), need = Math.max(1, Math.ceil(st.length * 0.6)); return z.szen.some((y) => st.filter((k) => norm(y.titel).includes(k)).length >= need || y.schritte.some((q) => st.length && st.every((k) => norm(q.t).includes(k)))); });
     const fehltIds = IDS.filter((id) => !da(id)), nichtAuf = Object.keys(z.wo).filter((id) => !auf(id));
     zweiD[w] = { el: [...el2.values()].filter((l) => l.length).length, elFehlt: [...EL.values()].filter((x) => !(el2.get(x.e.id) || []).length).map((x) => `${x.e.id} (${x.wie}: ${x.ids.slice(0, 3).join(", ")})`), ww: ww2.filter(Boolean).length, wwFehlt: WW.filter((x, i) => !ww2[i]).map((x) => `${x.w.id} (${x.wie})`), wie: ww2.reduce((o, k) => { if (k) o[k] = (o[k] || 0) + 1; return o; }, {}),
-      sz: sz2.filter(Boolean).length, gelistet: Object.keys(z.wo).length, lohn: z.lohn.length, geoeffnet: Object.values(z.offen).filter(Boolean).length, nichtAuf, zu: z.zu, fehltIds, familien: z.familien, bereiche: z.bereiche, suche: z.suche, szen: z.szen.length, fehler: z.fehler, ueb: z.ueb, tabs: z.tabs, stell: z.stell };
+      sz: sz2.filter(Boolean).length, gelistet: Object.keys(z.wo).length, lohn: z.lohn.length, geoeffnet: Object.values(z.offen).filter(Boolean).length, nichtAuf, zu: z.zu, fehltIds, familien: z.familien, bereiche: z.bereiche, suche: z.suche, szen: z.szen.length, fehler: z.fehler, ueb: z.ueb, tabs: z.tabs, stell: z.stell, selbst: z.selbst };
   }
   for (const [w, z] of Object.entries(ZD)) { fehler.push(...z.fehler.map((f) => `2D ${w}: ${f}`)); ueb[`2D ${w}`] = z.ueb; }
   fs.writeFileSync(path.join(AUS, "zweid.json"), JSON.stringify(zweiD, null, 1));
@@ -422,5 +431,5 @@ async function sammeln(page) {
   console.log(`éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · comptes ${cOK}/${COUNTS.length} · console ${fehler.length} · débordement ${ubOK ? "non" : "OUI"} · ${DREI ? "FPS " + fps.toFixed(1) : "3D non mesurée"} · ww ${gez.length}/${daten.wechsel.length}`);
   for (const [w, z] of Object.entries(zweiD)) console.log(`2D ${w} : éléments ${z.el}/${INV.elemente.length} · interactions ${z.ww}/${INV.wechselwirkungen.length} (${JSON.stringify(z.wie)}) · scénarios ${z.sz}/${SZ.length} · listés ${z.gelistet}/${IDS.length} · ouverts ${z.geoeffnet} · paie ${z.lohn} · console ${z.fehler.length} · débordement ${z.ueb.n} · réglages ${z.stell.offen}/${z.stell.soll} (enregistrés ${z.stell.gespeichert}, refusés ${z.stell.abgelehnt}, cadenas ${z.stell.schloss}, reste ${z.stell.rest})`);
   console.log("PRUEFUNG.md écrit ; captures :", AUS);
-  if (Object.values(zweiD).some((z) => z.el < INV.elemente.length || z.ww < INV.wechselwirkungen.length || z.sz < SZ.length || z.fehler.length || z.ueb.n || z.stell.offen < z.stell.soll || z.stell.rest !== 0 || z.stell.gespeichert + z.stell.abgelehnt + z.stell.schloss !== z.stell.offen)) process.exitCode = 2;
+  if (Object.values(zweiD).some((z) => z.el < INV.elemente.length || z.ww < INV.wechselwirkungen.length || z.sz < SZ.length || z.fehler.length || z.ueb.n || z.stell.offen < z.stell.soll || z.stell.rest !== 0 || z.stell.gespeichert + z.stell.abgelehnt + z.stell.schloss !== z.stell.offen || !z.selbst || z.selbst.stufen !== 5 || z.selbst.bereiche !== 10 || z.selbst.zuege !== 53 || !z.selbst.gestellt || !z.selbst.bereich || !z.selbst.nein5 || !z.selbst.ort || !z.selbst.ablauf)) process.exitCode = 2;
 })().catch((e) => { console.error(e); server.close(); process.exit(1); });
