@@ -84,7 +84,7 @@ async function bild(page, name) {
 }
 
 const ERWARTET = {
-  an: { "mein-zwilling-kraftstoff": [/Deine Schritte nach Profil/, /Als Kraftstoff trägst du 13 Schritte in 10 Abläufen\./], "leitstand-gf": [/Profile \(Verteilung v2\)/, /Kraftstoff: 1 laufend · 1 verspätet/, /Kraftstoff: 13 Schritte in 10 Abläufen/, /LN-Management: 24 Schritte in 11 Abläufen/] },
+  an: { "mein-zwilling-kraftstoff": [/Deine Schritte nach Profil/, /Als Kraftstoff trägst du 13 Schritte in 10 Abläufen\./], "leitstand-gf": [/Profile \(Verteilung v2\)/, /Kraftstoff: 1 laufend · 1 verspätet/, /Kraftstoff: 13 Schritte in 10 Abläufen/, /LN-Management: 23 Schritte in 10 Abläufen/, /9 Schritte gehen an die Person, die die Funktion heute trägt \(7 Lohn, 2 Vier-Augen\)/, /Über die Funktion \(wer sie heute trägt\): 1 laufend/] },
   aus: { "mein-zwilling-kraftstoff": [/Heute nichts für dich/], "leitstand-gf": [/Abteilungen/, /LN-Management: 3 laufend · 1 verspätet/] },
 };
 const NICHT = { aus: [/Deine Schritte nach Profil/, /Verteilung v2/], an: [/Abteilungen\n/] };

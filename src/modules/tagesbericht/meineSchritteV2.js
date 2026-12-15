@@ -4,20 +4,20 @@
 //  « Meine Schritte » et le Leitstand des Netzes comptaient les étapes par FONCTION → Abteilung (l'ancien rattachement) :
 //  Kraftstoff, Unterkunft, Fahrgemeinschaft, Statistiker et Teamleiter y voyaient 0 étape, LN-Management trop.
 //  La répartition en vigueur est la v2 (profilVerteilungV2.json ; clés netz:profil_verteilung_1207 et
-//  netz:profil_empfang_1206 « an » en prod) : chaque étape va à son `profil`, ou à chacun de ses `teile` ; une étape que la
-//  v2 laisse où elle est (`nicht_anwendbar` : Lohn, vier Augen) reste chez le détenteur de sa fonction — exactement le
-//  routage réel (une étape sans profil ni teile est servie à la fonction).
+//  netz:profil_empfang_1206 « an » en prod) : chaque étape va à son `profil`, ou à chacun de ses `teile`. Une étape que la
+//  v2 laisse où elle est (`nicht_anwendbar` : 7 Lohn, 2 vier Augen) n'a AUCUN profil fixe : le serveur la sert à la personne
+//  qui porte la fonction ce jour (ueber_funktion). Elle est comptée À PART, jamais dans le total d'un profil (décision de
+//  cohérence avec O1, O8 et la prod, 15.12). Une étape hors de la v2 : même chose (servie à la fonction).
 //  AFFICHAGE SEUL : aucun routage ne change, rien n'est lu ni écrit au serveur. AUS (absente, « aus », autre valeur, carte
 //  illisible) : chaque fonction rend la valeur d'aujourd'hui (`alt`) ou null — l'app de 6346443653, à l'octet.
 //  Pur : aucun React, aucun DOM, aucune I/O ; ne lève jamais.
 // ============================================================
 import V2 from "./profilVerteilungV2.json";
-import KAT from "../../lib/zwilling/katalogModelle-1204.gen.json";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 
 export const MS2_SCHALTER = "hotfix:meine_schritte_v2_1215";
-const V2_ABLAEUFE = V2 && V2.ablaeufe, V2_NICHT = V2 && V2.nicht_anwendbar, KAT_MODELLE = KAT && KAT.modelle, KAT_FUNKTIONEN = KAT && KAT.funktionen;
+const V2_ABLAEUFE = V2 && V2.ablaeufe, V2_NICHT = V2 && V2.nicht_anwendbar;
 export const MS2_VERSION = V2 && V2.version;
 
 /** La clé est-elle allumée ? Seule la valeur exacte « an » ; sans carte ou carte illisible : éteinte. */
@@ -38,9 +38,6 @@ const ORDNUNG = Object.keys(DROLE_LABEL);
 let TABELLE = null;
 function tabelle() {
   if (TABELLE) return TABELLE;
-  const abteilung = new Map(liste(KAT_FUNKTIONEN).map((f) => [txt(f.id), txt(f.abteilung)]));
-  const funktionVon = new Map();
-  for (const m of liste(KAT_MODELLE)) for (const s of liste(m && m.schritte)) funktionVon.set(schluessel(m.id, s.nr), txt(s.funktion_id));
   const ablaufName = new Map(liste(V2_ABLAEUFE).map((a) => [txt(a.id), txt(a.name) || txt(a.id)]));
   const schritte = new Map();   // "ablauf#nr" → { ablauf_id, ablauf, nr, titel, profile: [{ profil, teil }], quelle }
   for (const a of liste(V2_ABLAEUFE)) {
@@ -50,28 +47,38 @@ function tabelle() {
       schritte.set(schluessel(a.id, s.nr), { ablauf_id: txt(a.id), ablauf: ablaufName.get(txt(a.id)), nr: zahl(s.nr), titel: txt(s.titel), profile, quelle: "v2" });
     }
   }
-  for (const e of liste(V2_NICHT)) {   // laissée où elle est : chez le détenteur de la fonction (Lohn compris)
+  const ueberFunktion = { lohn: 0, vier_augen: 0, sonst: 0, gesamt: 0 };   // laissées où elles sont : à la personne qui porte la fonction ce jour
+  for (const e of liste(V2_NICHT)) {
     const k = schluessel(e.ablauf_id, e.nr);
     if (schritte.has(k)) continue;
-    const ab = abteilung.get(funktionVon.get(k) || "");
-    schritte.set(k, { ablauf_id: txt(e.ablauf_id), ablauf: ablaufName.get(txt(e.ablauf_id)) || txt(e.ablauf_id), nr: zahl(e.nr), titel: txt(e.titel),
-      profile: ab ? [{ profil: ab, teil: null }] : [], quelle: txt(e.grund) === "lohn" ? "lohn" : "funktion" });
+    schritte.set(k, { ablauf_id: txt(e.ablauf_id), ablauf: ablaufName.get(txt(e.ablauf_id)) || txt(e.ablauf_id), nr: zahl(e.nr), titel: txt(e.titel), profile: [], quelle: "funktion" });
+    const g = txt(e.grund);
+    ueberFunktion[g === "lohn" || g === "vier_augen" ? g : "sonst"] += 1; ueberFunktion.gesamt += 1;
   }
-  TABELLE = { schritte, abteilung };
+  TABELLE = { schritte, ueberFunktion };
   return TABELLE;
 }
 
 /**
  * Les profils qui portent l'étape `nr` de l'Ablauf `ablaufId` selon la v2 (dédoublonnés, dans l'ordre des teile).
- * Étape inconnue de la v2 : le détenteur de sa fonction (`funktionId`, sinon `abteilung` donnée), sinon [].
+ * [] : aucun profil fixe — l'étape va à la personne qui porte la fonction ce jour (nicht_anwendbar de la v2, ou hors v2).
  */
-export function schrittProfile(ablaufId, nr, { funktionId = null, abteilung = null } = {}) {
+export function schrittProfile(ablaufId, nr) {
   try {
     const s = tabelle().schritte.get(schluessel(ablaufId, nr));
-    if (s) return [...new Set(s.profile.map((p) => p.profil))];
-    const ab = tabelle().abteilung.get(txt(funktionId)) || txt(abteilung);
-    return ab ? [ab] : [];
+    return s ? [...new Set(s.profile.map((p) => p.profil))] : [];
   } catch { return []; }
+}
+
+/** Les étapes sans profil fixe (nicht_anwendbar de la v2) : { gesamt, lohn, vier_augen, sonst }. */
+export function ueberFunktion() {
+  try { return { ...tabelle().ueberFunktion }; } catch { return { gesamt: 0, lohn: 0, vier_augen: 0, sonst: 0 }; }
+}
+/** « 9 Schritte gehen an die Person, die die Funktion heute trägt (7 Lohn, 2 Vier-Augen) ». */
+export function ueberFunktionSatz() {
+  const u = ueberFunktion();
+  const teile = [u.lohn ? `${u.lohn} Lohn` : "", u.vier_augen ? `${u.vier_augen} Vier-Augen` : "", u.sonst ? `${u.sonst} andere` : ""].filter(Boolean).join(", ");
+  return `${u.gesamt} ${u.gesamt === 1 ? "Schritt geht" : "Schritte gehen"} an die Person, die die Funktion heute trägt${teile ? ` (${teile})` : ""}`;
 }
 
 /** Ce qu'un profil porte selon la v2 : { profil, name, schritte, ablaeufe, eintraege: [{ key, ablauf_id, ablauf, nr, titel, teil, quelle }] }. */
@@ -91,7 +98,7 @@ export function profilSchritte(profil) {
   return { profil: p, name: profilName(p), schritte, ablaeufe: new Set(eintraege.map((e) => e.ablauf_id)).size, eintraege };
 }
 
-/** Tous les profils qui portent au moins une étape, dans l'ordre de l'app, et le total des étapes du réseau. */
+/** Tous les profils qui portent au moins une étape, dans l'ordre de l'app ; le total des étapes du réseau (avec celles sans profil). */
 export function profilTabelle() {
   let gesamt = 0;
   try { gesamt = tabelle().schritte.size; } catch { gesamt = 0; }
@@ -114,14 +121,15 @@ export function meineSchritteSicht(drole) {
     const p = txt(drole);
     if (p === "chefin") {
       const t = profilTabelle();
-      return { gf: true, satz: `Die Geschäftsführung trägt selbst keinen Schritt. Im Netz verteilt: ${t.gesamt} Schritte auf ${t.zeilen.length} Profile.`,
-        zeilen: t.zeilen.map((z) => ({ key: z.profil, text: `${z.name}: ${zaehlSatz(z)}` })) };
+      const u = ueberFunktion();
+      return { gf: true, satz: `Die Geschäftsführung trägt selbst keinen Schritt. Im Netz: ${t.gesamt} Schritte, davon ${t.gesamt - u.gesamt} auf ${t.zeilen.length} Profile verteilt.`,
+        zeilen: [...t.zeilen.map((z) => ({ key: z.profil, text: `${z.name}: ${zaehlSatz(z)}` })), { key: "ueber_funktion", text: ueberFunktionSatz() }] };
     }
     if (!DROLE_LABEL[p]) return null;
     const z = profilSchritte(p);
     if (!z.schritte) return null;
     return { profil: p, name: z.name, satz: `Als ${z.name} trägst du ${zaehlSatz(z)}.`,
-      eintraege: z.eintraege.map((e) => ({ key: e.key, text: `${e.ablauf} · Schritt ${e.nr}: ${e.teil ? `${e.teil} (Teil)` : e.titel}${e.quelle === "lohn" ? " · bleibt beim Lohn" : ""}` })) };
+      eintraege: [...z.eintraege.map((e) => ({ key: e.key, text: `${e.ablauf} · Schritt ${e.nr}: ${e.teil ? `${e.teil} (Teil)` : e.titel}` })), { key: "ueber_funktion", text: `Nicht mitgezählt: ${ueberFunktionSatz()}.` }] };
   } catch { return null; }
 }
 
@@ -130,7 +138,7 @@ const MOTIVE = ["verspaetet", "kein_traeger", "wartet_mensch", "wartet_fakt"];
 /**
  * Les lignes « Abteilungen » du Leitstand. AUS : `alt` tel quel (les lignes du serveur, par fonction → Abteilung).
  * AN : les mêmes compteurs, recomptés depuis les étapes en cours (`r.netz.laeufe`) par PROFIL de la v2 — une étape à
- * plusieurs teile compte pour chacun de ses profils ; une étape laissée à sa fonction compte chez son détenteur.
+ * plusieurs teile compte pour chacun de ses profils ; une étape sans profil fixe va sur la ligne « Über die Funktion ».
  * `zaehlText(z)` est la mise en mots du Leitstand (netzLeitstand.js) ; le résultat a la forme de `alt` : [{ key, text, farbe }].
  */
 export function leitstandProfile(alt, r, zaehlText) {
@@ -140,7 +148,7 @@ export function leitstandProfile(alt, r, zaehlText) {
     const z = new Map();
     for (const l of laeufe) {
       if (!l || typeof l !== "object") continue;
-      const profile = schrittProfile(l.ablauf_id, l.nr, { funktionId: l.funktion_id, abteilung: l.abteilung });
+      const profile = schrittProfile(l.ablauf_id, l.nr);   // [] : sans profil fixe, à la personne qui porte la fonction ce jour
       for (const p of profile.length ? profile : ["-"]) {
         if (!z.has(p)) z.set(p, { laufend: 0, verspaetet: 0, kein_traeger: 0, wartet_mensch: 0, wartet_fakt: 0 });
         const o = z.get(p);
@@ -151,7 +159,7 @@ export function leitstandProfile(alt, r, zaehlText) {
     const rang = (p) => (ORDNUNG.includes(p) ? ORDNUNG.indexOf(p) : ORDNUNG.length);
     return [...z.entries()].sort((a, b) => rang(a[0]) - rang(b[0])).map(([p, o]) => ({
       key: p,
-      text: `${p === "-" ? "ohne Profil" : profilName(p)}: ${zaehlText(o)}`,
+      text: `${p === "-" ? "Über die Funktion (wer sie heute trägt)" : profilName(p)}: ${zaehlText(o)}`,
       farbe: MOTIVE.slice(1).some((m) => o[m] > 0) ? "rot" : o.verspaetet > 0 ? "orange" : "gruen",
     }));
   } catch { return alt; }
@@ -164,6 +172,6 @@ export function leitstandTitel(alt) { return ms2An() ? "Profile (Verteilung v2)"
 export function leitstandVerteilung() {
   try {
     if (!ms2An()) return null;
-    return profilTabelle().zeilen.map((z) => ({ key: z.profil, text: `${z.name}: ${zaehlSatz(z)}` }));
+    return [...profilTabelle().zeilen.map((z) => ({ key: z.profil, text: `${z.name}: ${zaehlSatz(z)}` })), { key: "ueber_funktion", text: ueberFunktionSatz() }];
   } catch { return null; }
 }

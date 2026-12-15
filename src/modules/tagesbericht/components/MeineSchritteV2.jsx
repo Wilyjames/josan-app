@@ -2,7 +2,7 @@
 //  HOTFIX 15.12.2026 (REPRISE, lot H3) — « Deine Schritte nach Profil », clé client `hotfix:meine_schritte_v2_1215`.
 //  Monté par MeinZwilling.jsx dans « Meine Schritte » (toutes les variantes), seulement sous la clé : AUS → null, rien.
 //  Ce que la personne porte selon la répartition v2 (profilVerteilungV2.json), compté par profil ou par teile, les étapes
-//  laissées à leur fonction (Lohn) chez le détenteur de la fonction. Logique : ../meineSchritteV2.js. Affichage seul.
+//  sans profil fixe (9 nicht_anwendbar : Lohn, vier Augen) comptées à part, jamais dans un total. Logique : ../meineSchritteV2.js. Affichage seul.
 //  Classes des cartes Abläufe (la feuille du module) ; aucun style propre, aucun nom de personne.
 // ============================================================
 import { useState } from "react";
