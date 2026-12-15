@@ -340,6 +340,25 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   }
 
   // ---------- lecteur ----------
+  // Mein Zwilling : un profil, sa Rolle, ses haltes, puis chaque Ziel avec ses Hebel (stadt.json › profile)
+  const gliedNr = (key) => { for (let n = 1; n <= 7; n += 1) if (A.glied(n).key === key) return n; return 0; };
+  function profilSchritte(p) {
+    const pr = A.stadt().profile[p] || {}, id = `prof.${p}`, hl = (pr.glieder || []).map(gliedNr).filter(Boolean).map((n) => `g${n}`), zu = {}; hl.forEach((g) => { zu[g] = ["hält diese Halte", "blau"]; });
+    const out = [{ titel: pname(p), text: `${pr.rolle || ""} ${hl.length ? `Hält ${hl.length === 1 ? "eine Halte" : `${hl.length} Halten`} der Kette.` : "Hält keine Halte der Kette."}`, licht: [id, ...hl], fx: () => hl.forEach((g) => fxSignal(g, id)), zustand: zu }];
+    (pr.ziele || []).forEach((z, n) => { const hb = z.hebel || [];
+      out.push({ titel: `Ziel ${n + 1} von ${pr.ziele.length} · ${z.text}`, text: `${z.messbar ? "Messbar." : "Noch nicht messbar."} ${hb.length ? `Hebel: ${hb.join(" · ")}. Der Zwilling schlägt vor, starten muss ein Mensch.` : "Ohne Hebel: dafür gibt es noch keine Aktion."}`, licht: [id, "zw.tuerme"], gestrichelt: !z.messbar, fx: () => { fxSignal(id); if (hb.length) fxKarte(id); else fxHand(id, { gestrichelt: true }); }, zustand: { [id]: [`Ziel ${n + 1} · ${hb.length} Hebel`, z.messbar ? "gold" : "kommt"] } }); });
+    return out;
+  }
+  // ein Signal : où il naît, à qui il est rattaché (listen.signale : typ, stand, funktion_id, aufgabe)
+  const STAND_TEXT = { zugeordnet: "zugeordnet", ohne_funktion: "noch keiner Funktion zugeordnet", ohne_aufgabe: "noch keiner Aufgabe zugeordnet", paie: "Lohn · bleibt außen" };
+  function signalSchritte(sg) {
+    const i = schichtInfo(`sig.${sg.typ}`), nm = (i && i.name) || sg.typ, abt = sg.funktion_id ? abtVon(sg.funktion_id) : null, id = abt && hat(abt) ? `prof.${abt}` : null, fi = sg.funktion_id ? schichtInfo(`fn.${sg.funktion_id}`) : null, lohn = sg.stand === "paie" || abt === "lohn";
+    const out = [{ titel: nm, text: `${(i && i.satz) || "Ein Signal entsteht."}`, licht: ["zw.tuerme", ...(id ? [id] : [])], fx: () => { if (id) fxSignal(id); else fxSignal("bs.B"); }, zustand: id ? { [id]: ["Signal", "blau"] } : { "bs.B": ["Signal", "blau"] } }];
+    if (lohn) out.push({ titel: "Lohn bleibt außen", text: "Dieses Signal gehört zur Lohnbuchhaltung. Der Zwilling zeigt es grau, ohne Link, und handelt hier nie.", licht: ["zw.tuerme"], fx: () => {}, zustand: {} });
+    else if (sg.stand === "zugeordnet" && id) out.push({ titel: `Zugeordnet · ${pname(abt)}`, text: `Der Zwilling ordnet das Signal zu: Funktion „${(fi && fi.name) || sg.funktion_id}“${sg.aufgabe ? `, Aufgabe „${sg.aufgabe}“` : ""}. Die Karte fliegt zu ${pname(abt)}.`, licht: ["zw.tuerme", id], ziel: id, fx: () => fxKarte(id) });
+    else out.push({ titel: "Noch nicht zugeordnet", gestrichelt: true, text: `Stand im Code: ${STAND_TEXT[sg.stand] || sg.stand}. Das Signal kommt beim Zwilling an, aber es fliegt noch keine Karte.`, licht: ["zw.tuerme"], fx: () => fxHand("zw.tuerme", { gestrichelt: true }), zustand: { "zw.tuerme": ["wartet auf Zuordnung", "kommt"] } });
+    return out;
+  }
   // le Regelkreis joué pas à pas (textes réels des éléments rk.* du concept)
   function regelSchritte() {
     const s = (id) => { const i = schichtInfo(id); return (i && i.satz) || ""; }, k = A.kette(), lg = A.goldwert ? A.goldwert("Z-MON-04") : null, wert = lg ? lg.ziel : `${A.zahl(k.luecke)} Std. zu prüfen`;
@@ -384,9 +403,12 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     stoerung: { t: "Störungen", titel: "Eine Störung trifft", leg: ["blitz", "signal", "karte", "hand", "zug", "punkt"], satz: () => "Wähle eine Störung. Du siehst, wo sie trifft, wer es erfährt und was der Zwilling vorschlägt. Er handelt erst nach deinem Ja." },
     ablauf: { t: "Abläufe", titel: "Ein Ablauf fährt", leg: ["zug", "punkt"], satz: () => "Ein Ablauf ist ein Dossier: es fährt als Zug von Abteilung zu Abteilung, jede mit ihrer Frist." },
     zwilling: { t: "Zwilling handelt", titel: "Der Zwilling handelt", leg: ["hand", "punkt"], satz: () => "Was der Zwilling selbst ausführen kann. Jeder Schritt braucht dein Ja; ein Ja für alle gibt es nicht." },
+    mein: { t: "Mein Zwilling", titel: "Mein Zwilling", leg: ["signal", "karte", "punkt"], satz: () => "Wähle ein Profil. Du siehst, welche Halten es hält, seine Ziele und die Hebel zu jedem Ziel." },
+    signale: { t: "Signale", titel: "Ein Signal steigt", leg: ["signal", "karte", "grau", "punkt"], satz: () => "Jedes Signal steigt zum Zwilling. Er ordnet es einer Funktion zu; dann fliegt die Karte zur Abteilung." },
+    alles: { t: "Alles", titel: "Der ganze Zwilling", leg: [], satz: () => { const F = familien(); return `${Object.values(F).reduce((a, l) => a + l.length, 0)} Elemente in ${Object.keys(F).length} Familien. Wähle eine Familie, dann ein Element: es zeigt seine Verbindungen.`; } },
     regelkreis: { t: "Regelkreis", titel: "Der Regelkreis", leg: ["signal", "blitz", "hand"], satz: () => "Messen, vergleichen, handeln, wieder messen: so hält der Zwilling die Kette am Ziel. Löse eine Störung aus und entscheide selbst." },
   };
-  function blickwinkel(name) { if (!BW[name]) return; if (LAUF) { LAUF = null; clearTimeout(timer); fxLeeren(); fokus(null); zustandZeigen(null); } innenZu(); bw = name; Object.keys(BW).forEach((k) => SVG.classList.toggle(`bw-${k}`, k === name)); zeichneWahl(); }
+  function blickwinkel(name) { if (!BW[name]) return; if (LAUF) { LAUF = null; clearTimeout(timer); fxLeeren(); fokus(null); zustandZeigen(null); } innenZu(); bw = name; Object.keys(BW).forEach((k) => SVG.classList.toggle(`bw-${k}`, k === name)); allesZeigen(); zeichneWahl(); }
   function oberflaeche() {
     const b = document.querySelector("#zs-buehne"); if (!b || b.querySelector(".es-ui")) return;
     UI = document.createElement("div"); UI.className = "es-ui"; b.appendChild(UI);
@@ -399,6 +421,12 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
       if (d.kette) return starten("Der Zwilling handelt", ketteSchritte(d.kette, true));
       if (d.stunden !== undefined) return starten("Die Stunden", stundenSchritte());
       if (d.rk !== undefined) return starten("Regelkreis", regelSchritte());
+      if (d.prof) return starten("Mein Zwilling", profilSchritte(d.prof));
+      if (d.sig) { const sg = A.signale()[+d.sig]; return starten("Signal", signalSchritte(sg)); }
+      if (d.gruppe) return innen(d.von, d.gruppe);
+      if (d.fam) return liste(d.fam, [[d.fam, familien()[d.fam] || []]]);
+      if (d.ber) { const B = BEREICHE.find((x) => x[0] === d.ber), F = familien(); return liste(B[0], B[2].filter((g) => F[g]).map((g) => [g, F[g]])); }
+      if (d.links) { const i = schichtInfo(d.links) || {}; return liste(`${i.name || d.links} · alle Verbindungen`, alleLinks(d.links), d.links); }
       if (d.innen) return innen(d.innen);
       if (d.innenZu !== undefined) return innenZu();
       if (d.sp === "zu") return beenden();
@@ -409,9 +437,11 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
       if (d.stadt !== undefined) return ganzeStadt(true);
     };
     UI.addEventListener("click", klick); RAHMEN.addEventListener("click", (e) => {
+      const mehr = e.target.closest(".e2-mehr"); if (mehr) { e.stopPropagation(); return innen(mehr.dataset.von, mehr.dataset.gruppe); }
       const kn = e.target.closest(".e2n[data-k], [data-innen]"); if (kn && !kn.closest("button")) { e.stopPropagation(); return innen(kn.dataset.innen || kn.dataset.k); }   // un nœud : son schéma s'ouvre
       klick(e); });
-    RAHMEN.addEventListener("keydown", (e) => { const kn = e.target.closest && e.target.closest(".e2n[data-k]"); if (kn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); innen(kn.dataset.innen || kn.dataset.k); } if (e.key === "Escape" && INNEN) { e.stopPropagation(); innenZu(); } });
+    RAHMEN.addEventListener("keydown", (e) => { const kn = e.target.closest && e.target.closest(".e2n[data-k]"); const mehr = e.target.closest && e.target.closest(".e2-mehr"); if (mehr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); return innen(mehr.dataset.von, mehr.dataset.gruppe); }
+      if (kn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); innen(kn.dataset.innen || kn.dataset.k); } if (e.key === "Escape" && INNEN) { e.stopPropagation(); innenZu(); } });
     ganzeStadt(false); blickwinkel("stunden");
   }
   function zeichneWahl() {
@@ -420,6 +450,9 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     const liste = bw === "stoerung" ? ev.map((x) => `<button data-ev="${esc(x.id)}"><i class="es-p blau"></i>${esc(x.t)}</button>`).join("")
       : bw === "ablauf" ? A.ablaeufe().map((a) => `<button data-abl="${esc(a.id)}"><i class="es-p"></i>${esc(name(`abl.${a.id}`))}<small>${a.schritte.length}</small></button>`).join("")
       : bw === "zwilling" ? K.map((x) => `<button data-kette="${esc(x.code)}"><i class="es-p gold"></i>${esc(name(`kette.${x.code}`).replace(/^Kette · /, ""))}<small>${x.schritte.length}</small></button>`).join("")
+      : bw === "mein" ? [...NORD, ...SUED].map(([p]) => (p === "lohn" ? `<button disabled><i class="es-p"></i>${esc(pname(p))}<small>ohne Link</small></button>` : `<button data-prof="${esc(p)}"><i class="es-p" style="background:var(--abt-${p},#9AA7BC)"></i>${esc(pname(p))}<small>${((A.stadt().profile[p] || {}).ziele || []).length} Ziele</small></button>`)).join("")
+      : bw === "signale" ? A.signale().map((sg, n) => `<button data-sig="${n}"><i class="es-p ${sg.stand === "zugeordnet" ? "blau" : ""}"></i>${esc(name(`sig.${sg.typ}`))}${sg.stand === "zugeordnet" ? "" : `<small>${esc(sg.stand === "paie" ? "Lohn" : "offen")}</small>`}</button>`).join("")
+      : bw === "alles" ? (familien(), BEREICHE.map(([nm, f, fams]) => { const F = familien(), n = fams.filter((g) => F[g]).reduce((a, g) => a + F[g].length, 0); return n ? `<button data-ber="${esc(nm)}"><i class="es-p" style="background:${f}"></i>${esc(nm)}<small>${n}</small></button>` : ""; }).join(""))
       : bw === "regelkreis" ? `<button class="es-haupt" data-rk>Störung auslösen</button>` + [["rk.ziel", "Ziel"], ["rk.vergleich", "Vergleich"], ["rk.hebel", "Hebel"], ["rk.stoerung", "Störung"], ["rk.vorsteuerung", "Vorsteuerung"], ["rk.lernen", "Lernen"], ["rk.alarm", "Alarm"]].map(([id, t]) => `<button data-innen="${id}"><i class="es-p"></i>${t}</button>`).join("")
       : `<button class="es-haupt" data-stunden>Abspielen: wie die Stunden fahren</button>` + [1, 2, 3, 4, 5, 6, 7].map((n) => { const g = A.glied(n), e = n === k.engpass; return `<button data-innen="g${n}"><i class="es-p ${n === 6 || !g.gemessen ? "" : e ? "rot" : "mint"}"></i>${n} · ${esc(g.label)}<small>${esc(std(g.stunden))}</small></button>`; }).join("");
     UI.innerHTML = `<div class="es-wahl" role="group" aria-label="${esc(B.titel)}"><span class="es-lab">Blickwinkel</span><b>${esc(B.titel)}</b><p>${esc(B.satz())}</p>
@@ -437,29 +470,60 @@ ${wartet ? `<p class="es-frage">Soll der Zwilling das ausführen?</p><div class=
       : `<div class="es-knoepfe"><button data-sp="zurueck" ${lz === 0 ? "disabled" : ""}>Zurück</button><button data-sp="auto" aria-pressed="${auto}">${auto ? "Pause" : "Abspielen"}</button><button data-sp="weiter" class="haupt" ${lz === n - 1 ? "disabled" : ""}>Weiter</button></div>`}</div>`;
   }
 
+  // ---------- « Alles » : tous les éléments du Zwilling, rangés par famille dans huit domaines ----------
+  const BEREICHE = [
+    ["Kette und Zeit", "#3FE0B0", ["Kette der Stunde", "Bahnhof-Instrumente", "Lücke", "Zeit", "Zeitfenster", "Rückblick", "Nächste 28 Tage", "Zeitregler", "Vier Geschwindigkeiten", "Montag", "Geld"]],
+    ["Regelung", "#FFD27A", ["Regelkreis", "Regelkreis · Kette", "Regler", "Ziele", "Hebel", "Fristen", "Selbstständigkeit", "Leitstand", "Blicke", "Und wenn?", "Querwirkungen"]],
+    ["Der Zwilling handelt", "#FFB547", ["Handlungsketten", "Kettenschritte", "Hände", "Starter", "Umsetzung", "Umsetzungsschritte", "Schutz", "Audit", "Schalter"]],
+    ["Abläufe und Aufgaben", "#7CC0FF", ["Abläufe", "Etappen", "Aufgaben", "Funktionen", "Phasen", "Vorgänge", "LN-Schritte", "Weichen", "Eskalation"]],
+    ["Störungen und Signale", "#FF8A80", ["Störungen", "Ereignisse", "Signale", "Ausnahmen", "Optionen", "Blockaden", "Bedingungen"]],
+    ["Menschen und Profile", "#B9A6FF", ["Profile", "Vertretung", "Verteilung", "Bereiche", "Organe", "Assistenten", "Fähigkeiten"]],
+    ["App und Netz", "#9FEAFF", ["Module", "Verhalten", "Katalog", "Netz", "Netz-Zentrale", "Anschlüsse", "Wechselwirkungen", "Zwilling"]],
+    ["Orte und Korrekturen", "#F2A33A", ["Baustellen", "Terrain", "Korrekturen"]],
+  ];
+  let FAM = null;
+  function familien() { if (FAM) return FAM; FAM = {}; const ids = new Set([...(Z.PLATZ ? Z.PLATZ.keys() : [])]); ids.forEach((id) => { const i = schichtInfo(id); if (!i) return; const g = i.gruppe || "Weitere"; (FAM[g] = FAM[g] || []).push([id, i]); });
+    Object.values(FAM).forEach((l) => l.sort((a, b) => String(a[1].name || a[0]).localeCompare(String(b[1].name || b[0]), "de"))); const bekannt = new Set(BEREICHE.flatMap((b) => b[2])), rest = Object.keys(FAM).filter((g) => !bekannt.has(g)); if (rest.length && !BEREICHE.some((b) => b[0] === "Weitere")) BEREICHE.push(["Weitere", "#8FA6BC", rest]); return FAM; }
+  function allesZeigen() {
+    const alt = RAHMEN.querySelector(".e2-alles"); if (alt) alt.remove(); if (bw !== "alles") return; const F = familien(), max = Math.max(...Object.values(F).map((l) => l.length));
+    const d = document.createElement("div"); d.className = "e2-alles"; d.setAttribute("role", "group"); d.setAttribute("aria-label", "Der ganze Zwilling nach Familien");
+    d.innerHTML = BEREICHE.map(([nm, f, fams]) => { const da = fams.filter((g) => F[g]); if (!da.length) return ""; const summe = da.reduce((a, g) => a + F[g].length, 0);
+      return `<section class="e2-brett" style="--f:${f}"><header><b>${esc(nm)}</b><span>${summe}</span></header>${da.map((g) => `<button data-fam="${esc(g)}"><span>${esc(g)}</span><i><u style="width:${Math.max(4, Math.round((F[g].length / max) * 100))}%"></u></i><em>${F[g].length}</em></button>`).join("")}</section>`; }).join("");
+    RAHMEN.appendChild(d);
+  }
+  // une liste complète (une famille, un domaine, ou tous les liens d'un élément) : chaque ligne ouvre le schéma de l'élément
+  function liste(titel, gruppen, zurueck) {
+    innenZu(); clearTimeout(timer); const n = gruppen.reduce((a, g) => a + g[1].length, 0);
+    INNEN = document.createElement("div"); INNEN.className = "e2-innen e2-liste"; INNEN.setAttribute("role", "dialog"); INNEN.setAttribute("aria-label", titel);
+    INNEN.innerHTML = `<div class="e2-i-kopf">${zurueck ? `<button data-innen="${esc(zurueck)}">← Zurück</button>` : `<button data-innen-zu>← Zurück</button>`}<b>${esc(titel)} · ${n}</b></div><div class="e2-l-rolle">${gruppen.map(([g, l]) => `<h4>${esc(g)} · ${l.length}</h4><div class="e2-l-gitter">${l.map(([id, i]) => (i.lohn ? `<button disabled><i class="es-p"></i>${esc(i.name || id)}</button>` : `<button data-innen="${esc(id)}" title="${esc(String(i.satz || "").slice(0, 180))}"><i class="es-p ${i.zustand === "ok" ? "mint" : i.zustand === "eng" ? "rot" : i.zustand === "zb" ? "gold" : ""}"></i>${esc(i.name || id)}${i.programmiert === false ? `<small>Konzept</small>` : ""}</button>`)).join("")}</div>`).join("")}</div>`;
+    RAHMEN.appendChild(INNEN); const b = INNEN.querySelector(".e2-i-kopf button"); if (b) b.focus({ preventScroll: true });
+  }
+  const alleLinks = (id) => { const GR = {}; bezugVon(id).forEach((x) => { const ix = schichtInfo(x); if (!ix) return; const g = ix.gruppe || String(ix.art || "Weitere").split(" · ")[0]; (GR[g] = GR[g] || []).push([x, ix]); }); return Object.entries(GR).sort((a, b) => b[1].length - a[1].length); };
+
   // ---------- le schéma d'un élément : le bâtiment au centre, ses liens réels autour ----------
   const bezugVon = (id) => { const s = new Set(); for (const sch of Z.SCHICHTEN) if (sch.bezug) { try { (sch.bezug(id, CTX) || []).forEach((x) => s.add(x)); } catch (e) { /* */ } } s.delete(id); return [...s]; };
   const kurz = (t, n) => (String(t).length > n ? `${String(t).slice(0, n - 1)}…` : String(t));
   function innenZu() { if (INNEN) { INNEN.remove(); INNEN = null; } }
-  function innen(id) {
+  function innen(id, nur) {
     if (!RAHMEN || !id) return; clearTimeout(timer); auto = false; innenZu();
     const i = schichtInfo(id) || { name: id, art: "" }, rel = bezugVon(id), GR = {};
     rel.forEach((x) => { const ix = schichtInfo(x); if (!ix) return; const g = ix.gruppe || String(ix.art || "Weitere").split(" · ")[0]; (GR[g] = GR[g] || []).push([x, ix]); });
-    const gruppen = Object.entries(GR).sort((a, b) => b[1].length - a[1].length).slice(0, 6), p = /^prof\.(.+)$/.exec(id), farbe = p ? `var(--abt-${p[1]},#9AA7BC)` : /^g\d$/.test(id) ? "#3FE0B0" : /^rk\./.test(id) ? "#FFD27A" : "#9FEAFF";
+    const gruppen = nur && GR[nur] ? [[nur, GR[nur].slice(0, 14)], [`${nur} `, GR[nur].slice(14, 28)]].filter((g) => g[1].length) : Object.entries(GR).sort((a, b) => b[1].length - a[1].length).slice(0, 6), p = /^prof\.(.+)$/.exec(id), farbe = p ? `var(--abt-${p[1]},#9AA7BC)` : /^g\d$/.test(id) ? "#3FE0B0" : /^rk\./.test(id) ? "#FFD27A" : "#9FEAFF";
     const VW = 1200, VH = 700, cx = 600, cy = 400, a = 62, b = 31, h = 190; let fen = "";
     for (let r = 0; r < 12; r += 1) for (let c = 0; c < 4; c += 1) { const ky = cy - 22 - r * 13.6, t = 0.1 + c * 0.22; if (hash(r, c, id.length + 3) < 0.6) fen += `<path d="M${(cx - a + t * a).toFixed(1)} ${(ky + t * b).toFixed(1)}l9.5 4.75v-8l-9.5 -4.75z" fill="#FFE9BE" fill-opacity="${(0.5 + hash(r, c, 8) * 0.5).toFixed(2)}"/>`; if (hash(r, c, id.length + 11) < 0.5) fen += `<path d="M${(cx + t * a).toFixed(1)} ${(ky + b - t * b).toFixed(1)}l9.5 -4.75v-8l-9.5 4.75z" fill="#EAF8FF" fill-opacity="${(0.3 + hash(r, c, 9) * 0.45).toFixed(2)}"/>`; }
     let aussen = "";
-    gruppen.forEach(([gname, liste], gi) => { const links = gi % 2 === 0, reihe = Math.floor(gi / 2), x0 = links ? 28 : VW - 28 - 300, y0 = 96 + reihe * 196, zeigen = liste.slice(0, 4), ax = links ? x0 + 300 : x0, ay = y0 + 14, bx = cx + (links ? -a - 6 : a + 6), by = cy - 40 - (1 - reihe) * 44;
+    gruppen.forEach(([gname, liste], gi) => { const links = gi % 2 === 0, reihe = Math.floor(gi / 2), x0 = links ? 28 : VW - 28 - 300, y0 = nur ? 84 : 96 + reihe * 196, zeigen = nur ? liste : liste.slice(0, 4), ax = links ? x0 + 300 : x0, ay = y0 + 14, bx = cx + (links ? -a - 6 : a + 6), by = cy - 40 - (1 - reihe) * 44;
       const d = `M${bx} ${by}C${(bx + ax) / 2} ${by} ${(bx + ax) / 2} ${ay} ${ax} ${ay}`;
       aussen += `<path d="${d}" fill="none" stroke="${farbe}" stroke-opacity=".28" stroke-width="5" filter="url(#e2-weich)"/><path class="e2-i-linie" d="${d}" fill="none" stroke="${farbe}" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="4 7"/><circle cx="${ax}" cy="${ay}" r="4.5" fill="${farbe}"/>
-<text x="${x0 + (links ? 0 : 300)}" y="${y0 - 8}" text-anchor="${links ? "start" : "end"}" font-size="12" font-weight="700" letter-spacing="1.4" fill="#9FB6C6">${esc(kurz(gname, 30).toUpperCase())} · ${liste.length}</text>`;
+<text x="${x0 + (links ? 0 : 300)}" y="${y0 - 8}" text-anchor="${links ? "start" : "end"}" font-size="12" font-weight="700" letter-spacing="1.4" fill="#9FB6C6">${esc(kurz(gname, 30).toUpperCase())}${nur ? (gi ? "" : ` · ${GR[nur].length}`) : ` · ${liste.length}`}</text>`;
       zeigen.forEach(([x, ix], n) => { const y = y0 + n * 36, f = ix.lohn ? "#7D8590" : ix.zustand === "ok" ? "#3DDC97" : ix.zustand === "eng" ? "#FF5A4E" : ix.zustand === "zb" ? "#FFB547" : ix.programmiert === false ? "#8FA6BC" : "#CFE3EE";
         aussen += `<g ${ix.lohn ? `class="e2n lohn" aria-disabled="true"` : `class="zs-lab e2n" data-k="${esc(x)}" tabindex="0" role="button" aria-label="${esc(ix.name || x)}"`}><rect class="e2-karte" x="${x0}" y="${y}" width="300" height="30" rx="9" fill="#0B1B27" fill-opacity=".96" stroke="${f}" stroke-opacity=".45" stroke-width="1.1"${ix.programmiert === false ? ` stroke-dasharray="4 3"` : ""}/><circle cx="${x0 + 15}" cy="${y + 15}" r="4.2" fill="${f}"/><text x="${x0 + 28}" y="${y + 19.5}" font-size="13" font-weight="600" fill="${ix.lohn ? "#8FA0AE" : "#F2F7FA"}">${esc(kurz(ix.name || x, 36))}</text></g>`; });
-      if (liste.length > zeigen.length) aussen += `<text x="${x0 + 28}" y="${y0 + zeigen.length * 36 + 14}" font-size="12" fill="#8FA6BC">+ ${liste.length - zeigen.length} weitere · im Fenster der App</text>`; });
+      if (liste.length > zeigen.length) aussen += `<g class="e2n e2-mehr" data-gruppe="${esc(gname)}" data-von="${esc(id)}" tabindex="0" role="button" aria-label="Alle ${liste.length} zeigen"><rect x="${x0}" y="${y0 + zeigen.length * 36}" width="300" height="24" rx="8" fill="#0B1B27" fill-opacity=".6" stroke="#8FA6BC" stroke-opacity=".35" stroke-dasharray="3 3"/><text x="${x0 + 150}" y="${y0 + zeigen.length * 36 + 16.5}" text-anchor="middle" font-size="12" font-weight="600" fill="#C4D5E0">Alle ${liste.length} zeigen</text></g>`; });
+    if (nur && GR[nur].length > 28) aussen += `<text x="${VW - 28}" y="${VH - 14}" text-anchor="end" font-size="12" fill="#8FA6BC">+ ${GR[nur].length - 28} weitere · im Fenster der App</text>`;
     const zeilen = []; { const w = String(i.satz || "").split(" "); let z = ""; w.forEach((x) => { if ((z + " " + x).length > 62) { zeilen.push(z); z = x; } else z = z ? `${z} ${x}` : x; }); if (z) zeilen.push(z); }
     const fakt = (i.fakten || []).slice(0, 2).map(([k2, v]) => `${k2}: ${v}`);
     INNEN = document.createElement("div"); INNEN.className = "e2-innen"; INNEN.setAttribute("role", "dialog"); INNEN.setAttribute("aria-label", i.name || id);
-    INNEN.innerHTML = `<div class="e2-i-kopf"><button data-innen-zu>← Zurück zur Stadt</button><button class="es-haupt" data-k="${esc(id)}">Fenster der App</button></div>
+    INNEN.innerHTML = `<div class="e2-i-kopf">${nur ? `<button data-innen="${esc(id)}">← Zurück zu „${esc(kurz(i.name || id, 26))}“</button>` : `<button data-innen-zu>← Zurück zur Stadt</button>`}${rel.length ? `<button data-links="${esc(id)}">Alle ${rel.length} Verbindungen</button>` : ""}<button class="es-haupt" data-k="${esc(id)}">Fenster der App</button></div>
 <svg class="e2-i-svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${esc(i.name || id)} und seine Verbindungen">${aussen}
 <ellipse cx="${cx}" cy="${cy + 4}" rx="150" ry="75" fill="${farbe}" fill-opacity=".08"/><ellipse cx="${cx}" cy="${cy + 4}" rx="104" ry="52" fill="none" stroke="${farbe}" stroke-opacity=".4" stroke-width="1.5"/><ellipse class="e2-i-ring" cx="${cx}" cy="${cy + 4}" rx="126" ry="63" fill="none" stroke="${farbe}" stroke-opacity=".25" stroke-width="1.5"/>
 <path d="M${cx - a} ${cy}L${cx} ${cy + b}V${cy + b - h}L${cx - a} ${cy - h}z" fill="#1E3A4E"/><path d="M${cx} ${cy + b}L${cx + a} ${cy}V${cy - h}L${cx} ${cy + b - h}z" fill="#14293A"/><path d="M${cx - a} ${cy - h}L${cx} ${cy - b - h}L${cx + a} ${cy - h}L${cx} ${cy + b - h}z" fill="#2F5870"/>${fen}
@@ -469,11 +533,12 @@ ${wartet ? `<p class="es-frage">Soll der Zwilling das ausführen?</p><div class=
 ${zeilen.slice(0, 4).map((z, n) => `<text x="${cx}" y="${cy + 136 + n * 20}" text-anchor="middle" font-size="14" fill="#C9DAE4">${esc(n === 3 && zeilen.length > 4 ? `${z} …` : z)}</text>`).join("")}
 ${fakt.map((z, n) => `<text x="${cx}" y="${cy + 136 + Math.min(4, zeilen.length) * 20 + 14 + n * 18}" text-anchor="middle" font-size="12" fill="#8FA6BC">${esc(kurz(z, 96))}</text>`).join("")}
 ${gruppen.length ? "" : `<text x="${cx}" y="120" text-anchor="middle" font-size="14" fill="#8FA6BC">Für dieses Element sind hier keine weiteren Verbindungen hinterlegt.</text>`}</svg>`;
-    RAHMEN.appendChild(INNEN); schweben(INNEN); const zu = INNEN.querySelector("[data-innen-zu]"); if (zu) zu.focus({ preventScroll: true });
+    RAHMEN.appendChild(INNEN); schweben(INNEN); const zu = INNEN.querySelector(".e2-i-kopf button"); if (zu) zu.focus({ preventScroll: true });
   }
 
   // bascule : le dessin 2D (défaut) ↔ la ville entière en 3D
   function ganzeStadt(ganz) {
+    const ra = RAHMEN && RAHMEN.querySelector(".e2-alles"); if (ra && ganz) ra.remove();
     const rahmen = document.querySelector(".zw-buehne"); if (ganz) { if (LAUF) { LAUF = null; clearTimeout(timer); fxLeeren(); } fokus(null); zustandZeigen(null); innenZu(); }
     if (!ganz && Z.rundgangAus) Z.rundgangAus();
     if (Z.gebaut()) Z.essenz(!ganz); if (rahmen) rahmen.dataset.essenz = ganz ? "0" : "1";
