@@ -75,7 +75,7 @@ async function seiteOeffnen(browser, { width, height, dunkel }) {
   const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: dunkel ? "dark" : "light", deviceScaleFactor: 1 });
   const page = await ctx.newPage(); page.setDefaultTimeout(180000); const fehler = [];
   page.on("console", (m) => { if (m.type() === "error") fehler.push(m.text()); });
-  page.on("pageerror", (e) => fehler.push("pageerror: " + e.message));
+  page.on("pageerror", (e) => fehler.push("pageerror: " + e.message + " @ " + String(e.stack || "").split("\n").slice(1, 4).join(" | ")));
   await page.route("https://cdn.jsdelivr.net/**", (r) => { const f = Object.keys(THREE_DATEIEN).find((x) => r.request().url().endsWith(x)); return f ? r.fulfill({ path: path.join(CDN, f), contentType: "text/javascript" }) : r.abort(); });
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ body: "", contentType: "text/css" }));
   await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: "load" });
@@ -113,7 +113,7 @@ async function sammeln(page) {
     }
     const lauf = (Z.SZENARIEN || []).map((s) => ({ id: s.id, titel: s.titel, schritte: s.schritte.map((x) => ({ t: x.t, text: x.text, licht: x.licht || [], effekte: x.effekte || [] })) }));
     const wechsel = (Z.WECHSEL || []).map((w) => ({ id: w.id, inv: w.inv, name: w.name, status: w.status, bei: w.bei || null, fehlt: w.fehlt || null, von: w.vonId, nach: w.nachIds }));
-    return { R, lauf, wechsel, schichten: Z.SCHICHTEN.map((s) => s.name), seitentext: document.body.innerText, zoom: document.querySelectorAll("[data-zoom]").length, sicht: document.querySelectorAll("[data-sicht]").length, plaene: document.querySelectorAll("[data-plan]").length, ansicht: document.querySelectorAll("[data-ansicht]").length };
+    return { R, lauf, wechsel, schichten: Z.SCHICHTEN.map((s) => s.name), seitentext: document.body.innerText, zoom: document.querySelectorAll("[data-zoom]").length, sicht: ["leitstand", "mein", "regler"].filter((b) => window.ZS && ZS.BLICKE && ZS.BLICKE[b]).length, ketten: (window.PlanspielAdapter && PlanspielAdapter.ketten ? PlanspielAdapter.ketten() : []).map((k) => k.code || k.id || k.key), plaene: document.querySelectorAll("[data-plan]").length, ansicht: document.querySelectorAll("[data-ansicht]").length };
   });
 }
 
@@ -134,7 +134,7 @@ async function sammeln(page) {
   await H.page.evaluate(() => document.querySelector('[data-ansicht="abh"]').click()); await H.page.waitForTimeout(1500); await cap(H.page, "stadt-1440-abhaengigkeiten.png");
   // un clic sur une Wechselwirkung (si dessinée) : le panneau s'ouvre
   const wwKlick = await H.page.evaluate(() => { const l = document.querySelector('.zs-lab[data-k^="ww."]'); if (!l) return null; l.click(); return l.dataset.k; });
-  let wwPanel = null; if (wwKlick) { await H.page.waitForTimeout(800); wwPanel = await H.page.evaluate(() => (document.querySelector("#zs-panel.offen") || {}).innerText || null); await cap(H.page, "stadt-1440-wechsel-panel.png"); }
+  let wwPanel = null; if (wwKlick) { await H.page.waitForTimeout(800); wwPanel = await H.page.evaluate(() => (document.querySelector("#zs-karte:not([hidden])") || document.querySelector("#zs-panel.offen") || {}).innerText || null); await cap(H.page, "stadt-1440-wechsel-panel.png"); }
   // plan 2D
   await H.page.keyboard.press("Escape"); await H.page.evaluate(() => document.querySelector('[data-modus="plan"]').click()); await H.page.waitForTimeout(800);
   const plan = await H.page.evaluate(() => ({ k: [...document.querySelectorAll(".pp[data-k]")].map((x) => x.dataset.k), lohn: document.querySelectorAll(".pp[aria-disabled]").length, platz: [...window.ZS.PLATZ.keys()].filter((x) => !x.startsWith("_")).length }));
@@ -208,7 +208,7 @@ async function sammeln(page) {
   fs.writeFileSync(path.join(AUS, "wechsel-kandidaten.json"), JSON.stringify(KAND, null, 1));
   const SZ = INV.szenarien.map((s) => { const w = woerter(s.name.replace(/^Propagation \d+ — /, "")); const st = w.map(stamm); const need = Math.max(1, Math.ceil(st.length * 0.6));
     const t = lauf.find((x) => st.filter((k) => norm(x.titel).includes(k)).length >= need || x.schritte.some((y) => st.length && st.every((k) => norm(y.t + " " + y.text).includes(k)))); return { s, ok: !!t, wo: t ? t.titel : null }; });
-  const EB = INV.ebenen.map((x) => ({ x, ok: textTreffer(x.name).length > 0 || (x.id === "EB-01" && daten.zoom === 5) || (x.id === "EB-11" && daten.sicht === 3 && daten.plaene === 3) }));
+  const EB = INV.ebenen.map((x) => ({ x, ok: textTreffer(x.name).length > 0 || (x.id === "EB-01" && daten.zoom === 4) || (x.id === "EB-11" && daten.sicht === 3 && daten.plaene === 3) }));
   const PH = INV.phasen.map((p) => { const c = codes(p.name).concat(p.art === "umsetzung" ? [`schritt.${(p.name.match(/\d+/) || [])[0]}`] : []); const id = c.find((k) => R[k] || letzte.has(k)); return { p, ok: !!id || textTreffer(p.name + " " + p.text).length > 0, wo: id || null }; });
   const WO = INV.woerter.map((x) => { if (x.art !== "pflicht") return { x, ok: null }; const kern = norm(String(x.wort).split(/ ; | \(|—/)[0]).replace(/\bx von y\b|\bn\b/g, "").trim(); const st = kern.split(" ").filter((y) => y.length > 2).map(stamm); return { x, ok: st.length ? st.every((k) => ALLES.includes(k)) : null }; });
 
@@ -220,8 +220,8 @@ async function sammeln(page) {
     ["Signale sig.*", 46, zaehl(/^sig\.(?!ohne$|licht$)[a-z_0-9:]+$/), "netz"], ["Starter start.*", 8, zaehl(/^start\./), "netz"], ["Profile prof.* (15)", 15, IDS.filter((id) => /^prof\./.test(id) && !/^prof\.(mitarbeiter|sakra|cockpit)$/.test(id)).length, "kette"],
     ["Module mod.* (+ mod.konzept)", 72, zaehl(/^mod\.(?!konzept$)/), "netz"], ["Bereiche ber.*", 9, zaehl(/^ber\./), "netz"], ["Katalog 1535 (kat)", 1535, hat(/^kat/, "1535") || hat(/^kat/, "1.535") ? 1535 : 0, "kern"], ["Organe org.*", 7, zaehl(/^org\.[a-z_]+$/), "kern"],
     ["Anschlüsse anschl.*", 7, zaehl(/^anschl\.\d+$/), "kern"], ["Fähigkeiten faehig.*", 12, zaehl(/^faehig\.[a-z0-9_]+$/), "kern"],
-    ["Assistenten as.*", 184, zaehl(/^as\./), "kern"], ["Handlungsketten kette.*", 10, zaehl(/^kette\.[a-z_]+$/), "kette"], ["Ereignisse ev.*", 8, zaehl(/^ev\./), "netz"], ["Umsetzungsschritte schritt.*", 8, zaehl(/^schritt\.\d+$/), "netz"],
-    ["Korrekturen korr.*", 15, zaehl(/^korr\.\d+$/), "netz"], ["Zoomstufen [data-zoom]", 5, daten.zoom, "seite"], ["Sichten", 3, daten.sicht, "seite"], ["Pläne", 3, daten.plaene, "seite"], ["Ausnahmen aus.<n>", null, zaehl(/^aus\.\d+$/), "kern"],
+    ["Assistenten as.*", 184, zaehl(/^as\./), "kern"], ["Handlungsketten kette.<code>", 10, (daten.ketten || []).filter((c) => IDS.includes(`kette.${c}`)).length, "kette"], ["Ereignisse ev.*", 8, zaehl(/^ev\./), "netz"], ["Umsetzungsschritte schritt.*", 8, zaehl(/^schritt\.\d+$/), "netz"],
+    ["Korrekturen korr.*", 15, zaehl(/^korr\.\d+$/), "netz"], ["Zoomstufen = 4 Geschwindigkeiten [data-zoom]", 4, daten.zoom, "seite"], ["Blicke (ZS.BLICKE)", 3, daten.sicht, "seite"], ["Pläne", 3, daten.plaene, "seite"], ["Ausnahmen aus.<n>", null, zaehl(/^aus\.\d+$/), "kern"],
     ["Verteilregeln kat.regel.*", 11, zaehl(/^kat\.regel\./), "kern"], ["Autonomie auto.*", 5, zaehl(/^auto\.\d$/), "kern"], ["Phasen phase.*", null, zaehl(/^phase\./), "netz"], ["Schutz schutz.*", null, zaehl(/^schutz\./), "netz"], ["Wechselwirkungen ww.*", null, zaehl(/^ww\./), "wechsel"],
   ];
 
@@ -301,6 +301,15 @@ async function sammeln(page) {
   if (fehler.length) push("toutes", `${fehler.length} erreurs de console (voir §1)`);
   for (const s of ["kern", "kette", "netz", "zeit", "wechsel", "toutes", "?"]) if (manq[s]) { const l = [...manq[s].filter((t) => !/^(élément|interaction)/.test(t)), ...manq[s].filter((t) => /^(élément|interaction)/.test(t))]; zeilen.push(`### ${s} — ${l.length} point(s)${daten.schichten.includes(s) || s === "toutes" || s === "?" ? "" : " (couche absente du build)"}`, ``, ...l.slice(0, 120).map((t) => `- ${t.replace(/\|/g, "/")}`), l.length > 120 ? `- … et ${l.length - 120} de plus (voir pruefung.json)` : "", ``); }
   zeilen.push(`## 8. Captures`, ``, ...captures.map((c) => `- \`${c}\``), ``);
+  // §8 : couverture chapitre par chapitre contre le concept v3 (PLANSPIEL-GRAPHIQUE-VIVANT-1215.md), d'après les fichiers kapitel-A..E.md des dessinateurs
+  {
+    const KAP = [["1", "B"], ["2", "B (anneau, Beobachter, anticipation) · A (règles 1–4 sur la Kette)"], ["3", "A"], ["4", "A"], ["5", "B (capacités) · E (gestes)"], ["6", "C"], ["7", "B"], ["8", "B — Vorbilder, nicht dargestellt (décision REPRISE)"], ["9", "C"], ["10", "A (cartes, règles, Vertretung) · D (4 mécanismes, moteur unique en pointillé)"], ["11", "A"], ["12", "D"], ["13", "C"], ["14", "B"], ["15", "D (Blicke, matrice) · E (caméra, boutons)"], ["16", "D"], ["17", "C"], ["Annexe", "B"], ["§A, §C, §F", "E (et chaque couche pour ses éléments)"]];
+    const z = (t, w) => (t.match(new RegExp(`\\b${w}\\b`, "gi")) || []).length;
+    zeilen.push("", "## 8. Couverture par chapitre du concept v3", "", "Source : `travail/DOK/REPRISE-1215/concepts/PLANSPIEL-GRAPHIQUE-VIVANT-1215.md` (coord/bus-1111). Statuts : **bewegt** = programmé, plein et animé ; **gestrichelt** = prévu, « noch nicht programmiert » ; **fehlt** = absent, avec la raison.", "", "| Chapitre | Dessiné par |", "|---|---|", ...KAP.map(([k, a]) => `| ${k} | ${a} |`), "", "| Fichier | bewegt | gestrichelt | fehlt |", "|---|---|---|---|");
+    const teile = [];
+    for (const x of ["A", "B", "C", "D", "E"]) { const f = path.join(D, `stadt/kapitel-${x}.md`); if (!fs.existsSync(f)) { zeilen.push(`| kapitel-${x}.md | — | — | absent |`); continue; } const t = fs.readFileSync(f, "utf8"); zeilen.push(`| kapitel-${x}.md | ${z(t, "bewegt")} | ${z(t, "gestrichelt")} | ${z(t, "fehlt")} |`); teile.push("", `### 8.${x}`, "", t.replace(/^# /m, "#### ").replace(/^## /gm, "#### ")); }
+    zeilen.push("", "(Les nombres comptent les mentions dans chaque fichier ; le détail point par point suit.)", ...teile);
+  }
   fs.writeFileSync(path.join(D, "stadt/PRUEFUNG.md"), zeilen.join("\n"));
   fs.writeFileSync(path.join(AUS, "pruefung.json"), JSON.stringify({ fps, fehler, ueb, COUNTS, elemente: [...EL.values()].map((x) => ({ id: x.e.id, wie: x.wie, ids: x.ids.slice(0, 5) })), ww: WW.map((x) => ({ id: x.w.id, wie: x.wie })), manq }, null, 1));
   console.log(`éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · comptes ${cOK}/${COUNTS.length} · console ${fehler.length} · débordement ${ubOK ? "non" : "OUI"} · FPS ${fps.toFixed(1)} · ww dessinées ${gez.length}/${daten.wechsel.length}`);

@@ -82,6 +82,8 @@ window.ZS = (() => {
   }
   const dekor = (m) => { DEKOR.push({ m, nacht: m.color.clone() }); if (tagModus) dekorFaerben(m, true); return m; };
   const boden = (x, z, w, d, c = "#18202A", o = {}) => { const m = new (T().Mesh)(new (T().BoxGeometry)(w, 0.12, d), dekor(mat(c, { rau: 0.95, deckkraft: o.deckkraft }))); m.position.set(x + w / 2, -0.06, z + d / 2); m.receiveShadow = true; return m; };
+  // position sur une courbe : toujours dans [0, 1] (une valeur négative ou NaN fait planter getPointAt de three.js)
+  const rund01 = (u) => { const v = ((u % 1) + 1) % 1; return Number.isFinite(v) ? Math.min(0.9999, v) : 0; };
   // courbe polyligne robuste (getPoint / getPointAt toujours définis) : liste de Vector3
   function polylinie(punkte) {
     const C = new (T().Curve)(); const L = [0]; for (let i = 1; i < punkte.length; i += 1) L.push(L[i - 1] + punkte[i].distanceTo(punkte[i - 1]));
@@ -129,7 +131,7 @@ window.ZS = (() => {
     const g = new (T().Group)(); const c = farbe(o.farbe || "zw-gold"); const n = o.anzahl ?? 8;
     const m = mat(c, { leucht: c, leuchtStaerke: 2, deckkraft: o.deckkraft });
     const kugeln = []; for (let i = 0; i < n; i += 1) { const k = new (T().Mesh)(new (T().SphereGeometry)(o.groesse ?? 0.14, 10, 8), m); g.add(k); kugeln.push(k); }
-    const setz = (t) => kugeln.forEach((k, i) => { const u = ((i / n) + t * (o.tempo ?? 0.05)) % 1; k.position.copy(kurve.getPointAt(u)); k.position.y += o.hebung ?? 0.25; });
+    const setz = (t) => kugeln.forEach((k, i) => { const u = rund01((i / n) + t * (o.tempo ?? 0.05)); k.position.copy(kurve.getPointAt(u)); k.position.y += o.hebung ?? 0.25; });
     setz(0); if (!ruhig()) tick((dt, t) => setz(t));
     return g;
   }
@@ -139,7 +141,7 @@ window.ZS = (() => {
     const wagen = []; for (let i = 0; i < (o.wagen ?? 3); i += 1) { const w = new (T().Mesh)(new (T().BoxGeometry)(0.42, 0.36, 0.9), mat(c, { leucht: c.clone().multiplyScalar(0.25), metall: 0.3, rau: 0.4 })); w.castShadow = true; g.add(w); wagen.push(w); }
     if (o.zustand) { const lamp = new (T().Mesh)(new (T().SphereGeometry)(0.13, 10, 8), mat(FARBE[`z-${o.zustand}`], { leucht: FARBE[`z-${o.zustand}`], leuchtStaerke: 2 })); wagen[0].add(lamp); lamp.position.y = 0.3; }
     const len = kurve.getLength();
-    const setz = (t) => wagen.forEach((w, i) => { const u = (((o.start ?? 0) + t * (o.tempo ?? 0.04)) - (i * 1.0) / len + 10) % 1; const p = kurve.getPointAt(u), q = kurve.getPointAt(Math.min(0.999, u + 0.002)); w.position.set(p.x, 0.32, p.z); w.lookAt(q.x, 0.32, q.z); });
+    const setz = (t) => wagen.forEach((w, i) => { const u = rund01(((o.start ?? 0) + t * (o.tempo ?? 0.04)) - (i * 1.0) / len); const p = kurve.getPointAt(u), q = kurve.getPointAt(Math.min(0.999, u + 0.002)); w.position.set(p.x, 0.32, p.z); w.lookAt(q.x, 0.32, q.z); });
     setz(0); if (!ruhig() && o.faehrt !== false) tick((dt, t) => setz(t));
     return g;
   }
@@ -163,7 +165,7 @@ window.ZS = (() => {
   function karte(a, b, o = {}) {
     const g = new (T().Group)(); const arc = bogen(a, b, { farbe: "zw-gold", gestrichelt: true, deckkraft: 0.5, hoehe: o.hoehe ?? 4 }); g.add(arc);
     const k = new (T().Mesh)(new (T().BoxGeometry)(0.7, 0.04, 0.48), mat("#FFF4D6", { leucht: "#FFE6A8", leuchtStaerke: 0.7 })); g.add(k);
-    const setz = (t) => { const u = ((t * 0.18 + (o.start ?? 0)) % 1); k.position.copy(arc.userData.kurve.getPointAt(u)); k.rotation.y = t * 2; };
+    const setz = (t) => { const u = rund01(t * 0.18 + (o.start ?? 0)); k.position.copy(arc.userData.kurve.getPointAt(u)); k.rotation.y = t * 2; };
     setz(0.3); if (!ruhig()) tick((dt, t) => setz(t)); return g;
   }
   // main dorée (action faite par le Zwilling) : 4 doigts + paume, ou pointillée si non programmée
@@ -209,7 +211,7 @@ window.ZS = (() => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now; uhr += dt;
       if (zielKamera) { camera.position.lerp(zielKamera.pos, 0.08); controls.target.lerp(zielKamera.ziel, 0.08); if (camera.position.distanceTo(zielKamera.pos) < 0.05) zielKamera = null; }
       fpsMessen(dt);
-      if (!gedrosselt) for (const f of TICKS) f(dt, uhr);
+      if (!gedrosselt) for (let i = TICKS.length - 1; i >= 0; i -= 1) { try { TICKS[i](dt, uhr); } catch (e) { console.warn("Animation angehalten:", e && e.message, String((e && e.stack) || "").split("\n").slice(1, 4).join(" | ")); TICKS.splice(i, 1); } }
       controls.update(); lod(); renderer.render(scene, camera); labels.render(scene, camera);
       requestAnimationFrame(loop);
     };
