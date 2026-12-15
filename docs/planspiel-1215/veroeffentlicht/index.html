@@ -220,35 +220,32 @@ button{font:inherit;color:inherit}
 </style>
 <style>
 /* Planspiel 1215 · Stadt 3D — scène, étiquettes, carte, menu, Ebenen, légende. Pas de px sauf 1px.
-   Jour (crème) / soir (sombre) : seul le décor change, les éléments gardent leurs couleurs. Les jetons --zs-* suivent [data-szene]. */
-.zw-buehne{position:relative;
- --zs-bg:#0C1118;--zs-flaeche:#141B24;--zs-tx:#EEF2F7;--zs-tx2:#AEB8C6;--zs-halo:#0C1118;--zs-gold:#E9C979;--zs-gold-tx:#E9C979;--zs-glas:rgba(14,19,26,.9);--zs-rand:rgba(233,201,121,.45);
+   Un seul décor : graphite profond, pour que les couleurs des éléments ressortent (décision de la propriétaire : pas de crème ni d'or). */
+.zw-buehne{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04))!important;
+ --zs-bg:radial-gradient(130% 95% at 50% 30%,#232C39 0%,#161B23 55%,#0F1217 100%);--zs-flaeche:#171C24;--zs-tx:#F4F7FB;--zs-tx2:#B4BFCD;--zs-halo:#0F1217;--zs-gold:#7CC0FF;--zs-gold-tx:#FFFFFF;--zs-glas:rgba(22,28,37,.78);--zs-rand:rgba(255,255,255,.12);
  --zs-rot:#FF6B60;--zs-warn:#FFB547;--zs-ok:#3DDC97;--zs-blau:#7CC0FF;--zs-grau:#8A94A3;--zs-schatten:0 .75rem 2rem rgba(0,0,0,.45)}
-.zw-buehne[data-szene=tag]{
- --zs-bg:#F4EFE6;--zs-flaeche:#EDE5D6;--zs-tx:#1A2738;--zs-tx2:#4A5566;--zs-halo:#FBF8F2;--zs-gold:#B0893C;--zs-gold-tx:#6F5926;--zs-glas:rgba(251,248,242,.94);--zs-rand:rgba(176,137,60,.5);
- --zs-rot:#A2332F;--zs-warn:#8A5119;--zs-ok:#2F6B3E;--zs-blau:#2D64A0;--zs-grau:#5F656F;--zs-schatten:0 .75rem 2rem rgba(26,39,56,.16)}
 .zs-buehne{position:relative;height:clamp(30rem,74vh,54rem);border-radius:calc(var(--tbd-r-xl) - .25rem);overflow:hidden;background:var(--zs-bg);touch-action:none}
 .zs-buehne .zs-gl{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .zs-labels{position:absolute;inset:0;z-index:1;cursor:grab;-webkit-touch-callout:none;user-select:none}
 .zs-lab{font-family:var(--tbd-font);color:var(--zs-tx);white-space:nowrap;text-align:center;line-height:1.15;pointer-events:auto;cursor:pointer;
  font-size:calc(.78rem * var(--s,1));text-shadow:0 0 .25rem var(--zs-halo),0 0 .5rem var(--zs-halo),0 0 .75rem var(--zs-halo);transition:opacity .2s}
-.zs-lab.t{font-weight:700}
-.zs-lab.gross{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--zs-gold-tx);font-size:calc(.82rem * var(--s,1))}
+.zs-lab.t{font-weight:600;padding:.18rem .5rem;border-radius:.5rem;background:rgba(20,25,33,.74);border:1px solid rgba(255,255,255,.1);box-shadow:0 .25rem .75rem rgba(5,7,10,.35);backdrop-filter:blur(.25rem);text-shadow:none}
+.zs-lab.gross{font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF;font-size:calc(.86rem * var(--s,1));opacity:.92}
 .zs-lab.zahl{font-weight:600;color:var(--zs-tx2);font-variant-numeric:tabular-nums}
 .zs-lab.klein{color:var(--zs-tx2);font-size:calc(.7rem * var(--s,1))}
 .zs-lab.rot{color:var(--zs-rot);font-weight:800}.zs-lab.warn{color:var(--zs-warn);font-weight:700}.zs-lab.ok{color:var(--zs-ok)}.zs-lab.blau{color:var(--zs-blau);font-weight:700}
 .zs-lab.grau,.zs-lab.lohn{color:var(--zs-grau)}.zs-lab.lohn{cursor:not-allowed}
-.zs-lab.pill{padding:.1rem .45rem;border-radius:62rem;background:var(--zs-glas);border:1px solid var(--zs-rand)}
+.zs-lab.pill{padding:.18rem .55rem;border-radius:62rem;background:rgba(20,25,33,.82);border:1px solid rgba(255,107,96,.55);box-shadow:0 0 1rem rgba(255,107,96,.25);text-shadow:none}
 .zs-lab.aus{opacity:.12}
 .zs-lab.eb-aus{display:none!important}
 .zs-blick{position:absolute;left:.75rem;right:19rem;top:.75rem;z-index:3;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;pointer-events:none}
 .zs-satz{pointer-events:auto;padding:.5rem .875rem;border-radius:var(--tbd-r);background:var(--zs-glas);border:1px solid var(--zs-rand);color:var(--zs-tx);font-size:var(--fs-md);font-weight:600;backdrop-filter:blur(.375rem)}
 .zs-satz b{color:var(--zs-rot)}.zs-satz em{font-style:normal;color:var(--zs-gold-tx)}
 /* les 4 vitesses (ch. 12) : chaque bouton affiche son rythme ; la flèche dit que le Soll descend d'une vitesse à l'autre */
-.zs-zoom{position:absolute;right:.75rem;bottom:.75rem;z-index:3;display:flex;flex-direction:column;align-items:stretch;gap:.125rem}
-.zs-zoom button{min-width:2.75rem;min-height:2.75rem;border-radius:.625rem;border:1px solid var(--zs-rand);background:var(--zs-glas);color:var(--zs-tx);font-size:var(--fs-xs);cursor:pointer;padding:.25rem .625rem;text-align:left;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.zs-zoom{position:absolute;right:.75rem;bottom:.75rem;z-index:3;display:flex;flex-direction:row;align-items:center;gap:.25rem;padding:.25rem;border-radius:.875rem;background:rgba(20,25,33,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(.375rem)}
+.zs-zoom button{min-width:2.75rem;min-height:2.75rem;border-radius:.625rem;border:0;background:transparent;color:var(--zs-tx);font-size:var(--fs-xs);cursor:pointer;padding:.25rem .625rem;text-align:left;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
 .zs-zoom button b{font-weight:700}.zs-zoom button small{font-size:var(--fs-xxs);color:var(--zs-tx2)}
-.zs-zoom button[aria-pressed=true]{background:var(--zs-gold);color:#1E1708}.zs-zoom button[aria-pressed=true] small{color:#3A2E12}
+.zs-zoom button[aria-pressed=true]{background:#FFFFFF;color:#11161D}.zs-zoom button[aria-pressed=true] small{color:#4A5566}
 .zs-soll{align-self:center;font-size:.6875rem;line-height:1;color:var(--zs-gold-tx);text-shadow:0 0 .25rem var(--zs-halo)}
 .zs-hilfe{position:absolute;left:.75rem;bottom:.75rem;z-index:3;font-size:var(--fs-xxs);color:var(--zs-tx2);background:var(--zs-glas);padding:.25rem .5rem;border-radius:.5rem;pointer-events:none}
 .zs-fehler{padding:2rem;color:var(--tbd-ink)}
@@ -351,6 +348,19 @@ button{font:inherit;color:inherit}
 .zs-plan-hinweis{margin:0;padding:.5rem .75rem;color:var(--zs-tx2);font-size:var(--fs-xs)}
 @media (max-width:48rem){.zs-plan-svg{min-width:68rem}.zs-plan{padding-top:3.75rem}}
 .zs-lab:focus-visible{outline:.125rem solid var(--zs-gold);outline-offset:.125rem;border-radius:.25rem}
+
+/* visite guidée : une carte en verre, en bas à gauche */
+.zs-rundgang{position:absolute;left:.75rem;bottom:.75rem;z-index:6;width:min(22rem,calc(100% - 1.5rem));display:flex;flex-direction:column;gap:.375rem;padding:.875rem 1rem;border-radius:1rem;background:rgba(18,23,31,.86);border:1px solid rgba(255,255,255,.12);box-shadow:0 1rem 2.5rem rgba(4,6,9,.5);backdrop-filter:blur(.5rem);color:#F4F7FB}
+.zs-rundgang[hidden]{display:none}
+.zs-rundgang b{font-size:var(--fs-lg,1.125rem);font-weight:700;letter-spacing:-.01em}
+.zs-rundgang p{margin:0;font-size:var(--fs-sm,.875rem);line-height:1.5;color:#C9D2DE}
+.zs-rg-kopf{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xxs,.6875rem);letter-spacing:.12em;text-transform:uppercase;color:#93A0B2}
+.zs-rg-kopf button{min-width:2.75rem;min-height:2.75rem;margin:-.75rem -.75rem -.75rem 0;border:0;background:transparent;color:#C9D2DE;font-size:1.25rem;cursor:pointer}
+.zs-rg-punkte{display:flex;gap:.375rem}.zs-rg-punkte i{width:.375rem;height:.375rem;border-radius:50%;background:rgba(255,255,255,.22)}.zs-rg-punkte i.an{background:#FFFFFF;width:1.25rem;border-radius:.25rem}
+.zs-rg-knoepfe{display:flex;justify-content:space-between;gap:.5rem;margin-top:.25rem}
+.zs-rg-knoepfe button{min-height:2.75rem;padding:0 1rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F4F7FB;font-weight:600;cursor:pointer}
+.zs-rg-knoepfe button.haupt{background:#FFFFFF;color:#11161D;border-color:#FFFFFF}
+.zs-rundgang ~ .zs-hilfe,.zs-buehne:has(.zs-rundgang:not([hidden])) .zs-hilfe{display:none}
 </style>
 </head>
 <body>
@@ -358,6 +368,12 @@ button{font:inherit;color:inherit}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script>
 // ============================================================
 //  Planspiel 1215 · maquette — LE SEUL module d'adaptation des données.
@@ -633,28 +649,36 @@ window.ZS = (() => {
     farben();
     scene = new (T().Scene)(); scene.background = new (T().Color)("#0C1118"); scene.fog = new (T().Fog)("#0C1118", 90, 190);
     camera = new (T().PerspectiveCamera)(38, W / H, 0.5, 600);
-    renderer = new (T().WebGLRenderer)({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(W, H);
-    renderer.shadowMap.enabled = true; el.appendChild(renderer.domElement); renderer.domElement.classList.add("zs-gl");
+    renderer = new (T().WebGLRenderer)({ antialias: true, alpha: true, preserveDrawingBuffer: true }); renderer.setClearColor(0x000000, 0);  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(W, H);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T().PCFSoftShadowMap; el.appendChild(renderer.domElement); renderer.domElement.classList.add("zs-gl");
     labels = new (T().CSS2DRenderer)(); labels.setSize(W, H); labels.domElement.className = "zs-labels"; el.appendChild(labels.domElement);
     controls = new (T().OrbitControls)(camera, labels.domElement); controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 6; controls.maxDistance = 170; controls.target.set(50, 0, 30);
     camera.position.set(50, 78, 112);
     const himmel = new (T().HemisphereLight)("#BFD4FF", "#1A140C", 0.55); scene.add(himmel);
     const sonne = new (T().DirectionalLight)("#FFE9C4", 0.85); licht = { himmel, sonne }; sonne.position.set(30, 80, 40); sonne.castShadow = true; sonne.shadow.mapSize.set(2048, 2048); Object.assign(sonne.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80 }); sonne.target.position.set(50, 0, 30); scene.add(sonne, sonne.target);
     root = new (T().Group)(); scene.add(root);
-    root.add(boden(-8, -8, 116, 82, "#121820"));
+    root.add(boden(-8, -8, 116, 82, "#171C24"));
     innenGruppe = new (T().Group)(); innenGruppe.name = "innen"; scene.add(innenGruppe);
     geistGruppe = new (T().Group)(); geistGruppe.name = "geist"; scene.add(geistGruppe);
     thema(tagModus);
     raycaster = new (T().Raycaster)(); maus = new (T().Vector2)();
     if (!PLATZ.size) for (const s of SCHICHTEN) if (s.plaetze) s.plaetze(ctx);
     for (const s of SCHICHTEN) { const g = new (T().Group)(); g.name = s.name; try { s.bauen({ ...ctx, gruppe: g }); } catch (e) { console.error("Schicht", s.name, e); } root.add(g); }
+    // fils (tubes) : marqués avant la fusion, pour pouvoir les effacer de loin comme les lignes
+    root.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.type === "TubeGeometry" && o.material && !Array.isArray(o.material)) o.material.userData.faden = true; });
     verschmelzen();
+    for (const m of MATS) if (m.userData.faden) { m.transparent = true; m.needsUpdate = true; }
+    // toutes les lignes de la ville (même celles dont la couche a créé le matériau elle-même) : effacées de loin
+    LINIEN.clear(); root.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; if (o.isLine || o.isLineSegments) ms.forEach((m) => LINIEN.add(m)); });
+    for (const m of MATS) if (m.userData.faden) LINIEN.add(m);
+    for (const m of LINIEN) { if (m.userData.basis == null) m.userData.basis = m.opacity; if (!m.transparent) { m.transparent = true; m.needsUpdate = true; } }
     labels.domElement.addEventListener("click", klick);
     labels.domElement.addEventListener("pointermove", (ev) => { hover(ev); druckBewegt(ev); });
     labels.domElement.addEventListener("pointerdown", (ev) => { hover(ev); druckStart(ev); });
     ["pointerup", "pointercancel"].forEach((t) => labels.domElement.addEventListener(t, druckEnde));
     labels.domElement.addEventListener("contextmenu", (ev) => { ev.preventDefault(); const ud = ziel(ev); if (onMenu) onMenu(ud && !ud.lohn ? ud.k : null, ev.clientX, ev.clientY); });
     labels.domElement.addEventListener("pointerleave", () => { if (onHover) onHover(null); });
+    halo(W, H);
     window.addEventListener("resize", groesse);
     let last = performance.now();
     const loop = (now) => {
@@ -662,7 +686,9 @@ window.ZS = (() => {
       if (zielKamera) { camera.position.lerp(zielKamera.pos, 0.08); controls.target.lerp(zielKamera.ziel, 0.08); if (camera.position.distanceTo(zielKamera.pos) < 0.05) zielKamera = null; }
       fpsMessen(dt);
       if (!gedrosselt) for (let i = TICKS.length - 1; i >= 0; i -= 1) { try { TICKS[i](dt, uhr); } catch (e) { console.warn("Animation angehalten:", e && e.message, String((e && e.stack) || "").split("\n").slice(1, 4).join(" | ")); TICKS.splice(i, 1); } }
-      controls.update(); lod(); renderer.render(scene, camera); labels.render(scene, camera);
+      controls.update(); lod(); linienDaempfen();
+      if (composer && !gedrosselt) composer.render(); else renderer.render(scene, camera);
+      labels.render(scene, camera);
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
@@ -715,15 +741,31 @@ window.ZS = (() => {
     fpsSumme += dt; fpsN += 1; fpsZeit += dt;
     if (fpsZeit >= 2) { const fps = fpsN / fpsSumme; fpsSumme = 0; fpsN = 0; fpsZeit = 0; if (!gedrosselt && fps < 30 && uhr > 4) { gedrosselt = true; if (onFps) onFps(fps); } }
   }
-  function groesse() { if (!host) return; const W = host.clientWidth, H = host.clientHeight; camera.aspect = W / H; camera.updateProjectionMatrix(); renderer.setSize(W, H); labels.setSize(W, H); }
+  // halo (bloom) des lumières : r128 examples/js/postprocessing, s'il est chargé
+  let composer = null;
+  function halo(W, H) {
+    const t = T(); if (!t.EffectComposer || !t.RenderPass || !t.UnrealBloomPass) return;
+    try { composer = new t.EffectComposer(renderer); composer.addPass(new t.RenderPass(scene, camera)); composer.addPass(new t.UnrealBloomPass(new t.Vector2(W, H), 0.55, 0.45, 0.78)); } catch (e) { composer = null; }
+  }
+  // de loin, les fils et lignes s'effacent (ils s'allument au clic) : l'image reste lisible
+  let linienStufe = -1; const LINIEN = new Set();
+  function linienDaempfen() {
+    const st = fokusAn ? 9 : lodStufe; if (st === linienStufe) return; linienStufe = st;
+    const f = st >= 9 ? 1 : st <= 1 ? 0.1 : st === 2 ? 0.25 : st === 3 ? 0.6 : 1;
+    for (const m of LINIEN) m.opacity = (m.userData.basis ?? 1) * f;
+  }
+  function groesse() { if (!host) return; const W = host.clientWidth, H = host.clientHeight; camera.aspect = W / H; camera.updateProjectionMatrix(); renderer.setSize(W, H); labels.setSize(W, H); if (composer) composer.setSize(W, H); }
   // TOUT reste affiché (consigne de la propriétaire) : la hiérarchie se lit par la TAILLE. userData.lod = rang de l'étiquette
   // (1 = nom de quartier, 2 = élément, 3 = chiffre, 4-5 = détail) ; la taille suit la distance de la caméra.
+  // de loin : seulement les noms de quartier et l'essentiel (les 7 gares, la perte, la tour) ; le reste apparaît en s'approchant
+  const SCHLUESSEL = /^(g[1-7]|luecke|zw\.tuerme)$/;
   const RANG = { 1: 1.55, 2: 1.12, 3: 0.95, 4: 0.85, 5: 0.78 };
   function lod() {
     const d = camera.position.distanceTo(controls.target); lodStufe = d > 95 ? 1 : d > 60 ? 2 : d > 34 ? 3 : d > 18 ? 4 : 5;
     const nah = Math.max(0.42, Math.min(1.7, 70 / d));
     scene.traverse((o) => { if (o.isCSS2DObject) { const r = RANG[o.userData.lod || 2] || 1; o.element.style.setProperty("--s", (r * (r >= 1.5 ? Math.max(0.8, nah) : nah)).toFixed(3));
-      const weg = !sichtbar(o) || (!!o.userData.labelK && ebeneAus(o.userData.labelK)); if (weg !== !!o.userData.weg) { o.userData.weg = weg; o.element.classList.toggle("eb-aus", weg); } } });
+      const rang = SCHLUESSEL.test(o.userData.labelK || "") ? 1 : (o.userData.lod || 1), maxRang = lodStufe <= 1 ? 1 : lodStufe === 2 ? 2 : lodStufe === 3 ? 3 : 5;
+      const weg = !sichtbar(o) || (!!o.userData.labelK && ebeneAus(o.userData.labelK)) || (rang > maxRang && !(fokusSet && o.userData.labelK && fokusSet.has(o.userData.labelK))); if (weg !== !!o.userData.weg) { o.userData.weg = weg; o.element.classList.toggle("eb-aus", weg); } } });
   }
   function treffer(ev) {
     const r = renderer.domElement.getBoundingClientRect(); maus.x = ((ev.clientX - r.left) / r.width) * 2 - 1; maus.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
@@ -760,12 +802,13 @@ window.ZS = (() => {
   // focus : ce qui correspond reste plein, le reste devient transparent
   // Chaque objet hors focus reçoit une copie transparente de son matériau ; on rend l'original en sortant.
   function fokusAus() {
-    if (!root) return;
+    fokusAn = false; fokusSet = null; if (!root) return;
     root.traverse((o) => { if (o.material && o.userData.origMat) { o.material = o.userData.origMat; delete o.userData.origMat; } if (o.isCSS2DObject) o.element.classList.remove("aus"); });
   }
+  let fokusAn = false, fokusSet = null;
   function fokus(ids) {
     fokusAus(); if (!ids || !root) return;
-    const an = new Set(ids);
+    const an = new Set(ids); fokusAn = true; fokusSet = an;
     root.traverse((o) => {
       if (o.isCSS2DObject) { const k = o.userData.labelK; o.element.classList.toggle("aus", !k || !an.has(k)); return; }
       if (!o.material || Array.isArray(o.material) || o === root.children[0]) return;
@@ -847,11 +890,15 @@ window.ZS = (() => {
   // ---------- thème (§A) : jour = fond crème, sol clair ; soir = la ville sombre. Les éléments gardent leurs couleurs. ----------
   const CREME = "#F4EFE6";
   function dekorFaerben(m, tag) { const d = DEKOR.find((x) => x.m === m); if (!d) return; m.color.copy(tag ? d.nacht.clone().lerp(new (T().Color)(CREME), 0.8) : d.nacht); }
+  let hintergrund = null;
   function thema(tag) {
     tagModus = !!tag; if (!scene) return;
-    const bg = new (T().Color)(tag ? CREME : "#0C1118"); scene.background = bg; scene.fog.color = bg.clone();
+    tagModus = false; tag = false;
+    if (!hintergrund) { const c = document.createElement("canvas"); c.width = 16; c.height = 512; const g = c.getContext("2d"); const v = g.createLinearGradient(0, 0, 0, 512);
+      v.addColorStop(0, "#0E1218"); v.addColorStop(0.45, "#1B2230"); v.addColorStop(1, "#141920"); g.fillStyle = v; g.fillRect(0, 0, 16, 512); hintergrund = new (T().CanvasTexture)(c); }
+    scene.background = hintergrund; scene.fog.color = new (T().Color)("#161B23");
     DEKOR.forEach((d) => dekorFaerben(d.m, tagModus));
-    if (licht) { licht.himmel.color.set(tag ? "#FFFFFF" : "#BFD4FF"); licht.himmel.groundColor.set(tag ? "#C9BBA0" : "#1A140C"); licht.himmel.intensity = tag ? 0.85 : 0.55; licht.sonne.intensity = tag ? 0.75 : 0.85; }
+    if (licht) { licht.himmel.color.set("#DCE8FF"); licht.himmel.groundColor.set("#1C2028"); licht.himmel.intensity = 0.7; licht.sonne.intensity = 1.05; }
   }
 
   // ---------- premier clic (§F) : la « vie intérieure » d'un élément, construite par sa couche dans un groupe vidé au retour ----------
@@ -888,7 +935,7 @@ window.ZS = (() => {
   return { STAT, plaetzeSammeln, polylinie, ansicht, ebene, kamera, esc, ruhig, farbe, FARBE, schicht, platz, wo, szenario, tick, SCHICHTEN, SZENARIEN, OBJ, PLATZ,
     mat, linienMat, kennung, haus, boden, gleis, ring, bogen, lichter, zug, label, kugel, mast, baum, kran, blitz, karte, hand,
     aufbauen, fokus, fokusAus, zoom, effekte, pick: (fn) => { onPick = fn; }, menu: (fn) => { onMenu = fn; },
-    ebenen, ebeneAus, thema, innen, innenRahmen, geist, fliegen, kameraJetzt, blick, BLICK, gebaut: () => !!root, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
+    __root: () => root, ebenen, ebeneAus, thema, innen, innenRahmen, geist, fliegen, kameraJetzt, blick, BLICK, gebaut: () => !!root, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
 })();
 </script>
 <script>
@@ -5685,6 +5732,37 @@ ${!punkt && kapitel(i) ? `<p class="zs-klein">${esc(kapitel(i))}</p>` : ""}`;
     return `<div class="zs-band">${i.prognose ? `<span><i>Prognose</i>${esc(i.prognose)}</span>` : ""}${i.besteAktion ? `<span><i>Beste Aktion</i>${esc(i.besteAktion)}</span>` : ""}</div>`;
   }
 
+
+  // ---- visite guidée (« Rundgang ») : 6 étapes, chacune éclaire UNE partie de la ville avec une phrase courte ----
+  const RUNDGANG = [
+    { titel: "Das ist der Zwilling", text: "In der Mitte steht der Zwilling. Er sieht, was in der Firma passiert, und schlägt vor, was zu tun ist.", ids: () => ["zw.tuerme", ...pre("rk.")], ziel: "zw.tuerme", stufe: 2 },
+    { titel: "Die Stunden fahren Bahn", text: "Jede bestellte Stunde fährt durch 7 Bahnhöfe: beauftragt, geplant, bestätigt, durchgeführt, nachgewiesen, freigegeben, abgerechnet.", ids: () => ["g1", "g2", "g3", "g4", "g5", "g6", "g7"], ziel: "g4", stufe: 2 },
+    { titel: "Hier hakt es", text: () => `Am Bahnhof „Bestätigt“ bleiben diese Woche ${A.zahl(A.kette().luecke)} Std. hängen. Sie sind zu prüfen, noch nicht verloren.`, ids: () => ["g3", "luecke", "luecke.g3", ...pre("bed.")], ziel: "g3", stufe: 3 },
+    { titel: "Wer handeln muss", text: "Der Zwilling schickt die Entscheidung an das richtige Profil, hier an die Einsatzleitung. Sie wählt, der Zwilling setzt um.", ids: () => ["prof.einsatzleiter", "g2", "g3", ...pre("karte.einsatzleiter")], ziel: "prof.einsatzleiter", stufe: 3 },
+    { titel: "Die Abläufe", text: "Vorne laufen die Abläufe der Abteilungen wie Züge auf ihren Linien. Ein Signal startet sie, sie melden zurück.", ids: () => [...pre("abl."), ...pre("fn.")].slice(0, 90), ziel: null, punkt: [50, 0, 56], stufe: 2 },
+    { titel: "Jetzt Sie", text: "Ziehen, zoomen, anklicken: jedes Element öffnet sich und zeigt, was dazugehört. Rechtsklick: Warum? · Und wenn? · Verlauf.", ids: () => null, ziel: null, stufe: 1 },
+  ];
+  const pre = (p) => [...Z.PLATZ.keys()].filter((k) => k.startsWith(p));
+  let rgSchritt = 0;
+  function rundgangZeigen() {
+    const b = app.querySelector("#zs-buehne"); if (!b) return;
+    let box = b.querySelector(".zs-rundgang");
+    if (!box) { box = document.createElement("div"); box.className = "zs-rundgang"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Rundgang");
+      box.addEventListener("click", (e) => { const t = e.target.closest("button"); if (!t) return; e.stopPropagation();
+        if (t.dataset.rg === "weiter") rgSchritt = Math.min(RUNDGANG.length - 1, rgSchritt + 1); else if (t.dataset.rg === "zurueck") rgSchritt = Math.max(0, rgSchritt - 1); else if (t.dataset.rg === "zu") { box.hidden = true; S.licht = null; fokusNeu(); return; } else if (t.dataset.rg === "neu") rgSchritt = 0;
+        rundgangSchritt(); });
+      b.appendChild(box); }
+    box.hidden = false; rundgangSchritt();
+  }
+  function rundgangSchritt() {
+    const box = app.querySelector(".zs-rundgang"); if (!box) return; const st = RUNDGANG[rgSchritt], n = RUNDGANG.length;
+    const text = typeof st.text === "function" ? st.text() : st.text;
+    box.innerHTML = `<div class="zs-rg-kopf"><span>Rundgang · ${rgSchritt + 1} / ${n}</span><button data-rg="zu" aria-label="Rundgang schließen">×</button></div><b>${esc(st.titel)}</b><p>${esc(text)}</p>
+<div class="zs-rg-punkte">${RUNDGANG.map((_, i) => `<i class="${i === rgSchritt ? "an" : ""}"></i>`).join("")}</div>
+<div class="zs-rg-knoepfe">${rgSchritt > 0 ? `<button data-rg="zurueck">Zurück</button>` : "<span></span>"}${rgSchritt < n - 1 ? `<button data-rg="weiter" class="haupt">Weiter</button>` : `<button data-rg="neu">Von vorn</button>`}</div>`;
+    const ids = st.ids(); S.licht = ids && ids.length ? ids.filter((x) => Z.wo(x) || Z.OBJ.has(x)) : null; fokusNeu();
+    if (S.modus === "3d") { const p = st.ziel ? Z.wo(st.ziel) : st.punkt ? Z.V(...st.punkt) : null; S.stufe = st.stufe; Z.zoom(st.stufe, p); }
+  }
   // ---- focus de la ville selon l'état ----
   function fokusNeu() {
     if (S.vorschau) return Z.fokus([...bezug(S.vorschau)]);
@@ -5809,12 +5887,12 @@ ${!punkt && kapitel(i) ? `<p class="zs-klein">${esc(kapitel(i))}</p>` : ""}`;
     const warte = (n) => { try { const w = tempo(n) && tempo(n).totzeit && tempo(n).totzeit(); return w ? ` · bis zur Messung: ${w}` : ""; } catch (e) { return ""; } };
     return ZOOM.map(([n, t, u], i) => `${i ? `<span class="zs-soll" aria-hidden="true" title="gibt den Soll nach unten weiter">↓ Soll</span>` : ""}<button data-zoom="${n}" aria-pressed="${S.stufe === n}" aria-label="${t}, Takt: ${u}" title="${esc(`Takt: ${u}${warte(n)}`)}"><b>${t}</b><small>${u}</small></button>`).join("");
   }
-  const tagJetzt = () => (S.tag != null ? S.tag : !(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches));
+  const tagJetzt = () => false;   // un seul décor (graphite) : la propriétaire ne veut ni crème ni or
   function ecke() {
     const offen = S.pop;
     return `<div class="zs-ecke-k"><button class="zs-eck" data-pop="blick" aria-expanded="${offen === "blick"}" aria-controls="zs-pop">Blick${S.blick ? `: <b>${esc((blicke().find((b) => b[0] === S.blick) || [0, S.blick])[1])}</b>` : ""}</button>
 <button class="zs-eck" data-pop="ebenen" aria-expanded="${offen === "ebenen"}" aria-controls="zs-pop">Ebenen <b>${S.ebenen.size}/10</b></button>
-<button class="zs-eck" data-tagnacht aria-label="${tagJetzt() ? "Abend: dunkle Stadt" : "Tag: helle Stadt"}" title="Tag / Abend">${tagJetzt() ? "Abend" : "Tag"}</button></div>
+</div>
 ${offen ? `<div class="zs-pop" id="zs-pop" role="group" aria-label="${offen === "blick" ? "Blick" : "Ebenen"}">${offen === "blick"
       ? `${blicke().map(([k, t]) => `<button data-blick="${k}" aria-pressed="${S.blick === k}">${t}</button>`).join("")}<small>Du siehst als: <b>${esc(S.profil)}</b></small>`
       : `${EBENEN.map(([k, t]) => `<button data-ebene="${k}" aria-pressed="${S.ebenen.has(k)}">${t}</button>`).join("")}<div class="zs-pop-fuss"><button data-ebene="*alle">Alle</button><button data-ebene="*standard">Die ersten 4</button></div>`}</div>` : ""}`;
@@ -5981,6 +6059,7 @@ ${matrix(id)}${f.map(([a, b]) => `<small>${esc(a)}: <b>${esc(b)}</b></small>`).j
       S.webgl = Z.webgl(); S.modus = !S.webgl || Z.ruhig() ? "plan" : "3d";
       Z.thema(tagJetzt());
       if (S.modus === "3d") { Z.aufbauen(app.querySelector("#zs-buehne"), ctx()); Z.ansicht(S.ansicht); ebenenAnwenden(); }
+      if (S.modus === "3d") rundgangZeigen();
       planZeigen(); teilNeu();
       tip = document.createElement("div"); tip.className = "zs-tip"; tip.setAttribute("role", "tooltip");
       Z.hover((id, x, y, lohn) => { tipZeigen(id, x, y, lohn, app.querySelector("#zs-buehne")); vorschau(id); });

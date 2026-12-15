@@ -1,33 +1,30 @@
 /* Planspiel 1215 · Stadt 3D — scène, étiquettes, carte, menu, Ebenen, légende. Pas de px sauf 1px.
-   Jour (crème) / soir (sombre) : seul le décor change, les éléments gardent leurs couleurs. Les jetons --zs-* suivent [data-szene]. */
-.zw-buehne{position:relative;
- --zs-bg:#0C1118;--zs-flaeche:#141B24;--zs-tx:#EEF2F7;--zs-tx2:#AEB8C6;--zs-halo:#0C1118;--zs-gold:#E9C979;--zs-gold-tx:#E9C979;--zs-glas:rgba(14,19,26,.9);--zs-rand:rgba(233,201,121,.45);
+   Un seul décor : graphite profond, pour que les couleurs des éléments ressortent (décision de la propriétaire : pas de crème ni d'or). */
+.zw-buehne{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04))!important;
+ --zs-bg:radial-gradient(130% 95% at 50% 30%,#232C39 0%,#161B23 55%,#0F1217 100%);--zs-flaeche:#171C24;--zs-tx:#F4F7FB;--zs-tx2:#B4BFCD;--zs-halo:#0F1217;--zs-gold:#7CC0FF;--zs-gold-tx:#FFFFFF;--zs-glas:rgba(22,28,37,.78);--zs-rand:rgba(255,255,255,.12);
  --zs-rot:#FF6B60;--zs-warn:#FFB547;--zs-ok:#3DDC97;--zs-blau:#7CC0FF;--zs-grau:#8A94A3;--zs-schatten:0 .75rem 2rem rgba(0,0,0,.45)}
-.zw-buehne[data-szene=tag]{
- --zs-bg:#F4EFE6;--zs-flaeche:#EDE5D6;--zs-tx:#1A2738;--zs-tx2:#4A5566;--zs-halo:#FBF8F2;--zs-gold:#B0893C;--zs-gold-tx:#6F5926;--zs-glas:rgba(251,248,242,.94);--zs-rand:rgba(176,137,60,.5);
- --zs-rot:#A2332F;--zs-warn:#8A5119;--zs-ok:#2F6B3E;--zs-blau:#2D64A0;--zs-grau:#5F656F;--zs-schatten:0 .75rem 2rem rgba(26,39,56,.16)}
 .zs-buehne{position:relative;height:clamp(30rem,74vh,54rem);border-radius:calc(var(--tbd-r-xl) - .25rem);overflow:hidden;background:var(--zs-bg);touch-action:none}
 .zs-buehne .zs-gl{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .zs-labels{position:absolute;inset:0;z-index:1;cursor:grab;-webkit-touch-callout:none;user-select:none}
 .zs-lab{font-family:var(--tbd-font);color:var(--zs-tx);white-space:nowrap;text-align:center;line-height:1.15;pointer-events:auto;cursor:pointer;
  font-size:calc(.78rem * var(--s,1));text-shadow:0 0 .25rem var(--zs-halo),0 0 .5rem var(--zs-halo),0 0 .75rem var(--zs-halo);transition:opacity .2s}
-.zs-lab.t{font-weight:700}
-.zs-lab.gross{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--zs-gold-tx);font-size:calc(.82rem * var(--s,1))}
+.zs-lab.t{font-weight:600;padding:.18rem .5rem;border-radius:.5rem;background:rgba(20,25,33,.74);border:1px solid rgba(255,255,255,.1);box-shadow:0 .25rem .75rem rgba(5,7,10,.35);backdrop-filter:blur(.25rem);text-shadow:none}
+.zs-lab.gross{font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF;font-size:calc(.86rem * var(--s,1));opacity:.92}
 .zs-lab.zahl{font-weight:600;color:var(--zs-tx2);font-variant-numeric:tabular-nums}
 .zs-lab.klein{color:var(--zs-tx2);font-size:calc(.7rem * var(--s,1))}
 .zs-lab.rot{color:var(--zs-rot);font-weight:800}.zs-lab.warn{color:var(--zs-warn);font-weight:700}.zs-lab.ok{color:var(--zs-ok)}.zs-lab.blau{color:var(--zs-blau);font-weight:700}
 .zs-lab.grau,.zs-lab.lohn{color:var(--zs-grau)}.zs-lab.lohn{cursor:not-allowed}
-.zs-lab.pill{padding:.1rem .45rem;border-radius:62rem;background:var(--zs-glas);border:1px solid var(--zs-rand)}
+.zs-lab.pill{padding:.18rem .55rem;border-radius:62rem;background:rgba(20,25,33,.82);border:1px solid rgba(255,107,96,.55);box-shadow:0 0 1rem rgba(255,107,96,.25);text-shadow:none}
 .zs-lab.aus{opacity:.12}
 .zs-lab.eb-aus{display:none!important}
 .zs-blick{position:absolute;left:.75rem;right:19rem;top:.75rem;z-index:3;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;pointer-events:none}
 .zs-satz{pointer-events:auto;padding:.5rem .875rem;border-radius:var(--tbd-r);background:var(--zs-glas);border:1px solid var(--zs-rand);color:var(--zs-tx);font-size:var(--fs-md);font-weight:600;backdrop-filter:blur(.375rem)}
 .zs-satz b{color:var(--zs-rot)}.zs-satz em{font-style:normal;color:var(--zs-gold-tx)}
 /* les 4 vitesses (ch. 12) : chaque bouton affiche son rythme ; la flèche dit que le Soll descend d'une vitesse à l'autre */
-.zs-zoom{position:absolute;right:.75rem;bottom:.75rem;z-index:3;display:flex;flex-direction:column;align-items:stretch;gap:.125rem}
-.zs-zoom button{min-width:2.75rem;min-height:2.75rem;border-radius:.625rem;border:1px solid var(--zs-rand);background:var(--zs-glas);color:var(--zs-tx);font-size:var(--fs-xs);cursor:pointer;padding:.25rem .625rem;text-align:left;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.zs-zoom{position:absolute;right:.75rem;bottom:.75rem;z-index:3;display:flex;flex-direction:row;align-items:center;gap:.25rem;padding:.25rem;border-radius:.875rem;background:rgba(20,25,33,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(.375rem)}
+.zs-zoom button{min-width:2.75rem;min-height:2.75rem;border-radius:.625rem;border:0;background:transparent;color:var(--zs-tx);font-size:var(--fs-xs);cursor:pointer;padding:.25rem .625rem;text-align:left;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
 .zs-zoom button b{font-weight:700}.zs-zoom button small{font-size:var(--fs-xxs);color:var(--zs-tx2)}
-.zs-zoom button[aria-pressed=true]{background:var(--zs-gold);color:#1E1708}.zs-zoom button[aria-pressed=true] small{color:#3A2E12}
+.zs-zoom button[aria-pressed=true]{background:#FFFFFF;color:#11161D}.zs-zoom button[aria-pressed=true] small{color:#4A5566}
 .zs-soll{align-self:center;font-size:.6875rem;line-height:1;color:var(--zs-gold-tx);text-shadow:0 0 .25rem var(--zs-halo)}
 .zs-hilfe{position:absolute;left:.75rem;bottom:.75rem;z-index:3;font-size:var(--fs-xxs);color:var(--zs-tx2);background:var(--zs-glas);padding:.25rem .5rem;border-radius:.5rem;pointer-events:none}
 .zs-fehler{padding:2rem;color:var(--tbd-ink)}
@@ -130,3 +127,16 @@
 .zs-plan-hinweis{margin:0;padding:.5rem .75rem;color:var(--zs-tx2);font-size:var(--fs-xs)}
 @media (max-width:48rem){.zs-plan-svg{min-width:68rem}.zs-plan{padding-top:3.75rem}}
 .zs-lab:focus-visible{outline:.125rem solid var(--zs-gold);outline-offset:.125rem;border-radius:.25rem}
+
+/* visite guidée : une carte en verre, en bas à gauche */
+.zs-rundgang{position:absolute;left:.75rem;bottom:.75rem;z-index:6;width:min(22rem,calc(100% - 1.5rem));display:flex;flex-direction:column;gap:.375rem;padding:.875rem 1rem;border-radius:1rem;background:rgba(18,23,31,.86);border:1px solid rgba(255,255,255,.12);box-shadow:0 1rem 2.5rem rgba(4,6,9,.5);backdrop-filter:blur(.5rem);color:#F4F7FB}
+.zs-rundgang[hidden]{display:none}
+.zs-rundgang b{font-size:var(--fs-lg,1.125rem);font-weight:700;letter-spacing:-.01em}
+.zs-rundgang p{margin:0;font-size:var(--fs-sm,.875rem);line-height:1.5;color:#C9D2DE}
+.zs-rg-kopf{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-xxs,.6875rem);letter-spacing:.12em;text-transform:uppercase;color:#93A0B2}
+.zs-rg-kopf button{min-width:2.75rem;min-height:2.75rem;margin:-.75rem -.75rem -.75rem 0;border:0;background:transparent;color:#C9D2DE;font-size:1.25rem;cursor:pointer}
+.zs-rg-punkte{display:flex;gap:.375rem}.zs-rg-punkte i{width:.375rem;height:.375rem;border-radius:50%;background:rgba(255,255,255,.22)}.zs-rg-punkte i.an{background:#FFFFFF;width:1.25rem;border-radius:.25rem}
+.zs-rg-knoepfe{display:flex;justify-content:space-between;gap:.5rem;margin-top:.25rem}
+.zs-rg-knoepfe button{min-height:2.75rem;padding:0 1rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F4F7FB;font-weight:600;cursor:pointer}
+.zs-rg-knoepfe button.haupt{background:#FFFFFF;color:#11161D;border-color:#FFFFFF}
+.zs-rundgang ~ .zs-hilfe,.zs-buehne:has(.zs-rundgang:not([hidden])) .zs-hilfe{display:none}

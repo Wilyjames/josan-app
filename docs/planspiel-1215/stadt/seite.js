@@ -155,6 +155,37 @@ ${!punkt && kapitel(i) ? `<p class="zs-klein">${esc(kapitel(i))}</p>` : ""}`;
     return `<div class="zs-band">${i.prognose ? `<span><i>Prognose</i>${esc(i.prognose)}</span>` : ""}${i.besteAktion ? `<span><i>Beste Aktion</i>${esc(i.besteAktion)}</span>` : ""}</div>`;
   }
 
+
+  // ---- visite guidée (« Rundgang ») : 6 étapes, chacune éclaire UNE partie de la ville avec une phrase courte ----
+  const RUNDGANG = [
+    { titel: "Das ist der Zwilling", text: "In der Mitte steht der Zwilling. Er sieht, was in der Firma passiert, und schlägt vor, was zu tun ist.", ids: () => ["zw.tuerme", ...pre("rk.")], ziel: "zw.tuerme", stufe: 2 },
+    { titel: "Die Stunden fahren Bahn", text: "Jede bestellte Stunde fährt durch 7 Bahnhöfe: beauftragt, geplant, bestätigt, durchgeführt, nachgewiesen, freigegeben, abgerechnet.", ids: () => ["g1", "g2", "g3", "g4", "g5", "g6", "g7"], ziel: "g4", stufe: 2 },
+    { titel: "Hier hakt es", text: () => `Am Bahnhof „Bestätigt“ bleiben diese Woche ${A.zahl(A.kette().luecke)} Std. hängen. Sie sind zu prüfen, noch nicht verloren.`, ids: () => ["g3", "luecke", "luecke.g3", ...pre("bed.")], ziel: "g3", stufe: 3 },
+    { titel: "Wer handeln muss", text: "Der Zwilling schickt die Entscheidung an das richtige Profil, hier an die Einsatzleitung. Sie wählt, der Zwilling setzt um.", ids: () => ["prof.einsatzleiter", "g2", "g3", ...pre("karte.einsatzleiter")], ziel: "prof.einsatzleiter", stufe: 3 },
+    { titel: "Die Abläufe", text: "Vorne laufen die Abläufe der Abteilungen wie Züge auf ihren Linien. Ein Signal startet sie, sie melden zurück.", ids: () => [...pre("abl."), ...pre("fn.")].slice(0, 90), ziel: null, punkt: [50, 0, 56], stufe: 2 },
+    { titel: "Jetzt Sie", text: "Ziehen, zoomen, anklicken: jedes Element öffnet sich und zeigt, was dazugehört. Rechtsklick: Warum? · Und wenn? · Verlauf.", ids: () => null, ziel: null, stufe: 1 },
+  ];
+  const pre = (p) => [...Z.PLATZ.keys()].filter((k) => k.startsWith(p));
+  let rgSchritt = 0;
+  function rundgangZeigen() {
+    const b = app.querySelector("#zs-buehne"); if (!b) return;
+    let box = b.querySelector(".zs-rundgang");
+    if (!box) { box = document.createElement("div"); box.className = "zs-rundgang"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Rundgang");
+      box.addEventListener("click", (e) => { const t = e.target.closest("button"); if (!t) return; e.stopPropagation();
+        if (t.dataset.rg === "weiter") rgSchritt = Math.min(RUNDGANG.length - 1, rgSchritt + 1); else if (t.dataset.rg === "zurueck") rgSchritt = Math.max(0, rgSchritt - 1); else if (t.dataset.rg === "zu") { box.hidden = true; S.licht = null; fokusNeu(); return; } else if (t.dataset.rg === "neu") rgSchritt = 0;
+        rundgangSchritt(); });
+      b.appendChild(box); }
+    box.hidden = false; rundgangSchritt();
+  }
+  function rundgangSchritt() {
+    const box = app.querySelector(".zs-rundgang"); if (!box) return; const st = RUNDGANG[rgSchritt], n = RUNDGANG.length;
+    const text = typeof st.text === "function" ? st.text() : st.text;
+    box.innerHTML = `<div class="zs-rg-kopf"><span>Rundgang · ${rgSchritt + 1} / ${n}</span><button data-rg="zu" aria-label="Rundgang schließen">×</button></div><b>${esc(st.titel)}</b><p>${esc(text)}</p>
+<div class="zs-rg-punkte">${RUNDGANG.map((_, i) => `<i class="${i === rgSchritt ? "an" : ""}"></i>`).join("")}</div>
+<div class="zs-rg-knoepfe">${rgSchritt > 0 ? `<button data-rg="zurueck">Zurück</button>` : "<span></span>"}${rgSchritt < n - 1 ? `<button data-rg="weiter" class="haupt">Weiter</button>` : `<button data-rg="neu">Von vorn</button>`}</div>`;
+    const ids = st.ids(); S.licht = ids && ids.length ? ids.filter((x) => Z.wo(x) || Z.OBJ.has(x)) : null; fokusNeu();
+    if (S.modus === "3d") { const p = st.ziel ? Z.wo(st.ziel) : st.punkt ? Z.V(...st.punkt) : null; S.stufe = st.stufe; Z.zoom(st.stufe, p); }
+  }
   // ---- focus de la ville selon l'état ----
   function fokusNeu() {
     if (S.vorschau) return Z.fokus([...bezug(S.vorschau)]);
@@ -279,12 +310,12 @@ ${!punkt && kapitel(i) ? `<p class="zs-klein">${esc(kapitel(i))}</p>` : ""}`;
     const warte = (n) => { try { const w = tempo(n) && tempo(n).totzeit && tempo(n).totzeit(); return w ? ` · bis zur Messung: ${w}` : ""; } catch (e) { return ""; } };
     return ZOOM.map(([n, t, u], i) => `${i ? `<span class="zs-soll" aria-hidden="true" title="gibt den Soll nach unten weiter">↓ Soll</span>` : ""}<button data-zoom="${n}" aria-pressed="${S.stufe === n}" aria-label="${t}, Takt: ${u}" title="${esc(`Takt: ${u}${warte(n)}`)}"><b>${t}</b><small>${u}</small></button>`).join("");
   }
-  const tagJetzt = () => (S.tag != null ? S.tag : !(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches));
+  const tagJetzt = () => false;   // un seul décor (graphite) : la propriétaire ne veut ni crème ni or
   function ecke() {
     const offen = S.pop;
     return `<div class="zs-ecke-k"><button class="zs-eck" data-pop="blick" aria-expanded="${offen === "blick"}" aria-controls="zs-pop">Blick${S.blick ? `: <b>${esc((blicke().find((b) => b[0] === S.blick) || [0, S.blick])[1])}</b>` : ""}</button>
 <button class="zs-eck" data-pop="ebenen" aria-expanded="${offen === "ebenen"}" aria-controls="zs-pop">Ebenen <b>${S.ebenen.size}/10</b></button>
-<button class="zs-eck" data-tagnacht aria-label="${tagJetzt() ? "Abend: dunkle Stadt" : "Tag: helle Stadt"}" title="Tag / Abend">${tagJetzt() ? "Abend" : "Tag"}</button></div>
+</div>
 ${offen ? `<div class="zs-pop" id="zs-pop" role="group" aria-label="${offen === "blick" ? "Blick" : "Ebenen"}">${offen === "blick"
       ? `${blicke().map(([k, t]) => `<button data-blick="${k}" aria-pressed="${S.blick === k}">${t}</button>`).join("")}<small>Du siehst als: <b>${esc(S.profil)}</b></small>`
       : `${EBENEN.map(([k, t]) => `<button data-ebene="${k}" aria-pressed="${S.ebenen.has(k)}">${t}</button>`).join("")}<div class="zs-pop-fuss"><button data-ebene="*alle">Alle</button><button data-ebene="*standard">Die ersten 4</button></div>`}</div>` : ""}`;
@@ -451,6 +482,7 @@ ${matrix(id)}${f.map(([a, b]) => `<small>${esc(a)}: <b>${esc(b)}</b></small>`).j
       S.webgl = Z.webgl(); S.modus = !S.webgl || Z.ruhig() ? "plan" : "3d";
       Z.thema(tagJetzt());
       if (S.modus === "3d") { Z.aufbauen(app.querySelector("#zs-buehne"), ctx()); Z.ansicht(S.ansicht); ebenenAnwenden(); }
+      if (S.modus === "3d") rundgangZeigen();
       planZeigen(); teilNeu();
       tip = document.createElement("div"); tip.className = "zs-tip"; tip.setAttribute("role", "tooltip");
       Z.hover((id, x, y, lohn) => { tipZeigen(id, x, y, lohn, app.querySelector("#zs-buehne")); vorschau(id); });

@@ -30,7 +30,10 @@ window.ZS = (() => {
   const TICKS = [];              // fonctions (dt, t) appelées à chaque image (sauf prefers-reduced-motion)
   const schicht = (s) => SCHICHTEN.push(s);
   const platz = (id, x, y, z) => { PLATZ.set(id, new (T().Vector3)(x, y, z)); };
-  const wo = (id) => PLATZ.get(id) || null;
+  // vue « Essenz » : une petite ville à part (peu de bâtiments, très soignés) ; ses positions remplacent celles de la grande ville tant qu'elle est allumée
+  const ESS = new Map(); let essenzAn = false, essenzGruppe = null;
+  const essenzPlatz = (id, x, y, z) => { ESS.set(id, new (T().Vector3)(x, y, z)); };
+  const wo = (id) => (essenzAn && ESS.get(id)) || PLATZ.get(id) || null;
   const szenario = (s) => SZENARIEN.push(s);
   const tick = (fn) => TICKS.push(fn);
 
@@ -183,28 +186,37 @@ window.ZS = (() => {
     farben();
     scene = new (T().Scene)(); scene.background = new (T().Color)("#0C1118"); scene.fog = new (T().Fog)("#0C1118", 90, 190);
     camera = new (T().PerspectiveCamera)(38, W / H, 0.5, 600);
-    renderer = new (T().WebGLRenderer)({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(W, H);
-    renderer.shadowMap.enabled = true; el.appendChild(renderer.domElement); renderer.domElement.classList.add("zs-gl");
+    renderer = new (T().WebGLRenderer)({ antialias: true, alpha: true, preserveDrawingBuffer: true }); renderer.setClearColor(0x000000, 0);  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setSize(W, H);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T().PCFSoftShadowMap; el.appendChild(renderer.domElement); renderer.domElement.classList.add("zs-gl");
     labels = new (T().CSS2DRenderer)(); labels.setSize(W, H); labels.domElement.className = "zs-labels"; el.appendChild(labels.domElement);
     controls = new (T().OrbitControls)(camera, labels.domElement); controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 6; controls.maxDistance = 170; controls.target.set(50, 0, 30);
     camera.position.set(50, 78, 112);
     const himmel = new (T().HemisphereLight)("#BFD4FF", "#1A140C", 0.55); scene.add(himmel);
     const sonne = new (T().DirectionalLight)("#FFE9C4", 0.85); licht = { himmel, sonne }; sonne.position.set(30, 80, 40); sonne.castShadow = true; sonne.shadow.mapSize.set(2048, 2048); Object.assign(sonne.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80 }); sonne.target.position.set(50, 0, 30); scene.add(sonne, sonne.target);
     root = new (T().Group)(); scene.add(root);
-    root.add(boden(-8, -8, 116, 82, "#121820"));
+    root.add(boden(-8, -8, 116, 82, "#171C24"));
     innenGruppe = new (T().Group)(); innenGruppe.name = "innen"; scene.add(innenGruppe);
     geistGruppe = new (T().Group)(); geistGruppe.name = "geist"; scene.add(geistGruppe);
     thema(tagModus);
     raycaster = new (T().Raycaster)(); maus = new (T().Vector2)();
     if (!PLATZ.size) for (const s of SCHICHTEN) if (s.plaetze) s.plaetze(ctx);
     for (const s of SCHICHTEN) { const g = new (T().Group)(); g.name = s.name; try { s.bauen({ ...ctx, gruppe: g }); } catch (e) { console.error("Schicht", s.name, e); } root.add(g); }
+    // fils (tubes) : marqués avant la fusion, pour pouvoir les effacer de loin comme les lignes
+    root.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.type === "TubeGeometry" && o.material && !Array.isArray(o.material)) o.material.userData.faden = true; });
+    for (const g of [...root.children]) if (g.userData && g.userData.essenz) { root.remove(g); scene.add(g); essenzGruppe = g; g.visible = essenzAn; }
     verschmelzen();
+    for (const m of MATS) if (m.userData.faden) { m.transparent = true; m.needsUpdate = true; }
+    // toutes les lignes de la ville (même celles dont la couche a créé le matériau elle-même) : effacées de loin
+    LINIEN.clear(); root.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; if (o.isLine || o.isLineSegments) ms.forEach((m) => LINIEN.add(m)); });
+    for (const m of MATS) if (m.userData.faden) LINIEN.add(m);
+    for (const m of LINIEN) { if (m.userData.basis == null) m.userData.basis = m.opacity; if (!m.transparent) { m.transparent = true; m.needsUpdate = true; } }
     labels.domElement.addEventListener("click", klick);
     labels.domElement.addEventListener("pointermove", (ev) => { hover(ev); druckBewegt(ev); });
     labels.domElement.addEventListener("pointerdown", (ev) => { hover(ev); druckStart(ev); });
     ["pointerup", "pointercancel"].forEach((t) => labels.domElement.addEventListener(t, druckEnde));
     labels.domElement.addEventListener("contextmenu", (ev) => { ev.preventDefault(); const ud = ziel(ev); if (onMenu) onMenu(ud && !ud.lohn ? ud.k : null, ev.clientX, ev.clientY); });
     labels.domElement.addEventListener("pointerleave", () => { if (onHover) onHover(null); });
+    halo(W, H);
     window.addEventListener("resize", groesse);
     let last = performance.now();
     const loop = (now) => {
@@ -212,7 +224,9 @@ window.ZS = (() => {
       if (zielKamera) { camera.position.lerp(zielKamera.pos, 0.08); controls.target.lerp(zielKamera.ziel, 0.08); if (camera.position.distanceTo(zielKamera.pos) < 0.05) zielKamera = null; }
       fpsMessen(dt);
       if (!gedrosselt) for (let i = TICKS.length - 1; i >= 0; i -= 1) { try { TICKS[i](dt, uhr); } catch (e) { console.warn("Animation angehalten:", e && e.message, String((e && e.stack) || "").split("\n").slice(1, 4).join(" | ")); TICKS.splice(i, 1); } }
-      controls.update(); lod(); renderer.render(scene, camera); labels.render(scene, camera);
+      controls.update(); lod(); linienDaempfen();
+      if (composer && !gedrosselt) composer.render(); else renderer.render(scene, camera);
+      labels.render(scene, camera);
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
@@ -265,20 +279,36 @@ window.ZS = (() => {
     fpsSumme += dt; fpsN += 1; fpsZeit += dt;
     if (fpsZeit >= 2) { const fps = fpsN / fpsSumme; fpsSumme = 0; fpsN = 0; fpsZeit = 0; if (!gedrosselt && fps < 30 && uhr > 4) { gedrosselt = true; if (onFps) onFps(fps); } }
   }
-  function groesse() { if (!host) return; const W = host.clientWidth, H = host.clientHeight; camera.aspect = W / H; camera.updateProjectionMatrix(); renderer.setSize(W, H); labels.setSize(W, H); }
+  // halo (bloom) des lumières : r128 examples/js/postprocessing, s'il est chargé
+  let composer = null;
+  function halo(W, H) {
+    const t = T(); if (!t.EffectComposer || !t.RenderPass || !t.UnrealBloomPass) return;
+    try { composer = new t.EffectComposer(renderer); composer.addPass(new t.RenderPass(scene, camera)); composer.addPass(new t.UnrealBloomPass(new t.Vector2(W, H), 0.55, 0.45, 0.78)); } catch (e) { composer = null; }
+  }
+  // de loin, les fils et lignes s'effacent (ils s'allument au clic) : l'image reste lisible
+  let linienStufe = -1; const LINIEN = new Set();
+  function linienDaempfen() {
+    const st = fokusAn ? 9 : lodStufe; if (st === linienStufe) return; linienStufe = st;
+    const f = st >= 9 ? 1 : st <= 1 ? 0.1 : st === 2 ? 0.25 : st === 3 ? 0.6 : 1;
+    for (const m of LINIEN) m.opacity = (m.userData.basis ?? 1) * f;
+  }
+  function groesse() { if (!host) return; const W = host.clientWidth, H = host.clientHeight; camera.aspect = W / H; camera.updateProjectionMatrix(); renderer.setSize(W, H); labels.setSize(W, H); if (composer) composer.setSize(W, H); }
   // TOUT reste affiché (consigne de la propriétaire) : la hiérarchie se lit par la TAILLE. userData.lod = rang de l'étiquette
   // (1 = nom de quartier, 2 = élément, 3 = chiffre, 4-5 = détail) ; la taille suit la distance de la caméra.
+  // de loin : seulement les noms de quartier et l'essentiel (les 7 gares, la perte, la tour) ; le reste apparaît en s'approchant
+  const SCHLUESSEL = /^(g[1-7]|luecke|zw\.tuerme)$/;
   const RANG = { 1: 1.55, 2: 1.12, 3: 0.95, 4: 0.85, 5: 0.78 };
   function lod() {
     const d = camera.position.distanceTo(controls.target); lodStufe = d > 95 ? 1 : d > 60 ? 2 : d > 34 ? 3 : d > 18 ? 4 : 5;
     const nah = Math.max(0.42, Math.min(1.7, 70 / d));
     scene.traverse((o) => { if (o.isCSS2DObject) { const r = RANG[o.userData.lod || 2] || 1; o.element.style.setProperty("--s", (r * (r >= 1.5 ? Math.max(0.8, nah) : nah)).toFixed(3));
-      const weg = !sichtbar(o) || (!!o.userData.labelK && ebeneAus(o.userData.labelK)); if (weg !== !!o.userData.weg) { o.userData.weg = weg; o.element.classList.toggle("eb-aus", weg); } } });
+      const rang = SCHLUESSEL.test(o.userData.labelK || "") ? 1 : (o.userData.lod || 1), maxRang = lodStufe <= 1 ? 1 : lodStufe === 2 ? 2 : lodStufe === 3 ? 3 : 5;
+      const weg = !sichtbar(o) || (!!o.userData.labelK && ebeneAus(o.userData.labelK)) || (rang > maxRang && !(fokusSet && o.userData.labelK && fokusSet.has(o.userData.labelK))); if (weg !== !!o.userData.weg) { o.userData.weg = weg; o.element.classList.toggle("eb-aus", weg); } } });
   }
   function treffer(ev) {
     const r = renderer.domElement.getBoundingClientRect(); maus.x = ((ev.clientX - r.left) / r.width) * 2 - 1; maus.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
     raycaster.setFromCamera(maus, camera); raycaster.params.Line = { threshold: 0.3 };
-    const hits = raycaster.intersectObjects([...root.children, innenGruppe], true).filter((h) => h.object.userData.k && sichtbar(h.object));
+    const hits = raycaster.intersectObjects(essenzAn && essenzGruppe ? [essenzGruppe] : [...root.children, innenGruppe], true).filter((h) => h.object.userData.k && sichtbar(h.object));
     return hits.length ? hits[0].object.userData : null;
   }
   // visible = l'objet ET tous ses parents (le Raycaster r128 ne regarde pas la visibilité)
@@ -310,15 +340,17 @@ window.ZS = (() => {
   // focus : ce qui correspond reste plein, le reste devient transparent
   // Chaque objet hors focus reçoit une copie transparente de son matériau ; on rend l'original en sortant.
   function fokusAus() {
-    if (!root) return;
-    root.traverse((o) => { if (o.material && o.userData.origMat) { o.material = o.userData.origMat; delete o.userData.origMat; } if (o.isCSS2DObject) o.element.classList.remove("aus"); });
+    fokusAn = false; fokusSet = null; if (!root) return;
+    [root, essenzGruppe].filter(Boolean).forEach((w) => w.traverse((o) => { if (o.material && o.userData.origMat) { o.material = o.userData.origMat; delete o.userData.origMat; } if (o.isCSS2DObject) o.element.classList.remove("aus"); }));
   }
+  let fokusAn = false, fokusSet = null;
   function fokus(ids) {
     fokusAus(); if (!ids || !root) return;
-    const an = new Set(ids);
-    root.traverse((o) => {
+    const an = new Set(ids); fokusAn = true; fokusSet = an;
+    const wurzel = essenzAn && essenzGruppe ? essenzGruppe : root;
+    wurzel.traverse((o) => {
       if (o.isCSS2DObject) { const k = o.userData.labelK; o.element.classList.toggle("aus", !k || !an.has(k)); return; }
-      if (!o.material || Array.isArray(o.material) || o === root.children[0]) return;
+      if (!o.material || Array.isArray(o.material) || o === root.children[0] || o.userData.dekor) return;
       if (o.userData.k && an.has(o.userData.k)) return;
       if (o.userData.immer) return;
       o.userData.origMat = o.material; const c = o.material.clone(); c.transparent = true; c.opacity = Math.min(o.material.opacity, 0.09); o.material = c;
@@ -362,8 +394,8 @@ window.ZS = (() => {
   // effets de scénario (grammaire) posés temporairement
   let effektGruppe = null;
   function effekte(liste) {
-    if (effektGruppe) { root.remove(effektGruppe); effektGruppe = null; }
-    if (!liste || !liste.length) return; effektGruppe = new (T().Group)(); root.add(effektGruppe);
+    if (effektGruppe) { if (effektGruppe.parent) effektGruppe.parent.remove(effektGruppe); effektGruppe = null; }
+    if (!liste || !liste.length) return; effektGruppe = new (T().Group)(); (essenzAn && essenzGruppe ? essenzGruppe : root).add(effektGruppe);
     const P = (id, h = 1) => { const p = wo(id); return p ? p.clone().setY((p.y || 0) + h) : null; };
     liste.forEach((e) => {
       const a = P(e.von, 2), b = P(e.nach, 1.5);
@@ -397,11 +429,27 @@ window.ZS = (() => {
   // ---------- thème (§A) : jour = fond crème, sol clair ; soir = la ville sombre. Les éléments gardent leurs couleurs. ----------
   const CREME = "#F4EFE6";
   function dekorFaerben(m, tag) { const d = DEKOR.find((x) => x.m === m); if (!d) return; m.color.copy(tag ? d.nacht.clone().lerp(new (T().Color)(CREME), 0.8) : d.nacht); }
+  let hintergrund = null, abendHimmel = null;
+  function essenz(an) {
+    essenzAn = !!an; if (!scene) return essenzAn;
+    if (root) root.visible = !essenzAn; if (essenzGruppe) essenzGruppe.visible = essenzAn;
+    fokusAus(); effekte(null); linienStufe = -1;
+    if (essenzAn) {
+      if (!abendHimmel) { const c = document.createElement("canvas"); c.width = 16; c.height = 512; const g = c.getContext("2d"); const v = g.createLinearGradient(0, 0, 0, 512);
+        v.addColorStop(0, "#1C1631"); v.addColorStop(0.38, "#4A2A55"); v.addColorStop(0.62, "#C9566E"); v.addColorStop(0.8, "#F39A5B"); v.addColorStop(1, "#2A1E2C"); g.fillStyle = v; g.fillRect(0, 0, 16, 512); abendHimmel = new (T().CanvasTexture)(c); }
+      scene.background = abendHimmel; scene.fog.color = new (T().Color)("#3B2638"); scene.fog.near = 70; scene.fog.far = 170;
+      if (licht) { licht.himmel.color.set("#FFD9C2"); licht.himmel.groundColor.set("#2B1C2A"); licht.himmel.intensity = 0.75; licht.sonne.color.set("#FFB37A"); licht.sonne.intensity = 1.35; licht.sonne.position.set(-40, 34, 70); }
+    } else { thema(false); scene.fog.near = 90; scene.fog.far = 190; if (licht) { licht.sonne.color.set("#FFE9C4"); licht.sonne.position.set(30, 80, 40); } }
+    return essenzAn;
+  }
   function thema(tag) {
     tagModus = !!tag; if (!scene) return;
-    const bg = new (T().Color)(tag ? CREME : "#0C1118"); scene.background = bg; scene.fog.color = bg.clone();
+    tagModus = false; tag = false;
+    if (!hintergrund) { const c = document.createElement("canvas"); c.width = 16; c.height = 512; const g = c.getContext("2d"); const v = g.createLinearGradient(0, 0, 0, 512);
+      v.addColorStop(0, "#0E1218"); v.addColorStop(0.45, "#1B2230"); v.addColorStop(1, "#141920"); g.fillStyle = v; g.fillRect(0, 0, 16, 512); hintergrund = new (T().CanvasTexture)(c); }
+    scene.background = hintergrund; scene.fog.color = new (T().Color)("#161B23");
     DEKOR.forEach((d) => dekorFaerben(d.m, tagModus));
-    if (licht) { licht.himmel.color.set(tag ? "#FFFFFF" : "#BFD4FF"); licht.himmel.groundColor.set(tag ? "#C9BBA0" : "#1A140C"); licht.himmel.intensity = tag ? 0.85 : 0.55; licht.sonne.intensity = tag ? 0.75 : 0.85; }
+    if (licht) { licht.himmel.color.set("#DCE8FF"); licht.himmel.groundColor.set("#1C2028"); licht.himmel.intensity = 0.7; licht.sonne.intensity = 1.05; }
   }
 
   // ---------- premier clic (§F) : la « vie intérieure » d'un élément, construite par sa couche dans un groupe vidé au retour ----------
@@ -438,5 +486,5 @@ window.ZS = (() => {
   return { STAT, plaetzeSammeln, polylinie, ansicht, ebene, kamera, esc, ruhig, farbe, FARBE, schicht, platz, wo, szenario, tick, SCHICHTEN, SZENARIEN, OBJ, PLATZ,
     mat, linienMat, kennung, haus, boden, gleis, ring, bogen, lichter, zug, label, kugel, mast, baum, kran, blitz, karte, hand,
     aufbauen, fokus, fokusAus, zoom, effekte, pick: (fn) => { onPick = fn; }, menu: (fn) => { onMenu = fn; },
-    ebenen, ebeneAus, thema, innen, innenRahmen, geist, fliegen, kameraJetzt, blick, BLICK, gebaut: () => !!root, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
+    __root: () => root, essenz, essenzPlatz, istEssenz: () => essenzAn, ESS, ebenen, ebeneAus, thema, innen, innenRahmen, geist, fliegen, kameraJetzt, blick, BLICK, gebaut: () => !!root, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
 })();
