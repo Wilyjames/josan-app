@@ -12,7 +12,7 @@
 //  Sans fonction ce jour : UN état vide propre. Lecture en échec : « nicht gelesen », jamais une liste vide inventée.
 // ============================================================
 import { useCallback, useEffect, useState } from "react"; import { auditFix1208An } from "../auditFix1208.js";   // M3 audit-fix 08.12 (19)
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { lesbarAn, leseStand } from "../../../lib/lesbarErledigt1215.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { kontoAktuell } from "../../../lib/storage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
@@ -65,7 +65,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   const heute = heuteProp || heuteIso();
   const titelMz = eingebettet ? MZ_TITEL_LAGE : MZ_TITEL, satzMz = eingebettet ? MZ_SATZ_LAGE : MZ_SATZ;   // Z1 R7 : dans la Lage (eingebettet), la section garde tout sauf les réglages de la Leitung (ils restent ici, dans « Mein digitaler Zwilling »)
   const profilAn = meinProfilSchritteAn();   // M3-DF (08.12) : AUS → false, l'écran d'hier
-  const netzBlock = profilAn && zwillingSchrittEndeAn() ? <NetzSchrittErledigt {...(netzLesen ? { lesen: netzLesen } : {})} /> : null;   // M3-DF : les étapes du moteur (profil compris, netz:schritt_profil_1207) ; AUS : rien
+  const [netzStand, setNetzStand] = useState(undefined); const netzBlock = profilAn && zwillingSchrittEndeAn() ? <NetzSchrittErledigt {...(netzLesen ? { lesen: netzLesen } : {})} {...(lesbarAn() ? { onStand: setNetzStand } : {})} /> : null;   // M3-DF : les étapes du moteur (profil compris, netz:schritt_profil_1207) ; AUS : rien
   const [ich] = useState(() => ichProp || ichVon());
   const [datenRoh, setDaten] = useState(start);
   const schlange = useSchlangeStand(datenRoh), daten = schlange ? meinZwillingAusSchlange(datenRoh, schlange) : datenRoh, nurTitel = daten && Array.isArray(daten.schritte_nur_titel) && daten.schritte_nur_titel.length ? <AutopilotNurTitel schritte={daten.schritte_nur_titel} /> : null, mitTitel = nurTitel ? <>{netzBlock}{nurTitel}</> : netzBlock;   // AUTO-1214 : étapes paie/geld en titre seul (serveur, zwilling:autopilot_1214 ; AUS : null, netzBlock d'hier) · Z1 Q2 ligne 144 : les étapes lues dans la file unique (geste, Aufträge, Vertretung : la lecture propre) ; AUS : datenRoh
@@ -91,13 +91,13 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   const [katalog, setKatalog] = useState(null);   // null : pas encore lu ; "fehler" : illisible ; sinon la liste
   const katLaden = useCallback(async () => {
     if (!katAn) return;
-    const r = await katalogLesen();
+    const r = lesbarAn() ? await Promise.resolve().then(katalogLesen).catch(() => ({ fehler: "nicht gelesen" })) : await katalogLesen();
     setKatalog(r && !r.fehler ? r.schritte : r ? "fehler" : null);
   }, [katAn, katalogLesen]);
   useEffect(() => { katLaden(); }, [katLaden]);
   const rgAn = reglerAn();   // Z1 · étape 7 (clé zwilling:regler_1213) : la carte « Regler & Simulation » pour tout le bureau (AUS : rien)
   const katProps = katAn || rgAn ? {
-    ...(katAn ? { katalog: Array.isArray(katalog) ? katalog : [] } : {}),
+    ...(katAn ? { katalog: Array.isArray(katalog) ? katalog : [], ...(lesbarAn() ? { katalogStand: leseStand(katalog, { laedt: null, fehler: "fehler" }) } : {}) } : {}),
     ...(katAn && schliessenKatalogAn() ? { katalogSchliessen: true } : {}),   // Z1 (13.12) : clé zwilling:schliessen_katalog_1213 (AUS : « Zur Kenntnis », hier)
     zusatz: (
       <>
@@ -154,12 +154,12 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
       melden={melden} quittieren={quittieren} {...(daten && !istFehler(daten) ? { daten: { ...daten, signale: liste(daten.signale).map((g) => ({ ...g, text: signalText(g.typ) })) } } : {})}
       {...(netzLesen ? { netzLesen } : {})} {...katProps} {...(nurTitel ? { zusatz: <>{katProps.zusatz || null}{nurTitel}</> } : {})} />;
   }
-  if (premiumUeberallAn()) return <MeinZwillingD1Tor daten={daten} istFehler={istFehler} laden={laden} setLaeuft={setLaeuft} heute={heute} titel={titelMz} satz={satzMz} leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} signalText={(g) => signalText(g.typ)} zusatz={katProps.zusatz || null} extra={mitTitel} />;   // Z1 D1 : zwilling:premium_ueberall_1213 (hors Fokus, HOTFIX 2) — AUS : la suite, d'hier
+  if (premiumUeberallAn()) return <MeinZwillingD1Tor daten={daten} istFehler={istFehler} laden={laden} setLaeuft={setLaeuft} heute={heute} titel={titelMz} satz={satzMz} leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} signalText={(g) => signalText(g.typ)} zusatz={katProps.zusatz || null} extra={mitTitel} {...(lesbarAn() && netzBlock ? { netzStand: leseStand(netzStand) } : {})} />;   // Z1 D1 : zwilling:premium_ueberall_1213 (hors Fokus, HOTFIX 2) — AUS : la suite, d'hier
   if (meinZwillingPremiumAn()) {   // hotfix 05.12, clé ui:mein_zwilling_premium_1205 : le rendu seul change (mêmes données, mêmes gestes)
     if (!daten) return <MeinZwillingPremiumHinweis titel={titelMz} satz={satzMz} heute={heute} kind={<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p>} />;
     if (istFehler(daten)) return <MeinZwillingPremiumHinweis titel={titelMz} satz={satzMz} heute={heute} kind={<>{nichtGelesen}</>} />;
     return <MeinZwillingPremium daten={{ ...daten, signale: liste(daten.signale).map((g) => ({ ...g, text: signalText(g.typ) })) }} heute={heute} titel={titelMz} satz={satzMz}
-      leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} {...(profilAn ? { profilSchritte: true, extra: mitTitel } : nurTitel ? { extra: nurTitel } : {})} />;
+      leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} {...(profilAn ? { profilSchritte: true, extra: mitTitel } : nurTitel ? { extra: nurTitel } : {})} {...(lesbarAn() && netzBlock ? { netzStand: leseStand(netzStand) } : {})} />;
   }
   if (!daten) return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling">{kopf(null)}<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p></div>;
   if (istFehler(daten)) return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling">{kopf(null)}{nichtGelesen}</div>;

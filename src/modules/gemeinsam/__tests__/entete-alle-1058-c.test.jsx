@@ -38,7 +38,7 @@ function ohne1058c(rel, s) {
   }
   if (rel.endsWith("Lage.jsx")) {
     // N4 (13.12, clé zwilling:warum_erstes_1213, ligne 208) : « Seit wann » sur la Herkunft des comptes de la file — pas de 1058-c : retiré (paires exactes).
-    s = s.replace(' import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208', "");
+    s = s.replace(' import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208', ""); s = s.replace(' import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";', ""); s = s.replace("(ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1) + ungelesenVon(zeilen).length;", "ruhig === null ? zeilen.filter((z) => !z.fertig).length : ruhig ? 0 : 1;"); s = s.replace(' : ungelesenVon(zeilen).length ? <span className="sx-pille" data-anker="start.erledigen.ungelesen" title={tt(ungelesenText(ungelesenVon(zeilen)))}>{tt(NICHT_GELESEN)}</span>', ""); s = s.replace(" || (lesbarAn() && (ungelesenVon(zeilen).length || !(k && k.gelesen)))", "");
     s = s.replace(" {...(warumErstesAn() && DIM_FILE.includes(d.id) ? { erstes: () => erstesDerDimension(d.id, (zustandStand() || {}).fakten) } : {})} />", " />");
     s = s.replace(/import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*\n/, "");
     s = s.replace('{enteteVueAn("lage") ? null : <><header ', "<header ").replace("</header></>}", "</header>");

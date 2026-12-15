@@ -13,19 +13,19 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { aufgabenGruppieren, aufgabenRing } from "../logic.js";
-import { useHeuteAufgaben } from "../aufgabenQuellen.js";
+import { useHeuteAufgaben } from "../aufgabenQuellen.js"; import { lesbarAn, NICHT_GELESEN_MA } from "../../../lib/lesbarErledigt1215.js";
 
 const ICON = { haken: "✅", kalender: "📅", dokument: "📄", liste: "📋", psa: "🦺", lernen: "🎓", team: "👥", auto: "🚗", inbox: "📥", beleg: "🧾", brett: "📣" };
 const TON = { rot: "u", gelb: "o", info: "i" };
 
-export function AufgabenListe({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt" }) {
+export function AufgabenListe({ liste = [], erledigt = 0, titel = "Noch offen", leerText = "Alles erledigt", gelesen = null }) {
   const gruppen = aufgabenGruppieren(liste);
   const r = aufgabenRing(liste.length, erledigt);
   return (
     <section className="sx-karte sx-erledigen mc-karte" data-anker="start.ma.heute" aria-labelledby="sx-ma-tun">
       <div className="mc-sec">
         <h3 className="sx-h" id="sx-ma-tun">{tt(titel)}</h3>
-        <small>{liste.length ? `${liste.length} ${tt("offen")}` : tt("alles erledigt")}</small>
+        <small>{liste.length ? `${liste.length} ${tt("offen")}` : lesbarAn() && gelesen === false ? tt("noch nicht alles gelesen") : tt("alles erledigt")}</small>
         <span className="mc-ring" style={{ "--p": r.prozent }} data-anker="heute.ring" aria-label={`${r.erledigt}/${r.gesamt}`}><b>{r.erledigt}/{r.gesamt}</b></span>
       </div>
       {liste.length ? gruppen.map((G) => (
@@ -45,15 +45,15 @@ export function AufgabenListe({ liste = [], erledigt = 0, titel = "Noch offen", 
                 </li>);
             })}
           </ul>
-        </div>)) : <p className="sx-leer sx-leer-gut mc-ok" data-anker="start.ma.alles">✓ {tt(leerText)}</p>}
+        </div>)) : (lesbarAn() && gelesen === false ? <p className="sx-leer mc-ok" data-anker="start.ma.ungelesen">{tt(NICHT_GELESEN_MA)}</p> : <p className="sx-leer sx-leer-gut mc-ok" data-anker="start.ma.alles">✓ {tt(leerText)}</p>)}
       {erledigt > 0 && <div className="mc-lead" data-anker="heute.erledigt">✓ {erledigt} {tt("heute erledigt")}</div>}
     </section>
   );
 }
 
 export function HeuteAufgabenQuellen({ leerText, titel, ...quellen }) {
-  const { liste, erledigt } = useHeuteAufgaben(quellen);
-  return <AufgabenListe liste={liste} erledigt={erledigt} titel={titel} leerText={leerText} />;
+  const { liste, erledigt, gelesen } = useHeuteAufgaben(quellen);
+  return <AufgabenListe liste={liste} erledigt={erledigt} titel={titel} leerText={leerText} gelesen={gelesen} />;
 }
 
 export default AufgabenListe;

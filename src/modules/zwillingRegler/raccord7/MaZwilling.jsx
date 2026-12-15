@@ -13,7 +13,7 @@
 //  n'écrit ; jamais en vue empruntée (nurLesen). Styles propres (préfixe mzw-), clair et sombre, 390 px à 1440 px.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { maOffen, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { nextShifts } from "../../../lib/woche.js";
 import { ketteBauen } from "../../zwillingMa/kette.js";
@@ -114,8 +114,8 @@ export function MaTiroir({ s, naechste, onZu }) {
         </section>
         {!s ? <p className="mzw-leise" role="status">{tt("Wird geladen …")}</p> : (
           <>
-            <Teil titel="Meine Aufgaben" liste={s.aufgaben} leer="Bei dir liegt gerade nichts." anker="zwilling.ma-tiroir.aufgaben" />
-            <Teil titel="Was mich betrifft" liste={s.betrifft} leer="Beim Büro liegt gerade nichts zu dir." anker="zwilling.ma-tiroir.betrifft" />
+            <Teil titel="Meine Aufgaben" liste={s.aufgaben} leer={maOffen(s) ? NICHT_GELESEN : "Bei dir liegt gerade nichts."} anker="zwilling.ma-tiroir.aufgaben" />
+            <Teil titel="Was mich betrifft" liste={s.betrifft} leer={maOffen(s) ? NICHT_GELESEN : "Beim Büro liegt gerade nichts zu dir."} anker="zwilling.ma-tiroir.betrifft" />
             {s.laedt ? <p className="mzw-fuss" role="status">{tt("Einige Bereiche werden noch gelesen.")}</p> : null}
             {s.nichtLesbar.length ? <p className="mzw-fuss">{tt("Nicht lesbar")}: {s.nichtLesbar.map((t) => tt(t)).join(", ")}</p> : null}
           </>
