@@ -51,8 +51,23 @@
     for (const sch of Z.SCHICHTEN) if (sch.bezug) { try { (sch.bezug(id, ctx()) || []).forEach((x) => s.add(x)); } catch (e) { console.error(sch.name, e); } }
     return s;
   }
+  // Écarts entre le concept v3 et le code (décision REPRISE : le code fait foi) — un repère discret « Konzept: … » sur l'élément.
+  // La liste est aussi dans PRUEFUNG.md § Abweichungen.
+  const ABWEICHUNG = {
+    "anschl.1": "Konzept: gestrichelt (zwei getrennte Welten). Im Code verbunden (zustand.js), deshalb voll gezeichnet.",
+    "zeit.montag": "Konzept: um 05:43 eine einzige Karte. Im Code eine Ausnahme mit 2–3 Optionen.",
+    "sicht.leitstand": "Konzept: eine Meldung ohne Aktion wird nicht gezeigt. Im Code bleibt sie sichtbar, mit „In die Aufgabenliste“.",
+  };
+  const BEREICH_ABW = { Leitung: "Konzept: „Wochenplan & Zentrale“. Im Code heißt der Bereich „Leitung“ (MODUL_KARTE).", Zwilling: "Konzept: der Bereich „Terrain“. Im Code gibt es den Bereich „Zwilling“; das Terrain steht als eigenes Viertel daneben." };
+  function abweichung(id, r) {
+    if (ABWEICHUNG[id]) return ABWEICHUNG[id];
+    if (/^ber\.\d+$/.test(id) && r && r.name) { const k = Object.keys(BEREICH_ABW).find((n) => String(r.name).includes(n)); if (k) return BEREICH_ABW[k]; }
+    return null;
+  }
   function info(id) {
     let r = null; for (const sch of Z.SCHICHTEN) if (sch.info) { try { r = sch.info(id, ctx()); } catch (e) { console.error(sch.name, e); } if (r) break; }
+    const ab = r && abweichung(id, r);
+    if (ab && !r.abweichung) r = { ...r, abweichung: ab, fakten: [...(r.fakten || []), ["Konzept", ab.replace(/^Konzept: /, "")]] };
     return r;
   }
   // première couche qui répond ; une réponse [id] seule ne dit rien : la couche suivante répond

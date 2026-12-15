@@ -19,6 +19,13 @@ const WELT = {   // heures par maillon 1..7 (erfunden)
   "Baustelle C (erfunden)": welt([81, 81, 63, null, null, null, null]),            // B : 9 × 9 ; 2 non confirmées
 };
 const kette = ketteSumme(WELT);
+// Le poids de chaque profil : le MÊME moteur que le Leitstand (leitstand/kette.js#profilSollAusGesamt), lecture seule, sans Soll réglé
+// (W11 n'en a pas). Aucune ligne du registre Z ne donne ces valeurs en or : la maquette les affiche « nicht gelesen » (décision REPRISE).
+let gewichte = null;
+try {
+  const { profilSollAusGesamt } = await import(path.join(WURZEL, "src/modules/zwillingRegler/leitstand/kette.js"));
+  gewichte = { _gold: false, _quelle: "leitstand/kette.js#profilSollAusGesamt (W11, ohne Soll)", werte: profilSollAusGesamt(kette, {}, []) };
+} catch (e) { gewichte = { _gold: false, _fehler: String(e && e.message) }; }
 // Les conditions : dans LEUR unité ; « offene Fälle » de la file (erfunden). En heures seulement si bedingungInStunden le fait.
 const FAELLE = { person_regel: 2, einweisung: 1, fahrzeug: 1, fahrt: 3, unterkunft: 0, material: 2, kraftstoff: 7, system: 0 };
 const bedingungen = BEDINGUNGEN.map((b) => ({ key: b.key, label: b.label, profil: b.profil, regeln: b.regeln, inStunden: b.stunden,
@@ -31,7 +38,7 @@ const daten = {
   kette: { glieder: kette.glieder, luecke: kette.luecke, engpass: kette.engpass,
     projekte: kette.projekte.map((p) => ({ projekt: p.projekt, luecke: p.luecke, engpass: p.engpass, basis: p.basis, ende: p.ende,
       glieder: p.glieder.map((x) => ({ nr: x.nr, stunden: x.stunden, wirksam: x.wirksam, verlust: x.verlust, gemessen: x.gemessen })) })) },
-  glieder: GLIEDER, bedingungen,
+  glieder: GLIEDER, bedingungen, gewichte,
   listen,
 };
 fs.writeFileSync(path.join(WURZEL, "docs/planspiel-1215/daten.json"), JSON.stringify(daten) + "\n");

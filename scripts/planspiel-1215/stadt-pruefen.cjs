@@ -206,6 +206,12 @@ async function sammeln(page) {
     KAND.push({ i: x.w.id, g: x.w.gruppe, von: v, nach: n, was: x.w.was, aus: x.w.ausloeser, st: x.w.status, z: x.w.zeichnung, q: x.w.quelle });
   }
   fs.writeFileSync(path.join(AUS, "wechsel-kandidaten.json"), JSON.stringify(KAND, null, 1));
+  // interactions dont les deux bouts sont dans la ville mais pas reliés : la liste exacte, pour la couche « verbindung »
+  const OFFEN = WW.filter((x) => !x.wie && !x.w.draht && x.V.length && x.N.length).map((x) => {
+    const v = x.w.von.flatMap(stark), n = x.w.nach.flatMap(stark); const a = (v[0] || x.V[0]), b = (n.find((y) => y !== a) || x.N.find((y) => y !== a));
+    return { inv: x.w.id, gruppe: x.w.gruppe, was: String(x.w.was), von: a, nach: b };
+  }).filter((x) => x.von && x.nach);
+  fs.writeFileSync(path.join(AUS, "verbinden.json"), JSON.stringify(OFFEN, null, 1));
   const SZ = INV.szenarien.map((s) => { const w = woerter(s.name.replace(/^Propagation \d+ — /, "")); const st = w.map(stamm); const need = Math.max(1, Math.ceil(st.length * 0.6));
     const t = lauf.find((x) => st.filter((k) => norm(x.titel).includes(k)).length >= need || x.schritte.some((y) => st.length && st.every((k) => norm(y.t + " " + y.text).includes(k)))); return { s, ok: !!t, wo: t ? t.titel : null }; });
   const EB = INV.ebenen.map((x) => ({ x, ok: textTreffer(x.name).length > 0 || (x.id === "EB-01" && daten.zoom === 4) || (x.id === "EB-11" && daten.sicht === 3 && daten.plaene === 3) }));
@@ -258,6 +264,7 @@ async function sammeln(page) {
     `| Plan 2D : tous les ids placés | ${plan.platz} | ${plan.k.length + plan.lohn} (dont ${plan.lohn} paie sans lien) | ${ok(plan.k.length + plan.lohn >= plan.platz)} |`,
     ...Object.entries(ueb).map(([k, u]) => `| Débordement horizontal ${k} | 0 | ${u.n}${u.raus.length ? " : " + u.raus.slice(0, 3).join(" ; ").replace(/\|/g, "/") : ""} | ${ok(u.n === 0 && u.scroll <= u.vw)} |`),
     `| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | ${fps.toFixed(1)} | ${fps >= 30 ? "OK" : "LENT (rendu logiciel)"} |`,
+    `| fps à mesurer sur machine réelle (GPU) — vérifié à l'intégration (décision REPRISE) ; ici, une animation fautive s'arrête seule, sans erreur | ≥ 30 à 1440 | à mesurer | OUVERT |`,
     `| Meshes et lignes dans la scène | < 3000 visé | ${meshes.m} (${Object.entries(meshes.je).map(([k, v]) => k + " " + v).join(" · ")}) | ${meshes.m < 3000 ? "OK" : "LOURD"} |`,
     `| ZS.STAT (fusion des maillages immobiles par kern.js) | — | ${meshes.stat || "—"} | info |`,
     `| Clic sur une Wechselwirkung → panneau | ouvert | ${wwKlick ? (wwPanel ? wwKlick + " ouvert" : wwKlick + " fermé") : "aucune ww dessinée"} | ${ok(!!wwPanel)} |`, ``);
@@ -310,6 +317,14 @@ async function sammeln(page) {
     for (const x of ["A", "B", "C", "D", "E"]) { const f = path.join(D, `stadt/kapitel-${x}.md`); if (!fs.existsSync(f)) { zeilen.push(`| kapitel-${x}.md | — | — | absent |`); continue; } const t = fs.readFileSync(f, "utf8"); zeilen.push(`| kapitel-${x}.md | ${z(t, "bewegt")} | ${z(t, "gestrichelt")} | ${z(t, "fehlt")} |`); teile.push("", `### 9.${x}`, "", t.replace(/^# /m, "#### ").replace(/^## /gm, "#### ")); }
     zeilen.push("", "(Les nombres comptent les mentions dans chaque fichier ; le détail point par point suit.)", ...teile);
   }
+  zeilen.push("", "## 10. Abweichungen — le code fait foi (décision REPRISE), avec un repère « Konzept: … » sur l'élément", "",
+    "| Élément | Concept v3 | Code (dessiné) |", "|---|---|---|",
+    "| `anschl.1` · raccordement 1 (les deux mondes) | en pointillé | en plein : relié (zustand.js, `zwilling:ein_zustand_1213`) |",
+    "| `zeit.montag` · lundi 05:43 | une seule carte vers l'Einsatzleitung | une exception avec 2 à 3 options (ausnahmen.js) |",
+    "| `sicht.leitstand` · Blick Leitstand | une alerte sans action n'est pas montrée | elle reste visible, avec « In die Aufgabenliste » (ausnahmen.js:82) |",
+    "| `ber.*` « Leitung » et « Zwilling » | Bereiche « Wochenplan & Zentrale » et « Terrain » | Bereiche du code (MODUL_KARTE) ; le Terrain est un quartier à part (`ter`) |",
+    "| ch. 8 | les grands groupes (références) | Vorbilder, nicht dargestellt — aucun nom ni logo de marque |",
+    "| `A.gewicht` · poids d'un profil | une épaisseur de fil | lu par le même moteur (profilSollAusGesamt), mais sans valeur d'or au registre Z : affiché « nicht gelesen » |");
   fs.writeFileSync(path.join(D, "stadt/PRUEFUNG.md"), zeilen.join("\n"));
   fs.writeFileSync(path.join(AUS, "pruefung.json"), JSON.stringify({ fps, fehler, ueb, COUNTS, elemente: [...EL.values()].map((x) => ({ id: x.e.id, wie: x.wie, ids: x.ids.slice(0, 5) })), ww: WW.map((x) => ({ id: x.w.id, wie: x.wie })), manq }, null, 1));
   console.log(`éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · comptes ${cOK}/${COUNTS.length} · console ${fehler.length} · débordement ${ubOK ? "non" : "OUI"} · FPS ${fps.toFixed(1)} · ww dessinées ${gez.length}/${daten.wechsel.length}`);

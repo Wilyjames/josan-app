@@ -94,11 +94,11 @@
   ];
   const SCHRITT_BEZUG = { 1: ["kat", "rk.hebel"], 2: ["zw.tuerme"], 3: ["g1", "g2", "g3", "g4", "g5", "g6", "g7"], 4: ["prof.chefin", "prof.einsatzleiter", "prof.verwaltung"], 5: [], 6: ["rk.beobachter"], 7: ["sicht.regler"], 8: [] };
   const KORR_TEXT = {
-    1: "Eine Person zählt nur einmal am Tag, auch in mehreren Funktionen.", 2: "Eine reservierte Nacht macht den Aufenthalt nicht „gedeckt“.", 3: "Bestand wird zwischen den Zeilen abgezogen.",
+    1: "Eine Person zählt nur einmal am Tag, auch in mehreren Funktionen.", 2: "Eine reservierte Nacht macht den Aufenthalt nicht „gedeckt“.", 3: "Bestand wird zwischen den Zeilen abgezogen. Machbarkeit Material: „4 gebraucht, 2 frei — 2 fehlen“; Singular „1 Person“.",
     4: "Wirkung (Q6) nach Position und Datum zugeordnet.", 5: "Freie Tage = Team (Neue Baustelle).", 6: "8 Std. → 16 Std.: Stunden nur einmal gezählt.",
-    7: "Abdeckung −53 gegen „6 offen machbar“.", 8: "Lage und Ziele: gleiche Fenster.", 9: "Kraftstoff: „unbekannt“ statt 0,00 €.",
+    7: "Abdeckung −53 gegen „6 offen machbar“. Gleicher Nenner: sagen, was gezählt wird (Posten, Blöcke, Stunden).", 8: "Lage und Ziele: gleiche Fenster.", 9: "Kraftstoff: „unbekannt“ statt 0,00 €.",
     10: "„Hebel starten“ wird ohne Beweis nicht gutgeschrieben.", 11: "Berichte des Teams: 43/176 ; „Alles erledigt“.", 12: "Autonomie 661/104.",
-    13: "280,5 / 211,5 Std. → „69 Std. zu prüfen“.", 14: "Späte Antwort einer alten Woche unter neuem Datum.", 15: "Sommerzeit, Ruhe Sonntag/Montag.",
+    13: "280,5 / 211,5 Std. → „69 Std. zu prüfen“.", 14: "Späte Antwort einer alten Woche unter neuem Datum.", 15: "Sommerzeit, Ruhe Sonntag/Montag. Die Ruhezeit wird innerhalb der Kalenderwoche geprüft.",
   };
   const KORR_BEZUG = { 1: ["g2", "g3"], 2: ["bed.unterkunft"], 3: ["bed.material"], 4: ["phase.q6"], 5: ["abl.neue_baustelle"], 6: ["g1", "g2", "g3", "g4"], 7: ["mod.plan", "verh.plan_abdeckung"],
     8: ["mod.lage", "mod.ziele"], 9: ["mod.fuel", "verh.kraftstoff_plan", "bed.kraftstoff"], 10: ["rk.hebel"], 11: ["mod.berichte", "mod.tagesberichte_team"], 12: ["kat"], 13: ["g3"], 14: ["mod.lage", "mod.cockpit"], 15: ["esk"] };
