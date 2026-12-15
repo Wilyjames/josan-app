@@ -43,7 +43,7 @@
    "quelle": "src/lib/ketten/repository.js#KETTEN_DEFINITIONEN"
   },
   "schalter": {
-   "ist": 1027,
+   "ist": 1030,
    "konzept": 1017,
    "quelle": "src/modules/zwillingRegler/messung/schalterManifest.json#schalter"
   }
@@ -5329,8 +5329,8 @@
   }
  ],
  "schalter": {
-  "gesamt": 1027,
-  "mitFiche": 966,
+  "gesamt": 1030,
+  "mitFiche": 969,
   "ohneFiche": 61,
   "ohneRueckweg": 2
  },
