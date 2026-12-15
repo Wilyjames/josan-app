@@ -19,7 +19,11 @@
 //     (fin mars, 02:00-03:00) se lit comme `berlinInstant` et le navigateur la lisent (02:30 → 03:30 d'été). L'heure
 //     RÉPÉTÉE (fin octobre) : un début se lit à sa PREMIÈRE occurrence, une fin à la SECONDE — la Schicht la plus large,
 //     la règle de la maison (« on ne fabrique pas du repos », `arbzgMap`/`arbzgMessung`) ;
-//   ③ une semaine voisine ABSENTE du plan se dit (`nachbarwocheFehlt`), elle n'exclut personne.
+//   ③ une semaine voisine ABSENTE du plan se dit (`nachbarwocheFehlt`), elle n'exclut personne ;
+//   ④ (suite, registre Z, chiffre Z-DST-01) le créneau de « Diese Woche prüfen » (`zeitfenster`, lib/zwilling/paar1215.js)
+//     se compte lui aussi en instants de Berlin (`fensterBerlin`) : la nuit 22:00-06:00 dure 9 h le 25.10.2026, 7 h
+//     les 29.03.2026 et 28.03.2027 (aujourd'hui : 8 h partout, l'heure lue sans fuseau), et la règle des 11 h de
+//     `kollidiert` mesure du temps réel. Une heure illisible occupe la journée de BERLIN (23 h / 25 h aux bascules).
 //
 //  CE QUI NE CHANGE PAS : la règle. Onze heures (`ARBZG_MINUTEN.ruhe`, la constante de la maison), un chevauchement vaut
 //  zéro minute (JOSAN-V2-R06), une Schicht annulée ne compte pas (`geplanteSchicht`, déjà dans `planIndex`). Le plafond
@@ -152,4 +156,20 @@ export function nachbarwocheFehlt(naechte, wocheGelesen) {
       });
     });
   } catch { return false; }
+}
+
+/** `zeitfenster` (paar1215) sous la clé : `{ von, bis, gelesen }` en minutes RÉELLES depuis 1970 (instants de Berlin),
+ *  `iso` « AAAA-MM-JJ », `a`/`b` minutes murales déjà lues (fin ≤ début déjà passée au lendemain) ; `a == null` :
+ *  heure illisible, la journée de Berlin. Début au plus tôt, fin au plus tard (heure répétée). `null` si illisible :
+ *  l'appelant garde alors son calcul d'aujourd'hui. */
+export function fensterBerlin(iso, a, b) {
+  try {
+    if (a == null) {
+      const s = wandInstant(iso, 0, true), en = wandInstant(iso, 1440, true);
+      return s != null && en != null && en > s ? { von: s / 60000, bis: en / 60000, gelesen: false } : null;
+    }
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+    const s = wandInstant(iso, a, true), en = wandInstant(iso, b, false);
+    return s != null && en != null && en > s ? { von: s / 60000, bis: en / 60000, gelesen: true } : null;
+  } catch { return null; }
 }

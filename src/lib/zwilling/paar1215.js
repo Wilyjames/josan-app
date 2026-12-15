@@ -20,7 +20,7 @@
 //  PUR : ni React, ni I/O, ni horloge implicite.
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";
-import { clean, gleicherName } from "../format.js";
+import { clean, gleicherName } from "../format.js"; import { ruheWochengrenzeAn, fensterBerlin } from "../hotfixRuheWochengrenze1215.js";   // hotfix:ruhe_wochengrenze_1215 (Z-DST-01)
 import { aufenthaltDaten } from "../../modules/unterkunft/entscheidung.js";
 import { naechteDesDossiers, anreiseVorabendNoetig } from "../../modules/unterkunft/planFreigabe.js";
 
@@ -79,11 +79,11 @@ export function zeitfenster(iso, uhrzeit) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
   if (!m) return null;
   const tag = Date.UTC(+m[1], +m[2] - 1, +m[3]) / 60000;
-  const z = ZEIT.exec(String(uhrzeit || ""));
+  const z = ZEIT.exec(String(uhrzeit || "")); const berlin = ruheWochengrenzeAn() ? `${m[1]}-${m[2]}-${m[3]}` : null; const bf = !z && berlin ? fensterBerlin(berlin, null, null) : null; if (bf) return bf;
   if (!z) return { von: tag, bis: tag + 1440, gelesen: false };
   const a = (+z[1]) * 60 + (+(z[2] || 0));
   let b = (+z[3]) * 60 + (+(z[4] || 0));
-  if (b <= a) b += 1440;
+  if (b <= a) b += 1440; const bg = berlin ? fensterBerlin(berlin, a, b) : null; if (bg) return bg;
   return { von: tag + a, bis: tag + b, gelesen: true };
 }
 
