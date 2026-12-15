@@ -10,7 +10,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { ausnahmenFiltern, stellschraubenFiltern, regelnDarf, wertText } from "../filter.js";
-import { vuesLesen, leserWaehlen, LESER_FAKTISCH, lesenRegelkreisFaktisch } from "../leser.js";
+import { vuesLesen, leserWaehlen, hostWaehlen, LESER_FAKTISCH, lesenRegelkreisFaktisch } from "../leser.js";
 import { buehneWaehlen } from "../stadt.js";
 import { vuesAn, VUES_SCHALTER } from "../schalter.js";
 
@@ -97,6 +97,35 @@ describe("② lecteurs", () => {
     expect(buehneWaehlen({ "../PlanspielTor.jsx": { PlanspielBuehne: B } })).toBe(B);
     expect(buehneWaehlen({})).toBe(null);
   });
+  it("avec l'hôte H1 : alleLesen donne à chaque lecteur sa forme ; sans : les factices", () => {
+    const host = vi.fn(() => ({ regelkreis: { stand: "h", eintraege: [], nichtGemessen: [] } }));
+    expect(vuesLesen({ regler: {} }, { profil: "chefin", heute: "2026-12-15" }, undefined, host).regelkreis.stand).toBe("h");
+    expect(host).toHaveBeenCalledWith({ regler: {} }, { profil: "chefin", heute: "2026-12-15" });
+    const ohne = vuesLesen({}, {}, undefined, null);   // sans hôte : les lecteurs (vrais si fusionnés, sinon factices), chacun au contrat
+    expect(Object.keys(ohne).sort()).toEqual(["ablaeufe", "regelkreis", "signale", "wasWaere"]);
+    for (const x of Object.values(ohne)) { expect(Array.isArray(x.eintraege)).toBe(true); expect(Array.isArray(x.nichtGemessen)).toBe(true); }
+    expect(hostWaehlen({ "../leser.js": { alleLesen: host } })).toBe(host);
+  });
+  it("forme réelle O3/O1 : Stellschrauben par Bereich, valeurs en mots, Lohn gesperrt ; dran überfällig = rot", () => {
+    const L = { regelkreis: { stand: "o3", nichtGemessen: [{ id: "rk.sigma", text: "Lücke der Kette: nicht gemessen", grund: "x" }], eintraege: [
+      { id: "rk.soll.gesamt", bereich: "regelkreis", titel: "Ziel gesamt", wert: "90 %", darfEinstellen: true },
+      { id: "rk.sigma", bereich: "regelkreis", titel: "Σ", wert: "nicht gemessen", gemessen: false },
+      { id: "frist.schritt.m1#1", bereich: "fristen", titel: "Prüfen", wert: "2 Werktage", darfEinstellen: true },
+      { id: "selbst.lohn", bereich: "selbst", titel: "Selbstständigkeit · Lohn", wert: "Stufe 1", darfEinstellen: false, gesperrt: true },
+      { id: "esk.standard", bereich: "eskalation", titel: "Eskalation", wert: "3 Werktage", darfEinstellen: false },
+    ] } };
+    const s = stellschraubenFiltern(L, { profil: "chefin", serverDarf: true });
+    expect(s.schrauben.map((x) => [x.id, x.geste, x.darf])).toEqual([["rk.soll.gesamt", "ziele", true], ["frist.schritt.m1#1", "fristen", true], ["selbst.lohn", "autonomie", false], ["esk.standard", "einstellen", false]]);
+    expect(s.schrauben[2].grund).toBe("Lohn: sichtbar, nie einstellbar.");
+    expect(s.schrauben[0].wert).toBe("90 %");
+    expect(s.nichtGemessen).toEqual([{ quelle: "Regelkreis", was: "Lücke der Kette: nicht gemessen" }]);
+    const a = ausnahmenFiltern({ ablaeufe: { stand: "o1", nichtGemessen: [], eintraege: [
+      { art: "dran", ketteId: "k1", name: "Tankbeleg", nr: 2, schritt: "Prüfen", fristLage: "ueberfaellig" },
+      { art: "dran", ketteId: "k2", name: "Urlaub", nr: 1, schritt: "Ansehen", fristLage: "heute" },
+      { art: "dran", ketteId: "k3", name: "Neu", nr: 1, fristLage: "spaeter" } ] } });
+    expect(a.zeigen.map((x) => [x.id, x.ton])).toEqual([["k1", "rot"], ["k2", "orange"]]);
+    expect(a.zeigen[0].titel).toBe("Tankbeleg · Schritt 2: Prüfen");
+  });
 });
 
 describe("③ rendu, clé AN", () => {
@@ -132,13 +161,13 @@ describe("③ rendu, clé AN", () => {
     expect(panel).toContain("Planspiel · Einstellen");
     regeln(panel.slice(panel.indexOf('data-anker="planspiel-1215.vues.einstellen"'), panel.indexOf("</section>", panel.indexOf('data-anker="planspiel-1215.vues.einstellen"'))));   // l'écran hôte garde son CSS d'hier
     const { PlanspielEinstellen } = await import("../PlanspielVues.jsx");
-    const gf = r(h(PlanspielEinstellen, { daten: REGLER(true), profil: "chefin", zuTab: () => {} }));
+    const gf = r(h(PlanspielEinstellen, { daten: REGLER(true), profil: "chefin", zuTab: () => {}, leser: LESER_FAKTISCH }));
     expect(gf).toContain("Prüfen (erfunden)"); expect(gf).toContain("2 Werktage");
     expect(gf).not.toMatch(/disabled=""[^>]*data-geste="planspiel-einstellen"/);
-    const lohn = r(h(PlanspielEinstellen, { daten: REGLER(true), profil: "lohn", zuTab: () => {} }));
+    const lohn = r(h(PlanspielEinstellen, { daten: REGLER(true), profil: "lohn", zuTab: () => {}, leser: LESER_FAKTISCH }));
     expect(lohn).toMatch(/disabled=""[^>]*data-geste="planspiel-einstellen"/);
     expect(lohn).toContain("Nur Geschäftsführung und Administrator stellen ein.");
-    const ohneServer = r(h(PlanspielEinstellen, { daten: REGLER(false), profil: "chefin", zuTab: () => {} }));
+    const ohneServer = r(h(PlanspielEinstellen, { daten: REGLER(false), profil: "chefin", zuTab: () => {}, leser: LESER_FAKTISCH }));
     expect(ohneServer).toContain("Der Server gibt dir dieses Recht gerade nicht.");
     regeln(gf + lohn + ohneServer);
   });

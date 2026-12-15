@@ -9,10 +9,15 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
+import { readFromKarte } from "../../../../lib/schalterKarte.js";
 import { vuesLesen } from "./leser.js";
 import { ausnahmenFiltern, stellschraubenFiltern, wertText } from "./filter.js";
 import { PlanspielBuehne } from "./stadt.js";
 
+const karte = () => { try { return readFromKarte(); } catch { return null; } };
+// Les Fristen que le Regler a lues (zwilling_regler_lesen), actives seulement : même forme que zwilling_fristen_wirksam
+// ({ art, element, portee, wert, einheit }) — O4 les tient pour équivalentes (« sert si regler.fristen manque »).
+const reglerQuellen = (daten) => ({ regler: daten, karte: karte(), leitstand: daten && Array.isArray(daten.fristen) ? { fristen: daten.fristen.filter((f) => f && f.aktiv !== false) } : null });
 const heuteIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const RAHMEN = { margin: "1rem 0", padding: "0.875rem 1rem", border: "1px solid var(--tbd-line-weich, var(--linie))", borderRadius: "0.75rem", background: "var(--tbd-card, var(--flaeche))", color: "var(--tbd-ink, var(--tinte))" };
 const KOPF = { cursor: "pointer", fontWeight: 650, fontSize: "var(--tbd-t-md, 1rem)" };
@@ -36,7 +41,7 @@ function Stadt({ offen, profil, blick }) {
 /** Blick Leitstand : `daten` = ce que le Leitstand a déjà lu (useLeitstandDaten) ; rien de neuf n'est chargé. */
 export function PlanspielAusnahmen({ daten = null, drole = null, heute = "", onGehZu = null, leser = undefined }) {
   const [offen, setOffen] = useState(false);
-  const lesen = useMemo(() => vuesLesen({ leitstand: daten }, { profil: drole, heute: heute || heuteIso() }, leser), [daten, drole, heute, leser]);
+  const lesen = useMemo(() => vuesLesen({ leitstand: daten, karte: karte() }, { profil: drole, heute: heute || heuteIso() }, leser), [daten, drole, heute, leser]);
   const a = useMemo(() => ausnahmenFiltern(lesen), [lesen]);
   return (
     <details style={RAHMEN} data-anker="planspiel-1215.vues.ausnahmen" onToggle={(e) => setOffen(e.currentTarget.open)}>
@@ -62,7 +67,7 @@ export function PlanspielAusnahmen({ daten = null, drole = null, heute = "", onG
 
 /** Blick Regler : `daten` = la réponse du Regler (zwilling_regler_lesen) ; `zuTab` ouvre l'onglet du geste existant. */
 export function PlanspielEinstellen({ daten = null, profil = null, zuTab = null, heute = "", leser = undefined }) {
-  const lesen = useMemo(() => vuesLesen({ regler: daten }, { profil, heute: heute || (daten && daten.tag) || heuteIso() }, leser), [daten, profil, heute, leser]);
+  const lesen = useMemo(() => vuesLesen(reglerQuellen(daten), { profil, heute: heute || (daten && daten.tag) || heuteIso() }, leser), [daten, profil, heute, leser]);
   const s = useMemo(() => stellschraubenFiltern(lesen, { profil, serverDarf: !!(daten && daten.darf_regeln === true) }), [lesen, profil, daten]);
   return (
     <section style={RAHMEN} data-anker="planspiel-1215.vues.einstellen">
