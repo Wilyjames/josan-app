@@ -87,7 +87,8 @@ export const w3O2 = (w) => ({ wochen: [w.week], q: { weeks: w.weeks, sd: w.sd, v
 // ------------------------------------------------------------
 /** X tient A le dimanche 27.12. 22:00–06:00 (KW 52), puis B le lundi 28.12. 14:00–22:00 (KW 53) : 8 Std. de repos. */
 export function w12Grenze() {
-  const kw52 = { tag: "21.12-27.12.26", monday: "2026-12-21", blocks: [kasten("Baustelle A (erfunden)", 6, NACHT, ["100 SI"])] };
+  const so = kasten("Baustelle A (erfunden)", 6, NACHT, ["100 SI"]); so.pers[0].perDay[6].gemeldet = PERSON_X.name;   // X arbeitet So 27.12. 22:00–Mo 06:00
+  const kw52 = { tag: "21.12-27.12.26", monday: "2026-12-21", blocks: [so] };
   const kw53 = { tag: "28.12-03.01.27", monday: "2026-12-28", blocks: [kasten("Baustelle B (erfunden)", 0, "14:00-22:00", ["100 SI"])] };
   const tage = ["2026-12-27", "2026-12-28"];
   return { weeks: [kw52, kw53], kw53, sd: { mitarbeiter: [{ id: PERSON_X.id, name: PERSON_X.name }] },

@@ -281,7 +281,7 @@ export const WARTET = {
   "Z-KRA-01": async () => w10(Z.W10_OHNE_BETRAG),
   "Z-KRA-02": async () => w10(Z.W10_GEMISCHT),
   // correction 12 — « 765 Katalogeinträge, heute 0 ausgeführt »
-  "Z-REG-02": async () => { const { vorschauSatz } = await import("../../modules/zwillingRegler/selbst/selbst.js"); const v = { allein: 661, bleiben: 104, warum: { lohn: 14, projekte: 40, eigene: 50 } }; return { mitSpur: vorschauSatz(v, { autopilot: true, automatisch_heute: 0 }), ohneSpur: vorschauSatz(v) }; }, // contrat K12 : vorschauSatz(v, heute) — sans trace, jamais « 0 ausgeführt »
+  "Z-REG-02": async () => { const { vorschauSatz } = await import("../../modules/zwillingRegler/selbst/selbst.js"); const v = { allein: 661, bleiben: 104, warum: { lohn: 14, projekte: 40, eigene: 50 } }; return { mitSpur: vorschauSatz(v, { autopilot: true, automatisch_heute: 0 }), ohneSpur: vorschauSatz(v, null), nochNicht: vorschauSatz(v) }; }, // contrat K12 : vorschauSatz(v, heute) — trace illisible (null) : « heute: nicht gelesen » ; pas encore lue (undefined) : sans compte ; jamais un 0 inventé
   // correction 10 — « Hebel starten » : proposé, exécuté, vérifié ; aucun gain crédité sans preuve (R21)
   "Z-REG-05": async () => { const s = await regelkreis(50); const { schleifeTexte } = await import("../../modules/zwillingRegler/q1Konzept/RegelSchleife.jsx"); return { s, t: schleifeTexte(s) }; },
   // correction 13 — « 69 Std. zu prüfen », jamais une perte
