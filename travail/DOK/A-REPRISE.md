@@ -1,43 +1,11 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
-## 15.12 03:55Z — ORDRE DE LA PROPRIÉTAIRE : un agent « RUHE » pour désencombrer l'app (prioritaire, en parallèle)
-Ses mots : « avec l'allumage de toutes les clés, le Wochenplan est devenu surchargé, même la Lage est surchargée. Il n'y a plus d'accueil (le Guten Tag). Il y a des écrans très longs, il faut pouvoir scroller. Il y a des écrans qu'on doit pouvoir déplier et replier. L'app est bonne mais surchargée. Il faut envoyer un agent qui va corriger tout ça. »
-
-**Mission de l'agent RUHE**, sous une seule clé `hotfix:ruhig_1215` (AUS = l'app d'aujourd'hui, à l'octet) :
-1. **Rendre l'accueil.** « Guten Tag / Guten Morgen / Guten Abend » avec le prénom, la date et la Tageszeit, en tête de la Lage, AU-DESSUS de la Kette der Stunde. La Kette reste en tête : la propriétaire l'a voulue.
-   - Code : src/lib/smart/startseite.js et src/modules/smart/components/Lage.jsx. Le commentaire l.17 dit « Oben steht jetzt die Begrüßung ».
-   - À trouver : quelle clé l'a fait disparaître. Suspects : les blocs empilés de Lage.jsx l.432-500 (Leitstand, ProfilZieleVoll, ZwillingAccueil, AblaufKontrolle…) et hotfix:kette_kopf_1215.
-2. **Lage : un premier écran qui tient sans scroller**, en 1440 comme en 390 :
-   - l'accueil ;
-   - la Kette ;
-   - « Wartet auf dich », 3 éléments au plus ;
-   - tout le reste en sections repliées.
-3. **Wochenplan : la grille du plan reste reine.** Toutes les surcouches du jumeau (Wirkung, Abdeckung, Machbarkeit, Vorausblick, bandes Zwilling) vont dans UN panneau « Zwilling zu dieser Woche », replié par défaut, avec une ligne de résumé.
-4. **Déplier et replier partout où l'écran est long.**
-   - Chaque section porte un titre et une ligne de résumé (nombre et état), et s'ouvre au clic, au clavier et avec aria-expanded.
-   - L'état est retenu par personne et par écran (localStorage).
-   - Repliées par défaut : tout ce qui n'est pas « à faire maintenant ».
-5. **Scroller.**
-   - Aucun contenu coupé : traquer les hauteurs fixes et les overflow hidden. Exemple déjà vu : un fond de carte coupé.
-   - Les longs écrans défilent normalement en 390 et en 1440.
-   - En-têtes collants si utile.
-6. **Ne rien enlever et n'éteindre aucune clé.** Tout reste atteignable en un clic : on range, on ne supprime pas.
-7. **Mesurer avant et après** (Playwright, 1440 et 390, en clair et en sombre) :
-   - la hauteur de chaque écran ;
-   - le nombre de blocs visibles au premier écran ;
-   - des captures avant et après pour la propriétaire.
-   - Écrans : Lage chefin et master, Lage Mitarbeiter, Wochenplan, Leitstand, Mein Zwilling, Cockpit, Zwilling-Steuerung.
-8. **Règles de la maison :**
-   - App.jsx et AssistentFrage.jsx : aucune ligne ajoutée ; pas de `<select>`, pas de champ date ou heure ; pas de px sauf 1px, pas de #000 ; Inter ;
-   - paie intouchable ; aucun nom réel ;
-   - bancs en UTC et en Berlin, AUS à l'octet.
-   - Les chiffres ne changent pas : RUHE range l'affichage, il ne touche aucun calcul.
-
-**Coordination.** RUHE touche Lage.jsx, le Wochenplan et le Leitstand, les mêmes fichiers que la maquette et les corrections 8, 9, 11 et 12.
-- Fusion après le train en cours ; fichiers générés régénérés par leurs scripts.
-- Captures relues en clair et en sombre avant d'allumer hotfix:ruhig_1215.
-- La maquette du Planspiel suit les mêmes principes : peu au premier écran, déplier pour le détail.
-
+## 15.12 03:55Z (corrigé 04:00Z) — RUHE : agent LANCÉ PAR DOK, ne le relance pas
+- Session RUHE (ancien compte) : session_01XpNVG5ory4PLU5UJiZsPvn. Branche z1/ruhe-1215, base 0e676f35de, clé hotfix:ruhig_1215.
+- **Ses exigences, et SEULEMENT elles** (DOK avait ajouté des règles qu'elle n'a pas demandées ; elles sont RETIRÉES) :
+  « Avec l'allumage de toutes les clés, le Wochenplan est devenu surchargé, même la Lage est surchargée. Il n'y a plus d'accueil (le Guten Tag). Il y a des écrans très longs, il faut pouvoir scroller. Il y a des écrans qu'on doit pouvoir déplier et replier. L'app est bonne mais surchargée. »
+- RUHE montre d'abord une PROPOSITION (captures avant/après de la Lage et du Wochenplan, travail/RUHE/PROPOSITION.md sur sa branche). La propriétaire valide, puis RUHE fait le reste.
+- RUHE ne pose rien. Si ce compte s'arrête, reprends RUHE depuis sa branche et son ETAT. C'est toi qui poses.
 ## 15.12 03:45Z — ORDRE DE LA PROPRIÉTAIRE : COMMENCE LA MAQUETTE MAINTENANT
 Ses mots : « il doit commencer la maquette dès maintenant en intégrant en amont déjà les 15 corrections ; il doit paralléliser au maximum et s'arranger à ce que tous les chiffres soient cette fois-ci justes ».
 
