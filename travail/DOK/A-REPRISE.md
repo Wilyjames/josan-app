@@ -1,5 +1,25 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 03:30Z — CHOIX DE LA PROPRIÉTAIRE : PLANSPIEL-KONZEPT-1215-MAQUETTE.md (le concept complet)
+- Elle pense que c'est CE concept qu'elle veut. Il va au-delà du graphisme : il contient ce que le jumeau ne sait pas encore faire. Plan et temps donnés par DOK :
+  - **Phase 0**, 1 à 2 jours : les 15 corrections et la lenteur.
+  - **Phase 1**, environ 3 semaines : tout ce qui repose sur des moteurs existants (= PLANSPIEL-BILD-DES-ZWILLINGS-1215 : graphisme seul, bancs « alles » et « rechnet nicht »).
+    - Plans A, B et C, zoom, 53 Abläufe, Regler, 15 profils, 73 modules, 1535 lignes, distribution telle qu'elle existe, 10 chaînes.
+    - Le lundi matin en Üben.
+    - Le « à construire » en gris.
+  - **Phase 2**, environ 3 à 4 semaines : les raccordements du ch. 7.
+    - n° 1 : un seul état (finir zwilling:ein_zustand_1213).
+    - n° 4 : un seul simulateur, sur une COPIE de la minute présente, en réunissant simulator.js, vorSpeichern, variante, reglerSimulation et ketten.
+    - n° 5 : une seule main (Übernehmen = les mêmes actions que la simulation).
+    - La table de distribution unique (étape 1 du ch. 17), qui remplace les 4 mécanismes.
+  - **Phase 3**, environ 3 à 4 semaines : le nouveau.
+    - Les écarts en heures, qui s'additionnent exactement d'un niveau à l'autre.
+    - Les effets croisés, la prévision immédiate, les anomalies.
+    - L'optimisation (remplaçant, trajet, lit, véhicule) et la recommandation en heures débloquées.
+    - L'apprentissage mesuré.
+  - **Total** : environ 2 à 3 mois, avec une livraison visible chaque semaine, chacune sous sa clé.
+- Point à garder : « Neuer Auftrag » est joué comme la propagation d'un Auftrag DÉJÀ accepté (chaîne existante), jamais comme « peut-on le prendre ». L'optimisation porte sur la couverture du service, pas sur l'acceptation de marchés.
+
 ## 15.12 03:20Z — LE concept Planspiel à réaliser : PLANSPIEL-BILD-DES-ZWILLINGS-1215.md
 - Il REMPLACE PLANSPIEL-KONZEPT-1215-MAQUETTE et GESAMTBILD-LEICHT. La propriétaire veut un Planspiel « à la hauteur » :
   - la programmation = le graphisme seulement ;
