@@ -23,7 +23,7 @@ export function kachelWorte(k) {
   const leer = k.wert == null;
   const std = (s) => String(s || "").replace(/(\d[\d.,]*) Std\. unter Soll/, (m, n) => `${stundenKlar(zahl(n.replace(/\./g, "").replace(",", ".")))} unter dem Ziel`)
     .replace(/(\d[\d.,]*) Std\. verloren/, (m, n) => `${stundenKlar(zahl(n.replace(/\./g, "").replace(",", ".")))} verloren`);
-  if (k.key === "luecke") return { label: "Fehlende Stunden diese Woche", wert: leer ? "—" : stundenKlar(k.wert), fuss: leer ? "Noch keine Zahlen" : "beauftragt, aber noch nicht nachgewiesen" };
+  if (k.key === "luecke") return k.pruefen ? { label: k.titel, wert: stundenKlar(k.wert), fuss: k.unter } : { label: "Fehlende Stunden diese Woche", wert: leer ? "—" : stundenKlar(k.wert), fuss: leer ? "Noch keine Zahlen" : "beauftragt, aber noch nicht nachgewiesen" };
   if (k.key === "engpass") return { label: "Hier hängt es gerade", wert: leer ? "—" : SCHRITT_WORT[k.wert] || k.wert, fuss: leer ? "Noch keine Zahlen" : k.wert === "Keiner" ? "kein Schritt unter dem Ziel" : std(k.unter) };
   if (k.key === "bedingungen") return { label: "Was die Arbeit blockiert", wert: leer ? "—" : k.einheit ? stundenKlar(k.wert) : k.wert,
     fuss: leer ? "Fälle nicht geladen" : k.unter === "alle in Ordnung" ? "nichts blockiert" : String(k.unter).replace("offen · ohne Stundenbezug", "offen · ohne Stundenangabe") };
