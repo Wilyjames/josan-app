@@ -127,6 +127,19 @@ async function zweiDSammeln(page) {
       for (let k = 0; k < 80; k += 1) { schritte.push({ t: (q(".es-spiel") || {}).innerText || "", ids: qa(".es-spiel .es-bet button").map((x) => x.dataset.innen || x.dataset.lohn).filter(Boolean) }); const j = q(".es-spiel button[data-sp=ja]"); if (j) { j.click(); continue; } const w = q(".es-spiel button[data-sp=weiter]"); if (w && !w.disabled) w.click(); else break; }
       out.szen.push({ id, titel, schritte }); const z = q(".es-spiel button[data-sp=zu]"); if (z) z.click();
     }
+    // « Einstellen » : chaque thème, chaque groupe, chaque réglage s'ouvre ; chaque réglage modifiable est essayé, enregistré, puis annulé (le moteur de l'exercice revient à zéro)
+    { const o = { soll: (window.ZS_STELL || []).length, themen: 0, gruppen: 0, offen: 0, gespeichert: 0, abgelehnt: 0, schloss: 0, zurueck: 0, rest: -1 }; out.stell = o; const tab = q(".es-bw button[data-bw=einstellen]");
+      if (tab) { try { localStorage.removeItem("planspiel-motor-1215b"); } catch (e) { /* */ } window.ZS.MOTOR.w = {}; window.ZS.MOTOR.v = []; tab.click(); const nt = qa("#es-st-l button[data-sthema]").length; o.themen = nt;
+        for (let t = 0; t < nt; t += 1) { qa("#es-st-l button[data-sthema]")[t].click(); const ng = qa("#es-st-l button[data-sg]").length;
+          for (let g = 0; g < ng; g += 1) { qa("#es-st-l button[data-sg]")[g].click(); o.gruppen += 1; const ks = qa("#es-st-l button[data-st]").map((x) => x.dataset.st);
+            for (const k of ks) { const kn = qa("#es-st-l button[data-st]").find((x) => x.dataset.st === k); if (!kn) continue; kn.click(); if (!q(".es-al-t")) continue; o.offen += 1;
+              const plus = q(".es-liste button[data-sv='1']"), sw = qa(".es-liste button[data-sw]").find((x) => x.getAttribute("aria-pressed") !== "true"), sd = q(".es-liste button[data-sd]");
+              if (!sd) o.schloss += 1; else { if (plus) plus.click(); else if (sw) sw.click(); const d2 = q(".es-liste button[data-sd]"); if (d2) d2.click(); const ss = q(".es-liste button[data-ss]"); if (ss && !ss.disabled) { ss.click(); if (q(".es-st-nein")) o.abgelehnt += 1; else o.gespeichert += 1; } else o.abgelehnt += 1; }
+              const z = qa(".es-liste button[data-st]").find((x) => x.dataset.st === ""); if (z) z.click(); }
+            q(".es-zur").click(); }
+          q(".es-zur").click(); }
+        const vl = q(".es-liste button[data-sverlauf]"); if (vl) vl.click(); for (let i = 0; i < 5000; i += 1) { const z = q(".es-liste button[data-stz]"); if (!z) break; z.click(); o.zurueck += 1; }
+        o.rest = Object.keys(window.ZS.MOTOR.w).length + window.ZS.MOTOR.v.length; } }
     out.tabs = qa(".es-bw button[data-bw]").map((x) => x.dataset.bw);
     return out;
   });
@@ -280,7 +293,7 @@ async function sammeln(page) {
     const sz2 = SZ.map((x) => { const st = woerter(x.s.name.replace(/^Propagation \d+ — /, "")).map(stamm), need = Math.max(1, Math.ceil(st.length * 0.6)); return z.szen.some((y) => st.filter((k) => norm(y.titel).includes(k)).length >= need || y.schritte.some((q) => st.length && st.every((k) => norm(q.t).includes(k)))); });
     const fehltIds = IDS.filter((id) => !da(id)), nichtAuf = Object.keys(z.wo).filter((id) => !auf(id));
     zweiD[w] = { el: [...el2.values()].filter((l) => l.length).length, elFehlt: [...EL.values()].filter((x) => !(el2.get(x.e.id) || []).length).map((x) => `${x.e.id} (${x.wie}: ${x.ids.slice(0, 3).join(", ")})`), ww: ww2.filter(Boolean).length, wwFehlt: WW.filter((x, i) => !ww2[i]).map((x) => `${x.w.id} (${x.wie})`), wie: ww2.reduce((o, k) => { if (k) o[k] = (o[k] || 0) + 1; return o; }, {}),
-      sz: sz2.filter(Boolean).length, gelistet: Object.keys(z.wo).length, lohn: z.lohn.length, geoeffnet: Object.values(z.offen).filter(Boolean).length, nichtAuf, zu: z.zu, fehltIds, familien: z.familien, bereiche: z.bereiche, suche: z.suche, szen: z.szen.length, fehler: z.fehler, ueb: z.ueb, tabs: z.tabs };
+      sz: sz2.filter(Boolean).length, gelistet: Object.keys(z.wo).length, lohn: z.lohn.length, geoeffnet: Object.values(z.offen).filter(Boolean).length, nichtAuf, zu: z.zu, fehltIds, familien: z.familien, bereiche: z.bereiche, suche: z.suche, szen: z.szen.length, fehler: z.fehler, ueb: z.ueb, tabs: z.tabs, stell: z.stell };
   }
   for (const [w, z] of Object.entries(ZD)) { fehler.push(...z.fehler.map((f) => `2D ${w}: ${f}`)); ueb[`2D ${w}`] = z.ueb; }
   fs.writeFileSync(path.join(AUS, "zweid.json"), JSON.stringify(zweiD, null, 1));
@@ -330,6 +343,7 @@ async function sammeln(page) {
     `| Mesure | ${Object.keys(zweiD).join(" | ")} | Attendu |`, `|---|${Object.keys(zweiD).map(() => "---|").join("")}---|`,
     ...[["Éléments de l'inventaire atteints et ouvrables", (z) => z.el, INV.elemente.length], ["Interactions de l'inventaire montrées", (z) => z.ww, INV.wechselwirkungen.length], ["… dont par : " , (z) => Object.entries(z.wie).map(([k, v]) => `${k} ${v}`).join(" · "), "—"], ["Scénarios jouables (Blickwinkel « Szenarien »)", (z) => `${z.sz} (${z.szen} listés)`, SZ.length],
       ["Ids listés dans « Alles »", (z) => `${z.gelistet} (${z.bereiche} domaines, ${z.familien} familles)`, IDS.length], ["Schémas ouverts par clic, puis refermés", (z) => `${z.geoeffnet} · refermés ${z.zu}`, "tous sauf paie"], ["Paie : listée, grisée, sans lien", (z) => z.lohn, "—"], ["Recherche « ersatz » : résultats", (z) => z.suche, "> 0"],
+      ["Réglages et gestes (« Einstellen ») ouverts par clic", (z) => `${z.stell.offen} (${z.stell.themen} thèmes, ${z.stell.gruppen} groupes)`, Object.values(zweiD)[0].stell.soll], ["… réglés puis enregistrés · refusés par une règle · sous cadenas", (z) => `${z.stell.gespeichert} · ${z.stell.abgelehnt} · ${z.stell.schloss}`, "somme = tous"], ["… annulés un par un (« Rückgängig ») ; reste dans le moteur de l'exercice", (z) => `${z.stell.zurueck} ; reste ${z.stell.rest}`, "reste 0"],
       ["Erreurs de console", (z) => z.fehler.length, 0], ["Débordement horizontal", (z) => z.ueb.n, 0]].map(([n, f, s]) => `| ${n} | ${Object.values(zweiD).map(f).join(" | ")} | ${s} |`), ``);
   for (const [w, z] of Object.entries(zweiD)) { if (z.elFehlt.length) zeilen.push(`Éléments non atteints en 2D (${w}) : ${z.elFehlt.slice(0, 40).join(" ; ")}`, ``); if (z.wwFehlt.length) zeilen.push(`Interactions non montrées en 2D (${w}) : ${z.wwFehlt.slice(0, 60).join(" ; ")}`, ``); if (z.fehltIds.length) zeilen.push(`Ids de la ville absents de « Alles » (${w}) : ${z.fehltIds.length} — ${z.fehltIds.slice(0, 40).join(", ")}`, ``); if (z.nichtAuf.length) zeilen.push(`Ids listés dont le schéma ne s'ouvre pas (${w}) : ${z.nichtAuf.slice(0, 40).join(", ")}`, ``); if (z.fehler.length) zeilen.push(`Erreurs (${w}) : ${z.fehler.slice(0, 5).map((f) => "`" + f.slice(0, 200).replace(/`/g, "'") + "`").join(" ; ")}`, ``); }
 
@@ -406,7 +420,7 @@ async function sammeln(page) {
     fs.writeFileSync(ziel, zeilen.join("\n").replace(/\s+$/, "") + (p11 ? "\n" + p11 : "") + "\n"); }
   fs.writeFileSync(path.join(AUS, "pruefung.json"), JSON.stringify({ fps, fehler, ueb, COUNTS, elemente: [...EL.values()].map((x) => ({ id: x.e.id, wie: x.wie, ids: x.ids.slice(0, 5) })), ww: WW.map((x) => ({ id: x.w.id, wie: x.wie })), manq }, null, 1));
   console.log(`éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · comptes ${cOK}/${COUNTS.length} · console ${fehler.length} · débordement ${ubOK ? "non" : "OUI"} · ${DREI ? "FPS " + fps.toFixed(1) : "3D non mesurée"} · ww ${gez.length}/${daten.wechsel.length}`);
-  for (const [w, z] of Object.entries(zweiD)) console.log(`2D ${w} : éléments ${z.el}/${INV.elemente.length} · interactions ${z.ww}/${INV.wechselwirkungen.length} (${JSON.stringify(z.wie)}) · scénarios ${z.sz}/${SZ.length} · listés ${z.gelistet}/${IDS.length} · ouverts ${z.geoeffnet} · paie ${z.lohn} · console ${z.fehler.length} · débordement ${z.ueb.n}`);
+  for (const [w, z] of Object.entries(zweiD)) console.log(`2D ${w} : éléments ${z.el}/${INV.elemente.length} · interactions ${z.ww}/${INV.wechselwirkungen.length} (${JSON.stringify(z.wie)}) · scénarios ${z.sz}/${SZ.length} · listés ${z.gelistet}/${IDS.length} · ouverts ${z.geoeffnet} · paie ${z.lohn} · console ${z.fehler.length} · débordement ${z.ueb.n} · réglages ${z.stell.offen}/${z.stell.soll} (enregistrés ${z.stell.gespeichert}, refusés ${z.stell.abgelehnt}, cadenas ${z.stell.schloss}, reste ${z.stell.rest})`);
   console.log("PRUEFUNG.md écrit ; captures :", AUS);
-  if (Object.values(zweiD).some((z) => z.el < INV.elemente.length || z.ww < INV.wechselwirkungen.length || z.sz < SZ.length || z.fehler.length || z.ueb.n)) process.exitCode = 2;
+  if (Object.values(zweiD).some((z) => z.el < INV.elemente.length || z.ww < INV.wechselwirkungen.length || z.sz < SZ.length || z.fehler.length || z.ueb.n || z.stell.offen < z.stell.soll || z.stell.rest !== 0 || z.stell.gespeichert + z.stell.abgelehnt + z.stell.schloss !== z.stell.offen)) process.exitCode = 2;
 })().catch((e) => { console.error(e); server.close(); process.exit(1); });

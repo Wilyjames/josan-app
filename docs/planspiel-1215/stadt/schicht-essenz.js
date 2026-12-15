@@ -505,7 +505,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   function stellKatalog() {
     if (STELL) return STELL;
     STELL = (window.ZS_STELL || []).map((e) => { const ort = [...e.gl.map((n) => `g${n}`), ...e.pr.map((p) => `prof.${p}`)].filter((x) => P.has(x)), wirkt = e.wg.map((n) => `g${n}`).filter((x) => P.has(x) && !ort.includes(x));
-      return Object.assign({}, e, { ort, wirkt, el: schichtInfo(e.k) ? e.k : null }); });
+      return Object.assign({}, e, { ort: ort.length ? ort : ["zw.tuerme"], wirkt, el: schichtInfo(e.k) ? e.k : null }); });   // sans lieu propre : le réglage vit dans le Zwilling (la tour)
     return STELL;
   }
   const MOTOR = (() => { let m = { w: {}, v: [] }; try { const r = JSON.parse(localStorage.getItem("planspiel-motor-1215b") || "null"); if (r && r.w && Array.isArray(r.v)) m = r; } catch (e) { /* ohne Speicher */ } return m; })();
@@ -564,34 +564,36 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
         : s.art === "stufe" || s.art === "wahl" ? `<div class="es-st-s">${s.opt.map((o, n) => `<button data-sw="${n}" aria-pressed="${String(v) === String(o.w)}">${s.art === "stufe" ? `<b>${esc(o.w)}</b>` : ""}${esc(o.n)}</button>`).join("") || `<p class="es-leer">Die Auswahl kommt aus den Daten des Tages (in der Übung nicht gelesen).</p>`}</div>`
         : s.art === "schalter" ? `<div class="es-st-s zwei"><button data-sw="an" aria-pressed="${v === true}">an</button><button data-sw="aus" aria-pressed="${v === false}">aus</button></div>` : "";
       const kann = !zu && (s.art === "geste" || (v != null && v !== heute));
-      return `<button class="es-zur" data-st="">← ${esc(stOrt ? nm(stOrt) : stQ ? "Suche" : s.g)}</button><b class="es-al-t">${esc(s.n)}</b>${s.unsicher ? `<p class="es-al-h">Der Name ist in den Unterlagen nicht belegt (nur der Code).</p>` : ""}
+      return `<button class="es-zur" data-st="">← ${esc(stQ ? "Suche" : stG ? s.g : stOrt ? nm(stOrt) : s.g)}</button><b class="es-al-t">${esc(s.n)}</b>${s.unsicher ? `<p class="es-al-h">Der Name ist in den Unterlagen nicht belegt (nur der Code).</p>` : ""}
 ${s.rw.length > 1 && !zu ? `<div class="es-st-rolle" role="group" aria-label="Reichweite"><span>Reichweite</span>${s.rw.map((r) => `<button data-srw="${esc(r)}" aria-pressed="${(stRw || s.rw[0]) === r}">${esc(r)}</button>`).join("")}</div>` : ""}
 ${s.art === "geste" ? "" : `<p class="es-al-z"><span>Heute im Motor<b>${esc(stText(s, heute))}</b></span><span>Startwert<b>${esc(s.s == null ? "—" : stText(s, s.s))}</b></span></p>`}${regler}
 ${stNein ? `<p class="es-st-nein">Der Motor lehnt ab: ${esc(stNein)}</p>` : ""}${(zu ? s.reg.slice(1, stMehr ? 99 : 3) : reg).map((r) => `<p class="es-al-h">${esc(r)}</p>`).join("")}${s.reg.length > 3 ? `<button data-smehr>${stMehr ? "Weniger Regeln" : `Alle ${s.reg.length} Regeln`}</button>` : ""}
 ${s.wirkt.length ? `<p class="es-al-h">Wirkt auf: ${esc(s.wirkt.map(nm).join(", "))} (angenommen, nicht gemessen).</p>` : ""}${folgen.length ? `<p class="es-al-h">Folge im Motor: ${esc(folgen.map((x) => x.n.replace(/^Soll · /, "")).join(", "))} ${folgen.length > 1 ? "werden" : "wird"} mitgedeckelt.</p>` : ""}${s.ein.length ? `<p class="es-al-h">Eingaben: ${esc(s.ein.join(", "))}</p>` : ""}
 <p class="es-al-h">${s.fen ? `In der App: ${esc(s.fen)}. ` : ""}${s.wer.length ? `Stellen darf: ${esc(s.wer.map(pname).join(", "))}. ` : ""}${s.prog === "teil" ? "Zum Teil programmiert. " : ""}${s.sch ? `Hinter dem Schalter ${esc(s.sch)}. ` : ""}</p><p class="es-al-h">Im Motor: ${esc(s.code || "—")}${s.inv.length ? ` · Inventar ${esc(s.inv.join(" · "))}` : ""}</p>
 ${zu ? "" : `<label class="es-suche"><span>Warum? (für den Verlauf)</span><input type="text" id="es-st-w" maxlength="140" autocomplete="off"></label><button data-sd>Durchspielen im Bild</button><button class="es-haupt" data-ss ${kann ? "" : "disabled"}>${s.art === "geste" ? "Ausführen (Übung)" : "Speichern"}</button>${stHat(s) && Object.prototype.hasOwnProperty.call(MOTOR.w, stKey(s)) ? `<button data-sr>Zurück auf den Startwert</button>` : ""}`}${s.el ? `<button data-innen="${esc(s.el)}">Schema dieses Elements</button>` : ""}`; }
-    if (stOrt) { const l = stFuer(stOrt), h = stHierher(stOrt); return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">${esc(nm(stOrt))}</b>${l.length ? `<span class="es-lab">Hier gestellt · ${l.length}</span>${l.map(zeile).join("")}` : `<p class="es-leer">An diesem Element gibt es keine eigene Einstellung.</p>`}${h.length ? `<span class="es-lab">Wirkt hierher · ${h.length}</span>${h.map(zeile).join("")}` : ""}`; }
-    const such = `<label class="es-suche"><span>Suchen</span><input type="search" id="es-st-q" value="${esc(stQ)}" placeholder="in ${L.length} Einstellungen und Gesten" autocomplete="off"></label><div id="es-st-l">${stListe()}</div>`;
-    if (stG) return `<button class="es-zur" data-sg="${esc(stT || "")}" data-sebene="t">← ${esc(stT || "Alle Einstellungen")}</button><b class="es-al-t">${esc(stG)} · ${L.filter((s) => s.g === stG && s.t === stT).length}</b>${such}`;
-    if (stT) return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">${esc(stT)} · ${L.filter((s) => s.t === stT).length}</b>${such}`;
-    return `${rolle}<p class="es-al-z"><span><b>${L.length}</b> Einstellungen und Gesten</span><span><b>${geaendert(L)}</b> von dir geändert</span><span>Übungswelt: was du stellst, gilt hier im Bild und im Verlauf. In der App schreibt derselbe Griff in den Motor.</span></p>${such}<button data-sverlauf><i class="es-p blau"></i>Verlauf<small>${MOTOR.v.length}</small></button>`;
+    if (stOrt && !stT && !stG && stFuer(stOrt).length <= 40) { const l = stFuer(stOrt), h = stHierher(stOrt); return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">${esc(nm(stOrt))}</b>${l.length ? `<span class="es-lab">Hier gestellt · ${l.length}</span>${l.map(zeile).join("")}` : `<p class="es-leer">An diesem Element gibt es keine eigene Einstellung.</p>`}${h.length ? `<span class="es-lab">Wirkt hierher · ${h.length}</span>${h.map(zeile).join("")}` : ""}`; }
+    const such = `<label class="es-suche"><span>Suchen</span><input type="search" id="es-st-q" value="${esc(stQ)}" placeholder="in ${stBasis().length} Einstellungen und Gesten" autocomplete="off"></label><div id="es-st-l">${stListe()}</div>`;
+    if (stG) return `<button class="es-zur" data-sg="${esc(stT || "")}" data-sebene="t">← ${esc(stT || "Alle Einstellungen")}</button><b class="es-al-t">${esc(stG)} · ${stBasis().filter((s) => s.g === stG && s.t === stT).length}</b>${such}`;
+    if (stT) return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">${esc(stT)} · ${stBasis().filter((s) => s.t === stT).length}</b>${such}`;
+    if (stOrt) return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">${esc(nm(stOrt))} · ${stBasis().length}</b>${stHierher(stOrt).length ? `<p class="es-al-h">Dazu wirken ${stHierher(stOrt).length} Einstellungen anderer Orte hierher.</p>` : ""}${such}`;
+    return `${rolle}<p class="es-al-h">Im Bild: klicke einen Bahnhof, eine Abteilung oder den Zwilling. Du siehst, was dort gestellt wird.</p><p class="es-al-z"><span><b>${L.length}</b> Einstellungen und Gesten</span><span><b>${geaendert(L)}</b> von dir geändert</span><span>Übungswelt: was du stellst, gilt hier im Bild und im Verlauf. In der App schreibt derselbe Griff in den Motor.</span></p>${such}<button data-sverlauf><i class="es-p blau"></i>Verlauf<small>${MOTOR.v.length}</small></button>`;
   }
   function stListe() {
     const L = stellKatalog(), q = stQ.trim().toLowerCase(), geaendert = (l) => l.filter(stHat).length;
     const punkt = (s) => (s.art === "sperre" || s.zu ? "" : s.prog === false ? "" : stHat(s) ? "gold" : s.art === "geste" ? "blau" : "mint");
     const zeile = (s) => `<button data-st="${esc(s.k)}"><i class="es-p ${punkt(s)}"></i>${esc(s.n)}<small>${esc(s.art === "sperre" || s.zu ? "Schloss" : s.prog === false ? "Konzept" : s.art === "geste" ? "Geste" : stText(s, stWert(s, s.k)))}</small></button>`;
-    const pool = stG ? L.filter((s) => s.g === stG && s.t === stT) : stT ? L.filter((s) => s.t === stT) : L;
+    const B = stBasis(), pool = stG ? B.filter((s) => s.g === stG && s.t === stT) : stT ? B.filter((s) => s.t === stT) : B;
     if (q.length >= 2) { const l = pool.filter((s) => `${s.n} ${s.g} ${s.k}`.toLowerCase().includes(q)); return l.length ? `<p class="es-leer">${l.length} Treffer${l.length > 60 ? " · die ersten 60" : ""}</p>${l.slice(0, 60).map(zeile).join("")}` : `<p class="es-leer">Keine Einstellung mit „${esc(stQ)}“.</p>`; }
     if (stG) return pool.map(zeile).join("");
     const zeig = (name, l, attr) => { const n = geaendert(l), zu = l.every((s) => s.art === "sperre" || s.zu); return `<button ${attr}><i class="es-p ${zu ? "" : n ? "gold" : "mint"}"></i>${esc(name)}<small>${l.length}${n ? ` · ${n} geändert` : zu ? " · Schloss" : ""}</small></button>`; };
     if (stT) return [...new Set(pool.map((s) => s.g))].map((g) => zeig(g, pool.filter((s) => s.g === g), `data-sg="${esc(g)}"`)).join("");
-    return [...new Set(L.map((s) => s.t))].map((t) => zeig(t, L.filter((s) => s.t === t), `data-sthema="${esc(t)}"`)).join("");
+    return [...new Set(B.map((s) => s.t))].map((t) => zeig(t, B.filter((s) => s.t === t), `data-sthema="${esc(t)}"`)).join("");
   }
+  const stBasis = () => (stOrt ? stellKatalog().filter((s) => s.ort.includes(stOrt) || s.el === stOrt) : stellKatalog());
   function stKlick(d) {
     const L = stellKatalog(), s = stK ? L.find((x) => x.k === stK) : null; stNein = "";
     if (d.sthema !== undefined) { stT = d.sthema || null; stG = null; stK = null; stQ = ""; stBild(null); }
-    else if (d.sg !== undefined) { if (d.sebene === "t") { stG = null; } else if (d.sg === "") { stT = null; stG = null; } else stG = d.sg; stK = null; stNeu = null; stOrt = null; stVerlauf = false; stQ = ""; stBild(null); }
+    else if (d.sg !== undefined) { if (d.sebene === "t") { stG = null; } else if (d.sg === "") { stT = null; stG = null; stOrt = null; } else stG = d.sg; stK = null; stNeu = null; stVerlauf = false; stQ = ""; stBild(null); }
     else if (d.srolle) { stRolle = d.srolle; }
     else if (d.srw && s) { stRw = d.srw; stNeu = null; stBild(s); }
     else if (d.smehr !== undefined) { stMehr = !stMehr; }
