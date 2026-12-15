@@ -1,5 +1,15 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 02:45Z — Planspiel : la propriétaire demande d'y brancher TOUS les Abläufe (53 modèles)
+- Conseil de DOK, donné à la propriétaire : oui, c'est la partie la plus utile au quotidien. Mais dans cet ordre :
+  ① Lenteur d'abord : 305 Abläufe sont jugés par netz_motor_schutz, et un appel prend environ 4 s. Corriger ① (121000, aujourd'hui bloqué par g6-inverse-gardes) avant de brancher le schéma en direct.
+  ② Faire valider par la propriétaire le tableau « quel Ablauf fait avancer quel maillon » (PLANSPIEL-KONZEPT §5). Il est PROPOSÉ, pas validé.
+  ③ Lecture par niveaux, sinon le schéma devient illisible : les 7 maillons avec le nombre de dossiers par Ablauf, puis le trajet d'un Ablauf, puis le dossier (porteur, délai restant, motif de blocage nommé).
+  ④ Plus tard : le retard d'un Ablauf compté en heures de la chaîne. C'est un calcul nouveau (limite du ch. 17).
+- Données déjà là : les 53 modèles, leurs étapes et Fristen, l'étape de chaque dossier, le motif de blocage (Netz §9), les 10 chaînes de propagation.
+- Ajouter à la maquette du jour 1 : une vue « Abläufe » avec quelques exemples (ln_anforderung, abwesenheit_ersatz, tankbeleg). Dans l'app en lecture : 2 à 4 jours en plus de l'étape 2.
+- Les Abläufe de paie (monatsabschluss_lohn, urlaub_antrag, vorschuss) restent visibles seulement, jamais simulés.
+
 ## 15.12 02:40Z — conseil de DOK sur le Planspiel (donné à la propriétaire)
 - Ne pas construire tout PLANSPIEL-KONZEPT-1215 d'un coup. Ordre conseillé :
   0. Corrections 1-15 d'abord : sinon le schéma montrera de beaux chiffres faux.
