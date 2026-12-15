@@ -31,7 +31,7 @@
     if (w <= 5) return 68 + (w - 1) * 5;
     return 88 + 11 * Math.log(1 + Math.min(W_ENDE, w) - 5) / Math.log(1 + W_ENDE - 5);
   }
-  const YB = 16.5, ZB = -7.0;                 // le faisceau de l'Zeitband
+  const YB = 16.5, ZB = -11.0;                 // le faisceau de l'Zeitband
   const WOCHEN = [
     { id: "kw47", kw: "KW 47", w: -4, von: "16.11.", bis: "22.11.", art: "rb" },
     { id: "kw48", kw: "KW 48", w: -3, von: "23.11.", bis: "29.11.", art: "rb" },
@@ -64,10 +64,10 @@
 
   // Die 4 Geschwindigkeiten + die fünfte Schleife (Konzept Kap. 12 ; stadt.json konzept.geschwindigkeiten)
   const TAKT = {
-    schicht: { y: 3.1, r: 1.5, grad: 14, tempo: 0.33, datei: "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js", funktion: "ersatzNachWirkung · ersatzFuerAusfall", zoom: 5 },
-    profil: { y: 6.1, r: 2.1, grad: 48, tempo: 0.11, datei: "src/modules/zwillingRegler/etape4/profilRegelkreis.js", funktion: "PROFIL_REGELKREISE (Mein Regelkreis)", zoom: 3 },
-    projekt: { y: 9.1, r: 2.7, grad: 96, tempo: 0.045, datei: "src/modules/zwillingRegler/leitstand/kette.js", funktion: "verlusteJeGlied (Kette je Baustelle) · projekte/sollLvGruppen1212.js#LV_GRUPPEN", zoom: 2 },
-    unternehmen: { y: 12.1, r: 3.3, grad: 150, tempo: 0.018, datei: "src/modules/zwillingRegler/stundenKette.js", funktion: "ketteSumme (Gesamt-Soll der Kette)", zoom: 1 },
+    schicht: { y: 4.5, r: 1.5, grad: 14, tempo: 0.33, datei: "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js", funktion: "ersatzNachWirkung · ersatzFuerAusfall", zoom: 5 },
+    profil: { y: 7.5, r: 2.1, grad: 48, tempo: 0.11, datei: "src/modules/zwillingRegler/etape4/profilRegelkreis.js", funktion: "PROFIL_REGELKREISE (Mein Regelkreis)", zoom: 3 },
+    projekt: { y: 10.5, r: 2.7, grad: 96, tempo: 0.045, datei: "src/modules/zwillingRegler/leitstand/kette.js", funktion: "verlusteJeGlied (Kette je Baustelle) · projekte/sollLvGruppen1212.js#LV_GRUPPEN", zoom: 2 },
+    unternehmen: { y: 13.5, r: 3.3, grad: 150, tempo: 0.018, datei: "src/modules/zwillingRegler/stundenKette.js", funktion: "ketteSumme (Gesamt-Soll der Kette)", zoom: 1 },
   };
   const TURM = { x: 116.4, z: -3.2 };
 
@@ -102,9 +102,9 @@
       fakten: [["Modus", "„training“ — annehmbar: nein"], ["Daten", "Beispieldaten (erfunden), Baustellen A–C"], ["Dazu", "Übung mit der Vorwoche (Fragen zur geschlossenen Woche)"]],
       beruehrt: ["bs.A", "bs.B", "bs.C", "g1", "g2", "g3", "g4", "g5", "luecke", "zeit.vorwoche"] },
   ];
-  const SX = 115.4, SZ0 = 9.6, SDZ = 5.2;      // Probebahnhof : stations à x 115.4, z 9.6 … 40.8
+  const SX = 115.4, SZ0 = 6.4, SDZ = 5.2;      // Probebahnhof : stations à x 115.4, z 6.4 … 37.6
   const GX = 112.4;                            // voie d'essai
-  const HUB = { x: 115.6, z: 3.6 };
+  const HUB = { x: 115.6, z: 44.2 };
   const BAND = { ja: ["ok", "mit dem gemeinsamen Simulator verbunden"], teil: ["zb", "teilweise verbunden, rechnet noch selbst"], iso: ["nm", "isoliert, eigener Rechner"] };
 
   // ---------- helpers ----------
@@ -127,7 +127,7 @@
 
   // ---------- 1er passage : les points d'ancrage (dans le plan 2D : x ≤ 105, z ≥ −6) ----------
   function plaetze(ctx) {
-    const ZA = -5.8;   // ancres dans le plan 2D (z ≥ −6) ; le ruban 3D flotte à z −7
+    const ZA = -5.8;   // ancres dans le plan 2D (z ≥ −6) ; le ruban 3D flotte à z −11
     A = ctx.A;
     P("zeit.band", 50, YB, ZA);
     P("zeit.historie", X(-8), YB, ZA);
@@ -140,7 +140,7 @@
     P("zeit.monat", X(MONATSENDE[1]), YB + 1.4, ZA);
     P("zeit.regler", X(0.5), YB - 0.6, ZA);
     ZEITRAEUME.forEach(([k], i) => P(`zeit.${k}`, X(-0.5 + i), YB - 0.6, ZA));
-    FENSTER.forEach((f, i) => P(`zeit.f.${f.id}`, X(f.w0), YB + 4.2 + i * 0.62, ZA));
+    FENSTER.forEach((f, i) => P(`zeit.f.${f.id}`, X(f.w0), YB + 4.9 + i * 0.62, ZA));
     ["kw47", "kw48", "kw49", "kw50"].forEach((k, i) => P(`zeit.geist.${k}`, 17 + i * 20, 0.8, 22.9));
     // Takt-Turm (Ostrand) : ancres sur le bord du plan
     ["schicht", "profil", "projekt", "unternehmen"].forEach((k, i) => P(`zeit.v.${k}`, 104, TAKT[k].y, -5.6 + i * 1.1));
@@ -212,7 +212,7 @@
     mk(vor, "zeit.vorschau");
     [["Feb", 7], ["Apr", 15.4], ["Jul", 28.4], ["Okt", 41.6]].forEach(([m, w]) => L(G, m, X(w), YB + 1.15, ZB + 0.3, { k: "zeit.vorschau", lod: 5, cls: "klein" }));
     L(G, "<b>Vorschau bis 365 Tage</b><br><span class=\"klein\">Nachweise · TÜV · Führerschein</span>", X(20), YB + 2.35, ZB, { k: "zeit.vorschau", lod: 2, cls: "t" });
-    L(G, "365 Tage", X(W_ENDE), YB + 1.75, ZB + 0.3, { k: "zeit.vorschau", lod: 4, cls: "zahl" });
+    L(G, "365 Tage", X(W_ENDE), YB - 0.8, ZB + 0.3, { k: "zeit.vorschau", lod: 4, cls: "zahl" });
 
     // Monatsabschluss : arches grises (Lohn-Monat, sans lien) avec cadenas
     MONATSENDE.forEach((w) => {
@@ -221,19 +221,19 @@
       g.add(schloss(x, YB + 1.25, ZB + 0.05, 0.85));
       mk(g, "zeit.monat", { lohn: true });
     });
-    L(G, "Monatsabschluss · <span class=\"lohn\">Lohn, ohne Link</span>", X(MONATSENDE[1]), YB - 1.0, ZB + 0.5, { k: "zeit.monat", lod: 3, cls: "lohn", lohn: true });
+    L(G, "Monatsabschluss · Lohn, ohne Link", X(MONATSENDE[1]) + 1.5, YB - 1.7, ZB + 0.5, { k: "zeit.monat", lod: 3, cls: "lohn", lohn: true });
 
     // Jetzt : colonne de lumière dorée qui pulse
     const xj = X(0.033), jetzt = new (T().Group)();
-    const saeule = new (T().Mesh)(new (T().CylinderGeometry)(0.09, 0.09, 6.4, 10), M("zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 2.2 })); saeule.position.set(xj, YB + 1.1, ZB + 0.4); jetzt.add(saeule);
-    const halo = new (T().Mesh)(new (T().CylinderGeometry)(0.32, 0.32, 6.4, 16, 1, true), M("zw-gold", { deckkraft: 0.16, leucht: farbe("zw-gold"), leuchtStaerke: 1.2 })); halo.position.copy(saeule.position); jetzt.add(halo);
-    const kopf = Z.kugel(xj, YB + 4.35, ZB + 0.4, 0.26, "zw-gold", { leuchtStaerke: 2.4 }); jetzt.add(kopf);
+    const saeule = new (T().Mesh)(new (T().CylinderGeometry)(0.09, 0.09, 4.4, 10), M("zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 2.2 })); saeule.position.set(xj, YB + 0.9, ZB + 0.4); jetzt.add(saeule);
+    const halo = new (T().Mesh)(new (T().CylinderGeometry)(0.32, 0.32, 4.4, 16, 1, true), M("zw-gold", { deckkraft: 0.16, leucht: farbe("zw-gold"), leuchtStaerke: 1.2 })); halo.position.copy(saeule.position); jetzt.add(halo);
+    const kopf = Z.kugel(xj, YB + 3.15, ZB + 0.4, 0.26, "zw-gold", { leuchtStaerke: 2.4 }); jetzt.add(kopf);
     mk(jetzt, "zeit.jetzt");
     if (!Z.ruhig()) Z.tick((dt, t) => { const s = 1 + 0.35 * Math.abs(Math.sin(t * 1.6)); halo.scale.set(s, 1, s); kopf.material.emissiveIntensity = 1.6 + Math.sin(t * 3.2); });
-    L(G, `<b>Jetzt</b> · ${esc(A.welt().stand)}`, xj, YB + 5.0, ZB + 0.4, { k: "zeit.jetzt", lod: 2, cls: "t pill" });
+    L(G, `<b>Jetzt</b> · ${esc(A.welt().stand)}`, xj, YB + 3.9, ZB + 0.4, { k: "zeit.jetzt", lod: 2, cls: "t pill" });
 
     // Frische : horloge (veraltet ab 24 Std.)
-    const fr = new (T().Group)(), fx = xj + 2.4, fy = YB + 3.4, fz = ZB + 0.5;
+    const fr = new (T().Group)(), fx = xj + 2.4, fy = YB + 2.4, fz = ZB + 0.5;
     const scheibe = new (T().Mesh)(new (T().CircleGeometry)(0.55, 32), M("#F3EEDD", { leucht: farbe("z-ok"), leuchtStaerke: 0.3 })); fr.add(scheibe);
     const rand = new (T().Mesh)(new (T().TorusGeometry)(0.58, 0.05, 8, 32), M("z-ok", { leucht: farbe("z-ok"), leuchtStaerke: 1.2 })); fr.add(rand);
     const zg1 = box(0.05, 0.34, 0.03, "#1A2028"); zg1.position.set(0, 0.14, 0.03); fr.add(zg1);
@@ -241,7 +241,7 @@
     // le quart de cadran au-delà de 24 Std. : ambre
     const warn = new (T().Mesh)(new (T().RingGeometry)(0.62, 0.74, 24, 1, Math.PI * 0.5, Math.PI * 0.5), M("z-zb", { leucht: farbe("z-zb"), leuchtStaerke: 0.9, deckkraft: 0.8 })); fr.add(warn);
     fr.position.set(fx, fy, fz); fr.rotation.x = -0.45; mk(fr, "zeit.frische");
-    L(G, `frisch · veraltet ab ${C.frisch} Std.`, fx + 0.2, fy - 1.0, fz + 0.2, { k: "zeit.frische", lod: 4, cls: "ok" });
+    L(G, `frisch · veraltet ab ${C.frisch} Std.`, fx + 5.2, fy, fz + 0.2, { k: "zeit.frische", lod: 4, cls: "ok" });
 
     // Zeitregler du Leitstand : Vorwoche · diese Woche · nächste Woche
     const rx0 = X(-0.5), rx1 = X(1.5), ry = YB - 0.55, rz = ZB + 1.05;
@@ -255,16 +255,16 @@
     L(G, "Zeitregler des Leitstands", X(0.5), ry - 0.6, rz + 0.25, { k: "zeit.regler", lod: 3, cls: "t" });
     // Zeitfenster : sur quel intervalle chaque chiffre du registre est calculé
     FENSTER.forEach((f, i) => {
-      const y = YB + 4.2 + i * 0.62, z = ZB - 1.2, g = new (T().Group)();
+      const y = YB + 4.9 + i * 0.62, z = ZB - 1.2, g = new (T().Group)();
       const strecke = (w0, w1) => { const x0 = X(w0), x1 = Math.max(X(w1), X(w0) + 0.35); g.add(linie([Z.V(x0, y - 0.22, z), Z.V(x0, y, z), Z.V(x1, y, z), Z.V(x1, y - 0.22, z)], f.farbe, { deckkraft: 0.95 })); const b = box(x1 - x0, 0.07, 0.07, f.farbe, { leucht: farbe(f.farbe), leuchtStaerke: 0.9 }); b.position.set((x0 + x1) / 2, y, z); g.add(b); };
       strecke(f.w0, f.w1); (f.w2 || []).forEach((w) => strecke(w, w + 0.14));
       mk(g, `zeit.f.${f.id}`);
       L(G, esc(f.t) + (f.korr && !A.korrektur(f.korr).fertig ? ` <span class="warn">· K${f.korr}</span>` : ""), X(f.w0) - 0.3, y, z, { k: `zeit.f.${f.id}`, lod: 4, cls: "klein" });
     });
-    L(G, "<b>Zeitfenster der Zahlen</b>", X(-12) + 1, YB + 4.2 + FENSTER.length * 0.62 + 0.5, ZB - 1.2, { k: "zeit.band", lod: 3, cls: "t" });
+    L(G, "<b>Zeitfenster der Zahlen</b>", X(-12) + 1, YB + 4.9 + FENSTER.length * 0.62 + 0.5, ZB - 1.2, { k: "zeit.band", lod: 3, cls: "t" });
 
     mk(band, "zeit.band");
-    L(G, "Die Zeit", X(3), YB + 4.6, ZB - 0.6, { cls: "gross", lod: 1 });
+    L(G, "Die Zeit", 102.5, YB + 0.9, ZB, { cls: "gross", lod: 1 });
   }
 
   // cadenas : garde-fou
@@ -299,8 +299,8 @@
   function taktTurm() {
     const { x, z } = TURM;
     const sockel = box(2.6, 0.3, 2.6, "#2A3340", { metall: 0.3 }); sockel.position.set(x, 0.15, z); G.add(sockel);
-    const mast = new (T().Mesh)(new (T().CylinderGeometry)(0.14, 0.2, 15.6, 10), M("#8A94A3", { metall: 0.6, rau: 0.4 })); mast.position.set(x, 7.8, z); G.add(mast);
-    L(G, "<b>Takt · vier Geschwindigkeiten</b>", x - 4.6, 16.6, z + 1.2, { k: "zeit.v.unternehmen", lod: 2, cls: "t pill" });
+    const mast = new (T().Mesh)(new (T().CylinderGeometry)(0.14, 0.2, 14.6, 10), M("#8A94A3", { metall: 0.6, rau: 0.4 })); mast.position.set(x, 7.3, z); G.add(mast);
+    L(G, "<b>Takt · vier Geschwindigkeiten</b>", x, 15.6, z, { k: "zeit.v.unternehmen", lod: 2, cls: "t pill" });
     Object.entries(TAKT).forEach(([key, d]) => {
       const id = `zeit.v.${key}`, sp = speed(key), g = new (T().Group)();
       const ring = new (T().Mesh)(new (T().TorusGeometry)(d.r, 0.08, 8, 64), M("#C9D2DE", { metall: 0.55, rau: 0.3, leucht: farbe("zw-gold"), leuchtStaerke: 0.12 })); ring.rotation.x = Math.PI / 2; ring.position.set(x, d.y, z); g.add(ring);
@@ -311,7 +311,7 @@
       const setz = (t) => { const a = t * d.tempo * Math.PI * 2; licht.position.set(x + Math.cos(a) * d.r, d.y, z + Math.sin(a) * d.r); };
       setz(0.2); if (!Z.ruhig()) Z.tick((dt, t) => setz(t));
       mk(g, id);
-      L(G, `<b>${esc(sp.t)} · ${esc(sp.takt)}</b><br><span class="grau">Totzeit ${esc(sp.warte)}</span>`, x - d.r - 2.6, d.y + 0.2, z + 0.6, { k: id, lod: 3, cls: "t" });
+      L(G, `<b>${esc(sp.t)} · ${esc(sp.takt)}</b> <span class="grau">· Totzeit ${esc(sp.warte)}</span>`, x - d.r - 3.2, d.y, z, { k: id, lod: 3, cls: "t" });
     });
     // la cinquième boucle (lernt jeden Monat) est dessinée par la couche Kern (rk.lernen) : ici seulement bezug().
   }
@@ -320,9 +320,9 @@
   const STATION = (s) => ({ x: SX, z: SZ0 + (s.n - 1) * SDZ });
   function probebahnhof() {
     // voie d'essai, du simulateur commun jusqu'au dernier atelier
-    const gleis = Z.gleis([[GX, HUB.z + 0.6], [GX, SZ0 + 6 * SDZ + 2.4]], { farbe: "#C9D2DE" }); G.add(gleis);
-    G.add(Z.boden(111.2, 0.6, 7.6, SZ0 + 6 * SDZ + 3.6, "#151B23"));
-    L(G, "Und wenn?", SX + 0.4, 8.4, 19, { cls: "gross", lod: 1 });
+    const gleis = Z.gleis([[GX, 2.4], [GX, HUB.z]], { farbe: "#C9D2DE" }); G.add(gleis);
+    G.add(Z.boden(111.2, 1.2, 7.6, HUB.z + 1.8, "#151B23"));
+    L(G, "Und wenn?", SX + 3.2, 7.2, 22, { cls: "gross", lod: 1 });
     // le simulateur commun (Anschluss 4) : coupole de verre ; couronne pointillée = « eine Kopie der Minute », pas programmée
     const a4 = anschluss4(), hub = new (T().Group)();
     const kuppel = new (T().Mesh)(new (T().SphereGeometry)(1.7, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M("#BDEBFF", { deckkraft: 0.28, leucht: "#7FB8D8", leuchtStaerke: 0.35, metall: 0.2, rau: 0.15 })); kuppel.position.set(HUB.x, 0.1, HUB.z); hub.add(kuppel);
@@ -331,7 +331,7 @@
     const krone = []; for (let i = 0; i <= 48; i += 1) { const a = (i / 48) * Math.PI * 2; krone.push(Z.V(HUB.x + Math.cos(a) * 2.3, 2.15, HUB.z + Math.sin(a) * 2.3)); }
     hub.add(linie(krone, a4 === "an" ? "zw-gold" : "#C9D2DE", { gestrichelt: a4 !== "an", deckkraft: 0.95 }));
     mk(hub, "uw.kopie");
-    L(G, `<b>Ein Simulator · Anschluss 4</b><br><span class="${a4 === "an" ? "ok" : "grau"}">${a4 === "an" ? "eine Kopie" : "gleiche Kopie: noch nicht programmiert"}</span>`, HUB.x - 0.6, 3.4, HUB.z, { k: "uw.kopie", lod: 2, cls: "t" });
+    L(G, `<b>Ein Simulator · Anschluss 4</b><br><span class="${a4 === "an" ? "ok" : "grau"}">${a4 === "an" ? "eine Kopie" : "gleiche Kopie: noch nicht programmiert"}</span>`, HUB.x - 4.2, 3.2, HUB.z - 1.5, { k: "uw.kopie", lod: 2, cls: "t" });
     // la geste « Und wenn? » sur chaque bande de module : panneau au départ de la voie
     const geste = new (T().Group)(); geste.add(Z.mast(GX - 1.0, 1.3, 1.6, "#8A94A3"));
     const tafel = box(0.9, 0.5, 0.08, "zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.7 }); tafel.position.set(GX - 1.0, 1.75, 1.3); geste.add(tafel);
@@ -353,8 +353,7 @@
       // liaison au simulateur commun : pleine si verbunden, pointillée sinon (Anschluss 4)
       const arc = bogen(Z.V(x - 0.4, 2.0, z), Z.V(HUB.x, 1.9, HUB.z), { farbe: s.band === "ja" ? "zw-gold" : s.band === "teil" ? "z-zb" : "z-nm", gestrichelt: s.band !== "ja", hoehe: 1.2 + s.n * 0.35, deckkraft: s.band === "ja" ? 0.75 : 0.85 });
       mk(arc, id);
-      L(G, `<b>${s.n} · ${esc(s.kurz)}</b>`, x - 0.2, 3.25, z, { k: id, lod: 2, cls: "t" });
-      L(G, esc(BAND[s.band][1]), x - 0.2, 2.65, z + 0.2, { k: id, lod: 4, cls: zst === "ok" ? "ok" : zst === "zb" ? "warn" : "grau" });
+      L(G, `<b>${s.n} · ${esc(s.kurz)}</b> <span style="color:${zst === "ok" ? "#3DDC97" : zst === "zb" ? "#FFB547" : "#8A94A3"}">●</span>`, x + 0.6, 3.0, z, { k: id, lod: 2, cls: "t" });
     });
   }
 
