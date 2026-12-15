@@ -134,7 +134,7 @@ async function zweiDSammeln(page) {
           for (let g = 0; g < ng; g += 1) { qa("#es-st-l button[data-sg]")[g].click(); o.gruppen += 1; const ks = qa("#es-st-l button[data-st]").map((x) => x.dataset.st);
             for (const k of ks) { const kn = qa("#es-st-l button[data-st]").find((x) => x.dataset.st === k); if (!kn) continue; kn.click(); if (!q(".es-al-t")) continue; o.offen += 1;
               const plus = q(".es-liste button[data-sv='1']"), sw = qa(".es-liste button[data-sw]").find((x) => x.getAttribute("aria-pressed") !== "true"), sd = q(".es-liste button[data-sd]");
-              if (!sd) o.schloss += 1; else { if (plus) plus.click(); else if (sw) sw.click(); const d2 = q(".es-liste button[data-sd]"); if (d2) d2.click(); const ss = q(".es-liste button[data-ss]"); if (ss && !ss.disabled) { ss.click(); if (q(".es-st-nein")) o.abgelehnt += 1; else o.gespeichert += 1; } else o.abgelehnt += 1; }
+              if (!sd) o.schloss += 1; else { if (plus) plus.click(); else if (sw) sw.click(); const gr = q("#es-st-w"); if (gr) gr.value = "Prüfung der Übung"; const d2 = q(".es-liste button[data-sd]"); if (d2) d2.click(); const ss = q(".es-liste button[data-ss]"); if (ss && !ss.disabled) { ss.click(); if (q(".es-st-nein")) o.abgelehnt += 1; else o.gespeichert += 1; } else o.abgelehnt += 1; }
               const z = qa(".es-liste button[data-st]").find((x) => x.dataset.st === ""); if (z) z.click(); }
             q(".es-zur").click(); }
           q(".es-zur").click(); }

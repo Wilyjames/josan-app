@@ -510,7 +510,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   }
   const MOTOR = (() => { let m = { w: {}, v: [] }; try { const r = JSON.parse(localStorage.getItem("planspiel-motor-1215b") || "null"); if (r && r.w && Array.isArray(r.v)) m = r; } catch (e) { /* ohne Speicher */ } return m; })();
   Z.MOTOR = MOTOR; const motorMerken = () => { try { localStorage.setItem("planspiel-motor-1215b", JSON.stringify(MOTOR)); } catch (e) { /* ohne Speicher */ } };
-  let stT = null, stG = null, stK = null, stNeu = null, stOrt = null, stNein = "", stVerlauf = false, stRw = null, stRolle = "chefin", stQ = "", stMehr = false;
+  let stT = null, stG = null, stK = null, stNeu = null, stOrt = null, stNein = "", stVerlauf = false, stRw = null, stRolle = "chefin", stQ = "", stMehr = false, stGespielt = false;
   const stKey = (s) => (s.rw.length > 1 && stRw && stRw !== s.rw[0] ? `${s.k}@${stRw}` : s.k);
   const stHat = (s) => Object.keys(MOTOR.w).some((k) => k === s.k || k.startsWith(`${s.k}@`));
   const stWert = (s, key) => { const k = key || stKey(s); return Object.prototype.hasOwnProperty.call(MOTOR.w, k) ? MOTOR.w[k] : k === s.k ? s.s : null; };
@@ -550,7 +550,7 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
   function stSpeichern(s, v, warum, geste) {
     const key = stKey(s), vorher = stWert(s); if (!geste && v === vorher) return; const mit = [];
     if (!geste) { MOTOR.w[key] = v; if (key === s.k) stFolgen(s, v).forEach((x) => { mit.push([x.k, stWert(x, x.k)]); MOTOR.w[x.k] = v; }); }
-    MOTOR.v.unshift({ k: s.k, key, n: s.n, rw: key === s.k ? null : stRw, vorher: geste ? null : vorher, nachher: geste ? "ausgeführt (Übung)" : v, warum: String(warum || "").slice(0, 140), wer: stRolle, mit, geste: !!geste, nr: (MOTOR.v[0] ? MOTOR.v[0].nr : 0) + 1 }); motorMerken();
+    MOTOR.v.unshift({ k: s.k, key, n: s.n, rw: key === s.k ? null : stRw, vorher: geste ? null : vorher, nachher: geste ? (v != null && s.opt.length ? `${(s.opt.find((o) => String(o.w) === String(v)) || {}).n || v} · ausgeführt (Übung)` : "ausgeführt (Übung)") : v, warum: String(warum || "").slice(0, 300), wer: stRolle, mit, geste: !!geste, nr: (MOTOR.v[0] ? MOTOR.v[0].nr : 0) + 1 }); motorMerken();
   }
   function stZurueck(nr) { if (!MOTOR.v[0] || MOTOR.v[0].nr !== nr) return; const e = MOTOR.v.shift(), L = stellKatalog(); const setz = (k, v) => { const x = L.find((y) => y.k === k.split("@")[0]); if (v == null || (x && k === x.k && v === x.s)) delete MOTOR.w[k]; else MOTOR.w[k] = v; }; if (!e.geste) { setz(e.key, e.vorher); (e.mit || []).forEach(([k, v]) => setz(k, v)); } motorMerken(); }
   function stPanel() {
@@ -563,15 +563,16 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
       const regler = zu ? `<p class="es-st-nein">${esc(s.prog === false && !s.zu && s.art !== "sperre" ? "Noch nicht programmiert: im Konzept vorgesehen." : s.reg[0] || "Dieser Wert wird hier nicht gestellt.")}</p>`
         : s.art === "zahl" ? `<div class="es-st-r"><button data-sv="-1" aria-label="weniger">−</button><b>${esc(v == null ? "—" : stText(s, v))}</b><button data-sv="1" aria-label="mehr">+</button></div>`
         : s.art === "stufe" || s.art === "wahl" ? `<div class="es-st-s">${s.opt.map((o, n) => `<button data-sw="${n}" aria-pressed="${String(v) === String(o.w)}">${s.art === "stufe" ? `<b>${esc(o.w)}</b>` : ""}${esc(o.n)}</button>`).join("") || `<p class="es-leer">Die Auswahl kommt aus den Daten des Tages (in der Übung nicht gelesen).</p>`}</div>`
+        : s.art === "geste" && s.opt.length ? `<div class="es-st-s">${s.opt.map((o, n) => (o.zu ? `<button disabled title="Schloss: nie automatisch, auf keiner Stufe">${esc(o.n)} · Schloss</button>` : `<button data-sw="${n}" aria-pressed="${String(v) === String(o.w)}">${esc(o.n)}</button>`)).join("")}</div>`
         : s.art === "schalter" ? `<div class="es-st-s zwei"><button data-sw="an" aria-pressed="${v === true}">an</button><button data-sw="aus" aria-pressed="${v === false}">aus</button></div>` : "";
-      const kann = !zu && (s.art === "geste" || (v != null && v !== heute));
+      const waehlen = s.art === "geste" && s.opt.length > 0, kann = !zu && (s.art === "geste" ? !waehlen || stNeu != null : v != null && v !== heute);
       return `<button class="es-zur" data-st="">← ${esc(stQ ? "Suche" : stG ? s.g : stOrt ? nm(stOrt) : s.g)}</button><b class="es-al-t">${esc(s.n)}</b>${s.unsicher ? `<p class="es-al-h">Der Name ist in den Unterlagen nicht belegt (nur der Code).</p>` : ""}
 ${s.rw.length > 1 && !zu ? `<div class="es-st-rolle" role="group" aria-label="Reichweite"><span>Reichweite</span>${s.rw.map((r) => `<button data-srw="${esc(r)}" aria-pressed="${(stRw || s.rw[0]) === r}">${esc(r)}</button>`).join("")}</div>` : ""}
 ${s.art === "geste" ? "" : `<p class="es-al-z"><span>Heute im Motor<b>${esc(stText(s, heute))}</b></span><span>Startwert<b>${esc(s.s == null ? "—" : stText(s, s.s))}</b></span></p>`}${regler}
 ${stNein ? `<p class="es-st-nein">Der Motor lehnt ab: ${esc(stNein)}</p>` : ""}${(zu ? s.reg.slice(1, stMehr ? 99 : 3) : reg).map((r) => `<p class="es-al-h">${esc(r)}</p>`).join("")}${s.reg.length > 3 ? `<button data-smehr>${stMehr ? "Weniger Regeln" : `Alle ${s.reg.length} Regeln`}</button>` : ""}
 ${s.wirkt.length ? `<p class="es-al-h">Wirkt auf: ${esc(s.wirkt.map(nm).join(", "))} (angenommen, nicht gemessen).</p>` : ""}${folgen.length ? `<p class="es-al-h">Folge im Motor: ${esc(folgen.map((x) => x.n.replace(/^Soll · /, "")).join(", "))} ${folgen.length > 1 ? "werden" : "wird"} mitgedeckelt.</p>` : ""}${s.ein.length ? `<p class="es-al-h">Eingaben: ${esc(s.ein.join(", "))}</p>` : ""}
 <p class="es-al-h">${s.fen ? `In der App: ${esc(s.fen)}. ` : ""}${s.wer.length ? `Stellen darf: ${esc(s.wer.map(pname).join(", "))}. ` : ""}${s.prog === "teil" ? "Zum Teil programmiert. " : ""}${s.sch ? `Hinter dem Schalter ${esc(s.sch)}. ` : ""}</p><p class="es-al-h">Im Motor: ${esc(s.code || "—")}${s.inv.length ? ` · Inventar ${esc(s.inv.join(" · "))}` : ""}</p>
-${zu ? "" : `<label class="es-suche"><span>Warum? (für den Verlauf)</span><input type="text" id="es-st-w" maxlength="140" autocomplete="off"></label><button data-sd>Durchspielen im Bild</button><button class="es-haupt" data-ss ${kann ? "" : "disabled"}>${s.art === "geste" ? "Ausführen (Übung)" : "Speichern"}</button>${stHat(s) && Object.prototype.hasOwnProperty.call(MOTOR.w, stKey(s)) ? `<button data-sr>Zurück auf den Startwert</button>` : ""}`}${s.el ? `<button data-innen="${esc(s.el)}">Schema dieses Elements</button>` : ""}`; }
+${zu ? "" : `<label class="es-suche"><span>${s.netz ? "Grund (nötig, 3 bis 300 Zeichen)" : "Warum? (für den Verlauf)"}</span><input type="text" id="es-st-w" maxlength="300" autocomplete="off"></label><button data-sd>${s.netz ? "Simulieren im Bild" : "Durchspielen im Bild"}${stGespielt ? " ✓" : ""}</button><button class="es-haupt" data-ss ${kann ? "" : "disabled"}>${s.art === "geste" ? "Ausführen (Übung)" : s.netz ? "Übernehmen" : "Speichern"}</button>${stHat(s) && Object.prototype.hasOwnProperty.call(MOTOR.w, stKey(s)) ? `<button data-sr>Zurück auf den Startwert</button>` : ""}`}${s.el ? `<button data-innen="${esc(s.el)}">Schema dieses Elements</button>` : ""}`; }
     if (stOrt && !stT && !stG && stFuer(stOrt).length <= 40) { const l = stFuer(stOrt), h = stHierher(stOrt); return `<button class="es-zur" data-sg="">← Alle Einstellungen</button><b class="es-al-t">${esc(nm(stOrt))}</b>${l.length ? `<span class="es-lab">Hier gestellt · ${l.length}</span>${l.map(zeile).join("")}` : `<p class="es-leer">An diesem Element gibt es keine eigene Einstellung.</p>`}${h.length ? `<span class="es-lab">Wirkt hierher · ${h.length}</span>${h.map(zeile).join("")}` : ""}`; }
     const such = `<label class="es-suche"><span>Suchen</span><input type="search" id="es-st-q" value="${esc(stQ)}" placeholder="in ${stBasis().length} Einstellungen und Gesten" autocomplete="off"></label><div id="es-st-l">${stListe()}</div>`;
     if (stG) return `<button class="es-zur" data-sg="${esc(stT || "")}" data-sebene="t">← ${esc(stT || "Alle Einstellungen")}</button><b class="es-al-t">${esc(stG)} · ${stBasis().filter((s) => s.g === stG && s.t === stT).length}</b>${such}`;
@@ -592,7 +593,7 @@ ${zu ? "" : `<label class="es-suche"><span>Warum? (für den Verlauf)</span><inpu
   }
   const stBasis = () => (stOrt ? stellKatalog().filter((s) => s.ort.includes(stOrt) || s.el === stOrt) : stellKatalog());
   function stKlick(d) {
-    const L = stellKatalog(), s = stK ? L.find((x) => x.k === stK) : null; stNein = "";
+    const L = stellKatalog(), s = stK ? L.find((x) => x.k === stK) : null, neinAlt = stNein; stNein = "";
     if (d.sthema !== undefined) { stT = d.sthema || null; stG = null; stK = null; stQ = ""; stBild(null); }
     else if (d.sg !== undefined) { if (d.sebene === "t") { stG = null; } else if (d.sg === "") { stT = null; stG = null; stOrt = null; } else stG = d.sg; stK = null; stNeu = null; stVerlauf = false; stQ = ""; stBild(null); }
     else if (d.srolle) { stRolle = d.srolle; }
@@ -600,11 +601,13 @@ ${zu ? "" : `<label class="es-suche"><span>Warum? (für den Verlauf)</span><inpu
     else if (d.smehr !== undefined) { stMehr = !stMehr; }
     else if (d.sverlauf !== undefined) { stVerlauf = true; stK = null; stBild(null); }
     else if (d.stz) { stZurueck(+d.stz); stNeu = null; stBild(null); }
-    else if (d.st !== undefined) { stK = d.st || null; stNeu = null; stMehr = false; const n = stK ? L.find((x) => x.k === stK) : null; stRw = n && n.rw.length > 1 ? n.rw[0] : null; stBild(n); }
-    else if (d.sv && s) { const alt = stNeu != null ? stNeu : stWert(s), st = stSchritt(s), v = typeof alt === "number" ? Math.round((alt + +d.sv * st) * 100) / 100 : +d.sv > 0 ? (s.mx ? (s.min || 0) + st : s.min != null ? s.min : st) : (s.min != null ? s.min : 0); stNein = stPruefen(s, v); if (!stNein) stNeu = v; stBild(s); }
-    else if (d.sw !== undefined && s) { const v = s.art === "schalter" ? d.sw === "an" : s.opt[+d.sw].w; stNein = stPruefen(s, v); if (!stNein) stNeu = v; stBild(s); }
-    else if (d.sd !== undefined && s) { stNein = s.art === "geste" ? stPruefen(s, null) : ""; stBild(s, "spiel"); if (!stNein) return true; }
-    else if (d.ss !== undefined && s) { const w = UI.querySelector("#es-st-w"), g = s.art === "geste"; stNein = stPruefen(s, g ? null : stNeu); if (!stNein && (g || stNeu != null)) { stSpeichern(s, stNeu, w ? w.value : "", g); stBild(s, "gespeichert"); stNeu = null; } }
+    else if (d.st !== undefined) { stK = d.st || null; stNeu = null; stMehr = false; stGespielt = false; const n = stK ? L.find((x) => x.k === stK) : null; stRw = n && n.rw.length > 1 ? n.rw[0] : null; stBild(n); }
+    else if (d.sv && s) { const alt = stNeu != null ? stNeu : stWert(s), st = stSchritt(s), v = typeof alt === "number" ? Math.round((alt + +d.sv * st) * 100) / 100 : +d.sv > 0 ? (s.mx ? (s.min || 0) + st : s.min != null ? s.min : st) : (s.min != null ? s.min : 0); stNein = stPruefen(s, v); if (!stNein) stNeu = v; stGespielt = false; stBild(s); }
+    else if (d.sw !== undefined && s) { const v = s.art === "schalter" ? d.sw === "an" : s.opt[+d.sw].w; stNein = stPruefen(s, v); if (!stNein) stNeu = v; stGespielt = false; stBild(s); }
+    else if (d.sd !== undefined && s) { const w0 = UI.querySelector("#es-st-w"), grund = w0 ? w0.value : ""; stNein = s.art === "geste" ? stPruefen(s, null) : stNeu == null ? neinAlt : ""; stBild(s, "spiel"); if (!stNein) stGespielt = true; zeichneWahl(); const w1 = UI.querySelector("#es-st-w"); if (w1) w1.value = grund; return true; }
+    else if (d.ss !== undefined && s) { const w = UI.querySelector("#es-st-w"), g = s.art === "geste"; stNein = stPruefen(s, g ? null : stNeu); if (!stNein && s.netz) { const t = String(w ? w.value : "").trim(); if (t.length < 3 || t.length > 300) stNein = "Ein Grund ist nötig: 3 bis 300 Zeichen."; else if (!stGespielt) stNein = "Erst simulieren, dann übernehmen."; }
+      if (stNein) { const grund = w ? w.value : ""; zeichneWahl(); const w1 = UI.querySelector("#es-st-w"); if (w1) w1.value = grund; return true; }
+      if (!stNein && (g || stNeu != null)) { stSpeichern(s, stNeu, w ? w.value : "", g); stBild(s, "gespeichert"); stNeu = null; stGespielt = false; } }
     else if (d.sr !== undefined && s) { stNein = stPruefen(s, s.s); if (!stNein) { const key = stKey(s), vorher = stWert(s); delete MOTOR.w[key]; MOTOR.v.unshift({ k: s.k, key, n: s.n, rw: key === s.k ? null : stRw, vorher, nachher: key === s.k ? s.s : null, warum: "Zurück auf den Startwert", wer: stRolle, mit: [], nr: (MOTOR.v[0] ? MOTOR.v[0].nr : 0) + 1 }); motorMerken(); stNeu = null; stBild(s, "gespeichert"); } }
     else return false;
     zeichneWahl(); return true;
