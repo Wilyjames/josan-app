@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import AblaufVerwaltung from "../components/AblaufVerwaltung.jsx";
@@ -27,7 +27,9 @@ const ssr = (karte, p = {}) => {
   try { return renderToStaticMarkup(createElement(AblaufVerwaltung, { ...P, start: START, ...p })); } finally { schalterLeserSetzen(null); }
 };
 
-describe("NETZ · Cockpit — rendu serveur", () => {
+describe("NETZ · Cockpit — rendu serveur", () => {   // FUSION (15.12, ordre DOK) : horloge FIGÉE au 04.12.2026 12:00Z — la liste du Motor se trie par âge relatif à « maintenant » ; depuis le 15.12 l'ordre change (rouge sans changement de corps) ; assertions inchangées
+  beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-04T12:00:00Z")); });
+  afterAll(() => { vi.useRealTimers(); });
   it("① AUS : l'onglet d'hier à l'octet (empreinte de prod), sous toutes les formes d'AUS", () => {
     expect(NETZ_COCKPIT_SCHALTER).toBe("netz:cockpit_1202");
     for (const aus of [{}, { [NETZ_COCKPIT_SCHALTER]: "aus" }, { [NETZ_COCKPIT_SCHALTER]: "AN" }]) {

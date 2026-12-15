@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import process from "node:process";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { SZENEN, FUSION_SCHALTER_NAME } from "./_kette-fusion-1204-szenen.js";
 
 const DATEI = path.join(process.cwd(), "src/lib/zwilling/__tests__/fixtures/zwilling-kette-fusion-1204-aus.json");
@@ -31,7 +31,9 @@ const BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8"));
 const COCKPIT = ["lernen_cockpit", "lernen_cockpitNichtGelesen", "lernen_cockpitOhneMessungKey", "lernen_tab", "qv2_leitung_cockpit"];
 const MIT_KARTE = ["k2811", "k1204"].flatMap((st) => COCKPIT.map((n) => `${st}_rendu_${n}`));
 
-describe("zwilling:kette_fusion_1204 — AUS = la base b65216a37e à l'octet", () => {
+describe("zwilling:kette_fusion_1204 — AUS = la base b65216a37e à l'octet", () => {   // FUSION (15.12, ordre DOK) : horloge FIGÉE au 04.12.2026 12:00Z — la liste du Motor se trie par âge relatif à « maintenant » ; depuis le 15.12 l'ordre change (rouge sans changement de corps) ; assertions inchangées
+  beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-04T12:00:00Z")); });
+  afterAll(() => { vi.useRealTimers(); });
   it("la clé, et l'empreinte prise sur la base", async () => {
     expect(BASIS.basis).toBe("b65216a37e");
     expect(Object.keys(BASIS.szenen)).toEqual(Object.keys(SZENEN));
