@@ -49,7 +49,7 @@
       // la production d'aujourd'hui (68cdb3a561, carte du 15.12.) : ce que le relevé disait autrement
       if (/^soll\.bedingung\.(?!zurueck)/.test(e.k) && e.art !== "sperre") { e.zu = true; e.reg = [BED_SOLL_SATZ, ...(e.reg || [])]; e.quelleApp = "supabase/migrations/20261213740200_zwilling_q1_soll_garde.sql:38"; }
       // dans l'app : la valeur RÉELLE de la Zwilling-Steuerung (window.PL_APP.werte, lue au serveur) remplace celle du code
-      { const LV = window.PL_APP && window.PL_APP.werte; if (LV && Object.prototype.hasOwnProperty.call(LV, e.k) && LV[e.k] != null) { e.s = LV[e.k]; e.live = true; } }
+      { const LV = window.PL_APP && window.PL_APP.werte; if (LV && Object.prototype.hasOwnProperty.call(LV, e.k) && LV[e.k] != null) { e.s = LV[e.k]; e.live = true; } else if (window.PL_APP) { e.s = null; e.live = false; } }   // dans l'app : une valeur non lue = « nicht gelesen », jamais la valeur de la maquette
       const kn = /^korr\.(\d+)$/.exec(e.k); if (kn && KORR_PROD[kn[1]]) { e.art = "sperre"; e.prog = true; e.s = true; e.reg = [`Geliefert und in der Produktion eingeschaltet (${KORR_PROD[kn[1]]}).`]; }
       const pk = PROD_SCHLUESSEL[e.k]; if (pk) { const z = (PL.schluessel(pk) || [])[0]; e.s = z && z.z ? z.z === "an" || z.z === "ein" : null; e.prod = pk; }
       return e; });

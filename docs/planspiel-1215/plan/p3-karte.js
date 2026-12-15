@@ -374,7 +374,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   const Z_ART = { ok: "z-ok", jetzt: "z-jetzt", kommt: "z-kommt", rot: "z-rot", gold: "z-gold", blau: "z-blau", probe: "z-probe" };
   function chipMalen(id) {
-    const c = CHIP.get(id), o = ORT[id]; if (!c) return; const I = chipInhalt(id); c.g.textContent = ""; c.stiel.style.display = I ? "" : "none"; c.g.style.display = I ? "" : "none"; entzerrNoetig = true; if (!I) { c.w = 0; c.wv = 0; return; }
+    const c = CHIP.get(id), o = ORT[id]; if (!c) return; const I = chipInhalt(id); if (I && PL.app && PL.app.an()) PL.app.chip(id, o, I); /* dans l'app : seulement ce que les lecteurs ont lu */ c.g.textContent = ""; c.stiel.style.display = I ? "" : "none"; c.g.style.display = I ? "" : "none"; entzerrNoetig = true; if (!I) { c.w = 0; c.wv = 0; return; }
     const gn = 14.5, gz = 12.2, lg = o.lage, mass = (name, zeilen) => { const w = name ? Math.ceil(Math.max(44 + breite(name, gn), ...zeilen.map((z) => 44 + breite(z[0], gz)))) : 34, h = 30 + zeilen.length * 15.5; return { w, h, x0: lg === "l" ? -w : lg === "r" ? 0 : -w / 2, y0: lg === "o" ? -h : lg === "u" ? 0 : -h / 2 }; };
     const voll = mass(I.name, I.zeilen); Object.assign(c, { wv: voll.w, hv: voll.h, x0v: voll.x0, y0v: voll.y0, namev: !!I.name });
     if (KNAPP.has(id)) { I.name = ""; I.zeilen = []; }
@@ -383,7 +383,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (I.marke.t) tx(c.g, x0 + 17, y0 + 19.6, I.marke.t, "chip-mt", 12.5, { "text-anchor": "middle" }); else bild(c.g, I.marke.b, x0 + 17, y0 + 15, 15, "ic-dunkel");
     if (I.name) tx(c.g, x0 + 34, y0 + 20, I.name, "chip-n", gn); I.zeilen.forEach((z, n) => tx(c.g, x0 + 34, y0 + 35.5 + n * 15.5, z[0], `chip-z ${z[1]}`, gz));
     Object.assign(c, { w, h, x0, y0 });
-    c.pille = null; const z = ZST.get(id); if (z) { const s = PL.kurz(z[0], 34), zw = breite(s, 13) + 32, seit = o.art === "turm", y = seit ? y0 + h / 2 : lg === "u" ? y0 + h + 17 : y0 - 17, x = seit ? x0 + w + 8 : x0 + (lg === "l" ? w - zw : lg === "r" ? 0 : (w - zw) / 2), zg = el("g", { class: `zst ${Z_ART[z[1]] || "z-kommt"}` }, c.g); c.pille = { x, y: y - 12, w: zw, h: 24 }; el("rect", { x, y: y - 12, width: zw, height: 24, rx: 12 }, zg); el("circle", { cx: x + 12, cy: y, r: 4 }, zg); tx(zg, x + 22, y + 4.6, s, "t-zst", 13); }
+    c.pille = null; const z = ZST.get(id); if (z && !(PL.app && PL.app.an() && /\d/.test(z[0]))) { const s = PL.kurz(z[0], 34), zw = breite(s, 13) + 32, seit = o.art === "turm", y = seit ? y0 + h / 2 : lg === "u" ? y0 + h + 17 : y0 - 17, x = seit ? x0 + w + 8 : x0 + (lg === "l" ? w - zw : lg === "r" ? 0 : (w - zw) / 2), zg = el("g", { class: `zst ${Z_ART[z[1]] || "z-kommt"}` }, c.g); c.pille = { x, y: y - 12, w: zw, h: 24 }; el("rect", { x, y: y - 12, width: zw, height: 24, rx: 12 }, zg); el("circle", { cx: x + 12, cy: y, r: 4 }, zg); tx(zg, x + 22, y + 4.6, s, "t-zst", 13); }
   }
   function chipBauen(id) {
     const o = ORT[id], lg = o.lage, stiel = o.art === "turm" ? 34 : o.art === "kanal" ? 36 : o.art === "bahnhof" ? 30 : 20;

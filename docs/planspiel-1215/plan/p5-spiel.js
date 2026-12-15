@@ -309,13 +309,13 @@
   }
   function malen() {
     if (!wurzel) return; if (!LAUF) { wurzel.hidden = true; wurzel.innerHTML = ""; return; }
-    const S = LAUF.schritte, i = LAUF.i, st = S[i], sb = sichtbare(), nr = sb.indexOf(i) + 1, letzter = naechster(i, 1) < 0, ja = LAUF.ja[i];
+    const S = LAUF.schritte, i = LAUF.i, st0 = S[i], st = PL.app && PL.app.an() ? PL.app.stOhneZahl(st0) : st0, sb = sichtbare(), nr = sb.indexOf(i) + 1, letzter = naechster(i, 1) < 0, ja = LAUF.ja[i];
     let ent = "";
     if (st.ent) ent = ja == null ? `<div class="pl-sp-ent"><p>${K.bild(st.ent.art === "allein" ? "hand" : "person", 17)} ${esc(st.ent.satz)}</p><div><button class="pl-kn haupt" data-sp="ja">${esc(st.ent.ja)}</button><button class="pl-kn" data-sp="nein">${esc(st.ent.nein)}</button></div></div>`
       : `<p class="pl-sp-erg ${ja ? "gut" : "hakt"}">${ja ? (st.ent.art === "allein" ? "Der Zwilling hat es selbst gemacht." : st.ent.art === "ja" ? "Dein Ja: der Zwilling führt es aus." : "Du hast es selbst gemacht.") : st.ent.art === "allein" ? "Du hast widersprochen: es geschieht nicht." : "Es bleibt offen."} <button class="pl-kn leise klein" data-sp="neu">ändern</button></p>`;
     const alle = da(st.alle || []).filter((x) => !PL.ORT.has(x)).slice(0, 8), folge = st.folge || [];
     wurzel.hidden = false;
-    wurzel.innerHTML = `<div class="pl-sp-k"><span class="pl-fam">${esc(LAUF.dauer ? "Zusehen · der Zwilling arbeitet" : LAUF.art)}</span><b>${esc(PL.kurz(LAUF.titel, 64))}</b><span class="pl-sp-nr">Schritt ${nr} von ${sb.length}</span><button class="pl-zu" data-sp="zu" aria-label="Schließen">×</button></div>
+    wurzel.innerHTML = `<div class="pl-sp-k"><span class="pl-fam">${esc(LAUF.dauer ? "Zusehen · der Zwilling arbeitet" : LAUF.art)}</span><b>${esc(PL.kurz(PL.app && PL.app.an() ? PL.app.ohneZahl(LAUF.titel) : LAUF.titel, 64))}</b><span class="pl-sp-nr">Schritt ${nr} von ${sb.length}</span><button class="pl-zu" data-sp="zu" aria-label="Schließen">×</button></div>
 <div class="pl-sp-leiste" aria-hidden="true">${sb.map((n) => `<i class="${n < i ? "war" : n === i ? "ist" : ""}"></i>`).join("")}</div>
 <div class="pl-sp-i"><h3 class="${st.gestrichelt ? "leer" : st.grau ? "grau" : ""}">${esc(st.titel)}</h3><p>${esc(st.text)}</p>${st.gestrichelt ? `<p class="pl-hinweis">Gestrichelt: im Konzept vorgesehen, noch nicht gebaut.</p>` : ""}${ent}
 ${alle.length ? `<div class="pl-sp-chips">${alle.map((x) => `<button class="pl-chip" data-geh="${esc(x)}">${esc(PL.kurz(nm(x), 34))}</button>`).join("")}</div>` : ""}

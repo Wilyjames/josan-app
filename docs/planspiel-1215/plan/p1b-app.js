@@ -1,0 +1,139 @@
+// ============================================================
+//  PLANSPIEL 1215 — LE RENDU « DANS L'APP » (window.PL_APP présent). Hors app : rien (la maquette reste telle quelle).
+//  Règle de sécurité (REPRISE, 15.12., « la Chefin ne doit plus jamais voir un chiffre faux ») : dans l'app, la ville ne
+//  montre QUE ce que les lecteurs de l'app ont lu (window.PL_APP.lesen : O1 Abläufe, O2 Signale, O3 Regelkreis,
+//  O4 Was wäre wenn, O8 Was läuft ; window.PL_APP.fiche(id) : O7). Tout chiffre ou attribution qui ne vient d'aucun
+//  lecteur s'affiche « nicht gelesen ». Le dessin (la forme validée) ne change pas.
+// ============================================================
+(() => {
+  const PL = window.PL;
+  const APP = () => window.PL_APP || null;
+  const NG = "nicht gelesen";
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const txt = (x) => (x == null || x === "" ? NG : typeof x === "object" ? (x.text != null ? String(x.text) : NG) : String(x));
+  const kn = (t, data, k) => `<button class="pl-kn ${k || ""}" ${Object.entries(data).map(([a, v]) => `data-${a}="${esc(v)}"`).join(" ")}>${esc(t)}</button>`;
+  const dl = (z) => (z.length ? `<dl class="pl-dl">${z.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(txt(b))}</dd>`).join("")}</dl>` : "");
+  const leer = (t) => `<p class="pl-hinweis">${esc(t || "In der App: nicht gelesen.")}</p>`;
+  const quelleZeile = (r) => { const n = r && Array.isArray(r.nichtGemessen) ? r.nichtGemessen : []; if (!n.length) return ""; const w = n.map((x) => (typeof x === "string" ? x : x && (x.text || x.was || x.grund || x.id))).filter(Boolean); return w.length ? `<p class="pl-hinweis">Nicht gemessen: ${esc(w.slice(0, 6).join(" · "))}${w.length > 6 ? " …" : ""}</p>` : ""; };
+  const zeile = (e, extra) => { const ziel = e && (e.ziel || e.element); const t = esc(txt(e && (e.text || e.titel || e.name))); const x = e && (e.extra || e.satz || e.grund); return ziel ? `<button class="pl-z" data-geh="${esc(ziel)}"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : ""}</button>` : `<div class="pl-z"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : extra || ""}</div>`; };
+  const liste = (l) => (l && l.length ? `<div class="pl-liste">${l.map((e) => zeile(e)).join("")}</div>` : "");
+  // Un texte de la MAQUETTE (relevé, visite, étiquette) : ses quantités ne sont pas lues dans l'app → « nicht gelesen ».
+  // Restent : les numéros de structure (Bahnhof 3, Glied 3, Stufe 2, Schritt 2 von 5 d'une visite), les noms.
+  const MENGE = /(?:[~≈±+−-]\s*)?\d[\d.,]*\s*(?:%|Std\.?|Stunden|h\b|Fälle|Fall|Werktage?n?|Tage?n?|Wochen?|Schichten|Schicht|Abläufe|Ablauf|Schritte|Signale|Zeilen|Einstellungen|Personen|Mitarbeiter(?:innen)?|Hebel|Ziele|offen|Uhr|€|Euro|Belege|Fahrzeuge|Baustellen|Profile|Regeln|Drähte|Mal)\b|\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?|\b\d{1,2}:\d{2}\b/g;
+  // les mots de la maquette que l'app dit autrement (audit befund-profile, décision Lohn du 15.12.)
+  const WORTE = [[/nie gespielt und nie einstellbar/g, "hier nie gespielt und hier nicht eingestellt"], [/\bnie einstellbar\b/g, "hier nicht eingestellt"], [/rechnet ab · bleibt außen/g, "rechnet ab"],
+    [/\bSakra vor Ort\b/g, "SAKRA der Schicht"], [/gilt nie als erreicht/g, "wird in der App gemessen"], [/holt den Auftrag, zieht Bilanz/g, "Projekte und ihr Soll"]];
+  const worte = (s) => (typeof s === "string" ? WORTE.reduce((t, [re, w]) => t.replace(re, w), s) : s);
+  // une phrase de l'Übungswelt (chiffres inventés) n'a rien à faire dans l'app
+  const ohneUebung = (s) => (typeof s === "string" ? s.split(/(?<=[.!?])\s+/).filter((x) => !/Übungswelt|\(erfunden\)/.test(x)).join(" ") : s);
+  // les valeurs de la maquette qui diffèrent de la prod (audit) : la phrase qui en porte une est retirée ; tout retiré → NG
+  const VB = [...(window.PL_VERBOTEN || []), "Übungswelt", "\\(erfunden\\)"].map((m) => { try { return new RegExp(m); } catch { return null; } }).filter(Boolean);
+  const verboten = (t) => VB.some((re) => re.test(t));
+  const ohneVerboten = (s) => { if (typeof s !== "string" || !verboten(s)) return s; const r = s.split(/(?<=[.!?:;])\s+|\n+| · /).filter((x) => !verboten(x)).join(" ").trim(); return r && !verboten(r) ? r : NG; };
+  const ohneZahl = (s) => (typeof s === "string" ? ohneVerboten(worte(s)).replace(MENGE, NG) : s);
+  /** Un panneau rendu par la MAQUETTE (Einstellen, visites) : chaque nœud de texte sans quantité non lue ; `.pl-echt` = lu dans l'app. */
+  function textOhneZahl(el) {
+    if (!el || !APP()) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement && n.parentElement.closest(".pl-echt") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const l = []; while (w.nextNode()) l.push(w.currentNode);
+    l.forEach((n) => { const t = ohneZahl(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; });
+  }
+  const stOhneZahl = (st) => (st && typeof st === "object" ? { ...st, text: ohneZahl(st.text), titel: ohneZahl(st.titel), ...(st.ent ? { ent: { ...st.ent, satz: ohneZahl(st.ent.satz) } } : {}) } : st);
+  // les étiquettes de la carte : Bahnhof → l'Ist lu (O3) et le Ziel lu (Steuerung) ; ailleurs, aucune ligne chiffrée
+  function chip(id, o, I) {
+    const A = APP(); if (!A) return;
+    const m = /^g(\d)$/.exec(id);
+    if (m) {
+      const n = +m[1], rk = A.lesen && A.lesen.regelkreis, ist = rk && (rk.eintraege || []).find((e) => e.id === `rk.ist.glied.${n}`), w = A.werte || {};
+      const ziel = Object.prototype.hasOwnProperty.call(w, `soll.glied.${n}`) ? `Ziel ${String(w[`soll.glied.${n}`]).replace(".", ",")} %` : null;
+      I.zeilen = [[`Ist ${ist ? ist.wert : NG}`, ""], ...(ziel ? [[ziel, ""]] : [])];
+      if (n === 6) I.zeilen = [["Lohn · nur sichtbar", ""]];
+      return;
+    }
+    I.zeilen = (I.zeilen || []).filter((z) => !/\d/.test(String(z && z[0]))).map((z) => [ohneVerboten(worte(String(z[0]))), z[1]]).filter((z) => z[0] !== NG);
+    if (I.name) I.name = worte(I.name);
+    if (I.marke && I.marke.t && /\d/.test(I.marke.t) && !(o && o.art === "bahnhof")) I.marke = { b: "punkt" };
+  }
+
+  // ---------- la fiche (O7) ----------
+  // la fiche lue (O7), passée au crible : sans phrase d'Übungswelt, avec les mots de l'app
+  const sauber = (x) => (typeof x === "string" ? ohneVerboten(worte(ohneUebung(x))) : Array.isArray(x) ? x.map(sauber) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "ziel" || k === "id" || k === "element" || k === "ort" ? v : sauber(v)])) : x);
+  function fiche(id) { const A = APP(); if (!A || typeof A.fiche !== "function") return null; try { const f = A.fiche(id); return f ? sauber(f) : null; } catch { return null; } }
+  function wasIst(f) {
+    const w = (f.reiter && f.reiter.was) || {}, T = [];
+    T.push(`<p class="pl-satz">${esc(w.satz || NG)}</p>`);
+    if (w.schutz) T.push(`<p class="pl-schutz">${esc(w.schutz)}</p>`);
+    if (w.kreis) T.push(`<div class="pl-kreis app">${dl([["Ziel", w.kreis.ziel], ["Gemessen", w.kreis.gemessen], ...(w.kreis.abstand ? [["Abstand", w.kreis.abstand]] : []), ["Wer handelt", w.kreis.werHandelt]])}${w.kreis.schutz ? `<p class="pl-schutz">${esc(w.kreis.schutz)}</p>` : ""}</div>`);
+    if (w.heim && w.heim.ziel) T.push(`<p class="pl-ortim">Sein Haus steht im Viertel ${kn(w.heim.text || w.heim.ziel, { geh: w.heim.ziel }, "klein")}</p>`);
+    // les « fakten » du relevé de la maquette : un chiffre n'y est pas lu dans l'app → « nicht gelesen »
+    T.push(dl([["Stand", w.stand], ...((w.fakten || []).map(([a, b]) => [a, /\d/.test(String(b)) ? NG : b]))]));
+    if (Array.isArray(f.technik) && f.technik.length) T.push(`<details class="pl-tech"><summary>Für die Technik</summary>${dl(f.technik.filter(Boolean))}</details>`);
+    T.push(quelleZeile(f));
+    return T.join("");
+  }
+  function passiert(f) {
+    const p = (f.reiter && f.reiter.passiert) || {}, T = [];
+    (p.abschnitte || []).forEach((a) => { T.push(`<h4 class="pl-h4">${esc(a.titel || "")}</h4>${liste(a.eintraege || [])}${a.hinweis ? leer(a.hinweis) : ""}`); });
+    (p.verbunden || []).forEach((g) => { T.push(`<h4 class="pl-h4">${esc(g.titel || "Verbunden")}</h4>${liste(g.eintraege || [])}`); });
+    if (!T.length) T.push(leer(p.hinweis || "Für dieses Element ist nichts weiter hinterlegt."));
+    T.push(quelleZeile(f));
+    return T.join("");
+  }
+  // « Was wäre, wenn? » : les entrées d'O4 (leviers de l'app, Probe des gestes) ; rien d'autre
+  function wennListe() {
+    const A = APP(), r = A && A.lesen && A.lesen.wasWaere;
+    if (!r) return leer();
+    const T = (r.eintraege || []).map((e) => `<div class="pl-sp-k"><b>${esc(e.titel || "")}</b>${e.satz ? `<p>${esc(e.satz)}</p>` : ""}${(e.zeilen || []).length ? `<div class="pl-liste">${e.zeilen.map((z) => `<div class="pl-z"><span>${esc(z.text || "")}</span>${z.vorher != null || z.nachher != null ? `<em>${esc(txt(z.vorher))} → ${esc(txt(z.nachher))}</em>` : ""}</div>`).join("")}</div>` : ""}${e.grau ? `<p class="pl-schutz">${esc(e.grau === true ? "Bleibt grau." : e.grau)}</p>` : ""}</div>`);
+    return (T.length ? T.join("") : leer("Für dein Profil: nichts gelesen.")) + quelleZeile(r);
+  }
+  /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
+  function blatt(id, reiter) {
+    const f = fiche(id);
+    if (!f) return { familie: "", name: (PL.info && PL.info(id) && PL.info(id).name) || id, kurz: "", pille: null, inhalt: leer(), keine: true };
+    const inhalt = reiter === "was" ? wasIst(f) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
+    return { familie: f.familie || "", name: f.name || id, kurz: f.kurz || "", pille: f.pille || null, lohn: !!f.lohn, inhalt };
+  }
+
+  // ---------- les questions (O8, O1, O2, O3) ----------
+  function laeuft() {
+    const A = APP(), r = A && A.lesen && A.lesen.laeuft;
+    if (!r) return ["Was läuft?", "Aus der App", leer()];
+    const E = r.eintraege || [], L = E.filter((e) => e.art === "laeuft"), S = r.stand || {};
+    const kopf = dl([["Läuft gerade", S.laeuft ?? S.laufend ?? (L.length || null)], ...(S.vorgaenge != null ? [["Vorgänge insgesamt", S.vorgaenge]] : [])]);
+    const zeilen = L.map((e) => `<div class="pl-z"><span>${esc(e.name || "Ablauf")}</span><em>${esc(e.fertig != null && e.gesamt != null ? `${e.fertig} von ${e.gesamt} Schritten` : NG)}</em></div>`).join("");
+    const zu = E.filter((e) => e.art === "zusehen").slice(0, 30).map((e) => `<div class="pl-z${/^Lohn/.test(e.titel || "") ? " lohn" : ""}"><span>${esc(e.name || "")} · ${esc(e.titel || "")}</span><em>${esc(e.text || e.stand || "")}</em></div>`).join("");
+    return ["Was läuft?", "Aus der App", `${kopf}${zeilen ? `<h4 class="pl-h4">Läuft gerade</h4><div class="pl-liste">${zeilen}</div>` : leer("Gerade läuft nichts, oder es wurde nicht gelesen.")}${zu ? `<h4 class="pl-h4">Zusehen</h4><div class="pl-liste">${zu}</div>` : ""}${quelleZeile(r)}`];
+  }
+  function platz() {
+    const A = APP(), r = A && A.lesen && A.lesen.laeuft, a = A && A.lesen && A.lesen.ablaeufe;
+    const P = r && (r.eintraege || []).find((e) => e.art === "platz");
+    const T = [];
+    if (P) T.push(dl([["Profil", P.name], ["Kette der Stunde", (P.glieder || []).map((g) => (typeof g === "object" ? g.label || g.name || `Bahnhof ${g.nr}` : `Bahnhof ${g}`)).join(", ") || "keins"], ["Bedingungen", (P.bedingungen || []).map((b) => (typeof b === "object" ? b.label || b.key : b)).join(", ") || "keine"], ["Schritte", Array.isArray(P.schritte) ? P.schritte.length : P.schritte], ["Abläufe", Array.isArray(P.ablaeufe) ? P.ablaeufe.length : P.ablaeufe]]));
+    else T.push(leer());
+    const dran = A && A.meineSchritte;
+    T.push(`<h4 class="pl-h4">Du bist dran</h4>${dran == null ? leer("Laufende Abläufe: nicht gelesen.") : dran.length ? `<div class="pl-liste">${dran.map((s) => `<button class="pl-z" data-mz="1"><span>${esc(s.titel || s.name)}</span><em>${esc(s.name || "")}${s.nr && s.anzahl ? ` · Schritt ${s.nr} von ${s.anzahl}` : ""}</em></button>`).join("")}</div>` : leer("Im Moment wartet kein Schritt auf dich.")}`);
+    if (a) T.push(quelleZeile(a));
+    return ["Mein Platz", "Aus der App", T.join("")];
+  }
+  function ueberblick() {
+    const A = APP(), L = (A && A.lesen) || {}, T = [];
+    const s = L.signale, k = L.regelkreis;
+    const sig = s ? (s.eintraege || []).filter((e) => e.art === "signal") : [], gelesen = sig.some((e) => Array.isArray(e.an));
+    const meine = sig.filter((e) => e.fuerMich);
+    T.push(`<h4 class="pl-h4">Signale an dich</h4>${!s || !gelesen ? leer("Wer welches Signal bekommt: nicht gelesen.") : meine.length ? liste(meine.map((e) => ({ text: e.name || e.id, extra: e.geschuetzt ? "Lohn · nur sichtbar" : "" }))) : leer("Heute geht kein Signal an dich.")}`);
+    const BER = [["regelkreis", "Der Regelkreis"], ["selbst", "Wie selbstständig"], ["fristen", "Fristen"], ["eskalation", "Eskalation"], ["draehte", "Drähte"], ["regeln", "Regeln"]];
+    if (k) BER.forEach(([b, t]) => { const l = (k.eintraege || []).filter((e) => e.bereich === b); if (l.length) T.push(`<h4 class="pl-h4">${esc(t)}</h4>${liste(l.slice(0, 30).map((e) => ({ text: e.titel || e.id, extra: typeof e.wert === "string" || typeof e.wert === "number" ? String(e.wert) : "" })))}`); });
+    else T.push(`<h4 class="pl-h4">Der Regelkreis</h4>${leer()}`);
+    T.push(quelleZeile(s) + quelleZeile(k));
+    return ["Überblick", "Aus der App", T.join("")];
+  }
+  function frage(f) {
+    if (!APP()) return null;
+    if (f === "laeuft") return laeuft();
+    if (f === "platz") return platz();
+    if (f === "ueberblick") return ueberblick();
+    if (f === "wenn") return ["Was wäre, wenn?", "Aus der App", wennListe()];
+    return null;   // « Einstellen » : les réglages (valeurs lues seulement, cf. p2-motor), via les gestes existants
+  }
+  PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, NG };
+})();

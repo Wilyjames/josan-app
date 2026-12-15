@@ -295,7 +295,7 @@ window.PL = (() => {
   // ---------- les clés (Schalter) : état lu en production, seulement pour les clés que la maquette nomme ----------
   const SCHL = (GEN.schluessel && GEN.schluessel.zustand) || {};
   const schluesselStand = (GEN.schluessel && GEN.schluessel.stand) || null;
-  function schluessel(k) { if (!k) return null; const teile = String(k).split(/[,;]|\s+mit\s+|\(|\)/).map((x) => x.trim()).filter((x) => /[:.]/.test(x)); const l = (teile.length ? teile : [String(k)]).map((x) => ({ k: x, z: SCHL[x] || null })); return l; }
+  function schluessel(k) { if (!k) return null; const teile = String(k).split(/[,;]|\s+mit\s+|\(|\)/).map((x) => x.trim()).filter((x) => /[:.]/.test(x)); const l = (teile.length ? teile : [String(k)]).map((x) => ({ k: x, z: window.PL_APP ? (window.PL_APP.karte ? (window.PL_APP.karte[x] === "an" || window.PL_APP.karte[x] === "ein" ? "an" : "aus") : null) : SCHL[x] || null })); return l; }
   const schluesselWort = (z) => (z === "an" || z === "ein" ? "an" : z === "aus" ? "aus" : z === "anders" ? "anders eingestellt" : "nicht gelesen");
 
   // ---------- démarrage ----------

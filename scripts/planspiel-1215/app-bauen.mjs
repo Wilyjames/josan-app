@@ -118,6 +118,8 @@ let out = kopf + `export const PS_CSS = ${JSON.stringify(css)};\n\n`;
 out += `export function planspielStarten(wurzel, app) {\n  if (window.PL_BEREIT || window.PL_LAEUFT) return;\n  window.PL_LAEUFT = true; window.PL_WURZEL = wurzel; window.PL_APP = app;\n`;
 out += `  window.PL_DATEI = { ${Object.entries(dateien).map(([k, v]) => `${JSON.stringify(k)}: ${js(v)}`).join(",\n    ")} };\n`;
 out += `  window.PL_GEN = ${js(gen)};\n`;
+// la liste des valeurs de la maquette ≠ prod (audit/verboten-1215.json) : dans l'app, toute phrase qui en porte une est retirée
+out += `  window.PL_VERBOTEN = ${js(JSON.parse(r("audit/verboten-1215.json")).eintraege.map((e) => e.muster))};\n`;
 for (const f of skripte) out += `  // ---- ${f}\n  {\n${r(f).replace(/var\(--tinte\b/g, "var(--pl-tinte")}\n  }\n`;
 out += `}\n`;
 fs.mkdirSync(path.dirname(path.resolve(ziel)), { recursive: true });
