@@ -327,7 +327,9 @@ async function sammeln(page) {
     "| `ber.*` « Leitung » et « Zwilling » | Bereiche « Wochenplan & Zentrale » et « Terrain » | Bereiche du code (MODUL_KARTE) ; le Terrain est un quartier à part (`ter`) |",
     "| ch. 8 | les grands groupes (références) | Vorbilder, nicht dargestellt — aucun nom ni logo de marque |",
     "| `A.gewicht` · poids d'un profil | une épaisseur de fil | lu par le même moteur (profilSollAusGesamt), mais sans valeur d'or au registre Z : affiché « nicht gelesen » |");
-  fs.writeFileSync(path.join(D, "stadt/PRUEFUNG.md"), zeilen.join("\n"));
+  // §11 (vue d'ouverture 2D) : écrite par essenz-pruefen.cjs / à la main ; le banc la reprend telle quelle pour ne pas la perdre
+  { const ziel = path.join(D, "stadt/PRUEFUNG.md"); let p11 = ""; try { const alt = fs.readFileSync(ziel, "utf8"), i = alt.indexOf("\n## 11. "); if (i >= 0) p11 = alt.slice(i).replace(/\s+$/, ""); } catch (e) { /* premier passage */ }
+    fs.writeFileSync(ziel, zeilen.join("\n").replace(/\s+$/, "") + (p11 ? "\n" + p11 : "") + "\n"); }
   fs.writeFileSync(path.join(AUS, "pruefung.json"), JSON.stringify({ fps, fehler, ueb, COUNTS, elemente: [...EL.values()].map((x) => ({ id: x.e.id, wie: x.wie, ids: x.ids.slice(0, 5) })), ww: WW.map((x) => ({ id: x.w.id, wie: x.wie })), manq }, null, 1));
   console.log(`éléments ${eOK}/${INV.elemente.length} · interactions ${wOK}/${INV.wechselwirkungen.length} · scénarios ${sOK}/${SZ.length} · comptes ${cOK}/${COUNTS.length} · console ${fehler.length} · débordement ${ubOK ? "non" : "OUI"} · FPS ${fps.toFixed(1)} · ww dessinées ${gez.length}/${daten.wechsel.length}`);
   console.log("PRUEFUNG.md écrit ; captures :", AUS);

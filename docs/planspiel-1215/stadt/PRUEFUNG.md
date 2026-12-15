@@ -893,7 +893,7 @@ Mesuré (couches du 15.12, 07:30) : 192 étiquettes visibles avec les 4 Ebenen p
 | `A.gewicht` · poids d'un profil | une épaisseur de fil | lu par le même moteur (profilSollAusGesamt), mais sans valeur d'or au registre Z : affiché « nicht gelesen » |
 ## 11. Vue d'ouverture en dessin 2D (V12)
 
-Contrôle séparé : `scripts/planspiel-1215/essenz-pruefen.cjs` (le présent banc bascule d'abord sur « Ganze Stadt in 3D », puis mesure la ville entière comme avant). Cette section est ajoutée à la main après le banc ; elle est à remettre si le banc est relancé.
+Contrôle séparé : `scripts/planspiel-1215/essenz-pruefen.cjs` (le présent banc bascule d'abord sur « Ganze Stadt in 3D », puis mesure la ville entière comme avant). Le banc reprend cette section telle quelle à chaque passage ; ses chiffres viennent du dernier passage de `essenz-pruefen.cjs`.
 
 Cinq Blickwinkel (Stunden, Störungen, Abläufe, Zwilling handelt, Regelkreis), un seul à la fois. Chaque étape écrit l'état des éléments sous leur nœud ; les étapes où le Zwilling agit attendent « Ja » ou « Nein ». Un clic sur un élément ouvre son schéma (ses liens réels, tirés de `bezug()` des couches), d'où « Fenster der App » ouvre la fiche.
 
