@@ -19,10 +19,12 @@ _readFromFuerBank({
   "kraftstoff:lexoffice_status_1201": "an", "kraftstoff:lexoffice_status_frisch_1208": "an", "kraftstoff:lexoffice_schon_da_1208": "an",
   "lexoffice:schluessel_app_1202": "an", "kraftstoff:design_1211": "an", "kraftstoff:lexoffice_tab_1212": "an",
   ...(q.get("an") === "1" ? { "hotfix:lexoffice_vorschau_1214": "an" } : {}),
+  ...(q.get("geld") === "1" ? { "autopilot:geld_1214": "an", "zwilling:autopilot_1214": "an" } : {}),   // incident 14.12 21:49Z : la carte du Geld-Autopilot
+
 });
 document.documentElement.dataset.theme = q.get("dunkel") === "1" ? "dark" : "light";
 document.documentElement.dataset.fs = "norm"; schriftAnwenden(document.documentElement, {});
-window.__toasts = []; window.__rpc = [];
+window.__toasts = []; window.__rpc = []; window.__geldAlt = q.get("geldalt") === "1";   // geldalt : la réponse d'AVANT 20261214160200 (pour la capture « vorher »)
 
 const nr = (i) => String(i).padStart(2, "0");
 const BETRAG = [0, 48.3, 61.2, 92.4, 55, 73.15, 39.9];

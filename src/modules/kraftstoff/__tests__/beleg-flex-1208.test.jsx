@@ -147,7 +147,7 @@ describe("③ le statut Lexoffice se relit", () => {
     expect(w.text).toMatch(/^Freigegeben — wartet auf Versand \(alle 5 Min\.\), ca\. (08\.12\.2026 )?12:30$/);   // Berlin ; la date seulement hors du jour
     expect(L.naechsterLauf({}, Date.parse("2026-12-08T11:30:00Z"))).toBe(Date.parse("2026-12-08T11:30:00Z"));
     expect(L.lexofficeVersandAnzeige({ status: "wartet", lease_bis: "2026-12-08T11:38:00Z" }, jetzt).text).toBe("Wird gerade an Lexoffice gesendet …");
-    const g = L.lexofficeVersandAnzeige({ status: "gesendet", gesendet_am: new Date().toISOString().slice(0, 11) + "11:30:06Z" });
+    const g = (() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(jetzt); try { return L.lexofficeVersandAnzeige({ status: "gesendet", gesendet_am: "2026-12-08T11:30:06Z" }); } finally { vi.useRealTimers(); } })();   // AUTO-GELD 15.12 : horloge figée au 08.12 (envoi du jour même) — la fixture « aujourd'hui en UTC » devenait « hier » à Berlin après 23:00 UTC
     expect(g.text).toMatch(/^an Lexoffice gesendet ✓ \(\d\d:\d\d\)$/);
     expect(g.farbe).toBe("gruen");
     const f = L.lexofficeVersandAnzeige({ status: "fehler", letzter_fehler: "voucher:401:unauthorized", naechster_versuch: "2026-12-08T11:33:00Z" }, jetzt);
