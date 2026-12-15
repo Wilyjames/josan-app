@@ -1,5 +1,15 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 03:20Z — LE concept Planspiel à réaliser : PLANSPIEL-BILD-DES-ZWILLINGS-1215.md
+- Il REMPLACE PLANSPIEL-KONZEPT-1215-MAQUETTE et GESAMTBILD-LEICHT. La propriétaire veut un Planspiel « à la hauteur » :
+  - la programmation = le graphisme seulement ;
+  - TOUS les moteurs existants du jumeau sont utilisés, rien ne reste hors ;
+  - c'est l'image de ce qui est programmé.
+- 6 modes, tous branchés sur des moteurs qui existent : Jetzt, Und wenn, Durchspielen, Üben, Lernen, Übernehmen.
+- Preuves par banc : « alles » (rien hors) et « rechnet nicht » (rien de nouveau sous le capot).
+- Environ 3 semaines après les corrections et la lenteur. Maquette premium avec elle en 2 jours.
+- Préalable à vérifier : la clé zwilling:ein_zustand_1213 en prod.
+
 ## 15.12 03:10Z — concept léger demandé par la propriétaire : « Gesamtbild »
 - Fichier : travail/DOK/REPRISE-1215/concepts/GESAMTBILD-LEICHT-1215.md.
 - Une page en lecture, nouvel onglet de Zwilling-Steuerung, sous concept:gesamtbild_1215 :
