@@ -12,14 +12,17 @@
 //      · `tageGemeinsam` — la prévision : par jour, une personne ne compte qu'une fois, toutes fonctions confondues.
 //  ③ LE LOGEMENT NUIT PAR NUIT. Une réservation qui touche UNE nuit valait « Unterkunft gebucht ». `unterkunftNaechte`
 //     dit chaque nuit : réservations (une par personne), occupants, lits face aux personnes demandées, nuits manquantes,
-//     arrivée et départ.
+//     arrivée et départ. Une réservation ne couvre que ses NUITS (`buchungsNaechte`, règle de la maison) : un séjour
+//     qui finit le jour de l'arrivée ne compte pas cette nuit-là ; une réservation annulée (zurückgenommen) est exclue.
 //  ⑥ LE STOCK PARTAGÉ. Deux lignes « Funkgerät: 2 » étaient comparées chacune au même stock. `materialGruppieren`
-//     regroupe par article avant la comparaison ; `doppelteMaterialZeilen` / `materialZusammenfuehren` proposent la
-//     fusion à la saisie.
+//     regroupe par article avant la comparaison (une ligne retransmise, même `id`, compte une fois) ;
+//     `doppelteMaterialZeilen` / `materialZusammenfuehren` proposent la fusion à la saisie.
 //  PUR : ni React, ni I/O, ni horloge implicite.
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";
 import { clean, gleicherName } from "../format.js";
+import { aufenthaltDaten } from "../../modules/unterkunft/entscheidung.js";
+import { naechteDesDossiers, anreiseVorabendNoetig } from "../../modules/unterkunft/planFreigabe.js";
 
 export const MACHBARKEIT_PAAR_SCHALTER = "hotfix:machbarkeit_paar_1215";
 
@@ -214,22 +217,47 @@ export function tageGemeinsam(rows, tage, texte = {}) {
 //  ③ LE LOGEMENT NUIT PAR NUIT. `zeile` : la ligne Unterkunft de machbarkeit (sa forme d'aujourd'hui) ;
 //  `entscheidungen` : les décisions Unterkunft (une par personne : mitarbeiterId/Name, von, bis, schritt) ;
 //  `naechte` : les nuits du Auftrag (ISO) ; `benoetigt` : les personnes demandées par nuit. Une réservation couvre
-//  les jours de `von` à `bis` inclus (les jours de travail de la personne, `tageInFolge`).
+//  les jours de `von` à `bis` inclus (les jours de travail de la personne, `tageInFolge`), et seulement ses NUITS
+//  (`buchungsNaechte`) : un séjour qui finit le jour de l'arrivée ne couvre pas cette nuit-là.
 //  → la ligne, complétée : naechte1215 [{ iso, betten, benoetigt, belegt[], fehlt }], fehlendeNaechte, anreise, abreise.
 // ------------------------------------------------------------
 export const UK_TEXT_1215 = Object.freeze({
   TEILWEISE: "Unterkunft nur für einen Teil der Nächte gebucht",
   ALLE_NAECHTE_BETTEN: "Für jede Nacht gebucht — nicht für alle Personen",
   ALLE: "Für jede Nacht und jede Person gebucht",
+  KEINE: "Für keine dieser Nächte gebucht",
 });
+
+// REPRISE 15.12 (correction 2, R42) — LES NUITS D'UNE RÉSERVATION. La règle de la maison, pas une seconde :
+// `naechteDesDossiers` (un `naechte` porté par le dossier gagne ; sinon Nachtschicht = tous les jours, Tagschicht =
+// jours − 1 : on dort ENTRE deux journées) et `aufenthaltDaten` (arrivée, départ) de unterkunft/planFreigabe.js et
+// entscheidung.js — celles qui préparent la recherche et la Belegung. Une nuit est couverte de l'arrivée au départ,
+// le départ EXCLU ; jamais au-delà de la fenêtre `von`–`bis` du dossier (le compte d'avant reste le plafond).
+// → { von, bis } (ISO, bis INCLUS), ou null : aucune nuit.
+const tagVor = (iso) => { const [j, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(j, m - 1, d - 1)).toISOString().slice(0, 10); };
+export function buchungsNaechte(e) {
+  const t = (v) => clean(v == null ? "" : String(v)).slice(0, 10);
+  const von = e ? t(e.von) : "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(von)) return null;
+  let bis = t(e.bis) || von;
+  const n = naechteDesDossiers(e);
+  if (n != null && Number.isFinite(n)) {
+    const { abreise } = aufenthaltDaten({ von, naechte: n, anreiseVorabend: e.naechte == null && anreiseVorabendNoetig(e) });
+    if (!abreise) return null;
+    const letzte = tagVor(abreise);
+    if (letzte < bis) bis = letzte;
+  }
+  return bis >= von ? { von, bis } : null;
+}
+
 export function unterkunftNaechte({ zeile, entscheidungen, baustelle, naechte, benoetigt, stand }) {
   if (!zeile || !Array.isArray(entscheidungen) || !Array.isArray(naechte) || !naechte.length) return zeile;
-  const t = (v) => clean(v == null ? "" : String(v)).slice(0, 10);
   const gebucht = entscheidungen.filter((e) => e && !e.zurueckgenommen && clean(e.wahl) === "unterkunft"
     && clean(e.angebotName) && baustelle && gleicherName(e.baustelle, baustelle) && ["gebucht", "beendet"].includes(clean(e.schritt)));
   if (!gebucht.length) return zeile;
+  const fenster = new Map(gebucht.map((e) => [e, buchungsNaechte(e)]));
   const proNacht = naechte.map((iso) => {
-    const hier = gebucht.filter((e) => t(e.von) && t(e.von) <= iso && (t(e.bis) || t(e.von)) >= iso);
+    const hier = gebucht.filter((e) => { const f = fenster.get(e); return !!f && f.von <= iso && f.bis >= iso; });
     const belegt = [...new Set(hier.map((e) => clean(e.mitarbeiterName) || clean(e.angebotName)))];
     const betten = hier.length;
     const n = Number(benoetigt) || 0;
@@ -239,7 +267,8 @@ export function unterkunftNaechte({ zeile, entscheidungen, baustelle, naechte, b
   const zuWenig = proNacht.filter((n) => n.gedeckt && n.fehlt > 0).map((n) => n.iso);
   const erste = proNacht[0], letzte = proNacht[proNacht.length - 1];
   const status = fehlendeNaechte.length ? stand.LUECKE : zuWenig.length ? stand.ZU_BESTAETIGEN : stand.GEDECKT;
-  const text = fehlendeNaechte.length ? UK_TEXT_1215.TEILWEISE : zuWenig.length ? UK_TEXT_1215.ALLE_NAECHTE_BETTEN : UK_TEXT_1215.ALLE;
+  const text = fehlendeNaechte.length === proNacht.length ? UK_TEXT_1215.KEINE   // aucune nuit : pas « un Teil »
+    : fehlendeNaechte.length ? UK_TEXT_1215.TEILWEISE : zuWenig.length ? UK_TEXT_1215.ALLE_NAECHTE_BETTEN : UK_TEXT_1215.ALLE;
   return { ...zeile, status, text,
     naechte1215: proNacht, fehlendeNaechte, zuWenigBetten: zuWenig,
     anreise: { iso: erste.iso, gedeckt: erste.gedeckt }, abreise: { iso: letzte.iso, gedeckt: letzte.gedeckt },
@@ -272,9 +301,28 @@ export function materialGrund1215(positionen, gebundenText) {
   return teile.join("; ") || gebundenText;
 }
 
+// REPRISE 15.12 (correction 3, R48) — une ligne RETRANSMISE (même identifiant de ligne `id`) n'est pas une demande de
+// plus : elle compte une fois, à la place de sa première venue, avec ce que la DERNIÈRE transmission dit. Deux lignes
+// distinctes (identifiants différents, ou sans identifiant) restent deux demandes et s'additionnent.
+const zeilenKennung = (m) => (m && m.id != null ? clean(String(m.id)) : "");
+function einmalJeZeile(gefragt) {
+  const letzte = new Map();
+  for (const m of gefragt || []) { const id = zeilenKennung(m); if (id) letzte.set(id, m); }
+  const gesehen = new Set();
+  const out = [];
+  for (const m of gefragt || []) {
+    const id = zeilenKennung(m);
+    if (!id) { out.push(m); continue; }
+    if (gesehen.has(id)) continue;
+    gesehen.add(id);
+    out.push(letzte.get(id));
+  }
+  return out;
+}
+
 export function materialGruppieren(gefragt, inventar, normName, mengeZahl) {
   const g = new Map();
-  for (const m of gefragt || []) {
+  for (const m of einmalJeZeile(gefragt)) {
     if (!m || !clean(m.name)) continue;
     const art = (inventar || []).find((x) => x && ((m.artikelId && x.id === m.artikelId) || normName(x.name) === normName(m.name))) || null;
     const k = art ? `id:${art.id}` : `name:${normName(m.name)}`;
