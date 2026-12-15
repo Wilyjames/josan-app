@@ -42,7 +42,8 @@ window.ZS = (() => {
   }
   function linienMat(c, o = {}) {
     const M = o.gestrichelt ? T().LineDashedMaterial : T().LineBasicMaterial;
-    const m = new M({ color: c instanceof T().Color ? c : new (T().Color)(c), transparent: true, opacity: o.deckkraft ?? 0.95, dashSize: o.strich ?? 0.6, gapSize: o.luecke ?? 0.45 });
+    const p = { color: c instanceof T().Color ? c : new (T().Color)(c), transparent: true, opacity: o.deckkraft ?? 0.95 }; if (o.gestrichelt) { p.dashSize = o.strich ?? 0.6; p.gapSize = o.luecke ?? 0.45; }
+    const m = new M(p);
     m.userData.basis = m.opacity; MATS.push(m); return m;
   }
   // marque un objet (et ses enfants) avec l'id cliquable + le range dans OBJ
