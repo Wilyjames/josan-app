@@ -380,8 +380,8 @@
    "modul": "Wechselwirkung I102"
   },
   "ww.43": {
-   "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
-   "funktion": "im Konzept (K Kap. 4)",
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "sollBewertung · q2/hauptursache.js#hauptursache (ReglerF2b « enger möglich »)",
    "schirm": "Zwilling-Steuerung › Ziele",
    "route": "/zwilling_regler",
    "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
@@ -1485,6 +1485,14 @@
    "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
    "rollen": "Geschäftsführung, Administrator",
    "modul": "Wechselwirkung I-0706"
+  },
+  "ww.58": {
+   "datei": "src/lib/entscheidungen.js · src/lib/zwilling/ablaufNetz.js",
+   "funktion": "im Konzept: ein einziger Verteilmotor (noch nicht programmiert)",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
   }
  }
 }
