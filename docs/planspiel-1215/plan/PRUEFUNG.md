@@ -1,6 +1,6 @@
 # Planspiel-Maquette V19 — banc complet (la ville + le moteur branché)
 
-Généré par `scripts/planspiel-1215/plan-pruefen.cjs` le 2026-12-15 16:55 UTC. Page reconstruite par `plan-bauen.mjs`, ouverte en 1440 × 900 et en 390 × 760.
+Généré par `scripts/planspiel-1215/plan-pruefen.cjs` le 2026-12-15 16:58 UTC. Page reconstruite par `plan-bauen.mjs`, ouverte en 1440 × 900 et en 390 × 760.
 
 Le dessin de la ville a été validé par la propriétaire le 15.12. Ce banc prouve en plus tout ce qui est branché dessus : fiches, réglages (essai puis « Ja »), histoires, cinq questions, « Ich bin … », « Alles finden ».
 
@@ -30,8 +30,8 @@ Le dessin de la ville a été validé par la propriétaire le 15.12. Ce banc pro
 | Paie : bâtiment gris, « bleibt außen », maisons grises | gris · 114 maisons | gris · 114 maisons | gris | oui |
 | `<select>` · champs date/heure (page et sources) | 0 · 0 | 0 · 0 | 0 · 0 | oui |
 | Style : unités px autres que 1px · `#000` | 0 · 0 | — | 0 · 0 | oui |
-| Images par seconde en déplacement (informatif, machine du banc sans carte graphique) | 34 | 60 | — | — |
-| Chargement jusqu'à la page prête (ms) | 766 | 947 | — | — |
+| Images par seconde en déplacement (informatif, machine du banc sans carte graphique) | 34 | 58 | — | — |
+| Chargement jusqu'à la page prête (ms) | 1012 | 943 | — | — |
 
 ### 2 · Tout ce qui est branché sur la ville (1440)
 
@@ -135,4 +135,4 @@ Maisons par quartier :
 - L'écriture dans l'app : la maquette n'écrit rien en production. Un réglage gardé reste dans le « Motor der Übung » de ce navigateur. Le branchement sur les gestes réels de l'app (même fonction serveur, mêmes droits, même Verlauf) est prévu après la validation de la maquette.
 - Le confort réel sur un téléphone lent : les images par seconde ci-dessus viennent d'une machine sans carte graphique.
 
-Durées du banc (ms) : orte 1224 · elemente 6128 · zeilen 4943 · stellen 13613 · speichern 242 · geschichten 53764 · seite 1423.
+Durées du banc (ms) : orte 1184 · elemente 7070 · zeilen 4781 · stellen 12087 · speichern 220 · geschichten 55388 · seite 1589.
