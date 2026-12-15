@@ -12,7 +12,7 @@
 import { useEffect, useState } from "react";
 import { leitstandAn, fristenWirkenAn } from "./schalter.js"; import { kontoOhneAkteAn, kontoOhneAkteLesen, KONTO_OHNE_AKTE_PROFILE } from "../../verwaltung/kontoOhneAkte1214.js";
 import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
-import { messungAn } from "../messung/schalter.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
+import { messungAn } from "../messung/schalter.js"; import { messungProfil } from "./reglerMessung.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
 import { wahrheitAn, nurAbschlussStatus } from "../kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // ligne 12
@@ -205,7 +205,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
   // MESURE (13.12, clé zwilling:messung_alles_1213) : AUS → rien lu, et l'objet rendu reste celui d'hier (pas de champ).
   const mitMessung = messungAn();
   const messung = mitMessung
-    ? await (messungLeser ? messungLeser({ profil, heute, lv }) : import("../messung/laden.js").then((m) => m.messungLesen(profil, { heute, lv }))).catch(() => null)
+    ? await (messungLeser ? messungLeser({ profil: messungProfil(profil), heute, lv }) : import("../messung/laden.js").then((m) => m.messungLesen(messungProfil(profil), { heute, lv }))).catch(() => null)
     : null;
   let lvMeldungen = null;
   if (lv && Array.isArray(lv.projekte)) {
