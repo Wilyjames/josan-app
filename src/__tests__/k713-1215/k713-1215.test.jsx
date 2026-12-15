@@ -94,6 +94,11 @@ const BASIS_LAGE = {
   "lesbar|null": "e7cded3545f95a41", "lesbar|3": "b65778ce84a2dc31", "lesbar|4": "73ca1ad276e1d2c9",
 };
 const LAGE_VARIANTEN = { prod: {}, kopfAus: { [KOPF]: "aus" }, lesbar: { [LESBAR]: "an" } };
+// REPRISE K8/9/12 (fusion reprise/pose-1215c, 15.12) : sous hotfix:lesbar_1215 (AN en prod), la Lage (fermée, maillons 3 / 4) porte en plus le
+// cadre R52 « Zeitraum … · Basis … · gemessen bis … (Schritt n von 7) » (<small data-lesbar="rahmen">, correction 8). La base
+// devient « 2cfbe7e8a3 + K8/9/12 » : l'empreinte nouvelle ET, cadre retiré, l'empreinte de 2cfbe7e8a3 — seul le cadre diffère.
+const BASIS_LAGE_K8912 = { "lesbar|null": "7e1915c8c42a5619", "lesbar|3": "b716f57bd18f8400", "lesbar|4": "5de10486a302f523" };
+const OHNE_RAHMEN = (s) => s.replace(/<small data-lesbar="rahmen"[^>]*>[^<]*<\/small>/g, "");
 
 describe("① R39 · clé AN : la Machbarkeit compte comme la Deckung", () => {
   it("un Kasten 3 × SI contre trois Kästen 1 × SI, une personne SI sûre : −2 des deux côtés, 1 bloc contre 2 ; couverture AN et AUS", async () => {
@@ -225,7 +230,12 @@ describe("③ R51 · clé AN : « 69 Std. zu prüfen », jamais une perte défin
 describe("④ R51 · AUS : la Lage d'aujourd'hui, à l'octet", () => {
   it("clé absente, « aus », « AN », vide : HTML identique à la base, fermé et maillons 3 / 4 ouverts, frise AN et AUS, lesbar AN", async () => {
     for (const [nom, extra] of Object.entries(LAGE_VARIANTEN)) for (const offen of [null, 3, 4]) for (const v of AUS_WERTE) {
-      expect(sha(await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen)), `${nom}|${offen} · ${v}`).toBe(BASIS_LAGE[`${nom}|${offen}`]);
+      const html = await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen), k = `${nom}|${offen}`;
+      if (k in BASIS_LAGE_K8912) {
+        expect(sha(html), `${k} · ${v} (base + K8/9/12)`).toBe(BASIS_LAGE_K8912[k]);
+        expect(html).toContain('data-lesbar="rahmen"');
+        expect(sha(OHNE_RAHMEN(html)), `${k} · ${v} (cadre retiré = 2cfbe7e8a3)`).toBe(BASIS_LAGE[k]);
+      } else expect(sha(html), `${k} · ${v}`).toBe(BASIS_LAGE[k]);
     }
   });
   it("les mots d'aujourd'hui (le constat R51) : « erreichen 280,5 Std. das Ende der Kette nicht », « − 69 Std. · Engpass »", async () => {

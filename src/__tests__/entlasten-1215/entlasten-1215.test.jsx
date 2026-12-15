@@ -24,6 +24,10 @@ const WURZEL = path.resolve(HIER, "../../..");
 const lies = (f) => fs.readFileSync(path.join(WURZEL, f), "utf8");
 const SCHALTER = "hotfix:entlasten_1215";
 const BASIS_SHA = "2cfbe7e8a3";
+// REPRISE K8/9/12 (fusion reprise/pose-1215c, 15.12) : LeitstandPremium porte sous hotfix:lesbar_1215 (AN en prod) le cadre
+// R52 de la correction 8. Sa base devient 429a83a5f6 = 2cfbe7e8a3 + les seules lignes K8/9/12 de ce fichier (git diff
+// 2cfbe7e8a3 429a83a5f6 -- ce fichier : l'import lageRahmen, le cadre du héros, le clic sans écriture).
+const BASIS_FUER = { "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": "429a83a5f6" };
 const PROD = JSON.parse(fs.readFileSync(path.join(HIER, "fixtures/carte-prod-zpkey-plus5.json"), "utf8"));
 for (const k of ["hotfix:machbarkeit_paar_1215", "hotfix:lesbar_1215", "hotfix:regler_messung_1215"]) PROD[k] = "an";
 const AUS_WERTE = [undefined, "aus", "AN", ""];
@@ -42,9 +46,9 @@ afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 // La version de la base d'un fichier, posée à côté de lui (ses imports relatifs restent justes), effacée à la fin.
 const KOPIEN = [];
 let gitOk = true;
-try { execFileSync("git", ["cat-file", "-e", BASIS_SHA + "^{commit}"], { cwd: WURZEL, stdio: "ignore" }); } catch { gitOk = false; }
+try { for (const x of [BASIS_SHA, ...Object.values(BASIS_FUER)]) execFileSync("git", ["cat-file", "-e", x + "^{commit}"], { cwd: WURZEL, stdio: "ignore" }); } catch { gitOk = false; }
 function basisKopie(rel) {
-  const alt = execFileSync("git", ["show", `${BASIS_SHA}:${rel}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+  const alt = execFileSync("git", ["show", `${BASIS_FUER[rel] || BASIS_SHA}:${rel}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
   const ext = path.extname(rel);
   const ziel = path.join(WURZEL, path.dirname(rel), `.basis-entlasten-${process.pid}-${path.basename(rel, ext)}${ext}`);
   fs.writeFileSync(ziel, alt);

@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { SOLL_QUELLEN, bedingungenMessen, bedingungsEinsaetze, sollJeGlied, frische, frischeText } from "../stundenKette.js";
-import { REGEL_ANKER } from "../anker.js";
+import { REGEL_ANKER } from "../anker.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js";
 import { katalogProfileFuerRegel } from "../stand.js";
 import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt, gliedAnzeige } from "./kette.js";
 import { wahrheitAn } from "../kettePremium/wahrheit.js";
@@ -175,7 +175,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
   };
   const option = (a, o, i) => {
     const anker = REGEL_ANKER[a.regel];
-    if (anker && a.erste && a.erste.id != null) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
+    if (anker && a.erste && a.erste.id != null && !lesbarAn()) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
     if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null });
   };
   const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
