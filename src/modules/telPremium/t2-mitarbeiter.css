@@ -1,1 +1,206 @@
-/* TEL-PREMIUM 1215 · T2 (écrans Mitarbeiter) — fichier de T2. Chaque règle dans @media (max-width: 40rem), préfixée html[data-tel-premium]. N’utiliser que les jetons --tp-* et classes de T1. */
+/* ============================================================
+   TEL-PREMIUM 1215 · T2 · MITARBEITER-APP (couche téléphone), par-dessus basis.css et komponenten.css de T1.
+   Clé hotfix:telefon_premium_1215 → attribut data-tel-premium sur <html> (posé par T1).
+   Chaque règle : dans @media (max-width: 40rem) ET préfixée html[data-tel-premium].
+   T1 traite déjà .mx-top .mx-page .mx-card .mx-sec-h .mx-btn .mx-row .mx-fld .mx-sheet .mx-sh-* (non redéfinis ici).
+   T2 ajoute le spécifique des écrans MA : en-tête MaKopf (.mahead), titres et liens de section, rangées sur deux lignes,
+   petites cibles maison (.mx-btn.sm/.sm2, .mx-mini, .mx-ib0, croix de feuille, .mx-lnk, .mc-btn), boutons « full » isolés,
+   héros, textes d'aide, pied de feuille. Le préfixe est doublé (html[data-tel-premium][data-tel-premium]) là où une règle
+   maison « .maapp .x.y » passerait devant. Portée : .maapp et .ma-c2-hote (Einreichen / Suche / Antrag, posées hors de .maapp).
+   Jetons --tp-* de T1 uniquement. Aucun sélecteur d'écran de paie. Pas de px sauf 1px.
+   ============================================================ */
+
+@media (max-width: 40rem) {
+
+  /* ---------- 1. En-tête MA (MaKopf, .mahead) : compact, cibles 2.75rem ---------- */
+  html[data-tel-premium][data-tel-premium] .maapp .mahead {
+    padding: var(--tp-s2) var(--tp-rand) var(--tp-s1);
+    gap: var(--tp-s3);
+    background: var(--tp-grund);
+    border-bottom: 1px solid var(--tp-linie-leise);
+  }
+  html[data-tel-premium][data-tel-premium] .maapp .mahead .ma-gruss b {
+    font-size: var(--tp-fs-titel);
+    line-height: var(--tp-lh-titel);
+    font-weight: var(--tp-fw-titel);
+    letter-spacing: 0;
+    color: var(--tp-tinte);
+  }
+  html[data-tel-premium][data-tel-premium] .maapp .mahead :is(.mc-kw, .ma-gruss small) {
+    font-size: var(--tp-fs-notiz);
+    line-height: var(--tp-lh-notiz);
+    color: var(--tp-leise);
+  }
+  html[data-tel-premium][data-tel-premium] .maapp .mahead .nbell-wrap .nbell,
+  html[data-tel-premium][data-tel-premium] .maapp .mahead-r > .iconbtn.ma-avatar {
+    width: var(--tp-ziel);
+    height: var(--tp-ziel);
+  }
+
+  /* ---------- 2. Titres de section : titre / note / lien texte ---------- */
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sec-h {
+    padding-left: var(--tp-s1);
+    padding-right: var(--tp-s1);
+    align-items: baseline;
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sec-h h3 {
+    font-size: var(--tp-fs-untertitel);
+    line-height: var(--tp-lh-titel);
+    font-weight: var(--tp-fw-titel);
+    letter-spacing: 0;
+    color: var(--tp-tinte);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sec-h small {
+    font-size: var(--tp-fs-notiz);
+    color: var(--tp-leise);
+    font-weight: var(--tp-fw-text);
+  }
+  /* « Alle », « Mehr » : lien texte en or du TEXTE (AA), zone tactile 2.75rem sans pousser la ligne. */
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sec-h .mx-r {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tp-ziel);
+    margin-top: calc(var(--tp-s3) * -1);
+    margin-bottom: calc(var(--tp-s3) * -1);
+    color: var(--tp-gold-text);
+    font-weight: var(--tp-fw-mittel);
+  }
+
+  /* ---------- 3. Héros « Heute » et cartes MA ---------- */
+  html[data-tel-premium][data-tel-premium] .maapp .mx-hero {
+    border-radius: var(--tp-r-gross);
+  }
+  html[data-tel-premium][data-tel-premium] .maapp .mx-hero h2 {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--tp-fw-titel);
+    line-height: var(--tp-lh-titel);
+  }
+  /* Une carte qui ne contient qu'une liste : la liste porte son propre rythme (pas de double marge). */
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-card:has(> :is(.mx-rows, .mx-row):only-child) {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* ---------- 4. Rangées et tâches : libellé et note sur une ou deux lignes ---------- */
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-rows > .mx-row + .mx-row {
+    border-top: 1px solid var(--tp-linie-leise);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) :is(.mx-row, .mx-task, .mx-mat, .mx-ntf) .mx-tx b {
+    font-size: var(--tp-fs-text);
+    line-height: var(--tp-lh-titel);
+    font-weight: var(--tp-fw-titel);
+    color: var(--tp-tinte);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) :is(.mx-row, .mx-task, .mx-mat, .mx-ntf) .mx-tx small {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    margin-top: 0.125rem;
+    font-size: var(--tp-fs-notiz);
+    line-height: var(--tp-lh-notiz);
+    color: var(--tp-leise);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-row .mx-ri {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--tp-r);
+    color: var(--tp-gold-text);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-tic {
+    border-radius: var(--tp-r);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) :is(.mx-card, .mx-row, .mx-tx, .mx-sh-b) {
+    min-width: 0;
+  }
+
+  /* ---------- 5. Petites cibles maison → 2.75rem ---------- */
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) :is(.mx-btn, .mc-btn) {
+    height: auto;
+    min-height: var(--tp-ziel);
+    border-radius: var(--tp-r);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-btn:is(.sm, .sm2) {
+    min-height: var(--tp-ziel);
+    padding-left: var(--tp-s4);
+    padding-right: var(--tp-s4);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-mini {
+    height: auto;
+    min-height: var(--tp-ziel);
+    padding: 0 var(--tp-s3);
+    border-radius: var(--tp-r);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) :is(.mx-ib0, .mx-sh-h .mx-x) {
+    width: var(--tp-ziel);
+    height: var(--tp-ziel);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-lnk {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tp-ziel);
+    color: var(--tp-gold-text);
+    font-weight: var(--tp-fw-mittel);
+    text-underline-offset: 0.2em;
+  }
+  html[data-tel-premium][data-tel-premium] .maapp [class^="zwma"] :is(button, a) {
+    min-height: var(--tp-ziel);
+  }
+  /* Bouton « full » secondaire posé seul dans une carte ou la page : largeur du contenu.
+     Les pieds de feuille (.mx-sh-f) et l'action principale (.pri, .gold) gardent la pleine largeur (pouce). */
+  html[data-tel-premium][data-tel-premium] .maapp :is(.mx-card, .mx-page) > .mx-btn.full:not(.pri, .gold) {
+    width: auto;
+    align-self: flex-start;
+    padding-left: var(--tp-s5);
+    padding-right: var(--tp-s5);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-btn.line {
+    background: var(--tp-flaeche);
+    color: var(--tp-tinte);
+    box-shadow: inset 0 0 0 1px var(--tp-linie);
+  }
+
+  /* ---------- 6. Textes d'aide : calmes, plus de murs en gras ---------- */
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) :is(.mx-hint2, .mx-lead, .mx-none) {
+    font-size: var(--tp-fs-notiz);
+    line-height: var(--tp-lh-text);
+    color: var(--tp-leise);
+  }
+  html[data-tel-premium][data-tel-premium] .maapp .mx-lead {
+    margin-left: var(--tp-s1);
+    margin-right: var(--tp-s1);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-info {
+    border-radius: var(--tp-r);
+    padding: var(--tp-s3) var(--tp-s4);
+    line-height: var(--tp-lh-text);
+  }
+
+  /* ---------- 7. Feuilles : titre net, pied au-dessus de la zone sûre ---------- */
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sh-h {
+    padding: var(--tp-s3) var(--tp-s4) var(--tp-s2);
+    gap: var(--tp-s3);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sh-h .mx-tx b {
+    font-size: var(--tp-fs-untertitel);
+    line-height: var(--tp-lh-titel);
+    font-weight: var(--tp-fw-titel);
+    text-wrap: balance;
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sh-h .mx-tx small {
+    font-size: var(--tp-fs-notiz);
+    line-height: var(--tp-lh-notiz);
+    font-weight: var(--tp-fw-text);
+    color: var(--tp-leise);
+  }
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sh-f {
+    padding-top: var(--tp-s3);
+    padding-bottom: calc(var(--tp-s4) + env(safe-area-inset-bottom, 0rem));
+    border-top: 1px solid var(--tp-linie-leise);
+  }
+}
