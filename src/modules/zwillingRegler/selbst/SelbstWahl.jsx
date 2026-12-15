@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZpStil } from "../premium/Teile.jsx";
-import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js";
+import { selbstAn, selbstPorten, SELBST_STUFEN, SELBST_BEREICHE, SELBST_TEXT as T, vorschauSatz, selbstSchalterListe } from "./selbst.js"; import { stufe5An } from "../stufe5/stand.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz as katalogSatzHeute } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js"; const katalogSatz = (v, a) => (chiffresReglerAn() ? katalogSatzKlar : katalogSatzHeute)(v, a);   // hotfix:chiffres_regler_1215 : « N Aktionen im Katalog » (AUS : la phrase d'aujourd'hui)
 // Les inscriptions des fenêtres (convention de l'interface AUTO-1214) : chaque fenêtre pose src/modules/<module>/autopilot*/selbst.js,
 // qui appelle selbstSchalterRegistrieren(...) à son chargement. Chargées ici une fois, avec la page (aucune autre lecture).
 import.meta.glob("../../*/autopilot*/selbst.js", { eager: true });

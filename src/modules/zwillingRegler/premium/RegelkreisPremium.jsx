@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText, GLIEDER } from "../etape4/profilRegelkreis.js";
 import { Zp, ZpKarte, ZpKopf, ZpKette, ZpStatus, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpAbschnitt, ZpLeer, ZpFuss, ZpChips, ZpChip } from "./Teile.jsx";
-import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js";
+import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js"; import { chiffresReglerAn } from "../../../lib/hotfixChiffresRegler1215.js";   /* hotfix:chiffres_regler_1215 : l'unité écrite « Std. » dans la source (AUS : le code « h », que einheitText rend déjà « Std. ») */
 
 const ZIEL = { erreicht: "ok", abweichung: "gefahr", nicht_gemessen: "ungemessen", nicht_messbar: "offen" };
 const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "nicht gemessen", nicht_messbar: "noch nicht messbar" };
@@ -21,8 +21,8 @@ const menge = (x) => (x.stunden != null ? `${x.geschaetzt ? "≈ " : ""}${zpStun
 export default function RegelkreisPremium({ r, drole, geh }) {
   const offen = r.ziele.filter((x) => x.stand === "abweichung").length;
   const held = !r.gelesen ? { wert: null }
-    : r.faelle === 0 ? { wert: "0", einheit: "h", label: tt("nichts blockiert"), ton: "ok" }
-    : r.stunden != null ? { wert: zpStunden(r.stunden), einheit: "h", ungefaehr: r.geschaetzt, ton: r.stunden > 0 ? "gefahr" : "ok", label: `${tt("blockiert an deinem Glied")}${r.geschaetzt ? ` · ${tt("geschätzt")}` : ""}` }
+    : r.faelle === 0 ? { wert: "0", einheit: chiffresReglerAn() ? STD : "h", label: tt("nichts blockiert"), ton: "ok" }
+    : r.stunden != null ? { wert: zpStunden(r.stunden), einheit: chiffresReglerAn() ? STD : "h", ungefaehr: r.geschaetzt, ton: r.stunden > 0 ? "gefahr" : "ok", label: `${tt("blockiert an deinem Glied")}${r.geschaetzt ? ` · ${tt("geschätzt")}` : ""}` }
     : { wert: String(r.faelle), label: tt(r.faelle === 1 ? "offener Fall" : "offene Fälle"), ton: "warn" };
   const eigen = new Set(r.glieder || []);
   const kette = eigen.size ? Object.entries(GLIEDER).map(([key, g]) => ({ id: key, nr: g.nr, name: tt(g.name), ich: eigen.has(key),
