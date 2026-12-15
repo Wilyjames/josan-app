@@ -126,7 +126,9 @@ out += `export function planspielStarten(wurzel, app) {\n  if (window.PL_BEREIT 
 out += `  window.PL_DATEI = { ${Object.entries(dateien).map(([k, v]) => `${JSON.stringify(k)}: ${js(v)}`).join(",\n    ")} };\n`;
 out += `  window.PL_GEN = ${js(gen)};\n`;
 // la liste des valeurs de la maquette ≠ prod (audit/verboten-1215.json) : dans l'app, toute phrase qui en porte une est retirée
-out += `  window.PL_VERBOTEN = ${js(JSON.parse(r("audit/verboten-1215.json")).eintraege.map((e) => e.muster))};\n`;
+// sans lookbehind dans le code livré (Safari iOS < 16.4) : un « (?<!X) » de tête devient { m, nicht: [X] }, vérifié par p1b-app
+const ohneLookbehind = (muster) => { const nicht = []; let m = String(muster), x; while ((x = /^\(\?<!((?:[^()\\]|\\.)*)\)/.exec(m))) { nicht.push(x[1].replace(/\\(.)/g, "$1")); m = m.slice(x[0].length); } if (/\(\?<[=!]/.test(m)) throw new Error(`lookbehind non convertible : ${muster}`); return nicht.length ? { m, nicht } : m; };
+out += `  window.PL_VERBOTEN = ${js(JSON.parse(r("audit/verboten-1215.json")).eintraege.map((e) => ohneLookbehind(e.muster)))};\n`;
 // dans l'app : les tailles des scripts sur l'échelle --fs-*, et leur mémoire locale sous le préfixe admis « app: » (sammler.js ERLAUBTE_PREFIXE)
 const appSkript = (t) => appSchrift(t).replace(/"planspiel-motor-1215c"/g, '"app:planspiel-1215:motor"').replace(/"planspiel-seite-1215"/g, '"app:planspiel-1215:seite"');
 // H4 ⑤ (garde-ecran) : un « || 0 » / « ?? 0 » de ces scripts n'est jamais un affichage — relu ligne à ligne le 15.12 (géométrie du dessin,

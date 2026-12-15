@@ -25,11 +25,14 @@
     [/\bSakra vor Ort\b/g, "SAKRA der Schicht"], [/gilt nie als erreicht/g, "wird in der App gemessen"], [/holt den Auftrag, zieht Bilanz/g, "Projekte und ihr Soll"]];
   const worte = (s) => (typeof s === "string" ? WORTE.reduce((t, [re, w]) => t.replace(re, w), s) : s);
   // une phrase de l'Übungswelt (chiffres inventés) n'a rien à faire dans l'app
-  const ohneUebung = (s) => (typeof s === "string" ? s.split(/(?<=[.!?])\s+/).filter((x) => !/Übungswelt|\(erfunden\)/.test(x)).join(" ") : s);
+  const ohneUebung = (s) => (typeof s === "string" ? s.replace(/([.!?])\s+/g, "$1\n").split("\n").filter((x) => !/Übungswelt|\(erfunden\)/.test(x)).join(" ") : s);
   // les valeurs de la maquette qui diffèrent de la prod (audit) : la phrase qui en porte une est retirée ; tout retiré → NG
-  const VB = [...(window.PL_VERBOTEN || []), "Übungswelt", "\\(erfunden\\)"].map((m) => { try { return new RegExp(m); } catch { return null; } }).filter(Boolean);
-  const verboten = (t) => VB.some((re) => re.test(t));
-  const ohneVerboten = (s) => { if (typeof s !== "string" || !verboten(s)) return s; const r = s.split(/(?<=[.!?:;])\s+|\n+| · /).filter((x) => !verboten(x)).join(" ").trim(); return r && !verboten(r) ? r : NG; };
+  // un motif est une chaîne, ou { m, nicht } : « nicht » = ce qui ne doit PAS précéder (l'ancien lookbehind de tête, sorti par app-bauen :
+  //  pas de lookbehind dans le code livré, Safari iOS < 16.4 ne le compile pas — banc src/__tests__/hf-ios)
+  const VB = [...(window.PL_VERBOTEN || []), "Übungswelt", "\\(erfunden\\)"].map((x) => { const m = typeof x === "string" ? x : x && x.m; const nicht = (x && x.nicht) || []; try { return { re: new RegExp(m, "g"), nicht }; } catch { return null; } }).filter(Boolean);
+  const trifft = ({ re, nicht }, t) => { re.lastIndex = 0; let m; while ((m = re.exec(t))) { const vor = t.slice(0, m.index); if (!nicht.some((n) => vor.endsWith(n))) return true; if (!m[0]) re.lastIndex += 1; } return false; };
+  const verboten = (t) => VB.some((v) => trifft(v, String(t)));
+  const ohneVerboten = (s) => { if (typeof s !== "string" || !verboten(s)) return s; const r = s.replace(/([.!?:;])\s+/g, "$1\n").split(/\n+| · /).filter((x) => !verboten(x)).join(" ").trim(); return r && !verboten(r) ? r : NG; };
   const ohneZahl = (s) => (typeof s === "string" ? ohneVerboten(worte(s)).replace(MENGE, NG) : s);
   /** Un panneau rendu par la MAQUETTE (Einstellen, visites) : chaque nœud de texte sans quantité non lue ; `.pl-echt` = lu dans l'app. */
   function textOhneZahl(el) {
