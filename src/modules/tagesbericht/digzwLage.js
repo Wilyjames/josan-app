@@ -1,7 +1,7 @@
 // Z1 · HOTFIX 4 (13.12.2026) — les Lagen (fonctions PURES) de chaque onglet du « Digitaler Zwilling » (clé zwilling:digzw_premium_1213).
 // Rendues par components/DigZwLage.jsx avec le langage commun zwillingRegler/premium/Lage.jsx. Banc : __tests__/hotfix-digzw-1213.test.jsx.
 // Ce qui n'est pas lu est « nicht gemessen » (wert null), jamais 0.
-import { tonVon } from "../zwillingRegler/premium/ton.js"; import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx"; import { teamStunden, offenText } from "../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 : « Stunden » sans heure saisie → nicht gemessen (AUS : hier) */
+import { tonVon } from "../zwillingRegler/premium/ton.js"; import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx"; import { teamStunden, offenText } from "../../lib/hotfixZahlen1215.js"; import { uebersichtOffenText } from "../../lib/hotfixRest1215.js";   /* Z 15.12 hotfix:zahlen_1215 : « Stunden » sans heure saisie → nicht gemessen (AUS : hier) */
 
 const zahl = (n) => (n === null || n === undefined ? null : Number(n).toLocaleString("de-DE"));
 const prozent = (q) => (q === null || q === undefined || Number.isNaN(Number(q)) ? null : `${Math.round(Number(q) * 100)} %`);
@@ -40,7 +40,7 @@ export function uebersichtLage(d, gesten = {}) {
     : !n ? "Heute ist noch kein Bericht fällig"
     : fehlen > 0 ? `${ab} von ${n} Berichten von heute sind da`
     : `Alle ${n} Berichte von heute sind da`;
-  const statusText = ton === "rot" ? "Handeln: Vertretung fehlt" : ton === "orange" ? (offen ? `${offen} ${wort(offen, "Tag", "Tage")} offen im Zeitraum` : `${fehlen} heute noch offen`)
+  const statusText = ton === "rot" ? "Handeln: Vertretung fehlt" : ton === "orange" ? (offen ? uebersichtOffenText(g, offen, `${offen} ${wort(offen, "Tag", "Tage")} offen im Zeitraum`) : `${fehlen} heute noch offen`)   /* REPRISE 15.12 hotfix:rest_1215 (R26/R53) : les jours déjà dus séparés d'aujourd'hui (AUS : le texte d'hier) */
     : ton === "ok" ? "Alles erfasst" : "Noch nichts gemessen";
   const haupt = ung && ung.heute > 0 && gesten.vertretung ? { label: "Vertretung regeln", onClick: gesten.vertretung, anker: "digzw.haupt" }
     : ungelesen.length && gesten.lesen ? { label: `Nächsten Bericht lesen · ${ungelesen[0].name}`, onClick: () => gesten.lesen(ungelesen[0].profil_id), anker: "digzw.haupt" }
