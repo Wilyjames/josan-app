@@ -73,7 +73,7 @@ function codes(name) {
 // ---------------------------------------------------------------- navigateur
 async function seiteOeffnen(browser, { width, height, dunkel }) {
   const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: dunkel ? "dark" : "light", deviceScaleFactor: 1 });
-  const page = await ctx.newPage(); const fehler = [];
+  const page = await ctx.newPage(); page.setDefaultTimeout(180000); const fehler = [];
   page.on("console", (m) => { if (m.type() === "error") fehler.push(m.text()); });
   page.on("pageerror", (e) => fehler.push("pageerror: " + e.message));
   await page.route("https://cdn.jsdelivr.net/**", (r) => { const f = Object.keys(THREE_DATEIEN).find((x) => r.request().url().endsWith(x)); return f ? r.fulfill({ path: path.join(CDN, f), contentType: "text/javascript" }) : r.abort(); });
@@ -121,7 +121,7 @@ async function sammeln(page) {
   await new Promise((r) => server.listen(PORT, r));
   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   const fehler = [], captures = [];
-  const cap = async (page, name) => { const p = path.join(AUS, name); await page.screenshot({ path: p }); captures.push(p); };
+  const cap = async (page, name) => { const p = path.join(AUS, name); await page.screenshot({ path: p, timeout: 180000 }); captures.push(p); };
 
   // --- 1440 sombre : données, FPS, vue Abhängigkeiten
   const H = await seiteOeffnen(browser, { width: 1440, height: 900, dunkel: true });

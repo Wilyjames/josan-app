@@ -117,6 +117,10 @@
   function bogen(a, b, o = {}) { const mid = a.clone().add(b).multiplyScalar(0.5); mid.y = Math.max(a.y, b.y) + (o.hoehe ?? a.distanceTo(b) * 0.3); const k = new (T().QuadraticBezierCurve3)(a, mid, b); const l = new (T().Line)(new (T().BufferGeometry)().setFromPoints(k.getPoints(40)), lmat(o.farbe || "zw-gold", o)); if (o.gestrichelt) l.computeLineDistances(); return l; }
   function linie(pts, c, o = {}) { const l = new (T().Line)(new (T().BufferGeometry)().setFromPoints(pts), lmat(c, o)); if (o.gestrichelt) l.computeLineDistances(); return l; }
   function kanten(geo, c, o = {}) { const l = new (T().LineSegments)(new (T().EdgesGeometry)(geo), lmat(c, o)); if (o.gestrichelt) l.computeLineDistances(); return l; }
+  // InstancedMesh : une seule mesh pour n petites boîtes identiques (budget de la ville) ; p = [x, y, z, sy?]
+  function inst(geo, mat, punkte) { const im = new (T().InstancedMesh)(geo, mat, punkte.length); const o = new (T().Object3D)(); punkte.forEach((q, i) => { o.position.set(q[0], q[1], q[2]); o.scale.set(1, q[3] || 1, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); im.instanceMatrix.needsUpdate = true; return im; }
+  // fusion de segments de lignes en un seul LineSegments
+  function segmente(paare, c, o = {}) { const pos = []; paare.forEach(([a, b]) => pos.push(a.x, a.y, a.z, b.x, b.y, b.z)); const geo = new (T().BufferGeometry)(); geo.setAttribute("position", new (T().Float32BufferAttribute)(pos, 3)); const l = new (T().LineSegments)(geo, lmat(c, o)); if (o.gestrichelt) l.computeLineDistances(); return l; }
   const L = (gr, html, x, y, z, o) => { const l = Z.label(html, x, y, z, o); gr.add(l); return l; };
   const gold = (rid) => (A && A.goldwert ? A.goldwert(rid) : null);
   const periode = (rid) => { const g = gold(rid); return g ? g.periode : "nicht gelesen"; };
@@ -170,7 +174,7 @@
     // le faisceau, segment par segment : Historie grau · Rückblick Geister · diese Woche Gold · 28 Tage Gold durchsichtig · Vorschau verblassend
     const seg = (x0, x1, c, o = {}) => { const b = box(x1 - x0 - 0.12, 0.3, 1.3, c, o); b.position.set((x0 + x1) / 2, YB, ZB); return b; };
     const hist = new (T().Group)(); hist.add(seg(X(-12), X(-4), "z-nm", { deckkraft: 0.55 }));
-    for (let w = -12; w < -4; w += 1) { const t = box(0.08, 0.5, 1.0, "z-nm", { deckkraft: 0.7 }); t.position.set(X(w), YB + 0.3, ZB); hist.add(t); }
+    { const pk = []; for (let w = -12; w < -4; w += 1) pk.push([X(w), YB + 0.3, ZB]); hist.add(inst(new (T().BoxGeometry)(0.08, 0.5, 1.0), M("z-nm", { deckkraft: 0.7 }), pk)); }
     mk(hist, "zeit.historie");
     L(G, "<b>Historie</b><br><span class=\"grau\">12 Wochen · nicht gelesen</span>", X(-8), YB + 2.0, ZB, { k: "zeit.historie", lod: 2, cls: "t" });
 
@@ -206,8 +210,8 @@
     const vor = new (T().Group)();
     const stufen = 6; for (let i = 0; i < stufen; i += 1) { const a = 5 + ((W_ENDE - 5) * i) / stufen, b = 5 + ((W_ENDE - 5) * (i + 1)) / stufen; vor.add(seg(X(a), X(b), "zw-gold", { deckkraft: 0.26 - i * 0.035, leucht: farbe("zw-gold"), leuchtStaerke: 0.4 })); }
     const tickGeo = new (T().BoxGeometry)(0.05, 0.32, 0.8), tickMat = M("zw-gold", { deckkraft: 0.35, leucht: farbe("zw-gold"), leuchtStaerke: 0.4 });
-    for (let w = 6; w <= 52; w += 1) { const t = new (T().Mesh)(tickGeo, tickMat); t.position.set(X(w), YB + 0.3, ZB); vor.add(t); }
-    MONATE.forEach(([m, w]) => { const t = box(0.07, 0.8, 1.1, "zw-gold", { deckkraft: 0.55, leucht: farbe("zw-gold"), leuchtStaerke: 0.6 }); t.position.set(X(w), YB + 0.45, ZB); vor.add(t); });
+    { const pk = []; for (let w = 6; w <= 52; w += 1) pk.push([X(w), YB + 0.3, ZB]); vor.add(inst(tickGeo, tickMat, pk)); }
+    vor.add(inst(new (T().BoxGeometry)(0.07, 0.8, 1.1), M("zw-gold", { deckkraft: 0.55, leucht: farbe("zw-gold"), leuchtStaerke: 0.6 }), MONATE.map(([, w]) => [X(w), YB + 0.45, ZB])));
     const ende = box(0.14, 1.6, 1.3, "zw-gold", { deckkraft: 0.6, leucht: farbe("zw-gold"), leuchtStaerke: 0.8 }); ende.position.set(X(W_ENDE), YB + 0.6, ZB); vor.add(ende);
     mk(vor, "zeit.vorschau");
     [["Feb", 7], ["Apr", 15.4], ["Jul", 28.4], ["Okt", 41.6]].forEach(([m, w]) => L(G, m, X(w), YB + 1.15, ZB + 0.3, { k: "zeit.vorschau", lod: 5, cls: "klein" }));
@@ -311,7 +315,7 @@
       const setz = (t) => { const a = t * d.tempo * Math.PI * 2; licht.position.set(x + Math.cos(a) * d.r, d.y, z + Math.sin(a) * d.r); };
       setz(0.2); if (!Z.ruhig()) Z.tick((dt, t) => setz(t));
       mk(g, id);
-      L(G, `<b>${esc(sp.t)} · ${esc(sp.takt)}</b> <span class="grau">· Totzeit ${esc(sp.warte)}</span>`, x - d.r - 3.2, d.y, z, { k: id, lod: 3, cls: "t" });
+      L(G, `<b>${esc(sp.t)} · ${esc(sp.takt)}</b> <span class="grau">· Totzeit ${esc(sp.warte)}</span>`, x + d.r + 2.6, d.y, z, { k: id, lod: 4, cls: "klein" });
     });
     // la cinquième boucle (lernt jeden Monat) est dessinée par la couche Kern (rk.lernen) : ici seulement bezug().
   }
@@ -322,22 +326,23 @@
     // voie d'essai, du simulateur commun jusqu'au dernier atelier
     const gleis = Z.gleis([[GX, 2.4], [GX, HUB.z]], { farbe: "#C9D2DE" }); G.add(gleis);
     G.add(Z.boden(111.2, 1.2, 7.6, HUB.z + 1.8, "#151B23"));
-    L(G, "Und wenn?", SX + 3.2, 7.2, 22, { cls: "gross", lod: 1 });
+    L(G, "Und wenn?", SX + 2.6, 10.5, 16, { cls: "gross", lod: 1 });
     // le simulateur commun (Anschluss 4) : coupole de verre ; couronne pointillée = « eine Kopie der Minute », pas programmée
     const a4 = anschluss4(), hub = new (T().Group)();
     const kuppel = new (T().Mesh)(new (T().SphereGeometry)(1.7, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M("#BDEBFF", { deckkraft: 0.28, leucht: "#7FB8D8", leuchtStaerke: 0.35, metall: 0.2, rau: 0.15 })); kuppel.position.set(HUB.x, 0.1, HUB.z); hub.add(kuppel);
     const sockelK = kanten(new (T().CylinderGeometry)(1.72, 1.72, 0.25, 28, 1, true), "#C9D2DE", { deckkraft: 0.8 }); sockelK.position.set(HUB.x, 0.2, HUB.z); hub.add(sockelK);
-    for (let i = 0; i < 5; i += 1) { const m = box(0.36, 0.2 + (i % 3) * 0.18, 0.36, "#DDE6F2", { deckkraft: 0.45, leucht: "#AFC3DD", leuchtStaerke: 0.4 }); m.position.set(HUB.x - 0.7 + (i % 3) * 0.7, 0.25, HUB.z - 0.4 + Math.floor(i / 3) * 0.8); hub.add(m); }
+    { const pk = []; for (let i = 0; i < 5; i += 1) { const h = 0.2 + (i % 3) * 0.18; pk.push([HUB.x - 0.7 + (i % 3) * 0.7, 0.15 + h / 2, HUB.z - 0.4 + Math.floor(i / 3) * 0.8, h]); } hub.add(inst(new (T().BoxGeometry)(0.36, 1, 0.36), M("#DDE6F2", { deckkraft: 0.45, leucht: "#AFC3DD", leuchtStaerke: 0.4 }), pk)); }
     const krone = []; for (let i = 0; i <= 48; i += 1) { const a = (i / 48) * Math.PI * 2; krone.push(Z.V(HUB.x + Math.cos(a) * 2.3, 2.15, HUB.z + Math.sin(a) * 2.3)); }
     hub.add(linie(krone, a4 === "an" ? "zw-gold" : "#C9D2DE", { gestrichelt: a4 !== "an", deckkraft: 0.95 }));
     mk(hub, "uw.kopie");
-    L(G, `<b>Ein Simulator · Anschluss 4</b><br><span class="${a4 === "an" ? "ok" : "grau"}">${a4 === "an" ? "eine Kopie" : "gleiche Kopie: noch nicht programmiert"}</span>`, HUB.x - 4.2, 3.2, HUB.z - 1.5, { k: "uw.kopie", lod: 2, cls: "t" });
+    L(G, `<b>Ein Simulator · Anschluss 4</b><br><span class="${a4 === "an" ? "ok" : "grau"}">${a4 === "an" ? "eine Kopie" : "gleiche Kopie: noch nicht programmiert"}</span>`, HUB.x + 2.4, 1.0, HUB.z, { k: "uw.kopie", lod: 3, cls: "t" });
     // la geste « Und wenn? » sur chaque bande de module : panneau au départ de la voie
     const geste = new (T().Group)(); geste.add(Z.mast(GX - 1.0, 1.3, 1.6, "#8A94A3"));
     const tafel = box(0.9, 0.5, 0.08, "zw-gold", { leucht: farbe("zw-gold"), leuchtStaerke: 0.7 }); tafel.position.set(GX - 1.0, 1.75, 1.3); geste.add(tafel);
     mk(geste, "uw.geste");
-    L(G, "Geste „Und wenn?“", GX - 1.0, 2.5, 1.3, { k: "uw.geste", lod: 4, cls: "klein" });
+    L(G, "Geste „Und wenn?“", GX + 2.0, 1.0, 1.3, { k: "uw.geste", lod: 5, cls: "klein" });
 
+    const MINI_GEO = new (T().BoxGeometry)(0.36, 1, 0.36), MINI_MAT = M("#DDE6F2", { deckkraft: 0.5, leucht: "#AFC3DD", leuchtStaerke: 0.5 });
     SIM.forEach((s) => {
       const { x, z } = STATION(s), id = `uw.${s.n}`, gr = new (T().Group)();
       const [zst] = BAND[s.band];
@@ -346,14 +351,14 @@
       // pavillon de verre (simulation) ; à l'intérieur, une petite ville-maquette transparente
       const glas = Z.haus(x + 0.2, z, 2.6, 1.8, 1.7, { farbe: s.farbe, glas: true, deckkraft: 0.32 }); glas.position.y = 0.28; gr.add(glas);
       const rahmenK = kanten(new (T().BoxGeometry)(2.6, 1.7, 1.8), s.farbe, { deckkraft: 0.85 }); rahmenK.position.set(x + 0.2, 0.28 + 0.85, z); gr.add(rahmenK);
-      [[-0.7, -0.4, 0.5], [0, 0.35, 0.8], [0.7, -0.3, 0.35], [0.35, 0.45, 0.6]].forEach(([dx, dz, h]) => { const m = box(0.36, h, 0.36, "#DDE6F2", { deckkraft: 0.5, leucht: "#AFC3DD", leuchtStaerke: 0.5 }); m.position.set(x + 0.2 + dx, 0.28 + h / 2, z + dz); gr.add(m); });
+      gr.add(inst(MINI_GEO, MINI_MAT, [[-0.7, -0.4, 0.5], [0, 0.35, 0.8], [0.7, -0.3, 0.35], [0.35, 0.45, 0.6]].map(([dx, dz, h]) => [x + 0.2 + dx, 0.28 + h / 2, z + dz, h])));
       // lampe d'état : verbunden (grün) · teilweise (gelb) · isoliert (grau)
       gr.add(Z.mast(x + 1.65, z - 1.05, 2.4, "#8A94A3")); gr.add(Z.kugel(x + 1.65, 2.5, z - 1.05, 0.2, `z-${zst}`, { leuchtStaerke: zst === "nm" ? 0.5 : 1.8 }));
       mk(gr, id);
       // liaison au simulateur commun : pleine si verbunden, pointillée sinon (Anschluss 4)
       const arc = bogen(Z.V(x - 0.4, 2.0, z), Z.V(HUB.x, 1.9, HUB.z), { farbe: s.band === "ja" ? "zw-gold" : s.band === "teil" ? "z-zb" : "z-nm", gestrichelt: s.band !== "ja", hoehe: 1.2 + s.n * 0.35, deckkraft: s.band === "ja" ? 0.75 : 0.85 });
       mk(arc, id);
-      L(G, `<b>${s.n} · ${esc(s.kurz)}</b> <span style="color:${zst === "ok" ? "#3DDC97" : zst === "zb" ? "#FFB547" : "#8A94A3"}">●</span>`, x + 0.6, 3.0, z, { k: id, lod: 2, cls: "t" });
+      L(G, `${s.n} · ${esc(s.kurz)} <span style="color:${zst === "ok" ? "#3DDC97" : zst === "zb" ? "#FFB547" : "#8A94A3"}">●</span>`, x + 2.2, 1.0, z, { k: id, lod: 4, cls: "klein" });
     });
   }
 
@@ -365,12 +370,14 @@
       const ziele = s.beruehrt.map((k) => [k, Z.wo(k)]).filter(([, p]) => p);
       const kGeo = new (T().BoxGeometry)(3.0, 2.4, 3.0), kEdge = new (T().EdgesGeometry)(kGeo);
       const fill = M("zw-gold", { deckkraft: 0.1, leucht: farbe("zw-gold"), leuchtStaerke: 0.6 });
+      const pk = [], rahmen = [], boegen = [];
       ziele.forEach(([k, p]) => {
-        const cy = Math.max(1.2, p.y) + 1.8;
-        const geist = new (T().Mesh)(kGeo, fill); geist.position.set(p.x, cy, p.z); g.add(geist);
-        const rahmen = new (T().LineSegments)(kEdge, lmat("#FFF4D6", { gestrichelt: true, deckkraft: 0.95, strich: 0.35, luecke: 0.25 })); rahmen.computeLineDistances(); rahmen.position.copy(geist.position); g.add(rahmen);
-        g.add(bogen(Z.V(x - 0.4, 2.2, z), Z.V(p.x, cy + 1.2, p.z), { farbe: "#FFF4D6", gestrichelt: true, deckkraft: 0.55, hoehe: 3 }));
+        const cy = Math.max(1.2, p.y) + 1.8; pk.push([p.x, cy, p.z]);
+        const e = kEdge.attributes.position.array; for (let i = 0; i < e.length; i += 6) rahmen.push([Z.V(e[i] + p.x, e[i + 1] + cy, e[i + 2] + p.z), Z.V(e[i + 3] + p.x, e[i + 4] + cy, e[i + 5] + p.z)]);
+        const a0 = Z.V(x - 0.4, 2.2, z), b0 = Z.V(p.x, cy + 1.2, p.z), mid = a0.clone().add(b0).multiplyScalar(0.5); mid.y = Math.max(a0.y, b0.y) + 3;
+        const kp = new (T().QuadraticBezierCurve3)(a0, mid, b0).getPoints(30); for (let i = 1; i < kp.length; i += 1) boegen.push([kp[i - 1], kp[i]]);
       });
+      if (pk.length) { g.add(inst(kGeo, fill, pk)); g.add(segmente(rahmen, "#FFF4D6", { gestrichelt: true, deckkraft: 0.95, strich: 0.35, luecke: 0.25 })); g.add(segmente(boegen, "#FFF4D6", { gestrichelt: true, deckkraft: 0.55 })); }
       Z.kennung(g, id); G.add(g);
       const l1 = Z.label(`<b>Geisterstadt · ${esc(s.kurz)}</b><br><span class="klein">${ziele.length} Elemente berührt · nichts wird neu gerechnet</span>`, x - 1.0, 4.6, z, { k: id, lod: 2, cls: "t pill" });
       l1.visible = false; G.add(l1); labels.push(l1);
