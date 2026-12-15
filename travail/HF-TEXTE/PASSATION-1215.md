@@ -72,3 +72,38 @@ Détails : `tuiles-1214.md`, `lesbar-1215.md` (avant → après), captures dans 
 - Preuve AUS = base : un fichier de rendu temporaire joué dans un worktree de la base et dans la branche, comparaison des HTML, puis
   supprimé (chemins littéraux pour rm -rf).
 - Delta : les tests des dossiers touchés + ceux qui nomment les fichiers modifiés ; ne jamais modifier les sources pendant qu'il tourne.
+
+## Retours de la propriétaire (à garder)
+
+- « Des mots compréhensibles dans les tuiles » : pas de Glied, Totzeit, Lücke, Regelkreis, Engpass, Quelle, Soll, Median ni Beobachter
+  dans les tuiles ; sigles de fonction nommés ; arrondis lisibles (« 74 Tage », jamais « 1784,7 Std. » à côté de « Tage »).
+- « Les tuiles cliquables » : chaque chiffre est un `<button>` vers ce qu'il compte, par un chemin existant (onGehZu/GLIED_VIEW,
+  section de la page), sans appel réseau. S'il n'y a rien à ouvrir, le bouton est désactivé avec un title. Jamais vers la paie.
+
+## Pièges rencontrés
+
+- Ne jamais modifier les sources pendant qu'un delta tourne dans le même worktree : il faut l'arrêter et le relancer.
+- Kit zp : les jetons `--tbd-*` sont absents hors `.tb-modul[data-design]` ; il faut des valeurs de repli dans le CSS ajouté.
+- Spécificité : `.tb-modul[data-design] .tb-mz-zahl` l'emporte sur un sélecteur (0,2,1).
+- Les bancs à empreinte md5 dépendent de la date. Un rouge identique sur la base est hors diff (FUSION l'a corrigé en figeant l'horloge).
+- Ajouter une fiche de clé oblige à régénérer `schalterManifest.json` (`node scripts/messung-schalter-manifest.mjs`), sinon
+  messung-alles-1213 est rouge.
+- Un disque plein redémarre le worker. Supprimer les worktrees déjà poussés (chemins littéraux pour rm -rf).
+
+## Où je me suis arrêté · commande suivante · fusion
+
+- Arrêt après le RENDU du lot 3 (badbab92f4, tête fd3586b2d6, puis cette passation). Rien en cours, rien de non poussé.
+- Commande suivante : attendre le retour de DOK sur le lot 3. S'il veut une vérification sur une base plus récente :
+  `git worktree add -b z1/hf-lesbar-recheck <dossier> <base>`, puis `git cherry-pick badbab92f4`, et rejouer
+  `TZ=UTC npx vitest run src/__tests__/hf-lesbar-1215/` et la même chose en `TZ=Europe/Berlin`.
+- Conflits attendus à la fusion :
+  - `src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx` l. 27 (fin de la ligne `import { q6An }`), l. 136 (zahlFuss
+    du héros), l. 169 (`<small>` du maillon), l. 208 (Gewicht). AUTO-RES change la zone de la Kette en tête (`hotfix:kette_kopf_1215`).
+    Garder les deux : mes ajouts sont des fins de ligne sous `lesbarAn()`.
+  - `src/modules/zwillingRegler/messung/schalterManifest.json` : ne pas fusionner à la main, régénérer par le script après la fusion.
+
+## Tester vite
+
+- `TZ=UTC npx vitest run src/__tests__/hf-lesbar-1215/ src/__tests__/hf-lage/` puis la même chose en `TZ=Europe/Berlin`
+  (lot 3 : 18 cas ; lots 1-2 : 32 cas ; Chromium préinstallé).
+- Clé AUS = base : les cas « AUS (absente / aus / autre valeur) » des bancs ; pour l'octet près, comparer un rendu sur la base.
