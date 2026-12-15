@@ -26,6 +26,7 @@ const setzen = (karte) => _readFromFuerBank(karte);
 afterEach(() => { setzen({}); _zustandZuruecksetzen(); });
 const R = (C, p) => renderToStaticMarkup(createElement(C, p));
 const AUS_FORMEN = [{}, { [KEY]: "aus" }, { [KEY]: "ja" }];
+const DESIGN = { "tagesbericht:modul": "an", "tagesbericht:design": "an" };   // le cockpit design n'existe qu'avec la clé du module
 
 // ---------------------------------------------------------------- ① Mein Zwilling (Fokus)
 const DATEN = { heute: "2026-12-15", funktionen: [{ funktion_id: "f1", name: "Disposition Nord" }], schritte: [], auftraege: [], signale: [], schritte_gelesen: true };
@@ -98,7 +99,7 @@ describe("② Team-Cockpit : les offene Tage, déjà fällig ou d'aujourd'hui", 
     expect(teamOffenTeile(nov).heute).toBe(0);
   });
   it("cockpit design, clé AN : « davon 6 fällig, 2 heute noch möglich » et « ohne die 8 offenen Tage »", () => {
-    setzen({ [KEY]: "an", "tagesbericht:design": "an" });
+    setzen({ [KEY]: "an", ...DESIGN });
     const h = cockpit();
     expect(h).toContain("fehlende Einträge bis heute · davon 6 fällig, 2 heute noch möglich");
     expect(h).toContain("Tagen mit Zeit · ohne die 8\u00a0offenen Tage");
@@ -120,7 +121,7 @@ describe("② Team-Cockpit : les offene Tage, déjà fällig ou d'aujourd'hui", 
     expect(teamLesbarZusatz("stunden", voll)).toBe("");
   });
   it("clé AUS (trois formes), design et d'hier : l'écran d'hier à l'octet", () => {
-    for (const design of [{}, { "tagesbericht:design": "an" }]) {
+    for (const design of [{}, DESIGN]) {
       setzen({ ...design });
       const hier = cockpit();
       expect(hier).not.toContain("fällig");
