@@ -1,5 +1,22 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 04:20Z — LE PLANSPIEL, DÉFINITIF : UN SEUL GRAPHIQUE VIVANT (mots de la propriétaire)
+« Je veux un seul graphique qui fait vivre tout le jumeau : on y voit tout bouger et interagir, et un clic sur un élément renvoie vers l'écran qui existe déjà.
+Je retire donc de la page toutes les sections en listes et en tableaux : Abläufe, Module, Fähigkeiten, Und wenn en tableau. Il ne reste que le graphique vivant :
+- au centre, le jumeau : sa tour, l'anneau du Regelkreis et ses 7 organes ;
+- autour, la Kette der Stunde en ligne circulaire à 7 gares ;
+- les Abteilungen dans leurs bâtiments colorés, avec leurs lignes ;
+- les Abläufe en trains, les signaux en lumières qui remontent vers le jumeau ;
+- le lundi matin sur la frise du temps. »
+
+- C'est LA maquette à faire maintenant. Elle REMPLACE les pages en listes et en tableaux des concepts précédents.
+- Les données viennent uniquement de l'existant. Un clic ouvre l'écran existant. Les chiffres sont justes (méthode de l'entrée 03:45Z).
+- Temps annoncé à la propriétaire : maquette 1 jour ; dans l'app, 3 à 5 jours avec agents en parallèle :
+  - le graphisme ;
+  - le branchement des sources : Kette, dossiers d'Abläufe, signaux, état des organes, Abteilungen ;
+  - la vérification des chiffres, les captures en clair et en sombre, la pose.
+- Rien d'autre.
+
 ## 15.12 04:15Z — PRÉCISION DE LA PROPRIÉTAIRE SUR LE PLANSPIEL : « seulement un schéma interactif »
 - Elle veut UN SCHÉMA INTERACTIF qui représente le Zwilling déjà programmé, en tenant compte de TOUT ce qui est programmé. Son modèle visuel est sa maquette d'exemple : un réseau de lignes et de points, des couleurs d'état (Couvert / À confirmer), une bascule Réseau / Dépendances, une ligne du temps 16:00 → 17:00.
 - Elle ne comprend pas « plusieurs semaines ». Estimation revue par DOK : **environ 1 semaine** avec agents en parallèle, **maquette en 1 jour**.
