@@ -98,7 +98,7 @@ import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { vorschauHorizont } from "./vorschauAblauf.js";
-import { maPlanbar } from "../modules/verwaltung/logic.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js";
+import { maPlanbar } from "../modules/verwaltung/logic.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js"; import { paarAn, tageGemeinsam } from "./zwilling/paar1215.js";
 import { abwesenheitAm, schulungAm } from "../modules/einsatzsteuerung/logic.js";
 import { gehoertZuProjekt } from "../modules/projekte/logic.js";
 
@@ -341,7 +341,7 @@ export function bedarfsprognose({
     const codes = new Set();
     for (const t of tage) for (const c of t.bedarf.keys()) codes.add(c);
 
-    for (const code of [...codes].sort()) {
+    const kwAb1215 = zeilen.length; for (const code of [...codes].sort()) {
       let bedarf = 0, kapazitaet = 0, unsicher = 0;
       const ausgenommen = new Map();   // personne → { grund, tage[] }
       const unsicherListe = new Map();
@@ -451,7 +451,7 @@ export function bedarfsprognose({
         // sur une source muette n'est pas un déficit mesuré.
         gemessen: fehlendeQuellen.length === 0,
       });
-    }
+    } if (paarAn()) tageGemeinsam(zeilen.slice(kwAb1215), tage, BEDARF_TEXT);   // hotfix:machbarkeit_paar_1215 : une personne une fois par jour, toutes fonctions confondues
   }
   // La prévision ne porte aucune trace du Datencenter aujourd'hui : il sert à
   // la Vorschau d'une échéance (la réception d'une pièce), pas au comptage

@@ -22,7 +22,7 @@
 import { schalterAn } from "./schalterKarte.js";
 import { qualifikationFuer } from "./planungsAssistent.js";
 import { funktionsSchluessel } from "./funktionen.js";
-import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
+import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js"; import { paarAn } from "./zwilling/paar1215.js";
 
 export const HF_ABDECKUNG_SCHALTER = "hotfix:abdeckung_1214";
 
@@ -41,8 +41,8 @@ export function nurNichtGeprueft(urteil) {
  *  (Bedarf − einsetzbar − unsicher), par fonction, et les Personentage par motif (exclus / unsicher). */
 export function wocheSicherZaehlen(w, z) {
   const u = Array.isArray(z.unsicher) ? z.unsicher.length : Number(z.unsicher) || 0;
-  const s = Math.max(0, (Number(z.bedarf) || 0) - (Number(z.kapazitaet) || 0) - u);
-  w.defizitSicher = (w.defizitSicher || 0) + s;
+  const s = paarAn() && Number.isFinite(z.defizitSicher1215) ? z.defizitSicher1215 : Math.max(0, (Number(z.bedarf) || 0) - (Number(z.kapazitaet) || 0) - u);
+  w.defizitSicher = (w.defizitSicher || 0) + s; if (paarAn() && z && z.detail && Number.isFinite(z.detail.geteilt)) w.geteilt = Math.max(w.geteilt || 0, z.detail.geteilt);
   if (!w.funktionenSicher) w.funktionenSicher = [];
   if (s > 0) {
     w.funktionenSicher.push({ funktion: z.funktionKurz || z.funktion, code: z.funktion || null, defizit: s });
@@ -53,7 +53,7 @@ export function wocheSicherZaehlen(w, z) {
   for (const [g, n] of Object.entries(d.nachGrund || {})) w.nachGrund[g] = (w.nachGrund[g] || 0) + (Number(n) || 0);
   w.unsicherGrund = { ...(w.unsicherGrund || {}) };
   for (const x of Array.isArray(d.unsicher) ? d.unsicher : []) {
-    if (x && x.grund) w.unsicherGrund[x.grund] = (w.unsicherGrund[x.grund] || 0) + (Array.isArray(x.tage) ? x.tage.length : 1);
+    if (x && x.grund && paarAn()) { if (!w._uSeen) Object.defineProperty(w, "_uSeen", { value: new Set(), enumerable: false }); for (const tg of Array.isArray(x.tage) ? x.tage : []) { const k = `${x.grund}|${x.maId || x.name}|${tg}`; if (!w._uSeen.has(k)) { w._uSeen.add(k); w.unsicherGrund[x.grund] = (w.unsicherGrund[x.grund] || 0) + 1; } } } else if (x && x.grund) w.unsicherGrund[x.grund] = (w.unsicherGrund[x.grund] || 0) + (Array.isArray(x.tage) ? x.tage.length : 1);   // hotfix:machbarkeit_paar_1215 : une personne-jour une fois par motif
     // les personnes sans réponse sur leur disponibilité (« nicht erklärt ») : une entrée par personne, les jours cumulés
     if (x && x.grund === "verfuegbarkeit_nicht_erklaert") {
       if (!w.ohneRueckmeldung) w.ohneRueckmeldung = [];

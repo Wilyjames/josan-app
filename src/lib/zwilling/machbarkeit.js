@@ -77,7 +77,7 @@ import { clean, namensSchluessel, gleicherName, arbzgHinweise, splitUhrzeit, eur
 import { funktionsCode, funktionsKuerzel } from "../funktionen.js";
 import { netMinutes, statusWirkung } from "../lohn.js";
 import { arbzgMap, qualifikationFuer } from "../planungsAssistent.js";
-import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js";
+import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js"; import { paarAn, materialGruppieren, unterkunftNaechte } from "./paar1215.js";
 import { maPlanbar } from "../../modules/verwaltung/logic.js";
 import { abwesenheitAm, schulungAm } from "../../modules/einsatzsteuerung/logic.js";
 import { preisVon } from "../../modules/projekte/logic.js";
@@ -508,7 +508,7 @@ export function machbarkeit({
       proNacht.push({
         iso: nb.nacht.iso, wochentag: nb.nacht.wochentag, benoetigt: f.anzahl,
         sicher, zuBestaetigen, fehlt: Math.max(0, f.anzahl - besetzt.length),
-        mobilisierbar, unsicher, ausgeschlossen,
+        mobilisierbar, unsicher, ausgeschlossen, ...(paarAn() ? { kandidaten: [...v].filter(([, x]) => x.ok).map(([k, x]) => ({ k, name: clean(x.ma.name), sicher: !!x.sicher, schonHier: !!x.schonHier })) } : {}),   // hotfix:machbarkeit_paar_1215 : les identifiants, pour le couplage commun
       });
     }
     const luecken = proNacht.filter((n) => n.fehlt > 0).map((n) => n.iso);
@@ -531,7 +531,7 @@ export function machbarkeit({
   zeilen.push(materialZeile({ auftrag: a, weeks, material, nachtListe, baustelle }));
 
   // ④ L'UNTERKUNFT.
-  const uk = unterkunftZeile({ unterkuenfte, baustelle, naechte });
+  const uk = unterkunftZeile({ unterkuenfte, baustelle, naechte }); if (paarAn()) uk.zeile = unterkunftNaechte({ zeile: uk.zeile, entscheidungen: unterkuenfte && Array.isArray(unterkuenfte.entscheidungen) ? unterkuenfte.entscheidungen : null, baustelle, naechte, benoetigt: funktionen.reduce((s, f) => s + (Number(f.anzahl) || 0), 0), stand: ZEILEN_STAND });   // hotfix:machbarkeit_paar_1215 : nuit par nuit
   zeilen.push(uk.zeile);
 
   // ⑤ LES OPTIONS.
@@ -568,7 +568,7 @@ function materialZeile({ auftrag, weeks, material, nachtListe, baustelle }) {
     && (!v.dayStatus || statusWirkung(v.dayStatus).zaehlt));
   const positionen = [];
   let gebunden = false, unbekannt = false;
-  for (const m of gefragt) {
+  for (const m of (paarAn() ? materialGruppieren(gefragt, inventar, normName, mengeZahl) : gefragt)) {   // hotfix:machbarkeit_paar_1215 : un article, une demande — deux lignes ne consomment plus le même stock
     const menge = zahlOderNull(mengeZahl(m.menge));
     const art = inventar.find((x) => x && ((m.artikelId && x.id === m.artikelId) || normName(x.name) === normName(m.name))) || null;
     if (!art || menge == null) {
@@ -587,9 +587,9 @@ function materialZeile({ auftrag, weeks, material, nachtListe, baustelle }) {
       const frei = R2(nutzbar - dort);
       const ok = frei >= menge;
       if (!ok) gebunden = true;
-      return { iso: n.iso, frei, anderswo, reicht: ok };
+      return { iso: n.iso, frei, anderswo, reicht: ok, ...(paarAn() ? { fehlt: R2(Math.max(0, menge - frei)) } : {}) };
     });
-    positionen.push({ name: clean(art.name), menge, artikelId: art.id, bestand: st.bestand, defekt: st.defekt,
+    positionen.push({ name: clean(art.name), menge, artikelId: art.id, bestand: st.bestand, defekt: st.defekt, ...(m.zeilen > 1 ? { zusammengefasst: m.zeilen } : {}),
       status: naechte.every((n) => n.reicht) ? "frei" : "gebunden", naechte });
   }
   const status = gebunden ? ZEILEN_STAND.LUECKE : (unbekannt ? ZEILEN_STAND.NICHT_BEURTEILBAR : ZEILEN_STAND.GEDECKT);
