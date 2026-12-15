@@ -159,7 +159,7 @@
 .e2-svg .e2-l-ring,.e2-svg .e2-l-haupt,.e2-svg #e2-knoten>g,.e2-svg .e2-turm,.e2-svg .e2-bau{transition:opacity .45s}
 .e2-svg .e2-rk,.e2-svg .e2-al{display:none}.e2-svg.bw-alles .e2-al{display:block}.e2-svg.bw-alles #e2-knoten>g,.e2-svg.bw-alles .e2-bau,.e2-svg.bw-alles #e2-stunden{display:none}.e2-svg.bw-alles .e2-netz{opacity:.12}
 .e2-zeile:hover .e2-karte,.e2-zeile:focus-visible .e2-karte{fill-opacity:1;fill:#16344A;stroke:none}
-@media (min-width:48.0625rem){.e2-alles{display:none!important}}@media (max-width:48rem){.e2-svg .e2-al{display:none!important}}.e2-zst{pointer-events:none}
+@media (min-width:48.0625rem){.e2-alles{display:none!important}}@media (max-width:48rem){.e2-svg .e2-al{display:none!important}}.e2-zst{pointer-events:none}.e2-dreh{animation:e2-dreh 9s linear infinite}@keyframes e2-dreh{to{stroke-dashoffset:-432}}.e2-svg.fokus #e2-verkehr{opacity:.4}.e2-svg.bw-regelkreis #e2-verkehr,.e2-svg.bw-alles #e2-verkehr{display:none}
 .e2-svg.bw-stunden .e2-l-ring,.e2-svg.bw-stunden .e2-k-abt,.e2-svg.bw-stunden .e2-bau{opacity:.28}
 .e2-svg.bw-ablauf .e2-l-haupt,.e2-svg.bw-ablauf .e2-k-halt,.e2-svg.bw-zwilling .e2-l-haupt,.e2-svg.bw-zwilling .e2-k-halt{opacity:.28}
 .e2-svg.bw-mein .e2-l-ring,.e2-svg.bw-signale .e2-l-ring,.e2-svg.bw-signale .e2-l-haupt,.e2-svg.bw-signale .e2-k-halt{opacity:.28}
@@ -179,6 +179,13 @@
 .es-liste button{flex:none;display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.375rem .75rem;border-radius:.75rem;border:1px solid rgba(160,215,235,.12);background:rgba(255,255,255,.035);color:#F2F7FA;font-family:inherit;font-size:var(--fs-sm,.875rem);font-weight:500;cursor:pointer;text-align:left}
 .es-liste button small{margin-left:auto;padding-left:.5rem;font-size:var(--fs-xxs,.6875rem);color:#8FB0C2;white-space:nowrap}
 .es-liste button:hover,.es-liste button:focus-visible{background:rgba(160,225,245,.12);border-color:rgba(160,225,245,.45)}
+#es-al{display:flex;flex-direction:column;gap:.5rem;min-height:0;flex:1}.es-al-l{display:flex;flex-direction:column;gap:.3125rem}
+.es-zur{justify-content:flex-start;color:#B8CBD7!important;background:transparent!important}.es-al-t{font-size:var(--fs-lg,1.125rem);font-weight:800}
+.es-al-z{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.375rem;font-size:var(--fs-xs,.75rem);color:#9FB6C6}.es-al-z span{padding:.4375rem .5rem;border-radius:.5rem;background:rgba(255,255,255,.04);border:1px solid rgba(160,215,235,.1)}.es-al-z span:last-child{grid-column:1/-1}.es-al-z b{display:block;font-size:var(--fs-lg,1.125rem);color:#FFFFFF;font-variant-numeric:tabular-nums}
+.es-suche{display:flex;flex-direction:column;gap:.25rem;font-size:var(--fs-xxs,.6875rem);letter-spacing:.14em;text-transform:uppercase;color:#8FB0C2;font-weight:700}
+.es-suche input{min-height:2.75rem;padding:0 .75rem;border-radius:.75rem;border:1px solid rgba(160,215,235,.22);background:rgba(4,14,21,.7);color:#F2F7FA;font-family:inherit;font-size:var(--fs-md,1rem);letter-spacing:0;text-transform:none;font-weight:500}
+.es-suche input:focus-visible{outline:.125rem solid #9FEAFF;outline-offset:.0625rem}.es-leer{margin:.25rem 0;font-size:var(--fs-xs,.75rem);color:#9FB6C6}
+.e2-svg [data-al]{transition:opacity .4s}.e2-svg [data-al].aus{opacity:.14}.e2-ber:hover .e2-ber-ring,.e2-ber:focus-visible .e2-ber-ring{fill-opacity:.3}
 .es-p{flex:none;width:.5rem;height:.5rem;border-radius:50%;background:#8FA6BC}.es-p.mint{background:#3FE0B0}.es-p.rot{background:#FF5A4E}.es-p.blau{background:#7CC0FF}.es-p.gold{background:#FFD27A}
 .es-ui .es-haupt,.e2-innen .es-haupt{justify-content:center;background:#FFFFFF;color:#0A1C28;border-color:#FFFFFF;font-weight:700}.es-ui .es-liste .es-haupt:hover{background:#E6F4FA}
 .es-stadt{min-height:2.75rem;border-radius:.75rem;border:1px solid rgba(160,215,235,.16);background:transparent;color:#B8CBD7;font-family:inherit;font-weight:600;font-size:var(--fs-xs,.75rem);cursor:pointer}
@@ -213,4 +220,4 @@
 .e2-i-linie{animation:e2-fluss 1.2s linear infinite}.e2-i-ring{animation:e2-ring 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes e2-auf{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}@keyframes e2-fluss{to{stroke-dashoffset:-22}}@keyframes e2-ring{50%{transform:scale(1.12);opacity:.4}}
 @media (max-width:48rem){.e2-bild{right:0;bottom:19.5rem;overflow-x:auto;overflow-y:hidden}.e2-bild{container-type:normal}.e2-blatt{position:relative;left:auto;top:auto;transform:none;width:auto;height:100%;aspect-ratio:1600/1000}.es-ui{left:.75rem;right:.75rem;top:auto;bottom:.75rem;width:auto;height:18rem}.es-bw{max-width:calc(100% - 1.5rem)}.es-leg{display:none}.e2-innen,.e2-alles{right:0;bottom:19.5rem}.es-wahl>.es-stadt,.es-wahl>.es-lab{display:none}.es-wahl,.es-spiel{padding:.75rem}}
-@media (prefers-reduced-motion:reduce){.es-fort i,.e2n,.e2-svg [data-e]{transition:none}.e2-innen,.e2-i-linie,.e2-i-ring{animation:none}}
+@media (prefers-reduced-motion:reduce){.es-fort i,.e2n,.e2-svg [data-e]{transition:none}.e2-innen,.e2-i-linie,.e2-i-ring,.e2-dreh{animation:none}}

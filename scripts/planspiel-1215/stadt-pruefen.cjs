@@ -81,7 +81,7 @@ async function seiteOeffnen(browser, { width, height, dunkel }) {
   await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: "load" });
   await page.waitForFunction(() => document.querySelector(".zw-kopf") || document.querySelector(".zs-fehler"), null, { timeout: 30000 });
   // V11 : la vue d'ouverture est le dessin 2D ; le banc mesure la ville entière, on y bascule donc d'abord
-  try { await page.waitForSelector(".es-stadt", { timeout: 20000 }); await page.evaluate(() => document.querySelector(".es-stadt").click()); await page.waitForTimeout(800); } catch (e) { /* pas de vue 2D : rien à basculer */ }
+  try { await page.waitForFunction(() => window.ZS && window.ZS.ganzeStadt && document.querySelector(".es-ui"), null, { timeout: 20000 }); await page.evaluate(() => window.ZS.ganzeStadt(true)); await page.waitForTimeout(800); } catch (e) { /* pas de vue 2D : rien à basculer */ }
   return { ctx, page, fehler };
 }
 async function ueberlauf(page) {

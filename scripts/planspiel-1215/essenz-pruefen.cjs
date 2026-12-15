@@ -26,12 +26,17 @@ const { chromium } = require("playwright");
     const innen = await p.evaluate(() => { const x = document.querySelector(".e2-innen"); return x ? x.querySelectorAll(".e2n").length : -1; }); await el.screenshot({ path: `/tmp/essenz-${n}i.png` });
     // « Alles » : chaque famille s'ouvre, chaque élément listé a un schéma
     await p.evaluate(() => document.querySelector(".es-bw button[data-bw=alles]").click()); await p.waitForTimeout(400); if (n === "d") await el.screenshot({ path: "/tmp/essenz-alles.png" });
-    const alles = await p.evaluate(() => { let fam = 0, el2 = 0; const bs = [...document.querySelectorAll(".e2-alles button[data-fam]")]; for (const b2 of bs) { b2.click(); fam += 1; el2 += document.querySelectorAll(".e2-liste .e2-l-gitter button").length; } const er = document.querySelector(".e2-liste .e2-l-gitter button[data-innen]"); if (er) er.click(); return { fam, el: el2, schema: !!document.querySelector(".e2-innen .e2-i-svg") }; });
+    const alles = await p.evaluate(() => { const kl = (x) => x.dispatchEvent(new MouseEvent("click", { bubbles: true })); let fam = 0, el2 = 0, quer = 0; const nb = document.querySelectorAll(".e2-ber").length;
+      for (let b2 = 0; b2 < nb; b2 += 1) { kl(document.querySelector(`.e2-ber[data-bn="${b2}"]`)); quer += document.querySelectorAll("#e2-alquer text").length; const nf = document.querySelectorAll("#es-al-l button[data-fam2]").length;
+        for (let f2 = 0; f2 < nf; f2 += 1) { document.querySelectorAll("#es-al-l button[data-fam2]")[f2].click(); fam += 1; el2 += document.querySelectorAll("#es-al-l button").length; document.querySelector(".es-zur").click(); }
+        document.querySelector(".es-zur").click(); }
+      const q = document.querySelector("#es-al-q"); q.value = "ersatz"; q.dispatchEvent(new Event("input", { bubbles: true })); const such = document.querySelectorAll("#es-al-l button[data-innen]").length; const er = document.querySelector("#es-al-l button[data-innen]"); if (er) er.click();
+      return { bereiche: nb, fam, el: el2, quer, such, schema: !!document.querySelector(".e2-innen .e2-i-svg") }; });
     await p.evaluate(() => document.querySelector(".es-bw button[data-bw=stunden]").click()); await p.evaluate(() => document.querySelector('.e2n[data-e="g3"]').dispatchEvent(new MouseEvent("click", { bubbles: true }))); await p.waitForTimeout(500);
-    const mehr = await p.evaluate(() => { const m = document.querySelector(".e2-innen .e2-mehr"); if (!m) return -1; m.dispatchEvent(new MouseEvent("click", { bubbles: true })); return document.querySelectorAll(".e2-innen .e2n[data-k]").length; }); if (n === "d") await el.screenshot({ path: "/tmp/essenz-alle.png" });
+    const mehr = await p.evaluate(() => { const m = document.querySelector(".e2-innen .e2-mehr"); if (!m) return -1; const gr = document.querySelectorAll(".e2-innen .e2-mehr").length; m.dispatchEvent(new MouseEvent("click", { bubbles: true })); return `${gr} Familien, erste: ${document.querySelectorAll(".e2-innen .e2n[data-k]").length}`; }); if (n === "d") await el.screenshot({ path: "/tmp/essenz-alle.png" });
     await p.evaluate(() => document.querySelector(".e2-innen button[data-k]").click()); await p.waitForTimeout(600);
     const karte = await p.evaluate(() => { const k = document.querySelector("#zs-karte"); return k && !k.hidden ? k.querySelector("h3").textContent : null; });
-    console.log(n, "Läufe", laeufe, "Schritte", schritte, "Ja", ja, "Fehler", errs.length, "Überlauf", ov, "Schema-Elemente", innen, "Alle zeigen", mehr, "Alles", JSON.stringify(alles), "Fenster", karte); errs.slice(0, 5).forEach((e) => console.log("  ", e.slice(0, 260))); await p.close();
+    console.log(n, "Läufe", laeufe, "Schritte", schritte, "Ja", ja, "Fehler", errs.length, "Überlauf", ov, "Schema-Elemente", innen, "Schema-Familien", mehr, "Alles", JSON.stringify(alles), "Fenster", karte); errs.slice(0, 5).forEach((e) => console.log("  ", e.slice(0, 260))); await p.close();
   }
   await b.close();
 })();

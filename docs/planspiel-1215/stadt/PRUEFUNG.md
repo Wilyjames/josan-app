@@ -1,11 +1,11 @@
 # Stadt 3D — banc « rien ne manque » (PRUEFUNG)
 
-Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 11:13 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
+Généré par `scripts/planspiel-1215/stadt-pruefen.cjs` le 2026-12-15 11:25 UTC. Base : `inventar/inventar.json` (914 éléments, 706 interactions dont 183 Drähte, 21 scénarios, 11 hiérarchies, 70 phases, 61 mots).
 Couches présentes : essenz, kern, kette, netz, verbindung, wechsel, zeit (fichiers : schicht-essenz.js, schicht-kern.js, schicht-kette.js, schicht-netz.js, schicht-verbindung.js, schicht-wechsel.js, schicht-zeit.js). Ids dans la ville : 1320 (cliquables : 1316).
 
 ## Résumé
 
-**Éléments 914/914 · interactions 706/706 · scénarios 21/21 · hiérarchies 11/11 · phases 70/70 · mots obligatoires 30/30 · comptes 27/27 · erreurs console 0 · débordement aucun · plan 2D complet · FPS 1440 5.8.**
+**Éléments 914/914 · interactions 706/706 · scénarios 21/21 · hiérarchies 11/11 · phases 70/70 · mots obligatoires 30/30 · comptes 27/27 · erreurs console 0 · débordement aucun · plan 2D complet · FPS 1440 5.1.**
 
 Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans un info() ; (table) table de correspondance du banc ; (code) un code du nom (snake_case, Glied n, Korrektur n, code d'assistant) est le dernier segment d'un id ; (texte) les mots du nom se lisent dans un même info() ou une même étiquette. Une interaction est trouvée si ses deux bouts sont trouvés et reliés (bezug d'une couche, ou un même pas de scénario), ou si son id / son texte est dans une Wechselwirkung. « texte » est une preuve faible : à confirmer à l'œil.
 
@@ -21,7 +21,7 @@ Comment un élément est « trouvé » : (id) l'id d'inventaire est cité dans u
 | Débordement horizontal 1440 hell | 0 | 0 | OK |
 | Débordement horizontal 390 hell | 0 | 0 | OK |
 | Débordement horizontal 390 dunkel | 0 | 0 | OK |
-| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 5.8 | LENT (rendu logiciel) |
+| FPS moyen 1440 (après 6 s, sur 3 s, swiftshader logiciel) | ≥ 30 visé | 5.1 | LENT (rendu logiciel) |
 | fps à mesurer sur machine réelle (GPU) — vérifié à l'intégration (décision REPRISE) ; ici, une animation fautive s'arrête seule, sans erreur | ≥ 30 à 1440 | à mesurer | OUVERT |
 | Meshes et lignes dans la scène | < 3000 visé | 2982 (? 1 · kern 745 · kette 935 · netz 972 · verbindung 1 · wechsel 90 · zeit 238) | OK |
 | ZS.STAT (fusion des maillages immobiles par kern.js) | — | {"vorher":2599,"meshes":2382,"zeichnungen":2983} | info |
@@ -892,11 +892,14 @@ Mesuré (couches du 15.12, 07:30) : 192 étiquettes visibles avec les 4 Ebenen p
 | ch. 8 | les grands groupes (références) | Vorbilder, nicht dargestellt — aucun nom ni logo de marque |
 | `A.gewicht` · poids d'un profil | une épaisseur de fil | lu par le même moteur (profilSollAusGesamt), mais sans valeur d'or au registre Z : affiché « nicht gelesen » |
 
-## 11. Vue d'ouverture en dessin 2D (V14)
+## 11. Vue d'ouverture en dessin 2D (V15)
 
-Contrôle séparé : `scripts/planspiel-1215/essenz-pruefen.cjs` (le présent banc bascule d'abord sur « Ganze Stadt in 3D », puis mesure la ville entière comme avant). Le banc reprend cette section telle quelle à chaque passage ; ses chiffres viennent du dernier passage de `essenz-pruefen.cjs`.
+Contrôle séparé : `scripts/planspiel-1215/essenz-pruefen.cjs`. Le banc reprend cette section telle quelle à chaque passage ; ses chiffres viennent du dernier passage de `essenz-pruefen.cjs`.
 
-Huit Blickwinkel, un seul à la fois : Stunden, Störungen, Abläufe, Zwilling handelt, Mein Zwilling, Signale, Alles, Regelkreis. Chaque étape écrit l'état des éléments sous leur nœud ; les étapes où le Zwilling agit attendent « Ja » ou « Nein ». Un clic sur un élément ouvre son schéma (ses liens réels, tirés de `bezug()` des couches), avec « Alle n Verbindungen » et « Fenster der App ». « Alles » range tous les éléments de la ville par famille (`gruppe` de `info()`), dans huit domaines. Depuis la V14, « Alles » est dessiné sur la ville : huit quartiers reliés au Zwilling par une ligne centrale, chaque famille sur une ligne cliquable (sur petit écran : les mêmes familles en tableaux).
+Décisions de la propriétaire appliquées dans la V15 : la ville 3D n'est plus proposée dans la maquette (« une catastrophe ») — le bouton est retiré, le présent banc y accède encore par `ZS.ganzeStadt(true)` pour mesurer l'inventaire ; « Alles » ne montre plus tout d'un coup (« trop d'information auf einmal »).
+
+Huit Blickwinkel, un seul à la fois : Stunden, Störungen, Abläufe, Zwilling handelt, Mein Zwilling, Signale, Alles, Regelkreis. Chaque étape écrit l'état des éléments sous leur nœud ; les étapes où le Zwilling agit attendent « Ja » ou « Nein ». Un clic sur un élément ouvre son schéma : d'abord seulement les familles de ses liens (tirés de `bezug()` des couches), une famille s'ouvre à la demande ; « Alle n Verbindungen » et « Fenster der App » restent disponibles.
+« Alles » est progressif : huit domaines autour du Zwilling ; un domaine choisi montre ses liens réels vers les autres (comptés dans `bezug()`), ses familles puis ses éléments dans le panneau ; un champ de recherche trouve un élément parmi tous.
 
 | Contrôle | 390 | 1440 |
 |---|---|---|
@@ -905,9 +908,11 @@ Huit Blickwinkel, un seul à la fois : Stunden, Störungen, Abläufe, Zwilling h
 | Réponses « Ja » données | 61 | 61 |
 | Erreurs console | 0 | 0 |
 | Débordement horizontal de la page | non | non |
-| « Alles » : familles ouvertes / éléments listés | 65 / 1320 | 65 / 1320 |
-| Un élément de la liste ouvre son schéma | oui | oui |
+| « Alles » : domaines / familles ouvertes / éléments listés | 8 / 65 / 1320 | 8 / 65 / 1320 |
+| « Alles » : liens entre domaines affichés (somme sur les 8 choix) | 56 | 56 |
+| Recherche « ersatz » : éléments trouvés, le premier ouvre son schéma | 32, oui | 32, oui |
+| Schéma de la halte 3 : familles de liens | 8 | 8 |
 | « Fenster der App » depuis le schéma → fiche « Bahnhof 3 · Bestätigt » | oui | oui |
 
 Les 1320 éléments sont ceux de `ZS.PLATZ` (tous les ids placés dans la ville) ; chacun a une fiche `info()`.
-Non mesuré : fluidité sur machine réelle (rendu logiciel ici) — OUVERT, comme pour la ville 3D. Le banc de la ville 3D a été relancé sur la V13 : vert ; pas relancé après la V14, qui ne touche que la couche essenz et ses styles.
+Non mesuré : fluidité sur machine réelle (rendu logiciel ici) — OUVERT. Le banc de la ville 3D a été relancé sur la V14 : vert.
