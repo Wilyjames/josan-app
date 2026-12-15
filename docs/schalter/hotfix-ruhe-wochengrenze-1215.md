@@ -27,6 +27,13 @@ rechnet 11; 25.10.2026: Sa 22:00 → So 08:30 sind 11 Std. 30, UTC rechnet 10 St
 3. **Grenzen der Prüfung.** Der Satz „innerhalb der Kalenderwoche“ entfällt. Fehlt die Nachbarwoche im Plan (Nacht am
    Montag ohne Vorwoche, Nacht am Sonntag ohne Folgewoche), steht dort: „Für die Ruhezeit am Wochenwechsel fehlt die
    Nachbarwoche im Plan; eine Schicht dort wird nicht gesehen.“ Eine nicht geladene Woche schließt niemanden aus.
+4. **Diese Woche prüfen, gemeinsame Zuteilung** (Nachtrag 15.12, Zahlenregister Z-DST-01; wirkt nur, wo auch
+   `hotfix:machbarkeit_paar_1215` an ist). `zeitfenster` (src/lib/zwilling/paar1215.js) liest die Uhrzeit heute ohne
+   Zeitzone: die Nacht 22:00-06:00 dauert überall 8 Std. AN: echte Zeitpunkte in Berliner Zeit (`fensterBerlin`) —
+   9 Std. in der Nacht 24./25.10.2026, 7 Std. in den Nächten 28./29.03.2026 und 27./28.03.2027. Die 11-Std.-Regel
+   (`kollidiert`) misst damit echte Zeit: Sa 14:00-22:00 → So 08:00 am 25.10.2026 sind 11 Std. (heute: 10, ein Posten
+   fehlte); Sa 16:00-23:00 → So 10:00 am 29.03.2026 / 28.03.2027 sind 10 Std. (heute: 11, niemand fehlte). Unlesbare
+   Uhrzeit: der ganze Berliner Tag (23 bzw. 25 Std. an den Umstellungstagen). Doppelte/übersprungene Stunde wie in 2.
 
 ## Was AN NICHT ändert
 
@@ -42,4 +49,7 @@ rechnet 11; 25.10.2026: Sa 22:00 → So 08:30 sind 11 Std. 30, UTC rechnet 10 St
   und R05 (29.03.2026, 25.10.2026 mit doppelter Stunde, 28.03.2027), erwartete Werte von Hand gerechnet; AUS: md5 aller Ausgaben gleich
   der Basis 2cfbe7e8a3, je Zeitzone. Auf der Basis: AUS grün, AN rot.
 - src/__tests__/ruhe-wochengrenze-1215/modul.test.js — das reine Modul (Zeitpunkte, Schichtdauer, Ruhe in Minuten).
+- src/__tests__/ruhe-wochengrenze-1215/paar-zeitfenster.test.js — Z-DST-01 (AN: 9 und 7 Std.; AUS: 8 und 8),
+  `zeitfenster` Fall für Fall, `kollidiert`/`konfliktGruppen`/`wocheGemeinsam` an den drei Umstellungstagen, von Hand
+  gerechnet; AUS: md5 aller Ausgaben gleich der Basis 98e19a50ad (UTC und Berlin gleich). Auf der Basis: AUS grün, AN rot.
 - UTC und Europe/Berlin. Aufnahmen: docs/captures/ruhe-wochengrenze-1215/ (Machbarkeit prüfen, AUS/AN, 390/1440, hell/dunkel).
