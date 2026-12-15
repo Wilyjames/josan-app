@@ -6,7 +6,7 @@
 //   ② AN : pas de défilement en largeur, aucun texte coupé dans boutons/tuiles/barres ;
 //   ③ AN : cibles (boutons, onglets, champs, barres) ≥ 2.75rem ;
 //   ④ AN : contraste AA du texte des composants (couleur calculée sur le fond effectif) ;
-//   ⑤ AN : un titre amené à l'écran (scrollIntoView) n'est pas caché sous le bandeau sticky.
+//   ⑤ AN : un titre amené à l'écran (scrollIntoView) n'est pas caché sous le bandeau sticky ; la barre du bas ≤ --tp-fuss-hoehe.
 //  Tout réseau bloqué. CAPTURES (facultatif) : TP_BILDER=<dossier> écrit les captures ; sans elle, rien n'est écrit.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -92,13 +92,16 @@ describe("TEL-PREMIUM T1 · Chromium 390", () => {
           const kopf = document.querySelector(".mainbar, .mx-top");
           const kb = kopf.getBoundingClientRect(), tb = titel.getBoundingClientRect();
           const sticky = getComputedStyle(kopf).position === "sticky" || getComputedStyle(kopf).position === "fixed";
-          return { breite, ziele, gekappt, schwach, verdeckt: sticky && tb.top < kb.bottom - 1 };
+          const leiste = document.querySelector(".mobbar, .mx-tabbar");
+          const fuss = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tp-fuss-hoehe")) * rem;
+          return { breite, ziele, gekappt, schwach, verdeckt: sticky && tb.top < kb.bottom - 1, leisteZuHoch: leiste.getBoundingClientRect().height > fuss + 0.5 ? leiste.getBoundingClientRect().height : 0 };
         });
         expect(r.breite).toBe(true);
         expect(r.ziele).toEqual([]);
         expect(r.gekappt).toEqual([]);
         expect(r.schwach).toEqual([]);
         expect(r.verdeckt).toBe(false);
+        expect(r.leisteZuHoch).toBe(0); // la barre du bas tient dans --tp-fuss-hoehe (donc dans --tp-fuss-raum)
         expect(page.fehler).toEqual([]);
         await ctx.close();
       });
