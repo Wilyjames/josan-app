@@ -18,7 +18,7 @@ import { schichtWeg, ketteWahrMessen, ketteWahrRechnen, montagIso, wahrheitAn } 
 import { planSchichten } from "./plan.js";
 import { verlorenAm, GLIED_VIEW, GLIED_AKTION } from "./drill.js";
 import { stundenFuerFakt } from "./effekt.js";
-import { lueckenTrend } from "./ampel.js";
+import { lueckenTrend } from "./ampel.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const istObjekt = (x) => !!x && typeof x === "object";
@@ -157,7 +157,7 @@ export function premiumTrend(daten, { wahr = false, heute = "", von = "" } = {})
   for (const m of montage) {
     const bis = berlinTagPlus(m, 6) < heute ? berlinTagPlus(m, 6) : heute;
     const k = ketteWahrRechnen(ketteWahrMessen(daten.weeks, { von: m, bis, ...q }));
-    if (k.basis && k.luecke != null) werte.push({ montag: m, anteil: Math.round((k.luecke / k.basis) * 10000) / 10000 });
+    if (k.basis && k.luecke != null) werte.push({ montag: m, anteil: Math.round((k.luecke / k.basis) * 10000) / 10000, ...(lesbarAn() ? { luecke: k.luecke, basis: k.basis } : {}) });
   }
   if (werte.length < 2) return { werte, tendenz: null, prognose: null, geschaetzt: true };
   const a = werte[werte.length - 2].anteil, b = werte[werte.length - 1].anteil;

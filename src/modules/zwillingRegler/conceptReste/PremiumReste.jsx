@@ -9,7 +9,7 @@
 //     temps mort de chaque boucle (médiane mesurée contre sa limite).
 //  Mêmes règles que la vue : « noch nicht erfasst » n'est jamais une perte. Jetons --tbd-* / --fs-* ; aucune donnée de paie.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { isoWeek } from "../../../lib/dates.js";
@@ -224,11 +224,11 @@ export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt 
         <strong {...(trend.tendenz ? {} : { "data-leer": "" })}>{trend.tendenz ? tt(lw(TREND[trend.tendenz])) : tt(lw("Noch keine Tendenz"))}</strong>
         {w.length === 2 && w[0].montag ? (
           <ul className="zcp-wochen" aria-label={tt(lw("Lücke je Woche"))}>
-            {w.map((x) => <li key={x.montag}>KW {kwVon(x.montag)}: <b>{pz(x.anteil)}</b></li>)}
+            {w.map((x) => <li key={x.montag}>KW {kwVon(x.montag)}: <b>{pz(x.anteil)}</b>{lesbarAn() && x.basis != null ? <small data-lesbar="basis"> · {basisText(x.luecke, x.basis).replace(" Std", " Std fehlen")}</small> : null}</li>)}
           </ul>
         ) : null}
         <small>{trend.prognose != null
-          ? <span data-anker="zwilling.kette.prognose">{tt(lw("Prognose nächste Woche"))}: <b>{pz(trend.prognose)}</b> · {tt("geschätzt")}.</span>
+          ? <span data-anker="zwilling.kette.prognose">{tt(lw("Prognose nächste Woche"))}: <b>{pz(trend.prognose)}</b> · {tt("geschätzt")}{lesbarAn() && w.length === 2 && w[0].montag ? <> {tt("aus")} KW {kwVon(w[0].montag)} ({pz(w[0].anteil)}) {tt("und")} KW {kwVon(w[1].montag)} ({pz(w[1].anteil)})</> : lesbarAn() ? <> {tt("aus den letzten zwei gemessenen Wochen")}</> : null}.</span>
           : tt(lw("Erst ab zwei gemessenen Wochen."))}{wahr ? ` ${tt(lw("Festgestellte Lücke; was noch nicht erfasst ist, zählt nicht."))}` : ""}</small>
       </div>
       <div data-anker="zwilling.kette.totzeit">

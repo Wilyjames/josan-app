@@ -11,7 +11,7 @@
 //  (lundi dernier → aujourd'hui), dite en clair au-dessus : jamais présentée comme celle du curseur.
 //  Kit du Leitstand premium (zpl-karte, Teil, Marke), jetons --tbd-*, clair et sombre, 390 à 2560. Aucune donnée de paie.
 // ============================================================
-import { useMemo } from "react"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx";
+import { useMemo } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx";
 import { tt } from "../../../i18n.js";
 import { GLIEDER, frische, frischeText } from "../stundenKette.js";
 import { ketteAmpel } from "../conceptReste/ampel.js";
@@ -116,7 +116,7 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
             <ul className="zkr4-feuer" aria-label={tt(lw("Glieder gegen Soll"))}>
               {f.gemessen.map(({ g, a }) => (
                 <li key={g.nr} className="zkr4-feu" data-feu={a.feu} data-glied={g.key} title={tt(FEU_WORT[a.feu])}>
-                  {g.nr}. {tt(g.label)} <b>{pz(a.anteil)}</b>{hfTexteAn() ? <> ({tt(lw("Soll"))} {pz(a.soll)})</> : <> / {tt("Soll")} {pz(a.soll)}</>}{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={schrittZiel(g, a, onGehZu)} /> : null}
+                  {g.nr}. {tt(g.label)} <b>{pz(a.anteil)}</b>{hfTexteAn() ? <> ({tt(lw("Soll"))} {pz(a.soll)})</> : <> / {tt("Soll")} {pz(a.soll)}</>}{lesbarAn() ? <small data-lesbar="basis"> · {basisText(g.wirksam != null ? g.wirksam : (kette.glieder.find((x) => x.nr === g.nr) || {}).wirksam, kette.glieder[0] ? kette.glieder[0].wirksam : null)}</small> : null}{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={schrittZiel(g, a, onGehZu)} /> : null}
                 </li>
               ))}
             </ul>
