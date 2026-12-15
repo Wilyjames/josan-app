@@ -20,6 +20,7 @@ const { default: SelbstWahl } = await import("../../modules/zwillingRegler/selbs
 const { vorschauSatz } = await import("../../modules/zwillingRegler/selbst/selbst.js");
 const { default: AutonomiePremium } = await import("../../modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx");
 const { UebersichtPremium } = await import("../../modules/zwillingRegler/reglerPremium/UebersichtVerlaufPremium.jsx");
+const { default: RegelkreisPremium } = await import("../../modules/zwillingRegler/premium/RegelkreisPremium.jsx");
 
 const PROD = JSON.parse(readFileSync(new URL("./fixtures/carte-prod-1215.json", import.meta.url), "utf8"));
 const karte = (k) => { _readFromFuerBank(k); SK.schalterLeserSetzen(() => k); };
@@ -101,5 +102,20 @@ describe("Übersicht premium", () => {
     const h = text(R(UebersichtPremium, { daten: { matrix: MATRIX } }));
     expect(h).toContain("|Zeilen je Profil (zusammen)|8|eine Zeile zählt in jedem ihrer Profile|");   // 3 + 3 + 2
     expect(h).not.toContain("|Katalogzeilen|");
+  });
+});
+
+describe("Mein Regelkreis premium (RegelkreisPremium) — l'unité est « Std. », jamais « h »", () => {
+  const rk = (x) => ({ rolle: "Rolle (erfunden)", gelesen: true, faelle: 0, stunden: null, geschaetzt: false, ziele: [], glieder: [], aktionen: [], alleWahr: true, ...x });
+  const geh = () => undefined;
+  it("0 Std. (nichts blockiert) et ≈ 12,5 Std. (geschätzt) ; AN = AUS à l'octet (einheitText rendait déjà « Std. »)", () => {
+    for (const r of [rk({}), rk({ faelle: 3, stunden: 12.5, geschaetzt: true, alleWahr: false })]) {
+      const an = R(RegelkreisPremium, { r, drole: "disposition", geh });
+      expect(text(an)).toMatch(r.faelle ? /\|≈ 12,5 Std\.\|blockiert an deinem Glied · geschätzt\|/ : /\|0 Std\.\|nichts blockiert\|/);
+      expect(text(an)).not.toMatch(/\d h\b/);
+      karte({ ...PROD, [KEY]: "aus" });
+      expect(R(RegelkreisPremium, { r, drole: "disposition", geh })).toBe(an);
+      karte({ ...PROD, [KEY]: "an" });
+    }
   });
 });

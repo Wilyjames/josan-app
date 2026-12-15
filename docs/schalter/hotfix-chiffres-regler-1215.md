@@ -30,6 +30,13 @@ relevé fait sur cea39e9d30). Retour complet : poser l'inverse (les deux corps d
 5. **Übersicht premium** (`UebersichtVerlaufPremium.jsx`) : « Katalogzeilen 3.116 » devient « Zeilen je Profil (zusammen) ·
    eine Zeile zählt in jedem ihrer Profile » (602 lignes sont dans plusieurs profils).
 
+6. **Regelkreis premium** (`premium/RegelkreisPremium.jsx`, signalé par un autre audit) : l'unité des deux Kennzahlen est
+   écrite « Std. » à la source (hier : « h », que `einheitText` traduisait déjà en « Std. » à l'écran — rendu inchangé).
+
+Ordre des mondes PGlite : la migration repose les deux lecteurs de 20261214120600 ; partout où un banc laisse 120600
+dehors, elle est laissée dehors avec elle (ajout de liste : team-t2k/_welt.js, vertretung, g6 + BLEIBEN, a16c, geld-stufe1,
+paie-schritt, rouge-t4, echt-alles, echt-anwenden).
+
 Fichiers existants : lignes COMPLÉTÉES, aucune ajoutée. NetzCockpit.jsx, App.jsx, AssistentFrage.jsx intouchés ; paie
 intouchée, aucune donnée de paie lue. Mise en page inchangée (mêmes tuiles, mêmes éléments).
 
