@@ -57,12 +57,12 @@ export function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false
             <div className="zpl-reihe">{g.nieErreicht ? <Marke ton="warn">{tt("Soll seit 8 Wochen nie erreicht")}</Marke> : null}
               {g.enger ? <Marke ton="ok">{tt("Enger möglich")}{g.vorschlag != null ? `: ${anteil(g.vorschlag)}` : ""}</Marke> : null}</div>
           ) : null}
-          <div className="zrv-hebel-kopf"><b>{tt("Stellschrauben")}</b><small>{tt("Was auf dieses Glied wirkt — und auf welche Glieder danach")}</small></div>
+          <div className="zrv-hebel-kopf"><b>{tt("Stellschrauben")}</b><small>{tt(wirkungDatumAn() ? QUER_WORTE.premiumKopf : "Was auf dieses Glied wirkt — und auf welche Glieder danach")}</small></div>
           {quer ? (
             <p className="zrv-quer" data-anker="zwilling.regler.glieder.quer">
-              <b>{tt("Effekt auf die Kette")}</b>
-              <span>{tt("+1 Pkt. hier bringt")} {quer.map((q) => `${signiert(q.pkt, tt("Pkt."))} ${tt("auf")} „${tt(q.label)}“`).join(" · ")}</span>
-              <small>{tt("gerechnet aus den letzten 4 gemessenen Wochen")}</small>
+              <b>{tt(wirkungDatumAn() ? QUER_WORTE.premiumTitel : "Effekt auf die Kette")}</b>
+              <span>{wirkungDatumAn() ? querPktSatz(quer, signiert) : <>{tt("+1 Pkt. hier bringt")} {quer.map((q) => `${signiert(q.pkt, tt("Pkt."))} ${tt("auf")} „${tt(q.label)}“`).join(" · ")}</>}</span>
+              <small>{tt(wirkungDatumAn() ? QUER_WORTE.premiumFuss : "gerechnet aus den letzten 4 gemessenen Wochen")}</small>
             </p>
           ) : null}
           {hebel.length ? (
@@ -178,4 +178,4 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
     </ReglerHuelle>
   );
 }
-import { q6An } from "../q6/schalter.js"; import { wirkungGemessen } from "../q6/wirkung.js"; import { WirktAuf } from "../q6/WirktAuf.jsx"; import { wirkungDatumAn } from "../q6/wirkungDatum.js"; import { wirkungSatzDatiert } from "../q6/WirktAufDatiert.jsx"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur
+import { q6An } from "../q6/schalter.js"; import { wirkungGemessen } from "../q6/wirkung.js"; import { WirktAuf } from "../q6/WirktAuf.jsx"; import { wirkungDatumAn } from "../q6/wirkungDatum.js"; import { wirkungSatzDatiert, QUER_WORTE, querPktSatz } from "../q6/WirktAufDatiert.jsx"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur

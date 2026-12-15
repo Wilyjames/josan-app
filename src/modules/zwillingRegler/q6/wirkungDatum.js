@@ -76,6 +76,8 @@ export function wirkungDatiert(anteile, nr, hebel = {}, k) {
 /** lernen.js#querwirkung, joint par date (le maillon 1 vaut 1). `k` : { median, R3 }. */
 export function querwirkungDatiert(anteile, g, k) {
   const out = {};
+  const wochen = {};   // { [j]: semaines communes } — non énumérable : la forme { [j]: taux } ne change pas
+  Object.defineProperty(out, "wochen", { value: wochen, enumerable: false });
   const rg = g === 1 ? null : (datiert(anteile, g) || []);   // un maillon sans série : aucun taux (comme hier, n = 0)
   for (let j = g + 1; j <= 7; j += 1) {
     const rj = datiert(anteile, j);
@@ -83,7 +85,7 @@ export function querwirkungDatiert(anteile, g, k) {
     const t = [];
     if (rg) { const m = gemeinsam(rg, rj); m.x.forEach((a, i) => { if (a > 0) t.push(Math.min(1, m.y[i] / a)); }); }
     else rj.forEach((p) => t.push(Math.min(1, p.wert)));
-    if (t.length) out[j] = k.R3(k.median(t));
+    if (t.length) { out[j] = k.R3(k.median(t)); wochen[j] = t.length; }
   }
   return out;
 }

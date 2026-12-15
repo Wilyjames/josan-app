@@ -16,6 +16,11 @@ vrai sur S2–S5 : r = −1.
   gemeinsame Wochen) », « Verknüpft laut Modell (angenommen, nicht gemessen) » ; jamais « wirkt auf ». Ajout : « Ein
   Zusammenhang, keine Wirkung: ob die Stellschraube wirkt, zeigt nur der Vergleich vorher/nachher. »
 - Le Soll déduit (`sollJeGliederVoll`, `gliederZiele`, `gesamtZiel` : une série par maillon) ne change pas.
+- (15.12, point 2) Les taux de transmission sont dits comme des RAPPORTS HISTORIQUES, joints par date, avec n semaines
+  communes : ReglerF2b « Bisher gingen +1 Std. hier mit +x Std. bei „X“ einher (n gemeinsame Wochen) » (titre « Bisher
+  zusammen mit den Gliedern danach ») ; GliederPremium « Bisher gingen +1 Pkt. hier mit … auf „X“ (n gemeinsame Wochen)
+  einher » (« Bisheriger Zusammenhang mit der Kette », « ein Zusammenhang, keine Zusage »). Jamais « bringt », « Effekt »,
+  « wirkt ».
 
 ## AUS
 L'app d'aujourd'hui au caractère près (aucune date attachée, fonctions d'hier).
@@ -24,4 +29,5 @@ L'app d'aujourd'hui au caractère près (aucune date attachée, fonctions d'hier
 Regler › Glieder (GliederPremium, ReglerF2b, ReglerVoll) : la ligne « wirkt auf » d'une Stellschraube, les taux « +1 … ».
 
 ## Bancs
-`src/modules/zwillingRegler/__tests__/wirkung-datum-1215.test.jsx` (le cas de la revue, UTC et Berlin).
+`src/modules/zwillingRegler/__tests__/wirkung-datum-1215.test.jsx` (le cas de la revue, UTC et Berlin) ;
+`src/modules/zwillingRegler/__tests__/wirkung-datum-worte-1215.test.jsx` (les mots des taux).

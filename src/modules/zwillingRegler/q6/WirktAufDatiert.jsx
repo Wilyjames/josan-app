@@ -45,3 +45,27 @@ export function WirktAufDatiert({ w }) {
     </small>
   );
 }
+
+// ------------------------------------------------------------
+//  Les taux de transmission (lernen.js#querwirkung, modellVoll.js#querWirkung) : des RAPPORTS HISTORIQUES, joints par
+//  date — « bisher gingen +1 … hier mit +x … dort einher (n Wochen) », jamais un effet promis.
+// ------------------------------------------------------------
+export const QUER_WORTE = Object.freeze({
+  f2bTitel: "Bisher zusammen mit den Gliedern danach",
+  f2bAria: "Bisheriger Zusammenhang",
+  premiumKopf: "Was auf dieses Glied eingestellt ist — und womit es bisher zusammenhing",
+  premiumTitel: "Bisheriger Zusammenhang mit der Kette",
+  premiumFuss: "aus den letzten 4 gemessenen Wochen — ein Zusammenhang, keine Zusage",
+});
+const NF2 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+/** ReglerF2b : une ligne « +1 Std. hier » ↔ le maillon `j`, avec le taux `t` et ses `n` semaines communes. */
+export function querStdSatz(j, t, n) {
+  const n0 = Number.isFinite(Number(n)) ? Number(n) : 0;
+  return `${tt("Bisher gingen +1 Std. hier mit")} +${NF2.format(t)} ${tt("Std. bei")} „${name(Number(j))}“ ${tt("einher")} (${wochen(n0)})`;
+}
+
+/** GliederPremium : la phrase des points, `signiert` étant le format signé de l'écran. */
+export function querPktSatz(quer, signiert) {
+  return `${tt("Bisher gingen +1 Pkt. hier mit")} ${(quer || []).map((q) => `${signiert(q.pkt, tt("Pkt."))} ${tt("auf")} „${tt(q.label)}“ (${wochen(Number(q.n) || 0)})`).join(" · ")} ${tt("einher")}`;
+}
