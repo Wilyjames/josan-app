@@ -15,7 +15,7 @@
 import { useEffect, useId, useInsertionEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { tt } from "../i18n.js";
-import { entlastenAn, falteGemerkt, falteMerken, falteAnmelden, kurzAusZeilen, istEinzeiler, zeilenAusKnoten, gruss } from "../lib/hotfixEntlasten1215.js";
+import { entlastenAn, falteGemerkt, falteMerken, falteAnmelden, kurzAusZeilen, istEinzeiler, zeilenAusKnoten, gruss } from "../lib/hotfixEntlasten1215.js"; import { grussAn } from "../lib/hotfixGutenTag1215.js";
 
 export const ENTLASTEN_CSS_ID = "entlasten-1215-css";
 export const ENTLASTEN_CSS = `
@@ -149,7 +149,7 @@ function GrussAn({ name, jetzt }) {
 }
 /** Le salut d'une ligne : « Guten Tag, <Vorname> » et le jour (Berlin). AUS : rien. */
 export function EntlastenGruss({ name = "", jetzt = null, an = undefined }) {
-  const ein = an === undefined ? entlastenAn() : !!an;
+  const ein = an === undefined ? grussAn() : !!an;   // hotfix:guten_tag_1215 OU hotfix:entlasten_1215 : un seul salut
   if (!ein) return null;
   return <GrussAn name={name} jetzt={jetzt} />;
 }

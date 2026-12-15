@@ -12,7 +12,7 @@ import { Ic, Sheet } from "./MaHeute.jsx";
 import { nichtStoerenLesen } from "../notifications/nichtStoeren.js";
 import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
-import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage, grussVorname } from "./kopfLogik.js"; import { entlastenAn, grussWort, vornameAus } from "../../lib/hotfixEntlasten1215.js";   // AUDIT2-1113 : jamais un identifiant dans le salut
+import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage, grussVorname } from "./kopfLogik.js"; import { grussWort, vornameAus } from "../../lib/hotfixEntlasten1215.js"; import { grussAn } from "../../lib/hotfixGutenTag1215.js";   // AUDIT2-1113 : jamais un identifiant dans le salut
 import { KopfSlotPlatz } from "./MaKopfSlot.jsx";
 import { kopfAlt } from "./heuteSchalter.js";
 import { josanUeberKnopf } from "./josanOeffnen.js";
@@ -132,7 +132,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
     {teamPastilleAn() && <TeamRestZaehler data={daten} name={name} meId={meId} nurLesen={nurLesen} />}
     <header className="mx-top" data-anker="ma-kopf" data-tab={tab || undefined} aria-label={kopfWort}>
       <span className="mx-hi">
-        <small data-anker="ma-kopf-datum">{titel ? (entlastenAn() && !nurLesen ? `${grussWort(jetzt)}${vornameAus(grussVorname(name)) ? `, ${vornameAus(grussVorname(name))}` : ""} · ${kopfOhneKw(kopfDatum(jetzt))}` : kopfOhneKw(kopfDatum(jetzt))) : kopfDatum(jetzt)}{!nurLesen && ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>
+        <small data-anker="ma-kopf-datum">{titel ? (grussAn() && !nurLesen ? `${grussWort(jetzt)}${vornameAus(grussVorname(name)) ? `, ${vornameAus(grussVorname(name))}` : ""} · ${kopfOhneKw(kopfDatum(jetzt))}` : kopfOhneKw(kopfDatum(jetzt))) : kopfDatum(jetzt)}{!nurLesen && ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>
         {titel ? <b data-anker="ma-kopf-titel">{tt(titel)}</b>
           : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{grussVorname(name) ? `, ${grussVorname(name)}` : ""}</b>}
       </span>
