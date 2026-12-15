@@ -4,13 +4,14 @@
 //  · « Mein Platz » contre la maquette V23 (contre-calcul : vérifié / juste / différent, compté à la fin).
 import { describe, it, expect, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
-import { lesenLaeuft, finden, artVonStufe, NICHT_GEMESSEN } from "../laeuft.js";
+import { lesenLaeuft, finden, artVonStufe, NICHT_GEMESSEN, MA_GLIEDER, UEBER_FUNKTION } from "../laeuft.js";
+import { PROFIL_REGELKREISE, GLIEDER as RK_GLIEDER, BEDINGUNGEN as RK_BEDINGUNGEN } from "../../../zwillingRegler/etape4/profilRegelkreis.js";
+import { maKette } from "../../../maHeute/maKette.js";
 import { folgeLage, folgeAufgabeId } from "../../../tagesbericht/ablauf.js";
 import { cockpitSicht } from "../../../tagesbericht/netzCockpit.js";
 import { ablaufLage } from "../../../tagesbericht/digzwLage.js";
 import { GLIEDER, BEDINGUNGEN } from "../../../zwillingRegler/stundenKette.js";
 import { SELBST_STUFEN } from "../../../zwillingRegler/selbst/selbst.js";
-import { FUNKTION_ABTEILUNG } from "../../../tagesbericht/zwillingLernenKomplett.js";
 import V2 from "../../../tagesbericht/profilVerteilungV2.json";
 
 const MAQ = JSON.parse(readFileSync(new URL("./laeuft.maquette-v23.json", import.meta.url), "utf8"));
@@ -33,8 +34,10 @@ const K6 = kette("k-0006", M_FZ);                                       // pas 1
 const TODOS = [todo(K1, 1, "offen", "2026-12-10"), todo(K2, 1, "erledigt"), todo(K3, 1, "erledigt"), todo(K3, 2, "offen", "2026-12-20"),
   todo(K4, 1, "erledigt"), todo(K4, 2, "geprueft"), todo(K6, 1, "offen", "2026-12-18")];
 const KETTEN = [K1, K2, K3, K4, K5, K6].map((k) => ({ kette: k, lage: folgeLage(k, TODOS) }));
-const QUELLEN = { liste: { ketten: KETTEN }, modelle: [M_TANK, M_LOHN, M_FZ], funktionAbteilung: FUNKTION_ABTEILUNG, verteilung: V2,
-  glieder: GLIEDER, bedingungen: BEDINGUNGEN, stufen: SELBST_STUFEN, autopilot: { an: true, stufe: 3 }, stufe5An: false,
+const QUELLEN = { liste: { ketten: KETTEN }, modelle: [M_TANK, M_LOHN, M_FZ], verteilung: V2,
+  glieder: GLIEDER, bedingungen: BEDINGUNGEN, stufen: SELBST_STUFEN,
+  regelkreise: PROFIL_REGELKREISE, regelkreisNamen: { glieder: RK_GLIEDER, bedingungen: RK_BEDINGUNGEN },
+  ansichten: { regelkreis: true, meinZwilling: true, cockpit: true, maZwilling: true, maErweitert: true }, autopilot: { an: true, stufe: 3 }, stufe5An: false,
   katalog: { zeilen: [{ id: "x1", d: "planung", m: "einsatzsteuerung", e: "📅 Plan senden", v: ["einsatzleiter"], art: "aktion" }, { id: "x2", d: "geld", m: "lohn", e: "Lohnlauf prüfen", v: ["lohn"], art: "aktion" }] } };
 
 describe("O8 · « Was läuft? » : la bonne source et ses deux nombres", () => {
@@ -111,7 +114,7 @@ describe("O8 · « Zusehen » : les pas dans l'ordre", () => {
 describe("O8 · « Mein Platz »", () => {
   it("le profil, ses maillons et conditions (stundenKette.js), « Du bist dran »", () => {
     const r = lesenLaeuft(QUELLEN, { heute: HEUTE, profil: "einsatzleiter" });
-    expect(r.platz.glieder.map((g) => g.nr)).toEqual([2, 3, 4]);
+    expect(r.platz.glieder).toEqual([{ nr: 2, label: "Geplant" }, { nr: 3, label: "Bestätigt" }, { nr: 4, label: "Durchgeführt" }]);
     expect(r.platz.bedingungen).toEqual([]);
     expect(r.stand.zahlen.duBistDran).toBe(0);
     const f = lesenLaeuft(QUELLEN, { heute: HEUTE, profil: "fuhrpark" });
@@ -119,10 +122,42 @@ describe("O8 · « Mein Platz »", () => {
     expect(f.platz.bedingungen.map((b) => b.key)).toEqual(["fahrzeug"]);
     expect(f.platz.satz).toMatch(/Fahrzeug und Fahrer/);
   });
-  it("la paie : dehors, dite grise", () => {
+  it("la paie : dehors, dite grise, mais elle tient le Glied 6 « Freigegeben » (audit : profilRegelkreis.js:50)", () => {
     const r = lesenLaeuft(QUELLEN, { heute: HEUTE, profil: "lohn" });
     expect(r.platz.lohn).toBe(true);
     expect(r.platz.satz).toMatch(/bleibt außen/);
+    expect(r.platz.glieder).toEqual([{ nr: 6, label: "Freigegeben" }]);
+    expect(r.platz.satz).toContain("„6. Freigegeben“");
+  });
+  it("les 15 profils : Glieder, Bedingung, Rolle, Ziele recalculés contre PROFIL_REGELKREISE (l'écran « Mein Regelkreis »)", () => {
+    for (const [p, rk] of Object.entries(PROFIL_REGELKREISE)) {
+      const r = lesenLaeuft(QUELLEN, { heute: HEUTE, profil: p }).platz;
+      const soll = [...new Set([...(rk.glieder || []), ...(rk.glied ? [rk.glied] : [])])].map((k) => RK_GLIEDER[k].nr).sort((a, b) => a - b);
+      expect(r.glieder.map((g) => g.nr)).toEqual(soll);
+      expect(r.bedingungen.map((b) => b.label)).toEqual(rk.bedingung ? [RK_BEDINGUNGEN[rk.bedingung]] : []);
+      expect(r.rolle).toBe(rk.rolle);
+      expect(r.ziele.anzahl).toBe(rk.ziele.length);
+      expect(r.regler).toBe(!!rk.regler);
+    }
+    expect(lesenLaeuft(QUELLEN, { profil: "projektmanager" }).platz.glieder.map((g) => g.label)).toEqual(["Bestellt", "Bilanz"]);
+    expect(lesenLaeuft(QUELLEN, { profil: "verwaltung" }).platz.bedingungen[0].label).toBe("Person in Ordnung");
+  });
+  it("les écrans propres : Mein Regelkreis, Mein Zwilling, Cockpit (Leitung : le Cockpit entier)", () => {
+    const el = lesenLaeuft(QUELLEN, { profil: "einsatzleiter" }).platz.ansichten;
+    expect(el.map((a) => a.titel)).toEqual(["Mein Regelkreis", "Mein Zwilling", "Cockpit · Mein Teil des Netzes"]);
+    expect(lesenLaeuft(QUELLEN, { profil: "chefin" }).platz.ansichten[2]).toMatchObject({ titel: "Cockpit", wo: "Tagesberichte › Team" });
+    const ohne = lesenLaeuft({ ...QUELLEN, ansichten: null }, { profil: "qm" });
+    expect(ohne.platz.ansichten.every((a) => a.an === null)).toBe(true);
+    expect(ohne.nichtGemessen.some((x) => x.was === "Eigene Bildschirme")).toBe(true);
+  });
+  it("le Mitarbeiter : sa carte « Mein digitaler Zwilling » sur Heute (maKette), pas de bande « Heute », pas de Regelkreis", () => {
+    const r = lesenLaeuft(QUELLEN, { heute: HEUTE, profil: "mitarbeiter" });
+    const app = maKette({ schicht: { datum: HEUTE, von: "06:00", ort: "Baustelle A" }, fahrt: null, fahrzeug: null, material: [], dokumente: {}, heute: HEUTE }).glieder.map((g) => g.wort);
+    expect(MA_GLIEDER).toEqual(app);
+    expect(r.platz.glieder.map((g) => g.label)).toEqual(app);
+    expect(r.platz.ansichten.map((a) => a.titel)).toEqual(["Mein digitaler Zwilling", "Mein digitaler Zwilling — Alles, was dich betrifft"]);
+    expect(JSON.stringify(r.platz)).not.toMatch(/Meine Schicht|Schublade/);
+    expect(r.platz.ziele).toEqual({ anzahl: 0, messbar: 0 });
   });
   it("sans les Vorlagen : nicht gemessen, jamais 0", () => {
     const r = lesenLaeuft({ ...QUELLEN, modelle: null }, { heute: HEUTE, profil: "qm" });
@@ -157,20 +192,51 @@ describe("O8 · lectures tombées", () => {
   });
 });
 
+// ---------- pas hors Verteilung v2 : « Wer die Funktion heute trägt », jamais un profil déduit (décision REPRISE, comme O1) ----------
+describe("O8 · pas hors Verteilung v2 : routés über die Funktion", () => {
+  it("les 9 « nicht_anwendbar » de la v2 (7 lohn, 2 vier_augen) n'ont aucun profil", () => {
+    const na = V2.nicht_anwendbar;
+    expect(na).toHaveLength(9);
+    expect(na.filter((x) => x.grund === "lohn")).toHaveLength(7);
+    expect(na.filter((x) => x.grund === "vier_augen")).toHaveLength(2);
+    const r = lesenLaeuft({ ...QUELLEN, modelle: MAQ.modelle }, { heute: HEUTE });
+    const idx = new Map(r.index.filter((x) => x.gruppe === "schritt").map((x) => [x.id, x]));
+    for (const x of na) expect(idx.get(`abl.${x.ablauf_id}#${x.nr}`).unter).toContain(UEBER_FUNKTION);
+    expect(idx.get("abl.monatsabschluss_lohn#1").lohn).toBe(true);
+  });
+  it("dans un dossier en route : pas de « Du bist dran » déduit, le texte « Wer die Funktion heute trägt »", () => {
+    const k = kette("k-0100", M_LOHN), lage = folgeLage(k, []);
+    const r = lesenLaeuft({ ...QUELLEN, liste: { ketten: [{ kette: k, lage }] } }, { heute: HEUTE, profil: "einsatzleiter" });
+    expect(r.laeuft[0].jetzt).toMatchObject({ nr: 1, ueberFunktion: true, traeger: UEBER_FUNKTION, profile: [] });
+    expect(r.stand.zahlen.duBistDran).toBe(0);
+    expect(r.zusehen[0].traeger).toBe(UEBER_FUNKTION);
+  });
+});
+
 // ---------- contre-calcul contre la maquette V23 : pas et Abläufe de chaque profil ----------
+//  La maquette donne les pas hors v2 à l'Abteilung de leur fonction ; l'app (et ce lecteur) les route über die Funktion.
+//  Le compte vérifié / juste / différent est fait contre la maquette BRUTE ; l'attendu juste = la maquette moins ces pas.
 const BILANZ = { geprueft: 0, richtig: 0, anders: [] };
+const VNR = new Set(V2.ablaeufe.flatMap((a) => a.schritte.map((x) => `${a.id}#${x.nr}`)));
+function maqOhneFunktion(p) {
+  let schritte = 0; const abl = new Set();
+  for (const a of MAQ.modelle) for (const x of a.schritte) if (x.maquette_ps.includes(p) && VNR.has(`${a.id}#${x.nr}`)) { schritte += 1; abl.add(a.id); }
+  return { schritte, ablaeufe: abl.size };
+}
 describe("O8 · contre-calcul « Mein Platz » contre la maquette V23 (53 Abläufe, 252 pas)", () => {
-  it("la maquette elle-même : 53 Abläufe, 252 pas", () => {
+  it("la maquette elle-même : 53 Abläufe, 252 pas, dont 10 hors Verteilung v2", () => {
     expect(MAQ.ablaeufe).toBe(53);
     expect(MAQ.schritte).toBe(252);
+    expect(MAQ.modelle.reduce((n, a) => n + a.schritte.filter((x) => !VNR.has(`${a.id}#${x.nr}`)).length, 0)).toBe(10);
+    expect(lesenLaeuft({ ...QUELLEN, modelle: MAQ.modelle }).stand.zahlen.ueberFunktion).toBe(10);
   });
   for (const p of Object.keys(MAQ.gold)) {
-    it(`${p} : pas et Abläufe recalculés par profilVerteilungV2 + FUNKTION_ABTEILUNG`, () => {
+    it(`${p} : pas et Abläufe recalculés par profilVerteilungV2 seule`, () => {
       const r = lesenLaeuft({ ...QUELLEN, modelle: MAQ.modelle }, { heute: HEUTE, profil: p });
       const ist = { schritte: r.platz.schritte, ablaeufe: r.platz.ablaeufe };
       BILANZ.geprueft += 1;
-      if (ist.schritte === MAQ.gold[p].schritte && ist.ablaeufe === MAQ.gold[p].ablaeufe) BILANZ.richtig += 1; else BILANZ.anders.push(`${p}: ${JSON.stringify(ist)} ≠ ${JSON.stringify(MAQ.gold[p])}`);
-      expect(ist).toEqual(MAQ.gold[p]);
+      if (ist.schritte === MAQ.gold[p].schritte && ist.ablaeufe === MAQ.gold[p].ablaeufe) BILANZ.richtig += 1; else BILANZ.anders.push(`${p}: ${ist.schritte}/${ist.ablaeufe} statt ${MAQ.gold[p].schritte}/${MAQ.gold[p].ablaeufe}`);
+      expect(ist).toEqual(maqOhneFunktion(p));
     });
   }
   it("Kraftstoff = 13 pas sur 10 Abläufe (fond V23)", () => {

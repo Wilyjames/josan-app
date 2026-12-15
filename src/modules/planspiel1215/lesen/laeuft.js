@@ -9,13 +9,21 @@
 //                              state:koordination ; seuls les dossiers `funktion_folge` ; `lage` = folgeLage (ablauf.js).
 //   · quellen.modelle        ← ablaufRepository.lesen()  (le même dépôt, `repo.lesen()` d'AblaufVerwaltung.jsx)
 //                              → [{ id, name, archiviert, schritte: [{ nr, funktion_id, titel, frist_werktage }] }].
-//   · quellen.funktionAbteilung ← FUNKTION_ABTEILUNG (src/modules/tagesbericht/zwillingLernenKomplett.js) :
-//                              la fonction → son Abteilung (= le profil qui la tient quand la Verteilung v2 ne dit rien).
 //   · quellen.verteilung     ← src/modules/tagesbericht/profilVerteilungV2.json (import par défaut ici ; clés
 //                              netz:profil_verteilung_1207 et netz:profil_empfang_1206 « an » en prod). JAMAIS l'ancien
-//                              katalogModelle-1204.gen.json#funktionen.
+//                              katalogModelle-1204.gen.json#funktionen. Un pas que la v2 ne donne à aucun profil (ses 9
+//                              « nicht_anwendbar » : 7 lohn, 2 vier_augen ; ou un pas absent de la v2) n'a PAS de profil déduit :
+//                              il est routé « über die Funktion » (le serveur : ueber_funktion, celui qui porte la fonction ce
+//                              jour) et dit « Wer die Funktion heute trägt » — décision REPRISE 15.12, la même qu'O1.
 //   · quellen.glieder        ← GLIEDER     (src/modules/zwillingRegler/stundenKette.js) : les 7 maillons et leur profil.
 //   · quellen.bedingungen    ← BEDINGUNGEN (src/modules/zwillingRegler/stundenKette.js) : les 8 conditions et leur profil.
+//   · quellen.regelkreise    ← PROFIL_REGELKREISE (src/modules/zwillingRegler/etape4/profilRegelkreis.js:32) : rôle, glied(er),
+//                              bedingung, regler, ziele — la place du profil telle que son écran « Mein Regelkreis » la dit.
+//   · quellen.regelkreisNamen ← { glieder: GLIEDER, bedingungen: BEDINGUNGEN } du MÊME fichier (profilRegelkreis.js:19-27).
+//   · quellen.ansichten      ← { regelkreis: leitstandAn() || regelkreisAn(), meinZwilling: raccord7An(),
+//                              cockpit: cockpitAlleHier(drole) pour un profil hors Leitung (Leitung : le Cockpit de Tagesberichte),
+//                              maZwilling: ma:zwilling_einfach_1213 et ma:mein_zwilling_sichtbar_1214, maErweitert:
+//                              zwilling:ma_erweitert_1208 } — les mêmes conditions que Lage.jsx:435-436 et DeinStand.jsx.
 //   · quellen.stufen         ← SELBST_STUFEN (src/modules/zwillingRegler/selbst/selbst.js) : les 5 crans, leur phrase.
 //   · quellen.autopilot      ← { an: autopilotAn("netz"), stufe: autopilotStufe("netz") } (src/lib/autopilot/autopilot.js,
 //                              domaine « netz » = Abläufe & Netz ; clé maîtresse zwilling:autopilot_1214).
@@ -83,25 +91,26 @@ export function artVonStufe(n, { an = null, stufe5An = null } = {}) {
 
 // ---------- qui tient un pas : Verteilung v2 (par Ablauf + numéro, ou par identité funktion_id + titel), sinon l'Abteilung ----------
 function verteilungIndex(v) {
-  const nachNr = new Map(), nachKennung = new Map();
+  const nachNr = new Map(), nachKennung = new Map(), offen = new Map();
+  for (const o of liste(v && v.nicht_anwendbar)) if (o && o.ablauf_id) offen.set(`${o.ablauf_id}#${o.nr}`, txt(o.grund) || null);
   for (const a of liste(v && v.ablaeufe)) for (const s of liste(a && a.schritte)) {
     const ps = s.teile ? [...new Set(liste(s.teile).map((t) => txt(t.profil)).filter(Boolean))] : txt(s.profil) ? [txt(s.profil)] : [];
     nachNr.set(`${a.id}#${s.nr}`, ps);
     for (const k of liste(s.kennung)) nachKennung.set(`${txt(k.funktion_id)}|${txt(k.titel)}`, ps);
   }
-  return { nachNr, nachKennung };
+  return { nachNr, nachKennung, offen };
 }
 const istLohnFunktion = (f) => LOHN_FUNKTIONEN.includes(txt(f)) || /lohn/i.test(txt(f));
 
-function schrittProfile(ablaufId, s, VI, fa) {
+export const UEBER_FUNKTION = "Wer die Funktion heute trägt";
+function schrittProfile(ablaufId, s, VI) {
   const v = VI.nachNr.get(`${ablaufId}#${s.nr}`) || VI.nachKennung.get(`${txt(s.funktion_id)}|${txt(s.titel)}`);
-  if (v && v.length) return { ps: v, quelle: "verteilung" };
-  const abt = fa ? fa[txt(s.funktion_id)] : undefined;
-  return abt ? { ps: [abt], quelle: "funktion" } : { ps: [], quelle: null };
+  if (v && v.length) return { ps: v, quelle: "verteilung", ueberFunktion: false, grund: null };
+  return { ps: [], quelle: "funktion", ueberFunktion: true, grund: VI.offen.get(`${ablaufId}#${s.nr}`) || null };
 }
 
 // ---------- « Was läuft? » : les dossiers en route (la même règle que netzCockpit.js#laufKarte) ----------
-function dossierLesen({ kette, lage }, { heute, VI, fa, profil }) {
+function dossierLesen({ kette, lage }, { heute, VI, profil }) {
   if (!istObj(kette) || kette.abgebrochen) return null;
   const z = liste(lage).filter(Boolean);
   if (!z.length) return null;
@@ -110,10 +119,10 @@ function dossierLesen({ kette, lage }, { heute, VI, fa, profil }) {
   const m = (kette.kontext && kette.kontext.folge && kette.kontext.folge.modell) || {};
   const ablaufId = txt(m.id);
   const schritte = z.slice().sort((a, b) => Number(a.nr) - Number(b.nr)).map((s) => {
-    const { ps } = schrittProfile(ablaufId, s, VI, fa);
-    const lohn = istLohnFunktion(s.funktion_id) || ps.includes("lohn");
+    const { ps, ueberFunktion, grund } = schrittProfile(ablaufId, s, VI);
+    const lohn = istLohnFunktion(s.funktion_id) || ps.includes("lohn") || grund === "lohn";
     const frist = s.aufgabe && TAG.test(txt(s.aufgabe.deadline)) ? txt(s.aufgabe.deadline) : null;
-    return { nr: Number(s.nr), titel: txt(s.titel), bei: txt(s.funktion_name) || txt(s.funktion_id) || "—", profile: lohn ? ["lohn"] : ps,
+    return { nr: Number(s.nr), titel: txt(s.titel), bei: txt(s.funktion_name) || txt(s.funktion_id) || "—", profile: lohn && !ueberFunktion ? ["lohn"] : ps, ueberFunktion, traeger: ueberFunktion ? UEBER_FUNKTION : null,
       stand: txt(s.stand) || null, frist, fristWerktage: Number.isFinite(Number(s.frist_werktage)) ? Number(s.frist_werktage) : null, lohn,
       ueberfaellig: s.stand === "offen" && !!frist && !!heute && frist < heute };
   });
@@ -139,15 +148,54 @@ function werMacht(schritt, art) {
 }
 
 // ---------- « Mein Platz » ----------
-function platzLesen(p, { modelle, VI, fa, glieder, bedingungen, laufend }) {
+//  Source de la place d'un profil : son écran propre « Mein Regelkreis » (PROFIL_REGELKREISE, etape4/profilRegelkreis.js:32,
+//  noms des maillons et conditions tels que cet écran les dit, profilRegelkreis.js:19-27). Sans elle : stundenKette.js.
+//  Audit befund-profile.json (07c4f591f7) : la maquette se trompe ici ; on lit l'app, jamais la maquette.
+const LEITUNG = ["chefin", "master"];
+/** Les maillons du Mitarbeiter sur « Heute › Mein digitaler Zwilling » (src/modules/maHeute/maKette.js:40, ordre de la carte). */
+export const MA_GLIEDER = Object.freeze(["Schicht", "Fahrt", "Unterkunft", "Material", "Dokumente"]);
+const anOderNull = (v) => (typeof v === "boolean" ? v : null);
+/** Les écrans propres d'un profil, tels que la prod les monte (Lage.jsx:435-436, cockpitAlle.js:27, DeinStand.jsx:193). */
+function ansichtenVon(p, a) {
+  const A = istObj(a) ? a : {};
+  if (p === "mitarbeiter") return [
+    { id: "ma.zwilling", titel: "Mein digitaler Zwilling", wo: "Heute", an: anOderNull(A.maZwilling), quelle: "src/modules/maHeute/components/DeinStand.jsx:193" },
+    { id: "ma.alles", titel: "Mein digitaler Zwilling — Alles, was dich betrifft", wo: "Heute › Alles ansehen", an: anOderNull(A.maErweitert), quelle: "zwilling:ma_erweitert_1208" },
+  ];
+  return [
+    { id: "regelkreis", titel: "Mein Regelkreis", wo: "Lage", an: anOderNull(A.regelkreis), quelle: "src/modules/smart/components/Lage.jsx:435" },
+    { id: "mein_zwilling", titel: "Mein Zwilling", wo: "Lage", an: anOderNull(A.meinZwilling), quelle: "src/modules/smart/components/Lage.jsx:436" },
+    LEITUNG.includes(p)
+      ? { id: "cockpit", titel: "Cockpit", wo: "Tagesberichte › Team", an: anOderNull(A.cockpit), quelle: "src/modules/tagesbericht/components/NetzCockpit.jsx" }
+      : { id: "cockpit", titel: "Cockpit · Mein Teil des Netzes", wo: "Tagesberichte", an: anOderNull(A.cockpit), quelle: "src/modules/tagesbericht/cockpitAlle.js:27" },
+  ];
+}
+function maPlatz(laufend, ansichten) {
+  return { art: "platz", profil: "mitarbeiter", name: "Mitarbeiter", lohn: false, rolle: null, regler: false,
+    glieder: MA_GLIEDER.map((w, i) => ({ nr: i + 1, label: w })), bedingungen: [], ziele: { anzahl: 0, messbar: 0 },
+    schritte: 0, ablaeufe: 0, weiterAn: [], dran: laufend ? [] : null, bald: laufend ? [] : null, duBistDran: laufend ? 0 : null,
+    ansichten: ansichtenVon("mitarbeiter", ansichten),
+    satz: `Du siehst auf „Heute“ deinen Stand: ${MA_GLIEDER.join(" · ")}. Einen Regelkreis mit Zielen hat nur ein Büro-Profil.` };
+}
+function platzLesen(p, { modelle, VI, glieder, bedingungen, laufend, regelkreise, rkNamen, ansichten }) {
+  if (p === "mitarbeiter") return maPlatz(laufend, ansichten);
   const name = pname(p);
-  const g = glieder ? glieder.filter((x) => x && x.profil === p).map((x) => ({ nr: x.nr, label: x.label })) : null;
-  const b = bedingungen ? bedingungen.filter((x) => x && x.profil === p).map((x) => ({ key: x.key, label: x.label })) : null;
+  const rk = istObj(regelkreise) && istObj(regelkreise[p]) ? regelkreise[p] : null;
+  const gN = istObj(rkNamen) && istObj(rkNamen.glieder) ? rkNamen.glieder : null, bN = istObj(rkNamen) && istObj(rkNamen.bedingungen) ? rkNamen.bedingungen : null;
+  let g = null, b = null;
+  if (rk && gN && bN) {
+    g = [...new Set([...liste(rk.glieder), ...(rk.glied ? [rk.glied] : [])])].map((k) => gN[k]).filter(Boolean).map((x) => ({ nr: x.nr, label: x.name })).sort((x, y) => x.nr - y.nr);
+    b = rk.bedingung && bN[rk.bedingung] ? [{ key: rk.bedingung, label: bN[rk.bedingung] }] : [];
+  } else {
+    g = glieder ? glieder.filter((x) => x && x.profil === p).map((x) => ({ nr: x.nr, label: x.label })) : null;
+    b = bedingungen ? bedingungen.filter((x) => x && x.profil === p).map((x) => ({ key: x.key, label: x.label })) : null;
+  }
+  const ziele = rk ? { anzahl: liste(rk.ziele).length, messbar: liste(rk.ziele).filter((z) => liste(z && z.regeln).length > 0).length } : null;
   let schritte = null, ablaeufe = null, weiterAn = null;
   if (modelle) {
     schritte = 0; const abl = new Set(), nach = {};
     for (const a of modelle) {
-      const w = liste(a.schritte).slice().sort((x, y) => Number(x.nr) - Number(y.nr)).map((s) => schrittProfile(a.id, s, VI, fa).ps);
+      const w = liste(a.schritte).slice().sort((x, y) => Number(x.nr) - Number(y.nr)).map((s) => schrittProfile(a.id, s, VI).ps);
       w.forEach((ps, n) => {
         if (!ps.includes(p)) return;
         schritte += 1; abl.add(a.id);
@@ -160,12 +208,17 @@ function platzLesen(p, { modelle, VI, fa, glieder, bedingungen, laufend }) {
   }
   const dran = laufend ? laufend.filter((d) => d.duBistDran) : null, bald = laufend ? laufend.filter((d) => d.bald) : null;
   const lohn = p === "lohn";
-  const satz = lohn ? "Die Lohnbuchhaltung bleibt außen. Der Zwilling zeigt ihre Schritte grau, spielt dort nichts durch und stellt dort nichts ein."
-    : [g && g.length ? `Du hältst ${g.length === 1 ? "den Bahnhof" : "die Bahnhöfe"} ${g.map((x) => `„${x.label}“`).join(" und ")}.` : "",
-      b && b.length ? `Du lieferst die Bedingung ${b.map((x) => `„${x.label}“`).join(", ")}.` : "",
+  const halt = [g && g.length ? `Du hältst ${g.length === 1 ? "das Glied" : "die Glieder"} ${g.map((x) => `„${x.nr}. ${x.label}“`).join(" und ")}.` : "",
+    b && b.length ? `Du lieferst die Bedingung ${b.map((x) => `„${x.label}“`).join(", ")}.` : "",
+    rk && rk.regler ? "Du regelst das Gesamtziel." : "",
+    g == null && b == null ? `Dein Glied: ${NICHT_GEMESSEN}.` : ""];
+  const satz = lohn ? [...halt, "Die Lohnbuchhaltung bleibt außen. Der Zwilling zeigt ihre Schritte grau, spielt dort nichts durch und stellt dort nichts ein."].filter(Boolean).join(" ")
+    : [...halt,
+      ziele ? `${ziele.anzahl} ${ziele.anzahl === 1 ? "Ziel" : "Ziele"}, ${ziele.messbar} davon misst die App.` : `Deine Ziele: ${NICHT_GEMESSEN}.`,
       schritte == null ? `Deine Schritte: ${NICHT_GEMESSEN}.` : schritte ? `Du trägst ${schritte} ${schritte === 1 ? "Schritt" : "Schritte"} in ${ablaeufe} ${ablaeufe === 1 ? "Ablauf" : "Abläufen"}.` : "Du trägst keinen Schritt eines Ablaufs."]
       .filter(Boolean).join(" ");
-  return { art: "platz", profil: p, name, lohn, glieder: g, bedingungen: b, schritte, ablaeufe, weiterAn,
+  return { art: "platz", profil: p, name, lohn, rolle: rk ? txt(rk.rolle) : null, regler: !!(rk && rk.regler), glieder: g, bedingungen: b, ziele, schritte, ablaeufe, weiterAn,
+    ansichten: ansichtenVon(p, ansichten),
     dran: dran ? dran.map((d) => d.key) : null, bald: bald ? bald.map((d) => d.key) : null,
     duBistDran: dran == null ? null : dran.length, satz };
 }
@@ -174,7 +227,7 @@ function platzLesen(p, { modelle, VI, fa, glieder, bedingungen, laufend }) {
 export const FUND_GRUPPEN = Object.freeze([["profil", "Profile"], ["glied", "Kette der Stunde"], ["bedingung", "Bedingungen"], ["ablauf", "Abläufe"],
   ["schritt", "Schritte"], ["dossier", "Gerade unterwegs"], ["stufe", "Selbstständigkeit"], ["katalog", "Zeilen des Katalogs"]]);
 const klein = (s) => txt(s).toLowerCase();
-function indexBauen({ modelle, VI, fa, glieder, bedingungen, laufend, stufen, katalog }) {
+function indexBauen({ modelle, VI, glieder, bedingungen, laufend, stufen, katalog }) {
   const L = [], add = (gruppe, id, name, unter, lohn) => { if (txt(name)) L.push({ gruppe, id, name: txt(name), unter: txt(unter), text: klein(`${name} ${unter}`), lohn: !!lohn }); };
   Object.keys(DROLE_LABEL).forEach((p) => add("profil", `prof.${p}`, DROLE_LABEL[p], p === "lohn" ? "Lohn · nur sichtbar" : "Profil", p === "lohn"));
   liste(glieder).forEach((g) => add("glied", `g${g.nr}`, g.label, `Bahnhof ${g.nr} · ${pname(g.profil)}`, g.profil === "lohn"));
@@ -182,8 +235,8 @@ function indexBauen({ modelle, VI, fa, glieder, bedingungen, laufend, stufen, ka
   liste(modelle).forEach((a) => {
     const lohnA = /lohn/i.test(txt(a.id));
     add("ablauf", `abl.${a.id}`, a.name || a.id, `${liste(a.schritte).length} Schritte`, lohnA);
-    liste(a.schritte).forEach((s) => { const { ps } = schrittProfile(a.id, s, VI, fa), l = lohnA || istLohnFunktion(s.funktion_id) || ps.includes("lohn");
-      add("schritt", `abl.${a.id}#${s.nr}`, s.titel, `${a.name || a.id} · Schritt ${s.nr}${ps.length ? ` · ${ps.map(pname).join(", ")}` : ""}`, l); });
+    liste(a.schritte).forEach((s) => { const { ps, ueberFunktion, grund } = schrittProfile(a.id, s, VI), l = lohnA || istLohnFunktion(s.funktion_id) || ps.includes("lohn") || grund === "lohn";
+      add("schritt", `abl.${a.id}#${s.nr}`, s.titel, `${a.name || a.id} · Schritt ${s.nr} · ${ueberFunktion ? UEBER_FUNKTION : ps.map(pname).join(", ")}`, l); });
   });
   liste(laufend).forEach((d) => add("dossier", `dossier.${d.key}`, d.name, `Schritt ${d.jetzt ? d.jetzt.nr : "—"} von ${d.gesamt}`, d.lohn));
   liste(stufen).forEach((s) => add("stufe", `stufe.${s.n}`, `Stufe ${s.n}: ${s.satz}`, "Selbstständigkeit", false));
@@ -213,8 +266,6 @@ export function lesenLaeuft(quellen = {}, { profil = null, heute = "", cran = nu
   if (!tag) ng("Heute", "Kein Tag übergeben: „überfällig“ wird nicht geprüft.");
 
   const VI = verteilungIndex(istObj(q.verteilung) ? q.verteilung : VERTEILUNG_V2);
-  const fa = istObj(q.funktionAbteilung) ? q.funktionAbteilung : null;
-  if (!fa) ng("Funktion → Profil", "FUNKTION_ABTEILUNG nicht übergeben: Schritte außerhalb der Verteilung v2 haben kein Profil.");
   const modelle = Array.isArray(q.modelle) ? q.modelle.filter((a) => a && !a.archiviert) : null;
   if (!modelle) ng("Vorlagen der Abläufe", "ablaufRepository.lesen() nicht gelesen.");
   const glieder = Array.isArray(q.glieder) ? q.glieder : null, bedingungen = Array.isArray(q.bedingungen) ? q.bedingungen : null;
@@ -228,7 +279,7 @@ export function lesenLaeuft(quellen = {}, { profil = null, heute = "", cran = nu
   if (!gelesen) ng("Läuft gerade", LAEUFT_TEXT.ohneLeseListe);
   const ketten = gelesen ? l.ketten : null;
   const prof = txt(profil) || null;
-  const laufend = ketten ? ketten.map((k) => dossierLesen(k || {}, { heute: tag, VI, fa, profil: prof })).filter(Boolean)
+  const laufend = ketten ? ketten.map((k) => dossierLesen(k || {}, { heute: tag, VI, profil: prof })).filter(Boolean)
     .sort((a, b) => RANG[a.zustand] - RANG[b.zustand] || a.name.localeCompare(b.name) || a.key.localeCompare(b.key)) : null;
   const zaehl = (f) => (ketten ? ketten.filter((k) => k && istObj(k.kette) && f(k)).length : null);
   const vorgaenge = ketten ? ketten.length : null;
@@ -251,7 +302,7 @@ export function lesenLaeuft(quellen = {}, { profil = null, heute = "", cran = nu
 
   // --- « Zusehen » : les pas de chaque dossier, dans l'ordre (les plus pressés d'abord), et qui agit au cran choisi ---
   const zusehen = laufend ? laufend.flatMap((d) => d.schritte.map((s) => ({ art: "zusehen", dossier: d.key, name: d.name, nr: s.nr, titel: s.lohn ? "Lohn · nur sichtbar" : s.titel,
-    bei: s.lohn ? DROLE_LABEL.lohn : s.bei, stand: s.stand, lohn: s.lohn, jetzt: !!(d.jetzt && d.jetzt.nr === s.nr), wer: werMacht(s, d.lohn ? "lohn" : art) })))
+    bei: s.lohn ? DROLE_LABEL.lohn : s.bei, traeger: s.traeger, stand: s.stand, lohn: s.lohn, jetzt: !!(d.jetzt && d.jetzt.nr === s.nr), wer: werMacht(s, d.lohn ? "lohn" : art) })))
     .map((x, i) => ({ ...x, folge: i + 1 })) : null;
 
   const eintraegeLaufen = laufend ? laufend.map((d) => ({ ...d, wer: werMacht(d.jetzt, d.lohn ? "lohn" : art),
@@ -260,14 +311,17 @@ export function lesenLaeuft(quellen = {}, { profil = null, heute = "", cran = nu
   // --- « Mein Platz » ---
   let platz = null;
   if (prof) {
-    if (!DROLE_LABEL[prof]) ng("Mein Platz", `Profil „${prof}“ ist in der App unbekannt.`);
-    else platz = platzLesen(prof, { modelle, VI, fa, glieder, bedingungen, laufend });
+    const regelkreise = istObj(q.regelkreise) ? q.regelkreise : null, rkNamen = istObj(q.regelkreisNamen) ? q.regelkreisNamen : null;
+    if (prof !== "mitarbeiter" && (!regelkreise || !rkNamen)) ng("Mein Regelkreis", "PROFIL_REGELKREISE nicht übergeben: Glieder aus stundenKette.js, Rolle und Ziele unbekannt.");
+    if (!istObj(q.ansichten)) ng("Eigene Bildschirme", "Ob „Mein Regelkreis“, „Mein Zwilling“ und das Cockpit montiert sind, wurde nicht übergeben.");
+    if (!DROLE_LABEL[prof] && prof !== "mitarbeiter") ng("Mein Platz", `Profil „${prof}“ ist in der App unbekannt.`);
+    else platz = platzLesen(prof, { modelle, VI, glieder, bedingungen, laufend, regelkreise, rkNamen, ansichten: q.ansichten });
   }
 
   // --- « Alles finden » ---
   const kat = q.katalog, katOk = istObj(kat) && !kat.fehler && Array.isArray(kat.zeilen);
   if (!katOk) ng("Zeilen des Katalogs", "katalogLesen() nicht gelesen: „Alles finden“ sucht ohne den Katalog.");
-  const index = indexBauen({ modelle, VI, fa, glieder, bedingungen, laufend, stufen: stufenQ, katalog: katOk ? kat.zeilen : null });
+  const index = indexBauen({ modelle, VI, glieder, bedingungen, laufend, stufen: stufenQ, katalog: katOk ? kat.zeilen : null });
 
   const zahlen = {
     laeuft: laufend ? laufend.length : null,          // = netzCockpit.js#cockpitSicht().laufen.length (Netz-Cockpit « Läuft gerade »)
@@ -278,6 +332,7 @@ export function lesenLaeuft(quellen = {}, { profil = null, heute = "", cran = nu
     duBistDran: laufend && prof ? laufend.filter((d) => d.duBistDran).length : null,
     bald: laufend && prof ? laufend.filter((d) => d.bald).length : null,
     vorlagen: modelle ? modelle.length : null,
+    ueberFunktion: modelle ? modelle.reduce((n, a) => n + liste(a.schritte).filter((x) => schrittProfile(a.id, x, VI).ueberFunktion).length, 0) : null,   // pas sans profil v2 : « Wer die Funktion heute trägt »
     gefunden: index.length,
   };
   const satz = !laufend ? `Läuft gerade: ${NICHT_GEMESSEN}.` : !laufend.length ? LAEUFT_TEXT.keinLauf
