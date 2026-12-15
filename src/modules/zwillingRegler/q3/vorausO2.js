@@ -9,7 +9,7 @@
 //  Une source non lue est « nicht gemessen », jamais zéro.
 // ============================================================
 import { dayDate, isoDay, isoWeek } from "../../../lib/dates.js";
-import { euro } from "../../../lib/format.js";
+import { euro } from "../../../lib/format.js"; import { lesbarAn, teilweiseText } from "../../../lib/hotfixLesbar1215.js";
 
 export const NICHT_GEMESSEN = "nicht_gemessen";
 
@@ -75,6 +75,6 @@ export function kraftstoffKachel(w) {
   const eur = w.eur != null && !w.preisFehlt ? euro(w.eur) : null;
   const teile = [`${zahl(w.km, 0)} km`];
   if (w.liter != null) teile.push(`${zahl(w.liter, 0)} l`);
-  const rest = w.preisFehlt ? "Preis fehlt" : w.offen ? `${w.offen} ohne Betrag` : w.geschaetzt ? `${w.geschaetzt} geschätzt` : `${w.fahrten} Fahrten`;
+  const rest = w.preisFehlt ? "Preis fehlt" : w.offen && lesbarAn() ? teilweiseText(Math.max(0, (w.fahrten || 0) - w.offen), w.fahrten, ["Fahrt", "Fahrten"]) || `${w.offen} ohne Betrag` : w.offen ? `${w.offen} ohne Betrag` : w.geschaetzt ? `${w.geschaetzt} geschätzt` : `${w.fahrten} Fahrten`;
   return { wert: eur || teile[0], fuss: `${eur ? teile.join(" · ") : teile.slice(1).join(" · ") || ""}${eur || teile.length > 1 ? " · " : ""}${rest}`, ton: w.offen || w.preisFehlt ? "warn" : "ok" };
 }

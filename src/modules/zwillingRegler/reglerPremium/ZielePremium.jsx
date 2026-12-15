@@ -8,7 +8,7 @@
 //      (la variante de Frist dont le rejeu gagne le plus) et le lien vers les Stellschrauben. Ceux SANS activité :
 //      une seule ligne repliée « 23 Abläufe ohne Schritte in den letzten 4 Wochen », dépliable — jamais une grille vide.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js";
 import { tt } from "../../../i18n.js";
 import { stundenKetteAn } from "../stundenKette.js";
 import { useStundenKetteDaten, sollSetzen as echtesSollSetzen } from "../stundenKetteLaden.js";
@@ -99,7 +99,7 @@ export default function ZielePremium({ daten, P, melden, neu, zielStart = null, 
             {ohneQuelle.length ? <>{offenG.length ? "; " : " "}{liste(ohneQuelle)} {tt(ohneQuelle.length === 1 ? "hat noch keine Messquelle." : "haben noch keine Messquelle.")}</> : null}
             {offenG.length || ohneQuelle.length ? <> {tt("Das zählt weder als Verlust noch als Erfolg.")}</> : null}
           </>}
-          zahl={anteil(g.zahl)} zahlText={tt("der Stunden ohne Verlust")}
+          zahl={anteil(g.zahl)} zahlText={lesbarAn() ? [`${tt("der Stunden ohne Verlust")}, ${tt("bis")} „${tt(g.label)}“`, basisText(g.ohneVerlustH != null ? g.ohneVerlustH : g.basis - (g.luecke || 0), g.basis, km && km.zeitraum ? km.zeitraum.kw : "")].filter(Boolean).join(" · ") : tt("der Stunden ohne Verlust")}
           zahlFuss={g.deltaH == null ? null : g.deltaH < 0 ? `${signiert(g.deltaH, STD)} ${tt("unter Soll")}` : `${signiert(g.deltaH, STD)} ${tt("über Soll")}`}
           fussTon={g.deltaH == null ? null : g.deltaH < 0 ? "gefahr" : "ok"} chips={chips.length ? chips : null} />
       ) : g && g.art === "ablauf" ? (
