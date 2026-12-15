@@ -7,7 +7,7 @@ Monde factice (vite dev, `?dev=dispo`, profil Einsatzleitung), carte des clés d
 | élément | clé AUS (prod d'aujourd'hui) | clé AN |
 |---|---|---|
 | bande · Stunden im Spiel | 197,5 Std. | 171,5 Std. · « für 13 von 17 Punkten » (chaque Schicht une fois) |
-| bande · Prognose | « KW 51 fehlen … » | « Prognose: KW 51 ab Di 15.12.: 9 Schichttage noch nicht besetzt (SA, BÜP) » |
+| bande · Prognose | « Prognose: KW 51 fehlen 22 (SA, HELFER) · 2 Wochen mit Lücke » (dépôt de la Lage, contredit la carte juste dessous : 9) | « Prognose: KW 51 ab Di 15.12.: 9 Schichttage noch nicht besetzt (SA, BÜP) » |
 | Plan noch nicht gesendet | « Plan noch nicht gesendet (3) » | « Plan KW 51 noch nicht gesendet (3 Personen) » |
 | Abdeckung / Ablauf (lignes compactes) | inchangées dans ce monde (vraie lacune, 2 étapes) | inchangées |
 | pastille « Leute bestätigt » | « 137:00 Std. » | identique (App.jsx non touché) |
