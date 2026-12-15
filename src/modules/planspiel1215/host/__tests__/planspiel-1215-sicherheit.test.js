@@ -57,7 +57,7 @@ async function alleTexte(p) {
 }
 
 describe("Planspiel 1215 · Sicherheit : kein Wert der Maquette im Rendu der App", () => {
-  for (const p of ["chefin", "einsatzleiter", "lohn", "master", "projektmanager", "kraftstoff"]) {
+  for (const p of ["chefin", "einsatzleiter", "lohn", "master", "projektmanager", "kraftstoff", "teamleiter"]) {
     it(`${p} : aucun motif interdit, aucune erreur`, async () => {
       const { texte, fehler } = await alleTexte(p);
       expect(texte.length).toBeGreaterThan(400);   // le parcours a bien couvert toute la ville
@@ -72,4 +72,13 @@ describe("Planspiel 1215 · Sicherheit : kein Wert der Maquette im Rendu der App
       expect(fehler).toEqual([]);
     }, 600000);
   }
+  it("mitarbeiter : le Planspiel est absent (aucun onglet, aucune ville)", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.route("**/*", (r) => (new URL(r.request().url()).hostname === "127.0.0.1" ? r.continue() : r.abort()));
+    await page.goto(`${basis}${SEITE}?p=mitarbeiter&an=1`, { timeout: 120000 });
+    await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 90000 });
+    expect(await page.locator('[data-geste="planspiel-reiter-planspiel"]').count()).toBe(0);
+    expect(await page.evaluate(() => !!document.querySelector(".ps1215") || !!window.PL_APP)).toBe(false);
+    await page.close();
+  }, 300000);
 });

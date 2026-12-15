@@ -10,7 +10,8 @@ import { lesenAblaeufe } from "../lesen/ablaeufe.js";   // O1 fusionné (15.12.)
 import { lesenSignale } from "../lesen/signale.js";      // O2 fusionné (15.12.)
 import { lesenRegelkreis } from "../lesen/regelkreis.js"; // O3 fusionné (15.12.)
 import { lesenWasWaere } from "../lesen/wasWaere.js";     // O4 fusionné (15.12.)
-import { lesenLaeuft } from "../lesen/laeuft.js";         // O8 fusionné (15.12.) ; O7 (fiche.js) : chargé par import() à l'ouverture (fiche.gen.json 1,4 Mo)
+import { lesenLaeuft } from "../lesen/laeuft.js";
+import { lesenGeschichten } from "../lesen/geschichten.js";   // O9 fusionné (15.12.)         // O8 fusionné (15.12.) ; O7 (fiche.js) : chargé par import() à l'ouverture (fiche.gen.json 1,4 Mo)
 import { quellenFuer } from "./quellenLeser.js";
 
 const FAKTISCH = "faktisch";
@@ -30,6 +31,7 @@ export const LESER_O = Object.freeze({
   regelkreis: lesenRegelkreis,
   wasWaere: lesenWasWaere,
   laeuft: lesenLaeuft,
+  geschichten: lesenGeschichten,
 });
 
 /** Chaque lecteur sur SES quellen (quellenFuer) ; un lecteur qui jette = tout « nicht gemessen » pour lui. */

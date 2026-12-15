@@ -10,7 +10,11 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
-import { PS_CSS, planspielStarten } from "./planspiel.gen.js";
+// La ville (planspiel.gen.js, ≈ 4 Mo) n'est PAS importée ici : chargée à la première ouverture de l'onglet seulement
+// (O12 · finition : avant, elle entrait dans le morceau « tagesbericht » et pesait sur chaque « Mein Tagesbericht », clé AUS
+// comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
+let GEN = null;
+const genLaden = () => (GEN = GEN || import("./planspiel.gen.js").catch((e) => { GEN = null; throw e; }));
 import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus } from "./quellen.js";
 import { alleLesen, ficheLeser } from "./leser.js";
@@ -70,28 +74,33 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
 }
 
 let HALTER = null;
-function stilSetzen() {
-  if (typeof document === "undefined" || document.getElementById("ps1215-stil")) return;
-  const s = document.createElement("style"); s.id = "ps1215-stil"; s.textContent = PS_CSS; document.head.appendChild(s);
+function stilSetzen(css) {
+  if (!css || typeof document === "undefined" || document.getElementById("ps1215-stil")) return;
+  const s = document.createElement("style"); s.id = "ps1215-stil"; s.textContent = css; document.head.appendChild(s);
 }
 
 // `blick` (O6, vues Leitstand / Regler) : "ausnahmen" | "einstellen" | undefined — posé sur app.blick avant le démarrage.
-export function PlanspielBuehne({ profil, starten = planspielStarten, laden = quellenLesen, zuMeinZwilling = null, blick = undefined }) {
+// `starten` : la porte des bancs (sans elle, la ville générée, chargée à la demande).
+export function PlanspielBuehne({ profil, starten = null, laden = quellenLesen, zuMeinZwilling = null, blick = undefined }) {
   const ref = useRef(null);
   useEffect(() => {
-    stilSetzen();
     if (!HALTER) { HALTER = document.createElement("div"); HALTER.className = "ps1215"; }
     if (ref.current) ref.current.appendChild(HALTER);
     const app = (typeof window !== "undefined" && window.PL_APP) || { profil, leitung: PLANSPIEL_LEITUNG.includes(profil) };
     app.zuMeinZwilling = zuMeinZwilling;
     app.blick = blick === "ausnahmen" || blick === "einstellen" ? blick : undefined;
-    try { starten(HALTER, app); } catch (e) { console.error(e); }
     let lebt = true;
-    // les lectures existantes, relues à CHAQUE ouverture de l'onglet : un réglage fait ailleurs se voit ici
-    Promise.resolve().then(() => appDatenLaden(app, profil, laden)).then(() => { if (lebt) neuMalen(); }, () => {});
-    try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
-    // O6 : la vue Leitstand ouvre la ville sur « Überblick » (signaux, Regelkreis), la vue Regler sur « Einstellen »
-    if (app.blick) setTimeout(() => { try { if (lebt && window.PL_SEITE) window.PL_SEITE.frage(app.blick === "ausnahmen" ? "ueberblick" : "stellen", true); } catch { /* ville pas prête */ } }, 0);
+    if (!HALTER.firstChild) HALTER.textContent = tt("Die Stadt wird geladen …");
+    Promise.resolve(starten ? { planspielStarten: starten, PS_CSS: "" } : genLaden()).then((gen) => {
+      if (!lebt) return;
+      stilSetzen(gen.PS_CSS);
+      try { gen.planspielStarten(HALTER, app); } catch (e) { console.error(e); }
+      try { window.dispatchEvent(new Event("resize")); } catch { /* sans fenêtre */ }
+      // O6 : la vue Leitstand ouvre la ville sur « Überblick » (signaux, Regelkreis), la vue Regler sur « Einstellen »
+      if (app.blick) setTimeout(() => { try { if (lebt && window.PL_SEITE) window.PL_SEITE.frage(app.blick === "ausnahmen" ? "ueberblick" : "stellen", true); } catch { /* ville pas prête */ } }, 0);
+      // les lectures existantes, relues à CHAQUE ouverture de l'onglet : un réglage fait ailleurs se voit ici
+      return appDatenLaden(app, profil, laden).then(() => { if (lebt) neuMalen(); }, () => {});
+    }, () => { if (lebt && HALTER && !window.PL_LAEUFT) HALTER.textContent = tt("Die Stadt lädt gerade nicht. Prüfe die Verbindung und öffne den Reiter noch einmal."); });
     return () => { lebt = false; if (HALTER && HALTER.parentNode) HALTER.parentNode.removeChild(HALTER); };
   }, [profil, starten, laden, zuMeinZwilling, blick]);
   return <div ref={ref} className="ps1215-platz" data-anker="planspiel-1215" />;
@@ -99,15 +108,35 @@ export function PlanspielBuehne({ profil, starten = planspielStarten, laden = qu
 
 // Les onglets comme ceux de la Zwilling-Steuerung : du texte, l'actif souligné d'or (jetons de l'app, clair et sombre).
 const REIHE = { display: "flex", gap: "1.75rem", borderBottom: "1px solid var(--linie)", marginBottom: "1rem", overflowX: "auto" };
-const KNOPF = { background: "none", border: "none", borderBottomWidth: 2, borderBottomStyle: "solid", borderBottomColor: "transparent", marginBottom: "-1px", padding: "0 0 .625rem", font: "inherit", fontSize: "var(--fs-lg, 1.0625rem)", cursor: "pointer", whiteSpace: "nowrap" };
+const KNOPF = { background: "none", border: "none", borderBottomWidth: ".125rem", borderBottomStyle: "solid", borderBottomColor: "transparent", marginBottom: "-1px", padding: "0 0 .625rem", font: "inherit", fontSize: "var(--fs-lg, 1.0625rem)", cursor: "pointer", whiteSpace: "nowrap" };
 const AN = { ...KNOPF, color: "var(--tinte)", fontWeight: 700, borderBottomColor: "var(--akzent)" };
 const AUS = { ...KNOPF, color: "var(--tx-muted)", fontWeight: 500 };
+
+// O12 · finition (docs/planspiel-1215/finition/RAPPORT.md) : quelques règles posées APRÈS la feuille générée et plus
+// précises qu'elle (.ps1215-tor devant), pour qu'une nouvelle génération de planspiel.gen.js ne les efface pas.
+//  · l'or en TEXTE sur fond clair : --akzent-tx (l'or des fonds, --akzent, ne fait que 2,4 : 1 sur blanc) ;
+//  · « Der Weg der Stunde » sur la nuit : 4,1 → 4,9 : 1 ;
+//  · 390 : le titre entier, la carte d'accueil sur deux boutons côte à côte, les onglets de la fiche visibles, la fiche plus haute.
+export const FINITION_CSS = `.ps1215-tor .ps1215 .pl-in-app .pl-dran h4 em,.ps1215-tor .ps1215 .pl-in-app .pl-pille.wartet{color:var(--akzent-tx)}
+.ps1215-tor .ps1215 .pl-svg .t-boden{fill-opacity:.62}
+@media (max-width:30rem){.ps1215-tor .ps1215 .pl-in-app .pl-titel b{font-size:1.25rem}
+.ps1215-tor .ps1215 .pl-in-app .pl-start{padding-right:1.25rem}
+.ps1215-tor .ps1215 .pl-in-app .pl-start>b{padding-right:1.75rem}
+.ps1215-tor .ps1215 .pl-in-app .pl-start .pl-kn{padding:0 .875rem}
+.ps1215-tor .ps1215 .pl-in-app .pl-reiter{flex-wrap:wrap;row-gap:0;column-gap:1rem;justify-content:flex-start}
+.ps1215-tor .ps1215 .pl-in-app .pl-seite{height:min(70%,32rem)}}`;
+function finitionSetzen() {
+  if (typeof document === "undefined" || document.getElementById("ps1215-finition")) return;
+  const s = document.createElement("style"); s.id = "ps1215-finition"; s.textContent = FINITION_CSS; document.head.appendChild(s);
+}
 
 function PlanspielReiter({ Inner, props, akteur, starten, laden }) {
   const [reiter, setReiter] = useState("zwilling");
   const [zurueck] = useState(() => () => setReiter("zwilling"));
   const profil = akteur && akteur.drole;
-  if (!PLANSPIEL_PROFILE.includes(profil)) return <Inner {...props} />;
+  const buero = PLANSPIEL_PROFILE.includes(profil);
+  useEffect(() => { if (buero && reiter === "planspiel") finitionSetzen(); }, [buero, reiter]);
+  if (!buero) return <Inner {...props} />;
   return (
     <div className="ps1215-tor" data-anker="planspiel-1215.tor">
       <div role="tablist" aria-label={tt("Ansicht")} style={REIHE}>

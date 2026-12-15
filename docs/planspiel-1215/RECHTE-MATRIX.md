@@ -38,7 +38,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 |---|---|---|---|---|---|
 | Administrator (`master`) | Ziel der Stunden | ja | ja | ja | Leitung und Server-Recht: zwilling_leitstand_soll_setzen → zwilling_darf_regeln (20261213140000_zwilling_leitstand_voll.sql:146). |
 | Administrator (`master`) | Wie selbstständig | ja | nein | nein | Nur lesen: die Selbstständigkeit stellt nur die Geschäftsführung ein (Server zwilling_selbststaendigkeit_setzen → zwilling_regler_leitung = 'chefin', 20261214120200_autopilot_autonomie.sql:295). |
-| Administrator (`master`) | Fristen | ja | ja | nein | Leitung und Server-Recht: zwilling_frist_setzen → zwilling_regler_leitung (20261213090000_zwilling_regler.sql:379). In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Zwilling-Steuerung, Fristen). |
+| Administrator (`master`) | Fristen | ja | ja | ja | Leitung und Server-Recht: zwilling_frist_setzen → zwilling_regler_leitung (20261213090000_zwilling_regler.sql:379). |
 | Administrator (`master`) | Vertretung | ja | ja | ja | Leitung und Server-Recht: zwilling_vertretung_setzen → zwilling_darf_regeln (20261213600100_n1_netz_eingaben_klar.sql:147). |
 | Administrator (`master`) | Netz steuern | ja | ja | nein | Leitung und Server-Recht: netz_steuerung_simulation_melden → netz_steuerung_leitung (20261201003700_netz_steuerung_5.sql:49). In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Netz-Steuerung). |
 | Administrator (`master`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
@@ -46,7 +46,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Administrator (`master`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
 | Geschäftsführung (`chefin`) | Ziel der Stunden | ja | ja | ja | Leitung und Server-Recht: zwilling_leitstand_soll_setzen → zwilling_darf_regeln (20261213140000_zwilling_leitstand_voll.sql:146). |
 | Geschäftsführung (`chefin`) | Wie selbstständig | ja | ja | ja | Leitung und Server-Recht: zwilling_selbststaendigkeit_setzen → zwilling_regler_leitung (20261214120200_autopilot_autonomie.sql:295). |
-| Geschäftsführung (`chefin`) | Fristen | ja | ja | nein | Leitung und Server-Recht: zwilling_frist_setzen → zwilling_regler_leitung (20261213090000_zwilling_regler.sql:379). In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Zwilling-Steuerung, Fristen). |
+| Geschäftsführung (`chefin`) | Fristen | ja | ja | ja | Leitung und Server-Recht: zwilling_frist_setzen → zwilling_regler_leitung (20261213090000_zwilling_regler.sql:379). |
 | Geschäftsführung (`chefin`) | Vertretung | ja | ja | ja | Leitung und Server-Recht: zwilling_vertretung_setzen → zwilling_darf_regeln (20261213600100_n1_netz_eingaben_klar.sql:147). |
 | Geschäftsführung (`chefin`) | Netz steuern | ja | ja | nein | Leitung und Server-Recht: netz_steuerung_simulation_melden → netz_steuerung_leitung (20261201003700_netz_steuerung_5.sql:49). In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Netz-Steuerung). |
 | Geschäftsführung (`chefin`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
@@ -157,4 +157,4 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Qualitätsmanagement (`qm`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Qualitätsmanagement (`qm`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
 
-Résumé : 120 cases ; 120 « sieht = ja » ; 9 « darf einstellen = ja » (master/soll, master/fristen, master/vertretung, master/netz, chefin/soll, chefin/selbst, chefin/fristen, chefin/vertretung, chefin/netz) ; 5 « in der Stadt = ja » (master/soll, master/vertretung, chefin/soll, chefin/selbst, chefin/vertretung).
+Résumé : 120 cases ; 120 « sieht = ja » ; 9 « darf einstellen = ja » (master/soll, master/fristen, master/vertretung, master/netz, chefin/soll, chefin/selbst, chefin/fristen, chefin/vertretung, chefin/netz) ; 7 « in der Stadt = ja » (master/soll, master/fristen, master/vertretung, chefin/soll, chefin/selbst, chefin/fristen, chefin/vertretung).

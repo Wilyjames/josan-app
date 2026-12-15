@@ -49,12 +49,11 @@ export function zelle(profil, g) {
  * (host/gestenBruecke.js) — personne ne peut les enregistrer là, seulement dans l'app. Plus étroit que la règle, donc sûr ;
  * le banc fige cet état : si H1/H2 branchent ces clés, le banc rougit et la matrice est à régénérer.
  *  · netz    : eingabeAus() ne connaît aucune clé netz.steuerung.* ;
- *  · fristen : zuordnen() rend null pour frist.<art>.<element> (ex. frist.objektiv.ln_3t), et eingabeAus() ne connaît pas
+ *  · fristen : branché le 15.12. (REPRISE) : zuordnen() et eingabeAus() reconnaissent frist.<art>.<element> — retiré de STADT_OHNE.
  *              frist.form.* / frist.geste.* que zuordnen() reconnaît.
  */
 export const STADT_OHNE = Object.freeze({
   netz: "In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Netz-Steuerung).",
-  fristen: "In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Zwilling-Steuerung, Fristen).",
 });
 
 /** Peut-on l'enregistrer depuis la ville (pont host/gestenBruecke.js) ? */

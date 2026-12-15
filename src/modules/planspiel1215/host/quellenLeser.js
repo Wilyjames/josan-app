@@ -40,7 +40,21 @@ import { SELBST_STUFEN } from "../../zwillingRegler/selbst/selbst.js";
 import { autopilotAn, autopilotStufe } from "../../../lib/autopilot/autopilot.js";
 import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 import { ablaufModelle } from "../lesen/ablaeufe.js";
-import { PLANSPIEL_PROFILE } from "./schalter.js";
+import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
+// O7, O8, O9 (15.12.) : les constantes du code de la prod qu'ils lisent (aucune lecture serveur de plus)
+import { PROFIL_REGELKREISE, GLIEDER as RK_GLIEDER, BEDINGUNGEN as RK_BEDINGUNGEN, regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";
+import { HEBEL } from "../../zwillingRegler/leitstand/ziele.js";
+import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js";
+import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js";
+import { cockpitAlleHier } from "../../tagesbericht/cockpitAlle.js";
+import { DROLE_START } from "../../../lib/roles.js";
+import { KOMPASS_SCHWERPUNKT } from "../../../lib/kompass.js";
+import { WO_PROFIL } from "../../tagesbericht/ablaufSicht.js";
+import { VERTRETUNG_VORSCHLAG } from "../../zwillingRegler/vertretungVorschlag.js";
+import { KATALOG_KETTEN } from "../../../lib/zwilling/katalog.js";
+import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
+import { AUFGABEN_KETTE_TEXT } from "../../ketten/aufgabenKetteText.js";
+import { drahtQuelleText } from "../../tagesbericht/netzVorschlaege.js";
 
 /** Les lectures (asynchrones) que les lecteurs O2–O4 ajoutent à celles de quellen.js. */
 export const LESER_PLUS = Object.freeze({
@@ -81,6 +95,11 @@ function modelleFuerFiche(q) {
   try { return { ablaeufe: ablaufModelle(V2, { teileAn: s["netz:profil_teile_1206"] === true, modelle: Array.isArray(q.modelle) ? q.modelle : null }) }; } catch { return null; }
 }
 
+const kAn = (karte, k) => !!(karte && (karte[k] === "an" || karte[k] === "ein"));
+const sicherAn = (f) => { try { return f() === true; } catch { return null; } };
+// la Vertretung RÉGLÉE (zwilling_regler_lesen → matrix) ; non lue → absente (« nicht gelesen »)
+const vertretungAus = (regler) => (regler && Array.isArray(regler.matrix) ? Object.fromEntries(regler.matrix.filter((m) => m && m.profil).map((m) => [m.profil, m.vertretung || null])) : null);
+
 export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], profil = null } = {}) {
   const d = q.leitstand || null;
   const v = ketteAus(d, heute);
@@ -98,11 +117,21 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], p
     wasWaere: { leitstand: d, gemessen: v ? [...v.gemessen] : null, sollOptionen, regler: q.regler || null, fristen: d && arr(d.fristen) ? { fristen: d.fristen } : null, selbst: q.selbst || null,
       netzVerlauf: q.netzVerlauf || null, versuche: Array.isArray(versuche) ? versuche : [], messung: d && d.messung ? d.messung : null },
     fiche: { katalog: q.katalog && Array.isArray(q.katalog.zeilen) ? q.katalog.zeilen : null, signalRegeln: REGEL_LISTE(), geschuetzt: ZWILLING_GESCHUETZT, dispoAllow: ansichtenAlle(),
-      profilNamen: DROLE_LABEL, ablaufModelle: modelleFuerFiche(q), soll: q.soll ? { soll: (q.soll.soll || []).filter((z) => z && z.ziel !== "glied:6") } : null, kette: null },
-    // O8 : funktionAbteilung n'est PAS passé (décision REPRISE 15.12. : les 9 pas hors v2 = « Wer die Funktion heute trägt », sans profil)
-    laeuft: { liste: q.dossiers, modelle: Array.isArray(q.modelle) ? q.modelle : null, funktionAbteilung: null, verteilung: V2, glieder: GLIEDER, bedingungen: BEDINGUNGEN, stufen: SELBST_STUFEN,
+      profilNamen: DROLE_LABEL, ablaufModelle: modelleFuerFiche(q), soll: q.soll ? { soll: (q.soll.soll || []).filter((z) => z && z.ziel !== "glied:6") } : null, kette: null,
+      profilRegelkreise: PROFIL_REGELKREISE, hebel: HEBEL, startAnsicht: DROLE_START, kompassSchwerpunkt: KOMPASS_SCHWERPUNKT, woProfil: WO_PROFIL, vertretungVorschlag: VERTRETUNG_VORSCHLAG,
+      vertretungGesetzt: vertretungAus(q.regler),
+      // traeger (noms de personnes) : PAS passé — aucun nom dans le Planspiel (« Getragen von » reste dans l'app)
+      schalterStand: karte ? Object.fromEntries(["zwilling:profil_regelkreis_1213", "zwilling:mein_zwilling_1205", "netz:cockpit_alle_1204"].map((k) => [k, kAn(karte, k)])) : null },
+    // O8 (66ca2101fb) : plus de funktionAbteilung (décision REPRISE 15.12. : les pas hors v2 = « Wer die Funktion heute trägt »)
+    laeuft: { liste: q.dossiers, modelle: Array.isArray(q.modelle) ? q.modelle : null, verteilung: V2, glieder: GLIEDER, bedingungen: BEDINGUNGEN, stufen: SELBST_STUFEN,
       autopilot: (() => { try { return { an: autopilotAn("netz"), stufe: autopilotStufe("netz") }; } catch { return null; } })(),
-      stufe5An: !!(karte && karte["zwilling:stufe5_1213"] === "an"), katalog: q.katalog || null },
+      stufe5An: !!(karte && karte["zwilling:stufe5_1213"] === "an"), katalog: q.katalog || null,
+      regelkreise: PROFIL_REGELKREISE, regelkreisNamen: { glieder: RK_GLIEDER, bedingungen: RK_BEDINGUNGEN },
+      ansichten: { regelkreis: sicherAn(leitstandAn) || sicherAn(regelkreisAn), meinZwilling: sicherAn(raccord7An), cockpit: (() => { try { return !PLANSPIEL_LEITUNG.includes(profil) && cockpitAlleHier(profil); } catch { return null; } })(),
+        maZwilling: karte ? kAn(karte, "ma:zwilling_einfach_1213") && kAn(karte, "ma:mein_zwilling_sichtbar_1214") : null, maErweitert: karte ? kAn(karte, "zwilling:ma_erweitert_1208") : null } },
+    // O9 Geschichten (Zusehen) : toutes facultatives
+    geschichten: { schalter: karte, verteilung: V2, modelle: Array.isArray(q.modelle) ? q.modelle : null, verteilungStand: q.verteilung || null, regelVon, zielFuer, ansichtenVon, rechtOderStandard,
+      drahtQuelleText, draehte, selbst: q.selbst || null, regler: q.regler || null, glieder: GLIEDER, bedingungen: BEDINGUNGEN, ketten: KATALOG_KETTEN, ketteWorte: SCHRITT_WORT, ketteTitel: AUFGABEN_KETTE_TEXT, profilNamen: DROLE_LABEL },
   };
 }
 

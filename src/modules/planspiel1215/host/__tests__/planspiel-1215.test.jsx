@@ -134,7 +134,7 @@ describe("⑧ l'hôte : lectures existantes → ville, lecteurs, droits, gestes"
     expect(app.werte).toEqual({ "soll.gesamt": 90, "selbst.global": 2 });
     expect(app.meineSchritte).toEqual([{ name: "A", nr: 1, anzahl: 3, titel: "T", frist: null }]);
     expect(app.rechte).toEqual({ sollRegeln: true, reglerRegeln: false, selbstDarf: true, netzLeitung: true });
-    expect(Object.keys(app.lesen).sort()).toEqual(["ablaeufe", "laeuft", "regelkreis", "signale", "wasWaere"]);
+    expect(Object.keys(app.lesen).sort()).toEqual(["ablaeufe", "geschichten", "laeuft", "regelkreis", "signale", "wasWaere"]);
     const leer = {};
     await appDatenLaden(leer, "einsatzleiter", async () => { throw new Error("aus"); });
     expect(leer.werte).toBe(null); expect(leer.meineSchritte).toBe(null);

@@ -235,7 +235,7 @@ describe.runIf(DA)("③ les modules réels donnent la matrice", { timeout: 12000
   });
 
   it("darf dans la ville (pont) : = colonne « in der Stadt » ; jamais plus large que « darf einstellen »", () => {
-    expect(Object.keys(STADT_OHNE).sort()).toEqual(["fristen", "netz"]);
+    expect(Object.keys(STADT_OHNE).sort()).toEqual(["netz"]);   // REPRISE 15.12. : les Fristen se règlent depuis la ville (Admin/GF, droit serveur) ; Netz non, voulu
     for (const p of PROFILE) {
       const b = B.einstellenBauen({ profil: p, quellen: quellenFuer(p), rechte: Q.rechteAus(quellenFuer(p), p) });
       for (const [id, keys] of Object.entries(SCHLUESSEL)) for (const k of keys) {
@@ -243,7 +243,8 @@ describe.runIf(DA)("③ les modules réels donnent la matrice", { timeout: 12000
         if (b.darf(k)) expect(zelle(p, g(id)).darf, `${p}/${k}`).toBe(true);
       }
       // constat O10 : Netz et Fristen n'ont aucune clé de la ville qui mène au geste (voir STADT_OHNE dans matrix.js)
-      for (const k of [...SCHLUESSEL.netz, ...SCHLUESSEL.fristen]) expect(b.art(k), k).toBe(null);
+      for (const k of SCHLUESSEL.netz) expect(b.art(k), k).toBe(null);
+      for (const k of SCHLUESSEL.fristen) expect(b.art(k), k).toBe("geste");
       for (const k of ["frist.form.wert", "frist.geste.speichern"]) { expect(I.zuordnen(k).geste.id).toBe("fristen"); expect(B.eingabeAus(k, 3)).toBe(null); expect(b.darf(k)).toBe(false); }
       // même avec TOUS les droits serveur, un profil hors Leitung ne règle rien
       const voll = B.einstellenBauen({ profil: p, quellen: {}, rechte: ALLE_RECHTE });
