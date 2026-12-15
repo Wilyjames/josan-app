@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import * as Z from "./welt.js";
+import * as NENNER from "../../lib/hotfixAbdeckungNenner1215.js";
 
 const KARTE_PROD = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/zahlen-1215/karte-prod-1215.json"), "utf8")).karte;
 export const KARTEN = Object.freeze({
@@ -117,8 +118,8 @@ async function w3(fall) {
   const o2 = machbarkeitJeKw({ ...Z.w3O2(w), pruefen: wochePruefen });
   return { m, ab, kw: ab.wochen[0], kachel: machbarkeitKachel(o2.wochen[0]) };
 }
-/** La tuile du Vorausblick (etape6/components/Vorausblick.jsx l. 162-163) : « −1 » · « fehlen · SI ». */
-const abdTuile = (w) => (w.defizit > 0 ? `−${w.defizit} · fehlen · ${w.funktionen.slice(0, 2).map((f) => f.funktion).join(", ")}` : `${w.kapazitaet} · verfügbar · Bedarf ${w.bedarf}`);
+// la tuile « Deckung je KW » de VorausblickPremium.jsx (l. 49–50) : chiffre · pied ; clé K7 hotfix:abdeckung_nenner_1215 : le pied de deckungFuss (l'unité dite)
+const abdTuile = (w) => `${w.defizit > 0 ? `−${w.defizit}` : String(w.kapazitaet)} · ${NENNER.nennerAn() ? NENNER.deckungFuss(w) : w.defizit > 0 ? `fehlen · ${w.funktionen.slice(0, 2).map((f) => f.funktion).join(", ")}` : `verfügbar · Bedarf ${w.bedarf}`}`;
 
 // ---------------------------------------------------------------- W4 : Musterstadt (Unterkunft, Material)
 async function w4Unterkunft() {

@@ -78,10 +78,13 @@ describe("Z · cohérence entre écrans (même grandeur, même période)", () =>
     expect(t).toContain("Hier hängt es gerade Durchführung 107,2 Std. unter dem Soll von „Durchgeführt“");
     expect([...t.matchAll(/([\d.,]+) Std(?:\.|unden)? zu prüfen/g)].map((m) => m[1]).every((n) => n === "563,2")).toBe(true);
   }, 120000);
-  it("E8 relevé : Kette « Nachgewiesen 72, Bilanz 0 » contre « Jeder Schritt im Vergleich zum Ziel » 456 pour les deux (offen compté, non dit)", async () => {
+  it("E8 Kette et « Jeder Schritt im Vergleich zum Ziel » comptent pareil (KW 50, base 563,2) : 280 / 72 / 0, le non saisi dit à part (correction 8, K8c)", async () => {
     const t = await M.lageText();
-    expect(t).toContain("5 Nachgewiesen 72 Std.");
-    expect(t).toContain("7 Bilanz 0 Std.");
-    expect(t).toContain("7. Bilanz 81 % (Ziel 0 %) · 456 von 563,2 Std");
+    // or : 280 / 563,2 = 49,7 % ; 72 / 563,2 = 12,8 % ; 0 % ; non saisi : 456 − 280 = 176, 456 − 72 = 384, 456 − 0 = 456
+    expect(t).toContain("4 Durchgeführt 280 Std. 5 Nachgewiesen 72 Std. 6 Freigegeben nicht gemessen 7 Bilanz 0 Std.");
+    expect(t).toContain("4. Durchgeführt 49,7 % (Ziel 100 %) · 280 von 563,2 Std · KW 50 · 176 Std. noch nicht erfasst");
+    expect(t).toContain("5. Nachgewiesen 12,8 % (Ziel 0 % · aus bekannten Fristen) · 72 von 563,2 Std · KW 50 · 384 Std. noch nicht erfasst");
+    expect(t).toContain("7. Bilanz 0 % (Ziel 0 % · Startwert des Konzepts) · 0 von 563,2 Std · KW 50 · 456 Std. noch nicht erfasst");
+    expect(t).not.toMatch(/456 von 563,2 Std/);
   }, 120000);
 });

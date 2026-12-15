@@ -1,7 +1,7 @@
 {
  "stand": "2026-12-15",
  "basis": "reprise/train-1215 @2cfbe7e8a3",
- "zweig": "reprise/z3-1215 (auf reprise/k713b-1215 @8d2921335b)",
+ "zweig": "reprise/z4-1215 (auf reprise/k8c-1215 @2de138471b)",
  "kopf": "auf diesem Zweig sind alle 84 Zahlen richtig : die 11 „falsch“ (Prod heute) bestehen wartet-auf-korrektur.test.js, Z-ROB-14 besteht z-zahlen-k1014-1215.test.jsx",
  "welt": "src/__tests__/zahlen-1215/welt.js (W1, W1L, W2, W4 übernommen ; W3, W5–W12 neu) — alle Daten erfunden",
  "uhr": "Bänke mit fester Uhr (vi.setSystemTime), je einmal TZ=UTC und TZ=Europe/Berlin ; die Gold-Anzeige ist in beiden gleich",
@@ -1323,7 +1323,7 @@
   {
    "id": "Z-ABD-01",
    "schirm": "Zwilling › Vorausblick › Abdeckung je KW",
-   "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx (l. 162-163)",
+   "komponente": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx (l. 46–50, „Deckung je KW“ ; zwilling:premium_ueberall_1213 an in der Prod)",
    "motor": "src/lib/bedarfsprognose.js#bedarfsprognose + src/modules/zwillingRegler/etape6/vorausblick.js#abdeckung4Wochen",
    "periode": "KW 52 · 21.–27.12.2026",
    "welt": "W3",
@@ -1340,19 +1340,19 @@
      1,
      1
     ],
-    "anzeige": "−1 · fehlen · SI",
+    "anzeige": "−1 · Posten fehlt · Bedarf 2 · SI",
     "rechnung": "Bedarf 2 SI am Mo ; Kapazität 1 (X einmal je Tag) ; 2 − 1 = 1",
-    "UTC": "−1 · fehlen · SI",
-    "Europe/Berlin": "−1 · fehlen · SI"
+    "UTC": "−1 · Posten fehlt · Bedarf 2 · SI",
+    "Europe/Berlin": "−1 · Posten fehlt · Bedarf 2 · SI"
    },
    "stand": "richtig",
-   "hinweis": "Kachel nennt keine Einheit — siehe Kohärenz E5",
+   "hinweis": "die Einheit (Posten) nennt die Kachel mit Korrektur 7 — Kohärenz E5",
    "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABD-01"
   },
   {
    "id": "Z-ABD-02",
    "schirm": "Zwilling › Vorausblick › Abdeckung je KW",
-   "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx (l. 162-163)",
+   "komponente": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx (l. 46–50, „Deckung je KW“ ; zwilling:premium_ueberall_1213 an in der Prod)",
    "motor": "src/lib/bedarfsprognose.js#bedarfsprognose + src/modules/zwillingRegler/etape6/vorausblick.js#abdeckung4Wochen",
    "periode": "KW 52 · 21.–27.12.2026",
    "welt": "W3",
@@ -1369,10 +1369,10 @@
      1,
      1
     ],
-    "anzeige": "−1 · fehlen · SA",
+    "anzeige": "−1 · Posten fehlt · Bedarf 2 · SA",
     "rechnung": "Bedarf SI 1 + SA 1 = 2 ; X zählt einmal → Kapazität 1 ; 1 fehlt",
-    "UTC": "−1 · fehlen · SA",
-    "Europe/Berlin": "−1 · fehlen · SA"
+    "UTC": "−1 · Posten fehlt · Bedarf 2 · SA",
+    "Europe/Berlin": "−1 · Posten fehlt · Bedarf 2 · SA"
    },
    "stand": "richtig",
    "prod_heute": "2 · verfügbar · Bedarf 2 (X in SI und SA gezählt)",
@@ -1384,7 +1384,7 @@
   {
    "id": "Z-ABD-03",
    "schirm": "Zwilling › Vorausblick › Abdeckung je KW",
-   "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx (l. 162-163)",
+   "komponente": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx (l. 46–50, „Deckung je KW“ ; zwilling:premium_ueberall_1213 an in der Prod)",
    "motor": "src/lib/bedarfsprognose.js#bedarfsprognose + src/modules/zwillingRegler/etape6/vorausblick.js#abdeckung4Wochen",
    "periode": "KW 52 · 21.–27.12.2026",
    "welt": "W3",
@@ -1401,10 +1401,10 @@
      1,
      2
     ],
-    "anzeige": "−2 · fehlen · SI",
+    "anzeige": "−2 · Posten fehlen · Bedarf 3 · SI",
     "rechnung": "Bedarf 3, Kapazität 1 → 2",
-    "UTC": "−2 · fehlen · SI",
-    "Europe/Berlin": "−2 · fehlen · SI"
+    "UTC": "−2 · Posten fehlen · Bedarf 3 · SI",
+    "Europe/Berlin": "−2 · Posten fehlen · Bedarf 3 · SI"
    },
    "stand": "richtig",
    "abnahme": [
@@ -1415,7 +1415,7 @@
   {
    "id": "Z-ABD-04",
    "schirm": "Zwilling › Vorausblick › Abdeckung je KW",
-   "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx (l. 162-163)",
+   "komponente": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx (l. 46–50, „Deckung je KW“ ; zwilling:premium_ueberall_1213 an in der Prod)",
    "motor": "src/lib/bedarfsprognose.js#bedarfsprognose + src/modules/zwillingRegler/etape6/vorausblick.js#abdeckung4Wochen",
    "periode": "KW 52 · 21.–27.12.2026",
    "welt": "W3",
@@ -1432,10 +1432,10 @@
      1,
      2
     ],
-    "anzeige": "−2 · fehlen · SI",
+    "anzeige": "−2 · Posten fehlen · Bedarf 3 · SI",
     "rechnung": "Bedarf 3, Kapazität 1 → 2",
-    "UTC": "−2 · fehlen · SI",
-    "Europe/Berlin": "−2 · fehlen · SI"
+    "UTC": "−2 · Posten fehlen · Bedarf 3 · SI",
+    "Europe/Berlin": "−2 · Posten fehlen · Bedarf 3 · SI"
    },
    "stand": "richtig",
    "abnahme": [
@@ -2379,9 +2379,9 @@
    "gleich": true,
    "korrektur": 7,
    "was": "Einheit der Abdeckung",
-   "werte": "Abdeckung −2 (Personen je Tag) = Woche prüfen 2 Posten (ein Tag)",
-   "erklaert": "gleiche Zahl, aber die Abdeckung-Kachel nennt keine Einheit (−2 · fehlen · SI)",
-   "banc": "— (Wortlaut ; mit E4 bei Korrektur 7)"
+   "werte": "Deckung je KW −2 · Posten fehlen · Bedarf 3 · SI = Woche prüfen 2 Posten (ein Tag)",
+   "erklaert": "ja mit Korrektur 7 (hotfix:abdeckung_nenner_1215) : die Kachel nennt ihre Einheit (Posten) und den Bedarf",
+   "banc": "zahlen-1215.test.js › Z-ABD-03"
   },
   {
    "id": "E7",
@@ -2394,10 +2394,11 @@
   },
   {
    "id": "E8",
-   "gleich": false,
-   "was": "Nachgewiesen und Bilanz KW 50 auf derselben Lage",
-   "werte": "Kette der Stunde : Nachgewiesen 72 Std., Bilanz 0 Std. (0 % in der Bilanz) · „Jeder Schritt im Vergleich zum Ziel“ : 5. Nachgewiesen 81 % · 456 von 563,2 Std, 7. Bilanz 81 % · 456 von 563,2 Std (Ziel 0 %)",
-   "erklaert": "nein : der Zielvergleich zählt die offenen Stunden mit (280 erfasst + 176 offen = 456) und sagt es nicht ; „Ziel 0 %“ für Nachgewiesen und Bilanz — neu gefunden auf reprise/z3-1215, keiner Korrektur zugeordnet (Rückfrage)",
+   "gleich": true,
+   "korrektur": 8,
+   "was": "Durchgeführt, Nachgewiesen und Bilanz KW 50 auf derselben Lage",
+   "werte": "Kette der Stunde 280 / 72 / 0 Std. = „Jeder Schritt im Vergleich zum Ziel“ 280 / 72 / 0 von 563,2 Std (49,7 % / 12,8 % / 0 %), das nicht Erfasste daneben (176 / 384 / 456 Std.)",
+   "erklaert": "ja (Korrektur 8, K8c — reprise/k8c-1215) : beide zählen gleich ; die offenen Stunden stehen getrennt da („noch nicht erfasst“) ; das Ziel nennt seine Herkunft („aus bekannten Fristen“, „Startwert des Konzepts“)",
    "banc": "koharenz-1215.test.js › E8"
   }
  ],

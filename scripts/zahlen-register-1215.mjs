@@ -36,7 +36,7 @@ const S = {
     periode: "KW 52 · Mo 21.12.2026, Nacht 22:00–06:00", welt: "W3" },
   MUS: { schirm: "Zwilling › Machbarkeit eines Auftrags (Unterkunft, Material)", komponente: "src/modules/zwillingRegler (Machbarkeit)", motor: "src/lib/zwilling/machbarkeit.js#machbarkeit (+ paar1215.js#unterkunftNaechte, Material je Nacht)",
     periode: "Nächte 12.–16.10.2026", welt: "W4 (Musterstadt, _musterstadt-welt.js)" },
-  ABD: { schirm: "Zwilling › Vorausblick › Abdeckung je KW", komponente: "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx (l. 162-163)", motor: "src/lib/bedarfsprognose.js#bedarfsprognose + src/modules/zwillingRegler/etape6/vorausblick.js#abdeckung4Wochen",
+  ABD: { schirm: "Zwilling › Vorausblick › Abdeckung je KW", komponente: "src/modules/zwillingRegler/premium/VorausblickPremium.jsx (l. 46–50, „Deckung je KW“ ; zwilling:premium_ueberall_1213 an in der Prod)", motor: "src/lib/bedarfsprognose.js#bedarfsprognose + src/modules/zwillingRegler/etape6/vorausblick.js#abdeckung4Wochen",
     periode: "KW 52 · 21.–27.12.2026", welt: "W3" },
   VO2: { schirm: "Zwilling › Vorausblick › Machbarkeit je KW", komponente: "src/modules/zwillingRegler/q3/VorausO2.jsx", motor: "src/modules/zwillingRegler/q3/vorausO2.js#machbarkeitJeKw, machbarkeitKachel",
     periode: "KW 52 · 21.–27.12.2026", welt: "W3" },
@@ -131,10 +131,10 @@ z("Z-MAB-05", "MUS", "5 Nächte", "Nächte", [2], ["luecke", 1, 5, 4], "1 von 5 
 z("Z-MAB-06", "MUS", "4 Personen × 5 Nächte", "Personen-Nächte", [2], [20, 1, 19], "20 Personen-Nächte · 1 gedeckt · 19 offen", "Funktionen 1 + 2 + 1 = 4 Personen × 5 Nächte = 20 ; 1 Bett in der Nacht 12.10. → 1 gedeckt ; 20 − 1 = 19", { prod: "keine Zählung je Person und Nacht", r: ["R06"] });
 z("Z-MAB-07", "MUS", "Bestand 2 je Nacht", "Stück je Nacht", [3], ["luecke", 4, [2, 2, 2, 2, 2]], "4 gebraucht, 2 frei — 2 fehlen (je Nacht)", "zwei Zeilen „Funkgerät 2“ → 4 gebraucht ; Bestand 2 → 2 fehlen in jeder der 5 Nächte", { prod: "Material in allen Nächten verfügbar", r: ["R48"] });
 // Abdeckung (W3)
-z("Z-ABD-01", "ABD", "Personen je Tag (Bedarf und Kapazität)", "Personen-Tage", [1, 7], [52, 2, 1, 1], "−1 · fehlen · SI", "Bedarf 2 SI am Mo ; Kapazität 1 (X einmal je Tag) ; 2 − 1 = 1", { hinweis: "Kachel nennt keine Einheit — siehe Kohärenz E5" });
-z("Z-ABD-02", "ABD", "Personen je Tag", "Personen-Tage", [1, 7], [52, 2, 1, 1], "−1 · fehlen · SA", "Bedarf SI 1 + SA 1 = 2 ; X zählt einmal → Kapazität 1 ; 1 fehlt", { prod: "2 · verfügbar · Bedarf 2 (X in SI und SA gezählt)", r: ["R37"] });
-z("Z-ABD-03", "ABD", "Personen je Tag", "Personen-Tage", [1, 7], [52, 3, 1, 2], "−2 · fehlen · SI", "Bedarf 3, Kapazität 1 → 2", { r: ["R39"] });
-z("Z-ABD-04", "ABD", "Personen je Tag", "Personen-Tage", [1, 7], [52, 3, 1, 2], "−2 · fehlen · SI", "Bedarf 3, Kapazität 1 → 2", { r: ["R39"] });
+z("Z-ABD-01", "ABD", "Personen je Tag (Bedarf und Kapazität)", "Personen-Tage", [1, 7], [52, 2, 1, 1], "−1 · Posten fehlt · Bedarf 2 · SI", "Bedarf 2 SI am Mo ; Kapazität 1 (X einmal je Tag) ; 2 − 1 = 1", { hinweis: "die Einheit (Posten) nennt die Kachel mit Korrektur 7 — Kohärenz E5" });
+z("Z-ABD-02", "ABD", "Personen je Tag", "Personen-Tage", [1, 7], [52, 2, 1, 1], "−1 · Posten fehlt · Bedarf 2 · SA", "Bedarf SI 1 + SA 1 = 2 ; X zählt einmal → Kapazität 1 ; 1 fehlt", { prod: "2 · verfügbar · Bedarf 2 (X in SI und SA gezählt)", r: ["R37"] });
+z("Z-ABD-03", "ABD", "Personen je Tag", "Personen-Tage", [1, 7], [52, 3, 1, 2], "−2 · Posten fehlen · Bedarf 3 · SI", "Bedarf 3, Kapazität 1 → 2", { r: ["R39"] });
+z("Z-ABD-04", "ABD", "Personen je Tag", "Personen-Tage", [1, 7], [52, 3, 1, 2], "−2 · Posten fehlen · Bedarf 3 · SI", "Bedarf 3, Kapazität 1 → 2", { r: ["R39"] });
 // VorausO2 (W3)
 z("Z-VO2-01", "VO2", "Kästen mit Lücke ; offene Posten", "Posten", [1, 7], "1", "1 · Posten fehlt · 2 offen · in 1 Block", "A und B, nur X → 1 Kasten ohne Person = 1 fehlender Posten ; 2 offen", { prod: "2 · offen · machbar", r: ["R39"] });
 z("Z-VO2-02", "VO2", "fehlende Posten (wie Abdeckung)", "Posten", [7], "2", "2 Posten fehlen · 3 offen", "1 Kasten mit 3 SI, nur X → 2 Posten fehlen (Abdeckung −2)", { heute: "1 · Lücke · 3 offen (zählt Kästen)", wartet: { korrektur: 7, voie: "reprise/k713-1215", was: "même dénominateur que l'Abdeckung, et dire ce qui est compté" }, r: ["R39"] });
@@ -193,12 +193,12 @@ export const KOHAERENZ = [
     erklaert: "nein (Rundung) — mit hotfix:zahlen_1215 : eine Dezimale überall (563,2 Stunden ; Z-LEI-13)", banc: "koharenz-1215.test.js › E6" },
   { id: "E4", gleich: false, korrektur: 7, was: "was in KW 52 fehlt (1 Kasten × 3 SI)", werte: "Vorausblick-Machbarkeit 1 (Kasten) · Woche prüfen 2 Posten · Abdeckung −2 (Personen)",
     erklaert: "ja mit Korrektur 7 (reprise/k8912b-1215) : die Kachel zählt Posten und sagt es („2 · Posten fehlen · 3 offen“)", banc: `${WARTET} › E4` },
-  { id: "E5", gleich: true, korrektur: 7, was: "Einheit der Abdeckung", werte: "Abdeckung −2 (Personen je Tag) = Woche prüfen 2 Posten (ein Tag)",
-    erklaert: "gleiche Zahl, aber die Abdeckung-Kachel nennt keine Einheit (−2 · fehlen · SI)", banc: "— (Wortlaut ; mit E4 bei Korrektur 7)" },
+  { id: "E5", gleich: true, korrektur: 7, was: "Einheit der Abdeckung", werte: "Deckung je KW −2 · Posten fehlen · Bedarf 3 · SI = Woche prüfen 2 Posten (ein Tag)",
+    erklaert: "ja mit Korrektur 7 (hotfix:abdeckung_nenner_1215) : die Kachel nennt ihre Einheit (Posten) und den Bedarf", banc: "zahlen-1215.test.js › Z-ABD-03" },
   { id: "E7", gleich: true, korrektur: 13, was: "„zu prüfen“ auf derselben Lage (KW 50)", werte: "nur Held und Kachel : 563,2 Std. zu prüfen (0 von 563,2 Std. in der Bilanz) ; „Hier hängt es gerade“, Engpass, Gewicht : 107,2 Std. unter dem Soll von „Durchgeführt“",
     erklaert: "ja mit Korrektur 13 (reprise/k713b-1215) : ein Wort, eine Menge ; jede Zahl nennt ihre Basis", banc: "koharenz-1215.test.js › E7" },
-  { id: "E8", gleich: false, was: "Nachgewiesen und Bilanz KW 50 auf derselben Lage", werte: "Kette der Stunde : Nachgewiesen 72 Std., Bilanz 0 Std. (0 % in der Bilanz) · „Jeder Schritt im Vergleich zum Ziel“ : 5. Nachgewiesen 81 % · 456 von 563,2 Std, 7. Bilanz 81 % · 456 von 563,2 Std (Ziel 0 %)",
-    erklaert: "nein : der Zielvergleich zählt die offenen Stunden mit (280 erfasst + 176 offen = 456) und sagt es nicht ; „Ziel 0 %“ für Nachgewiesen und Bilanz — neu gefunden auf reprise/z3-1215, keiner Korrektur zugeordnet (Rückfrage)", banc: "koharenz-1215.test.js › E8" },
+  { id: "E8", gleich: true, korrektur: 8, was: "Durchgeführt, Nachgewiesen und Bilanz KW 50 auf derselben Lage", werte: "Kette der Stunde 280 / 72 / 0 Std. = „Jeder Schritt im Vergleich zum Ziel“ 280 / 72 / 0 von 563,2 Std (49,7 % / 12,8 % / 0 %), das nicht Erfasste daneben (176 / 384 / 456 Std.)",
+    erklaert: "ja (Korrektur 8, K8c — reprise/k8c-1215) : beide zählen gleich ; die offenen Stunden stehen getrennt da („noch nicht erfasst“) ; das Ziel nennt seine Herkunft („aus bekannten Fristen“, „Startwert des Konzepts“)", banc: "koharenz-1215.test.js › E8" },
 ];
 
 // ------------------------------------------------------------ la recette : 6 tests de la revue, R01–R60
@@ -233,7 +233,7 @@ const ABNAHME = {
 export function register() {
   const n = (st) => Z.filter((r) => r.stand === st).length;
   return {
-    stand: "2026-12-15", basis: "reprise/train-1215 @2cfbe7e8a3", zweig: "reprise/z3-1215 (auf reprise/k713b-1215 @8d2921335b)", kopf: "auf diesem Zweig sind alle 84 Zahlen richtig : die 11 „falsch“ (Prod heute) bestehen wartet-auf-korrektur.test.js, Z-ROB-14 besteht z-zahlen-k1014-1215.test.jsx",
+    stand: "2026-12-15", basis: "reprise/train-1215 @2cfbe7e8a3", zweig: "reprise/z4-1215 (auf reprise/k8c-1215 @2de138471b)", kopf: "auf diesem Zweig sind alle 84 Zahlen richtig : die 11 „falsch“ (Prod heute) bestehen wartet-auf-korrektur.test.js, Z-ROB-14 besteht z-zahlen-k1014-1215.test.jsx",
     welt: "src/__tests__/zahlen-1215/welt.js (W1, W1L, W2, W4 übernommen ; W3, W5–W12 neu) — alle Daten erfunden",
     uhr: "Bänke mit fester Uhr (vi.setSystemTime), je einmal TZ=UTC und TZ=Europe/Berlin ; die Gold-Anzeige ist in beiden gleich",
     schluessel: "Zug : Karte der Prod (karte-prod-1215.json, 01:45Z) + hotfix:machbarkeit_paar_1215, hotfix:lesbar_1215, hotfix:regler_messung_1215 (À POSER) + hotfix:zahlen_1215 (ce couloir) ; „prod_heute“ : was die Prod-Karte heute zeigt, wenn es abweicht",
