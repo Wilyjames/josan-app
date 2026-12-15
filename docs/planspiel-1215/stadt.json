@@ -1273,13 +1273,13 @@
     "nr": 1,
     "t": "Ein Zustand",
     "s": "Browser-Kompass und Server-Netz werden eine Datei.",
-    "status": "nein"
+    "status": "an"
    },
    {
     "nr": 2,
     "t": "Alle Sinne schreiben hinein",
     "s": "Jeder Befund eines Assistenten wird ein Fakt der Datei.",
-    "status": "an"
+    "status": "teil"
    },
    {
     "nr": 3,
@@ -1291,25 +1291,25 @@
     "nr": 4,
     "t": "Ein Simulator",
     "s": "Alle Simulatoren auf derselben Kopie.",
-    "status": "nein"
+    "status": "teil"
    },
    {
     "nr": 5,
     "t": "Eine Hand",
     "s": "Aufträge, Ketten, Daueraufträge und Netz mit einer Autonomie-Stufe.",
-    "status": "nein"
+    "status": "teil"
    },
    {
     "nr": 6,
     "t": "Ein Gedächtnis",
     "s": "Erfahrung wird von Machbarkeit, Ketten und Planung gelesen.",
-    "status": "an"
+    "status": "teil"
    },
    {
     "nr": 7,
     "t": "Eine Stimme",
     "s": "Josan spricht für den Zwilling.",
-    "status": "an"
+    "status": "teil"
    }
   ],
   "verteilung": [
@@ -1517,17 +1517,17 @@
    {
     "n": 3,
     "t": "führt nach Ja aus",
-    "status": "teil"
+    "status": "an"
    },
    {
     "n": 4,
     "t": "führt allein in Grenzen aus",
-    "status": "nein"
+    "status": "an"
    },
    {
     "n": 5,
     "t": "stellt eigene Schwellen nach",
-    "status": "nein"
+    "status": "teil"
    }
   ],
   "sichten": [

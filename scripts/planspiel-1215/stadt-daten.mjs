@@ -4,6 +4,7 @@
 //  · Bereiche et modules (ch. 6/9) : MODUL_KARTE via listen.json (phrase « was der Zwilling hier tut »).
 //  · Listes du concept (KONZEPT-ZWILLING-1213, ch. 2, 4, 5, 7, 10, 12, 13, 14, 17), traduites en allemand ; le statut
 //    « im Code » vient des rapports de lecture du code (15.12) : an = programmiert, teil = in Teilen, nein = noch nicht.
+//    Anschlüsse et autonomie revérifiés dans le code par le dessinateur Kern (15.12) : zustand.js, simulator.js, eineHand.js, autopilot.
 import fs from "node:fs"; import path from "node:path";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const D = path.join(ROOT, "docs/planspiel-1215");
@@ -53,13 +54,13 @@ const konzept = {
     { t: "Faden des Objekts", wo: "modulKarte.js · faden", status: "teil" },
   ],
   anschluesse: [
-    { nr: 1, t: "Ein Zustand", s: "Browser-Kompass und Server-Netz werden eine Datei.", status: "nein" },
-    { nr: 2, t: "Alle Sinne schreiben hinein", s: "Jeder Befund eines Assistenten wird ein Fakt der Datei.", status: "an" },
+    { nr: 1, t: "Ein Zustand", s: "Browser-Kompass und Server-Netz werden eine Datei.", status: "an" },
+    { nr: 2, t: "Alle Sinne schreiben hinein", s: "Jeder Befund eines Assistenten wird ein Fakt der Datei.", status: "teil" },
     { nr: 3, t: "Eine Reihung", s: "Alle Vorschläge nach Wirkung auf die Kette gereiht.", status: "an" },
-    { nr: 4, t: "Ein Simulator", s: "Alle Simulatoren auf derselben Kopie.", status: "nein" },
-    { nr: 5, t: "Eine Hand", s: "Aufträge, Ketten, Daueraufträge und Netz mit einer Autonomie-Stufe.", status: "nein" },
-    { nr: 6, t: "Ein Gedächtnis", s: "Erfahrung wird von Machbarkeit, Ketten und Planung gelesen.", status: "an" },
-    { nr: 7, t: "Eine Stimme", s: "Josan spricht für den Zwilling.", status: "an" },
+    { nr: 4, t: "Ein Simulator", s: "Alle Simulatoren auf derselben Kopie.", status: "teil" },
+    { nr: 5, t: "Eine Hand", s: "Aufträge, Ketten, Daueraufträge und Netz mit einer Autonomie-Stufe.", status: "teil" },
+    { nr: 6, t: "Ein Gedächtnis", s: "Erfahrung wird von Machbarkeit, Ketten und Planung gelesen.", status: "teil" },
+    { nr: 7, t: "Eine Stimme", s: "Josan spricht für den Zwilling.", status: "teil" },
   ],
   verteilung: [
     "Das Fachprofil des Moduls", "Betroffene Profile in anderen Modulen", "Lohnbuchhaltung: alles, was Stunden, Abwesenheit oder Geld ändert",
@@ -84,8 +85,8 @@ const konzept = {
     { id: "unfall", t: "Arbeitsunfall", an: ["chefin", "fuhrpark", "verwaltung", "einsatzleiter", "qm"], bed: [], glieder: [4], kette: null, alarm: true },
   ],
   autonomie: [
-    { n: 1, t: "informiert", status: "an" }, { n: 2, t: "schlägt mit Zahlen vor", status: "an" }, { n: 3, t: "führt nach Ja aus", status: "teil" },
-    { n: 4, t: "führt allein in Grenzen aus", status: "nein" }, { n: 5, t: "stellt eigene Schwellen nach", status: "nein" },
+    { n: 1, t: "informiert", status: "an" }, { n: 2, t: "schlägt mit Zahlen vor", status: "an" }, { n: 3, t: "führt nach Ja aus", status: "an" },
+    { n: 4, t: "führt allein in Grenzen aus", status: "an" }, { n: 5, t: "stellt eigene Schwellen nach", status: "teil" },
   ],
   sichten: [
     { id: "leitstand", t: "Leitstand", s: "Die Kette, ihr Engpass, vier Zustände, dann die Ausnahmen." },

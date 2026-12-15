@@ -577,7 +577,7 @@
 "as.J14": {
 "datei": "src/modules/assistent/vorwarnen.js",
 "funktion": "Josan warnt vor",
-"schirm": "Lage (Lage, Band)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": "src/modules/assistent/components/JosanVorwarnung.jsx"
 },
@@ -591,7 +591,7 @@
 "as.J16": {
 "datei": "src/lib/assistent/staffelstab.js",
 "funktion": "Relais / Staffelstab",
-"schirm": "Lage (Lage du profil compétent)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": null
 },
@@ -661,7 +661,7 @@
 "as.J26": {
 "datei": "src/lib/assistent/morgen.js",
 "funktion": "morgenLage",
-"schirm": "Lage (Lage)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": null
 },
@@ -675,7 +675,7 @@
 "as.S2": {
 "datei": "src/lib/smart/aufschub.js",
 "funktion": "Später / Nicht so",
-"schirm": "Kompass",
+"schirm": "Kompass (jedes Fenster)",
 "route": null,
 "komponente": null
 },
@@ -696,7 +696,7 @@
 "as.S5": {
 "datei": "src/lib/smart/startseite.js",
 "funktion": "Startseite / startTag",
-"schirm": "accueil",
+"schirm": "Startseite",
 "route": null,
 "komponente": null
 },
@@ -710,7 +710,7 @@
 "as.S7": {
 "datei": "src/lib/smart/dossier.js",
 "funktion": "Dossier",
-"schirm": "Smart",
+"schirm": "Smart-Schicht",
 "route": null,
 "komponente": "src/modules/smart/components/DossierSchirm.jsx"
 },
@@ -724,7 +724,7 @@
 "as.S9": {
 "datei": "src/lib/smart/woerterbuch.js",
 "funktion": "Wörterbuch der Maison",
-"schirm": "Smart",
+"schirm": "Smart-Schicht",
 "route": null,
 "komponente": "src/modules/smart/components/WoerterbuchSchirm.jsx"
 },
@@ -744,15 +744,15 @@
 },
 "as.S12": {
 "datei": "src/modules/smart/auftragRepository.js",
-"funktion": "Auftragsbuch serveur / Später",
-"schirm": "Smart",
+"funktion": "Auftragsbuch Server / Später",
+"schirm": "Smart-Schicht",
 "route": null,
 "komponente": null
 },
 "as.S13": {
 "datei": "src/modules/smart/tagesvers.js",
 "funktion": "Tagesvers",
-"schirm": "accueil",
+"schirm": "Startseite",
 "route": null,
 "komponente": null
 },
@@ -899,7 +899,7 @@
 "as.K5": {
 "datei": "src/lib/ketten/ketteKompass.js",
 "funktion": "Kette → Kompass",
-"schirm": "Kompass",
+"schirm": "Kompass (jedes Fenster)",
 "route": null,
 "komponente": null
 },
@@ -941,7 +941,7 @@
 "as.Z5": {
 "datei": "src/modules/zwillingRegler/messung/schaetzung.js",
 "funktion": "Messung + Schätzung + Beobachter",
-"schirm": "Zwilling-Steuerung (Regler)",
+"schirm": "Zwilling-Steuerung",
 "route": "/zwilling_regler",
 "komponente": null
 },
@@ -962,14 +962,14 @@
 "as.Z8": {
 "datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
 "funktion": "Regelschleife",
-"schirm": "Zwilling-Steuerung (Regler)",
+"schirm": "Zwilling-Steuerung",
 "route": "/zwilling_regler",
 "komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx"
 },
 "as.Z9": {
 "datei": "src/modules/zwillingRegler/q2rest/engpassFuehrt.js",
 "funktion": "Engpass führt",
-"schirm": "Lage (Lage)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": "src/modules/zwillingRegler/q2rest/EngpassKarte.jsx"
 },
@@ -997,35 +997,35 @@
 "as.Z13": {
 "datei": "src/modules/zwillingRegler/etape6/vorausblick.js",
 "funktion": "Vorausblick",
-"schirm": "Lage (Lage, Regler)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx"
 },
 "as.Z14": {
 "datei": "src/modules/zwillingRegler/etape6/kontrolle.js",
 "funktion": "Ablauf-Kontrolle",
-"schirm": "Lage (Lage)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": null
 },
 "as.Z15": {
 "datei": "src/modules/zwillingRegler/q2rest/prognoseIst.js",
 "funktion": "Prognose gegen Ist",
-"schirm": "Zwilling-Steuerung (Regler)",
+"schirm": "Zwilling-Steuerung",
 "route": "/zwilling_regler",
 "komponente": "src/modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx"
 },
 "as.Z16": {
 "datei": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js",
 "funktion": "Schwellen-Vorschläge",
-"schirm": "Zwilling-Steuerung (Regler)",
+"schirm": "Zwilling-Steuerung",
 "route": "/zwilling_regler",
 "komponente": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx"
 },
 "as.Z17": {
 "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
 "funktion": "Mein Regelkreis",
-"schirm": "Lage (Lage)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx"
 },
@@ -1053,14 +1053,14 @@
 "as.Z21": {
 "datei": "src/modules/zwillingRegler/selbst/selbst.js",
 "funktion": "Selbstständigkeit 1–5",
-"schirm": "Zwilling-Steuerung (Regler)",
+"schirm": "Zwilling-Steuerung",
 "route": "/zwilling_regler",
 "komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx"
 },
 "as.Z22": {
 "datei": "src/modules/zwillingRegler/uebung/vorwocheUebung.js",
 "funktion": "Übung mit der Vorwoche",
-"schirm": "Zwilling-Steuerung (Regler)",
+"schirm": "Zwilling-Steuerung",
 "route": "/zwilling_regler",
 "komponente": "src/modules/zwillingRegler/uebung/VorwocheUebung.jsx"
 },
@@ -1074,7 +1074,7 @@
 "as.Z24": {
 "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
 "funktion": "profilGewicht",
-"schirm": "Lage (Lage)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx"
 },
@@ -1088,7 +1088,7 @@
 "as.Z26": {
 "datei": "src/modules/zwillingRegler/vertretungVorschlag.js",
 "funktion": "Vertretung-Vorschlag",
-"schirm": "Zwilling-Steuerung (Regler)",
+"schirm": "Zwilling-Steuerung",
 "route": "/zwilling_regler",
 "komponente": null
 },
@@ -1109,14 +1109,14 @@
 "as.Z29": {
 "datei": "src/modules/zwillingRegler/q2rest/ereignisStart.js",
 "funktion": "Ereignis-Start",
-"schirm": "Lage (Lage)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": "src/modules/zwillingRegler/q2rest/EreignisStartKarte.jsx"
 },
 "as.Z30": {
 "datei": "src/modules/zwillingRegler/q3/bilanzPlan.js",
 "funktion": "Bilanz Plan",
-"schirm": "Lage (Regler, Lage)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": null
 },
@@ -1137,56 +1137,56 @@
 "as.N3": {
 "datei": "src/modules/tagesbericht/stufe3Vorschlag.js",
 "funktion": "Stufen 0–3",
-"schirm": "Tagesberichte Team (Netz) (Netz)",
+"schirm": "Tagesberichte Team (Netz)",
 "route": "/tagesberichte_team",
 "komponente": null
 },
 "as.N4": {
 "datei": "src/modules/tagesbericht/rejeuReglage.js",
 "funktion": "Einstellung testen",
-"schirm": "Zwilling-Steuerung (Netz, Regler)",
+"schirm": "Zwilling-Steuerung",
 "route": "/zwilling_regler",
 "komponente": null
 },
 "as.N5": {
 "datei": "src/modules/tagesbericht/wasWaere.js",
 "funktion": "Was wäre, wenn?",
-"schirm": "Tagesberichte Team (Netz) (Netz)",
+"schirm": "Tagesberichte Team (Netz)",
 "route": "/tagesberichte_team",
 "komponente": null
 },
 "as.N6": {
 "datei": "src/modules/tagesbericht/zwillingLernen.js",
 "funktion": "Das Netz lernt",
-"schirm": "Tagesberichte Team (Netz) (Netz)",
+"schirm": "Tagesberichte Team (Netz)",
 "route": "/tagesberichte_team",
 "komponente": null
 },
 "as.N7": {
 "datei": "src/modules/tagesbericht/entlastung.js",
 "funktion": "Entlastung Einsatzleitung / Mein Teil des Netzes",
-"schirm": "Tagesberichte Team (Netz) (Netz)",
+"schirm": "Tagesberichte Team (Netz)",
 "route": "/tagesberichte_team",
 "komponente": null
 },
 "as.N8": {
 "datei": "src/modules/tagesbericht/netzMessung.js",
 "funktion": "Messung des Netzes",
-"schirm": "Tagesberichte Team (Netz) (Netz)",
+"schirm": "Tagesberichte Team (Netz)",
 "route": "/tagesberichte_team",
 "komponente": null
 },
 "as.N9": {
 "datei": "src/modules/tagesbericht/netzLeitstand.js",
 "funktion": "Leitstand / Cockpit / Profil-Verteilung / Verteilung",
-"schirm": "Tagesberichte Team (Netz) (Netz)",
+"schirm": "Tagesberichte Team (Netz)",
 "route": "/tagesberichte_team",
 "komponente": null
 },
 "as.N10": {
 "datei": "src/modules/tagesbericht/signalRegler.js",
 "funktion": "Signal-Regler / Kanal / Schwelle / Eskalation / Funktion / Schritt-Steuerung / Tempo",
-"schirm": "Tagesberichte Team (Netz) (Netz)",
+"schirm": "Tagesberichte Team (Netz)",
 "route": "/tagesberichte_team",
 "komponente": null
 },
@@ -1228,7 +1228,7 @@
 "as.N16": {
 "datei": "src/lib/zwilling/drahtVorschlaege.js",
 "funktion": "Draht-Vorschläge",
-"schirm": "—",
+"schirm": "ohne eigenes Fenster (Fragen an die Inhaberin)",
 "route": null,
 "komponente": null
 },
@@ -1595,7 +1595,7 @@
 "as.VW3": {
 "datei": "src/modules/verwaltung/autopilot/sicherheit.js",
 "funktion": "Sicherheitsrisiko",
-"schirm": "Verwaltung, GF",
+"schirm": "Verwaltung und Geschäftsführung",
 "route": null,
 "komponente": "src/modules/verwaltung/autopilot/SicherheitsAlarm.jsx"
 },
@@ -1630,7 +1630,7 @@
 "as.VW8": {
 "datei": "src/modules/cockpitMetier/CockpitMetier.jsx",
 "funktion": "Cockpit Metier",
-"schirm": "Lage (unter der Lage)",
+"schirm": "Lage",
 "route": "/lage",
 "komponente": "src/modules/cockpitMetier/CockpitMetier.jsx"
 },
@@ -1735,7 +1735,7 @@
 "as.T13": {
 "datei": "src/modules/maHeute/autopilotTerrain/selbst.js",
 "funktion": "Autopilot Terrain",
-"schirm": "MA",
+"schirm": "Mitarbeiter-App",
 "route": null,
 "komponente": null
 },
@@ -1749,35 +1749,35 @@
 "as.MA1": {
 "datei": "src/modules/zwillingMa/kette.js",
 "funktion": "Mein Stand",
-"schirm": "MA, Personalliste",
+"schirm": "Mitarbeiter-App, Personalliste",
 "route": null,
 "komponente": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx"
 },
 "as.MA2": {
 "datei": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx",
 "funktion": "maStand",
-"schirm": "MA « Heute »",
+"schirm": "Mitarbeiter-App › Heute",
 "route": null,
 "komponente": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx"
 },
 "as.MA3": {
 "datei": "src/lib/smart/lageMitarbeiter.js",
 "funktion": "Lage MA / Beifahrer MA / Vorschau MA / Pastille",
-"schirm": "MA",
+"schirm": "Mitarbeiter-App",
 "route": null,
 "komponente": null
 },
 "as.MA4": {
 "datei": "src/modules/tutorial/TutorialStart.jsx",
 "funktion": "Tutorial",
-"schirm": "alle",
+"schirm": "alle Fenster",
 "route": null,
 "komponente": "src/modules/tutorial/TutorialStart.jsx"
 },
 "as.MA5": {
 "datei": "src/modules/maHeute/components/DeinStand.jsx",
 "funktion": "DeinStand / Heute",
-"schirm": "MA",
+"schirm": "Mitarbeiter-App",
 "route": null,
 "komponente": "src/modules/maHeute/components/DeinStand.jsx"
 },
