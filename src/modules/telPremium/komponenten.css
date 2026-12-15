@@ -313,6 +313,12 @@
     font-weight: var(--tp-fw-titel);
     color: var(--tp-tinte);
   }
+  html[data-tel-premium] .mx-sh-h small {
+    font-size: var(--tp-fs-notiz);
+    line-height: var(--tp-lh-notiz);
+    font-weight: var(--tp-fw-text);
+    color: var(--tp-leise);
+  }
   html[data-tel-premium] .modal-b,
   html[data-tel-premium] .mx-sh-b {
     font-size: var(--tp-fs-text);
