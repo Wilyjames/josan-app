@@ -17,3 +17,65 @@
 .pl-in-app .pl-kopf,.pl-in-app .pl-seite,.pl-in-app .pl-spiel,.pl-in-app .pl-fragen,.pl-in-app .pl-decke,.pl-in-app .pl-start,.pl-in-app .pl-zeichen,.pl-in-app .pl-sagen,.pl-in-app .pl-tipp{
 --pl-tinte:var(--tinte);--text:var(--tx-body);--leise:var(--tx-muted);--matt:var(--tx-muted);--bg:var(--grund);--bg2:var(--flaeche);--fl:var(--flaeche);--fl2:var(--flaeche-hoch);--fl3:var(--flaeche-hoch);--glas:var(--flaeche);
 --ln:var(--linie);--ln2:var(--linie);--ln3:var(--linie);--ok:var(--st-ok);--wartet:var(--st-warn);--hakt:var(--st-gefahr);--stoer:var(--st-info);--stunde:var(--akzent);--grau:var(--tx-muted);--sch:0 .5rem 1.5rem rgba(20,25,34,.12);--sch2:0 .75rem 2rem rgba(20,25,34,.16);color:var(--tinte)}
+/* ---------- menus premium (demande de la propriétaire, 15.12. soir) : comme la Zwilling-Steuerung ----------
+   Onglets de la fiche : du texte, une ligne, l'actif souligné d'or. Barre des cinq questions : une carte flottante claire,
+   l'actif en or doux. Fiche : en-tête aéré, petit titre doré, lignes fines. */
+.pl-in-app .pl-seite{border-radius:1.25rem;border:1px solid var(--linie);background:var(--flaeche);box-shadow:0 1.25rem 3rem rgba(20,25,34,.18),0 .125rem .5rem rgba(20,25,34,.06)}
+.pl-in-app .pl-blatt-k{padding:1.25rem 1rem .875rem 1.375rem;border-bottom:0}
+.pl-in-app .pl-blatt-t h2{font-size:1.375rem;font-weight:800;letter-spacing:-.02em;color:var(--tinte)}
+.pl-in-app .pl-blatt-t p{color:var(--tx-muted);font-size:.875rem}
+.pl-in-app .pl-reiter{display:flex;gap:1.375rem;padding:0 1.375rem;background:transparent;border-bottom:1px solid var(--linie);overflow-x:auto;scrollbar-width:none}
+.pl-in-app .pl-reiter::-webkit-scrollbar{display:none}
+.pl-in-app .pl-reiter button,.pl-in-app .pl-reiter button:hover,.pl-in-app .pl-reiter button.an{flex:none;min-height:2.75rem;padding:0;border-radius:0;background:transparent;box-shadow:none;white-space:nowrap;font-size:.875rem;font-weight:600;color:var(--tx-muted);border-bottom:.125rem solid transparent;margin-bottom:-1px}
+.pl-in-app .pl-reiter button:hover{color:var(--tinte)}
+.pl-in-app .pl-reiter button.an{color:var(--tinte);font-weight:700;border-bottom-color:var(--akzent)}
+.pl-in-app .pl-reiter em{background:var(--akzent-weich);color:var(--akzent-tx);font-weight:700;padding:.0625rem .4375rem}
+.pl-in-app .pl-dl dt{color:var(--tx-muted)}
+.pl-in-app .pl-dl dd{color:var(--tinte);font-weight:600}
+.pl-in-app .pl-dl>div{border-bottom-color:var(--linie);padding:.5625rem 0}
+.pl-in-app .pl-blatt-f{background:var(--flaeche-hoch);border-top:1px solid var(--linie);padding:.75rem 1.375rem}
+.pl-in-app .pl-blatt-f .pl-kn,.pl-in-app .pl-start .pl-kn:not(.haupt){background:var(--flaeche);border:1.5px solid var(--linie);color:var(--tinte);font-weight:700;border-radius:.75rem}
+.pl-in-app .pl-blatt-f .pl-kn:hover{border-color:var(--akzent);background:var(--akzent-weich)}
+.pl-in-app .pl-pille.gut{background:var(--st-ok-fl);border-color:transparent;color:var(--st-ok)}
+.pl-in-app .pl-pille.wartet{background:var(--st-warn-fl);border-color:transparent;color:var(--st-warn)}
+.pl-in-app .pl-pille.hakt{background:var(--st-gefahr-fl);border-color:transparent;color:var(--st-gefahr)}
+.pl-in-app .pl-pille.stoer{background:var(--st-info-fl);border-color:transparent;color:var(--st-info)}
+.pl-in-app .pl-fragen{background:var(--flaeche);border:1px solid var(--linie);border-radius:1.25rem;padding:.375rem;gap:.125rem;box-shadow:0 1rem 2.5rem rgba(20,25,34,.22),0 .125rem .5rem rgba(20,25,34,.08);backdrop-filter:none}
+.pl-in-app .pl-fragen button{color:var(--tx-body);font-weight:600;border-radius:.875rem}
+.pl-in-app .pl-fragen button:hover{background:var(--flaeche-hoch);color:var(--tinte)}
+.pl-in-app .pl-fragen button.an{background:var(--akzent-weich);color:var(--akzent-tx);font-weight:800;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--akzent) 55%,transparent)}
+.pl-in-app .pl-fragen button.an svg{color:var(--akzent)}
+.pl-in-app .pl-start,.pl-in-app .pl-zeichen{border-radius:1.25rem;border:1px solid var(--linie);background:var(--flaeche);box-shadow:0 1rem 2.5rem rgba(20,25,34,.18)}
+.pl-in-app .pl-start b{font-size:1.0625rem;font-weight:800}
+.pl-in-app .pl-reiter{gap:.875rem;justify-content:space-between}
+.pl-in-app .pl-reiter button,.pl-in-app .pl-reiter button:hover,.pl-in-app .pl-reiter button.an{font-size:.8125rem}
+/* la fiche ouverte : la barre des questions se centre dans la place qui reste */
+@media (min-width:47.5rem){.pl-in-app .pl-seite:not([hidden])~.pl-fragen{left:calc((100% - min(27.5rem,44%) - .75rem) / 2)}}
+/* la fiche un peu plus large dans l'app, pour que ses quatre onglets tiennent sur une ligne */
+@media (min-width:47.5rem){.pl-in-app .pl-seite{width:min(30rem,46%)}
+.pl-in-app .pl-seite:not([hidden])~.pl-fragen{left:calc((100% - min(30rem,46%) - .75rem) / 2)}
+.pl-in-app .pl-seite:not([hidden])~.pl-fragen .lang{display:none}
+.pl-in-app .pl-seite:not([hidden])~.pl-fragen .kurz{display:inline}}
+.pl-in-app .pl-reiter{gap:.75rem;padding:0 1.125rem}
+/* ---------- en-tête et barre premium (15.12. soir) — l'esprit de la carte « Gesamtziel » de la Steuerung ---------- */
+.pl-in-app .pl-kopf{padding:1.375rem 1.625rem;border-radius:1.25rem;background:linear-gradient(120deg,var(--flaeche) 55%,color-mix(in srgb,var(--akzent-weich) 85%,var(--flaeche)));box-shadow:0 .125rem .375rem rgba(20,25,34,.04),0 .75rem 2rem rgba(20,25,34,.06);gap:1.5rem}
+.pl-in-app .pl-eyebrow{font-size:.75rem;letter-spacing:.1em;margin-bottom:.25rem}
+.pl-in-app .pl-titel b{font-size:clamp(1.375rem,2.2vw,1.875rem);letter-spacing:-.025em;line-height:1.1}
+.pl-in-app .pl-titel span{font-size:.9375rem;margin-top:.25rem;color:var(--tx-body)}
+.pl-in-app .pl-werk{gap:.625rem}
+.pl-in-app .pl-wk.finden{height:2.75rem;min-width:13rem;justify-content:flex-start;padding:0 1rem;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tx-muted);font-weight:500;box-shadow:inset 0 1px 2px rgba(20,25,34,.04)}
+.pl-in-app .pl-wk.finden:hover{border-color:var(--akzent);color:var(--tinte);background:var(--flaeche)}
+.pl-in-app .pl-wk-g{gap:0;margin-left:0;padding:0;border:1px solid var(--linie);border-radius:999px;background:var(--flaeche);overflow:hidden;box-shadow:0 1px 2px rgba(20,25,34,.05)}
+.pl-in-app .pl-wk-g .pl-wk{height:2.75rem;border:0;border-radius:0;background:transparent;color:var(--tinte);font-weight:700}
+.pl-in-app .pl-wk-g .pl-wk+.pl-wk{border-left:1px solid var(--linie)}
+.pl-in-app .pl-wk-g .pl-wk:hover{background:var(--akzent-weich);color:var(--akzent-tx)}
+.pl-in-app .pl-wk-g .pl-wk.rund{min-width:2.75rem}
+.pl-in-app .pl-wk-g .pl-wk.breit{padding:0 1.125rem}
+.pl-in-app .pl-fragen{padding:.4375rem;border-radius:999px;gap:.25rem;box-shadow:0 1.25rem 3rem rgba(20,25,34,.28),0 .25rem .75rem rgba(20,25,34,.1)}
+.pl-in-app .pl-fragen button{height:2.75rem;padding:0 1.125rem;border-radius:999px;font-size:.875rem}
+.pl-in-app .pl-fragen button svg{color:var(--tx-muted)}
+.pl-in-app .pl-fragen button.an{background:var(--tinte);color:var(--flaeche);box-shadow:none}
+.pl-in-app .pl-fragen button.an svg{color:var(--akzent)}
+.pl-in-app .pl-zeichen{border-radius:999px}
+@media (max-width:47.5rem){.pl-in-app .pl-kopf{padding:.875rem 1rem}.pl-in-app .pl-wk.finden{min-width:0;width:2.75rem;padding:0;justify-content:center}.pl-in-app .pl-wk.finden span{display:none}
+.pl-in-app .pl-fragen{border-radius:1.25rem}.pl-in-app .pl-fragen button{border-radius:.875rem;padding:0 .5rem}}
