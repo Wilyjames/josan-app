@@ -16321,7 +16321,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // ---------- 3 · Stellen ----------
   const stListe = (id) => { const o = PL.ORT.get(id); return o ? M.fuer(id) : []; };
   function regler(s) {
-    const v = PROBE && PROBE.k === s.k ? PROBE.v : M.wert(s), ist = M.wert(s), offen = PROBE && PROBE.k === s.k, sperre = s.art === "sperre" || s.zu, np = s.prog === false, lesen = !sperre && !M.darfStellen();
+    const v = PROBE && PROBE.k === s.k ? PROBE.v : M.wert(s), ist = M.wert(s), offen = PROBE && PROBE.k === s.k, E = einst(), art = E ? E.art(s.k) : null, sperre = s.art === "sperre" || s.zu || art === "grau", np = s.prog === false, lesen = !sperre && (!M.darfStellen() || (art === "geste" && !E.darf(s.k)));
     let c = "";
     if (sperre) c = `<span class="pl-wertfest">${ic("schloss", 15)} ${esc(s.art === "geste" ? "wird hier nicht ausgeführt" : M.text(s, ist))}</span>`;
     else if (lesen) c = `<span class="pl-wertfest lesen">${esc(s.art === "geste" ? "führt die Leitung aus" : ist == null && s.k === "soll.gesamt" ? "noch keins" : M.text(s, ist))}</span>`;   // tous voient ; seuls la Geschäftsführung et l'Administrator règlent
@@ -16330,7 +16330,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (s.art === "schalter") c = `<button class="pl-schalter${v === true ? " an" : ""}${offen ? " probe" : ""}" data-schalt="${esc(s.k)}" role="switch" aria-checked="${v === true}" aria-label="${esc(s.n)}"><i></i><span>${esc(v == null ? "nicht gelesen" : v === true ? "an" : "aus")}</span></button>`;
     else if (s.art === "stufe" || s.art === "wahl") { const opt = s.opt.filter((x) => x.w !== ""); c = `<div class="pl-wahl${opt.length > 5 ? " viele" : ""}" role="radiogroup" aria-label="${esc(s.n)}">${opt.map((x) => { const zu = M.optSperre(x); return zu ? `<button role="radio" aria-checked="false" aria-disabled="true" class="zu" disabled title="${esc(zu)}">${ic("schloss", 13)} ${esc(PL.kurz(PL.klar(x.n), 28))}</button>` : `<button role="radio" aria-checked="${String(x.w) === String(v)}" class="${String(x.w) === String(v) ? (offen ? "an probe" : "an") : ""}" data-wahl="${esc(s.k)}" data-w="${esc(x.w)}">${esc(PL.kurz(PL.klar(x.n), 30))}</button>`; }).join("")}</div>`; }
     else if (s.art === "geste") c = `<button class="pl-kn geste" data-geste="${esc(s.k)}">${ic("hand", 15)} Ausführen (Übung)</button>`;
-    const hin = [s.prod ? `Stand Produktion ${PL.schluesselStand}${ist == null ? ": nicht gelesen" : ""}` : "", np ? "noch nicht gebaut" : "", schalterWort(s), !sperre && (s.fn || []).includes("personal_lohn") ? "Schritte der Lohnbuchhaltung bleiben immer bei dir" : "", sperre ? PL.kurz(PL.klar(s.reg[0] || ""), 130) : ""].filter(Boolean).join(" · ");
+    const hin = [E && !sperre && !lesen ? (art === "geste" ? "„Ja“ speichert in der App, mit ihren Rechten und ihrem Verlauf" : "hier nur zum Ausprobieren · eingestellt wird in der App") : "", s.prod ? `Stand Produktion ${PL.schluesselStand}${ist == null ? ": nicht gelesen" : ""}` : "", np ? "noch nicht gebaut" : "", schalterWort(s), !sperre && (s.fn || []).includes("personal_lohn") ? "Schritte der Lohnbuchhaltung bleiben immer bei dir" : "", sperre ? PL.kurz(PL.klar(s.reg[0] || ""), 130) : ""].filter(Boolean).join(" · ");
     return `<div class="pl-st${sperre ? " fest" : ""}${lesen ? " lesen" : ""}${np ? " leer" : ""}${M.hat(s) ? " geaendert" : ""}" data-st="${esc(s.k)}"><div class="pl-st-k"><b>${esc(PL.klar(s.n))}</b>${M.hat(s) ? `<em class="neu">von dir eingestellt</em>` : ""}<button class="pl-info" data-stinfo="${esc(s.k)}" aria-label="Erklärung">i</button></div>${c}${hin ? `<p class="pl-st-h">${esc(hin)}</p>` : ""}${OFFEN.has(`si:${s.k}`) ? stInfo(s) : ""}${offen ? probeBlock(s) : ""}</div>`;
   }
   // « derrière une clé » : dit simplement (allumée, éteinte, non lue en production) ; les noms des clés sont dans le « i »
@@ -16340,9 +16340,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // l'essai : avant → après, le refus du moteur s'il y en a un, l'effet calculé par le vrai moteur
   function probeBlock(s) {
     const v = PROBE.v, nein = M.pruefen(s, v), vor = M.wert(s), T = [`<div class="pl-probe"><p class="pl-probe-k">Probe · nichts wird gespeichert</p><p class="pl-vn"><span>${esc(M.text(s, vor))}</span><i>→</i><b>${esc(M.text(s, v))}</b></p>`];
+    const E = einst(), art = E ? E.art(s.k) : null, ap = E && art === "geste" && !nein ? E.probe(s.k, v) : null;
     if (nein) T.push(`<p class="pl-nein">${esc(nein)}</p>`);
-    else { const w = wirkung(s, v); if (w) T.push(w); }
-    T.push(`<div class="pl-probe-kn">${nein ? "" : knopf("Ja, so einstellen", { ja: s.k }, "haupt")}${knopf("Verwerfen", { nein: s.k }, "")}</div></div>`);
+    else { if (ap && ap.satz) T.push(`<p class="pl-satz klein">${esc(ap.satz)}</p>`); const w = wirkung(s, v); if (w) T.push(w); }
+    if (PROBE.server) T.push(`<p class="pl-nein">${esc(PROBE.server)}</p>`);
+    const jaKn = nein || (E && art !== "geste") || (ap && !ap.ok) ? "" : PROBE.laeuft ? `<button class="pl-kn haupt" disabled>Wird gespeichert …</button>` : knopf(E ? "Ja, in der App einstellen" : "Ja, so einstellen", { ja: s.k }, "haupt");
+    if (E && art !== "geste" && !nein) T.push(`<p class="pl-satz klein">Das stellst du in der App ein; hier wird es nur ausprobiert.</p>`);
+    T.push(`<div class="pl-probe-kn">${jaKn}${knopf("Verwerfen", { nein: s.k }, "")}</div></div>`);
     return T.join("");
   }
   function wirkung(s, v) {
@@ -16431,6 +16435,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
     K.probeZeilen(Object.fromEntries(orte.map((x) => [x, t])));
   }
   const probeAus = () => { PROBE = null; probeZeigen(); };
+  const einst = () => (window.PL_APP && window.PL_APP.einstellen) || null;   // dans l'app : le pont vers les gestes existants
   function probeSetzen(s, v) { if (!M.darfStellen()) { PL.ruf("sagen", M.NUR_LEITUNG, "nein"); return; } PROBE = { k: s.k, v }; probeZeigen(); malen(); }
   function klick(e) {
     const t = e.target.closest("[data-zu],[data-haus],[data-reiter],[data-fach],[data-geh],[data-spiel],[data-pm],[data-schalt],[data-wahl],[data-geste],[data-ja],[data-nein],[data-stinfo],[data-frage]"); if (!t) return; const d = t.dataset;
@@ -16446,7 +16451,11 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
     if (d.schalt) { const s = M.eins(d.schalt), v0 = PROBE && PROBE.k === s.k ? PROBE.v : M.wert(s); return probeSetzen(s, !(v0 === true)); }
     if (d.wahl) { const s = M.eins(d.wahl), o = s.opt.find((x) => String(x.w) === d.w); return probeSetzen(s, o ? o.w : d.w); }
     if (d.geste) { const s = M.eins(d.geste), nein = M.pruefen(s, null); if (nein) { PL.ruf("sagen", nein, "nein"); return; } M.speichern(s, null, "Geste im Bild", true); PL.ruf("sagen", `„${PL.klar(s.n)}“: ausgeführt in der Übung. In der App löst derselbe Knopf die echte Geste aus.`); return malen(); }
-    if (d.ja) { const s = M.eins(d.ja); if (!PROBE || PROBE.k !== s.k) return; const v = PROBE.v, vor = M.wert(s); if (M.pruefen(s, v)) return; const e2 = M.speichern(s, v, "Im Bild eingestellt"); probeAus(); M.neu(); K.neuZeichnen(); if (e2) { s.orte.forEach((x) => K.marke(x, `${PL.kurz(PL.klar(s.n), 20)}: ${M.text(s, vor)} → ${M.text(s, v)}`)); PL.ruf("gespeichert", s, e2); } return malen(); }
+    if (d.ja) { const s = M.eins(d.ja); if (!PROBE || PROBE.k !== s.k) return; const v = PROBE.v, vor = M.wert(s); if (M.pruefen(s, v)) return;
+      const E = einst(); if (E) {   // dans l'app : le geste existant, puis l'hôte relit (la valeur vient du serveur)
+        if (E.art(s.k) !== "geste" || !E.darf(s.k) || PROBE.laeuft) return; const P = PROBE; P.laeuft = true; P.server = ""; malen();
+        Promise.resolve(E.ja(s.k, v)).then((r) => { P.laeuft = false; if (r && r.ok) { if (PROBE === P) probeAus(); s.orte.forEach((x) => K.marke(x, `${PL.kurz(PL.klar(s.n), 20)}: ${M.text(s, vor)} → ${M.text(s, v)}`)); PL.ruf("sagen", "In der App gespeichert.", "ok"); } else P.server = (r && r.satz) || "Nicht gespeichert."; malen(); }, () => { P.laeuft = false; P.server = "Nicht gespeichert — bitte erneut versuchen."; malen(); });
+        return; } const e2 = M.speichern(s, v, "Im Bild eingestellt"); probeAus(); M.neu(); K.neuZeichnen(); if (e2) { s.orte.forEach((x) => K.marke(x, `${PL.kurz(PL.klar(s.n), 20)}: ${M.text(s, vor)} → ${M.text(s, v)}`)); PL.ruf("gespeichert", s, e2); } return malen(); }
     if (d.nein) { probeAus(); return malen(); }
   }
   // tirer le repère d'un réglage sur sa barre
