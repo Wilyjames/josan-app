@@ -1,7 +1,8 @@
 {
  "stand": "2026-12-15",
  "basis": "reprise/train-1215 @2cfbe7e8a3",
- "zweig": "reprise/z-1215",
+ "zweig": "reprise/z3-1215 (auf reprise/k713b-1215 @8d2921335b)",
+ "kopf": "auf diesem Zweig sind alle 84 Zahlen richtig : die 11 „falsch“ (Prod heute) bestehen wartet-auf-korrektur.test.js, Z-ROB-14 besteht z-zahlen-k1014-1215.test.jsx",
  "welt": "src/__tests__/zahlen-1215/welt.js (W1, W1L, W2, W4 übernommen ; W3, W5–W12 neu) — alle Daten erfunden",
  "uhr": "Bänke mit fester Uhr (vi.setSystemTime), je einmal TZ=UTC und TZ=Europe/Berlin ; die Gold-Anzeige ist in beiden gleich",
  "schluessel": "Zug : Karte der Prod (karte-prod-1215.json, 01:45Z) + hotfix:machbarkeit_paar_1215, hotfix:lesbar_1215, hotfix:regler_messung_1215 (À POSER) + hotfix:zahlen_1215 (ce couloir) ; „prod_heute“ : was die Prod-Karte heute zeigt, wenn es abweicht",
@@ -565,14 +566,14 @@
      "563,2 Stunden",
      "107,2 Std."
     ],
-    "anzeige": "Stunden zu prüfen 563,2 Stunden · Hier hängt es gerade: Durchführung 107,2 Std. zu prüfen",
+    "anzeige": "Stunden zu prüfen 563,2 Stunden · Hier hängt es gerade: Durchführung 107,2 Std. unter dem Soll von „Durchgeführt“",
     "rechnung": "Kachel : 563,2 − 0 (Bilanz) = 563,2 ; Engpass Durchgeführt : 563,2 − 456 = 107,2",
-    "UTC": "Stunden zu prüfen 563,2 Stunden · Hier hängt es gerade: Durchführung 107,2 Std. zu prüfen",
-    "Europe/Berlin": "Stunden zu prüfen 563,2 Stunden · Hier hängt es gerade: Durchführung 107,2 Std. zu prüfen"
+    "UTC": "Stunden zu prüfen 563,2 Stunden · Hier hängt es gerade: Durchführung 107,2 Std. unter dem Soll von „Durchgeführt“",
+    "Europe/Berlin": "Stunden zu prüfen 563,2 Stunden · Hier hängt es gerade: Durchführung 107,2 Std. unter dem Soll von „Durchgeführt“"
    },
    "stand": "richtig",
    "prod_heute": "107 Stunden (auf ganze Stunden gerundet ; dieselbe Seite schreibt 107,2 Std.) — mit Korrektur 13 ohne diesen Schlüssel : „563 Stunden“ neben „0 von 563,2 Std.“",
-   "hinweis": "korrigiert von hotfix:zahlen_1215 (dieser Zweig) : lageHf1214.js#stundenKlar behält die Dezimale ; zwei Mengen heißen „zu prüfen“ — Kohärenz E7",
+   "hinweis": "korrigiert von hotfix:zahlen_1215 (dieser Zweig) : lageHf1214.js#stundenKlar behält die Dezimale",
    "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-13"
   },
   {
@@ -733,12 +734,12 @@
    "gold": {
     "wert": [
      "Durchgeführt",
-     "107,2 Std. zu prüfen"
+     "107,2 Std. unter dem Soll von „Durchgeführt“"
     ],
-    "anzeige": "Engpass Durchgeführt · 107,2 Std. zu prüfen",
-    "rechnung": "Soll Durchgeführt = Beauftragt 563,2 ; wirksam 456 → 107,2 unter Soll, zu prüfen (Korrektur 13)",
-    "UTC": "Engpass Durchgeführt · 107,2 Std. zu prüfen",
-    "Europe/Berlin": "Engpass Durchgeführt · 107,2 Std. zu prüfen"
+    "anzeige": "Engpass Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt“",
+    "rechnung": "Soll Durchgeführt = Beauftragt 563,2 ; wirksam 456 → 563,2 − 456 = 107,2 unter Soll",
+    "UTC": "Engpass Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt“",
+    "Europe/Berlin": "Engpass Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt“"
    },
    "stand": "richtig",
    "hinweis": "Kette und Ziele nennen „Bestätigt“ (größter Verlust, KW 49–50) — siehe Kohärenz E2",
@@ -1457,14 +1458,13 @@
    ],
    "gold": {
     "wert": "1",
-    "anzeige": "1 · Posten fehlen · 2 offen · in 1 Block",
+    "anzeige": "1 · Posten fehlt · 2 offen · in 1 Block",
     "rechnung": "A und B, nur X → 1 Kasten ohne Person = 1 fehlender Posten ; 2 offen",
-    "UTC": "1 · Posten fehlen · 2 offen · in 1 Block",
-    "Europe/Berlin": "1 · Posten fehlen · 2 offen · in 1 Block"
+    "UTC": "1 · Posten fehlt · 2 offen · in 1 Block",
+    "Europe/Berlin": "1 · Posten fehlt · 2 offen · in 1 Block"
    },
    "stand": "richtig",
    "prod_heute": "2 · offen · machbar",
-   "hinweis": "Wortlaut Korrektur 7 : „Posten fehlen“ auch bei 1 (Einheit, nicht Satz)",
    "abnahme": [
     "R39"
    ],
@@ -2060,16 +2060,16 @@
    ],
    "gold": {
     "wert": 69,
-    "anzeige": "69 Std. zu prüfen",
+    "anzeige": "Stunden zu prüfen 69 Std. · Engpass: 69 Std. unter dem Soll von „Bestätigt“",
     "rechnung": "280,5 − 211,5 = 69 noch nicht bestätigt — zu prüfen, kein endgültiger Verlust",
-    "UTC": "69 Std. zu prüfen",
-    "Europe/Berlin": "69 Std. zu prüfen"
+    "UTC": "Stunden zu prüfen 69 Std. · Engpass: 69 Std. unter dem Soll von „Bestätigt“",
+    "Europe/Berlin": "Stunden zu prüfen 69 Std. · Engpass: 69 Std. unter dem Soll von „Bestätigt“"
    },
    "stand": "falsch",
    "heute": "Lücke 69 Std. „beauftragt, aber nicht bis zum Ende der Kette“ ; Engpass Bestätigt „69 Std. unter Soll“",
    "wartet_auf": {
     "korrektur": 13,
-    "voie": "reprise/k713-1215",
+    "voie": "reprise/k713b-1215",
     "was": "« 69 Std. zu prüfen », jamais une perte définitive"
    },
    "abnahme": [
@@ -2346,7 +2346,7 @@
    "korrektur": 8,
    "was": "Engpass",
    "werte": "Kette/Ziele : Bestätigt − 67,2 (größter Verlust, KW 49–50) · Lage : Durchgeführt − 107,2 unter Soll (KW 50)",
-   "erklaert": "ja : die Kette der Lage sagt „Engpass: 4. Durchgeführt · − 107,2 Std. unter Soll“ und zeigt KW 50 ; ohne Korrektur 13 sagt der Held es mit hotfix:zahlen_1215 („liegt am weitesten unter seinem Soll“) — in der Prod heute falsch („verliert die meisten Stunden: − 40“, Z-LEI-12)",
+   "erklaert": "ja : die Kette der Lage sagt „Engpass: 4. Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt““ und zeigt KW 50 ; ohne Korrektur 13 sagt der Held es mit hotfix:zahlen_1215 („liegt am weitesten unter seinem Soll“) — in der Prod heute falsch („verliert die meisten Stunden: − 40“, Z-LEI-12)",
    "banc": "koharenz-1215.test.js › E2"
   },
   {
@@ -2385,12 +2385,20 @@
   },
   {
    "id": "E7",
-   "gleich": false,
+   "gleich": true,
    "korrektur": 13,
    "was": "„zu prüfen“ auf derselben Lage (KW 50)",
-   "werte": "Held und Kachel 563,2 Std. zu prüfen (bis Bilanz) · „Hier hängt es gerade“, Engpass, Gewicht 107,2 Std. zu prüfen (unter dem Soll von Durchgeführt)",
-   "erklaert": "teilweise : die Kachel nennt ihre Basis („0 von 563,2 Std. in der Bilanz“) ; „Hier hängt es gerade: Durchführung 107,2 Std. zu prüfen“ und „Gewicht der Profile … zu prüfen 107,2“ sagen nicht, dass es nur die Stunden unter dem Soll von Durchgeführt sind — Rückfrage an Korrektur 13",
+   "werte": "nur Held und Kachel : 563,2 Std. zu prüfen (0 von 563,2 Std. in der Bilanz) ; „Hier hängt es gerade“, Engpass, Gewicht : 107,2 Std. unter dem Soll von „Durchgeführt“",
+   "erklaert": "ja mit Korrektur 13 (reprise/k713b-1215) : ein Wort, eine Menge ; jede Zahl nennt ihre Basis",
    "banc": "koharenz-1215.test.js › E7"
+  },
+  {
+   "id": "E8",
+   "gleich": false,
+   "was": "Nachgewiesen und Bilanz KW 50 auf derselben Lage",
+   "werte": "Kette der Stunde : Nachgewiesen 72 Std., Bilanz 0 Std. (0 % in der Bilanz) · „Jeder Schritt im Vergleich zum Ziel“ : 5. Nachgewiesen 81 % · 456 von 563,2 Std, 7. Bilanz 81 % · 456 von 563,2 Std (Ziel 0 %)",
+   "erklaert": "nein : der Zielvergleich zählt die offenen Stunden mit (280 erfasst + 176 offen = 456) und sagt es nicht ; „Ziel 0 %“ für Nachgewiesen und Bilanz — neu gefunden auf reprise/z3-1215, keiner Korrektur zugeordnet (Rückfrage)",
+   "banc": "koharenz-1215.test.js › E8"
   }
  ],
  "abnahme": {

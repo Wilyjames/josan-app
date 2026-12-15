@@ -46,9 +46,9 @@ beforeAll(async () => {
 });
 afterAll(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-describe("hotfix:zahlen_1215 ① AUS = la base a7490a2172 (reprise/k8912b-1215), à l'octet", () => {
+describe("hotfix:zahlen_1215 ① AUS = la base 8d2921335b (reprise/k713b-1215, sans ce hotfix), à l'octet", () => {
   it("l'empreinte a été prise sur la base, scène par scène", () => {
-    expect(BASIS.basis).toBe("a7490a2172");
+    expect(BASIS.basis).toBe("8d2921335b");
     expect(Object.keys(BASIS.szenen).sort()).toEqual([...Object.keys(S.FAELLE).map((n) => `blatt_${n}`), ...Object.keys(S.KZ).map((n) => `kalender_${n}`), "lage_held", "lage_seite", "lage_stundenKlar"].sort());
   }, 120000);
   for (const w of AUS) {

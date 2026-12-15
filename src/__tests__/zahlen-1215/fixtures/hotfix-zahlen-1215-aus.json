@@ -1,6 +1,6 @@
 {
- "basis": "a7490a2172",
- "quelle": "src/__tests__/zahlen-1215/_aus-szenen.js#alle, sur les sources de la base a7490a2172 (reprise/k8912b-1215 : K7/13, K8/9/12, K10/14, K15b, U, v234 ; sans hotfix:zahlen_1215), carte = KARTEN.train sans hotfix:zahlen_1215 ; UTC = Europe/Berlin. Empreinte précédente (base 2cfbe7e8a3) : historique git.",
+ "basis": "8d2921335b",
+ "quelle": "src/__tests__/zahlen-1215/_aus-szenen.js#alle, sur la tête reprise/k713b-1215 @8d2921335b avec les 5 sources de hotfix:zahlen_1215 remises comme sur a7490a2172 (LexofficeVorschauBlatt.jsx, digzwLage.js, logic.js, lageHf1214.js, leitstandPremium/modell.js) et sans src/lib/hotfixZahlen1215.js ; carte = KARTEN.train sans hotfix:zahlen_1215 ; UTC = Europe/Berlin. Empreintes précédentes (2cfbe7e8a3, a7490a2172) : historique git.",
  "szenen": {
   "blatt_gewoehnlich": {
    "md5": "6e3762c1659695fe5f5a8c03f60afe8a",
@@ -39,8 +39,8 @@
    "laenge": 478
   },
   "lage_seite": {
-   "md5": "3794206f8ed91578bc1115206dce12e3",
-   "laenge": 75640
+   "md5": "37354d7b3f65a074b4d8b38fb9bce324",
+   "laenge": 75712
   },
   "lage_stundenKlar": {
    "md5": "45020a2710ed3eb445cd337dbe150cb4",

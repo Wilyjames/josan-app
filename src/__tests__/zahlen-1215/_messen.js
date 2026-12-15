@@ -208,8 +208,8 @@ export const MESSEN = {
     return { wert: [r4(h.anteil), h.basis], anzeige: n ? `${n[1]} in der Bilanz · ${n[2]}` : m ? `${m[1]} nachgewiesen am Ende der Kette${m[2] ? ` · ${m[2]}` : ""}` : null }; },
   "Z-LEI-12": async () => { const t = await lageText(); const p = t.match(/Gesamter Regelkreis ([\d.,]+ Std\.) zu prüfen\./); if (p) return { wert: ["zu prüfen", p[1]], anzeige: `${p[1]} zu prüfen.` };   // K13 : le héros dit « zu prüfen »
     const m = t.match(/„([^“]+)“ (liegt am weitesten unter seinem Soll|verliert die meisten Stunden): − ?([\d.,]+ Std)\./); return { wert: m ? [m[1], m[2]] : null, anzeige: m ? `„${m[1]}“ ${m[2]}: − ${m[3]}.` : null }; },
-  "Z-LEI-13": async () => { const t = await lageText(); const c = t.match(/Stunden zu prüfen ([\d.,]+ Stunden?)/), d = t.match(/Hier hängt es gerade (\S+) ([\d.,]+ Std\.) zu prüfen/);   // K13 : « zu prüfen »
-    if (c && d) return { wert: [c[1], d[2]], anzeige: `Stunden zu prüfen ${c[1]} · Hier hängt es gerade: ${d[1]} ${d[2]} zu prüfen` };
+  "Z-LEI-13": async () => { const t = await lageText(); const c = t.match(/Stunden zu prüfen ([\d.,]+ Stunden?)/), d = t.match(/Hier hängt es gerade (\S+) ([\d.,]+ Std\.) (zu prüfen|unter dem Soll von „[^“]+“)/);   // K13 : « zu prüfen » (k713b : seulement la tuile ; le goulot « unter dem Soll von … »)
+    if (c && d) return { wert: [c[1], d[2]], anzeige: `Stunden zu prüfen ${c[1]} · Hier hängt es gerade: ${d[1]} ${d[2]} ${d[3]}` };
     const a = t.match(/Fehlende Stunden diese Woche ([\d.,]+ Stunden?)/), b = t.match(/Hier hängt es gerade \S+ ([\d.,]+ Stunden?) unter dem Ziel/); return { wert: [a && a[1], b && b[1]], anzeige: a && b ? `Fehlende Stunden diese Woche ${a[1]} · Hier hängt es gerade: ${b[1]} unter dem Ziel` : null }; },
   "Z-LEI-02": async () => { const { x } = await w1l(); const g = gl(x.kette, "beauftragt"); return { wert: g.wirksam, anzeige: std(g.wirksam) }; },
   "Z-LEI-03": async () => { const { x } = await w1l(); const g = gl(x.kette, "bestaetigt"); return { wert: [g.wirksam, g.verlust], anzeige: `${std(g.wirksam)} − ${std(g.verlust)}` }; },

@@ -98,9 +98,10 @@ describe("Korrektur 12 — « 765 Katalogeinträge, heute 0 ausgeführt »", () 
 describe("Korrektur 13 — « 69 Std. zu prüfen », jamais une perte définitive", () => {
   it(`Z-MON-04 : ${gold("Z-MON-04").anzeige}`, async () => {
     const { x } = await M.WARTET["Z-MON-04"]();
-    const t = txt(x.kacheln);
-    expect(t).toMatch(/69 Std\. zu prüfen/);
-    expect(t).not.toMatch(/69 Std\. unter Soll/);
+    const k = Object.fromEntries(x.kacheln.map((c) => [c.key, c]));
+    expect([k.luecke.titel, k.luecke.wert], "tuile : 280,5 − 211,5 = 69 à vérifier").toEqual(["Stunden zu prüfen", 69]);
+    expect(k.engpass.unter).toBe("69 Std. unter dem Soll von „Bestätigt“");
+    expect(txt(x.kacheln), "jamais une perte définitive").not.toMatch(/verloren|Verlust/);
   }, 120000);
 });
 

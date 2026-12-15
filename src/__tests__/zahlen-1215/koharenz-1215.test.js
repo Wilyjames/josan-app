@@ -55,7 +55,7 @@ describe("Z · cohérence entre écrans (même grandeur, même période)", () =>
   }, 120000);
   it("E2 Engpass : Kette/Ziele « Bestätigt − 67,2 » (KW 49–50) — la Lage dit « unter seinem Soll : − 107,2 » et sa semaine", async () => {
     const t = await M.lageText();
-    expect(t).toContain("Engpass: 4. Durchgeführt · − 107,2 Std. unter Soll");
+    expect(t).toContain("Engpass: 4. Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt“");
     expect(t).not.toContain("verliert die meisten Stunden");
     expect(t).toContain("KW 50 · 07.12.–13.12.");
     expect((await M.MESSEN["Z-KET-08"]()).wert).toMatch(/^KW 49–50/);
@@ -71,10 +71,17 @@ describe("Z · cohérence entre écrans (même grandeur, même période)", () =>
     expect(t).toContain("563,2 Stunden");
     expect(t).not.toMatch(/(^|[^\d,.])(107|563) Stunden/);
   }, 120000);
-  it("E7 « zu prüfen » sur la même Lage : 563,2 (jusqu'à la Bilanz, base dite) et 107,2 (sous le Soll de Durchgeführt) — écart relevé (correction 13)", async () => {
+  it("E7 « zu prüfen » sur la même Lage : un seul nombre (563,2, base dite) ; le goulot dit « unter dem Soll von „Durchgeführt“ » (correction 13)", async () => {
     const t = await M.lageText();
     expect(t).toContain("563,2 Std. zu prüfen.");
     expect(t).toContain("0 von 563,2 Std. in der Bilanz · KW 50");
-    expect(t).toMatch(/Hier hängt es gerade Durchführung 107,2 Std\. zu prüfen/);
+    expect(t).toContain("Hier hängt es gerade Durchführung 107,2 Std. unter dem Soll von „Durchgeführt“");
+    expect([...t.matchAll(/([\d.,]+) Std(?:\.|unden)? zu prüfen/g)].map((m) => m[1]).every((n) => n === "563,2")).toBe(true);
+  }, 120000);
+  it("E8 relevé : Kette « Nachgewiesen 72, Bilanz 0 » contre « Jeder Schritt im Vergleich zum Ziel » 456 pour les deux (offen compté, non dit)", async () => {
+    const t = await M.lageText();
+    expect(t).toContain("5 Nachgewiesen 72 Std.");
+    expect(t).toContain("7 Bilanz 0 Std.");
+    expect(t).toContain("7. Bilanz 81 % (Ziel 0 %) · 456 von 563,2 Std");
   }, 120000);
 });
