@@ -1,0 +1,142 @@
+{
+ "fremd": [],
+ "zeilen": [
+  {
+   "name": "plan-1440-clair",
+   "breite": 1440,
+   "dunkel": false,
+   "htmlGleich": true,
+   "versuche": [
+    "anders: <span class=\"sm-chip\" data-anker=\"josan-band-weitere\">+43 | <span class=\"sm-chip\" data-anker=\"josan-band-weitere\">+44",
+    "gleich"
+   ],
+   "htmlLaenge": 172491,
+   "planAufRem": 0.88,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 37.6962890625,
+    "gewohnheitRem": 4.15625,
+    "gewohnheitTopRem": 32.5400390625,
+    "gewohnheit": "ZWILLING · GEWOHNHEIT DER WOCHE Gewohnheit KW 51: nicht gemessen Nur 1 der letzten 8 Wochen tragen geplante Stunden im geladenen Plan — für eine Gewohnheit braucht es mindestens 4.",
+    "gewohnheitTitel": null,
+    "alleZeigen": null,
+    "sw": 1440,
+    "iw": 1440
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 36.8134765625,
+    "gewohnheitRem": 3.7734375,
+    "gewohnheitTopRem": 32.5400390625,
+    "gewohnheit": "GEWOHNHEIT DER WOCHE Gewohnheit KW 51: nicht gemessen Details",
+    "gewohnheitTitel": null,
+    "alleZeigen": null,
+    "sw": 1440,
+    "iw": 1440
+   },
+   "anDetailsTitel": null
+  },
+  {
+   "name": "plan-1440-sombre",
+   "breite": 1440,
+   "dunkel": true,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 172491,
+   "planAufRem": 0.88,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 37.6962890625,
+    "gewohnheitRem": 4.15625,
+    "gewohnheitTopRem": 32.5400390625,
+    "gewohnheit": "ZWILLING · GEWOHNHEIT DER WOCHE Gewohnheit KW 51: nicht gemessen Nur 1 der letzten 8 Wochen tragen geplante Stunden im geladenen Plan — für eine Gewohnheit braucht es mindestens 4.",
+    "gewohnheitTitel": null,
+    "alleZeigen": null,
+    "sw": 1440,
+    "iw": 1440
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 36.8134765625,
+    "gewohnheitRem": 3.7734375,
+    "gewohnheitTopRem": 32.5400390625,
+    "gewohnheit": "GEWOHNHEIT DER WOCHE Gewohnheit KW 51: nicht gemessen Details",
+    "gewohnheitTitel": null,
+    "alleZeigen": null,
+    "sw": 1440,
+    "iw": 1440
+   },
+   "anDetailsTitel": null
+  },
+  {
+   "name": "plan-390-clair",
+   "breite": 390,
+   "dunkel": false,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 176516,
+   "planAufRem": 3.44,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 64.78515625,
+    "gewohnheitRem": 7.9375,
+    "gewohnheitTopRem": 55.84765625,
+    "gewohnheit": "ZWILLING · GEWOHNHEIT DER WOCHE Gewohnheit KW 51: nicht gemessen Nur 1 der letzten 8 Wochen tragen geplante Stunden im geladenen Plan — für eine Gewohnheit braucht es mindestens 4.",
+    "gewohnheitTitel": null,
+    "alleZeigen": null,
+    "sw": 390,
+    "iw": 390
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 61.345703125,
+    "gewohnheitRem": 4.998046875,
+    "gewohnheitTopRem": 55.84765625,
+    "gewohnheit": "Gewohnheit KW 51: nicht gemessen Details",
+    "gewohnheitTitel": null,
+    "alleZeigen": null,
+    "sw": 390,
+    "iw": 390
+   },
+   "anDetailsTitel": null
+  },
+  {
+   "name": "plan-390-sombre",
+   "breite": 390,
+   "dunkel": true,
+   "htmlGleich": true,
+   "versuche": [
+    "gleich"
+   ],
+   "htmlLaenge": 176516,
+   "planAufRem": 3.44,
+   "aus": {
+    "rem": 16,
+    "planTopRem": 64.78515625,
+    "gewohnheitRem": 7.9375,
+    "gewohnheitTopRem": 55.84765625,
+    "gewohnheit": "ZWILLING · GEWOHNHEIT DER WOCHE Gewohnheit KW 51: nicht gemessen Nur 1 der letzten 8 Wochen tragen geplante Stunden im geladenen Plan — für eine Gewohnheit braucht es mindestens 4.",
+    "gewohnheitTitel": null,
+    "alleZeigen": null,
+    "sw": 390,
+    "iw": 390
+   },
+   "an": {
+    "rem": 16,
+    "planTopRem": 61.345703125,
+    "gewohnheitRem": 4.998046875,
+    "gewohnheitTopRem": 55.84765625,
+    "gewohnheit": "Gewohnheit KW 51: nicht gemessen Details",
+    "gewohnheitTitel": null,
+    "alleZeigen": null,
+    "sw": 390,
+    "iw": 390
+   },
+   "anDetailsTitel": null
+  }
+ ]
+}
