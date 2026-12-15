@@ -322,3 +322,39 @@ Par défaut, les 4 premières sont allumées.
 | Dans l'app | Branchée sur l'existant : la Kette, les dossiers, les signaux, les profils et Vertretungen, les organes, l'autonomie, les Fristen, le catalogue, les chaînes, les clés. | 3 à 4 jours |
 | Vérification et prod | Les tests « tout le concept est là » et « chiffres égaux à leur écran », les captures, puis staging, prod et clé, avec le contrôle de paie. | 1 jour |
 | **Total** | | **environ 7 à 8 jours ouvrés** |
+
+---
+
+## F. Les clics : ce qui se passe, élément par élément
+
+**Le principe, partout pareil, en deux temps :**
+1. **Premier clic : l'élément s'ouvre DANS le graphique.**
+   - La caméra s'approche et l'élément montre sa vie intérieure.
+   - Tout ce qui lui est relié s'allume dans la ville (les lignes, les gares, les bâtiments, les objets). Le reste s'estompe.
+   - Rien ne quitte le graphique.
+2. **Le bouton doré « Öffnen » ouvre l'écran qui existe déjà**, à l'endroit exact de cet élément.
+   - Échap, ou un clic dans le vide, ramène en arrière d'un niveau.
+   - Si la personne n'a pas le droit d'ouvrir l'écran, le bouton dit « Kein Zugriff ».
+   - Le graphique ne montre à chacun que ce que ses droits actuels lui permettent de voir.
+
+| On clique sur… | Ce qui s'ouvre dans le graphique | « Öffnen » mène à… |
+|---|---|---|
+| **Un bâtiment** (un profil) | La façade s'ouvre et l'on voit l'intérieur, c'est-à-dire **Mein Zwilling de ce profil, dessiné** : sur le toit, sa boucle (Soll → Ist → écart, avec l'origine du Soll) ; au quai, ses trains rangés par heures en jeu, chacun avec son horloge ; à l'entrée, 3 cartes « Wartet auf dich » au plus ; sur la façade, ses leviers ; à la fenêtre, son titulaire, sa Vertretung et le porteur du jour ; ses Fristen en horloges. Ses fils vers sa gare ou son signal de voie et vers ses modules s'allument. | Mein Zwilling de ce profil. Chaque levier ou carte ouvre directement l'action existante (exemple : « Ersatz vorschlagen » → l'écran Ersatz). |
+| **Une gare** (un maillon de la Kette) | La gare s'ouvre en branches : sa perte se répartit par projet, puis par profil, puis par action (ch. 3). On voit aussi son Soll, son origine, son Ist avec sa fraîcheur, et les signaux de voie qui la bloquent. Les heures arrêtées clignotent. | Zwilling-Steuerung, Glieder, sur ce maillon. |
+| **Un signal de voie** (une condition) | Les heures bloquées et les Schichten concernées s'allument, ainsi que le bâtiment responsable, avec la cause (exemple : « Nachweis läuft Montag ab »). | Le module de la condition (exemple : Verwaltung, Nachweise ; Fuhrpark, TÜV). |
+| **La tour** | L'anneau s'agrandit : le Soll général, Σ, les 12 capacités allumées ou éteintes, le dernier passage du moteur et ce qu'il a fait. | Le Leitstand. |
+| **Une station de l'anneau** | Soll : ses parts qui descendent. Σ : l'écart et sa tendance. Regler : les paramètres. Stellglieder : les mains actives. Ist : la mesure et sa fraîcheur. | Soll → Regler, Ziele · Σ → Leitstand · Regler → Zwilling-Steuerung · Stellglieder → Selbstständigkeit · Ist → la Kette. |
+| **Un pavillon** (un organe) | Ses briques réelles en fenêtres, allumées si elles travaillent, avec leurs ponts vers les autres organes (plein si relié, pointillé sinon). | Un clic sur une fenêtre ouvre l'écran de cette brique (exemple : LN-Prüfscore → LN ; Lohn-Prüfassistent → Lohn ; Kompass → Lage ; Durchspielen → Regler). |
+| **Un train** (un dossier) | Sa ligne entière : les étapes passées, l'étape en cours (avec son horloge, son porteur et son motif), les étapes suivantes. Ses objets s'allument (Schicht, personne, véhicule, lit, LN), ainsi que le signal qui l'a fait partir et ceux qu'il émettra. | Ce dossier dans l'écran Abläufe. |
+| **Une lumière** (un signal) | Son point de départ, son chemin jusqu'à la tour, et ce qu'il a déclenché : les trains partis, les cartes envoyées et à qui, les lignes allumées par sa chaîne. | Ce signal dans la Lage. |
+| **Une carte qui vole** (une décision) | Sa règle de distribution, le profil qui la reçoit (ou sa Vertretung), ses 2 ou 3 options et l'impact de chacune. | L'endroit où la décision se prend (exemple : la carte de l'Einsatzleitung dans Mein Zwilling ou dans le Leitstand). |
+| **Une main** (une action du catalogue) | Sa ligne du catalogue (domaine, module, écran, déclencheur, profils cibles, choix de la propriétaire ou proposition), sa jauge d'autonomie et son historique (exécutions, corrections, erreurs). | L'écran de cette action, et Selbstständigkeit pour son niveau. |
+| **Un quartier** (un domaine) | Ses modules, chacun avec sa lampe et sa phrase (« ce que le Zwilling y fait »), et son nombre de décisions, d'actions et d'alertes. | Un clic sur un module ouvre ce module. |
+| **Un objet** (Schicht, véhicule, lit, LN, Nachweis) | Tout ce qui lui est relié s'allume en même temps (Celonis) : personne, chantier, position LV, gares, signaux, trains, profils. | Son écran : Wochenplan, Fuhrpark, Unterkunft, LN, Verwaltung. |
+| **Un employé** (un point du quartier Terrain) | Sa propre chaîne : Schicht, trajet, logement, matériel, documents à signer. En démonstration, il est compté, jamais nommé. | Pour les rôles qui en ont le droit : sa Schicht dans le Wochenplan. |
+| **Un éclair** (une perturbation) | Ce qu'il frappe, l'anticipation déjà lancée (trait bleu) et la propagation. | La Lage, sur cet événement. |
+| **Un point de la frise du temps** | La ville montre ce moment : la semaine passée ou le rejeu, par ce qui existe (Vorwoche, Durchspielen). ▶ joue le lundi matin. | Le Durchspielen ou l'Übung existants. |
+| **Un élément en pointillé** | Ce que le concept prévoit ici, avec son chapitre, et « noch nicht programmiert ». | Rien : il n'y a pas encore d'écran. |
+
+**Au survol** (sans cliquer) : le chiffre, sa source et son heure.
+**Clic droit, ou appui long sur téléphone** : « Warum? » (le chemin des causes se rallume à rebours), « Und wenn? » (la ville fantôme, puis le simulateur existant), « Verlauf » (le fil de l'objet).
