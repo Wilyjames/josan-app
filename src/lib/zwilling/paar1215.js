@@ -250,6 +250,14 @@ export function buchungsNaechte(e) {
   return bis >= von ? { von, bis } : null;
 }
 
+// REPRISE 15.12 (Reste 1) — UNE SEULE SOURCE. La réservation couvre-t-elle au moins une des nuits demandées ? Lue par
+// l'étiquette (« gebucht ») et la Wirtschaft (prix, réserve « à confirmer ») via unterkunftZeile, comme par la ligne nuit
+// par nuit : jamais « gebucht » à côté de « Für keine dieser Nächte gebucht ».
+export function buchungDeckt(e, naechte) {
+  const f = buchungsNaechte(e);
+  return !!f && Array.isArray(naechte) && naechte.some((iso) => f.von <= iso && f.bis >= iso);
+}
+
 export function unterkunftNaechte({ zeile, entscheidungen, baustelle, naechte, benoetigt, stand }) {
   if (!zeile || !Array.isArray(entscheidungen) || !Array.isArray(naechte) || !naechte.length) return zeile;
   const gebucht = entscheidungen.filter((e) => e && !e.zurueckgenommen && clean(e.wahl) === "unterkunft"
@@ -258,10 +266,17 @@ export function unterkunftNaechte({ zeile, entscheidungen, baustelle, naechte, b
   const fenster = new Map(gebucht.map((e) => [e, buchungsNaechte(e)]));
   const proNacht = naechte.map((iso) => {
     const hier = gebucht.filter((e) => { const f = fenster.get(e); return !!f && f.von <= iso && f.bis >= iso; });
-    const belegt = [...new Set(hier.map((e) => clean(e.mitarbeiterName) || clean(e.angebotName)))];
-    const betten = hier.length;
+    const bett = new Map();   // R43 : un lit = un dossier (`id`) — deux envois du même dossier ne font jamais deux lits
+    for (const e of hier) { const k = clean(e.id) ? "id:" + clean(e.id) : gebucht.indexOf(e); bett.set(k, [...(bett.get(k) || []), e]); }
+    const belegt = [], doppelt = [];
+    for (const l of bett.values()) {   // affectation PROUVÉE : un lit, un seul nom ; sans nom = capacité seule ; deux noms = à dire (Regel 15), aucun prouvé
+      const namen = [...new Set(l.map((e) => clean(e.mitarbeiterName)).filter(Boolean))];
+      if (namen.length === 1) belegt.push(namen[0]); else if (namen.length > 1) doppelt.push(namen);
+    }
+    const betten = bett.size, zugeordnet = belegt.length;
     const n = Number(benoetigt) || 0;
-    return { iso, betten, benoetigt: n, belegt, fehlt: Math.max(0, n - betten), gedeckt: betten > 0 };
+    return { iso, betten, benoetigt: n, belegt: [...new Set(belegt)], fehlt: Math.max(0, n - betten), gedeckt: betten > 0,
+      ...(zugeordnet !== betten ? { zugeordnet } : {}), ...(doppelt.length ? { doppelt } : {}) };
   });
   const fehlendeNaechte = proNacht.filter((n) => !n.gedeckt).map((n) => n.iso);
   const zuWenig = proNacht.filter((n) => n.gedeckt && n.fehlt > 0).map((n) => n.iso);

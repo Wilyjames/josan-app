@@ -68,7 +68,20 @@ Ergebnisse von 13 Fällen gegen die Basis):
    gezählt, an der Stelle ihres ersten Auftretens, mit dem Stand der letzten Übermittlung. Zwei verschiedene Zeilen
    (andere oder keine Kennung) bleiben zwei Bedarfe und werden addiert (2 + 2 bei Bestand 2 → 2 fehlen).
 
-Nicht geändert: die Zeile Wirtschaft liest weiter die Auswahl von heute (`unterkunftZeile`): eine Buchung, die den
-Zeitraum berührt, gilt dort als „gebucht“ für den Preis und den Vorbehalt.
+3. **Eine Quelle für Etikett und Wirtschaft** (Nachtrag 2, nach Rückfrage der Koordination). Unter AN wählt
+   `unterkunftZeile` die Buchung nach denselben Nächten (`buchungDeckt`, gestützt auf `buchungsNaechte`) wie die Zeile
+   Nacht für Nacht. Eine Buchung ohne eine einzige Nacht im Auftrag heißt nicht mehr „gebucht“: das Etikett sagt
+   „nicht gebucht“ (die Unterkunft erscheint als bekannt aus früheren Einsätzen), die Wirtschaft behält den Preis und
+   setzt den Vorbehalt „Das Unterkunft-Angebot ist noch zu bestätigen.“ Nie mehr „gebucht“ neben „Für keine dieser
+   Nächte gebucht“.
+4. **R43 — ein Bett, zwei Namen.** Regel des Hauses: ein Dossier = ein Bett (Einzelzimmer ist Standard,
+   `zimmerTeilenPruefen`); ein doppelt belegtes Bett wird gesagt, nie verschwiegen (Regel 15, `bettKonflikte`). Unter AN
+   zählt ein Dossier (gleiche `id`) je Nacht ein Bett, auch wenn es zweimal mit verschiedenen Namen kommt; stornierte
+   bleiben draußen. Kapazität (`betten`) und nachgewiesene Zuordnung (`belegt`: ein Bett, genau ein Name) werden getrennt:
+   `zugeordnet` erscheint, wenn sie abweichen, `doppelt` nennt die Namen auf einem Bett. Eine Buchung ohne Namen ist
+   Kapazität, kein Bewohner (vorher stand dort der Name der Pension). Bildschirm: „2 Betten für 3 Personen ·
+   namentlich zugeordnet: 0 · ein Bett, mehrere Namen: Carla Muster, Dirk Muster“.
+
+Bank 2: dieselbe Datei, +7 Tests (R43 ×3, Etikett/Wirtschaft ×3, AUS-Abdruck der 3 neuen Fälle gegen f539c2d441).
 
 Rückweg: wie oben — Schlüssel auf AUS.
