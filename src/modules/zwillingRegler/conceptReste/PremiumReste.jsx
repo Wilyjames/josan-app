@@ -9,7 +9,7 @@
 //     temps mort de chaque boucle (médiane mesurée contre sa limite).
 //  Mêmes règles que la vue : « noch nicht erfasst » n'est jamais une perte. Jetons --tbd-* / --fs-* ; aucune donnée de paie.
 // ============================================================
-import { useMemo, useState } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js";
+import { useMemo, useState } from "react"; import { lesbarAn, basisText } from "../../../lib/hotfixLesbar1215.js"; import { pw } from "../../../lib/hotfixPruefenStattVerlust1215.js";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { isoWeek } from "../../../lib/dates.js";
@@ -155,7 +155,7 @@ export function PremiumDrill({ g, daten, faelle = [], heute = "", von = "", wahr
       ) : null}
       <div className="zcp-leib">
         <div className="zcp-gross" data-anker="zwilling.kette.drill.zahl">
-          <span>{tt("Verloren")}</span>
+          <span>{tt(pw("Verloren"))}</span>
           <strong>{h(drill.verlustPlan)}</strong>
           <small>{n} {tt(n === 1 ? "Schicht" : "Schichten")}{projekt ? ` · ${projekt}` : drill.baustellen.length > 1 ? ` · ${drill.baustellen.length} ${tt("Baustellen")}` : drill.baustellen.length ? ` · ${drill.baustellen[0].projekt}` : ""}</small>
           {drill.offenPlan > 0 ? <small data-offen="">{tt("noch nicht festgestellt")}: {h(drill.offenPlan)}</small> : null}
@@ -183,14 +183,14 @@ export function PremiumDrill({ g, daten, faelle = [], heute = "", von = "", wahr
       </div>
       {n ? (
         <>
-          <h4 className="zcp-titel">{tt("Verlorene Schichten")}</h4>
-          <ul className="zcp-schichten" aria-label={tt("Verlorene Schichten")}>
+          <h4 className="zcp-titel">{tt(pw("Verlorene Schichten"))}</h4>
+          <ul className="zcp-schichten" aria-label={tt(pw("Verlorene Schichten"))}>
             {drill.verloren.slice(0, ZEIGEN).map((s) => (
               <li key={s.id || `${s.iso}${s.name}`} {...(faden === s.id ? { "data-offen": "" } : {})}>
                 <div className="zcp-schicht" data-schicht="">
                   <time>{schichtTag(s.iso)}</time>
                   <span>{s.name}{projekt ? "" : ` · ${s.baustelle}`}{s.von && s.bis ? ` · ${s.von}–${s.bis}` : ""}</span>
-                  <b>− {h(s.stunden)}</b>
+                  <b>{pw("− ")}{h(s.stunden)}</b>
                   <button type="button" className="zcp-faden" data-geste="drill-faden" aria-expanded={faden === s.id} onClick={() => setFaden(faden === s.id ? null : s.id)}>{tt("Faden")}</button>
                 </div>
                 {faden === s.id ? <ObjektFadenPanel faden={fadenDaten} go={go} /> : null}

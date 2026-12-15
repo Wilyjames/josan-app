@@ -1,0 +1,50 @@
+{
+ "basis": "2de138471b",
+ "quelle": "src/__tests__/zahlen-1215/_aus-szenen.js#alle, sur la tête reprise/k8c-1215 @2de138471b avec les 5 sources de hotfix:zahlen_1215 remises comme sur a7490a2172 (LexofficeVorschauBlatt.jsx, digzwLage.js, logic.js, lageHf1214.js, leitstandPremium/modell.js) et sans src/lib/hotfixZahlen1215.js ; carte = KARTEN.train sans hotfix:zahlen_1215 ; UTC = Europe/Berlin. Empreintes précédentes (2cfbe7e8a3, a7490a2172, 8d2921335b) : historique git.",
+ "szenen": {
+  "blatt_gewoehnlich": {
+   "md5": "6e3762c1659695fe5f5a8c03f60afe8a",
+   "laenge": 5514
+  },
+  "blatt_leer": {
+   "md5": "0a3733d649105057688ed14575f9ff0b",
+   "laenge": 5504
+  },
+  "blatt_tausend": {
+   "md5": "f9d954b7f38ef4fde7eb2cf5ef28a079",
+   "laenge": 5524
+  },
+  "blatt_unlesbar": {
+   "md5": "a52e4c504616754ee4c79b5392b6115b",
+   "laenge": 5508
+  },
+  "kalender_leer": {
+   "md5": "2f9946a021352c1d1a63a1d7aa8835c6",
+   "laenge": 434
+  },
+  "kalender_ohneZeit": {
+   "md5": "aad4b71378ed75ca79f35709368c30e1",
+   "laenge": 473
+  },
+  "kalender_teilweise": {
+   "md5": "ac8db6c27e387ef2c2cb56d87342d626",
+   "laenge": 470
+  },
+  "kalender_voll": {
+   "md5": "836b81b9b009e773f14f6cb730b4f54f",
+   "laenge": 460
+  },
+  "lage_held": {
+   "md5": "2b9f8071ac532785f967834d2b48d71c",
+   "laenge": 478
+  },
+  "lage_seite": {
+   "md5": "fb0a7c056b67a19af490b35ba3854b7a",
+   "laenge": 76354
+  },
+  "lage_stundenKlar": {
+   "md5": "45020a2710ed3eb445cd337dbe150cb4",
+   "laenge": 98
+  }
+ }
+}

@@ -5,7 +5,7 @@
 //   · le Soll de la Leitung (zwilling_soll_lesen) ; un geste (zwilling_soll_setzen).
 //  Lecture tombée : `null` (« nicht gemessen ») — jamais un zéro inventé. AUS : rien n'est lu.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { periodeJetonAn, jetonKasse, periodeStand, periodeWert } from "../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
 import { stundenKetteAn } from "./stundenKette.js"; import { messungAn } from "./messung/schalter.js"; import { wahrheitAn, nurAbschlussStatus, zeitraum } from "./kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./leitstand/fristenWirken.js";   // ligne 12
 import { isoDay, weekTagFor } from "../../lib/dates.js";
 
@@ -118,11 +118,11 @@ export async function wahrLesen(montag, heute, { stand = null, rpc = null } = {}
  */
 export function useStundenKetteDaten(heute, { lesen = null } = {}) {
   const an = stundenKetteAn();
-  const [d, setD] = useState(null);
+  const [d, setD] = useState(null); const pj = periodeJetonAn(); const [kasse] = useState(jetonKasse);   /* HOTFIX 15.12 (R28) : le jeton de requête, par jour lu */
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!an) return undefined;
-    let lebt = true;
+    let lebt = true; const j = pj ? kasse.ziehen(heute) : null;
     (async () => {
       let r;
       if (lesen) r = await lesen();
@@ -138,9 +138,9 @@ export function useStundenKetteDaten(heute, { lesen = null } = {}) {
         r = { weeks, lnState, soll: soll && !soll.fehler ? soll : null, stand: new Date().toISOString() };
         if (wahrheitAn()) Object.assign(r, await wahrLesen(mo, heute));   // HF1 (fix:stundenkette_wahrheit_1213) : les magasins du constat et le plan à venir, lus explicitement
       }
-      if (lebt) setD(r);
+      if (lebt && (!j || kasse.gilt(j, heute))) setD(j ? periodeStand(j, r) : r);   /* R28 : une réponse d'un autre jour (ou dépassée) est ignorée ; AUS : la ligne d'hier */
     })();
     return () => { lebt = false; };
-  }, [an, heute, lesen, n]);
-  return { daten: d, neu: () => setN((x) => x + 1) };
+  }, [an, heute, lesen, n, pj]);
+  return { daten: periodeWert(d, heute), neu: () => setN((x) => x + 1) };   /* R28 : la valeur d'un autre jour n'est jamais montrée sous celui-ci (AUS : d tel quel) */
 }

@@ -10,7 +10,7 @@ import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import DateiLink from "./DateiLink.jsx";
-import { getFileStand } from "../../../lib/files.js";
+import { getFileStand } from "../../../lib/files.js"; import { euroVorher } from "../../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 : « vorher » des montants par euro() (AUS : le texte d'hier) */
 import { vorschauVorgaben, vorschauSetzen, vorschauGeaendert, vorschauFehler, nettoText, datumAnzeige, MWST_SAETZE,
   KATEGORIE_HEUTE, bemerkungMitPerson, lexofficeKategorienLaden } from "../lexofficeVorschau1214.js";
 import "./geld-lexoffice-vorschau-1214.css";
@@ -109,7 +109,7 @@ export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", 
             {feld("faellig", "Fälligkeit (optional)",
               <DatumFeld value={f.faellig} disabled={busy} onChange={(e) => setze("faellig", e.target.value)} />, tt("nicht angegeben"))}
             {feld("brutto", "Bruttobetrag (€)",
-              <input className="inp" inputMode="decimal" value={f.brutto} disabled={busy} onChange={(e) => setze("brutto", e.target.value)} />, o.brutto + " €")}
+              <input className="inp" inputMode="decimal" value={f.brutto} disabled={busy} onChange={(e) => setze("brutto", e.target.value)} />, euroVorher(o.brutto))}
             <div className={"glv-feld" + ("mwst_satz" in g ? " glv-an" : "")} data-feld="mwst_satz" role="radiogroup" aria-labelledby="glv-satz">
               <span className="glv-titel" id="glv-satz">{tt("MwSt-Satz")}</span>
               <span className="glv-saetze">
@@ -123,7 +123,7 @@ export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", 
             </div>
             {feld("steuer", "MwSt-Betrag (€)",
               <input className="inp" inputMode="decimal" value={f.steuer} disabled={busy || Number(f.mwst_satz) === 0}
-                onChange={(e) => setze("steuer", e.target.value)} />, o.steuer + " €")}
+                onChange={(e) => setze("steuer", e.target.value)} />, euroVorher(o.steuer))}
             <div className="glv-feld glv-lesen" data-feld="netto">
               <span className="glv-titel">{tt("Nettobetrag (€)")}</span>
               <span className="glv-wert" data-anker="kraftstoff.lexoffice-vorschau-netto">{nettoText(f)}</span>

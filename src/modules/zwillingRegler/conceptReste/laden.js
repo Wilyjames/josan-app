@@ -11,10 +11,10 @@ import { conceptResteAn } from "./schalter.js";
 import { planSchichten } from "./plan.js";
 import { montagVon, montageZwischen, tagFuerMontag } from "../stundenKetteLaden.js";
 import { zustandAbonnieren, zustandVersion, zustandStand } from "../../zwillingZustand/zustand.js";
-import { berlinTag, dayDate, isoDay } from "../../../lib/dates.js";
+import { berlinTag, dayDate, isoDay } from "../../../lib/dates.js"; import { periodeJetonAn, periodeSpeicher, wocheVon } from "../../../lib/hotfixPeriode1215.js";   /* HOTFIX 15.12 hotfix:periode_jeton_1215 (R28) : AUS, rien */
 
 export const NEU_LESEN_MS = 5 * 60 * 1000;
-let CACHE = { zeit: 0, daten: null, laeuft: null };
+let CACHE = { zeit: 0, daten: null, laeuft: null }; const PJ = periodeSpeicher();   /* HOTFIX 15.12 (R28) : sous la clé, le cache porte sa semaine ; AUS : jamais lu */
 const HOERER = new Set();
 const melden = () => { for (const f of HOERER) { try { f(); } catch { /* rien */ } } };
 
@@ -43,9 +43,9 @@ export async function conceptPlanLesen({ heute = berlinTag(new Date()) } = {}) {
 }
 
 /** Pour les scènes et les bancs : pose les données sans réseau. */
-export function _conceptPlanSetzen(daten) { CACHE = { zeit: daten ? Date.now() : 0, daten, laeuft: null }; melden(); }
+export function _conceptPlanSetzen(daten) { CACHE = { zeit: daten ? Date.now() : 0, daten, laeuft: null }; PJ.setzen(daten); melden(); }
 
-function holen(heute) {
+function holen(heute) { if (periodeJetonAn()) return PJ.holen(wocheVon(heute), () => conceptPlanLesen({ heute }), { frischMs: NEU_LESEN_MS, melden });   /* HOTFIX 15.12 (R28) : une lecture en vol d'une autre semaine n'est plus rendue ; la dernière demandée écrit seule */
   if (CACHE.laeuft) return CACHE.laeuft;
   if (CACHE.daten && Date.now() - CACHE.zeit < NEU_LESEN_MS) return Promise.resolve(CACHE.daten);
   CACHE.laeuft = conceptPlanLesen({ heute }).then((d) => { CACHE = { zeit: Date.now(), daten: d, laeuft: null }; melden(); return d; })
@@ -65,7 +65,7 @@ export function useConceptPlan(an = true) {
     const t = setInterval(() => holen(berlinTag(new Date())), NEU_LESEN_MS);
     return () => { HOERER.delete(f); clearInterval(t); };
   }, [ein]);
-  return ein ? CACHE.daten : null;
+  return ein ? (periodeJetonAn() ? PJ.wert(wocheVon(berlinTag(new Date()))) : CACHE.daten) : null;
 }
 
 /** La file du serveur telle que la coque la tient (null : non lue ou clé zwilling:ein_zustand_1213 éteinte). */
@@ -78,4 +78,4 @@ export function useServerFakten(an = true) {
 
 /** Z1 · Zeile 201 (13.12) : la même lecture partagée (même cache) pour « Was wäre wenn? » de la bande — lue au clic seulement. */
 export const conceptPlanHolen = (heute = berlinTag(new Date())) => holen(heute);
-export const conceptPlanCache = () => CACHE.daten;
+export const conceptPlanCache = () => (periodeJetonAn() ? PJ.wert(wocheVon(berlinTag(new Date()))) : CACHE.daten);

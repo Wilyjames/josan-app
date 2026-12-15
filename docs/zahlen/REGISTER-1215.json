@@ -1,0 +1,2477 @@
+{
+ "stand": "2026-12-15",
+ "basis": "reprise/train-1215 @2cfbe7e8a3",
+ "zweig": "reprise/z4-1215 (auf reprise/k8c-1215 @2de138471b)",
+ "kopf": "auf diesem Zweig sind alle 84 Zahlen richtig : die 11 „falsch“ (Prod heute) bestehen wartet-auf-korrektur.test.js, Z-ROB-14 besteht z-zahlen-k1014-1215.test.jsx",
+ "welt": "src/__tests__/zahlen-1215/welt.js (W1, W1L, W2, W4 übernommen ; W3, W5–W12 neu) — alle Daten erfunden",
+ "uhr": "Bänke mit fester Uhr (vi.setSystemTime), je einmal TZ=UTC und TZ=Europe/Berlin ; die Gold-Anzeige ist in beiden gleich",
+ "schluessel": "Zug : Karte der Prod (karte-prod-1215.json, 01:45Z) + hotfix:machbarkeit_paar_1215, hotfix:lesbar_1215, hotfix:regler_messung_1215 (À POSER) + hotfix:zahlen_1215 (ce couloir) ; „prod_heute“ : was die Prod-Karte heute zeigt, wenn es abweicht",
+ "zahlen": {
+  "gesamt": 84,
+  "richtig": 73,
+  "falsch": 11,
+  "prod_heute_falsch": 16
+ },
+ "zeilen": [
+  {
+   "id": "Z-KET-01",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "alle beauftragten Stunden der Fenster (aus Wochenplan)",
+   "einheit": "Std.",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": 1052,
+    "anzeige": "1.052 Std.",
+    "rechnung": "KW 49 : A 20×8 + 4×5 (Sa storniert) + B 15×8 + C 15×8 + D 8×8,6 = 160 + 20 + 120 + 120 + 68,8 = 488,8 ; KW 50 : A 22×8 + B 15×8 + C 15×8 + D 10×8 + E 8×8,4 = 176 + 120 + 120 + 80 + 67,2 = 563,2 ; 488,8 + 563,2 = 1.052",
+    "UTC": "1.052 Std.",
+    "Europe/Berlin": "1.052 Std."
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-01"
+  },
+  {
+   "id": "Z-KET-02",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Beauftragt 1.052",
+   "einheit": "Std.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     1032,
+     20
+    ],
+    "anzeige": "1.032 Std. − 20 Std.",
+    "rechnung": "1.052 − 4×5 (Samstag KW 49 storniert) = 1.032 ; Verlust 20",
+    "UTC": "1.032 Std. − 20 Std.",
+    "Europe/Berlin": "1.032 Std. − 20 Std."
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-02"
+  },
+  {
+   "id": "Z-KET-03",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Geplant 1.032",
+   "einheit": "Std.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     964.8,
+     67.2
+    ],
+    "anzeige": "964,8 Std. − 67,2 Std.",
+    "rechnung": "1.032 − 8×8,4 (Baustelle E, KW 50, zwei Personen nicht bestätigt) = 964,8 ; Verlust 67,2",
+    "UTC": "964,8 Std. − 67,2 Std.",
+    "Europe/Berlin": "964,8 Std. − 67,2 Std."
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-03"
+  },
+  {
+   "id": "Z-KET-04",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Bestätigt 964,8",
+   "einheit": "Std.",
+   "korrekturen": [
+    13
+   ],
+   "gold": {
+    "wert": [
+     472,
+     492.8,
+     0
+    ],
+    "anzeige": "472 Std. + 492,8 Std. noch nicht erfasst",
+    "rechnung": "belegt durch LN : KW 49 A 160 + B 120 + C (120 − Fr abgelehnt 3×8 = 24) = 376 ; KW 50 A Mo–Mi 3×4×8 = 96 → 472 ; offen 964,8 − 472 = 492,8 (kein Verlust)",
+    "UTC": "472 Std. + 492,8 Std. noch nicht erfasst",
+    "Europe/Berlin": "472 Std. + 492,8 Std. noch nicht erfasst"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R27"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-04"
+  },
+  {
+   "id": "Z-KET-05",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Beauftragt 1.052, bis „Nachgewiesen“",
+   "einheit": "Std. und %",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": 472,
+    "anzeige": "472 Std. · bis „Nachgewiesen“ · 44,9 %",
+    "rechnung": "LN akzeptiert/unterschrieben = 472 ; 472 / 1.052 = 44,87 % → 44,9 %",
+    "UTC": "472 Std. · bis „Nachgewiesen“ · 44,9 %",
+    "Europe/Berlin": "472 Std. · bis „Nachgewiesen“ · 44,9 %"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R52"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-05"
+  },
+  {
+   "id": "Z-KET-06",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Beauftragt 1.052",
+   "einheit": "Std. und %",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": 87.2,
+    "anzeige": "87,2 Std. · 8,3 % der beauftragten Stunden",
+    "rechnung": "Verluste 20 (Geplant) + 67,2 (Bestätigt) = 87,2 ; 87,2 / 1.052 = 8,29 % → 8,3 % ; die 492,8 offenen Std. sind kein Verlust",
+    "UTC": "87,2 Std. · 8,3 % der beauftragten Stunden",
+    "Europe/Berlin": "87,2 Std. · 8,3 % der beauftragten Stunden"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-06"
+  },
+  {
+   "id": "Z-KET-07",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Verlust je Glied",
+   "einheit": "Std.",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": "bestaetigt",
+    "anzeige": "Engpass: Bestätigt (− 67,2 Std.)",
+    "rechnung": "größter Verlust : Bestätigt 67,2 > Geplant 20 > sonst 0",
+    "UTC": "Engpass: Bestätigt (− 67,2 Std.)",
+    "Europe/Berlin": "Engpass: Bestätigt (− 67,2 Std.)"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-07"
+  },
+  {
+   "id": "Z-KET-08",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Fenster der Kette",
+   "einheit": "Datum",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": "KW 49–50 · 30.11.–13.12.2026",
+    "anzeige": "Zeitraum: KW 49–50 · 30.11.–13.12.2026",
+    "rechnung": "Montag KW 49 = 30.11.2026 bis heute So 13.12.2026",
+    "UTC": "Zeitraum: KW 49–50 · 30.11.–13.12.2026",
+    "Europe/Berlin": "Zeitraum: KW 49–50 · 30.11.–13.12.2026"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-08"
+  },
+  {
+   "id": "Z-KET-09",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Lesezeit",
+   "einheit": "Uhr (Berlin)",
+   "korrekturen": [],
+   "gold": {
+    "wert": "Stand 08:14 Uhr",
+    "anzeige": "Stand 08:14 Uhr",
+    "rechnung": "07:14Z = 08:14 Uhr in Berlin (MEZ, UTC+1) ; in UTC und in Berlin gleich geschrieben",
+    "UTC": "Stand 08:14 Uhr",
+    "Europe/Berlin": "Stand 08:14 Uhr"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-09"
+  },
+  {
+   "id": "Z-KET-10",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "geplante Schichten der nächsten 4 Wochen",
+   "einheit": "Std. und Fälle",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     "blockiert",
+     64,
+     2
+    ],
+    "anzeige": "64 Std. · 2 Fälle",
+    "rechnung": "Einweisung fehlt : KW 51 A Mo + Di, je 4 Personen × 8 = 32 → 64 Std. ; 2 Fälle",
+    "UTC": "64 Std. · 2 Fälle",
+    "Europe/Berlin": "64 Std. · 2 Fälle"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-10"
+  },
+  {
+   "id": "Z-KET-11",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "geplante Schichten der nächsten 4 Wochen",
+   "einheit": "Std. und Fälle",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     "blockiert",
+     24,
+     1
+    ],
+    "anzeige": "24 Std. · 1 Fall",
+    "rechnung": "TÜV läuft ab : KW 52 C Mi, 3 Personen × 8 = 24 Std. ; 1 Fall",
+    "UTC": "24 Std. · 1 Fall",
+    "Europe/Berlin": "24 Std. · 1 Fall"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-11"
+  },
+  {
+   "id": "Z-KET-12",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Kraftstoff-Belege",
+   "einheit": "Fälle",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     "faelle",
+     3
+    ],
+    "anzeige": "3 Fälle",
+    "rechnung": "3 Kraftstoff-Belege offen (Fälle, keine Stunden)",
+    "UTC": "3 Fälle",
+    "Europe/Berlin": "3 Fälle"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-12"
+  },
+  {
+   "id": "Z-KET-13",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "geplante Schichten der nächsten 4 Wochen",
+   "einheit": "Schichten",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     "ok",
+     128
+    ],
+    "anzeige": "128 Schichten geprüft",
+    "rechnung": "4 Wochen × (A 5 Tage × 4 + C 4 Tage × 3 = 32) = 128",
+    "UTC": "128 Schichten geprüft",
+    "Europe/Berlin": "128 Schichten geprüft"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-13"
+  },
+  {
+   "id": "Z-KET-14",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Bestätigt 964,8",
+   "einheit": "Std.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     null,
+     "nicht_erfasst",
+     964.8
+    ],
+    "anzeige": "noch nicht erfasst · 964,8 Std.",
+    "rechnung": "Freigabe nicht gelesen → nicht erfasst ; offen = Bestätigt 964,8 (keine falsche 0)",
+    "UTC": "noch nicht erfasst · 964,8 Std.",
+    "Europe/Berlin": "noch nicht erfasst · 964,8 Std."
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-14"
+  },
+  {
+   "id": "Z-KET-15",
+   "schirm": "Zwilling › Kette",
+   "komponente": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx",
+   "motor": "src/modules/zwillingRegler/kettePremium/wahrheit.js#ketteBerechnen",
+   "periode": "KW 49–50 · 30.11.–13.12.2026 (heute So 13.12., 08:14 Berlin)",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "—",
+   "einheit": "—",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     null,
+     false,
+     "ohne_quelle"
+    ],
+    "anzeige": "nicht gemessen",
+    "rechnung": "Bilanz ohne Quelle → nicht gemessen (keine falsche 0)",
+    "UTC": "nicht gemessen",
+    "Europe/Berlin": "nicht gemessen"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-KET-15"
+  },
+  {
+   "id": "Z-ZIE-01",
+   "schirm": "Zwilling › Ziele (Kette der Stunde)",
+   "komponente": "src/modules/zwillingRegler/reglerPremium/KettenZielBand.jsx + ZielePremium (Held)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ketteZiele, gesamtziel",
+   "periode": "KW 49–50 · 30.11.–13.12.2026",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Beauftragt 1.052, bis „Nachgewiesen“",
+   "einheit": "%",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": [
+     0.9171,
+     964.8,
+     1052,
+     "Nachgewiesen"
+    ],
+    "anzeige": "91,7 % der Stunden ohne Verlust, bis „Nachgewiesen“ · 964,8 von 1.052 Std · KW 49–50",
+    "rechnung": "1.052 − 20 − 67,2 = 964,8 ohne Verlust ; 964,8 / 1.052 = 91,71 % ; letztes gemessenes Glied : Nachgewiesen (Freigegeben, Bilanz ohne Messung)",
+    "UTC": "91,7 % der Stunden ohne Verlust, bis „Nachgewiesen“ · 964,8 von 1.052 Std · KW 49–50",
+    "Europe/Berlin": "91,7 % der Stunden ohne Verlust, bis „Nachgewiesen“ · 964,8 von 1.052 Std · KW 49–50"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R52"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ZIE-01"
+  },
+  {
+   "id": "Z-ZIE-02",
+   "schirm": "Zwilling › Ziele (Kette der Stunde)",
+   "komponente": "src/modules/zwillingRegler/reglerPremium/KettenZielBand.jsx + ZielePremium (Held)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ketteZiele, gesamtziel",
+   "periode": "KW 49–50 · 30.11.–13.12.2026",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Verlust je Glied",
+   "einheit": "Std.",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": [
+     "Bestätigt",
+     67.2
+    ],
+    "anzeige": "Engpass ist „Bestätigt“ (− 67,2 Std.)",
+    "rechnung": "größter Verlust : Bestätigt 67,2",
+    "UTC": "Engpass ist „Bestätigt“ (− 67,2 Std.)",
+    "Europe/Berlin": "Engpass ist „Bestätigt“ (− 67,2 Std.)"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ZIE-02"
+  },
+  {
+   "id": "Z-ZIE-03",
+   "schirm": "Zwilling › Ziele (Kette der Stunde)",
+   "komponente": "src/modules/zwillingRegler/reglerPremium/KettenZielBand.jsx + ZielePremium (Held)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ketteZiele, gesamtziel",
+   "periode": "KW 49–50 · 30.11.–13.12.2026",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Beauftragt 1.052",
+   "einheit": "Std.",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": 87.2,
+    "anzeige": "87,2 Std. verloren gegangen",
+    "rechnung": "20 + 67,2 = 87,2",
+    "UTC": "87,2 Std. verloren gegangen",
+    "Europe/Berlin": "87,2 Std. verloren gegangen"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ZIE-03"
+  },
+  {
+   "id": "Z-ZIE-04",
+   "schirm": "Zwilling › Ziele (Kette der Stunde)",
+   "komponente": "src/modules/zwillingRegler/reglerPremium/KettenZielBand.jsx + ZielePremium (Held)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ketteZiele, gesamtziel",
+   "periode": "KW 49–50 · 30.11.–13.12.2026",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Beauftragt 1.052",
+   "einheit": "Std. und %",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     1032,
+     0.981
+    ],
+    "anzeige": "1.032 Std. · 98,1 %",
+    "rechnung": "1.032 / 1.052 = 98,10 %",
+    "UTC": "1.032 Std. · 98,1 %",
+    "Europe/Berlin": "1.032 Std. · 98,1 %"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ZIE-04"
+  },
+  {
+   "id": "Z-ZIE-05",
+   "schirm": "Zwilling › Ziele (Kette der Stunde)",
+   "komponente": "src/modules/zwillingRegler/reglerPremium/KettenZielBand.jsx + ZielePremium (Held)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ketteZiele, gesamtziel",
+   "periode": "KW 49–50 · 30.11.–13.12.2026",
+   "welt": "W1 (hotfix-kette-1213.welt.js)",
+   "basis": "Beauftragt 1.052",
+   "einheit": "Std. und %",
+   "korrekturen": [
+    13
+   ],
+   "gold": {
+    "wert": [
+     472,
+     0.4487,
+     492.8,
+     "gemessen"
+    ],
+    "anzeige": "472 Std. · 44,9 % · + 492,8 Std. noch nicht erfasst",
+    "rechnung": "472 / 1.052 = 44,87 % ; offen 964,8 − 472 = 492,8",
+    "UTC": "472 Std. · 44,9 % · + 492,8 Std. noch nicht erfasst",
+    "Europe/Berlin": "472 Std. · 44,9 % · + 492,8 Std. noch nicht erfasst"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ZIE-05"
+  },
+  {
+   "id": "Z-LEI-01",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Beauftragt KW 50 = 563,2, bis Bilanz",
+   "einheit": "%",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": [
+     0,
+     563.2
+    ],
+    "anzeige": "0 % in der Bilanz · 0 von 563,2 Std. in der Bilanz · KW 50",
+    "rechnung": "Bilanz KW 50 = 0 (nichts abgerechnet) ; 0 / 563,2 = 0 %",
+    "UTC": "0 % in der Bilanz · 0 von 563,2 Std. in der Bilanz · KW 50",
+    "Europe/Berlin": "0 % in der Bilanz · 0 von 563,2 Std. in der Bilanz · KW 50"
+   },
+   "stand": "richtig",
+   "prod_heute": "0 % nachgewiesen am Ende der Kette (ohne Basis und KW)",
+   "hinweis": "Basis, KW und letztes Glied (in der Bilanz) : hotfix:lesbar_1215 und Korrektur 8 (reprise/k8912b-1215)",
+   "abnahme": [
+    "R52"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-01"
+  },
+  {
+   "id": "Z-LEI-12",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Beauftragt KW 50 = 563,2 ; Bilanz 0",
+   "einheit": "Std.",
+   "korrekturen": [
+    8,
+    13
+   ],
+   "gold": {
+    "wert": [
+     "zu prüfen",
+     "563,2 Std."
+    ],
+    "anzeige": "563,2 Std. zu prüfen.",
+    "rechnung": "Korrektur 13 : was nicht in der Bilanz ist, ist zu prüfen, nie verloren : 563,2 − 0 = 563,2",
+    "UTC": "563,2 Std. zu prüfen.",
+    "Europe/Berlin": "563,2 Std. zu prüfen."
+   },
+   "stand": "richtig",
+   "prod_heute": "„Durchgeführt“ verliert die meisten Stunden: − 40 Std. (falsch : Bestätigt verliert 67,2)",
+   "hinweis": "Prod heute (ohne Korrektur 13) : hotfix:zahlen_1215 korrigiert den Satz von leitstandPremium/modell.js#heldSatz zu „„Durchgeführt“ liegt am weitesten unter seinem Soll: − 107,2 Std.“ (Banc hotfix-zahlen-1215 ④) ; mit hotfix:pruefen_statt_verlust_1215 ersetzt der Held diesen Satz",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-12"
+  },
+  {
+   "id": "Z-LEI-13",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Beauftragt KW 50 = 563,2 ; Bilanz 0 ; Durchgeführt unter Soll",
+   "einheit": "Stunden",
+   "korrekturen": [
+    8,
+    13
+   ],
+   "gold": {
+    "wert": [
+     "563,2 Stunden",
+     "107,2 Std."
+    ],
+    "anzeige": "Stunden zu prüfen 563,2 Stunden · Hier hängt es gerade: Durchführung 107,2 Std. unter dem Soll von „Durchgeführt“",
+    "rechnung": "Kachel : 563,2 − 0 (Bilanz) = 563,2 ; Engpass Durchgeführt : 563,2 − 456 = 107,2",
+    "UTC": "Stunden zu prüfen 563,2 Stunden · Hier hängt es gerade: Durchführung 107,2 Std. unter dem Soll von „Durchgeführt“",
+    "Europe/Berlin": "Stunden zu prüfen 563,2 Stunden · Hier hängt es gerade: Durchführung 107,2 Std. unter dem Soll von „Durchgeführt“"
+   },
+   "stand": "richtig",
+   "prod_heute": "107 Stunden (auf ganze Stunden gerundet ; dieselbe Seite schreibt 107,2 Std.) — mit Korrektur 13 ohne diesen Schlüssel : „563 Stunden“ neben „0 von 563,2 Std.“",
+   "hinweis": "korrigiert von hotfix:zahlen_1215 (dieser Zweig) : lageHf1214.js#stundenKlar behält die Dezimale",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-13"
+  },
+  {
+   "id": "Z-LEI-02",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "aus Wochenplan, KW 50",
+   "einheit": "Std.",
+   "korrekturen": [],
+   "gold": {
+    "wert": 563.2,
+    "anzeige": "563,2 Std.",
+    "rechnung": "A 22×8 + B 15×8 + C 15×8 + D 10×8 + E 8×8,4 = 176 + 120 + 120 + 80 + 67,2 = 563,2",
+    "UTC": "563,2 Std.",
+    "Europe/Berlin": "563,2 Std."
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-02"
+  },
+  {
+   "id": "Z-LEI-03",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Beauftragt 563,2",
+   "einheit": "Std.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     496,
+     67.2
+    ],
+    "anzeige": "496 Std. − 67,2 Std.",
+    "rechnung": "563,2 − E 8×8,4 = 496",
+    "UTC": "496 Std. − 67,2 Std.",
+    "Europe/Berlin": "496 Std. − 67,2 Std."
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-03"
+  },
+  {
+   "id": "Z-LEI-04",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Bestätigt 496",
+   "einheit": "Std.",
+   "korrekturen": [
+    13
+   ],
+   "gold": {
+    "wert": [
+     280,
+     40,
+     176
+    ],
+    "anzeige": "280 Std. erfasst · − 40 Std. · 176 Std. offen",
+    "rechnung": "Ist : A Mo–Do 16×8 = 128 − A Mi 3 nicht durchgeführt 24 + A Fr anwesend 4×8 = 32 + B Mo–Do (12 − 2)×8 = 80 + D Mo–Do 8×8 = 64 → 280 ; Verlust A Mi 24 + B Di 16 = 40 ; offen 496 − 280 − 40 = 176",
+    "UTC": "280 Std. erfasst · − 40 Std. · 176 Std. offen",
+    "Europe/Berlin": "280 Std. erfasst · − 40 Std. · 176 Std. offen"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-04"
+  },
+  {
+   "id": "Z-LEI-05",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Durchgeführt (wirksam 456)",
+   "einheit": "Std.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     72,
+     384
+    ],
+    "anzeige": "72 Std. · 384 Std. offen",
+    "rechnung": "LN unterschrieben A Mo–Mi 3×4×8 = 96 − A Mi 3×8 = 24 → 72 ; offen 456 − 72 = 384",
+    "UTC": "72 Std. · 384 Std. offen",
+    "Europe/Berlin": "72 Std. · 384 Std. offen"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-05"
+  },
+  {
+   "id": "Z-LEI-06",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Nachgewiesen",
+   "einheit": "Std.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     0,
+     456
+    ],
+    "anzeige": "0 Std. · 456 Std. offen",
+    "rechnung": "keine Bilanz in KW 50 : 0 ; offen 456",
+    "UTC": "0 Std. · 456 Std. offen",
+    "Europe/Berlin": "0 Std. · 456 Std. offen"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-06"
+  },
+  {
+   "id": "Z-LEI-07",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Beauftragt 563,2 ; Bilanz 0",
+   "einheit": "Std.",
+   "korrekturen": [
+    8,
+    13
+   ],
+   "gold": {
+    "wert": [
+     563.2,
+     "h"
+    ],
+    "anzeige": "Kachel „Stunden zu prüfen“ 563,2 Std.",
+    "rechnung": "Korrektur 13 : 563,2 beauftragt − 0 in der Bilanz = 563,2 zu prüfen (vorher : 67,2 + 40 = 107,2 „Lücke“)",
+    "UTC": "Kachel „Stunden zu prüfen“ 563,2 Std.",
+    "Europe/Berlin": "Kachel „Stunden zu prüfen“ 563,2 Std."
+   },
+   "stand": "richtig",
+   "hinweis": "Fenster KW 50 : die Kette (Z-KET-06, KW 49–50) zeigt 87,2 — siehe Kohärenz E3 ; „zu prüfen“ auch für 107,2 — Kohärenz E7",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-07"
+  },
+  {
+   "id": "Z-LEI-08",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Soll je Glied (100 % der Vorstufe)",
+   "einheit": "Std.",
+   "korrekturen": [
+    8,
+    13
+   ],
+   "gold": {
+    "wert": [
+     "Durchgeführt",
+     "107,2 Std. unter dem Soll von „Durchgeführt“"
+    ],
+    "anzeige": "Engpass Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt“",
+    "rechnung": "Soll Durchgeführt = Beauftragt 563,2 ; wirksam 456 → 563,2 − 456 = 107,2 unter Soll",
+    "UTC": "Engpass Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt“",
+    "Europe/Berlin": "Engpass Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt“"
+   },
+   "stand": "richtig",
+   "hinweis": "Kette und Ziele nennen „Bestätigt“ (größter Verlust, KW 49–50) — siehe Kohärenz E2",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-08"
+  },
+  {
+   "id": "Z-LEI-09",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Beauftragt KW 49 = 488,8, bis Bilanz",
+   "einheit": "%",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": [
+     0.123,
+     488.8
+    ],
+    "anzeige": "KW 49: 12 %",
+    "rechnung": "Bilanz KW 49 = LV-Abruf 60 Std. (Projekt Nord, 03.12.) ; 60 / 488,8 = 12,27 % → 12 %",
+    "UTC": "KW 49: 12 %",
+    "Europe/Berlin": "KW 49: 12 %"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-09"
+  },
+  {
+   "id": "Z-LEI-10",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Lücke 107,2",
+   "einheit": "% und Std.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     1,
+     107.2
+    ],
+    "anzeige": "Einsatzleitung 100 % · 107,2 Std.",
+    "rechnung": "die ganze Lücke 107,2 liegt bei der Einsatzleitung : 107,2 / 107,2 = 100 %",
+    "UTC": "Einsatzleitung 100 % · 107,2 Std.",
+    "Europe/Berlin": "Einsatzleitung 100 % · 107,2 Std."
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-LEI-10"
+  },
+  {
+   "id": "Z-REG-04",
+   "schirm": "Leitstand › Regelkreis schließt die Lücke",
+   "komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+   "motor": "src/modules/zwillingRegler/q1Konzept/regelschleife.js#schleifeSchritt, schleifeStarten",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026",
+   "welt": "W1L",
+   "basis": "Soll des Engpass-Glieds",
+   "einheit": "Std.",
+   "korrekturen": [
+    10
+   ],
+   "gold": {
+    "wert": [
+     "vorschlag",
+     4,
+     107.2
+    ],
+    "anzeige": "„Durchgeführt“ liegt 107,2 Std. unter seinem Soll.",
+    "rechnung": "wie Z-LEI-08 : 563,2 − 456 = 107,2",
+    "UTC": "„Durchgeführt“ liegt 107,2 Std. unter seinem Soll.",
+    "Europe/Berlin": "„Durchgeführt“ liegt 107,2 Std. unter seinem Soll."
+   },
+   "stand": "richtig",
+   "hinweis": "die Seite schreibt „107,2 Std.“ : heute ersetzt hotfix:texte_1214 (AN in der Prod) das „h“ des Textes im DOM ; mit hotfix:hebel_beleg_1215 (reprise/k1014-1215) schreibt schon der Text „Std.“",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-REG-04"
+  },
+  {
+   "id": "Z-ABL-01",
+   "schirm": "Regler › Ziele › Abläufe",
+   "komponente": "src/modules/zwillingRegler/reglerPremium (AblaufZiele)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ablaufZiele, gesamtziel",
+   "periode": "letzte 28 Tage (Stand 13.12.2026)",
+   "welt": "W2 (hotfix-regler-1213.welt.js)",
+   "basis": "alle Schritte der 3 aktiven Abläufe, 28 Tage",
+   "einheit": "%",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     0.831,
+     71,
+     12
+    ],
+    "anzeige": "83,1 % fristgerecht · 71 Schritte, 12 zu spät",
+    "rechnung": "42 + 18 + 11 = 71 Schritte ; 5 + 6 + 1 = 12 zu spät ; 59 / 71 = 83,10 %",
+    "UTC": "83,1 % fristgerecht · 71 Schritte, 12 zu spät",
+    "Europe/Berlin": "83,1 % fristgerecht · 71 Schritte, 12 zu spät"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABL-01"
+  },
+  {
+   "id": "Z-ABL-02",
+   "schirm": "Regler › Ziele › Abläufe",
+   "komponente": "src/modules/zwillingRegler/reglerPremium (AblaufZiele)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ablaufZiele, gesamtziel",
+   "periode": "letzte 28 Tage (Stand 13.12.2026)",
+   "welt": "W2 (hotfix-regler-1213.welt.js)",
+   "basis": "aktive Abläufe",
+   "einheit": "Abläufe",
+   "korrekturen": [],
+   "gold": {
+    "wert": 2,
+    "anzeige": "2 unter Soll",
+    "rechnung": "Abwesenheit 88,1 < 90 ; Tankkontrolle 66,7 < 95 ; Fahrzeug 90,9 ≥ 90",
+    "UTC": "2 unter Soll",
+    "Europe/Berlin": "2 unter Soll"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABL-02"
+  },
+  {
+   "id": "Z-ABL-03",
+   "schirm": "Regler › Ziele › Abläufe",
+   "komponente": "src/modules/zwillingRegler/reglerPremium (AblaufZiele)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ablaufZiele, gesamtziel",
+   "periode": "letzte 28 Tage (Stand 13.12.2026)",
+   "welt": "W2 (hotfix-regler-1213.welt.js)",
+   "basis": "42 Schritte",
+   "einheit": "% und Pkt.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     88.1,
+     90,
+     -1.9,
+     "ausgangswert"
+    ],
+    "anzeige": "88,1 % · −1,9 Pkt. · Soll 90 %",
+    "rechnung": "37 / 42 = 88,10 % ; Soll 90 (Ausgangswert) ; 88,1 − 90 = −1,9",
+    "UTC": "88,1 % · −1,9 Pkt. · Soll 90 %",
+    "Europe/Berlin": "88,1 % · −1,9 Pkt. · Soll 90 %"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABL-03"
+  },
+  {
+   "id": "Z-ABL-04",
+   "schirm": "Regler › Ziele › Abläufe",
+   "komponente": "src/modules/zwillingRegler/reglerPremium (AblaufZiele)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ablaufZiele, gesamtziel",
+   "periode": "letzte 28 Tage (Stand 13.12.2026)",
+   "welt": "W2 (hotfix-regler-1213.welt.js)",
+   "basis": "18 Schritte",
+   "einheit": "% und Pkt.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     66.7,
+     95,
+     -28.3,
+     "leitung"
+    ],
+    "anzeige": "66,7 % · −28,3 Pkt. · Soll 95 %",
+    "rechnung": "12 / 18 = 66,67 % ; Soll 95 (Leitung) ; 66,7 − 95 = −28,3",
+    "UTC": "66,7 % · −28,3 Pkt. · Soll 95 %",
+    "Europe/Berlin": "66,7 % · −28,3 Pkt. · Soll 95 %"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABL-04"
+  },
+  {
+   "id": "Z-ABL-05",
+   "schirm": "Regler › Ziele › Abläufe",
+   "komponente": "src/modules/zwillingRegler/reglerPremium (AblaufZiele)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ablaufZiele, gesamtziel",
+   "periode": "letzte 28 Tage (Stand 13.12.2026)",
+   "welt": "W2 (hotfix-regler-1213.welt.js)",
+   "basis": "11 Schritte",
+   "einheit": "% und Pkt.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     90.9,
+     90,
+     0.9
+    ],
+    "anzeige": "90,9 % · +0,9 Pkt. · Soll 90 %",
+    "rechnung": "10 / 11 = 90,91 % ; 90,9 − 90 = +0,9",
+    "UTC": "90,9 % · +0,9 Pkt. · Soll 90 %",
+    "Europe/Berlin": "90,9 % · +0,9 Pkt. · Soll 90 %"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABL-05"
+  },
+  {
+   "id": "Z-ABL-06",
+   "schirm": "Regler › Ziele › Abläufe",
+   "komponente": "src/modules/zwillingRegler/reglerPremium (AblaufZiele)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ablaufZiele, gesamtziel",
+   "periode": "letzte 28 Tage (Stand 13.12.2026)",
+   "welt": "W2 (hotfix-regler-1213.welt.js)",
+   "basis": "12 Wochen",
+   "einheit": "%",
+   "korrekturen": [],
+   "gold": {
+    "wert": 77.3,
+    "anzeige": "erreichbar 77,3 %",
+    "rechnung": "beste 4 Wochen 80, 78, 76, 75 → 309 / 4 = 77,25 → 77,3",
+    "UTC": "erreichbar 77,3 %",
+    "Europe/Berlin": "erreichbar 77,3 %"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABL-06"
+  },
+  {
+   "id": "Z-ABL-07",
+   "schirm": "Regler › Ziele › Abläufe",
+   "komponente": "src/modules/zwillingRegler/reglerPremium (AblaufZiele)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ablaufZiele, gesamtziel",
+   "periode": "letzte 28 Tage (Stand 13.12.2026)",
+   "welt": "W2 (hotfix-regler-1213.welt.js)",
+   "basis": "8 Wochen",
+   "einheit": "Pkt.",
+   "korrekturen": [],
+   "gold": {
+    "wert": -3.5,
+    "anzeige": "−3,5 Pkt.",
+    "rechnung": "letzte 4 Wochen (69, 72, 66, 67) = 68,5 ; davor (72, 70, 75, 71) = 72 ; 68,5 − 72 = −3,5",
+    "UTC": "−3,5 Pkt.",
+    "Europe/Berlin": "−3,5 Pkt."
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABL-07"
+  },
+  {
+   "id": "Z-ABL-08",
+   "schirm": "Regler › Ziele › Abläufe",
+   "komponente": "src/modules/zwillingRegler/reglerPremium (AblaufZiele)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ablaufZiele, gesamtziel",
+   "periode": "letzte 28 Tage (Stand 13.12.2026)",
+   "welt": "W2 (hotfix-regler-1213.welt.js)",
+   "basis": "18 Schritte, neu gespielt",
+   "einheit": "% und Pkt.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     88.9,
+     22.2
+    ],
+    "anzeige": "Frist für „Belege abgleichen“ auf 5 Werktage statt 3 Werktage: 88,9 % fristgerecht (+22,2 Pkt.)",
+    "rechnung": "5 Werktage : 2 von 18 zu spät → 16 / 18 = 88,89 % ; 88,9 − 66,7 = +22,2",
+    "UTC": "Frist für „Belege abgleichen“ auf 5 Werktage statt 3 Werktage: 88,9 % fristgerecht (+22,2 Pkt.)",
+    "Europe/Berlin": "Frist für „Belege abgleichen“ auf 5 Werktage statt 3 Werktage: 88,9 % fristgerecht (+22,2 Pkt.)"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABL-08"
+  },
+  {
+   "id": "Z-ABL-09",
+   "schirm": "Regler › Ziele › Abläufe",
+   "komponente": "src/modules/zwillingRegler/reglerPremium (AblaufZiele)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#ablaufZiele, gesamtziel",
+   "periode": "letzte 28 Tage (Stand 13.12.2026)",
+   "welt": "W2 (hotfix-regler-1213.welt.js)",
+   "basis": "26 Abläufe",
+   "einheit": "Abläufe",
+   "korrekturen": [],
+   "gold": {
+    "wert": 23,
+    "anzeige": "23 Abläufe ohne Schritte in den letzten 4 Wochen",
+    "rechnung": "26 Modelle − 3 aktive = 23",
+    "UTC": "23 Abläufe ohne Schritte in den letzten 4 Wochen",
+    "Europe/Berlin": "23 Abläufe ohne Schritte in den letzten 4 Wochen"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABL-09"
+  },
+  {
+   "id": "Z-REG-01",
+   "schirm": "Regler › Selbstständigkeit (Vorschau)",
+   "komponente": "src/modules/zwillingRegler/selbst (Vorschau)",
+   "motor": "src/modules/zwillingRegler/selbst/selbst.js#vorschauSatz",
+   "periode": "heute (Einstellung, keine Woche)",
+   "welt": "661 / 104 (Konzept V2, R56)",
+   "basis": "Katalog 765 = 661 + 104",
+   "einheit": "Aktionen",
+   "korrekturen": [
+    12
+   ],
+   "gold": {
+    "wert": "661 Aktionen dürfen von allein laufen (eingestellt) · 104 bleiben bei dir: deine Zeilen, Projekte, Lohn",
+    "anzeige": "661 Aktionen dürfen von allein laufen (eingestellt) · 104 bleiben bei dir: deine Zeilen, Projekte, Lohn",
+    "rechnung": "eingestellt 661 ; bleiben 104 (Lohn 14 + Projekte 40 + eigene 50)",
+    "UTC": "661 Aktionen dürfen von allein laufen (eingestellt) · 104 bleiben bei dir: deine Zeilen, Projekte, Lohn",
+    "Europe/Berlin": "661 Aktionen dürfen von allein laufen (eingestellt) · 104 bleiben bei dir: deine Zeilen, Projekte, Lohn"
+   },
+   "stand": "richtig",
+   "prod_heute": "661 Aktionen laufen von allein · 104 bleiben bei dir: deine Zeilen, Projekte, Lohn",
+   "hinweis": "richtig mit hotfix:lesbar_1215 (Zug, À POSER) ; der Rest der Korrektur 12 : Z-REG-02",
+   "abnahme": [
+    "R56"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-REG-01"
+  },
+  {
+   "id": "Z-REG-03",
+   "schirm": "Regler › Szenario › Frist",
+   "komponente": "src/modules/zwillingRegler/reglerPremium (Fristvergleich)",
+   "motor": "src/modules/zwillingRegler/reglerPremium/modell.js#fristVergleich",
+   "periode": "letzte 28 Tage, neu gespielt",
+   "welt": "W2",
+   "basis": "42 Schritte, neu gespielt",
+   "einheit": "Schritte und Pkt.",
+   "korrekturen": [],
+   "gold": {
+    "wert": [
+     5,
+     0,
+     11.9
+    ],
+    "anzeige": "5 zu spät → 0 · +11,9 Pkt.",
+    "rechnung": "Schritt 2 mit 4 Tagen : 0 von 42 zu spät ; 100 − 88,1 = +11,9",
+    "UTC": "5 zu spät → 0 · +11,9 Pkt.",
+    "Europe/Berlin": "5 zu spät → 0 · +11,9 Pkt."
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-REG-03"
+  },
+  {
+   "id": "Z-MAB-01",
+   "schirm": "Einsatzsteuerung › Woche prüfen (Machbarkeit)",
+   "komponente": "src/modules/einsatzsteuerung (Woche prüfen)",
+   "motor": "src/modules/einsatzsteuerung/wochePruefen.js#wochePruefen (+ src/lib/zwilling/paar1215.js)",
+   "periode": "KW 52 · Mo 21.12.2026, Nacht 22:00–06:00",
+   "welt": "W3",
+   "basis": "Posten der Woche",
+   "einheit": "Posten",
+   "korrekturen": [
+    1
+   ],
+   "gold": {
+    "wert": [
+     2,
+     1,
+     1
+    ],
+    "anzeige": "1 Posten fehlt · 2 offen",
+    "rechnung": "A und B je 1 SI in derselben Nacht ; nur X → X deckt 1 Posten ; 2 − 1 = 1 fehlt",
+    "UTC": "1 Posten fehlt · 2 offen",
+    "Europe/Berlin": "1 Posten fehlt · 2 offen"
+   },
+   "stand": "richtig",
+   "prod_heute": "[2, 0, null] : „keine Lücke“ — X zweimal gezählt",
+   "abnahme": [
+    "R01"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MAB-01"
+  },
+  {
+   "id": "Z-MAB-02",
+   "schirm": "Einsatzsteuerung › Woche prüfen (Machbarkeit)",
+   "komponente": "src/modules/einsatzsteuerung (Woche prüfen)",
+   "motor": "src/modules/einsatzsteuerung/wochePruefen.js#wochePruefen (+ src/lib/zwilling/paar1215.js)",
+   "periode": "KW 52 · Mo 21.12.2026, Nacht 22:00–06:00",
+   "welt": "W3",
+   "basis": "Posten der Woche",
+   "einheit": "Posten",
+   "korrekturen": [
+    1
+   ],
+   "gold": {
+    "wert": [
+     2,
+     1,
+     1
+    ],
+    "anzeige": "1 Posten fehlt · 2 offen",
+    "rechnung": "A SI, B SA, selbe Stunden ; X hat beide Scheine, arbeitet aber nur einmal → 1 fehlt",
+    "UTC": "1 Posten fehlt · 2 offen",
+    "Europe/Berlin": "1 Posten fehlt · 2 offen"
+   },
+   "stand": "richtig",
+   "prod_heute": "[2, 0, null] : „keine Lücke“ — X zweimal gezählt",
+   "abnahme": [
+    "R37"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MAB-02"
+  },
+  {
+   "id": "Z-MAB-03",
+   "schirm": "Einsatzsteuerung › Woche prüfen (Machbarkeit)",
+   "komponente": "src/modules/einsatzsteuerung (Woche prüfen)",
+   "motor": "src/modules/einsatzsteuerung/wochePruefen.js#wochePruefen (+ src/lib/zwilling/paar1215.js)",
+   "periode": "KW 52 · Mo 21.12.2026, Nacht 22:00–06:00",
+   "welt": "W3",
+   "basis": "Posten der Woche",
+   "einheit": "Posten und Kästen",
+   "korrekturen": [
+    1
+   ],
+   "gold": {
+    "wert": [
+     3,
+     1,
+     2
+    ],
+    "anzeige": "2 Posten fehlen · 1 Kasten",
+    "rechnung": "1 Kasten mit 3 SI, nur X → 3 − 1 = 2 fehlen, 1 Kasten mit Lücke",
+    "UTC": "2 Posten fehlen · 1 Kasten",
+    "Europe/Berlin": "2 Posten fehlen · 1 Kasten"
+   },
+   "stand": "richtig",
+   "prod_heute": "[3, 1, null]",
+   "abnahme": [
+    "R39"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MAB-03"
+  },
+  {
+   "id": "Z-MAB-04",
+   "schirm": "Einsatzsteuerung › Woche prüfen (Machbarkeit)",
+   "komponente": "src/modules/einsatzsteuerung (Woche prüfen)",
+   "motor": "src/modules/einsatzsteuerung/wochePruefen.js#wochePruefen (+ src/lib/zwilling/paar1215.js)",
+   "periode": "KW 52 · Mo 21.12.2026, Nacht 22:00–06:00",
+   "welt": "W3",
+   "basis": "Posten der Woche",
+   "einheit": "Posten und Kästen",
+   "korrekturen": [
+    1
+   ],
+   "gold": {
+    "wert": [
+     3,
+     2,
+     2
+    ],
+    "anzeige": "2 Posten fehlen · 2 Kästen",
+    "rechnung": "3 Kästen mit je 1 SI, nur X → 3 − 1 = 2 fehlen, 2 Kästen mit Lücke",
+    "UTC": "2 Posten fehlen · 2 Kästen",
+    "Europe/Berlin": "2 Posten fehlen · 2 Kästen"
+   },
+   "stand": "richtig",
+   "prod_heute": "[3, 0, null] : „keine Lücke“",
+   "abnahme": [
+    "R39"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MAB-04"
+  },
+  {
+   "id": "Z-MAB-09",
+   "schirm": "Einsatzsteuerung › Woche prüfen (Machbarkeit)",
+   "komponente": "src/modules/einsatzsteuerung (Woche prüfen)",
+   "motor": "src/modules/einsatzsteuerung/wochePruefen.js#wochePruefen (+ src/lib/zwilling/paar1215.js)",
+   "periode": "KW 52 · Mo 21.12.2026, Nacht 22:00–06:00",
+   "welt": "W3",
+   "basis": "Posten der Woche",
+   "einheit": "Posten",
+   "korrekturen": [
+    1
+   ],
+   "gold": {
+    "wert": [
+     2,
+     0,
+     2,
+     0
+    ],
+    "anzeige": "0 Posten fehlen · umgekehrt 0",
+    "rechnung": "A SI, B SA ; X (SI + SA), Y (SI) → Y auf A, X auf B : 0 fehlen ; in umgekehrter Reihenfolge ebenso",
+    "UTC": "0 Posten fehlen · umgekehrt 0",
+    "Europe/Berlin": "0 Posten fehlen · umgekehrt 0"
+   },
+   "stand": "richtig",
+   "prod_heute": "[2, null, 2, null]",
+   "abnahme": [
+    "R38"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MAB-09"
+  },
+  {
+   "id": "Z-MAB-05",
+   "schirm": "Zwilling › Machbarkeit eines Auftrags (Unterkunft, Material)",
+   "komponente": "src/modules/zwillingRegler (Machbarkeit)",
+   "motor": "src/lib/zwilling/machbarkeit.js#machbarkeit (+ paar1215.js#unterkunftNaechte, Material je Nacht)",
+   "periode": "Nächte 12.–16.10.2026",
+   "welt": "W4 (Musterstadt, _musterstadt-welt.js)",
+   "basis": "5 Nächte",
+   "einheit": "Nächte",
+   "korrekturen": [
+    2
+   ],
+   "gold": {
+    "wert": [
+     "luecke",
+     1,
+     5,
+     4
+    ],
+    "anzeige": "1 von 5 Nächten · 4 Nächte fehlen",
+    "rechnung": "Buchung 12.10.–12.10. (eine Nacht, eine Person) → Nacht 12.10. belegt, 13.–16.10. nicht ; 5 − 1 = 4",
+    "UTC": "1 von 5 Nächten · 4 Nächte fehlen",
+    "Europe/Berlin": "1 von 5 Nächten · 4 Nächte fehlen"
+   },
+   "stand": "richtig",
+   "prod_heute": "„gebucht“ : der ganze Aufenthalt gedeckt",
+   "abnahme": [
+    "R42"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MAB-05"
+  },
+  {
+   "id": "Z-MAB-06",
+   "schirm": "Zwilling › Machbarkeit eines Auftrags (Unterkunft, Material)",
+   "komponente": "src/modules/zwillingRegler (Machbarkeit)",
+   "motor": "src/lib/zwilling/machbarkeit.js#machbarkeit (+ paar1215.js#unterkunftNaechte, Material je Nacht)",
+   "periode": "Nächte 12.–16.10.2026",
+   "welt": "W4 (Musterstadt, _musterstadt-welt.js)",
+   "basis": "4 Personen × 5 Nächte",
+   "einheit": "Personen-Nächte",
+   "korrekturen": [
+    2
+   ],
+   "gold": {
+    "wert": [
+     20,
+     1,
+     19
+    ],
+    "anzeige": "20 Personen-Nächte · 1 gedeckt · 19 offen",
+    "rechnung": "Funktionen 1 + 2 + 1 = 4 Personen × 5 Nächte = 20 ; 1 Bett in der Nacht 12.10. → 1 gedeckt ; 20 − 1 = 19",
+    "UTC": "20 Personen-Nächte · 1 gedeckt · 19 offen",
+    "Europe/Berlin": "20 Personen-Nächte · 1 gedeckt · 19 offen"
+   },
+   "stand": "richtig",
+   "prod_heute": "keine Zählung je Person und Nacht",
+   "abnahme": [
+    "R06"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MAB-06"
+  },
+  {
+   "id": "Z-MAB-07",
+   "schirm": "Zwilling › Machbarkeit eines Auftrags (Unterkunft, Material)",
+   "komponente": "src/modules/zwillingRegler (Machbarkeit)",
+   "motor": "src/lib/zwilling/machbarkeit.js#machbarkeit (+ paar1215.js#unterkunftNaechte, Material je Nacht)",
+   "periode": "Nächte 12.–16.10.2026",
+   "welt": "W4 (Musterstadt, _musterstadt-welt.js)",
+   "basis": "Bestand 2 je Nacht",
+   "einheit": "Stück je Nacht",
+   "korrekturen": [
+    3
+   ],
+   "gold": {
+    "wert": [
+     "luecke",
+     4,
+     [
+      2,
+      2,
+      2,
+      2,
+      2
+     ]
+    ],
+    "anzeige": "4 gebraucht, 2 frei — 2 fehlen (je Nacht)",
+    "rechnung": "zwei Zeilen „Funkgerät 2“ → 4 gebraucht ; Bestand 2 → 2 fehlen in jeder der 5 Nächte",
+    "UTC": "4 gebraucht, 2 frei — 2 fehlen (je Nacht)",
+    "Europe/Berlin": "4 gebraucht, 2 frei — 2 fehlen (je Nacht)"
+   },
+   "stand": "richtig",
+   "prod_heute": "Material in allen Nächten verfügbar",
+   "abnahme": [
+    "R48"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MAB-07"
+  },
+  {
+   "id": "Z-ABD-01",
+   "schirm": "Zwilling › Vorausblick › Abdeckung je KW",
+   "komponente": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx (l. 46–50, „Deckung je KW“ ; zwilling:premium_ueberall_1213 an in der Prod)",
+   "motor": "src/lib/bedarfsprognose.js#bedarfsprognose + src/modules/zwillingRegler/etape6/vorausblick.js#abdeckung4Wochen",
+   "periode": "KW 52 · 21.–27.12.2026",
+   "welt": "W3",
+   "basis": "Personen je Tag (Bedarf und Kapazität)",
+   "einheit": "Personen-Tage",
+   "korrekturen": [
+    1,
+    7
+   ],
+   "gold": {
+    "wert": [
+     52,
+     2,
+     1,
+     1
+    ],
+    "anzeige": "−1 · Posten fehlt · Bedarf 2 · SI",
+    "rechnung": "Bedarf 2 SI am Mo ; Kapazität 1 (X einmal je Tag) ; 2 − 1 = 1",
+    "UTC": "−1 · Posten fehlt · Bedarf 2 · SI",
+    "Europe/Berlin": "−1 · Posten fehlt · Bedarf 2 · SI"
+   },
+   "stand": "richtig",
+   "hinweis": "die Einheit (Posten) nennt die Kachel mit Korrektur 7 — Kohärenz E5",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABD-01"
+  },
+  {
+   "id": "Z-ABD-02",
+   "schirm": "Zwilling › Vorausblick › Abdeckung je KW",
+   "komponente": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx (l. 46–50, „Deckung je KW“ ; zwilling:premium_ueberall_1213 an in der Prod)",
+   "motor": "src/lib/bedarfsprognose.js#bedarfsprognose + src/modules/zwillingRegler/etape6/vorausblick.js#abdeckung4Wochen",
+   "periode": "KW 52 · 21.–27.12.2026",
+   "welt": "W3",
+   "basis": "Personen je Tag",
+   "einheit": "Personen-Tage",
+   "korrekturen": [
+    1,
+    7
+   ],
+   "gold": {
+    "wert": [
+     52,
+     2,
+     1,
+     1
+    ],
+    "anzeige": "−1 · Posten fehlt · Bedarf 2 · SA",
+    "rechnung": "Bedarf SI 1 + SA 1 = 2 ; X zählt einmal → Kapazität 1 ; 1 fehlt",
+    "UTC": "−1 · Posten fehlt · Bedarf 2 · SA",
+    "Europe/Berlin": "−1 · Posten fehlt · Bedarf 2 · SA"
+   },
+   "stand": "richtig",
+   "prod_heute": "2 · verfügbar · Bedarf 2 (X in SI und SA gezählt)",
+   "abnahme": [
+    "R37"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABD-02"
+  },
+  {
+   "id": "Z-ABD-03",
+   "schirm": "Zwilling › Vorausblick › Abdeckung je KW",
+   "komponente": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx (l. 46–50, „Deckung je KW“ ; zwilling:premium_ueberall_1213 an in der Prod)",
+   "motor": "src/lib/bedarfsprognose.js#bedarfsprognose + src/modules/zwillingRegler/etape6/vorausblick.js#abdeckung4Wochen",
+   "periode": "KW 52 · 21.–27.12.2026",
+   "welt": "W3",
+   "basis": "Personen je Tag",
+   "einheit": "Personen-Tage",
+   "korrekturen": [
+    1,
+    7
+   ],
+   "gold": {
+    "wert": [
+     52,
+     3,
+     1,
+     2
+    ],
+    "anzeige": "−2 · Posten fehlen · Bedarf 3 · SI",
+    "rechnung": "Bedarf 3, Kapazität 1 → 2",
+    "UTC": "−2 · Posten fehlen · Bedarf 3 · SI",
+    "Europe/Berlin": "−2 · Posten fehlen · Bedarf 3 · SI"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R39"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABD-03"
+  },
+  {
+   "id": "Z-ABD-04",
+   "schirm": "Zwilling › Vorausblick › Abdeckung je KW",
+   "komponente": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx (l. 46–50, „Deckung je KW“ ; zwilling:premium_ueberall_1213 an in der Prod)",
+   "motor": "src/lib/bedarfsprognose.js#bedarfsprognose + src/modules/zwillingRegler/etape6/vorausblick.js#abdeckung4Wochen",
+   "periode": "KW 52 · 21.–27.12.2026",
+   "welt": "W3",
+   "basis": "Personen je Tag",
+   "einheit": "Personen-Tage",
+   "korrekturen": [
+    1,
+    7
+   ],
+   "gold": {
+    "wert": [
+     52,
+     3,
+     1,
+     2
+    ],
+    "anzeige": "−2 · Posten fehlen · Bedarf 3 · SI",
+    "rechnung": "Bedarf 3, Kapazität 1 → 2",
+    "UTC": "−2 · Posten fehlen · Bedarf 3 · SI",
+    "Europe/Berlin": "−2 · Posten fehlen · Bedarf 3 · SI"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R39"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-ABD-04"
+  },
+  {
+   "id": "Z-VO2-01",
+   "schirm": "Zwilling › Vorausblick › Machbarkeit je KW",
+   "komponente": "src/modules/zwillingRegler/q3/VorausO2.jsx",
+   "motor": "src/modules/zwillingRegler/q3/vorausO2.js#machbarkeitJeKw, machbarkeitKachel",
+   "periode": "KW 52 · 21.–27.12.2026",
+   "welt": "W3",
+   "basis": "Kästen mit Lücke ; offene Posten",
+   "einheit": "Posten",
+   "korrekturen": [
+    1,
+    7
+   ],
+   "gold": {
+    "wert": "1",
+    "anzeige": "1 · Posten fehlt · 2 offen · in 1 Block",
+    "rechnung": "A und B, nur X → 1 Kasten ohne Person = 1 fehlender Posten ; 2 offen",
+    "UTC": "1 · Posten fehlt · 2 offen · in 1 Block",
+    "Europe/Berlin": "1 · Posten fehlt · 2 offen · in 1 Block"
+   },
+   "stand": "richtig",
+   "prod_heute": "2 · offen · machbar",
+   "abnahme": [
+    "R39"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-VO2-01"
+  },
+  {
+   "id": "Z-VO2-02",
+   "schirm": "Zwilling › Vorausblick › Machbarkeit je KW",
+   "komponente": "src/modules/zwillingRegler/q3/VorausO2.jsx",
+   "motor": "src/modules/zwillingRegler/q3/vorausO2.js#machbarkeitJeKw, machbarkeitKachel",
+   "periode": "KW 52 · 21.–27.12.2026",
+   "welt": "W3",
+   "basis": "fehlende Posten (wie Abdeckung)",
+   "einheit": "Posten",
+   "korrekturen": [
+    7
+   ],
+   "gold": {
+    "wert": "2",
+    "anzeige": "2 Posten fehlen · 3 offen",
+    "rechnung": "1 Kasten mit 3 SI, nur X → 2 Posten fehlen (Abdeckung −2)",
+    "UTC": "2 Posten fehlen · 3 offen",
+    "Europe/Berlin": "2 Posten fehlen · 3 offen"
+   },
+   "stand": "falsch",
+   "heute": "1 · Lücke · 3 offen (zählt Kästen)",
+   "wartet_auf": {
+    "korrektur": 7,
+    "voie": "reprise/k713-1215",
+    "was": "même dénominateur que l'Abdeckung, et dire ce qui est compté"
+   },
+   "abnahme": [
+    "R39"
+   ],
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › Z-VO2-02"
+  },
+  {
+   "id": "Z-VO2-03",
+   "schirm": "Zwilling › Vorausblick › Machbarkeit je KW",
+   "komponente": "src/modules/zwillingRegler/q3/VorausO2.jsx",
+   "motor": "src/modules/zwillingRegler/q3/vorausO2.js#machbarkeitJeKw, machbarkeitKachel",
+   "periode": "KW 52 · 21.–27.12.2026",
+   "welt": "W3",
+   "basis": "fehlende Posten (wie Abdeckung)",
+   "einheit": "Posten",
+   "korrekturen": [
+    7
+   ],
+   "gold": {
+    "wert": "2",
+    "anzeige": "2 Posten fehlen · 3 offen",
+    "rechnung": "3 Kästen mit je 1 SI, nur X → 2 Posten fehlen (Abdeckung −2)",
+    "UTC": "2 Posten fehlen · 3 offen",
+    "Europe/Berlin": "2 Posten fehlen · 3 offen"
+   },
+   "stand": "falsch",
+   "heute": "2 · Lücken · 3 offen (zählt Kästen ; Zahl zufällig gleich)",
+   "wartet_auf": {
+    "korrektur": 7,
+    "voie": "reprise/k713-1215",
+    "was": "dire ce qui est compté (Posten)"
+   },
+   "abnahme": [
+    "R39"
+   ],
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › Z-VO2-03"
+  },
+  {
+   "id": "Z-NBS-01",
+   "schirm": "Regler › Vergleich › Neue Baustelle",
+   "komponente": "src/modules/zwillingRegler/q2 (Neue Baustelle)",
+   "motor": "src/modules/zwillingRegler/q2/neueBaustelle.js#neueBaustelleSimulieren",
+   "periode": "KW 52 · Mo 21.–Fr 25.12.2026",
+   "welt": "W5",
+   "basis": "2 Personen × 1 Tag × 8 Std.",
+   "einheit": "Schichten und Std.",
+   "korrekturen": [
+    5
+   ],
+   "gold": {
+    "wert": [
+     0,
+     2,
+     16
+    ],
+    "anzeige": "0 von 2 Schichten gemeinsam deckbar · 0 von 16 Std.",
+    "rechnung": "A nur Mo frei, B nur Di frei → kein gemeinsamer Tag ; 0 von 2 ; 0 × 8 von 16",
+    "UTC": "0 von 2 Schichten gemeinsam deckbar · 0 von 16 Std.",
+    "Europe/Berlin": "0 von 2 Schichten gemeinsam deckbar · 0 von 16 Std."
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R40"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-NBS-01"
+  },
+  {
+   "id": "Z-NBS-02",
+   "schirm": "Regler › Vergleich › Neue Baustelle",
+   "komponente": "src/modules/zwillingRegler/q2 (Neue Baustelle)",
+   "motor": "src/modules/zwillingRegler/q2/neueBaustelle.js#neueBaustelleSimulieren",
+   "periode": "KW 52 · Mo 21.–Fr 25.12.2026",
+   "welt": "W5",
+   "basis": "freie Tage",
+   "einheit": "Personentage",
+   "korrekturen": [
+    5
+   ],
+   "gold": {
+    "wert": 2,
+    "anzeige": "2 Personentage (nur Hinweis)",
+    "rechnung": "A Mo + B Di = 2 Personentage — kein Team",
+    "UTC": "2 Personentage (nur Hinweis)",
+    "Europe/Berlin": "2 Personentage (nur Hinweis)"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R03",
+    "R40"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-NBS-02"
+  },
+  {
+   "id": "Z-NBS-03",
+   "schirm": "Regler › Vergleich › Neue Baustelle",
+   "komponente": "src/modules/zwillingRegler/q2 (Neue Baustelle)",
+   "motor": "src/modules/zwillingRegler/q2/neueBaustelle.js#neueBaustelleSimulieren",
+   "periode": "KW 52 · Mo 21.–Fr 25.12.2026",
+   "welt": "W5",
+   "basis": "2 Personen × 1 Tag",
+   "einheit": "Schichten und Tage",
+   "korrekturen": [
+    5
+   ],
+   "gold": {
+    "wert": [
+     2,
+     1,
+     [
+      "2026-12-21"
+     ]
+    ],
+    "anzeige": "2 deckbar · 1 gemeinsamer Tag (21.12.)",
+    "rechnung": "A und B beide Mo 21.12. frei → 2 deckbar, 1 gemeinsamer Tag",
+    "UTC": "2 deckbar · 1 gemeinsamer Tag (21.12.)",
+    "Europe/Berlin": "2 deckbar · 1 gemeinsamer Tag (21.12.)"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R41"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-NBS-03"
+  },
+  {
+   "id": "Z-BED-01",
+   "schirm": "Leitstand › Was die Arbeit blockiert (Bedingungen)",
+   "komponente": "src/modules/zwillingRegler/premium/kachelHf1214.jsx",
+   "motor": "src/modules/zwillingRegler/stundenKette.js#bedingungenMessen + leitstand/ausnahmen.js#zustandKacheln",
+   "periode": "Schicht Mi 16.12.2026",
+   "welt": "W6",
+   "basis": "Schichten mit Blockade",
+   "einheit": "Std.",
+   "korrekturen": [
+    6
+   ],
+   "gold": {
+    "wert": [
+     8,
+     "h",
+     "2 offen · 2 Blockaden auf 1 Schicht"
+    ],
+    "anzeige": "8 Std. · 2 offen · 2 Blockaden auf 1 Schicht",
+    "rechnung": "1 Schicht 8 Std., blockiert durch Unterkunft und Material → 8 Std. (nicht 16)",
+    "UTC": "8 Std. · 2 offen · 2 Blockaden auf 1 Schicht",
+    "Europe/Berlin": "8 Std. · 2 offen · 2 Blockaden auf 1 Schicht"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R44"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-BED-01"
+  },
+  {
+   "id": "Z-BED-02",
+   "schirm": "Leitstand › Was die Arbeit blockiert (Bedingungen)",
+   "komponente": "src/modules/zwillingRegler/premium/kachelHf1214.jsx",
+   "motor": "src/modules/zwillingRegler/stundenKette.js#bedingungenMessen + leitstand/ausnahmen.js#zustandKacheln",
+   "periode": "Schicht Mi 16.12.2026",
+   "welt": "W6",
+   "basis": "je Bedingung",
+   "einheit": "Std.",
+   "korrekturen": [
+    6
+   ],
+   "gold": {
+    "wert": [
+     8,
+     8
+    ],
+    "anzeige": "Unterkunft 8 Std. · Material 8 Std.",
+    "rechnung": "jede Bedingung trägt dieselbe Schicht : 8 und 8 (werden nicht addiert)",
+    "UTC": "Unterkunft 8 Std. · Material 8 Std.",
+    "Europe/Berlin": "Unterkunft 8 Std. · Material 8 Std."
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R44"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-BED-02"
+  },
+  {
+   "id": "Z-BED-03",
+   "schirm": "Leitstand › Was die Arbeit blockiert (Bedingungen)",
+   "komponente": "src/modules/zwillingRegler/premium/kachelHf1214.jsx",
+   "motor": "src/modules/zwillingRegler/stundenKette.js#bedingungenMessen + leitstand/ausnahmen.js#zustandKacheln",
+   "periode": "Schicht Mi 16.12.2026",
+   "welt": "W6",
+   "basis": "Schichten mit Blockade",
+   "einheit": "Std.",
+   "korrekturen": [
+    6
+   ],
+   "gold": {
+    "wert": [
+     8,
+     "1 offen · 1 Blockade auf 1 Schicht"
+    ],
+    "anzeige": "8 Std. · 1 offen · 1 Blockade auf 1 Schicht",
+    "rechnung": "zwei gleiche Unterkunft-Meldungen auf derselben Schicht → 1 Blockade, 8 Std.",
+    "UTC": "8 Std. · 1 offen · 1 Blockade auf 1 Schicht",
+    "Europe/Berlin": "8 Std. · 1 offen · 1 Blockade auf 1 Schicht"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R44"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-BED-03"
+  },
+  {
+   "id": "Z-WIR-01",
+   "schirm": "Leitstand › Kette › „hängt zusammen mit“",
+   "komponente": "src/modules/zwillingRegler/ketteReste1214/KetteResteKarte.jsx (WirkungZeilen)",
+   "motor": "src/modules/zwillingRegler/q6/wirkung.js#wirkungGemessen, korrelation + q6/wirkungDatum.js#gemeinsam",
+   "periode": "6 Wochen, Mo 02.11.–Mo 07.12.2026",
+   "welt": "W7",
+   "basis": "gemeinsame Wochen (gleicher Montag)",
+   "einheit": "r",
+   "korrekturen": [
+    4
+   ],
+   "gold": {
+    "wert": [
+     true,
+     [
+      3
+     ],
+     -1,
+     4
+    ],
+    "anzeige": "Nachgewiesen nicht als Wirkung angezeigt · r = −1 über 4 gemeinsame Wochen",
+    "rechnung": "Bestätigt S2–S5 = 90, 75, 90, 75 ; Nachgewiesen S2–S5 = 35, 60, 35, 60 → r = −1 über 4 Wochen (nach Position wäre es +1)",
+    "UTC": "Nachgewiesen nicht als Wirkung angezeigt · r = −1 über 4 gemeinsame Wochen",
+    "Europe/Berlin": "Nachgewiesen nicht als Wirkung angezeigt · r = −1 über 4 gemeinsame Wochen"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R46"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-WIR-01"
+  },
+  {
+   "id": "Z-WIR-02",
+   "schirm": "Leitstand › Kette › „hängt zusammen mit“",
+   "komponente": "src/modules/zwillingRegler/ketteReste1214/KetteResteKarte.jsx (WirkungZeilen)",
+   "motor": "src/modules/zwillingRegler/q6/wirkung.js#wirkungGemessen, korrelation + q6/wirkungDatum.js#gemeinsam",
+   "periode": "6 Wochen, Mo 02.11.–Mo 07.12.2026",
+   "welt": "W7",
+   "basis": "gemeinsame Wochen (gleicher Montag)",
+   "einheit": "r",
+   "korrekturen": [
+    4
+   ],
+   "gold": {
+    "wert": [
+     true,
+     [
+      3
+     ],
+     -1,
+     4
+    ],
+    "anzeige": "Nachgewiesen nicht als Wirkung angezeigt · r = −1 über 4 gemeinsame Wochen",
+    "rechnung": "dieselben Zeilen in umgekehrter Reihenfolge → dasselbe",
+    "UTC": "Nachgewiesen nicht als Wirkung angezeigt · r = −1 über 4 gemeinsame Wochen",
+    "Europe/Berlin": "Nachgewiesen nicht als Wirkung angezeigt · r = −1 über 4 gemeinsame Wochen"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R46"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-WIR-02"
+  },
+  {
+   "id": "Z-TEAM-01",
+   "schirm": "Digitaler Zwilling › Kalender (Berichte des Teams)",
+   "komponente": "src/modules/tagesbericht/components/DigZwLage.jsx",
+   "motor": "src/modules/tagesbericht/logic.js#teamKennzahlen + digzwLage.js#kalenderLage",
+   "periode": "Dezember 2026, 01.–15.12. (heute Di 15.12.)",
+   "welt": "W8",
+   "basis": "16 Personen × 11 Arbeitstage = 176 fällige Tage (mit heute)",
+   "einheit": "Tage und %",
+   "korrekturen": [
+    11
+   ],
+   "gold": {
+    "wert": [
+     43,
+     176,
+     24
+    ],
+    "anzeige": "24 % der Soll-Tage erfasst · 43 von 176 Soll-Tagen bis heute · 16 Personen",
+    "rechnung": "16 × 11 = 176 ; 43 erfasst ; 43 / 176 = 24,43 % → 24 %",
+    "UTC": "24 % der Soll-Tage erfasst · 43 von 176 Soll-Tagen bis heute · 16 Personen",
+    "Europe/Berlin": "24 % der Soll-Tage erfasst · 43 von 176 Soll-Tagen bis heute · 16 Personen"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R53"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-TEAM-01"
+  },
+  {
+   "id": "Z-TEAM-02",
+   "schirm": "Digitaler Zwilling › Kalender (Berichte des Teams)",
+   "komponente": "src/modules/tagesbericht/components/DigZwLage.jsx",
+   "motor": "src/modules/tagesbericht/logic.js#teamKennzahlen + digzwLage.js#kalenderLage",
+   "periode": "Dezember 2026, 01.–15.12. (heute Di 15.12.)",
+   "welt": "W8",
+   "basis": "176 fällige Tage",
+   "einheit": "Tage",
+   "korrekturen": [
+    11
+   ],
+   "gold": {
+    "wert": 133,
+    "anzeige": "133 offene Tage",
+    "rechnung": "176 − 43 = 133",
+    "UTC": "133 offene Tage",
+    "Europe/Berlin": "133 offene Tage"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R53"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-TEAM-02"
+  },
+  {
+   "id": "Z-TEAM-03",
+   "schirm": "Digitaler Zwilling › Kalender (Berichte des Teams)",
+   "komponente": "src/modules/tagesbericht/components/DigZwLage.jsx",
+   "motor": "src/modules/tagesbericht/logic.js#teamKennzahlen + digzwLage.js#kalenderLage",
+   "periode": "Dezember 2026, 01.–15.12. (heute Di 15.12.)",
+   "welt": "W8",
+   "basis": "fällig bis gestern 160 ; heute 16",
+   "einheit": "Tage",
+   "korrekturen": [
+    11
+   ],
+   "gold": {
+    "wert": [
+     117,
+     16
+    ],
+    "anzeige": "117 Tage überfällig · 16 heute noch offen",
+    "rechnung": "Soll 01.–15.12. : 16 × 11 Arbeitstage = 176 ; alle 43 Berichte vor heute ; fällig bis Mo 14.12. : 16 × 10 = 160 ; 160 − 43 = 117 überfällig ; heute 16 noch offen (117 + 16 = 133)",
+    "UTC": "117 Tage überfällig · 16 heute noch offen",
+    "Europe/Berlin": "117 Tage überfällig · 16 heute noch offen"
+   },
+   "stand": "richtig",
+   "prod_heute": "133 Lücken (die 16 von heute als Lücke gezählt)",
+   "hinweis": "korrigiert von hotfix:zahlen_1215 (dieser Zweig ; Korrektur 11, Rest) : logic.js#teamKennzahlen zählt die offenen Tage von heute (heuteOffen), digzwLage.js#kalenderLage trennt sie",
+   "abnahme": [
+    "R53"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-TEAM-03"
+  },
+  {
+   "id": "Z-TEAM-04",
+   "schirm": "Digitaler Zwilling › Kalender (Berichte des Teams)",
+   "komponente": "src/modules/tagesbericht/components/DigZwLage.jsx",
+   "motor": "src/modules/tagesbericht/logic.js#teamKennzahlen + digzwLage.js#kalenderLage",
+   "periode": "Dezember 2026, 01.–15.12. (heute Di 15.12.)",
+   "welt": "W8",
+   "basis": "43 erfasste Tage, davon 0 mit Uhrzeit",
+   "einheit": "Std.",
+   "korrekturen": [
+    "Z"
+   ],
+   "gold": {
+    "wert": null,
+    "anzeige": "Stunden nicht gemessen",
+    "rechnung": "43 Tage erfasst, keiner mit Uhrzeit (ohne Zeit 43) → Stunden unbekannt, nicht 0",
+    "UTC": "Stunden nicht gemessen",
+    "Europe/Berlin": "Stunden nicht gemessen"
+   },
+   "stand": "richtig",
+   "prod_heute": "0 h (falsche Null)",
+   "hinweis": "korrigiert von hotfix:zahlen_1215 (dieser Zweig) : keine Uhrzeit → nicht gemessen ; teilweise → „mindestens x Std.“",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-TEAM-04"
+  },
+  {
+   "id": "Z-MZ-01",
+   "schirm": "Mein Zwilling › Fokus",
+   "komponente": "src/modules/tagesbericht (Mein Zwilling)",
+   "motor": "src/modules/tagesbericht/meinZwillingFokus.js#fokusEintraege, fokusZahlen",
+   "periode": "heute Di 15.12.2026 und diese Woche (KW 51)",
+   "welt": "W9",
+   "basis": "deine Aufgaben",
+   "einheit": "Aufgaben",
+   "korrekturen": [
+    11
+   ],
+   "gold": {
+    "wert": [
+     4,
+     1,
+     1,
+     2
+    ],
+    "anzeige": "4 offen · 1 überfällig · 1 heute · 2 diese Woche",
+    "rechnung": "Frist 14.12. überfällig ; 15.12. heute ; 18.12. diese Woche (+ heute) = 2 ; 22.12. später ; zusammen 4",
+    "UTC": "4 offen · 1 überfällig · 1 heute · 2 diese Woche",
+    "Europe/Berlin": "4 offen · 1 überfällig · 1 heute · 2 diese Woche"
+   },
+   "stand": "richtig",
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MZ-01"
+  },
+  {
+   "id": "Z-KRA-01",
+   "schirm": "Zwilling › Vorausblick › Kraftstoff je KW",
+   "komponente": "src/modules/zwillingRegler/q3/VorausO2.jsx (Kraftstoff)",
+   "motor": "src/modules/zwillingRegler/q3/vorausO2.js#kraftstoffJeKw, kraftstoffKachel",
+   "periode": "KW 52 · 21.–27.12.2026",
+   "welt": "W10",
+   "basis": "7 Fahrten, 0 mit Betrag",
+   "einheit": "€",
+   "korrekturen": [
+    9
+   ],
+   "gold": {
+    "wert": "unbekannt",
+    "anzeige": "unbekannt · 0 von 7 Fahrten mit Betrag",
+    "rechnung": "7 Fahrten ohne Betrag → Summe unbekannt (nicht 0,00 €)",
+    "UTC": "unbekannt · 0 von 7 Fahrten mit Betrag",
+    "Europe/Berlin": "unbekannt · 0 von 7 Fahrten mit Betrag"
+   },
+   "stand": "falsch",
+   "heute": "0,00 € · 120 km · 10 l · teilweise erfasst · 0 von 7 Fahrten mit Betrag",
+   "wartet_auf": {
+    "korrektur": 9,
+    "voie": "reprise/k8912-1215",
+    "was": "« unbekannt » au lieu de 0,00 €"
+   },
+   "abnahme": [
+    "R54"
+   ],
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › Z-KRA-01"
+  },
+  {
+   "id": "Z-KRA-02",
+   "schirm": "Zwilling › Vorausblick › Kraftstoff je KW",
+   "komponente": "src/modules/zwillingRegler/q3/VorausO2.jsx (Kraftstoff)",
+   "motor": "src/modules/zwillingRegler/q3/vorausO2.js#kraftstoffJeKw, kraftstoffKachel",
+   "periode": "KW 52 · 21.–27.12.2026",
+   "welt": "W10",
+   "basis": "9 Fahrten, 2 mit Betrag",
+   "einheit": "€",
+   "korrekturen": [
+    9
+   ],
+   "gold": {
+    "wert": "unbekannt",
+    "anzeige": "unbekannt · bekannt 21,50 € aus 2 Fahrten · 7 ohne Betrag",
+    "rechnung": "1 Fahrt 0,00 € (echte Null) + 1 Fahrt 21,50 € = 21,50 € bekannt ; 7 ohne Betrag → Gesamt unbekannt",
+    "UTC": "unbekannt · bekannt 21,50 € aus 2 Fahrten · 7 ohne Betrag",
+    "Europe/Berlin": "unbekannt · bekannt 21,50 € aus 2 Fahrten · 7 ohne Betrag"
+   },
+   "stand": "falsch",
+   "heute": "21,50 € · 160 km · 13 l · teilweise erfasst · 2 von 9 Fahrten mit Betrag",
+   "wartet_auf": {
+    "korrektur": 9,
+    "voie": "reprise/k8912-1215",
+    "was": "séparer le sous-total connu, les vrais zéros et les montants manquants"
+   },
+   "abnahme": [
+    "R54"
+   ],
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › Z-KRA-02"
+  },
+  {
+   "id": "Z-MON-01",
+   "schirm": "Leitstand › Lage (am Montag)",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen",
+   "periode": "KW 51 · Mo 14.12.2026 (geschlossener Tag ; heute Di 15.12.)",
+   "welt": "W11",
+   "basis": "aus Wochenplan, Mo 14.12.",
+   "einheit": "Std.",
+   "korrekturen": [
+    13
+   ],
+   "gold": {
+    "wert": [
+     280.5,
+     211.5
+    ],
+    "anzeige": "280,5 Std. geplant · 211,5 Std. bestätigt",
+    "rechnung": "G 15 × 8,5 = 127,5 ; W 9 × 8 = 72 ; B 9 × 9 (06:00–15:45 − 45 Min.) = 81 → 280,5 ; nicht bestätigt G 6 × 8,5 = 51 + B 2 × 9 = 18 = 69 → 211,5",
+    "UTC": "280,5 Std. geplant · 211,5 Std. bestätigt",
+    "Europe/Berlin": "280,5 Std. geplant · 211,5 Std. bestätigt"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R51"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MON-01"
+  },
+  {
+   "id": "Z-MON-02",
+   "schirm": "Leitstand › Lage (am Montag)",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen",
+   "periode": "KW 51 · Mo 14.12.2026 (geschlossener Tag ; heute Di 15.12.)",
+   "welt": "W11",
+   "basis": "Beauftragt 280,5",
+   "einheit": "%",
+   "korrekturen": [
+    13
+   ],
+   "gold": {
+    "wert": 75.4,
+    "anzeige": "75,4 % bestätigt",
+    "rechnung": "211,5 / 280,5 = 75,40 %",
+    "UTC": "75,4 % bestätigt",
+    "Europe/Berlin": "75,4 % bestätigt"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R51"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MON-02"
+  },
+  {
+   "id": "Z-MON-03",
+   "schirm": "Leitstand › Lage (am Montag)",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen",
+   "periode": "KW 51 · Mo 14.12.2026 (geschlossener Tag ; heute Di 15.12.)",
+   "welt": "W11",
+   "basis": "—",
+   "einheit": "—",
+   "korrekturen": [
+    13
+   ],
+   "gold": {
+    "wert": [
+     null,
+     false
+    ],
+    "anzeige": "nicht gemessen",
+    "rechnung": "Ist, Anwesenheit, Durchführung gelesen und leer → nicht gemessen (keine falsche 0)",
+    "UTC": "nicht gemessen",
+    "Europe/Berlin": "nicht gemessen"
+   },
+   "stand": "richtig",
+   "abnahme": [
+    "R27",
+    "R55"
+   ],
+   "banc": "src/__tests__/zahlen-1215/zahlen-1215.test.js › Z-MON-03"
+  },
+  {
+   "id": "Z-MON-04",
+   "schirm": "Leitstand › Lage (am Montag)",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen",
+   "periode": "KW 51 · Mo 14.12.2026 (geschlossener Tag ; heute Di 15.12.)",
+   "welt": "W11",
+   "basis": "Beauftragt 280,5",
+   "einheit": "Std.",
+   "korrekturen": [
+    13
+   ],
+   "gold": {
+    "wert": 69,
+    "anzeige": "Stunden zu prüfen 69 Std. · Engpass: 69 Std. unter dem Soll von „Bestätigt“",
+    "rechnung": "280,5 − 211,5 = 69 noch nicht bestätigt — zu prüfen, kein endgültiger Verlust",
+    "UTC": "Stunden zu prüfen 69 Std. · Engpass: 69 Std. unter dem Soll von „Bestätigt“",
+    "Europe/Berlin": "Stunden zu prüfen 69 Std. · Engpass: 69 Std. unter dem Soll von „Bestätigt“"
+   },
+   "stand": "falsch",
+   "heute": "Lücke 69 Std. „beauftragt, aber nicht bis zum Ende der Kette“ ; Engpass Bestätigt „69 Std. unter Soll“",
+   "wartet_auf": {
+    "korrektur": 13,
+    "voie": "reprise/k713b-1215",
+    "was": "« 69 Std. zu prüfen », jamais une perte définitive"
+   },
+   "abnahme": [
+    "R51"
+   ],
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › Z-MON-04"
+  },
+  {
+   "id": "Z-LEI-11",
+   "schirm": "Leitstand › Lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "motor": "src/modules/zwillingRegler/leitstandPremium/modell.js#leitstandRechnen, heldSatz",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026 (geschlossene Tage ; heute So 13.12.)",
+   "welt": "W1L (kette-im-leitstand-1214.welt.js)",
+   "basis": "Beauftragt KW 50 = 563,2, bis Bilanz",
+   "einheit": "%",
+   "korrekturen": [
+    8
+   ],
+   "gold": {
+    "wert": "Bilanz",
+    "anzeige": "0 % in der Bilanz · 0 von 563,2 Std. in der Bilanz · KW 50",
+    "rechnung": "wie Z-LEI-01, mit dem letzten Glied beim Namen (die Ziele sagen „Nachgewiesen“, KW 49–50)",
+    "UTC": "0 % in der Bilanz · 0 von 563,2 Std. in der Bilanz · KW 50",
+    "Europe/Berlin": "0 % in der Bilanz · 0 von 563,2 Std. in der Bilanz · KW 50"
+   },
+   "stand": "falsch",
+   "heute": "„0 % nachgewiesen am Ende der Kette“ (letztes Glied nicht genannt ; „nachgewiesen“ ist auch der Name von Glied 5)",
+   "wartet_auf": {
+    "korrektur": 8,
+    "voie": "reprise/k8912-1215",
+    "was": "afficher la fenêtre, la base et le dernier maillon partout"
+   },
+   "abnahme": [
+    "R52"
+   ],
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › Z-LEI-11"
+  },
+  {
+   "id": "Z-REG-02",
+   "schirm": "Regler › Selbstständigkeit (Vorschau)",
+   "komponente": "src/modules/zwillingRegler/selbst (Vorschau)",
+   "motor": "src/modules/zwillingRegler/selbst/selbst.js#vorschauSatz",
+   "periode": "heute (Einstellung, keine Woche)",
+   "welt": "661 / 104 (Konzept V2, R56)",
+   "basis": "Katalog",
+   "einheit": "Einträge und Ausführungen",
+   "korrekturen": [
+    12
+   ],
+   "gold": {
+    "wert": [
+     765,
+     0
+    ],
+    "anzeige": "765 Katalogeinträge, heute 0 ausgeführt",
+    "rechnung": "661 + 104 = 765 ; Spur von heute gelesen (autopilot, automatisch_heute = 0) → 0 ausgeführt ; Spur unlesbar : „heute: nicht gelesen“ ; noch nicht gelesen : keine Tageszahl — nie 0",
+    "UTC": "765 Katalogeinträge, heute 0 ausgeführt",
+    "Europe/Berlin": "765 Katalogeinträge, heute 0 ausgeführt"
+   },
+   "stand": "falsch",
+   "heute": "661 Aktionen dürfen von allein laufen (eingestellt) · 104 bleiben bei dir …",
+   "wartet_auf": {
+    "korrektur": 12,
+    "voie": "reprise/k8912-1215",
+    "was": "« 765 Katalogeinträge, heute 0 ausgeführt »"
+   },
+   "abnahme": [
+    "R56"
+   ],
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › Z-REG-02"
+  },
+  {
+   "id": "Z-REG-05",
+   "schirm": "Leitstand › Regelkreis schließt die Lücke",
+   "komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+   "motor": "src/modules/zwillingRegler/q1Konzept/regelschleife.js#schleifeSchritt, schleifeStarten",
+   "periode": "KW 50 · Mo 07.12.–Sa 12.12.2026",
+   "welt": "W1L",
+   "basis": "Lücke beim Start 107,2 ; danach 50",
+   "einheit": "Std.",
+   "korrekturen": [
+    10
+   ],
+   "gold": {
+    "wert": [
+     107.2,
+     50,
+     "nicht belegt"
+    ],
+    "anzeige": "Lücke 107,2 → 50 Std. · Hebel geöffnet, Ausführung nicht belegt — kein Gewinn angerechnet",
+    "rechnung": "die Lücke sinkt ohne Spur einer Ausführung → kein „Wirkt“ für den Hebel",
+    "UTC": "Lücke 107,2 → 50 Std. · Hebel geöffnet, Ausführung nicht belegt — kein Gewinn angerechnet",
+    "Europe/Berlin": "Lücke 107,2 → 50 Std. · Hebel geöffnet, Ausführung nicht belegt — kein Gewinn angerechnet"
+   },
+   "stand": "falsch",
+   "heute": "Marke „Wirkt“ (der Hebel bekommt den Gewinn)",
+   "wartet_auf": {
+    "korrektur": 10,
+    "voie": "reprise/k1014-1215",
+    "was": "distinguer proposé, exécuté et vérifié (hotfix:hebel_beleg_1215)"
+   },
+   "abnahme": [
+    "R21"
+   ],
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › Z-REG-05"
+  },
+  {
+   "id": "Z-MAB-08",
+   "schirm": "Einsatzsteuerung › Woche prüfen (Ruhezeit)",
+   "komponente": "src/modules/einsatzsteuerung (Woche prüfen)",
+   "motor": "src/modules/einsatzsteuerung/wochePruefen.js#wochePruefen + src/lib/zwilling/paar1215.js#zeitfenster",
+   "periode": "So 27.12. / Mo 28.12.2026 ; Nächte 24./25.10.2026 und 27./28.03.2027",
+   "welt": "W12",
+   "basis": "Ruhezeit 11 Std. über die Wochengrenze",
+   "einheit": "Posten",
+   "korrekturen": [
+    15
+   ],
+   "gold": {
+    "wert": 1,
+    "anzeige": "1 Posten fehlt (Ruhezeit 8 Std. < 11 Std.)",
+    "rechnung": "X So 27.12. 22:00–Mo 06:00 (KW 52), dann Mo 28.12. 14:00 (KW 53) : 8 Std. Ruhe < 11 → X darf B nicht → 1 fehlt",
+    "UTC": "1 Posten fehlt (Ruhezeit 8 Std. < 11 Std.)",
+    "Europe/Berlin": "1 Posten fehlt (Ruhezeit 8 Std. < 11 Std.)"
+   },
+   "stand": "falsch",
+   "heute": "0 fehlen („die Ruhezeit wird innerhalb der Kalenderwoche geprüft“)",
+   "wartet_auf": {
+    "korrektur": 15,
+    "voie": "reprise/k15-1215",
+    "was": "repos vérifié avec la semaine voisine"
+   },
+   "abnahme": [
+    "R04"
+   ],
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › Z-MAB-08"
+  },
+  {
+   "id": "Z-DST-01",
+   "schirm": "Einsatzsteuerung › Woche prüfen (Ruhezeit)",
+   "komponente": "src/modules/einsatzsteuerung (Woche prüfen)",
+   "motor": "src/modules/einsatzsteuerung/wochePruefen.js#wochePruefen + src/lib/zwilling/paar1215.js#zeitfenster",
+   "periode": "So 27.12. / Mo 28.12.2026 ; Nächte 24./25.10.2026 und 27./28.03.2027",
+   "welt": "W12",
+   "basis": "Nacht 22:00–06:00",
+   "einheit": "Std.",
+   "korrekturen": [
+    15
+   ],
+   "gold": {
+    "wert": [
+     9,
+     7
+    ],
+    "anzeige": "9 Std. (24./25.10.) · 7 Std. (27./28.03.)",
+    "rechnung": "Rückstellung 03:00 → 02:00 : 8 + 1 = 9 ; Umstellung 02:00 → 03:00 : 8 − 1 = 7",
+    "UTC": "9 Std. (24./25.10.) · 7 Std. (27./28.03.)",
+    "Europe/Berlin": "9 Std. (24./25.10.) · 7 Std. (27./28.03.)"
+   },
+   "stand": "falsch",
+   "heute": "8 und 8 (Uhrzeit ohne Zeitzone gelesen)",
+   "wartet_auf": {
+    "korrektur": 15,
+    "voie": "reprise/k15-1215",
+    "was": "bancs le jour du changement d'heure"
+   },
+   "abnahme": [
+    "R05"
+   ],
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › Z-DST-01"
+  },
+  {
+   "id": "Z-ROB-14",
+   "schirm": "alle Wochen-Ansichten (Kette, Lage, Vorausblick)",
+   "komponente": "die Ansichten, die eine Woche nachladen (Kette : useStundenKetteDaten)",
+   "motor": "src/modules/zwillingRegler/stundenKetteLaden.js#useStundenKetteDaten (+ src/lib/hotfixPeriode1215.js, reprise/k1014-1215)",
+   "periode": "Wechsel KW 51 (Mo 14.12.2026) → KW 52 (Mo 21.12.2026) während der Rechnung",
+   "welt": "KW 51 = 312 Std., KW 52 = 287 Std. (erfunden)",
+   "basis": "die angezeigte Woche",
+   "einheit": "Std.",
+   "korrekturen": [
+    14
+   ],
+   "gold": {
+    "wert": 287,
+    "anzeige": "287 Std. unter „21.12.“ — nie 312 Std. ; während des Lesens „wird gelesen“",
+    "rechnung": "KW 51 (312 Std.) antwortet erst nach KW 52 (287 Std.) → unter „21.12.“ gilt nur die Antwort von KW 52 : 287 ; die späte Antwort 312 wird verworfen",
+    "UTC": "287 Std. unter „21.12.“ — nie 312 Std. ; während des Lesens „wird gelesen“",
+    "Europe/Berlin": "287 Std. unter „21.12.“ — nie 312 Std. ; während des Lesens „wird gelesen“"
+   },
+   "stand": "falsch",
+   "heute": "312 Std. unter „21.12.“ (späte Antwort von KW 51)",
+   "wartet_auf": {
+    "korrektur": 14,
+    "voie": "reprise/k1014-1215",
+    "was": "ignorer toute réponse dont la période n'est plus celle affichée (hotfix:periode_jeton_1215)"
+   },
+   "abnahme": [
+    "R28"
+   ],
+   "banc": "src/modules/zwillingRegler/__tests__/z-zahlen-k1014-1215.test.jsx › Z-ROB-14 (reprise/k1014-1215 @08de2a0641)"
+  }
+ ],
+ "kohaerenz": [
+  {
+   "id": "K-01",
+   "gleich": true,
+   "was": "Beauftragt KW 49–50",
+   "werte": "Kette 1.052 = Ziele (Basis) 1.052",
+   "banc": "koharenz-1215.test.js › K-01"
+  },
+  {
+   "id": "K-02",
+   "gleich": true,
+   "was": "Lücke KW 49–50",
+   "werte": "Kette 87,2 = Ziele 87,2",
+   "banc": "koharenz-1215.test.js › K-02"
+  },
+  {
+   "id": "K-03",
+   "gleich": true,
+   "was": "Engpass KW 49–50",
+   "werte": "Kette Bestätigt − 67,2 = Ziele Bestätigt − 67,2",
+   "banc": "koharenz-1215.test.js › K-03"
+  },
+  {
+   "id": "K-04",
+   "gleich": true,
+   "was": "Durchgeführt KW 49–50",
+   "werte": "Kette 472 = Ziele 472 (+ 492,8 offen)",
+   "banc": "koharenz-1215.test.js › K-04"
+  },
+  {
+   "id": "K-05",
+   "gleich": true,
+   "was": "Lücke KW 50 unter Soll",
+   "werte": "Engpass Durchgeführt 107,2 zu prüfen = Regelkreis 107,2 = Gewicht Einsatzleitung 107,2",
+   "banc": "koharenz-1215.test.js › K-05"
+  },
+  {
+   "id": "K-06",
+   "gleich": true,
+   "was": "Beauftragt je Woche",
+   "werte": "Lage KW 50 563,2 + Lage-Vorwoche KW 49 488,8 = Kette 1.052",
+   "banc": "koharenz-1215.test.js › K-06"
+  },
+  {
+   "id": "K-07",
+   "gleich": true,
+   "was": "fehlende Posten KW 52 (Zug)",
+   "werte": "Machbarkeit fehlen = Abdeckung Defizit in 4 Welten (1, 1, 2, 2)",
+   "banc": "koharenz-1215.test.js › K-07"
+  },
+  {
+   "id": "K-08",
+   "gleich": true,
+   "was": "Bedingungen",
+   "werte": "Kachel 8 Std. = jede Bedingung 8 Std. (nie 16)",
+   "banc": "koharenz-1215.test.js › K-08"
+  },
+  {
+   "id": "E1",
+   "gleich": false,
+   "korrektur": 8,
+   "was": "Anteil der Stunden bis zum Ende",
+   "werte": "Ziele 91,7 % (ohne Verlust, bis „Nachgewiesen“, KW 49–50) · Kette 44,9 % (angekommen, bis „Nachgewiesen“, KW 49–50) · Lage 0 % (bis Bilanz, KW 50)",
+   "erklaert": "ja mit Korrektur 8 (reprise/k8912b-1215) : die Lage nennt KW, Basis und ihr letztes Glied („0 % in der Bilanz · 0 von 563,2 Std. in der Bilanz · KW 50“) ; ohne : „nachgewiesen am Ende der Kette“",
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › E1"
+  },
+  {
+   "id": "E2",
+   "gleich": false,
+   "korrektur": 8,
+   "was": "Engpass",
+   "werte": "Kette/Ziele : Bestätigt − 67,2 (größter Verlust, KW 49–50) · Lage : Durchgeführt − 107,2 unter Soll (KW 50)",
+   "erklaert": "ja : die Kette der Lage sagt „Engpass: 4. Durchgeführt · 107,2 Std. unter dem Soll von „Durchgeführt““ und zeigt KW 50 ; ohne Korrektur 13 sagt der Held es mit hotfix:zahlen_1215 („liegt am weitesten unter seinem Soll“) — in der Prod heute falsch („verliert die meisten Stunden: − 40“, Z-LEI-12)",
+   "banc": "koharenz-1215.test.js › E2"
+  },
+  {
+   "id": "E3",
+   "gleich": false,
+   "was": "Lücke",
+   "werte": "Kette 87,2 (KW 49–50) · Lage 107,2 (KW 50)",
+   "erklaert": "ja : verschiedene Fenster, beide genannt (Kette „Zeitraum: KW 49–50“ ; Lage „KW 50 · 07.12.–13.12.“ und „· KW 50“ an der Kachel)",
+   "banc": "koharenz-1215.test.js › E3"
+  },
+  {
+   "id": "E6",
+   "gleich": false,
+   "was": "Lücke KW 50 auf derselben Seite",
+   "werte": "Lage-Kachel 563 Stunden · daneben „0 von 563,2 Std. in der Bilanz“ (mit Korrektur 13 ; vorher 107 neben − 107,2)",
+   "erklaert": "nein (Rundung) — mit hotfix:zahlen_1215 : eine Dezimale überall (563,2 Stunden ; Z-LEI-13)",
+   "banc": "koharenz-1215.test.js › E6"
+  },
+  {
+   "id": "E4",
+   "gleich": false,
+   "korrektur": 7,
+   "was": "was in KW 52 fehlt (1 Kasten × 3 SI)",
+   "werte": "Vorausblick-Machbarkeit 1 (Kasten) · Woche prüfen 2 Posten · Abdeckung −2 (Personen)",
+   "erklaert": "ja mit Korrektur 7 (reprise/k8912b-1215) : die Kachel zählt Posten und sagt es („2 · Posten fehlen · 3 offen“)",
+   "banc": "src/__tests__/zahlen-1215/wartet-auf-korrektur.test.js › E4"
+  },
+  {
+   "id": "E5",
+   "gleich": true,
+   "korrektur": 7,
+   "was": "Einheit der Abdeckung",
+   "werte": "Deckung je KW −2 · Posten fehlen · Bedarf 3 · SI = Woche prüfen 2 Posten (ein Tag)",
+   "erklaert": "ja mit Korrektur 7 (hotfix:abdeckung_nenner_1215) : die Kachel nennt ihre Einheit (Posten) und den Bedarf",
+   "banc": "zahlen-1215.test.js › Z-ABD-03"
+  },
+  {
+   "id": "E7",
+   "gleich": true,
+   "korrektur": 13,
+   "was": "„zu prüfen“ auf derselben Lage (KW 50)",
+   "werte": "nur Held und Kachel : 563,2 Std. zu prüfen (0 von 563,2 Std. in der Bilanz) ; „Hier hängt es gerade“, Engpass, Gewicht : 107,2 Std. unter dem Soll von „Durchgeführt“",
+   "erklaert": "ja mit Korrektur 13 (reprise/k713b-1215) : ein Wort, eine Menge ; jede Zahl nennt ihre Basis",
+   "banc": "koharenz-1215.test.js › E7"
+  },
+  {
+   "id": "E8",
+   "gleich": true,
+   "korrektur": 8,
+   "was": "Durchgeführt, Nachgewiesen und Bilanz KW 50 auf derselben Lage",
+   "werte": "Kette der Stunde 280 / 72 / 0 Std. = „Jeder Schritt im Vergleich zum Ziel“ 280 / 72 / 0 von 563,2 Std (49,7 % / 12,8 % / 0 %), das nicht Erfasste daneben (176 / 384 / 456 Std.)",
+   "erklaert": "ja (Korrektur 8, K8c — reprise/k8c-1215) : beide zählen gleich ; die offenen Stunden stehen getrennt da („noch nicht erfasst“) ; das Ziel nennt seine Herkunft („aus bekannten Fristen“, „Startwert des Konzepts“)",
+   "banc": "koharenz-1215.test.js › E8"
+  }
+ ],
+ "abnahme": {
+  "revue": {
+   "Revue 1 (SI/SA, eine Person X)": "Z-MAB-02, Z-ABD-02 (zahlen-1215.test.js) ; src/__tests__/machbarkeit-paar-1215/paar.test.jsx",
+   "Revue 2 (Neue Baustelle, freie Tage ≠ Team)": "Z-NBS-01..03 ; src/modules/zwillingRegler/q2/__tests__/neue-baustelle-paar-1215.test.js",
+   "Revue 3 (Unterkunft Nacht für Nacht)": "Z-MAB-05, Z-MAB-06 ; src/__tests__/machbarkeit-paar-1215/paar.test.jsx",
+   "Revue 4 (8 Std. werden nicht 16)": "Z-BED-01..03 ; src/modules/zwillingRegler/leitstand/__tests__/hotfix-stunden-einmal-1215.test.js",
+   "Revue 5 (Korrelation nach Datum)": "Z-WIR-01, Z-WIR-02 ; src/modules/zwillingRegler/__tests__/wirkung-datum-1215.test.jsx",
+   "Revue 6 (Material : Zeilen je Artikel und Nacht)": "Z-MAB-07 ; src/__tests__/machbarkeit-paar-1215/paar.test.jsx"
+  },
+  "R": {
+   "R01": "teilweise : 1 Posten fehlt (Z-MAB-01) ; zwei Abwägungen nicht gezeigt",
+   "R02": "fehlt (kein Zahlenwert dieses Registers)",
+   "R03": "Z-NBS-02 (zahlen-1215.test.js)",
+   "R04": "Z-MAB-08 (wartet-auf-korrektur.test.js)",
+   "R05": "Z-DST-01 (wartet-auf-korrektur.test.js)",
+   "R06": "teilweise : 20 / 1 / 19 (Z-MAB-06)",
+   "R07": "fehlt : Unterkunftspreis über 90 Nächte nicht im Register",
+   "R08": "fehlt (kein Zahlenwert dieses Registers)",
+   "R09": "fehlt (kein Zahlenwert dieses Registers)",
+   "R10": "teilweise : 8 Std. statt 16, eine Bedingung allein (Z-BED-01..03) ; Schicht von 16 Std. fehlt",
+   "R11": "fehlt (kein Zahlenwert dieses Registers)",
+   "R12": "fehlt : Kostenvarianten P0/P1/P2 — nicht in der App (kein Machbarkeitsmotor, Entscheidung der Eigentümerin)",
+   "R13": "fehlt : wie R12",
+   "R14": "fehlt (kein Zahlenwert dieses Registers)",
+   "R15": "fehlt (kein Zahlenwert dieses Registers)",
+   "R16": "fehlt (kein Zahlenwert dieses Registers)",
+   "R17": "fehlt (kein Zahlenwert dieses Registers)",
+   "R18": "fehlt (kein Zahlenwert dieses Registers)",
+   "R19": "fehlt : wie R12",
+   "R20": "fehlt (kein Zahlenwert dieses Registers)",
+   "R21": "Z-REG-05 (wartet-auf-korrektur.test.js)",
+   "R22": "fehlt (kein Zahlenwert dieses Registers)",
+   "R23": "fehlt (kein Zahlenwert dieses Registers)",
+   "R24": "fehlt (kein Zahlenwert dieses Registers)",
+   "R25": "fehlt (kein Zahlenwert dieses Registers)",
+   "R26": "fehlt : „Alles erledigt“ mit geteilter Liste — Korrektur 11 (AUTO-KOMM), c42684a020 deckt nur ungelesene Quellen",
+   "R27": "Z-KET-04, Z-MON-03 (zahlen-1215.test.js)",
+   "R28": "ja mit hotfix:periode_jeton_1215 : 287 Std. unter „21.12.“, nie 312 (Z-ROB-14, Banc z-zahlen-k1014-1215.test.jsx, reprise/k1014-1215)",
+   "R29": "fehlt (kein Zahlenwert dieses Registers)",
+   "R30": "fehlt (kein Zahlenwert dieses Registers)",
+   "R31": "fehlt (kein Zahlenwert dieses Registers)",
+   "R32": "fehlt (kein Zahlenwert dieses Registers)",
+   "R33": "fehlt (kein Zahlenwert dieses Registers)",
+   "R34": "fehlt (kein Zahlenwert dieses Registers)",
+   "R35": "fehlt (kein Zahlenwert dieses Registers)",
+   "R36": "fehlt (kein Zahlenwert dieses Registers)",
+   "R37": "Z-MAB-02, Z-ABD-02 (zahlen-1215.test.js)",
+   "R38": "Z-MAB-09 (zahlen-1215.test.js)",
+   "R39": "Z-MAB-03, Z-MAB-04, Z-ABD-03, Z-ABD-04, Z-VO2-01, Z-VO2-02, Z-VO2-03 (wartet-auf-korrektur.test.js)",
+   "R40": "Z-NBS-01, Z-NBS-02 (zahlen-1215.test.js)",
+   "R41": "teilweise : Montag möglich (Z-NBS-03) ; Einschränkung auf Dienstag fehlt",
+   "R42": "teilweise : 1 von 5 Nächten (Z-MAB-05) ; „Aufenthalt endet am Anreisetag“ fehlt (Korrektur 2, reprise/v234-1215)",
+   "R43": "fehlt (Korrektur 2 : Doppelbett, Stornierung — reprise/v234-1215)",
+   "R44": "Z-BED-01, Z-BED-02, Z-BED-03 (zahlen-1215.test.js)",
+   "R45": "fehlt (kein Zahlenwert dieses Registers)",
+   "R46": "Z-WIR-01, Z-WIR-02 (zahlen-1215.test.js)",
+   "R47": "teilweise : src/modules/zwillingRegler/__tests__/wirkung-datum-1215.test.jsx ; Null, Lücke, konstante Reihe fehlen (Korrektur 4, reprise/v234-1215)",
+   "R48": "teilweise : zwei Zeilen → 2 fehlen (Z-MAB-07) ; Wiederholung mit gleicher Kennung fehlt (Korrektur 3, reprise/v234-1215)",
+   "R49": "fehlt (kein Zahlenwert dieses Registers)",
+   "R50": "fehlt (kein Zahlenwert dieses Registers)",
+   "R51": "Z-MON-01, Z-MON-02, Z-MON-04 (wartet-auf-korrektur.test.js)",
+   "R52": "Z-KET-05, Z-ZIE-01, Z-LEI-01, Z-LEI-11 (wartet-auf-korrektur.test.js)",
+   "R53": "Z-TEAM-01, Z-TEAM-02, Z-TEAM-03 (zahlen-1215.test.js)",
+   "R54": "Z-KRA-01, Z-KRA-02 (wartet-auf-korrektur.test.js)",
+   "R55": "teilweise : nicht gemessen statt 0 (Z-MON-03) ; Werte 100, 96, 90, 82 aus Kap. 13 fehlen",
+   "R56": "Z-REG-01, Z-REG-02 (wartet-auf-korrektur.test.js)",
+   "R57": "fehlt (kein Zahlenwert dieses Registers)",
+   "R58": "fehlt (kein Zahlenwert dieses Registers)",
+   "R59": "fehlt (kein Zahlenwert dieses Registers)",
+   "R60": "fehlt : wie R12"
+  }
+ }
+}

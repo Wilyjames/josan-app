@@ -7,7 +7,7 @@
 //  AUS : Kennzahl rend la tuile d'hier (ce fichier n'est pas appelé). Jetons --tbd-* seulement ; ni px (sauf 1px).
 //  Liste avant → après et « Klick → Ziel » : travail/HF-TEXTE/tuiles-1214.md.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { faltenOeffnenFuer } from "../../../lib/hotfixEntlasten1215.js";
 import { GLIED_VIEW } from "../q1Konzept/regelschleife.js";
 import { stundenKlar } from "../leitstandPremium/lageHf1214.js";
 import { KACHEL_CSS, KachelKnopf, ZeilenKnopf, zuSelektor, cockpitZiel, CockpitZahl } from "./kachelKnopf1214.jsx";
@@ -23,7 +23,7 @@ export function kachelWorte(k) {
   const leer = k.wert == null;
   const std = (s) => String(s || "").replace(/(\d[\d.,]*) Std\. unter Soll/, (m, n) => `${stundenKlar(zahl(n.replace(/\./g, "").replace(",", ".")))} unter dem Ziel`)
     .replace(/(\d[\d.,]*) Std\. verloren/, (m, n) => `${stundenKlar(zahl(n.replace(/\./g, "").replace(",", ".")))} verloren`);
-  if (k.key === "luecke") return { label: "Fehlende Stunden diese Woche", wert: leer ? "—" : stundenKlar(k.wert), fuss: leer ? "Noch keine Zahlen" : "beauftragt, aber noch nicht nachgewiesen" };
+  if (k.key === "luecke") return k.pruefen ? { label: k.titel, wert: stundenKlar(k.wert), fuss: k.unter } : { label: "Fehlende Stunden diese Woche", wert: leer ? "—" : stundenKlar(k.wert), fuss: leer ? "Noch keine Zahlen" : "beauftragt, aber noch nicht nachgewiesen" };
   if (k.key === "engpass") return { label: "Hier hängt es gerade", wert: leer ? "—" : SCHRITT_WORT[k.wert] || k.wert, fuss: leer ? "Noch keine Zahlen" : k.wert === "Keiner" ? "kein Schritt unter dem Ziel" : std(k.unter) };
   if (k.key === "bedingungen") return { label: "Was die Arbeit blockiert", wert: leer ? "—" : k.einheit ? stundenKlar(k.wert) : k.wert,
     fuss: leer ? "Fälle nicht geladen" : k.unter === "alle in Ordnung" ? "nichts blockiert" : String(k.unter).replace("offen · ohne Stundenbezug", "offen · ohne Stundenangabe") };
@@ -34,7 +34,7 @@ export function kachelWorte(k) {
 
 /** Va à une carte de la même page (son data-anker) et la met en vue. */
 const zurKarte = (anker, vorher = null) => () => {
-  if (vorher) vorher();
+  if (vorher) vorher(); faltenOeffnenFuer(anker);   // hotfix:entlasten_1215 : un bloc replié qui porte l'ancre s'ouvre d'abord (AUS : registre vide, rien)
   if (typeof document === "undefined") return;
   const el = document.querySelector(`[data-anker="${anker}"]`);
   if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });

@@ -31,3 +31,16 @@ Regler › Glieder (GliederPremium, ReglerF2b, ReglerVoll) : la ligne « wirkt a
 ## Bancs
 `src/modules/zwillingRegler/__tests__/wirkung-datum-1215.test.jsx` (le cas de la revue, UTC et Berlin) ;
 `src/modules/zwillingRegler/__tests__/wirkung-datum-worte-1215.test.jsx` (les mots des taux).
+
+## Complément REPRISE 15.12 — banc « à vérifier » de la correction 4 (R46, R47)
+Banc : `src/modules/zwillingRegler/__tests__/wirkung-datum-verifier-1215.test.jsx` (six lundis fictifs, valeurs d'or à la
+main, UTC et Berlin). Sur la base 2cfbe7e8a3 : vert pour le zéro mesuré (gardé, aussi écrit « 0 ») et l'absence (aucune
+ligne ou Std. vide : exclue de la jointure, ni zéro ni décalage) ; vert pour le maillon réglé constant (« flach ») ; ROUGE
+pour un maillon en aval constant sur les semaines communes (Pearson indéfini) : il était compté « mesuré » et l'écran disait
+« kein Glied danach läuft messbar mit », une mesure qui n'a pas eu lieu. Après : 8/8.
+
+**Changement AN (la clé est déjà AN en prod : il part à la pose)** : une paire constante sur ses semaines communes est
+NON INTERPRÉTABLE et nommée — `flach: [{ nr, n }]`, à l'écran « nicht auswertbar, Verlauf gleichbleibend: Nachgewiesen
+(6 gemeinsame Wochen) » ; si aucune paire n'est mesurable, rien n'est mesuré (gemessen: false, grund « flach », la liste
+écrite « angenommen »). Les autres résultats AN ne changent pas (pas de champ `flach` sans paire plate). AUS : à l'octet
+(empreinte md5 de 5 cas relevée sur la base). Retour arrière : clé AUS, comme ci-dessus.

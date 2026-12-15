@@ -14,7 +14,7 @@ import { tt } from "../../../i18n.js";
 import { gliedAnzeige } from "../leitstand/kette.js";
 import { Teil } from "../premium/leitstandBausteine.jsx";
 import { Zp, ZpKette } from "../premium/Teile.jsx";
-import { std } from "../premium/zahlen.js";
+import { std } from "../premium/zahlen.js"; import { pruefenAn, pw, mitPruefen, passageText, verlustText, unterSollText } from "../../../lib/hotfixPruefenStattVerlust1215.js";
 
 // Sur la feuille de ZpKette (premium/stil.js l.49-66 et 176-185, intouchée) : le trait d'un maillon part à 17 px du centre
 // de la pastille d'avant et s'arrête à 17 px du centre de la sienne, à 21 px du haut (≤ 560 : 15 px, 19 px). La pointe se
@@ -48,8 +48,8 @@ export function dGlieder(kette, soll = {}, offen = null, setOffen = () => {}) {
   return kette.glieder.map((g) => {
     const so = soll[g.nr];
     const stand = !g.gemessen ? "ungemessen" : kette.engpass === g.nr ? "gefahr" : g.nr > 1 && g.verlust ? "warn" : "ok";
-    const oa = g.offen > 0 ? gliedAnzeige(g, fmt) : null;
-    const fuss = !g.gemessen ? "" : g.nr === 1 ? (g.geschaetzt ? tt("geschätzt") : "") : oa ? tt(oa.fuss) : g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust");
+    const oa = g.offen > 0 ? mitPruefen(gliedAnzeige(g, fmt), g, fmt) : null;
+    const fuss = !g.gemessen ? "" : g.nr === 1 ? (g.geschaetzt ? tt("geschätzt") : "") : oa ? tt(oa.fuss) : g.verlust ? (pruefenAn() ? passageText(g, fmt) : `− ${fmt(g.verlust)}`) : tt(pw("ohne Verlust"));
     return {
       id: g.key, nr: g.nr, name: tt(g.label), stand, gross: oa ? fmt(oa.wert) : g.gemessen ? fmt(g.wirksam) : null, fuss, fussTon: oa && g.nr > 1 ? oa.ton : g.gemessen && g.nr > 1 ? (g.verlust ? "gefahr" : "ok") : undefined,
       offen: offen === g.nr, onClick: () => { setOffen(offen === g.nr ? null : g.nr); },
@@ -69,7 +69,7 @@ export function KetteKopf({ kette, soll = {}, offen = null, setOffen = () => {},
   const gl = dGlieder(kette, soll, offen, setOffen);
   const pastillen = gl.map((g) => (g.nr > 1 ? { ...g, fuss: "" } : g));   // la perte du passage passe sur la flèche
   const engpass = kette.engpass ? kette.glieder[kette.engpass - 1] : null;
-  const legende = engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · − ${fmt(kette.engpassLuecke != null ? kette.engpassLuecke : engpass.verlust)}${kette.engpassLuecke != null ? ` ${tt("unter Soll")}` : ""}` : tt("engpassLuecke" in kette ? "Kein Glied liegt unter seinem Soll." : "Kein Glied verliert Stunden.");
+  const legende = engpass ? `${tt("Engpass")}: ${engpass.nr}. ${tt(engpass.label)} · ${pruefenAn() ? (kette.engpassLuecke != null ? unterSollText(kette.engpassLuecke, tt(engpass.label), fmt) : verlustText(engpass, fmt, kette.glieder[engpass.nr - 2])) : `− ${fmt(kette.engpassLuecke != null ? kette.engpassLuecke : engpass.verlust)}${kette.engpassLuecke != null ? ` ${tt("unter Soll")}` : ""}`}` : tt("engpassLuecke" in kette ? "Kein Glied liegt unter seinem Soll." : pw("Kein Glied verliert Stunden."));
   const og2 = og ? gl[og.nr - 1] : null;
   return (
     <section className="zpl-karte zkk" aria-label={tt("Die sieben Glieder")} data-anker="zwilling.leitstand.kette" data-kopf="">

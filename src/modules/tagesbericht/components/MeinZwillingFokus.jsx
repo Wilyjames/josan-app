@@ -14,8 +14,8 @@
 //  Les gestes : ceux d'hier (passés par MeinZwilling.jsx ; netz_schritt_erledigt). Styles : CE composant (préfixe tb-mzf-,
 //  jetons --tbd-*), rendus avec lui, donc seulement sous la clé.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js"; import { lesbarAn } from "../../../lib/lesbarErledigt1215.js";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { tt } from "../../../i18n.js"; import { lesbarAn, mzRuheTitel, mzRuheSatz, ohneAbo } from "../../../lib/lesbarErledigt1215.js"; import { zustandAn, zustandStand, zustandVersion, zustandAbonnieren } from "../../zwillingZustand/zustand.js"; import { conceptResteAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { gemeinsamOffen } from "../../zwillingRegler/conceptReste/EinZustand.jsx";
 import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
 import StartIcon from "../../smart/components/StartIcon.jsx";
 import { tagLang } from "../meinZwillingTag.js";
@@ -172,7 +172,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
   const michVertreten = liste(v.mich_vertreten);
   const quittiert = liste(d && d.auftraege).filter((a) => a.empfang && a.empfang.art).length;
   const sperre = laeuft || netzLaeuft;
-  const datumText = tagLang(tag);
+  const datumText = tagLang(tag); useSyncExternalStore(lesbarAn() ? zustandAbonnieren : ohneAbo, zustandVersion, zustandVersion); const gemeinsam = lesbarAn() && conceptResteAn() && zustandAn() ? (gemeinsamOffen(zustandStand()) || undefined)?.length : null;
 
   const kopf = (
     <header className="tb-mzf-kopf" data-anker="mein-zwilling.kopf">
@@ -304,8 +304,8 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       return wurzel(
         <>
           {hinweise}
-          <FokusRuhe anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} titel={tt(ohneFunktion ? "Heute nichts für dich" : MZF_RUHE_TITEL)}
-            satz={tt(ohneFunktion ? leerText : MZF_RUHE_SATZ)} zusatz={quittiert ? <p className="tb-mzf-meta">{quittiert} {tt("Auftrag/Aufträge übernommen")}</p> : null} />
+          <FokusRuhe anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} titel={tt(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam))}
+            satz={tt(ohneFunktion ? leerText : mzRuheSatz(MZF_RUHE_SATZ, gemeinsam))} zusatz={quittiert ? <p className="tb-mzf-meta">{quittiert} {tt("Auftrag/Aufträge übernommen")}</p> : null} />
           {neben}{vertretungLeer}
         </>,
         { "data-leer": "ja" },
@@ -314,9 +314,9 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
     return wurzel(
       <>
         {hinweise}
-        <section className="tb-mzf-ruhe" data-anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} aria-label={tt(ohneFunktion ? "Heute nichts für dich" : MZF_RUHE_TITEL)}>
+        <section className="tb-mzf-ruhe" data-anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} aria-label={tt(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam))}>
           <span className="tb-mzf-ruhe-ikon"><StartIcon name="kreishaken" groesse={30} /></span>
-          <div><h3>{tt(ohneFunktion ? "Heute nichts für dich" : MZF_RUHE_TITEL)}</h3><p>{tt(ohneFunktion ? leerText : MZF_RUHE_SATZ)}</p>
+          <div><h3>{tt(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam))}</h3><p>{tt(ohneFunktion ? leerText : mzRuheSatz(MZF_RUHE_SATZ, gemeinsam))}</p>
             {quittiert ? <p className="tb-mzf-meta">{quittiert} {tt("Auftrag/Aufträge übernommen")}</p> : null}</div>
         </section>
         {neben}{vertretungLeer}

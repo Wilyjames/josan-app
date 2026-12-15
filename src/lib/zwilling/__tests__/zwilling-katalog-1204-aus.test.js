@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import process from "node:process";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { SZENEN, RENDER, KATALOG_1204_SCHALTER_NAME } from "./_katalog-1204-szenen.js";
 import { KATALOG_1204_SCHALTER, katalog1204Gebaut, katalogQuelle } from "../katalog.js";
 
@@ -20,7 +20,9 @@ const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 const AUS = [undefined, "aus", "AN", "true", "", "ein"];
 const karte = (w) => (w === undefined ? {} : { [KATALOG_1204_SCHALTER]: w });
 
-describe("zwilling:katalog_1204 — AUS = la base 05c911c11 à l'octet", () => {
+describe("zwilling:katalog_1204 — AUS = la base 05c911c11 à l'octet", () => {   // Z (15.12, comme FUSION 7773d79c84) : horloge FIGÉE au 04.12.2026 12:00Z — le rendu qv2_leitung_tab trie par âge relatif à « maintenant » ; depuis le 15.12 l'ordre change (rouge sans changement de corps) ; assertions et fixtures inchangées
+  beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-04T12:00:00Z")); });
+  afterAll(() => { vi.useRealTimers(); });
   it("la clé, et l'empreinte prise sur la base", () => {
     expect(KATALOG_1204_SCHALTER).toBe("zwilling:katalog_1204");
     expect(KATALOG_1204_SCHALTER_NAME).toBe(KATALOG_1204_SCHALTER);
