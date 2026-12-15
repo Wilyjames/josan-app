@@ -19,7 +19,7 @@ Statuts : **bewegt** = programmé et vérifié dans la maquette · **gestrichelt
 | La flèche du Soll d'un zoom à l'autre | « ↓ Soll » entre deux boutons (masquée à 390 faute de place) | bewegt |
 | Chaque zoom affiche son temps mort | `ZS.TEMPO[i].totzeit()` dans l'infobulle du bouton (« bis zur Messung ») ; pas sur le bouton (mot interdit sur les tuiles) | bewegt |
 | Grammaire du mouvement | légende « Die Sprache der Stadt » (inchangée) ; nouvel effet `rueck` (arc bleu + lumières qui remontent) | bewegt |
-| Téléphone : le même graphique, qu'on agrandit du doigt | 3D par défaut à 390 si WebGL et sans reduced-motion ; pinch testé (distance 46,7 → 17,9) ; appui long = menu | bewegt |
+| Téléphone : le même graphique, qu'on agrandit du doigt | 3D par défaut à 390 si WebGL et sans reduced-motion ; pinch testé (distance 50,8 → 28,3) ; appui long = menu | bewegt |
 | Immobile si l'appareil le demande | reduced-motion → plan 2D par défaut, caméra sans vol, « Warum? » sans pas à pas ; garde-fou fps < 30 inchangé | bewegt |
 | Plan 2D sans chevauchement à 390 | noms placés sans collision (dessus, dessous, droite, gauche) ; mesuré : 30 noms, 0 chevauchement | bewegt |
 
@@ -39,7 +39,7 @@ Statuts : **bewegt** = programmé et vérifié dans la maquette · **gestrichelt
 | Umsetzung | `schritt.` `schutz.` `phase.` `korr.` `audit.` `boulevard` | aus | bewegt |
 | toujours visible | `zw.` `rk.` `faehig.` `regler.` `kachel.` `motor.` `soll.` `sicht.` `plan.` `ww.` | — | bewegt (choix : la tour reste au centre) |
 
-Mesuré (couches du 14.12) : 122 étiquettes visibles avec les 4 Ebenen par défaut, 317 avec les 10, `g3` masquée quand « Kette » est éteinte. `info().ebene` d'une couche l'emporte sur le tableau.
+Mesuré (couches du 15.12, 07:30) : 192 étiquettes visibles avec les 4 Ebenen par défaut, 471 avec les 10, 408 sans « Kette », `g3` masquée quand « Kette » est éteinte. `info().ebene` d'une couche l'emporte sur le tableau.
 
 ## §F — Les clics
 

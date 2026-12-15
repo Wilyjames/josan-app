@@ -326,10 +326,12 @@ window.ZS = (() => {
   // 3 Profil · Tag (un bâtiment), 4 Schicht · Stunde (un convoi). `abstand` force une distance (premier clic : ≈ 20).
   const ABSTAND = { 1: 128, 2: 66, 3: 34, 4: 15 };
   // cadre la caméra DEVANT la vie intérieure (boîte de innenGruppe) : vue de face (+z), un peu en hauteur
-  function innenRahmen(minAbstand = 0) {
+  function innenRahmen(minAbstand = 0, versatz = 0) {
     const box = innenGruppe && innenGruppe.userData.box; if (!box || !camera) return false;
     const c = box.getCenter(new (T().Vector3)()), g = box.getSize(new (T().Vector3)());
-    const d = Math.max(minAbstand, 1.5 * Math.max(g.x, g.y * 1.3, g.z * 0.8) / (2 * Math.tan((camera.fov * Math.PI) / 360)), 12);
+    const d = Math.max(minAbstand, Math.min(34, 1.3 * Math.max(g.x, g.y * 1.3, g.z * 0.8) / (2 * Math.tan((camera.fov * Math.PI) / 360))), 12);   // ≤ 34 : on reste près
+    const ak = innenGruppe.userData.anker; if (ak) { c.x = ak.x; c.z = Math.max(ak.z, Math.min(c.z, ak.z + 3)); }   // centré sur l'élément, la boîte ne règle que la hauteur et la taille
+    c.x -= versatz * d;   // versatz > 0 : l'élément apparaît à droite (la carte occupe la gauche)
     fliegen(c.clone().add(new (T().Vector3)(0, d * 0.35, d * 0.94)), c); return true;
   }
   function zoom(stufe, punkt, abstand) {
@@ -410,7 +412,7 @@ window.ZS = (() => {
     let box = null;
     if (gebaut) { innenGruppe.updateMatrixWorld(true); box = new (T().Box3)().setFromObject(innenGruppe); if (box.isEmpty()) box = null; }
     if (p) { const r = ring(p.x, p.z, 2.2, "gold"); r.position.y = 0.09; innenGruppe.add(r); }   // l'anneau doré : « ouvert »
-    innenGruppe.userData.box = box;
+    innenGruppe.userData.box = box; innenGruppe.userData.anker = p ? p.clone() : null;
     innenGruppe.traverse((x) => { x.userData.immer = true; });
     return gebaut;
   }

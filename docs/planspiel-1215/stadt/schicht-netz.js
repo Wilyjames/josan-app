@@ -351,7 +351,7 @@
   }
   const TER = { x0: 58, w: 41, z0: 72.6, d: 8.8, zHaus: 80.0 };
   const terX = (i) => TER.x0 + 2.6 + i * 5.95;
-  const ZORT = { "netz.motor": [-13.6, 45.2], "netz.pult": [-16.6, 49.6], "netz.rechnen": [-11.0, 49.6], "netz.lernen": [-16.6, 54.4], "netz.schirme": [-11.0, 54.4] };
+  const ZORT = { "netz.motor": [-22.6, 45.2], "netz.pult": [-25.6, 49.6], "netz.rechnen": [-19.0, 49.6], "netz.lernen": [-25.6, 54.4], "netz.schirme": [-19.0, 54.4] };
   function starterX(s) { const gleich = N.start.filter((x) => x.ablauf === s.ablauf); return 2.4 + gleich.indexOf(s) * 1.5; }
   function bOrt(o) { const [r, v] = o; return r === "h" ? [v, -6] : r === "r" ? [106, v] : r === "f" ? [v, 70] : [-6, v]; }
   let PLAN = null;
@@ -673,13 +673,14 @@
     const { x0, w, z0, d } = TER;
     add(G, Z.boden(x0, z0, w, d, "#18211D"), "ter");
     add(G, linie([[x0, z0], [x0 + w, z0], [x0 + w, z0 + d], [x0, z0 + d], [x0, z0]].map((p) => new (T().Vector3)(p[0], 0.05, p[1])), "zw-gold", 0.6), "ter");
-    add(G, lab(`Terrain · Mitarbeiter-App${katZeile(A, "terrain")}`, x0 + w / 2, 0.3, z0 + d + 1.2, { k: "ter", lod: 1, cls: "gross" }), null);
+    add(G, lab("Terrain · Mitarbeiter-App", x0 + w / 2, 0.3, z0 + d + 1.2, { k: "ter", lod: 1, cls: "gross" }), null);
+    add(G, lab(`7 Module · Personen gezählt, nie genannt${katZeile(A, "terrain")}`, x0 + w / 2, 0.2, z0 + d + 2.6, { k: "ter", lod: 3, cls: "t" }), null);
     // 7 Modulhäuser mit Lampe (gold = programmiert)
     const lamp = new (T().InstancedMesh)(new (T().SphereGeometry)(0.2, 10, 8), Z.mat(Z.farbe("zw-gold"), { leucht: Z.farbe("zw-gold"), leuchtStaerke: 1.3 }), TERRAIN.length); const m4 = new (T().Matrix4)();
     TERRAIN.forEach((m, i) => {
       const x = terX(i); add(G, haus2(x, TER.zHaus, 4.6, 1.3, 1.1, "verwaltung"), m.id);
       m4.makeTranslation(x + 1.7, 1.55, TER.zHaus); lamp.setMatrixAt(i, m4);
-      add(G, lab(esc(m.t), x, 0.2, TER.zHaus + 1.05, { k: m.id, lod: 3, cls: "klein" }), null);
+      add(G, lab(umbruch(m.t, 13), x, 0.2, TER.zHaus + 1.05, { k: m.id, lod: 3, cls: "klein" }), null);
     });
     lamp.instanceMatrix.needsUpdate = true; Z.tick((dt, t) => { lamp.material.emissiveIntensity = 0.9 + 0.5 * Math.abs(Math.sin(t * 1.1)); }); add(G, lamp, "ter");
     // Personen : ein Punkt je Person mit Schicht am Mo 14.12. (Übungswelt W11), grün = bestätigt, orange = noch nicht
@@ -701,7 +702,7 @@
       const v = u < 0.4 ? 0 : u < 0.6 ? (u - 0.4) / 0.2 : u < 0.9 ? 1 : 1 - (u - 0.9) / 0.1;
       m4.makeTranslation(von.x + (nach.x + 0.4 - von.x) * v, 0.25 + Math.sin(v * Math.PI) * 0.8, von.z + (nach.z + 0.4 - von.z) * v); pim.setMatrixAt(wer, m4); pim.instanceMatrix.needsUpdate = true; };
     setz(1); Z.tick((dt, t) => setz(t));
-    add(G, lab(zeile("„Kann nicht mitfahren“", "Licht steigt · Gruppe neu"), von.x, 2.2, von.z, { k: "ter.fg", lod: 3, cls: "blau" }), null);
+    add(G, lab(zeile("„Kann nicht mitfahren“", "Licht steigt · Gruppe neu"), von.x + 1.5, 3.4, von.z + 1.2, { k: "ter.fg", lod: 3, cls: "blau" }), null);
   }
 
   // ======================================================================
@@ -766,8 +767,8 @@
   //  Netz-Zentrale (West) : Motor 15 Min., Pult, Rechenwerk, Lernen, Schirme
   // ======================================================================
   function zentraleBauen(A, G) {
-    add(G, Z.boden(-19.4, 42.8, 11.2, 14.2, "#141B24"), "netz.schirme");
-    add(G, lab("Netz-Zentrale", -13.8, 0.3, 58.4, { k: "netz.motor", lod: 2, cls: "gross" }), null);
+    add(G, Z.boden(-28.4, 42.8, 12.2, 14.2, "#141B24"), "netz.schirme");
+    add(G, lab("Netz-Zentrale", -22.3, 0.3, 58.4, { k: "netz.motor", lod: 2, cls: "gross" }), null);
     // Motor : Uhr mit Zeiger + Lichtpuls quer durch das Netz
     { const g = new (T().Group)(); const [x, z] = ZORT["netz.motor"];
       const ring = new (T().Mesh)(new (T().TorusGeometry)(1.0, 0.09, 8, 32), Z.mat(Z.farbe("zw-gold"), { leucht: Z.farbe("zw-gold"), leuchtStaerke: 1.2, metall: 0.5 })); ring.position.set(x, 1.4, z); g.add(ring);
