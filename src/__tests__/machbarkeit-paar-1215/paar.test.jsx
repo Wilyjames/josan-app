@@ -279,3 +279,40 @@ describe("complément (audit AUTO-LN) : trois Kästen, le déficit jour par jour
     expect([lauf(true).defizit, lauf(true).ton]).toEqual([1, "gefahr"]);
   });
 });
+
+describe("sha suivant (DOK 15.12) : le motif Material dit la vraie cause ; le singulier sur la carte Abdeckung", () => {
+  const mat = (r) => r.zeilen.find((z) => z.art === "material");
+  const doppelt = () => { const x = musterstadt(); x.weeks[0].blocks[0].mat = []; x.auftrag.material = [{ name: "Funkgerät", menge: 2 }, { name: "Funkgerät", menge: 2 }]; return x; };
+  it("AUS : le motif d'aujourd'hui, inchangé (« gebunden »)", () => {
+    karte(false);
+    karte(true); const gebunden = mat(machbarkeit(musterstadt())).text; karte(false);
+    expect(mat(machbarkeit(musterstadt())).text).toBe(gebunden);
+    expect(gebunden).toBe("Ein erwartetes Gerät ist bereits anderweitig gebunden");
+  });
+  it("AN : stock trop petit → « 4 gebraucht, 2 frei — 2 fehlen (je Nacht) », pas « gebunden »", () => {
+    karte(true);
+    expect(mat(machbarkeit(doppelt())).text).toBe("4 gebraucht, 2 frei — 2 fehlen (je Nacht)");
+  });
+  it("AN : vraiment pris ailleurs (le stock suffirait) → le motif « gebunden » reste", () => {
+    karte(true);
+    const m = mat(machbarkeit(musterstadt()));
+    expect(m.status).toBe(ZEILEN_STAND.LUECKE);
+    expect(m.text).toBe("Ein erwartetes Gerät ist bereits anderweitig gebunden");
+  });
+  const mo = () => { const h0 = new Date(); return new Date(Date.UTC(h0.getFullYear(), h0.getMonth(), h0.getDate() + 7 - ((h0.getDay() + 6) % 7))); };
+  function prog() {   // lundi : 2 SA demandés ; une seule personne SA, sans réponse → 1 Schichttag sûrement sans personne, 1 Person
+    const m = mo(); const iso0 = m.toISOString().slice(0, 10);
+    return { weeks: [{ tag: "x", monday: m.toISOString(), blocks: [kasten("A", 0, "22:00-06:00", ["150 SA"]), kasten("B", 0, "22:00-06:00", ["150 SA"])] }], sd: { mitarbeiter: [{ id: "ma-a", name: "A. Muster" }] },
+      verf: { "ma-a": { [iso0]: "" } }, antraege: [], schulungen: [], maDokumente: [], dokumentTypen: [],
+      qualis: [{ id: "q1", maId: "ma-a", name: "Sakra-Schein", ablauf: "2030-01-01" }], horizontKW: 2, jetzt: new Date() };
+  }
+  const kacheln = () => abdeckungBefund({ abdeckung: abdeckung4Wochen(bedarfsprognose(prog())) }).zahlen.map((z) => [z.n, z.text]);
+  it("AUS : « 1 Schichttage … », « 1 Personen … » (aujourd'hui)", () => {
+    karte(false, { "hotfix:abdeckung_1214": "an" });
+    expect(kacheln()).toEqual([[1, "Schichttage ohne Person"], ["1 von 1", "Wochen mit Lücken"], [1, "Personen ohne Rückmeldung zur Verfügbarkeit"]]);
+  });
+  it("AN : « 1 Schichttag ohne Person », « 1 Person ohne Rückmeldung zur Verfügbarkeit »", () => {
+    karte(true, { "hotfix:abdeckung_1214": "an" });
+    expect(kacheln()).toEqual([[1, "Schichttag ohne Person"], ["1 von 1", "Wochen mit Lücken"], [1, "Person ohne Rückmeldung zur Verfügbarkeit"]]);
+  });
+});

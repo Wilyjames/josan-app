@@ -12,7 +12,7 @@
 //  elle est « nicht gemessen » ou « noch nicht geprüft ».
 //  Appelée par `abdeckungBefund` (appZwilling.js) seulement sous la clé ; AUS : jamais appelée.
 // ============================================================
-import { funktionsName } from "../../../lib/funktionen.js";
+import { funktionsName } from "../../../lib/funktionen.js"; import { paarAn } from "../../../lib/zwilling/paar1215.js";
 
 const plural = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const schichttage = (n) => plural(n, "Schichttag", "Schichttage");
@@ -113,11 +113,11 @@ export function abdeckungBefund1214({ abdeckung = null, oeffnen = null } = {}, {
     titel,
     sub: `Was der Plan braucht, verglichen mit den Personen, die in der Woche arbeiten können.${fehlend.length ? ` Nicht gelesen: ${fehlend.join(", ")} — die Abdeckung ist teilweise gemessen.` : ""}`,
     zahlen: [
-      { n: fehlt, text: "Schichttage ohne Person", ton: fehlt ? "rot" : "ok", anker: "zwilling.plan-abdeckung-luecken", ...zuPlan },
+      { n: fehlt, text: paarAn() && fehlt === 1 ? "Schichttag ohne Person" : "Schichttage ohne Person", ton: fehlt ? "rot" : "ok", anker: "zwilling.plan-abdeckung-luecken", ...zuPlan },
       { n: `${offen.length} von ${wochen.length}`, text: "Wochen mit Lücken", ton: offen.length ? "orange" : "ok", anker: "zwilling.plan-abdeckung-wochen", ...zuPlan },
       verfNichtGelesen
         ? { n: "–", text: "Personen ohne Rückmeldung zur Verfügbarkeit", ton: "info", anker: "zwilling.plan-abdeckung-rueckmeldung", title: "Verfügbarkeit nicht gelesen.", liste: [] }
-        : { n: ohneListe.length, text: "Personen ohne Rückmeldung zur Verfügbarkeit", ton: ohneListe.length ? "orange" : "ok", anker: "zwilling.plan-abdeckung-rueckmeldung",
+        : { n: ohneListe.length, text: paarAn() && ohneListe.length === 1 ? "Person ohne Rückmeldung zur Verfügbarkeit" : "Personen ohne Rückmeldung zur Verfügbarkeit", ton: ohneListe.length ? "orange" : "ok", anker: "zwilling.plan-abdeckung-rueckmeldung",
           title: ohneListe.length ? "Zeigt die Personen ohne Rückmeldung" : "Alle haben sich gemeldet",
           liste: ohneListe.map((p) => ({ key: p.k, text: p.name, klein: plural(p.tage.length, "Tag", "Tage") + " ohne Rückmeldung" })), listeLabel: "Personen ohne Rückmeldung zur Verfügbarkeit" },
     ],

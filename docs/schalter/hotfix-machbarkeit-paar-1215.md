@@ -28,6 +28,14 @@
    („Funkgerät: 2, Funkgerät: 2“ bei 2 frei → fehlen 2); je Nacht „fehlen n“. Bei der Eingabe nennt die Karte doppelte
    Zeilen und bietet „Zeilen zusammenführen“ (Mengen addiert) vor dem Prüfen an.
 
+4. **Begründungen, die stimmen** (Nachtrag 15.12): die Zeile Material nennt die wahre Ursache — reicht der nutzbare
+   Bestand nicht, heißt es „4 gebraucht, 2 frei — 2 fehlen (je Nacht)“; „Ein erwartetes Gerät ist bereits anderweitig
+   gebunden“ steht nur noch, wenn der Bestand reichen würde und Ausgaben anderswo ihn binden. Die Abdeckungs-Karte sagt
+   im Singular „1 Schichttag ohne Person“, „1 Person ohne Rückmeldung zur Verfügbarkeit“.
+   - Der Hintergrund der Karte „Machbarkeit prüfen“ ist in der App durchgehend (Ergebnis-Tabelle in derselben Karte,
+     auch bei 390); der Bruch auf den früheren Aufnahmen kam aus der Aufnahme selbst (`.app-bg::after` fest auf
+     Bildschirmhöhe, Ganzseiten-Aufnahme). Kein Layout-Eingriff; Aufnahmen jetzt mit Fensterhöhe = Seitenhöhe.
+
 ## Was AN NICHT ändert
 
 - Keine Schreibung, kein Plan wird verändert (`schreibt: false`); die Ausschlüsse je Person (abwesend, Nachweis, Schein,
@@ -38,4 +46,5 @@
 
 - src/__tests__/machbarkeit-paar-1215/paar.test.jsx (25 Tests; auf 7596edb5c0 mit nur den neuen Dateien: 14 rot, 11 grün — rot sind alle AN-Fälle, grün die AUS-Pins und reinen Funktionen).
 - src/lib/zwilling/__tests__/creneau-commun-1215.test.js (Bank von AUTO-LN, Assertionen unverändert; hier nur der Schlüssel gesetzt): auf 7596edb5c0 3 von 3 rot, danach grün. Ohne Schlüssel bleibt sie rot — AUS ist heute.
+- Nachtrag: dieselbe Bank, 30 Tests; auf der Basis 9c9396ede7 rot: die 2 AN-Fälle (Material-Begründung, Singular), grün: die AUS-Pins und der echte „gebunden“-Fall. Aufnahmen: docs/captures/machbarkeit-paar-1215-b/ (echter Ablauf, „Machbarkeit prüfen“ geklickt).
 - UTC und Europe/Berlin. Aufnahmen: docs/captures/machbarkeit-paar-1215/ (Diese Woche prüfen, Machbarkeit, Abdeckung, Vorausblick; AUS/AN, 390/1440, hell/dunkel).

@@ -77,7 +77,7 @@ import { clean, namensSchluessel, gleicherName, arbzgHinweise, splitUhrzeit, eur
 import { funktionsCode, funktionsKuerzel } from "../funktionen.js";
 import { netMinutes, statusWirkung } from "../lohn.js";
 import { arbzgMap, qualifikationFuer } from "../planungsAssistent.js";
-import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js"; import { paarAn, materialGruppieren, unterkunftNaechte } from "./paar1215.js";
+import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js"; import { paarAn, materialGruppieren, unterkunftNaechte, materialGrund1215 } from "./paar1215.js";
 import { maPlanbar } from "../../modules/verwaltung/logic.js";
 import { abwesenheitAm, schulungAm } from "../../modules/einsatzsteuerung/logic.js";
 import { preisVon } from "../../modules/projekte/logic.js";
@@ -594,7 +594,7 @@ function materialZeile({ auftrag, weeks, material, nachtListe, baustelle }) {
   }
   const status = gebunden ? ZEILEN_STAND.LUECKE : (unbekannt ? ZEILEN_STAND.NICHT_BEURTEILBAR : ZEILEN_STAND.GEDECKT);
   return { art: "material", status,
-    text: gebunden ? MACHBARKEIT_TEXT.MAT_GEBUNDEN : (unbekannt ? MACHBARKEIT_TEXT.MAT_UNBEKANNT : MACHBARKEIT_TEXT.MAT_FREI),
+    text: gebunden ? (paarAn() ? materialGrund1215(positionen, MACHBARKEIT_TEXT.MAT_GEBUNDEN) : MACHBARKEIT_TEXT.MAT_GEBUNDEN) : (unbekannt ? MACHBARKEIT_TEXT.MAT_UNBEKANNT : MACHBARKEIT_TEXT.MAT_FREI),
     positionen };
 }
 
