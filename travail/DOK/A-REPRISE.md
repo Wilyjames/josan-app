@@ -11,7 +11,7 @@ Je retire donc de la page toutes les sections en listes et en tableaux : Abläuf
 
 - C'est LA maquette à faire maintenant. Elle REMPLACE les pages en listes et en tableaux des concepts précédents.
 - Les données viennent uniquement de l'existant. Un clic ouvre l'écran existant. Les chiffres sont justes (méthode de l'entrée 03:45Z).
-- Temps annoncé à la propriétaire : maquette 1 jour ; dans l'app, 3 à 5 jours avec agents en parallèle :
+- Temps annoncé à la propriétaire (revu à 04:25Z) : environ 3 JOURS EN TOUT. Jour 1 : le graphique dessiné et animé, montré. Jours 2-3 : dans l'app avec les vrais chiffres, puis en prod. Les écrans de simulation existent déjà : on n'y touche pas, le graphique les ouvre. Avec agents en parallèle :
   - le graphisme ;
   - le branchement des sources : Kette, dossiers d'Abläufe, signaux, état des organes, Abteilungen ;
   - la vérification des chiffres, les captures en clair et en sombre, la pose.
