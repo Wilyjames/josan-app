@@ -1,5 +1,13 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 04:15Z — PRÉCISION DE LA PROPRIÉTAIRE SUR LE PLANSPIEL : « seulement un schéma interactif »
+- Elle veut UN SCHÉMA INTERACTIF qui représente le Zwilling déjà programmé, en tenant compte de TOUT ce qui est programmé. Son modèle visuel est sa maquette d'exemple : un réseau de lignes et de points, des couleurs d'état (Couvert / À confirmer), une bascule Réseau / Dépendances, une ligne du temps 16:00 → 17:00.
+- Elle ne comprend pas « plusieurs semaines ». Estimation revue par DOK : **environ 1 semaine** avec agents en parallèle, **maquette en 1 jour**.
+  - Le schéma LIT les moteurs existants : statuts, chiffres, Abläufe, profils, modules, chaînes.
+  - Pour agir ou simuler, chaque point OUVRE l'écran existant (Regler, Ersatz, Machbarkeit, Durchspielen…). On ne redessine pas les simulations dans le schéma.
+  - Ce qui faisait 3 semaines est retiré : refaire les simulations en animation dans le schéma, une version téléphone complète à part, une validation mode par mode.
+- Ce qui reste incompressible : brancher chaque famille de sources (un agent par famille, en parallèle), et vérifier que chaque chiffre du schéma = son écran d'origine.
+
 ## 15.12 04:05Z — RUHE : C'EST À TOI de lancer l'agent (DOK n'avait pas à lancer l'agent ; sa session RUHE n'a pas pu être arrêtée d'ici)
 - La propriétaire n'avait pas demandé à DOK de lancer l'agent lui-même. DOK n'a pas pu arrêter sa session RUHE (session_01XpNVG5ory4PLU5UJiZsPvn). Ignore la branche z1/ruhe-1215 si elle existe.
 - **Ses exigences, mot pour mot, et SEULEMENT elles** :
