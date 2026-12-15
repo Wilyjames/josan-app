@@ -14,7 +14,7 @@
 //    (« nicht gemessen », jamais un taux inventé).
 // ============================================================
 const num = (x) => (x == null || x === "" || !Number.isFinite(Number(x)) ? null : Number(x));
-const R3 = (x) => Math.round(x * 1000) / 1000;
+const R3 = (x) => Math.round(x * 1000) / 1000; import { wirkungDatumAn, querwirkungDatiert } from "../q6/wirkungDatum.js";
 const median = (l) => { const s = [...l].sort((a, b) => a - b); if (!s.length) return null; const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const isoOk = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ""));
 
@@ -71,7 +71,7 @@ export function prognoseKorrigiert(stunden, glied) {
  * (anteileAusHistorie : { [nr]: [part…] }, les plus anciennes d'abord ; le maillon 1 vaut 1).
  */
 export function querwirkung(anteile = {}, g) {
-  const reihe = (nr) => (nr === 1 ? null : (Array.isArray(anteile[nr]) ? anteile[nr] : []));
+  if (wirkungDatumAn()) return querwirkungDatiert(anteile, g, { median, R3 }); const reihe = (nr) => (nr === 1 ? null : (Array.isArray(anteile[nr]) ? anteile[nr] : []));
   const out = {};
   for (let j = g + 1; j <= 7; j += 1) {
     const rj = reihe(j);
