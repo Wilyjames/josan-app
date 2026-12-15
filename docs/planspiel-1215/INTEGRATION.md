@@ -1,5 +1,7 @@
 # Planspiel 1215 — intégration dans l'app (contrat commun des agents)
 
+**À lire d'abord : `docs/planspiel-1215/SOURCES.md`** (décisions de la Chefin, concept, maquette, fond V23, canal de communication). Le concept complet est dans `docs/planspiel-1215/konzept/`.
+
 Base : prod **6346443653**. Clé : **`concept:planspiel_1215`**, AUS par défaut. Clé AUS = app identique à l'octet.
 Maquette validée par la Chefin : branche `reprise/planspiel-maquette-1215` (V23), lisible avec `git show origin/reprise/planspiel-maquette-1215:<chemin>`.
 La pose (staging → prod → clé, contrôle de paie avant et après) est faite par REPRISE seule. Aucun agent n'écrit en staging ni en prod.
