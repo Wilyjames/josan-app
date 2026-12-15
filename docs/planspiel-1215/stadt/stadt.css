@@ -162,12 +162,22 @@ body:has(.zw-buehne[data-essenz="1"]) .zw-steuer{display:none}
 .e2-svg .e2-rk,.e2-svg .e2-al{display:none}.e2-svg.bw-alles .e2-al{display:block}.e2-svg.bw-alles #e2-knoten>g,.e2-svg.bw-alles .e2-bau,.e2-svg.bw-alles #e2-stunden{display:none}.e2-svg.bw-alles .e2-netz{opacity:.12}
 .e2-zeile:hover .e2-karte,.e2-zeile:focus-visible .e2-karte{fill-opacity:1;fill:#16344A;stroke:none}
 @media (min-width:48.0625rem){.e2-alles{display:none!important}}@media (max-width:48rem){.e2-svg .e2-al{display:none!important}}.e2-zst{pointer-events:none}.e2-dreh{animation:e2-dreh 9s linear infinite}@keyframes e2-dreh{to{stroke-dashoffset:-432}}.e2-svg.fokus #e2-verkehr{opacity:.4}.e2-svg.bw-regelkreis #e2-verkehr,.e2-svg.bw-alles #e2-verkehr{display:none}
-.e2-svg.bw-stunden .e2-l-ring,.e2-svg.bw-stunden .e2-k-abt,.e2-svg.bw-stunden .e2-bau{opacity:.28}
+.e2-svg.bw-stunden .e2-l-ring,.e2-svg.bw-stunden .e2-bau{opacity:.28}.e2-svg.bw-stunden .e2-k-abt{opacity:0;pointer-events:none}
+.e2-stadt{filter:brightness(.74) saturate(.92)}.e2-quer{cursor:pointer}
+/* Einstellen : le réglage dans le panneau */
+.es-st-r{display:flex;align-items:center;gap:.5rem}.es-st-r b{flex:1;text-align:center;font-size:var(--fs-xl,1.375rem);font-weight:800;color:#FFFFFF;padding:.5rem;border-radius:.75rem;background:rgba(255,210,122,.08);border:1px solid rgba(255,210,122,.35)}
+.es-ui .es-liste .es-st-r button{flex:none;width:3rem;min-height:3rem;justify-content:center;font-size:1.375rem;font-weight:700}
+.es-st-s{display:grid;grid-template-columns:1fr;gap:.25rem}.es-st-s.zwei{grid-template-columns:1fr 1fr}.es-st-s button b{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:var(--fs-xs,.75rem)}
+.es-ui .es-liste .es-st-s button[aria-pressed="true"]{background:rgba(255,210,122,.16);border-color:rgba(255,210,122,.6);color:#FFFFFF}.es-st-s.zwei button{justify-content:center}
+.es-st-nein{margin:0;padding:.5rem .625rem;border-radius:.625rem;background:rgba(255,90,78,.1);border:1px solid rgba(255,90,78,.4);color:#FFD9D5;font-size:var(--fs-xs,.75rem);line-height:1.45}
+.es-al-z span b{display:block;color:#FFFFFF;font-size:var(--fs-sm,.875rem)}
+.es-st-v{display:grid;gap:.125rem;padding:.5rem .625rem;border-radius:.625rem;background:rgba(255,255,255,.04);border:1px solid rgba(160,215,235,.1);font-size:var(--fs-xs,.75rem);color:#9FB6C6}.es-st-v b{color:#FFFFFF;font-size:var(--fs-sm,.875rem)}
+.es-ui .es-liste button:disabled{opacity:.45;cursor:not-allowed}.es-al-h{margin:0;font-size:var(--fs-xs,.75rem);line-height:1.45;color:#9FB6C6}
 .e2-svg.bw-ablauf .e2-l-haupt,.e2-svg.bw-ablauf .e2-k-halt,.e2-svg.bw-zwilling .e2-l-haupt,.e2-svg.bw-zwilling .e2-k-halt{opacity:.28}
 .e2-svg.bw-mein .e2-l-ring,.e2-svg.bw-signale .e2-l-ring,.e2-svg.bw-signale .e2-l-haupt,.e2-svg.bw-signale .e2-k-halt{opacity:.28}
 .es-liste button:disabled{opacity:.5;cursor:not-allowed}
 .e2-svg.bw-regelkreis .e2-rk{display:block}.e2-svg.bw-regelkreis #e2-knoten>g,.e2-svg.bw-regelkreis .e2-turm,.e2-svg.bw-regelkreis .e2-bau,.e2-svg.bw-regelkreis #e2-stunden{display:none}
-.es-bw{position:absolute;left:.75rem;top:.75rem;z-index:4;display:flex;gap:.1875rem;padding:.25rem;border-radius:.9375rem;background:rgba(9,24,35,.82);border:1px solid rgba(160,215,235,.18);box-shadow:0 .75rem 2rem rgba(2,8,13,.5);backdrop-filter:blur(.75rem);max-width:calc(100% - 22rem);overflow-x:auto;scrollbar-width:none}
+.es-bw{position:absolute;left:.75rem;top:.75rem;z-index:4;display:flex;gap:.1875rem;padding:.25rem;border-radius:.9375rem;background:rgba(9,24,35,.82);border:1px solid rgba(160,215,235,.18);box-shadow:0 .75rem 2rem rgba(2,8,13,.5);backdrop-filter:blur(.75rem);max-width:calc(100% - 22rem);flex-wrap:wrap}
 .es-bw button{flex:none;min-height:2.75rem;padding:0 .9375rem;border:0;border-radius:.6875rem;background:transparent;color:#B8CBD7;font-family:inherit;font-weight:600;font-size:var(--fs-sm,.875rem);cursor:pointer;white-space:nowrap}
 .es-bw button:hover{color:#FFFFFF}.es-bw button[aria-pressed=true]{background:#1D3A4D;color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(160,225,245,.35)}
 .es-leg{position:absolute;left:.75rem;bottom:.75rem;z-index:4;display:flex;flex-wrap:wrap;gap:.25rem .875rem;padding:.5rem .75rem;border-radius:.75rem;background:rgba(9,24,35,.78);border:1px solid rgba(160,215,235,.14);backdrop-filter:blur(.5rem);font-size:var(--fs-xxs,.6875rem);color:#C4D5E0;max-width:calc(100% - 22rem)}
