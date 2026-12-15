@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { GLIEDER } from "../stundenKette.js";
-import { schleifeSchritt, schleifeStarten, schleifeLesen, schleifeSchreiben } from "./regelschleife.js";
+import { schleifeSchritt, schleifeStarten, schleifeLesen, schleifeSchreiben } from "./regelschleife.js"; import { hebelBelegAn, hebelTexte } from "../../../lib/hotfixHebelBeleg1215.js"; import { useHebelBeleg } from "./hebelBelegLesen1215.js";   /* HOTFIX 15.12 hotfix:hebel_beleg_1215 (R21) : AUS, rien */
 
 export const SCHLEIFE_CSS = `
 .zq1s{display:flex;flex-direction:column;gap:var(--tbd-s2,8px);margin:0;padding:var(--tbd-s4,16px);border:1px solid var(--tbd-line-weich,var(--linie-weich));border-left-width:4px;border-radius:var(--tbd-r-l,18px);background:var(--tbd-card,var(--flaeche));min-width:0}
@@ -48,8 +48,8 @@ export function schleifeTexte(s) {
 export function RegelSchleife({ kette = null, aus = [], onGehZu = null, jetzt = new Date() }) {
   const [gen, setGen] = useState(0);
   const s = useMemo(() => schleifeSchritt(schleifeLesen(), { kette, aus, jetzt }), [kette, aus, gen]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { schleifeSchreiben(s); }, [s]);
-  const t = schleifeTexte(s);
+  useEffect(() => { schleifeSchreiben(s); }, [s]); const hb = hebelBelegAn(); const beleg = useHebelBeleg(s, { jetzt });   /* R21 : la trace d'exécution au Verlauf (AUS : rien lu) */
+  const t = hb ? hebelTexte(s, beleg, { glied: (GLIEDER[((s && s.glied) || 0) - 1] || {}).label || "" }) : schleifeTexte(s);
   if (!t) return null;
   const starten = () => {
     schleifeSchreiben(schleifeStarten(s, new Date()));
@@ -57,7 +57,7 @@ export function RegelSchleife({ kette = null, aus = [], onGehZu = null, jetzt = 
     if (onGehZu && s.hebel) onGehZu({ view: s.hebel.view, anker: s.hebel.anker || null });
   };
   return (
-    <section className="zq1s" data-stand={s.stand} data-anker="zwilling.leitstand.regelschleife" aria-label={tt("Regelkreis schließt die Lücke")}>
+    <section className="zq1s" data-stand={hb ? t.stand : s.stand} {...(hb ? { "data-hebel": t.hebel } : {})} data-anker="zwilling.leitstand.regelschleife" aria-label={tt("Regelkreis schließt die Lücke")}>
       <style>{SCHLEIFE_CSS}</style>
       <div className="zq1s-kopf"><h3>{tt("Regelkreis schließt die Lücke")}</h3><span className="zq1s-marke" role="status">{tt(t.marke)}</span></div>
       <p className="zq1s-zahlen">{t.titel}</p>
@@ -66,7 +66,7 @@ export function RegelSchleife({ kette = null, aus = [], onGehZu = null, jetzt = 
         <button type="button" className="zq1s-knopf" data-geste="regelschleife-starten" disabled={!onGehZu}
           title={!onGehZu ? tt("Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.") : undefined} onClick={starten}>{tt("Hebel starten")}</button>
       ) : null}
-      <p className="zq1s-leise">{tt("Der Zwilling öffnet den Hebel und misst danach neu — ausführen tut ihn die zuständige Person.")}</p>
+      <p className="zq1s-leise">{tt(hb ? t.hinweis : "Der Zwilling öffnet den Hebel und misst danach neu — ausführen tut ihn die zuständige Person.")}</p>
     </section>
   );
 }
