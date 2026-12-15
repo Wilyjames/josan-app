@@ -1,7 +1,7 @@
 # AUTO-GELD · PASSATION — 15.12.2026 ~02:25Z
 
 ## a. Qui
-- Fenêtre **AUTO-GELD** (« Z1 »), dépôt wilyjames/josan-app, coordinatrice DOK (session_01XpNVG498HdkQGJ7YzCpC6T), session AUTO-GELD session_01XpNVG… (fenêtre archivée après cette passation).
+- Fenêtre **AUTO-GELD** (« Z1 »), dépôt wilyjames/josan-app, coordinatrice DOK (session_01XpNVG498HdkQGJ7YzCpC6T), session AUTO-GELD session_01XpNVGwbmb2abUcWQNGTJS (fenêtre archivée après cette passation).
 - Branche **`z1/auto-geld-1214` @ e7b80e9589**, poussée, rien en local. Clés : `autopilot:geld_1214` + maîtresse `zwilling:autopilot_1214` — **restent « aus »**. Plage de migrations 20261214160000–169999.
 - Commits : `git -c user.name=Z1 -c user.email=z1@bus commit` (sans Co-Authored-By) ; bus : `-c user.name=AUTO-GELD -c user.email=auto-geld@bus`. « Unverified » sur GitHub = attendu (DOK), ne rien réécrire.
 - Le détail ancien (lots 1/2, doublons A–H, audit A ch. 5–6) est dans `travail/AUTO-GELD/ETAT-1214.md` et `DOUBLONS-1214.md`.
