@@ -35,8 +35,7 @@ window.PlanspielKarte = (() => {
   const GLIED_X = [3, 8, 12.5, 20, 29, 32.5, 35.5];       // gares 1…7 sur la ligne principale
   const BAUSTELLEN = [{ id: "A", x: 17, y: 18 }, { id: "B", x: 20.5, y: 18 }, { id: "C", x: 24, y: 18 }];
   // Abteilungen : position, forme, voie de raccordement, condition / maillon portés
-  const FARBE = { projektmanager: "#E2A93B", chefin: "#E4572E", einsatzleiter: "#1FB58F", verwaltung: "#3FA7F5", qm: "#D94FB0", master: "#7C8EA6",
-    lnb: "#FF7A59", lohn: "#8E959E", statistiker: "#8B7CF6", fuhrpark: "#F28C28", fahrgemeinschaft: "#8BC34A", unterkunft: "#A066F0", material: "#19B8C9", kraftstoff: "#F2C230", teamleiter: "#F06C9B" };
+  const FARBE = {projektmanager: "var(--abt-projektmanager)", chefin: "var(--abt-chefin)", einsatzleiter: "var(--abt-einsatzleiter)", verwaltung: "var(--abt-verwaltung)", qm: "var(--abt-qm)", master: "var(--abt-master)", lnb: "var(--abt-lnb)", lohn: "var(--abt-lohn)", statistiker: "var(--abt-statistiker)", fuhrpark: "var(--abt-fuhrpark)", fahrgemeinschaft: "var(--abt-fahrgemeinschaft)", unterkunft: "var(--abt-unterkunft)", material: "var(--abt-material)", kraftstoff: "var(--abt-kraftstoff)", teamleiter: "var(--abt-teamleiter)"};
   const ABT = [
     { id: "projektmanager", t: "Projektmanager", x: 2, y: 6, form: "turm", an: [[3, 8.6], [3, 11]], halt: "Glied 1 und 7" },
     { id: "chefin", t: "Geschäftsführung", x: 6.5, y: 2.5, form: "hq", an: [[8, 5.2], [8, 11]], halt: "Alarm, Entscheidungen" },
@@ -217,5 +216,14 @@ window.PlanspielKarte = (() => {
       z.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${a.toFixed(1)})`);
     });
   }
-  return { svg, animieren, ABT, ZUEGE, BAUSTELLEN, GLIED_X, iso, FARBE };
+  // Où vit chaque fonction et chaque signal sur la carte : la fonction dans le bâtiment de son Abteilung
+  // (sans Abteilung dans le fichier → siège de la Geschäftsführung, dit tel quel), le signal chez sa fonction.
+  const ABT_VON = { master: "master", lnb: "lnb", einsatzleiter: "einsatzleiter", lohn: "lohn", verwaltung: "verwaltung", material: "material", qm: "qm", projektmanager: "projektmanager", fuhrpark: "fuhrpark" };
+  function zuhause(A) {
+    const fn = {}, sig = {}, fnOrt = {};
+    for (const f of A.funktionen()) { const b = ABT_VON[f.abteilung] || "chefin"; fnOrt[f.id] = b; (fn[b] = fn[b] || []).push({ id: f.id, ohne: !f.abteilung }); }
+    for (const g of A.signale()) { const b = fnOrt[g.funktion_id] || "chefin"; (sig[b] = sig[b] || []).push(g.typ); }
+    return { fn, sig };
+  }
+  return { svg, animieren, ABT, ZUEGE, BAUSTELLEN, GLIED_X, iso, FARBE, zuhause };
 })();

@@ -425,6 +425,7 @@
         <div class="zps-frage"><span>Hält</span><p>${b ? `Bedingung „${esc(b.label)}“` : esc(a.halt)}</p></div>
         ${b ? `<div class="zps-frage"><span>Offen</span><p>${b.key === "system" ? "nicht gemessen" : `${b.offen} ${esc(b.einheit)} · erfunden`}</p></div>` : ""}
         <div class="zps-frage"><span>Einträge im Katalog</span><p>${A.katalog().ladungJeProfil[a.id] || 0}</p></div>
+        ${(() => { const z = K.zuhause(A), f = z.fn[a.id] || [], g = z.sig[a.id] || []; return `${f.length ? `<div class="zps-frage"><span>Funktionen hier (${f.length})</span><div class="zps-chips">${f.map((x) => `<span class="zps-chip" data-fn="${x.id}">${esc(schoen(x.id))}${x.ohne ? " <i>ohne Abteilung in der Datei</i>" : ""}</span>`).join("")}</div></div>` : ""}${g.length ? `<div class="zps-frage"><span>Signale hier (${g.length})</span><div class="zps-chips">${g.map((x) => `<span class="zps-chip" data-sig="${x}">${esc(schoen(x))}</span>`).join("")}</div></div>` : ""}`; })()}
         ${ab.length ? `<div class="zps-frage"><span>Abläufe auf dieser Linie</span><div class="zps-chips">${ab.map((x) => `<span class="zps-chip">${esc(schoen(x))}</span>`).join("")}</div></div>` : ""}
         ${a.gesperrt ? '<p class="zps-vorschlag">Lohn: sichtbar, nie simuliert, kein Link.</p>' : ""}${woher(b ? "planA.bedingung" : "planB.profil")}`;
     }
@@ -450,6 +451,11 @@
         <button class="zps-knopf" disabled>${esc(v.geste)}</button>`; }
     else if (mo && !S.sel) { const m = MONTAG[S.montag - 1]; panel = `<span class="zps-plan">Montag · Übungswelt</span><h3>${m[0]} · ${esc(m[1])}</h3><ul class="zps-mo">${m[2].map(([p, ja]) => `<li ${ja ? "data-ja" : ""}>${ja ? "" : '<span class="zps-mo-nein">noch nicht programmiert</span>'}${esc(p)}</li>`).join("")}</ul>${mo.sel ? `<div class="kt-mehr">${kartenDetail(mo.sel) || ""}</div>` : ""}`; }
     else if (sel) panel = `<div class="kt-mehr">${kartenDetail(sel) || ""}</div>`;
+    else if (S.zoom === "schicht") panel = `<span class="zps-plan">Zoom · Schicht</span>${SchichtZoom()}`;
+    else if (S.zoom === "projekt") { const p = A.kette().projekte[S.projekt]; panel = `<span class="zps-plan">Zoom · Projekt</span><div class="zps-chips">${A.kette().projekte.map((x, i) => `<button class="zps-chip zps-klick" data-projekt="${i}" ${i === S.projekt ? 'data-ton="gold"' : ""}>${esc(x.projekt.replace(" (erfunden)", ""))}</button>`).join("")}</div>
+        <h3>${esc(p.projekt)}</h3>${p.glieder.map((g) => `<div class="kt-zeile"><span>${g.nr}. ${esc(A.glied(g.nr).label)}</span><b>${g.gemessen ? `${A.zahl(g.stunden)} Std.${g.verlust > 0 ? ` <small style="color:var(--tbd-gefahr)">−${A.zahl(g.verlust)}</small>` : ""}` : "nicht gemessen"}</b></div>`).join("")}
+        <p class="zps-klein">LV-Hülle und „Nachweis rechtzeitig“: nicht gelesen in der Maquette.</p>${woher("planA.glied", "ketteSumme().projekte")}`; }
+    else if (S.sicht === "regler") panel = `<span class="zps-plan">Sicht · Regler</span><h3>Die Stellschrauben</h3><div class="kt-zeile"><span>Frist pro Schritt</span><b>aus Fristen</b></div><div class="kt-zeile"><span>Schwelle pro Glied</span><b>aus Verlauf</b></div><div class="kt-zeile"><span>Autonomie pro Eintrag</span><b>Stufe 1–5</b></div><p class="zps-klein">Personen, Lohn, Unterschrift, Kunde, Geld, Unumkehrbares: höchstens Stufe 1. Lexoffice nie automatisch.</p>${woher("undwenn.regler")}`;
     else { const b = A.glied(A.kette().engpass); panel = `<span class="zps-plan" style="color:var(--tbd-gefahr)">Bremst am stärksten</span><h3>„${esc(b.label)}“ — ${A.zahl(b.verlust)} Std.</h3>
         <p class="zps-muted">Zwischen „Geplant“ und „Bestätigt“ fehlen ${A.zahl(b.verlust)} Std. · ${esc(A.welt().kw)}. Zu prüfen, nicht verloren (Korrektur 13).</p>
         ${b.jeProjekt.map((p) => `<div class="kt-zeile"><span>${esc(p.projekt.replace(" (erfunden)", ""))}</span><b>${A.zahl(p.verlust)} Std.</b></div>`).join("")}
@@ -512,7 +518,7 @@
     if (d.schritt) { S.modus = "montag"; S.montag = +d.schritt; S.sel = null; zeichne(); return; }
     if (d.modus) { S.modus = d.modus; S.sel = null; S.hell = []; if (d.modus === "montag") S.montag = 0; }
     if (d.sicht) { S.sicht = d.sicht; if (d.sicht === "meinteil") S.zoom = "profil"; }
-    if (d.zoom) { S.zoom = d.zoom; if (d.zoom === "profil") S.sicht = "meinteil"; }
+    if (d.zoom) { S.zoom = d.zoom; S.sel = null; S.modus = "jetzt"; if (d.zoom === "profil") { S.sicht = "meinteil"; S.sel = "abt." + S.profil; } }
     if (d.glied) S.glied = +d.glied;
     if (d.bed) S.bed = S.bed === d.bed ? null : d.bed;
     if (d.projekt) S.projekt = +d.projekt;
@@ -520,7 +526,7 @@
     if (d.sim) { S.sim = d.sim; S.sel = null; }
     if (d.netz) S.netz = d.netz;
     if (d.bereich) S.modulBereich = d.bereich;
-    if (d.meinteil) { S.profil = d.meinteil; S.sel = null; S.modus = "jetzt"; S.hell = ["p" + d.meinteil, ...Object.entries(GLIED_PROFIL).filter(([, v]) => v.includes(d.meinteil)).map(([k]) => "g" + k), ...A.bedingungen().filter((x) => x.profil === d.meinteil).map((x) => "b" + x.key)]; }
+    if (d.meinteil) { S.profil = d.meinteil; S.sel = "abt." + d.meinteil; S.modus = "jetzt"; S.hell = ["p" + d.meinteil, ...Object.entries(GLIED_PROFIL).filter(([, v]) => v.includes(d.meinteil)).map(([k]) => "g" + k), ...A.bedingungen().filter((x) => x.profil === d.meinteil).map((x) => "b" + x.key)]; }
     if (d.profil) S.hell = ["p" + d.profil];
     if (d.ding) { const i = +d.ding; S.ding = S.ding === i ? null : i; S.hell = S.ding == null ? [] : DINGE[i][3]; }
     if (d.bestaetige) { if (S.bestaetigt[d.bestaetige]) delete S.bestaetigt[d.bestaetige]; else S.bestaetigt[d.bestaetige] = true; try { localStorage.setItem("zps-bestaetigt", JSON.stringify(S.bestaetigt)); } catch {} }

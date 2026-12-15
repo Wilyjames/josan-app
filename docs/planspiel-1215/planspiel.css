@@ -302,6 +302,8 @@
 .ps-punkte{display:flex;gap:.375rem}.ps-punkte i{width:.625rem;height:.625rem;border-radius:50%;background:var(--tbd-line)}.ps-punkte i[data-an]{background:var(--tbd-gold)}
 @media (max-width:48rem){.ps-scroll::after{content:"← wischen →";display:block;text-align:center;font-size:var(--fs-xxs);color:var(--tbd-muted);padding:.25rem 0 .5rem}}
 
+/* Jetons des Abteilungen (une couleur par Abteilung) */
+:root{--abt-projektmanager:#E2A93B;--abt-chefin:#E4572E;--abt-einsatzleiter:#1FB58F;--abt-verwaltung:#3FA7F5;--abt-qm:#D94FB0;--abt-master:#7C8EA6;--abt-lnb:#FF7A59;--abt-lohn:#8E959E;--abt-statistiker:#8B7CF6;--abt-fuhrpark:#F28C28;--abt-fahrgemeinschaft:#8BC34A;--abt-unterkunft:#A066F0;--abt-material:#19B8C9;--abt-kraftstoff:#F2C230;--abt-teamleiter:#F06C9B}
 /* — PlanspielKarte : scène du soir, chaque Abteilung dans sa couleur — */
 .kt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,23rem);gap:var(--tbd-s4);align-items:start}
 @media (max-width:68rem){.kt{grid-template-columns:minmax(0,1fr)}}

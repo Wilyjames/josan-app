@@ -346,6 +346,8 @@ button{font:inherit;color:inherit}
 .ps-punkte{display:flex;gap:.375rem}.ps-punkte i{width:.625rem;height:.625rem;border-radius:50%;background:var(--tbd-line)}.ps-punkte i[data-an]{background:var(--tbd-gold)}
 @media (max-width:48rem){.ps-scroll::after{content:"← wischen →";display:block;text-align:center;font-size:var(--fs-xxs);color:var(--tbd-muted);padding:.25rem 0 .5rem}}
 
+/* Jetons des Abteilungen (une couleur par Abteilung) */
+:root{--abt-projektmanager:#E2A93B;--abt-chefin:#E4572E;--abt-einsatzleiter:#1FB58F;--abt-verwaltung:#3FA7F5;--abt-qm:#D94FB0;--abt-master:#7C8EA6;--abt-lnb:#FF7A59;--abt-lohn:#8E959E;--abt-statistiker:#8B7CF6;--abt-fuhrpark:#F28C28;--abt-fahrgemeinschaft:#8BC34A;--abt-unterkunft:#A066F0;--abt-material:#19B8C9;--abt-kraftstoff:#F2C230;--abt-teamleiter:#F06C9B}
 /* — PlanspielKarte : scène du soir, chaque Abteilung dans sa couleur — */
 .kt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,23rem);gap:var(--tbd-s4);align-items:start}
 @media (max-width:68rem){.kt{grid-template-columns:minmax(0,1fr)}}
@@ -728,8 +730,7 @@ window.PlanspielKarte = (() => {
   const GLIED_X = [3, 8, 12.5, 20, 29, 32.5, 35.5];       // gares 1…7 sur la ligne principale
   const BAUSTELLEN = [{ id: "A", x: 17, y: 18 }, { id: "B", x: 20.5, y: 18 }, { id: "C", x: 24, y: 18 }];
   // Abteilungen : position, forme, voie de raccordement, condition / maillon portés
-  const FARBE = { projektmanager: "#E2A93B", chefin: "#E4572E", einsatzleiter: "#1FB58F", verwaltung: "#3FA7F5", qm: "#D94FB0", master: "#7C8EA6",
-    lnb: "#FF7A59", lohn: "#8E959E", statistiker: "#8B7CF6", fuhrpark: "#F28C28", fahrgemeinschaft: "#8BC34A", unterkunft: "#A066F0", material: "#19B8C9", kraftstoff: "#F2C230", teamleiter: "#F06C9B" };
+  const FARBE = {projektmanager: "var(--abt-projektmanager)", chefin: "var(--abt-chefin)", einsatzleiter: "var(--abt-einsatzleiter)", verwaltung: "var(--abt-verwaltung)", qm: "var(--abt-qm)", master: "var(--abt-master)", lnb: "var(--abt-lnb)", lohn: "var(--abt-lohn)", statistiker: "var(--abt-statistiker)", fuhrpark: "var(--abt-fuhrpark)", fahrgemeinschaft: "var(--abt-fahrgemeinschaft)", unterkunft: "var(--abt-unterkunft)", material: "var(--abt-material)", kraftstoff: "var(--abt-kraftstoff)", teamleiter: "var(--abt-teamleiter)"};
   const ABT = [
     { id: "projektmanager", t: "Projektmanager", x: 2, y: 6, form: "turm", an: [[3, 8.6], [3, 11]], halt: "Glied 1 und 7" },
     { id: "chefin", t: "Geschäftsführung", x: 6.5, y: 2.5, form: "hq", an: [[8, 5.2], [8, 11]], halt: "Alarm, Entscheidungen" },
@@ -910,7 +911,16 @@ window.PlanspielKarte = (() => {
       z.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${a.toFixed(1)})`);
     });
   }
-  return { svg, animieren, ABT, ZUEGE, BAUSTELLEN, GLIED_X, iso, FARBE };
+  // Où vit chaque fonction et chaque signal sur la carte : la fonction dans le bâtiment de son Abteilung
+  // (sans Abteilung dans le fichier → siège de la Geschäftsführung, dit tel quel), le signal chez sa fonction.
+  const ABT_VON = { master: "master", lnb: "lnb", einsatzleiter: "einsatzleiter", lohn: "lohn", verwaltung: "verwaltung", material: "material", qm: "qm", projektmanager: "projektmanager", fuhrpark: "fuhrpark" };
+  function zuhause(A) {
+    const fn = {}, sig = {}, fnOrt = {};
+    for (const f of A.funktionen()) { const b = ABT_VON[f.abteilung] || "chefin"; fnOrt[f.id] = b; (fn[b] = fn[b] || []).push({ id: f.id, ohne: !f.abteilung }); }
+    for (const g of A.signale()) { const b = fnOrt[g.funktion_id] || "chefin"; (sig[b] = sig[b] || []).push(g.typ); }
+    return { fn, sig };
+  }
+  return { svg, animieren, ABT, ZUEGE, BAUSTELLEN, GLIED_X, iso, FARBE, zuhause };
 })();
 </script>
 <script>
@@ -1341,6 +1351,7 @@ window.PlanspielKarte = (() => {
         <div class="zps-frage"><span>Hält</span><p>${b ? `Bedingung „${esc(b.label)}“` : esc(a.halt)}</p></div>
         ${b ? `<div class="zps-frage"><span>Offen</span><p>${b.key === "system" ? "nicht gemessen" : `${b.offen} ${esc(b.einheit)} · erfunden`}</p></div>` : ""}
         <div class="zps-frage"><span>Einträge im Katalog</span><p>${A.katalog().ladungJeProfil[a.id] || 0}</p></div>
+        ${(() => { const z = K.zuhause(A), f = z.fn[a.id] || [], g = z.sig[a.id] || []; return `${f.length ? `<div class="zps-frage"><span>Funktionen hier (${f.length})</span><div class="zps-chips">${f.map((x) => `<span class="zps-chip" data-fn="${x.id}">${esc(schoen(x.id))}${x.ohne ? " <i>ohne Abteilung in der Datei</i>" : ""}</span>`).join("")}</div></div>` : ""}${g.length ? `<div class="zps-frage"><span>Signale hier (${g.length})</span><div class="zps-chips">${g.map((x) => `<span class="zps-chip" data-sig="${x}">${esc(schoen(x))}</span>`).join("")}</div></div>` : ""}`; })()}
         ${ab.length ? `<div class="zps-frage"><span>Abläufe auf dieser Linie</span><div class="zps-chips">${ab.map((x) => `<span class="zps-chip">${esc(schoen(x))}</span>`).join("")}</div></div>` : ""}
         ${a.gesperrt ? '<p class="zps-vorschlag">Lohn: sichtbar, nie simuliert, kein Link.</p>' : ""}${woher(b ? "planA.bedingung" : "planB.profil")}`;
     }
@@ -1366,6 +1377,11 @@ window.PlanspielKarte = (() => {
         <button class="zps-knopf" disabled>${esc(v.geste)}</button>`; }
     else if (mo && !S.sel) { const m = MONTAG[S.montag - 1]; panel = `<span class="zps-plan">Montag · Übungswelt</span><h3>${m[0]} · ${esc(m[1])}</h3><ul class="zps-mo">${m[2].map(([p, ja]) => `<li ${ja ? "data-ja" : ""}>${ja ? "" : '<span class="zps-mo-nein">noch nicht programmiert</span>'}${esc(p)}</li>`).join("")}</ul>${mo.sel ? `<div class="kt-mehr">${kartenDetail(mo.sel) || ""}</div>` : ""}`; }
     else if (sel) panel = `<div class="kt-mehr">${kartenDetail(sel) || ""}</div>`;
+    else if (S.zoom === "schicht") panel = `<span class="zps-plan">Zoom · Schicht</span>${SchichtZoom()}`;
+    else if (S.zoom === "projekt") { const p = A.kette().projekte[S.projekt]; panel = `<span class="zps-plan">Zoom · Projekt</span><div class="zps-chips">${A.kette().projekte.map((x, i) => `<button class="zps-chip zps-klick" data-projekt="${i}" ${i === S.projekt ? 'data-ton="gold"' : ""}>${esc(x.projekt.replace(" (erfunden)", ""))}</button>`).join("")}</div>
+        <h3>${esc(p.projekt)}</h3>${p.glieder.map((g) => `<div class="kt-zeile"><span>${g.nr}. ${esc(A.glied(g.nr).label)}</span><b>${g.gemessen ? `${A.zahl(g.stunden)} Std.${g.verlust > 0 ? ` <small style="color:var(--tbd-gefahr)">−${A.zahl(g.verlust)}</small>` : ""}` : "nicht gemessen"}</b></div>`).join("")}
+        <p class="zps-klein">LV-Hülle und „Nachweis rechtzeitig“: nicht gelesen in der Maquette.</p>${woher("planA.glied", "ketteSumme().projekte")}`; }
+    else if (S.sicht === "regler") panel = `<span class="zps-plan">Sicht · Regler</span><h3>Die Stellschrauben</h3><div class="kt-zeile"><span>Frist pro Schritt</span><b>aus Fristen</b></div><div class="kt-zeile"><span>Schwelle pro Glied</span><b>aus Verlauf</b></div><div class="kt-zeile"><span>Autonomie pro Eintrag</span><b>Stufe 1–5</b></div><p class="zps-klein">Personen, Lohn, Unterschrift, Kunde, Geld, Unumkehrbares: höchstens Stufe 1. Lexoffice nie automatisch.</p>${woher("undwenn.regler")}`;
     else { const b = A.glied(A.kette().engpass); panel = `<span class="zps-plan" style="color:var(--tbd-gefahr)">Bremst am stärksten</span><h3>„${esc(b.label)}“ — ${A.zahl(b.verlust)} Std.</h3>
         <p class="zps-muted">Zwischen „Geplant“ und „Bestätigt“ fehlen ${A.zahl(b.verlust)} Std. · ${esc(A.welt().kw)}. Zu prüfen, nicht verloren (Korrektur 13).</p>
         ${b.jeProjekt.map((p) => `<div class="kt-zeile"><span>${esc(p.projekt.replace(" (erfunden)", ""))}</span><b>${A.zahl(p.verlust)} Std.</b></div>`).join("")}
@@ -1428,7 +1444,7 @@ window.PlanspielKarte = (() => {
     if (d.schritt) { S.modus = "montag"; S.montag = +d.schritt; S.sel = null; zeichne(); return; }
     if (d.modus) { S.modus = d.modus; S.sel = null; S.hell = []; if (d.modus === "montag") S.montag = 0; }
     if (d.sicht) { S.sicht = d.sicht; if (d.sicht === "meinteil") S.zoom = "profil"; }
-    if (d.zoom) { S.zoom = d.zoom; if (d.zoom === "profil") S.sicht = "meinteil"; }
+    if (d.zoom) { S.zoom = d.zoom; S.sel = null; S.modus = "jetzt"; if (d.zoom === "profil") { S.sicht = "meinteil"; S.sel = "abt." + S.profil; } }
     if (d.glied) S.glied = +d.glied;
     if (d.bed) S.bed = S.bed === d.bed ? null : d.bed;
     if (d.projekt) S.projekt = +d.projekt;
@@ -1436,7 +1452,7 @@ window.PlanspielKarte = (() => {
     if (d.sim) { S.sim = d.sim; S.sel = null; }
     if (d.netz) S.netz = d.netz;
     if (d.bereich) S.modulBereich = d.bereich;
-    if (d.meinteil) { S.profil = d.meinteil; S.sel = null; S.modus = "jetzt"; S.hell = ["p" + d.meinteil, ...Object.entries(GLIED_PROFIL).filter(([, v]) => v.includes(d.meinteil)).map(([k]) => "g" + k), ...A.bedingungen().filter((x) => x.profil === d.meinteil).map((x) => "b" + x.key)]; }
+    if (d.meinteil) { S.profil = d.meinteil; S.sel = "abt." + d.meinteil; S.modus = "jetzt"; S.hell = ["p" + d.meinteil, ...Object.entries(GLIED_PROFIL).filter(([, v]) => v.includes(d.meinteil)).map(([k]) => "g" + k), ...A.bedingungen().filter((x) => x.profil === d.meinteil).map((x) => "b" + x.key)]; }
     if (d.profil) S.hell = ["p" + d.profil];
     if (d.ding) { const i = +d.ding; S.ding = S.ding === i ? null : i; S.hell = S.ding == null ? [] : DINGE[i][3]; }
     if (d.bestaetige) { if (S.bestaetigt[d.bestaetige]) delete S.bestaetigt[d.bestaetige]; else S.bestaetigt[d.bestaetige] = true; try { localStorage.setItem("zps-bestaetigt", JSON.stringify(S.bestaetigt)); } catch {} }
