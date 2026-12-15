@@ -277,11 +277,10 @@ describe.runIf(DA)("③ les modules réels donnent la matrice", { timeout: 12000
 
   it("Lohn : aucun module du Planspiel (gesten/, host/) n'importe la paie", () => {
     const VERBOTEN = /from\s+["'][^"']*(\/lohn[A-Za-z]*(\.js)?|lohnsaetze|\/modules\/lohn\/|AbwesenheitenView)[^"']*["']/;
-    for (const dir of ["gesten", "host"]) {
-      for (const f of readdirSync(join(MODUL, dir)).filter((x) => /\.(js|jsx)$/.test(x))) {
-        const t = readFileSync(join(MODUL, dir, f), "utf8");
-        expect(VERBOTEN.test(t), `${dir}/${f}`).toBe(false);
-      }
-    }
+    const dateien = (dir) => readdirSync(join(MODUL, dir), { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? (e.name === "__tests__" ? [] : dateien(join(dir, e.name))) : /\.(js|jsx)$/.test(e.name) ? [join(dir, e.name)] : []);
+    const alle = [...dateien("gesten"), ...dateien("host"), ...(existsSync(join(MODUL, "lesen")) ? dateien("lesen") : [])];
+    expect(alle.length).toBeGreaterThan(10);
+    for (const f of alle) expect(VERBOTEN.test(readFileSync(join(MODUL, f), "utf8")), f).toBe(false);
   });
 });
