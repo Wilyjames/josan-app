@@ -11,7 +11,7 @@
   const E = (x) => `<span class="zps-pille" data-ton="leer">${esc(x)}</span>`;
   const ERF = `<span class="zps-erf">erfunden</span>`;
 
-  const S = { modus: "jetzt", sel: null, ebenen: { orga: true, ablauf: true, dinge: false }, sicht: "ausnahmen", zoom: "unternehmen", projekt: 0, profil: "einsatzleiter", glied: 3, bed: null, ablauf: "abwesenheit_ersatz",
+  const S = { schicht: { abt: false, ablauf: false, signal: false }, modus: "jetzt", sel: null, ebenen: { orga: true, ablauf: true, dinge: false }, sicht: "ausnahmen", zoom: "unternehmen", projekt: 0, profil: "einsatzleiter", glied: 3, bed: null, ablauf: "abwesenheit_ersatz",
     sim: "abwesenheit", montag: 0, hell: [], bestaetigt: {}, modulBereich: null, netz: "netz" };
 
   // — Wo die Profile sitzen (Konzept §2, Tabellen Plan A) —
@@ -459,7 +459,8 @@
     const mo = S.modus === "montag" && S.montag > 0 ? MONTAG_KARTE[S.montag - 1] : null;
     const sk = S.modus === "undwenn" ? SIM_KARTE[S.sim] : null;
     const pulse = mo ? mo.pulse : sk ? sk.pulse : [];
-    const licht = mo ? mo.licht : sk ? sk.licht : S.sel ? [S.sel] : [];
+    const QA = { projekte: ["projektmanager"], planung: ["einsatzleiter"], ln: ["lnb"], geld: ["lohn", "statistiker"], leitung: ["chefin", "teamleiter"], konform: ["verwaltung", "qm"], ressourcen: ["fuhrpark", "material", "unterkunft", "kraftstoff", "fahrgemeinschaft"], komm: ["master"], terrain: [], ablaeufe: [] };
+    const licht = mo ? mo.licht : sk ? sk.licht : S.sel ? (S.sel.startsWith("q.") ? [S.sel, ...QA[S.sel.slice(2)].map((x) => "abt." + x)] : [S.sel]) : [];
     const sel = S.sel || (mo && mo.sel);
     let panel;
     if (S.modus === "undwenn") { const v = sims()[S.sim]; panel = `<span class="zps-plan">Und wenn …?</span><h3>${esc(v.t)}</h3><p class="zps-klein">Simulator: ${esc(v.sim)} · schreibt nichts</p>
@@ -483,8 +484,8 @@
     return `<section class="kt" id="schema">
       <div class="kt-karte">
         <div class="kt-buehne">
-          <div class="kt-oben"><div class="kt-seg"><button class="zps-klick" data-modus="undwenn" aria-pressed="${S.modus === "undwenn"}">Und wenn …?</button></div><div class="kt-seg"><button class="zps-klick" data-karte="netz" aria-pressed="${S.karte !== "abh"}">Netz</button><button class="zps-klick" data-karte="abh" aria-pressed="${S.karte === "abh"}">Abhängigkeiten</button></div></div>
-          <div class="kt-scroll">${K.svg(A, { karte: S.karte, pulse, licht })}</div>
+          <div class="kt-oben"><div class="kt-seg" role="group" aria-label="Ebenen">${[["abt", "Abteilungen"], ["ablauf", "Abläufe"], ["signal", "Signale"]].map(([k, t]) => `<button class="zps-klick" data-schicht="${k}" aria-pressed="${!!S.schicht[k]}">${t}</button>`).join("")}</div><div class="kt-seg"><button class="zps-klick" data-modus="undwenn" aria-pressed="${S.modus === "undwenn"}">Und wenn …?</button></div><div class="kt-seg"><button class="zps-klick" data-karte="netz" aria-pressed="${S.karte !== "abh"}">Netz</button><button class="zps-klick" data-karte="abh" aria-pressed="${S.karte === "abh"}">Abhängigkeiten</button></div></div>
+          <div class="kt-scroll">${K.svg(A, { karte: S.karte, pulse, licht, ebenen: S.schicht })}</div>
           <div class="kt-legende"><span><i data-ton="ok"></i>Abgedeckt</span><span><i data-ton="warn"></i>Zu bestätigen</span><span><i data-ton="gefahr"></i>Steht · bremst</span><span><i data-ton="leer"></i>Nicht gemessen</span></div>
           <div class="kt-welt">Übungswelt · erfunden</div>
         </div>
@@ -525,6 +526,7 @@
     if (d.geh) { (document.getElementById(d.geh) || document.getElementById("schema"))?.scrollIntoView({ behavior: "smooth" }); return; }
     if (d.ebene) S.ebenen[d.ebene] = !S.ebenen[d.ebene];
     if (d.karte) S.karte = d.karte;
+    if (d.schicht) S.schicht[d.schicht] = !S.schicht[d.schicht];
     if (d.schritt) { S.modus = "montag"; S.montag = +d.schritt; S.sel = null; zeichne(); return; }
     if (d.modus) { S.modus = d.modus; S.sel = null; S.hell = []; if (d.modus === "montag") S.montag = 0; }
     if (d.sicht) { S.sicht = d.sicht; if (d.sicht === "meinteil") S.zoom = "profil"; }

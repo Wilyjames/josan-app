@@ -136,14 +136,14 @@ window.PlanspielKarte = (() => {
     const abh = S.karte === "abh";
     const aktiv = new Set(S.licht || []);
     seed = 7;
-    let s = `<svg class="kt-svg ${abh ? "kt-abh" : ""} ${aktiv.size ? "kt-fokus" : ""}" viewBox="40 20 1500 900" role="img" aria-label="Der Digitale Zwilling als lebendiger Schaltplan: in der Mitte der Zwilling mit seiner Schleife und seinen Organen, ringsum die Kette der Stunde als Ringlinie, jede Abteilung mit ihrem Haus und ihrer Linie">
+    const E = S.ebenen || {}; let s = `<svg class="kt-svg ${abh ? "kt-abh" : ""} ${aktiv.size ? "kt-fokus" : ""} ${E.abt ? "" : "ohne-abt"} ${E.ablauf ? "" : "ohne-ablauf"} ${E.signal ? "" : "ohne-signal"}" viewBox="40 20 1500 900" role="img" aria-label="Der Digitale Zwilling als lebendiger Schaltplan: in der Mitte der Zwilling mit seiner Schleife und seinen Organen, ringsum die Kette der Stunde als Ringlinie, jede Abteilung mit ihrem Haus und ihrer Linie">
       <defs><radialGradient id="kt-licht" cx="50%" cy="48%" r="70%"><stop offset="0" class="kl0"/><stop offset="1" class="kl1"/></radialGradient></defs>
       <rect class="kt-himmel" x="40" y="20" width="1500" height="900"/>
       <polygon class="boden" points="${P([iso(-2, -1), iso(52, -1), iso(52, 36), iso(-2, 36)])}"/>`;
     const an = (id) => (aktiv.has(id) ? " an" : "");
     for (const q of QUARTIERE) s += `<g data-k="q.${q.id}" class="quartier${an("q." + q.id)}">${platte(q.x, q.y, q.w, q.d, "", q.c)}</g>`;
     s += platte(19.6, 12.6, 8.8, 8.8, "kern-platte", "var(--bz-zwilling)");
-    for (let i = 0; i < 60; i++) { const x = -1 + rnd() * 52, y = rnd() * 35; if (x > 7 && x < 41 && y > 7 && y < 27) continue; if (QUARTIERE.some((q) => x > q.x - 0.6 && x < q.x + q.w + 0.6 && y > q.y - 0.6 && y < q.y + q.d + 0.6)) continue; s += baum(x, y); }
+    for (let i = 0; i < 28; i++) { const x = -1 + rnd() * 52, y = rnd() * 35; if (x > 7 && x < 41 && y > 7 && y < 27) continue; if (QUARTIERE.some((q) => x > q.x - 0.6 && x < q.x + q.w + 0.6 && y > q.y - 0.6 && y < q.y + q.d + 0.6)) continue; s += baum(x, y); }
     for (const a of ABT.filter((x) => x.bed)) { const b = bed[a.bed], ton = b.key === "system" ? "leer" : b.offen > 0 ? "warn" : "ok"; s += gleis(VERSORGUNG[a.bed], `gl-neben gl-${ton}${an("abt." + a.id)}`, "abt." + a.id, FARBE[a.id]); }
     s += gleis(RUECKWEG, "gl-haupt gl-rueck");
     for (let i = 0; i < 6; i++) { const n = K.glieder[i + 1], ton = !n.gemessen ? "leer" : n.nr === K.engpass ? "bremst" : n.verlust > 0 ? "verlust" : "ok"; s += gleis(ABSCHNITT[i], `gl-haupt gl-${ton}${an("g" + (i + 2))}`, "g" + (i + 2)); }
@@ -165,7 +165,7 @@ window.PlanspielKarte = (() => {
       const n = K.glieder[i + 1], seg = ABSCHNITT[i], j = Math.floor((seg.length - 1) / 2), m = seg[j], m2 = seg[j + 1];
       const t = !n.gemessen ? "nicht gemessen" : n.verlust > 0 ? (n.nr === 3 && !k13.fertig ? `${A.zahl(n.verlust)} Std. zu prüfen` : `−${A.zahl(n.verlust)} Std.`) : "kein Verlust";
       const ton = !n.gemessen ? "leer" : n.nr === K.engpass ? "bremst" : n.verlust > 0 ? "verlust" : "ok";
-      const [px, py] = iso(m[0] + (m2[0] - m[0]) * 0.42, m[1] + (m2[1] - m[1]) * 0.42); const w = t.length * 6.6 + 16;
+      const [px, py] = iso(m[0] + (m2[0] - m[0]) * 0.34, m[1] + (m2[1] - m[1]) * 0.34); const w = t.length * 6.6 + 16;
       s += `<g class="vs vs-${ton}" transform="translate(${r1(px)} ${r1(py + 16)})"><rect x="${r1(-w / 2)}" y="-11" width="${r1(w)}" height="22" rx="11"/><text y="4" text-anchor="middle">${esc(t)}</text></g>`;
     }
     if (abh) {
@@ -175,9 +175,9 @@ window.PlanspielKarte = (() => {
     s += `<g class="zuege">${ZUEGE.map((z) => `<path class="zug-weg" id="w-${z.id}" d="${pfad(z.weg)}"/><g class="zug zug-${z.ton}${an("zug." + z.id)}" data-k="zug.${z.id}" data-weg="w-${z.id}" tabindex="0" role="button" aria-label="${esc(z.text)}"><rect x="-12" y="-4.5" width="11" height="9" rx="3"/><rect x="1" y="-4.5" width="11" height="9" rx="3"/><circle class="zug-licht" cx="14" cy="0" r="2"/></g>`).join("")}</g>`;
     for (const q of QUARTIERE) { if (q.id === "ablaeufe" || q.id === "komm") continue; const [px, py] = iso(q.x + q.w / 2, q.y + q.d / 2); s += `<text class="q-name" style="--c:${q.c}" x="${r1(px)}" y="${r1(py + 34)}" text-anchor="middle">${esc(q.t)}</text>`; }
     { const [px, py] = iso(30, 10.4); s += `<text class="q-name q-klein" style="--c:var(--bz-ablaeufe)" x="${r1(px + 40)}" y="${r1(py - 10)}">Depot der Abläufe · ${A.zaehler().ablaeufe.ist} Wagen</text>`; }
-    const pin = (px, py, h, badge, t, sub, ton, id, farbe) => {
+    const pin = (px, py, h, badge, t, sub, ton, id, farbe, extra = "") => {
       const w = Math.max(t.length * 7.2, (sub || "").length * 6.3) + 46, hh = sub ? 42 : 28;
-      return `<g class="pin pin-${ton}${an(id)}"${farbe ? ` style="--c:${farbe}"` : ""} data-k="${id}" tabindex="0" role="button" aria-label="${esc(t)}"><line class="pin-stiel" x1="${r1(px)}" y1="${r1(py)}" x2="${r1(px)}" y2="${r1(py - h)}"/><circle class="pin-fuss" cx="${r1(px)}" cy="${r1(py)}" r="4"/>
+      return `<g class="pin pin-${ton}${an(id)} ${extra}"${farbe ? ` style="--c:${farbe}"` : ""} data-k="${id}" tabindex="0" role="button" aria-label="${esc(t)}"><line class="pin-stiel" x1="${r1(px)}" y1="${r1(py)}" x2="${r1(px)}" y2="${r1(py - h)}"/><circle class="pin-fuss" cx="${r1(px)}" cy="${r1(py)}" r="4"/>
         <g transform="translate(${r1(px - w / 2)} ${r1(py - h - hh)})"><rect class="pin-box" width="${r1(w)}" height="${hh}" rx="9"/><rect class="pin-b" x="7" y="${(hh - 18) / 2}" width="18" height="18" rx="5"/><text class="pin-bt" x="16" y="${(hh - 18) / 2 + 13}" text-anchor="middle">${esc(badge)}</text>
         <text class="pin-t" x="32" y="${sub ? 18 : 19}">${esc(t)}</text>${sub ? `<text class="pin-s" x="32" y="33">${esc(sub)}</text>` : ""}</g></g>`;
     };
@@ -188,7 +188,7 @@ window.PlanspielKarte = (() => {
       const sub = a.gesperrt ? "nur Fortschritt" : b ? (b.key === "system" ? "nicht gemessen" : `${b.offen} ${b.einheit}`) : a.halt;
       const badge = a.gesperrt ? "–" : b ? (b.key === "system" ? "?" : String(b.offen)) : a.t[0];
       const [px, py] = iso(a.x + 1, a.y + 1, a.form === "turm" || a.form === "hotel" || a.form === "hq" ? 4.8 : 3);
-      s += pin(px, py, a.ph || 16, badge, a.t, aktiv.has("abt." + a.id) ? sub : "", ton, "abt." + a.id, FARBE[a.id]);
+      s += pin(px, py, a.ph || 16, badge, a.t, aktiv.has("abt." + a.id) ? sub : "", ton, "abt." + a.id, FARBE[a.id], "pin-abt");
     }
     BAUSTELLEN.forEach((b) => { const ton = b.id === "B" ? "warn" : "ok"; const [px, py] = iso(b.x, b.y, 1.6); s += pin(px, py, 22, b.id, `Baustelle ${b.id}`, ton === "ok" ? "abgedeckt" : "zu bestätigen", ton, "bs." + b.id); });
     { const [px, py] = iso(24, 17, 9.4); s += pin(px, py, 18, "Z", "Der Zwilling", "Lauf alle 15 Min.", "zw", "zw.turm", "var(--bz-zwilling)"); }

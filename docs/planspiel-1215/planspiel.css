@@ -462,3 +462,14 @@
 .pin-t{font-size:.875rem}.pin-s{font-size:.75rem}
 .pin-neutral .pin-b{fill:var(--c)}
 .pin-warn .pin-b{fill:#F5B84A}.pin-ok .pin-b{fill:#3DDC97}
+/* V3.2 : calme par défaut — les couches s'allument à la demande */
+.ohne-abt .pin-abt:not(.an){display:none}
+.ohne-ablauf .depot .wagen,.ohne-ablauf .q-klein{display:none}
+.ohne-ablauf .zug:not(.an){opacity:.85}
+.ohne-signal .signal,.ohne-signal .ist{display:none}
+.kt-fokus .pin-abt.an{display:inline}
+.boden{fill:#171C24}
+.stadt{display:none}
+.gl-neben .g-schiene{filter:none;opacity:.75}
+.gl-neben.an .g-schiene{opacity:1;filter:drop-shadow(0 0 .25rem var(--c))}
+.vs text{font-size:.75rem}
