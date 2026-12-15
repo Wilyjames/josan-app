@@ -482,7 +482,8 @@ ${matrix(id)}${f.map(([a, b]) => `<small>${esc(a)}: <b>${esc(b)}</b></small>`).j
       S.webgl = Z.webgl(); S.modus = !S.webgl || Z.ruhig() ? "plan" : "3d";
       Z.thema(tagJetzt());
       if (S.modus === "3d") { Z.aufbauen(app.querySelector("#zs-buehne"), ctx()); Z.ansicht(S.ansicht); ebenenAnwenden(); }
-      if (S.modus === "3d") rundgangZeigen();
+      Z.rundgang = () => { if (S.modus === "3d") rundgangZeigen(); };
+      Z.rundgangAus = () => { const b = app.querySelector(".zs-rundgang"); if (b) b.hidden = true; S.licht = null; };
       planZeigen(); teilNeu();
       tip = document.createElement("div"); tip.className = "zs-tip"; tip.setAttribute("role", "tooltip");
       Z.hover((id, x, y, lohn) => { tipZeigen(id, x, y, lohn, app.querySelector("#zs-buehne")); vorschau(id); });

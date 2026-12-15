@@ -283,7 +283,7 @@ window.ZS = (() => {
   let composer = null;
   function halo(W, H) {
     const t = T(); if (!t.EffectComposer || !t.RenderPass || !t.UnrealBloomPass) return;
-    try { composer = new t.EffectComposer(renderer); composer.addPass(new t.RenderPass(scene, camera)); composer.addPass(new t.UnrealBloomPass(new t.Vector2(W, H), 0.55, 0.45, 0.78)); } catch (e) { composer = null; }
+    try { composer = new t.EffectComposer(renderer); composer.addPass(new t.RenderPass(scene, camera)); composer.addPass(new t.UnrealBloomPass(new t.Vector2(W, H), 0.42, 0.5, 0.86)); } catch (e) { composer = null; }
   }
   // de loin, les fils et lignes s'effacent (ils s'allument au clic) : l'image reste lisible
   let linienStufe = -1; const LINIEN = new Set();
@@ -343,13 +343,16 @@ window.ZS = (() => {
     fokusAn = false; fokusSet = null; if (!root) return;
     [root, essenzGruppe].filter(Boolean).forEach((w) => w.traverse((o) => { if (o.material && o.userData.origMat) { o.material = o.userData.origMat; delete o.userData.origMat; } if (o.isCSS2DObject) o.element.classList.remove("aus"); }));
   }
-  let fokusAn = false, fokusSet = null;
+  let fokusAn = false, fokusSet = null, fokusHalt = null;
+  // pendant une interaction jouée, le focus est tenu : un survol ne l'efface pas
+  function fokusFest(ids) { fokusHalt = ids && ids.length ? ids : null; fokus(fokusHalt); }
   function fokus(ids) {
+    if (fokusHalt) ids = fokusHalt;
     fokusAus(); if (!ids || !root) return;
     const an = new Set(ids); fokusAn = true; fokusSet = an;
     const wurzel = essenzAn && essenzGruppe ? essenzGruppe : root;
     wurzel.traverse((o) => {
-      if (o.isCSS2DObject) { const k = o.userData.labelK; o.element.classList.toggle("aus", !k || !an.has(k)); return; }
+      if (o.isCSS2DObject) { if (o.userData.immer) return; const k = o.userData.labelK; o.element.classList.toggle("aus", !k || !an.has(k)); return; }
       if (!o.material || Array.isArray(o.material) || o === root.children[0] || o.userData.dekor) return;
       if (o.userData.k && an.has(o.userData.k)) return;
       if (o.userData.immer) return;
@@ -429,17 +432,19 @@ window.ZS = (() => {
   // ---------- thème (§A) : jour = fond crème, sol clair ; soir = la ville sombre. Les éléments gardent leurs couleurs. ----------
   const CREME = "#F4EFE6";
   function dekorFaerben(m, tag) { const d = DEKOR.find((x) => x.m === m); if (!d) return; m.color.copy(tag ? d.nacht.clone().lerp(new (T().Color)(CREME), 0.8) : d.nacht); }
-  let hintergrund = null, abendHimmel = null;
+  let hintergrund = null, abendHimmel = null, umgebung = null;
   function essenz(an) {
     essenzAn = !!an; if (!scene) return essenzAn;
     if (root) root.visible = !essenzAn; if (essenzGruppe) essenzGruppe.visible = essenzAn;
-    fokusAus(); effekte(null); linienStufe = -1;
+    fokusHalt = null; fokusAus(); effekte(null); linienStufe = -1;
     if (essenzAn) {
       if (!abendHimmel) { const c = document.createElement("canvas"); c.width = 16; c.height = 512; const g = c.getContext("2d"); const v = g.createLinearGradient(0, 0, 0, 512);
         v.addColorStop(0, "#1C1631"); v.addColorStop(0.38, "#4A2A55"); v.addColorStop(0.62, "#C9566E"); v.addColorStop(0.8, "#F39A5B"); v.addColorStop(1, "#2A1E2C"); g.fillStyle = v; g.fillRect(0, 0, 16, 512); abendHimmel = new (T().CanvasTexture)(c); }
+      if (!umgebung) { try { const pm = new (T().PMREMGenerator)(renderer); const eq = abendHimmel.clone(); eq.mapping = T().EquirectangularReflectionMapping; eq.needsUpdate = true; umgebung = pm.fromEquirectangular(eq).texture; pm.dispose(); } catch (e) { umgebung = null; } }
+      scene.environment = umgebung;
       scene.background = abendHimmel; scene.fog.color = new (T().Color)("#3B2638"); scene.fog.near = 70; scene.fog.far = 170;
       if (licht) { licht.himmel.color.set("#FFD9C2"); licht.himmel.groundColor.set("#2B1C2A"); licht.himmel.intensity = 0.75; licht.sonne.color.set("#FFB37A"); licht.sonne.intensity = 1.35; licht.sonne.position.set(-40, 34, 70); }
-    } else { thema(false); scene.fog.near = 90; scene.fog.far = 190; if (licht) { licht.sonne.color.set("#FFE9C4"); licht.sonne.position.set(30, 80, 40); } }
+    } else { scene.environment = null; thema(false); scene.fog.near = 90; scene.fog.far = 190; if (licht) { licht.sonne.color.set("#FFE9C4"); licht.sonne.position.set(30, 80, 40); } }
     return essenzAn;
   }
   function thema(tag) {
@@ -486,5 +491,5 @@ window.ZS = (() => {
   return { STAT, plaetzeSammeln, polylinie, ansicht, ebene, kamera, esc, ruhig, farbe, FARBE, schicht, platz, wo, szenario, tick, SCHICHTEN, SZENARIEN, OBJ, PLATZ,
     mat, linienMat, kennung, haus, boden, gleis, ring, bogen, lichter, zug, label, kugel, mast, baum, kran, blitz, karte, hand,
     aufbauen, fokus, fokusAus, zoom, effekte, pick: (fn) => { onPick = fn; }, menu: (fn) => { onMenu = fn; },
-    __root: () => root, essenz, essenzPlatz, istEssenz: () => essenzAn, ESS, ebenen, ebeneAus, thema, innen, innenRahmen, geist, fliegen, kameraJetzt, blick, BLICK, gebaut: () => !!root, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
+    __root: () => root, essenz, essenzPlatz, istEssenz: () => essenzAn, ESS, fokusFest, ebenen, ebeneAus, thema, innen, innenRahmen, geist, fliegen, kameraJetzt, blick, BLICK, gebaut: () => !!root, hover: (fn) => { onHover = fn; }, fps: (fn) => { onFps = fn; }, gedrosselt: () => gedrosselt, webgl: () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch { return false; } }, stufe: () => lodStufe, V: (x, y, z) => new (T().Vector3)(x, y, z) };
 })();

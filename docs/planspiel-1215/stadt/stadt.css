@@ -140,3 +140,32 @@
 .zs-rg-knoepfe button{min-height:2.75rem;padding:0 1rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F4F7FB;font-weight:600;cursor:pointer}
 .zs-rg-knoepfe button.haupt{background:#FFFFFF;color:#11161D;border-color:#FFFFFF}
 .zs-rundgang ~ .zs-hilfe,.zs-buehne:has(.zs-rundgang:not([hidden])) .zs-hilfe{display:none}
+
+/* ---- ville essentielle : « Was willst du sehen? » ---- */
+.zw-buehne[data-essenz="1"] .zs-zoom,.zw-buehne[data-essenz="1"] .zs-ecke,.zw-buehne[data-essenz="1"] .zs-rundgang,.zw-buehne[data-essenz="1"] .zs-hilfe{display:none!important}
+.es-ui{position:absolute;left:.75rem;bottom:.75rem;z-index:6;width:min(27rem,calc(100% - 1.5rem));color:#F4F7FB;font-family:var(--tbd-font)}
+.es-wahl,.es-spiel{display:flex;flex-direction:column;gap:.5rem;padding:.875rem 1rem;border-radius:1.125rem;background:rgba(18,16,24,.82);border:1px solid rgba(255,255,255,.14);box-shadow:0 1.25rem 3rem rgba(4,3,8,.55);backdrop-filter:blur(.75rem)}
+.es-kopf{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.es-kopf b{font-size:var(--fs-lg,1.125rem);font-weight:700;letter-spacing:-.01em}
+.es-kopf span{font-size:var(--fs-xxs,.6875rem);letter-spacing:.12em;text-transform:uppercase;color:#B9AFC4}
+.es-kopf button{min-height:2.75rem;min-width:2.75rem;padding:0 .75rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F4F7FB;font-weight:600;font-size:var(--fs-xs,.75rem);cursor:pointer}
+.es-tabs{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none;padding:.1875rem;border-radius:.875rem;background:rgba(255,255,255,.06)}
+.es-tabs button{flex:1 0 auto;min-height:2.75rem;padding:0 .75rem;border:0;border-radius:.6875rem;background:transparent;color:#D9D2E2;font-weight:600;font-size:var(--fs-sm,.875rem);cursor:pointer;white-space:nowrap}
+.es-tabs button small{margin-left:.375rem;font-size:var(--fs-xxs,.6875rem);opacity:.7}
+.es-tabs button[aria-pressed=true]{background:#FFFFFF;color:#17131E}
+.es-liste{display:flex;flex-wrap:wrap;gap:.375rem;max-height:11.5rem;overflow-y:auto;scrollbar-width:thin;padding-right:.125rem}
+.es-liste button{min-height:2.75rem;padding:0 .875rem;border-radius:62rem;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#F4F7FB;font-size:var(--fs-sm,.875rem);font-weight:500;cursor:pointer;text-align:left}
+.es-liste button:hover,.es-liste button:focus-visible{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
+.es-leg{display:flex;flex-wrap:wrap;gap:.25rem .75rem;padding-top:.5rem;border-top:1px solid rgba(255,255,255,.1);font-size:var(--fs-xxs,.6875rem);color:#C9C0D4}
+.es-leg span{display:inline-flex;align-items:center;gap:.3125rem}.es-leg i{display:inline-block;width:.875rem;height:.875rem;border-radius:.1875rem;flex:none}
+.es-spiel b{font-size:var(--fs-lg,1.125rem);font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.es-spiel p{margin:0;font-size:var(--fs-sm,.875rem);line-height:1.5;color:#DAD3E3}
+.es-spiel p.es-ng{align-self:flex-start;padding:.125rem .5rem;border:1px dashed rgba(255,255,255,.5);border-radius:.375rem;font-size:var(--fs-xxs,.6875rem);letter-spacing:.06em;text-transform:uppercase;color:#F4F7FB}
+.es-fort{height:.1875rem;border-radius:.125rem;background:rgba(255,255,255,.14);overflow:hidden}.es-fort i{display:block;height:100%;background:#FFD27A;border-radius:.125rem;transition:width .3s}
+.es-knoepfe{display:flex;gap:.5rem}
+.es-knoepfe button{flex:1;min-height:2.75rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F4F7FB;font-weight:600;cursor:pointer}
+.es-knoepfe button.haupt{background:#FFFFFF;color:#17131E;border-color:#FFFFFF}.es-knoepfe button:disabled{opacity:.35;cursor:default}
+.es-zurueck{min-height:2.75rem;padding:0 1rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.16);background:rgba(18,23,31,.86);color:#F4F7FB;font-weight:600;cursor:pointer}
+.zw-buehne[data-essenz="0"] .es-ui{left:auto;right:.75rem;bottom:4.5rem;width:auto}
+@media (max-width:48rem){.es-ui{width:calc(100% - 1.5rem)}.es-liste{max-height:7.5rem}.es-leg{display:none}}
+@media (prefers-reduced-motion:reduce){.es-fort i{transition:none}}
