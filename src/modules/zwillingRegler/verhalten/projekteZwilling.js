@@ -17,7 +17,7 @@
 import { gehoertZuProjekt, projektIst, fnCode } from "../../projekte/logic.js";
 import { stundenStand, sollStundenVon, nachtragSummen } from "../../projekte/projektPremium.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
-import { dayDate, isoDay } from "../../../lib/dates.js"; import { projekteBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R7
+import { dayDate, isoDay } from "../../../lib/dates.js"; import { projekteBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { lvHuelle1215, lvGemessen1215 } from "../../../lib/hotfixLvHuelle1215.js";   // hotfix:chiffres_ressourcen_1215 R7 · hotfix:lv_huelle_gemessen_1215
 
 const TAG = 86400000;
 const VORLAUF = 28;
@@ -52,14 +52,14 @@ export function funktionAusserhalbLv({ weeks = [], projekt, heute = "" } = {}) {
 /** Le Befund de la liste des Projekte (tous les projets actifs). */
 export function projekteBefund({ projekte = [], nachtraege = [], weeks = [], kataloge = {}, heute = "", oeffnen = null } = {}) {
   const zeilen = [];
-  let huelle = 0, nachtrag = 0, ausserhalb = 0, ohneProg = 0;
+  let huelle = 0, nachtrag = 0, ausserhalb = 0, ohneProg = 0, gesamt = 0, gemessen = 0;
   for (const p of (Array.isArray(projekte) ? projekte : []).filter((x) => x && !x.archiviert && !x.geloescht)) {
     const name = p.titel || p.pnr || "Projekt";
     let ist;
     try { ist = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute }); } catch { ist = null; }
     const soll = sollStundenVon(p);
     const st = ist ? stundenStand({ ist: ist.gesamtStunden, soll, zeitraum: p.zeitraum || null, heute }) : null;
-    const nt = nachtragSummen(nachtraege, p.id); if (st && st.soll != null && !st.ueber && st.prognose == null && !(p.zeitraum && p.zeitraum.bis && String(p.zeitraum.bis) < String(heute))) ohneProg++;
+    const nt = nachtragSummen(nachtraege, p.id); if (st && st.soll != null && !st.ueber && st.prognose == null && !(p.zeitraum && p.zeitraum.bis && String(p.zeitraum.bis) < String(heute))) ohneProg++; gesamt++; if (lvGemessen1215(st, p, heute)) gemessen++;
     if (st && (st.ueber || st.prognoseUeber)) {
       huelle++;
       const ohneNt = !nt.nOffen;
@@ -84,7 +84,7 @@ export function projekteBefund({ projekte = [], nachtraege = [], weeks = [], kat
   }
   zeilen.sort((a, b) => a.rang - b.rang);
   const erst = zeilen[0];
-  return projekteBefund1215({
+  return lvHuelle1215(projekteBefund1215({
     titel: zeilen.length ? (huelle ? `${huelle} ${huelle === 1 ? "Projekt reicht" : "Projekte reichen"} mit der LV-Hülle nicht bis zum Ende` : `${ausserhalb} geplante ${ausserhalb === 1 ? "Funktion steht" : "Funktionen stehen"} nicht im LV`) : "Alle Projekte bleiben in ihrer LV-Hülle",
     ruhig: !zeilen.length,
     ruhigText: "Alle Projekte bleiben bis zum Ende in ihrer LV-Hülle, keine geplante Funktion außerhalb des LV",
@@ -97,7 +97,7 @@ export function projekteBefund({ projekte = [], nachtraege = [], weeks = [], kat
     zeilen,
     listeLabel: "Projekte nach Dringlichkeit",
     aktion: erst && typeof oeffnen === "function" ? { text: `${erst.wer} öffnen`, anker: "zwilling.projekt-oeffnen", los: () => oeffnen(erst.projekt.id) } : null,
-  }, ohneProg);
+  }, ohneProg), { gesamt, gemessen, huelle, nachtrag, ausserhalb });
 }
 
 /** Projektierung : le besoin du Sicherungsplan (calculé par l'écran) contre les Schichten déjà posées au plan. */
