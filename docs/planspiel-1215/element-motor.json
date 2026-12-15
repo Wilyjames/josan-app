@@ -1,39 +1,960 @@
 {
- "_was": "Registre « élément dessiné → moteur réel » du Planspiel 1215. Pour chaque élément : le fichier et la fonction qui le calculent dans l'app, et l'écran d'origine. « zu prüfen » = le moteur est connu, la fonction exacte reste à confirmer au branchement (étape B).",
+ "_was": "Registre « point dessiné → moteur réel → écran existant » du Planspiel 1215. Généré par scripts/planspiel-1215/register.mjs — ne pas éditer à la main.",
+ "_stand": "2026-12-15",
  "elemente": {
-  "kacheln.offen": { "datei": "src/modules/zwillingRegler/stundenKette.js", "funktion": "ketteSumme → luecke", "schirm": "Leitstand · Kette der Stunde" },
-  "kacheln.bremst": { "datei": "src/modules/zwillingRegler/stundenKette.js", "funktion": "ketteSumme → engpass", "schirm": "Leitstand · Kette der Stunde" },
-  "kacheln.punkte": { "datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js", "funktion": "ausnahmen", "schirm": "Leitstand · Ausnahmen" },
-  "kacheln.selbst": { "datei": "supabase/migrations/20261213090000_zwilling_regler.sql", "funktion": "zwilling_autonomie_stufe + Spur (Korrektur 12)", "schirm": "Regler · Autonomie" },
-  "planA.glied": { "datei": "src/modules/zwillingRegler/stundenKette.js", "funktion": "ketteRechnen / ketteSumme (Messung: wocheMessen)", "schirm": "Leitstand · KetteKopf (hotfix:kette_kopf_1215)" },
-  "planA.pfeil": { "datei": "src/modules/zwillingRegler/stundenKette.js", "funktion": "ketteSumme → glieder[].verlust, jeProjekt", "schirm": "Leitstand · KetteKopf" },
-  "planA.bedingung": { "datei": "src/modules/zwillingRegler/stundenKette.js", "funktion": "BEDINGUNGEN, bedingungenMessen", "schirm": "Leitstand · Bedingungen" },
-  "planA.kreis": { "datei": "src/lib/entscheidungen.js", "funktion": "regelkreisLesen", "schirm": "Regler" },
-  "planA.vorsteuerung": { "datei": "src/lib/zwilling/netzLauf.js", "funktion": "netzLauf (Autopiloten: zu prüfen)", "schirm": "Netz · Mein Zwilling" },
-  "planA.schaetzung": { "datei": "src/modules/zwillingRegler/kettePremium/lvBeobachter.js", "funktion": "zu prüfen", "schirm": "Kette Premium" },
-  "planB.profil": { "datei": "src/lib/roles.js", "funktion": "DROLE_LABEL", "schirm": "Mein Zwilling" },
-  "planB.funktion": { "datei": "src/lib/zwilling/katalogModelle-1204.gen.json", "funktion": "funktionen + profilVertretung (q2/meinZwillingProfil.js)", "schirm": "Netz · Funktionen" },
-  "planB.ablauf": { "datei": "src/lib/zwilling/katalogModelle-1204.gen.json", "funktion": "modelle", "schirm": "Abläufe" },
-  "planB.link": { "datei": "src/lib/zwilling/netzKern.gen.json", "funktion": "starter (signalRegister.js)", "schirm": "Netz" },
-  "planC.dinge": { "datei": "src/lib/entscheidungen.js", "funktion": "objektSchluessel (Objekte); Zählung zu prüfen", "schirm": "Verbunden · Faden" },
-  "ablaeufe.kopf": { "datei": "src/modules/zwillingRegler/etape6/kontrolle.js", "funktion": "ablaufKontrolleLesen, sortieren", "schirm": "Abläufe · Kontrolle" },
-  "ablaeufe.dossier": { "datei": "src/modules/zwillingRegler/etape6/kontrolle.js", "funktion": "befundZeile, ursacheText, traegerText", "schirm": "Abläufe · Kontrolle" },
-  "ablaeufe.ketten": { "datei": "src/lib/ketten/repository.js", "funktion": "KETTEN_DEFINITIONEN", "schirm": "Ketten" },
-  "undwenn.frist": { "datei": "src/lib/assistent/simulieren.js", "funktion": "simulieren", "schirm": "Regler · Und wenn" },
-  "undwenn.plan": { "datei": "src/modules/zwillingRegler/vorSpeichern/WirkungVorab.jsx", "funktion": "Wirkung vor Speichern", "schirm": "Wochenplan" },
-  "undwenn.abwesenheit": { "datei": "src/lib/ketten/abwesenheit.js + src/lib/ketten/planErsatz.js", "funktion": "Kette Abwesenheit, ersatzEinsetzen", "schirm": "Abwesenheit · Ersatz vorbereiten" },
-  "undwenn.baustelle": { "datei": "src/modules/zwillingRegler/q2/neueBaustelle.js + src/lib/zwilling/machbarkeit.js", "funktion": "machbarkeit (variante.js)", "schirm": "Neue Baustelle · Machbarkeit prüfen" },
-  "undwenn.ketten": { "datei": "src/lib/ketten/repository.js", "funktion": "KETTEN_DEFINITIONEN", "schirm": "Ketten" },
-  "undwenn.regler": { "datei": "src/lib/zwilling/reglerSimulation.js", "funktion": "Durchspielen (4 Wochen)", "schirm": "Regler · Durchspielen" },
-  "undwenn.leitstand": { "datei": "src/modules/zwillingRegler/leitstand/simulator.js", "funktion": "simulieren(art, …)", "schirm": "Leitstand · Was wäre wenn" },
-  "undwenn.uebung": { "datei": "src/modules/zwillingRegler/uebung/vorwocheUebung.js", "funktion": "Übung Vorwoche", "schirm": "Übungswelt" },
-  "montag.schritte": { "datei": "src/lib/ketten/abwesenheit.js", "funktion": "Kette Abwesenheit (6 Schritte)", "schirm": "Übungswelt" },
-  "faehigkeiten": { "datei": "travail/DOK/REPRISE-1215/concepts/FAEHIGKEITEN-1213.md", "funktion": "Liste (Konzept §7)", "schirm": "—" },
-  "organe.anschluesse": { "datei": "docs/schalter/zwilling-*-1213.md", "funktion": "Schlüssel je Anschluss", "schirm": "—" },
-  "module": { "datei": "src/modules/zwillingRegler/etape5/modulKarte.js", "funktion": "MODUL_KARTE", "schirm": "Zwilling-Band je Modul" },
-  "katalog": { "datei": "docs/ZWILLING-1213/KATALOG-1213.json (Seed 20261213030000)", "funktion": "zwilling_katalog_lesen", "schirm": "Regler · Verteilung" },
-  "verteilung": { "datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql", "funktion": "zwilling_verteilung(id)", "schirm": "Regler · Verteilung" },
-  "schalter": { "datei": "src/modules/zwillingRegler/messung/schalterManifest.json", "funktion": "scripts/messung-schalter-manifest.mjs", "schirm": "Messung" },
-  "profilschleife": { "datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js", "funktion": "profilRegelkreis", "schirm": "Mein Zwilling" }
+  "g1": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "ketteBerechnen → Glied 1",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Projekte"
+  },
+  "g2": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "ketteBerechnen → Glied 2",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Einsatzsteuerung"
+  },
+  "g3": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "ketteBerechnen → Glied 3",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Bestätigung"
+  },
+  "g4": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "ketteBerechnen → Glied 4",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Durchführung"
+  },
+  "g5": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "ketteBerechnen → Glied 5",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Leistungsnachweise"
+  },
+  "g6": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "freigabeStufe (nur Status, keine Lohnzahl)",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "lohn": true,
+   "hinweis": "Lohn bleibt außen: grau, kein Link."
+  },
+  "g7": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "ketteBerechnen → Glied 7",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Projekte, Statistik"
+  },
+  "bed.person_regel": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "bedingungenWahr",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "regelGlied": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js#REGEL_GLIED"
+  },
+  "bed.einweisung": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "bedingungenWahr",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "regelGlied": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js#REGEL_GLIED"
+  },
+  "bed.fahrzeug": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "bedingungenWahr",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "regelGlied": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js#REGEL_GLIED"
+  },
+  "bed.fahrt": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "bedingungenWahr",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "regelGlied": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js#REGEL_GLIED"
+  },
+  "bed.unterkunft": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "bedingungenWahr",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "regelGlied": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js#REGEL_GLIED"
+  },
+  "bed.material": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "bedingungenWahr",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "regelGlied": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js#REGEL_GLIED"
+  },
+  "bed.kraftstoff": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "bedingungenWahr",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "regelGlied": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js#REGEL_GLIED"
+  },
+  "bed.system": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "bedingungenWahr",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "regelGlied": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js#REGEL_GLIED"
+  },
+  "bs.A": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "verlusteJeGlied",
+   "schirm": "Wochenplan › ⟳ Zwilling je Baustelle",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Einsatzleitung, Leitung"
+  },
+  "bs.B": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "verlusteJeGlied",
+   "schirm": "Wochenplan › ⟳ Zwilling je Baustelle",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Einsatzleitung, Leitung"
+  },
+  "bs.C": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "verlusteJeGlied",
+   "schirm": "Wochenplan › ⟳ Zwilling je Baustelle",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Einsatzleitung, Leitung"
+  },
+  "fn.buchhaltung": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.ln_ausgang": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.einsatzleitung": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.personal_lohn": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "lohn": true,
+   "hinweis": "Lohn bleibt außen: grau, kein Link."
+  },
+  "fn.verwaltung": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.steuer": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.lager_fuhrpark": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.rechnung_unterkunft": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.qm": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.rechnungswesen": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.sicherung": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.tank_ln": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.bilanz_eingang": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.material_logistik": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.fuhrpark_uebergabe": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.projekt_altlasten_steuer": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "fn.ausschreibung_qm": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "netzBauen (KNOTEN Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "sig.ohne": {
+   "datei": "src/lib/zwilling/verdrahtungKern.js",
+   "funktion": "verdrahten (Signal ohne Funktion)",
+   "schirm": "Digitaler Zwilling › Stamm › Signale aus dem Cockpit zuordnen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.abwesenheit_ersatz": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.altfall_klaerung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.arbeitsunfall": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.audit_probe": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.auslagen": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.ausschreibung_angebot": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.austritt": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.baustellenende": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.eingangsrechnung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.einsatz_zur_rechnung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.fahrgemeinschaft_ausfall": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.fahrzeug": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.fahrzeug_nehmen": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.fahrzeug_rueckgabe": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.fahrzeug_schaden": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.fuehrerschein_kontrolle": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.jahresabschluss": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.ln_anforderung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.material_qr": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.material_verlust": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.materialbestellung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.mietmaterial": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.mitarbeitergespraech": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.monatsabschluss_lohn": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "lohn": true,
+   "hinweis": "Sichtbar, nie simuliert, kein Link."
+  },
+  "abl.nachtrag": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.nachweis_ablauf": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.neue_baustelle": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.neueinstellung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.nichtkonformitaet": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.problem_baustelle": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.projekt_controlling": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.projekt_wochenstatus": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.prozess_verbesserung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.qm_jahresbewertung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.qualitaet_baustelle": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.rechnung_verfolgung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.schicht_tausch": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.sicherungsplan": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.steuer_finanzamt": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.storno_ausgangsrechnung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.strafzettel": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.tank_beleg_fehlt": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.tank_kontrolle": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.tankbeleg": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.unterkunft": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.unterkunft_auszug": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.unterkunft_einzug": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.unterkunft_problem": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.unterweisung_schulung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.urlaub_antrag": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.ust_bwa": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "abl.vorschuss": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "lohn": true,
+   "hinweis": "Sichtbar, nie simuliert, kein Link."
+  },
+  "abl.wochenplan_bestaetigung": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "Vorlage · simuliereSignal (src/lib/zwilling/ablaufNetz.js)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung"
+  },
+  "rk.ziel": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "sollAbleiten (6 Quellen: Leitung → Startwert)",
+   "schirm": "Zwilling-Steuerung › Ziele",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "rk.vergleich": {
+   "datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+   "funktion": "zustandKacheln (Lücke, Engpass, Bedingungen, Ausnahmen)",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "rk.zwilling": {
+   "datei": "src/modules/zwillingRegler/etape5/modulKarte.js",
+   "funktion": "MODUL_KARTE + ZwillingModulBand (Band auf jedem Modul)",
+   "schirm": "Mein digitaler Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Büro-Profil"
+  },
+  "rk.hebel": {
+   "datei": "src/lib/zwilling/verdrahtungKern.js",
+   "funktion": "STUFE_FREIGEGEBEN = 1 · Katalog 1535 · KETTEN_DEFINITIONEN",
+   "schirm": "Mein digitaler Zwilling › Verteilung",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/VerteilungRegler.jsx",
+   "rollen": "Leitung"
+  },
+  "rk.beobachter": {
+   "datei": "src/modules/zwillingRegler/messung/schaetzung.js",
+   "funktion": "ketteSchaetzen (Median 4 Wochen, „geschätzt“)",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "rk.stoerung": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "bedingungenMessen ← Kompass (zwilling_fakten)",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator"
+  },
+  "org.sinne": {
+   "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "funktion": "Organ der Schleife (Konzept Kap. 9)",
+   "schirm": "Mein digitaler Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Büro-Profil"
+  },
+  "org.voraus": {
+   "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "funktion": "Organ der Schleife (Konzept Kap. 9)",
+   "schirm": "Mein digitaler Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Büro-Profil"
+  },
+  "org.vorschlag": {
+   "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "funktion": "Organ der Schleife (Konzept Kap. 9)",
+   "schirm": "Mein digitaler Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Büro-Profil"
+  },
+  "org.sim": {
+   "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "funktion": "Organ der Schleife (Konzept Kap. 9)",
+   "schirm": "Mein digitaler Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Büro-Profil"
+  },
+  "org.haende": {
+   "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "funktion": "Organ der Schleife (Konzept Kap. 9)",
+   "schirm": "Mein digitaler Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Büro-Profil"
+  },
+  "org.gedaechtnis": {
+   "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "funktion": "Organ der Schleife (Konzept Kap. 9)",
+   "schirm": "Mein digitaler Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Büro-Profil"
+  },
+  "org.stimme": {
+   "datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+   "funktion": "Organ der Schleife (Konzept Kap. 9)",
+   "schirm": "Mein digitaler Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Büro-Profil"
+  },
+  "prof.master": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.chefin": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.teamleiter": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.einsatzleiter": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.statistiker": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.kraftstoff": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.fuhrpark": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.verwaltung": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.lohn": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "lohn": true
+  },
+  "prof.material": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.lnb": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.projektmanager": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.unterkunft": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.fahrgemeinschaft": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  },
+  "prof.qm": {
+   "datei": "src/lib/roles.js",
+   "funktion": "DROLE_LABEL",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil"
+  }
  }
 }

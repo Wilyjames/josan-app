@@ -1,0 +1,106 @@
+// Planspiel 1215 · écrit docs/planspiel-1215/stadt.json : ce que la ville dessine en plus de la Kette.
+//  · Profils (ch. 10-11) : LUS DANS LE CODE — etape4/profilRegelkreis.js (objectifs, règles qui les mesurent),
+//    q1Konzept/aktoren.js (leviers réels), KATALOG-1213.json (charge = lignes reçues par profil).
+//  · Bereiche et modules (ch. 6/9) : MODUL_KARTE via listen.json (phrase « was der Zwilling hier tut »).
+//  · Listes du concept (KONZEPT-ZWILLING-1213, ch. 2, 4, 5, 7, 10, 12, 13, 14, 17), traduites en allemand ; le statut
+//    « im Code » vient des rapports de lecture du code (15.12) : an = programmiert, teil = in Teilen, nein = noch nicht.
+import fs from "node:fs"; import path from "node:path";
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+const D = path.join(ROOT, "docs/planspiel-1215");
+const { PROFIL_REGELKREISE } = await import(path.join(ROOT, "src/modules/zwillingRegler/etape4/profilRegelkreis.js"));
+const { OPTION_ZEILE } = await import(path.join(ROOT, "src/modules/zwillingRegler/q1Konzept/aktoren.js"));
+const KAT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/ZWILLING-1213/KATALOG-1213.json"), "utf8"));
+const L = JSON.parse(fs.readFileSync(path.join(D, "listen.json"), "utf8"));
+
+const last = {}; KAT.forEach((z) => (z.v || []).forEach((p) => { last[p] = (last[p] || 0) + 1; }));
+const profile = {};
+for (const [id, p] of Object.entries(PROFIL_REGELKREISE)) {
+  const ziele = p.ziele.map((z) => {
+    const hebel = [...new Set(z.regeln.flatMap((r) => Object.entries(OPTION_ZEILE[r] || {}).filter(([, zeile]) => zeile).map(([t]) => t)))];
+    return { text: z.text, regeln: z.regeln, messbar: z.regeln.length > 0, hebel, ohneHebel: z.regeln.length > 0 && hebel.length === 0 };
+  });
+  profile[id] = { rolle: p.rolle, glied: p.glied || null, glieder: p.glieder || null, bedingung: p.bedingung || null, last: last[id] || 0, ziele, hebel: [...new Set(ziele.flatMap((z) => z.hebel))] };
+}
+const bereiche = {}; L.module.forEach((m) => { (bereiche[m.bereich] = bereiche[m.bereich] || []).push({ view: m.view, modul: m.modul, satz: m.satz, simulator: m.simulator || null }); });
+
+const konzept = {
+  regeln: [
+    { id: "frisch", t: "Kein Ziel ohne frische Messung", s: "Ein Ziel, das die App nicht rechtzeitig messen kann, wird grau.", status: "an", code: "profilRegelkreis.js · regeln leer → „noch nicht messbar“" },
+    { id: "hebel", t: "Kein Ziel ohne Hebel", s: "Jedes Ziel hängt an mindestens einer Zeile des Katalogs. Ohne Hebel: durchgestrichen.", status: "an", code: "q1Konzept/aktoren.js · OPTION_ZEILE" },
+    { id: "wartezeit", t: "Die Wartezeit wird gemessen", s: "Zeit zwischen Ereignis und Messung: Schicht Minuten, LN Tage. Je länger, desto mehr schätzt der Beobachter.", status: "teil", code: "messung/schaetzung.js · ketteSchaetzen" },
+    { id: "goulot", t: "Der Engpass führt", s: "Das schwächste Glied der Woche geht bei allen Profilen zuerst.", status: "an", code: "q1Konzept.js · REGEL_GLIED, engpassNachSoll" },
+  ],
+  sollSatz: "Jede beauftragte Stunde wird geplant, bestätigt, durchgeführt, nachgewiesen und freigegeben, im Rahmen des Vertrags und mit allen Bedingungen in Ordnung.",
+  sollRang: ["Leitung", "Vertrag", "Fristen", "Gesamt-Soll", "Historie", "Startwert"],
+  fristen: [
+    { t: "Ziel-Frist", b: "LN binnen 3 Werktagen", wo: "Regler › Ziel" },
+    { t: "Schritt-Frist", b: "Ersatz bestätigen: 2 Std.", wo: "Regler › Ablauf-Schritt" },
+    { t: "Erinnerung", b: "fehlende AU: nach 3, 7, 14 Tagen", wo: "Regler › Hinweis", glocke: true },
+    { t: "Vorlauf", b: "Nachweis: 30 Tage vorher melden", wo: "Regler › Hinweis", glocke: true },
+    { t: "Verspätet ab", b: "Ablauf ohne Bewegung: 30 Tage", wo: "Regler › Vorlage" },
+  ],
+  schloss: ["Gültigkeit eines Nachweises", "TÜV", "Führerschein", "Vertragsdaten"],
+  faehigkeiten: [
+    ["Sehen", "an"], ["Verstehen", "teil"], ["Ablauf prüfen", "an"], ["Vorhersehen", "teil"], ["Ungewöhnliches erkennen", "nein"], ["Empfehlen", "teil"],
+    ["Simulieren", "teil"], ["Optimieren", "nein"], ["Handeln", "teil"], ["Zurückspielen", "an"], ["Lernen", "teil"], ["Antworten und üben", "teil"],
+  ],
+  gesten: [
+    { t: "Zwilling-Band", wo: "etape5/ZwillingModulBand.jsx", status: "an" },
+    { t: "Wirkung vor dem Speichern", wo: "vorSpeichern/WirkungVorab.jsx", status: "teil" },
+    { t: "Nach Wirkung sortiert", wo: "leitstand/ausnahmen.js", status: "teil" },
+    { t: "Warum?", wo: "ZwillingModulBand · Warum?", status: "an" },
+    { t: "Und wenn?", wo: "ZwillingModulBand · Was wäre wenn?", status: "an" },
+    { t: "Faden des Objekts", wo: "modulKarte.js · faden", status: "teil" },
+  ],
+  anschluesse: [
+    { nr: 1, t: "Ein Zustand", s: "Browser-Kompass und Server-Netz werden eine Datei.", status: "nein" },
+    { nr: 2, t: "Alle Sinne schreiben hinein", s: "Jeder Befund eines Assistenten wird ein Fakt der Datei.", status: "an" },
+    { nr: 3, t: "Eine Reihung", s: "Alle Vorschläge nach Wirkung auf die Kette gereiht.", status: "an" },
+    { nr: 4, t: "Ein Simulator", s: "Alle Simulatoren auf derselben Kopie.", status: "nein" },
+    { nr: 5, t: "Eine Hand", s: "Aufträge, Ketten, Daueraufträge und Netz mit einer Autonomie-Stufe.", status: "nein" },
+    { nr: 6, t: "Ein Gedächtnis", s: "Erfahrung wird von Machbarkeit, Ketten und Planung gelesen.", status: "an" },
+    { nr: 7, t: "Eine Stimme", s: "Josan spricht für den Zwilling.", status: "an" },
+  ],
+  verteilung: [
+    "Das Fachprofil des Moduls", "Betroffene Profile in anderen Modulen", "Lohnbuchhaltung: alles, was Stunden, Abwesenheit oder Geld ändert",
+    "Geschäftsführung: Entscheidungen mit Autorität", "Teamleiter: Organisation", "Administrator: System", "Qualitätsmanagement: Kontrollen und ihre Folgen",
+    "Arbeitsunfall: Fuhrpark, Verwaltung, Einsatzleitung, QM", "Kommunikation: alle Profile im Cockpit", "Vor Ort: was die Person selbst tut, bleibt bei ihr",
+    "Vertretung: bei Abwesenheit an die Vertretung, danach zurück",
+  ],
+  geschwindigkeiten: [
+    { id: "unternehmen", t: "Unternehmen", takt: "Monat", warte: "Wochen", hebel: "Entscheidungen der Geschäftsführung, Strategie, Kontingent" },
+    { id: "projekt", t: "Projekt", takt: "Woche", warte: "7 bis 14 Tage", hebel: "Nachtrag, Verteilung der Funktionen, Rücklauf nachfassen" },
+    { id: "profil", t: "Profil", takt: "Tag", warte: "1 bis 3 Tage", hebel: "Aktionen des Profils, Vertretung, Delegation" },
+    { id: "schicht", t: "Schicht", takt: "Stunde", warte: "Minuten", hebel: "Ersatz, Nachfassen, Fahrzeug, Fahrgemeinschaft" },
+  ],
+  ereignisse: [
+    { id: "krank", t: "Krankmeldung", an: ["einsatzleiter", "lohn", "fahrgemeinschaft", "unterkunft", "lnb"], bed: ["person_regel", "fahrt", "unterkunft"], glieder: [2, 3, 5], kette: "abwesenheit" },
+    { id: "planaenderung", t: "Planänderung", an: ["unterkunft", "material", "fahrgemeinschaft", "fuhrpark", "projektmanager"], bed: ["unterkunft", "material", "fahrt", "fahrzeug"], glieder: [2], kette: null },
+    { id: "auftrag", t: "Neuer Auftrag", an: ["projektmanager", "einsatzleiter", "material", "unterkunft"], bed: ["material", "unterkunft"], glieder: [1], kette: "neuerAuftrag" },
+    { id: "baustellenende", t: "Baustellenende", an: ["material", "unterkunft", "lnb", "projektmanager"], bed: ["material", "unterkunft"], glieder: [5, 7], kette: "baustellenende" },
+    { id: "aufnahme", t: "Neue Person", an: ["verwaltung", "material", "qm", "lohn"], bed: ["person_regel", "einweisung"], glieder: [2], kette: "aufnahme" },
+    { id: "ablauf", t: "Nachweis, TÜV oder Führerschein läuft ab", an: ["verwaltung", "fuhrpark", "einsatzleiter"], bed: ["person_regel", "fahrzeug"], glieder: [2], kette: "erneuerung" },
+    { id: "ln_abgelehnt", t: "LN abgelehnt", an: ["lnb", "qm", "projektmanager"], bed: [], glieder: [5], kette: null },
+    { id: "unfall", t: "Arbeitsunfall", an: ["chefin", "fuhrpark", "verwaltung", "einsatzleiter", "qm"], bed: [], glieder: [4], kette: null, alarm: true },
+  ],
+  autonomie: [
+    { n: 1, t: "informiert", status: "an" }, { n: 2, t: "schlägt mit Zahlen vor", status: "an" }, { n: 3, t: "führt nach Ja aus", status: "teil" },
+    { n: 4, t: "führt allein in Grenzen aus", status: "nein" }, { n: 5, t: "stellt eigene Schwellen nach", status: "nein" },
+  ],
+  sichten: [
+    { id: "leitstand", t: "Leitstand", s: "Die Kette, ihr Engpass, vier Zustände, dann die Ausnahmen." },
+    { id: "mein", t: "Mein Zwilling", s: "Ziele des Profils, ihr Gewicht, höchstens drei Aktionen." },
+    { id: "regler", t: "Regler", s: "Ein Ziel, alle Stellschrauben, Wirkung auf 4 Wochen." },
+  ],
+  schritte: [
+    { nr: 1, t: "Katalog als einzige Verteiltabelle", status: "an" }, { nr: 2, t: "Ein Zustand für alle Module", status: "nein" },
+    { nr: 3, t: "Die Kette der Stunde gemessen", status: "an" }, { nr: 4, t: "15 Profile als Glieder und Bedingungen", status: "teil" },
+    { nr: 5, t: "Zwilling in jedem Modul", status: "teil" }, { nr: 6, t: "Vorschau, Beobachter, Auffälliges", status: "teil" },
+    { nr: 7, t: "Regler, Fristen, ein Simulator, eine Autonomie", status: "teil" }, { nr: 8, t: "Alte Karten und Verteiler entfernt", status: "nein" },
+  ],
+  schutz: ["Die Lohnberechnung wird nie geändert", "Jede Aktion über die bestehenden Rechte und mit Spur", "Nur was die App hat, wird gemessen", "Jeder Schalter mit Fiche und Rückweg"],
+};
+
+const aus = { _quelle: "scripts/planspiel-1215/stadt-daten.mjs — Profile aus dem Code, Listen aus dem Konzept (übersetzt). Nicht von Hand ändern.", profile, extra: { mitarbeiter: last.mitarbeiter || 0, sakra: last.sakra || 0, cockpit: last.cockpit || 0 }, bereiche, konzept };
+fs.writeFileSync(path.join(D, "stadt.json"), JSON.stringify(aus, null, 1) + "\n");
+console.log("stadt.json", Object.keys(profile).length, "Profile ·", Object.keys(bereiche).length, "Bereiche ·", L.module.length, "Module");

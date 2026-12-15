@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Planspiel Zwilling</title>
-<meta name="claude:search" content="Maquette des Planspiels im Digitalen Zwilling von Josan: die Kette der Stunde als Fries mit Pfeilen, die Bedingungen, Profile, Funktionen und 53 Abläufe, die Dinge vor Ort, „Und wenn?“ mit den vorhandenen Simulatoren und der Montagmorgen in der Übungswelt. Creme und Gold, hell und dunkel, alle Zahlen aus einer erfundenen Übungswelt.">
+<meta name="claude:search" content="Interaktives Schema des Digitalen Zwillings von Josan: Regelkreis, Kette der Stunde mit 7 Gliedern, 8 Bedingungen, Netz aus 17 Funktionen und 53 Abläufen; Netz und Abhängigkeiten, Zeitleiste 16:00 bis 17:00, Zustände gedeckt, zu bestätigen, nicht gemessen. Ein Klick zeigt alles, was dazugehört, und welches Fenster der App sich öffnet. Zahlen aus einer erfundenen Übungswelt.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,13 +41,14 @@ button{font:inherit;color:inherit}
 .innen{max-width:90rem;margin:0 auto}
 #app:empty::before{content:"Planspiel wird geladen …";display:block;padding:3rem 1rem;color:var(--tbd-muted)}
 </style>
-<link rel="stylesheet" href="planspiel.css">
+<link rel="stylesheet" href="zwilling.css">
+<link rel="stylesheet" href="stadt.css">
 </head>
 <body>
 <main class="band"><div class="innen" id="app"></div></main>
 <script src="adapter.js"></script>
-<script src="schema.js"></script>
-<script src="karte.js"></script>
-<script src="komponenten.js"></script>
+<script src="zwilling.js"></script>
+<script src="stadt.js"></script>
+<script src="seite.js"></script>
 </body>
 </html>

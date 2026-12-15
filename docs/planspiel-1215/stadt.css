@@ -1,0 +1,114 @@
+/* Planspiel 1215 · « Die Stadt des Zwillings » — rendu ville. Couleurs d'élément = jetons --abt-* ; états = --z-*. Pas de px sauf 1px. */
+.st-svg{display:block;width:100%;height:auto;min-width:64rem;font-family:var(--tbd-font)}
+.st-svg>rect{pointer-events:none}
+.st-h0{stop-color:#233042}.st-h1{stop-color:#131A24}.st-h2{stop-color:#0B0F15}
+.st-svg text{fill:var(--zw-tx)}
+.st-pfeil{fill:var(--zw-gold)}.st-pfeil-blau{fill:var(--z-blau)}
+[data-k]{cursor:pointer}
+.st-svg [data-k]:focus{outline:none}
+.st-svg [data-k]:focus-visible{filter:drop-shadow(0 0 .4rem var(--zw-gold))}
+
+/* sols */
+.platte{stroke-width:1.2}
+.pl-rk{fill:color-mix(in oklab,var(--zw-gold) 9%,#171E28);stroke:color-mix(in oklab,var(--zw-gold) 40%,transparent)}
+.pl-kette{fill:#19202A;stroke:#2C3644}
+.pl-bed{fill:#171D26;stroke:#2A3340}
+.pl-netz{fill:#161C25;stroke:#2A3340}
+.reihe-t{font-size:1.05em;font-weight:800;letter-spacing:.14em;fill:var(--zw-gold)!important}
+.reihe-u{font-size:.95em;fill:var(--zw-tx2)!important}
+.strasse{fill:none;stroke:#252E3A;stroke-width:12;stroke-linecap:round}
+.baum ellipse{fill:#07090C;opacity:.5}.baum path{fill:#2E6A4D}
+.figur circle,.figur rect{fill:#F4F6F9}.figur.sakra circle,.figur.sakra rect{fill:#F2B632}
+
+/* bâtiments */
+.bl .ft{fill:#3A4554}.bl .fv{fill:#29313D}.bl .fl{fill:#1F2630}
+.bl .fe{fill:#FFD27A;opacity:.55}
+[style*="--c"] .bl .ft{fill:color-mix(in oklab,var(--c) 42%,#33404F)}
+[style*="--c"] .bl .fv{fill:color-mix(in oklab,var(--c) 22%,#252D38)}
+[style*="--c"] .bl .fl{fill:color-mix(in oklab,var(--c) 14%,#1C222B)}
+[style*="--c"] .bl .fe{fill:color-mix(in oklab,var(--c) 35%,#FFE3A3);opacity:.85}
+.bl.dach .ft{fill:var(--c,#6B7685)!important}.bl.dach .fv,.bl.dach .fl{fill:color-mix(in oklab,var(--c,#6B7685) 60%,#1B2027)!important}
+.bl.auto .ft,.bl.wagen .ft{fill:var(--c,#C9D2DE)!important}.bl.auto .fv,.bl.wagen .fv{fill:color-mix(in oklab,var(--c,#C9D2DE) 70%,#1B2027)!important}.bl.auto .fl,.bl.wagen .fl{fill:color-mix(in oklab,var(--c,#C9D2DE) 45%,#1B2027)!important}
+.bl.glas .ft,.bl.glas .fv,.bl.glas .fl{fill:color-mix(in oklab,var(--c,var(--zw-gold)) 40%,#BDEBFF)!important;opacity:.9}
+.bl.akz .ft,.bl.akz .fv,.bl.akz .fl{fill:var(--c,var(--zw-gold))!important}
+.bl.saeule .ft,.bl.saeule .fv,.bl.saeule .fl,.bl.mast .ft,.bl.mast .fv,.bl.mast .fl{fill:#C9D2DE!important}
+.bl.bahnsteig .ft{fill:#4A5463!important}.bl.bahnsteig .fv{fill:#333B47!important}
+.bl.gold .ft{fill:var(--zw-gold)!important}.bl.gold .fv{fill:color-mix(in oklab,var(--zw-gold) 60%,#2A2418)!important}.bl.gold .fl{fill:color-mix(in oklab,var(--zw-gold) 40%,#1E1A12)!important}.bl.gold .fe{fill:#FFF3D0}
+.bl.krone .ft,.bl.krone .fv,.bl.krone .fl{fill:var(--zw-gold)!important}
+.bl.sockel .ft{fill:#46505E!important}
+.bl.leer .ft,.bl.leer .fv,.bl.leer .fl{fill:transparent!important;stroke:var(--z-nm);stroke-dasharray:2 2}
+.turm .bl.glas .ft,.turm .bl.glas .fv,.turm .bl.glas .fl{fill:color-mix(in oklab,var(--zw-gold) 55%,#FFF4D6)!important}
+.turm{filter:drop-shadow(0 0 1.1rem color-mix(in oklab,var(--zw-gold) 55%,transparent))}
+.fahne{fill:var(--z-eng)}
+.grube .ft{fill:#5A4632!important}.grube .fv,.grube .fl{fill:#3E3022!important}
+.roh .ft{fill:#8C7B66!important}.roh .fv{fill:#6A5C4C!important}.roh .fl{fill:#564A3D!important}
+.kran line{stroke:#F2B632;stroke-width:2.5;stroke-linecap:round}.kran .seil{stroke-width:1;stroke:#C9C2B4}
+.st-svg g[data-k]:hover .bl .ft{filter:brightness(1.25)}
+
+/* anneaux d'état au sol */
+.ring{fill:color-mix(in oklab,var(--k) 12%,transparent);stroke:var(--k);stroke-width:2.6}
+.ring.z-ok{--k:var(--z-ok)}.ring.z-zb{--k:var(--z-zb)}.ring.z-eng{--k:var(--z-eng);stroke-width:3.4}
+.ring.z-nm{--k:var(--z-nm);stroke-dasharray:5 5;fill:none}
+.ring.z-gold{--k:var(--zw-gold);fill:color-mix(in oklab,var(--zw-gold) 10%,transparent);stroke-width:1.6;opacity:.8}
+.ring.z-fn{--k:var(--c,var(--z-nm));stroke-width:1.6;fill:color-mix(in oklab,var(--c,var(--z-nm)) 14%,transparent)}
+.marke circle{fill:var(--c);stroke:#0E131A;stroke-width:2.5}
+.marke text{font-size:1em;font-weight:800;fill:#0E131A!important}
+.marke.sig circle{stroke-width:2}
+
+/* chemin de fer */
+.gl .g-schotter{fill:none;stroke:#323B48;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.gl .g-schwelle{fill:none;stroke:#58616E;stroke-width:10;stroke-dasharray:2 5}
+.gl .g-schiene{fill:none;stroke:#9AA4B2;stroke-width:2.6;stroke-linejoin:round}
+.gl-haupt .g-schotter{stroke-width:19}
+.gl-haupt .g-schiene{stroke:var(--c);stroke-width:4.5;filter:drop-shadow(0 0 .4rem color-mix(in oklab,var(--c) 70%,transparent))}
+.gl-haupt.rot .g-schiene{stroke:var(--z-eng);stroke-width:6;filter:drop-shadow(0 0 .6rem color-mix(in oklab,var(--z-eng) 80%,transparent))}
+.gl-haupt.nm .g-schiene{stroke:var(--z-nm);stroke-dasharray:7 7;filter:none}
+.gl-bau .g-schiene{stroke:#C9C2B4;stroke-width:2.2}.gl-bau .g-schotter{stroke-width:10}
+.zug .bl .ft{fill:color-mix(in oklab,var(--c) 85%,#fff)!important}
+.zug{filter:drop-shadow(0 0 .35rem color-mix(in oklab,var(--c) 60%,transparent));pointer-events:none}
+.lohn{opacity:.42;cursor:default}
+.lohn .bl .ft{fill:#59616C!important}
+
+/* Regelkreis */
+.rk-weg{fill:none;stroke:var(--zw-gold);stroke-width:5;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 0 .35rem color-mix(in oklab,var(--zw-gold) 60%,transparent))}
+.rk-pfeil{fill:none;stroke:#1A1408;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rk-ist{fill:none;stroke:var(--zw-gold);stroke-width:2;stroke-dasharray:7 6;opacity:.75}
+.rk-ist.hebel{stroke-dasharray:1 0;stroke-width:2.6}
+.blau path{fill:none;stroke:var(--z-blau);stroke-width:2;stroke-dasharray:5 5}
+.blau .wolke{fill:color-mix(in oklab,var(--z-blau) 14%,#141B25);stroke-dasharray:4 4}
+.blau-t{font-size:1em;font-weight:800;fill:var(--z-blau)!important}
+
+/* textes */
+.lab{paint-order:stroke;stroke:#0E131A;stroke-width:3.5;stroke-linejoin:round}
+.lab.t{font-size:1.08em;font-weight:700}
+.lab.gold{fill:var(--zw-gold)!important;font-weight:800}
+.lab.zahl{font-size:1em;font-weight:600;fill:var(--zw-tx2)!important;font-variant-numeric:tabular-nums}
+.lab.klein{font-size:.9em;fill:var(--zw-tx2)!important}
+.lab.verlust{font-size:1.05em;font-weight:800;fill:var(--zw-tx2)!important}
+.lab.verlust.warn{fill:var(--z-zb)!important}.lab.verlust.rot{fill:var(--z-eng)!important;font-size:1.15em}
+.lab.fn-t{font-size:1em;font-weight:600}
+
+/* dépendances et Abläufe */
+.dep{fill:none;stroke:var(--c,var(--z-nm));stroke-width:2}
+.dep.nm{stroke:var(--z-nm);stroke-dasharray:3 4}
+.st-netz .dep{opacity:.12}.st-netz .dep-fn{opacity:0}
+.st-abh .dep{opacity:.85;filter:drop-shadow(0 0 .25rem var(--c,transparent))}.st-abh .dep-fn{opacity:.4}
+.abl{fill:none;stroke:var(--c,var(--z-nm));stroke-width:1.6;stroke-linecap:round}
+.st-netz .abl{opacity:.5;filter:drop-shadow(0 0 .15rem var(--c,transparent))}.st-abh .abl{opacity:.12}
+.abl:hover{opacity:1;stroke-width:3.2}
+.abl.lohn{stroke:var(--z-nm);stroke-dasharray:3 4}
+.dossier circle{fill:var(--k);stroke:#0E131A;stroke-width:2;filter:drop-shadow(0 0 .35rem var(--k))}
+.dossier.z-ok{--k:var(--z-ok)}.dossier.z-zb{--k:var(--z-zb)}.dossier.z-eng{--k:var(--z-eng)}
+.fn.ohne .ring{stroke-dasharray:3 3}
+
+/* focus : ce qui correspond reste allumé */
+.st-fokus g.aus,.st-fokus text.aus,.st-fokus .gl.aus{opacity:.14}
+.st-fokus .abl.aus{opacity:.04}.st-fokus .dep.aus{opacity:0}
+.st-fokus .abl.an{opacity:1;stroke-width:3}
+.st-fokus .dep.an{opacity:.95;stroke-width:2.6}
+.abl.gewaehlt{stroke-width:4.5!important;filter:drop-shadow(0 0 .4rem var(--c))}
+.st-fokus g.an .ring{stroke-width:4}
+@media (prefers-reduced-motion:no-preference){
+ .puls .ring{animation:stPuls 1.6s ease-in-out infinite}
+ @keyframes stPuls{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 .8rem var(--k,var(--zw-gold)))}}
+}
