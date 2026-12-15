@@ -35,7 +35,7 @@ import { bestaetigungRepository } from "../../bestaetigung/repository.js";
 import { wochenStatus } from "../../bestaetigung/logic.js";
 import { useMinutenTakt } from "../../bestaetigung/hooks.js";
 import { fristenStand } from "../leitstand/fristenWirken.js";
-import { planAblaufBefund, planAuffaelligBefund, naechsteWoche } from "./planZwilling.js"; import { einsatzRuhigAn, abdeckungRuhig, ablaufRuhig } from "../../../lib/hotfixEinsatzRuhig1215.js"; const abdeckungKurz = (d) => abdeckungRuhig(abdeckungBefund(d), d); const ablaufKurz = (d) => ablaufRuhig(planAblaufBefund(d));   // hotfix:einsatz_ruhig_1215 : les deux cartes au-dessus du Wochenplan en une ligne (AUS : les règles d'aujourd'hui)
+import { planAblaufBefund, planAuffaelligBefund, naechsteWoche } from "./planZwilling.js"; import { einsatzRuhigAn, abdeckungRuhig, ablaufRuhig } from "../../../lib/hotfixEinsatzRuhig1215.js"; import { chiffresEinsatzAn, abdeckungChiffres, ablaufChiffres } from "../../../lib/hotfixChiffresEinsatz1215.js"; const abdeckungKurz = (d) => abdeckungChiffres(abdeckungRuhig(abdeckungBefund(d), d), d); const ablaufKurz = (d) => ablaufChiffres(ablaufRuhig(planAblaufBefund(d))); const abdeckungVoll = (d) => abdeckungChiffres(abdeckungBefund(d), d); const ablaufVoll = (d) => ablaufChiffres(planAblaufBefund(d));   // hotfix:einsatz_ruhig_1215 : les deux cartes au-dessus du Wochenplan en une ligne (AUS : les règles d'aujourd'hui)   // hotfix:chiffres_einsatz_1215 : les chiffres des deux cartes accordés (AUS : les fonctions d'aujourd'hui)
 
 const ein = (an) => (an === undefined ? modulVerhaltenAn() : !!an);
 const montagIso = (w) => { const d = w ? dayDate(w.monday, 0) : null; return d ? isoDay(d) : ""; };
@@ -58,7 +58,7 @@ function PlanInnen({ weeks, sd, verf, antraege, qualis, vw, waehlen, abdeckung }
     abdeckung: wert === NOCH_IN_RECHNUNG ? null : wert,
     oeffnen: typeof waehlen === "function" ? (w) => { const i = (weeks || []).findIndex((x) => { const m = montagIso(x); return kwVon(m) === w.kw && (!w.isoJahr || isoJahrVon(m) === Number(w.isoJahr)); }); if (i >= 0) waehlen(i); } : null,
   }), [wert, waehlen, weeks]);
-  return <ZwillingBefund an rechne={einsatzRuhigAn() ? abdeckungKurz : abdeckungBefund} daten={daten} bereit={wert !== NOCH_IN_RECHNUNG} ueber="Zwilling · Abdeckung der nächsten Wochen" anker="zwilling.plan-abdeckung" />;
+  return <ZwillingBefund an rechne={einsatzRuhigAn() ? abdeckungKurz : chiffresEinsatzAn() ? abdeckungVoll : abdeckungBefund} daten={daten} bereit={wert !== NOCH_IN_RECHNUNG} ueber="Zwilling · Abdeckung der nächsten Wochen" anker="zwilling.plan-abdeckung" />;
 }
 // ------------------------------------------------------------------------------------------------
 //  plan et cockpit — « Ersatz nach Wirkung gereiht » : le panneau du serveur (HF3, ErsatzNachWirkung.jsx, identique)
@@ -104,7 +104,7 @@ function PlanAblaufInnen({ weeks, waehlen, heute, jetzt, waState, statusMap, fri
     oeffnen: typeof waehlen === "function" ? (w) => { const i = (weeks || []).indexOf(w); if (i >= 0) waehlen(i); } : null,
   }), [weeks, tagHeute, jetzt, sm, wa, fristen, waehlen, minute]);   // `takt` (minute) : « verspätet » suit l'heure (jetzt null → l'instant du calcul)
   const bereit = !naechste || ((statusMap !== undefined || !bq.isLoading) && (waState !== undefined || !wq.isLoading));
-  return <ZwillingBefund an rechne={einsatzRuhigAn() ? ablaufKurz : planAblaufBefund} daten={daten} bereit={bereit} ueber="Zwilling · Ablauf der nächsten Woche" anker="zwilling.plan-ablauf" />;
+  return <ZwillingBefund an rechne={einsatzRuhigAn() ? ablaufKurz : chiffresEinsatzAn() ? ablaufVoll : planAblaufBefund} daten={daten} bereit={bereit} ueber="Zwilling · Ablauf der nächsten Woche" anker="zwilling.plan-ablauf" />;
 }
 // ------------------------------------------------------------------------------------------------
 //  plan — « Auffälliges erkennen » (⑤) : la semaine affichée contre l'habitude des 8 semaines déjà chargées

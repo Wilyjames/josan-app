@@ -12,7 +12,7 @@
 //  Jamais de nom de personne, jamais de motif d'absence : des nombres et des KW.
 // ============================================================
 import { useEffect, useState } from "react";
-import { q2An } from "./schalter.js";
+import { q2An } from "./schalter.js"; import { chiffresEinsatzAn, prognoseAbdeckung, planAbdeckungLetzte, planAbdeckungAbonnieren } from "../../../lib/hotfixChiffresEinsatz1215.js";   // hotfix:chiffres_einsatz_1215 (AUS : rien)
 
 // --- le dépôt : le dernier résultat du Vorausblick (ce navigateur) -------------------------------------------------
 let LETZTER = null;
@@ -44,6 +44,8 @@ export function bandPrognose(view, letzter, { schutz = null, ansichten = null } 
   if (!art || schutz === "lohn") return null;
   if (Array.isArray(ansichten) && !ansichten.includes("lage")) return null;
   const offen = (text) => ({ art, ton: "offen", text });
+  const pa = art === "abdeckung" && chiffresEinsatzAn() ? planAbdeckungLetzte() : null;   // hotfix:chiffres_einsatz_1215 : la carte du Wochenplan, plus récente, compte pour la bande du même écran
+  if (pa && (!letzter || !letzter.r || !(letzter.am > pa.am))) letzter = { r: { ...((letzter && letzter.r) || {}), abdeckung: pa.a }, am: pa.am };
   if (!letzter || !letzter.r) return offen("Prognose noch nicht berechnet — sie entsteht im Vorausblick der Lage.");
   const r = letzter.r;
   if (art === "abdeckung") {
@@ -51,6 +53,8 @@ export function bandPrognose(view, letzter, { schutz = null, ansichten = null } 
     if (!a || a.stand === NG) return offen("Prognose nicht gemessen — der Wochenplan ist nicht geladen.");
     const luecke = (a.wochen || []).filter((w) => w.defizit > 0);
     const teil = a.stand === "teilweise" ? " (teilweise gemessen)" : "";
+    const ch = chiffresEinsatzAn() ? prognoseAbdeckung(a, { teil }) : null;   // hotfix:chiffres_einsatz_1215 : comptée comme la carte, avec l'unité (AUS : la phrase d'aujourd'hui)
+    if (ch) return { art, ...ch };
     if (luecke.length) {
       const w = luecke[0];
       const f = (w.funktionen || []).slice(0, 2).map((x) => x.funktion).filter(Boolean);
@@ -94,7 +98,7 @@ export function bandPrognose(view, letzter, { schutz = null, ansichten = null } 
 /** Le crochet de la bande : clé AUS ou bande éteinte → null, rien n'est lu. */
 export function useBandPrognose(ein, view, { schutz = null, ansichten = null } = {}) {
   const [, neu] = useState(0);
-  useEffect(() => abonnieren(() => neu((n) => n + 1)), []);
+  useEffect(() => abonnieren(() => neu((n) => n + 1)), []); useEffect(() => planAbdeckungAbonnieren(() => neu((n) => n + 1)), []);   // hotfix:chiffres_einsatz_1215 : le dépôt de la carte (AUS : jamais rempli)
   if (!ein || !q2An()) return null;
   return bandPrognose(view, LETZTER, { schutz, ansichten });
 }

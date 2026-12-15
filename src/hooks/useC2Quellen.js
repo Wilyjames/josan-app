@@ -27,7 +27,7 @@ import { artikelStand } from "../modules/material/logic.js";
 import { bestandNiedrigNotifikationen, BESTAND_NIEDRIG_PRAEFIX } from "../modules/notifications/ereignisse.js";
 import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
 import { fahrzeugBedarf, bedarfWochen } from "../modules/fuhrpark/planBedarf.js";
-import { rechnungOffenListe } from "../modules/todo/logic.js";
+import { rechnungOffenListe } from "../modules/todo/logic.js"; import { rechnungWoche } from "../lib/hotfixChiffresEinsatz1215.js"; import { weekIndexForDate } from "../lib/woche.js";   // hotfix:chiffres_einsatz_1215
 import { mitVerbrauch } from "../modules/projekte/lvVerbrauch1213.js"; import { N3_SCHALTER, n3An } from "../lib/business1213.js";   // Z1 N3 (13.12)
 import { ansichtenVon } from "../lib/roles.js"; import { sGet, sGetStand } from "../lib/storage.js"; import { lnRepository } from "../modules/ln/repository.js"; import { rechnungRepository, RECHNUNG_QK } from "../modules/ln/rechnungRepository.js"; import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js"; import { arbeitsunfallRepository } from "../modules/arbeitsunfall/repository.js";
 import { q2An } from "../modules/zwillingRegler/q2/schalter.js"; import { problemGemeldetQuelle } from "../modules/zwillingRegler/q2/chatProblem.js"; import { themenVon } from "../lib/roles.js"; import { zeitbefundLnAn, zeitbefundStatusAus, lnZeitbefundOffenQuelle } from "../modules/ln/zeitbefundLn1214.js";   /* MANQUE n°282 (14.12) */   // Z1 Q2 6.K2
@@ -107,7 +107,7 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
   const lnD = stand(q.ln), dokD = stand(q.dok), regD = stand(q.reg), zuoD = stand(q.zuo), vbD = q.vb && q.vb.isError ? undefined : stand(q.vb); const torD = q.tor && q.tor.isError && q.tor.error && q.tor.error.code === "42501" ? undefined : stand(q.tor); const msgsD = stand(q.msgs);   // 6.V5 : un compte dont le profil PRINCIPAL n'est ni Administrator ni GF se tait (le serveur juge)   // Z1 N3 : un Verbandbuch refusé se tait (jamais « nicht gemessen » chez un profil sans lesen.verbandbuch)
   return useMemo(() => {
     if (!sig || !profil) return C2_LEER;
-    const w = {};
+    const w = {}; const rfWoche = rechnungWoche(week, data && data.weeks, weekIndexForDate);   // hotfix:chiffres_einsatz_1215 : « Rechnung fehlt » mesurée sur la semaine EN COURS, pas sur celle ouverte à l'écran (AUS : `week`)
     if (an.anforderung_ueberfaellig) Object.assign(w, anforderungQuellen(anfD));
     if (ab.tausch) w.tauschOffen = tauschOffenQuelle(tauschD === undefined ? undefined : tauschD && tauschD.antraege);
     if (an.lv_alarm && lvDarf) {
@@ -123,9 +123,9 @@ export function useC2Quellen({ drole = null, week = null, data = null } = {}) {
         : fahrzeugBedarfQuelle(fahrzeugBedarf({ data, montage: bedarfWochen(new Date(`${tag}T12:00:00`)), mitarbeiter: (data.stammdaten && data.stammdaten.mitarbeiter) || [],
           fahrzeuge: fpD.fahrzeuge || [], zuordnungen: fpD.zuordnungen || [], fuehrerscheine: fpD.fuehrerscheine || {}, vorschlagMax: 0 }));
     }
-    if (an.rechnung_fehlt && !n3.fehlt) w.rechnungFehlt = week ? rechnungFehltQuelle(rechnungOffenListe(week)) : undefined;
+    if (an.rechnung_fehlt && !n3.fehlt) w.rechnungFehlt = rfWoche ? rechnungFehltQuelle(rechnungOffenListe(rfWoche)) : undefined;
     if (n3.fehlt) w.rechnungFehlt = !data || lnD === undefined || dokD === undefined || regD === undefined ? undefined : lnD === null ? null   // Z1 N3 HAUT 6 + storno : toutes les semaines à LN accepté
-      : rechnungFehltQuelle(rechnungFehltVereint(week ? rechnungOffenListe(week) : [], rechnungFehltAlleWochen(data.weeks || [], { lnState: lnD || {}, dokumente: dokD, rechnreg: regD, heute: tag, fensterTage: rechnungFehltFenster() })));
+      : rechnungFehltQuelle(rechnungFehltVereint(rfWoche ? rechnungOffenListe(rfWoche) : [], rechnungFehltAlleWochen(data.weeks || [], { lnState: lnD || {}, dokumente: dokD, rechnreg: regD, heute: tag, fensterTage: rechnungFehltFenster() })));
     if (n3.ueber) w.rechnungUeberfaellig = regD === undefined || zuoD === undefined ? undefined : regD === null || zuoD === null ? null : rechnungUeberfaelligListe(regD, zuoD, tag);   // Z1 N3 HAUT 5
     if (n3.bg) w.bgAnzeigeFrist = vbD === undefined ? undefined : bgFristListe(vbD, tag);   // Z1 N3 HAUT 9
     if (n3.ohneLv) w.stundenOhneLv = !data || lvD === undefined ? undefined : lvD === null ? null : stundenOhneLvPosition(lvD.projekte, { weeks: data.weeks || [], nachtraege: lvD.nachtraege, heute: tag });   // Z1 N3 MOYEN : heures sans position au LV

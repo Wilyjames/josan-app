@@ -54,7 +54,7 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
             </div>
             <ZpZahlen label={tt("Stand dieses Bildschirms")}>
               <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={String(s.anzahl)} ton={!s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />
-              {!lohn ? <ZpZahl label={tt("Stunden im Spiel")} wert={s.stunden != null ? String(s.stunden).replace(".", ",") : null} einheit="h" ton={s.stunden ? "warn" : "ok"} anker="zwilling.modul-band.stunden" /> : null}
+              {!lohn ? <ZpZahl label={tt("Stunden im Spiel")} wert={s.stunden != null ? String(s.stunden).replace(".", ",") : null} einheit="h" ton={s.stunden ? "warn" : "ok"} fuss={s.stundenBasis ? tt(s.stundenBasis) : undefined} anker="zwilling.modul-band.stunden" /> : null}
               {s.ungemessen ? <ZpZahl label={tt("nicht gemessen")} wert={String(s.ungemessen)} ton="ungemessen" fuss={tt("nichts wird angenommen")} /> : null}
             </ZpZahlen>
           </div>

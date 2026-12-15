@@ -22,7 +22,7 @@
 import { schalterAn } from "./schalterKarte.js";
 import { qualifikationFuer } from "./planungsAssistent.js";
 import { funktionsSchluessel } from "./funktionen.js";
-import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js"; import { paarAn } from "./zwilling/paar1215.js";
+import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js"; import { paarAn } from "./zwilling/paar1215.js"; import { chiffresEinsatzAn } from "./hotfixChiffresEinsatz1215.js";
 
 export const HF_ABDECKUNG_SCHALTER = "hotfix:abdeckung_1214";
 
@@ -50,7 +50,14 @@ export function wocheSicherZaehlen(w, z) {
   }
   const d = (z && z.detail) || {};
   w.nachGrund = { ...(w.nachGrund || {}) };
-  for (const [g, n] of Object.entries(d.nachGrund || {})) w.nachGrund[g] = (w.nachGrund[g] || 0) + (Number(n) || 0);
+  if (chiffresEinsatzAn() && Array.isArray(d.ausgenommen)) {
+    // hotfix:chiffres_einsatz_1215 : une personne absente un jour compte UNE fois par motif, pas une fois par fonction
+    if (!w._aSeen) Object.defineProperty(w, "_aSeen", { value: new Set(), enumerable: false });
+    for (const x of d.ausgenommen) {
+      if (!x || !x.grund) continue;
+      for (const tg of Array.isArray(x.tage) ? x.tage : []) { const k = `${x.grund}|${x.maId || x.name}|${tg}`; if (!w._aSeen.has(k)) { w._aSeen.add(k); w.nachGrund[x.grund] = (w.nachGrund[x.grund] || 0) + 1; } }
+    }
+  } else for (const [g, n] of Object.entries(d.nachGrund || {})) w.nachGrund[g] = (w.nachGrund[g] || 0) + (Number(n) || 0);
   w.unsicherGrund = { ...(w.unsicherGrund || {}) };
   for (const x of Array.isArray(d.unsicher) ? d.unsicher : []) {
     if (x && x.grund && paarAn()) { if (!w._uSeen) Object.defineProperty(w, "_uSeen", { value: new Set(), enumerable: false }); for (const tg of Array.isArray(x.tage) ? x.tage : []) { const k = `${x.grund}|${x.maId || x.name}|${tg}`; if (!w._uSeen.has(k)) { w._uSeen.add(k); w.unsicherGrund[x.grund] = (w.unsicherGrund[x.grund] || 0) + 1; } } } else if (x && x.grund) w.unsicherGrund[x.grund] = (w.unsicherGrund[x.grund] || 0) + (Array.isArray(x.tage) ? x.tage.length : 1);   // hotfix:machbarkeit_paar_1215 : une personne-jour une fois par motif

@@ -7,7 +7,7 @@
 import { useMemo } from "react";
 import { conceptResteAn } from "./schalter.js";
 import { useConceptPlan, useServerFakten } from "./laden.js";
-import { mitStunden, nachEffektSortieren, summeImSpiel } from "./effekt.js";
+import { mitStunden, nachEffektSortieren, summeImSpiel, schichtenFuerFakt } from "./effekt.js"; import { chiffresEinsatzAn, stundenEinmal, stundenBasisText } from "../../../lib/hotfixChiffresEinsatz1215.js";   // hotfix:chiffres_einsatz_1215 (AUS : rien)
 import { berlinTag } from "../../../lib/dates.js";
 import { useStundenAbgleich } from "../messung/stundenAbgleich.js";   // MESURE 76 : heures déposées au serveur (zwilling:messung_alles_1213 ; AUS : rien)
 
@@ -19,6 +19,7 @@ export function bandMitStunden(s, plan, { heute = berlinTag(new Date()) } = {}) 
   const faelle = nachEffektSortieren(mitStunden(s.faelle, plan.schichten, { heute }));
   const gemessen = faelle.filter((e) => !e.nichtGemessen);
   const stunden = summeImSpiel(gemessen);
+  if (chiffresEinsatzAn()) { const b = stundenEinmal(gemessen, (e) => schichtenFuerFakt(e, plan.schichten, { heute })); return { ...s, faelle, stunden: b ? b.stunden : s.stunden, ...(b && stundenBasisText(b) ? { stundenBasis: stundenBasisText(b) } : {}), beste: gemessen[0] || null }; }   // hotfix:chiffres_einsatz_1215 : chaque Schicht une fois, et la base (AUS : la somme d'aujourd'hui)
   return { ...s, faelle, stunden: stunden != null ? stunden : s.stunden, beste: gemessen[0] || null };
 }
 

@@ -22,7 +22,7 @@ import { useEffect, useMemo, useState } from "react"; import { entferntWiederAn,
 import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx"; import AutopilotPlanKarte from "../../autopilotPlanung/AutopilotPlanKarte.jsx"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx"; import { planGesendetMelden } from "../../zwillingZustand/planAenderung.js"; import Mitgezogen from "../../zwillingRegler/q3/Mitgezogen.jsx"; import { sendungMelden } from "../../zwillingRegler/q3/mitgezogenStand.js";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 ; correctif 13.12 : la Planänderung part avec le plan (zwilling:ein_zustand_1213, AUS : rien) · Q3 G5 (13.12) : « Mit dem Plan mitgezogen » après l'envoi (clé zwilling:q3_konzept_1213, AUS : rien)
 import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht, letzterVersand, versandWort } from "../planSenden.js";
-import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js";
+import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js"; import { chiffresEinsatzAn, nichtGesendetText, isoWoche } from "../../../lib/hotfixChiffresEinsatz1215.js"; import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";   // hotfix:chiffres_einsatz_1215
 import { darfSchreiben } from "../../../lib/roles.js"; import { PlanSendenSipla } from "../../projektierung/components/KastenSipla.jsx"; import { nichtGesendetHinweisAn } from "../nichtGesendetSchalter.js"; import { sendenHinweisAn } from "../sendenHinweisSchalter.js"; import PlanUnterkunftHinweis from "./PlanUnterkunftHinweis.jsx";   /* MANQUE n°312 (14.12) : concept:plan_unterkunft_1214 (AUS : rien) */   /* T44 P39 (verdict M6 cfhu) : la phrase d'aide, ÉTEINTE */
 
 // ============================================================
@@ -67,7 +67,7 @@ export function PlanNichtGesendetHinweis({ data, week, waState, drole, ausser = 
   return (
     <button type="button" className="conf-pill wchip amber no-print" data-anker="plan.nicht-gesendet"
       title={tt("Ohne Senden sieht niemand seine Schicht — zum Knopf „Plan an alle senden“")}
-      onClick={hin}>📨 {tt("Plan noch nicht gesendet")} ({n})</button>);
+      onClick={hin}>📨 {chiffresEinsatzAn() ? tt(nichtGesendetText(lage, (isoWoche(montagVon(week)) || {}).kw)) : <>{tt("Plan noch nicht gesendet")} ({n})</>}</button>);   // hotfix:chiffres_einsatz_1215 : la semaine, l'unité, et « geändert » distingué de « nie gesendet » (AUS : la pastille d'aujourd'hui)
 }
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
