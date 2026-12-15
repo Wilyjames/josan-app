@@ -77,7 +77,7 @@ import { clean, namensSchluessel, gleicherName, arbzgHinweise, splitUhrzeit, eur
 import { funktionsCode, funktionsKuerzel } from "../funktionen.js";
 import { netMinutes, statusWirkung } from "../lohn.js";
 import { arbzgMap, qualifikationFuer } from "../planungsAssistent.js";
-import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js"; import { paarAn, materialGruppieren, unterkunftNaechte, materialGrund1215 } from "./paar1215.js"; import { ruheWochengrenzeAn, ruhePruefen, nachbarwocheFehlt, RUHE_WOCHENGRENZE_TEXT } from "../hotfixRuheWochengrenze1215.js";   // hotfix:ruhe_wochengrenze_1215 (correction 15, R04, R05)
+import { AUSNAHME, UNSICHER } from "../bedarfsprognose.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "../hotfixAbdeckung1214.js"; import { paarAn, materialGruppieren, unterkunftNaechte, materialGrund1215, buchungDeckt } from "./paar1215.js"; import { ruheWochengrenzeAn, ruhePruefen, nachbarwocheFehlt, RUHE_WOCHENGRENZE_TEXT } from "../hotfixRuheWochengrenze1215.js";   // hotfix:ruhe_wochengrenze_1215 (correction 15, R04, R05)
 import { maPlanbar } from "../../modules/verwaltung/logic.js";
 import { abwesenheitAm, schulungAm } from "../../modules/einsatzsteuerung/logic.js";
 import { preisVon } from "../../modules/projekte/logic.js";
@@ -531,7 +531,7 @@ export function machbarkeit({
   zeilen.push(materialZeile({ auftrag: a, weeks, material, nachtListe, baustelle }));
 
   // ④ L'UNTERKUNFT.
-  const uk = unterkunftZeile({ unterkuenfte, baustelle, naechte }); if (paarAn()) uk.zeile = unterkunftNaechte({ zeile: uk.zeile, entscheidungen: unterkuenfte && Array.isArray(unterkuenfte.entscheidungen) ? unterkuenfte.entscheidungen : null, baustelle, naechte, benoetigt: funktionen.reduce((s, f) => s + (Number(f.anzahl) || 0), 0), stand: ZEILEN_STAND });   // hotfix:machbarkeit_paar_1215 : nuit par nuit
+  const uk = unterkunftZeile({ unterkuenfte, baustelle, naechte, ...(paarAn() ? { deckt: (e) => buchungDeckt(e, naechte) } : {}) }); if (paarAn()) uk.zeile = unterkunftNaechte({ zeile: uk.zeile, entscheidungen: unterkuenfte && Array.isArray(unterkuenfte.entscheidungen) ? unterkuenfte.entscheidungen : null, baustelle, naechte, benoetigt: funktionen.reduce((s, f) => s + (Number(f.anzahl) || 0), 0), stand: ZEILEN_STAND });   // hotfix:machbarkeit_paar_1215 : nuit par nuit
   zeilen.push(uk.zeile);
 
   // ⑤ LES OPTIONS.
@@ -601,7 +601,7 @@ function materialZeile({ auftrag, weeks, material, nachtListe, baustelle }) {
 // ------------------------------------------------------------
 //  ④ L'UNTERKUNFT — l'offre et son état de réservation.
 // ------------------------------------------------------------
-function unterkunftZeile({ unterkuenfte, baustelle, naechte }) {
+function unterkunftZeile({ unterkuenfte, baustelle, naechte, deckt }) {   // hotfix:machbarkeit_paar_1215 : `deckt` (clé AN) = les NUITS de la réservation (`buchungDeckt`, la même source que la ligne nuit par nuit) ; absent (AUS) : le chevauchement des dates d'aujourd'hui
   const U = unterkuenfte && typeof unterkuenfte === "object" ? unterkuenfte : null;
   const entscheidungen = U && Array.isArray(U.entscheidungen) ? U.entscheidungen : null;
   if (!entscheidungen) {
@@ -611,7 +611,7 @@ function unterkunftZeile({ unterkuenfte, baustelle, naechte }) {
   const von = naechte[0], bis = naechte[naechte.length - 1];
   const passend = entscheidungen.filter((e) => e && !e.zurueckgenommen && text(e.wahl) === "unterkunft"
     && clean(e.angebotName) && baustelle && gleicherName(e.baustelle, baustelle)
-    && text(e.von).slice(0, 10) <= bis && (text(e.bis).slice(0, 10) || text(e.von).slice(0, 10)) >= von);
+    && (deckt ? deckt(e) : text(e.von).slice(0, 10) <= bis && (text(e.bis).slice(0, 10) || text(e.von).slice(0, 10)) >= von));
   const gebucht = passend.find((e) => ["gebucht", "beendet"].includes(text(e.schritt))) || null;
   const offen = passend.find((e) => !["gebucht", "beendet"].includes(text(e.schritt))) || null;
   const e = gebucht || offen;
