@@ -1,5 +1,10 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 04:30Z — LE BON CONCEPT, FINAL : travail/DOK/REPRISE-1215/concepts/PLANSPIEL-GRAPHIQUE-VIVANT-1215.md
+- Validé dans les mots de la propriétaire : un seul graphique vivant, sans aucune liste ni aucun tableau. Un clic ouvre l'écran existant.
+- Il REMPLACE tous les concepts Planspiel précédents (KONZEPT-1215-MAQUETTE, EXISTANT, BILD-DES-ZWILLINGS, GESAMTBILD).
+- Environ 3 jours en tout. Jour 1 : la maquette animée, à lui montrer.
+
 ## 15.12 04:20Z — LE PLANSPIEL, DÉFINITIF : UN SEUL GRAPHIQUE VIVANT (mots de la propriétaire)
 « Je veux un seul graphique qui fait vivre tout le jumeau : on y voit tout bouger et interagir, et un clic sur un élément renvoie vers l'écran qui existe déjà.
 Je retire donc de la page toutes les sections en listes et en tableaux : Abläufe, Module, Fähigkeiten, Und wenn en tableau. Il ne reste que le graphique vivant :
