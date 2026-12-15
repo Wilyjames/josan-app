@@ -26,6 +26,10 @@ Tout le code nouveau vit sous `src/modules/planspiel1215/`.
 | O2 Signaux | `lesen/signale.js` | signaux (REGEL_ANKER → catalogue → profils), événements (destinataires, ce qu'ils démarrent) | autre compte |
 | O3 Regelkreis | `lesen/regelkreis.js` | Regelkreis, autonomie, Fristen, escalade, Drähte | autre compte |
 | O4 Was wäre wenn | `lesen/wasWaere.js` | effet d'un réglage recalculé par les fonctions de l'app (jamais paie, jamais Machbarkeit) | autre compte |
+| O5 Einstellen | `host/einstellen/` | onglet « Einstellen » de la fiche : Probe puis Ja, branché sur `gesten/` (H2) ; profils sans droit en lecture seule (boutons gris, raison dite) | session cloud |
+| O6 Vues | `host/vues/` | Leitstand = Planspiel vue « exceptions », Regler = Planspiel mode réglage (ReglerSeite.jsx complété en ligne) | session cloud |
+| O7 Fiches | `lesen/fiche.js` | fiche à 4 onglets de chaque bâtiment, maison, élément et ligne du catalogue (« Was ist das? », « Was passiert hier? ») ; noms techniques → mots allemands simples, noms exacts dans « Für die Technik » | session cloud |
+| O8 Was läuft? | `lesen/laeuft.js` | « Was läuft? », les 5 crans et « Zusehen », « Mein Platz », « Alles finden » | session cloud |
 
 ## Interface des lecteurs (`lesen/*.js`)
 - Modules PURS : aucun import React, aucun fetch, aucun supabase. Entrée = objets déjà chargés par l'hôte ; sortie = JSON simple.
