@@ -13,7 +13,7 @@
 //  Le lien vers le simulateur propre du module (Planungsassistent, Netz) reste, en second.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { chiffresEinsatzAn, STD } from "../../../lib/hotfixChiffresEinsatz1215.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { BUERO_PROFILE } from "../stand.js";
@@ -104,7 +104,7 @@ export function WasWaereVergleich({ ergebnis }) {
       {zeilen.map((z) => {
         const d = delta(z);
         const ton = d == null || z.hoeherBesser == null ? "" : d === 0 ? "gleich" : (z.hoeherBesser ? d > 0 : d < 0) ? "gut" : "schlecht";
-        const e = z.einheit === "h" ? " h" : "";
+        const e = z.einheit === "h" ? (chiffresEinsatzAn() ? ` ${tt(STD)}` : " h") : "";   // hotfix:chiffres_einsatz_1215 : « Std. » (AUS : « h »)
         return [
           <span key={`${z.key}:l`} role="cell">{tt(z.profil ? profilName(z.label) : z.label)}</span>,
           <span key={`${z.key}:h`} role="cell" data-zahl="">{zahl(z.heute)}{z.heute != null ? e : ""}</span>,

@@ -63,6 +63,9 @@ function schichtenNachKette(e, schichten = []) {
     .filter((s) => (seen.has(s.id) ? false : (seen.add(s.id), true)));
 }
 
+/** hotfix:chiffres_einsatz_1215 : les Schichten que `stundenFuerFakt` lit pour ce fait (le même lecteur), pour compter chacune une fois. */
+export function schichtenFuerFakt(e, schichten = [], opt = {}) { return messungAn() ? schichtenNachKette(e, schichten) : schichtenDesFakts(e, schichten, opt); }
+
 /** Les heures en jeu d'un fait : { h, quelle: "fakt"|"plan", schichten } ou null (inconnues). */
 export function stundenFuerFakt(e, schichten = [], opt = {}) {
   if (!e) return null;
