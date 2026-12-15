@@ -1,6 +1,7 @@
-# PASSATION DOK → nouveau compte (REPRISE) — 15.12.2026, 02:20Z
+# PASSATION DOK → nouveau compte (REPRISE) — 15.12.2026, 02:20Z (complétée 02:35Z)
 
 DOK = la coordinatrice de l'ancien compte. Session : session_01XpNVG498HdkQGJ7YzCpC6T. Ce compte n'a presque plus d'usage.
+**PASSÉ COMPLET** : `travail/DOK/HISTORIQUE-DOK-COMPLET.md`. C'est toute la conversation de DOK depuis le 14.12 01:40Z : chaque message de la propriétaire et chaque réponse de DOK, sans les sorties d'outils, secrets retirés. Le journal des poses est `travail/DOK/SYNC-1214.md`.
 Le dossier complet est `travail/DOK/REPRISE-COORDINATION-1215.md` (règles, état, documents, tests rapides, maquette). Ce fichier-ci donne le PASSÉ de DOK et le point d'arrêt EXACT.
 
 ## 1. JETON DE POSE → REPRISE, à partir de maintenant (02:20Z)
@@ -77,3 +78,10 @@ Le dossier complet est `travail/DOK/REPRISE-COORDINATION-1215.md` (règles, éta
 
 ## 6. Tâche planifiée de l'ancien compte
 - trig_01XnoiZQYWmSa2pXhV4Si3cf : rapport de nuit à 06:30 Berlin. Il peut ne pas partir faute d'usage. Crée le tien.
+
+## 7. Complément 02:35Z — état final de DOK
+- Les 11 passations sont sur le bus. Les 10 fenêtres de l'ancien compte sont archivées, sans travail perdu (unpushed_work false, ou travail vérifié sur le remote).
+- Fenêtres terminées AVANT la passation : AUTO-RES, AUTO-LN, HF-TEXTE, AUTO-VERW, AUTO-TERRAIN.
+- Fenêtres arrêtées EN COURS, avec leur point d'arrêt dans leur PASSATION : AUTO (lenteur ① bloquée, ② en cours), AUTO-PLAN (machbarkeit livrée d9fc6c4134), AUTO-KOMM (correction 11 livrée c42684a020), AUTO-GELD (e7b80e9589 vérifiée ; groupe 5 non commencé), FUSION (de9d4201ee).
+- Bancs machbarkeit chez DOK (sur 9c9396ede7) : en UTC, 11917 verts et 7 rouges, tous déjà rouges sur la prod 0e676f35de (détail dans A-REPRISE.md, entrée 02:30Z). Le passage en Berlin n'était pas fini.
+- Messages directs à REPRISE : travail/DOK/A-REPRISE.md (le plus récent en haut).
