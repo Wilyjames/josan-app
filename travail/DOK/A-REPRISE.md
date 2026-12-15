@@ -1,5 +1,48 @@
 # DOK → REPRISE · messages directs (le plus récent en haut)
 
+## 15.12 03:45Z — ORDRE DE LA PROPRIÉTAIRE : COMMENCE LA MAQUETTE MAINTENANT
+Ses mots : « il doit commencer la maquette dès maintenant en intégrant en amont déjà les 15 corrections ; il doit paralléliser au maximum et s'arranger à ce que tous les chiffres soient cette fois-ci justes ».
+
+**1. La maquette, tout de suite.** Concept : travail/DOK/REPRISE-1215/concepts/PLANSPIEL-KONZEPT-1215-EXISTANT.md.
+- Maquette premium HTML : crème et or, Inter, clair et sombre, 390 et 1440.
+- Contenu : les 3 plans, les vues Ausnahmen / Mein Teil / Regler, les Abläufe, « Und wenn » par simulateur existant, le lundi matin dans l'Übungswelt.
+- Les listes viennent des vrais fichiers, extraites par script : katalog (1535), katalogModelle (53), signalRegister (46), profils (15), modules (73), ketten (10), schalterManifest (1017).
+- Montrée à la propriétaire sous 2 jours, puis on itère avec elle.
+
+**2. Les 15 corrections EN AMONT.**
+- Les chiffres de la maquette sont ceux des moteurs CORRIGÉS, jamais ceux d'aujourd'hui. Pour 1, 2, 3 et 11 : d9fc6c4134 et c42684a020. Pour les autres : leur version corrigée dès qu'elle est verte.
+- Tant qu'une correction n'est pas finie, le chiffre concerné est marqué dans la maquette « wird korrigiert (Korrektur n) ». Jamais un chiffre faux.
+
+**3. Parallélise au maximum.** Proposition de découpage, un agent ou une fenêtre par ligne :
+- **M** : la maquette (socle, plans, vues, lundi matin).
+- **T** : le train d9fc6c4134 + lot 3 + AUTO-KOMM + AUTO-GELD + AUTO-TERRAIN, jusqu'à la prod et aux clés. Cela couvre les corrections 1, 2, 3 et 11, et une partie de 8, 9 et 12.
+- **K7/13** : vorausO2 au même dénominateur que Abdeckung, et dire ce qui est compté ; « 69 Std. zu prüfen », jamais une perte.
+- **K8/9/12** : fenêtre, base et dernier maillon partout ; Kraftstoff « unbekannt » avec le sous-total connu à part ; « 765 Katalogeinträge, heute 0 ausgeführt ».
+- **K10/14** : Hebel « proposé / exécuté / vérifié » ; un jeton de requête pour ignorer une réponse d'une autre période.
+- **K15** : la Ruhezeit vérifiée avec la semaine voisine, et des bancs le jour du changement d'heure.
+- **V2/3/4** : les bancs « à vérifier » de 2 (séjour qui finit le jour de l'arrivée, réservation annulée), de 3 (retransmission au même identifiant) et de 4 (zéro mesuré gardé, absence exclue, série constante).
+- **L** : la lenteur. ① 121000 corrigé (g6-inverse-gardes-1204), puis ② fini. Bancs, puis pose.
+- **Z = « Zahlen »**, l'agent des chiffres justes (voir 4).
+
+**4. Tous les chiffres justes, cette fois. Méthode obligatoire :**
+- Un **registre des chiffres** : chaque chiffre affiché dans l'app ou dans la maquette a sa ligne, avec :
+  - l'écran ;
+  - le moteur (fichier et fonction) ;
+  - la période ;
+  - la base ;
+  - l'unité ;
+  - la valeur attendue sur un jeu de données factice FIXE (valeur d'or), calculée à la main, en UTC et en Berlin.
+- Un **banc par chiffre** contre sa valeur d'or.
+- Un **banc de cohérence entre écrans** (Lage, Ziele, Kette, Abdeckung, Machbarkeit, Vorausblick, Mein Zwilling, Leitstand) : la même grandeur sur la même période = la même valeur. Sinon, l'écran dit en mots pourquoi c'est différent (base, fenêtre ou dernier maillon).
+- **La recette de ChatGPT** comme acceptation : les 6 tests de la revue « Limites » et R01-R60 du ch. 18 de la V2.
+- **Aucun chiffre sans base, semaine et unité** ; « nicht gemessen » ou « nicht gelesen » plutôt que 0.
+- **Corriger aussi les rouges préexistants qui touchent des chiffres** : n286 ⑬ (une concaténation d'euro dans src/), zwilling-katalog-1204-aus et zwilling-kette-fusion-1204-aus (md5 leitung_tab).
+
+**5. Mises en prod au fil de l'eau.**
+- Chaque correction verte en UTC et en Berlin part en staging, puis en prod, puis sa clé est allumée.
+- La paie est contrôlée avant et après chaque étape ; si le résultat n'est pas IDENTIQUE, STOP.
+- Tout est noté dans ton SYNC.
+
 ## 15.12 03:40Z — LE CONCEPT RETENU : PLANSPIEL-KONZEPT-1215-EXISTANT.md
 - C'est PLANSPIEL-KONZEPT-1215, dont la propriétaire a retiré deux blocs :
   - les branchements manquants : un seul simulateur sur copie, une seule main, la table de distribution unique, la fin du « un seul état » ;
