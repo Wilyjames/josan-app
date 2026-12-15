@@ -13,7 +13,7 @@ import { Held, Teil, Marke, Leer, Skelett, Filter, Suche } from "../premium/leit
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { useNetzStufen, NETZ_TEXT, QUELLE_TEXT } from "../leitstand/NetzStufe.jsx";   // fix2 : une seule échelle (zwilling:leitstand_voll_1213 ; AUS : null)
 import { naechsteStufe, stufenVerteilung } from "./modell.js";
-import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js";   // Z1 A5 (13.12) : zwilling:stufe5_1213 (AUS : la marche 5 verrouillée comme hier)
+import { Stufe5Zeile } from "../stufe5/Stufe5Zeile.jsx"; import { useStufe5, stufe5Frei } from "../stufe5/useStufe5.js"; import { STUFE5_MARKE } from "../stufe5/stand.js"; import { chiffresReglerAn, verlaufNichtGemessen, autonomieHeld, stufe5LegendeKlar } from "../../../lib/hotfixChiffresRegler1215.js";   // hotfix:chiffres_regler_1215 (AUS : rien) ; Z1 A5 (13.12) : zwilling:stufe5_1213 (AUS : la marche 5 verrouillée comme hier)
 
 const SEITE = 30;
 const norm = (s) => String(s || "").toLocaleLowerCase("de").normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -21,7 +21,7 @@ const KURZ = { 1: "Melden", 2: "Vorschlagen", 3: "Nach Ja", 4: "Selbst", 5: "Ler
 // Z1 A5 (13.12) : clé zwilling:stufe5_1213 allumée — la légende du niveau 5 dit la vérité (AUS : « Lernt selbst · Noch nicht verfügbar. » comme hier)
 const stufe5Legende = (s5, zeilen) => {
   const moeglich = Object.keys(s5.je).length, auf5 = zeilen.filter((x) => x.stufe === 5).length;
-  return `${tt("passt eigene Schwellen an")} (${moeglich} ${tt(moeglich === 1 ? "Zeile möglich" : "Zeilen möglich")}, ${auf5} ${tt("auf Stufe 5")})`;
+  return chiffresReglerAn() ? `${tt("passt eigene Schwellen an")} (${tt(stufe5LegendeKlar(moeglich, zeilen.filter((x) => stufe5Frei(s5, x)).length, auf5))})` : `${tt("passt eigene Schwellen an")} (${moeglich} ${tt(moeglich === 1 ? "Zeile möglich" : "Zeilen möglich")}, ${auf5} ${tt("auf Stufe 5")})`;   // hotfix:chiffres_regler_1215 : « davon jetzt freigebbar »
 };
 
 function Leiter({ z, darf, laeuft, setze, s5 = null }) {
@@ -74,12 +74,12 @@ export default function AutonomiePremium({ P, melden, start = null }) {
     setLaeuft(z.id);
     try { const r = await P.autonomieSetzen({ id: z.id, stufe: n }); melden(r, `Stufe ${n}: ${z.e}`); if (!r.fehler) await holen(); } finally { setLaeuft(null); }
   };
-  const breite = (n) => `${vert.gesamt ? (vert.je[n] / vert.gesamt) * 100 : 0}%`;
+  const breite = (n) => `${vert.gesamt ? (vert.je[n] / vert.gesamt) * 100 : 0}%`; const klar = chiffresReglerAn(), held = klar ? autonomieHeld(vert, zeilen, zeilen.filter((x) => { const n = naechsteStufe(x); return n.zustand === "bereit" && n.stufe <= 2; }).length) : null, ohneMessung = klar ? verlaufNichtGemessen(zeilen) : null;   // hotfix:chiffres_regler_1215 : « nicht gemessen » au lieu de faux zéros (AUS : null)
   return (
     <ReglerHuelle anker="zwilling.regler.premium.autonomie">
       <Held auge="Selbstständigkeit" satz={tt("Wie viel der Zwilling allein tun darf — Zeile für Zeile.")}
         text={tt("Alles beginnt bei Stufe 1 oder 2. Höher geht es erst mit gemessenem Verlauf; Lohn bleibt bei 1. Nichts läuft von allein ohne diese Einstellung.")}
-        zahl={String(vert.bereit)} zahlText={tt(vert.bereit === 1 ? "Zeile bereit für mehr" : "Zeilen bereit für mehr")} zahlFuss={`${vert.gesamt} ${tt("Zeilen im Katalog")}`} />
+        zahl={held ? tt(held.zahl) : String(vert.bereit)} zahlText={tt(held ? held.zahlText : vert.bereit === 1 ? "Zeile bereit für mehr" : "Zeilen bereit für mehr")} zahlFuss={held ? tt(held.zahlFuss) : `${vert.gesamt} ${tt("Zeilen im Katalog")}`} />
       <section className="zpl-karte" aria-label={tt("Verteilung")}>
         <Teil auge="Verteilung" titel={tt("Die fünf Stufen")} />
         <div className="zr-verteilung" role="img" aria-label={[1, 2, 3, 4].map((n) => `${tt("Stufe")} ${n}: ${vert.je[n]}`).join(", ")}>
@@ -115,7 +115,7 @@ export default function AutonomiePremium({ P, melden, start = null }) {
                   <div className="zr-auto-rechts">
                     <Leiter z={z} darf={darf} laeuft={laeuft === z.id} setze={setze} s5={s5} />
                     <span className="zr-fehlt" data-zustand={n.zustand === "bereit" && n.stufe <= 2 ? "frei" : n.zustand}>{tt(s5 && s5.je[z.id] && z.stufe >= 4 ? (z.stufe === 5 ? "Passt die eigene Schwelle an — nur innerhalb der Grenzen." : "Stufe 5 möglich: Grenzen festlegen, dann einschalten.") : n.zustand === "bereit" && n.stufe <= 2 ? `Stufe ${n.stufe} jederzeit möglich.` : n.text)}</span>
-                    <span className="zpl-leise">{tt("Verlauf 4 Wochen")}: {z.verlauf.ausgefuehrt} {tt("ausgeführt")} · {z.verlauf.korrigiert} {tt("korrigiert")} · {z.verlauf.fehler} {tt("Fehler")}</span>
+                    <span className="zpl-leise">{ohneMessung ? tt(ohneMessung) : <>{tt("Verlauf 4 Wochen")}: {z.verlauf.ausgefuehrt} {tt("ausgeführt")} · {z.verlauf.korrigiert} {tt("korrigiert")} · {z.verlauf.fehler} {tt("Fehler")}</>}</span>
                   </div>
                   <Stufe5Zeile z={z} s5={s5} melden={melden} nachher={holen} nurLesen={!!(P && P.uebung)} />
                 </li>

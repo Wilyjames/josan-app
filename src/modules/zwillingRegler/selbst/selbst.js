@@ -4,7 +4,7 @@
 //  maîtresse zwilling:autopilot_1214. AUS : la carte n'est jamais montée, rien n'est lu (autopilotMeisterAn).
 //  Concept §14 (niveaux 1–5), §15 (« une page, trois réglages au plus ») : un choix, un aperçu, un « Ja ».
 // ============================================================
-import { autopilotMeisterAn } from "../../../lib/autopilot/autopilot.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js";
+import { autopilotMeisterAn } from "../../../lib/autopilot/autopilot.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, vorschauOhneDoppel, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js";
 
 export const selbstAn = () => autopilotMeisterAn();
 
@@ -43,12 +43,12 @@ const GRUND = { lohn: "Lohn", projekte: "Projekte", eigene: "deine Zeilen", zeil
 
 /** « 661 Aktionen laufen von allein · 104 bleiben bei dir: Lohn, Projekte, deine Zeilen » — pur. */
 export function vorschauSatz(v, heute = undefined) {   // hotfix:lesbar_1215 (K12, R56) : `heute` = la lecture de netz_automatik_heute() ; donnée, la phrase dit aussi « 765 Katalogeinträge, heute 0 ausgeführt »
-  if (!v || typeof v !== "object" || !Number.isFinite(v.allein)) return "";
+  if (!v || typeof v !== "object" || !Number.isFinite(v.allein)) return ""; const klar = chiffresReglerAn(); if (klar) v = vorschauOhneDoppel(v); const katSatz = klar ? katalogSatzKlar : katalogSatz;   // hotfix:chiffres_regler_1215 : « nach deinem Ja » plus compté dans « bleiben » ; « N Aktionen im Katalog » (AUS : la phrase d'aujourd'hui)
   const gruende = Object.entries(v.warum || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([k]) => GRUND[k] || k);
   const allein = lesbarAn() ? `${v.allein} ${v.allein === 1 ? "Aktion darf" : "Aktionen dürfen"} von allein laufen (${AUTONOMIE_WORT.eingestellt})` : `${v.allein} ${v.allein === 1 ? "Aktion läuft" : "Aktionen laufen"} von allein`;
   const bleiben = v.bleiben ? ` · ${v.bleiben} ${v.bleiben === 1 ? "bleibt" : "bleiben"} bei dir${gruende.length ? `: ${gruende.join(", ")}` : ""}` : "";
   const ja = v.nach_ja ? ` · ${v.nach_ja} nach deinem Ja` : "";
-  return `${allein}${ja}${bleiben}${lesbarAn() && heute !== undefined && katalogSatz(v, heute) ? ` · ${katalogSatz(v, heute)}` : ""}`;
+  return `${allein}${ja}${bleiben}${lesbarAn() && heute !== undefined && katSatz(v, heute) ? ` · ${katSatz(v, heute)}` : ""}`;
 }
 
 async function echtesRpc(name, args) {

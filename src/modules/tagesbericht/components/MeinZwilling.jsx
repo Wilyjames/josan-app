@@ -22,7 +22,7 @@ import { tagesberichtRepository, istFehler } from "../repository.js";
 import { VORRAT_STANDARD } from "../vorrat.js";
 import { meinZwillingPremiumAn, meinProfilSchritteAn, meinFokusAn } from "../schalter.js"; import MeinZwillingFokus from "./MeinZwillingFokus.jsx";   // M3 hotfix 08.12 : sous zwilling:mein_fokus_1208 (AUS : jamais rendu) — import statique, même paquet
 import MeinZwillingPremium, { MeinZwillingPremiumHinweis } from "./MeinZwillingPremium.jsx"; import { czAn } from "../../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-05 ; AUS : rien de passé)
-import { viaText } from "../meinZwillingTag.js";
+import { viaText } from "../meinZwillingTag.js"; import MeineSchritteV2 from "./MeineSchritteV2.jsx"; import { ms2An } from "../meineSchritteV2.js";   // REPRISE 15.12 hotfix:meine_schritte_v2_1215 (H3 ; AUS : null, rien rendu)
 import { schliessenKatalogAn } from "../../zwillingRegler/schliessen.js";   // Z1 (13.12) : zwilling:schliessen_katalog_1213
 import { verteilungAn } from "../../zwillingRegler/stand.js"; import { meineAblaeufeLesen } from "../../zwillingRegler/laden.js"; import { VerteilungKarte, LEITUNG } from "../../zwillingRegler/components/VerteilungRegler.jsx"; import { reglerAn } from "../../zwillingRegler/etape7/stand.js"; import { ReglerKarte } from "../../zwillingRegler/etape7/ReglerSeite.jsx";   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 (AUS : rien lu, rien rendu)   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js"; import AutopilotNurTitel from "./AutopilotNurTitel.jsx";   // M3-DF (08.12) : sous zwilling:mein_profil_schritte_1208 (AUS : jamais monté) — import statique, déjà dans le même paquet (MeineAblaufSchritte)
@@ -66,7 +66,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   const titelMz = eingebettet ? MZ_TITEL_LAGE : MZ_TITEL, satzMz = eingebettet ? MZ_SATZ_LAGE : MZ_SATZ;   // Z1 R7 : dans la Lage (eingebettet), la section garde tout sauf les réglages de la Leitung (ils restent ici, dans « Mein digitaler Zwilling »)
   const profilAn = meinProfilSchritteAn();   // M3-DF (08.12) : AUS → false, l'écran d'hier
   const [netzStand, setNetzStand] = useState(undefined); const netzBlock = profilAn && zwillingSchrittEndeAn() ? <NetzSchrittErledigt {...(netzLesen ? { lesen: netzLesen } : {})} {...(lesbarAn() ? { onStand: setNetzStand } : {})} /> : null;   // M3-DF : les étapes du moteur (profil compris, netz:schritt_profil_1207) ; AUS : rien
-  const [ich] = useState(() => ichProp || ichVon());
+  const [ich] = useState(() => ichProp || ichVon()); const ms2 = ms2An() ? <MeineSchritteV2 drole={ich && ich.drole} /> : null;   // H3 : les étapes de mon profil selon la v2 (AUS : null)
   const [datenRoh, setDaten] = useState(start);
   const schlange = useSchlangeStand(datenRoh), daten = schlange ? meinZwillingAusSchlange(datenRoh, schlange) : datenRoh, nurTitel = daten && Array.isArray(daten.schritte_nur_titel) && daten.schritte_nur_titel.length ? <AutopilotNurTitel schritte={daten.schritte_nur_titel} /> : null, mitTitel = nurTitel ? <>{netzBlock}{nurTitel}</> : netzBlock;   // AUTO-1214 : étapes paie/geld en titre seul (serveur, zwilling:autopilot_1214 ; AUS : null, netzBlock d'hier) · Z1 Q2 ligne 144 : les étapes lues dans la file unique (geste, Aufträge, Vertretung : la lecture propre) ; AUS : datenRoh
   const [meldung, setMeldung] = useState(null);
@@ -152,14 +152,14 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   if (meinFokusAn()) {   // M3 hotfix 08.12, clé zwilling:mein_fokus_1208 : toute la largeur, ce qui est listé est compté, cartes par Vorgang (AUS : la suite, à l'octet)
     return <MeinZwillingFokus daten={daten} fehlerKnoten={nichtGelesen} heute={heute} titel={titelMz} satz={satzMz} leerText={MZ_LEER} meldung={meldung} laeuft={laeuft}
       melden={melden} quittieren={quittieren} {...(daten && !istFehler(daten) ? { daten: { ...daten, signale: liste(daten.signale).map((g) => ({ ...g, text: signalText(g.typ) })) } } : {})}
-      {...(netzLesen ? { netzLesen } : {})} {...katProps} {...(nurTitel ? { zusatz: <>{katProps.zusatz || null}{nurTitel}</> } : {})} {...(nurTitel && czAn() ? { nurTitelAnzahl: daten.schritte_nur_titel.length } : {})} />;
+      {...(netzLesen ? { netzLesen } : {})} {...katProps} {...(nurTitel ? { zusatz: <>{katProps.zusatz || null}{nurTitel}</> } : {})} {...(nurTitel && czAn() ? { nurTitelAnzahl: daten.schritte_nur_titel.length } : {})} {...(ms2 ? { vorne: ms2 } : {})} />;
   }
-  if (premiumUeberallAn()) return <MeinZwillingD1Tor daten={daten} istFehler={istFehler} laden={laden} setLaeuft={setLaeuft} heute={heute} titel={titelMz} satz={satzMz} leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} signalText={(g) => signalText(g.typ)} zusatz={katProps.zusatz || null} extra={mitTitel} {...(lesbarAn() && netzBlock ? { netzStand: leseStand(netzStand) } : {})} />;   // Z1 D1 : zwilling:premium_ueberall_1213 (hors Fokus, HOTFIX 2) — AUS : la suite, d'hier
+  if (premiumUeberallAn()) return <MeinZwillingD1Tor daten={daten} istFehler={istFehler} laden={laden} setLaeuft={setLaeuft} heute={heute} titel={titelMz} satz={satzMz} leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} signalText={(g) => signalText(g.typ)} zusatz={katProps.zusatz || null} extra={ms2 ? <>{ms2}{mitTitel}</> : mitTitel} {...(lesbarAn() && netzBlock ? { netzStand: leseStand(netzStand) } : {})} />;   // Z1 D1 : zwilling:premium_ueberall_1213 (hors Fokus, HOTFIX 2) — AUS : la suite, d'hier
   if (meinZwillingPremiumAn()) {   // hotfix 05.12, clé ui:mein_zwilling_premium_1205 : le rendu seul change (mêmes données, mêmes gestes)
     if (!daten) return <MeinZwillingPremiumHinweis titel={titelMz} satz={satzMz} heute={heute} kind={<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p>} />;
     if (istFehler(daten)) return <MeinZwillingPremiumHinweis titel={titelMz} satz={satzMz} heute={heute} kind={<>{nichtGelesen}</>} />;
     return <MeinZwillingPremium daten={{ ...daten, signale: liste(daten.signale).map((g) => ({ ...g, text: signalText(g.typ) })) }} heute={heute} titel={titelMz} satz={satzMz}
-      leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} {...(profilAn ? { profilSchritte: true, extra: mitTitel } : nurTitel ? { extra: nurTitel } : {})} {...(lesbarAn() && netzBlock ? { netzStand: leseStand(netzStand) } : {})} />;
+      leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} {...(profilAn ? { profilSchritte: true, extra: mitTitel } : nurTitel ? { extra: nurTitel } : {})} {...(ms2 ? { extra: <>{ms2}{profilAn ? mitTitel : nurTitel}</> } : {})} {...(lesbarAn() && netzBlock ? { netzStand: leseStand(netzStand) } : {})} />;
   }
   if (!daten) return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling">{kopf(null)}<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p></div>;
   if (istFehler(daten)) return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling">{kopf(null)}{nichtGelesen}</div>;
@@ -174,7 +174,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
 
   if (!funktionen.length && !(profilAn && schritte.length)) {   // M3-DF : clé AN, une étape de mon profil = pas l'état vide
     return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling" data-leer="ja">{kopf(funktionen)}<section className="tb-ablauf tb-mz-leer" data-anker="mein-zwilling.leer" aria-label={tt("Heute nichts für dich")}>
-      <div className="tb-ablauf-kopf"><h3>{tt("Heute nichts für dich")}</h3></div><p className="tb-hinweis">{tt(MZ_LEER)}</p></section>{mitTitel}</div>;
+      <div className="tb-ablauf-kopf"><h3>{tt("Heute nichts für dich")}</h3></div><p className="tb-hinweis">{tt(MZ_LEER)}</p></section>{ms2}{mitTitel}</div>;
   }
 
   return (
@@ -182,7 +182,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
       {kopf(funktionen)}
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       <div className="tb-mz-raster">
-        <Karte titel="Meine Schritte" anzahl={daten.schritte_gelesen === false ? null : schritte.length} anker="mein-zwilling.schritte">
+        <Karte titel="Meine Schritte" anzahl={daten.schritte_gelesen === false ? null : schritte.length} anker="mein-zwilling.schritte">{ms2}
           {daten.schritte_gelesen === false ? <p className="tb-fehler">{tt("Abläufe nicht gelesen.")}</p>
             : !schritte.length ? <Leer text="Kein offener Schritt." />
             : (

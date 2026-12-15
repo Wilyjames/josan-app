@@ -6,7 +6,7 @@
 //  viennent des modèles et des fonctions déjà lus par l'écran (comme aujourd'hui), l'Abteilung de DROLE_LABEL.
 //  PUR : aucune I/O, aucune horloge, aucun React.
 // ============================================================
-import { DROLE_LABEL } from "../../lib/roles.js";
+import { DROLE_LABEL } from "../../lib/roles.js"; import { leitstandProfile } from "./meineSchritteV2.js";   // REPRISE 15.12 hotfix:meine_schritte_v2_1215 (H3 ; AUS : les lignes du serveur, hier)
 
 export const LEITSTAND_NICHT = "Leitstand des Netzes nicht lesbar.";
 export const MOTIVE = Object.freeze(["verspaetet", "kein_traeger", "wartet_mensch", "wartet_fakt"]);
@@ -62,7 +62,7 @@ export function leitstandSicht(r, { modelle = [], funktionen = [] } = {}) {
     gelesen: !(r.gelesen && (r.gelesen.dossiers === false || r.gelesen.aufgaben === false)),
     betrieb: zaehlText(B.betrieb),
     gruende: MOTIVE.map((m) => `${MOTIV_TEXT[m]}: ${zahl(B.betrieb && B.betrieb[m])}`).join(" · "),
-    abteilungen: liste(B.abteilungen).map((a) => ({ key: txt(a.abteilung) || "-", text: `${abteilungName(a.abteilung)}: ${zaehlText(a)}`, farbe: farbeAus(a) })),
+    abteilungen: leitstandProfile(liste(B.abteilungen).map((a) => ({ key: txt(a.abteilung) || "-", text: `${abteilungName(a.abteilung)}: ${zaehlText(a)}`, farbe: farbeAus(a) })), r, zaehlText),   // H3 : AN, par profil de la v2
     funktionen: liste(r.netz.funktionen).map((f) => ({ key: txt(f.funktion_id), farbe: FARBE_TEXT[f.farbe] ? f.farbe : "gruen",
       text: `${funktionName(f.funktion_id)} (${abteilungName(f.abteilung)}): ${zaehlText(f)}` })),
     ablaeufe: liste(B.ablaeufe).map((a) => ({ key: txt(a.ablauf_id), farbe: farbeAus(a), text: `${ablaufName(a.ablauf_id)}: ${zaehlText(a)}`,

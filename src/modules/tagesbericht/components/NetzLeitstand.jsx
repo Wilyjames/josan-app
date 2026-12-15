@@ -11,7 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO } from "../netzVorschlaege.js";
-import { leitstandSicht } from "../netzLeitstand.js";
+import { leitstandSicht } from "../netzLeitstand.js"; import { leitstandTitel, leitstandVerteilung } from "../meineSchritteV2.js";   // REPRISE 15.12 hotfix:meine_schritte_v2_1215 (H3 ; AUS : « Abteilungen », rien de plus)
 import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 
 /** N1 (13.12) : clé serveur éteinte (55000) ou pas le droit (42501) = rien à montrer ; toute autre panne (réseau,
@@ -70,8 +70,8 @@ export default function NetzLeitstand({ modelle = [], funktionen = [], repo = RE
       <p className="tb-hinweis" data-anker="tagesbericht.netz.leitstand.gruende">{tt("Gründe")}: {sicht.gruende}</p>
       <p className="tb-hinweis">{tt("Betrieb")}: {sicht.betrieb}</p>
 
-      {sicht.abteilungen.length ? <><div className="tb-ablauf-name">{tt("Abteilungen")}</div>
-        <ul className="tb-ablauf-schritte">{sicht.abteilungen.map(zeile)}</ul></> : null}
+      {sicht.abteilungen.length ? <><div className="tb-ablauf-name">{tt(leitstandTitel("Abteilungen"))}</div>
+        <ul className="tb-ablauf-schritte">{sicht.abteilungen.map(zeile)}</ul></> : null}{leitstandVerteilung() ? <><div className="tb-ablauf-name">{tt("Schritte je Profil (Verteilung v2)")}</div><ul className="tb-ablauf-schritte" data-anker="tagesbericht.netz.leitstand.verteilung">{leitstandVerteilung().map(zeile)}</ul></> : null}
       {sicht.funktionen.length ? <><div className="tb-ablauf-name">{tt("Funktionen")}</div>
         <ul className="tb-ablauf-schritte">{sicht.funktionen.map(zeile)}</ul></> : null}
       {sicht.ablaeufe.length ? <><div className="tb-ablauf-name">{tt("Abläufe")}</div>

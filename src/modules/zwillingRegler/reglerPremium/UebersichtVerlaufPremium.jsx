@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { Held, Kennzahl, Teil, Marke, Leer, Filter } from "../premium/leitstandBausteine.jsx";
 import { ReglerHuelle } from "./ZielePremium.jsx";
-import { uebersicht, verlaufGruppen, VERLAUF_ARTEN } from "./modell.js"; import { Titulare, ZieleJeProfil } from "../conceptReste/TitulareZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import { uebersicht, verlaufGruppen, VERLAUF_ARTEN } from "./modell.js"; import { Titulare, ZieleJeProfil } from "../conceptReste/TitulareZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { chiffresReglerAn, UEBERSICHT_ZEILEN } from "../../../lib/hotfixChiffresRegler1215.js";   // hotfix:chiffres_regler_1215 (AUS : rien) ; Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const berlinHeute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 
@@ -31,7 +31,7 @@ export function UebersichtPremium({ daten }) {
       <ul className="zpl-zahlen" aria-label={tt("Kennzahlen")}>
         <Kennzahl label="Profile" wert={u.profile} fuss={`${u.konten} ${tt("Konten")}`} />
         <Kennzahl label="Heute abwesend" wert={u.abwesend} ton={u.abwesend ? "gefahr" : null} fuss={tt(u.abwesend ? "Vertretung prüfen" : "alle da")} />
-        <Kennzahl label="Katalogzeilen" wert={u.zeilen.toLocaleString("de-DE")} fuss={tt("verteilt auf die Profile")} />
+        <Kennzahl label={chiffresReglerAn() ? UEBERSICHT_ZEILEN.label : "Katalogzeilen"} wert={u.zeilen.toLocaleString("de-DE")} fuss={tt(chiffresReglerAn() ? UEBERSICHT_ZEILEN.fuss : "verteilt auf die Profile")} />
         <Kennzahl label="Eigene Fristen" wert={u.fristen} fuss={tt("je Profil eingestellt")} ton="nacht" />
       </ul>
       <section className="zpl-karte" aria-label={tt("Profile")}>

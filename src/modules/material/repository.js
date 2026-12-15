@@ -3752,3 +3752,15 @@ function fehltRestVon({ annahme, zurueck, strittig, restFehlt, notiz }) {
   return annahme === "teilweise" && zurueck > 0 && !strittig && teilannahmeFehltAn()
     && (restFehlt === true || TEILANNAHME_FEHLT_MOTIV.test(clean(notiz)));
 }
+
+// REPRISE 15.12.2026 · hotfix:lager_zuordnen_1215 (AUS par défaut) — « Zuordnen » / « Zuordnung lösen » : un nom du plan
+// gardé SUR l'article (`zugeordneteNamen`), même file et même garde que ses sœurs ; le corps vit dans namenZuordnungTor.js.
+// Une porte À PART (`materialZuordnungTor`), pas une méthode de plus sur `materialRepository` (liste de portes épinglée).
+// Fiche : docs/schalter/hotfix-lager-zuordnen-1215.md. Clé AUS : la porte refuse, rien ne s'écrit.
+import { namenZuordnungTorBauen } from "./namenZuordnungTor.js"; import { schreibRechteAktuell as zuordnungRechte } from "../../lib/roles.js";
+export const materialZuordnungTor = seriellesRepository(MATERIAL_KEY, namenZuordnungTorBauen({
+  lesen: async () => norm(await sGet(MATERIAL_KEY, null)), schreiben: (S) => sSet(MATERIAL_KEY, S), uid, logEreignis,
+  darf: (rolle, rechte) => darfSchreiben("material", clean(rolle != null ? rolle : ((verlaufAkteur() || {}).drole || "")), rechte != null ? rechte : zuordnungRechte()),
+  akteur: (wer) => akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null, fassungWeiter: materialFassungWeiter,
+  neuLesen: () => queryClient.invalidateQueries({ queryKey: ["material"] }),
+}), { wache: torWache("material") });
