@@ -32,7 +32,7 @@ function listeZeigen() {
   if (!karte) return;
   const knopf = karte.querySelector(`[data-anker="${GEWOHNHEIT_ANKER}-details"]`);
   if (knopf && knopf.getAttribute("aria-expanded") !== "true") knopf.click();
-  const hin = () => { const l = karte.querySelector(".zvh-liste") || karte.querySelector(".zer-detail"); if (l) { try { l.scrollIntoView({ block: "start", behavior: "smooth" }); } catch { /* ancien navigateur */ } } };
+  const hin = () => { const l = karte.querySelector(".zvh-liste") || karte.querySelector(".zer-detail"); if (l) { try { l.scrollIntoView({ block: "center", behavior: "smooth" }); } catch { /* ancien navigateur */ } } };
   if (typeof requestAnimationFrame === "function") requestAnimationFrame(hin); else hin();
 }
 
