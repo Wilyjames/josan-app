@@ -1,0 +1,2749 @@
+{
+"_quelle": "Schicht kern · erzeugt aus inventar/6-assistenten.md + Code (15.12.)",
+"elemente": {
+"zw.tuerme": {
+"datei": "src/modules/zwillingZustand/zustand.js",
+"funktion": "File auf dem Server (zwilling_fakten_lesen / _melden)",
+"schirm": "Lage › Zwilling (ZwillingAccueil)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"zw.kompass": {
+"datei": "src/lib/entscheidungen.js",
+"funktion": "entscheidungenFuer (Kompass, ~36 Regeln)",
+"schirm": "Lage › Kompass",
+"route": "/lage",
+"komponente": "src/modules/smart/components/JosanKnopf.jsx",
+"rollen": "jedes Profil"
+},
+"zw.netz": {
+"datei": "src/lib/zwilling/netzBasis.js",
+"funktion": "netzBauen · netzKern.gen.json",
+"schirm": "Tagesberichte Team › Netz",
+"route": "/tagesberichte_team",
+"komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+"rollen": "Leitung"
+},
+"motor.uhr": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "zwilling_autopilot_uhr (pg_cron alle 15 Min.)",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"anschl.1": {
+"datei": "src/modules/zwillingZustand/zustand.js",
+"funktion": "zustandAn · zwilling_fakten_melden",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"anschl.2": {
+"datei": "src/modules/zwillingZustand/assistenten.js",
+"funktion": "useAssistentMelden · sinnAbgleichen",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"anschl.3": {
+"datei": "src/modules/zwillingRegler/r36/klassement.js",
+"funktion": "Klassement nach Wirkung",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"anschl.4": {
+"datei": "src/modules/zwillingRegler/leitstand/simulator.js",
+"funktion": "SIM_ARTEN · simulieren",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"anschl.5": {
+"datei": "src/lib/ketten/eineHand.js",
+"funktion": "HAND_NOETIG_SAMMEL / _ALLEIN",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"anschl.6": {
+"datei": "src/modules/zwillingRegler/r36/gedaechtnis.js",
+"funktion": "lehrenNebenan",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"anschl.7": {
+"datei": "src/modules/zwillingRegler/raccord7/stimme.js",
+"funktion": "maStand · profilGewicht",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"faehig.1": {
+"datei": "src/lib/entscheidungen.js",
+"funktion": "Fähigkeit (Konzept Kap. 5)",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"faehig.2": {
+"datei": "src/modules/zwillingRegler/conceptReste/warum.js",
+"funktion": "Fähigkeit (Konzept Kap. 5)",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"faehig.3": {
+"funktion": "nicht programmiert",
+"schirm": null,
+"route": null,
+"komponente": null
+},
+"faehig.4": {
+"datei": "src/modules/zwillingRegler/etape6/vorausblick.js",
+"funktion": "Fähigkeit (Konzept Kap. 5)",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"faehig.5": {
+"datei": "src/modules/zwillingRegler/etape6/vorausblick.js",
+"funktion": "Fähigkeit (Konzept Kap. 5)",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"faehig.6": {
+"datei": "src/modules/zwillingRegler/r36/klassement.js",
+"funktion": "Fähigkeit (Konzept Kap. 5)",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"faehig.7": {
+"datei": "src/modules/zwillingRegler/leitstand/simulator.js",
+"funktion": "Fähigkeit (Konzept Kap. 5)",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"faehig.8": {
+"funktion": "nicht programmiert",
+"schirm": null,
+"route": null,
+"komponente": null
+},
+"faehig.9": {
+"datei": "src/lib/ketten/eineHand.js",
+"funktion": "Fähigkeit (Konzept Kap. 5)",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"faehig.10": {
+"datei": "src/modules/zwillingRegler/q2/wocheNachspielen.js",
+"funktion": "Fähigkeit (Konzept Kap. 5)",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"faehig.11": {
+"datei": "src/modules/zwillingRegler/leitstand/lernen.js",
+"funktion": "Fähigkeit (Konzept Kap. 5)",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"faehig.12": {
+"datei": "src/lib/assistent/wissen/stellen.js",
+"funktion": "Fähigkeit (Konzept Kap. 5)",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"zw.regler": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "ReglerSeite · TABS (Zeile 177)",
+"schirm": "Zwilling-Steuerung › Regler & Simulation",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"regler.ziele": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Reiter „Ziele“",
+"schirm": "Zwilling-Steuerung › Ziele",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"regler.glieder": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Reiter „Glieder“",
+"schirm": "Zwilling-Steuerung › Glieder",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"regler.fristen": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Reiter „Fristen“",
+"schirm": "Zwilling-Steuerung › Fristen",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"regler.szenarien": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Reiter „Szenarien“",
+"schirm": "Zwilling-Steuerung › Szenarien",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"regler.vergleich": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Reiter „Vergleich“",
+"schirm": "Zwilling-Steuerung › Vergleich",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"regler.autonomie": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Reiter „Selbstständigkeit“",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"regler.uebersicht": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Reiter „Übersicht“",
+"schirm": "Zwilling-Steuerung › Übersicht",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"regler.verlauf": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Reiter „Verlauf“",
+"schirm": "Zwilling-Steuerung › Verlauf",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"regler.einstellen": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Reiter „Einstellen“",
+"schirm": "Zwilling-Steuerung › Einstellen",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"regler.schwellen": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Reiter „Schwellen“",
+"schirm": "Zwilling-Steuerung › Schwellen",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"zw.leitstand": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "zustandKacheln · ausnahmen",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kachel.luecke": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "zustandKacheln → Lücke der Woche",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kachel.engpass": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "zustandKacheln → Engpass · engpassNachSoll",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kachel.bedingungen": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "zustandKacheln → Bedingungen",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kachel.ausnahmen": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "zustandKacheln → Ausnahmen",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kachel.selbst": {
+"funktion": "Konzept: 5. Kachel „heute selbst erledigt“ (nicht programmiert)",
+"schirm": null,
+"route": null,
+"komponente": null
+},
+"soll.rang.1": {
+"datei": "src/modules/zwillingRegler/stundenKette.js",
+"funktion": "SOLL_QUELLEN · sollAbleiten",
+"schirm": "Zwilling-Steuerung › Glieder",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"soll.rang.2": {
+"datei": "src/modules/zwillingRegler/stundenKette.js",
+"funktion": "SOLL_QUELLEN · sollAbleiten",
+"schirm": "Zwilling-Steuerung › Glieder",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"soll.rang.3": {
+"datei": "src/modules/zwillingRegler/stundenKette.js",
+"funktion": "SOLL_QUELLEN · sollAbleiten",
+"schirm": "Zwilling-Steuerung › Glieder",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"soll.rang.4": {
+"datei": "src/modules/zwillingRegler/stundenKette.js",
+"funktion": "SOLL_QUELLEN · sollAbleiten",
+"schirm": "Zwilling-Steuerung › Glieder",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"soll.rang.5": {
+"datei": "src/modules/zwillingRegler/stundenKette.js",
+"funktion": "SOLL_QUELLEN · sollAbleiten",
+"schirm": "Zwilling-Steuerung › Glieder",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"soll.rang.6": {
+"datei": "src/modules/zwillingRegler/stundenKette.js",
+"funktion": "SOLL_QUELLEN · sollAbleiten",
+"schirm": "Zwilling-Steuerung › Glieder",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"rk.ziel": {
+"datei": "src/modules/zwillingRegler/stundenKette.js",
+"funktion": "sollAbleiten (6 Quellen) · q1Konzept.js#gesamtAbgeleitet",
+"schirm": "Zwilling-Steuerung › Ziele",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"rk.vergleich": {
+"datei": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js",
+"funktion": "sollLuecken · engpassNachSoll · wahrheit.js#ketteWahrRechnen",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"rk.hebel": {
+"datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+"funktion": "schleifeSchritt · aktoren.js#OPTION_ZEILE",
+"schirm": "Lage › Leitstand › Regelkreis schließt die Lücke",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"rk.beobachter": {
+"datei": "src/modules/zwillingRegler/q6/beobachter.js",
+"funktion": "beobachterSchaetzen · messung/schaetzung.js#ketteSchaetzen",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q6/Beobachter.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"rk.vorsteuerung": {
+"datei": "src/modules/zwillingRegler/leitstand/laden.js",
+"funktion": "zwilling_vorwarnung_melden · zwilling_ersatz_optionen",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q6/ErsatzOptionen.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"rk.stoerung": {
+"datei": "src/modules/zwillingRegler/conceptReste/reglerReste.js",
+"funktion": "STOERUNGEN · zwilling_ereignis_melden",
+"schirm": "Zwilling-Steuerung › Störung melden",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"rk.alarm": {
+"datei": "src/modules/verwaltung/autopilot/sicherheit.js",
+"funktion": "Sicherheitsrisiko → GF · Verhalten arbeitsunfall_gf_alarm",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung"
+},
+"rk.lernen": {
+"datei": "src/modules/zwillingRegler/leitstand/lernen.js",
+"funktion": "lernenMonat · q5t7/tempo.js#monatsLernen",
+"schirm": "Zwilling-Steuerung › Schwellen",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"org.sinne": {
+"datei": "src/modules/zwillingZustand/assistenten.js",
+"funktion": "Organ der Schleife (Konzept Kap. 7)",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"org.voraus": {
+"datei": "src/modules/zwillingRegler/etape6/vorausblick.js",
+"funktion": "Organ der Schleife (Konzept Kap. 7)",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"org.vorschlag": {
+"datei": "src/modules/zwillingRegler/q3/alleVorschlaege.js",
+"funktion": "Organ der Schleife (Konzept Kap. 7)",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"org.sim": {
+"datei": "src/modules/zwillingRegler/leitstand/simulator.js",
+"funktion": "Organ der Schleife (Konzept Kap. 7)",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"org.haende": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "Organ der Schleife (Konzept Kap. 7)",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"org.gedaechtnis": {
+"datei": "src/modules/zwillingRegler/r36/gedaechtnis.js",
+"funktion": "Organ der Schleife (Konzept Kap. 7)",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"org.stimme": {
+"datei": "src/modules/zwillingRegler/raccord7/stimme.js",
+"funktion": "Organ der Schleife (Konzept Kap. 7)",
+"schirm": "Lage › Zwilling",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"as.J1": {
+"datei": "src/modules/smart/components/JosanKnopf.jsx",
+"funktion": "Josan-Knopf",
+"schirm": "jedes Fenster",
+"route": null,
+"komponente": "src/modules/smart/components/JosanKnopf.jsx"
+},
+"as.J2": {
+"datei": "src/lib/assistent/faktenraum.js",
+"funktion": "frageErkennen",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AssistentFrage.jsx"
+},
+"as.J3": {
+"datei": "src/lib/assistent/wissen/stellen.js",
+"funktion": "Josan voll",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J4": {
+"datei": "src/lib/assistent/wissen/gruppe-zwilling-kette.js",
+"funktion": "Josan Kette",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J5": {
+"datei": "src/lib/assistent/wissen/szenario.js",
+"funktion": "Josan Szenario",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J6": {
+"datei": "src/lib/assistent/wissen/vorausblickVoll.js",
+"funktion": "Josan Vorausblick",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J7": {
+"datei": "src/lib/assistent/fachfragen.js",
+"funktion": "Fachfragen",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J8": {
+"datei": "src/lib/assistent/handbuch.js",
+"funktion": "Handbuch",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J9": {
+"datei": "src/modules/assistent/ki.js",
+"funktion": "KI-Umformulierung",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": "src/modules/smart/components/KiSchalter.jsx"
+},
+"as.J10": {
+"datei": "src/lib/assistent/auftragKatalog.js",
+"funktion": "Aufträge",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AuftragKarte.jsx"
+},
+"as.J11": {
+"datei": "src/lib/assistent/planTuer.js",
+"funktion": "Plan schreiben",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J12": {
+"datei": "src/lib/assistent/dauerauftraege.js",
+"funktion": "Dauerauftrag",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/VorbereitungenServer.jsx"
+},
+"as.J13": {
+"datei": "src/lib/assistent/veille.js",
+"funktion": "Veille",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J14": {
+"datei": "src/modules/assistent/vorwarnen.js",
+"funktion": "Josan warnt vor",
+"schirm": "Lage (Lage, Band)",
+"route": "/lage",
+"komponente": "src/modules/assistent/components/JosanVorwarnung.jsx"
+},
+"as.J15": {
+"datei": "src/modules/assistent/zustaendig.js",
+"funktion": "Zuständig",
+"schirm": "übergreifend",
+"route": null,
+"komponente": null
+},
+"as.J16": {
+"datei": "src/lib/assistent/staffelstab.js",
+"funktion": "Relais / Staffelstab",
+"schirm": "Lage (Lage du profil compétent)",
+"route": "/lage",
+"komponente": null
+},
+"as.J17": {
+"datei": "src/lib/assistent/verfuegbarkeitAntwort.js",
+"funktion": "Verfügbarkeit fragen",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J18": {
+"datei": "src/lib/assistent/rueckmeldung.js",
+"funktion": "Lernen",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/RueckmeldungLeiste.jsx"
+},
+"as.J19": {
+"datei": "src/lib/assistent/gedaechtnis.js",
+"funktion": "Gedächtnis",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J20": {
+"datei": "src/modules/assistent/dimensionen.js",
+"funktion": "Dimensionen in der Antwort",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/AntwortDimensionen.jsx"
+},
+"as.J21": {
+"datei": "src/lib/assistent/heute.js",
+"funktion": "abendTagAusKompass",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": "src/modules/assistent/components/HeuteReiter.jsx"
+},
+"as.J22": {
+"datei": "src/modules/assistent/stimme.js",
+"funktion": "Stimme",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": null
+},
+"as.J23": {
+"datei": "src/modules/assistent/woher.js",
+"funktion": "Woher? / Herkunft",
+"schirm": "überall",
+"route": null,
+"komponente": "src/modules/smart/components/Herkunft.jsx"
+},
+"as.J24": {
+"datei": "src/lib/smart/katalog.js",
+"funktion": "Katalog",
+"schirm": "Josan-Assistent",
+"route": "/assistent",
+"komponente": "src/modules/smart/components/KatalogSchirm.jsx"
+},
+"as.J25": {
+"datei": "src/modules/tagesbericht/josan.js",
+"funktion": "Josan im Tagesbericht",
+"schirm": "Tagesbericht",
+"route": "/tagesbericht",
+"komponente": "src/modules/tagesbericht/components/JosanAbendKarte.jsx"
+},
+"as.J26": {
+"datei": "src/lib/assistent/morgen.js",
+"funktion": "morgenLage",
+"schirm": "Lage (Lage)",
+"route": "/lage",
+"komponente": null
+},
+"as.S1": {
+"datei": "src/lib/entscheidungen.js",
+"funktion": "entscheidungen",
+"schirm": "Lage",
+"route": "/lage",
+"komponente": null
+},
+"as.S2": {
+"datei": "src/lib/smart/aufschub.js",
+"funktion": "Später / Nicht so",
+"schirm": "Kompass",
+"route": null,
+"komponente": null
+},
+"as.S3": {
+"datei": "src/lib/smart/beifahrerPlan.js",
+"funktion": "„Josan denkt mit\"",
+"schirm": "jedes Fenster",
+"route": null,
+"komponente": null
+},
+"as.S4": {
+"datei": "src/lib/smart/lage.js",
+"funktion": "lageFuer",
+"schirm": "Lage",
+"route": "/lage",
+"komponente": "src/modules/smart/components/Lage.jsx"
+},
+"as.S5": {
+"datei": "src/lib/smart/startseite.js",
+"funktion": "Startseite / startTag",
+"schirm": "accueil",
+"route": null,
+"komponente": null
+},
+"as.S6": {
+"datei": "src/lib/smart/verbunden.js",
+"funktion": "Verbunden",
+"schirm": "überall",
+"route": null,
+"komponente": "src/modules/smart/components/VerbundenPanel.jsx"
+},
+"as.S7": {
+"datei": "src/lib/smart/dossier.js",
+"funktion": "Dossier",
+"schirm": "Smart",
+"route": null,
+"komponente": "src/modules/smart/components/DossierSchirm.jsx"
+},
+"as.S8": {
+"datei": "src/lib/smart/bilanz.js",
+"funktion": "Bilanz",
+"schirm": "Bilanz",
+"route": "/bilanz",
+"komponente": "src/modules/smart/components/BilanzWoche.jsx"
+},
+"as.S9": {
+"datei": "src/lib/smart/woerterbuch.js",
+"funktion": "Wörterbuch der Maison",
+"schirm": "Smart",
+"route": null,
+"komponente": "src/modules/smart/components/WoerterbuchSchirm.jsx"
+},
+"as.S10": {
+"datei": "src/modules/smart/radarRepository.js",
+"funktion": "radarKurz",
+"schirm": "Lage",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/r36/RadarKurzKarte.jsx"
+},
+"as.S11": {
+"datei": "src/modules/smart/lageZiele.js",
+"funktion": "Ziele",
+"schirm": "Lage",
+"route": "/lage",
+"komponente": "src/modules/smart/components/LageZiele.jsx"
+},
+"as.S12": {
+"datei": "src/modules/smart/auftragRepository.js",
+"funktion": "Auftragsbuch serveur / Später",
+"schirm": "Smart",
+"route": null,
+"komponente": null
+},
+"as.S13": {
+"datei": "src/modules/smart/tagesvers.js",
+"funktion": "Tagesvers",
+"schirm": "accueil",
+"route": null,
+"komponente": null
+},
+"as.S14": {
+"datei": "src/lib/smart/dimensionen.js",
+"funktion": "Dimensionen SMART",
+"schirm": "übergreifend",
+"route": null,
+"komponente": null
+},
+"as.P1": {
+"datei": "src/lib/planung/zuTunGruppen.js",
+"funktion": "Zu tun",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx"
+},
+"as.P2": {
+"datei": "src/lib/planung/wochenVorschlag.js",
+"funktion": "Vorschlag",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx"
+},
+"as.P3": {
+"datei": "src/lib/planungsAssistent.js",
+"funktion": "Kandidaten-Rang",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx"
+},
+"as.P4": {
+"datei": "src/lib/planungsstil.js",
+"funktion": "Planungsstil",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": null
+},
+"as.P5": {
+"datei": "src/modules/einsatzsteuerung/logic.js",
+"funktion": "STRATEGIE_LABEL",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/einsatzsteuerung/components/BaremEditor.jsx"
+},
+"as.P6": {
+"datei": "src/lib/planung/wochenLots.js",
+"funktion": "Ersatz vorschlagen / Was wäre wenn / Vergleich / Fairness",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx"
+},
+"as.P7": {
+"datei": "src/lib/planung/planSatz.js",
+"funktion": "Plan per Satz",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": null
+},
+"as.P8": {
+"datei": "src/modules/einsatzsteuerung/wochePruefen.js",
+"funktion": "Diese Woche prüfen",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/einsatzsteuerung/components/WochePruefen.jsx"
+},
+"as.P9": {
+"datei": "src/legacy/App.jsx",
+"funktion": "Zwilling starten",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"as.P10": {
+"datei": "src/lib/planung/vertragsKontingent.js",
+"funktion": "Kontingent nach Vertrag",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx"
+},
+"as.P11": {
+"datei": "src/lib/sollBesetzung.js",
+"funktion": "Sollbesetzung / ArbZG-Tor / Schutz bestätigter Schicht",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": null
+},
+"as.P12": {
+"datei": "src/lib/impakt.js",
+"funktion": "Impakt / Konsequenzen / Wirkung vorab",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/zwillingRegler/etape5/ImpaktVorschau.jsx"
+},
+"as.P13": {
+"datei": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx",
+"funktion": "Plan senden → Mitgezogen",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"
+},
+"as.P14": {
+"datei": "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx",
+"funktion": "Autopilot Planung",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx"
+},
+"as.P15": {
+"datei": "src/modules/einsatzsteuerung/adressVorschlag.js",
+"funktion": "Adress-Vorschlag",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": null
+},
+"as.K1": {
+"datei": "src/lib/ketten/kette.js",
+"funktion": "Ketten",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": null
+},
+"as.K2": {
+"datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
+"funktion": "Ersatz vorbereiten / Ersatz-Simulation / Ersatz abgelehnt",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/ketten/components/ErsatzVorbereiten.jsx"
+},
+"as.K3": {
+"datei": "src/lib/ketten/neuerAuftrag.js",
+"funktion": "Ketten Neuer Auftrag / Baustellenende / Aufnahme / Audit-Probe",
+"schirm": "Projekte, Stammdaten, Verwaltung, QM",
+"route": null,
+"komponente": null
+},
+"as.K4": {
+"datei": "src/lib/ketten/erneuerung.js",
+"funktion": "Erneuerung",
+"schirm": "Verwaltung",
+"route": null,
+"komponente": "src/modules/ketten/components/ErneuerungVorschlaege.jsx"
+},
+"as.K5": {
+"datei": "src/lib/ketten/ketteKompass.js",
+"funktion": "Kette → Kompass",
+"schirm": "Kompass",
+"route": null,
+"komponente": null
+},
+"as.K6": {
+"datei": "src/lib/ketten/veraltet.js",
+"funktion": "Kette veraltet",
+"schirm": "Ketten",
+"route": null,
+"komponente": null
+},
+"as.Z1": {
+"datei": "src/modules/zwillingZustand/zustand.js",
+"funktion": "useZwillingZustand",
+"schirm": "App-Schale",
+"route": null,
+"komponente": null
+},
+"as.Z2": {
+"datei": "src/modules/zwillingZustand/assistenten.js",
+"funktion": "assistentAbgleichen",
+"schirm": "App-Schale",
+"route": null,
+"komponente": null
+},
+"as.Z3": {
+"datei": "src/modules/zwillingZustand/n3Emittenten1213.js",
+"funktion": "lnAbgelehntEreignisse",
+"schirm": "überall",
+"route": null,
+"komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx"
+},
+"as.Z4": {
+"datei": "src/modules/zwillingRegler/stundenKette.js",
+"funktion": "GLIEDER",
+"schirm": "Zwilling-Steuerung",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/components/StundenKette.jsx"
+},
+"as.Z5": {
+"datei": "src/modules/zwillingRegler/messung/schaetzung.js",
+"funktion": "Messung + Schätzung + Beobachter",
+"schirm": "Zwilling-Steuerung (Regler)",
+"route": "/zwilling_regler",
+"komponente": null
+},
+"as.Z6": {
+"datei": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+"funktion": "Leitstand",
+"schirm": "Zwilling-Steuerung",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx"
+},
+"as.Z7": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "Regler / Eine Seite",
+"schirm": "Zwilling-Steuerung",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx"
+},
+"as.Z8": {
+"datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+"funktion": "Regelschleife",
+"schirm": "Zwilling-Steuerung (Regler)",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx"
+},
+"as.Z9": {
+"datei": "src/modules/zwillingRegler/q2rest/engpassFuehrt.js",
+"funktion": "Engpass führt",
+"schirm": "Lage (Lage)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q2rest/EngpassKarte.jsx"
+},
+"as.Z10": {
+"datei": "src/modules/zwillingRegler/leitstand/simulator.js",
+"funktion": "Gemeinsamer Simulator",
+"schirm": "Zwilling-Steuerung",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/q6/HebelRejeu.jsx"
+},
+"as.Z11": {
+"datei": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js",
+"funktion": "Ersatz nach Wirkung / Ausfall · drei Optionen",
+"schirm": "Leitstand, Abwesenheit",
+"route": null,
+"komponente": "src/modules/zwillingRegler/q6/ErsatzOptionen.jsx"
+},
+"as.Z12": {
+"datei": "src/modules/zwillingRegler/q3/alleVorschlaege.js",
+"funktion": "Alle Vorschläge nach Wirkung",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/zwillingRegler/q3/AlleVorschlaege.jsx"
+},
+"as.Z13": {
+"datei": "src/modules/zwillingRegler/etape6/vorausblick.js",
+"funktion": "Vorausblick",
+"schirm": "Lage (Lage, Regler)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx"
+},
+"as.Z14": {
+"datei": "src/modules/zwillingRegler/etape6/kontrolle.js",
+"funktion": "Ablauf-Kontrolle",
+"schirm": "Lage (Lage)",
+"route": "/lage",
+"komponente": null
+},
+"as.Z15": {
+"datei": "src/modules/zwillingRegler/q2rest/prognoseIst.js",
+"funktion": "Prognose gegen Ist",
+"schirm": "Zwilling-Steuerung (Regler)",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx"
+},
+"as.Z16": {
+"datei": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js",
+"funktion": "Schwellen-Vorschläge",
+"schirm": "Zwilling-Steuerung (Regler)",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx"
+},
+"as.Z17": {
+"datei": "src/modules/zwillingRegler/etape4/profilRegelkreis.js",
+"funktion": "Mein Regelkreis",
+"schirm": "Lage (Lage)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx"
+},
+"as.Z18": {
+"datei": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
+"funktion": "Zwilling-Band",
+"schirm": "jedes Modul",
+"route": null,
+"komponente": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx"
+},
+"as.Z19": {
+"datei": "src/modules/zwillingRegler/verhalten/register.js",
+"funktion": "Modul-Verhalten",
+"schirm": "alle Module",
+"route": null,
+"komponente": null
+},
+"as.Z20": {
+"datei": "src/modules/zwillingRegler/verhalten/bandHandeln.js",
+"funktion": "Band handeln",
+"schirm": "Band",
+"route": null,
+"komponente": null
+},
+"as.Z21": {
+"datei": "src/modules/zwillingRegler/selbst/selbst.js",
+"funktion": "Selbstständigkeit 1–5",
+"schirm": "Zwilling-Steuerung (Regler)",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx"
+},
+"as.Z22": {
+"datei": "src/modules/zwillingRegler/uebung/vorwocheUebung.js",
+"funktion": "Übung mit der Vorwoche",
+"schirm": "Zwilling-Steuerung (Regler)",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/uebung/VorwocheUebung.jsx"
+},
+"as.Z23": {
+"datei": "src/modules/zwillingRegler/leitstand/uebungswelt.js",
+"funktion": "Übungswelt",
+"schirm": "Tutorial",
+"route": null,
+"komponente": null
+},
+"as.Z24": {
+"datei": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx",
+"funktion": "profilGewicht",
+"schirm": "Lage (Lage)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/raccord7/ZwillingAccueil.jsx"
+},
+"as.Z25": {
+"datei": "src/modules/zwillingRegler/raccord7/StimmeGesamt.jsx",
+"funktion": "StimmeGesamt",
+"schirm": "Schublade",
+"route": null,
+"komponente": "src/modules/zwillingRegler/raccord7/StimmeGesamt.jsx"
+},
+"as.Z26": {
+"datei": "src/modules/zwillingRegler/vertretungVorschlag.js",
+"funktion": "Vertretung-Vorschlag",
+"schirm": "Zwilling-Steuerung (Regler)",
+"route": "/zwilling_regler",
+"komponente": null
+},
+"as.Z27": {
+"datei": "src/lib/entscheidungen.js",
+"funktion": "Eine Verteilung",
+"schirm": "App-Schale",
+"route": null,
+"komponente": null
+},
+"as.Z28": {
+"datei": "src/modules/zwillingRegler/verhalten/diagnoseZwilling.js",
+"funktion": "Diagnose-Zwilling",
+"schirm": "Diagnose",
+"route": "/diagnose",
+"komponente": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx"
+},
+"as.Z29": {
+"datei": "src/modules/zwillingRegler/q2rest/ereignisStart.js",
+"funktion": "Ereignis-Start",
+"schirm": "Lage (Lage)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q2rest/EreignisStartKarte.jsx"
+},
+"as.Z30": {
+"datei": "src/modules/zwillingRegler/q3/bilanzPlan.js",
+"funktion": "Bilanz Plan",
+"schirm": "Lage (Regler, Lage)",
+"route": "/lage",
+"komponente": null
+},
+"as.N1": {
+"datei": "src/lib/zwilling/signalRegister.js",
+"funktion": "Signal-Register / Verdrahtung / Katalog-Fusion",
+"schirm": "Server",
+"route": null,
+"komponente": null
+},
+"as.N2": {
+"datei": "src/lib/zwilling/netzLauf.js",
+"funktion": "Vorschläge des Netzes",
+"schirm": "Tagesberichte Team (Netz)",
+"route": "/tagesberichte_team",
+"komponente": "src/modules/tagesbericht/components/NetzVorschlaege.jsx"
+},
+"as.N3": {
+"datei": "src/modules/tagesbericht/stufe3Vorschlag.js",
+"funktion": "Stufen 0–3",
+"schirm": "Tagesberichte Team (Netz) (Netz)",
+"route": "/tagesberichte_team",
+"komponente": null
+},
+"as.N4": {
+"datei": "src/modules/tagesbericht/rejeuReglage.js",
+"funktion": "Einstellung testen",
+"schirm": "Zwilling-Steuerung (Netz, Regler)",
+"route": "/zwilling_regler",
+"komponente": null
+},
+"as.N5": {
+"datei": "src/modules/tagesbericht/wasWaere.js",
+"funktion": "Was wäre, wenn?",
+"schirm": "Tagesberichte Team (Netz) (Netz)",
+"route": "/tagesberichte_team",
+"komponente": null
+},
+"as.N6": {
+"datei": "src/modules/tagesbericht/zwillingLernen.js",
+"funktion": "Das Netz lernt",
+"schirm": "Tagesberichte Team (Netz) (Netz)",
+"route": "/tagesberichte_team",
+"komponente": null
+},
+"as.N7": {
+"datei": "src/modules/tagesbericht/entlastung.js",
+"funktion": "Entlastung Einsatzleitung / Mein Teil des Netzes",
+"schirm": "Tagesberichte Team (Netz) (Netz)",
+"route": "/tagesberichte_team",
+"komponente": null
+},
+"as.N8": {
+"datei": "src/modules/tagesbericht/netzMessung.js",
+"funktion": "Messung des Netzes",
+"schirm": "Tagesberichte Team (Netz) (Netz)",
+"route": "/tagesberichte_team",
+"komponente": null
+},
+"as.N9": {
+"datei": "src/modules/tagesbericht/netzLeitstand.js",
+"funktion": "Leitstand / Cockpit / Profil-Verteilung / Verteilung",
+"schirm": "Tagesberichte Team (Netz) (Netz)",
+"route": "/tagesberichte_team",
+"komponente": null
+},
+"as.N10": {
+"datei": "src/modules/tagesbericht/signalRegler.js",
+"funktion": "Signal-Regler / Kanal / Schwelle / Eskalation / Funktion / Schritt-Steuerung / Tempo",
+"schirm": "Tagesberichte Team (Netz) (Netz)",
+"route": "/tagesberichte_team",
+"komponente": null
+},
+"as.N11": {
+"datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"funktion": "Mein digitaler Zwilling",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx"
+},
+"as.N12": {
+"datei": "src/modules/tagesbericht/lernen.js",
+"funktion": "Tagesbericht Lernen",
+"schirm": "Tagesbericht",
+"route": "/tagesbericht",
+"komponente": null
+},
+"as.N13": {
+"datei": "src/modules/tagesbericht/ziele.js",
+"funktion": "Ziele / Zielgespräch / Fristen / Diktat",
+"schirm": "Tagesbericht",
+"route": "/tagesbericht",
+"komponente": null
+},
+"as.N14": {
+"datei": "src/modules/tagesbericht/vorrat.js",
+"funktion": "Wochenvorrat",
+"schirm": "Tagesberichte Team (Netz)",
+"route": "/tagesberichte_team",
+"komponente": "src/modules/tagesbericht/components/WochenVorrat.jsx"
+},
+"as.N15": {
+"datei": "src/modules/tagesbericht/vertretungQuelle.js",
+"funktion": "Vertretung / Übergabe",
+"schirm": "Tagesberichte Team (Netz)",
+"route": "/tagesberichte_team",
+"komponente": null
+},
+"as.N16": {
+"datei": "src/lib/zwilling/drahtVorschlaege.js",
+"funktion": "Draht-Vorschläge",
+"schirm": "—",
+"route": null,
+"komponente": null
+},
+"as.L1": {
+"datei": "src/modules/lohn/pruefassistent.js",
+"funktion": "PRUEF_URSACHE",
+"schirm": null,
+"route": null,
+"komponente": null,
+"lohn": true,
+"hinweis": "Lohn bleibt außen: grau, kein Link."
+},
+"as.L2": {
+"datei": "src/modules/lohn/klaerung.js",
+"funktion": "Klärung",
+"schirm": null,
+"route": null,
+"komponente": null,
+"lohn": true,
+"hinweis": "Lohn bleibt außen: grau, kein Link."
+},
+"as.L3": {
+"datei": "src/modules/lohn/bueroPlausi.js",
+"funktion": "Büro-Plausi",
+"schirm": null,
+"route": null,
+"komponente": null,
+"lohn": true,
+"hinweis": "Lohn bleibt außen: grau, kein Link."
+},
+"as.L4": {
+"datei": "src/modules/lohn/vormonatVergleich.js",
+"funktion": "Vormonatsvergleich",
+"schirm": null,
+"route": null,
+"komponente": null,
+"lohn": true,
+"hinweis": "Lohn bleibt außen: grau, kein Link."
+},
+"as.L5": {
+"datei": "src/lib/lohnWocheSchaetzung.js",
+"funktion": "Lohn ≈",
+"schirm": null,
+"route": null,
+"komponente": null,
+"lohn": true,
+"hinweis": "Lohn bleibt außen: grau, kein Link."
+},
+"as.LN1": {
+"datei": "src/modules/ln/pruefscore.js",
+"funktion": "LN-Prüfscore",
+"schirm": "Leistungsnachweise",
+"route": "/ln",
+"komponente": "src/modules/ln/components/LnPruefPanel.jsx"
+},
+"as.LN2": {
+"datei": "src/modules/ln/postfachRadar.js",
+"funktion": "LN Postfach-Radar",
+"schirm": "Leistungsnachweise",
+"route": "/ln",
+"komponente": "src/modules/ln/components/LnPostfach.jsx"
+},
+"as.LN3": {
+"datei": "src/modules/ln/components/LnPruefPanel.jsx",
+"funktion": "LN abgelehnt",
+"schirm": "Leistungsnachweise",
+"route": "/ln",
+"komponente": "src/modules/ln/components/LnPruefPanel.jsx"
+},
+"as.LN4": {
+"datei": "src/modules/ln/components/LnwVorbereitung.jsx",
+"funktion": "LN Vorbereitung",
+"schirm": "Leistungsnachweise",
+"route": "/ln",
+"komponente": "src/modules/ln/components/LnwVorbereitung.jsx"
+},
+"as.LN5": {
+"datei": "src/modules/projekte/lnVersand/lnMailRegeln.js",
+"funktion": "LN-Versand",
+"schirm": "Projekte",
+"route": "/projekte",
+"komponente": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx"
+},
+"as.LN6": {
+"datei": "src/lib/lnOptimierung.js",
+"funktion": "LN-Optimierung",
+"schirm": "Leistungsnachweise",
+"route": "/ln",
+"komponente": null
+},
+"as.LN7": {
+"datei": "src/modules/ln/components/RechnungAbgleich.jsx",
+"funktion": "Rechnung-Abgleich",
+"schirm": "Leistungsnachweise",
+"route": "/ln",
+"komponente": "src/modules/ln/components/RechnungAbgleich.jsx"
+},
+"as.LN8": {
+"datei": "src/lib/lv/lnAbrufTabelle.js",
+"funktion": "LN-Abruf-Vorschlag",
+"schirm": "Projekte",
+"route": "/projekte",
+"komponente": "src/modules/projekte/components/AbrufVorschlaege.jsx"
+},
+"as.PJ1": {
+"datei": "src/modules/projekte/components/LvWaechter.jsx",
+"funktion": "LV-Wächter / Alarm-Zentrale",
+"schirm": "Projekte",
+"route": "/projekte",
+"komponente": "src/modules/projekte/components/LvWaechter.jsx"
+},
+"as.PJ2": {
+"datei": "src/modules/projekte/sollLvGruppen1212.js",
+"funktion": "Soll aus LV-Gruppen",
+"schirm": "Projekte",
+"route": "/projekte",
+"komponente": "src/modules/projekte/components/SollLvMatrix.jsx"
+},
+"as.PJ3": {
+"datei": "src/modules/projekte/tracker.js",
+"funktion": "Nachtrag-Tracker / NT-Vorschlag / Nachtrag-Kandidaten",
+"schirm": "Projekte",
+"route": "/projekte",
+"komponente": "src/modules/projekte/components/TrackerAlarm.jsx"
+},
+"as.PJ4": {
+"datei": "src/lib/zwilling/machbarkeit.js",
+"funktion": "Machbarkeit prüfen",
+"schirm": "Projekte",
+"route": "/projekte",
+"komponente": "src/modules/projekte/components/MachbarkeitPanel.jsx"
+},
+"as.PJ5": {
+"datei": "src/modules/zwillingRegler/verhalten/projekteZwilling.js",
+"funktion": "Projekte-Zwilling",
+"schirm": "Projekte",
+"route": "/projekte",
+"komponente": null
+},
+"as.PR1": {
+"datei": "src/modules/projektierung/siplaLesen.js",
+"funktion": "Sicherungsplan einlesen",
+"schirm": "Projektierung",
+"route": "/projektierung",
+"komponente": "src/modules/projektierung/components/PlanungAusSipla.jsx"
+},
+"as.PR2": {
+"datei": "src/modules/projektierung/besetzungVorschlag.js",
+"funktion": "Besetzungsvorschlag / Besetzungsabgleich",
+"schirm": "Projektierung",
+"route": "/projektierung",
+"komponente": "src/modules/projektierung/components/SchichtProjektierung.jsx"
+},
+"as.PR3": {
+"datei": "src/modules/projektierung/lageplanAuto.js",
+"funktion": "Lageplan automatique / Prüfungen / heute zu tun / Bedarf",
+"schirm": "Projektierung",
+"route": "/projektierung",
+"komponente": null
+},
+"as.PR4": {
+"datei": "src/modules/projektierung/kiHilfe.js",
+"funktion": "KI-Hilfe",
+"schirm": "Projektierung",
+"route": "/projektierung",
+"komponente": "src/modules/projektierung/components/LeseberichtAbschnitt.jsx"
+},
+"as.PR5": {
+"datei": "src/modules/projektierung/kalkulation.js",
+"funktion": "Kalkulation",
+"schirm": "Projektierung",
+"route": "/projektierung",
+"komponente": "src/modules/projektierung/components/KalkulationAbschnitt.jsx"
+},
+"as.KS1": {
+"datei": "src/modules/kraftstoff/plausibilitaet.js",
+"funktion": "Plausibilität",
+"schirm": "Kraftstoff",
+"route": "/fuel",
+"komponente": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
+},
+"as.KS2": {
+"datei": "src/modules/kraftstoff/verbrauchSchaetzung.js",
+"funktion": "Verbrauchsschätzung / Wochenprognose / Server-Alarm",
+"schirm": "Kraftstoff",
+"route": "/fuel",
+"komponente": "src/modules/kraftstoff/components/VerbrauchWoche.jsx"
+},
+"as.KS3": {
+"datei": "src/modules/kraftstoff/doppelbeleg.js",
+"funktion": "Doppelbeleg",
+"schirm": "Kraftstoff",
+"route": "/fuel",
+"komponente": null
+},
+"as.KS4": {
+"datei": "src/modules/kraftstoff/zuordnungVorwahl.js",
+"funktion": "Zuordnung-Vorwahl / Start-Vorschlag / OCR",
+"schirm": "Kraftstoff",
+"route": "/fuel",
+"komponente": null
+},
+"as.KS5": {
+"datei": "src/modules/kraftstoff/lexofficeStatus.js",
+"funktion": "Lexoffice-Versand + Geld-Autopilot",
+"schirm": "Kraftstoff",
+"route": "/fuel",
+"komponente": null
+},
+"as.KS6": {
+"datei": "src/modules/zwillingRegler/verhalten/kraftstoffZwilling.js",
+"funktion": "Kraftstoff-Zwilling",
+"schirm": "Kraftstoff",
+"route": "/fuel",
+"komponente": null
+},
+"as.KS7": {
+"datei": "src/legacy/App.jsx",
+"funktion": "Szenario Kraftstoffpreis €/l",
+"schirm": "Finanzen",
+"route": null,
+"komponente": "src/legacy/App.jsx"
+},
+"as.FG1": {
+"datei": "src/modules/fahrgemeinschaft/logic.js",
+"funktion": "Vorschläge",
+"schirm": "Fahrgemeinschaft",
+"route": "/fahrgemeinschaft",
+"komponente": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx"
+},
+"as.FG2": {
+"datei": "src/modules/fahrgemeinschaft/szenarien.js",
+"funktion": "Szenarien A–D",
+"schirm": "Fahrgemeinschaft",
+"route": "/fahrgemeinschaft",
+"komponente": "src/modules/fahrgemeinschaft/components/FgSzenarien.jsx"
+},
+"as.FG3": {
+"datei": "src/modules/fahrgemeinschaft/indikator.js",
+"funktion": "Nicht optimiert",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": null
+},
+"as.FG4": {
+"datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+"funktion": "Probleme",
+"schirm": "Fahrgemeinschaft",
+"route": "/fahrgemeinschaft",
+"komponente": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"
+},
+"as.U1": {
+"datei": "src/modules/unterkunft/entscheidung.js",
+"funktion": "Unterkunft-Entscheidung / Tankgeld oder Unterkunft",
+"schirm": "Unterkunft",
+"route": "/unterkunft",
+"komponente": null
+},
+"as.U2": {
+"datei": "src/modules/unterkunft/pruefung.js",
+"funktion": "Automatische Prüfung / Neubewertung / Bedarf aus dem Plan",
+"schirm": "Unterkunft",
+"route": "/unterkunft",
+"komponente": "src/modules/unterkunft/components/UnterkunftWaechter.jsx"
+},
+"as.U3": {
+"datei": "src/modules/unterkunft/components/UnterkunftWaechter.jsx",
+"funktion": "Leerstand",
+"schirm": "Unterkunft",
+"route": "/unterkunft",
+"komponente": "src/modules/unterkunft/components/UnterkunftWaechter.jsx"
+},
+"as.U4": {
+"datei": "src/modules/unterkunft/erfahrung.js",
+"funktion": "Erfahrung Unterkunft",
+"schirm": "Unterkunft",
+"route": "/unterkunft",
+"komponente": null
+},
+"as.U5": {
+"datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+"funktion": "Übersicht",
+"schirm": "Unterkunft",
+"route": "/unterkunft",
+"komponente": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+},
+"as.M1": {
+"datei": "src/modules/material/logic.js",
+"funktion": "nachbestellRadar",
+"schirm": "Material",
+"route": "/material",
+"komponente": "src/modules/material/components/MaterialVorschlaege.jsx"
+},
+"as.M2": {
+"datei": "src/modules/zwillingRegler/verhalten/materialZwilling.js",
+"funktion": "Material-Zwilling",
+"schirm": "Material",
+"route": "/material",
+"komponente": null
+},
+"as.F1": {
+"datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+"funktion": "Was der Fuhrpark unnötig kostet",
+"schirm": "Fuhrpark",
+"route": "/fzteam",
+"komponente": "src/modules/fuhrpark/components/FuhrparkBereich.jsx"
+},
+"as.F2": {
+"datei": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js",
+"funktion": "Fuhrpark-Zwilling",
+"schirm": "Fuhrpark",
+"route": "/fzteam",
+"komponente": null
+},
+"as.ST1": {
+"datei": "src/modules/statistik/logic.js",
+"funktion": "Kosten-Zuordnung-Vorschlag",
+"schirm": "Finanzen",
+"route": "/finanzen",
+"komponente": null
+},
+"as.ST2": {
+"datei": "src/modules/statistik/befunde.js",
+"funktion": "Befunde",
+"schirm": "Finanzen",
+"route": "/finanzen",
+"komponente": null
+},
+"as.ST3": {
+"datei": "src/modules/statistik/entscheidungen.js",
+"funktion": "Entscheidungscenter",
+"schirm": "Finanzen",
+"route": "/finanzen",
+"komponente": "src/modules/statistik/components/WirtschaftCockpit.jsx"
+},
+"as.ST4": {
+"datei": "src/modules/zwillingRegler/verhalten/geldZwilling.js",
+"funktion": "Wirtschaftlichkeit gemessen und vorhergesagt",
+"schirm": "Finanzen",
+"route": "/finanzen",
+"komponente": "src/modules/zwillingRegler/verhalten/FinanzenWirtschaft.jsx"
+},
+"as.NO1": {
+"datei": "src/modules/notation/logic.js",
+"funktion": "Notenvorschlag",
+"schirm": "Notation",
+"route": "/notation",
+"komponente": "src/modules/notation/components/StellungnahmeBereich.jsx"
+},
+"as.VW1": {
+"datei": "src/lib/vorschauAblauf.js",
+"funktion": "Vorschau",
+"schirm": "Verwaltung",
+"route": null,
+"komponente": null
+},
+"as.VW2": {
+"datei": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js",
+"funktion": "Dokument anfordern automatisch",
+"schirm": "Verwaltung",
+"route": null,
+"komponente": null
+},
+"as.VW3": {
+"datei": "src/modules/verwaltung/autopilot/sicherheit.js",
+"funktion": "Sicherheitsrisiko",
+"schirm": "Verwaltung, GF",
+"route": null,
+"komponente": "src/modules/verwaltung/autopilot/SicherheitsAlarm.jsx"
+},
+"as.VW4": {
+"datei": "src/lib/pflichten/deckung.js",
+"funktion": "Pflichten-Deckung",
+"schirm": "Verwaltung / QM",
+"route": null,
+"komponente": "src/modules/pflichten/components/PflichtenDeckung.jsx"
+},
+"as.VW5": {
+"datei": "src/lib/audit/probe.js",
+"funktion": "Audit-Probe / Compliance-Radar / Nichtkonformitäten / Auditmappe",
+"schirm": "QM-Cockpit",
+"route": "/qmcockpit",
+"komponente": null
+},
+"as.VW6": {
+"datei": "src/modules/audit/nachfassen.js",
+"funktion": "QM Nachfassen / Parcours / QM-Lage",
+"schirm": "QM-Cockpit",
+"route": "/qmcockpit",
+"komponente": null
+},
+"as.VW7": {
+"datei": "src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx",
+"funktion": "Kennzahlen-Schirm",
+"schirm": "Cockpit",
+"route": "/cockpit",
+"komponente": "src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx"
+},
+"as.VW8": {
+"datei": "src/modules/cockpitMetier/CockpitMetier.jsx",
+"funktion": "Cockpit Metier",
+"schirm": "Lage (unter der Lage)",
+"route": "/lage",
+"komponente": "src/modules/cockpitMetier/CockpitMetier.jsx"
+},
+"as.VW9": {
+"datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
+"funktion": "Funktionsliste",
+"schirm": "Stammdaten",
+"route": "/stamm",
+"komponente": "src/modules/verwaltung/components/FunktionsListe.jsx"
+},
+"as.VW10": {
+"datei": "src/modules/zwillingRegler/q2/aushangRisiko.js",
+"funktion": "Aushang-Risiko / Unterweisung, PSA, Vorsorge vor der Schicht / Nachweis gegen Plan",
+"schirm": "Anschläge, Verwaltung",
+"route": null,
+"komponente": null
+},
+"as.T1": {
+"datei": "src/modules/notifications/ereignisse.js",
+"funktion": "Glocke / Notifications / Push",
+"schirm": "überall",
+"route": null,
+"komponente": null
+},
+"as.T2": {
+"datei": "supabase/migrations (pg_cron, rund 50 Aufgaben)",
+"funktion": "Server-Wächter",
+"schirm": "Server",
+"route": null,
+"komponente": null
+},
+"as.T3": {
+"datei": "src/modules/todo/erinnerungsWaechter.js",
+"funktion": "Todo Erinnerungs-Wächter / Server-Erinnerung",
+"schirm": "Aufgaben",
+"route": "/todos",
+"komponente": null
+},
+"as.T4": {
+"datei": "src/modules/zwillingRegler/q2/chatProblem.js",
+"funktion": "Problem melden",
+"schirm": "Nachrichten",
+"route": "/msgs",
+"komponente": null
+},
+"as.T5": {
+"datei": "src/lib/sentinelle.js",
+"funktion": "Sentinelle",
+"schirm": "App-Schale",
+"route": null,
+"komponente": null
+},
+"as.T6": {
+"datei": "src/modules/diagnose/clientFehler.js",
+"funktion": "Diagnose",
+"schirm": "Diagnose",
+"route": "/diagnose",
+"komponente": null
+},
+"as.T7": {
+"datei": "src/lib/globalSuche.js",
+"funktion": "Suche",
+"schirm": "überall",
+"route": null,
+"komponente": null
+},
+"as.T8": {
+"datei": "src/modules/datencenter/components/DatencenterSituationen.jsx",
+"funktion": "Datencenter « Zu klären »",
+"schirm": "Datencenter",
+"route": "/datencenter",
+"komponente": "src/modules/datencenter/components/DatencenterSituationen.jsx"
+},
+"as.T9": {
+"datei": "src/modules/phasec/planVeraltetSicht.js",
+"funktion": "Plan geändert",
+"schirm": "Wochenplan",
+"route": "/plan",
+"komponente": "src/modules/phasec/PlanVeraltetLeiste.jsx"
+},
+"as.T10": {
+"datei": "src/modules/postfachDomaenen/logik.js",
+"funktion": "Postfach pro Domäne",
+"schirm": "Postfach",
+"route": "/postfach",
+"komponente": "src/modules/postfachDomaenen/DomaenenPostfach.jsx"
+},
+"as.T11": {
+"datei": "src/modules/tagesbericht/kommAutopilot.js",
+"funktion": "Autopilot Kommunikation",
+"schirm": "Tagesbericht",
+"route": null,
+"komponente": null
+},
+"as.T12": {
+"datei": "src/modules/autopilotRessourcen/RessourcenAutopilot.jsx",
+"funktion": "Autopilot Ressourcen",
+"schirm": "Ressourcen",
+"route": null,
+"komponente": "src/modules/autopilotRessourcen/RessourcenAutopilot.jsx"
+},
+"as.T13": {
+"datei": "src/modules/maHeute/autopilotTerrain/selbst.js",
+"funktion": "Autopilot Terrain",
+"schirm": "MA",
+"route": null,
+"komponente": null
+},
+"as.T14": {
+"datei": "src/lib/autopilot/autopilot.js",
+"funktion": "Autopilot (lecteur commun)",
+"schirm": "App-Schale",
+"route": null,
+"komponente": null
+},
+"as.MA1": {
+"datei": "src/modules/zwillingMa/kette.js",
+"funktion": "Mein Stand",
+"schirm": "MA, Personalliste",
+"route": null,
+"komponente": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx"
+},
+"as.MA2": {
+"datei": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx",
+"funktion": "maStand",
+"schirm": "MA « Heute »",
+"route": null,
+"komponente": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx"
+},
+"as.MA3": {
+"datei": "src/lib/smart/lageMitarbeiter.js",
+"funktion": "Lage MA / Beifahrer MA / Vorschau MA / Pastille",
+"schirm": "MA",
+"route": null,
+"komponente": null
+},
+"as.MA4": {
+"datei": "src/modules/tutorial/TutorialStart.jsx",
+"funktion": "Tutorial",
+"schirm": "alle",
+"route": null,
+"komponente": "src/modules/tutorial/TutorialStart.jsx"
+},
+"as.MA5": {
+"datei": "src/modules/maHeute/components/DeinStand.jsx",
+"funktion": "DeinStand / Heute",
+"schirm": "MA",
+"route": null,
+"komponente": "src/modules/maHeute/components/DeinStand.jsx"
+},
+"stoer": {
+"datei": "src/modules/zwillingZustand/n3Emittenten1213.js",
+"funktion": "Ereignisse → zwilling_fakten · zwilling_ereignis_profile",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"stoer.krank": {
+"datei": "src/modules/zwillingZustand/ausfall.js",
+"funktion": "Ausfall (Schicht gehasht, nie Grund oder Name)",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"stoer.planaenderung": {
+"datei": "src/modules/zwillingZustand/planAenderung.js",
+"funktion": "Planänderung nach „Plan senden“",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"stoer.auftrag": {
+"datei": "src/modules/zwillingZustand/n3Emittenten1213.js",
+"funktion": "Ereignis auftrag → zwilling_ereignis_profile",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"stoer.baustellenende": {
+"datei": "src/modules/zwillingZustand/n3Emittenten1213.js",
+"funktion": "Ereignis baustellenende → zwilling_ereignis_profile",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"stoer.aufnahme": {
+"datei": "src/modules/zwillingZustand/n3Emittenten1213.js",
+"funktion": "Ereignis aufnahme → zwilling_ereignis_profile",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"stoer.ablauf": {
+"datei": "src/modules/zwillingZustand/n3Emittenten1213.js",
+"funktion": "Ereignis ablauf → zwilling_ereignis_profile",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"stoer.ln_abgelehnt": {
+"datei": "src/modules/zwillingZustand/n3Emittenten1213.js",
+"funktion": "Ereignis ln_abgelehnt → zwilling_ereignis_profile",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"stoer.unfall": {
+"datei": "src/modules/zwillingZustand/n3Emittenten1213.js",
+"funktion": "Ereignis unfall → zwilling_ereignis_profile",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"stoer.sperrpause": {
+"datei": "src/modules/zwillingRegler/conceptReste/reglerReste.js",
+"funktion": "STOERUNGEN.sperrpause → zwilling_ereignis_melden",
+"schirm": "Zwilling-Steuerung › Störung melden",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"stoer.panne": {
+"datei": "src/modules/zwillingRegler/conceptReste/reglerReste.js",
+"funktion": "STOERUNGEN.panne → zwilling_ereignis_melden",
+"schirm": "Zwilling-Steuerung › Störung melden",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"stoer.sicherheitsrisiko": {
+"datei": "src/modules/zwillingRegler/conceptReste/reglerReste.js",
+"funktion": "STOERUNGEN.sicherheitsrisiko → zwilling_ereignis_melden",
+"schirm": "Zwilling-Steuerung › Störung melden",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"aus": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen (max 6) · OPTIONEN",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.1": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.schicht_problem",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.1.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"schicht_problem\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.1.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.schicht_problem[\"Ersatz vorschlagen\"]",
+"schirm": "App › Wochenplan („Ersatz vorschlagen“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.1.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.schicht_problem[\"Schicht umplanen\"]",
+"schirm": "App › Wochenplan („Schicht umplanen“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.1.4": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.schicht_problem[\"Kunde informieren\"]",
+"schirm": "App › Projekte („Kunde informieren“)",
+"route": "/projekte",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.2": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.ma_nicht_planbar",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.2.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"ma_nicht_planbar\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.2.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.ma_nicht_planbar[\"Akte vervollständigen\"]",
+"schirm": "App › dokumente („Akte vervollständigen“)",
+"route": null,
+"komponente": "src/legacy/App.jsx"
+},
+"aus.2.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.ma_nicht_planbar[\"Ersatz einplanen\"]",
+"schirm": "App › Wochenplan („Ersatz einplanen“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.3": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.schicht_unbestaetigt",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.3.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"schicht_unbestaetigt\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.3.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.schicht_unbestaetigt[\"Bestätigung nachfassen\"]",
+"schirm": "App › unbest („Bestätigung nachfassen“)",
+"route": "/unbest",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.3.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.schicht_unbestaetigt[\"Ersatz vorschlagen\"]",
+"schirm": "App › Wochenplan („Ersatz vorschlagen“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.4": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.abwesenheit_offen",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.4.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"abwesenheit_offen\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.4.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.abwesenheit_offen[\"Abwesenheit klären\"]",
+"schirm": "App › abwesenheiten („Abwesenheit klären“)",
+"route": "/abwesenheiten",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.4.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.abwesenheit_offen[\"Ersatz einplanen\"]",
+"schirm": "App › Wochenplan („Ersatz einplanen“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.5": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.einweisung_fehlt",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.5.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"einweisung_fehlt\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.5.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.einweisung_fehlt[\"Einweisung festhalten\"]",
+"schirm": "App › durchfuehrung („Einweisung festhalten“)",
+"route": "/durchfuehrung",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.5.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.einweisung_fehlt[\"Person tauschen\"]",
+"schirm": "App › Wochenplan („Person tauschen“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.6": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.pflicht_vor_einsatz",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.6.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"pflicht_vor_einsatz\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.6.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.pflicht_vor_einsatz[\"Nachweis erneuern\"]",
+"schirm": "App › dokumente („Nachweis erneuern“)",
+"route": null,
+"komponente": "src/legacy/App.jsx"
+},
+"aus.6.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.pflicht_vor_einsatz[\"Person tauschen\"]",
+"schirm": "App › Wochenplan („Person tauschen“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.7": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.nachweis_laeuft_ab",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.7.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"nachweis_laeuft_ab\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.7.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.nachweis_laeuft_ab[\"Nachweis erneuern\"]",
+"schirm": "App › dokumente („Nachweis erneuern“)",
+"route": null,
+"komponente": "src/legacy/App.jsx"
+},
+"aus.7.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.nachweis_laeuft_ab[\"Einsatz prüfen\"]",
+"schirm": "App › Wochenplan („Einsatz prüfen“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.8": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.unterkunft_fehlt",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.8.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"unterkunft_fehlt\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.8.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.unterkunft_fehlt[\"Unterkunft entscheiden\"]",
+"schirm": "App › Unterkunft („Unterkunft entscheiden“)",
+"route": "/unterkunft",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.8.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.unterkunft_fehlt[\"Tankgeld statt Bett\"]",
+"schirm": "App › Unterkunft („Tankgeld statt Bett“)",
+"route": "/unterkunft",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.9": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.fahrt_nach_planaenderung",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.9.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"fahrt_nach_planaenderung\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.9.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.fahrt_nach_planaenderung[\"Gruppe neu bilden\"]",
+"schirm": "App › Fahrgemeinschaft („Gruppe neu bilden“)",
+"route": "/fahrgemeinschaft",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.9.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.fahrt_nach_planaenderung[\"Plan prüfen\"]",
+"schirm": "App › Wochenplan („Plan prüfen“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.10": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.material_nicht_bereit",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.10.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"material_nicht_bereit\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.10.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.material_nicht_bereit[\"Bereitstellung klären\"]",
+"schirm": "App › Material („Bereitstellung klären“)",
+"route": "/material",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.10.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.material_nicht_bereit[\"Schicht verschieben\"]",
+"schirm": "App › Wochenplan („Schicht verschieben“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.11": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.ln_fehlt",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.11.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"ln_fehlt\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.11.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.ln_fehlt[\"LN vorbereiten\"]",
+"schirm": "App › Leistungsnachweise („LN vorbereiten“)",
+"route": "/ln",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.11.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.ln_fehlt[\"Sakra erinnern\"]",
+"schirm": "App › Leistungsnachweise („Sakra erinnern“)",
+"route": "/ln",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.12": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.ln_abgelehnt",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.12.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"ln_abgelehnt\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.12.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.ln_abgelehnt[\"Korrektur anfordern\"]",
+"schirm": "App › Leistungsnachweise („Korrektur anfordern“)",
+"route": "/ln",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.12.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.ln_abgelehnt[\"Projekt informieren\"]",
+"schirm": "App › Projekte („Projekt informieren“)",
+"route": "/projekte",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.13": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.lv_alarm",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.13.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"lv_alarm\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.13.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.lv_alarm[\"Nachtrag erfassen\"]",
+"schirm": "App › Projekte („Nachtrag erfassen“)",
+"route": "/projekte",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.13.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.lv_alarm[\"Machbarkeit prüfen\"]",
+"schirm": "App › Projekte („Machbarkeit prüfen“)",
+"route": "/projekte",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.14": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.kraftstoff_offen",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.14.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"kraftstoff_offen\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.14.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.kraftstoff_offen[\"Anfrage entscheiden\"]",
+"schirm": "App › Kraftstoff („Anfrage entscheiden“)",
+"route": "/fuel",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.14.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.kraftstoff_offen[\"Rückfrage stellen\"]",
+"schirm": "App › Kraftstoff („Rückfrage stellen“)",
+"route": "/fuel",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.15": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.aufgabe_ueberfaellig",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.15.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"aufgabe_ueberfaellig\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.15.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.aufgabe_ueberfaellig[\"Aufgabe übernehmen\"]",
+"schirm": "App › todosall („Aufgabe übernehmen“)",
+"route": null,
+"komponente": "src/legacy/App.jsx"
+},
+"aus.15.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.aufgabe_ueberfaellig[\"Neu zuweisen\"]",
+"schirm": "App › todosall („Neu zuweisen“)",
+"route": null,
+"komponente": "src/legacy/App.jsx"
+},
+"aus.16": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.aufgabe_blockiert",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.16.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"aufgabe_blockiert\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.16.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.aufgabe_blockiert[\"Blockade lösen\"]",
+"schirm": "App › todosall („Blockade lösen“)",
+"route": null,
+"komponente": "src/legacy/App.jsx"
+},
+"aus.16.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.aufgabe_blockiert[\"Neu zuweisen\"]",
+"schirm": "App › todosall („Neu zuweisen“)",
+"route": null,
+"komponente": "src/legacy/App.jsx"
+},
+"aus.17": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "ausnahmen · OPTIONEN.konto_fehlt",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.17.1": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "optionZeile(\"konto_fehlt\", \"Jetzt lösen\") → Zeile der Regel",
+"schirm": "Lage › Kompass (Tür der Regel)",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.17.2": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.konto_fehlt[\"Konto anlegen\"]",
+"schirm": "App › konto („Konto anlegen“)",
+"route": "/konto",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.17.3": {
+"datei": "src/modules/zwillingRegler/q1Konzept/aktoren.js",
+"funktion": "OPTION_ZEILE.konto_fehlt[\"Ersatz einplanen\"]",
+"schirm": "App › Wochenplan („Ersatz einplanen“)",
+"route": "/plan",
+"komponente": "src/legacy/App.jsx"
+},
+"aus.schleife": {
+"datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+"funktion": "schleifeSchritt (MESS_ABSTAND_MS 20 Std., 3 Messungen)",
+"schirm": "Lage › Leitstand › Regelkreis schließt die Lücke",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.s.vorschlag": {
+"datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+"funktion": "schleifeSchritt → vorschlag",
+"schirm": "Lage › Leitstand › Regelkreis schließt die Lücke",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.s.laeuft": {
+"datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+"funktion": "schleifeSchritt → laeuft",
+"schirm": "Lage › Leitstand › Regelkreis schließt die Lücke",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.s.wirkt": {
+"datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+"funktion": "schleifeSchritt → wirkt",
+"schirm": "Lage › Leitstand › Regelkreis schließt die Lücke",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.s.wirktnicht": {
+"datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+"funktion": "schleifeSchritt → wirktnicht",
+"schirm": "Lage › Leitstand › Regelkreis schließt die Lücke",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.s.geschlossen": {
+"datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+"funktion": "schleifeSchritt → geschlossen",
+"schirm": "Lage › Leitstand › Regelkreis schließt die Lücke",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"aus.s.ohnehebel": {
+"datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+"funktion": "schleifeSchritt → ohnehebel",
+"schirm": "Lage › Leitstand › Regelkreis schließt die Lücke",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "zwilling_katalog · zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung nach Katalog",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.dom.kommunikation": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit d = kommunikation",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Bereich)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.dom.ablaeufe": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit d = ablaeufe",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Bereich)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.dom.planung": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit d = planung",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Bereich)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.dom.konformitaet": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit d = konformitaet",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Bereich)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.dom.leistung": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit d = leistung",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Bereich)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.dom.ressourcen": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit d = ressourcen",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Bereich)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.dom.terrain": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit d = terrain",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Bereich)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.dom.geld": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit d = geld",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Bereich)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.dom.zentral": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit d = zentral",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Bereich)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.art.aktion": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit art = aktion",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Art)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.art.entscheidung": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit art = entscheidung",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Art)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.art.meldung": {
+"datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+"funktion": "Zeilen mit art = meldung",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen (Art)",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.1": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.2": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.3": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.4": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.5": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.6": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.7": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.8": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.9": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.10": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_verteilung()",
+"schirm": "Mein digitaler Zwilling › Verteilung › Zeilen",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"kat.regel.11": {
+"datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+"funktion": "zwilling_vertretung · zwilling_vertreten_von",
+"schirm": "Mein digitaler Zwilling › Verteilung › Vertretung",
+"route": "/mein_zwilling",
+"komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"auto.1": {
+"datei": "src/modules/zwillingRegler/etape7/stand.js",
+"funktion": "STUFEN[0] · zwilling_autonomie_grenze",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"auto.2": {
+"datei": "src/modules/zwillingRegler/etape7/stand.js",
+"funktion": "STUFEN[1] · zwilling_autonomie_grenze",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"auto.3": {
+"datei": "src/modules/zwillingRegler/etape7/stand.js",
+"funktion": "STUFEN[2] · zwilling_autonomie_grenze",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"auto.4": {
+"datei": "src/modules/zwillingRegler/etape7/stand.js",
+"funktion": "STUFEN[3] · zwilling_autonomie_grenze",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"auto.5": {
+"datei": "src/modules/zwillingRegler/etape7/stand.js",
+"funktion": "STUFEN[4] · stufe5/ (nur 3 Zeilen)",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"auto.verlauf": {
+"datei": "supabase/migrations/20261213090000_zwilling_regler.sql",
+"funktion": "zwilling_autonomie_verlauf · zwilling_autonomie_messung",
+"schirm": "Zwilling-Steuerung › Selbstständigkeit › Für Fachleute",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"sicht.leitstand": {
+"datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+"funktion": "zustandKacheln · ausnahmen",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"sicht.mein": {
+"datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"funktion": "Mein Zwilling · ProfilRegelkreis",
+"schirm": "Mein digitaler Zwilling",
+"route": "/mein_zwilling",
+"komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+"rollen": "jedes Büro-Profil"
+},
+"sicht.regler": {
+"datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"funktion": "ReglerSeite",
+"schirm": "Zwilling-Steuerung › Regler & Simulation",
+"route": "/zwilling_regler",
+"komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+"rollen": "Geschäftsführung, Administrator (Büro: lesen und üben)"
+},
+"plan.stunde": {
+"datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+"funktion": "ketteWahrRechnen · bedingungenWahr",
+"schirm": "Lage › Leitstand",
+"route": "/lage",
+"komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+"rollen": "Geschäftsführung, Administrator"
+},
+"plan.organisation": {
+"datei": "src/lib/zwilling/netzBasis.js",
+"funktion": "netzBauen · zwilling_verteilung()",
+"schirm": "Tagesberichte Team › Netz",
+"route": "/tagesberichte_team",
+"komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+"rollen": "Leitung"
+},
+"plan.dinge": {
+"datei": "src/modules/zwillingZustand/objektSchluessel1213.js",
+"funktion": "Objekte: Person, Schicht, Baustelle, Fahrzeug, Unterkunft, LN, Dokument",
+"schirm": "Projekte",
+"route": "/projekte",
+"komponente": "src/legacy/App.jsx"
+}
+}
+}

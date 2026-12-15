@@ -57,10 +57,13 @@
   const K_X0 = 15, K_X1 = 99;
 
   // ---------- Profilviertel : Lage der Stellwerke ----------
-  const ZA = 34.6, ZB = 40.2;
+  const ZA = 34.6, ZB = 39.6;
   const PROF_POS = { mitarbeiter: [2.2, ZA], sakra: [8, ZA], einsatzleiter: [15, ZA], verwaltung: [22, ZA], qm: [27, ZA], fuhrpark: [32, ZA], fahrgemeinschaft: [37, ZA], unterkunft: [42, ZA], material: [47, ZA], kraftstoff: [52, ZA], master: [57, ZA], lnb: [66, ZA], lohn: [76, ZA], statistiker: [86, ZA], projektmanager: [94, ZA], chefin: [22, ZB], teamleiter: [34, ZB], cockpit: [48, ZB] };
   const BED_ORDER = ["person_regel", "einweisung", "fahrzeug", "fahrt", "unterkunft", "material", "kraftstoff", "system"];
   const BED_X = (i) => 26 + i * 3.6, BED_Z = 27.9;
+  const BED_KURZ = { person_regel: "Person", einweisung: "Einweisung", fahrzeug: "Fahrzeug", fahrt: "Fahrt", unterkunft: "Unterkunft", material: "Material", kraftstoff: "Kraftstoff", system: "System" };
+  const HOCH = (last) => 1.0 + (last || 0) / 275 * 3.4;
+  const KURZ = { qm: "QM", master: "Administrator", material: "Material", lnb: "LN-Management", mitarbeiter: "Mitarbeiter", sakra: "SAKRA", lohn: "Lohn" };
   const EXTRA = { mitarbeiter: "Mitarbeiter (selbst)", sakra: "SAKRA vor Ort", cockpit: "Ganzes Cockpit" };
 
   // ---------- helpers ----------
@@ -87,7 +90,7 @@
   function M(c, o = {}) { return Z.mat(Z.farbe(c), o); }
   function box(w, h, d, c, o = {}) { const m = new (T().Mesh)(new (T().BoxGeometry)(w, h, d), M(c, o)); m.castShadow = !!o.schatten; return m; }
   function zyl(rt, rb, h, c, o = {}) { return new (T().Mesh)(new (T().CylinderGeometry)(rt, rb, h, o.seg || 12), M(c, o)); }
-  function linie(pts, c, o = {}) { const l = new (T().Line)(new (T().BufferGeometry)().setFromPoints(pts), Z.linienMat(Z.farbe(c), o)); if (o.gestrichelt) l.computeLineDistances(); return l; }
+  function linie(pts, c, o = {}) { const m = new (T().LineBasicMaterial)({ color: Z.farbe(c), transparent: true, opacity: o.deckkraft ?? 0.95 }); m.userData.basis = m.opacity; return new (T().Line)(new (T().BufferGeometry)().setFromPoints(pts), m); }
   function strichKasten(w, h, d, c) { const l = new (T().LineSegments)(new (T().EdgesGeometry)(new (T().BoxGeometry)(w, h, d)), Z.linienMat(Z.farbe(c), { gestrichelt: true })); l.computeLineDistances(); return l; }
   // cadenas : garde-fou / étape irréversible / échéance qu'on ne règle pas
   function schloss(x, y, z, s = 1) {
@@ -125,8 +128,8 @@
     // Quartier-Boden : Schotterbett der Bahn, Platten des Profilviertels
     G.add(Z.boden(-1.5, 15.6, 102, 13.6, "#151C25"));
     G.add(Z.boden(-1.5, 31.4, 102, 11.0, "#141A22"));
-    L(G, "Kette der Stunde", 52, 10.5, ZL, { cls: "gross", lod: 1 });
-    L(G, "Profile · Stellwerke", 63, 6.5, 41.6, { cls: "gross", lod: 1 });
+    L(G, "Kette der Stunde", 52, 8.2, ZL + 1, { cls: "gross", lod: 1 });
+    L(G, "Profile · Stellwerke", 80, 0.3, 40.2, { cls: "gross", lod: 1 });
 
     // ===== Baustellen (Übungswelt, erfunden) → Schichten nach g1 =====
     const proj = k.projekte || [];
@@ -139,7 +142,7 @@
       mk(gr, id);
       const feed = Z.gleis([[5.2, z], [6.4, z + (ZL - z) * 0.5], [7.2, ZL]], { farbe: "projektmanager", leucht: true, breit: 0.6 }); mk(feed, id);
       mk(Z.lichter(feed.userData.kurve, { anzahl: Math.max(3, Math.round((pr ? pr.basis : 60) / 24)), tempo: 0.07 }), id);
-      L(G, `<b>Baustelle ${b}</b><br><span class="klein">${pr ? std(pr.basis) : "nicht gelesen"} beauftragt · erfunden</span>`, 2.6, 2.6, z + 0.3, { k: id, lod: 2, cls: "t" });
+      L(G, `<b>Baustelle ${b}</b><br><span class="klein">${pr ? std(pr.basis) : "nicht gelesen"} · erfunden</span>`, 2.6, 1.9, z + 0.6, { k: id, lod: 3, cls: "t" });
     });
 
     // ===== Die große Linie : Segmente in der Farbe des haltenden Profils =====
@@ -161,7 +164,7 @@
       const gr = new (T().Group)();
       const bahnsteig = box(7.2, 0.32, 1.1, "#3A4352"); bahnsteig.position.set(x, 0.16, ZL + 0.95); gr.add(bahnsteig);
       const kante = box(7.2, 0.04, 0.08, "zw-gold", { leucht: Z.farbe("zw-gold"), leuchtStaerke: 0.8 }); kante.position.set(x, 0.34, ZL + 0.44); gr.add(kante);
-      const dach = box(6.4, 0.08, 1.5, g.profil, { leucht: Z.farbe(g.profil).clone().multiplyScalar(0.3) }); dach.position.set(x, 1.55, ZL + 0.95); gr.add(dach);
+      const dach = box(6.4, 0.08, 1.5, "#2A3340", { metall: 0.5, rau: 0.4 }); dach.position.set(x, 1.55, ZL + 0.95); gr.add(dach); const blende = box(6.44, 0.14, 0.06, g.profil, { leucht: Z.farbe(g.profil), leuchtStaerke: 0.9 }); blende.position.set(x, 1.55, ZL + 0.2); gr.add(blende);
       [-2.6, 0, 2.6].forEach((dx) => gr.add(Z.mast(x + dx, ZL + 1.3, 1.5, "#8A94A3")));
       const haus = Z.haus(x, ZL + 2.65, 4.6, 1.8, 2.2, { farbe: g.profil, fenster: false }); gr.add(haus);
       for (let f = 0; f < 5; f += 1) { const w = new (T().Mesh)(new (T().PlaneGeometry)(0.5, 0.7), M("#FFD27A", { leucht: "#FFC46B", leuchtStaerke: 1.1 })); w.position.set(x - 1.8 + f * 0.9, 1.0, ZL + 3.56); gr.add(w); }
@@ -184,11 +187,9 @@
       if (n >= 4) beobachter(x, id);
       // Etiketten
       const soll = n === 1 ? "Basis 100 %" : `Soll ${Math.round(STARTWERTE[n] * 100)} %`;
-      const verl = n === 3 ? `<br><span class="warn">${esc(k13())}</span>` : "";
-      L(G, `<b>${n} · ${esc(g.label)}</b><br><span class="zahl">Ist ${std(g.stunden)} · ${soll}</span>${verl}`, x, 5.1, ZL + 2.6, { k: id, lod: 2, cls: zst === "eng" ? "t pill" : "t" });
-      L(G, `${SOLL_RANG[5]} · Rang 6`, x - 3.4, 2.75, ZL + 1.0, { k: `${id}.soll`, lod: 5, cls: "klein" });
+      const eng = zst === "eng" ? '<span class="rot">Engpass</span> · ' : "";
+      L(G, `${eng}<b>${n} · ${esc(g.label)}</b><br><span class="zahl">${std(g.stunden)} · ${soll}</span>`, x, 3.9, ZL + 3.0, { k: id, lod: 2, cls: zst === "eng" ? "t pill" : "t" });
     });
-    if (k.engpass) L(G, "Engpass · hier hakt es", GX[k.engpass - 1], 7.0, ZL + 2.6, { k: `g${k.engpass}`, lod: 2, cls: "rot" });
 
     // LN-Postamt : 9 Schalter = LN-Schritte (Stufen in der Übungswelt nicht gelesen → graue Lampen)
     LN_STUFEN.forEach((s, i) => {
@@ -198,7 +199,7 @@
       gr.add(linie([Z.V(GX[4], 0.05, ZL + 3.6), Z.V(x, 0.05, 28.35)], "lnb", { deckkraft: 0.55 }));
       mk(gr, `g5.s${i + 1}`);
     });
-    L(G, "<b>LN-Schritte</b> · 9 Schalter<br><span class=\"klein\">je Schritt nicht gelesen</span>", 66, 1.6, 30.6, { k: "g5.s1", lod: 3, cls: "t" });
+    L(G, "LN-Schritte · 9", 66, 0.4, 30.6, { k: "g5.s1", lod: 4, cls: "klein" });
 
     // ===== Verlust : Schluchten → Kanal → Becken der Lücke =====
     [2, 3, 4, 5].forEach((n) => {
@@ -206,20 +207,20 @@
       const x0 = GX[n - 2] + 3.4, x1 = GX[n - 1] - 3.6, xm = (x0 + x1) / 2, len = x1 - x0;
       const gr = new (T().Group)();
       const graben = box(len, 0.14, 1.1, "#2A0E10", { leucht: "#FF3B30", leuchtStaerke: 0.25 }); graben.position.set(xm, -0.02, ZL + 2.4); gr.add(graben);
-      const glut = box(len - 0.4, 0.02, 0.5, "z-eng", { leucht: Z.farbe("z-eng"), leuchtStaerke: 1.4, deckkraft: 0.8 }); glut.position.set(xm, 0.06, ZL + 2.4); gr.add(glut);
-      const ab = box(0.3, 0.03, 1.4, "z-eng", { leucht: Z.farbe("z-eng"), leuchtStaerke: 1.0 }); ab.position.set(xm, 0.03, ZL + 3.6); gr.add(ab);
+      const glut = box(len - 0.4, 0.02, 0.5, "#5A100C", { leucht: "#E0352B", leuchtStaerke: 0.75 }); glut.position.set(xm, 0.06, ZL + 2.4); gr.add(glut);
+      const ab = box(0.3, 0.03, 1.4, "#5A100C", { leucht: "#E0352B", leuchtStaerke: 0.7 }); ab.position.set(xm, 0.03, ZL + 3.6); gr.add(ab);
       mk(gr, id);
       const fall = Z.polylinie([Z.V(x0 + 0.3, 0.3, ZL), Z.V(xm, 0.3, ZL + 0.6), Z.V(xm, -0.3, ZL + 2.4), Z.V(xm, 0, ZL + 4.3)]);
       mk(Z.lichter(fall, { anzahl: Math.max(3, Math.min(12, Math.round(g.verlust / 5))), farbe: "z-eng", tempo: 0.18, groesse: 0.11, hebung: 0 }), id);
-      const txt = n === 3 ? esc(k13()) : `− ${std(g.verlust)} verloren`;
+      const txt = n === 3 ? esc(k13()) : `− ${std(g.verlust)}`;
       L(G, txt, xm, 1.0, ZL + 3.1, { k: id, lod: 3, cls: n === 3 ? "warn" : "rot" });
     });
-    const kanal = box(70.5, 0.04, 0.34, "z-eng", { leucht: Z.farbe("z-eng"), leuchtStaerke: 0.9, deckkraft: 0.85 }); kanal.position.set(48.6, 0.03, 26.4); mk(kanal, "luecke");
+    const kanal = box(70.5, 0.04, 0.34, "#5A100C", { leucht: "#E0352B", leuchtStaerke: 0.65 }); kanal.position.set(48.6, 0.03, 26.4); mk(kanal, "luecke");
     mk(Z.lichter(Z.polylinie([Z.V(14, 0.1, 26.4), Z.V(83.8, 0.1, 26.4), Z.V(86.5, 0.1, 28.2)]), { anzahl: 18, farbe: "z-eng", tempo: 0.03, groesse: 0.1, hebung: 0 }), "luecke");
     const becken = new (T().Group)(); const rand = box(6.4, 0.5, 4.2, "#3A1A1C"); rand.position.set(86.5, 0.05, 28.2); becken.add(rand);
-    const wasser = box(5.8, 0.06, 3.6, "z-eng", { leucht: Z.farbe("z-eng"), leuchtStaerke: 1.1, deckkraft: 0.85 }); wasser.position.set(86.5, 0.32, 28.2); becken.add(wasser);
+    const wasser = box(5.8, 0.06, 3.6, "#5A100C", { leucht: "#E0352B", leuchtStaerke: 0.8, rau: 0.2, metall: 0.4 }); wasser.position.set(86.5, 0.32, 28.2); becken.add(wasser);
     mk(becken, "luecke");
-    if (!Z.ruhig()) Z.tick((dt, t) => { wasser.material.emissiveIntensity = 0.9 + 0.35 * Math.sin(t * 1.6); });
+    if (!Z.ruhig()) Z.tick((dt, t) => { wasser.material.emissiveIntensity = 0.7 + 0.25 * Math.sin(t * 1.6); });
     L(G, `<b>Lücke</b><br>${std(k.luecke)}`, 86.5, 2.2, 28.4, { k: "luecke", lod: 2, cls: "rot" });
 
     // Signal : der Engpass meldet sich zum Turm des Zwillings (nur wenn die Kern-Schicht da ist)
@@ -228,7 +229,7 @@
     // ===== Bedingungen : Schranken auf dem Gleis „28 Tage“ =====
     const bg = Z.gleis([[23.2, BED_Z], [54.2, BED_Z]], { farbe: "#9AA4B2", leucht: true, breit: 0.7 }); mk(bg, "bed.gleis");
     mk(Z.lichter(bg.userData.kurve, { anzahl: 10, tempo: 0.012, deckkraft: 0.4, groesse: 0.12 }), "bed.gleis");
-    L(G, "<b>28 Tage</b><br><span class=\"klein\">geplante Schichten</span>", 20.4, 1.0, BED_Z, { k: "bed.gleis", lod: 3, cls: "t" });
+    L(G, "<b>28 Tage</b><br><span class=\"klein\">Bedingungen</span>", 19.6, 0.3, BED_Z + 0.6, { k: "bed.gleis", lod: 3, cls: "t" });
     BED_ORDER.forEach((key, i) => {
       const b = bedObj(key); if (!b) return; const id = `bed.${key}`, x = BED_X(i), gr = new (T().Group)();
       const nm = key === "system", offen = b.offen > 0, zst = nm ? "nm" : offen ? "zb" : "ok";
@@ -244,8 +245,8 @@
         const kab = linie([Z.V(pp[0], 0.12, pp[1] - 1.7), Z.V(pp[0], 0.12, 31.2), Z.V(x, 0.12, 30.2), Z.V(x, 0.12, BED_Z + 0.5)], b.profil, { deckkraft: 0.9 }); mk(kab, id);
         mk(Z.lichter(Z.polylinie([Z.V(pp[0], 0.12, pp[1] - 1.7), Z.V(pp[0], 0.12, 31.2), Z.V(x, 0.12, 30.2), Z.V(x, 0.12, BED_Z + 0.5)]), { anzahl: 2, farbe: b.profil, tempo: 0.12, groesse: 0.09, hebung: 0 }), id);
       }
-      const zahl = nm ? "nicht gemessen" : b.inStunden ? (offen ? `${b.offen} offene Fälle` : "in Ordnung") : `${b.offen} ${b.einheit}`;
-      L(G, `<b>${esc(b.label)}</b><br><span class="${nm ? "grau" : offen ? "warn" : "ok"}">${esc(zahl)}</span>`, x, i % 2 ? 2.15 : 3.35, BED_Z - 0.75, { k: id, lod: 3, cls: "t" });
+      const zahl = nm ? "nicht gemessen" : b.inStunden ? (offen ? (b.offen === 1 ? "1 Fall" : `${b.offen} Fälle`) : "in Ordnung") : `${b.offen} Belege`;
+      L(G, `<b>${esc(BED_KURZ[key])}</b><br><span class="${nm ? "grau" : offen ? "warn" : "ok"}">${esc(zahl)}</span>`, x, i % 2 ? 0.3 : 2.3, i % 2 ? BED_Z + 2.2 : BED_Z, { k: id, lod: 3, cls: "t" });
       // Abhängigkeiten : Bedingung → Glied, das sie freigibt (REGEL_GLIED)
       const gn = bedGlied(b); if (gn) Z.ebene(mk(Z.bogen(Z.V(x, 1.3, BED_Z - 0.75), Z.V(GX[gn - 1], 1.6, ZL + 1), { farbe: b.profil, hoehe: 2.2, deckkraft: 0.8 }), id), "abh");
     });
@@ -272,22 +273,22 @@
           if (zus.u) gr.add(schloss(p.x, 1.75, gl.z, 1));
           mk(gr, sid);
         });
-        L(G, `<b>${esc(d.name)}</b> <span class="klein">${d.schritte.length} Schritte</span>`, (x0 + x1) / 2, gl.z < 18 ? 2.5 : 2.7, gl.z - (gl.z < 18 ? 0.9 : 0.2), { k: id, lod: 2, cls: "t" });
+        L(G, esc(d.name), x0 + 0.4, 0.3, gl.z - 0.95, { k: id, lod: 3, cls: "klein" });
         // Abhängigkeiten : Zug → Glieder / Bedingungen, die er berührt
         [...d.glieder, ...d.bed].forEach((t) => { const q = Z.wo(t); if (q) Z.ebene(mk(Z.bogen(Z.V((x0 + x1) / 2, 0.6, gl.z), q.clone().setY(1.2), { farbe: kernTraeger, hoehe: 2.5, deckkraft: 0.7 }), id), "abh"); });
       });
     });
-    L(G, "Handlungsketten · Züge", 6.8, 2.6, 18.2, { k: "kette.neuer_auftrag", lod: 2, cls: "t pill" });
+    L(G, "Handlungsketten", 10.4, 0.4, 15.3, { k: "kette.neuer_auftrag", cls: "t pill", lod: 3 });
 
     // ===== Profilviertel : Stellwerke =====
     const S = A.stadt() || { profile: {}, extra: {} };
     Object.entries(PROF_POS).forEach(([p, [x, z]]) => {
       const id = `prof.${p}`, v = S.profile[p], last = v ? v.last : (S.extra || {})[p];
       const lohn = p === "lohn", extra = !!EXTRA[p];
-      const w = p === "cockpit" ? 6.2 : extra ? 3.2 : Math.min(4.2, 2.6 + (last || 0) / 180), dd = 2.6, h = 1.0 + (last || 0) / 275 * 5.2;
-      const farbe = p === "cockpit" ? "zw-gold" : extra ? "#9AA7BC" : p;
+      const w = p === "cockpit" ? 6.2 : extra ? 3.2 : Math.min(4.2, 2.6 + (last || 0) / 180), dd = 2.6, h = HOCH(last);
+      const farbe = p === "cockpit" ? "zw-gold" : extra ? "#5B6B7E" : p;
       const gr = new (T().Group)();
-      const haus = Z.haus(x, z, w, dd, h, { farbe, grau: lohn, fenster: false, deckkraft: extra && p !== "cockpit" ? 0.85 : undefined }); gr.add(haus);
+      const haus = Z.haus(x, z, w, dd, h, { farbe, grau: lohn, fenster: false }); gr.add(haus);
       // Stellwerk-Kanzel (Glas) oben
       if (!lohn) { const kz = box(w * 0.7, 0.5, dd * 0.7, farbe, { deckkraft: 0.55, leucht: Z.farbe(farbe), leuchtStaerke: 0.35 }); kz.position.set(x, h + 0.45, z); gr.add(kz); }
       if (lohn) gr.add(schloss(x, h * 0.55, z + dd / 2 + 0.12, 1.5));
@@ -311,8 +312,9 @@
         const n = v.hebel.length, cols = Math.min(5, n);
         v.hebel.forEach((hb, j) => { const b = box(0.3, 0.24, 0.08, "zw-gold", { leucht: Z.farbe("zw-gold"), leuchtStaerke: 0.9, metall: 0.5 }); b.position.set(x - (cols - 1) * 0.21 + (j % cols) * 0.42, 0.45 + Math.floor(j / cols) * 0.34, z + dd / 2 + 0.05); mk(b, `${id}.hebel.${j + 1}`); });
       }
-      const sub = lohn ? "grau · ohne Link" : extra ? `${last} Zeilen` : `${last} Zeilen · ${v.ziele.length} Ziele · ${v.hebel.length} Hebel`;
-      L(G, `<b>${esc(PNAME(p))}</b><br><span class="${lohn ? "lohn" : "klein"}">${esc(sub)}</span>`, x, h + (lohn ? 1.4 : 1.9) + ([22, 32, 42, 52].includes(x) ? 1.0 : 0), z, { k: id, lod: 2, cls: lohn ? "lohn" : "t", lohn });
+      const sub = lohn ? "ohne Link" : `${last} Zeilen`;
+      const reihe = z === ZA ? Object.entries(PROF_POS).filter(([, q]) => q[1] === ZA).sort((a, b) => a[1][0] - b[1][0]).findIndex(([q]) => q === p) % 2 : 0;
+      L(G, `<b>${esc(KURZ[p] || PNAME(p))}</b><br><span class="${lohn ? "lohn" : "klein"}">${esc(sub)}</span>`, x, 0.35, z + dd / 2 + 0.55 + reihe * 1.9, { k: id, lod: 2, cls: lohn ? "lohn" : "t", lohn });
       // Abhängigkeiten : Profil → seine Glieder
       profGlieder(p).forEach((gid) => { const q = Z.wo(gid); if (q) Z.ebene(mk(Z.bogen(Z.V(x, h, z), q.clone().setY(2.4), { farbe: lohn ? "z-nm" : farbe, hoehe: 3, deckkraft: 0.75 }), id), "abh"); });
     });
@@ -324,7 +326,7 @@
     // ===== Vertretung : Umleitungsbrücken zwischen den Stellwerken (Vorschlag, bis die Leitung sie setzt → gestrichelt) =====
     Object.entries(VERTRETUNG).forEach(([a, b], i) => {
       const pa = PROF_POS[a], pb = PROF_POS[b], id = `ver.${a}.${b}`;
-      const ha = 1.0 + ((S.profile[a] || {}).last || 0) / 275 * 5.2, hb = 1.0 + ((S.profile[b] || {}).last || 0) / 275 * 5.2;
+      const ha = HOCH((S.profile[a] || {}).last), hb = HOCH((S.profile[b] || {}).last);
       const lohn = a === "lohn";
       const bo = Z.bogen(Z.V(pa[0] + 0.5, ha + 0.3, pa[1] - 0.6), Z.V(pb[0] - 0.5, hb + 0.3, pb[1] - 0.6), { farbe: lohn ? "z-nm" : b, gestrichelt: true, hoehe: 1.4 + Math.abs(pa[0] - pb[0]) * 0.12 + (i % 2) * 0.6, deckkraft: 0.85 });
       mk(bo, id);
@@ -334,20 +336,20 @@
   // g6 : Tresor der Lohnbuchhaltung — grau, verschlossen, ohne Link
   function tresor(x) {
     const gr = new (T().Group)();
-    const korpus = box(4.0, 2.6, 2.4, "z-nm", { metall: 0.7, rau: 0.35 }); korpus.position.set(x, 1.3, ZL + 2.4); gr.add(korpus);
+    const korpus = box(4.0, 2.6, 2.4, "z-nm", { metall: 0.25, rau: 0.5 }); korpus.position.set(x, 1.3, ZL + 2.4); gr.add(korpus);
     const tuer = new (T().Mesh)(new (T().CylinderGeometry)(0.8, 0.8, 0.12, 24), M("#6C7684", { metall: 0.8, rau: 0.3 })); tuer.rotation.x = Math.PI / 2; tuer.position.set(x, 1.35, ZL + 3.66); gr.add(tuer);
     gr.add(schloss(x, 1.35, ZL + 3.8, 1.8));
     const bs = box(7.2, 0.32, 1.1, "#2E3540"); bs.position.set(x, 0.16, ZL + 0.95); gr.add(bs);
     Z.kennung(gr, "g6", { lohn: true }); GR.add(gr);
     GR.add(Z.kennung(Z.ring(x, ZL + 0.6, 3.6, "nm"), "g6", { lohn: true }));
-    GR.add(Z.label(`<b>6 · Freigegeben</b><br><span class="lohn">Lohn · grau, ohne Link</span>`, x, 4.3, ZL + 2.4, { k: "g6", lod: 2, cls: "lohn", lohn: true }));
+    GR.add(Z.label(`<b>6 · Freigegeben</b><br><span class="lohn">Lohn · grau, ohne Link</span>`, x, 3.4, ZL + 3.0, { k: "g6", lod: 2, cls: "lohn", lohn: true }));
   }
   // g7 : Wasserturm der Bilanz, verbunden mit dem LV-Speicher (geschätzt → durchsichtig)
   function wasserturm(x, g) {
     const gr = new (T().Group)();
     [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]].forEach(([dx, dz]) => gr.add(Z.mast(x + dx, ZL + 2.4 + dz, 3.6, "#8A94A3")));
     const tank = zyl(1.5, 1.5, 1.8, "z-nm", { deckkraft: 0.55, seg: 20 }); tank.position.set(x, 4.5, ZL + 2.4); gr.add(tank);
-    const kappe = new (T().Mesh)(new (T().ConeGeometry)(1.65, 0.7, 20), M("projektmanager")); kappe.position.set(x, 5.75, ZL + 2.4); gr.add(kappe);
+    const kappe = new (T().Mesh)(new (T().ConeGeometry)(1.65, 0.7, 20), M("#3A4352", { metall: 0.4 })); const band = zyl(1.53, 1.53, 0.12, "projektmanager", { leucht: Z.farbe("projektmanager"), leuchtStaerke: 0.8, seg: 20 }); band.position.set(x, 3.75, ZL + 2.4); gr.add(band); kappe.position.set(x, 5.75, ZL + 2.4); gr.add(kappe);
     const bs = box(7.2, 0.32, 1.1, "#3A4352"); bs.position.set(x, 0.16, ZL + 0.95); gr.add(bs);
     Z.kennung(gr, "g7"); GR.add(gr);
     GR.add(Z.kennung(Z.ring(x, ZL + 0.6, 3.6, g.gemessen ? "ok" : "nm"), "g7"));
@@ -362,9 +364,8 @@
     const lv = new (T().Group)(); const sp = box(4.6, 2.2, 1.6, "zw-gold", { deckkraft: 0.35, leucht: Z.farbe("zw-gold"), leuchtStaerke: 0.3 }); sp.position.set(95.2, 1.1, 29.6); lv.add(sp);
     const rohr = zyl(0.1, 0.1, 3.4, "zw-gold", { deckkraft: 0.5, leucht: Z.farbe("zw-gold"), leuchtStaerke: 0.4 }); rohr.rotation.x = Math.PI / 2; rohr.position.set(x + 0.6, 2.2, 27.4); lv.add(rohr);
     Z.kennung(lv, "lv"); GR.add(lv);
-    GR.add(Z.label(`<b>7 · ${esc(g.label)}</b><br><span class="grau">nicht gemessen · Soll ${Math.round(STARTWERTE[7] * 100)} %</span>`, x, 6.9, ZL + 2.4, { k: "g7", lod: 2, cls: "t" }));
+    GR.add(Z.label(`<b>7 · ${esc(g.label)}</b><br><span class="grau">nicht gemessen · Soll ${Math.round(STARTWERTE[7] * 100)} %</span>`, x, 6.6, ZL + 3.0, { k: "g7", lod: 2, cls: "t" }));
     GR.add(Z.label("<b>LV-Hülle</b><br><span class=\"klein\">geschätzt</span>", 95.2, 2.9, 29.6, { k: "lv", lod: 3, cls: "t" }));
-    GR.add(Z.label(`${SOLL_RANG[5]} · Rang 6`, x - 3.4, 2.75, ZL + 1.0, { k: "g7.soll", lod: 5, cls: "klein" }));
   }
   // Beobachter : Geisterlichter (geschätzt) über den Gliedern 4–7
   function beobachter(x, gid) {
