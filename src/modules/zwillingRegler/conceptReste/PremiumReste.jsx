@@ -224,7 +224,7 @@ export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt 
         <strong {...(trend.tendenz ? {} : { "data-leer": "" })}>{trend.tendenz ? tt(lw(TREND[trend.tendenz])) : tt(lw("Noch keine Tendenz"))}</strong>
         {w.length === 2 && w[0].montag ? (
           <ul className="zcp-wochen" aria-label={tt(lw("Lücke je Woche"))}>
-            {w.map((x) => <li key={x.montag}>KW {kwVon(x.montag)}: <b>{pz(x.anteil)}</b>{lesbarAn() && x.basis != null ? <small data-lesbar="basis"> · {basisText(x.luecke, x.basis).replace(" Std", " Std fehlen")}</small> : null}</li>)}
+            {w.map((x) => <li key={x.montag}>KW {kwVon(x.montag)}: <b>{pz(x.anteil)}</b>{lesbarAn() && x.basis != null ? <small data-lesbar="basis"> · {basisText(x.luecke, x.basis).replace(chiffresLageAn() ? " Std." : " Std", chiffresLageAn() ? " Std. fehlen" : " Std fehlen")}</small> : null}</li>)}
           </ul>
         ) : null}
         <small>{trend.prognose != null
@@ -252,4 +252,4 @@ export function PremiumSeite({ daten, heute = "", von = "", wahr = false, jetzt 
       {tzBeobachter ? <p className="zcp-fuss">{tt(lw("Über der Grenze trägt die Schätzung die Schleife, bis die Messung eintrifft."))}</p> : null}
     </div>
   );
-} import { leitstandResteAn } from "../leitstandPremium/resteSchalter.js"; import { TotzeitKlar } from "../leitstandPremium/TotzeitKlar.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { TEMPO_CSS, lw } from "../leitstandPremium/lageHf1214.js";
+} import { chiffresLageAn } from "../../../lib/hotfixChiffresLage1215.js"; /* REPRISE 15.12 hotfix:chiffres_lage_1215 (L2) */ import { leitstandResteAn } from "../leitstandPremium/resteSchalter.js"; import { TotzeitKlar } from "../leitstandPremium/TotzeitKlar.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { TEMPO_CSS, lw } from "../leitstandPremium/lageHf1214.js";

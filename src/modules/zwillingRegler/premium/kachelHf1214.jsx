@@ -23,12 +23,12 @@ export function kachelWorte(k) {
   const leer = k.wert == null;
   const std = (s) => String(s || "").replace(/(\d[\d.,]*) Std\. unter Soll/, (m, n) => `${stundenKlar(zahl(n.replace(/\./g, "").replace(",", ".")))} unter dem Ziel`)
     .replace(/(\d[\d.,]*) Std\. verloren/, (m, n) => `${stundenKlar(zahl(n.replace(/\./g, "").replace(",", ".")))} verloren`);
-  if (k.key === "luecke") return k.pruefen ? { label: k.titel, wert: stundenKlar(k.wert), fuss: k.unter } : { label: "Fehlende Stunden diese Woche", wert: leer ? "—" : stundenKlar(k.wert), fuss: leer ? "Noch keine Zahlen" : "beauftragt, aber noch nicht nachgewiesen" };
+  if (k.key === "luecke") return k.pruefen ? { label: k.titel, wert: stundenKlar(k.wert), fuss: k.unter } : { label: chiffresLageAn() && k.fenster ? `Fehlende Stunden · ${k.fenster}` : "Fehlende Stunden diese Woche", wert: leer ? "—" : stundenKlar(k.wert), fuss: leer ? "Noch keine Zahlen" : "beauftragt, aber noch nicht nachgewiesen" };   /* L4 hotfix:chiffres_lage_1215 : la semaine choisie, pas « diese Woche » (AUS : hier) */
   if (k.key === "engpass") return { label: "Hier hängt es gerade", wert: leer ? "—" : SCHRITT_WORT[k.wert] || k.wert, fuss: leer ? "Noch keine Zahlen" : k.wert === "Keiner" ? "kein Schritt unter dem Ziel" : std(k.unter) };
   if (k.key === "bedingungen") return { label: "Was die Arbeit blockiert", wert: leer ? "—" : k.einheit ? stundenKlar(k.wert) : k.wert,
-    fuss: leer ? "Fälle nicht geladen" : k.unter === "alle in Ordnung" ? "nichts blockiert" : String(k.unter).replace("offen · ohne Stundenbezug", "offen · ohne Stundenangabe") };
+    fuss: fensterFuss(k, leer ? "Fälle nicht geladen" : k.unter === "alle in Ordnung" ? "nichts blockiert" : String(k.unter).replace("offen · ohne Stundenbezug", "offen · ohne Stundenangabe")) };
   if (k.key === "ausnahmen") return { label: "Sonderfälle mit Handlungsbedarf", wert: leer ? "—" : k.einheit ? stundenKlar(k.wert) : k.wert,
-    fuss: leer ? "Fälle nicht geladen" : k.unter === "keine offene Ausnahme" ? "kein offener Sonderfall" : String(k.unter).replace("mit Handlung", "mit Handlungsbedarf").replace("ohne Stundenbezug", "ohne Stundenangabe") };
+    fuss: fensterFuss(k, leer ? "Fälle nicht geladen" : k.unter === "keine offene Ausnahme" ? "kein offener Sonderfall" : String(k.unter).replace("mit Handlung", "mit Handlungsbedarf").replace("ohne Stundenbezug", "ohne Stundenangabe")) };
   return { label: k.titel, wert: leer ? "—" : k.einheit ? stundenKlar(k.wert) : k.wert, fuss: k.unter };
 }
 
@@ -109,4 +109,4 @@ export function projektZiel(p, onGehZu) {
   if (!onGehZu) return { titel: OHNE_MENU, onClick: null };
   return { titel: `Öffnet die Projekte („${p && p.projekt}“)`, pfeil: "Zu den Projekten", onClick: () => onGehZu({ view: "projekte", anker: null }) };
 }
-
+import { chiffresLageAn, mitFenster } from "../../../lib/hotfixChiffresLage1215.js"; const fensterFuss = (k, fuss) => (chiffresLageAn() && k && k.fenster && k.wert != null ? mitFenster(fuss, k.fenster) : fuss);   // REPRISE 15.12 hotfix:chiffres_lage_1215 L4 — AUS : le pied d'hier

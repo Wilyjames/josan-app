@@ -17,5 +17,6 @@ const ZEIGEN = 6;
 export function vorausblickZeilen(vb) {
   if (!vb || !Array.isArray(vb.regeln)) return null;
   const bekannt = vb.regeln.filter((r) => r && REGEL_TEXT[r.regel] && (r.diese_woche || r.offen || r.prognose_naechste || r.droht));
-  return { zeilen: bekannt.slice(0, ZEIGEN), weitere: Math.max(0, bekannt.length - ZEIGEN) };
+  return { zeilen: bekannt.slice(0, ZEIGEN), weitere: chiffresLageAn() ? weitereRegeln(vb, bekannt.slice(0, ZEIGEN)) : Math.max(0, bekannt.length - ZEIGEN) };   // L6 hotfix:chiffres_lage_1215 : toutes les règles avec des cas (AUS : les nommées seules)
 }
+import { chiffresLageAn, weitereRegeln } from "../../../lib/hotfixChiffresLage1215.js";   // REPRISE 15.12 (L6)
