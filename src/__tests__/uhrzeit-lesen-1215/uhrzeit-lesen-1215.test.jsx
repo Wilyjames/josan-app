@@ -246,7 +246,7 @@ const sichtbar = (karte) => karte.replace(/<div class="zer-detail"[^>]*hidden=""
 describe("④ AN : la ligne au-dessus du Wochenplan", () => {
   const app = () => path.join(WURZEL, `${VZ}/AppZwilling.jsx`);
 
-  it("la page AN moins la ligne = la page AUS (4 mondes) ; la ligne juste sous l'Abdeckung", async () => {
+  it("la page AN moins la ligne = la page AUS (4 mondes) ; la ligne entre l'Abdeckung (et ses Ausfälle) et l'Ablauf", async () => {
     for (const welt of Object.keys(WELTEN)) {
       await lade(karte(undefined)); const aus = await planHtml(app(), welt);
       await lade(karte("an")); const an = await planHtml(app(), welt);

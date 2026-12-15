@@ -21,8 +21,8 @@ Schichten du plan ont une heure que `splitUhrzeit` (src/lib/format.js:237) ne li
    Une heure impossible (> 24, minutes > 59, 24:xx) reste illisible.
 2. **Ne rien inventer** : sans fin (« AB 08:00 », « 21:00 »), vide ou autre texte → reste illisible, 0 Std. ; aucune
    durée par défaut.
-3. **Le rendre visible à la Leitung** (affichage seul) : au-dessus du Wochenplan, juste sous « Abdeckung der nächsten
-   Wochen », une ligne « Zwilling · Uhrzeit fehlt » : « n Schichten ohne vollständige Uhrzeit (Ende fehlt) — zählen
+3. **Le rendre visible à la Leitung** (affichage seul) : au-dessus du Wochenplan, sous « Abdeckung der nächsten
+   Wochen » (et les Ausfälle s'il y en a), avant « Ablauf », une ligne « Zwilling · Uhrzeit fehlt » : « n Schichten ohne vollständige Uhrzeit (Ende fehlt) — zählen
    0 Std., auch im Lohn: bitte im Wochenplan ergänzen », le contexte (KW, « ab 01.12. », combien sans heure), le bouton
    « KW nn im Plan öffnen » (crème et or) et « Details » replié : la liste KW / date / Baustelle / texte de l'heure,
    sans aucun nom, avec « Warum? » (0 Std. ; seule une Ist-Zeit « ok » remplace l'heure du plan dans le Lohn ; trag
@@ -33,7 +33,12 @@ Schichten du plan ont une heure que `splitUhrzeit` (src/lib/format.js:237) ne li
 la clé, les 7 Schichten de l'audit qui deviennent lisibles (2 × « Ab 09h00 - 17h30 » et 2 × « Ab 08:50-17:00 » en
 octobre, 3 × « 00: 00 - 08:00 » le 14.12) sont lues comme écrites. Novembre 2026 : aucune heure de novembre ne change
 de lecture (« Ab 09h30 » sans fin, les autres vides) → la paie de 2026-11 est IDENTIQUE (cmp-paie-nov, monde
-production, clé AN simulée côté après). Les 59 autres restent à compléter dans le Wochenplan.
+production, clé AN simulée côté après : 40 lignes, même md5). Décembre 2026 change, comme voulu : les 3 ×
+« 00: 00 - 08:00 » du 14.12 (sans Ist) comptent leurs heures (cmp-paie 2026-12 : DIFFÉRENT, champs en +). Les 59 autres
+de l'audit restent à compléter dans le Wochenplan (prod du 15.12 au soir : 64 illisibles, 7 lisibles sous la clé, 57 restent).
+
+**Limite connue** : la lecture du serveur (`plan_uhrzeit_teile`, migration 20261104030900) n'est pas changée (aucune
+migration) : pour ces 7 textes, les colonnes von/bis des tables de planning restent celles d'aujourd'hui.
 
 Fichiers : `src/lib/hotfixUhrzeitLesen1215.js` (la clé ; lecture pure `uhrzeitLesen1215`) ;
 `src/modules/zwillingRegler/verhalten/uhrzeitOffen1215.js` (liste et Befund purs) et `UhrzeitOffen1215.jsx` (la ligne,

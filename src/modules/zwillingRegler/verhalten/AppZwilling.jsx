@@ -120,7 +120,7 @@ function PlanAuffaelligInnen({ weeks, week }) {
  *  `heute`, `jetzt`, `waState`, `statusMap`, `fristen` : bancs et scènes du Ablauf (sinon lus). */
 export function PlanZwilling({ an = undefined, week = null, ersatzStart = undefined, heute = undefined, jetzt = undefined, waState = undefined, statusMap = undefined, fristen = undefined, ...p }) {
   if (!ein(an)) return null;
-  return <><PlanInnen {...p} />{uhrzeitLesenAn() ? <UhrzeitOffen weeks={p.weeks} waehlen={p.waehlen} heute={heute} /> : null}<AusfallErsatz week={week} antraege={p.antraege} start={ersatzStart} heute={heute} /><PlanAblaufInnen weeks={p.weeks} waehlen={p.waehlen} heute={heute} jetzt={jetzt} waState={waState} statusMap={statusMap} fristen={fristen} /><PlanAuffaelligInnen weeks={p.weeks} week={week} /></>;
+  return <><PlanInnen {...p} /><AusfallErsatz week={week} antraege={p.antraege} start={ersatzStart} heute={heute} />{uhrzeitLesenAn() ? <UhrzeitOffen weeks={p.weeks} waehlen={p.waehlen} heute={heute} /> : null}<PlanAblaufInnen weeks={p.weeks} waehlen={p.waehlen} heute={heute} jetzt={jetzt} waState={waState} statusMap={statusMap} fristen={fristen} /><PlanAuffaelligInnen weeks={p.weeks} week={week} /></>;
 }
 
 // ------------------------------------------------------------------------------------------------

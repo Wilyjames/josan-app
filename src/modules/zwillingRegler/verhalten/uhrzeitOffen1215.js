@@ -1,6 +1,6 @@
 // ============================================================
 //  HOTFIX 15.12 — `hotfix:uhrzeit_lesen_1215` (lib/hotfixUhrzeitLesen1215.js ; fiche docs/schalter/hotfix-uhrzeit-lesen-1215.md).
-//  CE QUI RESTE ILLISIBLE, RENDU VISIBLE À LA LEITUNG (affichage seul, au-dessus du Wochenplan, sous l'Abdeckung).
+//  CE QUI RESTE ILLISIBLE, RENDU VISIBLE À LA LEITUNG (affichage seul, au-dessus du Wochenplan, sous l'Abdeckung et ses Ausfälle).
 //  Une Schicht avec une personne dont l'heure n'a pas de fin (« AB 08:00 », « 21:00 ») ou est vide compte 0 Std. — au
 //  jumeau et à la paie, sauf Ist « ok ». Rien n'est inventé : on le DIT, avec la liste KW / date / Baustelle / texte de
 //  l'heure, sans nom. Fenêtre : du 1er du mois en cours (Berlin) à six semaines devant ; une Schicht stornierte ou
