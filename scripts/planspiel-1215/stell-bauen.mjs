@@ -2,8 +2,8 @@
 // en une seule liste compacte pour la maquette : docs/planspiel-1215/stadt/schicht-stell.js (window.ZS_STELL). Lecture seule sur les relevés.
 import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const D = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../docs/planspiel-1215/stadt");
-const THEMA = [[/^Soll/, "Soll"], [/Frist/, "Fristen"], [/Stellschraub|Bedingung|Festwert/, "Bahnhöfe und Bedingungen"], [/Regler|Schwellen|Simulation|Szenari|Und wenn|Vergleich/, "Regler und Simulation"], [/Leitstand|Kachel|Wochenplan|LV-Hülle|Kette der Stunde/, "Leitstand und Kette"],
-  [/Selbstständigkeit|Autonomie|Autopilot|Hand|Dauerauftr|Garde|Schutz|Stufe 5/, "Selbstständigkeit"], [/Vertretung|Träger|Profil|Ziele|Zustände|Übersicht|Matrix|Gewicht/, "Profile und Vertretung"], [/Katalog|Verteil|Glocke|Regel/, "Verteilung"],
+const THEMA = [[/^Netz/, "Netz und Abläufe"], [/^Profile/, "Profile und Vertretung"], [/^Handlungsketten|^Josan|^Ausnahmen/, "Handlungsketten und Josan"], [/^Soll/, "Soll"], [/Frist/, "Fristen"], [/Stellschraub|Bedingung|Festwert/, "Bahnhöfe und Bedingungen"], [/Regler|Schwellen|Simulation|Szenari|Und wenn|Vergleich/, "Regler und Simulation"], [/Leitstand|Kachel|Wochenplan|LV-Hülle|Kette der Stunde/, "Leitstand und Kette"],
+  [/Selbstständigkeit|Autonomie|Autopilot|Eine Hand|Dauerauftr|Garde|Schutz|Stufe 5/, "Selbstständigkeit"], [/Vertretung|Träger|Profil|Ziele|Zustände|Übersicht|Matrix|Gewicht/, "Profile und Vertretung"], [/Katalog|Verteil|Glocke|Regel/, "Verteilung"],
   [/Netz|Signal|Eskalation|Ablauf|Abläufe|Schritt|Funktion|Motor|Steuerung|Testmodus|Pause|Blockade|Draht|Aufgabe/, "Netz und Abläufe"], [/Josan|Auftrag|Aufträge|Handlungskette|Kette|Ausnahme|Option/, "Handlungsketten und Josan"],
   [/Assistent|Organ|Anschl/, "Organe und Assistenten"], [/Modul|Verhalten|Bereich/, "Module"], [/Zeit|Zoom|Tempo|Plan|Blick|Ebene|Phase|Korrektur|Umsetzung/, "Zeit, Blicke, Umsetzung"], [/Schalter/, "Schalter"]];
 const thema = (g) => (THEMA.find(([re]) => re.test(g)) || [0, "Weitere"])[1];

@@ -542,8 +542,9 @@ ${knoten("rk.alarm", Al.x, Al.y, { farbe: "#FF5A4E", name: "Alarm an die Geschä
     fxLeeren(); if (!s) { fokus(null); return zustandZeigen(null); }
     const v = stNeu != null ? stNeu : stWert(s), K = {}, geaendert = stNeu != null && stNeu !== stWert(s);
     s.wirkt.forEach((x) => { K[x] = [phase === "gespeichert" ? "Wirkung · wird gemessen" : "wirkt hier · angenommen", "kommt"]; });
-    s.ort.forEach((x) => { K[x] = [s.art === "geste" ? (phase === "gespeichert" ? "ausgeführt (Übung)" : "Geste") : phase === "gespeichert" ? `gespeichert · ${stText(s, v)}` : stText(s, v), phase === "gespeichert" ? "ok" : geaendert ? "jetzt" : s.art === "sperre" || s.zu ? "kommt" : "blau"]; });
-    fokus(s.ort.length ? [...s.ort, ...s.wirkt, "zw.tuerme"] : ["zw.tuerme"]); zustandZeigen(s.ort.length ? K : { "zw.tuerme": [s.art === "geste" ? "Geste" : stText(s, v), geaendert ? "jetzt" : "blau"] });
+    const kz = (t) => (String(t).length > 26 ? `${String(t).slice(0, 25)}…` : String(t));
+    s.ort.forEach((x) => { K[x] = [s.art === "geste" ? (phase === "gespeichert" ? "ausgeführt (Übung)" : "Geste") : phase === "gespeichert" ? `gespeichert · ${kz(stText(s, v))}` : kz(stText(s, v)), phase === "gespeichert" ? "ok" : geaendert ? "jetzt" : s.art === "sperre" || s.zu ? "kommt" : "blau"]; });
+    fokus(s.ort.length ? [...s.ort, ...s.wirkt, "zw.tuerme"] : ["zw.tuerme"]); zustandZeigen(s.ort.length ? K : { "zw.tuerme": [s.art === "geste" ? "Geste" : kz(stText(s, v)), geaendert ? "jetzt" : "blau"] });
     if (phase) { (s.ort.length ? s.ort : []).forEach((x) => fxSignal(x)); s.wirkt.forEach((x) => fxHand(x, { gestrichelt: phase !== "gespeichert" })); if (!s.ort.length) fxHand("zw.tuerme", { gestrichelt: phase !== "gespeichert" }); if (s.pr.length > 1 && s.ort.length > 1) fxKarte(s.ort[s.ort.length - 1]); }
   }
   function stSpeichern(s, v, warum, geste) {
