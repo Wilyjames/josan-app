@@ -403,6 +403,77 @@
     </section>`;
   }
 
+  // ————————————————————————————————————————————— KarteSektion : la ville du Zwilling sur son réseau ferré
+  const MONTAG_KARTE = [
+    { pulse: [[20.5, 18]], sel: "bs.B" },
+    { pulse: [[20.5, 18], [12.5, 11], [18, 25], [21.5, 24], [29, 8.6]], sel: "g3" },
+    { pulse: [[11, 9], [16.5, 5.5]], sel: "zug.z1" },
+    { pulse: [[11, 9]], sel: "abt.einsatzleiter" },
+    { pulse: [[14, 11], [18, 25], [21.5, 24], [29, 8.6], [32.5, 8.6]], sel: null },
+    { pulse: [[12.5, 11], [20.5, 18]], sel: "g3" },
+  ];
+  const SIM_KARTE = { frist: [[11, 9], [12.5, 11]], plan: [[11, 9], [8, 11], [18, 25]], abwesenheit: [[20.5, 18], [11, 9], [32.5, 8.6], [29, 8.6], [18, 25], [21.5, 24]],
+    baustelle: [[3, 8.6], [16.5, 5.5], [21.5, 24], [25, 24]], ketten: [[15, 24], [16.5, 5.5], [25, 24]], regler: [[3, 11], [8, 11], [12.5, 11], [20, 11], [29, 11]], uebung: [] };
+  function kartenDetail(id) {
+    const K = window.PlanspielKarte;
+    if (!id) return null;
+    if (/^g\d$/.test(id)) { const nr = +id.slice(1); return nr === 6 ? `<h3>6. Freigegeben</h3><p class="zps-muted">Lohnbuchhaltung · nur der Fortschritt, nie ein Betrag, kein Link. Diese Woche: nicht gemessen.</p>` : GliedDetail(nr); }
+    if (id.startsWith("abt.")) {
+      const a = K.ABT.find((x) => "abt." + x.id === id); const b = a.bed ? A.bedingungen().find((x) => x.key === a.bed) : null;
+      const ab = b ? (A.rattachement().tabelle[BED_GRUPPE[b.key]] || []) : [];
+      return `<h3><i class="kt-farbe" style="--c:${K.FARBE[a.id]}"></i>${esc(a.t)}</h3>
+        <div class="zps-frage"><span>Hält</span><p>${b ? `Bedingung „${esc(b.label)}“` : esc(a.halt)}</p></div>
+        ${b ? `<div class="zps-frage"><span>Offen</span><p>${b.key === "system" ? "nicht gemessen" : `${b.offen} ${esc(b.einheit)} · erfunden`}</p></div>` : ""}
+        <div class="zps-frage"><span>Einträge im Katalog</span><p>${A.katalog().ladungJeProfil[a.id] || 0}</p></div>
+        ${ab.length ? `<div class="zps-frage"><span>Abläufe auf dieser Linie</span><div class="zps-chips">${ab.map((x) => `<span class="zps-chip">${esc(schoen(x))}</span>`).join("")}</div></div>` : ""}
+        ${a.gesperrt ? '<p class="zps-vorschlag">Lohn: sichtbar, nie simuliert, kein Link.</p>' : ""}${woher(b ? "planA.bedingung" : "planB.profil")}`;
+    }
+    if (id.startsWith("bs.")) { const b = id.slice(3); return `<h3>Baustelle ${b} <span class="zps-erf">erfunden</span></h3>
+        <div class="zps-frage"><span>Fehlt auf dem Weg</span><p>${A.zahl(A.kette().projekte[{ A: 0, B: 1, C: 2 }[b]].luecke)} Std. · ${esc(A.welt().kw)}</p></div>
+        <div class="zps-frage"><span>Status der Schichten</span><p>${b === "B" ? "zu bestätigen" : "abgedeckt"}</p></div>
+        <div class="zps-frage"><span>Personen</span><p>gezählt, nie benannt</p></div>${woher("planA.glied", "je Projekt: ketteSumme().projekte")}`; }
+    if (id.startsWith("zug.")) { const z = K.ZUEGE.find((x) => "zug." + x.id === id); const a = A.ablaeufe().find((x) => x.id === z.ablauf);
+      return `<h3><i class="zps-punkt" data-ton="${z.ton === "ok" ? "" : z.ton}"></i> ${esc(z.text)}</h3><p class="zps-muted">Ablauf „${esc(z.ablauf)}“ · ${esc(z.grund)} · erfunden</p>
+        <div class="zps-pfad">${a.schritte.map((st, i) => `${i ? '<span class="zps-pfeil">→</span>' : ""}<span class="zps-schritt"><b>${st.nr}. ${esc(schoen(st.f))}</b><span>${st.frist == null ? "—" : st.frist} Werktag${st.frist === 1 ? "" : "e"}</span></span>`).join("")}</div>${woher("ablaeufe.dossier")}`; }
+    return null;
+  }
+  function KarteSektion() {
+    const K = window.PlanspielKarte;
+    const mo = S.modus === "montag" && S.montag > 0 ? MONTAG_KARTE[S.montag - 1] : null;
+    const pulse = mo ? mo.pulse : S.modus === "undwenn" ? SIM_KARTE[S.sim] : [];
+    const sel = S.sel || (mo && mo.sel);
+    let panel;
+    if (S.modus === "undwenn") { const v = sims()[S.sim]; panel = `<span class="zps-plan">Und wenn …?</span><h3>${esc(v.t)}</h3><p class="zps-klein">Simulator: ${esc(v.sim)} · schreibt nichts</p>
+        <div class="zps-scroll"><table><thead><tr><th>Was</th><th>heute</th><th>simuliert</th></tr></thead><tbody>${v.zeilen.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td><b>${esc(c)}</b></td></tr>`).join("")}</tbody></table></div>
+        ${v.hinweis ? `<p class="zps-vorschlag">${esc(v.hinweis)}</p>` : ""}<p class="zps-klein">„simuliert“ = Beispiel der Übungswelt (erfunden).</p>
+        <div class="zps-chips">${Object.entries(sims()).map(([k, x]) => `<button class="zps-chip zps-klick" data-sim="${k}" ${S.sim === k ? 'data-ton="gold"' : ""}>${esc(x.t)}</button>`).join("")}</div>
+        <button class="zps-knopf" disabled>${esc(v.geste)}</button>`; }
+    else if (mo && !S.sel) { const m = MONTAG[S.montag - 1]; panel = `<span class="zps-plan">Montag · Übungswelt</span><h3>${m[0]} · ${esc(m[1])}</h3><ul class="zps-mo">${m[2].map(([p, ja]) => `<li ${ja ? "data-ja" : ""}>${ja ? "" : '<span class="zps-mo-nein">noch nicht programmiert</span>'}${esc(p)}</li>`).join("")}</ul>${mo.sel ? `<div class="kt-mehr">${kartenDetail(mo.sel) || ""}</div>` : ""}`; }
+    else if (sel) panel = `<div class="kt-mehr">${kartenDetail(sel) || ""}</div>`;
+    else { const b = A.glied(A.kette().engpass); panel = `<span class="zps-plan" style="color:var(--tbd-gefahr)">Bremst am stärksten</span><h3>„${esc(b.label)}“ — ${A.zahl(b.verlust)} Std.</h3>
+        <p class="zps-muted">Zwischen „Geplant“ und „Bestätigt“ fehlen ${A.zahl(b.verlust)} Std. · ${esc(A.welt().kw)}. Zu prüfen, nicht verloren (Korrektur 13).</p>
+        ${b.jeProjekt.map((p) => `<div class="kt-zeile"><span>${esc(p.projekt.replace(" (erfunden)", ""))}</span><b>${A.zahl(p.verlust)} Std.</b></div>`).join("")}
+        <button class="zps-knopf zps-klick" data-modus="undwenn">Und wenn …? durchspielen</button>
+        <p class="zps-klein">Tippe auf ein Gebäude, einen Bahnhof oder einen Zug.</p>`; }
+    const zeiten = MONTAG.map((m) => m[0]);
+    return `<section class="kt" id="schema">
+      <div class="kt-karte">
+        <div class="kt-buehne">
+          <div class="kt-oben"><div class="kt-seg"><button class="zps-klick" data-karte="netz" aria-pressed="${S.karte !== "abh"}">Netz</button><button class="zps-klick" data-karte="abh" aria-pressed="${S.karte === "abh"}">Abhängigkeiten</button></div></div>
+          <div class="kt-scroll">${K.svg(A, { karte: S.karte, pulse })}</div>
+          <div class="kt-legende"><span><i data-ton="ok"></i>Abgedeckt</span><span><i data-ton="warn"></i>Zu bestätigen</span><span><i data-ton="gefahr"></i>Steht · bremst</span><span><i data-ton="leer"></i>Nicht gemessen</span></div>
+          <div class="kt-welt">Übungswelt · erfunden</div>
+        </div>
+        <div class="kt-zeit">
+          <button class="kt-play zps-klick" data-montag="weiter" aria-label="Montagmorgen abspielen">${S.modus === "montag" && S.montag > 0 && S.montag < MONTAG.length ? "❚❚" : "▶"}</button>
+          <div class="kt-achse">${zeiten.map((z, i) => `<button class="kt-tick zps-klick" data-schritt="${i + 1}" ${S.modus === "montag" && S.montag === i + 1 ? "data-an" : S.modus === "montag" && S.montag > i ? "data-war" : ""}><i></i><span>${z}</span></button>`).join("")}</div>
+          <button class="kt-play zps-klick" data-modus="jetzt" aria-label="Zurück zu jetzt">⏭</button>
+        </div>
+      </div>
+      <aside class="kt-panel">${panel}</aside>
+    </section>`;
+  }
+
   function PlanspielSchema() {
     const w = A.welt(), z = A.zaehler();
     const seg = (name, wert, label, aktiv) => `<button class="zps-klick" data-${name}="${wert}" aria-pressed="${aktiv}">${label}</button>`;
@@ -421,14 +492,14 @@
         ${Sichtzeile()}
       </header>
       <nav class="zps-nav" aria-label="Abschnitte">${[["schema", "Schema"], ["ablaeufe", "Abläufe"], ["undwenn", "Und wenn?"], ["faehigkeiten", "Fähigkeiten"], ["module", "Module"], ["nicht", "Nicht drin"]].map(([h, t]) => `<a href="#${h}">${t}</a>`).join("")}</nav>
-      ${SchemaSektion()}${AblaeufeSicht()}${UndWenn()}${FaehigkeitenOrgane()}${ModuleVerteilung()}${NichtImPlanspiel()}
+      ${KarteSektion()}${AblaeufeSicht()}${UndWenn()}${FaehigkeitenOrgane()}${ModuleVerteilung()}${NichtImPlanspiel()}
       <p class="zps-fuss">Listen aus dem Code: ${z.katalog.ist} Katalog-Einträge · ${z.ablaeufe.ist} Abläufe · ${z.signale.ist} Signale · ${z.profile.ist} Profile · ${z.funktionen.ist} Funktionen · ${z.module.ist} Module · ${z.ketten.ist} Ketten · ${A.zahl(z.schalter.ist)} Schalter <span>(Konzept: ${z.module.konzept} Module / ${A.zahl(z.schalter.konzept)} Schalter)</span>.<br>Zahlen der Kette: gerechnet von stundenKette.js auf der Übungswelt (erfunden). Kein echter Name, kein Lohnbetrag.</p>
     </div>`;
   }
 
   // ————————————————————————————————————————————— Ereignisse
   const app = document.getElementById("app");
-  function zeichne(scroll) { const y = window.scrollY; app.innerHTML = PlanspielSchema(); if (!scroll) window.scrollTo(0, y); }
+  function zeichne(scroll) { const y = window.scrollY; app.innerHTML = PlanspielSchema(); if (!scroll) window.scrollTo(0, y); window.PlanspielKarte.animieren(app); }
   app.addEventListener("click", (e) => {
     const kn = e.target.closest("[data-k]");
     if (kn) { const id = kn.dataset.k; S.sel = S.sel === id ? null : id; if (S.modus !== "jetzt") S.modus = "jetzt"; zeichne(); return; }
@@ -437,6 +508,8 @@
     if (d.ablauf && d.geh) { S.ablauf = d.ablauf; zeichne(); document.getElementById(d.geh)?.scrollIntoView({ behavior: "smooth" }); return; }
     if (d.geh) { document.getElementById(d.geh === "plan-a" ? "schema" : d.geh)?.scrollIntoView({ behavior: "smooth" }); return; }
     if (d.ebene) S.ebenen[d.ebene] = !S.ebenen[d.ebene];
+    if (d.karte) S.karte = d.karte;
+    if (d.schritt) { S.modus = "montag"; S.montag = +d.schritt; S.sel = null; zeichne(); return; }
     if (d.modus) { S.modus = d.modus; S.sel = null; S.hell = []; if (d.modus === "montag") S.montag = 0; }
     if (d.sicht) { S.sicht = d.sicht; if (d.sicht === "meinteil") S.zoom = "profil"; }
     if (d.zoom) { S.zoom = d.zoom; if (d.zoom === "profil") S.sicht = "meinteil"; }
@@ -451,7 +524,7 @@
     if (d.profil) S.hell = ["p" + d.profil];
     if (d.ding) { const i = +d.ding; S.ding = S.ding === i ? null : i; S.hell = S.ding == null ? [] : DINGE[i][3]; }
     if (d.bestaetige) { if (S.bestaetigt[d.bestaetige]) delete S.bestaetigt[d.bestaetige]; else S.bestaetigt[d.bestaetige] = true; try { localStorage.setItem("zps-bestaetigt", JSON.stringify(S.bestaetigt)); } catch {} }
-    if (d.montag) S.modus = "montag";
+    if (d.montag) { S.modus = "montag"; S.sel = null; }
     if (d.montag) S.montag = S.montag >= MONTAG.length ? 0 : S.montag + 1;
     zeichne();
   });

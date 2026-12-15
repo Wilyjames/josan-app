@@ -345,6 +345,111 @@ button{font:inherit;color:inherit}
 .ps-leiste-t span{color:var(--tbd-body)}
 .ps-punkte{display:flex;gap:.375rem}.ps-punkte i{width:.625rem;height:.625rem;border-radius:50%;background:var(--tbd-line)}.ps-punkte i[data-an]{background:var(--tbd-gold)}
 @media (max-width:48rem){.ps-scroll::after{content:"← wischen →";display:block;text-align:center;font-size:var(--fs-xxs);color:var(--tbd-muted);padding:.25rem 0 .5rem}}
+
+/* — PlanspielKarte : scène du soir, chaque Abteilung dans sa couleur — */
+.kt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,23rem);gap:var(--tbd-s4);align-items:start}
+@media (max-width:68rem){.kt{grid-template-columns:minmax(0,1fr)}}
+.kt-karte{border-radius:1.25rem;overflow:hidden;background:var(--tbd-card);border:1px solid var(--tbd-line-weich);box-shadow:var(--tbd-schatten-hoch)}
+.kt-buehne{position:relative;background:#12161C}
+.kt-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.kt-svg{display:block;width:100%;height:auto;min-width:50rem;font-family:var(--tbd-font)}
+.kt-himmel{fill:url(#kt-licht)}.kl0{stop-color:#232B36}.kl1{stop-color:#0E1116}
+.boden{fill:#1A2029;stroke:#2A323E;stroke-width:1}
+.wasser{fill:#173236;opacity:.95}
+.bl .ft{fill:#36404E}.bl .fl{fill:#252C37}.bl .fr{fill:#1D232C}
+.bl .fe{fill:#F5C66B;opacity:.55}
+.stadt .bl .ft{fill:#2C3440}.stadt .bl .fe{opacity:.35}
+.sch{fill:#0C0F13;opacity:.45}
+.abt .ft{fill:color-mix(in oklab,var(--c) 55%,#2C3440)}.abt .fl{fill:color-mix(in oklab,var(--c) 30%,#222932)}.abt .fr{fill:color-mix(in oklab,var(--c) 20%,#1B2027)}
+.abt .fe{fill:color-mix(in oklab,var(--c) 40%,#FFE3A3);opacity:.8}
+.abt .dach .ft{fill:color-mix(in oklab,var(--c) 75%,#fff)}
+.abt .gold .ft,.abt .gold .fl,.abt .gold .fr{fill:var(--c)}
+.abt .glas .ft,.abt .glas .fl,.abt .glas .fr{fill:color-mix(in oklab,var(--c) 45%,#B8F0FF);opacity:.85}
+.abt .auto .ft{fill:var(--c)}
+.abt-grau{filter:saturate(0);opacity:.75}
+.abt{cursor:pointer}.abt:hover .ft{filter:brightness(1.25)}
+.baustelle{cursor:pointer}.grube .ft{fill:#5A4632}.grube .fl,.grube .fr{fill:#3E3022}.roh .ft{fill:#8C7B66}.roh .fl{fill:#6A5C4C}.roh .fr{fill:#564A3D}
+.kran line{stroke:#F2B632;stroke-width:2.5;stroke-linecap:round}.kran .seil{stroke-width:1;stroke:#C9C2B4}
+/* Gleise */
+.gl .g-schotter{fill:none;stroke:#3A4250;stroke-width:13;stroke-linejoin:round;stroke-linecap:round}
+.gl .g-schwelle{fill:none;stroke:#59616E;stroke-width:9;stroke-dasharray:2 4}
+.gl .g-schiene{fill:none;stroke:#9AA4B2;stroke-width:2.6;stroke-linejoin:round}
+.gl .g-treffer{fill:none;stroke:transparent;stroke-width:22;cursor:pointer}
+.gl-neben .g-schiene{stroke:var(--c);stroke-width:3.4;filter:drop-shadow(0 0 0.25rem var(--c))}
+.gl-neben.gl-warn .g-schotter{stroke:color-mix(in oklab,var(--c) 22%,#3A4250)}
+.gl-neben.gl-leer .g-schiene{stroke-dasharray:6 6;filter:none;opacity:.7}
+.gl-neben.gl-grau .g-schiene{stroke:#7D8590;filter:none}
+.gl-bau .g-schiene{stroke:#E9E2D2;stroke-width:3}
+.gl-haupt .g-schotter{stroke-width:17}
+.gl-haupt .g-schiene{stroke:#F3E3B5;stroke-width:4;filter:drop-shadow(0 0 0.3125rem rgba(243,227,181,.7))}
+.gl-haupt.gl-ok .g-schiene{stroke:#3DDC97;filter:drop-shadow(0 0 0.375rem rgba(61,220,151,.75))}
+.gl-haupt.gl-verlust .g-schiene{stroke:#F5B84A;filter:drop-shadow(0 0 0.375rem rgba(245,184,74,.75))}
+.gl-haupt.gl-bremst .g-schiene{stroke:#FF5A4E;stroke-width:6;filter:drop-shadow(0 0 0.5625rem rgba(255,90,78,.9))}
+.gl-haupt.gl-leer .g-schiene{stroke:#6F7885;stroke-dasharray:7 7;filter:none}
+/* Ringe der Bahnhöfe */
+.ring ellipse{fill:none;stroke-width:2}.ring circle{stroke:#12161C;stroke-width:3}
+.ring-gold ellipse{stroke:#F3E3B5;opacity:.7}.ring-gold circle{fill:#F3E3B5}
+.ring-ok ellipse{stroke:#3DDC97;opacity:.7}.ring-ok circle{fill:#3DDC97}
+.ring-warn ellipse{stroke:#F5B84A;opacity:.8}.ring-warn circle{fill:#F5B84A}
+.ring-gefahr ellipse{stroke:#FF5A4E}.ring-gefahr circle{fill:#FF5A4E}
+.ring-leer ellipse,.ring-grau ellipse{stroke:#6F7885;stroke-dasharray:4 4}.ring-leer circle,.ring-grau circle{fill:#6F7885}
+.ring .r2{opacity:.35}
+@media (prefers-reduced-motion:no-preference){.ring-gefahr .r2,.ring-warn .r2{animation:ktPuls 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes ktPuls{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+/* Verlust-Schilder */
+.vs rect{fill:#1A2029;stroke:#3A4250;stroke-width:1}.vs text{font-size:0.75rem;font-weight:700;fill:#C9D1DC}
+.vs-verlust text{fill:#F5B84A}.vs-verlust rect{stroke:rgba(245,184,74,.5)}
+.vs-bremst rect{fill:#FF5A4E;stroke:none}.vs-bremst text{fill:#fff;font-weight:800}
+.vs-ok text{fill:#3DDC97}.vs-leer text{fill:#8A93A0}.vs-leer rect{stroke-dasharray:3 3}
+/* Pins */
+.pin{cursor:pointer}
+.pin-stiel{stroke:var(--c,#F3E3B5);stroke-width:1.5;opacity:.85}.pin-fuss{fill:var(--c,#F3E3B5)}
+.pin-box{fill:rgba(20,25,32,.9);stroke:color-mix(in oklab,var(--c,#F3E3B5) 70%,transparent);stroke-width:1.2}
+.pin-b{fill:var(--c,#F3E3B5)}.pin-bt{font-size:0.75rem;font-weight:800;fill:#12161C}
+.pin-t{font-size:.9375rem;font-weight:700;fill:#F4F6F9}.pin-s{font-size:.8125rem;fill:#AEB7C3}
+.pin-gold{--c:#F3E3B5}.pin-ok{--c:#3DDC97}.pin-warn .pin-s{fill:#F5B84A}.pin-gefahr{--c:#FF5A4E}.pin-gefahr .pin-s{fill:#FF8A80}
+.pin-leer{--c:#7D8590}.pin-grau{--c:#7D8590}.pin-grau .pin-box{stroke-dasharray:4 3}
+.pin:hover .pin-box,.pin:focus-visible .pin-box{stroke-width:2.4;fill:rgba(28,34,43,.96)}
+.pin:focus{outline:none}
+/* Züge */
+.zug-weg{fill:none;stroke:none}
+.zug{cursor:pointer}.zug rect{fill:#F4F6F9;stroke:#12161C;stroke-width:1}.zug-licht{fill:#FFF3C4}
+.zug-ok rect{fill:#3DDC97}.zug-warn rect{fill:#F5B84A}.zug-gefahr rect{fill:#FF5A4E}
+/* Abhängigkeiten */
+.kt-abh .stadt{opacity:.25}
+.bo{fill:none;stroke-width:2.4;stroke-dasharray:8 6}.bo-start{stroke:#3DDC97}.bo-erg{stroke:#A066F0}.bo-meld{stroke:#3FA7F5}
+.bo-t{font-size:0.75rem;font-weight:700;fill:#E7ECF2}
+@media (prefers-reduced-motion:no-preference){.bo{animation:ktFluss 1.6s linear infinite}}
+@keyframes ktFluss{to{stroke-dashoffset:-28}}
+.puls circle{fill:none;stroke:#FFF3C4;stroke-width:2.5}
+@media (prefers-reduced-motion:no-preference){.puls .p2{animation:ktPuls 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}}
+/* Overlays */
+.kt-oben{position:absolute;left:.75rem;top:.75rem;z-index:2}
+.kt-seg{display:inline-flex;gap:.25rem;padding:.25rem;border-radius:.75rem;background:rgba(18,22,28,.78);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(.375rem)}
+.kt-seg button{min-height:2.5rem;padding:0 .875rem;border:0;border-radius:.5rem;background:transparent;color:#C3CBD6;font-weight:700;font-size:var(--fs-sm);cursor:pointer}
+.kt-seg button[aria-pressed=true]{background:rgba(255,255,255,.12);color:#fff}
+.kt-legende{position:absolute;left:.875rem;bottom:.625rem;display:flex;flex-wrap:wrap;gap:.375rem .875rem;font-size:var(--fs-xs);color:#D7DEE7;pointer-events:none}
+.kt-legende i{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.375rem;vertical-align:middle;background:#3DDC97}
+.kt-legende i[data-ton=warn]{background:#F5B84A}.kt-legende i[data-ton=gefahr]{background:#FF5A4E}.kt-legende i[data-ton=leer]{background:transparent;border:1px dashed #8A93A0}
+.kt-welt{position:absolute;right:.875rem;bottom:.625rem;font-size:var(--fs-xxs);color:#AEB7C3}
+@media (max-width:40rem){.kt-legende,.kt-welt{position:static;padding:.5rem .875rem;background:#12161C}}
+/* Zeitleiste wie in der Vorlage */
+.kt-zeit{display:flex;align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s4)}
+.kt-play{flex:none;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--tbd-line);background:var(--tbd-bg);cursor:pointer;font-size:var(--fs-sm)}
+.kt-achse{flex:1;display:flex;justify-content:space-between;position:relative}
+.kt-achse::before{content:"";position:absolute;left:1.25rem;right:1.25rem;top:1.375rem;height:0.125rem;background:var(--tbd-line)}
+.kt-tick{position:relative;display:flex;flex-direction:column;align-items:center;gap:.25rem;min-height:2.75rem;padding:.75rem .25rem 0;border:0;background:none;cursor:pointer;font-size:var(--fs-xs);color:var(--tbd-muted);font-variant-numeric:tabular-nums}
+.kt-tick i{width:.875rem;height:.875rem;border-radius:50%;border:0.125rem solid var(--tbd-neutral);background:var(--tbd-card);position:relative;z-index:1}
+.kt-tick[data-war] i{background:#3DDC97;border-color:#3DDC97}
+.kt-tick[data-an] i{background:#F5B84A;border-color:#F5B84A;box-shadow:0 0 0 .3125rem color-mix(in oklab,#F5B84A 30%,transparent)}
+.kt-tick[data-an] span{color:var(--tbd-ink);font-weight:800}
+/* Panneau à droite */
+.kt-panel{background:var(--tbd-card);border:1px solid var(--tbd-line-weich);border-radius:1.25rem;box-shadow:var(--tbd-schatten-hoch);padding:var(--tbd-s5);display:flex;flex-direction:column;gap:var(--tbd-s3)}
+.kt-panel h3{font-size:var(--fs-xl);font-weight:800;line-height:1.2;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.kt-panel .zps-detail{border:0;padding:0;background:none;grid-template-columns:minmax(0,1fr)}
+.kt-mehr{display:flex;flex-direction:column;gap:var(--tbd-s3)}
+.kt-zeile{display:flex;justify-content:space-between;padding:.625rem .875rem;border:1px solid var(--tbd-line);border-radius:.75rem}
+.kt-farbe{display:inline-block;width:.875rem;height:.875rem;border-radius:.25rem;background:var(--c)}
 </style>
 </head>
 <body>
@@ -584,6 +689,229 @@ window.PlanspielSchemaSVG = (A, G, S) => {
     ${kanten}${labels}${knoten}
   </svg>`;
 };
+</script>
+<script>
+// ============================================================
+//  Planspiel 1215 · PlanspielKarte — le Zwilling dessiné comme une ville sur un réseau ferré (vue isométrique).
+//  · La ligne principale = la Kette der Stunde : 7 gares, de « Beauftragt » à « Bilanz ».
+//  · Les Baustellen (erfunden) = les gares de la ligne des chantiers, là où l'heure est faite (maillon 4).
+//  · Chaque Abteilung = son bâtiment, relié par sa voie : les conditions alimentent les chantiers.
+//  · Les Abläufe = des trains qui roulent d'une fonction à l'autre ; leur couleur = leur état.
+//  Tout chiffre vient de PlanspielAdapter. Rien n'est calculé ici, sauf la géométrie du dessin.
+// ============================================================
+window.PlanspielKarte = (() => {
+  const S0 = 25, SY = 14.5, OX = 640, OY = 70;
+  const iso = (x, y, z = 0) => [OX + (x - y) * S0, OY + (x + y) * SY - z * 15];
+  const P = (pts) => pts.map((p) => p.map((v) => Math.round(v * 10) / 10).join(",")).join(" ");
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+  // ——— Bauwerk: ein isometrischer Block ———
+  function block(x, y, w, d, h, cls = "") {
+    const a = iso(x, y, h), b = iso(x + w, y, h), c = iso(x + w, y + d, h), e = iso(x, y + d, h);
+    const b0 = iso(x + w, y, 0), c0 = iso(x + w, y + d, 0), e0 = iso(x, y + d, 0);
+    let fen = "";
+    if (h >= 1.4) { // Fensterreihen (nachts erleuchtet)
+      for (let z = 0.6; z < h - 0.3; z += 0.7) for (let t = 0.25; t < w - 0.1; t += 0.55) {
+        if (rnd() < 0.45) continue;
+        const p1 = iso(x + t, y + d, z), p2 = iso(x + t + 0.28, y + d, z), p3 = iso(x + t + 0.28, y + d, z + 0.32), p4 = iso(x + t, y + d, z + 0.32);
+        fen += `<polygon class="fe" points="${P([p1, p2, p3, p4])}"/>`;
+      }
+    }
+    return `<g class="bl ${cls}"><polygon class="fl" points="${P([e, c, c0, e0])}"/><polygon class="fr" points="${P([c, b, b0, c0])}"/><polygon class="ft" points="${P([a, b, c, e])}"/>${fen}</g>`;
+  }
+  const schatten = (x, y, w, d, h) => `<polygon class="sch" points="${P([iso(x + w, y, 0), iso(x + w + h * 0.5, y + h * 0.15, 0), iso(x + w + h * 0.5, y + d + h * 0.15, 0), iso(x + w, y + d, 0)])}"/>`;
+
+  // ——— Die Welt: Linien, Gebäude, Baustellen ———
+  const HAUPT = [[0, 11], [36, 11]];                    // ligne de la Kette (y = 11)
+  const BAU = [[14, 11], [14, 18], [26, 18], [26, 11]];   // boucle des Baustellen
+  const GLIED_X = [3, 8, 12.5, 20, 29, 32.5, 35.5];       // gares 1…7 sur la ligne principale
+  const BAUSTELLEN = [{ id: "A", x: 17, y: 18 }, { id: "B", x: 20.5, y: 18 }, { id: "C", x: 24, y: 18 }];
+  // Abteilungen : position, forme, voie de raccordement, condition / maillon portés
+  const FARBE = { projektmanager: "#E2A93B", chefin: "#E4572E", einsatzleiter: "#1FB58F", verwaltung: "#3FA7F5", qm: "#D94FB0", master: "#7C8EA6",
+    lnb: "#FF7A59", lohn: "#8E959E", statistiker: "#8B7CF6", fuhrpark: "#F28C28", fahrgemeinschaft: "#8BC34A", unterkunft: "#A066F0", material: "#19B8C9", kraftstoff: "#F2C230", teamleiter: "#F06C9B" };
+  const ABT = [
+    { id: "projektmanager", t: "Projektmanager", x: 2, y: 6, form: "turm", an: [[3, 8.6], [3, 11]], halt: "Glied 1 und 7" },
+    { id: "chefin", t: "Geschäftsführung", x: 6.5, y: 2.5, form: "hq", an: [[8, 5.2], [8, 11]], halt: "Alarm, Entscheidungen" },
+    { id: "einsatzleiter", t: "Einsatzleitung", x: 9.5, y: 6.5, form: "stellwerk", an: [[11, 9], [11, 11]], halt: "Glied 2, 3, 4" },
+    { id: "verwaltung", t: "Verwaltung", x: 15, y: 3, form: "amt", an: [[16.5, 5.5], [16.5, 11]], bed: "person_regel" },
+    { id: "qm", t: "Qualität", x: 19.5, y: 2.5, form: "pruef", an: [[21, 5], [21, 11]], bed: "einweisung" },
+    { id: "master", t: "Administrator", x: 24, y: 3, form: "werk", an: [[25.5, 5.5], [25.5, 11]], bed: "system" },
+    { id: "lnb", t: "LN-Management", x: 28, y: 6, form: "archiv", an: [[29, 8.6], [29, 11]], halt: "Glied 5" },
+    { id: "lohn", t: "Lohnbuchhaltung", x: 31.5, y: 6, form: "bank", an: [[32.5, 8.6], [32.5, 11]], halt: "Glied 6 · nur Fortschritt", gesperrt: true },
+    { id: "statistiker", t: "Statistik", x: 34, y: 5, form: "turm2", an: [[35.5, 7.6], [35.5, 11]], halt: "Glied 7" },
+    { id: "fuhrpark", t: "Fuhrpark", x: 11, y: 24, form: "depot", an: [[15, 24], [15, 18]], bed: "fahrzeug" },
+    { id: "fahrgemeinschaft", t: "Fahrgemeinschaft", x: 16.5, y: 25, form: "bus", an: [[18, 25], [18, 18]], bed: "fahrt" },
+    { id: "unterkunft", t: "Unterkunft", x: 20.5, y: 24, form: "hotel", an: [[21.5, 24], [21.5, 18]], bed: "unterkunft" },
+    { id: "material", t: "Material", x: 24.5, y: 24, form: "lager", an: [[25, 24], [25, 18]], bed: "material" },
+    { id: "kraftstoff", t: "Kraftstoff", x: 30, y: 21, form: "tank", an: [[30, 21.5], [26, 18]], bed: "kraftstoff" },
+    { id: "teamleiter", t: "Teamleiter", x: 4, y: 17, form: "amt", an: [[6, 16], [6, 11]], halt: "Koordination, Abläufe" },
+  ];
+  const FORM = {
+    turm: (x, y) => block(x, y, 1.6, 1.6, 4.4) + block(x + 0.3, y + 0.3, 1, 1, 5.2, "dach"),
+    turm2: (x, y) => block(x, y, 1.4, 1.4, 3.6) + block(x + 0.35, y + 0.35, 0.7, 0.7, 4.6, "gold"),
+    hq: (x, y) => block(x, y, 3, 2.2, 2.6) + block(x + 0.8, y + 0.4, 1.4, 1.4, 4.2) + block(x + 1.15, y + 0.75, 0.7, 0.7, 4.8, "gold"),
+    stellwerk: (x, y) => block(x, y, 2.4, 2, 1.6) + block(x + 0.6, y + 0.5, 1.2, 1, 3.4, "glas") + block(x + 0.5, y + 0.4, 1.4, 1.2, 3.6, "dach"),
+    amt: (x, y) => block(x, y, 3, 2, 2.2) + block(x + 1.1, y + 0.6, 0.8, 0.8, 3.2, "dach"),
+    pruef: (x, y) => block(x, y, 2.4, 2, 1.8) + block(x + 0.9, y + 0.7, 0.6, 0.6, 3.6, "gold"),
+    werk: (x, y) => block(x, y, 3, 2, 1.6) + block(x + 0.4, y + 0.4, 0.5, 0.5, 4) + block(x + 1.3, y + 0.4, 0.5, 0.5, 3.4),
+    archiv: (x, y) => block(x, y, 2, 2, 2.6) + block(x + 0.2, y + 0.2, 1.6, 1.6, 2.9, "dach"),
+    bank: (x, y) => block(x, y, 2.2, 1.8, 2.2, "grau") + block(x + 0.2, y + 0.2, 1.8, 1.4, 2.6, "grau"),
+    depot: (x, y) => block(x, y, 3.4, 2.2, 1.4) + [0, 1, 2].map((i) => block(x + 0.3 + i * 1, y + 2.5, 0.7, 0.4, 0.4, "auto")).join(""),
+    bus: (x, y) => block(x, y, 1.6, 0.6, 0.9, "gold") + block(x, y + 1.2, 1.8, 0.8, 0.25, "dach"),
+    hotel: (x, y) => block(x, y, 2, 1.6, 3.6) + block(x - 0.2, y - 0.2, 2.4, 2, 0.6, "dach"),
+    lager: (x, y) => block(x, y, 3, 2, 1.5) + block(x + 3.2, y + 0.3, 0.8, 0.8, 0.8, "gold") + block(x + 3.2, y + 1.2, 0.8, 0.6, 0.6, "gold"),
+    tank: (x, y) => block(x, y, 2, 1.4, 0.3, "dach") + block(x + 0.2, y + 0.2, 0.3, 0.3, 1.2) + block(x + 1.4, y + 0.2, 0.3, 0.3, 1.2) + block(x + 0.6, y + 0.4, 0.6, 0.5, 0.8, "gold"),
+  };
+  const kran = (x, y) => {
+    const f = iso(x, y, 0), t = iso(x, y, 5.6), a1 = iso(x - 2.6, y, 5.6), a2 = iso(x + 1, y, 5.6), h = iso(x - 2, y, 3.4);
+    return `<g class="kran"><line x1="${f[0]}" y1="${f[1]}" x2="${t[0]}" y2="${t[1]}"/><line x1="${a1[0]}" y1="${a1[1]}" x2="${a2[0]}" y2="${a2[1]}"/><line class="seil" x1="${iso(x - 2, y, 5.6)[0]}" y1="${iso(x - 2, y, 5.6)[1]}" x2="${h[0]}" y2="${h[1]}"/></g>`;
+  };
+
+  // ——— Gleis: Schotter + Schwellen + zwei Schienen ———
+  const pfad = (pts) => "M" + pts.map((p) => iso(p[0], p[1]).map((v) => Math.round(v * 10) / 10).join(" ")).join(" L");
+  const gleis = (pts, cls = "", id = "", farbe = "") => { const d = pfad(pts); return `<g class="gl ${cls}"${farbe ? ` style="--c:${farbe}"` : ""}${id ? ` data-k="${id}"` : ""}><path class="g-schotter" d="${d}"/><path class="g-schwelle" d="${d}"/><path class="g-schiene" d="${d}"/>${id ? `<path class="g-treffer" d="${d}"/>` : ""}</g>`; };
+
+  function stadt(belegt) { // Füllbebauung, deterministisch
+    seed = 11; let s = "";
+    const frei = (x, y, w, d) => { for (let i = Math.floor(x) - 1; i <= x + w + 1; i++) for (let j = Math.floor(y) - 1; j <= y + d + 1; j++) if (belegt.has(i + ":" + j)) return false; return true; };
+    const liste = [];
+    for (let y = -2; y < 27; y += 1.6) for (let x = -3; x < 40; x += 1.6) {
+      if (rnd() < 0.42) continue;
+      const w = 0.8 + rnd() * 0.6, d = 0.8 + rnd() * 0.6, h = 0.6 + rnd() * (y < 9 ? 2.4 : 1.6);
+      if (!frei(x, y, w, d) || x - y > 26 || y - x > 20 || x + y < 0 || x + y > 62) continue;
+      liste.push([x, y, w, d, h]);
+    }
+    liste.sort((a, b) => a[0] + a[1] - (b[0] + b[1]));
+    for (const [x, y, w, d, h] of liste) s += block(x, y, w, d, h, "fuell");
+    return s;
+  }
+  function belegung() {
+    const b = new Set(); const mark = (x, y, r = 0) => { for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) b.add(Math.round(x + i) + ":" + Math.round(y + j)); };
+    for (let x = -3; x < 40; x++) { mark(x, 11, 1); }
+    for (const [ax, ay] of [[14, 11], [14, 18], [26, 18], [26, 11]]) mark(ax, ay, 1);
+    for (let x = 14; x <= 26; x++) mark(x, 18, 2);
+    for (let y = 11; y <= 18; y++) { mark(14, y, 1); mark(26, y, 1); }
+    for (const a of ABT) { for (let i = -1; i < 5; i++) for (let j = -1; j < 4; j++) b.add(Math.round(a.x + i) + ":" + Math.round(a.y + j)); for (const p of a.an) mark(p[0], p[1], 1); const [p0, p1] = a.an; for (let t = 0; t <= 1; t += 0.1) mark(p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, 1); }
+    for (let x = 19; x <= 23; x++) for (let y = -4; y < 30; y++) if (Math.abs(x - 21 - (y - 11) * 0.12) < 1.6) b.add(x + ":" + y);
+    return b;
+  }
+  const fluss = () => { const pts = []; for (let y = -6; y <= 30; y += 2) pts.push(iso(20.2 + (y - 11) * 0.12, y)); const r = []; for (let y = 30; y >= -6; y -= 2) r.push(iso(22.6 + (y - 11) * 0.12, y)); return `<polygon class="wasser" points="${P([...pts, ...r])}"/>`; };
+
+  // ——— Etiketten (Pins) wie in der Vorlage ———
+  const pin = (x, y, z, buchst, t, sub, ton, id, extra = "", farbe = "") => {
+    const [px, py] = iso(x, y, z); const w = Math.max(t.length, (sub || "").length) * 7 + 52;
+    return `<g class="pin pin-${ton}"${farbe ? ` style="--c:${farbe}"` : ""} data-k="${id}" tabindex="0" role="button" aria-label="${esc(t)}">
+      <line class="pin-stiel" x1="${px}" y1="${py}" x2="${px}" y2="${py - 34}"/>
+      <circle class="pin-fuss" cx="${px}" cy="${py}" r="5"/>
+      <g transform="translate(${px - w / 2} ${py - 34 - (sub ? 46 : 32)})"><rect class="pin-box" width="${w}" height="${sub ? 46 : 32}" rx="9"/>
+      <rect class="pin-b" x="8" y="${sub ? 12 : 7}" width="20" height="20" rx="5"/><text class="pin-bt" x="18" y="${sub ? 27 : 22}" text-anchor="middle">${esc(buchst)}</text>
+      <text class="pin-t" x="36" y="${sub ? 20 : 21}">${esc(t)}</text>${sub ? `<text class="pin-s" x="36" y="36">${esc(sub)}</text>` : ""}</g>${extra}</g>`;
+  };
+  const ring = (x, y, ton) => { const [px, py] = iso(x, y); return `<g class="ring ring-${ton}"><ellipse cx="${px}" cy="${py}" rx="26" ry="13"/><ellipse class="r2" cx="${px}" cy="${py}" rx="40" ry="20"/><circle cx="${px}" cy="${py}" r="7"/></g>`; };
+
+  // ——— Züge (Abläufe) : Wege über Gleise ———
+  const ZUEGE = [
+    { id: "z1", ablauf: "abwesenheit_ersatz", ton: "gefahr", weg: [[16.5, 5.5], [16.5, 11], [11, 11], [11, 9]], text: "Abwesenheit · Ersatz", grund: "Wartet auf einen Menschen" },
+    { id: "z2", ablauf: "wochenplan_bestaetigung", ton: "warn", weg: [[11, 11], [14, 11], [14, 18], [20.5, 18]], text: "Wochenplan bestätigen", grund: "1 Werktag verspätet" },
+    { id: "z3", ablauf: "ln_anforderung", ton: "gefahr", weg: [[24, 18], [26, 18], [26, 11], [29, 11], [29, 8.6]], text: "LN anfordern", grund: "Heute kein Träger da" },
+    { id: "z4", ablauf: "fahrzeug_nehmen", ton: "ok", weg: [[15, 24], [15, 18], [17, 18]], text: "Fahrzeug nehmen", grund: "Läuft" },
+    { id: "z5", ablauf: "unterkunft_einzug", ton: "warn", weg: [[21.5, 24], [21.5, 18], [24, 18]], text: "Unterkunft Einzug", grund: "Wartet auf eine Tatsache" },
+    { id: "z6", ablauf: "neue_baustelle", ton: "ok", weg: [[3, 8.6], [3, 11], [14, 11]], text: "Neue Baustelle", grund: "Läuft" },
+    { id: "z7", ablauf: "tankbeleg", ton: "ok", weg: [[30, 21.5], [26, 18], [26, 11], [29, 11]], text: "Tankbeleg", grund: "Läuft" },
+  ];
+
+  function svg(A, S) {
+    const K = A.kette(), bed = Object.fromEntries(A.bedingungen().map((b) => [b.key, b]));
+    const abh = S.karte === "abh";
+    let s = `<svg class="kt-svg ${abh ? "kt-abh" : ""}" viewBox="110 70 1360 870" role="img" aria-label="Karte des Zwillings: die Kette der Stunde als Hauptlinie, Baustellen als Bahnhöfe, jede Abteilung als Gebäude, Abläufe als Züge">
+      <defs><radialGradient id="kt-licht" cx="45%" cy="35%" r="70%"><stop offset="0" class="kl0"/><stop offset="1" class="kl1"/></radialGradient>
+      <filter id="kt-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+      <rect class="kt-himmel" x="110" y="70" width="1360" height="870"/>
+      <polygon class="boden" points="${P([iso(-4, -4), iso(40, -4), iso(40, 28), iso(-4, 28)])}"/>
+      ${fluss()}`;
+    // Füllstadt hinten (y klein zuerst, damit vorn deckt)
+    s += `<g class="stadt">${stadt(belegung())}</g>`;
+    // Gleise: Nebenlinien zuerst
+    for (const a of ABT) {
+      const b = a.bed ? bed[a.bed] : null;
+      const ton = a.gesperrt ? "grau" : b ? (b.key === "system" ? "leer" : b.offen > 0 ? "warn" : "ok") : "neben";
+      s += gleis(a.an, "gl-neben gl-" + ton, "abt." + a.id, FARBE[a.id]);
+    }
+    s += gleis(BAU, "gl-bau", "bau");
+    // Hauptlinie in Abschnitten (Verlust je Abschnitt)
+    for (let i = 0; i < 6; i++) {
+      const n = K.glieder[i + 1], ton = !n.gemessen ? "leer" : n.nr === K.engpass ? "bremst" : n.verlust > 0 ? "verlust" : "ok";
+      s += gleis([[GLIED_X[i], 11], [GLIED_X[i + 1], 11]], "gl-haupt gl-" + ton, "g" + (i + 2));
+    }
+    s += gleis([[-4, 11], [GLIED_X[0], 11]], "gl-haupt gl-ok") + gleis([[GLIED_X[6], 11], [40, 11]], "gl-haupt gl-leer");
+    // Gebäude der Abteilungen (nach Tiefe sortiert)
+    const bauten = [...ABT.map((a) => ({ z: a.x + a.y, h: `<g class="abt ${a.gesperrt ? "abt-grau" : ""}" style="--c:${FARBE[a.id]}" data-k="abt.${a.id}">${schatten(a.x, a.y, 2.5, 2, 2.5)}${FORM[a.form](a.x, a.y)}</g>` })),
+      ...BAUSTELLEN.map((b, i) => ({ z: b.x + b.y + 3, h: `<g class="baustelle" data-k="bs.${b.id}">${block(b.x - 1, b.y + 1.2, 2.2, 1.6, 0.2, "grube")}${block(b.x - 0.6, b.y + 1.5, 0.8, 0.6, 1.1 + i * 0.3, "roh")}${kran(b.x + 0.8, b.y + 2.2)}</g>` }))]
+      .sort((a, b) => a.z - b.z);
+    s += bauten.map((b) => b.h).join("");
+    // Bahnhöfe der Kette: Ringe + Pins
+    const k13 = A.korrektur(13);
+    K.glieder.forEach((g, i) => {
+      const ton = g.nr === 6 ? "grau" : !g.gemessen ? "leer" : g.nr === K.engpass ? "gefahr" : "gold";
+      s += ring(GLIED_X[i], 11, ton);
+    });
+    // Verlust-Schilder auf den Abschnitten
+    for (let i = 0; i < 6; i++) {
+      const n = K.glieder[i + 1];
+      const t = !n.gemessen ? "nicht gemessen" : n.verlust > 0 ? (n.nr === 3 && !k13.fertig ? `${A.zahl(n.verlust)} Std. zu prüfen` : `−${A.zahl(n.verlust)} Std.`) : "kein Verlust";
+      const [px, py] = iso((GLIED_X[i] + GLIED_X[i + 1]) / 2, 11.9); const w = t.length * 6.6 + 16;
+      const ton = !n.gemessen ? "leer" : n.nr === K.engpass ? "bremst" : n.verlust > 0 ? "verlust" : "ok";
+      s += `<g class="vs vs-${ton}" transform="translate(${px} ${py + 14})"><rect x="${-w / 2}" y="-11" width="${w}" height="22" rx="11"/><text y="4" text-anchor="middle">${esc(t)}</text></g>`;
+    }
+    // Baustellen-Ringe + Pins
+    const bsTon = { A: "ok", B: "warn", C: "ok" };
+    BAUSTELLEN.forEach((b) => { s += ring(b.x, b.y, bsTon[b.id]); });
+    // Züge (Abläufe)
+    if (!abh) s += `<g class="zuege">${ZUEGE.map((z) => `<path class="zug-weg" id="w-${z.id}" d="${pfad(z.weg)}"/><g class="zug zug-${z.ton}" data-k="zug.${z.id}" data-weg="w-${z.id}" tabindex="0" role="button" aria-label="${esc(z.text)}"><rect x="-13" y="-5" width="12" height="10" rx="3"/><rect x="1" y="-5" width="12" height="10" rx="3"/><circle class="zug-licht" cx="15" cy="0" r="2.2"/></g>`).join("")}</g>`;
+    // Abhängigkeiten: Bögen vom Netz (startet / meldet / ergänzt)
+    if (abh) {
+      const bogen = (a, b, cls, t) => { const [x1, y1] = iso(a[0], a[1], 2), [x2, y2] = iso(b[0], b[1], 2); const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 90; return `<path class="bo ${cls}" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}"/><text class="bo-t" x="${mx}" y="${my + 40}" text-anchor="middle">${t}</text>`; };
+      s += `<g class="boegen">${bogen([16.5, 4], [11, 7.5], "bo-start", "startet")}${bogen([11, 7.5], [33, 7], "bo-start", "meldet")}${bogen([3, 7], [20.5, 18], "bo-erg", "ergänzt")}${bogen([29, 7], [24, 18], "bo-start", "startet")}${bogen([25, 22], [11, 7.5], "bo-meld", "meldet")}${bogen([12, 22], [20.5, 18], "bo-erg", "hängt an")}</g>`;
+    }
+    // Pins der Kette (über allem)
+    K.glieder.forEach((g, i) => {
+      const ton = g.nr === 6 ? "grau" : !g.gemessen ? "leer" : g.nr === K.engpass ? "gefahr" : "gold";
+      const sub = g.nr === 6 ? "Lohn · kein Link" : g.gemessen ? `${A.zahl(g.stunden)} Std.` : "nicht gemessen";
+      s += pin(GLIED_X[i], 11, 0.2, String(g.nr), g.label, sub, ton, "g" + g.nr);
+    });
+    BAUSTELLEN.forEach((b) => { s += pin(b.x, b.y, 0.2, b.id, `Baustelle ${b.id}`, bsTon[b.id] === "ok" ? "abgedeckt" : "zu bestätigen", bsTon[b.id], "bs." + b.id); });
+    for (const a of ABT) {
+      const b = a.bed ? bed[a.bed] : null;
+      const ton = a.gesperrt ? "grau" : b ? (b.key === "system" ? "leer" : b.offen > 0 ? "warn" : "ok") : "neutral";
+      const sub = a.gesperrt ? "nur Fortschritt" : b ? (b.key === "system" ? "nicht gemessen" : `${b.offen} ${b.einheit}`) : a.halt;
+      s += pin(a.x + 1.2, a.y + 1, a.form === "turm" || a.form === "hotel" ? 5.4 : 3.8, (a.t[0] || "").toUpperCase(), a.t, sub, ton, "abt." + a.id, "", FARBE[a.id]);
+    }
+    // Montag / Und wenn: Pulse
+    for (const p of S.pulse || []) { const [px, py] = iso(p[0], p[1]); s += `<g class="puls"><circle cx="${px}" cy="${py}" r="14"/><circle class="p2" cx="${px}" cy="${py}" r="14"/></g>`; }
+    s += `</svg>`;
+    return s;
+  }
+
+  // ——— Animation der Züge (rAF, ohne Filter) ———
+  let raf = 0;
+  function animieren(root) {
+    cancelAnimationFrame(raf);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setze(root, 0.5); return; }
+    const t0 = performance.now();
+    const schritt = (t) => { setze(root, ((t - t0) / 9000) % 1); raf = requestAnimationFrame(schritt); };
+    raf = requestAnimationFrame(schritt);
+  }
+  function setze(root, f) {
+    root.querySelectorAll(".zug").forEach((z, i) => {
+      const w = root.querySelector("#" + z.dataset.weg); if (!w) return;
+      const L = w.getTotalLength(), q = (f + i * 0.17) % 1, s = L * q, p = w.getPointAtLength(s), p2 = w.getPointAtLength(Math.min(L, s + 1));
+      const a = Math.atan2(p2.y - p.y, p2.x - p.x) * 180 / Math.PI;
+      z.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${a.toFixed(1)})`);
+    });
+  }
+  return { svg, animieren, ABT, ZUEGE, BAUSTELLEN, GLIED_X, iso, FARBE };
+})();
 </script>
 <script>
 // ============================================================
@@ -991,6 +1319,77 @@ window.PlanspielSchemaSVG = (A, G, S) => {
     </section>`;
   }
 
+  // ————————————————————————————————————————————— KarteSektion : la ville du Zwilling sur son réseau ferré
+  const MONTAG_KARTE = [
+    { pulse: [[20.5, 18]], sel: "bs.B" },
+    { pulse: [[20.5, 18], [12.5, 11], [18, 25], [21.5, 24], [29, 8.6]], sel: "g3" },
+    { pulse: [[11, 9], [16.5, 5.5]], sel: "zug.z1" },
+    { pulse: [[11, 9]], sel: "abt.einsatzleiter" },
+    { pulse: [[14, 11], [18, 25], [21.5, 24], [29, 8.6], [32.5, 8.6]], sel: null },
+    { pulse: [[12.5, 11], [20.5, 18]], sel: "g3" },
+  ];
+  const SIM_KARTE = { frist: [[11, 9], [12.5, 11]], plan: [[11, 9], [8, 11], [18, 25]], abwesenheit: [[20.5, 18], [11, 9], [32.5, 8.6], [29, 8.6], [18, 25], [21.5, 24]],
+    baustelle: [[3, 8.6], [16.5, 5.5], [21.5, 24], [25, 24]], ketten: [[15, 24], [16.5, 5.5], [25, 24]], regler: [[3, 11], [8, 11], [12.5, 11], [20, 11], [29, 11]], uebung: [] };
+  function kartenDetail(id) {
+    const K = window.PlanspielKarte;
+    if (!id) return null;
+    if (/^g\d$/.test(id)) { const nr = +id.slice(1); return nr === 6 ? `<h3>6. Freigegeben</h3><p class="zps-muted">Lohnbuchhaltung · nur der Fortschritt, nie ein Betrag, kein Link. Diese Woche: nicht gemessen.</p>` : GliedDetail(nr); }
+    if (id.startsWith("abt.")) {
+      const a = K.ABT.find((x) => "abt." + x.id === id); const b = a.bed ? A.bedingungen().find((x) => x.key === a.bed) : null;
+      const ab = b ? (A.rattachement().tabelle[BED_GRUPPE[b.key]] || []) : [];
+      return `<h3><i class="kt-farbe" style="--c:${K.FARBE[a.id]}"></i>${esc(a.t)}</h3>
+        <div class="zps-frage"><span>Hält</span><p>${b ? `Bedingung „${esc(b.label)}“` : esc(a.halt)}</p></div>
+        ${b ? `<div class="zps-frage"><span>Offen</span><p>${b.key === "system" ? "nicht gemessen" : `${b.offen} ${esc(b.einheit)} · erfunden`}</p></div>` : ""}
+        <div class="zps-frage"><span>Einträge im Katalog</span><p>${A.katalog().ladungJeProfil[a.id] || 0}</p></div>
+        ${ab.length ? `<div class="zps-frage"><span>Abläufe auf dieser Linie</span><div class="zps-chips">${ab.map((x) => `<span class="zps-chip">${esc(schoen(x))}</span>`).join("")}</div></div>` : ""}
+        ${a.gesperrt ? '<p class="zps-vorschlag">Lohn: sichtbar, nie simuliert, kein Link.</p>' : ""}${woher(b ? "planA.bedingung" : "planB.profil")}`;
+    }
+    if (id.startsWith("bs.")) { const b = id.slice(3); return `<h3>Baustelle ${b} <span class="zps-erf">erfunden</span></h3>
+        <div class="zps-frage"><span>Fehlt auf dem Weg</span><p>${A.zahl(A.kette().projekte[{ A: 0, B: 1, C: 2 }[b]].luecke)} Std. · ${esc(A.welt().kw)}</p></div>
+        <div class="zps-frage"><span>Status der Schichten</span><p>${b === "B" ? "zu bestätigen" : "abgedeckt"}</p></div>
+        <div class="zps-frage"><span>Personen</span><p>gezählt, nie benannt</p></div>${woher("planA.glied", "je Projekt: ketteSumme().projekte")}`; }
+    if (id.startsWith("zug.")) { const z = K.ZUEGE.find((x) => "zug." + x.id === id); const a = A.ablaeufe().find((x) => x.id === z.ablauf);
+      return `<h3><i class="zps-punkt" data-ton="${z.ton === "ok" ? "" : z.ton}"></i> ${esc(z.text)}</h3><p class="zps-muted">Ablauf „${esc(z.ablauf)}“ · ${esc(z.grund)} · erfunden</p>
+        <div class="zps-pfad">${a.schritte.map((st, i) => `${i ? '<span class="zps-pfeil">→</span>' : ""}<span class="zps-schritt"><b>${st.nr}. ${esc(schoen(st.f))}</b><span>${st.frist == null ? "—" : st.frist} Werktag${st.frist === 1 ? "" : "e"}</span></span>`).join("")}</div>${woher("ablaeufe.dossier")}`; }
+    return null;
+  }
+  function KarteSektion() {
+    const K = window.PlanspielKarte;
+    const mo = S.modus === "montag" && S.montag > 0 ? MONTAG_KARTE[S.montag - 1] : null;
+    const pulse = mo ? mo.pulse : S.modus === "undwenn" ? SIM_KARTE[S.sim] : [];
+    const sel = S.sel || (mo && mo.sel);
+    let panel;
+    if (S.modus === "undwenn") { const v = sims()[S.sim]; panel = `<span class="zps-plan">Und wenn …?</span><h3>${esc(v.t)}</h3><p class="zps-klein">Simulator: ${esc(v.sim)} · schreibt nichts</p>
+        <div class="zps-scroll"><table><thead><tr><th>Was</th><th>heute</th><th>simuliert</th></tr></thead><tbody>${v.zeilen.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td><b>${esc(c)}</b></td></tr>`).join("")}</tbody></table></div>
+        ${v.hinweis ? `<p class="zps-vorschlag">${esc(v.hinweis)}</p>` : ""}<p class="zps-klein">„simuliert“ = Beispiel der Übungswelt (erfunden).</p>
+        <div class="zps-chips">${Object.entries(sims()).map(([k, x]) => `<button class="zps-chip zps-klick" data-sim="${k}" ${S.sim === k ? 'data-ton="gold"' : ""}>${esc(x.t)}</button>`).join("")}</div>
+        <button class="zps-knopf" disabled>${esc(v.geste)}</button>`; }
+    else if (mo && !S.sel) { const m = MONTAG[S.montag - 1]; panel = `<span class="zps-plan">Montag · Übungswelt</span><h3>${m[0]} · ${esc(m[1])}</h3><ul class="zps-mo">${m[2].map(([p, ja]) => `<li ${ja ? "data-ja" : ""}>${ja ? "" : '<span class="zps-mo-nein">noch nicht programmiert</span>'}${esc(p)}</li>`).join("")}</ul>${mo.sel ? `<div class="kt-mehr">${kartenDetail(mo.sel) || ""}</div>` : ""}`; }
+    else if (sel) panel = `<div class="kt-mehr">${kartenDetail(sel) || ""}</div>`;
+    else { const b = A.glied(A.kette().engpass); panel = `<span class="zps-plan" style="color:var(--tbd-gefahr)">Bremst am stärksten</span><h3>„${esc(b.label)}“ — ${A.zahl(b.verlust)} Std.</h3>
+        <p class="zps-muted">Zwischen „Geplant“ und „Bestätigt“ fehlen ${A.zahl(b.verlust)} Std. · ${esc(A.welt().kw)}. Zu prüfen, nicht verloren (Korrektur 13).</p>
+        ${b.jeProjekt.map((p) => `<div class="kt-zeile"><span>${esc(p.projekt.replace(" (erfunden)", ""))}</span><b>${A.zahl(p.verlust)} Std.</b></div>`).join("")}
+        <button class="zps-knopf zps-klick" data-modus="undwenn">Und wenn …? durchspielen</button>
+        <p class="zps-klein">Tippe auf ein Gebäude, einen Bahnhof oder einen Zug.</p>`; }
+    const zeiten = MONTAG.map((m) => m[0]);
+    return `<section class="kt" id="schema">
+      <div class="kt-karte">
+        <div class="kt-buehne">
+          <div class="kt-oben"><div class="kt-seg"><button class="zps-klick" data-karte="netz" aria-pressed="${S.karte !== "abh"}">Netz</button><button class="zps-klick" data-karte="abh" aria-pressed="${S.karte === "abh"}">Abhängigkeiten</button></div></div>
+          <div class="kt-scroll">${K.svg(A, { karte: S.karte, pulse })}</div>
+          <div class="kt-legende"><span><i data-ton="ok"></i>Abgedeckt</span><span><i data-ton="warn"></i>Zu bestätigen</span><span><i data-ton="gefahr"></i>Steht · bremst</span><span><i data-ton="leer"></i>Nicht gemessen</span></div>
+          <div class="kt-welt">Übungswelt · erfunden</div>
+        </div>
+        <div class="kt-zeit">
+          <button class="kt-play zps-klick" data-montag="weiter" aria-label="Montagmorgen abspielen">${S.modus === "montag" && S.montag > 0 && S.montag < MONTAG.length ? "❚❚" : "▶"}</button>
+          <div class="kt-achse">${zeiten.map((z, i) => `<button class="kt-tick zps-klick" data-schritt="${i + 1}" ${S.modus === "montag" && S.montag === i + 1 ? "data-an" : S.modus === "montag" && S.montag > i ? "data-war" : ""}><i></i><span>${z}</span></button>`).join("")}</div>
+          <button class="kt-play zps-klick" data-modus="jetzt" aria-label="Zurück zu jetzt">⏭</button>
+        </div>
+      </div>
+      <aside class="kt-panel">${panel}</aside>
+    </section>`;
+  }
+
   function PlanspielSchema() {
     const w = A.welt(), z = A.zaehler();
     const seg = (name, wert, label, aktiv) => `<button class="zps-klick" data-${name}="${wert}" aria-pressed="${aktiv}">${label}</button>`;
@@ -1009,14 +1408,14 @@ window.PlanspielSchemaSVG = (A, G, S) => {
         ${Sichtzeile()}
       </header>
       <nav class="zps-nav" aria-label="Abschnitte">${[["schema", "Schema"], ["ablaeufe", "Abläufe"], ["undwenn", "Und wenn?"], ["faehigkeiten", "Fähigkeiten"], ["module", "Module"], ["nicht", "Nicht drin"]].map(([h, t]) => `<a href="#${h}">${t}</a>`).join("")}</nav>
-      ${SchemaSektion()}${AblaeufeSicht()}${UndWenn()}${FaehigkeitenOrgane()}${ModuleVerteilung()}${NichtImPlanspiel()}
+      ${KarteSektion()}${AblaeufeSicht()}${UndWenn()}${FaehigkeitenOrgane()}${ModuleVerteilung()}${NichtImPlanspiel()}
       <p class="zps-fuss">Listen aus dem Code: ${z.katalog.ist} Katalog-Einträge · ${z.ablaeufe.ist} Abläufe · ${z.signale.ist} Signale · ${z.profile.ist} Profile · ${z.funktionen.ist} Funktionen · ${z.module.ist} Module · ${z.ketten.ist} Ketten · ${A.zahl(z.schalter.ist)} Schalter <span>(Konzept: ${z.module.konzept} Module / ${A.zahl(z.schalter.konzept)} Schalter)</span>.<br>Zahlen der Kette: gerechnet von stundenKette.js auf der Übungswelt (erfunden). Kein echter Name, kein Lohnbetrag.</p>
     </div>`;
   }
 
   // ————————————————————————————————————————————— Ereignisse
   const app = document.getElementById("app");
-  function zeichne(scroll) { const y = window.scrollY; app.innerHTML = PlanspielSchema(); if (!scroll) window.scrollTo(0, y); }
+  function zeichne(scroll) { const y = window.scrollY; app.innerHTML = PlanspielSchema(); if (!scroll) window.scrollTo(0, y); window.PlanspielKarte.animieren(app); }
   app.addEventListener("click", (e) => {
     const kn = e.target.closest("[data-k]");
     if (kn) { const id = kn.dataset.k; S.sel = S.sel === id ? null : id; if (S.modus !== "jetzt") S.modus = "jetzt"; zeichne(); return; }
@@ -1025,6 +1424,8 @@ window.PlanspielSchemaSVG = (A, G, S) => {
     if (d.ablauf && d.geh) { S.ablauf = d.ablauf; zeichne(); document.getElementById(d.geh)?.scrollIntoView({ behavior: "smooth" }); return; }
     if (d.geh) { document.getElementById(d.geh === "plan-a" ? "schema" : d.geh)?.scrollIntoView({ behavior: "smooth" }); return; }
     if (d.ebene) S.ebenen[d.ebene] = !S.ebenen[d.ebene];
+    if (d.karte) S.karte = d.karte;
+    if (d.schritt) { S.modus = "montag"; S.montag = +d.schritt; S.sel = null; zeichne(); return; }
     if (d.modus) { S.modus = d.modus; S.sel = null; S.hell = []; if (d.modus === "montag") S.montag = 0; }
     if (d.sicht) { S.sicht = d.sicht; if (d.sicht === "meinteil") S.zoom = "profil"; }
     if (d.zoom) { S.zoom = d.zoom; if (d.zoom === "profil") S.sicht = "meinteil"; }
@@ -1039,7 +1440,7 @@ window.PlanspielSchemaSVG = (A, G, S) => {
     if (d.profil) S.hell = ["p" + d.profil];
     if (d.ding) { const i = +d.ding; S.ding = S.ding === i ? null : i; S.hell = S.ding == null ? [] : DINGE[i][3]; }
     if (d.bestaetige) { if (S.bestaetigt[d.bestaetige]) delete S.bestaetigt[d.bestaetige]; else S.bestaetigt[d.bestaetige] = true; try { localStorage.setItem("zps-bestaetigt", JSON.stringify(S.bestaetigt)); } catch {} }
-    if (d.montag) S.modus = "montag";
+    if (d.montag) { S.modus = "montag"; S.sel = null; }
     if (d.montag) S.montag = S.montag >= MONTAG.length ? 0 : S.montag + 1;
     zeichne();
   });
