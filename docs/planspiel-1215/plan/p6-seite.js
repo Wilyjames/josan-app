@@ -7,13 +7,14 @@
 //  l'effet est calculé par le vrai moteur de l'app (ZS_ECHT). Rien n'est écrit en production. La paie reste grise.
 // ============================================================
 (async () => {
-  const PL = window.PL, app = document.getElementById("app"), esc = (s) => PL.esc(s);
+  // dans l'app : window.PL_WURZEL (le conteneur) et window.PL_APP = { profil, name } — le profil vient de la connexion, jamais d'un choix
+  const PL = window.PL, app = window.PL_WURZEL || document.getElementById("app"), esc = (s) => PL.esc(s), APP = window.PL_APP || null;
   const SP = "planspiel-seite-1215";
   const merkLesen = () => { try { return JSON.parse(localStorage.getItem(SP) || "{}") || {}; } catch (e) { return {}; } };
   const merken = (o) => { try { localStorage.setItem(SP, JSON.stringify(Object.assign(merkLesen(), o))); } catch (e) { /* ohne Speicher */ } };
-  app.innerHTML = `<div class="pl"><header class="pl-kopf"><div class="pl-marke"><i>Z</i></div>
-<div class="pl-titel"><b>Der Zwilling als Stadt</b><span>Oben denkt der Zwilling · am Fluss arbeitet das Büro · auf der Insel macht der Mitarbeiter die Stunde · die Bahn ist der Weg der Stunde</span></div>
-<div class="pl-werk"><button class="pl-wk ich" data-auf="ich" aria-haspopup="dialog"></button><button class="pl-wk finden" data-auf="finden" aria-haspopup="dialog" aria-label="Alles finden"></button>
+  app.innerHTML = `<div class="pl${APP ? " pl-in-app" : ""}"><header class="pl-kopf">${APP ? `<div class="pl-titel"><small class="pl-eyebrow">Mein Zwilling · Planspiel</small><b>Dein Betrieb als Stadt</b><span class="pl-du"></span></div>` : `<div class="pl-marke"><i>Z</i></div>
+<div class="pl-titel"><b>Der Zwilling als Stadt</b><span>Oben denkt der Zwilling · am Fluss arbeitet das Büro · auf der Insel macht der Mitarbeiter die Stunde · die Bahn ist der Weg der Stunde</span></div>`}
+<div class="pl-werk">${APP ? "" : `<button class="pl-wk ich" data-auf="ich" aria-haspopup="dialog"></button>`}<button class="pl-wk finden" data-auf="finden" aria-haspopup="dialog" aria-label="Alles finden"></button>
 <span class="pl-wk-g"><button class="pl-wk rund" data-z="aus" aria-label="Kleiner">−</button><button class="pl-wk rund" data-z="ein" aria-label="Größer">+</button><button class="pl-wk breit" data-z="ganz">Ganze Stadt</button></span></div></header>
 <main class="pl-buehne"><div class="pl-karte" id="pl-buehne"></div>
 <section class="pl-start" hidden></section>
@@ -29,14 +30,15 @@
     await PL.start(); const M = PL.motor, A = PL.A; M.start();
     const K = PL.karte, B = PL.blatt, S = PL.spiel;
     const wurzel = $(".pl"), buehne = $(".pl-buehne"), tipp = $(".pl-tipp"), seite = $(".pl-seite"), blattEl = $(".pl-blatt"), frageEl = $(".pl-frage"), spielEl = $(".pl-spiel"), fragenEl = $(".pl-fragen"), sagenEl = $(".pl-sagen"), decke = $(".pl-decke"), startEl = $(".pl-start"), zeichen = $(".pl-zeichen");
-    let EINS = "", FRAGE = null, ICH = merkLesen().ich || "chefin", OFFEN = new Set(), DAUER = null, SUCHE = "", FINDEN = "", INDEX = null, sagenT = null, VON_KARTE = false;
+    let EINS = "", FRAGE = null, ICH = (APP && APP.profil) || merkLesen().ich || "chefin", OFFEN = new Set(), DAUER = null, SUCHE = "", FINDEN = "", INDEX = null, sagenT = null, VON_KARTE = false;
     const hat = (p) => !!p && PL.ORT.has(`prof.${p}`), offenKarte = () => !!B.id() || B.zeile() != null;
-    if (!hat(ICH) || ICH === "lohn") ICH = "chefin"; M.rolle(ICH);
+    if (APP) { if (!hat(ICH)) ICH = "chefin"; } else if (!hat(ICH) || ICH === "lohn") ICH = "chefin";
+    M.rolle(ICH);
     K.bauen(document.getElementById("pl-buehne")); B.bauen(blattEl); S.bauen(spielEl);
     try { K.zuege(S.dossiers()); } catch (e) { console.error(e); }
 
     // ---------- l'en-tête, les signes, les cinq questions ----------
-    const kopfMalen = () => { $(".pl-wk.ich").innerHTML = `${K.bild("person", 17)}<span>Ich bin: <b>${esc(PL.pname(ICH))}</b></span>`; $(".pl-wk.finden").innerHTML = `${K.bild("lupe", 17)}<span>Alles finden</span>`; };
+    const kopfMalen = () => { if ($(".pl-wk.ich")) $(".pl-wk.ich").innerHTML = `${K.bild("person", 17)}<span>Ich bin: <b>${esc(PL.pname(ICH))}</b></span>`; if ($(".pl-du")) $(".pl-du").textContent = `Du bist ${PL.pname(ICH)} · aus deiner Anmeldung`; $(".pl-wk.finden").innerHTML = `${K.bild("lupe", 17)}<span>Alles finden</span>`; };
     zeichen.querySelector("ul").innerHTML = [
       ['<i class="z-licht"></i>', "<b>Goldenes Licht</b> · eine Stunde"], ['<i class="z-zug"></i>', "<b>Kleiner Zug</b> · ein Dossier: ein Ablauf unterwegs"], ['<i class="z-signal"></i>', "<b>Licht zum Turm</b> · ein Signal"],
       [`<i class="z-blitz">${K.bild("blitz", 18)}</i>`, "<b>Blauer Blitz</b> · eine Störung"], ['<i class="z-karte"></i>', "<b>Karte</b> · eine Entscheidung für ein Profil"], [`<i class="z-hand">${K.bild("hand", 15)}</i>`, "<b>Goldene Hand</b> · der Zwilling handelt selbst"],
@@ -191,7 +193,7 @@
     const laeuftF = () => ["Was läuft?", "Der Zwilling bei der Arbeit", `${B.knopf(`${K.bild("spiel", 16)} Zusehen: der Zwilling arbeitet von allein`, { lauf: "1" }, "haupt breit")}<p class="pl-hinweis">Du siehst nacheinander, was im Betrieb passieren kann. Wie weit der Zwilling allein geht, bestimmt die Stufe hier unten.</p>${S.laeuft(F)}`];
     function platzF() {
       const id = `prof.${ICH}`, i = PL.info(id);
-      return ["Mein Platz", "Was bei mir passiert", `<div class="pl-ich" style="--f:${K.FARBE[ICH] || "#8FA6BC"}"><i></i><div><b>${esc(i.name)}</b><span>${esc(i.kurz || "")}</span></div>${B.knopf("ändern", { auf: "ich" }, "klein")}</div>${B.dran(ICH)}<p class="pl-satz">${esc(i.satz)}</p><div class="pl-liste">${spielZeile(`profil:${ICH}`, "Meinen Platz in der Stadt zeigen", "Schritt für Schritt")}<button class="pl-z" data-geh="${esc(id)}" data-reiter="stellen"><span>${M.darfStellen() ? "Was ich hier einstellen kann" : "Was hier eingestellt ist"}</span><em>${M.fuer(id).length} Einstellungen</em></button></div>${B.passiert(id, i, { ohneDran: true })}`];
+      return ["Mein Platz", "Was bei mir passiert", `<div class="pl-ich" style="--f:${K.FARBE[ICH] || "#8FA6BC"}"><i></i><div><b>${esc(i.name)}</b><span>${esc(i.kurz || "")}</span></div>${(APP ? "" : B.knopf("ändern", { auf: "ich" }, "klein"))}</div>${B.dran(ICH)}<p class="pl-satz">${esc(i.satz)}</p><div class="pl-liste">${spielZeile(`profil:${ICH}`, "Meinen Platz in der Stadt zeigen", "Schritt für Schritt")}<button class="pl-z" data-geh="${esc(id)}" data-reiter="stellen"><span>${M.darfStellen() ? "Was ich hier einstellen kann" : "Was hier eingestellt ist"}</span><em>${M.fuer(id).length} Einstellungen</em></button></div>${B.passiert(id, i, { ohneDran: true })}`];
     }
     function wennF() {
       const ev = A.stadt().konzept.ereignisse, T = [], k = M.ketteJetzt(), sz = PL.Z.SZENARIEN;
@@ -209,8 +211,8 @@
     function stellenF() {
       const S0 = M.katalog(), T = [], ges = M.eins("soll.gesamt"), sg = M.eins("selbst.global"), q = SUCHE.trim().toLowerCase(), V = M.MOTOR.v;
       const darf = M.darfStellen();
-      T.push(darf ? `<p class="pl-satz">Alles, was der Zwilling einstellen kann, stellst du am Ort in der Stadt ein: tippe ein Gebäude an und wähle „Einstellen“. Erst als Probe, dann mit „Ja“.</p><div class="pl-ich" style="--f:${K.FARBE[ICH] || "#8FA6BC"}"><i></i><div><b>Du stellst ein als: ${esc(PL.pname(ICH))}</b><span>Was du nicht darfst, sagt dir die Einstellung selbst.</span></div>${B.knopf("ändern", { auf: "ich" }, "klein")}</div>`
-        : `<p class="pl-nurlesen">${K.bild("schloss", 15)}<span>${esc(M.NUR_LEITUNG)} Du siehst hier alles, was eingestellt ist, am Ort, an dem es wirkt.</span></p><div class="pl-ich" style="--f:${K.FARBE[ICH] || "#8FA6BC"}"><i></i><div><b>Du siehst als: ${esc(PL.pname(ICH))}</b><span>Jedes Profil sieht die Einstellungen. Ändern können sie nur die Geschäftsführung und der Administrator.</span></div>${B.knopf("ändern", { auf: "ich" }, "klein")}</div>`);
+      T.push(darf ? `<p class="pl-satz">Alles, was der Zwilling einstellen kann, stellst du am Ort in der Stadt ein: tippe ein Gebäude an und wähle „Einstellen“. Erst als Probe, dann mit „Ja“.</p><div class="pl-ich" style="--f:${K.FARBE[ICH] || "#8FA6BC"}"><i></i><div><b>Du stellst ein als: ${esc(PL.pname(ICH))}</b><span>Was du nicht darfst, sagt dir die Einstellung selbst.</span></div>${(APP ? "" : B.knopf("ändern", { auf: "ich" }, "klein"))}</div>`
+        : `<p class="pl-nurlesen">${K.bild("schloss", 15)}<span>${esc(M.NUR_LEITUNG)} Du siehst hier alles, was eingestellt ist, am Ort, an dem es wirkt.</span></p><div class="pl-ich" style="--f:${K.FARBE[ICH] || "#8FA6BC"}"><i></i><div><b>Du siehst als: ${esc(PL.pname(ICH))}</b><span>Jedes Profil sieht die Einstellungen. Ändern können sie nur die Geschäftsführung und der Administrator.</span></div>${(APP ? "" : B.knopf("ändern", { auf: "ich" }, "klein"))}</div>`);
       if (ges) T.push(`<div class="pl-haupt"><p class="pl-haupt-k">Das Gesamt-Ziel: ein Wert für den ganzen Betrieb</p>${B.regler(ges)}</div>`);
       T.push(F("e1", "Das Ziel je Bahnhof", "die Bahn entlang", [2, 3, 4, 5, 6, 7].map((n) => M.eins(`soll.glied.${n}`)).filter(Boolean).map(B.regler).join(""), true));
       if (sg) T.push(`<div class="pl-haupt"><p class="pl-haupt-k">Wie selbstständig arbeitet dein Zwilling?</p>${B.regler(sg)}</div>`);
@@ -258,6 +260,7 @@
     }
     function deckeAuf(was) {
       decke.hidden = false;
+      if (was === "ich" && APP) return;
       if (was === "ich") { decke.innerHTML = ichHtml(); const an = decke.querySelector(".pl-ich-k.an") || decke.querySelector("button"); if (an) an.focus(); return; }
       decke.innerHTML = `<div class="pl-dialog finden" role="dialog" aria-modal="true" aria-label="Alles finden"><header><div><h2>Alles finden</h2><p>Jedes Ding der Stadt hat einen Namen. Tippe ein Wort.</p></div><button class="pl-zu" data-dzu="1" aria-label="Schließen">×</button></header><input class="pl-such gross" type="search" placeholder="Gebäude, Ablauf, Einstellung, Zeile …" value="${esc(FINDEN)}" aria-label="Suchen"><div class="pl-dialog-i pl-fund"></div></div>`;
       findenMalen(); const inp = decke.querySelector("input"); inp.focus(); try { inp.setSelectionRange(FINDEN.length, FINDEN.length); } catch (e) { /* */ }
@@ -301,15 +304,16 @@
     K.an("haus", (z) => { if (z.id) oeffne(z.id, null, { vonKarte: true }); else oeffneZeile(z.zeile, true); });
     K.an("leer", () => { if (S.aktiv()) return; if (offenKarte()) B.schliessen(); });
     document.addEventListener("keydown", (e) => {
+      if (!wurzel.isConnected) return;   // dans l'app : la page n'est pas affichée
       if (e.key === "Escape") { if (!decke.hidden) { deckeZu(); e.preventDefault(); return; } if (S.aktiv()) { S.ende(); e.preventDefault(); return; } if (offenKarte()) { B.schliessen(); e.preventDefault(); return; } if (FRAGE) { frage(null); e.preventDefault(); } return; }
       if (S.aktiv() && !/^(INPUT|TEXTAREA)$/.test((e.target.tagName || "")) && !(e.target.closest && e.target.closest("[data-schiene]")) && S.taste(e)) e.preventDefault();
     });
-    window.addEventListener("resize", () => einsatz());
+    window.addEventListener("resize", () => { if (wurzel.isConnected) einsatz(); });
 
     // ---------- départ ----------
     kopfMalen(); fragenMalen(); markenSetzen(); seiteZeigen(true);
     if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">Der Regelkreis</button></div>`; }
-    window.PL_SEITE = { frage, oeffne, oeffneZeile, bezuegeVon, dauerStart, ich: (p) => { if (p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
+    window.PL_SEITE = { frage, oeffne, oeffneZeile, bezuegeVon, dauerStart, ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
     window.PL_BEREIT = true;
   } catch (e) { console.error(e); app.textContent = `Fehler: ${e.message}`; }
 })();

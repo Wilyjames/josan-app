@@ -301,7 +301,7 @@ window.PL = (() => {
   // ---------- démarrage ----------
   async function start() {
     await A.laden();
-    try { const k = await fetch("katalog-1213.json").then((x) => (x.ok ? x.json() : null)); KAT = (k && k.zeilen) || []; } catch (e) { KAT = []; }
+    try { const k = window.PL_DATEI && window.PL_DATEI["katalog-1213.json"] ? window.PL_DATEI["katalog-1213.json"] : await fetch("katalog-1213.json").then((x) => (x.ok ? x.json() : null)); KAT = (k && k.zeilen) || []; } catch (e) { KAT = []; }
     CTX = { A, ZS: Z, S: { modus: "2d", profil: "Geschäftsführung", stufe: 1, szen: 0, schritt: -1 } };
     Z.plaetzeSammeln(CTX);
     // les lieux qui dépendent des données : profils, haltes, conditions, chantiers

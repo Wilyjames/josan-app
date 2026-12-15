@@ -1,0 +1,19 @@
+/* Planspiel 1215 · DANS L'APP (classe .pl-in-app, posée seulement quand window.PL_APP existe) — la mise en page du cadre.
+   Les couleurs du cadre sont reprises automatiquement aux jetons de l'app par scripts/planspiel-1215/app-bauen.mjs ;
+   ici : la place dans la page (plus de plein écran), l'en-tête en carte, la scène en carte. La ville ne change pas. */
+.pl.pl-in-app{position:relative;inset:auto;height:clamp(35rem,calc(100dvh - 11rem),62rem);display:grid;grid-template-rows:auto 1fr;gap:.75rem;background:transparent;color:var(--tinte);font-family:var(--jf,inherit)}
+.pl-in-app .pl-kopf{background:var(--flaeche);border:1px solid var(--linie);border-radius:1rem;padding:.875rem 1.125rem;box-shadow:none}
+.pl-in-app .pl-titel{display:flex;flex-direction:column;gap:.125rem}
+.pl-in-app .pl-titel b{font-size:1.25rem;line-height:1.2;color:var(--tinte);font-weight:800}
+.pl-in-app .pl-titel span{color:var(--tx-muted);font-size:.8125rem;white-space:normal}
+.pl-in-app .pl-eyebrow{font-size:.6875rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--akzent-tx,#6F5926)}
+.pl-in-app .pl-wk{border-radius:.75rem;border:1.5px solid var(--linie);background:var(--flaeche);color:var(--tinte);font-weight:700}
+.pl-in-app .pl-wk:hover{background:var(--flaeche-hoch)}
+.pl-in-app .pl-buehne{border-radius:1rem;border:1px solid var(--linie)}
+.pl-in-app .pl-fragen button.an,.pl-in-app .pl-fragen button[aria-pressed="true"],.pl-in-app .pl-reiter button.an{background:var(--akzent);color:var(--akzent-tinte,#221A08);box-shadow:none}
+.pl-in-app .pl-kn.haupt{background:linear-gradient(180deg,var(--akzent-weich-2,#D4BC85),var(--akzent));border-color:var(--akzent);color:var(--akzent-tinte,#221A08)}
+@media (max-width:47.5rem){.pl.pl-in-app{height:calc(100dvh - 8rem)}.pl-in-app .pl-kopf{padding:.75rem}.pl-in-app .pl-titel b{font-size:1.0625rem}}
+/* les variables de la maquette, dans le cadre seulement : elles prennent les valeurs de l'app (la scène garde les siennes) */
+.pl-in-app .pl-kopf,.pl-in-app .pl-seite,.pl-in-app .pl-spiel,.pl-in-app .pl-fragen,.pl-in-app .pl-decke,.pl-in-app .pl-start,.pl-in-app .pl-zeichen,.pl-in-app .pl-sagen,.pl-in-app .pl-tipp{
+--pl-tinte:var(--tinte);--text:var(--tx-body);--leise:var(--tx-muted);--matt:var(--tx-muted);--bg:var(--grund);--bg2:var(--flaeche);--fl:var(--flaeche);--fl2:var(--flaeche-hoch);--fl3:var(--flaeche-hoch);--glas:var(--flaeche);
+--ln:var(--linie);--ln2:var(--linie);--ln3:var(--linie);--ok:var(--st-ok);--wartet:var(--st-warn);--hakt:var(--st-gefahr);--stoer:var(--st-info);--stunde:var(--akzent);--grau:var(--tx-muted);--sch:0 .5rem 1.5rem rgba(20,25,34,.12);--sch2:0 .75rem 2rem rgba(20,25,34,.16);color:var(--tinte)}

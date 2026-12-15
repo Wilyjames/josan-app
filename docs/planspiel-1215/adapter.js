@@ -10,11 +10,13 @@ window.PlanspielAdapter = (() => {
   const zahl = (x) => (x == null ? null : Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 }));
   const std = (x) => (x == null ? "nicht gemessen" : `${zahl(x)} Std.`);
 
+  // dans l'app (window.PL_DATEI), les fichiers sont embarqués : aucun fetch, rien de public/
+  const holen = (f) => (window.PL_DATEI && Object.prototype.hasOwnProperty.call(window.PL_DATEI, f) ? Promise.resolve(window.PL_DATEI[f]) : fetch(f).then((x) => (x.ok ? x.json() : null)));
   async function laden() {
-    const [d, r, st, zr] = await Promise.all([fetch("daten.json").then((x) => x.json()), fetch("element-motor.json").then((x) => x.json()), fetch("stadt.json").then((x) => x.json()).catch(() => null), fetch("zahlen-register.json").then((x) => x.json()).catch(() => null)]);
+    const [d, r, st, zr] = await Promise.all([holen("daten.json"), holen("element-motor.json"), holen("stadt.json").catch(() => null), holen("zahlen-register.json").catch(() => null)]);
     D = d; R = r; ST = st; ZR = zr;
     // Katalog 1213 (1535 Zeilen, Wortlaut der Seed-Datei) : facultatif, la page marche sans lui
-    try { const k = await fetch("katalog-1213.json").then((x) => (x.ok ? x.json() : null)); if (k && k.zeilen) KZ = new Map(k.zeilen.map((z) => [z.id, z])); } catch { KZ = null; }
+    try { const k = await holen("katalog-1213.json"); if (k && k.zeilen) KZ = new Map(k.zeilen.map((z) => [z.id, z])); } catch { KZ = null; }
     return true;
   }
   const L = () => D.listen;
