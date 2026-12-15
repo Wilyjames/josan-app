@@ -1,0 +1,333 @@
+/* ============================================================
+   TEL-PREMIUM 1215 · T1 — COMPOSANTS PARTAGÉS au téléphone (≤ 40rem), sous html[data-tel-premium] seulement.
+   Classes de l'app visées (inventaire dans docs/tel-premium-1215/rapports/T1.md) :
+     Zentrale : .mainbar .mod-kopf* .sec .sec-h .sec-t .sec-b .card .kpis .kpi .kpi-row .kv .kl .btn .btn-prim .btn-ghost
+                .btn-dark .btn-mini .linkbtn .inp .lbl .hint .fns .empty .wchip .seg2 .modal-bg .modal .modal-h .modal-b
+                .mobbar (barre du bas) .drow
+     Mitarbeiter (ma-app) : .mx-top .mx-page .mx-card .mx-sec-h .mx-kpis .mx-kpi .mx-btn .mx-row .mx-seg .mx-tseg .mx-fld
+                .mx-sheet .mx-sh-h .mx-sh-b .mx-sh-f .mx-tabbar (barre du bas) ; .tabbar (repli MaSchlank)
+   Couleurs, tailles, espaces : uniquement les jetons --tp-* de basis.css. Spécificité : le préfixe html[data-tel-premium]
+   ajoute (0,1,1), ce qui passe devant les feuilles de la maison à une ou deux classes.
+   ============================================================ */
+@media (max-width: 40rem) {
+  /* ---------- Fond, texte, ancrage sous les barres sticky ---------- */
+  html[data-tel-premium] {
+    scroll-padding-top: var(--tp-sticky-abstand);
+    -webkit-text-size-adjust: 100%;
+  }
+  html[data-tel-premium] :is(h1, h2, h3, h4, .sec-t, .mx-sec-h, .mod-kopf-titel, .modal-h, .mx-sh-h, [id]) {
+    scroll-margin-top: var(--tp-sticky-abstand);
+  }
+  /* fin du gras : jamais au-delà de 600 */
+  html[data-tel-premium] :is(b, strong, th) {
+    font-weight: var(--tp-fw-titel);
+  }
+
+  /* ---------- Focus visible ---------- */
+  html[data-tel-premium] :is(a, button, input, textarea, summary, [role="button"], [role="tab"], [tabindex]):focus-visible {
+    outline: var(--tp-fokus);
+    outline-offset: var(--tp-fokus-abstand);
+    border-radius: var(--tp-r-klein);
+  }
+
+  /* ---------- En-tête / bandeau du haut compact (sticky qui ne cache pas les titres : voir scroll-margin) ---------- */
+  html[data-tel-premium] .mainbar {
+    min-height: var(--tp-kopf-hoehe);
+    padding-top: var(--tp-s2);
+    padding-bottom: var(--tp-s2);
+    padding-left: var(--tp-rand);
+    padding-right: var(--tp-rand);
+    gap: var(--tp-s2);
+    background: var(--tp-grund);
+    border-bottom: 1px solid var(--tp-linie-leise);
+  }
+  html[data-tel-premium] .mx-top {
+    gap: var(--tp-s3);
+    padding-left: var(--tp-rand);
+    padding-right: var(--tp-rand);
+    padding-bottom: var(--tp-s1);
+    background: var(--tp-grund);
+  }
+  html[data-tel-premium] .mx-top .mx-hi b,
+  html[data-tel-premium] .mod-kopf-titel {
+    font-size: var(--tp-fs-titel);
+    line-height: var(--tp-lh-titel);
+    font-weight: var(--tp-fw-titel);
+    color: var(--tp-tinte);
+    letter-spacing: 0;
+  }
+  html[data-tel-premium] .mx-top .mx-hi small,
+  html[data-tel-premium] :is(.mod-kopf-satz, .mod-kopf-ueber) {
+    font-size: var(--tp-fs-notiz);
+    line-height: var(--tp-lh-notiz);
+    font-weight: var(--tp-fw-text);
+    color: var(--tp-leise);
+  }
+
+  /* ---------- Page ---------- */
+  html[data-tel-premium] .mx-page {
+    padding-left: var(--tp-rand);
+    padding-right: var(--tp-rand);
+    gap: var(--tp-s4);
+  }
+
+  /* ---------- Cartes / sections ---------- */
+  html[data-tel-premium] :is(.sec, .mx-card, .card) {
+    background: var(--tp-flaeche);
+    border: 1px solid var(--tp-linie-leise);
+    border-radius: var(--tp-r-gross);
+    box-shadow: var(--tp-schatten);
+    color: var(--tp-tinte);
+  }
+  html[data-tel-premium] .sec {
+    margin-bottom: var(--tp-s4);
+  }
+  html[data-tel-premium] .mx-card {
+    padding: var(--tp-s4);
+  }
+  html[data-tel-premium] .sec-h {
+    background: var(--tp-flaeche);
+    border-bottom: 1px solid var(--tp-linie-leise);
+    color: var(--tp-tinte);
+    min-height: var(--tp-ziel);
+  }
+  html[data-tel-premium] .sec-t {
+    color: var(--tp-tinte);
+    font-size: var(--tp-fs-untertitel);
+    line-height: var(--tp-lh-titel);
+    font-weight: var(--tp-fw-titel);
+    letter-spacing: 0;
+    padding: var(--tp-s3) var(--tp-s4);
+  }
+  html[data-tel-premium] .sec-h .linkbtn {
+    color: var(--tp-gold-text);
+  }
+  html[data-tel-premium] .sec-b {
+    padding: var(--tp-s4);
+  }
+  html[data-tel-premium] .mx-sec-h {
+    padding: var(--tp-s4) var(--tp-s4) var(--tp-s2);
+    font-size: var(--tp-fs-untertitel);
+    line-height: var(--tp-lh-titel);
+    font-weight: var(--tp-fw-titel);
+    color: var(--tp-tinte);
+  }
+
+  /* ---------- Tuiles chiffrées : phrase sur 1–2 lignes, chiffre et libellé alignés ---------- */
+  html[data-tel-premium] :is(.kpis, .mx-kpis) {
+    gap: var(--tp-s3);
+  }
+  html[data-tel-premium] :is(.kpi, .mx-kpi) {
+    background: var(--tp-flaeche);
+    border: 1px solid var(--tp-linie-leise);
+    border-radius: var(--tp-r);
+    box-shadow: var(--tp-schatten);
+    padding: var(--tp-s3) var(--tp-s4);
+    min-width: 0;
+  }
+  html[data-tel-premium] .kpi-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--tp-s2);
+  }
+  html[data-tel-premium] :is(.kpi .kv, .mx-kpi > b) {
+    font-size: var(--tp-fs-zahl);
+    line-height: var(--tp-lh-titel);
+    font-weight: var(--tp-fw-titel);
+    font-variant-numeric: tabular-nums;
+    color: var(--tp-tinte);
+  }
+  html[data-tel-premium] :is(.kpi .kl, .mx-kpi > small, .mx-kpi > span) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--tp-fs-notiz);
+    line-height: var(--tp-lh-notiz);
+    font-weight: var(--tp-fw-text);
+    color: var(--tp-leise);
+    letter-spacing: var(--tp-ls-notiz);
+    text-transform: none;
+  }
+  html[data-tel-premium] .kpi .ka {
+    width: 0.1875rem;
+  }
+
+  /* ---------- Boutons : une action principale, pas pleine largeur, secondaires discrets ---------- */
+  html[data-tel-premium] :is(.btn, .btn-prim, .btn-ghost, .btn-dark, .mx-btn) {
+    min-height: var(--tp-ziel);
+    height: auto;
+    padding: var(--tp-s2) var(--tp-s4);
+    border-radius: var(--tp-r);
+    font-size: var(--tp-fs-text);
+    line-height: var(--tp-lh-titel);
+    font-weight: var(--tp-fw-mittel);
+    letter-spacing: 0;
+    max-width: 100%;
+  }
+  html[data-tel-premium] :is(.btn-prim, .mx-btn.gold) {
+    background: var(--tp-gold-text);
+    color: var(--tp-auf-gold);
+    border: 1px solid var(--tp-gold-text);
+    box-shadow: var(--tp-schatten);
+  }
+  html[data-tel-premium] .btn-prim {
+    width: auto;
+  }
+  html[data-tel-premium] .btn-ghost {
+    background: var(--tp-flaeche);
+    color: var(--tp-tinte);
+    border: 1px solid var(--tp-linie);
+    box-shadow: none;
+  }
+  html[data-tel-premium] .btn-mini {
+    min-height: var(--tp-ziel);
+    min-width: var(--tp-ziel);
+    border-radius: var(--tp-r-klein);
+    font-weight: var(--tp-fw-mittel);
+  }
+  /* liens secondaires = liens texte */
+  html[data-tel-premium] .linkbtn {
+    min-height: var(--tp-ziel);
+    font-size: var(--tp-fs-text);
+    font-weight: var(--tp-fw-mittel);
+    color: var(--tp-gold-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ---------- Listes ---------- */
+  html[data-tel-premium] :is(.mx-row, .drow) {
+    min-height: var(--tp-ziel);
+    padding-top: var(--tp-s3);
+    padding-bottom: var(--tp-s3);
+    gap: var(--tp-s3);
+    line-height: var(--tp-lh-text);
+  }
+  html[data-tel-premium] .mx-row {
+    padding-left: var(--tp-s4);
+    padding-right: var(--tp-s4);
+  }
+
+  /* ---------- Texte : notes, aides, puces ---------- */
+  html[data-tel-premium] :is(.hint, .fns, .empty) {
+    font-size: var(--tp-fs-notiz);
+    line-height: var(--tp-lh-notiz);
+    color: var(--tp-leise);
+    font-weight: var(--tp-fw-text);
+  }
+  html[data-tel-premium] .hint {
+    background: var(--tp-flaeche-2);
+    border-radius: var(--tp-r-klein);
+  }
+  html[data-tel-premium] .wchip {
+    font-weight: var(--tp-fw-titel);
+    letter-spacing: 0.02em;
+    border-radius: var(--tp-r-pille);
+  }
+
+  /* ---------- Champs ---------- */
+  html[data-tel-premium] .lbl {
+    font-size: var(--tp-fs-notiz);
+    line-height: var(--tp-lh-notiz);
+    font-weight: var(--tp-fw-mittel);
+    color: var(--tp-leise);
+    letter-spacing: var(--tp-ls-notiz);
+    text-transform: none;
+    margin: var(--tp-s2) 0 var(--tp-s1);
+  }
+  html[data-tel-premium] :is(.inp, .mx-fld input, .mx-fld textarea) {
+    min-height: var(--tp-ziel);
+    font-size: 1rem; /* 1rem : iOS ne zoome pas */
+    line-height: var(--tp-lh-text);
+    color: var(--tp-tinte);
+    background: var(--tp-flaeche-2);
+    border: 1px solid var(--tp-linie);
+    border-radius: var(--tp-r-klein);
+  }
+  html[data-tel-premium] .mx-fld {
+    gap: var(--tp-s1);
+    font-size: var(--tp-fs-notiz);
+    font-weight: var(--tp-fw-mittel);
+    color: var(--tp-leise);
+  }
+
+  /* ---------- Onglets / segments ---------- */
+  html[data-tel-premium] :is(.mx-seg, .mx-tseg, .seg2) {
+    gap: var(--tp-s1);
+    border-radius: var(--tp-r-pille);
+  }
+  html[data-tel-premium] :is(.mx-seg, .mx-tseg, .seg2) button,
+  html[data-tel-premium] [role="tab"] {
+    min-height: var(--tp-ziel);
+    padding: var(--tp-s2) var(--tp-s3);
+    font-size: var(--tp-fs-notiz);
+    font-weight: var(--tp-fw-mittel);
+  }
+
+  /* ---------- Dialogues et feuilles ---------- */
+  html[data-tel-premium] .modal {
+    background: var(--tp-flaeche);
+    color: var(--tp-tinte);
+    border-radius: var(--tp-r-gross);
+    box-shadow: var(--tp-schatten-hoch);
+  }
+  html[data-tel-premium] :is(.modal-h, .mx-sh-h) {
+    font-size: var(--tp-fs-titel);
+    line-height: var(--tp-lh-titel);
+    font-weight: var(--tp-fw-titel);
+    color: var(--tp-tinte);
+  }
+  html[data-tel-premium] .modal-b,
+  html[data-tel-premium] .mx-sh-b {
+    font-size: var(--tp-fs-text);
+    line-height: var(--tp-lh-text);
+  }
+  html[data-tel-premium] .mx-sheet {
+    background: var(--tp-flaeche);
+    border-radius: var(--tp-r-gross) var(--tp-r-gross) 0 0;
+    box-shadow: var(--tp-schatten-hoch);
+  }
+  html[data-tel-premium] .mx-sh-f {
+    gap: var(--tp-s2);
+    padding-left: var(--tp-s4);
+    padding-right: var(--tp-s4);
+  }
+
+  /* ---------- Barres du bas : Mitarbeiter (.mx-tabbar, .tabbar) et Zentrale (.mobbar), compactes ---------- */
+  html[data-tel-premium] :is(.mx-tabbar, .tabbar, .mobbar) {
+    background: var(--tp-flaeche);
+    border-top: 1px solid var(--tp-linie-leise);
+    box-shadow: none;
+  }
+  html[data-tel-premium] .mx-tabbar {
+    padding-top: var(--tp-s1);
+  }
+  html[data-tel-premium] :is(.mx-tabbar, .tabbar, .mobbar) button {
+    min-height: var(--tp-ziel);
+    gap: 0.125rem;
+    padding-top: var(--tp-s1);
+    padding-bottom: var(--tp-s1);
+    font-size: 0.6875rem; /* libellé de barre : 6 colonnes à 390, pas de coupe */
+    line-height: 1.2;
+    font-weight: var(--tp-fw-mittel);
+    color: var(--tp-leise);
+  }
+  html[data-tel-premium] .mx-tabbar button svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+  html[data-tel-premium] .mx-tabbar button[aria-current="page"],
+  html[data-tel-premium] .mobbar button.on {
+    color: var(--tp-tinte);
+  }
+  html[data-tel-premium] .mx-tabbar button[aria-current="page"] svg,
+  html[data-tel-premium] .mobbar button.on svg {
+    color: var(--tp-gold-text);
+  }
+  html[data-tel-premium] .mx-tabbar button[aria-current="page"]::before,
+  html[data-tel-premium] .mobbar button.on::before {
+    background: var(--tp-gold);
+  }
+}
