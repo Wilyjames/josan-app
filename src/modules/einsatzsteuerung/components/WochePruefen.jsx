@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { ZEILEN_STAND } from "../../../lib/zwilling/machbarkeit.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { wochePruefen, WOCHE_PRUEFEN_TEXT, zwillingWocheAn } from "../wochePruefen.js";
+import { wochePruefen, WOCHE_PRUEFEN_TEXT, zwillingWocheAn } from "../wochePruefen.js"; import WocheKonflikt1215 from "../wocheKonflikt1215.jsx";
 
 const STATUS_WORT = Object.freeze({
   [ZEILEN_STAND.GEDECKT]: "gedeckt",
@@ -30,7 +30,7 @@ export function WochePruefenErgebnis({ ergebnis }) {
   return (
     <div data-anker="zwilling.woche.ergebnis">
       <p className="kf-item-g" data-anker="zwilling.woche.summe">
-        <b>{e.posten}</b> {tt(e.posten === 1 ? "Posten offen" : "Posten offen")} · <b>{e.luecken}</b> {tt(e.luecken === 1 ? "Lücke" : "Lücken")}
+        <b>{e.posten}</b> {tt(e.posten === 1 ? "Posten offen" : "Posten offen")} · <b>{e.luecken}</b> {tt(e.luecken === 1 ? "Lücke" : "Lücken")}{e.fehlen != null ? <> · <b>{e.fehlen}</b> {tt(e.fehlen === 1 ? "Posten fehlt" : "Posten fehlen")}</> : null}
       </p>
       <ul className="jd-liste">
         {e.zeilen.map((z) => (
@@ -42,7 +42,7 @@ export function WochePruefenErgebnis({ ergebnis }) {
             <div className="kf-item-g">
               {tt("offen")} {z.offen} · {tt("fehlt")} {z.fehlt == null ? "—" : z.fehlt} · {tt("einsetzbar")} {z.mobilisierbar == null ? "—" : z.mobilisierbar}
               {z.zuBestaetigen ? <> · {tt("zu bestätigen")} {z.zuBestaetigen}</> : null}
-              {z.vorbehalt.length ? <> · {tt("nicht gelesen")}: {z.vorbehalt.map((q) => tt(q)).join(", ")}</> : null}
+              {z.vorbehalt.length ? <> · {tt("nicht gelesen")}: {z.vorbehalt.map((q) => tt(q)).join(", ")}</> : null}{z.zugeteilt || z.konflikt ? <WocheKonflikt1215 z={z} /> : null}
             </div>
           </li>
         ))}

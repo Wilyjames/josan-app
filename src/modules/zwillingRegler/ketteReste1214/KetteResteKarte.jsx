@@ -11,7 +11,7 @@
 //  (lundi dernier → aujourd'hui), dite en clair au-dessus : jamais présentée comme celle du curseur.
 //  Kit du Leitstand premium (zpl-karte, Teil, Marke), jetons --tbd-*, clair et sombre, 390 à 2560. Aucune donnée de paie.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KETTE_CSS, lw, stundenKlar } from "../leitstandPremium/lageHf1214.js"; import { ZeilenKnopf, schrittZiel, lnZiel } from "../premium/kachelHf1214.jsx";
 import { tt } from "../../../i18n.js";
 import { GLIEDER, frische, frischeText } from "../stundenKette.js";
 import { ketteAmpel } from "../conceptReste/ampel.js";
@@ -91,7 +91,7 @@ export function WirkungZeilen({ optionen = [] }) {
  * @param p.daten  la lecture du Leitstand ; p.kette / p.soll : sa chaîne et son Soll (période du curseur)
  * @param p.sk     bancs : la lecture de la StundenKette déjà faite (sinon useStundenKetteDaten la fait, comme la StundenKette)
  */
-export default function KetteResteKarte({ daten = null, faelle = [], heute = "", jetzt = new Date(), kette = null, soll = {}, sk = undefined }) {
+export default function KetteResteKarte({ daten = null, faelle = [], heute = "", jetzt = new Date(), kette = null, soll = {}, sk = undefined, onGehZu = undefined }) {
   useEngpassMelden(kette);   // #24 : le goulot du Soll commande aussi les listes des Abläufe (clé n3:q2_reste_1213 : sinon rien)
   const gelesen = useStundenKetteDaten(heute);
   const skDaten = useMitLnFakten(sk !== undefined ? sk : gelesen.daten);
@@ -106,55 +106,55 @@ export default function KetteResteKarte({ daten = null, faelle = [], heute = "",
   const st = g5 && g5.stufen ? g5.stufen : null;
   return (
     <section className="zpl-karte zkr4" aria-label={tt("Kette der Stunde im Detail")} data-anker="zwilling.leitstand.kette-reste">
-      <style>{KR_CSS}</style>
-      <Teil auge="Kette der Stunde" titel={tt("Ampel, Vertrag, LN-Schritte und Quellen")}
+      <style>{KR_CSS}</style>{hfTexteAn() ? <style>{KETTE_CSS}</style> : null}
+      <Teil auge="Kette der Stunde" titel={tt(lw("Ampel, Vertrag, LN-Schritte und Quellen"))}
         rechts={fr.stufe === "veraltet" ? <Marke ton="gefahr-leise" data-anker="zwilling.leitstand.kette-reste.veraltet">{tt("veraltet")}</Marke> : null} />
       <div className="zkr4-raster">
         <div className="zkr4-block zkr4-breit" data-anker="zwilling.leitstand.ampel">
-          <h4>{tt("Glieder gegen Soll")}</h4>
+          <h4>{tt(lw("Glieder gegen Soll"))}</h4>
           {f.gemessen.length ? (
-            <ul className="zkr4-feuer" aria-label={tt("Glieder gegen Soll")}>
+            <ul className="zkr4-feuer" aria-label={tt(lw("Glieder gegen Soll"))}>
               {f.gemessen.map(({ g, a }) => (
                 <li key={g.nr} className="zkr4-feu" data-feu={a.feu} data-glied={g.key} title={tt(FEU_WORT[a.feu])}>
-                  {g.nr}. {tt(g.label)} <b>{pz(a.anteil)}</b> / {tt("Soll")} {pz(a.soll)}
+                  {g.nr}. {tt(g.label)} <b>{pz(a.anteil)}</b>{hfTexteAn() ? <> ({tt(lw("Soll"))} {pz(a.soll)})</> : <> / {tt("Soll")} {pz(a.soll)}</>}{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={schrittZiel(g, a, onGehZu)} /> : null}
                 </li>
               ))}
             </ul>
-          ) : <p className="zkr4-leise">{tt("Noch kein Glied gegen ein Soll gemessen.")}</p>}
-          {f.ungemessen.length ? <p className="zkr4-leise">{tt("Nicht gemessen")}: {f.ungemessen.map((g) => `${g.nr}. ${tt(g.label)}`).join(", ")}</p> : null}
-          <p className="zkr4-leise">{tt("Grün: im Soll · Orange: knapp darunter · Rot: unter Soll.")}</p>
+          ) : <p className="zkr4-leise">{tt(lw("Noch kein Glied gegen ein Soll gemessen."))}</p>}
+          {f.ungemessen.length ? <p className="zkr4-leise">{tt(lw("Nicht gemessen"))}: {f.ungemessen.map((g) => `${g.nr}. ${tt(g.label)}`).join(", ")}</p> : null}
+          <p className="zkr4-leise">{tt(lw("Grün: im Soll · Orange: knapp darunter · Rot: unter Soll."))}</p>
         </div>
         {!skDaten ? <div className="zkr4-block zkr4-breit"><Skelett zeilen={3} /></div> : !w ? (
-          <div className="zkr4-block zkr4-breit"><p className="zkr4-leise" role="status">{tt("Der Wochenplan ist nicht gelesen — Vertrag, LN-Schritte und Quellen erscheinen, sobald er da ist.")}</p></div>
+          <div className="zkr4-block zkr4-breit"><p className="zkr4-leise" role="status">{tt(lw("Der Wochenplan ist nicht gelesen — Vertrag, LN-Schritte und Quellen erscheinen, sobald er da ist."))}</p></div>
         ) : (
           <>
-            <p className="zkr4-leise zkr4-breit" data-anker="zwilling.leitstand.kette-reste.zeitraum">{tt("Gemessen wie die Kette der Stunde")}: {z ? tt(z.text) : "—"} · {tt(wahrheitAn() ? standText(stand, jetzt) : frischeText(fr))}</p>
+            <p className="zkr4-leise zkr4-breit" data-anker="zwilling.leitstand.kette-reste.zeitraum">{tt(lw("Gemessen wie die Kette der Stunde"))}: {z ? tt(z.text) : "—"} · {tt(wahrheitAn() ? standText(stand, jetzt) : frischeText(fr))}</p>
             <div className="zkr4-block" data-anker="zwilling.leitstand.vertrag">
               {vz
-                ? <VertragListe g={{ nr: 1, vertrag: vz.zeilen }} mehr={vz.mehr != null ? vz.mehr : w.kette.mehr || 0} />
-                : <><h4>{tt("Soll je Projekt und Funktion")}</h4><p className="zkr4-leise">{tt("Kein Soll aus dem Vertrag gelesen — das erste Glied zählt mit dem Wochenplan.")}</p></>}
+                ? <VertragListe onGehZu={onGehZu} g={{ nr: 1, vertrag: vz.zeilen }} mehr={vz.mehr != null ? vz.mehr : w.kette.mehr || 0} />
+                : <><h4>{tt(lw("Soll je Projekt und Funktion"))}</h4><p className="zkr4-leise">{tt(lw("Kein Soll aus dem Vertrag gelesen — das erste Glied zählt mit dem Wochenplan."))}</p></>}
             </div>
             <div className="zkr4-block" data-anker="zwilling.leitstand.ln-schritte">
-              <h4>{tt("LN-Schritte")}</h4>
+              <h4>{tt(lw("LN-Schritte"))}</h4>
               {st && st.stufen && st.stufen.length ? (
                 <ul className="zkr4-liste">
-                  {st.stufen.map((x) => <li key={x.key} data-stufe={x.key}><span>{tt(x.label)}</span><b>{std(x.stunden)}</b></li>)}
+                  {st.stufen.map((x) => <li key={x.key} data-stufe={x.key}><span>{tt(lw(x.label))}</span><b>{hfTexteAn() ? stundenKlar(x.stunden) : std(x.stunden)}</b>{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={lnZiel(x, onGehZu)} /> : null}</li>)}
                 </ul>
               ) : <p className="zkr4-leise">{tt(st ? "Für diesen Zeitraum ist hier noch nichts erfasst." : "Die LN-Schritte sind nicht gemessen.")}</p>}
-              {st ? <p className="zkr4-leise">{tt("Quelle")}: {tt(st.quelle)}{st.stand ? ` · ${tt(standText(st.stand, jetzt))}` : ""}</p> : null}
+              {st ? <p className="zkr4-leise">{tt(lw("Quelle"))}: {tt(st.quelle)}{st.stand ? ` · ${tt(standText(st.stand, jetzt))}` : ""}</p> : null}
               <LnFaktenListe g={g5} />
             </div>
             <div className="zkr4-block zkr4-breit" data-anker="zwilling.leitstand.quellen">
-              <h4>{tt("Quelle und Stand je Glied")}</h4>
+              <h4>{tt(lw("Quelle und Stand je Glied"))}</h4>
               <ul className="zkr4-liste">
                 {w.kette.glieder.map((g) => (
                   <li key={g.nr} data-glied={g.key} {...(!g.quelle ? { "data-leer": "" } : {})}>
                     <span>{g.nr}. {tt(g.label)}</span>
-                    <b>{g.quelle ? tt(g.quelle) : tt("nicht gemessen")}</b>
+                    <b>{g.quelle ? tt(g.quelle) : tt(lw("nicht gemessen"))}</b>
                   </li>
                 ))}
               </ul>
-              {fr.stufe === "veraltet" ? <p className="zkr4-leise" role="status">{tt("Messung veraltet")} — {tt("keine sichere Zahl, bis neu gemessen wird.")}</p> : null}
+              {fr.stufe === "veraltet" ? <p className="zkr4-leise" role="status">{tt(lw("Messung veraltet"))} — {tt(lw("keine sichere Zahl, bis neu gemessen wird."))}</p> : null}
             </div>
           </>
         )}

@@ -95,6 +95,7 @@ export function abdeckungBefund1214({ abdeckung = null, oeffnen = null } = {}, {
         "Verfügbar: wer an dem Tag weder abwesend noch in Schulung ist, gültige Nachweise hat und arbeiten kann — je Person und Tag.",
         ...(aus.length ? [`Nicht verfügbar (Personen-Tage): ${aus.join(", ")}.`] : []),
         ...(w.unsicher ? [`Noch offen — weder verfügbar noch fehlend gezählt (Personen-Tage): ${uWarum.join(", ") || w.unsicher}.`] : []),
+        ...(w.geteilt ? [`Eine Person zählt je Tag nur einmal, auch wenn sie mehrere Funktionen kann (${personenTage(w.geteilt)} betroffen).`] : []),
         ...(fehlend.length ? [`Nicht gelesen: ${fehlend.join(", ")}.`] : []),
       ],
       ton, _w: w,

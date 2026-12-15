@@ -29,7 +29,7 @@ import {
 } from "../../../lib/zwilling/machbarkeit.js";
 import { MACHBARKEIT_WIRT_ANKER } from "../../../lib/zwilling/anker.js"; import LehrenNebenan from "../../zwillingRegler/r36/LehrenNebenan.jsx"; import { simulierenQ6, simKopie } from "../../zwillingRegler/leitstand/simulator.js"; import { q6An } from "../../zwillingRegler/q6/schalter.js";   // Z1 raccordement 6 (13.12) : clé zwilling:raccord_36_1213 (AUS : rien) · Q6 l.136 : le simulateur commun
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { useMaterial } from "../../material/hooks.js";
+import { useMaterial } from "../../material/hooks.js"; import { paarAn } from "../../../lib/zwilling/paar1215.js"; import { MaterialDoppelt1215, UkNaechte1215 } from "../machbarkeitPaar1215.jsx";
 import { unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository } from "../../unterkunft/repository.js";
 import { projekteRepository } from "../repository.js"; import { sollMaterialAusText, sollMaterialText } from "../eingabe.js";   // audit 11.11
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -150,10 +150,10 @@ export default function MachbarkeitPanel({
             <button className="btn-ghost sm" onClick={() => set({ funktionen: [...form.funktionen, { code: "", anzahl: "1" }] })}><PjPlus />{tt("Funktion")}</button>
           </div></div>
           <label title={tt("Material (Name: Menge, Komma)")}>{tt("Material")}
-            <input className="inp" placeholder="ATWS: 1" defaultValue={sollMaterialText(form.material)}
+            <input className="inp" placeholder="ATWS: 1" defaultValue={sollMaterialText(form.material)} key={paarAn() ? sollMaterialText(form.material) : undefined}
               /* audit 11.11 : « Kabel: 1,5 » — la virgule décimale n'est pas un séparateur (eingabe.js) ; la Menge reste un texte, vide = non dite */
               onBlur={(e) => set({ material: sollMaterialAusText(e.target.value)
-                .map((m) => ({ name: m.name, menge: m.menge == null ? "" : String(m.menge) })) })} /></label>
+                .map((m) => ({ name: m.name, menge: m.menge == null ? "" : String(m.menge) })) })} /></label>{paarAn() ? <MaterialDoppelt1215 material={form.material} onZusammen={(material) => set({ material })} /> : null}
           {codes.map((c) => (
             <label key={"fp" + c}>{tt("Fremdleistung €/Schicht")} · {c}
               <ZahlFeld className="inp" geld value={form.fremdPreise[c] ?? ""} placeholder={tt("Preis fehlt")}
@@ -304,15 +304,15 @@ function ZeileDetail({ z }) {
   if (z.art === "material") return (
     <div className="kf-liste">
       {z.positionen.map((p) => (
-        <div key={p.name} className="fns"><b>{p.name}</b>{p.menge != null ? ` × ${p.menge}` : ""}
+        <div key={p.name} className="fns"><b>{p.name}</b>{p.menge != null ? ` × ${p.menge}` : ""}{p.zusammengefasst ? <> · {tt("aus")} {p.zusammengefasst} {tt("Zeilen zusammengefasst")}</> : null}
           {p.text ? <> · {tt(p.text)}</> : null}
-          {p.naechte.filter((n) => !n.reicht).map((n) => <div key={n.iso}>{nachtKurz(n.iso)}: {tt("frei")} {n.frei}
+          {p.naechte.filter((n) => !n.reicht).map((n) => <div key={n.iso}>{nachtKurz(n.iso)}: {tt("frei")} {n.frei}{n.fehlt != null ? <> · {tt("fehlen")} {n.fehlt}</> : null}
             {n.anderswo.length ? " · " + n.anderswo.map((a) => a.baustelle).join(", ") : ""}</div>)}
         </div>))}
     </div>);
   if (z.art === "unterkunft") return z.angebot
     ? <div className="fns"><b>{z.angebot.name}</b>{z.angebot.preisProNacht != null ? ` · ${euro(z.angebot.preisProNacht)} / ${tt("Nacht")}` : ""}
-      {" · "}{z.angebot.gebucht ? tt("gebucht") : tt("nicht gebucht")}</div>
+      {" · "}{z.angebot.gebucht ? tt("gebucht") : tt("nicht gebucht")}{z.naechte1215 ? <UkNaechte1215 z={z} /> : null}</div>
     : null;
   if (z.art === "wirtschaft" && z.fehlt.length) return <div className="fns">{tt("Es fehlt")}: {z.fehlt.map((f) => tt(FELD_WORT[f] || f)).join(", ")}</div>;
   return null;

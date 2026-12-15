@@ -4,7 +4,7 @@
 //  la tendance, le filtre segmenté, le dépliable en une ligne, l'état vide / l'échec, le squelette de chargement.
 //  Textes en allemand ; ni <select> ni champ date.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KachelKnopf } from "./kachelKnopf1214.jsx";
 import { PREMIUM_CSS } from "./leitstandStil.js";
 import { signiert } from "./zahlen.js";
 
@@ -33,10 +33,10 @@ export function Held({ auge, satz, text = null, zahl, zahlText = null, zahlFuss 
 }
 
 /** Un chiffre clé. `ton` : gefahr | ok | nacht. */
-export function Kennzahl({ label, wert, fuss = null, ton = null, anker = null }) {
+export function Kennzahl({ label, wert, fuss = null, ton = null, anker = null, ziel = undefined }) {
   return (
     <li className="zpl-zahl" {...(ton ? { "data-ton": ton } : {})} {...(anker ? { "data-kennzahl": anker } : {})}>
-      <span>{tt(label)}</span><b>{wert}</b>{fuss ? <small>{fuss}</small> : null}
+      {ziel !== undefined && hfTexteAn() ? <KachelKnopf ziel={ziel} label={label} wert={wert} fuss={fuss} /> : <><span>{tt(label)}</span><b>{wert}</b>{fuss ? <small>{fuss}</small> : null}</>}
     </li>
   );
 }

@@ -25,7 +25,7 @@ import { zeileUnvollstaendig } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { funktionsCode } from "../../lib/funktionen.js";
-import { ZWILLING_WOCHE_SCHALTER, zwillingWocheAn } from "./zwillingWocheSchalter.js";
+import { ZWILLING_WOCHE_SCHALTER, zwillingWocheAn } from "./zwillingWocheSchalter.js"; import { paarAn, wocheGemeinsam } from "../../lib/zwilling/paar1215.js";
 
 /** L'interrupteur : read_from["smart.zwilling_woche"] = "an" (zwillingWocheSchalter.js). */
 export { ZWILLING_WOCHE_SCHALTER, zwillingWocheAn };
@@ -137,12 +137,12 @@ export function wochePruefen(q = {}) {
         fehlt: n ? n.fehlt : null, status: z.status,
         mobilisierbar: n ? n.mobilisierbar.length : null,
         zuBestaetigen: n ? n.unsicher.length : null,
-        vorbehalt: z.vorbehalt || [],
+        vorbehalt: z.vorbehalt || [], ...(paarAn() && n && n.kandidaten ? { _kandidaten: n.kandidaten, uhrzeit: p.uhrzeit } : {}),   // hotfix:machbarkeit_paar_1215
       });
     }
   }
-  return {
-    gelesen: true,
+  const paar = paarAn() ? wocheGemeinsam(zeilen, ZEILEN_STAND) : null; return {   // hotfix:machbarkeit_paar_1215 : un couplage commun par créneau, toutes fonctions et tous Kästen confondus
+    gelesen: true, ...(paar ? { fehlen: paar.fehlen } : {}),
     posten: posten.reduce((s, p) => s + p.offen.reduce((t, f) => t + f.anzahl, 0), 0),
     luecken: zeilen.filter((z) => z.status === ZEILEN_STAND.LUECKE).length,
     zeilen, schreibt: false,
