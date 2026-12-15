@@ -82,9 +82,6 @@
   html[data-tel-premium] .sec {
     margin-bottom: var(--tp-s4);
   }
-  html[data-tel-premium] .mx-card {
-    padding: var(--tp-s4);
-  }
   html[data-tel-premium] .sec-h {
     background: var(--tp-flaeche);
     border-bottom: 1px solid var(--tp-linie-leise);
@@ -125,9 +122,33 @@
     padding: var(--tp-s3) var(--tp-s4);
     min-width: 0;
   }
-  html[data-tel-premium] .kpi-row {
+  /* la maison pose une colonne sous 420px (!important) : chaque tuile devient une ligne compacte,
+     libellé à gauche (1–2 lignes), chiffre à droite, alignés au centre ; le reste de la tuile passe dessous */
+  html[data-tel-premium] .kpi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--tp-s3);
+  }
+  html[data-tel-premium] .kpi > * {
+    grid-column: 1 / -1;
+  }
+  html[data-tel-premium] .kpi > .kl {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+  html[data-tel-premium] .kpi .kv {
+    margin: 0;
+  }
+  html[data-tel-premium] .kpis {
+    margin-bottom: var(--tp-s4);
+  }
+  html[data-tel-premium] .kpi > .kpi-row {
+    grid-column: 2;
+    grid-row: 1;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--tp-s2);
   }
   html[data-tel-premium] :is(.kpi .kv, .mx-kpi > b) {
@@ -174,6 +195,14 @@
   html[data-tel-premium] .btn-prim {
     width: auto;
   }
+  /* pas pleine largeur sans raison ; dans le pied d'une feuille (deux actions côte à côte), parts égales */
+  html[data-tel-premium] .mx-btn.gold {
+    flex: 0 1 auto;
+    min-width: 8rem;
+  }
+  html[data-tel-premium] .mx-sh-f .mx-btn {
+    flex: 1 1 0;
+  }
   html[data-tel-premium] .btn-ghost {
     background: var(--tp-flaeche);
     color: var(--tp-tinte);
@@ -198,16 +227,15 @@
   }
 
   /* ---------- Listes ---------- */
-  html[data-tel-premium] :is(.mx-row, .drow) {
+  html[data-tel-premium] .mx-row {
     min-height: var(--tp-ziel);
-    padding-top: var(--tp-s3);
-    padding-bottom: var(--tp-s3);
     gap: var(--tp-s3);
     line-height: var(--tp-lh-text);
   }
-  html[data-tel-premium] .mx-row {
-    padding-left: var(--tp-s4);
-    padding-right: var(--tp-s4);
+  html[data-tel-premium] .drow {
+    padding-top: var(--tp-s2);
+    padding-bottom: var(--tp-s2);
+    line-height: var(--tp-lh-text);
   }
 
   /* ---------- Texte : notes, aides, puces ---------- */
@@ -273,6 +301,12 @@
     border-radius: var(--tp-r-gross);
     box-shadow: var(--tp-schatten-hoch);
   }
+  html[data-tel-premium] .modal-h {
+    background: var(--tp-flaeche);
+    background-image: none;
+    border-bottom: 1px solid var(--tp-linie-leise);
+    padding: var(--tp-s4);
+  }
   html[data-tel-premium] :is(.modal-h, .mx-sh-h) {
     font-size: var(--tp-fs-titel);
     line-height: var(--tp-lh-titel);
@@ -325,6 +359,9 @@
   html[data-tel-premium] .mx-tabbar button[aria-current="page"] svg,
   html[data-tel-premium] .mobbar button.on svg {
     color: var(--tp-gold-text);
+  }
+  html[data-tel-premium] .mx-tabbar button[aria-current="page"]::before {
+    top: calc(-1 * var(--tp-s1));
   }
   html[data-tel-premium] .mx-tabbar button[aria-current="page"]::before,
   html[data-tel-premium] .mobbar button.on::before {
