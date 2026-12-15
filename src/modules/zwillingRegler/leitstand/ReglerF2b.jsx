@@ -25,7 +25,7 @@ import { lernenMonat, querwirkung } from "./lernen.js";
 import { f2bLernenLeser, f2bZusatz } from "./szeneF2b.js";
 import { q6An } from "../q6/schalter.js";   // Q6 l.209 (HF3, fusion F2B) : effets mesurés par Stellschraube et rejeu sur 4 semaines (AUS : rien)
 import { wirkungGemessen } from "../q6/wirkung.js";
-import { WirktAuf } from "../q6/WirktAuf.jsx";
+import { WirktAuf } from "../q6/WirktAuf.jsx"; import { wirkungDatumAn } from "../q6/wirkungDatum.js"; import { QUER_WORTE, querStdSatz } from "../q6/WirktAufDatiert.jsx";
 import { HebelRejeu } from "../q6/HebelRejeu.jsx";
 import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213, fusion F2B) ; AUS : {}
 import { q2An } from "../q2/schalter.js"; import { sollDatum, sollDatumText } from "../q2/sollDatum.js";   // Z1 Q2 ligne 61 (fusion F2B)
@@ -163,10 +163,10 @@ export function GliederVoll({ daten, parameter = {}, lesen = null, zuFrist = () 
                 <div>{s.nieErreicht ? <ZpStatus stand="gefahr">{tt("nie erreicht")}</ZpStatus> : null}{s.vorschlag != null ? <ZpStatus stand="ok">{tt("enger möglich")}: {pz(s.vorschlag)} %</ZpStatus> : null}</div>
               ) : null}
               <div>
-                <p className="zp-marke" style={{ marginBottom: 6 }}>{tt("Wirkung auf die Glieder danach")}</p>
+                <p className="zp-marke" style={{ marginBottom: 6 }}>{tt(wirkungDatumAn() ? QUER_WORTE.f2bTitel : "Wirkung auf die Glieder danach")}</p>
                 {Object.keys(qw).length ? (
-                  <ul className="f2b-wirkung" aria-label={tt("Wirkung")} data-querwirkung={g.nr}>
-                    {Object.entries(qw).slice(0, 3).map(([j, t]) => <li key={j}><ZpStatus stand="info">+1 Std. → {tt(GLIEDER[Number(j) - 1].label)} +{zahl(t, 2)} Std.</ZpStatus></li>)}
+                  <ul className="f2b-wirkung" aria-label={tt(wirkungDatumAn() ? QUER_WORTE.f2bAria : "Wirkung")} data-querwirkung={g.nr}>
+                    {Object.entries(qw).slice(0, 3).map(([j, t]) => <li key={j}><ZpStatus stand="info">{wirkungDatumAn() ? querStdSatz(j, t, qw.wochen && qw.wochen[j]) : <>+1 Std. → {tt(GLIEDER[Number(j) - 1].label)} +{zahl(t, 2)} Std.</>}</ZpStatus></li>)}
                   </ul>
                 ) : g.nr === 7 ? <ZpStatus stand="info">{tt("letztes Glied — hier endet die Kette")}</ZpStatus> : <ZpStatus stand="ungemessen">{tt("nicht gemessen")}</ZpStatus>}
               </div>
