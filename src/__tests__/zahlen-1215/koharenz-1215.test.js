@@ -1,0 +1,75 @@
+// ============================================================
+//  Z · ZAHLEN 1215 — LA MÊME GRANDEUR SUR LA MÊME PÉRIODE DONNE LA MÊME VALEUR SUR TOUS LES ÉCRANS (K-01 … K-08).
+//  E2, E3, E6 : des valeurs différentes, mais l'écran dit pourquoi (fenêtre, définition) ou la clé hotfix:zahlen_1215 les
+//  aligne. E1 et E4 ne disent pas pourquoi : ils attendent leurs corrections (8 et 7) dans wartet-auf-korrektur.test.js. Registre : docs/zahlen/REGISTER-1215.json
+//  (« kohaerenz »). Clés du train, horloge figée (15.12.2026, 10:00 Berlin), UTC et Europe/Berlin. DONNÉES INVENTÉES.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { JETZT } from "./welt.js";
+
+let M;
+const w = async (id) => (await M.MESSEN[id]()).wert;
+beforeAll(async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(JETZT));
+  const ls = new Map();
+  vi.stubGlobal("localStorage", { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k),
+    key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; }, clear: () => ls.clear() });
+  M = await import("./_messen.js");
+  await M.karteSetzen("train");
+});
+afterAll(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+describe("Z · cohérence entre écrans (même grandeur, même période)", () => {
+  it("K-01 Beauftragt KW 49–50 : Kette = Ziele (base)", async () => {
+    expect((await w("Z-ZIE-01"))[2]).toBe(await w("Z-KET-01"));
+  }, 120000);
+  it("K-02 Lücke KW 49–50 : Kette = Ziele", async () => {
+    expect(await w("Z-ZIE-03")).toBe(await w("Z-KET-06"));
+  }, 120000);
+  it("K-03 Engpass KW 49–50 : Kette = Ziele (maillon et perte)", async () => {
+    expect(await w("Z-KET-07")).toBe("bestaetigt");
+    expect((await w("Z-ZIE-02"))).toEqual(["Bestätigt", (await w("Z-KET-03"))[1]]);
+  }, 120000);
+  it("K-04 Durchgeführt KW 49–50 : Kette = Ziele (fait et ouvert)", async () => {
+    const k = await w("Z-KET-04"), z = await w("Z-ZIE-05");
+    expect([z[0], z[2]]).toEqual([k[0], k[1]]);
+  }, 120000);
+  it("K-05 Lücke KW 50 : tuile Lage = Engpass sous Soll = Regelkreis = poids Einsatzleitung", async () => {
+    const l = (await w("Z-LEI-07"))[0];
+    expect(l).toBe(107.2);
+    expect((await w("Z-LEI-08"))[1]).toContain("107,2");
+    expect((await w("Z-REG-04"))[2]).toBe(l);
+    expect((await w("Z-LEI-10"))[1]).toBe(l);
+  }, 120000);
+  it("K-06 Beauftragt par semaine : Lage KW 50 + Lage KW 49 = Kette KW 49–50", async () => {
+    expect((await w("Z-LEI-02")) + (await w("Z-LEI-09"))[1]).toBeCloseTo(await w("Z-KET-01"), 6);
+  }, 120000);
+  it("K-07 ce qui manque en KW 52 : Machbarkeit (postes) = Abdeckung (personnes, un seul jour), quatre mondes", async () => {
+    for (const [mab, abd] of [["Z-MAB-01", "Z-ABD-01"], ["Z-MAB-02", "Z-ABD-02"], ["Z-MAB-03", "Z-ABD-03"], ["Z-MAB-04", "Z-ABD-04"]]) {
+      expect((await w(mab))[2], `${mab} = ${abd}`).toBe((await w(abd))[3]);
+    }
+  }, 120000);
+  it("K-08 Bedingungen : la tuile = chaque condition (8 Std.), jamais leur somme", async () => {
+    const t = (await w("Z-BED-01"))[0], [u, m] = await w("Z-BED-02");
+    expect([t, u, m]).toEqual([8, 8, 8]);
+  }, 120000);
+  it("E2 Engpass : Kette/Ziele « Bestätigt − 67,2 » (KW 49–50) — la Lage dit « unter seinem Soll : − 107,2 » et sa semaine", async () => {
+    const t = await M.lageText();
+    expect(t).toContain("„Durchgeführt“ liegt am weitesten unter seinem Soll: − 107,2 Std.");
+    expect(t).not.toContain("verliert die meisten Stunden");
+    expect(t).toContain("KW 50 · 07.12.–13.12.");
+    expect((await M.MESSEN["Z-KET-08"]()).wert).toMatch(/^KW 49–50/);
+  }, 120000);
+  it("E3 Lücke : Kette 87,2 (KW 49–50) contre Lage 107,2 (KW 50) — chaque écran dit sa fenêtre", async () => {
+    const t = await M.lageText();
+    expect(t).toMatch(/KW 50 · 07\.12\.–13\.12\./);
+    expect(t).toContain("Fehlende Stunden diese Woche");
+    expect((await M.MESSEN["Z-KET-08"]()).anzeige).toBe("Zeitraum: KW 49–50 · 30.11.–13.12.2026");
+  }, 120000);
+  it("E6 Lücke KW 50 sur la même page : jamais 107 et 107,2 ensemble", async () => {
+    const t = await M.lageText();
+    expect(t).toContain("107,2 Stunden");
+    expect(t).not.toMatch(/(^|[^\d,.])107 Stunden/);
+  }, 120000);
+});
