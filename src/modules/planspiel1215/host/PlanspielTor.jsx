@@ -35,9 +35,10 @@ const heuteIso = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
 
 /** Tout ce que la ville reçoit, depuis les lectures existantes (pur sauf l'appel de `laden`). */
 export async function appDatenLaden(app, profil, laden = quellenLesen) {
-  let quellen = null; try { quellen = await laden({ profil }); } catch { quellen = null; }
+  const heute = heuteIso();
+  let quellen = null; try { quellen = await laden({ profil, heute }); } catch { quellen = null; }
   const q = quellen || {};
-  const lesen = alleLesen(q, { profil, heute: heuteIso() });
+  const lesen = alleLesen(q, { profil, heute });
   const rechte = rechteAus(q, profil);
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
   app.werte = Object.keys(w).length ? w : null;

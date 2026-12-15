@@ -23,6 +23,7 @@ import { ablaufGesten, ablaufRepository } from "../../tagesbericht/ablaufReposit
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { ABLAEUFE_SCHLUESSEL } from "../lesen/ablaeufe.js";
+import { LESER_PLUS, readFromKarte } from "./quellenLeser.js";
 
 const sicher = (f) => Promise.resolve().then(f).then((r) => (r && !r.fehler && !istFehler(r) ? r : null), () => null);
 
@@ -33,17 +34,19 @@ export const LESER = Object.freeze({
   meinZwilling: () => (schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen()),
   dossiers: () => ablaufGesten.liste(),
   modelle: ({ profil } = {}) => (PLANSPIEL_LEITUNG.includes(profil) ? ablaufRepository.lesen() : null),
+  ...LESER_PLUS,   // O2–O4 : Leitstand, Eskalation, Drähte, Netz-Verlauf, Katalog-Verteilung, Ereignis-Starts
 });
 /** Les clés que les lecteurs demandent (lecture locale de la carte des clés, rien d'autre). */
 export const LESER_SCHALTER = Object.freeze([...ABLAEUFE_SCHLUESSEL]);
 
 /** Toutes les lectures en parallèle → { soll, regler, selbst, meinZwilling, dossiers, modelle, schalter, profilNamen } (null = pas lu). */
-export async function quellenLesen({ profil = null, leser = LESER, schalter = LESER_SCHALTER, an = schalterAn } = {}) {
+export async function quellenLesen({ profil = null, heute = "", leser = LESER, schalter = LESER_SCHALTER, an = schalterAn, karte = readFromKarte } = {}) {
   const namen = Object.keys(leser);
-  const werte = await Promise.all(namen.map((n) => sicher(() => leser[n]({ profil }))));
+  const werte = await Promise.all(namen.map((n) => sicher(() => leser[n]({ profil, heute }))));
   const aus = Object.fromEntries(namen.map((n, i) => [n, werte[i]]));
   try { aus.schalter = Object.fromEntries(schalter.map((k) => [k, an(k) === true])); } catch { aus.schalter = null; }
   aus.profilNamen = DROLE_LABEL;
+  try { aus.karte = karte(); } catch { aus.karte = null; }
   return aus;
 }
 

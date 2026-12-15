@@ -7,6 +7,10 @@
 // ============================================================
 import { schritteAus } from "./quellen.js";
 import { lesenAblaeufe } from "../lesen/ablaeufe.js";   // O1 fusionné (15.12.)
+import { lesenSignale } from "../lesen/signale.js";      // O2 fusionné (15.12.)
+import { lesenRegelkreis } from "../lesen/regelkreis.js"; // O3 fusionné (15.12.)
+import { lesenWasWaere } from "../lesen/wasWaere.js";     // O4 fusionné (15.12.)
+import { quellenFuer } from "./quellenLeser.js";
 
 const FAKTISCH = "faktisch";
 
@@ -21,17 +25,19 @@ export const lesenWasWaereFaktisch = () => ({ stand: FAKTISCH, eintraege: [], ni
 
 export const LESER_O = Object.freeze({
   ablaeufe: lesenAblaeufe,
-  signale: lesenSignaleFaktisch,
-  regelkreis: lesenRegelkreisFaktisch,
-  wasWaere: lesenWasWaereFaktisch,
+  signale: lesenSignale,
+  regelkreis: lesenRegelkreis,
+  wasWaere: lesenWasWaere,
 });
 
-/** Chaque lecteur sur les mêmes quellen ; un lecteur qui jette = tout « nicht gemessen » pour lui. */
-export function alleLesen(quellen, { profil, heute }, leser = LESER_O) {
+/** Chaque lecteur sur SES quellen (quellenFuer) ; un lecteur qui jette = tout « nicht gemessen » pour lui. */
+export function alleLesen(quellen, { profil, heute, versuche = [] }, leser = LESER_O) {
+  const q = quellen || {};
+  let je = {}; try { je = quellenFuer(q, { heute, karte: q.karte || null, versuche }); } catch { je = {}; }
   const aus = {};
   for (const [n, f] of Object.entries(leser)) {
     try {
-      const r = f(quellen || {}, { profil, heute });
+      const r = f(je[n] || q, { profil, heute });
       aus[n] = r && Array.isArray(r.eintraege) ? r : { stand: "fehler", eintraege: [], nichtGemessen: [n] };
     } catch { aus[n] = { stand: "fehler", eintraege: [], nichtGemessen: [n] }; }
   }
