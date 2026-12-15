@@ -3,7 +3,7 @@
 //  Clé absente ou ≠ "an" = AUS : « Mein Zwilling » d'hier, rien d'autre ne se monte, rien ne s'exécute.
 //  Fiche : docs/schalter/concept-planspiel-1215.md.
 // ============================================================
-import { schalterAn } from "../../lib/schalterKarte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js";
 
 export const PLANSPIEL_SCHALTER = "concept:planspiel_1215";
 // Les 15 profils du bureau (roles.js DROLE_ORDER + master) : chacun a son bâtiment dans la ville. Le Mitarbeiter : pas à l'étape 1.

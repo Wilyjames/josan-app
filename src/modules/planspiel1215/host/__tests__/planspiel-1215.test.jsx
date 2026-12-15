@@ -27,8 +27,8 @@ const KEY = "concept:planspiel_1215";
 const Gestern = (p) => h("div", { "data-anker": "mein-zwilling", "data-e": p && p.eingebettet ? "ja" : "nein" }, "Mein digitaler Zwilling");
 async function tor(karte, drole) {
   vi.resetModules();
-  (await import("../../../data/backendFlag.js"))._readFromFuerBank(karte);
-  (await import("../../../lib/schalterKarte.js")).schalterLeserSetzen(() => karte);
+  (await import("../../../../data/backendFlag.js"))._readFromFuerBank(karte);
+  (await import("../../../../lib/schalterKarte.js")).schalterLeserSetzen(() => karte);
   const { mitPlanspiel } = await import("../PlanspielTor.jsx");
   return mitPlanspiel(Gestern, { akteur: () => (drole ? { name: "Person A", drole } : null), starten: () => {} });
 }
@@ -100,7 +100,7 @@ describe("⑤ le module généré", () => {
 describe("⑥ profils et droits", () => {
   it("15 profils du bureau ; régler : chefin et master", async () => {
     const S = await import("../schalter.js");
-    const { DROLE_ORDER } = await import("../../../lib/roles.js");
+    const { DROLE_ORDER } = await import("../../../../lib/roles.js");
     expect([...S.PLANSPIEL_PROFILE].sort()).toEqual([...DROLE_ORDER, "master"].sort());
     expect([...S.PLANSPIEL_LEITUNG]).toEqual(["chefin", "master"]);
     expect(S.PLANSPIEL_SCHALTER).toBe(KEY);

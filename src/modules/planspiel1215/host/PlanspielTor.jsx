@@ -7,13 +7,13 @@
 //  fois par session ; ensuite son conteneur est rattaché ou détaché. Styles : préfixés sous .ps1215, posés une fois.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../i18n.js";
-import { verlaufAkteur } from "../../lib/verlauf.js";
+import { tt } from "../../../i18n.js";
+import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
 import { PS_CSS, planspielStarten } from "./planspiel.gen.js";
-import { tagesberichtRepository, istFehler } from "../tagesbericht/repository.js";
-import { schlangeSchirmeAn } from "../zwillingRegler/q2/useSchlange.js";
-import { meinZwillingProfilLesen } from "../zwillingRegler/q2/meinZwillingProfil.js";
+import { tagesberichtRepository, istFehler } from "../../tagesbericht/repository.js";
+import { schlangeSchirmeAn } from "../../zwillingRegler/q2/useSchlange.js";
+import { meinZwillingProfilLesen } from "../../zwillingRegler/q2/meinZwillingProfil.js";
 import { werteLesen as steuerungLesen } from "./werte.js";
 
 // Les pas ouverts de la personne : LA MÊME lecture serveur que « Mein Zwilling » (filtrée au serveur, ses droits) ;

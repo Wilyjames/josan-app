@@ -7,9 +7,9 @@
 //   · zwilling_regler_lesen .fristen    → frist.<art>.<element> (portée « firma » seulement : la valeur du Betrieb)
 //   · zwilling_selbststaendigkeit_lesen → selbst.global, selbst.bereich.<bereich>
 // ============================================================
-import { sollLesen } from "../zwillingRegler/stundenKetteLaden.js";
-import { reglerPorten } from "../zwillingRegler/etape7/stand.js";
-import { selbstPorten } from "../zwillingRegler/selbst/selbst.js";
+import { sollLesen } from "../../zwillingRegler/stundenKetteLaden.js";
+import { reglerPorten } from "../../zwillingRegler/etape7/stand.js";
+import { selbstPorten } from "../../zwillingRegler/selbst/selbst.js";
 
 const zahl = (x) => (x == null || x === "" || !Number.isFinite(Number(x)) ? null : Number(x));
 const prozent = (x) => { const n = zahl(x); return n == null ? null : Math.round(n * 1000) / 10; };

@@ -13,8 +13,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
-const SEITE = "/src/modules/planspiel1215/__tests__/browser/planspiel.html";
+const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
+const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
 let server, browser, basis;
 beforeAll(async () => {
   server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });

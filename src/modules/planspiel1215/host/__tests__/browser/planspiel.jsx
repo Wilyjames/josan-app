@@ -4,10 +4,10 @@
 //  ?an=1 : clé AN ; ?p=<profil> : le profil de la connexion ; ?dark=1 : sombre. DONNÉES INVENTÉES (l'Übungswelt de la ville).
 // ============================================================
 import { createRoot } from "react-dom/client";
-import { css } from "../../../../styles.js";
-import { setDemo } from "../../../../lib/storage.js";
-import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
-import { _readFromFuerBank } from "../../../../data/backendFlag.js";
+import { css } from "../../../../../styles.js";
+import { setDemo } from "../../../../../lib/storage.js";
+import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
+import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
 import { mitPlanspiel } from "../../PlanspielTor.jsx";
 
 const q = new URLSearchParams(location.search);
