@@ -10,7 +10,7 @@ import { frage } from "../../../lib/frage.js";
 import { zuordnungPeriodeFehler } from "../../fuhrpark/logic.js";
 import { periodeGrundKlaeren } from "../../fuhrpark/periodeGrund.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { fuhrparkLage, fuhrparkBefund } from "./fuhrparkZwilling.js";
+import { fuhrparkLage, fuhrparkBefund } from "./fuhrparkZwilling.js"; import { flotteTuev1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R6 (AUS : null)
 import ZwillingBefund from "./ZwillingBefund.jsx";
 import FuhrparkGeldPanel, { FUHRPARK_GELD_VIEWS } from "./FuhrparkGeldZwilling.jsx";   // F5b geld (13.12) : Eingänge, Fahrten, Kosten je Fahrzeug
 
@@ -35,7 +35,7 @@ export default function FuhrparkZwillingPanel({ view, fp, data, mitarbeiter, akt
     };
     let lage;
     try { lage = fuhrparkLage({ data, mitarbeiter: mitarbeiter || [], fp, heute: heute || heuteIso() }); } catch { lage = null; }
-    return { lage, view, uebernehmen, darf: !nurLesen };
+    return { lage, view, uebernehmen, darf: !nurLesen, flotte: flotteTuev1215(fp.fahrzeuge, heute || heuteIso()) };
   }, [ein, fp, data, mitarbeiter, akteur, toast, nurLesen, view, heute]);
   if (GELD_VIEWS.has(view)) return schalter ? <FuhrparkGeldPanel view={view} fp={fp} data={data} mitarbeiter={mitarbeiter} heute={heute} /> : null;
   if (!daten) return null;

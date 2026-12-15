@@ -18,7 +18,7 @@
 //  Aucun montant, aucune donnée de santé ; les destinataires d'une relance restent ceux du geste existant (anmahnen).
 // ============================================================
 
-const TAG = 86400000;
+import { lnSchonDa1215, lnTitel1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const TAG = 86400000;   // hotfix:chiffres_ressourcen_1215 R8
 const MIN_PROBEN = 3;
 const LN_DA = new Set(["hochgeladen", "digital", "whatsapp", "excel", "geprueft"]);
 
@@ -89,7 +89,7 @@ export function lnBefund({ liste = [], alle = null, heute = "", anmahnen = null,
       zeilen.push({ key: e.key, tag: wann, klein: "abgelehnt", wer: wo, was: e.kunde || "", grund: e.motiv ? `abgelehnt — ${e.motiv}` : "abgelehnt — neu einreichen", ton: "rot", rang: 0 });
       continue;
     }
-    if (da(e)) continue;
+    if (da(e) || lnSchonDa1215(e)) continue;
     const fehlt = vorVersandPruefen(e);
     if (fehlt.length && !postfach) {
       ergaenzen++;
@@ -116,7 +116,7 @@ export function lnBefund({ liste = [], alle = null, heute = "", anmahnen = null,
   const titel = postfach
     ? (nachfassen ? `${nachfassen} erwartete${nachfassen === 1 ? "r LN ist" : " LN sind"} überfällig — jetzt nachfassen` : erwartet ? `${erwartet} LN erwartet, noch im üblichen Zeitraum` : "Kein erwarteter LN offen")
     : (ergaenzen + abgelehnt ? `${ergaenzen + abgelehnt} LN vor dem Versand zu klären` : nachfassen ? `${nachfassen} LN jetzt nachfassen` : "Alle LN geprüft und im Zeitplan");
-  return {
+  return lnTitel1215({
     titel,
     ruhig: !zeilen.length,
     ruhigText: postfach ? "Alle erwarteten Leistungsnachweise sind da" : "Alle Leistungsnachweise dieser Woche sind da oder geprüft",
@@ -135,5 +135,5 @@ export function lnBefund({ liste = [], alle = null, heute = "", anmahnen = null,
     aktion: typeof anmahnen === "function"
       ? { text: nachfassen ? `Fehlende LN anmahnen (${nachfassen} überfällig)` : "Fehlende LN anmahnen", anker: "zwilling.ln-anmahnen", grund: !darf ? "Kein Schreibrecht für Leistungsnachweise." : !nachfassen ? "Noch kein LN überfällig — der Zwilling meldet den richtigen Zeitpunkt." : "", los: anmahnen }
       : null,
-  };
+  });
 }

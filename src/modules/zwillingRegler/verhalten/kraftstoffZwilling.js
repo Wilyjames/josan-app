@@ -19,7 +19,7 @@
 //     domicile, détours) ; sans elle → « ohne Begründung ».
 //   · Tankbeleg : un Beleg plus élevé que le montant versé (+10 %) est une anomalie.
 // ============================================================
-const r2 = (n) => Math.round((+n || 0) * 100) / 100;
+import { kraftstoffBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const r2 = (n) => Math.round((+n || 0) * 100) / 100;   // hotfix:chiffres_ressourcen_1215 R3 (AUS : le Befund tel quel)
 const eur = (n) => `${r2(n).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 export const STANDARD_SCHWELLE = 10;
@@ -54,15 +54,15 @@ export function anfrageGegenPlan(a, fahrten = [], schwelle = STANDARD_SCHWELLE) 
 }
 
 /** Le Befund du Leitstand Kraftstoff (profil principal « kraftstoff » seulement — l'appelant le garantit). */
-export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent = null, zuLexoffice = null, fahrzeugVerbrauch = [] } = {}) {
+export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent = null, zuLexoffice = null, fahrzeugVerbrauch = [], lexofficeZahl = null } = {}) {
   const schwelle = +schwelleProzent > 0 ? +schwelleProzent : STANDARD_SCHWELLE;
   const fahrten = (Array.isArray(wochen) ? wochen : []).flatMap((w) => ((w && w.zeilen) || []).flatMap((z) => z.fahrten || []));
   const zeilen = [];
-  let passt = 0, begruendet = 0, ohne = 0, beleg = 0, geprueft = 0;
+  let passt = 0, begruendet = 0, ohne = 0, beleg = 0, geprueft = 0; const mx = { eingereicht: 0, vergleichbar: 0, ohnePlan: 0, belegZu: new Set() };   // R3 : ce qui a été mesuré (lu seulement sous la clé)
   for (const a of Array.isArray(anfragen) ? anfragen : []) {
     if (!a || a.geloescht) continue;
     if (a.status === "eingereicht") {
-      const v = anfrageGegenPlan(a, fahrten, schwelle);
+      const v = anfrageGegenPlan(a, fahrten, schwelle); mx.eingereicht++; if (v.stand === "ohnePlan") mx.ohnePlan++; else mx.vergleichbar++;
       if (v.stand === "passt") { passt++; continue; }
       if (v.stand !== "abweichung") continue;
       const mit = !!v.begruendung;
@@ -78,7 +78,7 @@ export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent =
     const b = a.beleg || null;
     const gezahlt = a.transaktion && a.transaktion.betrag != null ? +a.transaktion.betrag : a.betragFreigegeben != null ? +a.betragFreigegeben : null;
     if (b && b.belegBetrag != null && gezahlt > 0 && +b.belegBetrag > gezahlt * 1.1) {
-      beleg++;
+      beleg++; if (b.status === "geprueft" || b.status === "ok" || a.status === "abgeschlossen") mx.belegZu.add(`${a.id}|b`);
       zeilen.push({ key: `${a.id}|b`, tag: "Beleg", klein: "über Auszahlung", wer: a.name || "Mitarbeiter", was: (a.schichtInfo && a.schichtInfo.baustelle) || "", grund: `Tankbeleg ${eur(b.belegBetrag)} bei ${eur(gezahlt)} ausgezahlt`, ton: "orange", rang: 2 });
     }
     if (b && (b.status === "geprueft" || b.status === "ok") && !a.lexofficeVoucherId) geprueft++;
@@ -97,7 +97,7 @@ export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent =
       ton: "orange", rang: 3 });
   }
   zeilen.sort((x, y) => x.rang - y.rang);
-  return {
+  return kraftstoffBefund1215({
     titel: ohne ? `${ohne} ${ohne === 1 ? "Anfrage weicht" : "Anfragen weichen"} ohne Begründung vom geplanten Weg ab` : begruendet ? `${begruendet} ${begruendet === 1 ? "Abweichung ist" : "Abweichungen sind"} begründet — zur Entscheidung` : beleg ? `${beleg} Tankbeleg${beleg === 1 ? "" : "e"} über der Auszahlung` : fzAuff ? `${fzAuff} ${fzAuff === 1 ? "Fahrzeug verbraucht" : "Fahrzeuge verbrauchen"} auffällig anders als geplant` : "Alle offenen Anfragen passen zum geplanten Weg",
     ruhig: !zeilen.length,
     ruhigText: passt ? `${passt} offene ${passt === 1 ? "Anfrage passt" : "Anfragen passen"} zum geplanten Weg — nichts zu begründen` : "Keine offene Anfrage weicht vom geplanten Weg ab",
@@ -110,7 +110,7 @@ export function kraftstoffBefund({ anfragen = [], wochen = [], schwelleProzent =
     zeilen,
     listeLabel: "Anfragen gegen den geplanten Weg",
     aktion: geprueft && typeof zuLexoffice === "function" ? { text: `${geprueft} geprüfte Belege an Lexoffice`, anker: "zwilling.kf-lexoffice", los: zuLexoffice } : null,
-  };
+  }, { ...mx, lexofficeZahl, fzGemessen: (Array.isArray(fahrzeugVerbrauch) ? fahrzeugVerbrauch : []).some((z) => z && z.istVerbrauch != null && z.sollVerbrauch > 0) });
 }
 
 /** Pour la Kraftstoff-Anfrage du Mitarbeiter (SA demande) : le montant du trajet planifié et l'écart à justifier. */

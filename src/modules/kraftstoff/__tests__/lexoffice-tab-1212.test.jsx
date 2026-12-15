@@ -105,6 +105,8 @@ describe("① la clé", () => {
 // Les paires ajoutées (texte d'aujourd'hui → texte d'hier) : les retirer rend le fichier d'hier, au md5 près.
 const PAARE = {
   "../components/KraftstoffLeitstand.jsx": { md5: "23823be293ececa15f2c537c825edaf4", paare: [
+    // REPRISE 15.12 (hotfix:chiffres_ressourcen_1215, R3) : le chiffre du Reiter passé au Zwilling, retiré d'abord.
+    [' lexofficeZahl={lxTab ? lxZahl : null} />', " />"],
     // N4 (13.12, fix:kein_falscher_null_1213) : paires ajoutées après le lot Lexoffice, retirées d'abord.
     ["import { keinFalscherNullAn } from \"../../../lib/keinFalscherNull.js\"; import NichtGelesenZustand from \"../../../components/NichtGelesenZustand.jsx\"; ", ""],
     [" const kfLeer = keinFalscherNullAn() && lt.gelesen === false;   // N4 (13.12, fix:kein_falscher_null_1213) : anfragen non lues ou en cours = aucun compte, l'écran le dit", ""],

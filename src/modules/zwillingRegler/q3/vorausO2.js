@@ -9,7 +9,7 @@
 //  Une source non lue est « nicht gemessen », jamais zéro.
 // ============================================================
 import { dayDate, isoDay, isoWeek } from "../../../lib/dates.js";
-import { euro } from "../../../lib/format.js"; import { lesbarAn, teilweiseText } from "../../../lib/hotfixLesbar1215.js"; import { nennerAn, machbarkeitNenner, nennerKachel } from "../../../lib/hotfixAbdeckungNenner1215.js"; import { kraftstoffUnbekannt, nullFahrten } from "../../../lib/lesbarZahlen1215.js";
+import { euro } from "../../../lib/format.js"; import { lesbarAn, teilweiseText } from "../../../lib/hotfixLesbar1215.js"; import { nennerAn, machbarkeitNenner, nennerKachel } from "../../../lib/hotfixAbdeckungNenner1215.js"; import { kraftstoffUnbekannt, nullFahrten } from "../../../lib/lesbarZahlen1215.js"; import { kraftstoffKachel1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R1
 
 export const NICHT_GEMESSEN = "nicht_gemessen";
 
@@ -71,7 +71,7 @@ export function machbarkeitKachel(w) {
 }
 export function kraftstoffKachel(w) {
   if (!w.gemessen) return { wert: "–", fuss: "nicht gemessen", ton: "grau" };
-  if (!w.fahrten) return { wert: "0 km", fuss: "keine Fahrt im Plan", ton: "ok" }; if (lesbarAn()) { const u = kraftstoffUnbekannt(w); if (u) return u; }   // hotfix:lesbar_1215 (K9, R54) : des montants manquent → « unbekannt », jamais 0,00 €
+  if (!w.fahrten) return { wert: "0 km", fuss: "keine Fahrt im Plan", ton: "ok" }; if (lesbarAn()) { const u = kraftstoffUnbekannt(w); if (u) return kraftstoffKachel1215(u, w); }   // hotfix:lesbar_1215 (K9, R54) : des montants manquent → « unbekannt », jamais 0,00 €
   const eur = w.eur != null && !w.preisFehlt ? euro(w.eur) : null;
   const teile = [`${zahl(w.km, 0)} km`];
   if (w.liter != null) teile.push(`${zahl(w.liter, 0)} l`);

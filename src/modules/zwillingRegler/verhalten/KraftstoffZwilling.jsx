@@ -18,14 +18,14 @@ import ZwillingBefund from "./ZwillingBefund.jsx";
 
 export const KRAFTSTOFF_PROFIL = "kraftstoff";
 
-function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter, preisEurL, zuLexoffice }) {
+function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter, preisEurL, zuLexoffice, lexofficeZahl = null }) {
   const vw = useVerbrauchsWochen({ weeks: weeks || [], mitarbeiter: mitarbeiter || [], preisEurL, anfragen: anfragen || [], enabled: true });
   const daten = useMemo(() => {
     if (!vw.wochen) return null;
     let fahrzeugVerbrauch;
     try { fahrzeugVerbrauch = echterVerbrauch({ anfragen: anfragen || [], transaktionen: transaktionen || [] }, { preisEurL, fahrzeuge: fahrzeuge || [] }); } catch { fahrzeugVerbrauch = []; }
-    return { anfragen: anfragen || [], wochen: vw.wochen, schwelleProzent: vw.regeln && vw.regeln.schwelleProzent, zuLexoffice, fahrzeugVerbrauch };
-  }, [vw.wochen, vw.regeln, anfragen, transaktionen, fahrzeuge, preisEurL, zuLexoffice]);
+    return { anfragen: anfragen || [], wochen: vw.wochen, schwelleProzent: vw.regeln && vw.regeln.schwelleProzent, zuLexoffice, fahrzeugVerbrauch, lexofficeZahl };   // hotfix:chiffres_ressourcen_1215 R3 : le chiffre du Reiter Lexoffice (lu seulement sous la clé)
+  }, [vw.wochen, vw.regeln, anfragen, transaktionen, fahrzeuge, preisEurL, zuLexoffice, lexofficeZahl]);
   return <ZwillingBefund an bereit={!!daten && !vw.fehler} rechne={kraftstoffBefund} daten={daten} ueber="Zwilling · Kraftstoff" anker="zwilling.kraftstoff" />;
 }
 
@@ -36,9 +36,9 @@ export function kraftstoffPanelSichtbar(drole, an = undefined) {
 }
 
 /** Le Leitstand Kraftstoff : profil principal « kraftstoff » seulement (`drole`). */
-export default function KraftstoffZwillingPanel({ drole = "", anfragen, transaktionen = null, fahrzeuge = null, weeks, mitarbeiter, preisEurL = null, zuLexoffice = null, an = undefined }) {
+export default function KraftstoffZwillingPanel({ drole = "", anfragen, transaktionen = null, fahrzeuge = null, weeks, mitarbeiter, preisEurL = null, zuLexoffice = null, lexofficeZahl = null, an = undefined }) {
   if (!kraftstoffPanelSichtbar(drole, an)) return null;
-  return <LeitstandInnen anfragen={anfragen} transaktionen={transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={zuLexoffice} />;
+  return <LeitstandInnen anfragen={anfragen} transaktionen={transaktionen} fahrzeuge={fahrzeuge} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} zuLexoffice={zuLexoffice} lexofficeZahl={lexofficeZahl} />;
 }
 
 function HinweisInnen({ me, name, sd, schichtId, vorschlag }) {

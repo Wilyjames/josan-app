@@ -14,7 +14,7 @@
 //   · l'assurance : un véhicule dont l'assurance finit avant une Schicht planifiée.
 //  Les vues du Fuhrpark choisissent ce qu'elles montrent (Führerschein, TÜV, Schaden, Versicherung, tout).
 // ============================================================
-import { fahrzeugBedarf, BEDARF_MOTIVE } from "../../fuhrpark/planBedarf.js";
+import { fahrzeugBedarf, BEDARF_MOTIVE } from "../../fuhrpark/planBedarf.js"; import { fuhrparkBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R6
 
 const WOCHEN = 8;
 const RANG = ["schaden", "fahrzeug_gesperrt", "tuev", "fuehrerschein", "versicherung", "kein_fahrzeug", "plaetze", "unbekannt"];
@@ -93,7 +93,7 @@ const SICHT = Object.freeze({
 const TON = { schaden: "rot", tuev: "rot", fuehrerschein: "rot", fahrzeug_gesperrt: "rot", versicherung: "orange", kein_fahrzeug: "orange", plaetze: "orange", unbekannt: "info" };
 
 /** Le Befund d'une vue du Fuhrpark. `uebernehmen(b, v)` : le geste existant (zuordnenPeriode), ou null. */
-export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null, darf = true } = {}) {
+export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null, darf = true, flotte = null } = {}) {
   const nur = SICHT[view] || null;
   const liste = lage.filter((b) => !nur || b.motive.some((m) => nur.includes(m)));
   const zahl = (ms) => liste.filter((b) => b.motive.some((m) => ms.includes(m))).length;
@@ -113,7 +113,7 @@ export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null
     };
   });
   const sicht = { fzfuehrerschein: "Führerscheine gegen die künftigen Schichten", fzwartung: "TÜV gegen die künftigen Schichten", fzversicherung: "Versicherungen gegen die künftigen Schichten" }[view];
-  return {
+  return fuhrparkBefund1215({
     titel: liste.length ? `${liste.length} ${liste.length === 1 ? "Fahrt braucht" : "Fahrten brauchen"} eine Entscheidung vor der Schicht` : "Alle geplanten Fahrten der nächsten 8 Wochen sind gedeckt",
     ruhig: !liste.length,
     ruhigText: sicht ? `${sicht}: nichts läuft vor einer geplanten Schicht ab` : "Alle geplanten Fahrten der nächsten 8 Wochen haben ein fahrbereites Fahrzeug",
@@ -128,5 +128,5 @@ export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null
     aktion: erst && typeof uebernehmen === "function"
       ? { text: `Vorschlag übernehmen: ${erst.vorschlaege[0].kennzeichen || "Fahrzeug"} → ${erst.name}`, anker: "zwilling.fz-vorschlag", grund: darf ? "" : "Nur-Lese-Zugriff auf den Fuhrpark.", los: () => uebernehmen(erst, erst.vorschlaege[0]) }
       : null,
-  };
+  }, liste, view, flotte);
 }
