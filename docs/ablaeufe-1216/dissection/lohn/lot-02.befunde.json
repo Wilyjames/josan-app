@@ -1,0 +1,2377 @@
+{
+ "lot": 2,
+ "ablaeufe": [
+  {
+   "id": "DL.lohn.bueroStundenErfassen",
+   "titel_de": "Buero-Stunden Tag fuer Tag erfassen, korrigieren, in den Papierkorb legen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager traegt einen Buero-Tag ein (Formular Buero-Tag erfassen) oder korrigiert/loescht eine Zeile.",
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:442"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Keine Erkennung: Buero-Stunden entstehen nur aus Eingabe. Ein Signal 'Buero-Tag ohne Eintrag' (Werktag im Vertrag ohne state:buero-Zeile und ohne Abwesenheit) fehlt; Grundlage waere kalenderVorschlag."
+   },
+   "signal": {
+    "name": "buero_erfasst (Verlauf)",
+    "beleg": "src/modules/lohn/buero.js:313"
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:661",
+     "schutz": "lohn.buero.freigabeSperre",
+     "nr": 1,
+     "geste": "lohn.bueroEintragen",
+     "titel_de": "Buero-Tag erfassen (Rueckfragen, Sendeschluessel, Porte eintragen)",
+     "beleg": "src/modules/lohn/buero.js:219",
+     "schreibt": "state:buero (sSet) + Verlauf buero_erfasst",
+     "profil": "lohn",
+     "rechtZeile": "src/lib/roles.js:1250",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: Rueckfragen (ueber 10 h, Mitternacht, Doppeltag) bereiten die Eingabe vor, schlagen aber keinen Tag vor.",
+      "3": "Der Lohnmanager klickt Erfassen und bestaetigt die Rueckfragen; die Porte schreibt die Zeile ungeprueft.",
+      "4": "Regler ohne Wirkung: kein Code traegt einen Buero-Tag selbst ein; der Zwilling duerfte nach Vertrag nur Vorschlaege schreiben (geprueft bleibt menschlich).",
+      "5": "Regler ohne Wirkung: kein Lernen aus wiederkehrenden Mustern (z. B. feste Buerotage)."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:444",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/BueroTab.jsx:102"
+     }
+    },
+    {
+     "auch": [
+      "mitarbeiter (Glocke)"
+     ],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:798",
+     "schutz": "lohn.buero.pflichtgrund",
+     "nr": 2,
+     "geste": "lohn.bueroBearbeiten",
+     "titel_de": "Buero-Zeile korrigieren (Pflichtgrund, Haken faellt, Glocke an MA)",
+     "beleg": "src/modules/lohn/buero.js:390",
+     "schreibt": "state:buero + Verlauf buero_bearbeitet + Glocke ma:<id> buero_pruefung",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/buero.js:393",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Nur nach Klick 'Korrektur speichern' mit Pflichtgrund.",
+      "4": "Regler ohne Wirkung: keine selbststaendige Korrektur (Geld eines MA aendert sich).",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:802",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/buero.js:392"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:751",
+     "schutz": "lohn.buero.pflichtgrund",
+     "nr": 3,
+     "geste": "lohn.bueroLoeschen",
+     "titel_de": "Buero-Zeile in den Papierkorb (Pflichtgrund; Halbtag-Urlaub zurueck)",
+     "beleg": "src/modules/lohn/buero.js:323",
+     "schreibt": "state:buero (geloescht) + Verlauf buero_geloescht; bei Quelle ausnahme urlaubStornieren",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/buero.js:328",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "frage() mit Gefahr und Pflichtgrund, dann Porte loeschen.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:759",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/buero.js:338"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:840",
+     "schutz": null,
+     "nr": 4,
+     "geste": "lohn.bueroWiederherstellen",
+     "titel_de": "Buero-Zeile aus dem Papierkorb zurueckholen",
+     "beleg": "src/modules/lohn/buero.js:353",
+     "schreibt": "state:buero + Verlauf buero_wiederhergestellt",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/buero.js:354",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Klick Wiederherstellen.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:841",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/buero.js:354"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "buero_erfasst / buero_bearbeitet (Verlauf)",
+    "beleg": "src/modules/lohn/buero.js:440"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.bueroStundenPruefen",
+     "anschluss_de": "Nach dem Erfassen eine Kachel 'x Buero-Zeilen warten auf Pruefung' an eine zweite Person (Vier-Augen) senden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.bueroMonatUebernehmen",
+   "titel_de": "Buero-Monat per Kalender uebernehmen (nach Vertrag, Ausnahmen per Klick)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager oeffnet den Monatskalender eines Buero-MA; der Kalender schlaegt jeden Werktag nach Vertrag vor.",
+    "beleg": "src/modules/lohn/components/BueroKalender.jsx:129"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/bueroKalender.js:176",
+    "fehlt_de": "Die Vorschlagsrechnung laeuft nur beim Oeffnen des Schirms. Ein Monatsende-Signal (frist_cron am letzten Werktag) fuer jeden Buero-MA mit Kondition fehlt."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroKalender.jsx:336",
+     "schutz": null,
+     "nr": 1,
+     "geste": "lohn.bueroKalenderVorschlag",
+     "titel_de": "Monatsvorschlag rechnen (Soll/Tag, Feiertage, genehmigte Antraege)",
+     "beleg": "src/modules/lohn/bueroKalender.js:176",
+     "schreibt": "nichts (rein)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/BueroTab.jsx:102",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Der Kalender zeigt den Vorschlag je Tag mit Quelle; nichts wird geschrieben.",
+      "3": "Ausnahmen per Klick (Pflichtgrund fuer unbezahlt/sonstiges).",
+      "4": "Regler ohne Wirkung: kein Code rechnet den Vorschlag ohne geoeffneten Schirm.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/lohn/components/BueroKalender.jsx:133",
+      "3": "src/modules/lohn/components/BueroKalender.jsx:172",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/BueroKalender.jsx:155"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroKalender.jsx:426",
+     "schutz": "lohn.buero.freigabeSperre",
+     "nr": 2,
+     "geste": "lohn.bueroMonatUebernehmen",
+     "titel_de": "Monat uebernehmen: neue Tage ueber eintragen schreiben",
+     "beleg": "src/modules/lohn/components/BueroKalender.jsx:222",
+     "schreibt": "state:buero (je Tag oder Sammelsendung) + Verlauf buero_erfasst",
+     "profil": "lohn",
+     "rechtZeile": "src/lib/roles.js:1250",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Bestaetigungsdialog 'Monat uebernehmen?', dann eintragen je Tag (Zeilen bleiben ungeprueft).",
+      "4": "Regler ohne Wirkung: kein Code uebernimmt den Monat selbst; denkbar am Monatsende fuer Tage nach Vertrag ohne Ausnahme, weiter ungeprueft.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroKalender.jsx:249",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/BueroKalender.jsx:160"
+     }
+    },
+    {
+     "auch": [
+      "verwaltung"
+     ],
+     "schirm": null,
+     "schutz": null,
+     "nr": 3,
+     "geste": "lohn.urlaubHalbtagVerbuchen",
+     "titel_de": "Halben Urlaubstag ins Urlaubskonto buchen",
+     "beleg": "src/modules/lohn/bueroUrlaubHalbtag.js:230",
+     "schreibt": "Urlaubskonto (verwaltungRepository.urlaubVerbuchen, halb)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/verwaltung/repository.js:2190",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Laeuft automatisch im Anschluss an Monat uebernehmen (nur unter verwaltung:urlaub_saisie_fest).",
+      "4": "Regler ohne Wirkung: nur als Folge der Stufe-3-Geste; kein eigener Ausloeser.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroKalender.jsx:258",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/bueroUrlaubHalbtag.js:231"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "Toast 'Monat uebernommen' (kein Verlauf-Signal des Ganzen)",
+    "beleg": "src/modules/lohn/components/BueroKalender.jsx:266"
+   },
+   "weiter": [
+    "DL.lohn.bueroStundenErfassen"
+   ],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.bueroStundenPruefen",
+     "anschluss_de": "Nach der Uebernahme die neuen Zeilen einer zweiten Person zur Pruefung vorlegen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "geerbt",
+    "beleg": "src/modules/lohn/components/BueroKalender.jsx:258"
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.bueroStundenPruefen",
+   "titel_de": "Buero-Stunden pruefen (Haken setzen, Monat pruefen, Pruefung aufheben)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Eine Buero-Zeile ohne Haken liegt in state:buero (nach eintragen oder Monat uebernehmen).",
+    "beleg": "src/modules/lohn/buero.js:312"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/buero.js:1168",
+    "fehlt_de": "bueroOffeneEintraege zaehlt nur am Schirm; kein Signal/keine Glocke an die pruefende zweite Person."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [
+      "mitarbeiter (Glocke)"
+     ],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:724",
+     "schutz": "lohn.buero.vierAugen",
+     "nr": 1,
+     "geste": "lohn.bueroPruefen",
+     "titel_de": "Eine Zeile validieren (Vier-Augen, Freigabe-Sperre)",
+     "beleg": "src/modules/lohn/buero.js:467",
+     "schreibt": "state:buero geprueft + Verlauf buero_geprueft + Glocke ma:<id>",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/buero.js:491",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Klick Validieren durch eine andere Person als den Erfasser.",
+      "4": "Regler ohne Wirkung: keine Selbstpruefung: Validierung macht Stunden zahlbar.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:730",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/buero.js:491"
+     }
+    },
+    {
+     "auch": [
+      "mitarbeiter (Glocke)"
+     ],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:915",
+     "schutz": "lohn.buero.vierAugen",
+     "nr": 2,
+     "geste": "lohn.bueroMonatPruefen",
+     "titel_de": "Alle offenen Zeilen des Monats validieren",
+     "beleg": "src/modules/lohn/buero.js:523",
+     "schreibt": "state:buero (Haken je Zeile) + Verlauf buero_monat_geprueft + Glocke je MA",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/buero.js:904",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Klick 'Alle Eintraege des Monats validieren'; Zeilen des Klickenden bleiben offen.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:916",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/buero.js:904"
+     }
+    },
+    {
+     "auch": [
+      "mitarbeiter (Glocke)"
+     ],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:713",
+     "schutz": "lohn.buero.pflichtgrund",
+     "nr": 3,
+     "geste": "lohn.bueroPruefungAufheben",
+     "titel_de": "Validierung zuruecknehmen (Pflichtgrund, Glocke)",
+     "beleg": "src/modules/lohn/buero.js:586",
+     "schreibt": "state:buero (gepruefetZurueck) + Verlauf buero_pruefung_aufgehoben + Glocke ma:<id>",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/buero.js:588",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Klick Zuruecknehmen mit Pflichtgrund.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:715",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/buero.js:587"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "Glocke buero_geprueft an ma:<id>",
+    "beleg": "src/modules/lohn/buero.js:512"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.bueroMonatSchliessen",
+     "anschluss_de": "Sind alle Zeilen geprueft (bueroOffeneEintraege leer), dem Lohnmanager 'Buero-Monat schliessbar' melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "DL.lohn.bueroMonatSchliessen",
+   "titel_de": "Buero-Monat schliessen (Photo) und wieder oeffnen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager schliesst den Buero-Monat (alle Zeilen geprueft).",
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:924"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/components/BueroTab.jsx:350",
+    "fehlt_de": "Der Monatswechsel ist kein Ausloeser: kein frist_cron meldet 'Buero-Monat M noch offen'."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [
+      "chefin (Glocke, ohne lohn:glocken_nur_lohn)"
+     ],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:924",
+     "schutz": "lohn.katalog.paie",
+     "nr": 1,
+     "geste": "lohn.bueroMonatSchliessen",
+     "titel_de": "Monat schliessen: Photo bueroSchnappschuss, Verriegelung, Glocke",
+     "beleg": "src/modules/lohn/buero.js:710",
+     "schreibt": "state:bueroabschluss + Verlauf buero_monat_geschlossen + Glocke dispo:lohn (und dispo:chefin)",
+     "profil": "lohn",
+     "rechtZeile": "src/lib/roles.js:1142",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "frage() mit Gefahr und Wort SCHLIESSEN; Knopf gesperrt solange offene Zeilen.",
+      "4": "Regler ohne Wirkung: kein selbststaendiges Schliessen (unumkehrbar ohne Grund, Geld wird eingefroren).",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:946",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/buero.js:711"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:896",
+     "schutz": "lohn.buero.pflichtgrund",
+     "nr": 2,
+     "geste": "lohn.bueroMonatOeffnen",
+     "titel_de": "Buero-Monat wieder oeffnen (Pflichtgrund, Glocke)",
+     "beleg": "src/modules/lohn/buero.js:836",
+     "schreibt": "state:bueroabschluss status offen + Verlauf buero_monat_geoeffnet + Glocke",
+     "profil": "lohn",
+     "rechtZeile": "src/lib/roles.js:1142",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Grund eingeben, frage() bestaetigen.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:898",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/buero.js:837"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "Glocke buero_monat_geschlossen",
+    "beleg": "src/modules/lohn/buero.js:818"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.bueroDatevExport",
+     "anschluss_de": "Nach dem Schliessen den DATEV-Buero-Export vorbereiten (Stufe 2) bzw. nach Ja erzeugen (Stufe 3)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "DL.lohn.bueroDatevExport",
+   "titel_de": "DATEV-Export Buero erzeugen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Klick auf 'DATEV (Buero)'.",
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:518"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Kein Anschluss an das Ende von DL.lohn.bueroMonatSchliessen."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:549",
+     "schutz": "lohn.buero.exportOhneSatz",
+     "nr": 1,
+     "geste": "lohn.bueroDatevExportieren",
+     "titel_de": "Prueflisten (DATEV-PNr., ohne Stundenlohn), Vermerk, Datei, Verlauf",
+     "beleg": "src/modules/lohn/components/BueroTab.jsx:527",
+     "schreibt": "Datei (dateiAusgeben) + Verlauf export_datev",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/BueroTab.jsx:140",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Klick; offener Monat fragt vorher (unter buero:datev_vermerk_monat).",
+      "4": "Regler ohne Wirkung: kein Code exportiert selbst.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:538",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/BueroTab.jsx:524"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "export_datev (Verlauf)",
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:545"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Steuerberater-Uebergabe (katalog monatsabschluss_lohn Schritt steuer)",
+     "anschluss_de": "Nach dem Export die Uebergabe an die Buchhaltung/Steuer als Folgeschritt melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "DL.lohn.bueroKonditionSetzen",
+   "titel_de": "Buero-Konditionen (Fixgehalt, Soll, Stundenlohn) setzen oder entfernen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager speichert Konditionen in der Karte Buero-Konditionen oder im Formular Buero-Personal.",
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:451"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Kein Signal fuer Buero-MA ohne Kondition (bueroOhneSatzPruefliste wirkt erst beim Export)."
+   },
+   "signal": {
+    "name": "buero_kondition (Verlauf)",
+    "beleg": "src/modules/lohn/buero.js:656"
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:588",
+     "schutz": "lohn.buero.monatGeschlossen",
+     "nr": 1,
+     "geste": "lohn.bueroKonditionSetzen",
+     "titel_de": "Fixgehalt/Soll in state:buerokonfig (Monat offen)",
+     "beleg": "src/modules/lohn/buero.js:648",
+     "schreibt": "state:buerokonfig + Verlauf buero_kondition",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/buero.js:904",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Klick Speichern.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:454",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/buero.js:651"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:138",
+     "schutz": null,
+     "nr": 2,
+     "geste": "lohn.bueroKonditionenSetzen",
+     "titel_de": "Stundenlohn als datierte Kondition plus Soll ab erstem offenen Monat",
+     "beleg": "src/modules/lohn/bueroPersonal.js:221",
+     "schreibt": "Lohn-Konditionen (lohnRepository.konditionenSetzen) + state:buerokonfig",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/bueroPersonal.js:174",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Formular Buero-Personal speichern.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:138",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/bueroPersonal.js:222"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:593",
+     "schutz": "lohn.buero.pflichtgrund",
+     "nr": 3,
+     "geste": "lohn.bueroKonditionEntfernen",
+     "titel_de": "Kondition entfernen (Pflichtgrund)",
+     "beleg": "src/modules/lohn/buero.js:686",
+     "schreibt": "state:buerokonfig + Verlauf buero_kondition_entfernt",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/buero.js:904",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "frage() mit Pflichtgrund.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroTab.jsx:493",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/buero.js:688"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "buero_kondition / buero_kondition_entfernt (Verlauf)",
+    "beleg": "src/modules/lohn/buero.js:697"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.bueroMonatUebernehmen",
+     "anschluss_de": "Neues Soll/Tag sollte den Kalendervorschlag des laufenden Monats neu anstossen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.bueroPersonalPflegen",
+   "titel_de": "Buero-Personal anlegen, aendern, austreten, weich loeschen, wiederherstellen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:121"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/bueroPersonal.js:105",
+    "fehlt_de": "Ein neues Dispo-Profil (state:dispoprofiles) erzeugt kein Signal 'Fiche/Kondition fehlt'; ein gesetzter Austritt loest keine Schlussabrechnung aus."
+   },
+   "signal": {
+    "name": "mitarbeiter_angelegt / mitarbeiter_geaendert (Verlauf, Domaene stammdaten)",
+    "beleg": "src/modules/lohn/bueroPersonal.js:278"
+   },
+   "schritte": [
+    {
+     "auch": [
+      "verwaltung",
+      "chefin",
+      "master"
+     ],
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:190",
+     "schutz": null,
+     "nr": 1,
+     "geste": "lohn.bueroPersonAnlegen",
+     "titel_de": "Fiche anlegen, danach Konditionen",
+     "beleg": "src/modules/lohn/bueroPersonal.js:252",
+     "schreibt": "app:stammdaten (mutiere ficheAnhaengen) + Verlauf",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/bueroPersonal.js:151",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Formular Anlegen.",
+      "4": "Regler ohne Wirkung: keine Automatik (ein Dispo-Profil koennte sofort eine leere Fiche erhalten).",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:128",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/bueroPersonal.js:253"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:286",
+     "schutz": null,
+     "nr": 2,
+     "geste": "lohn.bueroFicheAendern",
+     "titel_de": "Fiche-Felder aendern (inkl. Austritt, Urlaubsanspruch, nicht abrechnen)",
+     "beleg": "src/modules/lohn/bueroPersonal.js:297",
+     "schreibt": "app:stammdaten + Verlauf je Feld (+ Urlaubskonto unter verwaltung:urlaub_saisie_fest)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/bueroPersonal.js:157",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Speichern oder Austreten.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:152",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/bueroPersonal.js:300"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:297",
+     "schutz": "lohn.buero.pflichtgrund",
+     "nr": 3,
+     "geste": "lohn.bueroPersonLoeschen",
+     "titel_de": "Weich loeschen (Marke geloescht, Pflichtgrund)",
+     "beleg": "src/modules/lohn/bueroPersonal.js:379",
+     "schreibt": "app:stammdaten (geloescht-Marke) + Verlauf buero_fiche_geloescht",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/bueroPersonal.js:372",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Loeschen bestaetigen mit Grund.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:166",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/bueroPersonal.js:383"
+     }
+    },
+    {
+     "auch": [
+      "master"
+     ],
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:238",
+     "schutz": null,
+     "nr": 4,
+     "geste": "lohn.bueroPersonWiederherstellen",
+     "titel_de": "Geloeschte Fiche wiederherstellen (nur master/chefin)",
+     "beleg": "src/modules/lohn/bueroPersonal.js:411",
+     "schreibt": "app:stammdaten + Verlauf buero_fiche_wiederhergestellt",
+     "profil": "chefin",
+     "rechtZeile": "src/modules/lohn/bueroPersonal.js:364",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Klick Wiederherstellen.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:177",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/bueroPersonal.js:414"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "buero_fiche_geloescht / mitarbeiter_geaendert (Verlauf)",
+    "beleg": "src/modules/lohn/bueroPersonal.js:397"
+   },
+   "weiter": [
+    "DL.lohn.bueroKonditionSetzen"
+   ],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.bueroMonatSchliessen",
+     "anschluss_de": "Ein gesetzter Austritt sollte den letzten Buero-Monat der Person zur Abrechnung/Schliessung vormerken."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "geerbt",
+    "beleg": "src/modules/lohn/bueroPersonal.js:283"
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.einsatzbereichUmstellen",
+   "titel_de": "Baustellen-MA mit Buero-Stunden als Buero-Personal fuehren (Einsatzbereich umstellen)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ein als Baustelle gefuehrter MA hat Zeilen in state:buero.",
+    "beleg": "src/modules/lohn/components/EinsatzbereichFeld.jsx:201"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/components/EinsatzbereichFeld.jsx:201",
+    "fehlt_de": "Die Erkennung (bueroHinweisKandidaten) laeuft nur beim Rendern des Buero-Tabs; kein Signal ausserhalb des Schirms."
+   },
+   "signal": {
+    "name": "einsatzbereich_geaendert (Verlauf)",
+    "beleg": "src/modules/lohn/bueroPersonal.js:203"
+   },
+   "schritte": [
+    {
+     "auch": [
+      "verwaltung (mitarbeiter.write)"
+     ],
+     "schirm": "src/modules/lohn/components/EinsatzbereichFeld.jsx:219",
+     "schutz": null,
+     "nr": 1,
+     "geste": "lohn.einsatzbereichSetzen",
+     "titel_de": "Einsatzbereich Baustelle <-> Buero ab Datum umstellen",
+     "beleg": "src/modules/lohn/bueroPersonal.js:197",
+     "schreibt": "app:stammdaten (Fiche) + Verlauf einsatzbereich_geaendert",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/bueroPersonal.js:159",
+     "stufen": {
+      "1": "Hinweis 'haben Buero-Stunden, werden als Baustelle gefuehrt' am Buero-Tab.",
+      "2": "Knopf 'als Buero-Personal fuehren' je Kandidat (vorbereitet, nicht ausgefuehrt).",
+      "3": "Klick fuehrt einsatzbereichSetzen aus (verweigert bei geschlossenem Lohnmonat).",
+      "4": "Regler ohne Wirkung: kein Code stellt selbst um (Kommentar: KEINE automatische Umstellung).",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/components/EinsatzbereichFeld.jsx:215",
+      "2": "src/modules/lohn/components/EinsatzbereichFeld.jsx:219",
+      "3": "src/modules/lohn/components/EinsatzbereichFeld.jsx:207",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/EinsatzbereichFeld.jsx:203"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "einsatzbereich_geaendert (Verlauf)",
+    "beleg": "src/modules/lohn/bueroPersonal.js:203"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.bueroKonditionSetzen",
+     "anschluss_de": "Nach der Umstellung die fehlende Buero-Kondition (Soll/Fixgehalt) anfordern."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.azkMonatsentscheid",
+   "titel_de": "AZK-Monatsentscheid je MA (Vormonat-Aufbau auszahlen/vortragen, Abbau ausgleichen/vortragen)",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Jeder Lohnmonat mit AZK-Bewegung eines Baustellen-MA; ohne Entscheid gilt der Regelvorschlag im Monatslauf.",
+    "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:142"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/components/AzkMonatsentscheid.jsx:58",
+    "fehlt_de": "Die Uebersicht entsteht nur beim Oeffnen des Lohn-Monats; kein Signal 'AZK-Entscheid offen' vor dem Abschluss."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:78",
+     "schutz": "lohn.azk.bruttoDeckel",
+     "nr": 1,
+     "geste": "lohn.azkVorschlagAnwenden",
+     "titel_de": "Regelvorschlag ohne Entscheid automatisch anwenden",
+     "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:142",
+     "schreibt": "nichts (wirkt in der Lohnrechnung: azk.abbau, Auszahlung 1008/1007)",
+     "profil": "system",
+     "rechtZeile": "src/modules/lohn/azkMonatsentscheidRegel.js:145",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Der Schirm zeigt den Vorschlag mit Wirkung in h und Euro.",
+      "3": "Wahl je Feld durch den Lohnmanager (siehe Schritt 2).",
+      "4": "Regler ohne Wirkung: Heute faktisch ausgefuehrt, aber ohne Regler: ohne Entscheid zahlt die Regel (aufVorschlag) im Monatslauf — Stufe 4 ist fest verdrahtet, nicht einstellbar.",
+      "5": "Regler ohne Wirkung: kein Lernen aus den Entscheiden des Lohnmanagers."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/lohn/components/AzkMonatsentscheid.jsx:98",
+      "3": "src/modules/lohn/components/AzkMonatsentscheid.jsx:66",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:145"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:38",
+     "schutz": "lohn.azk.monatGeschlossen",
+     "nr": 2,
+     "geste": "lohn.azkEntscheiden",
+     "titel_de": "Entscheid speichern (Zeile monatsentscheid, append-only)",
+     "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64",
+     "schreibt": "state:azkeinstellungen (art monatsentscheid)",
+     "profil": "lohn",
+     "rechtZeile": "src/lib/roles.js:1436",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Wahl in der Liste oder Teilweise mit OK; Zurueck zum Vorschlag.",
+      "4": "Regler ohne Wirkung: kein Code entscheidet abweichend vom Vorschlag.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/AzkMonatsentscheid.jsx:66",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:62"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": null,
+     "schutz": null,
+     "nr": 3,
+     "geste": "lohn.azkSchlussauszahlung",
+     "titel_de": "Bezahlbarer AZK-Saldo beim Austritt automatisch auszahlen",
+     "beleg": "src/modules/lohn/azkFolgemonat.js:96",
+     "schreibt": "nichts (mutiert das azk-Objekt des Monatslaufs)",
+     "profil": "system",
+     "rechtZeile": "src/modules/lohn/azkFolgemonat.js:97",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Wirkt ohne Geste im Austrittsmonat der Rechnung.",
+      "4": "Regler ohne Wirkung: fest verdrahtet, ohne Regler und ohne Hinweis an den Lohnmanager.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/azkFolgemonat.js:99",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/azkFolgemonat.js:96"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "Toast 'AZK-Entscheid gespeichert' (kein Verlauf-Signal in dieser Datei)",
+    "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:67"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Monatsabschluss Lohn (Baustelle)",
+     "anschluss_de": "Offene AZK-Vorschlaege vor dem Abschluss als Kachel 'Entscheid oder Vorschlag uebernehmen' an den Lohnmanager."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "DL.lohn.azkEinstellungenPflegen",
+   "titel_de": "AZK-Einstellungen, AZK-Modus je MA und AZK-Auszahlungsschalter pflegen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager speichert eine AZK-Einstellung ab Monat, einen Modus je MA oder einen Auszahlungsschalter.",
+    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:58"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Keine Erkennung noetig (Regelpflege); fehlt hoechstens ein Hinweis bei Vertragswechsel eines MA."
+   },
+   "signal": {
+    "name": "azk_modus_geaendert (Verlauf)",
+    "beleg": "src/modules/lohn/components/AzkModusJeMa.jsx:214"
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/AzkEinstellungen.jsx:148",
+     "schutz": null,
+     "nr": 1,
+     "geste": "lohn.azkEinstellungSetzen",
+     "titel_de": "Einstellung ab Monat speichern / zuruecknehmen",
+     "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60",
+     "schreibt": "state:azkeinstellungen (append-only)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/AzkEinstellungen.jsx:39",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Ab Monat speichern; Zuruecknehmen mit Pflichtgrund.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/AzkEinstellungen.jsx:72",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:39"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/AzkModusJeMa.jsx:240",
+     "schutz": null,
+     "nr": 2,
+     "geste": "lohn.azkModusSetzen",
+     "titel_de": "AZK-Aufbau je MA vortragen oder auszahlen",
+     "beleg": "src/modules/lohn/components/AzkModusJeMa.jsx:209",
+     "schreibt": "app:stammdaten sd.azkModus + Verlauf azk_modus_geaendert",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/AzkModusJeMa.jsx:205",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Klick Vortragen/Auszahlen.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/AzkModusJeMa.jsx:213",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/AzkModusJeMa.jsx:205"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/AzkAuszahlungFelder.jsx:163",
+     "schutz": null,
+     "nr": 3,
+     "geste": "lohn.azkAuszahlungSetzen",
+     "titel_de": "Schalter Abbau bezahlt / ohne Guthaben / Aufbau ausgezahlt und Ab-Datum",
+     "beleg": "src/modules/lohn/components/AzkAuszahlungFelder.jsx:164",
+     "schreibt": "app:stammdaten (azkAuszahlung) + Journal",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/azkAuszahlungRegel.js:195",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Kaestchen umschalten.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/AzkAuszahlungFelder.jsx:164",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/AzkAuszahlungFelder.jsx:160"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "Toast 'AZK-Einstellung gespeichert'",
+    "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:62"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.azkMonatsentscheid",
+     "anschluss_de": "Eine geaenderte Einstellung sollte offene Monatsvorschlaege neu berechnen und melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.azkVormonatHandsetzen",
+   "titel_de": "AZK-Vormonat von Hand setzen (Pflichtgrund, wenn Geldquelle)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager setzt im Nachweis den AZK-Vormonat von Hand oder zurueck auf automatisch.",
+    "beleg": "src/modules/lohn/azkVormonatGrund.js:69"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/azkVormonatGrund.js:104",
+    "fehlt_de": "Alte Hand-Vormonate ohne Grund werden nur im Panel genannt (OhneGrundHinweis), keine Glocke."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": null,
+     "schutz": "lohn.azk.vormonatGrund",
+     "nr": 1,
+     "geste": "lohn.azkVormonatGrundFragen",
+     "titel_de": "Pflichtgrund-Dialog vor setVormonat",
+     "beleg": "src/modules/lohn/azkVormonatGrund.js:69",
+     "schreibt": "nichts selbst (state:nachweis schreibt der NachweisTab, ausserhalb dieses Loses)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/azkVormonatGrund.js:70",
+     "stufen": {
+      "1": "Hinweis auf alte Hand-Vormonate ohne Grund im AZK-Panel.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Dialog frage() mit Pflichtfeld; Abbruch = kein Schreiben.",
+      "4": "Regler ohne Wirkung: keine Automatik: eine Zahl, die Geld ausloest, braucht einen Menschen.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/components/AzkAuszahlungFelder.jsx:169",
+      "2": null,
+      "3": "src/modules/lohn/azkVormonatGrund.js:74",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/azkVormonatGrund.js:53"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.azkMonatsentscheid",
+     "anschluss_de": "Ein gesetzter Vormonat aendert den Saldo vor dem Monatsentscheid; Neuberechnung melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.klaerungsfall",
+   "titel_de": "Lohn-Klaerungsfall: anlegen, Frage an Einsatzleitung, Entscheidung, fuer Lohn freigeben",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Ein Einsatz des Monats ist Ausfall offen oder nicht bestaetigt (Kandidat aus dem Plan).",
+    "beleg": "src/modules/lohn/components/KlaerungTab.jsx:170"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/components/KlaerungTab.jsx:170",
+    "fehlt_de": "klaerungsKandidaten wird nur im Klaerung-Tab gerechnet; ein Fall wird nie automatisch angelegt; Frist 'ueberfaellig' erinnert niemanden."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:256",
+     "schutz": null,
+     "nr": 1,
+     "geste": "lohn.klaerungAnlegen",
+     "titel_de": "Fall anlegen (aus Kandidat oder von Hand)",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:177",
+     "schreibt": "Lohn-Klaerungen (lohnKlaerungRepository.anlegen)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Kandidatenliste mit Knopf 'Fall anlegen' (vorbereitet).",
+      "3": "Klick Fall anlegen.",
+      "4": "Regler ohne Wirkung: kein Code legt den Fall fuer einen Kandidaten selbst an.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/lohn/components/KlaerungTab.jsx:249",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:257",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:142"
+     }
+    },
+    {
+     "auch": [
+      "einsatzleiter (antwortet)"
+     ],
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:424",
+     "schutz": null,
+     "nr": 2,
+     "geste": "lohn.klaerungFragen",
+     "titel_de": "Frage an die Einsatzleitung senden",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:428",
+     "schreibt": "Klaerungsfall (Frage) + Glocke an Einsatzleitung (im Repository)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Frage tippen und Senden.",
+      "4": "Regler ohne Wirkung: keine automatische Frage aus dem Kandidatengrund.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:428",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:414"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:458",
+     "schutz": null,
+     "nr": 3,
+     "geste": "lohn.klaerungGeklaert",
+     "titel_de": "Entscheidung festhalten",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:459",
+     "schreibt": "Klaerungsfall status geklaert",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Entscheidung tippen und speichern.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:459",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:444"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:482",
+     "schutz": "lohn.katalog.paie",
+     "nr": 4,
+     "geste": "lohn.klaerungFreigeben",
+     "titel_de": "Fall fuer den Lohn freigeben (entsperrt den Monatsabschluss)",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:491",
+     "schreibt": "Klaerungsfall status fuer Lohn freigegeben",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "frage() mit Gefahr, dann freigeben.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:491",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:481"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:505",
+     "schutz": "lohn.buero.pflichtgrund",
+     "nr": 5,
+     "geste": "lohn.klaerungVerwerfen",
+     "titel_de": "Fall verwerfen / wieder oeffnen / Freigabe zuruecknehmen (Pflichtgrund)",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:517",
+     "schreibt": "Klaerungsfall (verworfen / zurueckgenommen)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:125",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Pflichtgrund und Klick.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:583",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:125"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "Status 'fuer Lohn freigegeben' (offeneFaelleImMonat leer)",
+    "beleg": "src/modules/lohn/components/KlaerungTab.jsx:189"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Lohn-Freigabe / Monatsabschluss Baustelle",
+     "anschluss_de": "Ist der letzte Fall des Monats freigegeben, die Lohn-Freigabe als naechsten Schritt melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "DL.lohn.fuhrparkAbzugEntscheiden",
+   "titel_de": "Fuhrpark-Abzug (Bussgeld, Selbstbeteiligung) bestaetigen oder ablehnen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Der Fuhrpark schlaegt einen Lohnabzug vor (state:lohnabzug_fuhrpark, offen).",
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:97"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:97",
+    "fehlt_de": "Nur Liste am Schirm (unter fuhrpark:bussgeld_abzug); ob eine Glocke an dispo:lohn geht, liegt im Fuhrpark-Modul."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [
+      "mitarbeiter (Glocke)",
+      "fuhrpark (Glocke)"
+     ],
+     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:146",
+     "schutz": "lohn.katalog.paie",
+     "nr": 1,
+     "geste": "lohn.fuhrparkAbzugBestaetigen",
+     "titel_de": "Abzug bestaetigen (bei geschlossenem Monat: Folgemonat)",
+     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:104",
+     "schreibt": "state:lohnabzug_fuhrpark (bestaetigt) + Glocke MA/Fuhrpark (im Repository)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Vorschlag des Fuhrparks mit Beleg in der Liste.",
+      "3": "frage() mit Gefahr, dann bestaetigen.",
+      "4": "Regler ohne Wirkung: kein selbststaendiger Abzug (Geld eines MA).",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:135",
+      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:110",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:96"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:147",
+     "schutz": "lohn.buero.pflichtgrund",
+     "nr": 2,
+     "geste": "lohn.fuhrparkAbzugAblehnen",
+     "titel_de": "Abzug ablehnen (Pflichtgrund)",
+     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:115",
+     "schreibt": "state:lohnabzug_fuhrpark (abgelehnt) + Glocke",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Pflichtgrund und Ablehnen.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:120",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:96"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "Toast Abgezogen / Abgelehnt (+ glockeHinweis)",
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:111"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Lohn-Monat (Abzug in der Abrechnung)",
+     "anschluss_de": "Bestaetigte Abzuege sollten im Lohn-Monat als Zeile sichtbar und vor der Freigabe gemeldet werden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.datevPnrPflegen",
+   "titel_de": "DATEV-Personalnummern pflegen (Feld oder Listen-Uebernahme)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Der Lohnmanager tippt eine DATEV-PNr. oder fuegt eine DATEV-Liste ein.",
+    "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:79"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/components/DatevPnrUebernahme.jsx:74",
+    "fehlt_de": "Fehlende PNr. werden erst beim Export verweigert (datevPnrVerweigern); kein Signal vorher."
+   },
+   "signal": {
+    "name": "datev_personalnr_geaendert (Journal)",
+    "beleg": "src/modules/lohn/datevPnrUebernahme.js:170"
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/DatevPnrUebernahme.jsx:127",
+     "schutz": null,
+     "nr": 1,
+     "geste": "lohn.datevPnrUebernehmen",
+     "titel_de": "Angekreuzte Zeilen der eingefuegten Liste uebernehmen",
+     "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:80",
+     "schreibt": "app:stammdaten (datevPersonalnr) + Journal je Person",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/datevPnrUebernahme.js:137",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Vorschau mit Status je Zeile, eindeutige vorangekreuzt.",
+      "3": "Klick Uebernehmen (n).",
+      "4": "Regler ohne Wirkung: keine Automatik (eindeutige Zeilen koennten ohne Klick uebernommen werden).",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/lohn/components/DatevPnrUebernahme.jsx:74",
+      "3": "src/modules/lohn/components/DatevPnrUebernahme.jsx:80",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:68"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/DatevPnrFeld.jsx:29",
+     "schutz": null,
+     "nr": 2,
+     "geste": "lohn.datevPnrSetzen",
+     "titel_de": "Einzelnes Feld beim Verlassen speichern",
+     "beleg": "src/modules/lohn/components/DatevPnrFeld.jsx:20",
+     "schreibt": "app:stammdaten ueber onSetzen des Elternteils",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/DatevPnrFeld.jsx:29",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Feld verlassen oder Enter.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/DatevPnrFeld.jsx:25",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/DatevPnrFeld.jsx:29"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "Ergebnis 'n uebernommen'",
+    "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:134"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.bueroDatevExport",
+     "anschluss_de": "Fehlende PNr. vor dem Monatsende melden statt erst beim Export zu verweigern."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.konditionGueltigAbSetzen",
+   "titel_de": "Datierte Lohn-Kondition (Grundlohn, Funktionszusatz) setzen oder zuruecknehmen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Speichern einer Kondition mit Gueltig-ab.",
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:288"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Kein Signal bei kuenftig wirksamer Version (z. B. Hinweis am Gueltig-ab-Tag)."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:286",
+     "schutz": "lohn.buero.monatGeschlossen",
+     "nr": 1,
+     "geste": "lohn.konditionenSetzen",
+     "titel_de": "Version mit Gueltig-ab speichern",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+     "schreibt": "Lohn-Konditionen (lohnRepository.konditionenSetzen)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Speichern (gesperrt im geschlossenen Monat).",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:288",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88"
+     }
+    },
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/KonditionenGueltigAb.jsx:352",
+     "schutz": "lohn.buero.pflichtgrund",
+     "nr": 2,
+     "geste": "lohn.konditionenZuruecknehmen",
+     "titel_de": "Version zuruecknehmen (Pflichtgrund)",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
+     "schreibt": "Lohn-Konditionen (zurueckgenommen)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Grund und Zuruecknehmen.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "Toast 'Kondition gespeichert'",
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:128"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.feiertageListePflegen",
+   "titel_de": "Feiertagsliste (Grundlage FZ) pflegen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Feiertag hinzufuegen, entfernen oder Jahr zuruecksetzen.",
+    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:28"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Kein Signal zum Jahreswechsel (neues Jahr ohne eigene Liste)."
+   },
+   "signal": {
+    "name": "feiertag_liste_geaendert (Journal)",
+    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:24"
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/FeiertageListe.jsx:61",
+     "schutz": null,
+     "nr": 1,
+     "geste": "lohn.feiertagListeAendern",
+     "titel_de": "Liste des Jahres aendern",
+     "beleg": "src/modules/lohn/components/FeiertageListe.jsx:20",
+     "schreibt": "app:stammdaten (setStammdaten) + Journal",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/FeiertageListe.jsx:46",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Hinzufuegen/Entfernen.",
+      "4": "Regler ohne Wirkung: keine Automatik.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/lohn/components/FeiertageListe.jsx:23",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/FeiertageListe.jsx:46"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "feiertag_liste_geaendert",
+    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:24"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "DL.lohn.bueroMonatUebernehmen",
+     "anschluss_de": "Eine geaenderte Liste aendert Kalendervorschlaege offener Monate; melden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.abwesenheitHinweise",
+   "titel_de": "Krank ab 7. Woche und Urlaubskuerzung wegen unbezahlter Abwesenheit melden",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ein Krank-Antrag laeuft in die 7. Woche oder ein unbezahlter Urlaub ist genehmigt (state:antraege).",
+    "beleg": "src/modules/lohn/components/AbwesenheitHinweise.jsx:23"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/components/AbwesenheitHinweise.jsx:23",
+    "fehlt_de": "Rechnung nur beim Rendern des Lohn-Monats; keine Glocke an dispo:lohn."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/AbwesenheitHinweise.jsx:39",
+     "schutz": null,
+     "nr": 1,
+     "geste": "lohn.abwesenheitHinweisZeigen",
+     "titel_de": "Hinweis anzeigen; unter Schalter Kuerzung als Vorschlag zum Entscheiden",
+     "beleg": "src/modules/lohn/components/AbwesenheitHinweise.jsx:21",
+     "schreibt": "nichts (Entscheidung in UrlaubKuerzungEntscheidung, ausserhalb dieses Loses)",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/AbwesenheitHinweise.jsx:37",
+     "stufen": {
+      "1": "Warnzeile Krank ab der 7. Woche, keine automatische Kuerzung.",
+      "2": "Unter lohn:urlaub_kuerzung_entscheidung wird die Kuerzung ein Vorschlag fuer den entscheidenden Profil.",
+      "3": "Regler ohne Wirkung: Entscheidung liegt in UrlaubKuerzungEntscheidung.jsx (anderes Los); in dieser Datei fuehrt kein Code aus.",
+      "4": "Regler ohne Wirkung: keine Automatik (Kommentar: keine automatische Kuerzung).",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/components/AbwesenheitHinweise.jsx:40",
+      "2": "src/modules/lohn/components/AbwesenheitHinweise.jsx:44",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/AbwesenheitHinweise.jsx:25"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Entgeltfortzahlung pruefen (Lohn-Monat)",
+     "anschluss_de": "Am ersten Tag der 7. Woche eine Glocke an dispo:lohn (Stufe 1) statt nur einer Zeile im Lohn-Monat."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "DL.lohn.istzeitFehltHinweis",
+   "titel_de": "Nachweis nennt Tage ohne Istzeit (Lohn auf dem Plan)",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Ein Einsatztag ab ISTZEIT_PFLICHT_AB hat keine erfasste Istzeit.",
+    "beleg": "src/modules/lohn/components/IstzeitFehltHinweis.jsx:217"
+   },
+   "erkennung": {
+    "heute": "src/modules/lohn/components/IstzeitFehltHinweis.jsx:217",
+    "fehlt_de": "Nur Anzeige im Nachweis; keine Nachforderung der Istzeit beim Einsatzleiter/MA."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "auch": [],
+     "schirm": "src/modules/lohn/components/IstzeitFehltHinweis.jsx:230",
+     "schutz": null,
+     "nr": 1,
+     "geste": "lohn.istzeitFehltZeigen",
+     "titel_de": "Zeile 'Istzeit fehlt' unter dem Nachweis",
+     "beleg": "src/modules/lohn/components/IstzeitFehltHinweis.jsx:226",
+     "schreibt": "nichts",
+     "profil": "lohn",
+     "rechtZeile": "src/modules/lohn/components/IstzeitFehltHinweis.jsx:226",
+     "stufen": {
+      "1": "Hinweis mit den Tagen.",
+      "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
+      "3": "Regler ohne Wirkung: keine Geste zum Nachfordern der Istzeit; der Zwilling muesste nach Ja eine Aufgabe an den Einsatzleiter schreiben.",
+      "4": "Regler ohne Wirkung: keine automatische Nachforderung.",
+      "5": "Regler ohne Wirkung: kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/lohn/components/IstzeitFehltHinweis.jsx:231",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/lohn/components/IstzeitFehltHinweis.jsx:226"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Istzeit-Erfassung (Durchfuehrung)",
+     "anschluss_de": "Fehlende Istzeit als Aufgabe an den Einsatzleiter melden (Stufe 2) vor dem Lohnabschluss."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "rw.stufen.lohnBuero",
+   "art": "nie_gelesen",
+   "regler": "STUFEN (Regler zwillingRegler)",
+   "beleg": "src/modules/zwillingRegler/etape7/stand.js:95",
+   "anschluss_de": "Keine Datei dieses Loses liest STUFEN, autopilot_stufen_lesen, netzSteuerung oder zwilling_autonomie_setzen. Anschluss: je Geste (z. B. lohn.bueroMonatUebernehmen, lohn.einsatzbereichSetzen, lohn.datevPnrUebernehmen) vor der Porte die Stufe lesen; Standard = heute (3)."
+  },
+  {
+   "id": "rw.azk.vorschlagFest",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "keiner (Regel fest verdrahtet)",
+   "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:145",
+   "anschluss_de": "Ohne Entscheid zahlt die Regel automatisch (faktisch Stufe 4). Als Regler: Stufe 3 = Vorschlag nur nach Ja des Lohnmanagers, Stufe 4 = heute; Standard = heute."
+  },
+  {
+   "id": "rw.azk.schlussauszahlung",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "keiner (Austritt zahlt fest aus)",
+   "beleg": "src/modules/lohn/azkFolgemonat.js:96",
+   "anschluss_de": "Die Schlussauszahlung laeuft ohne Hinweis; Stufe 1 (Glocke 'Saldo x h wird ausgezahlt') fehlt; Standard = heute."
+  },
+  {
+   "id": "rw.klaerung.frist",
+   "art": "nie_gelesen",
+   "regler": "Frist eines Klaerungsfalls",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:277",
+   "anschluss_de": "Die Frist wird nur als 'ueberfaellig' angezeigt; kein Code erinnert. Als Regler: Stufe 1 = Glocke bei Ablauf an die Einsatzleitung."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "lohn.katalog.paie",
+   "art": "lohn_1",
+   "deckel": 1,
+   "beleg": "src/lib/zwilling/katalog.js:153",
+   "text_de": "Der Katalog deckelt monatsabschluss_lohn (und die Funktion personal_lohn, katalog.js:154) auf Stufe 1 (NIVEAU_SCHUTZ_MAX, katalog.js:75). Die Gesten dieses Loses (Buero-Monat schliessen, Klaerung freigeben, Fuhrpark-Abzug) lesen diesen Deckel nicht: sie sind heute rein menschlich (Stufe 3).",
+   "als_regler_de": "Stufe 1: Glocke 'Buero-Monat M offen/schliessbar'. Stufe 2: Photo und DATEV vorbereiten. Stufe 3: heute (frage() mit Wort SCHLIESSEN, BueroTab.jsx:939). Stufe 4/5: nur mit ausdruecklicher Freigabe des Deckels; Standard = 1 (Katalog) bzw. 3 (Code heute)."
+  },
+  {
+   "id": "lohn.buero.freigabeSperre",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/lohn/buero.js:231",
+   "text_de": "Ist die Lohn-Freigabe des MA im Monat erteilt, verweigern eintragen, bearbeiten (buero.js:419) und pruefen (buero.js:494) jede Schreibung; unter lohn:buero_freigabe_tueren auch loeschen/wiederherstellen/aufheben (buero.js:1460).",
+   "als_regler_de": "Bleibt harte Sperre auf allen Stufen (0 = nicht einmal der Mensch ohne Ruecknahme der Freigabe). Kein Regler."
+  },
+  {
+   "id": "lohn.buero.monatGeschlossen",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/lohn/buero.js:173",
+   "text_de": "wennOffen verweigert jede Buero-Schreibung in einem geschlossenen Buero-Monat (auch konditionSetzen, buero.js:651).",
+   "als_regler_de": "Harte Sperre; nur monatOeffnen mit Grund hebt sie. Kein Regler."
+  },
+  {
+   "id": "lohn.buero.vierAugen",
+   "art": "garde_mensch",
+   "deckel": 3,
+   "beleg": "src/modules/lohn/buero.js:1428",
+   "text_de": "Wer eine Buero-Zeile erfasst oder zuletzt korrigiert hat, kann sie nicht selbst validieren (buero.js:496, monatPruefen buero.js:535).",
+   "als_regler_de": "Stufe 1-2: Zwilling meldet/bereitet Pruefung fuer eine zweite Person vor. Stufe 3: heute. Stufe 4/5: der Zwilling darf nie selbst pruefen (er waere Erfasser und Pruefer zugleich)."
+  },
+  {
+   "id": "lohn.buero.pflichtgrund",
+   "art": "garde_mensch",
+   "deckel": 3,
+   "beleg": "src/modules/lohn/buero.js:338",
+   "text_de": "Pflichtgrund fuer Papierkorb, Korrektur (buero.js:395), Pruefung aufheben (buero.js:590), Kondition entfernen (buero.js:688), Monat oeffnen (buero.js:844), Fiche loeschen (bueroPersonal.js:383).",
+   "als_regler_de": "Stufe 3 bleibt Pflicht: ein vom Zwilling erzeugter Grund ist kein menschlicher Grund. Hoehere Stufen nur fuer reine Vorschlaege."
+  },
+  {
+   "id": "lohn.buero.exportOhneSatz",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/lohn/bueroPlausi.js:140",
+   "text_de": "Der DATEV-Buero-Export wird verweigert, wenn validierte Stunden ohne Stundenlohn oder MA ohne DATEV-PNr. vorliegen (BueroTab.jsx:527).",
+   "als_regler_de": "Harte Sperre; als Stufe 1 koennte der Zwilling die Pruefliste vorab melden."
+  },
+  {
+   "id": "lohn.azk.bruttoDeckel",
+   "art": "garde_rechnung",
+   "deckel": 0,
+   "beleg": "src/modules/lohn/azkFolgemonat.js:64",
+   "text_de": "Der AZK-Einbehalt ist am Brutto des Monats gedeckelt (Brutto nie < 0).",
+   "als_regler_de": "Rechenregel, kein Regler; gilt auf allen Stufen."
+  },
+  {
+   "id": "lohn.azk.monatGeschlossen",
+   "art": "garde_0",
+   "deckel": 0,
+   "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:62",
+   "text_de": "Im geschlossenen Monat ist der AZK-Entscheid nur lesbar; die Porte verweigert (azkEinstellungen.js:146).",
+   "als_regler_de": "Harte Sperre. Kein Regler."
+  },
+  {
+   "id": "lohn.azk.vormonatGrund",
+   "art": "garde_mensch",
+   "deckel": 3,
+   "beleg": "src/modules/lohn/azkVormonatGrund.js:58",
+   "text_de": "Ein Hand-Vormonat, der Geldquelle ist, braucht einen Pflichtgrund (Dialog, azkVormonatGrund.js:81).",
+   "als_regler_de": "Stufe 3 bleibt Pflicht; der Zwilling darf hoechstens auf alte Vormonate ohne Grund hinweisen (Stufe 1)."
+  }
+ ],
+ "einstiege": [
+  {
+   "quelle": "D4",
+   "eintrag": "EinsatzbereichFeld (Modul lohn) erhaelt mitarbeiterSchreiben (lot stammGemeinsam)",
+   "ablauf": "DL.lohn.einsatzbereichUmstellen",
+   "beleg": "src/modules/lohn/components/EinsatzbereichFeld.jsx:171"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "queryFn bueroRepository.konfigListe() vorgeladen, keine Schreibung",
+   "ablauf": "DL.lohn.bueroKonditionSetzen",
+   "beleg": "src/modules/lohn/buero.js:623"
+  },
+  {
+   "quelle": "D4",
+   "eintrag": "notifications.erledigteAufraeumen importiert ../lohn/klaerung.js (Glocken der Lohn-Klaerung)",
+   "ablauf": "DL.lohn.klaerungsfall",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:428"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "zwillingRegler/raccord7/stimme.js:88 MA-Band schliesst Faeden bussgeld und kf-abzug aus",
+   "ablauf": "DL.lohn.fuhrparkAbzugEntscheiden",
+   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:110"
+  },
+  {
+   "quelle": "D5bis",
+   "eintrag": "Sicherung schlank: Wiederherstellung spielt buero_monatsabschluss zuletzt ein",
+   "ablauf": "DL.lohn.bueroMonatSchliessen",
+   "beleg": "src/modules/lohn/buero.js:777"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "monatsabschluss_lohn",
+   "urteil": "ersetzt",
+   "durch": "DL.lohn.bueroMonatSchliessen",
+   "beleg": "src/modules/lohn/buero.js:710"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "lohn.bueroEintragen",
+   "beleg": "src/modules/lohn/buero.js:219",
+   "schreibt": "state:buero (sSet) + Verlauf buero_erfasst",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1250"
+  },
+  {
+   "id": "lohn.bueroBearbeiten",
+   "beleg": "src/modules/lohn/buero.js:390",
+   "schreibt": "state:buero + Verlauf buero_bearbeitet + Glocke ma:<id> buero_pruefung",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/buero.js:393"
+  },
+  {
+   "id": "lohn.bueroLoeschen",
+   "beleg": "src/modules/lohn/buero.js:323",
+   "schreibt": "state:buero (geloescht) + Verlauf buero_geloescht; bei Quelle ausnahme urlaubStornieren",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/buero.js:328"
+  },
+  {
+   "id": "lohn.bueroWiederherstellen",
+   "beleg": "src/modules/lohn/buero.js:353",
+   "schreibt": "state:buero + Verlauf buero_wiederhergestellt",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/buero.js:354"
+  },
+  {
+   "id": "lohn.bueroMonatUebernehmen",
+   "beleg": "src/modules/lohn/components/BueroKalender.jsx:222",
+   "schreibt": "state:buero (je Tag oder Sammelsendung) + Verlauf buero_erfasst",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1250"
+  },
+  {
+   "id": "lohn.urlaubHalbtagVerbuchen",
+   "beleg": "src/modules/lohn/bueroUrlaubHalbtag.js:230",
+   "schreibt": "Urlaubskonto (verwaltungRepository.urlaubVerbuchen, halb)",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/verwaltung/repository.js:2190"
+  },
+  {
+   "id": "lohn.bueroPruefen",
+   "beleg": "src/modules/lohn/buero.js:467",
+   "schreibt": "state:buero geprueft + Verlauf buero_geprueft + Glocke ma:<id>",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/buero.js:491"
+  },
+  {
+   "id": "lohn.bueroMonatPruefen",
+   "beleg": "src/modules/lohn/buero.js:523",
+   "schreibt": "state:buero (Haken je Zeile) + Verlauf buero_monat_geprueft + Glocke je MA",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/buero.js:904"
+  },
+  {
+   "id": "lohn.bueroPruefungAufheben",
+   "beleg": "src/modules/lohn/buero.js:586",
+   "schreibt": "state:buero (gepruefetZurueck) + Verlauf buero_pruefung_aufgehoben + Glocke ma:<id>",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/buero.js:588"
+  },
+  {
+   "id": "lohn.bueroMonatSchliessen",
+   "beleg": "src/modules/lohn/buero.js:710",
+   "schreibt": "state:bueroabschluss + Verlauf buero_monat_geschlossen + Glocke dispo:lohn (und dispo:chefin)",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1142"
+  },
+  {
+   "id": "lohn.bueroMonatOeffnen",
+   "beleg": "src/modules/lohn/buero.js:836",
+   "schreibt": "state:bueroabschluss status offen + Verlauf buero_monat_geoeffnet + Glocke",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1142"
+  },
+  {
+   "id": "lohn.bueroDatevExportieren",
+   "beleg": "src/modules/lohn/components/BueroTab.jsx:527",
+   "schreibt": "Datei (dateiAusgeben) + Verlauf export_datev",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/BueroTab.jsx:140"
+  },
+  {
+   "id": "lohn.bueroKonditionSetzen",
+   "beleg": "src/modules/lohn/buero.js:648",
+   "schreibt": "state:buerokonfig + Verlauf buero_kondition",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/buero.js:904"
+  },
+  {
+   "id": "lohn.bueroKonditionenSetzen",
+   "beleg": "src/modules/lohn/bueroPersonal.js:221",
+   "schreibt": "Lohn-Konditionen (lohnRepository.konditionenSetzen) + state:buerokonfig",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/bueroPersonal.js:174"
+  },
+  {
+   "id": "lohn.bueroKonditionEntfernen",
+   "beleg": "src/modules/lohn/buero.js:686",
+   "schreibt": "state:buerokonfig + Verlauf buero_kondition_entfernt",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/buero.js:904"
+  },
+  {
+   "id": "lohn.bueroPersonAnlegen",
+   "beleg": "src/modules/lohn/bueroPersonal.js:252",
+   "schreibt": "app:stammdaten (mutiere ficheAnhaengen) + Verlauf",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/bueroPersonal.js:151"
+  },
+  {
+   "id": "lohn.bueroFicheAendern",
+   "beleg": "src/modules/lohn/bueroPersonal.js:297",
+   "schreibt": "app:stammdaten + Verlauf je Feld (+ Urlaubskonto unter verwaltung:urlaub_saisie_fest)",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/bueroPersonal.js:157"
+  },
+  {
+   "id": "lohn.bueroPersonLoeschen",
+   "beleg": "src/modules/lohn/bueroPersonal.js:379",
+   "schreibt": "app:stammdaten (geloescht-Marke) + Verlauf buero_fiche_geloescht",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/bueroPersonal.js:372"
+  },
+  {
+   "id": "lohn.bueroPersonWiederherstellen",
+   "beleg": "src/modules/lohn/bueroPersonal.js:411",
+   "schreibt": "app:stammdaten + Verlauf buero_fiche_wiederhergestellt",
+   "profil": "chefin",
+   "rechtZeile": "src/modules/lohn/bueroPersonal.js:364"
+  },
+  {
+   "id": "lohn.einsatzbereichSetzen",
+   "beleg": "src/modules/lohn/bueroPersonal.js:197",
+   "schreibt": "app:stammdaten (Fiche) + Verlauf einsatzbereich_geaendert",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/bueroPersonal.js:159"
+  },
+  {
+   "id": "lohn.azkEntscheiden",
+   "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64",
+   "schreibt": "state:azkeinstellungen (art monatsentscheid)",
+   "profil": "lohn",
+   "rechtZeile": "src/lib/roles.js:1436"
+  },
+  {
+   "id": "lohn.azkEinstellungSetzen",
+   "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60",
+   "schreibt": "state:azkeinstellungen (append-only)",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/AzkEinstellungen.jsx:39"
+  },
+  {
+   "id": "lohn.azkModusSetzen",
+   "beleg": "src/modules/lohn/components/AzkModusJeMa.jsx:209",
+   "schreibt": "app:stammdaten sd.azkModus + Verlauf azk_modus_geaendert",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/AzkModusJeMa.jsx:205"
+  },
+  {
+   "id": "lohn.azkAuszahlungSetzen",
+   "beleg": "src/modules/lohn/components/AzkAuszahlungFelder.jsx:164",
+   "schreibt": "app:stammdaten (azkAuszahlung) + Journal",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/azkAuszahlungRegel.js:195"
+  },
+  {
+   "id": "lohn.klaerungAnlegen",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:177",
+   "schreibt": "Lohn-Klaerungen (lohnKlaerungRepository.anlegen)",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141"
+  },
+  {
+   "id": "lohn.klaerungFragen",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:428",
+   "schreibt": "Klaerungsfall (Frage) + Glocke an Einsatzleitung (im Repository)",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141"
+  },
+  {
+   "id": "lohn.klaerungGeklaert",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:459",
+   "schreibt": "Klaerungsfall status geklaert",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141"
+  },
+  {
+   "id": "lohn.klaerungFreigeben",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:491",
+   "schreibt": "Klaerungsfall status fuer Lohn freigegeben",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141"
+  },
+  {
+   "id": "lohn.klaerungVerwerfen",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:517",
+   "schreibt": "Klaerungsfall (verworfen / zurueckgenommen)",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:125"
+  },
+  {
+   "id": "lohn.fuhrparkAbzugBestaetigen",
+   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:104",
+   "schreibt": "state:lohnabzug_fuhrpark (bestaetigt) + Glocke MA/Fuhrpark (im Repository)",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126"
+  },
+  {
+   "id": "lohn.fuhrparkAbzugAblehnen",
+   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:115",
+   "schreibt": "state:lohnabzug_fuhrpark (abgelehnt) + Glocke",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126"
+  },
+  {
+   "id": "lohn.datevPnrUebernehmen",
+   "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:80",
+   "schreibt": "app:stammdaten (datevPersonalnr) + Journal je Person",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/datevPnrUebernahme.js:137"
+  },
+  {
+   "id": "lohn.datevPnrSetzen",
+   "beleg": "src/modules/lohn/components/DatevPnrFeld.jsx:20",
+   "schreibt": "app:stammdaten ueber onSetzen des Elternteils",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/DatevPnrFeld.jsx:29"
+  },
+  {
+   "id": "lohn.konditionenSetzen",
+   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+   "schreibt": "Lohn-Konditionen (lohnRepository.konditionenSetzen)",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88"
+  },
+  {
+   "id": "lohn.konditionenZuruecknehmen",
+   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
+   "schreibt": "Lohn-Konditionen (zurueckgenommen)",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88"
+  },
+  {
+   "id": "lohn.feiertagListeAendern",
+   "beleg": "src/modules/lohn/components/FeiertageListe.jsx:20",
+   "schreibt": "app:stammdaten (setStammdaten) + Journal",
+   "profil": "lohn",
+   "rechtZeile": "src/modules/lohn/components/FeiertageListe.jsx:46"
+  }
+ ],
+ "zweifel": [
+  "monatPruefen (buero.js:523) nimmt keine Rolle entgegen; der Schirm ruft es ohne drole (BueroTab.jsx:916). Recht nur ueber torWache(buero) (buero.js:904), die ausserhalb einer Session schweigt.",
+  "eintragen (buero.js:219) prueft selbst keine Rolle; nur torWache(buero). Der Sammelpfad eintragenVieleRoh (buero.js:1480) prueft Beginn=Ende (Entscheid G, buero.js:233) nicht.",
+  "AzkModusJeMa.jsx:214 schreibt den Verlauf azk_modus_geaendert vor der Rueckpruefung; bei 'verloren' bleibt ein Verlauf ohne gespeicherte Aenderung.",
+  "katalog_alt monatsabschluss_lohn: das Los traegt nur den Buero-Teil (Pruefen, Schliessen, DATEV Buero) und die Klaerung; Baustellen-Abschluss und Freigabe liegen in anderen Losen. durch = DL-Id statt D5-Id, weil die Lohn-Dissektion eigene Ids fuehrt.",
+  "Firmenname ist im Code der Excel/PDF-Vorlage fest kodiert (bueroNachweisExcel.js:55); nicht wiedergegeben.",
+  "Profil 'lohn' steht fuer die Standardliste master/chefin/lohn des Bereichs; die Schreibmatrix ist per Stammdaten ueberschreibbar (schreibRechte)."
+ ]
+}

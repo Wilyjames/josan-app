@@ -14,6 +14,841 @@
      "Funktion meine_lohnabrechnungen(): liest nur, ausgehend von eigene_mitarbeiter_id() -> mitarbeiter.source_key, filtert state:lohn (JSON) auf maId und gibt 5 Felder zurueck; Fehler -> leere Menge (when others). Schreibt nichts. Ausfuehrung nur authenticated (revoke public/anon). Profil: jeder angemeldete Mitarbeiter fuer sich selbst. Lese-Weg des Ablaufs Lohnabrechnung-Ablage, kein Regler."
     ]
    ]
+  },
+  "supabase/migrations/20261008100000_w477_fuenf_reprisen_folgen_dem_depot.sql": {
+   "lignes": 1276,
+   "tranches": [
+    [
+     1,
+     35,
+     "Kopf W477: Staging trug aeltere Koerper (coalesce statt als_array/als_objekt) von fuenf Reprise-Funktionen; Datei setzt die exakten Depot-Fassungen erneut. Keine Lohnlogik, kein Ereignis, kein Signal; einmalige Migrationsreparatur."
+    ],
+    [
+     36,
+     150,
+     "reprise_material_aus_kv (Teil 1): liest state:material, bricht bei doppeltem Artikelnamen mit 23505 ab, setzt source_key per Namen, upsertet material_katalog und beginnt Insert in material_bewegungen. Nicht Lohn; einmalige Datenuebernahme, Profil service_role."
+    ],
+    [
+     151,
+     275,
+     "reprise_material_aus_kv (Teil 2): restliche Bewegungsfelder, material_rueckgaben, material_vorschlag_entscheidungen, material_qr_kategorien, material_journal, Tombstones; Rueckgabe Zaehlerobjekt; execute nur service_role (272-273). Kein Lohnbezug, kein Regler."
+    ],
+    [
+     276,
+     400,
+     "reprise_durchfuehrung_aus_kv: uebernimmt state:durchfuehrung -> durchfuehrung_befunde, state:elkontrolle -> einsatz_kontrollen, state:ist -> ist_zeiten (Ist-Zeiten sind spaeter Lohngrundlage, hier nur Datenumzug ohne Ereignis)."
+    ],
+    [
+     401,
+     476,
+     "reprise_durchfuehrung_aus_kv Ende: state:anwesen wird in anwesenheit_befunde (SAKRA/Einsatzleitung) und anwesenheit_selbstmeldungen geteilt, unlesbare Schluessel gezaehlt; execute nur service_role. Kein Lohnablauf, nur Migration."
+    ],
+    [
+     477,
+     575,
+     "reprise_lohn_buero_aus_kv(p_prefix) Teil 1: setzt josan.intern=on, kopiert state:lohn -> lohn_abrechnungen, state:lohnabschluss -> lohn_abrechnungsstand, state:lohnkonfig (4 erlaubte Schluessel) -> lohn_konfig, state:lohnsaetze.loehne -> lohn_stundensaetze (grundlohn/funktionssatz/eigener_zusatz). Einmalige Lohn-Datenuebernahme, on conflict do nothing, kein Ereignis/Signal."
+    ],
+    [
+     576,
+     700,
+     "reprise_lohn_buero_aus_kv Teil 2: funktionsZusaetze, zuschlaege.regeln, feiertage, vma -> Lohn-Barem-Tabellen; state:lohnfreigabe -> lohn_freigaben (fehlender Ruecknahmegrund wird ehrlich als 'Grund nicht erfasst' markiert); state:lohnklaerung -> lohn_klaerungsfaelle; Beginn lohn_exporte. Keine Stufe, keine Autonomie."
+    ],
+    [
+     701,
+     850,
+     "reprise_lohn_buero_aus_kv Teil 3: lohn_exporte inkl. Ersetzt-Kette, state:nachweis -> lohn_nachweis_azk, state:bueroabschluss -> buero_monatsabschluss (geschlossen ohne Schnappschuss bleibt offen) + buero_abschluss_verlauf, buerokonfig -> buero_konditionen (gueltig_ab 1970-01), state:buero -> buero_zeiten (KV-Schluessel 'gepruefetZurueck' mit Tippfehler uebernommen); josan.intern zurueckgesetzt; revoke all ohne grant -> nur Eigentuemer."
+    ],
+    [
+     851,
+     918,
+     "reprise_lohn_buero_pruefen(p_prefix): Vergleichszaehlung KV gegen Tabellen fuer 11 Lohn/Buero-Korridore, nur Lesen, execute authenticated (914) ohne Rechtepruefung -> jeder Angemeldete sieht Zeilenzahlen der Lohntabellen (Mengenleck, keine Betraege)."
+    ],
+    [
+     919,
+     1050,
+     "uebernahme_chat_notif_dateien Teil 1: file:/foto: -> dateien, Profilbilder, chat:konv -> konversationen/nachrichten/lesungen. Kein Lohnbezug; einmalige Uebernahme service_role."
+    ],
+    [
+     1051,
+     1180,
+     "uebernahme_chat_notif_dateien Teil 2: state:msgs -> mitteilungen, dispomsgs -> interne_post(+empfaenger), notifv2 -> notifications, notifstatus -> notification_quittungen, baustellenfotos. Kein Lohnablauf."
+    ],
+    [
+     1181,
+     1276,
+     "uebernahme_chat_notif_dateien Teil 3: Papierkorb-Fotos, datei_bearbeitung, dokument_archiv, nachtraegliche Archivierung der Konversationen; Rueckgabe Zaehler; execute nur service_role. Kein Lohnbezug, kein Regler."
+    ]
+   ]
+  },
+  "supabase/migrations/20261010150000_w532_lohnsaetze.sql": {
+   "lignes": 199,
+   "tranches": [
+    [
+     1,
+     45,
+     "Kopf W532 und Reparatur: Trigger trg_90_updated_at auf lohn_stundensaetze (Spalte fehlte) ersetzt durch setze_geaendert_am -> trg_90_geaendert_am (43). Jede Satzaenderung stempelt geaendert_am. Kein Ereignis/Signal an Zwilling."
+    ],
+    [
+     46,
+     81,
+     "Bruecken-Schluessel lohnsatz_quelle/funktionszusatz_quelle (immutable, authenticated) und lohnsaetze_aus_bloc(v) (nur service_role): zerlegt state:lohnsaetze in (ref, art, funktion, satz), nur echte JSON-Zahlen. Reine Hilfsfunktionen."
+    ],
+    [
+     82,
+     132,
+     "lohnsaetze_uebernehmen(): Block state:lohnsaetze ist Wahrheit; upsert/aendert/loescht undatierte (1970-01-01) Saetze und Funktionszusaetze. Nur service_role (131), Profil system, manueller Abgleich ohne Ereignis, ohne Stufe."
+    ],
+    [
+     133,
+     199,
+     "lohnsatz_schreiben(p_liste): Schreibgeste Stundenloehne/Funktionszusaetze in einer Transaktion; Recht lohn.write UND lohnsatz.select (146) = master/chefin/lohn; optimistische Sperre alt vs ist -> 40001 satz_geaendert (162,179); satz null loescht. Schreibt lohn_stundensaetze/lohn_funktionszusaetze mit geaendert_von=auth.uid(). Ereignis app_eingabe, kein Signal, kein Regler, kein Folgeablauf (keine Benachrichtigung, keine Neuberechnung)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261021225500_cpu_2110_kein_40001_mehr.sql": {
+   "lignes": 167,
+   "tranches": [
+    [
+     1,
+     50,
+     "Kopf: 40001 (serialization_failure) in stammdaten_fiche_schreiben und lohnsatz_schreiben fuehrte zu endlosen PostgREST-Wiederholungen (CPU 98,7 %); Abhilfe PT409 = HTTP 409 ohne Wiederholung. Betrieb, kein Ablauf-Ereignis."
+    ],
+    [
+     51,
+     95,
+     "stammdaten_fiche_schreiben neu mit PT409 fiche_geaendert (80); Recht mitarbeiter.write; schreibt mitarbeiter ueber sd_fiche_ablegen/sd_austritt_ablegen. Kein Lohnablauf (Stammdaten), Fiche-Version als optimistische Sperre."
+    ],
+    [
+     96,
+     156,
+     "lohnsatz_schreiben neu: identisch zu W532, nur satz_geaendert jetzt errcode PT409 (123,140). Recht lohn.write+lohnsatz.select (107). Schreibgeste Satzaenderung, app_eingabe, kein Signal, kein Regler, keine Stufe."
+    ],
+    [
+     157,
+     167,
+     "DO-Garde: bricht Migration ab, falls irgendeine public-Funktion noch '40001' im Quelltext traegt. Schutz gegen Rueckfall, kein Lohnverhalten."
+    ]
+   ]
+  },
+  "supabase/migrations/20261026231200_kvs_lohnsaetze.sql": {
+   "lignes": 157,
+   "tranches": [
+    [
+     1,
+     32,
+     "Kopf KV-Plan 8b: Spiegel state:lohnsaetze -> lohn_stundensaetze/lohn_funktionszusaetze beim KV-Schreiben, nur Delta alt->neu; Garde >20 Entfernungen je Schreibvorgang; Rollback-Anweisungen."
+    ],
+    [
+     33,
+     89,
+     "kvs_lohnsaetze(p_alt,p_neu,version,key) Teil 1: Spiegelfunktion (ausgeloest durch DB-Schreiben auf app_state state:lohnsaetze ueber kv_spiegel-Ausloeser), upsert neuer/geaenderter Saetze und Funktionszusaetze, nur wenn Wert (4 Dezimalen) abweicht. Profil system (security definer, revoke authenticated)."
+    ],
+    [
+     90,
+     117,
+     "kvs_lohnsaetze Teil 2: Entfernungen nur mit alter Fassung; Garde: mehr als 20 entfernte Saetze in einem Schreibvorgang -> nichts geloescht, Eintrag PKV02 in kv_spiegel_fehler (100-104), Mensch entscheidet. Fester Deckel, nicht einstellbar, kein Signal an Zwilling."
+    ],
+    [
+     118,
+     150,
+     "kvs_lohnsaetze_paritaet(): nur Zaehler KV vs Tabelle (fehlt/abweichend/ueberzaehlig, Zusaetze, Fehler 24h), keine Betraege; nicht fuer authenticated. Lesepruefung fuer Betrieb."
+    ],
+    [
+     151,
+     157,
+     "Registriert Domaene lohnsaetze in kv_spiegel_quellen und baut Ausloeser neu (kv_spiegel_ausloeser_bauen). Damit wird jedes KV-Schreiben auf state:lohnsaetze zum DB-Ereignis fuer den Spiegel; kein Zwilling-Signal."
+    ]
+   ]
+  },
+  "supabase/migrations/20261027011100_kvs_lohn.sql": {
+   "lignes": 372,
+   "tranches": [
+    [
+     1,
+     53,
+     "Kopf KV-Plan Lot 4 Paie: Spiegel fuer state:lohnkonfig, state:lohnabschluss (Haken abgerechnet), state:lohnklaerung; Tabellen erhalten daten+kv_version (47-52). Laut Kommentar per app_config.kv_spiegel.<domaene> standardmaessig aus (Schalter wird nicht in dieser Datei gelesen)."
+    ],
+    [
+     54,
+     149,
+     "kvs_lohnkonfig: Delta-Spiegel der vier Lohnkonfig-Schluessel nach lohn_konfig (upsert nur bei neuerer kv_version und anderen daten), Fehler je Eintrag in kv_spiegel_fehler; Paritaetsfunktion nur Zaehler; Registrierung in kv_spiegel_quellen. Ereignis db_schreiben app_state, Profil system. Zaehler v_weg in der Schleife zaehlt auch nicht geloeschte Zeilen (kleiner Zaehlfehler)."
+    ],
+    [
+     150,
+     250,
+     "kvs_lohnabschluss: Spiegel des Haken 'abgerechnet' je Monat|Mitarbeiter nach lohn_abrechnungsstand; Abhaken-Ruecknahme setzt zurueckgenommen_am (192). Kein Signal an Zwilling, obwohl 'Mitarbeiter abgerechnet' ein natuerliches Ereignis fuer den Monatsabschluss waere. Paritaet + Registrierung."
+    ],
+    [
+     251,
+     372,
+     "kvs_lohnklaerung: Spiegel der Klaerungsfaelle nach lohn_klaerungsfaelle (Status, Frage/Antwort, Freigabe, Verwurf mit ehrlichem Ersatzgrund 302), Fehler in kv_spiegel_fehler; Paritaet; Registrierung; Ausloeser trg_95_kv_spiegel neu gebaut (372). Klaerungsfall-Anlage ist ein Ereignis ohne Zwilling-Signal."
+    ]
+   ]
+  },
+  "supabase/migrations/20261027011200_kvs_lohnkosten.sql": {
+   "lignes": 94,
+   "tranches": [
+    [
+     1,
+     51,
+     "Kopf + Tabelle lohnkosten_kv_perioden (eine Zeile je Periode, Baustellen-Lohnkosten in Cent im daten-JSON), RLS: Lesen fuer authenticated nach app_state_lesbar(quelle), Schreiben nur Spiegel; Einstufung in tabellen_klassen 'betrieb'. Laut Kommentar Schalter app_config.kv_spiegel.lohnkosten standardmaessig aus."
+    ],
+    [
+     52,
+     94,
+     "kvs_lohnkosten ueber generisches kv4_spiegeln, Paritaet ueber kv4_paritaet, Registrierung in kv_spiegel_quellen, Ausloeser neu gebaut, Tabelle in supabase_realtime aufgenommen. Ereignis db_schreiben state:lohnkosten, Profil system; kein Zwilling-Signal, keine Stufe."
+    ]
+   ]
+  },
+  "supabase/migrations/20261027040600_verlauf_betraege_lohn_saetze.sql": {
+   "lignes": 129,
+   "tranches": [
+    [
+     1,
+     29,
+     "Kopf W4 + Saat der Permission lohn.saetze_lesen fuer administrator, geschaeftsfuehrung, lohn, einsatzleiter, qualitaetsmanagement (25-28). Damit lesen Einsatzleiter und QM Stundensaetze, bis die Matrix es entzieht (Widerspruch zu G40 in roles.js: Einsatzleitung sieht keine Gehaelter)."
+    ],
+    [
+     30,
+     80,
+     "verlauf_seite: Verlauf aus event_log; Betraege abweichungCent und satzCentProStunde in details nur mit lohn.betraege_lesen (41,59-60); ohne verlauf.alle_lesen nur eigene Eintraege. Lesefunktion, kein Schreiben, keine Stufe."
+    ],
+    [
+     81,
+     129,
+     "app_state_lohn_enger + app_state_lesbar: Lesematrix darf Lohnschluessel nur verengen; state:lohnsaetze braucht lohnsatz.select, state:lohnkosten lohn.select oder personalkosten.select; Matrixzeilen fuer state:lohnsaetze/state:lohnkonditionen scharf; Policy lohn_stundensaetze_select verlangt zusaetzlich lohn.saetze_lesen (128-129). Reine Leserechte."
+    ]
+   ]
+  },
+  "supabase/migrations/20261027040785_vorschuss_entscheiden_recht.sql": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     24,
+     "Kopf + Saat: Permission antraege.vorschuss_entscheiden fuer administrator, geschaeftsfuehrung, lohn (20-23). Teamleiter entscheidet keinen Vorschuss mehr."
+    ],
+    [
+     25,
+     77,
+     "Trigger trg_17_app_state_vorschuss (75-77, before insert/update app_state) mit app_state_vorschuss_garde: fuer state:sonstige_antraege wird jeder Vorschuss-Statuswechsel nach genehmigt/abgelehnt oder Ruecknahme (ausser nach abgezogen/entfallen) ohne das Recht mit 42501 abgewiesen (61-64). service_role und Aufrufe ohne JWT passieren (41) -> ein Zwilling als Serverfunktion waere nicht gebremst. Schutz der Vorschuss-Entscheidung, kein Signal, keine Stufe."
+    ]
+   ]
+  },
+  "supabase/migrations/20261029165200_r34_kaskade_lohnmonat_serverseitig.sql": {
+   "lignes": 197,
+   "tranches": [
+    [
+     1,
+     57,
+     "baustelle_lohnmonate_gesperrt(p_baustelle): Lesefunktion (security invoker), liefert Monate, die die Baustelle beruehrt (Schichten, Planwochen) und die in monatsabschluesse (kanal baustelle) oder state:monatsabschluss geschlossen sind. execute authenticated/service_role."
+    ],
+    [
+     58,
+     130,
+     "baustelle_tabellen_loeschen Teil 1: Recht config.write (69); Garde Lohnmonat (86-90): ausserhalb Trockenlauf Abbruch 23514, wenn ein geschlossener Lohnmonat betroffen ist; danach Loeschen per Fremdschluessel auf baustellen in Tabellen der Klasse betrieb/gemischt. Schutz des abgeschlossenen Lohnmonats gegen Kaskade."
+    ],
+    [
+     131,
+     197,
+     "baustelle_tabellen_loeschen Teil 2: Loeschen nach Name, Slug und zusammengesetztem Kasten-Schluessel (Regex-Segment), Trockenlauf liefert gesperrt-Liste, danach baustellen-Zeile und Protokoll baustellen_loeschungen. Geste der Stammdaten/Planung, Lohnbezug nur ueber die Monatsgarde."
+    ]
+   ]
+  },
+  "supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql": {
+   "lignes": 295,
+   "tranches": [
+    [
+     1,
+     63,
+     "Kopf R3.4 P4 + baustelle_lohnmonate_gesperrt neu mit lower()-Namensvergleich (37): geschlossene Lohnmonate (monatsabschluesse kanal baustelle oder state:monatsabschluss) einer Baustelle. Lesend, authenticated."
+    ],
+    [
+     64,
+     132,
+     "baustelle_tabellen_loeschen neu, Teil 1: Recht config.write (75), Namensvergleich ohne Gross/Klein, Lohnmonatsgarde 23514 (92-96) vor jeder Loeschung, Append-only-Tabellen (trg_00_unveraenderlich) ausgenommen (124-125)."
+    ],
+    [
+     133,
+     176,
+     "Teil 2: abhaengige Zeilen mit NO-ACTION-Fremdschluessel werden vorher geloescht, laut Kommentar u. a. lohn_klaerungsfaelle.schicht_id -> offene Lohn-Klaerungsfaelle der Baustelle verschwinden ohne Lohn-Signal; Nicht-Betriebstabelle -> 23503-Abbruch (157-158)."
+    ],
+    [
+     177,
+     233,
+     "Teil 3: Loeschen nach Slug, Kasten-Schluessel-Regex und Name (lower), dokument_archiv und Append-only-Journale ausgenommen. Keine Lohntabelle gezielt, Lohnbezug nur indirekt ueber source_key-Spalten der Betriebstabellen."
+    ],
+    [
+     234,
+     295,
+     "Teil 4: Glocken-Hinweise zur Baustelle werden zurueckgezogen (zurueckgezogen_am, 245), Trockenlauf liefert gesperrt; Loeschprotokoll; baustelle_loeschen_vorschau (274) als Trockenlauf mit Fehlern als Daten. Kein Zwilling-Signal, kein Regler."
+    ]
+   ]
+  },
+  "supabase/migrations/20261029190000_r35_kvs_monatsabschluss.sql": {
+   "lignes": 156,
+   "tranches": [
+    [
+     1,
+     52,
+     "Kopf R35: monatsabschluesse (Kanal baustelle) hatte keine Zeilen fuer nach dem 12.09 geschlossene Monate, weil nur der KV state:monatsabschluss geschrieben wird; Spiegel bleibt aus, solange app_config.kv_spiegel.monatsabschluss fehlt (30-37). Spalten daten/kv_version (50-51)."
+    ],
+    [
+     53,
+     115,
+     "kvs_monatsabschluss: jeder Monat des KV -> Zeile monatsabschluesse (status geschlossen/offen, erzwungen, geschlossen_von_name/am, wiedergeoeffnet_*), nur bei neuerer kv_version; entfernt nur selbst gesetzte Zeilen. Ereignis db_schreiben 'Monat geschlossen/wiedergeoeffnet' ohne Zwilling-Signal; Profil system."
+    ],
+    [
+     116,
+     156,
+     "kvs_monatsabschluss_paritaet (Zaehler kv/tabelle/fehlt/ueberzaehlig/abweichend inkl. erzwungen und geschlossen_am) und Registrierung in kv_spiegel_quellen; Ausloeser neu gebaut. Nur Betrieb, keine Stufe."
+    ]
+   ]
+  },
+  "supabase/migrations/20261031070000_ext_e_lohnsaetze_form.sql": {
+   "lignes": 153,
+   "tranches": [
+    [
+     1,
+     66,
+     "Kopf EXT E + Tabelle lohnsatz_kv_eintraege (ganzer Wert von state:lohnsaetze je Teil loehne/funktionsZusaetze/zuschlaege/vma), Lesen nach app_state_lesbar(quelle), Schreiben nur Spiegel; Klasse referenz. Lesequelle per Schalter read_from['kvs:lohnsaetze'] (fehlt = kv)."
+    ],
+    [
+     67,
+     120,
+     "kvs_lohnsaetze_voll: ruft zuerst alten kvs_lohnsaetze (mit Garde PKV02) und dann kv4_spiegeln auf, jeder Teil in eigenem Fehlerblock -> kv_spiegel_fehler; KV-Schreiben wird nie blockiert. kvs_lohnsaetze_form_fuellen (nur service_role) fuellt die Formtabelle aus dem aktuellen KV."
+    ],
+    [
+     121,
+     153,
+     "Register: kv_spiegel_quellen.funktion -> kvs_lohnsaetze_voll, kv_lese_quellen-Eintrag lohnsaetze (Formtabelle), Ausloeser neu; einmaliges Fuellen nur wenn kv_spiegel_an('lohnsaetze') (140); Realtime-Publikation. Kein Ablauf-Signal, keine Stufe."
+    ]
+   ]
+  },
+  "supabase/migrations/20261031091000_ext_f1_monatsabschluss_lesen.sql": {
+   "lignes": 152,
+   "tranches": [
+    [
+     1,
+     70,
+     "Kopf EXT F1 + Tabelle monatsabschluss_kv_eintraege (ganzer Wert state:monatsabschluss, ein Monat je Zeile), Lesen nach app_state_lesbar(quelle) (nur wer den ganzen Wert liest), Schreiben nur Spiegel; Klasse referenz. Lesequelle per read_from['kvs:monatsabschluss'] (fehlt = kv)."
+    ],
+    [
+     71,
+     120,
+     "kvs_monatsabschluss_voll: zuerst R3.5-Spiegel kvs_monatsabschluss, dann kv4_spiegeln in die Formtabelle; Fehler je Teil nach kv_spiegel_fehler, KV-Schreiben nie blockiert. kvs_monatsabschluss_form_fuellen nur service_role. Profil system."
+    ],
+    [
+     121,
+     152,
+     "Register: Spiegel-Funktion auf Huelle umgestellt, kv_lese_quellen-Eintrag monatsabschluss, Ausloeser neu; einmaliges Fuellen wenn kv_spiegel_an('monatsabschluss') (139); Realtime. Monatsabschluss-Ereignis bleibt ohne Zwilling-Signal."
+    ]
+   ]
+  },
+  "supabase/migrations/20261031098000_ext_f2_lohn_buero_form.sql": {
+   "lignes": 405,
+   "tranches": [
+    [
+     1,
+     63,
+     "Kopf EXT F2 + Tabelle lohn_kv_eintraege fuer zehn Lohn/Buero-Schluessel (state:lohn, lohnexporte, lohnfreigabe, lohnkonditionen, lohnsonderfall, nachweis, azkkorrektur, buero, bueroabschluss, buerokonfig); Lesen nach app_state_lesbar(quelle), Schreiben nur Spiegel; Spiegel aus bis app_config.kv_spiegel.<d>='an' (17-19)."
+    ],
+    [
+     64,
+     195,
+     "Spiegel- und Paritaetsfunktionen (kv4_spiegeln/kv4_paritaet) fuer lohn (Abrechnungsablage), lohnexporte.items, lohnfreigabe (Freigabe je Monat|Person), lohnkonditionen, lohnsonderfall; alle revoke authenticated, Profil system. Die Lohnfreigabe als Ereignis wird nur gespiegelt, kein Zwilling-Signal."
+    ],
+    [
+     196,
+     325,
+     "Spiegel- und Paritaetsfunktionen fuer nachweis (AZK-Nachweis), azkkorrektur, buero (Buero-Zeiten), bueroabschluss (Buero-Monatsabschluss), buerokonfig; gleiche Form, keine Fachlogik, keine Stufe."
+    ],
+    [
+     326,
+     405,
+     "Registrierung der zehn Domaenen in kv_spiegel_quellen (je eine Anweisung), Ausloeser neu; kv_lese_quellen fuer alle zehn (Schalter read_from['kvs:<d>'] fehlt = kv); Realtime fuer lohn_kv_eintraege. Betriebsinfrastruktur ohne Regler-Wirkung auf Autonomie."
+    ]
+   ]
+  },
+  "supabase/migrations/20261031099700_lohn_zuschlaege_bearbeiten_recht.sql": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     61,
+     "Kopf K3-ZUSCHLAG-SAETZE + Recht lohn.zuschlaege_bearbeiten im rechte_katalog (Standard master/chefin/lohn, 41-45) und Saat: jede Rolle mit lohn.write plus administrator, ausser qualitaetsmanagement (53-60), nur im ersten Lauf (Waechter 59)."
+    ],
+    [
+     62,
+     101,
+     "Trigger trg_12_lohn_zuschlaege_recht (98-101) auf app_state state:lohnsaetze/demo: mit lohn_zuschlaege_recht_pruefen: aendern sich Teile zuschlaege oder vma gegenueber gespeichertem Wert, ohne lohn.zuschlaege_bearbeiten -> insufficient_privilege (82-86). service_role/ohne JWT ungeprueft (72); erste Ablage ungeprueft. Schreibgeste Zuschlagssaetze, app_eingabe, kein Signal, kein Regler."
+    ]
+   ]
+  },
+  "supabase/migrations/20261031163310_u3_lohnsaetze_zeile_anmelden.sql": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Manifest U3 + Eintrag kv_zeilen_domaenen 'lohnsaetze' (Muster ^state:lohnsaetze$, Spec loehne je Person, funktionsZusaetze/zuschlaege/vma je eine Zeile). Zeilenweises Schreiben nur mit Schalter read_from['schreib_zeile.lohnsaetze']='ein' (fehlt = aus). Keine Rechte, keine Daten."
+    ]
+   ]
+  },
+  "supabase/migrations/20261031173310_u3_lohnsaetze_saetze_und_zeile.sql": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     32,
+     "Kopf U3 Befund 1: Tabelle und KV liefen bei zwei Geraeten auseinander; Loesung Saetze und KV-Zeile in einer Transaktion."
+    ],
+    [
+     33,
+     65,
+     "lohnsaetze_zeile_setzen (security invoker): ruft lohnsatz_schreiben (47), PT409 nur markiert (Tabelle zieht ueber Spiegel nach), dann kv_zeilen_setzen('state:lohnsaetze') (52); nicht ok -> alles zurueck (P0U3L). Schreibgeste Stundensaetze, Profil wie lohnsatz_schreiben (lohn.write + lohnsatz.select = master/chefin/lohn), execute authenticated. Kein Signal, kein Regler."
+    ]
+   ]
+  },
+  "supabase/migrations/20261031560100_r3637_u3l_kvs_lohnsaetze_geaendert_von.sql": {
+   "lignes": 109,
+   "tranches": [
+    [
+     1,
+     22,
+     "Kopf r363.7.1: Spiegelweg kvs_lohnsaetze setzte geaendert_von nicht; Ergaenzung ohne weitere Aenderung."
+    ],
+    [
+     23,
+     109,
+     "kvs_lohnsaetze neu: identisch zu 20261026231200 plus geaendert_von = auth.uid() wenn Konto existiert (38, 57, 61, 76-78), sonst bisheriger Autor. Garde >20 Entfernungen -> PKV02, nichts geloescht (93-97). Spiegel, Profil system mit Autor des KV-Schreibers; kein Signal."
+    ]
+   ]
+  },
+  "supabase/migrations/20261031560110_r3637_u3l_lohnsaetze_zeile_sperrfolge.sql": {
+   "lignes": 66,
+   "tranches": [
+    [
+     1,
+     27,
+     "Kopf r363.7.1: Deadlock 40P01 zwischen Satz-Zeilen-Sperre und app_state-Sperre; Loesung Schalter vor jeder Sperre und Sperrfolge app_state zuerst."
+    ],
+    [
+     28,
+     66,
+     "lohnsaetze_zeile_setzen neu (invoker): Schalter schreib_zeile_an('lohnsaetze') vor jeder Sperre, aus -> ok false grund aus (40-41); app_state-Zeile for update (44); dann lohnsatz_schreiben und kv_zeilen_setzen wie zuvor. Schreibgeste Stundensaetze master/chefin/lohn. Schalter regelt Speicherweg, nicht Autonomie."
+    ]
+   ]
+  },
+  "supabase/migrations/20261103160300_lohnsaetze_spiegel_angleichen.sql": {
+   "lignes": 63,
+   "tranches": [
+    [
+     1,
+     36,
+     "Kopf Hotfix 03.11: drei Funktionssaetze einer Person fehlten in lohn_stundensaetze (Paritaet fehlt 3), Lohnansicht unter read_from.lohn=tables sah sie nicht; Begruendung, warum nur kvs_lohnsaetze und nicht die Huelle laeuft."
+    ],
+    [
+     37,
+     63,
+     "DO-Block: nur bei Paritaet fehlt+abweichend>0 ruft kvs_lohnsaetze(null, Wert, Version, Schluessel) fuer state:lohnsaetze, setzt fehlende Saetze, loescht nichts, NOTICE vorher/nachher. Einmalige Datenreparatur, Profil system, keine Stufe."
+    ]
+   ]
+  },
+  "supabase/migrations/20261103176000_perf_app_state_ausloeser_when.sql": {
+   "lignes": 256,
+   "tranches": [
+    [
+     1,
+     112,
+     "Kopf Lot G Perf: 13 app_state-Ausloeser ohne WHEN; Plan, trg_17_c15_e18_schreibluecken, trg_17_c15_e21_entscheiden (state:antraege/state:abschluss), trg_20_lohnklaerung_nur_die_antwort (state:lohnklaerung) per WHEN einzugrenzen und kv_zeilen_blob_nachziehen zu entlasten; Rollback-Anweisungen. Urteile unveraendert."
+    ],
+    [
+     113,
+     182,
+     "DO-Block Ausloeser: nur wenn Prod-Fassung vorliegt; e18-Garde und e21-Entscheidungsgarde je in INSERT/UPDATE- und DELETE-Ausloeser mit WHEN; Lohnklaerungs-Garde lohnklaerung_nur_die_antwort in drei Ausloeser (_neu 155-158, _weg 159-162, Update 163-167) mit WHEN state:lohnklaerung; trg_96/trg_97_u1 nur fuer nicht-demo. Die Lohnklaerungs-Garde bleibt Rechteschranke ohne Signal."
+    ],
+    [
+     183,
+     256,
+     "kv_zeilen_blob_nachziehen neu (nur bei Prod-md5): Tuer-Kurzschluss, AUS-Kurzschluss wenn kein schreib_zeile.*='ein' in read_from (213-217), kv_zeilen_fremd-Marke, Eintraege einmal zerlegt, nur geaenderte Zeilen upsert, entfernte auf daten null; geaendert_von=auth.uid(). Betrieb; fuer state:lohnsaetze wirksam sobald schreib_zeile.lohnsaetze ein."
+    ]
+   ]
+  },
+  "supabase/migrations/20261107152600_lohndroits_d2_monatsabschluesse_daten.sql": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     26,
+     "Kopf L-D2: Spiegel kvs_monatsabschluss kopierte Brutto/Auszahlung je Person in monatsabschluesse.daten, lesbar mit abschluss.select (EL, TL, LN, QM ...); Korrektur per Trigger statt Spaltenentzug."
+    ],
+    [
+     27,
+     72,
+     "monatsabschluss_ohne_personen(p) entfernt schnappschuss.lohn.jeMitarbeiter[].brutto/abzuege/auszahlung/azkEinbehalten/ausgleich und bereitsAusgezahlt.jeMitarbeiter; Trigger trg_05_monatsabschluesse_ohne_personen (65-67) before insert/update auf monatsabschluesse fuer jeden Schreiber; Bestandszeilen bereinigt (70-72). Datenschutz-Schutz, kein Ereignis, keine Stufe."
+    ]
+   ]
+  },
+  "supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql": {
+   "lignes": 127,
+   "tranches": [
+    [
+     1,
+     23,
+     "Kopf L-D3: Mitarbeiter konnte in state:fuelreq.bewegungen eine freie positive Korrektur buchen und so seine Kraftstoffschuld (spaetere Lohnabzug-Grundlage) tilgen; Regel: Gutschrift nur als exakte Umbuchung eines Nachreichens."
+    ],
+    [
+     24,
+     72,
+     "lohndroits_kraftstoff_konto_garde Teil 1: service_role/ohne JWT frei (39), nur state:fuelreq, frei fuer schreiben.kraftstoff oder schreiben.lohn_abzuege (41); neue Bewegung mit Betrag > 0 nur grund korrektur mit refId, hoechstens eine je Beleg (61-71), sonst 42501."
+    ],
+    [
+     73,
+     127,
+     "Teil 2: Beleg muss vorher 'eingereicht' sein, Transaktion gehoert demselben Mitarbeiter (85-97), Basis unveraendert, Belegbetrag nicht kleiner, mindestens eine Datei mehr, Betrag = neuDiff - verbucht und verbuchtDifferenz gesetzt (111-116). Trigger trg_17_lohndroits_kraftstoff_konto (124-127). Schutz der Lohnabzug-Grundlage Kraftstoff, kein Signal, keine Stufe."
+    ]
+   ]
+  },
+  "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql": {
+   "lignes": 105,
+   "tranches": [
+    [
+     1,
+     24,
+     "Kopf L-D4/L-D5: Mitarbeiter konnte genehmigten Vorschuss auf entfallen setzen, EL/TL/Verwaltung konnten ihn ohne Abzugszeile auf abgezogen setzen; neue Regel: genehmigt -> abgezogen nur mit schreiben.lohn_abzuege."
+    ],
+    [
+     25,
+     60,
+     "app_state_vorschuss_garde v2 Teil 1: service_role/ohne JWT frei (42), nur state:sonstige_antraege, Inhaber von antraege.vorschuss_entscheiden frei (44); verschwindet die Liste, obwohl ein genehmigter Vorschuss existierte -> 42501 (51-58)."
+    ],
+    [
+     61,
+     105,
+     "Teil 2: Typwechsel von/zu vorschuss = Entscheidung (70-72); Betrag eines genehmigten Vorschusses unveraenderlich (76-78); kein Papierkorb (80-83); Entscheiden nach genehmigt/abgelehnt verboten (85-87); aus genehmigt/abgelehnt/abgezogen nur genehmigt->abgezogen mit schreiben.lohn_abzuege (88-91); genehmigter Vorschuss darf nicht aus der Liste fallen (95-102). Profilschranke des Ablaufs Vorschuss, kein Signal, keine Stufe."
+    ]
+   ]
+  },
+  "supabase/migrations/20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql": {
+   "lignes": 125,
+   "tranches": [
+    [
+     1,
+     26,
+     "Kopf L-D6: Monatssperre fuer Lohnabzuege war nur clientseitig (monatsTor); Kraftstoff-Manager konnte per REST Abzug in geschlossenen Monat setzen. Statuswechsel vorgeschlagen -> bestaetigt/abgelehnt bleiben frei (13-14)."
+    ],
+    [
+     27,
+     45,
+     "lohnmonat_geschlossen(p_monat, p_vor): Monat geschlossen laut monatsabschluesse (kanal baustelle, nur reale Welt) oder state:monatsabschluss bzw. demo:-Schluessel. Lesefunktion, authenticated."
+    ],
+    [
+     46,
+     125,
+     "lohndroits_lohnabzug_monat_garde + Trigger trg_17_lohndroits_lohnabzug_monat (122-125) auf state:fuelreq: neuer Abzug in geschlossenem Monat, Aenderung von Monat/Betrag/maId, Storno in geschlossenem Monat, Entfernen aus Liste -> 42501 'zuerst den Monat wieder oeffnen'. Gilt fuer jedes Profil ausser service_role/ohne JWT (57). Schutz Lohnmonat, kein Signal."
+    ]
+   ]
+  },
+  "supabase/migrations/20261110121000_paie_lohn_klaerung_nummer.sql": {
+   "lignes": 109,
+   "tranches": [
+    [
+     1,
+     52,
+     "Kopf paie E3 + Tabelle lohn_klaerung_nummern (monat, fall_id, lauf; RLS ohne Policy, revoke all, Klasse betrieb). Nummer K-AAAA-MM-NNN entstand bisher im Client (klaerung.js) mit Dublettenrisiko."
+    ],
+    [
+     53,
+     109,
+     "lohn_klaerung_nummer_vergeben(p_fall_id, p_monat): ohne Sitzung, inaktives Konto, Testkonto oder ohne lohn.write -> NULL (Client behaelt eigene Nummer, 69-72); idempotent je fall_id, Advisory-Lock je Monat (79), Untergrenze aus state:lohnklaerung, schreibt lohn_klaerung_nummern. Teil des Ablaufs Klaerungsfall anlegen, Profil master/chefin/lohn; ein Zwilling als service_role bekaeme NULL (execute nur authenticated, 99-100). Probe-Aufruf am Ende."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111109100_geld_sicht_schalter.sql": {
+   "lignes": 234,
+   "tranches": [
+    [
+     1,
+     79,
+     "Kopf LOT J Geld-Sicht: Schalter read_from['geld_sicht.<teil>'] (material, vorschuss, potenzial, doku), Standard AUS = heutiges Verhalten; F4: Vorschussbetrag eines anderen folgt bei EIN antraege.vorschuss_betrag_sehen statt lohn.betraege_lesen."
+    ],
+    [
+     80,
+     128,
+     "geld_sicht_an(p_teil) liest app_config.read_from (88-89); geld_sicht_vorschuss_spec ersetzt das Recht der ohne-Regel fuer antraege/*fremd/betrag in Spezifikation und Teilen ma/dispo. Sichtschalter, kein Autonomie-Regler."
+    ],
+    [
+     129,
+     200,
+     "geld_sicht_abgleichen: armiert/entwaffnet Lesematrix state:material, setzt/entfernt schreiben/ohne-Regel, stellt Lesematrix- und Spec-Recht fuer state:sonstige_antraege auf antraege.vorschuss_betrag_sehen oder lohn.betraege_lesen (139, 181-190). Nur service_role."
+    ],
+    [
+     201,
+     234,
+     "Trigger trg_95_geld_sicht_abgleich auf app_config (read_from) ruft Abgleich (215-218); Lesematrixzeile state:material entwaffnet eingefuegt; einmaliger Abgleich. Schalter wirkt real auf Lesbarkeit von Vorschussbetraegen, nicht auf Ablaufstufen."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql": {
+   "lignes": 118,
+   "tranches": [
+    [
+     1,
+     70,
+     "Kopf rev-verlauf H1 + Helfer: Schalter verlauf_lohnsatz_maske_an() liest read_from['verlauf:lohnsatz_maske']='an' (19); Listen der Stundensatz-Aktionen (grundlohn_geaendert, funktions_zusatz_geaendert, lohn_kondition_gesetzt ...) und Erkennung von Richtigstellungen; Lesehelfer authenticated."
+    ],
+    [
+     71,
+     118,
+     "verlauf_wert_maske / verlauf_details_maske (nur service_role): ohne Euro-Recht werden Fixgehalt und bei Schalter EIN auch Stundensatzwerte im Verlauf durch Strich ersetzt; AUS = bisheriges Verhalten. Sichtschalter, keine Ablaufwirkung."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111420900_s_lohn_freigabe_monat_garde_schalter.sql": {
+   "lignes": 102,
+   "tranches": [
+    [
+     1,
+     34,
+     "Kopf PR-lohn-c-02: Lohnfreigabe/Ruecknahme konnte nach Monatsabschluss geschrieben werden (zwei Lohnbueros gleichzeitig); Server-Garde hinter Schalter read_from['lohn:freigabe_monat_garde']='an' (Standard AUS)."
+    ],
+    [
+     35,
+     102,
+     "lohn_freigabe_monat_garde_an (42-43) und Trigger trg_17_lohn_freigabe_monat_garde (91-94) auf state:lohnfreigabe: bei Schalter an, ausser service_role/ohne JWT (63), jeder hinzukommende/wegfallende/geaenderte Freigabeeintrag eines geschlossenen Monats -> 42501 Hint lohnfreigabe_monat_zu (79-81). Schutz des geschlossenen Lohnmonats fuer den Ablauf Lohnfreigabe; kein Signal. Sondenaufruf am Ende."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111428900_m2_loehne_entfernen_durch_lohn.sql": {
+   "lignes": 133,
+   "tranches": [
+    [
+     1,
+     67,
+     "Kopf P059-1: Rolle lohn bekam 42501 beim Speichern von Saetzen, weil der Client app:stammdaten ohne Schluessel loehne schickt und nur 'ganz' (config.write) das Entfernen durfte; Loesung hinter Schalter read_from['stammdaten.loehne_entfernen_lohn'] (Standard AUS)."
+    ],
+    [
+     68,
+     96,
+     "app_state_stammdaten_loehne_entfernen_lohn_an (Schalter 'ein', 76) und app_state_stammdaten_loehne_weg: wahr nur fuer app:stammdaten, alt mit und neu ohne loehne, Schalter an und lohn.write (89-93). Teilschritt der Schreibgeste Stundenlohn speichern."
+    ],
+    [
+     97,
+     133,
+     "DO-Pfropfung: fuegt in app_state_feldprojektion_garde und app_state_ma_r32_feld per exaktem Motiv den Entfernen-Zweig ein (Marke 428900), Abbruch wenn Motiv nicht genau einmal; nur Entfernen erlaubt, Hinzufuegen/Aendern bleiben 42501. Rechteschalter, keine Autonomie."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111429100_s2_vorschuss_nicht_selbst.sql": {
+   "lignes": 177,
+   "tranches": [
+    [
+     1,
+     39,
+     "Kopf S2: Inhaber von antraege.vorschuss_entscheiden konnte den eigenen Vorschuss genehmigen; Korrektur hinter Schalter read_from['antraege.vorschuss_nicht_selbst']='ein' (AUS = heute); einziger Entscheider -> eigener Vorschuss bleibt beantragt."
+    ],
+    [
+     40,
+     91,
+     "vorschuss_nicht_selbst_an (47-48), vorschuss_selbst_ids (Konto-IDs aus app_state_eigene_ids und profiles), vorschuss_ist_eigen (mitarbeiterId oder Name). Hilfsfunktionen des Vier-Augen-Schutzes, nicht fuer authenticated."
+    ],
+    [
+     92,
+     177,
+     "DO-Pfropfung von app_state_vorschuss_garde mit fuenf Motivpaaren: bei Schalter EIN wird ein Entscheider fuer eigene Vorschuesse wie ein Konto ohne Recht beurteilt (105-117), Beguenstigtenwechsel verboten (126-131), eigene genehmigte bleiben in Liste; Motiv 5 in zwei Formen, sonst P0001. Vier-Augen-Regel des Ablaufs Vorschuss; ein Zwilling als service_role waere davon nicht erfasst (Garde laesst service_role passieren)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111429430_m2_lohnabzug_folgemonat_buchen.sql": {
+   "lignes": 136,
+   "tranches": [
+    [
+     1,
+     61,
+     "Kopf W-01/P053-1: Client bucht vorgeschlagenen Abzug eines geschlossenen Monats auf Folgemonat, Server verweigerte immer und nannte falschen Monat; Loesung hinter read_from['lohn.abzug_folgemonat']='ein' (AUS). Kommentar: Abzug nie automatisch, bleibt menschliche Bestaetigung (43-46) - im Code nicht erzwungen, nur durch Fehlen eines Server-Schreibers."
+    ],
+    [
+     62,
+     103,
+     "lohnabzug_folgemonat_an (69) und lohnabzug_folgemonat_ok: wahr nur bei Schalter EIN, alt vorgeschlagen -> neu bestaetigt (88), gleiche id/maId, Zielmonat spaeter und offen, Altmonat geschlossen, 0 < Betrag <= alt (86-96). Regel des Ablaufs Lohnabzug bestaetigen."
+    ],
+    [
+     104,
+     136,
+     "DO-Pfropfung in lohndroits_lohnabzug_monat_garde: neuer elsif-Zweig laesst ok-Faelle durch (112-114), Fehlermeldung nennt nun den geschlossenen Monat (115); Motive genau einmal, Marke 429430. Profil: schreiben.lohn_abzuege bzw. schreiben.kraftstoff (Kommentar 48-50). Kein Signal, kein Regler."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111429810_m2_lohn_monat_nachweis_garde_schalter.sql": {
+   "lignes": 118,
+   "tranches": [
+    [
+     1,
+     47,
+     "Kopf L23: AZK-Vormonat im Nachweis schrieb state:nachweis in geschlossenen Lohnmonat ohne Garde; Server-Garde hinter read_from['lohn.monat_geschlossen_serveur']='ein' (AUS = heute); Schluessel maId|JJJJ-MM bzw. maId|buero|JJJJ-MM."
+    ],
+    [
+     48,
+     62,
+     "lohn_monat_geschlossen_serveur_an() (55-56): gemeinsamer Schalter fuer die Server-Garden geschlossener Lohnmonat (nachweis, azkkorrektur, azkeinstellungen, buero, lohnsonderfall). Lesbar fuer authenticated."
+    ],
+    [
+     63,
+     118,
+     "lohn_monat_nachweis_garde + Trigger trg_17_lohn_monat_nachweis (105-108): bei Schalter EIN und Benutzersitzung wird jede neue/entfernte/geaenderte Nachweis-Zeile eines geschlossenen Monats mit 42501 abgelehnt (93-97); service_role/ohne JWT frei (78). Schutz Lohnmonat; Sondenaufruf am Ende."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111429820_m2_lohn_monat_azk_buero_sonderfall_garde_schalter.sql": {
+   "lignes": 215,
+   "tranches": [
+    [
+     1,
+     64,
+     "Kopf: keine Server-Garde fuer geschlossene Monate auf state:azkkorrektur, state:azkeinstellungen, state:buero, state:lohnsonderfall; gleicher Schalter read_from['lohn.monat_geschlossen_serveur'] (AUS); Speicherformen und Monatsbestimmung je Schluessel; Renommage-Kopie im Sonderfall erlaubt."
+    ],
+    [
+     65,
+     108,
+     "lohnmonat_geschlossen_ab(p_ab): erster geschlossener Lohnmonat >= ab; buero_kv_monat_geschlossen: Buero-Monat gesperrt, wenn state:bueroabschluss[monat] vorhanden und status <> offen (Tabelle buero_monatsabschluss wird nicht gelesen). Lesefunktionen authenticated."
+    ],
+    [
+     109,
+     162,
+     "lohn_monat_listen_garde Teil 1: Schalter (126), service_role/ohne JWT frei (127), nur vier Schluessel; Sonderfall-Karte: neue/entfernte/geaenderte Eintraege eines geschlossenen Monats -> 42501, ausser identische Kopie bei Umbenennung desselben Tages (150-156)."
+    ],
+    [
+     163,
+     215,
+     "Teil 2: Listen je id, alte und neue Seite geprueft: buero nach Buero-Monatssperre (Meldung Buero-Monat, 176-181), azkkorrektur/monatsentscheid nach Lohnmonat, azkeinstellungen 'gueltig ab' nach erstem geschlossenem Monat >= ab; Trigger trg_17_lohn_monat_listen (201-207); Sonde. Schutz der Abschluss-Grundlagen, kein Signal."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111429940_vorschuss_abzug_monat_garde.sql": {
+   "lignes": 183,
+   "tranches": [
+    [
+     1,
+     61,
+     "Kopf a-1: Vorschuss-Einbehalte (abzuege/abzugMonat/abzugBetrag) in geschlossenen Lohnmonaten konnten von Lohn/GF/Admin per REST geaendert werden; Server-Garde hinter read_from['lohn.abzug_vorschuss_monat']='ein' (AUS); Definition 'einbehalten' wie die Lohnseite es liest."
+    ],
+    [
+     62,
+     116,
+     "lohn_abzug_vorschuss_monat_an (69-70) und vorschuss_abzug_summen: je Antrag-id und Monat die einbehaltene Summe (abzuege-Liste oder bei Status abgezogen abzugMonat/abzugBetrag bzw. betrag), nicht-numerisch = 0. Nur service_role."
+    ],
+    [
+     117,
+     158,
+     "vorschuss_abzug_monat_pruefen: bei Schalter EIN und Benutzersitzung vergleicht Summen je (id, Monat) vor/nach, Abweichung in geschlossenem Monat -> 42501 (147-149). Schutz Lohnmonat fuer Vorschussabzug, service_role frei (132)."
+    ],
+    [
+     159,
+     183,
+     "DO-Pfropfung: Aufruf vorschuss_abzug_monat_pruefen in app_state_vorschuss_garde vor dem Durchlass fuer antraege.vorschuss_entscheiden eingefuegt (167-169), Motiv genau einmal sonst P0001, Marke 20261111429940. Gilt damit auch fuer Lohn/GF/Admin."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql": {
+   "lignes": 214,
+   "tranches": [
+    [
+     1,
+     62,
+     "Kopf b-1: geschlossener Monat liess sich per REST ohne Grund und ohne Spur wieder oeffnen, Verlauf loeschbar; Garde hinter read_from['lohn.monatsabschluss_garde']='ein' (AUS), eingepfropft in app_state_journal_nur_anhaengen (trg_05), mit event_log-Spur je Wechsel."
+    ],
+    [
+     63,
+     114,
+     "lohn_monatsabschluss_garde_an (70-71); monatsabschluss_oeffnen_pruefen Anfang: AUS/ohne JWT/service_role -> Rueckkehr (98-103); Loeschen oder Umbenennen des Schluessels -> 42501 (104-107); Werte geparst."
+    ],
+    [
+     115,
+     163,
+     "Pruefung je Monat: geschlossener Eintrag nicht loeschbar, Verlauf nur ergaenzbar (132-141), geschlossenVon/Am fest solange geschlossen (145-150), Wiedereroeffnung nur mit wiedergeoeffnetGrund und neuem Verlaufseintrag (154-161). Schutz des Monatsabschlusses."
+    ],
+    [
+     164,
+     187,
+     "Spur: jeder Wechsel geschlossen<->offen schreibt event_log ueber log_event mit Typ monatsabschluss.geschlossen bzw. monatsabschluss.geoeffnet (171-180), ohne Betraege. Einziges echtes Server-Signal des Monatsabschlusses in diesem Lot, aber nur bei Schalter EIN und Benutzersitzung."
+    ],
+    [
+     188,
+     214,
+     "DO-Pfropfung: Aufruf der Pruefung fuer state:monatsabschluss vor dem Journal-Filter in app_state_journal_nur_anhaengen (197), Motiv genau einmal sonst P0001, Marke 20261111429942."
+    ]
+   ]
+  },
+  "supabase/migrations/20261111429944_lohnmonat_geschlossen_schluessel_zuerst.sql": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     60,
+     "Kopf b-3: lohnmonat_geschlossen war wahr, wenn Tabelle monatsabschluesse ODER KV geschlossen sagt; bei ausgeschaltetem Spiegel bleibt ein in der App wiedergeoeffneter Monat fuer Server-Garden zu. Loesung hinter read_from['lohn.monat_schluessel_zuerst']='ein' (AUS)."
+    ],
+    [
+     61,
+     99,
+     "lohnmonat_schluessel_spricht (68-73): Schalter EIN und KV-Eintrag mit status fuer den Monat -> KV entscheidet; DO-Pfropfung in lohnmonat_geschlossen: Tabellenzweig nur noch, wenn der Schluessel nicht spricht (85), Motiv einmal sonst P0001. Wirkt auf alle Monatsgarden (Abzug, Freigabe, Nachweis, Listen)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261112431350_m2_verlauf_lohn_verdeckt.sql": {
+   "lignes": 203,
+   "tranches": [
+    [
+     1,
+     58,
+     "Kopf M2 verlauf-lohn-verdeckt: Lohn-Eintraege im Verlauf (event_log) nur fuer lohn.betraege_lesen (administrator, geschaeftsfuehrung, lohn); Schalter read_from['verlauf:lohn_verdeckt']='an' (54); verlauf_lohn_maske_an."
+    ],
+    [
+     59,
+     125,
+     "verlauf_lohn_frei (Schalter aus oder lohn.betraege_lesen oder MA-Sitzung, 68-70), verlauf_lohn_bedingung (Praedikat: ref_text/tabelle/domaene ~ lohn, typ lohn%, buero_konditionen, ausser app_config/role_permissions/rechte_katalog/notifications), verlauf_lohn_zeile, verlauf_lohn_partition (restriktive Policy fuer neue Partitionen). Folge: Informations-Eintraege eines Lohn-Zwillings im Verlauf waeren fuer TL/QM/EL verborgen."
+    ],
+    [
+     126,
+     203,
+     "verlauf_lohn_maske_anwenden (nur service_role): setzt/entfernt restriktive Policy event_log_lohn auf event_log und Partitionen, pfropft Aufruf in event_log_partition_anlegen und die Klausel in verlauf_seite/verlauf_zu_refs/verlauf_richtigstellungen/verlauf_nutzung; einmal aufgerufen (203), bei AUS ohne Wirkung. Sichtschalter."
+    ]
+   ]
+  },
+  "supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql": {
+   "lignes": 151,
+   "tranches": [
+    [
+     1,
+     52,
+     "Kopf FAUTE-lohn-05: Abrechnungseintrag (art abrechnung in korrekturen eines Zeitbefunds, massgeblich fuer Lohnmonat/DATEV/Nachweis) konnte ueber app_state_eigen_schreiben ohne Lohnrecht geschrieben werden; Garde hinter read_from['lohn:abrechnung_nur_lohn']='an' (AUS); Recht sonder.zeit_abrechnen in Prod auch beim Teamleiter."
+    ],
+    [
+     53,
+     85,
+     "lohn_abrechnung_nur_lohn_an (60-61) und zeitbefund_abrechnung_eintraege (nur korrekturen-Eintraege art=abrechnung). Hilfsfunktionen, authenticated."
+    ],
+    [
+     86,
+     151,
+     "zeitbefund_abrechnung_nur_lohn_garde + Trigger trg_19z_zb_abrechnung_nur_lohn (138-141) auf state:zeitbefunde: bei Schalter an, Benutzersitzung und ohne hat_recht('sonder.zeit_abrechnen') (101) wird jeder neue/geaenderte/entfernte Abrechnungseintrag mit 42501 abgelehnt (116-129). Profilschranke der Schreibgeste Stunden abrechnen; service_role frei (99); Sonde."
+    ]
+   ]
+  },
+  "supabase/migrations/20261112431410_verlauf_lohn_maske_anwenden_crlf.sql": {
+   "lignes": 89,
+   "tranches": [
+    [
+     1,
+     10,
+     "Kopf 431410: event_log_partition_anlegen traegt in Prod/Staging CRLF-Zeilenenden, Einschalten von verlauf:lohn_verdeckt brach daher mit P0001 ab; nur verlauf_lohn_maske_anwenden wird neu definiert, nicht aufgerufen."
+    ],
+    [
+     11,
+     89,
+     "verlauf_lohn_maske_anwenden neu: gleiche Logik wie 431350 (Policy event_log_lohn, Partitionsfunktion, vier Verlauf-RPC), Zeilenende aus dem vorhandenen Koerper ermittelt (49-52), Entfernen beider Formen; nur service_role. Sichtschalter ohne Ablaufwirkung."
+    ]
+   ]
   }
  }
 }
