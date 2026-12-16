@@ -1,0 +1,2273 @@
+{
+ "lot": "dateien",
+ "fichiers": {
+  "src/modules/dateien/SpeicherView.jsx": {
+   "lignes": 164,
+   "tranches": [
+    [
+     1,
+     63,
+     "Écran Speicher sorti d'App.jsx : lnState/antraege/lohn/qualis en props ; vollzugriff = istAdmin (roles.js:832, master/chefin). messen() lit state:fileindex (sGet l.55) et getFile de chaque id pour sommer les tailles — lecture seule, aucune écriture."
+    ],
+    [
+     64,
+     105,
+     "Trois gestes d'écriture : freigebenWoche (l.64) supprime les binaires LN d'une semaine via lnWocheFreigeben/dateiEntfernen (lib/files.js:195 → sSet file:<id> null + state:fileindex) puis marque freigegeben dans state:ln par setLnState (App.jsx:1988 spiegelSchreiben) ; freigebenAU (l.77) efface les AU et pose freigegeben dans state:antraege ; freigebenLohn (l.83) idem sur state:lohn (paie) ; freigebenAlle (l.90) fait les trois via alleUploadsFreigeben. Aucune garde darfSchreiben : seul l'accès à la vue (roles.js:356 lnb, 222/223) et istAdmin pour AU/Lohn. Aucun Verlauf ni cloche."
+    ],
+    [
+     106,
+     164,
+     "clearCache (l.107) efface localStorage hors clés d'appareil (wirdVomCacheGeleert) puis location.reload — technique, la base n'est pas touchée. Rendu : KPI, liste des semaines LN avec « Dateien freigeben » (l.143), blocs AU/Lohn réservés à vollzugriff (l.147), boutons « Alle empfangenen Uploads löschen » (l.160) et « App-Cache leeren » (l.161)."
+    ]
+   ]
+  },
+  "src/modules/dateien/hooks.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "usePostfachSidecars : quatre useQuery en LECTURE (state:fuelreq, state:tankbelegzuordnung, statusList, fotosList — l.18-21). La ligne 21 signalée par le grep est une lecture (queryFn fotosList), aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/dateien/index.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Façade du module : réexporte DokumentAnsicht, usePostfachSidecars, dateienRepository/seedeDemoDateien, clés KV (state:dateien_status, state:baustellenfotos, state:dateien_archiv), lohnexport.js (paie, non lu) et les pures de logic.js. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/dateien/postfachGeld.js": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "postfachBetraegeSichtbar(drole) : montants visibles si bilanzAbschnitte(drole) contient 04 ou profil lohn ; sinon « ••• ». Pure, garde d'affichage seulement, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/dateien/postfachOrdnung.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "Ordre Baustelle → KW du sélecteur du Postfach (postfachGeordnet, postfachNachbarn, postfachStartKey sur la semaine en cours). Pur, sans horloge ni I/O."
+    ]
+   ]
+  },
+  "src/modules/dateien/postfachRechnungAufheben.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "postfachAufhebenArgs : arguments de rechnungRepository.aufheben ; sous la clé client ln:rechnung_aufheben_nr_1206 AN ajoute nr = Kasten.rechnr pour que la porte écrive son Verlauf. Pure."
+    ]
+   ]
+  },
+  "src/modules/dateien/speicherAlle.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "alleUploadsFreigeben : efface les binaires LN (garde lnFreigabeDateien), puis AU et Lohn si vollzugriff, via la fonction entfernen passée (dateiEntfernen) l.19/21/22 ; s'arrête au premier échec et rend ce qui est vraiment parti. lnWocheFreigeben (l.33) réutilise le même chemin. Écritures réelles (file:<id>) non vues par le grep."
+    ]
+   ]
+  },
+  "src/modules/dateien/logic.js": {
+   "lignes": 619,
+   "tranches": [
+    [
+     1,
+     150,
+     "zielBefund (l.76) : cibles de dépôt par nom/A-Nr/période, jours stornierts exclus (n°262) ; gleicherTagZiele compte les Kästen du même jour. Pur, aucune écriture."
+    ],
+    [
+     151,
+     330,
+     "Cycle de statut DATEI_STATUS (neu→…→geloescht), postfachBaustellen (clé tag|bi, jours stornierts exclus), postfachLn (LN/RE par jour, LN dérivés du plan), postfachKraftstoff (Belege dont la Zuordnung vise le Kasten, Papierkorb exclu). Lecture pure."
+    ],
+    [
+     331,
+     520,
+     "postfachMaterial (statut dérivé QR, jour storniert prioritaire), postfachEreignisse (+ NK), postfachTeam, postfachNks, fotoKorbVon/fotoKorbMischen (corbeille par Kasten), ablageZiele (exige von ET bis), dateiLaden (hors ligne ≠ gelöscht). Pur."
+    ],
+    [
+     521,
+     619,
+     "lnPlanMarkeSetzen (l.542) ÉCRIT le plan : updateWeek l.544 pose ln=\"X\" si schreibWacheFehler(\"plan\") passe ou si la clé ln:papier_haken_ln_1128 est AN et le droit ln ; planSchreiben (l.554) même garde pour rechnr/RE et les retraits (updateWeek l.556). hinzufuegenSatz, fotoBeiSichtLaden, lnZieleTeilen (sépare les jours déjà geprüft) : pures."
+    ]
+   ]
+  },
+  "src/modules/dateien/repository.js": {
+   "lignes": 803,
+   "tranches": [
+    [
+     1,
+     104,
+     "darfDateien (l.50) : appelant muet passe, appelant nommé jugé par darfSchreiben(\"dateien\") avec la surcharge vivante (roles.js:1338). Clés state:dateien_status, state:baustellenfotos, state:baustellenfotos_papierkorb, state:dateien_archiv ; invalidations react-query."
+    ],
+    [
+     105,
+     252,
+     "statusSetzen (l.128) écrit state:dateien_status (sSet l.145) + Verlauf datei_status_<s> (l.163), no-op si rien ne change ; wiederherstellen = statusSetzen(\"neu\") ; statusEntfernen (l.214) exige un Grund, retire les clés id/foto:/tankbeleg: (sSet l.235) + Verlauf datei_status_entfernt (l.240)."
+    ],
+    [
+     253,
+     370,
+     "baustelleArchivieren (l.302) : cascade de suppression d'une Baustelle, fiche d'archive entfallen:<id> (sSet state:dateien_archiv l.349) et statut archiviert (sSet l.350), Verlauf dokument_archiviert (l.358) ; rejeu sans nouveauté n'écrit rien."
+    ],
+    [
+     371,
+     447,
+     "fotoHinzufuegen (l.374) : id dérivé du fileId (pas de doublon), sSet state:baustellenfotos l.401, Verlauf foto_hinzugefuegt/aktualisiert (l.416), cloche postfach_eingang à dispo:einsatzleiter (sende l.442) seulement pour un dépôt neuf."
+    ],
+    [
+     448,
+     554,
+     "fotoLoeschen (l.454) : Grund exigé, la photo entre D'ABORD à la corbeille (sSet l.483 puis dossier), Verlauf foto_geloescht (l.501), statusEntfernen en cascade (l.524). fotoPapierkorb (l.549) : lecture."
+    ],
+    [
+     555,
+     628,
+     "fotoWiederherstellen (l.572) : droit dateien + Grund, finit un geste à moitié fait (l.588), refuse un fantôme vivant ailleurs, remet au dossier (l.603) et retire de la corbeille (l.604), Verlauf foto_wiederhergestellt (l.613), cloche « Foto wieder im Dossier » (l.622)."
+    ],
+    [
+     629,
+     724,
+     "fotoVerschieben (l.665) : Grund exigé, la pièce garde von/ts/fileId, sSet l.685, Verlauf foto_verschoben (l.691), cloche au Kasten d'arrivée (l.704). Façade sérialisée + torWache(\"dateien\") sauf statusSetzen/baustelleArchivieren (cascades, l.721)."
+    ],
+    [
+     725,
+     803,
+     "seedeDemoDateien : binaires SVG de démo (sSet file:<id> l.740), photos de démo (l.763), statuts de démo (l.777) — technique de démo. korbOhneFantome (l.797) purge la ligne de corbeille d'une photo vivante ailleurs (sSet l.802)."
+    ]
+   ]
+  },
+  "src/modules/dateien/components/BaustellenPostfach.jsx": {
+   "lignes": 1768,
+   "tranches": [
+    [
+     1,
+     105,
+     "Imports ; listes de droits locales DARF_LN/DARF_RECH (master, chefin, teamleiter, lnb), DARF_TANK (+kraftstoff), DARF_FOTO (master, chefin, teamleiter, einsatzleiter) l.85-93, lues via rechtOderStandard(\"sonder.postfach_*\") ; Sec de présentation."
+    ],
+    [
+     106,
+     270,
+     "betragAus (montant allemand strict, NaN refusé), postfachStueckeBauen (inventaire de l'archive), FotoThumb (lecture à l'entrée en vue). Pur/affichage, aucune écriture."
+    ],
+    [
+     271,
+     407,
+     "AktionenPanel.addLn (l.340) : sans cible → LN papier sans jour (l.1731) ou multi-LN (l.1754) sous clés ; sinon saveFile, lnHochladen par case (l.387), boxManuellZuordnen (l.392) si lnPruefer, croix LN du plan via lnPlanMarkeSetzen, alsErhalten si lnPapierErhaltenDarf (l.396), relit state:ln et le remet par setLnState (l.400)."
+    ],
+    [
+     408,
+     511,
+     "addRechnung : rechnungRepository.zeitraumZuordnen (l.428) PUIS croix RE/rechnr par planSchreiben (l.433). addTankbeleg : montant contrôlé, saveFile, tankbelegDirektAnlegen (via l.490/1710) puis tankbelegMehrfachZuordnen (l.495), maillon nommé en cas d'échec."
+    ],
+    [
+     512,
+     700,
+     "addFoto : saveFile puis dateienRepository.fotoHinzufuegen (l.527) au Kasten ouvert seulement. Rendu du panneau : choix de type selon les droits, cible nom/A-Nr/période, boutons « LN hochladen », « Rechnung zuordnen », « Tankbeleg hochladen », « Foto hochladen », import Datencenter (DokumentWaehler)."
+    ],
+    [
+     701,
+     860,
+     "Composant principal : akteur = personne de session ; garde d'écriture useSchreibWache(\"dateien\",\"fotoHinzufuegen\") l.730 + updateWeek fourni ; nichtSchreiben() l.739. Lectures : sidecars, notation, NK, Aushänge, Klärungen, Unterkunft, Fahrgemeinschaft, canal Sakra, dokumente, rechnungzuordnung. Aucune écriture."
+    ],
+    [
+     861,
+     1031,
+     "Lectures finanzen/registre ; dl() ouvre une pièce ; reLesen/ukOeffnen boîtes de lecture. delFoto (l.965) : Grund exigé → fotoLoeschen (l.989) ; ladeFotoKorb lit la corbeille ; restoreFoto (l.1016) → fotoWiederherstellen (l.1024)."
+    ],
+    [
+     1032,
+     1150,
+     "moveFoto (l.1051) → fotoVerschieben (l.1064). delLn (l.1081) : chaque LN du Kasten → lnManagementRepository.dateiLoeschen (Papierkorb LN, l.1100), puis efface les croix LN du plan (planSchreiben l.1104), relit state:ln (l.1105). delRechnung (l.1119) : rechnungRepository.aufheben (l.1145, sans corbeille) puis efface rechnr/RE (l.1146)."
+    ],
+    [
+     1151,
+     1300,
+     "delTankbeleg (l.1185) : direkt → tankbelegDirektLoeschen (Papierkorb, l.1211) + tankbelegDateiLoeschen (l.1215) ; puis tankbelegAufheben (l.1220) en dernier. Rendu de l'en-tête, sélecteur Baustelle/KW, PostfachDownload."
+    ],
+    [
+     1301,
+     1500,
+     "Portes Phase C (Akte/Checkliste/Kontrolle — navigation), équipe, AktionenPanel monté si kannSchreiben (l.1366), table LN/RE, bouton « LN entfernen » (l.1392, canLn), LnPostfach intégré, Rechnungen + « Rechnungs-Zuordnung entfernen » (l.1459, canRech), Kraftstoff et 🗑 Tankbeleg (l.1491, canTank)."
+    ],
+    [
+     1501,
+     1700,
+     "Volets Material, QR vor Ort, Fotos (🗑 l.1544, ↪ verschieben l.1546-1567, Papierkorb ↩ l.1590, tous canFoto && kannSchreiben), Ereignisse, Kommunikation, Klärungen, Unterkunft, Fahrgemeinschaften, LohnSperrenBaustelle (paie, composant non lu). Aperçu LnDateiVorschau."
+    ],
+    [
+     1701,
+     1768,
+     "tankbelegAnlegenMitDoppelFrage : tankbelegDirektAnlegen (l.1710), en cas de DOPPELBELEG et droit darfDoppelbelegFreigeben, second appel avec motif (l.1717). postfachLnOhnePlantag (l.1736, lnPapierOhnePlantagAblegen) et postfachLnMehrfach (l.1757 lnPapierMehrfachAblegen, croix plan l.1759, setLnState l.1760)."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:401",
+     "quoi": "LN eingegangen (au LN-Prüfer)",
+     "devrait": true
+    }
+   ],
+   "declencheur": "clic",
+   "id": "dateien.lnHochladen",
+   "titre_de": "Leistungsnachweis im Baustellen-Postfach hochladen",
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:387",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:392",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:396",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:400",
+    "src/modules/dateien/logic.js:544",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1736",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1757",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1759",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1760"
+   ],
+   "ecrit": [
+    {
+     "art": "storage",
+     "cible": "file:<id> (saveFile, BaustellenPostfach.jsx:381)"
+    },
+    {
+     "art": "repository",
+     "cible": "lnManagementRepository.lnHochladen → state:ln (ln/managementRepository.js:852)"
+    },
+    {
+     "art": "repository",
+     "cible": "lnManagementRepository.boxManuellZuordnen / alsErhalten"
+    },
+    {
+     "art": "kv",
+     "cible": "plan:week:<tag> croix ln=\"X\" (updateWeek, logic.js:544)"
+    }
+   ],
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "bouton": "📎 LN hochladen / 🗄 Aus Datencenter importieren",
+   "suivants": [
+    "dateien.rechnungZuordnen"
+   ],
+   "profil": "lnb",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:85 (DARF_LN) ; src/modules/dateien/components/BaustellenPostfach.jsx:281 rechtOderStandard(\"sonder.postfach_ln\") ; garde src/modules/dateien/components/BaustellenPostfach.jsx:730 useSchreibWache(\"dateien\") ; src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "doutes": "Le Teamleiter peut déposer (DARF_LN) mais n'écrit ni plan ni ln : son dépôt reste « zu prüfen » sous ln.box_manuell_nur_ln (l.372). Le dépôt ne sonne chez personne : seul un toast local."
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "id": "dateien.rechnungZuordnen",
+   "titre_de": "Rechnung dem Zeitraum zuordnen (Postfach)",
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:428",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:433",
+    "src/modules/dateien/logic.js:556"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "rechnungRepository.zeitraumZuordnen → state:rechnungzuordnung (ln/rechnungRepository.js:242)"
+    },
+    {
+     "art": "kv",
+     "cible": "plan:week:<tag> rechnr + re=\"X\" (planSchreiben, logic.js:556)"
+    }
+   ],
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "bouton": "🧾 Rechnung zuordnen",
+   "suivants": [
+    "dateien.rechnungZuordnungEntfernen"
+   ],
+   "profil": "lnb",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:86 (DARF_RECH) ; src/modules/dateien/components/BaustellenPostfach.jsx:282 rechtOderStandard(\"sonder.postfach_rechnung\") ; garde plan logic.js via schreibWacheFehler src/modules/dateien/logic.js:555",
+   "doutes": "La croix RE n'est posée que si le profil écrit le plan : lnb ne l'écrit pas (P016-F5), donc la Zuordnung existe sans croix pour lnb."
+  },
+  {
+   "peutAussi": [
+    "lnb",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "id": "dateien.tankbelegHochladen",
+   "titre_de": "Tankbeleg im Baustellen-Postfach hochladen und zuordnen",
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:490",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1710",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1717",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:495"
+   ],
+   "ecrit": [
+    {
+     "art": "storage",
+     "cible": "file:<id> (saveFile l.474)"
+    },
+    {
+     "art": "repository",
+     "cible": "kraftstoffRepository.tankbelegDirektAnlegen → state:fuelreq.belege (kraftstoff/repository.js:844)"
+    },
+    {
+     "art": "repository",
+     "cible": "lnManagementRepository.tankbelegMehrfachZuordnen → state:tankbelegzuordnung (ln/managementRepository.js:1224)"
+    }
+   ],
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "bouton": "📎 Tankbeleg hochladen",
+   "suivants": [
+    "dateien.tankbelegEntfernen"
+   ],
+   "profil": "kraftstoff",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:87 (DARF_TANK) ; src/modules/dateien/components/BaustellenPostfach.jsx:283 rechtOderStandard(\"sonder.postfach_tankbeleg\") ; second Beleg : darfDoppelbelegFreigeben src/modules/dateien/components/BaustellenPostfach.jsx:1712 ; src/lib/roles.js:1255 (kraftstoff)",
+   "doutes": "Le DOPPELBELEG refusé sonne chez le Kraftstoff-Manager côté repository (commentaire l.1707) — non vérifié dans ce lot."
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/dateien/repository.js:442",
+     "quoi": "postfach_eingang → dispo:einsatzleiter",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dateien/repository.js:416",
+     "quoi": "dateien/foto_hinzugefuegt",
+     "devrait": false
+    }
+   ],
+   "declencheur": "clic",
+   "id": "dateien.fotoHinzufuegen",
+   "titre_de": "Baustellen-Foto hochladen",
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:527",
+    "src/modules/dateien/repository.js:401"
+   ],
+   "ecrit": [
+    {
+     "art": "storage",
+     "cible": "file:<id> (saveFile l.524)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:baustellenfotos"
+    }
+   ],
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+   "bouton": "📷 Foto hochladen",
+   "suivants": [
+    "dateien.fotoVerschieben",
+    "dateien.fotoLoeschen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:93 (DARF_FOTO) ; src/modules/dateien/components/BaustellenPostfach.jsx:284 ; porte src/modules/dateien/repository.js:376 darfDateien → src/lib/roles.js:1338 (dateien)",
+   "doutes": "La cloche va à TOUTE l'Einsatzleitung (dispo:einsatzleiter), y compris à l'auteur."
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dateien/repository.js:501",
+     "quoi": "dateien/foto_geloescht",
+     "devrait": false
+    }
+   ],
+   "declencheur": "clic",
+   "id": "dateien.fotoLoeschen",
+   "titre_de": "Baustellen-Foto in den Papierkorb legen",
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:966",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:989",
+    "src/modules/dateien/repository.js:483",
+    "src/modules/dateien/repository.js:524",
+    "src/modules/dateien/repository.js:802"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:baustellenfotos_papierkorb puis state:baustellenfotos"
+    },
+    {
+     "art": "repository",
+     "cible": "statusEntfernen (state:dateien_status)"
+    }
+   ],
+   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1528)",
+   "bouton": "🗑 entfernen",
+   "suivants": [
+    "dateien.fotoWiederherstellen",
+    "dateien.statusEntfernen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1542 (canFoto && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:739 nichtSchreiben ; porte src/modules/dateien/repository.js:464 darfDateien",
+   "doutes": "korbOhneFantome (l.802) est le nettoyage d'un rejeu croisé, rangé ici."
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/dateien/repository.js:622",
+     "quoi": "Foto wieder im Dossier → dispo:einsatzleiter",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dateien/repository.js:613",
+     "quoi": "dateien/foto_wiederhergestellt",
+     "devrait": false
+    }
+   ],
+   "declencheur": "clic",
+   "id": "dateien.fotoWiederherstellen",
+   "titre_de": "Baustellen-Foto aus dem Papierkorb zurückholen",
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1017",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1024",
+    "src/modules/dateien/repository.js:588",
+    "src/modules/dateien/repository.js:603",
+    "src/modules/dateien/repository.js:604"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:baustellenfotos + state:baustellenfotos_papierkorb"
+    }
+   ],
+   "ecran": "BaustellenPostfach › Fotos › Papierkorb (src/modules/dateien/components/BaustellenPostfach.jsx:1577)",
+   "bouton": "↩ Wiederherstellen",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1587 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:574 darfDateien"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/dateien/repository.js:704",
+     "quoi": "Foto aus einem anderen Postfach → dispo:einsatzleiter",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dateien/repository.js:691",
+     "quoi": "dateien/foto_verschoben",
+     "devrait": false
+    }
+   ],
+   "declencheur": "clic",
+   "id": "dateien.fotoVerschieben",
+   "titre_de": "Baustellen-Foto in ein anderes Postfach verschieben",
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1052",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1064",
+    "src/modules/dateien/repository.js:685"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:baustellenfotos (deux Kästen)"
+    }
+   ],
+   "ecran": "BaustellenPostfach › Fotos (src/modules/dateien/components/BaustellenPostfach.jsx:1545)",
+   "bouton": "↪ verschieben / Verschieben",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1545 (canFoto && kannSchreiben) ; porte src/modules/dateien/repository.js:667 darfDateien"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "id": "dateien.lnEntfernen",
+   "titre_de": "Leistungsnachweise einer Baustelle entfernen",
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1082",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1100",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1104",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1105"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "lnManagementRepository.dateiLoeschen → Papierkorb LN (ln/managementRepository.js:963)"
+    },
+    {
+     "art": "kv",
+     "cible": "plan:week:<tag> ln=\"\" (planSchreiben)"
+    }
+   ],
+   "ecran": "BaustellenPostfach › Leistungsnachweise & Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1372)",
+   "bouton": "🗑 LN entfernen",
+   "suivants": [
+    "dateien.lnHochladen"
+   ],
+   "profil": "lnb",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1391 (canLn && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:956 rechtOderStandard(\"sonder.postfach_ln\") ; src/lib/roles.js:1159",
+   "doutes": "Les croix LN effacées ne reviennent pas avec la restauration du Papierkorb LN : à reposer à la main (texte l.1091)."
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1145",
+     "quoi": "Verlauf de la porte aufheben seulement sous ln:rechnung_aufheben_nr_1206 AN (nr passée)",
+     "devrait": false
+    }
+   ],
+   "declencheur": "clic",
+   "id": "dateien.rechnungZuordnungEntfernen",
+   "titre_de": "Rechnungs-Zuordnung einer Baustelle entfernen",
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1120",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1145",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1146"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "rechnungRepository.aufheben → state:rechnungzuordnung (ln/rechnungRepository.js:366)"
+    },
+    {
+     "art": "kv",
+     "cible": "plan:week:<tag> rechnr=\"\" re=\"\""
+    }
+   ],
+   "ecran": "BaustellenPostfach › Rechnung (src/modules/dateien/components/BaustellenPostfach.jsx:1423)",
+   "bouton": "🗑 Rechnungs-Zuordnung entfernen",
+   "suivants": [
+    "dateien.rechnungZuordnen"
+   ],
+   "profil": "lnb",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1458 (canRech && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:957",
+   "doutes": "Sans corbeille (irréversible). Sous la clé AUS un Kasten sans entrée state:rechnungzuordnung sort muet (postfachRechnungAufheben.js:5)."
+  },
+  {
+   "peutAussi": [
+    "lnb",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "id": "dateien.tankbelegEntfernen",
+   "titre_de": "Tankbeleg aus dem Baustellen-Postfach entfernen",
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1186",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1211",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1215",
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1220"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "kraftstoffRepository.tankbelegDirektLoeschen (Papierkorb Tankbelege, kraftstoff/repository.js:952)"
+    },
+    {
+     "art": "repository",
+     "cible": "lnManagementRepository.tankbelegDateiLoeschen / tankbelegAufheben → state:tankbelegzuordnung"
+    }
+   ],
+   "ecran": "BaustellenPostfach › Kraftstoff & Tankbelege (src/modules/dateien/components/BaustellenPostfach.jsx:1463)",
+   "bouton": "🗑 (Tankbeleg entfernen)",
+   "suivants": [],
+   "profil": "kraftstoff",
+   "droit": "src/modules/dateien/components/BaustellenPostfach.jsx:1491 (canTank && kannSchreiben) ; src/modules/dateien/components/BaustellenPostfach.jsx:958 ; src/lib/roles.js:1255"
+  },
+  {
+   "peutAussi": [
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "einsatzleiter",
+    "teamleiter",
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dateien/repository.js:163",
+     "quoi": "dateien/datei_status_<status>",
+     "devrait": false
+    }
+   ],
+   "declencheur": "clic (Datencenter) | geste:anschlaege (cascade)",
+   "id": "dateien.statusSetzen",
+   "titre_de": "Bearbeitungsstatus einer Datei setzen (Datencenter)",
+   "appels": [
+    "src/modules/dateien/repository.js:145"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dateien_status"
+    }
+   ],
+   "ecran": "Datencenter (src/modules/datencenter/repository.js:286 bearbStatusSetzen ; DatencenterView.jsx:342 wiederherstellen) ; Aushänge (src/modules/anschlaege/repository.js:397)",
+   "bouton": null,
+   "suivants": [
+    "dateien.statusEntfernen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/dateien/repository.js:130 darfDateien (appelant muet passe) ; src/lib/roles.js:1338 (dateien) ; hors torWache src/modules/dateien/repository.js:721",
+   "doutes": "Profil choisi : verwaltung (le plus métier de la liste dateien pour le suivi des pièces) ; l'écran est hors lot (datencenter)."
+  },
+  {
+   "peutAussi": [
+    "einsatzleiter",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dateien/repository.js:240",
+     "quoi": "dateien/datei_status_entfernt",
+     "devrait": false
+    }
+   ],
+   "declencheur": "clic (Datencenter) | geste:dateien.fotoLoeschen",
+   "id": "dateien.statusEntfernen",
+   "titre_de": "Bearbeitungsstatus einer Datei entfernen",
+   "appels": [
+    "src/modules/dateien/repository.js:235"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dateien_status (retrait des clés)"
+    }
+   ],
+   "ecran": "Datencenter (src/modules/datencenter/components/DatencenterView.jsx:379) ; cascade de fotoLoeschen (src/modules/dateien/repository.js:524)",
+   "bouton": null,
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/dateien/repository.js:215 darfDateien ; src/lib/roles.js:1338"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dateien/repository.js:358",
+     "quoi": "dateien/dokument_archiviert",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/dateien/repository.js:356",
+     "quoi": "aucune cloche au Datencenter quand des pièces passent archiviert",
+     "devrait": true
+    }
+   ],
+   "declencheur": "événement:suppression d'une Baustelle (cascade)",
+   "id": "dateien.baustelleArchivieren",
+   "titre_de": "Dokumente einer entfallenen Baustelle archivieren",
+   "appels": [
+    "src/modules/dateien/repository.js:349",
+    "src/modules/dateien/repository.js:350"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dateien_archiv + state:dateien_status (archiviert)"
+    }
+   ],
+   "ecran": "Suppression d'une Baustelle (cascade src/lib/baustelleCascade.js:2473)",
+   "bouton": null,
+   "suivants": [
+    "dateien.statusSetzen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/dateien/repository.js:303 darfDateien (cascade, hors torWache src/modules/dateien/repository.js:721) ; acte amont : plan src/lib/roles.js:1096"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dateien/SpeicherView.jsx:76",
+     "quoi": "aucune ligne de Verlauf pour une suppression définitive de binaires",
+     "devrait": true
+    }
+   ],
+   "declencheur": "clic",
+   "id": "dateien.lnDateienFreigeben",
+   "titre_de": "LN-Dateien einer Woche freigeben (Speicher)",
+   "appels": [
+    "src/modules/dateien/SpeicherView.jsx:74",
+    "src/modules/dateien/SpeicherView.jsx:76",
+    "src/modules/dateien/speicherAlle.js:19"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "file:<id> → null + state:fileindex (dateiEntfernen, src/lib/files.js:195)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:ln freigegeben (setLnState, src/legacy/App.jsx:1988)"
+    }
+   ],
+   "ecran": "SpeicherView › Speicher-Übersicht (src/modules/dateien/SpeicherView.jsx:118) ; vue « speicher » src/legacy/App.jsx:5932",
+   "bouton": "Dateien freigeben",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/lib/roles.js:356 (vue speicher : lnb) ; aucune garde darfSchreiben dans src/modules/dateien/SpeicherView.jsx:64",
+   "doutes": "Effacement définitif (mot LÖSCHEN exigé) sans trace au Verlauf."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "id": "dateien.alleUploadsFreigeben",
+   "titre_de": "Alle empfangenen Upload-Dateien löschen",
+   "appels": [
+    "src/modules/dateien/SpeicherView.jsx:100",
+    "src/modules/dateien/SpeicherView.jsx:102",
+    "src/modules/dateien/SpeicherView.jsx:103",
+    "src/modules/dateien/speicherAlle.js:21"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "file:<id> (dateiEntfernen)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:ln / state:antraege freigegeben"
+    }
+   ],
+   "ecran": "SpeicherView › Speicher-Übersicht (src/modules/dateien/SpeicherView.jsx:118) ; vue « speicher » src/legacy/App.jsx:5932",
+   "bouton": "🗑 Alle empfangenen Uploads löschen",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/lib/roles.js:356 (vue speicher) ; vollzugriff istAdmin src/lib/roles.js:832 pour AU/Lohn",
+   "doutes": "Pour master/chefin la même action efface aussi les fichiers de paie (setLohn l.104) : partie paie hors dissection."
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "id": "dateien.auDateienFreigeben",
+   "titre_de": "AU-Dateien freigeben (Speicher)",
+   "appels": [
+    "src/modules/dateien/SpeicherView.jsx:81",
+    "src/modules/dateien/SpeicherView.jsx:82"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "file:<id> (dateiEntfernen)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:antraege freigegeben"
+    }
+   ],
+   "ecran": "SpeicherView › Speicher-Übersicht (src/modules/dateien/SpeicherView.jsx:118) ; vue « speicher » src/legacy/App.jsx:5932",
+   "bouton": "freigeben (AU-Bescheinigungen)",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:832 istAdmin (sonder.vollzugriff, master/chefin) ; affichage src/modules/dateien/SpeicherView.jsx:147"
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D4.dateien.lnPostfachAblage",
+   "titre_de": "LN und Rechnung im Baustellen-Postfach ablegen",
+   "domaene": "ln",
+   "schritte": [
+    {
+     "geste": "dateien.lnHochladen",
+     "profil": "lnb",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:ln (BaustellenPostfach.jsx:357), cibles ablageZiele (logic.js:493), pièce entrante (Datencenter / canal)",
+      "schwelle": "une seule cible non storniert, pas de LN geprüft sur le jour (lnZieleTeilen logic.js:614)",
+      "sichtbar": "toast + LN « zu prüfen » au LnPostfach",
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1100 (dateiLoeschen → Papierkorb LN)"
+     },
+     "stufen": {
+      "1": "cloche : « LN pour Kasten X arrivé, non rangé »",
+      "2": "proposer la cible (nom + période) pré-remplie",
+      "3": "ranger après Ja (lnHochladen + croix)",
+      "4": "ranger seul si cible unique et jour libre, délai d'opposition 24 h avant la croix",
+      "5": "apprendre l'appariement pièce→Kasten à partir des dépôts confirmés"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.rechnungZuordnen",
+     "profil": "lnb",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "rechnreg (ausgangNummern, BaustellenPostfach.jsx:313) et A-Nr du Kasten",
+      "schwelle": "une seule Nr. du registre dont l'A-Nr correspond et LN coché sur tous les jours",
+      "sichtbar": "ligne 🧾 + chip doppelt (l.1438)",
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1145 (aufheben)"
+     },
+     "stufen": {
+      "1": "signaler un Kasten LN complet sans Rechnung",
+      "2": "proposer la Nr. du registre correspondante",
+      "3": "zuordnen après Ja",
+      "4": "zuordnen seul si correspondance unique, sinon cloche",
+      "5": "apprendre les correspondances Nr./A-Nr confirmées"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "LN-Management (src/modules/ln) : contrôle du LN déposé (geprüft/akzeptiert)",
+    "Statistik/Finanzen : la Zuordnung compte dans la rentabilité"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "pièce LN reçue (papier, Datencenter) pour un Kasten du plan",
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:340"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "un abonnement à l'arrivée d'une pièce de catégorie ln au Datencenter / canal Sakra qui pré-calcule ablageZiele"
+   },
+   "signal_aus": [
+    {
+     "art": "kv",
+     "typ": "state:ln",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:387",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "ln_eingang",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:401",
+     "soll": true
+    }
+   ],
+   "endSignal": "croix re=\"X\" et rechnr posées au plan (src/modules/dateien/components/BaustellenPostfach.jsx:435)",
+   "regler": {
+    "wo": [
+     "src/lib/lnPapier.js (lnPapierErhaltenDarf, clés ln:*)",
+     "src/modules/dateien/components/BaustellenPostfach.jsx:372 schalter ln.box_manuell_nur_ln",
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1145 ln:rechnung_aufheben_nr_1206"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre : chaque pas attend un clic, aucun niveau lu",
+   "schutz": [
+    {
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:360",
+     "plafond": "garde-fou : Ja exigé pour remplacer un LN geprüft",
+     "quoi": "frage « Geprüften Leistungsnachweis ersetzen? »"
+    }
+   ],
+   "trous": [
+    "Aucune cloche au LN-Prüfer après un dépôt (l.401) : brancher notificationsRepository.sende au domaine ln",
+    "Rechnung zuordnen n'est pas proposée quand le LN est complet : brancher sur postfachLn.komplett"
+   ],
+   "alt": [
+    "einsatz_zur_rechnung",
+    "ln_anforderung"
+   ]
+  },
+  {
+   "id": "D4.dateien.lnRueckbau",
+   "titre_de": "LN und Rechnungs-Zuordnung im Postfach zurücknehmen",
+   "domaene": "ln",
+   "schritte": [
+    {
+     "geste": "dateien.lnEntfernen",
+     "profil": "lnb",
+     "ecran": "BaustellenPostfach › LN & Rechnung",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "state:ln du Kasten (BaustellenPostfach.jsx:1084)",
+      "schwelle": "LN rejeté ou Kasten storniert",
+      "sichtbar": "Papierkorb LN + toast",
+      "zurueck": "Papierkorb LN (ln/managementRepository.js:963) — les croix ne reviennent pas"
+     },
+     "stufen": {
+      "1": "signaler un LN sur jour storniert",
+      "2": "proposer le retrait avec motif pré-rempli",
+      "3": "retirer après Ja",
+      "4": "retirer seul (motif « storniert ») avec délai d'opposition",
+      "5": "apprendre les motifs de retrait"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.rechnungZuordnungEntfernen",
+     "profil": "lnb",
+     "ecran": "BaustellenPostfach › Rechnung",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "state:rechnungzuordnung + doppelteZuordnung (BaustellenPostfach.jsx:857)",
+      "schwelle": "même Nr. sur deux chantiers sans pro-rata voulu",
+      "sichtbar": "chip rouge « Dieselbe Rechnung liegt auch auf »",
+      "zurueck": "fehlt (aufheben sans corbeille, l.1139)"
+     },
+     "stufen": {
+      "1": "signaler la double Zuordnung",
+      "2": "proposer laquelle retirer",
+      "3": "retirer après Ja",
+      "4": "jamais seul (argent, irréversible) — reste au niveau 3",
+      "5": "apprendre des corrections passées"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.dateien.lnPostfachAblage"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "erreur de dépôt constatée dans le dossier",
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1392"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "détecteur de LN/RE sur jours stornierts (postfachLn.storniert) et de doppelteZuordnung"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "aufheben (sous clé nr)",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1145",
+     "soll": false
+    }
+   ],
+   "endSignal": null,
+   "regler": {
+    "wo": [
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1145 ln:rechnung_aufheben_nr_1206"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:1141",
+     "plafond": "garde-fou : Grund exigé",
+     "quoi": "motif obligatoire"
+    }
+   ],
+   "trous": [
+    "Le retrait de Rechnung n'a pas de corbeille : brancher une sauvegarde de la Zuordnung avant aufheben"
+   ],
+   "alt": [
+    "einsatz_zur_rechnung"
+   ]
+  },
+  {
+   "id": "D4.dateien.tankbelegPostfach",
+   "titre_de": "Tankbeleg im Baustellen-Postfach ablegen und entfernen",
+   "domaene": "geld",
+   "schritte": [
+    {
+     "geste": "dateien.tankbelegHochladen",
+     "profil": "kraftstoff",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Beleg (montant betragAus l.172), cibles ablageZiele",
+      "schwelle": "montant lisible, cible unique, pas DOPPELBELEG",
+      "sichtbar": "toast + ligne ⛽ du dossier",
+      "zurueck": "src/modules/dateien/components/BaustellenPostfach.jsx:1211 (Papierkorb Tankbelege)"
+     },
+     "stufen": {
+      "1": "cloche : Beleg reçu sans Kasten",
+      "2": "proposer Kasten + montant",
+      "3": "anlegen + zuordnen après Ja",
+      "4": "seul si cible unique et montant < plafond geld",
+      "5": "apprendre station/chantier habituels"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.tankbelegEntfernen",
+     "profil": "kraftstoff",
+     "ecran": "BaustellenPostfach › Kraftstoff",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "fuelreq.belege direkt (l.1187)",
+      "schwelle": "Beleg doublon ou mauvais chantier",
+      "sichtbar": "Papierkorb Tankbelege",
+      "zurueck": "Papierkorb Tankbelege (kraftstoff/repository.js:952)"
+     },
+     "stufen": {
+      "1": "signaler un doublon",
+      "2": "proposer le retrait",
+      "3": "retirer après Ja",
+      "4": "retirer seul un doublon exact (même dateiId)",
+      "5": "apprendre les doublons"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Kraftstoff-Leitstand (src/modules/kraftstoff) : Beleg freigeben / Lexoffice"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "ticket de carburant déposé",
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:449"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "brancher geldAutopilot1214 (src/modules/kraftstoff/geldAutopilot1214.js) sur l'arrivée d'un Beleg sans Zuordnung"
+   },
+   "signal_aus": [
+    {
+     "art": "kv",
+     "typ": "state:tankbelegzuordnung",
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:495",
+     "soll": false
+    }
+   ],
+   "endSignal": "Zuordnung écrite (src/modules/dateien/components/BaustellenPostfach.jsx:495)",
+   "regler": {
+    "wo": [
+     "src/modules/dateien/components/BaustellenPostfach.jsx:1712 darfDoppelbelegFreigeben"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:460",
+     "plafond": "garde-fou : montant illisible refusé",
+     "quoi": "betragAus NaN"
+    }
+   ],
+   "trous": [
+    "Le domaine geld a un lecteur (geldAutopilot1214) mais le Postfach ne le consulte pas"
+   ],
+   "alt": [
+    "tankbeleg"
+   ]
+  },
+  {
+   "id": "D4.dateien.fotoDossier",
+   "titre_de": "Baustellen-Fotos ablegen, verschieben, entfernen und zurückholen",
+   "domaene": "terrain",
+   "schritte": [
+    {
+     "geste": "dateien.fotoHinzufuegen",
+     "profil": "einsatzleiter",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:548) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "photo entrante + Kasten ouvert (kasten.key)",
+      "schwelle": "Kasten unique du jour pour l'auteur",
+      "sichtbar": "cloche postfach_eingang (repository.js:442)",
+      "zurueck": "src/modules/dateien/repository.js:454 (fotoLoeschen → corbeille)"
+     },
+     "stufen": {
+      "1": "cloche à l'Einsatzleitung (existe déjà au dépôt)",
+      "2": "proposer le Kasten du jour",
+      "3": "ranger après Ja",
+      "4": "ranger seul au Kasten du jour de l'auteur",
+      "5": "apprendre lieu→Kasten"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/dateien/repository.js:442",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.fotoVerschieben",
+     "profil": "einsatzleiter",
+     "ecran": "BaustellenPostfach › Fotos",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "state:baustellenfotos",
+      "schwelle": "photo d'un autre chantier détectée",
+      "sichtbar": "cloche au Kasten d'arrivée (repository.js:704)",
+      "zurueck": "src/modules/dateien/repository.js:665 (verschieben en sens inverse)"
+     },
+     "stufen": {
+      "1": "signaler",
+      "2": "proposer le Kasten cible",
+      "3": "déplacer après Ja",
+      "4": "déplacer seul avec délai d'opposition",
+      "5": "apprendre"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.fotoLoeschen",
+     "profil": "einsatzleiter",
+     "ecran": "BaustellenPostfach › Fotos",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "dateien.statusEntfernen"
+      ]
+     ],
+     "regel": {
+      "akteur": "Regler",
+      "daten": "state:baustellenfotos",
+      "schwelle": "doublon (même fileId)",
+      "sichtbar": "Papierkorb du Kasten",
+      "zurueck": "src/modules/dateien/repository.js:572"
+     },
+     "stufen": {
+      "1": "signaler un doublon",
+      "2": "proposer le retrait",
+      "3": "retirer après Ja",
+      "4": "jamais seul (preuve) — reste au niveau 3",
+      "5": "apprendre"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.fotoWiederherstellen",
+     "profil": "einsatzleiter",
+     "ecran": "BaustellenPostfach › Papierkorb",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "state:baustellenfotos_papierkorb",
+      "schwelle": "retrait contesté",
+      "sichtbar": "cloche « Foto wieder im Dossier » (repository.js:622)",
+      "zurueck": "src/modules/dateien/repository.js:454"
+     },
+     "stufen": {
+      "1": "signaler la contestation",
+      "2": "proposer le retour",
+      "3": "remettre après Ja",
+      "4": "remettre seul si retrait < 24 h et contesté",
+      "5": "apprendre"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Datencenter (src/modules/datencenter) : la photo apparaît comme pièce à suivre",
+    "Akte/Checkliste Phase C (BaustellenPostfach.jsx:1334)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "photo de chantier prise",
+    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:517"
+   },
+   "erkennung": {
+    "heute": "src/modules/dateien/repository.js:442 (cloche à l'arrivée)",
+    "brancher": "aucun dépôt automatique : brancher l'arrivée par le canal Sakra / l'app Mitarbeiter"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "postfach_eingang",
+     "ou": "src/modules/dateien/repository.js:442",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "foto_*",
+     "ou": "src/modules/dateien/repository.js:416",
+     "soll": false
+    }
+   ],
+   "endSignal": "photo au dossier, cloche src/modules/dateien/repository.js:442",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/dateien/repository.js:479",
+     "plafond": "garde-fou : Grund exigé",
+     "quoi": "retrait sans motif refusé"
+    }
+   ],
+   "trous": [
+    "La cloche d'arrivée ne déclenche aucune suite (Checkliste, Akte) : brancher la Checkliste Phase C sur postfach_eingang"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.dateien.datencenterStatus",
+   "titre_de": "Bearbeitungsstatus der Dateien führen",
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "dateien.statusSetzen",
+     "profil": "verwaltung",
+     "ecran": "Datencenter (hors lot)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:dateien_status + catégorie de pièce",
+      "schwelle": "pièce traitée par son geste métier (LN akzeptiert, Beleg freigegeben)",
+      "sichtbar": "Verlauf datei_status_* (repository.js:163)",
+      "zurueck": "src/modules/dateien/repository.js:173 (wiederherstellen → neu)"
+     },
+     "stufen": {
+      "1": "signaler les pièces « neu » anciennes",
+      "2": "proposer « bearbeitet »",
+      "3": "poser après Ja",
+      "4": "poser seul quand le geste métier est fait",
+      "5": "apprendre les délais de traitement"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.statusEntfernen",
+     "profil": "verwaltung",
+     "ecran": "Datencenter (hors lot)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "state:dateien_status",
+      "schwelle": "pièce disparue",
+      "sichtbar": "Verlauf datei_status_entfernt",
+      "zurueck": "fehlt (aucune corbeille du suivi)"
+     },
+     "stufen": {
+      "1": "signaler un suivi orphelin",
+      "2": "proposer le retrait",
+      "3": "retirer après Ja",
+      "4": "retirer seul les orphelins",
+      "5": "apprendre"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "pièce ouverte au Datencenter",
+    "ou": "src/modules/datencenter/repository.js:286"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "dériver le statut du geste métier (LN akzeptiert → bearbeitet)"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "datei_status_*",
+     "ou": "src/modules/dateien/repository.js:163",
+     "soll": false
+    }
+   ],
+   "endSignal": "statut archiviert/bearbeitet écrit (src/modules/dateien/repository.js:145)",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [],
+   "trous": [
+    "Le statut ne suit pas le geste métier : brancher un abonnement aux écritures state:ln/fuelreq"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.dateien.baustelleArchiv",
+   "titre_de": "Dokumente einer gelöschten Baustelle archivieren",
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "dateien.baustelleArchivieren",
+     "profil": "einsatzleiter",
+     "ecran": "cascade (src/lib/baustelleCascade.js:2473)",
+     "auto": "automatisch",
+     "auto_beleg": "src/lib/baustelleCascade.js:2473",
+     "regel": {
+      "akteur": "cron",
+      "daten": "pièces du Kasten supprimé",
+      "schwelle": "suppression de Baustelle",
+      "sichtbar": "Verlauf dokument_archiviert",
+      "zurueck": "src/modules/dateien/repository.js:173"
+     },
+     "stufen": {
+      "1": "s'exécute déjà à chaque suppression",
+      "2": "idem",
+      "3": "idem",
+      "4": "idem",
+      "5": "idem"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/baustelleCascade.js:2473",
+      "2": "src/lib/baustelleCascade.js:2473",
+      "3": "src/lib/baustelleCascade.js:2473",
+      "4": "src/lib/baustelleCascade.js:2473",
+      "5": "src/lib/baustelleCascade.js:2473"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.dateien.datencenterStatus"
+   ],
+   "weiter_extern": [
+    "Baustellenende (cascade de plan, hors lot)"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Baustelle supprimée (cascade)",
+    "ou": "src/lib/baustelleCascade.js:2473"
+   },
+   "erkennung": {
+    "heute": "src/lib/baustelleCascade.js:2473",
+    "brancher": ""
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dokument_archiviert",
+     "ou": "src/modules/dateien/repository.js:358",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "dokument_archiviert",
+     "ou": "src/modules/dateien/repository.js:356",
+     "soll": true
+    }
+   ],
+   "endSignal": "statut archiviert (src/modules/dateien/repository.js:350)",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "hérite de la suppression de Baustelle (aucun niveau propre)",
+   "schutz": [],
+   "trous": [
+    "Personne n'est prévenu que des pièces sont archivées"
+   ],
+   "alt": [
+    "baustellenende"
+   ]
+  },
+  {
+   "id": "D4.dateien.speicherFreigeben",
+   "titre_de": "Speicher freigeben: empfangene Dateien löschen",
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "dateien.lnDateienFreigeben",
+     "profil": "lnb",
+     "ecran": "SpeicherView › Speicher-Übersicht (src/modules/dateien/SpeicherView.jsx:118) ; vue « speicher » src/legacy/App.jsx:5932",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "cron",
+      "daten": "state:ln (fileId, st, freigegeben) SpeicherView.jsx:26",
+      "schwelle": "LN geprüft et semaine close depuis N mois",
+      "sichtbar": "Verlauf (à créer) + toast",
+      "zurueck": "fehlt (effacement définitif)"
+     },
+     "stufen": {
+      "1": "signaler l'espace occupé",
+      "2": "proposer les semaines geprüft",
+      "3": "libérer après Ja",
+      "4": "libérer seul les semaines geprüft > N mois",
+      "5": "apprendre le rythme"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.alleUploadsFreigeben",
+     "profil": "lnb",
+     "ecran": "SpeicherView › Speicher-Übersicht (src/modules/dateien/SpeicherView.jsx:118) ; vue « speicher » src/legacy/App.jsx:5932",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "lnState/antraege/lohn",
+      "schwelle": "jamais automatique (masse, paie incluse)",
+      "sichtbar": "toast",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler",
+      "2": "proposer",
+      "3": "après Ja seulement",
+      "4": "interdit (efface aussi la paie)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.dateien.auFreigeben"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "stockage navigateur plein",
+    "ou": "src/modules/dateien/SpeicherView.jsx:51"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "mesure périodique de state:fileindex (SpeicherView.jsx:55)"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "speicher_freigegeben",
+     "ou": "src/modules/dateien/SpeicherView.jsx:76",
+     "soll": true
+    }
+   ],
+   "endSignal": null,
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/dateien/SpeicherView.jsx:72",
+     "plafond": "garde-fou : mot LÖSCHEN",
+     "quoi": "confirmation typée"
+    }
+   ],
+   "trous": [
+    "Aucune trace Verlauf d'un effacement définitif",
+    "Rien ne déclenche la libération"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.dateien.auFreigeben",
+   "titre_de": "AU-Dateien freigeben",
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "dateien.auDateienFreigeben",
+     "profil": "chefin",
+     "ecran": "SpeicherView › Speicher-Übersicht (src/modules/dateien/SpeicherView.jsx:118) ; vue « speicher » src/legacy/App.jsx:5932",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "cron",
+      "daten": "state:antraege (fileId, freigegeben)",
+      "schwelle": "AU entschieden depuis N mois",
+      "sichtbar": "toast",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler",
+      "2": "proposer",
+      "3": "après Ja",
+      "4": "seul après N mois",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "nettoyage des AU",
+    "ou": "src/modules/dateien/SpeicherView.jsx:77"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "échéance de conservation"
+   },
+   "signal_aus": [],
+   "endSignal": null,
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [],
+   "trous": [
+    "Aucune règle de conservation : brancher une échéance"
+   ],
+   "alt": []
+  }
+ ],
+ "techniques": [
+  {
+   "id": "dateien.cacheLeeren",
+   "appels": [
+    "src/modules/dateien/SpeicherView.jsx:116"
+   ],
+   "raison": "Vide le cache localStorage du navigateur (hors réglages d'appareil) puis recharge : aucune donnée métier."
+  },
+  {
+   "id": "dateien.demoSeed",
+   "appels": [
+    "src/modules/dateien/repository.js:740",
+    "src/modules/dateien/repository.js:763",
+    "src/modules/dateien/repository.js:777"
+   ],
+   "raison": "seedeDemoDateien : binaires, photos et statuts de DÉMO (idempotent), pas un geste métier."
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/dateien/hooks.js:21"
+   ],
+   "raison": "useQuery en lecture (fotosList)."
+  },
+  {
+   "appels": [
+    "src/modules/dateien/logic.js:554"
+   ],
+   "raison": "Définition de planSchreiben ; les appels sont rangés dans les gestes (logic.js:556)."
+  },
+  {
+   "appels": [
+    "src/modules/dateien/SpeicherView.jsx:88"
+   ],
+   "raison": "paie — hors dissection (freigebenLohn : setLohn sur state:lohn)."
+  }
+ ],
+ "doutes": [
+  "Profils : Postfach LN/RE → lnb (DARF_LN), Tankbeleg → kraftstoff (DARF_TANK), photos → einsatzleiter (DARF_FOTO, propriétaire déclaré au Datencenter), Datencenter-Status → verwaltung."
+ ],
+ "bugs": [
+  {
+   "ou": "src/modules/dateien/SpeicherView.jsx:76",
+   "quoi": "Suppression définitive de binaires sans aucune ligne de Verlauf (LN, AU, Lohn)."
+  },
+  {
+   "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:396",
+   "quoi": "lnPlanMarkeSetzen et alsErhalten sont sur une même ligne sans accolades : seul lnPlanMarkeSetzen dépend de lnPruefer, alsErhalten part même pour un dépôt « zu prüfen »."
+  }
+ ],
+ "manques": [
+  {
+   "ort": "src/modules/dateien/logic.js:544",
+   "raison": "updateWeek direct dans lnPlanMarkeSetzen (non vu par le grep)"
+  },
+  {
+   "ort": "src/modules/dateien/logic.js:556",
+   "raison": "updateWeek dans planSchreiben"
+  },
+  {
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:400",
+   "raison": "setLnState (spiegelSchreiben state:ln)"
+  },
+  {
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1736",
+   "raison": "lnPapierOhnePlantagAblegen"
+  },
+  {
+   "ort": "src/modules/dateien/components/BaustellenPostfach.jsx:1757",
+   "raison": "lnPapierMehrfachAblegen"
+  },
+  {
+   "ort": "src/modules/dateien/SpeicherView.jsx:74",
+   "raison": "dateiEntfernen via lnWocheFreigeben + setLnState"
+  },
+  {
+   "ort": "src/modules/dateien/SpeicherView.jsx:81",
+   "raison": "dateiEntfernen direct"
+  },
+  {
+   "ort": "src/modules/dateien/speicherAlle.js:19",
+   "raison": "entfernen(id) = dateiEntfernen"
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.dateien.lnPostfachAblage",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.lnHochladen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnPostfachAblage",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.lnHochladen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnPostfachAblage",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.lnHochladen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnPostfachAblage",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.lnHochladen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnPostfachAblage",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.lnHochladen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnPostfachAblage",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.rechnungZuordnen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnPostfachAblage",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.rechnungZuordnen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnPostfachAblage",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.rechnungZuordnen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnPostfachAblage",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.rechnungZuordnen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnPostfachAblage",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.rechnungZuordnen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnRueckbau",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.lnEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnRueckbau",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.lnEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnRueckbau",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.lnEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnRueckbau",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.lnEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnRueckbau",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.lnEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnRueckbau",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.rechnungZuordnungEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnRueckbau",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.rechnungZuordnungEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnRueckbau",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.rechnungZuordnungEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnRueckbau",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.rechnungZuordnungEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnRueckbau",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.rechnungZuordnungEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.tankbelegPostfach",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"geld\") avant le geste dateien.tankbelegHochladen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.tankbelegPostfach",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"geld\") avant le geste dateien.tankbelegHochladen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.tankbelegPostfach",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"geld\") avant le geste dateien.tankbelegHochladen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.tankbelegPostfach",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"geld\") avant le geste dateien.tankbelegHochladen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.tankbelegPostfach",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"geld\") avant le geste dateien.tankbelegHochladen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.tankbelegPostfach",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"geld\") avant le geste dateien.tankbelegEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.tankbelegPostfach",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"geld\") avant le geste dateien.tankbelegEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.tankbelegPostfach",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"geld\") avant le geste dateien.tankbelegEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.tankbelegPostfach",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"geld\") avant le geste dateien.tankbelegEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.tankbelegPostfach",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"geld\") avant le geste dateien.tankbelegEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoHinzufuegen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoHinzufuegen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoHinzufuegen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoHinzufuegen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoVerschieben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoVerschieben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoVerschieben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoVerschieben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoVerschieben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoLoeschen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoLoeschen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoLoeschen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoLoeschen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoLoeschen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoWiederherstellen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoWiederherstellen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoWiederherstellen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoWiederherstellen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.fotoDossier",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.fotoWiederherstellen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.datencenterStatus",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.statusSetzen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.datencenterStatus",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.statusSetzen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.datencenterStatus",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.statusSetzen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.datencenterStatus",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.statusSetzen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.datencenterStatus",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.statusSetzen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.datencenterStatus",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.statusEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.datencenterStatus",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.statusEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.datencenterStatus",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.statusEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.datencenterStatus",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.statusEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.datencenterStatus",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.statusEntfernen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.speicherFreigeben",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.lnDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.speicherFreigeben",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.lnDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.speicherFreigeben",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.lnDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.speicherFreigeben",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.lnDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.speicherFreigeben",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.lnDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.speicherFreigeben",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.alleUploadsFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.speicherFreigeben",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.alleUploadsFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.speicherFreigeben",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.alleUploadsFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.speicherFreigeben",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.alleUploadsFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.speicherFreigeben",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.alleUploadsFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.auFreigeben",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.auDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.auFreigeben",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.auDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.auFreigeben",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.auDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.auFreigeben",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.auDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.auFreigeben",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.auDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/dateien/repository.js:479",
+   "plafond": "garde-fou",
+   "quoi": "Grund exigé pour retirer une photo"
+  },
+  {
+   "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:460",
+   "plafond": "garde-fou",
+   "quoi": "montant Tankbeleg illisible refusé"
+  }
+ ]
+}

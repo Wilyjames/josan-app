@@ -115,6 +115,421 @@
      "austrittDokumenteMelden : boîte FrageHost « Dokumente nicht archiviert » (appelée repository.js:1099 quand le registre n'a pas été lu sûrement pendant mitarbeiterEntfernt) ; « Erneut versuchen » relance l'archivage, tout échec ramène la boîte ; « Später » = rien ne repart (aucune relance planifiée)."
     ]
    ]
+  },
+  "src/modules/verwaltung/autopilot/SicherheitsAlarm.jsx": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Panneau « Zwilling · Sicherheitsrisiko » du GfCockpit (GfCockpit.jsx:507) : rendu seulement si autopilotVerwAn() et drole ∈ SICHERHEIT_EMPFAENGER (chefin) ; relit la file zwillingZustand au montage (zustandNeuLesen), calcule sicherheitBefund ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     29,
+     "Seul lecteur de niveau du domaine verw : anfordernAutoAn = autopilotVerwAn() ET autopilotDarf('verw', ALLEIN=4) l.27 ; en dessous de 4 rien de neuf (le bouton reste la proposition)."
+    ],
+    [
+     30,
+     54,
+     "anfordernKandidaten : depuis la Vorschau des dossiers (nachweis_ablauf) ne garde que les pièces maDokument d'une personne connue dont le type est retrouvé ; une demande par (maId, typId). Pur."
+    ],
+    [
+     55,
+     76,
+     "anfordernAusfuehren : appelle vw.dokumentAnfordern({mitarbeiterId,typId,dokumentId,akteur:'automatisch'}) l.63 une fois par (personne,type) et par session navigateur (Set gemacht) ; useDokumentAnfordernAuto (VerwaltungBereich.jsx:239) le déclenche dans un useEffect l.74 si la garde d'écriture est ouverte. Écriture réelle (repository dokumentAnfordern) absente du grep."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/autopilot/schalter.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Clé du domaine verw : autopilotVerwAn() = autopilotAn('verw') (maîtresse zwilling:autopilot_1214 ∧ autopilot:verw_1214) ; lecture seule, AUS = app d'hier."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/autopilot/sicherheit.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     30,
+     "sicherheitsrisikoMelden : sous autopilotVerwAn, valide objektArt/ref puis supabase.rpc('verw_sicherheitsrisiko_melden') l.20/28 → fait rouge zwilling_fakten adressé à chefin + cloche kritisch (migration 20261214180000:38-81) ; refus rendu {fehler,code}. Appelé seulement par stoerungMelden (zwillingRegler/conceptReste/reglerReste.js:80, bouton StoerungMelden du BandReste)."
+    ],
+    [
+     31,
+     59,
+     "sicherheitBefund : règle pure du panneau GF — liste les faits herkunft=sicherheitsrisiko ouverts, compte ceux du jour ; aucun texte libre, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/bestaetigungenAkte.js": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     34,
+     "karteDerWoche : l'état jugé de chaque Schicht d'une semaine par wochenStatus (bestaetigung/logic.js), avec jour et Baustelle ; lecture pure."
+    ],
+    [
+     35,
+     85,
+     "bestaetigungenVon : lignes de state:conf2 d'un MA (clé de nom ou maId sous A22), état du plan si la semaine est là sinon « non vérifiée » ; rueckmeldungenVon : retours state:warueck du MA. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/bestandsschutzErneuerung.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "AV-02 : sous verwaltung:av02_bestandsschutz_erneuerung (read_from=ein), le Bestandsschutz ne couvre plus une pièce marquée erneuertOhnePruefungAm ni un createdAt vide ; la marque elle-même est posée par dokumentSpeichern (repository.js). Lecture de clé seulement."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/bueroTageEigene.js": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     46,
+     "eigeneBueroTage : du state:buero, ne rend au MA que les dates YYYY-MM-DD de SES jours de bureau geprueft (filtre maId, pas de repli « tous »). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/BestaetigungenTab.jsx": {
+   "lignes": 188,
+   "tranches": [
+    [
+     1,
+     92,
+     "Onglet « Bestätigungen » de la Personalakte : lit state:conf2 et state:warueck par sGet (l.66, relecture l.84 via quelleNeuLaden), calcule bestaetigungenVon / rueckmeldungenVon pour le MA choisi ; aucune porte d'écriture, aucune garde de rôle (le menu filtre)."
+    ],
+    [
+     93,
+     188,
+     "Rendu lecture seule : sélecteur MA (setMaId local), compteur « Stellvertretend bestätigt », tableau jour/Baustelle/état/canal/signataire (in Vertretung), liste des Rückmeldungen WhatsApp/Telefon ; LeseFehlerHinweis quand une lecture tombe. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/FunktionsListe.jsx": {
+   "lignes": 502,
+   "tranches": [
+    [
+     1,
+     135,
+     "En-tête doctrinal ; composant FunktionsListe : état local (suche, funktion, wahl, offenerRueckweg, grund) ; liste calculée par funktionslisteBauen/zeilenFiltern (pur) ; darfSchreiben vient en prop (StammdatenSchirm.jsx:1272, darfSchreiben('verwaltung')) et le refus a son motif ohneRecht."
+    ],
+    [
+     136,
+     231,
+     "rufen() appelle onUebernehmen/onZuruecknehmen (props câblées à funktionenRepository.funktionenBestaetigen / funktionenZuruecknehmen dans StammdatenSchirm.jsx:1273-1276) ; sans prop rien n'est écrit et l'écran le dit ; rapporte zuordnungFehler ; vonHand pose plusieurs codes d'un coup (grund « Von Hand zugeordnet ») ; zuruecknehmen exige un motif."
+    ],
+    [
+     232,
+     350,
+     "Rendu : compteurs « nicht eingeordnet », période comptée, sources non lues, filtres ; pastilles des fonctions confirmées avec bouton × (l.325) qui ouvre le retour sur UNE fonction ; Sipo⇒425 montré dérivé, jamais écrit ; provenance (Zuordnung Verwaltung / Personalakte)."
+    ],
+    [
+     351,
+     502,
+     "Propositions du système avec preuve et bouton « Übernehmen » l.368-375 (désactivé sans droit) ; choix à la main par cases + « Zuordnen » l.414-424 ; panneau de retour avec Grund obligatoire et « Zurücknehmen » l.452-459 ; lien « Einordnung zurücknehmen » l.463 ; liste des sortis en lecture seule."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/funktionenRepository.js": {
+   "lignes": 246,
+   "tranches": [
+    [
+     1,
+     76,
+     "Doctrine : la fiche app:stammdaten.mitarbeiter[].funktionen n'a que cette porte ; domaine verwaltung (torWache) ; id de cloche déterministe funktionen-bestaetigt:<maId> ; invalidation des caches stammdaten et verwaltung."
+    ],
+    [
+     77,
+     130,
+     "fiche() lecture pure ; funktionenBestaetigen : normCodes, refus si rien du catalogue, fusion avec basis (deux bureaux), sortie sans acte si liste identique, puis sSet(app:stammdaten) l.129 (false → ABGELEHNT, rien d'autre)."
+    ],
+    [
+     131,
+     174,
+     "Cascade verwaltungRepository.funktionenSetzen l.145 (state:verwaltung.maFunktionen), échec rapporté en zuordnungFehler ; Verlauf funktionen_bestaetigt l.151 ; cloche ma:<id> funktionen_bestaetigt l.162 (ziel profil) ; invalidate."
+    ],
+    [
+     175,
+     236,
+     "funktionenZuruecknehmen : Grund obligatoire, retrait total (codes null) ou partiel, sSet app:stammdaten l.200, cascade funktionenSetzen l.207, Verlauf funktionen_zurueckgenommen l.213, cloche retirée l.224 si plus rien sinon réémise l.225."
+    ],
+    [
+     237,
+     246,
+     "funktionenRepository = seriellesRepository('app:stammdaten', …, wache torWache('verwaltung')) : file sérialisée partagée avec mutiereStammdaten ; l.241 n'est qu'un commentaire citant sSeriell."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/KundenStammdaten.jsx": {
+   "lignes": 411,
+   "tranches": [
+    [
+     1,
+     105,
+     "Écran des fiches client (sd.kundenStammdaten) monté par StammdatenSchirm.jsx:1034 avec darfSchreiben=darfBetriebsregeln (roles.js:1754 : master, chefin, teamleiter) ; liste = fiches + noms du plan ; fiche brouillon pour un client du plan sans fiche ; « ungeregelt » jugé par kundeEntscheidung (porte du LN)."
+    ],
+    [
+     106,
+     181,
+     "speichern() : porte pure kundeSetzen (lib/kunden.js) puis setStammdaten({...sd, kundenStammdaten}) l.118 (écriture app:stammdaten) ; appelée par anlegen l.129, feldSetzen l.134, codeSetzen l.141 ; feldUrteil/codeUrteil rendent le motif sans écrire. Le texte ohneRecht parle de « Verwaltung » alors que la garde est sonder.betriebsregeln."
+    ],
+    [
+     182,
+     261,
+     "Rendu : bannière « Ohne LNW-Typ » qui ouvre le client, liste des clients avec pastille du type (déduit du nom marqué « · »), champ « Neuer Kunde » + bouton « Anlegen » l.257 (seulement si darfSchreiben)."
+    ],
+    [
+     262,
+     411,
+     "Fiche : LNW-Typ, Musterversion, Gültig ab, Periodizität, Zeiten im LN (Ist), ÜZ ab, Ausfallschichten, table des 13 Rollencodes (champ code l.379, verboten affiché), Bemerkung ; chaque champ écrit au commit via feldSetzen/codeSetzen ; désactivés sans droit."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/PersonalLeseFehler.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Bandeau d'échec de lecture de l'écran Personal (clé personal:lese_reprise_1122) ; « Erneut versuchen » appelle onErneut = vw.refresh (relecture), aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/PersonalSuche.jsx": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Recherche en tête de Personal : sources personalSuchQuellen limitées aux vues du menu du profil (ansichtenVon), navigation zuSchirm ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/PlansperreJeFunktion.jsx": {
+   "lignes": 153,
+   "tranches": [
+    [
+     1,
+     64,
+     "Écran « Plansperre — je Funktion » (VerwaltungBereich.jsx:510) : clé plansperre.je_funktion (AUS = lecture seule), garde useSchreibWache('verwaltung','dokumentTypSpeichern') l.45 ; compteurs sperrt/hinweis par fonction ; lage (gesperrt/hinweis) recalculée à la réponse du serveur médical."
+    ],
+    [
+     65,
+     92,
+     "setzen() : typMitStufe, question « Sperre verschärfen? » si des personnes deviennent bloquées, puis vw.dokumentTypSpeichern({...neu, plansperreZelle}) l.84 (registre state:verwaltung.dokumentTypen) ; « ✓ » seulement si l'écriture est partie (retenue/hors ligne dites)."
+    ],
+    [
+     93,
+     153,
+     "Rendu : avertissements clé AUS / garde, règle de la maison (auch_fehlend), onglets des fonctions, « kein Dokument sperrt diese Funktion », table Dokumenttyp → stufe (JosanWahl si écriture permise)."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx": {
+   "lignes": 165,
+   "tranches": [
+    [
+     1,
+     39,
+     "Remise PSA à un MA sous psa:ausgabe_signatur_1130 ; droit d'écriture psaAusgabeSchreibrecht (psa.write) ; buchenRuf = verwaltungRepository.psaArtikelAusgabeBuchen l.30 (sortie de stock) sous psa:ausgabe_storno_bestand_1201 ; lecture des remises psa_ausgaben au montage."
+    ],
+    [
+     40,
+     81,
+     "speichern : ausgabeMitBestandAnlegen l.49 → RPC psa_ausgabe_anlegen (psaAusgabe.js:105) puis sortie de stock, clé de requête stable jusqu'au succès ; zurueckGeste l.61 rend le stock ; stornoGeste exige un motif (frage) puis stornoMitBestand l.75 → RPC psa_ausgabe_stornieren (psaAusgabeBestand.js:123) + retour de stock."
+    ],
+    [
+     82,
+     137,
+     "Rendu : liste des 50 dernières remises (Unterschrift fehlt / unterschrieben / storniert + motif), formulaire MA/Artikel/Menge/Datum, boutons ＋ Ausgabe l.89 et Speichern l.118 (seulement avec psa.write)."
+    ],
+    [
+     138,
+     165,
+     "BestandVorher : stock avant enregistrement et avertissement s'il ne suffit pas ; StornoKnoepfe : Stornieren (non signée), refus dit (signée), « Bestand zurückbuchen » l.157."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/RueckwegKnopf.jsx": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     47,
+     "Bouton générique de retour de la Verwaltung : sans droit (darf) ne rend rien ; doctrine motif obligatoire + Verlauf + cloche + verrou du mois."
+    ],
+    [
+     48,
+     76,
+     "klick : frage avec eingabe pflicht, puis onGrund(motif) fourni par l'appelant (VerwaltungBereich : dokument/schulung/kosten/psa/verfall…) ; refus de la porte rendu tel quel dans le toast. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/SchulungOrtFeld.jsx": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "Champ facultatif « Ort » d'une Schulung : setForm local, l'écriture se fait par schulungSpeichern dans VerwaltungBereich ; aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Sentinelle montée dans la coquille Dispo (App.jsx:5568) sous LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER : à partir du 01.04, si la marque uebertragVerfallGebucht[jahr] manque et n'a pas été vue/retirée, appelle vw.uebertragVerfallBuchen l.43 une fois par année et par session (porte still sans droit) ; aucun écran."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     48,
+     "kontenImVorjahr : comptes Urlaub encore sur une année antérieure ; jahreswechselVorschau : aperçu par compte (report, déjà pris) via urlaubKontoAnzeige, la même fonction que l'écriture."
+    ],
+    [
+     49,
+     75,
+     "Bandeau sous LU_SCHALTER.JAHRESWECHSEL : question frage puis boucle verwaltungRepository.urlaubJahrUebernehmen(m.id, jahr, wer, kontoOpts) l.61 compte par compte ; bouton l.70 désactivé tant que les Anträge (faits) ne sont pas lus, absent si wacheFehler."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/components/schreibWache.js": {
+   "lignes": 69,
+   "tranches": [
+    [
+     1,
+     69,
+     "schreibWacheFehler / useSchreibWache : l'écran pose la question à torWache(bereich) (même garde que le repository) avant le clic ; still = sans trace ; null hors session ou pour le Mitarbeiter. Aucune écriture (hors la trace zugriff_verweigert de torWache quand non still)."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/einladung.js": {
+   "lignes": 63,
+   "tranches": [
+    [
+     1,
+     47,
+     "Règles pures de l'invitation d'un MA (Stammdaten › Konto) : clé de mail normalisée, autre fiche portant la même adresse, compte de l'adresse actuelle d'abord, invitation à une ancienne adresse jamais confirmée. Aucune écriture."
+    ],
+    [
+     48,
+     63,
+     "adminMitFrist : course entre l'appel admin-accounts et un délai de 30 s qui rejette avec frist:true (l'écran relit la liste des comptes). Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/einsatzFreigabeGlocke.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Sous verwaltung:einsatzfreigabe_glocke_1121 (AUS) : la reprise d'une Einsatz-Freigabe retire la cloche de décision einsatzfreigabe-ma:<antragId>, une nouvelle décision retire les deux cloches de reprise ; retrait en tâche de fond via repo.zurueckziehenAlle l.45 (appelé par les portes einsatzFreigabe* de repository.js)."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/freigabeMelden.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "AV-22 : sous verwaltung:pflicht_freigabe_glocke (AUS), au passage d'une pièce Pflicht à « geprueft », construit deux cloches dokument_freigegeben (dispo:einsatzleiter, dispo:lohn) sans nommer le type ; pur, l'envoi est fait par dokumentPruefen (repository.js)."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/index.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Surface publique du module : ré-exporte useVerwaltung, verwaltungRepository, funktionenRepository et les règles de logic.js ; VerwaltungBereich/KundenStammdaten/FunktionsListe chargés à la demande. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/jahreswechsel.js": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     63,
+     "jahresUebergangRechnen (clé urlaub:jahreswechsel_18h) : passage d'année d'un compte Urlaub — même année (poche repliée), retour vers une année antérieure (Rückweg, report d'origine rendu) ; pur."
+    ],
+    [
+     64,
+     97,
+     "vorwaerts : passage en avant année par année, report = max(0, reste au 31.12), ancien report rangé dans uebertragJahre ; jahreswechselSpur : la ligne de Verlauf urlaub_jahreswechsel (avant/après). Pur."
+    ],
+    [
+     98,
+     137,
+     "U2 : avertissement du report (uebertragHinweise[jahr]) ; uebertragVerfallWirkt : déchéance au 01.04 seulement avec avertissement dès 2027 ; uebertragHinweisSetzen ; faktenSperre (aucun report sans faits lus). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/kontoOhneAkte1214.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     45,
+     "Sous concept:konto_ohne_akte_1214 (AUS) : mesure pure des comptes sans Personalakte (kontenPruefung().verwaist) en faits konto_ohne_akte:<id> pour les objectifs Leitstand master:konto_akte et verwaltung:stammdaten."
+    ],
+    [
+     46,
+     70,
+     "Lecture : supabase.functions.invoke('admin-accounts', {action:'list'}) l.51 et sGet app:stammdaten ; ne garde que les champs de la règle ; erreur → null. Lecture seule (la liste est un GET métier, pas une écriture)."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/kostenArchiv.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Sous verwaltung:kosten_archiviert : liste des Baustellen archivées proposables au formulaire Kosten (recherche, tri) ; l'imputation ne désarchive pas. Pur."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/leseFehlerUrteil.js": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     51,
+     "VW-17 : sous verwaltung:lesefehler_nicht_planbar (read_from=ein), drapeau de module LESEFEHLER posé par useVerwaltung (q.isError)."
+    ],
+    [
+     52,
+     91,
+     "OHNE_SPIEGEL posé par la porte de lecture ; verwaltungLesefehlerVerdeckt ; maPlanbarBeiLesefehler rend planbar:false « Prüfung nicht möglich » pour toutes les fonctions. Drapeaux mémoire seulement, aucune écriture."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -163,6 +578,319 @@
     }
    ],
    "doutes": "Le geste est fait par l'acteur du départ (profil qui retire la fiche dans les Stammdaten) ; il n'écrit pourtant que state:verwaltung, d'où le profil verwaltung. Si l'acteur n'a pas le droit verwaltung, l'écriture est refusée côté serveur et la boîte revient en boucle."
+  },
+  {
+   "id": "verwaltung.sicherheitsrisikoMelden",
+   "titre_de": "Sicherheitsrisiko direkt an die Geschäftsführung melden",
+   "appels": [
+    "src/modules/verwaltung/autopilot/sicherheit.js:20",
+    "src/modules/verwaltung/autopilot/sicherheit.js:28",
+    "src/modules/zwillingRegler/conceptReste/reglerReste.js:80"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "verw_sicherheitsrisiko_melden → zwilling_fakten (ereignis:sicherheitsrisiko:<art>:<ref>) + notifications kritisch à dispo:chefin"
+    }
+   ],
+   "ecran": "Bande du Zwilling › Störung melden (src/modules/zwillingRegler/conceptReste/BandReste.jsx:166)",
+   "bouton": "Störung: Sicherheitsrisiko — jetzt melden?",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261213050000_zwilling_ein_zustand.sql:67 (zwilling_zustand_garde : tout compte du bureau ayant un profil) ; clé supabase/migrations/20261214180000_autopilot_verwaltung_sicherheitsrisiko.sql:43 (autopilot_verwaltung_an)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/autopilot/sicherheit.js:28",
+     "quoi": "cloche kritisch « Sicherheitsrisiko gemeldet » à dispo:chefin (posée côté serveur, migration 20261214180000:63)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/autopilot/sicherheit.js:28",
+     "quoi": "trace automatique autopilot_verwaltung_1214 (serveur, migration 20261214180000:79)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Profil : le droit serveur ne nomme aucun profil (tout compte du bureau) ; einsatzleiter retenu comme celui qui tient la bande des Schichten. Aucun geste ne ferme le fait (offen=false) depuis ce lot."
+  },
+  {
+   "id": "verwaltung.funktionenBestaetigen",
+   "titre_de": "Funktion eines Mitarbeiters übernehmen / von Hand zuordnen",
+   "appels": [
+    "src/modules/verwaltung/components/FunktionsListe.jsx:373",
+    "src/modules/verwaltung/components/FunktionsListe.jsx:420",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1273",
+    "src/modules/verwaltung/funktionenRepository.js:129",
+    "src/modules/verwaltung/funktionenRepository.js:145"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (mitarbeiter[].funktionen)"
+    },
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.funktionenSetzen → state:verwaltung.maFunktionen"
+    }
+   ],
+   "ecran": "StammdatenSchirm › Mitarbeiter nach Funktion einordnen › FunktionsListe (src/modules/stammdaten/StammdatenSchirm.jsx:1270)",
+   "bouton": "Übernehmen / Zuordnen",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.funktionenZuruecknehmen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/funktionenRepository.js:245 (torWache('verwaltung')) ; src/lib/roles.js:1746 (verwaltung : master, chefin, verwaltung) ; garde d'écran darfSchreiben('verwaltung') src/modules/stammdaten/StammdatenSchirm.jsx:1272 ; serveur FUNKTIONEN_WRITE_SERVER src/lib/roles.js:966",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/funktionenRepository.js:162",
+     "quoi": "funktionen_bestaetigt (ma:<id>, id funktionen-bestaetigt:<maId>)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/funktionenRepository.js:151",
+     "quoi": "verwaltung/funktionen_bestaetigt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Les propositions (Schein/Schicht/Dispo) sont calculées mais jamais appliquées seules ; un échec de la cascade laisse la planification sur l'ancienne Zuordnung (rapporté à l'écran seulement)."
+  },
+  {
+   "id": "verwaltung.funktionenZuruecknehmen",
+   "titre_de": "Funktion(en) eines Mitarbeiters zurücknehmen",
+   "appels": [
+    "src/modules/verwaltung/components/FunktionsListe.jsx:457",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1275",
+    "src/modules/verwaltung/funktionenRepository.js:200",
+    "src/modules/verwaltung/funktionenRepository.js:207"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (mitarbeiter[].funktionen)"
+    },
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.funktionenSetzen → state:verwaltung.maFunktionen"
+    }
+   ],
+   "ecran": "StammdatenSchirm › FunktionsListe › Rückweg (src/modules/verwaltung/components/FunktionsListe.jsx:436)",
+   "bouton": "Zurücknehmen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/funktionenRepository.js:245 (torWache('verwaltung')) ; src/lib/roles.js:1746 ; panneau visible seulement si darfSchreiben src/modules/verwaltung/components/FunktionsListe.jsx:435",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/funktionenRepository.js:224",
+     "quoi": "retrait funktionen-bestaetigt:<maId> quand plus aucune fonction",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/funktionenRepository.js:225",
+     "quoi": "funktionen_bestaetigt réémise avec la liste restante",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/funktionenRepository.js:213",
+     "quoi": "verwaltung/funktionen_zurueckgenommen (grund)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Retirer une fonction sort le MA de Schichten déjà planifiées : aucun signal à l'Einsatzleitung n'est émis (seulement au MA)."
+  },
+  {
+   "id": "verwaltung.kundenStammSetzen",
+   "titre_de": "Kundenstammdaten (LNW-Typ, Rollencodes, Periodizität) anlegen/ändern",
+   "appels": [
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:118",
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:129",
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:134",
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:141"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (kundenStammdaten) via setStammdaten"
+    }
+   ],
+   "ecran": "StammdatenSchirm › KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT (src/modules/stammdaten/StammdatenSchirm.jsx:1034)",
+   "bouton": "Anlegen / champs de la fiche (au commit)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1754 (darfBetriebsregeln : sonder.betriebsregeln, standard master, chefin, teamleiter) ; garde d'écran src/modules/stammdaten/StammdatenSchirm.jsx:1035",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/components/KundenStammdaten.jsx:118",
+     "quoi": "aucune ligne de Verlauf propre au changement de LNW-Typ / Rollencode",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le texte de refus parle du droit « Verwaltung » mais la garde est sonder.betriebsregeln (teamleiter oui, verwaltung non)."
+  },
+  {
+   "id": "verwaltung.plansperreZelleSetzen",
+   "titre_de": "Plansperre je Funktion und Dokumenttyp einstellen",
+   "appels": [
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:140"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentTypSpeichern → state:verwaltung.dokumentTypen (plansperreZelle)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente › PLANSPERRE — JE FUNKTION (src/modules/verwaltung/components/VerwaltungBereich.jsx:510)",
+   "bouton": "Stufe (JosanWahl) + « Sperre setzen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:45 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+     "quoi": "aucune cloche à l'Einsatzleitung alors que des personnes deviennent bloquées pour une fonction",
+     "devrait": true
+    }
+   ],
+   "doutes": "Clé plansperre.je_funktion AUS : écran en lecture seule. Le Verlauf est posé par la porte dokumentTypSpeichern (repository.js, lot B)."
+  },
+  {
+   "id": "verwaltung.psaAusgabeAnlegen",
+   "titre_de": "PSA-Ausgabe an Mitarbeiter erfassen",
+   "appels": [
+    "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:49",
+    "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:30",
+    "src/modules/verwaltung/psaAusgabe.js:105"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "psa_ausgabe_anlegen (table psa_ausgaben)"
+    },
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.psaArtikelAusgabeBuchen (Bestand, sous psa:ausgabe_storno_bestand_1201)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › PSA-AUSGABE AN MITARBEITER (src/modules/verwaltung/components/VerwaltungBereich.jsx:3103)",
+   "bouton": "＋ Ausgabe / Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.psaAusgabeStornieren"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/psaAusgabe.js:127 (psa.write, standard verwaltung, administrator, geschaeftsfuehrung ; serveur authorize('psa.write')) ; garde d'écran src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:23",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:49",
+     "quoi": "rappel au MA après 7 jours sans signature par le cron psa_ausgabe_erinnern_ticken (supabase/migrations/20261130170210_psa_ausgabe_cron.sql:21)",
+     "devrait": false
+    }
+   ],
+   "doutes": "La signature du MA (psa_ausgabe_unterschreiben) est faite hors lot (Profil)."
+  },
+  {
+   "id": "verwaltung.psaAusgabeStornieren",
+   "titre_de": "PSA-Ausgabe stornieren (mit Grund)",
+   "appels": [
+    "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:75",
+    "src/modules/verwaltung/psaAusgabeBestand.js:123"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "psa_ausgabe_stornieren (psa_ausgaben)"
+    },
+    {
+     "art": "repository",
+     "cible": "psaArtikelAusgabeBuchen richtung zurueck (Bestand)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › PSA-Ausgabe (src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:164)",
+   "bouton": "Stornieren",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.psaBestandZurueckbuchen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/psaAusgabe.js:127 (psa.write) ; bouton seulement si stornoAktiv && schreibt src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:132",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/psaAusgabeBestand.js:123",
+     "quoi": "retrait immédiat de la cloche de signature au storno (supabase/migrations/20261201000100_psa_storno_glocke_sofort.sql)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Une remise signée ne se storniert pas (Rückgabe), aucun geste de Rückgabe dans ce lot."
+  },
+  {
+   "id": "verwaltung.psaBestandZurueckbuchen",
+   "titre_de": "PSA-Bestand nach Storno zurückbuchen",
+   "appels": [
+    "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:61",
+    "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.psaArtikelAusgabeBuchen (richtung zurueck) → state:verwaltung.psaArtikel"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › PSA-Ausgabe (ligne stornée)",
+   "bouton": "Bestand zurückbuchen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:29 (useSchreibWache('verwaltung','psaArtikelSpeichern')) ; src/lib/roles.js:1746",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Geste de reprise manuelle quand le retour de stock du storno a échoué ; aucun rappel si personne ne clique."
   }
  ],
  "ablaeufe": [],
@@ -177,7 +905,20 @@
    "raison": "clé josan_ablauf_drossel : mémoire de confort de la passe d'échéance (8 dernières signatures) ; removeItem seulement pour les bancs ; jamais une condition métier."
   }
  ],
- "nonEcritures": [],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/verwaltung/funktionenRepository.js:241"
+   ],
+   "raison": "commentaire citant sSeriell('app:stammdaten') de App.jsx — aucune écriture à cette ligne."
+  },
+  {
+   "appels": [
+    "src/modules/verwaltung/kontoOhneAkte1214.js:51"
+   ],
+   "raison": "admin-accounts action « list » : lecture de la liste des comptes pour la mesure Konto ohne Personalakte, aucune écriture."
+  }
+ ],
  "doutes": [],
  "bugs": [],
  "manques": [

@@ -280,11 +280,611 @@
      "starten/stoppen : un MutationObserver unique, attribut html[data-hf-texte-1214], écouteurs beforeprint/afterprint ; hfTexteMelden(view) appelé par ZentraleBand à chaque rendu, passage complet en sortant d'une vue de paie ; aucune donnée persistée."
     ]
    ]
+  },
+  "src/modules/gemeinsam/josanWahlOptionen.js": {
+   "lignes": 131,
+   "tranches": [
+    [
+     1,
+     80,
+     "optionenVon lit les <option> (et Fragments) en {wert,text,gesperrt} ; blattLage calcule la position fixe de la feuille (en bas ou au-dessus, maxHeight) ; calcul pur, aucune écriture."
+    ],
+    [
+     81,
+     131,
+     "blattBreite (largeur bornée par la fenêtre, ZEILE_ZUGABE 60) et zeileZeigen (scrollTop de la feuille seule) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/modulBereiche.js": {
+   "lignes": 118,
+   "tranches": [
+    [
+     1,
+     81,
+     "Règles pures des Bereiche : bereichVonSeg, ersterReiterIn, bereicheLuecken (contrôle de table) ; long commentaire P100 G4 sur la pastille qui ouvre l'onglet porteur du compte."
+    ],
+    [
+     82,
+     118,
+     "Clé ui:bereich_pastille_ziel (schalterAn) ; bereichZahl (somme de zahlReiter sans onglets cachés) et bereichZiel (premier seg porteur sous AN, sinon ersterReiterIn) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/modulNavigation.js": {
+   "lignes": 266,
+   "tranches": [
+    [
+     1,
+     102,
+     "Logique pure de navigation : préfixe app:modulnav:, zahlDe/datumDe/einheitFuer/zaehlerText, KW ISO de Berlin (kwVon, kwAus borne la KW 53, kwMontag, kwVerschieben, inKw, kwLabel) ; aucune écriture."
+    ],
+    [
+     103,
+     192,
+     "Recherche (feldWert, suchPasst avec suchFalten, frappe non pliable cherchée telle quelle), filtres (aktiveFilterZahl, filterPasst), treffer en une passe, optionenAus/optionenNorm, gruppieren trié à l'allemande ; aucune écriture."
+    ],
+    [
+     193,
+     266,
+     "navStart et réducteur navReduzieren (delete f[a.id] = objet local) ; zustandLesen relit localStorage app:modulnav:<modul> ; zustandMerken l.263 écrit localStorage.setItem (préférence d'affichage de l'appareil : filtres, groupe, KW, semaine am) — écriture technique locale, absente du grep."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/modulSuche.js": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     104,
+     "Recherche de module pure : suchNorm/suchKompakt, poids 0–4 (suchGewicht), modulSuchen lit les sources via quelle.lesen() (données déjà lues), nomme les sources muettes (stumm), écarte une ligne cassée ; aucune écriture."
+    ],
+    [
+     105,
+     137,
+     "trefferFlach, listePasst (filtre de liste), suchRoh/rohIn, suchAktiv/listeAktiv, istSuchTaste (Strg+K, « / » hors champ) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/modulSucheStil.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Feuille CSS de ModulSuche/ListenFilter en jetons (MODUL_SUCHE_CSS) et stilEinsetzen qui pose <style id=modul-suche-stil> une fois ; écriture DOM d'affichage seulement."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ordnung.js": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     66,
+     "Ordre pur Ausgabe/Rückgabe : baustelleSchluessel (suchFalten), zeitwert, eintragInKw (kws multiples), ordnungFiltern par KW/Baustelle/Status/Typ ; aucune écriture."
+    ],
+    [
+     67,
+     137,
+     "nachBaustelle (groupes triés, « Ohne Baustelle » en dernier), baustellenOptionen (compte par KW), ausgabeRueckgabe (offen + offenAndereKw), anfragenNachBaustelleUndKw ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/postfachLogik.js": {
+   "lignes": 82,
+   "tranches": [
+    [
+     1,
+     82,
+     "Coque pure du Postfach : POSTFACH_STAND, DRINGLICHKEIT par Frist (jour de Berlin), quelleOk/quelleStumm, eintrag normalisé, postfach() → zuErledigen trié par urgence, nachZeitraum par mois, n=null si une source est muette ; « l'état appartient à l'objet, le Postfach ne l'écrit pas » ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/quelleGefallen.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "useQuelleGefallen : vrai si une clé lue est tombée (useLeseFehler) ET ui:fehlerzustand AN ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/statusWort.js": {
+   "lignes": 216,
+   "tranches": [
+    [
+     1,
+     142,
+     "Tables de mots de statut (Antrag, anciens mots, dimensions de document, autres, umlauts repliés) fusionnées en STATUS_WORT ; aucune écriture."
+    ],
+    [
+     143,
+     216,
+     "statusWort (clé inconnue rendue telle quelle), SERPENT/ROH_SCHLUESSEL, istRohschluessel, rohSchluesselImRendu (texte rendu sans balises) pour les bancs ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ueberlauf.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Ref à nettoyage : pose data-ueberlauf start/mitte/ende selon le défilement (delete n.dataset.ueberlauf = attribut DOM), ResizeObserver ; ueberlaufRef stable via WeakMap ; aucune écriture de données."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/useListenFilter.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Hook de filtre local : état q en mémoire, passt via listePasst, liste filtrée et comptes ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/useModulNavigation.js": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     75,
+     "Hook useReducer(navReduzieren) initialisé par zustandLesen, rechargé si modulId change ; useEffect l.42 appelle zustandMerken (localStorage app:modulnav:<modul>) à chaque changement de filtre/groupe/KW ; matchMedia pour la forme téléphone ; setters stables."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/useOrdnung.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Relie la KW de la navigation à la semaine de la Kopfleiste : setKw sur changement de week, onKw → setWi(index) si la semaine existe dans weeks ; navigation seulement, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/wurzelMarke.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Marques de racine CSS (remplace :has) : compteur WeakMap/Map par racine .kf-lt.stk, setAttribute/removeAttribute, prédicats unterSecKind/stFormKette, ref stable useWurzelMarke via useState ; DOM seulement, aucune donnée."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/zentraleKopf.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Lecteur ui:zentrale_kopf, vonSatz (« 3 von 8 erledigt » ou rien), kennzahl (chiffre lu seulement) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/zentraleKopfKompakt.js": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "Lecteur de la clé ui:zentrale_kopf_kompakt (standard AUS) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/zentralen.js": {
+   "lignes": 358,
+   "tranches": [
+    [
+     1,
+     190,
+     "Table ZENTRALEN : chaque Ressort, son profil propriétaire (eigner) et ses écrans (glieder) — kraftstoff, fuhrpark, unterkunft, fahrgemeinschaft, planung, protokoll, material, lohn (seulement les vues, rien lu de la paie), statistik, koordination, kommunikation, qualitaet, projekt, assistenz, leistungsnachweise, system, team, personal ; aucune écriture."
+    ],
+    [
+     191,
+     290,
+     "Mémo par contenu du NAV (WeakMap + Map bornée 2000), renommage sous nav:ordnung_premium_1214, zentraleVon (Haupt/Ersatz selon la vue du profil), navPremium, menueWorte/menueIkonen, zentraleSicht (onglets Team), EIGENER_KOPF, zentraleBand ; droits = NAV filtré, aucune écriture."
+    ],
+    [
+     291,
+     358,
+     "zentraleZiel (clic vers le premier écran qui porte un compte), gruppeSichtbareAnsichten, menueZentrale, KONTO_ABSCHNITTE et kontoBand (sections de Mein Konto) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/ArbzgRegelungSchalter.jsx": {
+   "lignes": 88,
+   "tranches": [
+    [
+     1,
+     42,
+     "Interrupteur Arbeitszeitregelung (clé planung:arbzg_streng) : textes, regelungAusKarte, lecture fraîche leseReadFrom, standardSetzen l.38 = supabase.rpc('arbzg_regelung_setzen',{p_an}) — écriture serveur (app_config, droit sonder.arbzg_regelung)."
+    ],
+    [
+     43,
+     88,
+     "Composant : état lu de la carte au montage (sans requête), schalten() refuse « An » si la clé est verrouillée (schalterGesperrt), umschalten relit avant d'écrire, toast « Gespeichert… Verlauf » ; boutons An/Aus. Monté par App.jsx:6019 seulement si arbzgRegelungRecht('sonder.arbzg_regelung')."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/arbzgRegelungQuellen.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "karteLesen (carte read_from du démarrage, attend konfigWarten), umschalten : relit frais et n'écrit pas si l'état a changé ailleurs, sinon appelle setzen ; aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/BaustellenAdressenPanel.jsx": {
+   "lignes": 122,
+   "tranches": [
+    [
+     1,
+     62,
+     "Panneau central des adresses de chantier : PruefZelle géocode l'adresse (lib/geo.js adressePruefen, fetch de lecture) puis l.48 écrit lat/lon/geprueft via schreiben(…, gemessen) si le droit est là et que l'adresse mesurée est encore la même (mitKoordinaten)."
+    ],
+    [
+     63,
+     92,
+     "Droits : darfBaustellenAdresseBearbeiten (baustellen.adresse_bearbeiten OU Bereich de stamm), darfArchiv = darfSchreiben plan|verwaltung ; archivUmschalten l.72 : frage → mutiereStammdaten(mit/ohneBaustelleArchiviert) + n3Emittieren(baustelleEreignis) à l'archivage + offre Rückgängig ; schreiben l.74-81 : mutiereStammdaten(mitBaustellenAdresse) avec brouillon gardé si refus ; beimVerlassen l.84-91 écrit une fois par ligne si le texte change (l.90)."
+    ],
+    [
+     93,
+     122,
+     "Rendu : compte des adresses, Rückgängig, mention nur-lesen / Freigabe je Konto, bouton archives ; tableau avec champs (onBlur), colonne Bundesland sous lohn:feiertag_arbeitsort (l.112 mutiereStammdaten(mitBaustellenBundesland)), prüfen, Einsätze, Archivieren. Imports en bas (jeKontoFreigabe, feiertageLand, n3Emittenten1213)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/baustellenAdressen.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     62,
+     "Droit BAUSTELLEN_ADRESSE_RECHT et darfBaustellenAdresseBearbeiten (droit OU Bereiche plan/verwaltung/stammdaten_import sauf clé stammdaten.adresse_nur_recht) ; adressStatus (PLZ allemande à 5 chiffres), adressZeilen (plan + carnet), adressStand ; aucune écriture."
+    ],
+    [
+     63,
+     83,
+     "adresseGeaendert (comparé aux champs montrés), mitKoordinaten (pur, pour mutiereStammdaten : ne pose le point que si l'adresse n'a pas changé), adresseNurRechtAn ; setJeKontoSchalterLeser branché à l'import ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/EintrittFeld.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Champ Eintritt (sous stammdaten:eintritt_fix_1211) : brouillon local, eintrittSchritt décide ; l.18 schreiben(s.schreiben) = le upd de la ligne Mitarbeiter (StammdatenSchirm) quand la date est entière et permise ; l.19 au blur écrit « » si le champ a été vidé."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/eintritt.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     40,
+     "Règles du champ Eintritt : max aujourd'hui+366 j, année en frappe (<1950) ignorée, eintrittFehler (date illisible, trop loin) ; aucune écriture."
+    ],
+    [
+     41,
+     68,
+     "Clé stammdaten:eintritt_fix_1211, eintrittSchritt (entwurf/schreiben/fehler) et eintrittBeimVerlassen ; logique pure."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/FicheLueckenHinweis.jsx": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Alerte « Pflichtangaben fehlen » (Funktion, DATEV-PNr., Eintritt) en <details>, rien tant que la Zuordnung est en lecture ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/ficheLuecken.js": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     64,
+     "FICHE_PFLICHT avec l'endroit où compléter, ficheAktiv, ficheLuecken (bestaetigteFunktionen, datevPnr, eintritt ISO), ficheLueckenListe avec compte par champ ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/KontenPruefung.jsx": {
+   "lignes": 167,
+   "tranches": [
+    [
+     1,
+     46,
+     "AkteWahl : liste cherchable des fiches sans compte (aktenSuchen), clic → onWahl(m) ; aucune écriture ici."
+    ],
+    [
+     47,
+     131,
+     "Carte « Konten prüfen » : comptes sans fiche (verwaist) → « Mit Akte verknüpfen » appelle onVerknuepfen(a,m) du parent (StammdatenSchirm) ; doubles → « Konto deaktivieren » appelle onDeaktivieren(a, akte) ; boutons bloqués pendant un autre lauf."
+    ],
+    [
+     132,
+     167,
+     "Bande « N Mitarbeiter ohne App-Zugang » : liste repliable, « Einladen » appelle onEinladen(m) si einladeStand dit einladbar ; aucune écriture propre (les gestes sont chez l'appelant)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/kontenHotfix1213.js": {
+   "lignes": 136,
+   "tranches": [
+    [
+     1,
+     60,
+     "Clé verwaltung:konten_hotfix_1213 ; nieAngemeldet, istTestkonto (domaine de test et jamais connecté), appAkte = eigeneAkte (règle unique de l'app), appNichtVerknuepft, ficheAktiv ; aucune écriture."
+    ],
+    [
+     61,
+     136,
+     "kontenPruefung : verwaist, doppelt (+ zweitkonto), ohneZugang, freieAkten ; aktenSuchen, kontoAnzeige ; FEHLER (refus serveur traduits : keine_berechtigung, schon_verknuepft…) et kontenFehlerText ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/kontenPruefungStil.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "KONTEN_PRUEFUNG_CSS (préfixe khf-, jetons de la maison, mode téléphone ≤ 560 px) posé en <style> par KontenPruefung ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/KontoUmhaengen.jsx": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Bouton « Umhängen » (comptes rôle mitarbeiter seulement) : JosanWahl des fiches cibles (umhaengZiele), « Umhängen » → kontoUmhaengenAusfuehren (frage + callAdmin) ; l'écriture passe par callAdmin du parent (edge function admin-accounts)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/kontoUmhaengen.js": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     56,
+     "umhaengZiele (fiches sans compte, inactives en fin), umhaengFrage (nomme les deux fiches), kontoUmhaengenAusfuehren l.44 : callAdmin({action:'kontoUmhaengen',…}) — écriture serveur (lien compte ↔ fiche, trace Verlauf côté serveur), toast, relecture nachher."
+    ],
+    [
+     57,
+     75,
+     "zielZustand (inaktiv/ausgetreten) et zielLabel ; pur."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/kontoFix1208.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Clé verwaltung:konto_fix_1208 ; lebendeIds, kontoFixPerMail (rattachement par e-mail d'un compte dont la fiche n'existe plus), kontoVerwaist, nichtVerknuepft (G11), emailWarnungen (G7, C7) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/OnboardingCheckliste.jsx": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Checklist d'onboarding (clé verwaltung:onboarding_checkliste_1130) : ✓/✗/? par étape et « Als Nächstes » ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/onboardingCheckliste.js": {
+   "lignes": 121,
+   "tranches": [
+    [
+     1,
+     72,
+     "Étapes ONBOARDING_SCHRITTE (Fiche → Konto → Profil → Rechte → Qualifikationen → Konditionen → Nachweise) ; nachweiseStand d'après state:verwaltung.maDokumente et state:qualis (dokumentPruefung) ; aucune écriture."
+    ],
+    [
+     73,
+     121,
+     "Fenêtre 90 jours (imOnboarding), onboardingStand (konto via kontoStand de l'écran, conditions = Vertragsart + DATEV-PNr. sans montant), onboardingListe triée par Eintritt ; aucune écriture : la checklist ne déclenche rien."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/archivRueckgaengig.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Offre « Rückgängig » d'un archivage de Baustelle (clé ui:toast_rueckgaengig) : archivStand, archivAngebot → zurueck l.45 = mutiereStammdaten du geste inverse (même porte, app:stammdaten) ; écriture seulement si l'utilisateur clique Rückgängig."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/austrittLohnGlocke.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     65,
+     "Clés lohn:austritt_glocke_1130 et lohn:austritt_urlaubsabgeltung_1130 ; austrittLohnGlocke construit la cloche austritt_lohn_schluss pour dispo:lohn (kritisch si le mois de paie est clos), cible la vue lohnmonat ; aucun montant lu."
+    ],
+    [
+     66,
+     83,
+     "austrittLohnMelden : sous AN, lit abschlussRepository.istGeschlossen(mois) puis l.81 notificationsRepository.sende(n) — cloche vers la paie (point d'entrée paie, non disséqué au-delà)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/PlanungNachVertrag.jsx": {
+   "lignes": 265,
+   "tranches": [
+    [
+     1,
+     103,
+     "Regelung : droit = istAdmin OU sonder.vertrag_kontingent_freigabe ; schreiben(feld,neu) → umschalten (relecture fraîche) → RPC vertrag_kontingent_regelung_setzen ; boutons Sperre An/Aus l.77/79, tolérance (Entrée l.86, Speichern l.89)."
+    ],
+    [
+     104,
+     127,
+     "WochenKontingentFeld : planKontingentH d'un MA sans contrat via mutiere (app:stammdaten) l.116 puis logEreignis stammdaten/mitarbeiter_geaendert l.118 ; écritures absentes du grep."
+    ],
+    [
+     128,
+     226,
+     "Woche : Freigaben lues à l'ouverture (vertrag_kontingent_freigaben_lesen), tableau quota/geplant/écart ; geben l.161 kontingentFreigabeGeben (RPC vertrag_kontingent_freigabe_setzen), nehmen l.168 kontingentFreigabeZuruecknehmen (RPC …_zuruecknehmen), droit sonder.vertrag_kontingent_freigabe ; « automatisch » affiché pour frei/toleranz."
+    ],
+    [
+     227,
+     265,
+     "Composant racine (anfrage depuis la pastille → ouvre la semaine, défile) ; BasisZeile l.260 schreiben('basis', wert) (Vertrag/Woche/Monat/beide) par la même RPC."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/planungNachVertragQuellen.js": {
+   "lignes": 88,
+   "tranches": [
+    [
+     1,
+     77,
+     "Textes PNV, REGELUNG_RPC, FELD_SCHLUESSEL ; regelungAusKarte, toleranzEingabe (0–100), karteLesen, frischLesen, regelungSetzen l.63 = supabase.rpc('vertrag_kontingent_regelung_setzen') (absent du grep), umschalten relit puis écrit et pose kontingentRegelungGesetzt localement."
+    ],
+    [
+     78,
+     88,
+     "PNV_BASIS_TEXT (vertrag/woche/monat/beide) et basisSatz ; pur."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/planungNachVertragStil.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     70,
+     "Feuille PLANUNG_NACH_VERTRAG_CSS (pnv-, kontingent-panel, kt2-) posée une fois dans <head> par stilEinsetzen ; DOM d'affichage seulement."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/WochenkontingentListe.jsx": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "Liste des MA sans contrat (sous planung:vertrag_kontingent_1119) : droit stammGruppeDarf('mitarbeiter') ET darfSchreiben('plan') ; setzen l.33 mutiere(planKontingentH) puis logEreignis l.35 ; GeduldigesFeld décimal (écritures absentes du grep)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/StammFaulBlock.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Sous stamm:faul, différer un bloc lourd jusqu'à ce qu'il approche (SichtbarBlock) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/StammKopf.jsx": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/StammMaZeile.jsx": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Sous perf:stamm_ma_zeilen, les lignes au-delà de 20 sont différées (SichtbarZeilen) sauf mode carte ou fiche neuve ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/VerbundenTiroir.jsx": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Tiroir « Verbunden » d'un MA : lit les Lohnabzüge ouverts (useLohnabzuege, lecture kraftstoff) seulement à l'ouverture, verbundenFuer, bouton Zwilling ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/stammMaZeilenSchalter.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Clé perf:stamm_ma_zeilen, STAMM_MA_SOFORT=20, Set en mémoire des fiches à poser d'emblée (l.17 sofortIds.delete = Set.delete) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/stammSchirm.js": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     79,
+     "darfPersonalakte = darfSchreiben('verwaltung') (juge renommer/retirer), ordre CSS des sections, STAMM_SPRUENGE, zielStundenNormal (1–168, demi-heures), stammRechteZeile ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/stammVorladen.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Précharge (prefetchQuery) les deux lectures du Büro-Personal (konfigListe, dispo-verzeichnis) si le profil les voit ; lectures seulement (modules lohn appelés, non lus)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/verbundenWelt.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "weltMitAbzuegen : ajoute les Lohnabzüge ouverts au monde une fois lus ; pur."
+    ]
+   ]
   }
  },
  "gestes": [],
  "ablaeufe": [],
- "techniques": [],
+ "techniques": [
+  {
+   "id": "gemeinsam.modulNavMerken",
+   "titre_de": "Navigationszustand je Modul auf dem Gerät merken",
+   "appels": [
+    "src/modules/gemeinsam/modulNavigation.js:263",
+    "src/modules/gemeinsam/useModulNavigation.js:42"
+   ],
+   "raison": "préférence d'affichage locale (localStorage app:modulnav:<modul> : filtres, groupe, KW), aucune donnée métier, rien au serveur."
+  }
+ ],
  "nonEcritures": [
   {
    "appels": [
@@ -297,11 +897,62 @@
     "src/modules/gemeinsam/enteteModell.js:41"
    ],
    "raison": "hoerer.delete(f) : Set.delete d'un abonné en mémoire (useSyncExternalStore), aucune écriture."
+  },
+  {
+   "appels": [
+    "src/modules/stammdaten/stammMaZeilenSchalter.js:17"
+   ],
+   "raison": "sofortIds.delete : Set.delete en mémoire."
   }
  ],
  "doutes": [],
  "bugs": [],
- "manques": [],
+ "manques": [
+  {
+   "ort": "src/modules/gemeinsam/modulNavigation.js:263",
+   "raison": "localStorage.setItem (s.setItem) non attrapé par le grep : écriture technique locale (préférence de navigation)."
+  },
+  {
+   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+   "raison": "schick(n) → notificationsRepository.sende (import dynamique) non attrapé par le grep."
+  },
+  {
+   "ort": "src/modules/stammdaten/planungNachVertragQuellen.js:63",
+   "raison": "supabase.rpc(REGELUNG_RPC) derrière import dynamique, non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/PlanungNachVertrag.jsx:116",
+   "raison": "mutiere(fr => planKontingentH) : écriture app:stammdaten non attrapée."
+  },
+  {
+   "ort": "src/modules/stammdaten/PlanungNachVertrag.jsx:161",
+   "raison": "kontingentFreigabeGeben (RPC vertrag_kontingent_freigabe_setzen) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/PlanungNachVertrag.jsx:168",
+   "raison": "kontingentFreigabeZuruecknehmen (RPC) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/WochenkontingentListe.jsx:33",
+   "raison": "mutiere(planKontingentH) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:72",
+   "raison": "mutiereStammdaten (archivage) + n3Emittieren non attrapés."
+  },
+  {
+   "ort": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:112",
+   "raison": "mutiereStammdaten(mitBaustellenBundesland) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/kontoUmhaengen.js:44",
+   "raison": "callAdmin({action:'kontoUmhaengen'}) (edge function admin-accounts) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/archivRueckgaengig.js:45",
+   "raison": "mutiereStammdaten (geste inverse) non attrapé."
+  }
+ ],
  "regler_ohne_wirkung": [],
  "schutz": []
 }

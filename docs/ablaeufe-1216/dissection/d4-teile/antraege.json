@@ -1,0 +1,903 @@
+{
+ "lot": "antraege",
+ "fichiers": {
+  "src/modules/anforderungen/anforderungen.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     45,
+     "Déclare les 7 types d'Anforderung (ANFORDERUNG_TYPEN : typ, libellé Dispo, libellé MA, flux relié), les 3 groupes « Für dich » (dringend / heute_morgen / spaeter) et fuerDichGruppiert qui range la liste `offen` du serveur par groupe ; neueAnforderungId fabrique une id idempotente « anf-<base36>-<hasard> ». Pur, aucune écriture."
+    ],
+    [
+     46,
+     68,
+     "Porte client : helper rpc() (l.47-52, supabase.rpc, erreur → « Nicht gespeichert ») et anforderungenRepository : stellen → team_anforderung_stellen (l.57), lesen → team_anforderungen_lesen (ou monde démo kommWelt, l.59), erinnern → team_anforderung_erinnern (l.61), zurueckziehen → team_anforderung_zurueckziehen (l.63), antworten → team_anforderung_antworten (l.65), fuerDich → team_fuer_dich_lesen dédoublonné par geteiltLesen (l.67). Aucune garde de droit côté client : le serveur (team_dispo_konto / team_ma_konto) décide."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/checklisteVorSchicht.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Pur : pour une Anforderung de type checkliste non retirée, cherche pour chaque destinataire non « erledigt » sa prochaine Schicht dans les 14 jours (nextShifts du Plan) et rend { name, tag, baustelle, rot } — rot si la Schicht commence dans < 24 h ou si le statut est ueberfaellig ; checklisteVorSchichtText fait la phrase « ⚠ Vor der Schicht noch offen » (3 noms + reste). Aucune écriture ; seul consommateur DispoAnforderungen.jsx:108 sous la clé zwilling:modul_verhalten_1213. C'est une DÉTECTION (condition rouge au bureau) qui ne déclenche rien : ni relance, ni cloche."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/components/DispoAnforderungen.jsx": {
+   "lignes": 142,
+   "tranches": [
+    [
+     1,
+     39,
+     "En-tête et composant Zeile : une ligne d'Anforderung (titre, « X von Y », relances, source, phrase « vor der Schicht »), dépliable ; boutons « Erinnern » (si darfErinnern) et « Zurückziehen » (si darfZurueckziehen = l'auteur), masqués si nurLesen. Aucune écriture directe : callbacks."
+    ],
+    [
+     40,
+     89,
+     "Formulaire Neu : type (7), Frist obligatoire (DatumFeld + heure, fristBeiDatumWechsel corrige une heure passée), points de Checkliste ou Hinweis, choix des Mitarbeiter (empfaengerWahl, filtre des sortis sous la clé anforderungen.austritt_filter). senden() (l.52-63) bâtit la demande (anforderungEntwurf) puis ÉCRIT via repo.stellen (l.58 → RPC team_anforderung_stellen) ; verrou unterwegs contre le double envoi, id stable (idempotence serveur on conflict). Toast avec le nombre de destinataires et « ohne Konto »."
+    ],
+    [
+     90,
+     116,
+     "Panneau DispoAnforderungen : lecture (repo.lesen ou useFrischeLesung sous glockeFrisch), vue filtrée, vorSchicht (checklisteVorSchicht, seulement sous modulVerhaltenAn). tun() sérialise les gestes ; erinnern (l.114 → repo.erinnern → RPC team_anforderung_erinnern, toast « Keine neue Erinnerung » si 0) ; zurueck (l.115, frage() de confirmation puis repo.zurueckziehen → RPC team_anforderung_zurueckziehen)."
+    ],
+    [
+     117,
+     142,
+     "Rendu : bouton « Neue Anforderung » (si !nurLesen), carte AutopilotTerrainKarte (réglage autopilot terrain, module maHeute), erreur avec « Erneut versuchen », filtres, bouton « Alle Überfälligen erinnern » (l.131, plusieurs ids), listes offen/erledigt. Import en fin de fichier de checklisteVorSchicht et modulVerhaltenAn (clé zwilling:modul_verhalten_1213). Les seules écritures sont les trois RPC ci-dessus ; la garde est serveur (team_dispo_konto)."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/components/MaFuerDich.jsx": {
+   "lignes": 145,
+   "tranches": [
+    [
+     1,
+     50,
+     "Imports (tauschAntragRepository : la route Tausch des Anträge, SONSTIGE_KEY pour savoir si la réponse attend dans la file hors ligne) et CSS injecté une fois (stilEinsetzen). Aucune écriture métier."
+    ],
+    [
+     51,
+     81,
+     "Lecture : fuerDich (team_fuer_dich_lesen) → fuerDichAnsicht, et tauschRepo.lesen → Tausch « kollege » dont je suis le collègue ; rien en nurLesen/viewAs (les RPC lisent auth.uid()). Bloc masqué si rien d'ouvert."
+    ],
+    [
+     82,
+     107,
+     "Gestes MA : antwort (l.82-91) — Ablehnen exige un motif (frage) — puis tauschRepo.antworten (l.86 → sonstigeAntraegeRepository.tauschKollegeAntwort, KV state:antraege) ; senden (l.97-105) envoie les points cochés de la Checkliste via repo.antworten (l.100 → RPC team_anforderung_antworten) ; gesehen (l.105) répond {} / {ja} / vorOrt via la même RPC. Les .delete des l.90, 104, 105, 106 sont des Set/objets en mémoire (verrou laufend, état sendet, haken)."
+    ],
+    [
+     108,
+     145,
+     "Rendu : cartes Tausch (Annehmen / Ablehnen), groupes Dringend / Heute & morgen / Später, boutons « Gesehen » (Erinnerung), « Bestätigen / Ablehnen » (schicht_bestaetigen), « Gelesen & verstanden » (Aushang sous anforderungen.antwort_vor_ort), liste de points + « Senden ». Tous désactivés en nurLesen (MA_ANSICHT_SPERRWORT). Tap sur une carte sans réponse sur place → onZiel (onglet plan / tank / profil / heute)."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/dispoAnsicht.js": {
+   "lignes": 146,
+   "tranches": [
+    [
+     1,
+     72,
+     "Pur : anforderungZeile met en forme une Anforderung lue (statut zurueckgezogen/erledigt/ueberfaellig/offen calculé depuis gesamt-erledigt et le compteur serveur, étiquette, source E8, darfErinnern = non retirée et offen > 0, darfZurueckziehen = meine) ; anforderungenAnsicht filtre (alle / überfällig / heute & morgen), compte et liste les ids en retard ; anforderungenPastille. Aucune écriture."
+    ],
+    [
+     73,
+     146,
+     "Pur : empfaengerWahl (Mitarbeiter actifs, filtre `austritt` sous clé), fristIso, anforderungEntwurf (contrôle type, Frist, au moins un MA, points de Checkliste, source bezug) qui bâtit la demande de stellen, FRIST_ZEITEN 06:00–20:00, fristStandardZeit et fristBeiDatumWechsel (heure de la Frist revue quand la date change), AUSTRITT_FILTER_SCHALTER. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/fuerDichAnsicht.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Pur : fuerDichKarte transforme une Anforderung lue par le MA en carte (titre MA, « Von … », texte/dokument, étiquette d'échéance serveur, points de Checkliste et points cochés, ziel vers l'onglet du flux — dokument_anfordern → profil —, gesehen pour le type erinnerung, jaNein pour schicht_bestaetigen, vorOrt pour Aushang/Wochenplan sous la clé anforderungen.antwort_vor_ort) ; fuerDichAnsicht groupe et compte. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/index.js": {
+   "lignes": 3,
+   "tranches": [
+    [
+     1,
+     3,
+     "Réexporte anforderungen.js pour les importeurs existants ; aucune logique, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/tauschAnsicht.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Pur : tauschKarte met une demande de Tausch en carte « Tausch an mich » (jour Mo–So, KW+1, date lisible depuis la clé de semaine TT.MM-TT.MM.JJ via tauschDatum, ou libellé de Schicht de la route Anträge). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/tauschAntragRoute.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Route « Tausch an mich » sur les Anträge : eigeneMaId lit profiles.mitarbeiter_id de la session (lecture) ; lesen filtre les Anträge typ tausch au statut kollege dont zielMitarbeiterId = moi ; antworten (l.44) ÉCRIT via sonstigeAntraegeRepository.tauschKollegeAntwort (ja/nein + motif). Sans compte MA : erreur « Kein Mitarbeiterkonto »."
+    ]
+   ]
+  },
+  "src/modules/anforderungen/tauschRepository.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     60,
+     "Voie RPC team_tausch_* (archivée) : états, textes d'erreur SQLSTATE, neueTauschId, tauschSchicht (clé woche_bi_d_pi), tauschFuerDich, tauschZuEntscheiden. Pur."
+    ],
+    [
+     61,
+     95,
+     "Helper rpc (l.64) et tauschRepository : vorschlagen/antworten/zurueckziehen/entscheiden appellent team_tausch_* mais n'ont aucun appelant (commentaire l.87-90 : voie archivée par 20261130230300, RPC révoquées) ; lesen rend une lecture vide sans réseau. Aucune écriture effective."
+    ]
+   ]
+  },
+  "src/modules/antraege/aktionen.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "sonstigeAktionen : antragStellen et antragBearbeiten optimistes — posent d'abord une entrée « vorlaeufig » dans le cache React Query (UEBERSICHT, setQueryData, pas une écriture), appellent la porte repo.antragStellen (l.36) / repo.antragBearbeiten (l.46), puis relisent ; en cas de refus, retirent exactement l'entrée provisoire et relisent. Statut provisoire : « kollege » pour un Tausch qui nomme un collègue, sinon « beantragt »."
+    ]
+   ]
+  },
+  "src/modules/antraege/checkinStatus.js": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     48,
+     "Check-in à statut (unterwegs / vor Ort / feierabend) : constantes CHECKIN_STATUS, checkinStatusStufe (ponctualité depuis la tolérance de la notation, 5 min), aktuellerStatus, table des messages d'erreur serveur. Pur."
+    ],
+    [
+     49,
+     93,
+     "statusMelden (l.50-65) ÉCRIT via RPC ma_status_melden (l.56 ; table ma_checkin_status, horodatée par le serveur, seulement pour le compte connecté — 20261108208100:104 « nur für Mitarbeiter ») ; démo : rien. statusLesen (l.67-75, RPC ma_status_lesen, l.71) et eigeneStatusLesen (select ma_checkin_status) sont des LECTURES ; statusLesen ne part que si le profil écrit le plan (darfSchreiben('plan'))."
+    ]
+   ]
+  },
+  "src/modules/antraege/hooks.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "useSonstigeAntraege : deux lectures React Query (uebersicht l.16, papierkorb l.23 — lecture de la corbeille), refresh qui invalide sonstige_antraege et notation, et expose les gestes du repository enveloppés dans aktion() : antragStellen/antragBearbeiten (optimistes, aktionen.js), antragLoeschen (l.45), checkinBuchen (l.46), checkinKorrigieren (l.51), tauschKollegeAntwort (l.54), tauschUmsetzen (l.55), genehmigungZuruecknehmen (l.58), abzugStornieren (l.59), tauschZurueckziehen (l.63), antragWiederherstellen (l.66), tauschKollegeAntwortZuruecknehmen (l.68). Ces lignes sont des appels de porte, pas des écritures propres : chacune est rangée sous son geste."
+    ]
+   ]
+  },
+  "src/modules/antraege/index.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Index du module : réexporte useSonstigeAntraege, le repository (sonstigeAntraegeRepository, sonstigeBackend, seedeDemoSonstigeAntraege, SONSTIGE_KEY) et les fonctions pures de logic.js (types, statuts, droits kannBearbeiten, ponctualité, tauschImPlan, ueberschneidungVerdikt, schichtBenannt, URLAUB_ARTEN). Les deux écrans sont chargés à la demande (App.jsx). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/schalter.js": {
+   "lignes": 5,
+   "tranches": [
+    [
+     1,
+     5,
+     "Lecteur de l'interrupteur antraege:vorschuss_storno_gleicher_monat (coupe corrigée dans le même mois, règle de paie) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/sucheQuellen.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Sources de recherche des Anträge (ModulSuche) : par type visible, liste, champs cherchés (nom, collègue, motif, statut, montant si mitBetrag — jamais pour l'Einsatzleitung), ligne de résultat et ouverture de la carte. Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/demoSonstige.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "Contenu démo pur de state:sonstige_antraege : un Tausch « beantragt » et un Vorschuss de 300 €, plus deux check-ins (noms de chantier tirés du plan de la semaine). Rien n'est écrit ici ; le semis est dans repository.js (seedeDemoSonstigeAntraege)."
+    ]
+   ]
+  },
+  "src/modules/antraege/logic.js": {
+   "lignes": 1170,
+   "tranches": [
+    [
+     1,
+     126,
+     "Imports (dont lib/lohn.js deutscheFeiertage — paie, non lu), betragZahl (montant allemand avec virgule/milliers), ANTRAG_TYP (tausch, vorschuss), ANTRAG_STATUS (beantragt, kollege, pruefung, rueckfrage, genehmigt, abgelehnt, abgezogen, umgesetzt, entfallen), ANTRAG_ERLEDIGT et antragOffen (ce qui est clos se nomme), antragWartetAufEntscheidung. Pur."
+    ],
+    [
+     127,
+     262,
+     "Échéance du Vorschuss au jour de Berlin : berlinTag, berlinUhr, abzugFaelligkeit (le 15 de ce mois ou du suivant), naechsteFaelligkeit, abzugStand (soll / bereits / rest, offen / ueberfaellig / abgezogen) ; URLAUB_ARTEN, detailZumZeigen, antragDetailTeile. Pur — c'est la règle de coupe de paie lue par l'écran, aucune écriture."
+    ],
+    [
+     263,
+     408,
+     "typInfo, statusInfo (clé + libellé + couleur par statut), DROITS : ENTSCHEID_RECHT (l.325 : tausch → sonder.antrag_tausch [einsatzleiter, teamleiter, chefin, master] ; vorschuss → antraege.vorschuss_entscheiden [master, chefin, lohn] ; urlaub, krank, sonstige, gespraech), kannBearbeiten (l.332, rechtOderStandard), antragEntscheider, antragGlockenEmpfaenger (décideurs + Verwaltung + routage einreichen), clés de cloche antragGlockenId/kreisGlockenId, visibilité SICHTBAR_ALLE et VORSCHUSS_BETRAG_NIE (l'Einsatzleitung ne voit jamais le montant). Pur."
+    ],
+    [
+     409,
+     538,
+     "nachEingangAbsteigend, antraegeFuer, schichtBenannt, tauschVergangenFehler, antragFehler (l.464 : type, montant fini > 0, pas de Tausch avec soi-même, Tausch exige motif + Schicht nommée + collègue, pas de Schicht passée), antraegeVon, offeneAnzahl (badge = tout ce qui n'est pas clos). Pur : ce sont les gardes appelées par la porte antragStellen."
+    ],
+    [
+     539,
+     700,
+     "Check-in → ponctualité : schichtStartIso (heure murale de Berlin → instant, berlinWandMs en deux passes), puenktlichkeit (zu_frueh < −60 min, pünktlich ≤ 5, knapp ≤ 15, spaet, andere_schicht > 720 min, unbekannt), puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt (niemandVorOrt : storniert/Ausfall exclus). Pur ; ces stufen décident si la porte checkinBuchen inscrit un point de note."
+    ],
+    [
+     701,
+     875,
+     "Échange dans le plan, PUR : TAUSCH_REFUS et textes, schonEingeplantAmTag (le repreneur est-il déjà planifié ce jour ailleurs dans la semaine), tauschImPlan (l.821) qui MUTE la semaine passée en mémoire (zelle.gemeldet = repreneur, maId) après contrôles kein_block / keine_zeile / keine_zelle / abgerechnet / doppelt / anderer, et rend l'empreinte snap. L'écriture réelle du plan est faite par l'appelant (repository tauschUmsetzen)."
+    ],
+    [
+     876,
+     994,
+     "ueberschneidungVerdikt (Décision 15 : un accord qui chevauche une absence EN VIGUEUR devient rueckfrage), checkinTagFehler (check-in seulement le jour de la Schicht, nuit de la veille comprise), antragZiel / antragEntscheidetWirklich / antragEntscheiderWort (qui décide vraiment, abwesenheit pour Urlaub/Krank), antragWochentag, antragSpanne (jours ouvrés hors fériés), ANTRAG_SENDEN, checkinRef. Pur."
+    ],
+    [
+     995,
+     1170,
+     "Aides de fin de fichier : antragFeiertage, nachtLaeuftNoch, checkinPlanName, checkinWort, altTauschVorschuss, antraegeZuEntscheiden (compteur des deux magasins filtré par kannBearbeiten), vorschussAbzugText, interrupteur antraege:gespraech_teamleiter (entscheidRecht retire le Teamleiter de sonstige/gespraech), antragGlockeAuch (cloches en plus d'une reklamation sous zeit:ist_bestreiten_1121), heuteBerlinTag, antragGlockeAuchIds / antragGlockenIdsMitAuch (retrait des cloches ma:). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/antraege/repository.js": {
+   "lignes": 1843,
+   "tranches": [
+    [
+     1,
+     69,
+     "Imports (dont ../lohn/rechte.js et ./lohnAuditFix1208.js — paie, non lus), checkinAbwesenheitFehler (l.54-66) : LECTURE de state:antraege et state:verwaltung pour refuser un check-in un jour d'absence accordée. Aucune écriture."
+    ],
+    [
+     70,
+     123,
+     "genannteRolle, nichtZustaendigText, abzuegeVon (coupes de Vorschuss rétro-compatibles), spure (l.110, logEreignis domaine antraege — journal), melde (l.117-119, notificationsRepository.sende best-effort) et zieheGlockenZurueck (l.120, retrait des cloches en un appel) : mécanismes partagés des cloches de tout le module ; SONSTIGE_KEY = state:sonstige_antraege."
+    ],
+    [
+     124,
+     243,
+     "Motifs « entfallen », sonstigeBackend (toujours kv), schichtSchluessel / gleicheTauschCase, zyklusMeldungen (toutes les clés de cloche du cycle), antraegeEntfallenLassen (l.219) : ÉCRIT state:sonstige_antraege (sSet l.230) en passant les demandes OUVERTES touchées à « entfallen » puis appelle entfallenFolgen ; entfallenMarke."
+    ],
+    [
+     244,
+     299,
+     "entfallenFolgen : Verlauf antrag_entfallen (l.251), retrait des cloches du cycle (l.255), cloche « … entfallen » au demandeur (l.263) et aux destinataires antragGlockenEmpfaenger (l.269). kv.uebersicht (filtre la corbeille) et kv.papierkorb : lectures."
+    ],
+    [
+     300,
+     453,
+     "kv.antragStellen (geste du Mitarbeiter) : gardes antragFehler, schichtTorFehler (Schicht annulée), idempotence par id, wiederholterVorschuss sans id, « un Vorschuss par jour », une seule demande ouverte par case de Tausch ; écrit la nouvelle demande (sSet l.415, statut « kollege » si un collègue est nommé, sinon « beantragt ») ; Verlauf antrag_gestellt (l.419) ; cloche antrag_neu (wichtig) à chaque profil de antragGlockenEmpfaenger, sans montant pour l'Einsatzleitung (l.439) ; cloche tausch_anfrage au collègue nommé (l.445)."
+    ],
+    [
+     454,
+     501,
+     "kv.tauschKollegeAntwort : seul le collègue nommé, statut « kollege », motif obligatoire pour « nein », garde N3 Q2 tauschZusageSperre sous n3:q2_reste_1213 ; écrit (sSet l.479) ja → « beantragt », nein → « abgelehnt » ; Verlauf (l.480) ; cloche tausch_kollege au demandeur (l.485) et, si ja, cloche tausch_entscheiden aux décideurs du Tausch (l.494)."
+    ],
+    [
+     502,
+     665,
+     "kv.antragBearbeiten (décision Dispo) : décision déjà prise rendue telle quelle (rejouée : balayage entfallen l.516), garde de rôle kannBearbeiten si bearbeitetVon nomme un rôle, eigenerVorschussFehler, chemin antragUebergangFehler, tauschKollegeFehler, garde Einweisung N3 Q2, motif pour rueckfrage/abgelehnt ; Vorschuss genehmigt → abzugFaellig (le 15) ; ÉCRIT sSet l.594 et retire les cloches « Neu » ; Verlauf (l.595) ; cloches antrag_entschieden au MA (l.602), antrag_rueckfrage (l.613), tausch_umsetzen aux décideurs avec lien vers la case du plan (l.632) puis cascade entfallen des autres Tausch de la case (l.646), vorschuss_genehmigt « vom Lohn abziehen » aux profils lohn_abzuege (l.657)."
+    ],
+    [
+     666,
+     765,
+     "kv.tauschUmsetzen : tauschUmsetzbarFehler, schichtTorFehler (Schicht annulée → la demande tombe « entfallen » l.707 puis refus) ; marque planGeschrieben écrite AVANT anwenden (sSet l.729), anwenden(a) = écriture du plan par l'appelant, marque retirée en cas d'échec (l.734) ; statut « umgesetzt » (sSet l.746) ; Verlauf (l.747) ; cloche tausch_umgesetzt aux deux Mitarbeiter (l.752) ; cloches « jetzt im Plan eintragen » retirées (l.759)."
+    ],
+    [
+     766,
+     943,
+     "kv.vorschussAbziehen (coupe sur la paie, n°115) : garde darfLohn('lohn_abzuege'), vorschussZielMonat / vorschussSperrstandPruefen (paie, non lus), mois clos via abschlussRepository, interdits vorschussAbzugFehler, plafond abzugKappung ; ÉCRIT la coupe (sSet l.903), Verlauf (l.919), cloche vorschuss_abgezogen au MA (l.926), retrait de la cloche Lohn si soldé (l.938). Geste de paie : appelé depuis lohn/components/LohnabzuegeTab.jsx (non lu)."
+    ],
+    [
+     944,
+     1013,
+     "kv.genehmigungZuruecknehmen : droit kannBearbeiten(rolle), motif obligatoire, refus si une coupe existe déjà ou si le statut n'est pas « genehmigt » ; ÉCRIT statut « pruefung » + trace de reprise (sSet l.991), Verlauf (l.992), retrait des cloches Lohn et « im Plan eintragen » (l.998), cloche antrag_entschieden « wird erneut geprüft » au MA (l.1006)."
+    ],
+    [
+     1014,
+     1099,
+     "kv.tauschZurueckziehen : demandeur lui-même OU rôle qui décide le Tausch, seulement en « kollege »/« beantragt », motif obligatoire, idempotent sur « entfallen » ; ÉCRIT la marque entfallen (sSet l.1083), Verlauf (l.1085), entfallenFolgen (cloches demandeur/décideur, l.1088), cloche tausch_zurueckgezogen au collègue (l.1091)."
+    ],
+    [
+     1100,
+     1229,
+     "kv.abzugStornieren (retour d'une coupe de paie) : garde darfLohn('lohn_abzuege'), motif, mois clos ; déplace la coupe dans abzugStornos, statut abgezogen → genehmigt, échéance selon l'interrupteur antraege:vorschuss_storno_gleicher_monat (sSet l.1207) ; Verlauf (l.1208) ; cloches au MA « Lohnabzug zurückgenommen » (l.1214) et au Lohn « vom Lohn abziehen » (l.1221). Geste de paie (LohnabzuegeTab, non lu)."
+    ],
+    [
+     1230,
+     1299,
+     "kv.antragLoeschen : corbeille (marque geloescht, motif obligatoire, loeschSperre paie sous lohn:audit_fix_1208), sSet l.1259, Verlauf (l.1265), retrait de toutes les cloches du cycle (l.1284), cloche antrag_geloescht au demandeur (l.1289). Appelant : hooks.js:45 (aucun bouton trouvé hors hooks — voir SonstigeAntraegeBereich)."
+    ],
+    [
+     1300,
+     1361,
+     "kv.antragWiederherstellen : droit kannBearbeiten(rolle), motif, mêmes portes d'unicité que le dépôt (Vorschuss du jour, une demande par case) ; ÉCRIT (sSet l.1348) ; Verlauf (l.1350) ; cloche antrag_wiederhergestellt au MA (l.1354)."
+    ],
+    [
+     1362,
+     1442,
+     "kv.tauschKollegeAntwortZuruecknehmen : collègue nommé ou rôle décideur, motif, refus si umgesetzt / genehmigt / entfallen / gelöscht / refus Dispo après ja ; remet « kollege » et garde l'historique (sSet l.1415), Verlauf (l.1416), retrait de la cloche tausch_entscheiden (l.1423), cloches au demandeur (l.1430) et au collègue (l.1436)."
+    ],
+    [
+     1443,
+     1529,
+     "kv.schichtStorniert (cascade appelée par le plan, App.jsx:9387) et kv.schichtenAbgleichen (rapprochement à chaque lecture uebersicht : chaque demande ouverte dont la Schicht lue n'a plus lieu tombe « entfallen ») : toutes deux écrivent via antraegeEntfallenLassen (l.1472, l.1526). Le doute (plan illisible) ne ferme jamais."
+    ],
+    [
+     1530,
+     1560,
+     "kv.mitarbeiterEntfernt : cascade de l'Austritt (appelée par verwaltung/repository.js:1151) — ses demandes ouvertes tombent sans cloche à lui (sauf Vorschuss genehmigt, dette gardée), les Tausch qui l'attendaient comme collègue tombent avec cloche au demandeur ; écrit via antraegeEntfallenLassen (l.1553, l.1556)."
+    ],
+    [
+     1561,
+     1632,
+     "kv.checkinBuchen (« ich bin vor Ort ») : schichtTorFehler, checkinAbwesenheitFehler, idempotent par zuweisungRef ; calcule la ponctualité, ÉCRIT le check-in (sSet l.1601), Verlauf checkin_gebucht (l.1610) et propose un Notenpunkt via notationRepository.puenktlichkeitBuchen (l.1624, notenVorschlag — décision humaine ensuite) sauf zu_frueh / andere_schicht / unbekannt."
+    ],
+    [
+     1633,
+     1742,
+     "kv.checkinKorrigieren : droit darfSchreiben('durchfuehrung', rolle, schreibRechte), motif, heure lisible, mois clos des deux côtés (abschlussRepository) ; ÉCRIT la nouvelle heure + korrekturen (sSet l.1704), retire l'ancien point/proposition (puenktlichkeitStornieren l.1719) et repose (puenktlichkeitBuchen l.1721), Verlauf (l.1727), cloche checkin_korrigiert au MA (l.1734)."
+    ],
+    [
+     1743,
+     1843,
+     "Façade _sonstigeAntraegeRepositoryRoh : uebersicht lance schichtenAbgleichen avant de lire (l.1760, écriture possible à la lecture), délègue chaque porte à kv ; sonstigeAntraegeRepository = seriellesRepository (file d'écriture) gardé par torWache('antraege') (l.1821, SCHREIB_BEREICHE.antraege src/lib/roles.js:1540), sauf mitarbeiterEntfernt / schichtenAbgleichen / schichtStorniert. seedeDemoSonstigeAntraege (sSet l.1834, démo) ; altTauschVorschussLesen : lecture de state:antraege."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "anforderungen.anforderungStellen",
+   "titre_de": "Anforderung an Mitarbeiter stellen",
+   "appels": [
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:58",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:85",
+    "src/modules/anforderungen/anforderungen.js:57",
+    "src/modules/anforderungen/anforderungen.js:49"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_anforderung_stellen (tables team_anforderung, team_anforderung_empfaenger, team_anforderung_verlauf)"
+    }
+   ],
+   "ecran": "KommTeam › Anforderungen › Neue Anforderung (src/modules/dispoteam/komm/KommTeam.jsx:1147)",
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "suivants": [
+    "anforderungen.anforderungBeantworten",
+    "anforderungen.anforderungErinnern",
+    "anforderungen.anforderungZurueckziehen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:277 (team_dispo_konto : profiles.role = 'disposition', actif, pas un Testkonto — supabase/migrations/20261108203000_team_anforderungen.sql:98) ; écran monté par src/modules/dispoteam/komm/KommTeam.jsx:1147 (nurLesen passé, aucune garde darfSchreiben)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:320",
+     "quoi": "team_anforderung « Neue Anfrage der Disposition » (wichtig, par destinataire)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:317",
+     "quoi": "team_anforderung_verlauf aktion=gestellt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le droit serveur est le rôle 'disposition' entier (pas un domaine de SCHREIB_BEREICHE) : tout profil Dispo actif peut poser une Anforderung ; einsatzleiter retenu comme profil métier (Plan, Bestätigung). Frist < 2 h : la cloche « Neue Anfrage » vaut pré-alerte (auto_vor_am posé, l.314)."
+  },
+  {
+   "id": "anforderungen.anforderungErinnern",
+   "titre_de": "Anforderung erinnern (einzeln oder alle Überfälligen)",
+   "appels": [
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:114",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:131",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:33",
+    "src/modules/anforderungen/anforderungen.js:61"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_anforderung_erinnern (team_anforderung_empfaenger.erinnert_zahl, team_anforderung_verlauf)"
+    }
+   ],
+   "ecran": "KommTeam › Anforderungen (src/modules/anforderungen/components/DispoAnforderungen.jsx:118)",
+   "bouton": "Erinnern / Alle Überfälligen erinnern",
+   "declencheur": "clic",
+   "suivants": [
+    "anforderungen.anforderungBeantworten"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:468 (team_dispo_konto) ; garde 10 min par destinataire dans la RPC",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:478",
+     "quoi": "team_anforderung relance (wichtig) aux destinataires offen",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:481",
+     "quoi": "team_anforderung_verlauf aktion=erinnert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Doublé par la relance serveur automatique team_anforderung_auto_erinnern (cron */15) 2 h avant et après la Frist."
+  },
+  {
+   "id": "anforderungen.anforderungZurueckziehen",
+   "titre_de": "Anforderung zurückziehen",
+   "appels": [
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:115",
+    "src/modules/anforderungen/components/DispoAnforderungen.jsx:34",
+    "src/modules/anforderungen/anforderungen.js:63"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_anforderung_zurueckziehen (team_anforderung.zurueckgezogen_am, notifications.zurueckgezogen_am, verlauf)"
+    }
+   ],
+   "ecran": "KommTeam › Anforderungen › ligne dépliée (src/modules/anforderungen/components/DispoAnforderungen.jsx:34)",
+   "bouton": "Zurückziehen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:548 (team_dispo_konto, et seul l'auteur : darfZurueckziehen = meine, src/modules/anforderungen/dispoAnsicht.js:50)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:556",
+     "quoi": "cloches team_anforderung de cette Anforderung retirées",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:558",
+     "quoi": "team_anforderung_verlauf aktion=zurueckgezogen",
+     "devrait": false
+    }
+   ],
+   "doutes": "Également fait seul par l'autopilot terrain (A2) après 7 jours de silence et 24 h d'Einspruch, pour 3 types seulement."
+  },
+  {
+   "id": "anforderungen.anforderungBeantworten",
+   "titre_de": "Anforderung beantworten (Checkliste, Gesehen, Bestätigen, Gelesen)",
+   "appels": [
+    "src/modules/anforderungen/components/MaFuerDich.jsx:100",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:105",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:136",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:129",
+    "src/modules/anforderungen/anforderungen.js:65"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_anforderung_antworten (team_anforderung_empfaenger.antwort/status/beantwortet_am, verlauf)"
+    }
+   ],
+   "ecran": "MA-App › Heute › Für dich (src/modules/maHeute/components/FuerDichPlatz.jsx:15) ; MA-Chat (src/modules/chat/components/MaChatSchichten.jsx:865)",
+   "bouton": "Senden / Gesehen / Bestätigen / Ablehnen / Gelesen & verstanden",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:348 (team_ma_konto) et supabase/migrations/20261108203000_team_anforderungen.sql:349 (seul un destinataire de l'Anforderung)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:375",
+     "quoi": "team_anforderung_verlauf aktion=beantwortet",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:372",
+     "quoi": "aucune cloche à l'Absender quand la réponse arrive (surtout un « Ablehnen » de schicht_bestaetigen)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Un « Ablehnen » (ja=false) sur schicht_bestaetigen met quand même status = 'erledigt' (l.345, v_status par défaut) : l'Absender ne voit le refus qu'en ouvrant la ligne."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D4.anforderungen.anforderungStellen",
+   "titre_de": "Anforderung an Mitarbeiter stellen und nachhalten",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "la Disposition ouvre « Neue Anforderung » (ou ＋ depuis un fil / un Aushang, bezug)",
+    "ou": "src/modules/anforderungen/components/DispoAnforderungen.jsx:121"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun besoin n'est détecté : brancher les sources (Schicht non bestätigt, LN manquant, Tankbeleg manquant, Aushang neuf, checklisteVorSchicht rouge) sur un proposeur qui pose l'Anforderung avec une Frist standard"
+   },
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214140000_autopilot_terrain.sql:176 (A1 autopilot_terrain_1214_darf noetig 1)",
+     "supabase/migrations/20261214140000_autopilot_terrain.sql:208 (A2 noetig 4)",
+     "src/modules/anforderungen/components/DispoAnforderungen.jsx:123 (AutopilotTerrainKarte)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre : la réponse du MA (D4.anforderungen.fuerDichBeantworten) démarre sur la cloche, sans niveau ; les relances et la clôture automatique suivent le domaine terrain",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "team_anforderung",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:320",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "team_anforderung (relance)",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:478",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "team_anforderung « Automatisch: Anforderung noch offen » à l'Absender",
+     "ou": "supabase/migrations/20261214140000_autopilot_terrain.sql:191",
+     "soll": false
+    }
+   ],
+   "endSignal": "team_anforderung.zurueckgezogen_am (supabase/migrations/20261108203000_team_anforderungen.sql:549) ou tous les team_anforderung_empfaenger.status = erledigt (supabase/migrations/20261108203000_team_anforderungen.sql:373)",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261214140000_autopilot_terrain.sql:145",
+     "plafond": "glocken_pro_lauf 10 / glocken_pro_empfaenger_tag 3 / aktionen_pro_lauf 25",
+     "quoi": "anti-spam des relances automatiques à l'Absender"
+    }
+   ],
+   "trous": [
+    "Aucun événement ne pose une Anforderung tout seul : la détection checklisteVorSchicht (rouge) n'émet rien — brancher une relance ou une cloche au bureau",
+    "Une réponse « Ablehnen » à schicht_bestaetigen ne prévient pas l'Absender (status erledigt) — émettre une cloche team_anforderung_antwort vers a.von"
+   ],
+   "alt": [
+    "wochenplan_bestaetigung"
+   ],
+   "weiter": [
+    "D4.anforderungen.fuerDichBeantworten"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "anforderungen.anforderungStellen",
+     "profil": "einsatzleiter",
+     "ecran": "KommTeam › Anforderungen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Plan (src/modules/anforderungen/checklisteVorSchicht.js:34 nextShifts), réponses ouvertes (team_anforderungen_lesen, src/modules/anforderungen/anforderungen.js:59)",
+      "schwelle": "Schicht dans ≤ 14 j avec Checkliste/Aushang/Bestätigung manquants ; Frist = fristStandardZeit (src/modules/anforderungen/dispoAnsicht.js:118)",
+      "sichtbar": "cloche team_anforderung chez le MA, ligne au panneau Anforderungen",
+      "zurueck": "team_anforderung_zurueckziehen (src/modules/anforderungen/anforderungen.js:63)"
+     },
+     "stufen": {
+      "1": "cloche au bureau : « Anforderung empfohlen » pour tel MA / telle Schicht",
+      "2": "brouillon prérempli dans « Neue Anforderung » (type, Frist, destinataires)",
+      "3": "brouillon envoyé après un Ja de la Disposition",
+      "4": "Anforderung posée seule pour les types aushang/checkliste/verfuegbarkeit, Frist standard, retrait possible 24 h",
+      "5": "apprend la Frist utile à partir des délais de réponse (team_anforderung_empfaenger.beantwortet_am)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen ; seul le geste humain existe : src/modules/anforderungen/components/DispoAnforderungen.jsx:58)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "anforderungen.anforderungErinnern",
+     "profil": "einsatzleiter",
+     "ecran": "KommTeam › Anforderungen",
+     "auto": "automatisch",
+     "auto_beleg": "supabase/migrations/20261108203000_team_anforderungen.sql:493 team_anforderung_auto_erinnern (cron */15, supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:19) : relance 2 h avant et après la Frist",
+     "regel": {
+      "akteur": "cron",
+      "daten": "team_anforderung.frist, team_anforderung_empfaenger.status (supabase/migrations/20261108203000_team_anforderungen.sql:505)",
+      "schwelle": "Frist ≤ now+2 h (une fois) ; Frist passée (une fois)",
+      "sichtbar": "cloche team_anforderung « Frist läuft bald ab / abgelaufen » + verlauf auto_vor_frist/auto_nach_frist",
+      "zurueck": "fehlt (une cloche partie ne se reprend pas ; retirée seulement avec l'Anforderung)"
+     },
+     "stufen": {
+      "1": "l'Absender apprend que des réponses manquent (Frist + 24 h)",
+      "2": "proposer « Alle Überfälligen erinnern » au bureau",
+      "3": "relance envoyée après Ja",
+      "4": "relance seule 2 h avant et après la Frist",
+      "5": "adapte le moment de la relance aux habitudes de réponse du MA"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261214140000_autopilot_terrain.sql:191 (A1, sous autopilot_terrain_1214_darf noetig 1, types aushang/checkliste/verfuegbarkeit)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "supabase/migrations/20261108203000_team_anforderungen.sql:511 (tourne à tout niveau : le cron ne lit aucun niveau)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "anforderungen.anforderungZurueckziehen",
+     "profil": "einsatzleiter",
+     "ecran": "KommTeam › Anforderungen",
+     "auto": "automatisch",
+     "auto_beleg": "supabase/migrations/20261214140000_autopilot_terrain.sql:155 (A2 : retrait seul après 7 j de silence + 24 h d'Einspruch, clés autopilot:terrain_1214 + maîtresse, niveau ≥ 4)",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "team_anforderung.frist, empfaenger.beantwortet_am / zuletzt_erinnert_am (supabase/migrations/20261214140000_autopilot_terrain.sql:213)",
+      "schwelle": "Frist + 7 j, aucune réponse ni relance depuis 7 j, types aushang_lesebestaetigung/checkliste/verfuegbarkeit_abfragen",
+      "sichtbar": "cloche « Automatisch: wird in 24 Std. geschlossen » à l'Absender",
+      "zurueck": "autopilot_terrain_1214_einspruch pendant 24 h ; après, fehlt (pas de « wieder öffnen »)"
+     },
+     "stufen": {
+      "1": "signaler l'Anforderung morte à l'Absender",
+      "2": "proposer le retrait",
+      "3": "retirer après Ja",
+      "4": "retirer seul après 24 h d'Einspruch",
+      "5": "apprendre le délai de silence par type"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen : A2 exige noetig 4, rien en dessous)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "supabase/migrations/20261214140000_autopilot_terrain.sql:208",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.anforderungen.fuerDichBeantworten",
+   "titre_de": "Anforderung im „Für dich“ beantworten",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche team_anforderung chez le Mitarbeiter (Anforderung posée ou relancée)",
+    "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:320"
+   },
+   "erkennung": {
+    "heute": "src/modules/anforderungen/components/MaFuerDich.jsx:61 (lecture team_fuer_dich_lesen au focus / 30 s)",
+    "brancher": "rien de plus : la carte se lit à l'ouverture"
+   },
+   "domaene": "terrain",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre en niveau : la réponse reste un geste du MA",
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "beantwortet",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:375",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "réponse reçue (vers l'Absender)",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:372",
+     "soll": true
+    }
+   ],
+   "endSignal": "team_anforderung_empfaenger.status = 'erledigt' (supabase/migrations/20261108203000_team_anforderungen.sql:373)",
+   "schutz": [],
+   "trous": [
+    "Le Tap mène au flux existant (Plan, Tank, Profil) mais ce flux ne ferme pas l'Anforderung (ln_anfordern, tankbeleg_anfordern) : brancher la fermeture sur l'écriture du flux"
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "onglet plan / tank / profil de la MA-App (onZiel, src/modules/anforderungen/components/MaFuerDich.jsx:95)"
+   ],
+   "schritte": [
+    {
+     "geste": "anforderungen.anforderungBeantworten",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Heute › Für dich",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "lecture de l'Aushang (Lesequittung) ou ouverture du Wochenplan par le MA ; points cochés",
+      "schwelle": "Aushang/Wochenplan ouvert par le MA → « gelesen » ; Checkliste : jamais seule",
+      "sichtbar": "verlauf beantwortet, ligne « erledigt » au bureau",
+      "zurueck": "fehlt (aucune RPC pour annuler une réponse ; seule une nouvelle réponse l'écrase)"
+     },
+     "stufen": {
+      "1": "rappel au MA (cloche existante)",
+      "2": "proposer « Gelesen & verstanden » quand l'Aushang a été ouvert",
+      "3": "réponse envoyée après le tap du MA",
+      "4": "réponse « gelesen » posée seule à l'ouverture de l'Aushang",
+      "5": "aucun apprentissage utile"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261108203000_team_anforderungen.sql:511 (relance cron, sans niveau)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "src/modules/anforderungen/components/MaFuerDich.jsx:105 (geste humain)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  }
+ ],
+ "techniques": [],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/anforderungen/components/MaFuerDich.jsx:90",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:104",
+    "src/modules/anforderungen/components/MaFuerDich.jsx:106"
+   ],
+   "raison": "Set.delete / delete d'objet en mémoire (verrou laufend, état sendet, cases haken) — aucune écriture"
+  },
+  {
+   "appels": [
+    "src/modules/anforderungen/tauschRepository.js:64"
+   ],
+   "raison": "helper rpc de la voie team_tausch_* archivée : vorschlagen/antworten/zurueckziehen/entscheiden n'ont aucun appelant (l.87-90), lesen ne fait plus d'appel"
+  }
+ ],
+ "doutes": [
+  "Anforderungen : profil einsatzleiter retenu pour le côté Dispo parce que le droit serveur est le rôle 'disposition' tout entier (team_dispo_konto), sans domaine SCHREIB_BEREICHE."
+ ],
+ "bugs": [
+  {
+   "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:345",
+   "quoi": "team_anforderung_antworten : un refus (ja=false) sur schicht_bestaetigen passe la ligne en 'erledigt' comme un oui ; aucune cloche à l'Absender."
+  }
+ ],
+ "manques": [],
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "un proposeur serveur dans autopilot_terrain_1214_takt qui pose team_anforderung_stellen selon autopilot_darf('terrain', n)"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "un proposeur serveur dans autopilot_terrain_1214_takt qui pose team_anforderung_stellen selon autopilot_darf('terrain', n)"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "un proposeur serveur dans autopilot_terrain_1214_takt qui pose team_anforderung_stellen selon autopilot_darf('terrain', n)"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "un proposeur serveur dans autopilot_terrain_1214_takt qui pose team_anforderung_stellen selon autopilot_darf('terrain', n)"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "un proposeur serveur dans autopilot_terrain_1214_takt qui pose team_anforderung_stellen selon autopilot_darf('terrain', n)"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.anforderungStellen",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.fuerDichBeantworten",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.fuerDichBeantworten",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.anforderungen.fuerDichBeantworten",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  }
+ ],
+ "schutz": []
+}

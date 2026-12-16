@@ -25,25 +25,2357 @@
      "filterLesen/filterSchreiben : seule écriture du fichier, localStorage app:aufgabenfilter (l.539) = préférence d'appareil. aufgabenFiltern applique les filtres (istUeberfaellig). zuweisungsNutzlast bâtit le patch d'attribution (titre+description, quelle zugewiesen, efface besitzerId/organisationStatus si l'Abteilung change). fremdeAbteilungGesperrt sous clé todo:fremde_abteilung_sperre (AUS par défaut, l.622)."
     ]
    ]
+  },
+  "src/modules/todo/components/AufgabePanel.jsx": {
+   "lignes": 622,
+   "tranches": [
+    [
+     1,
+     145,
+     "Écran AufgabePanel : liste + détail ; AufgabeDetail calcule rolle par urteilRolle(profil) et juge chaque commande par aufgabeStatusFehler (même juge que la porte) ; befehleFuer réduit une tâche close au seul « Wieder öffnen ». Aucune écriture dans cette tranche."
+    ],
+    [
+     146,
+     378,
+     "Rendu du détail : source (bouton « Zur Quelle » → onGoto(quelle.ziel)), pièces, dépendance, blockGrund/nachbesserung/nachweis ; boutons des six commandes (Zuweisen, Starten, Blockieren, Erledigen, Zur Nachbesserung, Prüfen) + Wieder öffnen ; formulaire Zuweisen (JosanWahl KOORD_ROLLEN, « Bestätigen » → onZuweisen) et champ motif (« Bestätigen » → onBefehl) ; historique statusVerlauf lu. Écritures seulement par les rappels onBefehl/onZuweisen."
+    ],
+    [
+     379,
+     504,
+     "AufgabePanel : filtres lus par filterLesen, umschalten/textFilter écrivent la préférence locale filterSchreiben (l.441, l.450) ; befehl → onStatus({id,status,wer,rolle,...befehlsNutzlast}) l.477 (= todoStatus) ; zuweisen → onSpeichern(zuweisungsNutzlast) l.496 (= todoSpeichern) ; rendent vrai/faux pour garder le motif en cas de refus."
+    ],
+    [
+     505,
+     622,
+     "Rendu de l'en-tête, recherche, six filtres (bascule ou texte, titre « Dieser Filter bleibt auf diesem Gerät gespeichert »), todos===null rend « nicht gelesen », liste Zeile et détail monté par key. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/todo/components/AufgabeSchirm.jsx": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     46,
+     "Écran « Meine Aufgaben » câblé : useKoordination({drole,akteur,schreibRechte}) fournit todos/todoStatus/todoSpeichern ; monte MeineAufgabenZwilling (clé zwilling:modul_verhalten_1213), ErinnerungenSenden et AufgabePanel (onStatus=ko.todoStatus, onSpeichern=ko.todoSpeichern). Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/todo/components/BerichtKennzahlenBand.jsx": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Bande des chiffres de la tuile dans le formulaire Bericht (clé koordination:bericht_kennzahlen) : lit Leitstand, Verwaltung, Fuhrpark, Material, Unbestätigt, calcule kachelKennzahlen(drole) et remonte par onGemessen ; aucune écriture, lecture seule affichée."
+    ]
+   ]
+  },
+  "src/modules/todo/components/ErinnerungenSenden.jsx": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     91,
+     "Bouton « Erinnerungen senden » : affiché seulement si darfSchreiben('koordination', drole) (l.29) et au moins une tâche échue ; « oeffnen » lit la Vorschau (erinnerungenVorschau), « Ja, senden » appelle erinnerungenAusloesen (l.45) → porte aufgabeErinnerungenSenden ; toast du nombre envoyé. Aucun effet ni minuterie."
+    ]
+   ]
+  },
+  "src/modules/todo/components/Kalender.jsx": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Grille mensuelle des tâches (partagée TodoEcke/AlleAufgaben) : navigation de mois onNav, choix du jour onPick, classes heute/ueber/krit selon todos du jour et OFFEN. Pur affichage, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/todo/components/TeamAufgaben.jsx": {
+   "lignes": 56,
+   "tranches": [
+    [
+     1,
+     56,
+     "Panneau « Aufgaben » de Team (côté Dispo) : useMeineTodos, filtres Für mich/Von mir vergeben/An Abteilungen/Alle ; bouton « Für meine Abteilung übernehmen » (l.53) → abteilungsUebernahme (relit frischeTodos puis todoSpeichern l.29) ; « Im Modul Aufgaben öffnen » → go('todos'). Garde : !nurLesen && z.uebernehmbar."
+    ]
+   ]
+  },
+  "src/modules/todo/components/erinnerungenAusloesen.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "erinnerungenVorschau (lecture) et erinnerungenAusloesen : appelle repo.aufgabeErinnerungenSenden (l.28), dédoublonne un double tap par WeakMap LAEUFT (l.35 LAEUFT.delete = mémoire, pas une écriture)."
+    ]
+   ]
+  },
+  "src/modules/todo/repository.js": {
+   "lignes": 247,
+   "tranches": [
+    [
+     1,
+     102,
+     "todoRepository délègue tout le CRUD à koordinationRepository (todoSpeichern/Status/Organisation/Nachricht/Loeschen l.67-71, magasin KV state:koordination) ; vorschlagUebernehmen (l.75) relit state:koordination, filtre neueVorschlaege et appelle koordinationRepository.todoSpeichern avec clientRequestId=vorschlagKey, quelle auto_vorschlag (l.79). Aucune garde de droit locale : celle de todoSpeichern (koordination) juge."
+    ],
+    [
+     103,
+     175,
+     "aufgabeErinnerungenSenden : garde darfSchreiben('koordination') (l.133), lit state:koordination, registre state:aufgabenerinnerung et state:aufgabenerinnerung-zurueck, filtre ohneServerDoppel ; envoie chaque cloche notificationsRepository.sende (l.161, typ aufgabe_erinnerung), écrit le registre sSet(ERINNERUNG_KEY) (l.166) et le Verlauf aufgabe_erinnert (l.167) seulement si quelque chose est parti."
+    ],
+    [
+     176,
+     247,
+     "aufgabeErinnerungenZuruecknehmen : motif exigé, retire l'entrée du registre (sSet l.199), note le retrait du jour (sSet ERINNERUNG_ZURUECK_KEY l.203), retire la cloche notificationsRepository.zurueckziehen (l.205), Verlauf aufgabe_erinnerung_zurueckgenommen — porte SANS appelant dans src. Sérialisation des envois (ERINNERUNG_SCHLOSS) et de vorschlagUebernehmen ; Vorschau lecture seule."
+    ]
+   ]
+  },
+  "src/modules/todo/hooks.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "useMeineTodos : query ['koordination','uebersicht'] ; enveloppe aktion() qui appelle la porte puis invalide le cache ; expose todoSpeichern/Status/Organisation/Nachricht/Loeschen et vorschlagUebernehmen (l.36-41) vers todoRepository, et frischeTodos (lecture hors cache)."
+    ]
+   ]
+  },
+  "src/modules/todo/index.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Ré-exports publics du module todo (TodoEcke, AufgabePanel, useMeineTodos, todoRepository, ERINNERUNG_KEY, fonctions de aufgabe.js et logic.js). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/todo/serverErinnerung.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Anti-doublon client/serveur des rappels : si la clé notify:auto_taeglich est AN (l.34), ohneServerDoppel retire les rappels dont la cloche serveur auto-taeglich:<jour>:todo:<id> est déjà dans le cache react-query ['notifications'] ; lecture pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/todo/erinnerungsWaechter.js": {
+   "lignes": 119,
+   "tranches": [
+    [
+     1,
+     119,
+     "Veilleur des rappels de Frist : clé todo:frist_erinnerung (AUS par défaut, l.51) ; fristErinnerungTour exige lecture faite + première geste réelle (aufErsteGeste) + signature du jour, puis appelle todoRepository.aufgabeErinnerungenSenden({now}) (l.73), avale le refus de droit. msBisMorgen = minuteur de minuit. l.20 est un commentaire ; l.118 Set.delete en mémoire."
+    ]
+   ]
+  },
+  "src/modules/todo/teamAufgabe.js": {
+   "lignes": 146,
+   "tranches": [
+    [
+     1,
+     146,
+     "Bâtisseur pur de la tâche née d'un message Team (teamAufgabeAusNachricht : droit todosall via DISPO_ALLOW l.38, destinataire personne/Abteilung, MA = seulement chat, refTabelle team_nachrichten, clientRequestId team-aufg-<id>) ; fuerAbteilungUebernehmen (patch besitzerId + in_arbeit) ; abteilungsUebernahme relit puis appelle speichern (l.145) fourni par l'appelant = todoSpeichern."
+    ]
+   ]
+  },
+  "src/modules/todo/teamAufgabenAnsicht.js": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "Vue pure du panneau Team : filtres mir/vergeben/abt/alle, teamAufgabeZeile (uebernehmbar si même rôle, sans porteur, offen/zugewiesen), compteurs et pastille du rail. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/todo/todoIkon.jsx": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "TodoIc : traduit un emoji d'affichage en icône au trait LinienIcon (aria-hidden). Pur rendu, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/todo/logic.js": {
+   "lignes": 638,
+   "tranches": [
+    [
+     1,
+     176,
+     "Ré-exports de koordination/logic ; meineTodos (rôle ou compte, nurDiePerson) ; deadlineTag sur massgeblicheFrist ; todosAmTag, todosOhneTermin, monatsGitter, todosKalender (compteurs todoZusammenfassung), monatVerschieben. Pure, aucune écriture."
+    ],
+    [
+     177,
+     345,
+     "Radar auto : VORSCHLAG_ROLLE (ln→lnb, beleg→kraftstoff, dok→verwaltung, unbest→einsatzleiter) ; fristAusEreignis ancre l'échéance sur l'événement ; empreinte FNV-1a pour vorschlagKey sans référence ; rechnungOffenListe dérive les chantiers sans Rechnung de la semaine. Pure, aucune écriture."
+    ],
+    [
+     346,
+     530,
+     "autoTodos bâtit les brouillons (LN zuordnen, Tankbeleg fehlt, Dokument läuft ab, Rechnung fehlt, Kraftstoff-Anfrage unbearbeitet, Kosten-Anomalie → statistiker, Schichten nicht bestätigt) ; neueVorschlaege dédoublonne par clé/réf ; vorschlaegeFuer (sonder.vorschlaege_alle) ; selbstTodo normalise la tâche perso. Pure, aucune écriture."
+    ],
+    [
+     531,
+     638,
+     "TAG_ODER_INSTANT, aufgabenZonen (5 bacs), organisationMoeglich (zugewiesen, non acceptée, ouverte), kostenAnomalieTitel, montagDerWoche (clé hebdo auto:unbest), nurDiePerson sous clé todo:team_person_allein (AUS). Pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/todo/components/TodoEcke.jsx": {
+   "lignes": 974,
+   "tranches": [
+    [
+     1,
+     186,
+     "BerichtBox : useBerichtErsatz (tagesbericht:modul, lecture tagesberichtRepository à la demande) ; senden → ko.berichtSpeichern (l.121, state:koordination.berichte, clientRequestId) après berichtFehler ; « Meine Berichte » ; berichtAnlageEntfernen (l.173) archive une pièce."
+    ],
+    [
+     187,
+     310,
+     "BerichtFormular : choix Tag/Woche, date ramenée au lundi, titre/texte/baustelle/sid ; pièce jointe prepFile+saveFile (l.212, file:<uid>) avant l'envoi ; bouton « Senden » l.303. Aucune autre écriture."
+    ],
+    [
+     311,
+     465,
+     "useVorschlaege : radar (Leitstand, Verwaltung, Unbestätigt, LN, Rechnung, Kosten) → autoTodos → vorratRuheVorschlaege → vorschlaegeFuer(drole) → neueVorschlaege ; Nachrichten : todoNachricht (l.403) vide le champ seulement si l'envoi passe ; aufgabeLoeschenMitFrage : boîte frage avec motif obligatoire avant loeschen (l.462)."
+    ],
+    [
+     466,
+     677,
+     "AufgabeDetail (lecture complète + fil) et AufgabeKarte : todoOrganisation (l.641, « An Auftraggeber:in melden »), todoStatus in_arbeit (l.651), erledigt avec rolle/konto (l.659), offen (l.662), corbeille quelle selbst (l.670), fil todoNachricht (l.524, l.673)."
+    ],
+    [
+     678,
+     815,
+     "SelbstFormular : pièce jointe saveFile file:todo-<ts> (l.727), « Hinzufügen » l.736 → save → todoSpeichern(selbstTodo, clientRequestId) l.806 ; uebernehmen → vorschlagUebernehmen l.813. Compteurs bereichZaehler/meinArbeitstag/offeneFristen recalculés à chaque rendu."
+    ],
+    [
+     816,
+     974,
+     "Rendu : trois Bereiche (Meine/Arbeitstag/Fristen), compteurs, Kalender, System-Vorschläge (bouton Übernehmen l.906, Frist geschätzt), MeineZiele en lecture, BerichtBox sous contextes, cinq zones aufgabenZonen avec AufgabeKarte."
+    ]
+   ]
   }
  },
- "gestes": [],
- "ablaeufe": [],
+ "gestes": [
+  {
+   "id": "todo.selbstAufgabeAnlegen",
+   "titre_de": "Eigene Aufgabe anlegen",
+   "appels": [
+    "src/modules/todo/components/TodoEcke.jsx:806",
+    "src/modules/todo/components/TodoEcke.jsx:736",
+    "src/modules/todo/components/TodoEcke.jsx:727",
+    "src/modules/todo/hooks.js:36",
+    "src/modules/todo/repository.js:67"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoSpeichern → kv state:koordination.todos (quelle selbst)"
+    },
+    {
+     "art": "storage",
+     "cible": "saveFile file:todo-<ts> (pièce jointe facultative)"
+    }
+   ],
+   "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos)",
+   "bouton": "Hinzufügen",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.aufgabeStarten",
+    "todo.aufgabeErledigtMelden",
+    "todo.aufgabeLoeschen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:410",
+     "quoi": "aufgabe_angelegt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Profil = tout porteur du coin todo (vue todos, les quatorze profils) ; einsatzleiter retenu comme représentant. Échéance illisible refusée l.804."
+  },
+  {
+   "id": "todo.vorschlagUebernehmen",
+   "titre_de": "System-Vorschlag übernehmen",
+   "appels": [
+    "src/modules/todo/components/TodoEcke.jsx:813",
+    "src/modules/todo/components/TodoEcke.jsx:906",
+    "src/modules/todo/hooks.js:41",
+    "src/modules/todo/repository.js:75",
+    "src/modules/todo/repository.js:79"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoSpeichern → kv state:koordination.todos (quelle auto_vorschlag, vorschlagKey, clientRequestId=vorschlagKey)"
+    }
+   ],
+   "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos) › System-Vorschläge",
+   "bouton": "＋ Übernehmen",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.aufgabeStarten",
+    "todo.aufgabeErledigtMelden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; filtre vorschlaegeFuer src/modules/todo/logic.js:499 (chaque Abteilung ne voit que ses brouillons, sonder.vorschlaege_alle pour master/chefin/teamleiter)",
+   "peutAussi": [
+    "lnb",
+    "kraftstoff",
+    "verwaltung",
+    "statistiker",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:410",
+     "quoi": "aufgabe_angelegt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Les brouillons ne sont calculés qu'à l'ouverture de l'écran (useVorschlaege l.312) : einsatzleiter pour unbest, lnb pour LN/Rechnung, kraftstoff pour Beleg/Anfrage, verwaltung pour Dokument, statistiker pour Kosten."
+  },
+  {
+   "id": "todo.aufgabeStarten",
+   "titre_de": "Aufgabe in Arbeit nehmen",
+   "appels": [
+    "src/modules/todo/components/TodoEcke.jsx:651",
+    "src/modules/todo/components/AufgabePanel.jsx:279",
+    "src/modules/todo/components/AufgabePanel.jsx:477",
+    "src/modules/todo/components/AufgabeSchirm.jsx:40",
+    "src/modules/todo/hooks.js:37",
+    "src/modules/todo/repository.js:68"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoStatus → kv state:koordination.todos (status in_arbeit, statusVerlauf)"
+    }
+   ],
+   "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos) ; AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos)",
+   "bouton": "▶ In Arbeit / Starten",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.aufgabeBlockieren",
+    "todo.aufgabeErledigtMelden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; garde fremdeAbteilungGesperrt src/modules/todo/aufgabe.js:619 (clé AUS)",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:546",
+     "quoi": "aufgabe_status_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Sous la clé todo:fremde_abteilung_sperre AUS, une autre Abteilung peut démarrer la tâche d'autrui."
+  },
+  {
+   "id": "todo.aufgabeBlockieren",
+   "titre_de": "Aufgabe blockieren (mit Grund)",
+   "appels": [
+    "src/modules/todo/components/AufgabePanel.jsx:343",
+    "src/modules/todo/components/AufgabePanel.jsx:477",
+    "src/modules/todo/components/AufgabeSchirm.jsx:40"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoStatus → state:koordination.todos (blockiert + blockGrund)"
+    }
+   ],
+   "ecran": "AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos)",
+   "bouton": "Blockieren › Bestätigen",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.aufgabeStarten"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; motif exigé src/modules/todo/aufgabe.js:273",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:546",
+     "quoi": "aufgabe_blockiert",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/koordination/repository.js:546",
+     "quoi": "aucune cloche au poseur quand la tâche est bloquée",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le poseur n'est pas prévenu d'un blocage (seul le Verlauf)."
+  },
+  {
+   "id": "todo.aufgabeErledigtMelden",
+   "titre_de": "Aufgabe als erledigt melden",
+   "appels": [
+    "src/modules/todo/components/TodoEcke.jsx:659",
+    "src/modules/todo/components/AufgabePanel.jsx:343",
+    "src/modules/todo/components/AufgabePanel.jsx:477",
+    "src/modules/todo/components/AufgabeSchirm.jsx:40",
+    "src/modules/todo/hooks.js:37",
+    "src/modules/todo/repository.js:68"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoStatus → state:koordination.todos (erledigt, nachweis, erledigtAm)"
+    }
+   ],
+   "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos) ; AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos)",
+   "bouton": "✓ Erledigt / Erledigen",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.aufgabePruefen",
+    "todo.aufgabeZurueckgeben",
+    "todo.erledigungZuruecknehmen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabeMelden src/modules/koordination/logic.js:2151 ; nachweis/abhängigkeit src/modules/todo/aufgabe.js:332",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/koordination/repository.js:580",
+     "quoi": "aufgabeRueckmeldungNotif au poseur",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:546",
+     "quoi": "aufgabe_status_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "TodoEcke n'envoie pas de nachweis : une tâche nachweisPflicht ne se ferme que par le panneau."
+  },
+  {
+   "id": "todo.erledigungZuruecknehmen",
+   "titre_de": "Erledigt zurücknehmen (wieder offen)",
+   "appels": [
+    "src/modules/todo/components/TodoEcke.jsx:662",
+    "src/modules/todo/hooks.js:37",
+    "src/modules/todo/repository.js:68"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoStatus → state:koordination.todos (status offen)"
+    }
+   ],
+   "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos)",
+   "bouton": "↺ Wieder öffnen",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.aufgabeStarten"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:546",
+     "quoi": "aufgabe_status_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Retour du porteur sur son propre « erledigt » ; distinct du Wiederöffnen d'une tâche close (GF)."
+  },
+  {
+   "id": "todo.organisationVorschlagen",
+   "titre_de": "Organisation vorschlagen (Frist zusagen)",
+   "appels": [
+    "src/modules/todo/components/TodoEcke.jsx:641",
+    "src/modules/todo/hooks.js:38",
+    "src/modules/todo/repository.js:69"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoOrganisation → state:koordination.todos (organisationStatus vorgeschlagen, organisationDeadline)"
+    }
+   ],
+   "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos) › AufgabeKarte",
+   "bouton": "📤 An Auftraggeber:in melden",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.aufgabeStarten"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; organisationMoeglich src/modules/todo/logic.js:588",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/koordination/repository.js:679",
+     "quoi": "organisationVorgeschlagenNotif au zugewiesenVon",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:668",
+     "quoi": "aufgabe_organisation_vorgeschlagen",
+     "devrait": false
+    }
+   ],
+   "doutes": "L'acceptation se fait chez koordination (todoOrganisationAkzeptieren), hors lot."
+  },
+  {
+   "id": "todo.nachrichtSenden",
+   "titre_de": "Nachricht an Auftraggeber:in",
+   "appels": [
+    "src/modules/todo/components/TodoEcke.jsx:524",
+    "src/modules/todo/components/TodoEcke.jsx:673",
+    "src/modules/todo/components/TodoEcke.jsx:403",
+    "src/modules/todo/hooks.js:39",
+    "src/modules/todo/repository.js:70"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoNachricht → state:koordination.todos[].nachrichten"
+    }
+   ],
+   "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos) › Nachrichten",
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:863",
+     "quoi": "aufgabe_nachricht_gesendet",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/koordination/repository.js:863",
+     "quoi": "aucune cloche au destinataire du message",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le fil n'émet qu'une ligne de Verlauf : le poseur ne sait pas qu'un message l'attend."
+  },
+  {
+   "id": "todo.aufgabeLoeschen",
+   "titre_de": "Eigene Aufgabe löschen (mit Grund)",
+   "appels": [
+    "src/modules/todo/components/TodoEcke.jsx:670",
+    "src/modules/todo/components/TodoEcke.jsx:462",
+    "src/modules/todo/hooks.js:40",
+    "src/modules/todo/repository.js:71"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoLoeschen → state:koordination.todos (retrait)"
+    }
+   ],
+   "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos) › AufgabeKarte",
+   "bouton": "🗑 › OK, löschen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; seulement quelle selbst src/modules/todo/components/TodoEcke.jsx:669 ; motif exigé l.459",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:912",
+     "quoi": "aufgabe_geloescht",
+     "devrait": false
+    }
+   ],
+   "doutes": "Aucun retour : la suppression est définitive."
+  },
+  {
+   "id": "todo.aufgabeZuweisen",
+   "titre_de": "Aufgabe einer Abteilung zuweisen",
+   "appels": [
+    "src/modules/todo/components/AufgabePanel.jsx:309",
+    "src/modules/todo/components/AufgabePanel.jsx:496",
+    "src/modules/todo/components/AufgabeSchirm.jsx:41",
+    "src/modules/todo/aufgabe.js:600"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoSpeichern (via useKoordination) → state:koordination.todos (besitzerRolle, quelle zugewiesen, status zugewiesen)"
+    }
+   ],
+   "ecran": "AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos) › Zuweisen",
+   "bouton": "Zuweisen › Bestätigen",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.organisationVorschlagen",
+    "todo.aufgabeStarten"
+   ],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabeZuweisen src/modules/koordination/logic.js:2300 (exclut NUR_VORSCHLAG_ROLLEN) appliqué src/modules/koordination/repository.js:270",
+   "peutAussi": [
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/koordination/repository.js:421",
+     "quoi": "aufgabeZugewiesenNotif à la nouvelle Abteilung",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:410",
+     "quoi": "aufgabe_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Même geste préparé par Josan (Auftrag aufgabe-zuweisen, src/lib/assistent/wissen/vollHandeln.js:91) avec niveau de la ligne catalogue."
+  },
+  {
+   "id": "todo.aufgabePruefen",
+   "titre_de": "Aufgabe prüfen (Endabnahme)",
+   "appels": [
+    "src/modules/todo/components/AufgabePanel.jsx:279",
+    "src/modules/todo/components/AufgabePanel.jsx:477",
+    "src/modules/todo/components/AufgabeSchirm.jsx:40"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoStatus → state:koordination.todos (geprueft)"
+    }
+   ],
+   "ecran": "AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos)",
+   "bouton": "Prüfen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabePruefen src/modules/koordination/logic.js:2168 ; juge et partie refusé src/modules/todo/aufgabe.js:287",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "einsatzleiter"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/koordination/repository.js:583",
+     "quoi": "aufgabeUrteilNotif au porteur",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:546",
+     "quoi": "aufgabe_status_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le prüfen revient au poseur (gesetztVon) ; teamleiter retenu comme poseur type."
+  },
+  {
+   "id": "todo.aufgabeZurueckgeben",
+   "titre_de": "Aufgabe zur Nachbesserung zurückgeben",
+   "appels": [
+    "src/modules/todo/components/AufgabePanel.jsx:343",
+    "src/modules/todo/components/AufgabePanel.jsx:477",
+    "src/modules/todo/components/AufgabeSchirm.jsx:40"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoStatus → state:koordination.todos (unzureichend + nachbesserung)"
+    }
+   ],
+   "ecran": "AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos)",
+   "bouton": "Zur Nachbesserung › Bestätigen",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.aufgabeStarten",
+    "todo.aufgabeErledigtMelden"
+   ],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabePruefen src/modules/koordination/logic.js:2168 ; motif src/modules/todo/aufgabe.js:328",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "einsatzleiter"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/koordination/repository.js:583",
+     "quoi": "aufgabeUrteilNotif (unzureichend) au porteur",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:546",
+     "quoi": "aufgabe_unzureichend",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "todo.aufgabeWiederoeffnen",
+   "titre_de": "Abgeschlossene Aufgabe wieder öffnen",
+   "appels": [
+    "src/modules/todo/components/AufgabePanel.jsx:258",
+    "src/modules/todo/components/AufgabePanel.jsx:343",
+    "src/modules/todo/components/AufgabePanel.jsx:477"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoStatus → state:koordination.todos (offen + grund)"
+    }
+   ],
+   "ecran": "AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos)",
+   "bouton": "Wieder öffnen › Bestätigen",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.aufgabeStarten"
+   ],
+   "profil": "chefin",
+   "droit": "src/modules/koordination/logic.js:1998 (darfAufgabeWiederoeffnen, sonder.koordination_ueber) ; src/modules/todo/aufgabe.js:261",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/koordination/repository.js:590",
+     "quoi": "aufgabe_wiedergeoeffnet",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:546",
+     "quoi": "aufgabe_status_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "todo.erinnerungenSenden",
+   "titre_de": "Fristerinnerungen senden",
+   "appels": [
+    "src/modules/todo/components/ErinnerungenSenden.jsx:45",
+    "src/modules/todo/components/ErinnerungenSenden.jsx:75",
+    "src/modules/todo/components/erinnerungenAusloesen.js:28",
+    "src/modules/todo/erinnerungsWaechter.js:73",
+    "src/modules/todo/repository.js:131",
+    "src/modules/todo/repository.js:161",
+    "src/modules/todo/repository.js:166"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:aufgabenerinnerung (registre {aufgabeId: jour})"
+    },
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sende (cloche aufgabe:<id>:erinnerung)"
+    }
+   ],
+   "ecran": "AufgabeSchirm › ErinnerungenSenden (src/modules/todo/components/ErinnerungenSenden.jsx:21) ; sans écran : KoordinationWaechter src/modules/koordination/components/KoordinationWaechter.jsx:136",
+   "bouton": "Erinnerungen senden › Ja, senden",
+   "declencheur": "clic | planifié:KoordinationWaechter (clé todo:frist_erinnerung, 1 tour/jour après la 1re geste)",
+   "suivants": [
+    "todo.aufgabeErledigtMelden",
+    "todo.organisationVorschlagen"
+   ],
+   "profil": "teamleiter",
+   "droit": "src/modules/todo/repository.js:133 (darfSchreiben('koordination') = ALLE_PROFILE src/lib/roles.js:1567) ; bouton src/modules/todo/components/ErinnerungenSenden.jsx:29",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/todo/repository.js:161",
+     "quoi": "aufgabe_erinnerung (dispo:<rôle> ou konto:<id>)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/todo/repository.js:167",
+     "quoi": "aufgabe_erinnert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Doublon possible avec T44 serveur (notify_auto_taeglich) : filtré seulement si la cloche serveur est dans le cache (serverErinnerung.js:60)."
+  },
+  {
+   "id": "todo.berichtSenden",
+   "titre_de": "Bericht an die Leitung senden",
+   "appels": [
+    "src/modules/todo/components/TodoEcke.jsx:121",
+    "src/modules/todo/components/TodoEcke.jsx:303",
+    "src/modules/todo/components/TodoEcke.jsx:212"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.berichtSpeichern → state:koordination.berichte"
+    },
+    {
+     "art": "storage",
+     "cible": "saveFile file:<uid> (Anlage)"
+    }
+   ],
+   "ecran": "TodoEcke › BerichtBox (src/modules/todo/components/TodoEcke.jsx:90)",
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "suivants": [
+    "todo.berichtAnlageEntfernen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; berichtFehler src/modules/todo/components/TodoEcke.jsx:119",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/koordination/repository.js:1424",
+     "quoi": "bericht_gemeldet aux trois lecteurs (GF, Teamleiter, Admin)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:1405",
+     "quoi": "bericht_erstellt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Sous tagesbericht:modul, la période Tag est remplacée par « Mein Tagesbericht » (useBerichtErsatz l.90)."
+  },
+  {
+   "id": "todo.berichtAnlageEntfernen",
+   "titre_de": "Anlage eines Berichts archivieren",
+   "appels": [
+    "src/modules/todo/components/TodoEcke.jsx:173"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.berichtAnlageEntfernen → state:koordination.berichte[].anlagen (archiviert)"
+    }
+   ],
+   "ecran": "TodoEcke › BerichtBox › Meine Berichte (src/modules/todo/components/TodoEcke.jsx:170)",
+   "bouton": "Anlage entfernen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAnlageEntfernen src/modules/koordination/repository.js:1690",
+   "peutAussi": [
+    "teamleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "statistiker",
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:1704",
+     "quoi": "bericht_anlage_archiviert",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D4.todo.selbstAufgabe",
+   "titre_de": "Eigene Aufgabe anlegen und erledigen",
+   "schritte": [
+    {
+     "geste": "todo.selbstAufgabeAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos)",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "signaler la cloche restée sans suite",
+      "2": "proposer la tâche pré-remplie",
+      "3": "créer la tâche après Ja",
+      "4": "créer seul, opposition 24 h par la corbeille",
+      "5": "apprendre quelles cloches deviennent des tâches (historique aufgabe_angelegt)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "cloches non traitées du profil (flux ['notifications']) et brouillons autoTodos src/modules/todo/logic.js:348",
+      "schwelle": "une cloche adressée au profil reste sans geste 24 h → tâche selbst « nachfassen »",
+      "sichtbar": "tâche quelle selbst dans la liste + Verlauf aufgabe_angelegt (koordination/repository.js:410)",
+      "zurueck": "todoLoeschen avec motif src/modules/todo/components/TodoEcke.jsx:670"
+     }
+    },
+    {
+     "geste": "todo.aufgabeStarten",
+     "profil": "einsatzleiter",
+     "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos)",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "signaler « heute fällig »",
+      "2": "proposer « In Arbeit »",
+      "3": "passer in_arbeit après Ja",
+      "4": "passer in_arbeit seul le jour de la Frist",
+      "5": "apprendre l'heure de démarrage habituelle"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "massgeblicheFrist et status src/modules/koordination/logic.js (via meinArbeitstag src/modules/todo/components/TodoEcke.jsx:772)",
+      "schwelle": "Frist = aujourd'hui et status offen",
+      "sichtbar": "chip in_arbeit + Verlauf aufgabe_status_geaendert",
+      "zurueck": "bouton ↺/todoStatus offen src/modules/todo/components/TodoEcke.jsx:662"
+     }
+    },
+    {
+     "geste": "todo.aufgabeErledigtMelden",
+     "profil": "einsatzleiter",
+     "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos)",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "signaler que la source est réglée",
+      "2": "proposer « Erledigt »",
+      "3": "clore après Ja",
+      "4": "clore seul quand la source est réglée, opposition par ↺",
+      "5": "apprendre quelles sources ferment quelles tâches"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "teile": [
+      [
+       "todo.aufgabeErledigtMelden"
+      ],
+      [
+       "todo.erledigungZuruecknehmen"
+      ],
+      [
+       "todo.aufgabeLoeschen"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "source de la tâche (refTabelle/refId src/modules/todo/aufgabe.js:140) et état de la source",
+      "schwelle": "la source est réglée (ex. Beleg hochgeladen, Dokument verlängert)",
+      "sichtbar": "Verlauf aufgabe_status_geaendert ; cloche au poseur koordination/repository.js:580",
+      "zurueck": "↺ Wieder öffnen src/modules/todo/components/TodoEcke.jsx:662"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "saisie « ＋ Aufgabe » dans le coin todo",
+    "ou": "src/modules/todo/components/TodoEcke.jsx:833"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun détecteur : la tâche selbst naît d'une intention ; brancher une règle sur les cloches restées sans suite"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "aufgabe_angelegt",
+     "ou": "src/modules/koordination/repository.js:410",
+     "soll": false
+    }
+   ],
+   "endSignal": "status erledigt écrit par todoStatus (src/modules/koordination/repository.js:529) + Verlauf l.546",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre (saisie humaine) ; fin sans suite pour une tâche selbst",
+   "schutz": [],
+   "trous": [
+    "Aucun lecteur de niveau (autopilotDarf('komm')) dans le module todo : brancher sur todoSpeichern/todoStatus",
+    "Fin sans suite : une tâche selbst erledigt n'alimente rien (ni Ziel ni Bericht) — brancher sur meinArbeitstag/Bericht"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.todo.vorschlagUebernehmen",
+   "titre_de": "System-Vorschlag übernehmen und abarbeiten",
+   "schritte": [
+    {
+     "geste": "todo.vorschlagUebernehmen",
+     "profil": "einsatzleiter",
+     "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos) › System-Vorschläge",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "afficher le brouillon (déjà fait à l'écran)",
+      "2": "proposer « Übernehmen »",
+      "3": "reprendre après Ja",
+      "4": "reprendre seul chaque brouillon neuf, opposition par storno",
+      "5": "apprendre quelles familles sont toujours reprises"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/todo/components/TodoEcke.jsx:898 (liste des brouillons, sans lecture de niveau)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "anomalies du radar src/modules/todo/components/TodoEcke.jsx:312 (Leitstand, Verwaltung, LN, Unbestätigt) → autoTodos src/modules/todo/logic.js:348, neueVorschlaege l.470",
+      "schwelle": "brouillon neuf (vorschlagKey absent du magasin) et fristAusEreignis vrai",
+      "sichtbar": "tâche quelle auto_vorschlag + Verlauf aufgabe_angelegt",
+      "zurueck": "fehlt — la corbeille n'existe que pour quelle selbst (src/modules/todo/components/TodoEcke.jsx:669)"
+     }
+    },
+    {
+     "geste": "todo.aufgabeStarten",
+     "profil": "einsatzleiter",
+     "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos)",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "signaler la Frist",
+      "2": "proposer « In Arbeit »",
+      "3": "démarrer après Ja",
+      "4": "démarrer seul à la Frist",
+      "5": "apprendre le délai réel par famille"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "deadline ancrée sur l'événement src/modules/todo/logic.js:234",
+      "schwelle": "jour de la Frist atteint",
+      "sichtbar": "chip in_arbeit + Verlauf",
+      "zurueck": "todoStatus offen src/modules/todo/components/TodoEcke.jsx:662"
+     }
+    },
+    {
+     "geste": "todo.aufgabeErledigtMelden",
+     "profil": "einsatzleiter",
+     "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos)",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "signaler que l'anomalie a disparu",
+      "2": "proposer « Erledigt »",
+      "3": "clore après Ja",
+      "4": "clore seul quand l'anomalie a disparu",
+      "5": "apprendre le temps de résolution par famille"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "refTabelle/refId de la tâche (kraftstoff_anfragen, ma_dokumente, leistungsnachweise, zuweisungen) src/modules/todo/logic.js:363",
+      "schwelle": "l'anomalie a disparu du radar (le brouillon ne se recalcule plus)",
+      "sichtbar": "Verlauf aufgabe_status_geaendert",
+      "zurueck": "↺ Wieder öffnen src/modules/todo/components/TodoEcke.jsx:662"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Le geste réel qui lève l'anomalie se fait dans le module source (kraftstoff Beleg, verwaltung Dokument, ln, bestaetigung) — hors lot"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "anomalie constatée par le radar (LN manquant, Beleg manquant, Dokument läuft ab, Schicht non confirmée, Rechnung, Anfrage, Kosten)",
+    "ou": "src/modules/todo/logic.js:348"
+   },
+   "erkennung": {
+    "heute": "src/modules/todo/components/TodoEcke.jsx:312 (useVorschlaege, seulement écran ouvert)",
+    "brancher": "calculer autoTodos côté serveur/veilleur (comme KoordinationWaechter) pour que le brouillon existe sans ouvrir l'écran"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "aufgabe_angelegt",
+     "ou": "src/modules/koordination/repository.js:410",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "vorschlag_neu",
+     "ou": "src/modules/todo/components/TodoEcke.jsx:883",
+     "soll": true
+    }
+   ],
+   "endSignal": "status erledigt (koordination/repository.js:529)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre : le radar ne vit qu'à l'écran",
+   "schutz": [],
+   "trous": [
+    "Le radar n'existe qu'à l'ouverture de TodoEcke : aucune cloche « neuer Vorschlag » — brancher un veilleur",
+    "Une tâche auto_vorschlag ne peut pas être retirée (corbeille selbst seulement)",
+    "Aucun lecteur de niveau komm"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "titre_de": "Zugewiesene Aufgabe bearbeiten und zurückmelden",
+   "schritte": [
+    {
+     "geste": "todo.organisationVorschlagen",
+     "profil": "einsatzleiter",
+     "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos) › AufgabeKarte",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "signaler « wartet auf deine Zusage »",
+      "2": "proposer la deadline du poseur comme Zusage",
+      "3": "envoyer après Ja",
+      "4": "envoyer seul la deadline du poseur si la charge le permet",
+      "5": "apprendre l'écart Zusage/deadline par Abteilung"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/todo/components/TodoEcke.jsx:630 (consigne « Bitte schlage eine Organisation vor », sans niveau)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "teile": [
+      [
+       "todo.organisationVorschlagen"
+      ],
+      [
+       "todo.nachrichtSenden"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "deadline du poseur et charge du porteur (meinArbeitstag src/modules/todo/components/TodoEcke.jsx:772)",
+      "schwelle": "tâche zugewiesen sans organisationStatus depuis 24 h (offeneFristen.zuBeantworten l.859)",
+      "sichtbar": "cloche organisationVorgeschlagen au poseur + Verlauf",
+      "zurueck": "todoOrganisationZurueckziehen (koordination, hors lot) — pas de bouton dans TodoEcke : fehlt"
+     }
+    },
+    {
+     "geste": "todo.aufgabeStarten",
+     "profil": "einsatzleiter",
+     "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos) ; AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos)",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "signaler",
+      "2": "proposer",
+      "3": "démarrer après Ja",
+      "4": "démarrer seul",
+      "5": "apprendre"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "teile": [
+      [
+       "todo.aufgabeStarten"
+      ],
+      [
+       "todo.aufgabeBlockieren"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "organisationDeadline acceptée (massgeblicheFrist)",
+      "schwelle": "Frist opposable = aujourd'hui",
+      "sichtbar": "chip + Verlauf",
+      "zurueck": "todoStatus offen src/modules/todo/components/TodoEcke.jsx:662"
+     }
+    },
+    {
+     "geste": "todo.aufgabeErledigtMelden",
+     "profil": "einsatzleiter",
+     "ecran": "TodoEcke › Meine Aufgaben (src/modules/todo/components/TodoEcke.jsx:747 ; monté src/legacy/App.jsx:6126, vue todos) ; AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos)",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "signaler",
+      "2": "proposer « Erledigt »",
+      "3": "rendre compte après Ja",
+      "4": "rendre compte seul (jamais sans nachweis exigé)",
+      "5": "apprendre"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "source refTabelle/refId + nachweisPflicht src/modules/todo/aufgabe.js:187",
+      "schwelle": "source réglée et nachweis présent si exigé",
+      "sichtbar": "cloche aufgabeRueckmeldung au poseur koordination/repository.js:580",
+      "zurueck": "↺ src/modules/todo/components/TodoEcke.jsx:662"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.todo.aufgabePruefen"
+   ],
+   "weiter_extern": [
+    "koordination › Überwachung : todoOrganisationAkzeptieren (src/modules/koordination/repository.js:791)"
+   ],
+   "ereignis": {
+    "art": "db",
+    "quoi": "state:koordination.todos insert/update avec besitzerRolle (aufgabe_zugewiesen)",
+    "ou": "src/modules/koordination/repository.js:421"
+   },
+   "erkennung": {
+    "heute": "src/modules/koordination/repository.js:421 (cloche aufgabeZugewiesenNotif à l'Abteilung)",
+    "brancher": "le jumeau doit lire la cloche aufgabe_zugewiesen et lancer cet Ablauf chez le porteur"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "organisation_vorgeschlagen",
+     "ou": "src/modules/koordination/repository.js:679",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "aufgabe_rueckmeldung",
+     "ou": "src/modules/koordination/repository.js:580",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "aufgabe_blockiert au poseur",
+     "ou": "src/modules/koordination/repository.js:546",
+     "soll": true
+    }
+   ],
+   "endSignal": "status erledigt + cloche aufgabeRueckmeldung au poseur (src/modules/koordination/repository.js:580) qui démarre D4.todo.aufgabePruefen",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre en niveau : la suite (prüfen) part de la cloche, sans curseur",
+   "schutz": [],
+   "trous": [
+    "Blocage et message muets pour le poseur (Verlauf seul) — brancher une cloche",
+    "Aucun lecteur de niveau komm sur le chemin du porteur"
+   ],
+   "alt": [
+    "aufgabe_delegieren"
+   ]
+  },
+  {
+   "id": "D4.todo.aufgabeZuweisen",
+   "titre_de": "Aufgabe einer Abteilung zuweisen",
+   "schritte": [
+    {
+     "geste": "todo.aufgabeZuweisen",
+     "profil": "teamleiter",
+     "ecran": "AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos) › Zuweisen",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "Josan ouvre l'écran (vorbereitet)",
+      "2": "Josan prépare l'Auftrag « Aufgabe zuweisen »",
+      "3": "Josan exécute après Ja",
+      "4": "attribuer seul selon VORSCHLAG_ROLLE",
+      "5": "apprendre l'Abteilung choisie par type de source"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/assistent/wissen/vollHandeln.js:160 (niveau < 3 : vorbereitet, ouvre l'écran todos)",
+      "2": "src/lib/assistent/wissen/vollHandeln.js:160 (même chemin que 1 : 1 et 2 ne diffèrent pas)",
+      "3": "src/lib/assistent/wissen/vollHandeln.js:151 (niveau ≥ 3 : wartetAufJa, exécute après Ja)",
+      "4": "Regler ohne Wirkung — le niveau 4 est lu (vollHandeln.js:151) mais rend la même chose que 3 : rien n'agit seul",
+      "5": "Regler ohne Wirkung — niveau 5 « Noch nicht verfügbar » (zwillingRegler/etape7/stand.js:95)"
+     },
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "tâches ouvertes sans porteur ou d'une Abteilung qui ne répond pas (offeneFristen) ; ligne catalogue 9963932999 src/lib/assistent/wissen/vollHandeln.js:91",
+      "schwelle": "tâche sans besitzerRolle ou Abteilung source = VORSCHLAG_ROLLE (src/modules/todo/logic.js:188)",
+      "sichtbar": "cloche aufgabeZugewiesenNotif + Verlauf aufgabe_geaendert",
+      "zurueck": "réattribuer par le même geste (zuweisungsNutzlast efface porteur et Frist, src/modules/todo/aufgabe.js:608)"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.todo.zugewieseneAufgabeBearbeiten"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "commande Zuweisen du panneau, ou phrase à Josan « Aufgabe zuweisen »",
+    "ou": "src/modules/todo/components/AufgabePanel.jsx:309"
+   },
+   "erkennung": {
+    "heute": "src/lib/assistent/wissen/vollHandeln.js:221 (geste aufgabe-zuweisen proposé depuis zwilling_mein_offen)",
+    "brancher": "détecter une tâche sans porteur dans state:koordination"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "aufgabe_zugewiesen",
+     "ou": "src/modules/koordination/repository.js:421",
+     "soll": false
+    }
+   ],
+   "endSignal": "besitzerRolle écrit + cloche à l'Abteilung (src/modules/koordination/repository.js:421) qui démarre D4.todo.zugewieseneAufgabeBearbeiten",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/assistent/wissen/vollHandeln.js:91",
+     "src/lib/assistent/wissen/vollHandeln.js:142"
+    ],
+    "granularite": "ablauf"
+   },
+   "kette": "propre (ligne catalogue 9963932999) ; la suite chez le porteur n'hérite pas du niveau",
+   "schutz": [],
+   "trous": [
+    "Les niveaux 1 et 2 font la même chose, 4 ne fait rien de plus que 3 — brancher l'exécution seule",
+    "Le niveau n'est lu que par Josan, pas par le panneau AufgabePanel"
+   ],
+   "alt": [
+    "aufgabe_delegieren"
+   ]
+  },
+  {
+   "id": "D4.todo.aufgabePruefen",
+   "titre_de": "Erledigte Aufgabe prüfen oder zurückgeben",
+   "schritte": [
+    {
+     "geste": "todo.aufgabePruefen",
+     "profil": "teamleiter",
+     "ecran": "AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos)",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "signaler « zu prüfen »",
+      "2": "proposer geprueft",
+      "3": "valider après Ja",
+      "4": "valider seul si nachweis + source réglée, opposition 48 h",
+      "5": "apprendre les motifs de Nachbesserung"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/todo/aufgabe.js:451 (filtre « Zu prüfen » du panneau, sans niveau)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "teile": [
+      [
+       "todo.aufgabePruefen"
+      ],
+      [
+       "todo.aufgabeZurueckgeben"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "statusVerlauf, nachweis, source (src/modules/todo/aufgabe.js:228, :140)",
+      "schwelle": "nachweis présent et source réglée → geprueft ; sinon proposer unzureichend avec motif",
+      "sichtbar": "cloche aufgabeUrteil au porteur + Verlauf",
+      "zurueck": "Wieder öffnen par GF src/modules/todo/components/AufgabePanel.jsx:258"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.todo.zugewieseneAufgabeBearbeiten",
+    "D4.todo.aufgabeWiederoeffnen"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche aufgabe_rueckmeldung (status erledigt)",
+    "ou": "src/modules/koordination/repository.js:580"
+   },
+   "erkennung": {
+    "heute": "src/modules/koordination/repository.js:580",
+    "brancher": "lancer l'Ablauf du poseur à la réception de la cloche"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "aufgabe_urteil",
+     "ou": "src/modules/koordination/repository.js:583",
+     "soll": false
+    }
+   ],
+   "endSignal": "status geprueft (état final) ou unzureichend → retour au porteur (src/modules/koordination/repository.js:583)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre en niveau ; unzureichend renvoie au porteur par cloche",
+   "schutz": [
+    {
+     "ou": "src/modules/todo/aufgabe.js:287",
+     "plafond": "juge et partie 0",
+     "quoi": "l'exécutant ne signe pas sa propre Endabnahme"
+    }
+   ],
+   "trous": [
+    "Aucun délai : une tâche erledigt peut attendre le prüfen sans fin — brancher une Frist d'Endabnahme et une escalade"
+   ],
+   "alt": [
+    "aufgabe_delegieren"
+   ]
+  },
+  {
+   "id": "D4.todo.aufgabeWiederoeffnen",
+   "titre_de": "Abgeschlossene Aufgabe wieder öffnen",
+   "schritte": [
+    {
+     "geste": "todo.aufgabeWiederoeffnen",
+     "profil": "chefin",
+     "ecran": "AufgabeSchirm › AufgabePanel (src/modules/todo/components/AufgabePanel.jsx:383 ; monté src/legacy/App.jsx:6122, vue todos)",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "signaler la rechute",
+      "2": "proposer la réouverture avec motif",
+      "3": "rouvrir après Ja",
+      "4": "jamais seul (état final, GF)",
+      "5": "apprendre les rechutes par source"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "tâches geprueft/storniert/verworfen et nouvelle anomalie sur la même source (refTabelle/refId)",
+      "schwelle": "la même source réapparaît dans le radar après geprueft",
+      "sichtbar": "cloche aufgabe_wiedergeoeffnet + Verlauf",
+      "zurueck": "re-prüfen (D4.todo.aufgabePruefen)"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.todo.zugewieseneAufgabeBearbeiten"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Wieder öffnen d'une tâche close",
+    "ou": "src/modules/todo/components/AufgabePanel.jsx:258"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "comparer les sources des tâches closes au radar autoTodos"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "aufgabe_wiedergeoeffnet",
+     "ou": "src/modules/koordination/repository.js:590",
+     "soll": false
+    }
+   ],
+   "endSignal": "status offen (src/modules/koordination/repository.js:529)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/koordination/logic.js:1998",
+     "plafond": "GF/Administrator seuls",
+     "quoi": "sortie d'un état final"
+    }
+   ],
+   "trous": [
+    "Aucun détecteur de rechute"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.todo.fristErinnerung",
+   "titre_de": "Fristerinnerung an den Träger",
+   "schritte": [
+    {
+     "geste": "todo.erinnerungenSenden",
+     "profil": "teamleiter",
+     "ecran": "KoordinationWaechter (sans écran) / ErinnerungenSenden",
+     "auto": "automatisch",
+     "stufen": {
+      "1": "compter les tâches échues (hint du bouton)",
+      "2": "proposer l'envoi (Vorschau)",
+      "3": "envoyer après « Ja, senden »",
+      "4": "envoyer seul une fois par jour",
+      "5": "apprendre l'heure où le porteur réagit"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/todo/components/ErinnerungenSenden.jsx:56",
+      "2": "src/modules/todo/components/ErinnerungenSenden.jsx:72",
+      "3": "src/modules/todo/components/ErinnerungenSenden.jsx:75",
+      "4": "src/modules/todo/erinnerungsWaechter.js:73",
+      "5": "Regler ohne Wirkung — aucun apprentissage"
+     },
+     "auto_beleg": "src/modules/koordination/components/KoordinationWaechter.jsx:136 → src/modules/todo/erinnerungsWaechter.js:73 (clé todo:frist_erinnerung, AUS par défaut) ; serveur supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:170 (cron 06:41)",
+     "regel": {
+      "akteur": "cron",
+      "daten": "state:koordination.todos, massgeblicheFrist src/modules/todo/aufgabe.js:355",
+      "schwelle": "Frist opposable ≤ aujourd'hui, tâche ouverte avec porteur, pas déjà rappelée ce jour",
+      "sichtbar": "cloche au porteur + Verlauf aufgabe_erinnert",
+      "zurueck": "aufgabeErinnerungenZuruecknehmen src/modules/todo/repository.js:180 (sans appelant : fehlt à l'écran)"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.todo.zugewieseneAufgabeBearbeiten"
+   ],
+   "weiter_extern": [
+    "serveur T44 notify_auto_taeglich (même cloche, côté serveur)"
+   ],
+   "ereignis": {
+    "art": "frist",
+    "quoi": "massgeblicheFrist atteinte (jour local)",
+    "ou": "src/modules/todo/aufgabe.js:355"
+   },
+   "erkennung": {
+    "heute": "src/modules/koordination/components/KoordinationWaechter.jsx:136",
+    "brancher": "partiel : seulement app ouverte, après une geste, sous clé AUS"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "aufgabe_erinnerung",
+     "ou": "src/modules/todo/repository.js:161",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "aufgabe_erinnert",
+     "ou": "src/modules/todo/repository.js:167",
+     "soll": false
+    }
+   ],
+   "endSignal": "registre state:aufgabenerinnerung écrit (src/modules/todo/repository.js:166)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/modules/todo/erinnerungsWaechter.js:51",
+     "src/modules/todo/serverErinnerung.js:34"
+    ],
+    "granularite": "ablauf"
+   },
+   "kette": "un seul interrupteur (todo:frist_erinnerung) pour la chaîne ; le niveau komm n'est pas lu",
+   "schutz": [
+    {
+     "ou": "src/modules/todo/repository.js:133",
+     "plafond": "droit koordination",
+     "quoi": "profil sans droit refusé avant toute écriture"
+    }
+   ],
+   "trous": [
+    "Les chemins 2/3/4 existent mais sont choisis par une clé on/off, pas par autopilotDarf('komm') — brancher",
+    "Le retrait d'un rappel n'a aucun appelant (repository.js:180)"
+   ],
+   "alt": [
+    "aufgabe_delegieren"
+   ]
+  },
+  {
+   "id": "D4.todo.berichtAnDieLeitung",
+   "titre_de": "Bericht an die Leitung senden",
+   "schritte": [
+    {
+     "geste": "todo.berichtSenden",
+     "profil": "einsatzleiter",
+     "ecran": "TodoEcke › BerichtBox",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "rappeler qu'aucun Bericht n'est parti",
+      "2": "proposer un brouillon (TagesberichtVorschlag)",
+      "3": "envoyer après Ja",
+      "4": "envoyer seul le brouillon chiffré",
+      "5": "apprendre le style des Berichte de l'Abteilung"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "2": "src/modules/todo/components/TodoEcke.jsx:161 (TagesberichtVorschlag, clé zwilling:modul_verhalten_1213, sans niveau)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "teile": [
+      [
+       "todo.berichtSenden"
+      ],
+      [
+       "todo.berichtAnlageEntfernen"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "kachelKennzahlen src/modules/todo/components/BerichtKennzahlenBand.jsx:41 et tâches du jour (meinArbeitstag)",
+      "schwelle": "fin de journée/semaine sans Bericht de l'Abteilung pour la période",
+      "sichtbar": "cloche bericht_gemeldet aux lecteurs + Verlauf bericht_erstellt",
+      "zurueck": "berichtAnlageEntfernen / archivage côté lecteurs ; pas de retrait du Bericht par l'auteur : fehlt"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "koordination › BerichtEingang : GF/Teamleiter lisent et marquent gelesen (berichtAlsGelesen, src/modules/koordination/repository.js:1555)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "« ＋ Bericht » dans le coin todo",
+    "ou": "src/modules/todo/components/TodoEcke.jsx:158"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "échéance de période (jour/semaine) sans Bericht de l'Abteilung"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "bericht_gemeldet",
+     "ou": "src/modules/koordination/repository.js:1424",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:koordination.berichte écrit + cloches aux lecteurs (src/modules/koordination/repository.js:1424)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/modules/todo/components/TodoEcke.jsx:161"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre ; la lecture chez la Leitung part de la cloche",
+   "schutz": [],
+   "trous": [
+    "Aucun rappel de Bericht manquant",
+    "Le brouillon Zwilling est sous clé, sans niveau"
+   ],
+   "alt": [
+    "tagesbericht"
+   ]
+  }
+ ],
  "techniques": [
   {
    "id": "todo.filterMerken",
    "titre_de": "Aufgabenfilter merken",
    "appels": [
     "src/modules/todo/aufgabe.js:535",
-    "src/modules/todo/aufgabe.js:539"
+    "src/modules/todo/aufgabe.js:539",
+    "src/modules/todo/components/AufgabePanel.jsx:441",
+    "src/modules/todo/components/AufgabePanel.jsx:450"
    ],
    "raison": "préférence d'affichage locale (localStorage app:aufgabenfilter), aucune donnée métier"
   }
  ],
- "nonEcritures": [],
- "doutes": [],
- "bugs": [],
- "manques": [],
- "regler_ohne_wirkung": [],
- "schutz": []
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/todo/components/erinnerungenAusloesen.js:35"
+   ],
+   "raison": "WeakMap.delete en mémoire (anti double tap), pas une écriture"
+  },
+  {
+   "appels": [
+    "src/modules/todo/erinnerungsWaechter.js:20"
+   ],
+   "raison": "commentaire (sSeriell cité en prose)"
+  },
+  {
+   "appels": [
+    "src/modules/todo/erinnerungsWaechter.js:118"
+   ],
+   "raison": "Set.delete d'un écouteur en mémoire"
+  },
+  {
+   "appels": [
+    "src/modules/todo/repository.js:199",
+    "src/modules/todo/repository.js:203",
+    "src/modules/todo/repository.js:205"
+   ],
+   "raison": "aufgabeErinnerungenZuruecknehmen : écritures réelles (state:aufgabenerinnerung, state:aufgabenerinnerung-zurueck, retrait de cloche) mais porte SANS appelant dans src (git grep : seuls gate-sweep et bancs) — aucun geste de l'app ne l'atteint"
+  },
+  {
+   "appels": [
+    "src/modules/todo/teamAufgabe.js:145"
+   ],
+   "raison": "abteilungsUebernahme écrit via speichern fourni, mais son seul écran TeamAufgaben.jsx n'est monté nulle part dans src (git grep : import seulement dans les bancs) — code mort à l'exécution"
+  }
+ ],
+ "doutes": [
+  "todo : le droit koordination est ALLE_PROFILE (roles.js:1567) ; le profil des gestes du porteur est einsatzleiter comme représentant, avec tous les autres en peutAussi.",
+  "todo : TeamAufgaben.jsx (Für meine Abteilung übernehmen) n'est monté nulle part : rangé en nonEcritures, pas en geste.",
+  "todo : aufgabeErinnerungenZuruecknehmen (repository.js:180) n'a aucun appelant : rangé en nonEcritures."
+ ],
+ "bugs": [
+  "src/modules/todo/components/TeamAufgaben.jsx:18 — composant prêt (KOMM-2) mais jamais monté : « Für meine Abteilung übernehmen » est inatteignable dans l'app.",
+  "src/modules/todo/repository.js:180 — aufgabeErinnerungenZuruecknehmen sans appelant : le chemin de retour du rappel (clause 232) n'existe pas à l'écran.",
+  "src/modules/todo/components/TodoEcke.jsx:659 — « Erledigt » n'envoie pas de nachweis : une tâche nachweisPflicht est refusée par la porte sans champ pour le saisir dans ce coin.",
+  "src/modules/todo/components/TodoEcke.jsx:669 — une tâche auto_vorschlag reprise ne peut être ni supprimée ni stornée depuis le coin."
+ ],
+ "manques": [
+  {
+   "ort": "src/modules/todo/components/TodoEcke.jsx:173",
+   "raison": "ko.berichtAnlageEntfernen (écriture state:koordination.berichte) absente du grep"
+  },
+  {
+   "ort": "src/modules/todo/components/TodoEcke.jsx:212",
+   "raison": "saveFile (storage file:<id>) absent du grep"
+  },
+  {
+   "ort": "src/modules/todo/components/TodoEcke.jsx:727",
+   "raison": "saveFile (storage file:todo-<ts>) absent du grep"
+  },
+  {
+   "ort": "src/modules/todo/components/TodoEcke.jsx:641",
+   "raison": "td.todoOrganisation absent du grep"
+  },
+  {
+   "ort": "src/modules/todo/components/TodoEcke.jsx:651",
+   "raison": "td.todoStatus absent du grep"
+  },
+  {
+   "ort": "src/modules/todo/components/AufgabePanel.jsx:477",
+   "raison": "onStatus(...) = todoStatus absent du grep"
+  },
+  {
+   "ort": "src/modules/todo/components/ErinnerungenSenden.jsx:45",
+   "raison": "erinnerungenAusloesen (envoi de cloches) absent du grep"
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.selbstAufgabe",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.vorschlagUebernehmen",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.zugewieseneAufgabeBearbeiten",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.aufgabeZuweisen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "un niveau ≥ 4 doit exécuter sans Ja (vollHandeln.js:151) avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.todo.aufgabeZuweisen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "un niveau ≥ 4 doit exécuter sans Ja (vollHandeln.js:151) avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.todo.aufgabePruefen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.aufgabePruefen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.aufgabePruefen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.aufgabePruefen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.aufgabeWiederoeffnen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.aufgabeWiederoeffnen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.aufgabeWiederoeffnen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.aufgabeWiederoeffnen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.aufgabeWiederoeffnen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.fristErinnerung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "choisir 2/3/4 par autopilotDarf('komm') au lieu de la clé todo:frist_erinnerung"
+  },
+  {
+   "ablauf": "D4.todo.berichtAnDieLeitung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 2) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.berichtAnDieLeitung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 3) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.berichtAnDieLeitung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.todo.berichtAnDieLeitung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/todo/aufgabe.js:287",
+   "plafond": "juge et partie 0",
+   "quoi": "l'exécutant ne signe pas sa propre Endabnahme"
+  },
+  {
+   "ou": "src/modules/koordination/logic.js:1998",
+   "plafond": "GF/Admin",
+   "quoi": "Wiederöffnen d'un état final"
+  }
+ ]
 }

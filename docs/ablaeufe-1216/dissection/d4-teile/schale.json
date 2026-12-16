@@ -1,0 +1,3232 @@
+{
+ "lot": "schale",
+ "fichiers": {
+  "src/modules/abschluss/components/MonatsAbschluss.jsx": {
+   "lignes": 590,
+   "tranches": [
+    [
+     1,
+     300,
+     "En-tête, table ZIEL des 7 points (vues de renvoi), akteurName (personne de session sinon libellé du rôle). darfSchliessen = rechteDienst.darf('abschluss', drole, schreibRechte) l.125. Lecture fuerMonat (l.131) et list (l.161) par TanStack. schliessen() l.180 : refuse mois en cours et abzugSperre, frage() avec mot SCHLIESSEN et motif obligatoire si erzwungen, puis abschlussRepository.schliessen l.203 (écrit state:monatsabschluss), logEreignis lohn_ausgleich_vorgemerkt l.207, lohnkostenBeimAbschluss (statistik, paie) l.208, archivFolgen l.209. oeffnen() l.231 : frage puis abschlussRepository.oeffnen l.242. Rendu en-tête état."
+    ],
+    [
+     301,
+     590,
+     "Rendu : points ouverts avec bouton goto(view) (navigation, aucune écriture), AbschlussHindernisse sous q2An l.322, boutons « Monat schließen » l.334 / « Trotzdem schließen » l.336 via nurEinmal, renvoi Lohn-Monat en mode nurZustand l.352. Mois clos : photo (brut, versé, gain), écarts brut/versé, bouton « Monat wieder öffnen » l.441 et champ motif + « Öffnen » l.453. SicherungHinweis (date du backup avant réouverture), ligne Werksreset. archivFolgen l.554 lit la promesse des Monatsbücher et toaste l'échec ; aucune écriture propre hors des deux gestes."
+    ]
+   ]
+  },
+  "src/modules/abschluss/dialogTexte.js": {
+   "lignes": 84,
+   "tranches": [
+    [
+     1,
+     84,
+     "Fonctions pures des dialogues : wiederOeffnenText (liste réelle des rôles), grundBeiErzwungen (champ motif obligatoire), schliessenNotiz (false = ne pas fermer), feldFuerMonat (état saisi lié au mois), nurEinmal (verrou anti double tap via ref), verlaufWarnung, nachRefus (toast + relecture). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abschluss/index.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Barrel du module : ré-exporte abschlussRepository, ABSCHLUSS_KEY, les fonctions pures de logic.js (Pruefung, schnappschuss, Vermerk, geschlosseneMonate) et le composant MonatsAbschluss. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abschluss/lnDokumente1213.js": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Source des LN-documents pour la porte de clôture : charge paresseusement queryClient + dokumenteListeAbfrage, lit le cache (getQueryData) et lance un prefetchQuery si vide, puis s'inscrit par abschlussDokumenteQuelleSetzen. Lecture/cache seulement, aucune écriture métier."
+    ]
+   ]
+  },
+  "src/modules/abschluss/monatUnlesbar.js": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "Règle « mois illisible = traité comme clos » : monatSicherGelesen (frischGelesen + leseFehlerFuer sur state:monatsabschluss), laufenderMonatOffline (mois courant + navigator.onLine false), alsGeschlossenUnlesbar réécrit les messages d'erreur du contexte. Pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abschluss/monatVeraendertSchalter.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Clé abschluss:monat_veraendert_hinweis (schalterAn) ; abschlussWecken invalide la requête ['abschluss'] seulement sous AN. Invalidation de cache, aucune écriture de données."
+    ]
+   ]
+  },
+  "src/modules/abschluss/monatZuKlartext.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Clé ui:monat_zu_klartext_1119 : monatZuVorab rend la phrase du refus serveur (« Monat … ist abgeschlossen — zuerst den Monat wieder öffnen ») si la clé ET la garde serveur lohn:monat_zu_conf2_durchfuehrung_1118 sont AN. Pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abschluss/logic.js": {
+   "lignes": 639,
+   "tranches": [
+    [
+     1,
+     320,
+     "Logique pure : source des LN-documents (abschlussDokumenteQuelleSetzen), lnDokumentDeckt, lnVorhandenLautBox, exportKanal (buero/baustelle par ref.modul), istMonat 01–12, abschlussPruefung (7 points + konstat sous interrupteur : confirmations, Ist, Tankbelege, LN par Schicht dédoublonnée, Kosten, Prüfassistent, Klärungen ; bereit = aucun point ouvert), début de schnappschuss (photo du brut exact). Aucune écriture."
+    ],
+    [
+     320,
+     639,
+     "Suite de schnappschuss (abzuege/auszahlung null si inconnus, jeMitarbeiter, rentabilitaet, offenBeimSchliessen), r2 arrondi symétrique, bereitsAusgezahltAus, abweichungZumSchnappschuss (écart brut et versé, auffaellig ≥ 1 €), abschlussVermerk + VERMERK_SPALTEN/vermerkFelder pour les exports, geschlosseneMonate, abschlussFehler, stundenText, monatLaeuftNoch/abschliessbarAb, KONSTAT_PFLICHT_SCHALTER. Pur ; l.544 n'est qu'un commentaire citant fuerMonat."
+    ]
+   ]
+  },
+  "src/modules/abschluss/repository.js": {
+   "lignes": 492,
+   "tranches": [
+    [
+     1,
+     260,
+     "Dépôt KV sérialisé state:monatsabschluss. rolleFehler (rôle obligatoire, darfSchreiben('abschluss', rolle, schreibRechte)), lohnGlocke (dispo:lohn sous lohn:glocken_nur_lohn, sinon chefin+lohn), zukunftFehler, exportZaehler/abschlussMeldungText. schliessen() : contrôles (forme, futur, mois courant sous interrupteur, motif erzwungen sous interrupteur, relecture des Klärungen ouvertes), enregistrement fusionné avec l'ancien (photo héritée, verlauf), sSet l.237, logEreignis lohn_monat_geschlossen l.246 (échec rendu en verlaufFehler)."
+    ],
+    [
+     260,
+     492,
+     "Suite schliessen : compte des fichiers (glockenDateien), cloche lohn_monat_geschlossen l.275 par destinataire (id déterministe), invalidation, monatsBuecher l.290 (dokumentationRepository.monatArchivieren l.419, en fond si hintergrund). oeffnen() l.302 : motif obligatoire, monatOeffnenSicherung (backup) l.333, enregistrement status offen l.361, logEreignis lohn_monat_wieder_geoeffnet l.364, cloche l.381 (même id, remplace). istGeschlossen fail-closed sous interrupteur, seriellesRepository + torWache('abschluss') l.401-406, archivMeldung, interrupteurs erzwungen_mit_notiz / laufender_monat_zu, sperrStandVon, enveloppe de list() qui pose les mois clos du congé."
+    ]
+   ]
+  },
+  "src/modules/demo/global.js": {
+   "lignes": 1113,
+   "tranches": [
+    [
+     1,
+     330,
+     "Interrupteurs du Master. nurMaster (sonder.werksreset) l.57. globalDemoAktivieren l.80 : idempotent sur le drapeau durable app:demoglobal, garde demoNeuerSpeicherPruefen (lecteurs du nouveau stockage), une seule photographie en vol. demoWeltFotografieren l.153 : demoRaumLeeren puis copie profonde de BACKUP_KEYS, stammdaten, plan:index/week, chats, fichiers, dossiers Projektierung, photos MA/Dispo, tranches du journal vers demo:*, drapeau sSet app:demoglobal l.263, logEreignis demo_global_an l.264. globalDemoDeaktivieren l.273 : sSet drapeau l.311, logEreignis demo_global_aus l.313. Début de KOMPLETT_LEEREN."
+    ],
+    [
+     330,
+     710,
+     "Liste KOMPLETT_LEEREN (saisies à vider, config gardée), komplettLeerenListe sous demo:werksreset_uk_probleme_1122, LEER_LISTE/LEER_FORM (forme vide par magasin), beideIndizes, GEMISCHTE_BEREICHE = 9. demoRaumLeeren l.557 : met à null tout demo:* atteignable via ersetzenMitLoeschGeste l.573 (écriture absente du grep). werksReset l.619 : refus si démo active, photo des tables (tabellenFotografieren l.665) et du KV (sammleBackup + sicherungAblegen l.670, écritures backup absentes du grep), refus H3 avant destruction, contrôles de plafond du journal, demoRaumLeeren l.710."
+    ],
+    [
+     710,
+     1113,
+     "Suite werksReset : effacement des blobs chat/file/projektierung l.729-734, vidage KOMPLETT_LEEREN par ersetzenMitLoeschGeste ou retrait des cloches en table sous notifications:kv=aus l.737, tranches du journal l.751-764, magasins mixtes réécrits sous h3MischSicher l.769-868, plan vidé l.872-873, RPC werksreset_tabellen l.906 puis divergenz_setzen l.926 en échec, logEreignis werksreset l.938, cloche dispo:chefin l.954. demoNeuerSpeicherPruefen l.1015 (lecture read_from), _demoSpeicherWacheFuerBank, g13PlanungKarte sous planung:globale_demo_sperre. Aucune autre écriture."
+    ]
+   ]
+  },
+  "src/modules/demo/maB3Palette.js": {
+   "lignes": 207,
+   "tranches": [
+    [
+     1,
+     140,
+     "Semis de démonstration DEV (?welt=palette, importé seulement par maB3/seedPalette.maB3.js) : seedTank écrit state:fuelreq l.29 ; umstempeln/mitStempel ré-horodatent state:material l.81 ; seedMaterial crée des articles et mouvements par materialRepository (l.89-130), réécrit state:material directement l.97, 120, 125, 137 (écritures absentes du grep) et pose un fichier SVG l.127. Tout en mode démo."
+    ],
+    [
+     141,
+     207,
+     "fahrzeugMa13 : fiche Führerschein de démo dans state:fuhrpark l.149 + fuhrparkRepository.zuordnen l.150 ; seedWoche : planungRepository.writeWeek/writeIndex l.169-170, matrice de distance l.171, véhicule l.172, Weg-Toleranz l.174 ; seedAlles : setDemo(true), vide state:material l.193, matrice l.201, véhicule l.204. Semis DEV, aucun écran de l'app."
+    ]
+   ]
+  },
+  "src/modules/demo/neuerSpeicher.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "Feuille pure : ALTER_SPEICHER kv, NEUE_SPEICHER_WERTE (dual/tables/storage), neueSpeicherLeser liste les clés read_from pointant vers le nouveau stockage, nurAlterSpeicher, neueSpeicherSatz (message de refus au Master). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/demo/werksResetSicher.js": {
+   "lignes": 69,
+   "tranches": [
+    [
+     1,
+     69,
+     "Règle H3 de la sortie d'usine : WERKSRESET_GEMISCHT (9 magasins mixtes), h3WerksResetVorher lève un refus nommé si l'un n'est pas sûrement lu, h3MischSicher note les magasins non relus, werksResetNichtGelesenText pour l'écran. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/phasec/PhaseCSchirme.jsx": {
+   "lignes": 1074,
+   "tranches": [
+    [
+     1,
+     270,
+     "Hôte des panneaux phase C (Dokument, Akte, Checkliste, Kontrolle). Droits : kannSchreiben = darfSchreiben('dateien') l.105, kannKontrolleVorbereiten (+ sonder.kontrolle_vorbereiten). Lectures TanStack : documents, projets, registre des Akten et compteurs, QM-Freigaben (l.109-157). Grappe et A-Nummer choisie, chaîne de versions, gabarit, einsaetzeVon/empfaengerVon (Schichten du document au plan). Aucune écriture dans cette tranche."
+    ],
+    [
+     270,
+     550,
+     "Gestes d'écriture : akteWaehlen l.286 (aktenRepository.setzen l.292, droit projekte), akteAnlegen l.297 (aktenRepository.konsolidieren l.301, droit akte) qui enchaîne checklisteMitAkte l.345 (dokumentAblage.nachfuehren l.359, sauf sous ln:auf_kommando), entwurfLegen l.397 (nachfuehren l.401), suivi automatique du plan par useEffect l.436 (nachfuehren l.444, sauf dokument:nachfuehren_auf_kommando), punktPruefen l.509 (aktenRepository.punktGeprueft en file l.519, droit checkliste_abzeichnen), calcul kontrollKette/kontrollZeitraum."
+    ],
+    [
+     550,
+     830,
+     "kontrolleVorbereitenGeste l.558 (nachfuehren l.570, période du chantier ou par visite sous qm:kontrolle_je_besuch). Sortie de documents : PDF/aperçu/impression sans écriture (l.615-656), teilenGeste (dokumentAblage.geteilt l.676 si partagé et droit dokument-senden), appSendenGeste (versenden l.695), korrigierenGeste (l.707), zurueckAnManagerGeste (l.729), lnwFreigebenGeste (freigeben l.738 + zurUnterschriftMelden l.743), lnwKorrekturAnfordernGeste (l.747), exportGeste (l.755), signature unterschreiben l.801 (droit par zone), QM-Freigabe freigabeErteilen l.828 (droit qm_freigabe)."
+    ],
+    [
+     830,
+     1074,
+     "freigabeZurueckziehen l.831. Rendu : état vide motivé ; branche DOKUMENT (DokumentAnsicht avec exportieren l.885, zustand l.912, rueckgabe l.913, versionAnlegen l.914, archivieren l.915) ; AKTE (AkteAnsicht) ; CHECKLISTE (choix d'A-Nummer, gestes passés sous leur droit l.970-975) ; KONTROLLE (onVorbereiten l.1027, kontrolleErfassungSpeichern + saveFile photos l.1027, zustand/rueckgabe/versionAnlegen/archivieren l.1057-1060, freigabe)."
+    ]
+   ]
+  },
+  "src/modules/phasec/PhaseCTor.jsx": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Tourniquet toujours monté : s'abonne à phaseCHostSetzen, signale l'écran ouvert à la navigation (ortMelden), monte PhaseCSchirme en chargement paresseux seulement si un écran est demandé. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/phasec/PlanVeraltetLeiste.jsx": {
+   "lignes": 90,
+   "tranches": [
+    [
+     1,
+     90,
+     "Carte « Plan geändert » au bas du Postfach (sous dokument:nachfuehren_auf_kommando) : liste les pièces marquées périmées, bouton « Nach Plan aktualisieren » qui appelle planFolger.nachPlanAktualisieren l.43 (nouvelle version par dokumentAblage, droit dateien l.35). Écriture absente du grep."
+    ]
+   ]
+  },
+  "src/modules/phasec/anker.js": {
+   "lignes": 439,
+   "tranches": [
+    [
+     1,
+     220,
+     "Registre des ancres data-anker et recettes des écrans Akte et Dokument-Ansicht (zones, gestes, nachGeste). Données pures, aucune écriture."
+    ],
+    [
+     221,
+     439,
+     "Suite du registre : Checkliste, Kontrolle vorbereiten, LNW-Vorbereitung, Kunden, hôte phasec ; PHASEC_ANKER (Map à plat) et schirmVonAnker. Données pures, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/phasec/escape.js": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     71,
+     "Échap ferme le panneau (escapeSchliesst pur : ignore champs de saisie, pad de signature ouvert, autre modale au-dessus) ; usePanelEscape pose l'écouteur keydown. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/phasec/freigabeSperre.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Clé ui:qm_freigabe_sperre : gesperrteGeste rend la promesse en cours au lieu de rappeler la porte (anti double clic) ; AUS = appel direct. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/phasec/gruppe.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "gruppeAusBaustelleKey : de la clé de Kasten à la grappe du chantier (akteSchluessel : nom, A-Nr., Projekt-Nr., jamais le Kunde) via baustellenRegister aplati. Pur."
+    ]
+   ]
+  },
+  "src/modules/phasec/planVeraltetSicht.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "PVL_ZEIGEN = 3 et pvlSicht : repli de la liste « Plan geändert ». Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/pwa/bfcachePruefung.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "pagehideWache sous pwa:update_pruefung_bfcache_1206 : garde la vérification reg.update() du worker à l'entrée au bfcache et revérifie au pageshow persisted. Aucune écriture (l.7 est un commentaire)."
+    ]
+   ]
+  },
+  "src/modules/pwa/neue-version.js": {
+   "lignes": 152,
+   "tranches": [
+    [
+     1,
+     69,
+     "Registre en mémoire des saisies en cours (Set laufende, écouteurs) : eingabeBeginnt/Endet, eingabeImDom (champ texte focalisé avec valeur). Les .delete l.29 et l.44 sont des Set en mémoire, aucune écriture."
+    ],
+    [
+     70,
+     152,
+     "Garde d'activité pour la mise à jour automatique : aktivitaetBewachen (écouteurs pointer/keydown/fichier/caméra), ENTWURF_MS 10 min pour un champ tapé (Map getippt, delete l.123 en mémoire), handWarGeradeDa (45 s), saisieOhneHandLaeuft/saisieLaeuftIrgendwo. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/pwa/neueVersion.js": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Sous pwa:neuladen_nur_fremder_build : eigeneMarke lit l'empreinte assets/index-<x>.js de la page, neuladenNoetig ne recharge pas si l'annonce du worker porte la même empreinte. Pur."
+    ]
+   ]
+  },
+  "src/modules/pwa/updateHinweis.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Pastille « App aktualisiert » : vorNeuladenMerken écrit le build en sessionStorage (l.15), hinweisNehmen le relit et l'efface, updateHinweisZeigen pose un div 4 s. Stockage d'onglet seulement."
+    ]
+   ]
+  },
+  "src/modules/pwa/ziehenZumAktualisieren.js": {
+   "lignes": 107,
+   "tranches": [
+    [
+     1,
+     107,
+     "Tirer pour recharger dans l'app installée : istInstalliert, obenAngekommen, ziehenUrteil (seuil 90 px, refus pendant saisie ou hors ligne), installation des écouteurs touch et pastille ; neuladen = location.reload. Aucune écriture de données."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "abschluss.monatSchliessen",
+   "titre_de": "Lohnmonat schließen (Schnappschuss)",
+   "appels": [
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:203",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:334",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:336",
+    "src/modules/abschluss/repository.js:197",
+    "src/modules/abschluss/repository.js:237"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "abschlussRepository.schliessen"
+    },
+    {
+     "art": "kv",
+     "cible": "state:monatsabschluss[<monat>] (status geschlossen, schnappschuss, verlauf)"
+    }
+   ],
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+   "bouton": "🔒 Monat schließen / 🔒 Trotzdem schließen",
+   "declencheur": "clic",
+   "suivants": [
+    "abschluss.monatsbuecherArchivieren",
+    "abschluss.monatOeffnen"
+   ],
+   "profil": "lohn",
+   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:406",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/abschluss/repository.js:246",
+     "quoi": "lohn/lohn_monat_geschlossen",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/abschluss/repository.js:275",
+     "quoi": "lohn_monat_geschlossen → dispo:lohn (+dispo:chefin si lohn:glocken_nur_lohn AUS)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
+     "quoi": "lohn/lohn_ausgleich_vorgemerkt (si ausgleich)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Geste de paie (le Verlauf le range au domaine lohn) : seul l'événement et le point d'entrée sont disséqués. Le serveur ne porte qu'une torWache côté client ; aucune policy SQL propre lue pour state:monatsabschluss."
+  },
+  {
+   "id": "abschluss.monatsbuecherArchivieren",
+   "titre_de": "Monatsbücher aller Abteilungen archivieren",
+   "appels": [
+    "src/modules/abschluss/repository.js:290",
+    "src/modules/abschluss/repository.js:419"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentationRepository.monatArchivieren (state:dokumentationen)"
+    }
+   ],
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 (en fond, après la clôture)",
+   "bouton": null,
+   "declencheur": "geste:abschluss.monatSchliessen",
+   "suivants": [],
+   "profil": "lohn",
+   "droit": "src/modules/abschluss/repository.js:419 (drole = rolle de la clôture, défaut master) ; src/lib/roles.js:1142",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:560",
+     "quoi": "toast d'échec seulement (archivMeldung), aucune cloche",
+     "devrait": false
+    }
+   ],
+   "doutes": "Lancé automatiquement par la clôture, jamais seul ; résultat dit par toast seulement."
+  },
+  {
+   "id": "abschluss.monatOeffnen",
+   "titre_de": "Lohnmonat wieder öffnen",
+   "appels": [
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:242",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:441",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:453",
+    "src/modules/abschluss/repository.js:302",
+    "src/modules/abschluss/repository.js:333",
+    "src/modules/abschluss/repository.js:361"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "abschlussRepository.oeffnen"
+    },
+    {
+     "art": "kv",
+     "cible": "state:monatsabschluss[<monat>] (status offen, wiedergeoeffnetGrund, sicherungVorOeffnenVom)"
+    },
+    {
+     "art": "storage",
+     "cible": "monatOeffnenSicherung (point de restauration lib/backup.js)"
+    }
+   ],
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+   "bouton": "Monat wieder öffnen → Öffnen",
+   "declencheur": "clic",
+   "suivants": [
+    "abschluss.monatSchliessen"
+   ],
+   "profil": "lohn",
+   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:406",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/abschluss/repository.js:364",
+     "quoi": "lohn/lohn_monat_wieder_geoeffnet",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/abschluss/repository.js:381",
+     "quoi": "lohn_monat_wieder_geoeffnet (même id que la clôture, remplace)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Motif obligatoire ; backup avant écriture, son échec n'empêche pas la réouverture (écrit dans le verlauf)."
+  },
+  {
+   "id": "demo.globaleDemoEinschalten",
+   "titre_de": "Globale Demo einschalten",
+   "appels": [
+    "src/modules/diagnose/components/DiagnoseView.jsx:1031",
+    "src/modules/demo/global.js:80",
+    "src/modules/demo/global.js:172",
+    "src/modules/demo/global.js:176",
+    "src/modules/demo/global.js:178",
+    "src/modules/demo/global.js:180",
+    "src/modules/demo/global.js:189",
+    "src/modules/demo/global.js:193",
+    "src/modules/demo/global.js:194",
+    "src/modules/demo/global.js:197",
+    "src/modules/demo/global.js:214",
+    "src/modules/demo/global.js:230",
+    "src/modules/demo/global.js:245",
+    "src/modules/demo/global.js:258",
+    "src/modules/demo/global.js:263",
+    "src/modules/demo/global.js:573"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "demo:<BACKUP_KEYS>, demo:app:stammdaten, demo:plan:*, demo:chat:konv:*, demo:file:*, demo:foto:*, demo:state:eventlog_*"
+    },
+    {
+     "art": "kv",
+     "cible": "app:demoglobal { aktiv: true }"
+    }
+   ],
+   "ecran": "DiagnoseView › carte MASTER-SCHALTER (src/modules/diagnose/components/DiagnoseView.jsx:1113)",
+   "bouton": "Demo einschalten",
+   "declencheur": "clic",
+   "suivants": [
+    "demo.globaleDemoAusschalten"
+   ],
+   "profil": "master",
+   "droit": "src/modules/demo/global.js:57 (nurMaster : rechtOderStandard('sonder.werksreset', rolle, ['master'])) ; src/lib/rechteKatalog.js:152 (sonder.werksreset, standard master)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/demo/global.js:264",
+     "quoi": "system/demo_global_an",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/demo/global.js:263",
+     "quoi": "aucune cloche : les autres profils basculent sans avis",
+     "devrait": true
+    }
+   ],
+   "doutes": "Profil master seul (la chefin est refusée par nurMaster) ; la règle « master seul → chefin » ne s'applique pas puisque la chefin n'a pas le droit. Bloqué si un module lit tables/dual/storage (src/modules/demo/global.js:1027)."
+  },
+  {
+   "id": "demo.globaleDemoAusschalten",
+   "titre_de": "Globale Demo ausschalten",
+   "appels": [
+    "src/modules/diagnose/components/DiagnoseView.jsx:1024",
+    "src/modules/demo/global.js:273",
+    "src/modules/demo/global.js:311"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:demoglobal { aktiv: false }"
+    }
+   ],
+   "ecran": "DiagnoseView › carte MASTER-SCHALTER (src/modules/diagnose/components/DiagnoseView.jsx:1113)",
+   "bouton": "Demo AUSSCHALTEN",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "master",
+   "droit": "src/modules/demo/global.js:57 (nurMaster : rechtOderStandard('sonder.werksreset', rolle, ['master'])) ; src/lib/rechteKatalog.js:152 (sonder.werksreset, standard master)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/demo/global.js:313",
+     "quoi": "system/demo_global_aus",
+     "devrait": false
+    }
+   ],
+   "doutes": "L'espace demo: reste en place jusqu'au prochain allumage."
+  },
+  {
+   "id": "demo.werksReset",
+   "titre_de": "Werksreset (Sortie d'usine)",
+   "appels": [
+    "src/modules/diagnose/components/DiagnoseView.jsx:1091",
+    "src/modules/demo/global.js:619",
+    "src/modules/demo/global.js:665",
+    "src/modules/demo/global.js:670",
+    "src/modules/demo/global.js:710",
+    "src/modules/demo/global.js:729",
+    "src/modules/demo/global.js:733",
+    "src/modules/demo/global.js:734",
+    "src/modules/demo/global.js:737",
+    "src/modules/demo/global.js:751",
+    "src/modules/demo/global.js:752",
+    "src/modules/demo/global.js:763",
+    "src/modules/demo/global.js:764",
+    "src/modules/demo/global.js:769",
+    "src/modules/demo/global.js:773",
+    "src/modules/demo/global.js:786",
+    "src/modules/demo/global.js:792",
+    "src/modules/demo/global.js:817",
+    "src/modules/demo/global.js:846",
+    "src/modules/demo/global.js:854",
+    "src/modules/demo/global.js:858",
+    "src/modules/demo/global.js:868",
+    "src/modules/demo/global.js:872",
+    "src/modules/demo/global.js:873",
+    "src/modules/demo/global.js:906",
+    "src/modules/demo/global.js:926"
+   ],
+   "ecrit": [
+    {
+     "art": "storage",
+     "cible": "backup:werksreset:latest + photo des tables (tabellenFotografieren)"
+    },
+    {
+     "art": "kv",
+     "cible": "chat:konv:*, file:*, projektierung:dossier:* → null ; KOMPLETT_LEEREN → forme vide ; magasins mixtes (material, fuhrpark, verwaltung, statistik, dokumentationen, finanzen, fuelreq, unterkunft, koordination) ; plan:week:*, plan:index"
+    },
+    {
+     "art": "rpc",
+     "cible": "werksreset_tabellen"
+    },
+    {
+     "art": "rpc",
+     "cible": "divergenz_setzen (en échec)"
+    },
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.zurueckziehenAlle (sous notifications:kv=aus)"
+    }
+   ],
+   "ecran": "DiagnoseView › carte MASTER-SCHALTER (src/modules/diagnose/components/DiagnoseView.jsx:1113) (carte Sortie d'usine, frage mot WERKSRESET + motif)",
+   "bouton": "Werksreset ausführen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "master",
+   "droit": "src/modules/demo/global.js:57 (nurMaster : rechtOderStandard('sonder.werksreset', rolle, ['master'])) ; src/lib/rechteKatalog.js:152 (sonder.werksreset, standard master)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/demo/global.js:938",
+     "quoi": "system/werksreset",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/demo/global.js:954",
+     "quoi": "werksreset → dispo:chefin",
+     "devrait": false
+    }
+   ],
+   "doutes": "Refusé pendant la démo globale (src/modules/demo/global.js:651). Le motif n'est exigé qu'à l'écran."
+  },
+  {
+   "id": "phasec.akteAnlegen",
+   "titre_de": "Akte anlegen",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:297",
+    "src/modules/phasec/PhaseCSchirme.jsx:301",
+    "src/modules/phasec/PhaseCSchirme.jsx:973"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "aktenRepository.konsolidieren (state:akten, compteur akte|<année>)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste (src/modules/phasec/PhaseCSchirme.jsx:961)",
+   "bouton": "Akte anlegen",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.checklisteMitAkteErzeugen",
+    "phasec.akteWaehlen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1586 (akte : tous sauf qm) ; garde écran kannAkteAnlegen src/modules/phasec/PhaseCSchirme.jsx:281",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Droit ouvert à 15 profils : einsatzleiter retenu comme tenant du chantier. La trace Verlauf est dans la porte (non lue)."
+  },
+  {
+   "id": "phasec.checklisteMitAkteErzeugen",
+   "titre_de": "Checkliste mit der Akte erzeugen",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:327",
+    "src/modules/phasec/PhaseCSchirme.jsx:345",
+    "src/modules/phasec/PhaseCSchirme.jsx:359"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.nachfuehren (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste",
+   "bouton": null,
+   "declencheur": "geste:phasec.akteAnlegen",
+   "suivants": [
+    "phasec.checklisteNachfuehren",
+    "phasec.punktAbzeichnen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PhaseCSchirme.jsx:327",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Ne part pas sous ln:auf_kommando (src/modules/phasec/PhaseCSchirme.jsx:346) ni sans A-Nummer."
+  },
+  {
+   "id": "phasec.checklisteEntwurfLegen",
+   "titre_de": "Checkliste-Entwurf ins Baustellen-Postfach legen",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:397",
+    "src/modules/phasec/PhaseCSchirme.jsx:401",
+    "src/modules/phasec/PhaseCSchirme.jsx:975"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.nachfuehren (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste",
+   "bouton": "Entwurf in das Baustellen-Postfach legen / Neue Version aus dem aktuellen Plan erzeugen",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.punktAbzeichnen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; src/modules/phasec/PhaseCSchirme.jsx:383",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.checklisteNachfuehren",
+   "titre_de": "Checkliste dem Wochenplan nachführen",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:436",
+    "src/modules/phasec/PhaseCSchirme.jsx:444"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.nachfuehren (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste (écran ouvert)",
+   "bouton": null,
+   "declencheur": "événement:plan plus récent que la dernière version (nachfuehrEntscheid) pendant que la Checkliste est ouverte",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde checklisteNachfuehrBereit({ darf: kannEntwurfLegen }) src/modules/phasec/PhaseCSchirme.jsx:437",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Automatique mais seulement tant que l'écran est ouvert chez un profil dateien ; éteint sous dokument:nachfuehren_auf_kommando."
+  },
+  {
+   "id": "phasec.nachPlanAktualisieren",
+   "titre_de": "Dokument nach Plan aktualisieren",
+   "appels": [
+    "src/modules/phasec/PlanVeraltetLeiste.jsx:37",
+    "src/modules/phasec/PlanVeraltetLeiste.jsx:43",
+    "src/modules/phasec/PlanVeraltetLeiste.jsx:78"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planFolger.nachPlanAktualisieren → dokumentAblage (nouvelle version)"
+    }
+   ],
+   "ecran": "PlanVeraltetLeiste (bas du Postfach, src/legacy/App.jsx:5937)",
+   "bouton": "Nach Plan aktualisieren",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PlanVeraltetLeiste.jsx:35",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "N'existe que sous dokument:nachfuehren_auf_kommando AN."
+  },
+  {
+   "id": "phasec.akteWaehlen",
+   "titre_de": "Akte für die Baustelle wählen",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:286",
+    "src/modules/phasec/PhaseCSchirme.jsx:292",
+    "src/modules/phasec/PhaseCSchirme.jsx:974"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "aktenRepository.setzen (state:akten)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste",
+   "bouton": "Akte wählen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1574 (projekte : master, chefin, statistiker, projektmanager) ; garde src/modules/phasec/PhaseCSchirme.jsx:974",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Trace Verlauf avec motif « Akte … gewählt » posée par la porte."
+  },
+  {
+   "id": "phasec.punktAbzeichnen",
+   "titre_de": "Checklisten-Punkt abzeichnen",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:509",
+    "src/modules/phasec/PhaseCSchirme.jsx:519",
+    "src/modules/phasec/PhaseCSchirme.jsx:972"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "aktenRepository.punktGeprueft (state:akten.pruefungen)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste",
+   "bouton": "OK (case de la Checkliste)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1575 (checkliste_abzeichnen : master, chefin, statistiker, projektmanager, qm, einsatzleiter, material) ; garde src/modules/phasec/PhaseCSchirme.jsx:494",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "einsatzleiter",
+    "projektmanager"
+   ],
+   "signaux": [],
+   "doutes": "Refusé sans Akte (OK_OHNE_AKTE)."
+  },
+  {
+   "id": "phasec.qmFreigabeErteilen",
+   "titre_de": "QM-Freigabe des Kontrollbogens erteilen",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:828",
+    "src/modules/phasec/PhaseCSchirme.jsx:1054"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "qmFreigabeRepository.freigabeErteilen"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Kontrolle vorbereiten",
+   "bouton": "Freigeben",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.kontrolleVorbereiten"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm) ; garde src/modules/phasec/PhaseCSchirme.jsx:817",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.qmFreigabeZurueckziehen",
+   "titre_de": "QM-Freigabe zurückziehen",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:831",
+    "src/modules/phasec/PhaseCSchirme.jsx:1055"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "qmFreigabeRepository.freigabeZurueckziehen"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Kontrolle vorbereiten",
+   "bouton": "Freigabe zurückziehen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1608 ; garde src/modules/phasec/PhaseCSchirme.jsx:817",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter"
+   ],
+   "signaux": [],
+   "doutes": "Motif obligatoire (écran)."
+  },
+  {
+   "id": "phasec.kontrolleVorbereiten",
+   "titre_de": "Baustellenkontrolle vorbereiten",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:558",
+    "src/modules/phasec/PhaseCSchirme.jsx:570",
+    "src/modules/phasec/PhaseCSchirme.jsx:1027"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.nachfuehren (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Kontrolle vorbereiten",
+   "bouton": "Kontrollbogen vorbereiten",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.kontrolleErfassen",
+    "phasec.dokumentInAppSenden"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/rechteKatalog.js:163 (sonder.kontrolle_vorbereiten : master, einsatzleiter, qm, projektmanager) ou src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PhaseCSchirme.jsx:105",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "einsatzleiter",
+    "projektmanager"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.kontrolleErfassen",
+   "titre_de": "Kontrolle in der App erfassen (Bewertungen, Mängel, Fotos)",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:1027"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "kontrolleErfassungSpeichern → dokumentAblage + nichtkonformitaetenRepository (Mängel)"
+    },
+    {
+     "art": "storage",
+     "cible": "saveFile kontrolle-<ts> (photos)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Kontrolle vorbereiten › In der App ausfüllen",
+   "bouton": "In der App ausfüllen → Speichern",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1608 (qm_freigabe) ou src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PhaseCSchirme.jsx:1027",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter"
+   ],
+   "signaux": [],
+   "doutes": "Mängel datés au registre NK : suite vers le module audit (hors lot)."
+  },
+  {
+   "id": "phasec.dokumentInAppSenden",
+   "titre_de": "Dokument in der App senden",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:681",
+    "src/modules/phasec/PhaseCSchirme.jsx:695",
+    "src/modules/phasec/PhaseCSchirme.jsx:892",
+    "src/modules/phasec/PhaseCSchirme.jsx:1043"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.versenden (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle",
+   "bouton": "In der App senden",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.dokumentUnterschreiben"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1594 (dokument-senden : tous sauf qm) ; garde src/modules/phasec/PhaseCSchirme.jsx:601",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/phasec/PhaseCSchirme.jsx:695",
+     "quoi": "cloche à chaque destinataire, posée par la porte versenden",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.dokumentTeilenVermerken",
+   "titre_de": "Teilen eines Dokuments vermerken",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:657",
+    "src/modules/phasec/PhaseCSchirme.jsx:676",
+    "src/modules/phasec/PhaseCSchirme.jsx:891"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.geteilt (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+   "bouton": "WhatsApp / Teilen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1594 ; garde src/modules/phasec/PhaseCSchirme.jsx:675",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Le partage lui-même sort de l'app ; seul le constat est écrit."
+  },
+  {
+   "id": "phasec.dokumentUnterschreiben",
+   "titre_de": "Dokument in der App unterschreiben",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:794",
+    "src/modules/phasec/PhaseCSchirme.jsx:801",
+    "src/modules/phasec/PhaseCSchirme.jsx:904",
+    "src/modules/phasec/PhaseCSchirme.jsx:1050"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.unterschreiben (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle › zone de signature",
+   "bouton": "Unterschreiben",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.lnZurueckAnManager"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "aucun domaine de la matrice : droit par zone darfZoneUnterschreiben src/modules/phasec/PhaseCSchirme.jsx:793 ; refus si version dépassée src/modules/phasec/PhaseCSchirme.jsx:798",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Le signataire réel dépend de la zone (Sakra, SA, Kontrolleur, client) ; einsatzleiter retenu comme profil de l'hôte Dispo."
+  },
+  {
+   "id": "phasec.lnZurueckAnManager",
+   "titre_de": "Unterschriebenen LN an den Manager zurückgeben",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:725",
+    "src/modules/phasec/PhaseCSchirme.jsx:729",
+    "src/modules/phasec/PhaseCSchirme.jsx:901"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.anManagerZurueck (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+   "bouton": "An Leistungsnachweis-Manager zurück",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.lnwFreigeben"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "aucun domaine : la porte vérifie la signature (src/modules/phasec/PhaseCSchirme.jsx:722)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.lnwFreigeben",
+   "titre_de": "LNW zur Unterschrift freigeben",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:736",
+    "src/modules/phasec/PhaseCSchirme.jsx:738",
+    "src/modules/phasec/PhaseCSchirme.jsx:907"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.freigeben (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+   "bouton": "Freigeben",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.dokumentInAppSenden"
+   ],
+   "profil": "lnb",
+   "droit": "porte dokumentAblage.freigeben (garde interne) ; src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/phasec/PhaseCSchirme.jsx:743",
+     "quoi": "zurUnterschriftMelden → destinataires de la Fassung",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.lnwKorrekturAnfordern",
+   "titre_de": "Korrektur eines LNW anfordern",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:746",
+    "src/modules/phasec/PhaseCSchirme.jsx:747",
+    "src/modules/phasec/PhaseCSchirme.jsx:908"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.korrekturAnfordern (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+   "bouton": "Korrektur anfordern",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.dokumentKorrigieren"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "porte dokumentAblage.korrekturAnfordern (aucun domaine lu à l'écran, src/modules/phasec/PhaseCSchirme.jsx:747)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Aucune cloche vers le LN-Manager vue ici."
+  },
+  {
+   "id": "phasec.dokumentKorrigieren",
+   "titre_de": "Leistungsnachweis von Hand korrigieren",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:703",
+    "src/modules/phasec/PhaseCSchirme.jsx:707",
+    "src/modules/phasec/PhaseCSchirme.jsx:898"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.korrigieren (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+   "bouton": "Korrigieren",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.lnwFreigeben"
+   ],
+   "profil": "lnb",
+   "droit": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) (jugé par la porte, src/modules/phasec/PhaseCSchirme.jsx:700)",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.dokumentExportieren",
+   "titre_de": "Dokument exportieren (ablegen)",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:751",
+    "src/modules/phasec/PhaseCSchirme.jsx:755",
+    "src/modules/phasec/PhaseCSchirme.jsx:885",
+    "src/modules/phasec/PhaseCSchirme.jsx:1035"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.exportieren (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle",
+   "bouton": "Export / PDF ablegen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.dokumentZustandSetzen",
+   "titre_de": "Zustand eines Dokuments setzen (versendet, unterschrieben, abgelehnt)",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:912",
+    "src/modules/phasec/PhaseCSchirme.jsx:1057"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.zustand (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle",
+   "bouton": "Versendet / Unterschrieben / Abgelehnt",
+   "declencheur": "clic",
+   "suivants": [
+    "phasec.dokumentNeueVersion"
+   ],
+   "profil": "lnb",
+   "droit": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.dokumentRueckgabe",
+   "titre_de": "Unterschriebene Rückgabe ablegen",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:913",
+    "src/modules/phasec/PhaseCSchirme.jsx:1058"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.rueckgabe (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle",
+   "bouton": "Rückgabe wählen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.dokumentNeueVersion",
+   "titre_de": "Neue Version eines Dokuments anlegen",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:914",
+    "src/modules/phasec/PhaseCSchirme.jsx:1059"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.versionAnlegen (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle",
+   "bouton": "Neue Version",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "lnb",
+   "droit": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "phasec.dokumentArchivieren",
+   "titre_de": "Leistungsnachweis archivieren",
+   "appels": [
+    "src/modules/phasec/PhaseCSchirme.jsx:915",
+    "src/modules/phasec/PhaseCSchirme.jsx:1060"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentAblage.archivieren (state:dokumente)"
+    }
+   ],
+   "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle",
+   "bouton": "Archivieren",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1620 (dokument_archivieren : master, chefin) ; garde src/modules/phasec/PhaseCSchirme.jsx:605",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D4.abschluss.monatSchliessen",
+   "titre_de": "Lohnmonat prüfen und schließen",
+   "schritte": [
+    {
+     "geste": "abschluss.monatSchliessen",
+     "profil": "lohn",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "auto": "Lohn — à disséquer après décision de la Chefin"
+    },
+    {
+     "geste": "abschluss.monatsbuecherArchivieren",
+     "profil": "lohn",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)",
+     "stufen": {
+      "1": "signaler « Monatsbücher prêts à archiver » après la clôture",
+      "2": "proposer l'archivage",
+      "3": "archiver après Ja",
+      "4": "archiver seul à la clôture (aujourd'hui toujours)",
+      "5": "apprendre quelles Abteilungen échouent et relancer"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "src/modules/abschluss/repository.js:290 (s'exécute à chaque clôture, sans lire de niveau)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.abschluss.monatOeffnen"
+   ],
+   "weiter_extern": [
+    "Dokumentationen : dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js)",
+    "Lohn-Monat : la paie lit le verrou (istGeschlossen) — hors dissection"
+   ],
+   "ereignis": {
+    "art": "frist",
+    "quoi": "fin du mois calendaire (abschliessbarAb = 1er du mois suivant) + points de abschlussPruefung à zéro",
+    "ou": "src/modules/abschluss/logic.js:621"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:326)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "lohn_monat_geschlossen",
+     "ou": "src/modules/abschluss/repository.js:275",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "lohn_monat_geschlossen",
+     "ou": "src/modules/abschluss/repository.js:246",
+     "soll": false
+    },
+    {
+     "art": "kv",
+     "typ": "state:monatsabschluss",
+     "ou": "src/modules/abschluss/repository.js:237",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:monatsabschluss[<monat>].status = geschlossen (src/modules/abschluss/repository.js:237) ; les gardes istGeschlossen (src/modules/abschluss/repository.js:395) verrouillent ensuite le mois",
+   "domaene": "lohn",
+   "regler": {
+    "wo": [
+     "src/lib/roles.js:1142 (droit abschluss réglable par schreibRechte)",
+     "src/modules/abschluss/repository.js:461 (abschluss.laufender_monat_zu)",
+     "src/modules/abschluss/repository.js:449 (abschluss.erzwungen_mit_notiz)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre : clôture humaine (paie) ; l'archivage suit dans la même exécution, sans niveau",
+   "schutz": [
+    {
+     "ou": "src/modules/abschluss/repository.js:73",
+     "plafond": "paie 0 (humain seul)",
+     "quoi": "rolleFehler : rôle obligatoire et darfSchreiben('abschluss')"
+    },
+    {
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:185",
+     "plafond": "garde-fou 1",
+     "quoi": "frage() avec mot SCHLIESSEN, motif si erzwungen"
+    }
+   ],
+   "trous": [
+    "Aucune détection de « mois clôturable » : ni cron ni signal ; brancher un cron mensuel sur abschlussPruefung (pur, src/modules/abschluss/logic.js:118) qui sonne dispo:lohn.",
+    "Monatsbücher archivés sans réglage de niveau (src/modules/abschluss/repository.js:290) : Regler ohne Wirkung."
+   ],
+   "alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "D4.abschluss.monatOeffnen",
+   "titre_de": "Lohnmonat mit Grund wieder öffnen",
+   "schritte": [
+    {
+     "geste": "abschluss.monatOeffnen",
+     "profil": "lohn",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "auto": "Lohn — à disséquer après décision de la Chefin"
+    }
+   ],
+   "weiter": [
+    "D4.abschluss.monatSchliessen"
+   ],
+   "weiter_extern": [
+    "Lohn / Durchführung / Zeitbefund : les corrections du mois redeviennent possibles (hors dissection)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Bitte de correction d'un mois clos (bouton « Monat wieder öffnen »)",
+    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:441"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "un refus 42501 « Monat … ist abgeschlossen » (monatZuKlartext.js:36) pourrait poser une demande de réouverture à dispo:lohn"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "lohn_monat_wieder_geoeffnet",
+     "ou": "src/modules/abschluss/repository.js:381",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "lohn_monat_wieder_geoeffnet",
+     "ou": "src/modules/abschluss/repository.js:364",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:monatsabschluss[<monat>].status = offen (src/modules/abschluss/repository.js:361)",
+   "domaene": "lohn",
+   "regler": {
+    "wo": [
+     "src/lib/roles.js:1142"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre (paie, humaine)",
+   "schutz": [
+    {
+     "ou": "src/modules/abschluss/repository.js:308",
+     "plafond": "paie 0",
+     "quoi": "motif obligatoire, backup avant (src/modules/abschluss/repository.js:333)"
+    }
+   ],
+   "trous": [
+    "Après réouverture, rien ne rappelle de refermer le mois : brancher un rappel (frist) vers D4.abschluss.monatSchliessen."
+   ],
+   "alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "D4.demo.globaleDemo",
+   "titre_de": "Globale Demo ein- und ausschalten",
+   "schritte": [
+    {
+     "geste": "demo.globaleDemoEinschalten",
+     "profil": "master",
+     "ecran": "DiagnoseView › carte MASTER-SCHALTER (src/modules/diagnose/components/DiagnoseView.jsx:1113)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "app:demoglobal (src/modules/demo/global.js:62) et la carte read_from (src/modules/demo/global.js:1015)",
+      "schwelle": "demande de démonstration/formation datée ET nurAlterSpeicher(read_from) vrai",
+      "sichtbar": "ligne Verlauf system + bandeau Demo à l'écran Diagnose",
+      "zurueck": "src/modules/demo/global.js:273 (globalDemoDeaktivieren)"
+     },
+     "stufen": {
+      "1": "signaler qu'une démo est planifiée",
+      "2": "proposer d'allumer la démo à l'heure prévue",
+      "3": "allumer après Ja du Master",
+      "4": "allumer seul à l'heure prévue, opposition jusqu'au début",
+      "5": "apprendre les créneaux de démo habituels"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    },
+    {
+     "geste": "demo.globaleDemoAusschalten",
+     "profil": "master",
+     "ecran": "DiagnoseView › carte MASTER-SCHALTER (src/modules/diagnose/components/DiagnoseView.jsx:1113)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "app:demoglobal (src/modules/demo/global.js:62) et la carte read_from (src/modules/demo/global.js:1015)",
+      "schwelle": "fin du créneau de démo atteinte",
+      "sichtbar": "ligne Verlauf system + bandeau Demo à l'écran Diagnose",
+      "zurueck": "src/modules/demo/global.js:273 (globalDemoDeaktivieren)"
+     },
+     "stufen": {
+      "1": "rappeler que la démo tourne encore",
+      "2": "proposer de l'éteindre",
+      "3": "éteindre après Ja",
+      "4": "éteindre seul à la fin du créneau",
+      "5": "apprendre la durée usuelle"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "tous les navigateurs basculent vers demo:* (storage.js setGlobalDemo, temps réel + boot)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "clic « Demo einschalten » à l'écran Diagnose",
+    "ou": "src/modules/diagnose/components/DiagnoseView.jsx:1113"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun créneau de démo n'existe dans les données ; il faudrait un réglage « Demo-Termin » lu par un cron"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "demo_global_an/aus",
+     "ou": "src/modules/demo/global.js:264",
+     "soll": false
+    },
+    {
+     "art": "kv",
+     "typ": "app:demoglobal",
+     "ou": "src/modules/demo/global.js:263",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "demo_global_an",
+     "ou": "src/modules/demo/global.js:263",
+     "soll": true
+    }
+   ],
+   "endSignal": "app:demoglobal.aktiv = false (src/modules/demo/global.js:311)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/lib/rechteKatalog.js:152 (sonder.werksreset)",
+     "src/modules/demo/global.js:1104 (planung:globale_demo_sperre)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre (geste manuel du Master)",
+   "schutz": [
+    {
+     "ou": "src/modules/demo/global.js:1027",
+     "plafond": "garde-fou 1",
+     "quoi": "refus si un module lit le nouveau stockage"
+    }
+   ],
+   "trous": [
+    "Aucun niveau d'autonomie ne porte sur la démo : Regler ohne Wirkung pour les deux pas.",
+    "Les autres profils ne reçoivent aucune cloche en basculant : brancher un avis dispo:* à l'allumage."
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.demo.werksReset",
+   "titre_de": "Werksreset ausführen",
+   "schritte": [
+    {
+     "geste": "demo.werksReset",
+     "profil": "master",
+     "ecran": "DiagnoseView › carte MASTER-SCHALTER (src/modules/diagnose/components/DiagnoseView.jsx:1113)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "globalDemoStatus (src/modules/demo/global.js:650), lecture sûre des 9 magasins mixtes (src/modules/demo/werksResetSicher.js:47)",
+      "schwelle": "décision explicite de mise en service (passage recette → exploitation) ; jamais sans motif",
+      "sichtbar": "Verlauf system/werksreset + cloche dispo:chefin",
+      "zurueck": "src/lib/backup.js:1045 (restauration du backup:werksreset:latest, Master)"
+     },
+     "stufen": {
+      "1": "signaler que la maison contient des données de test",
+      "2": "proposer la sortie d'usine avec la liste de ce qui part",
+      "3": "exécuter après Ja du Master avec motif",
+      "4": "non souhaitable seul (geste irréversible au second étage) — plafond 3",
+      "5": "aucun apprentissage pertinent"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "clic « Werksreset ausführen » (mot WERKSRESET + motif)",
+    "ou": "src/modules/diagnose/components/DiagnoseView.jsx:1076"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun événement métier ; seul un passage de phase (recette → exploitation) le justifierait"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "werksreset",
+     "ou": "src/modules/demo/global.js:938",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "werksreset",
+     "ou": "src/modules/demo/global.js:954",
+     "soll": false
+    },
+    {
+     "art": "rpc",
+     "typ": "werksreset_tabellen",
+     "ou": "src/modules/demo/global.js:906",
+     "soll": false
+    }
+   ],
+   "endSignal": "Verlauf system/werksreset, seule entrée du journal neuf (src/modules/demo/global.js:938)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/lib/rechteKatalog.js:152",
+     "src/modules/demo/global.js:480 (demo:werksreset_uk_probleme_1122)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/demo/werksResetSicher.js:47",
+     "plafond": "garde-fou 1",
+     "quoi": "refus avant destruction si un magasin mixte n'est pas sûrement lu"
+    },
+    {
+     "ou": "src/modules/demo/global.js:651",
+     "plafond": "garde-fou 1",
+     "quoi": "refus pendant la démo globale"
+    }
+   ],
+   "trous": [
+    "Ablauf terminal sans suite ; aucun niveau lu (Regler ohne Wirkung)."
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.phasec.akteUndCheckliste",
+   "titre_de": "Akte anlegen und Baustellen-Checkliste führen",
+   "schritte": [
+    {
+     "geste": "phasec.akteAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "plan (weeks) + registre state:akten (src/modules/phasec/PhaseCSchirme.jsx:141)",
+      "schwelle": "nouvelle grappe de chantier au plan sans Akte (akteSchluessel : nom/A-Nr./Projekt-Nr.) et non ambiguë",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "fehlt (aucune suppression d'Akte vue)"
+     },
+     "stufen": {
+      "1": "signaler « chantier sans Akte »",
+      "2": "proposer de créer l'Akte",
+      "3": "créer après Ja",
+      "4": "créer seul à la première Schicht planifiée, sauf ambiguïté (mehrdeutig)",
+      "5": "apprendre les regroupements de chantiers"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    },
+    {
+     "geste": "phasec.checklisteMitAkteErzeugen",
+     "profil": "einsatzleiter",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/phasec/PhaseCSchirme.jsx:327 (enchaîné par akteAnlegen)",
+     "stufen": {
+      "1": "signaler la Checkliste manquante",
+      "2": "proposer de la créer",
+      "3": "créer après Ja",
+      "4": "créer seule avec l'Akte (aujourd'hui toujours, sauf ln:auf_kommando)",
+      "5": "apprendre la période usuelle"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "src/modules/phasec/PhaseCSchirme.jsx:359 (toujours, sans lire de niveau ; coupé seulement par ln:auf_kommando src/modules/phasec/PhaseCSchirme.jsx:346)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    },
+    {
+     "geste": "phasec.checklisteEntwurfLegen",
+     "profil": "einsatzleiter",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "plan + chaîne de la Checkliste (src/modules/phasec/PhaseCSchirme.jsx:384)",
+      "schwelle": "plan modifié depuis la dernière version (nachfuehrEntscheid)",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "versions conservées : on rouvre une version (src/modules/phasec/PhaseCSchirme.jsx:914)"
+     },
+     "stufen": {
+      "1": "signaler « plan changé »",
+      "2": "proposer une nouvelle version",
+      "3": "créer après Ja",
+      "4": "créer seule (c'est le pas 4)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    },
+    {
+     "geste": "phasec.checklisteNachfuehren",
+     "profil": "einsatzleiter",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste",
+     "auto": "automatisch",
+     "teile": [
+      [
+       "phasec.checklisteNachfuehren"
+      ],
+      [
+       "phasec.nachPlanAktualisieren"
+      ]
+     ],
+     "auto_beleg": "src/modules/phasec/PhaseCSchirme.jsx:436 (useEffect, écran ouvert)",
+     "stufen": {
+      "1": "marquer la pièce « Plan geändert » (planVeraltet)",
+      "2": "proposer « Nach Plan aktualisieren »",
+      "3": "réécrire après Ja (PlanVeraltetLeiste)",
+      "4": "réécrire seul à chaque changement du plan",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/phasec/PlanVeraltetLeiste.jsx:34 (sous dokument:nachfuehren_auf_kommando : liste des pièces marquées)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "src/modules/phasec/PlanVeraltetLeiste.jsx:43 (bouton, même interrupteur)",
+      "4": "src/modules/phasec/PhaseCSchirme.jsx:444 (interrupteur AUS ; seulement écran ouvert)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.phasec.akteWaehlen",
+    "D4.phasec.checklistePruefen"
+   ],
+   "weiter_extern": [
+    "AkteAnsicht (src/modules/projekte/components/AkteAnsicht.jsx) : audit-probe, fin de chantier"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "ouverture de la Checkliste d'un Kasten du Wochenplan (phaseCOeffnen)",
+    "ou": "src/modules/phasec/PhaseCTor.jsx:32"
+   },
+   "erkennung": {
+    "heute": "src/modules/phasec/PhaseCSchirme.jsx:436 (suivi du plan, seulement écran ouvert)",
+    "brancher": "un trigger serveur sur plan_woche / plan:week:* qui détecte une grappe sans Akte et un plan plus récent que la Checkliste"
+   },
+   "signal_aus": [
+    {
+     "art": "event",
+     "typ": "toast « Checkliste dem Wochenplan nachgeführt »",
+     "ou": "src/modules/phasec/PhaseCSchirme.jsx:450",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "Checkliste prête à contrôler → QM",
+     "ou": "src/modules/phasec/PhaseCSchirme.jsx:365",
+     "soll": true
+    }
+   ],
+   "endSignal": "version de Checkliste dans state:dokumente (dokumentAblage.nachfuehren src/modules/phasec/PhaseCSchirme.jsx:359)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "src/modules/phasec/PhaseCSchirme.jsx:346 (ln:auf_kommando)",
+     "src/modules/phasec/PhaseCSchirme.jsx:437 (dokument:nachfuehren_auf_kommando)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre côté niveau ; le contrôle QM attend l'ouverture de l'écran",
+   "schutz": [
+    {
+     "ou": "src/modules/phasec/PhaseCSchirme.jsx:304",
+     "plafond": "garde-fou 1",
+     "quoi": "Akte ambiguë : rien n'est fusionné, un humain choisit"
+    }
+   ],
+   "trous": [
+    "Aucune cloche vers le QM quand une Checkliste naît : brancher un signal vers D4.phasec.checklistePruefen.",
+    "Le suivi du plan n'existe que si l'écran est ouvert (src/modules/phasec/PhaseCSchirme.jsx:436)."
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.phasec.akteWaehlen",
+   "titre_de": "Mehrdeutige Akte entscheiden",
+   "schritte": [
+    {
+     "geste": "phasec.akteWaehlen",
+     "profil": "projektmanager",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "registre state:akten + clés akteSchluessel (src/modules/phasec/gruppe.js:29)",
+      "schwelle": "une seule Akte candidate porte la même A-Nr. ou Projekt-Nr.",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler l'ambiguïté (aujourd'hui toast src/modules/phasec/PhaseCSchirme.jsx:304)",
+      "2": "proposer l'Akte la plus probable",
+      "3": "affecter après Ja",
+      "4": "affecter seul si un seul candidat par A-Nr.",
+      "5": "apprendre des choix passés"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/phasec/PhaseCSchirme.jsx:304 (toast d'ambiguïté à l'Einsatzleiter, sans niveau)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.phasec.checklistePruefen"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "akteAnlegen rend mehrdeutig",
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:303"
+   },
+   "erkennung": {
+    "heute": "src/modules/phasec/PhaseCSchirme.jsx:303",
+    "brancher": "transformer le toast en cloche dispo:projektmanager"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "Akte gewählt (porte setzen)",
+     "ou": "src/modules/phasec/PhaseCSchirme.jsx:292",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:akten mis à jour (src/modules/phasec/PhaseCSchirme.jsx:292)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre : l'ambiguïté n'est dite qu'en toast à l'Einsatzleiter",
+   "schutz": [],
+   "trous": [
+    "L'ambiguïté n'atteint pas le projektmanager : brancher une cloche."
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.phasec.checklistePruefen",
+   "titre_de": "Checkliste abzeichnen",
+   "schritte": [
+    {
+     "geste": "phasec.punktAbzeichnen",
+     "profil": "qm",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:akten.pruefungen (src/modules/phasec/PhaseCSchirme.jsx:498)",
+      "schwelle": "point contrôlé sur place (preuve photo/constat)",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:520 (Prüfung zurückgenommen : même geste à faux)"
+     },
+     "stufen": {
+      "1": "signaler les points non cochés",
+      "2": "proposer de cocher depuis un constat",
+      "3": "cocher après Ja",
+      "4": "non souhaitable seul (signature d'un contrôle humain)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.phasec.kontrolle"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "case OK de la Checkliste",
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:972"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun lecteur ne détecte une Checkliste en attente de contrôle"
+   },
+   "signal_aus": [],
+   "endSignal": null,
+   "domaene": "terrain",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [],
+   "trous": [
+    "Aucun endSignal : une Checkliste entièrement cochée ne déclenche rien ; brancher la Kontrolle ou un avis."
+   ],
+   "alt": [
+    "qualitaet_baustelle"
+   ]
+  },
+  {
+   "id": "D4.phasec.kontrolle",
+   "titre_de": "Baustellenkontrolle freigeben, vorbereiten und erfassen",
+   "schritte": [
+    {
+     "geste": "phasec.qmFreigabeErteilen",
+     "profil": "qm",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Kontrolle",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "phasec.qmFreigabeErteilen"
+      ],
+      [
+       "phasec.qmFreigabeZurueckziehen"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "QM-Freigaben (src/modules/phasec/PhaseCSchirme.jsx:155)",
+      "schwelle": "nouvelle version interne du modèle de Kontrolle non libérée",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:831 (zurückziehen)"
+     },
+     "stufen": {
+      "1": "signaler « modèle non libéré »",
+      "2": "proposer la libération",
+      "3": "libérer après Ja",
+      "4": "non souhaitable seul (acte QM)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    },
+    {
+     "geste": "phasec.kontrolleVorbereiten",
+     "profil": "qm",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Kontrolle",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "kontrollKette (src/modules/phasec/PhaseCSchirme.jsx:528) + kontrollZeitraum (src/modules/phasec/PhaseCSchirme.jsx:544)",
+      "schwelle": "chantier actif sans Kontrolle vivante (kontrollDokument null) ou plan changé",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:1059 (versions)"
+     },
+     "stufen": {
+      "1": "signaler chantier sans Kontrolle",
+      "2": "proposer de préparer le bogen",
+      "3": "préparer après Ja",
+      "4": "préparer seul au premier jour du chantier",
+      "5": "apprendre la fréquence des visites"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    },
+    {
+     "geste": "phasec.kontrolleErfassen",
+     "profil": "qm",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Kontrolle",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "bogen + Mängel",
+      "schwelle": "visite faite (saisie terrain)",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "rappeler la saisie",
+      "2": "proposer la saisie pré-remplie",
+      "3": "enregistrer après Ja",
+      "4": "non souhaitable seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.phasec.dokumentVersand"
+   ],
+   "weiter_extern": [
+    "Mängel → registre des Nichtkonformitäten (src/lib/audit/nichtkonformitaeten.js)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "« Kontrolle vorbereiten » depuis l'Akte",
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:1027"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "cron : chantier actif sans Kontrolle dans sa période"
+   },
+   "signal_aus": [],
+   "endSignal": "bogen dans state:dokumente (src/modules/phasec/PhaseCSchirme.jsx:570)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "src/modules/phasec/PhaseCSchirme.jsx:569 (qm:kontrolle_je_besuch)",
+     "src/modules/phasec/freigabeSperre.js:10 (ui:qm_freigabe_sperre)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/phasec/PhaseCSchirme.jsx:157",
+     "plafond": "garde-fou 1",
+     "quoi": "Freigabe non lue = offen : rien ne part officiellement"
+    }
+   ],
+   "trous": [
+    "Aucune détection de chantier sans Kontrolle."
+   ],
+   "alt": [
+    "qualitaet_baustelle"
+   ]
+  },
+  {
+   "id": "D4.phasec.dokumentVersand",
+   "titre_de": "Dokument senden, teilen und unterschreiben",
+   "schritte": [
+    {
+     "geste": "phasec.dokumentInAppSenden",
+     "profil": "einsatzleiter",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "phasec.dokumentInAppSenden"
+      ],
+      [
+       "phasec.dokumentTeilenVermerken"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "empfaengerVon (src/modules/phasec/PhaseCSchirme.jsx:245)",
+      "schwelle": "document libéré (versandSperre vide) avec destinataires au plan",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler document prêt à envoyer",
+      "2": "proposer l'envoi aux destinataires du plan",
+      "3": "envoyer après Ja",
+      "4": "envoyer seul dès la libération",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    },
+    {
+     "geste": "phasec.dokumentUnterschreiben",
+     "profil": "einsatzleiter",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "zones du gabarit",
+      "schwelle": "signature humaine requise",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "rappeler la zone à signer",
+      "2": "—",
+      "3": "—",
+      "4": "impossible seul (signature)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    },
+    {
+     "geste": "phasec.lnZurueckAnManager",
+     "profil": "einsatzleiter",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "phasec.lnZurueckAnManager"
+      ],
+      [
+       "phasec.lnwKorrekturAnfordern"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "signatures du document",
+      "schwelle": "LN signé reçu par un non-manager",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler LN signé en main",
+      "2": "proposer le renvoi",
+      "3": "renvoyer après Ja",
+      "4": "renvoyer seul à la signature complète",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.phasec.lnBuero"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "document libéré / reçu",
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:743"
+   },
+   "erkennung": {
+    "heute": "src/modules/phasec/PhaseCSchirme.jsx:743 (zurUnterschriftMelden sonne la libération)",
+    "brancher": ""
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "envoi du document",
+     "ou": "src/modules/phasec/PhaseCSchirme.jsx:695",
+     "soll": false
+    }
+   ],
+   "endSignal": "état gesendet / unterschrieben du document (porte dokumentAblage)",
+   "domaene": "ln",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [],
+   "trous": [
+    "Aucun niveau lu."
+   ],
+   "alt": [
+    "einsatz_zur_rechnung"
+   ]
+  },
+  {
+   "id": "D4.phasec.lnBuero",
+   "titre_de": "Leistungsnachweis im Büro freigeben, korrigieren und ablegen",
+   "schritte": [
+    {
+     "geste": "phasec.dokumentKorrigieren",
+     "profil": "lnb",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "korrekturanfragen du document",
+      "schwelle": "demande de correction reçue",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:914 (nouvelle version)"
+     },
+     "stufen": {
+      "1": "signaler la demande",
+      "2": "proposer la correction",
+      "3": "corriger après Ja",
+      "4": "non seul (contenu facturé)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    },
+    {
+     "geste": "phasec.lnwFreigeben",
+     "profil": "lnb",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "dimensions du dossier (vertrauen.js)",
+      "schwelle": "quatre vérifications de la porte freigeben vertes",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:707 (une correction retire la Freigabe)"
+     },
+     "stufen": {
+      "1": "signaler prêt à libérer",
+      "2": "proposer",
+      "3": "libérer après Ja",
+      "4": "libérer seul quand les quatre vérifications passent",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    },
+    {
+     "geste": "phasec.dokumentZustandSetzen",
+     "profil": "lnb",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "phasec.dokumentZustandSetzen"
+      ],
+      [
+       "phasec.dokumentRueckgabe"
+      ],
+      [
+       "phasec.dokumentNeueVersion"
+      ],
+      [
+       "phasec.dokumentExportieren"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "rueckgabe du document",
+      "schwelle": "retour signé déposé",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "src/modules/phasec/PhaseCSchirme.jsx:914"
+     },
+     "stufen": {
+      "1": "signaler",
+      "2": "proposer l'état",
+      "3": "poser après Ja",
+      "4": "poser seul au dépôt du retour signé",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.phasec.dokumentArchiv",
+    "D4.phasec.dokumentVersand"
+   ],
+   "weiter_extern": [
+    "module ln (facturation)"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "LN rendu au manager / demande de correction",
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:729"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "cloche vers lnb à anManagerZurueck et korrekturAnfordern"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "zur Unterschrift",
+     "ou": "src/modules/phasec/PhaseCSchirme.jsx:743",
+     "soll": false
+    }
+   ],
+   "endSignal": "LN unterschrieben (zustand)",
+   "domaene": "ln",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [],
+   "trous": [
+    "Correction demandée sans cloche visible vers le lnb."
+   ],
+   "alt": [
+    "einsatz_zur_rechnung"
+   ]
+  },
+  {
+   "id": "D4.phasec.dokumentArchiv",
+   "titre_de": "Leistungsnachweis archivieren",
+   "schritte": [
+    {
+     "geste": "phasec.dokumentArchivieren",
+     "profil": "chefin",
+     "ecran": "PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "zustand du document",
+      "schwelle": "LN signé et facturé depuis N jours",
+      "sichtbar": "toast + Verlauf du document (porte dokumentAblage)",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler les LN archivables",
+      "2": "proposer",
+      "3": "archiver après Ja",
+      "4": "archiver seul après délai",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*/netz_motor_stufe) sur ce chemin"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "bouton Archivieren",
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:915"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "cron sur les LN signés"
+   },
+   "signal_aus": [],
+   "endSignal": "zustand archiviert",
+   "domaene": "ln",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [],
+   "trous": [
+    "Terminal ; aucun niveau lu."
+   ],
+   "alt": []
+  }
+ ],
+ "techniques": [
+  {
+   "id": "demo.paletteSaat",
+   "appels": [
+    "src/modules/demo/maB3Palette.js:29",
+    "src/modules/demo/maB3Palette.js:81",
+    "src/modules/demo/maB3Palette.js:89",
+    "src/modules/demo/maB3Palette.js:90",
+    "src/modules/demo/maB3Palette.js:97",
+    "src/modules/demo/maB3Palette.js:107",
+    "src/modules/demo/maB3Palette.js:108",
+    "src/modules/demo/maB3Palette.js:114",
+    "src/modules/demo/maB3Palette.js:115",
+    "src/modules/demo/maB3Palette.js:120",
+    "src/modules/demo/maB3Palette.js:125",
+    "src/modules/demo/maB3Palette.js:127",
+    "src/modules/demo/maB3Palette.js:129",
+    "src/modules/demo/maB3Palette.js:137",
+    "src/modules/demo/maB3Palette.js:149",
+    "src/modules/demo/maB3Palette.js:150",
+    "src/modules/demo/maB3Palette.js:169",
+    "src/modules/demo/maB3Palette.js:170",
+    "src/modules/demo/maB3Palette.js:171",
+    "src/modules/demo/maB3Palette.js:172",
+    "src/modules/demo/maB3Palette.js:174",
+    "src/modules/demo/maB3Palette.js:193",
+    "src/modules/demo/maB3Palette.js:201",
+    "src/modules/demo/maB3Palette.js:204"
+   ],
+   "raison": "semis de démonstration DEV (?welt=palette, mode démo setDemo(true), magasin en mémoire) importé seulement par maB3/seedPalette.maB3.js ; jamais atteint depuis un écran de l'app"
+  },
+  {
+   "id": "pwa.updateHinweis",
+   "appels": [
+    "src/modules/pwa/updateHinweis.js:15"
+   ],
+   "raison": "sessionStorage josan:pwa:aktualisiert : mémo d'affichage d'un onglet (pastille après rechargement), aucune donnée métier"
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:131"
+   ],
+   "raison": "lecture abschlussRepository.fuerMonat (queryFn)"
+  },
+  {
+   "appels": [
+    "src/modules/abschluss/logic.js:544"
+   ],
+   "raison": "commentaire citant fuerMonat, aucun appel"
+  },
+  {
+   "appels": [
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+   ],
+   "raison": "paie — hors dissection (lohnkostenBeimAbschluss, statistik/lohnkosten.js non lu : dépôt de la photo du coût salarial sous abschluss:lohnkosten_beim_abschluss)"
+  },
+  {
+   "appels": [
+    "src/modules/demo/global.js:133",
+    "src/modules/demo/global.js:137",
+    "src/modules/demo/global.js:260"
+   ],
+   "raison": "commentaires citant sSet"
+  },
+  {
+   "appels": [
+    "src/modules/pwa/bfcachePruefung.js:7"
+   ],
+   "raison": "commentaire (reg.update() du service worker)"
+  },
+  {
+   "appels": [
+    "src/modules/pwa/neue-version.js:29",
+    "src/modules/pwa/neue-version.js:44",
+    "src/modules/pwa/neue-version.js:123"
+   ],
+   "raison": "Set.delete / Map.delete en mémoire"
+  }
+ ],
+ "doutes": [
+  "abschluss = clôture du mois de PAIE (Verlauf domaine lohn, cloche dispo:lohn) : pas marqués « Lohn — à disséquer après décision de la Chefin » ; seul l'archivage des Monatsbücher, déclenché seul, est disséqué en niveaux.",
+  "demo : profil master (seul détenteur de sonder.werksreset) ; la règle « master/chefin seuls → chefin » n'est pas appliquée car la chefin est refusée par nurMaster.",
+  "maB3Palette.js rangé en techniques (semis DEV, jamais un geste de l'app).",
+  "phasec : les écritures passent toutes par des portes hors lot (dokumentAblage, aktenRepository, qmFreigabeRepository) ; leurs cloches/Verlauf internes ne sont pas relus ici.",
+  "Profil des gestes « tous profils » (akte, dokument-senden, signature) : einsatzleiter retenu comme tenant du chantier."
+ ],
+ "bugs": [
+  {
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
+   "quoi": "archivFolgen est appelé même si schliessen rend sans archivLaeuft ; sans effet. Pas de bug réel ; noter que l'échec du Verlauf n'empêche pas la cloche (voulu)."
+  },
+  {
+   "ou": "src/modules/demo/global.js:737",
+   "quoi": "sous notifications:kv=aus, state:notifv2 n'est pas vidé mais les cloches sont retirées 50 par 50 ; un échec de zurueckziehenAlle lève et interrompt la sortie d'usine APRÈS le vidage de la moitié des magasins (pas de try)."
+  }
+ ],
+ "manques": [
+  {
+   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+   "raison": "lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu)"
+  },
+  {
+   "ort": "src/modules/abschluss/repository.js:333",
+   "raison": "monatOeffnenSicherung (backup) écrit un point de restauration ; non repéré par le grep"
+  },
+  {
+   "ort": "src/modules/demo/global.js:573",
+   "raison": "ersetzenMitLoeschGeste('demo:'+k, null) écrit (vide l'espace démo) — non repéré par le grep"
+  },
+  {
+   "ort": "src/modules/demo/global.js:665",
+   "raison": "tabellenFotografieren (photo serveur des tables) — non repéré"
+  },
+  {
+   "ort": "src/modules/demo/global.js:670",
+   "raison": "sicherungAblegen (backup:werksreset:latest) — non repéré"
+  },
+  {
+   "ort": "src/modules/demo/maB3Palette.js:97",
+   "raison": "schreibe(MATERIAL_KEY, …) alias de sSet — non repéré (aussi l.120, 125, 137)"
+  },
+  {
+   "ort": "src/modules/phasec/PhaseCSchirme.jsx:359",
+   "raison": "dokumentAblage.nachfuehren (écriture) non repérée par le grep — idem l.401, 444, 570"
+  },
+  {
+   "ort": "src/modules/phasec/PhaseCSchirme.jsx:695",
+   "raison": "dokumentAblage.versenden/geteilt/korrigieren/anManagerZurueck/freigeben/korrekturAnfordern/exportieren/unterschreiben/zustand/rueckgabe/versionAnlegen/archivieren (l.676-915, 1057-1060) non repérés"
+  },
+  {
+   "ort": "src/modules/phasec/PhaseCSchirme.jsx:1027",
+   "raison": "kontrolleErfassungSpeichern et saveFile (photos) non repérés"
+  },
+  {
+   "ort": "src/modules/phasec/PlanVeraltetLeiste.jsx:83",
+   "raison": "nachPlanAktualisieren (planFolger) non repéré"
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.abschluss.monatSchliessen",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) dans monatsBuecher ; sinon déposer une proposition"
+  },
+  {
+   "ablauf": "D4.abschluss.monatSchliessen",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) dans monatsBuecher ; sinon déposer une proposition"
+  },
+  {
+   "ablauf": "D4.abschluss.monatSchliessen",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) dans monatsBuecher ; sinon déposer une proposition"
+  },
+  {
+   "ablauf": "D4.abschluss.monatSchliessen",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) dans monatsBuecher ; sinon déposer une proposition"
+  },
+  {
+   "ablauf": "D4.demo.globaleDemo",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.globaleDemo",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.globaleDemo",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.globaleDemo",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.globaleDemo",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.globaleDemo",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.globaleDemo",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.globaleDemo",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.globaleDemo",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.globaleDemo",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.werksReset",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.werksReset",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.werksReset",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.werksReset",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.demo.werksReset",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('terrain', 4) dans checklisteMitAkte"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('terrain', 4) dans checklisteMitAkte"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('terrain', 4) dans checklisteMitAkte"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('terrain', 4) dans checklisteMitAkte"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "remplacer l'interrupteur dokument:nachfuehren_auf_kommando par autopilotStufe('terrain') ; exécuter côté serveur, pas seulement écran ouvert"
+  },
+  {
+   "ablauf": "D4.phasec.akteUndCheckliste",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "remplacer l'interrupteur dokument:nachfuehren_auf_kommando par autopilotStufe('terrain') ; exécuter côté serveur, pas seulement écran ouvert"
+  },
+  {
+   "ablauf": "D4.phasec.akteWaehlen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteWaehlen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteWaehlen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.akteWaehlen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.checklistePruefen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.checklistePruefen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.checklistePruefen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.checklistePruefen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.checklistePruefen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.kontrolle",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentVersand",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.lnBuero",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentArchiv",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentArchiv",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentArchiv",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 3) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentArchiv",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  },
+  {
+   "ablauf": "D4.phasec.dokumentArchiv",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(<domaine>, 4) avant le geste"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/abschluss/repository.js:73",
+   "plafond": "paie 0",
+   "quoi": "clôture/réouverture du mois de paie : rôle obligatoire, droit abschluss"
+  },
+  {
+   "ou": "src/modules/demo/global.js:57",
+   "plafond": "master seul",
+   "quoi": "demo globale et werksReset"
+  }
+ ]
+}

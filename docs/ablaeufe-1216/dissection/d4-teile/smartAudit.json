@@ -155,18 +155,1346 @@
      "ErfassenPanel : herkunft (NK_HERKUNFT), ziel baustelle/person/sache (entrées sans id écartées, S094-2), titre, description → onErfassen l.878 → porte('erfassen') ; warumVorher reprend les Warum déjà écrits (ursacheFesthalten remplace l'analyse) ; NkUrsache affiche les cinq Warum."
     ]
    ]
+  },
+  "src/modules/audit/components/MaAbweichungMelden.jsx": {
+   "lignes": 258,
+   "tranches": [
+    [
+     1,
+     114,
+     "Porte du Mitarbeiter (Heute, App.jsx:19991) : lit le registre (NK_QK), nkSichtbarFuer(drole mitarbeiter, person=name) → ses propres signalements ; proposition du chantier du jour via baustelleDesTages (maId d'abord, jour de Berlin) ; clé ma:nur_ansicht_ohne_tuer pour retirer le bouton en Nur-Ansicht ; photo via onFoto ou abweichungFotoAblegen sous zwilling:uploads_verbunden_1214."
+    ],
+    [
+     115,
+     163,
+     "senden : ÉCRITURE storage de la photo (fotoAblage l.124, échec toléré) puis REGISTER.erfassen l.127 (herkunft meldung, ziel baustelle, date du fait dans le texte, drole mitarbeiter) → state:nichtkonformitaeten ; 2e Meldung du même fait = Ergänzung (R3.3) ; invalidation NK_QK ; erreur dite (S093-3). L.127 absente du grep (alias REGISTER)."
+    ],
+    [
+     164,
+     258,
+     "Rendu : bouton « Abweichung melden » (désactivé/absent en nurLesen), panneau Was/Wo/Wann/Beschreibung/Foto, bouton « Melden » avec motif ; liste « ses » signalements avec statut dérivé nkStatus, « nicht gemessen » si non lu."
+    ]
+   ]
+  },
+  "src/modules/audit/components/QmUebersicht.jsx": {
+   "lignes": 527,
+   "tranches": [
+    [
+     1,
+     100,
+     "QM-Übersicht (vue qmcockpit, App.jsx:5709) : imports qmLage, recherche SucheKopf, antwortLage, darfSchreiben('nachfassen'), nachfassenRepository ; Fakt = ligne d'un fait de la file de décision avec bouton « Öffnen » (onGehZu, navigation seule)."
+    ],
+    [
+     101,
+     220,
+     "NachfassTankanfragen : lit regardJe('tankanfrage') (state:nachfassen), filtre les Tankanfragen ouvertes attendant « haus » par antwortLage, tri par Werkstunden ; relancer l.139-161 : ÉCRITURE nachfassenRepository.nachfassen l.143 (state:nachfassen) puis nachfassGlockeLaeuten l.147 (cloches qm_nachfass) ; bouton « Nachfassen » rendu seulement si darfSchreiben('nachfassen') (l.121, l.197)."
+    ],
+    [
+     221,
+     322,
+     "NachfassUrlaub : même patron sur les Urlaubsanträge non décidés (abwesenheitUnentschieden, art antrag) ; ÉCRITURE nachfassenRepository.nachfassen l.270 + nachfassGlockeLaeuten l.272 ; bouton gardé par darfSchreiben l.253/305."
+    ],
+    [
+     323,
+     527,
+     "QmUebersicht : qmLage(welt, profil) range les faits en 3 phases et 6 espaces, montre les sources muettes, les faits hors espace et les règles non rangées ; carte AuditKennzahlenKarte sous audit:parcours_gefuehrt ; QmRisikoPanel (clé zwilling:modul_verhalten_1213). Aucune écriture hors des deux Nachfass."
+    ]
+   ]
+  },
+  "src/modules/audit/nachfassen.js": {
+   "lignes": 175,
+   "tranches": [
+    [
+     1,
+     110,
+     "Pur : NACHFASS_DOMAENE (tankanfrage→kraftstoff, antrag→antraege), destinataires demandés à SCHREIB_BEREICHE[...].standard sans qm (ohneQm), nachfassId 'qm-nachfass:<art>:<refId>', nachfassMeldung (typ qm_nachfass, priorité/titre par antwortStufe(werkstunden), rang nummer)."
+    ],
+    [
+     111,
+     175,
+     "Pur : NACHFASS_ZIEL (fuel, antr), nachfassGlocken = une cloche par profil, id '<id>#n:<rolle>', an dispo:<rolle> ; nachfassRegardeVon = dernier regard {ts, autor, akteurRolle} par refId. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/audit/nachfassenRepository.js": {
+   "lignes": 170,
+   "tranches": [
+    [
+     1,
+     95,
+     "Magasin state:nachfassen (carte par demande) : liste, letzterRegard, regardJe — lectures sGet hors garde ; spure → logEreignis domaine nachfassen (Verlauf best-effort)."
+    ],
+    [
+     96,
+     138,
+     "nachfassen l.98 : refuse sans art/refId, rang lu au magasin, second clic < 60 s rendu sans écrire (wiederholung) ; ÉCRITURE sSet(NACHFASSEN_KEY) l.119 ; Verlauf qm_nachgefasst l.121 ; seriellesRepository gardé par torWache('nachfassen') l.137 (roles.js:1608 master, chefin, qm)."
+    ],
+    [
+     139,
+     170,
+     "nachfassGlockeLaeuten : ÉCRITURE notificationsRepository.sendeAlle(cloches) l.159 puis retrait des cloches de la relance précédente zurueckziehenAlle l.166 ; best-effort, rend false si échec ; aucune cloche sur un second clic."
+    ]
+   ]
+  },
+  "src/modules/audit/qmLage.js": {
+   "lignes": 289,
+   "tranches": [
+    [
+     1,
+     121,
+     "QM_RAEUME : six espaces du §8 avec leurs règles de la file de décision (nk_bewertung_offen, nk_wirksamkeit_offen, nk_frist_ueberschritten pour « Abweichungen » ; ln_* pour Audits ; datenqualitaet prend les sources muettes) ; index règle→espace qui lève si une règle est rangée deux fois ; qmUngeordneteRegeln. Pur, aucune écriture."
+    ],
+    [
+     122,
+     289,
+     "QM_PHASEN plan/befund/beleg lues sur regel.schicht ; qmLage(welt, profil) : entscheidungenFuer(profil, welt), faits rangés par espace et par phase, sources muettes, ohneQuelle quand aucune règle n'arrive sur une vue du profil (ansichtenVon) ; c'est la DÉTECTION d'aujourd'hui des pas NK (file de décision), en lecture seule."
+    ]
+   ]
+  },
+  "src/modules/audit/parcours.js": {
+   "lignes": 397,
+   "tranches": [
+    [
+     1,
+     146,
+     "Interrupteur audit:parcours_gefuehrt (valeur « ein », readFromKarte) ; six pas du parcours ; MAILLON_PHASE et MAILLON_DB_QUELLEN (exigences DB par source) ; titelVorschlag, baustellenAusProjekten, parcoursBaustellen, baustellenDerPeriode via umfangWaehlen. Pur."
+    ],
+    [
+     147,
+     243,
+     "kettenFuerMappe (chaîne de preuve par chantier, comme l'écran classique), nachweiseNachPhase, lueckenJeAnforderung, lueckeRef/korrekturFuer ; korrekturZuweisen l.223 : ÉCRITURES register.erfassen l.228 (herkunft audit, ref Mappe:A-Nr:maillon ; schon_erfasst repris) puis register.massnahmeHinzufuegen l.239 (clientRequestId) → state:nichtkonformitaeten. Ni l.228 ni l.239 dans le grep (register injecté)."
+    ],
+    [
+     244,
+     397,
+     "KORREKTUR_WORT/korrekturStand lus sur nkStatus, lebendeMassnahme, wirksamkeitsNachweis (texte + Beleg ou Nachkontrolle datée non future), kennzahlenQuellen/mappeNkIds/parcoursKennzahlen (auditKennzahlen), qmZeitraum 90 jours, kennzahlZeile. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/audit/components/AuditMappe.jsx": {
+   "lignes": 562,
+   "tranches": [
+    [
+     1,
+     93,
+     "En-tête (quatre pas : périmètre, chaîne, lacunes, pièce) ; imports auditMappeRepository (MAGASIN, state:auditmappen), mappePaket, mappePdf (clé audit:mappe_pdf), AuditParcours ; baustellenAusProjekten ; Stand."
+    ],
+    [
+     94,
+     232,
+     "GleisFormular : saisie Sicherungsplan gefordert/vorhanden et posten (Name, Funktion, Fortbildung, Befähigungsnachweis) ; garde la saisie touchée contre la relecture (S093-1, REV-AUDIT 1/4) ; bouton « Speichern » l.222-226 → onSpeichern (ÉCRITURE gleisSetzen via l.484) ; tout désactivé si !darf."
+    ],
+    [
+     233,
+     306,
+     "AuditMappeKlassisch : lit Mappen, Projekte, mappeQuellenLaden ; darf = darfSchreiben(audit_mappe) l.247 ; ketten/luecken/pakete calculés ; tun() invalide audit/mappe-quellen et la liste ; ÉCRITURES MAGASIN.anlegen l.296 et MAGASIN.umfangSetzen l.299 (refus si Von > Bis) ; paketAusMappe l.279 = téléchargement (mappePaketHerunterladen)."
+    ],
+    [
+     307,
+     436,
+     "Rendu : non lu / chargement ; sélection de Mappe ; « Neue Audit-Mappe » (darf) ; ÉCRITURES MAGASIN.wiederherstellen l.365 et MAGASIN.zurueckziehen l.379 (avec Grund) ; section Umfang (Von, Bis, Kunde, Stichprobe, Startwert) → « Umfang festlegen » l.429."
+    ],
+    [
+     437,
+     562,
+     "Chaîne par chantier : ÉCRITURE MAGASIN.befundSetzen l.473 (seulement maillons non mesurés), GleisFormular → MAGASIN.gleisSetzen l.484 ; lacunes ; Nachweis-Paket (téléchargement JSON+PDF) et « Als PDF » sous audit:mappe_pdf l.520 ; versions (berlinZeit) ; porte AuditMappe l.559 : parcours guidé si audit:parcours_gefuehrt. Aucune de ces écritures MAGASIN.* n'est dans le grep sauf l.224."
+    ]
+   ]
+  },
+  "src/modules/audit/components/AuditParcours.jsx": {
+   "lignes": 719,
+   "tranches": [
+    [
+     1,
+     186,
+     "Parcours guidé : lit Mappen, Projekte, Quellen, registre NK ; droits darf (audit_mappe), darfNkZuweisen (melden+massnahme), darfNkMelden (massnahme), darfNkPruefen (bearbeiten) l.118-121 ; tun() invalide Mappe et NK_QK."
+    ],
+    [
+     187,
+     236,
+     "ÉCRITURES : umfangWeiter → MAGASIN.anlegen l.190 ou MAGASIN.rahmenSetzen l.195 ; umfangFestlegen → MAGASIN.umfangSetzen l.203 (clientRequestId) ; zuweisen → korrekturZuweisen l.218 (erfassen + massnahmeHinzufuegen) ; erledigtMelden → REGISTER.korrekturMelden l.227 ; wirksamkeitFesthalten → REGISTER.wirksamkeitPruefen l.233 après wirksamkeitsNachweis. Aucune dans le grep."
+    ],
+    [
+     237,
+     420,
+     "Rendu des pas 1 (Art, Von, Bis, Kunde, exigences DB, titre proposé, bouton « Audit anlegen und weiter » l.368) et 2 (chantiers cochés, « Umfang festlegen und Nachweise übernehmen » l.410) ; « Ausführliche Ansicht » rend l'écran classique."
+    ],
+    [
+     421,
+     541,
+     "Pas 3 (preuves par phase, ÉCRITURE MAGASIN.befundSetzen l.457 pour un maillon non mesuré) et pas 4 (lacunes par chantier ou par exigence DB)."
+    ],
+    [
+     542,
+     719,
+     "Pas 5 : par lacune, « Korrektur zuweisen » l.593-596 (Maßnahme, Verantwortlich, Frist), « Als erledigt melden » l.602, « Wirksamkeit festhalten » l.640 (Beleg/Nachkontrolle) ; pas 6 Prüfmappe (Kennzahlen, preuves, corrections). La phrase l.702 dit que Umfang et Lücken ne partent pas au Datencenter, alors que l'écran classique les remet (mappePaket)."
+    ]
+   ]
+  },
+  "src/modules/audit/mappePaket.js": {
+   "lignes": 118,
+   "tranches": [
+    [
+     1,
+     82,
+     "Pur : mappePaketZiele (Kästen du Wochenplan des chantiers de la Mappe dans la période, sans storniert), mappePaketBefunde (chaque maillon en point de contrôle, nicht gemessen = non évalué), mappePaketZeitraum."
+    ],
+    [
+     83,
+     118,
+     "mappePaketVorbereiten → nachweisPaketVorbereiten (datencenter, import dynamique) ; mappePaketHerunterladen télécharge le manifeste JSON puis le PDF (lib/dokument/geraet.js) ; ne jette jamais ; aucune écriture de la Mappe (téléchargement local)."
+    ]
+   ]
+  },
+  "src/modules/audit/mappePdf.js": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     87,
+     "Clé audit:mappe_pdf ; mappePdfDokument range version, période, Stichprobe, KPI du paquet, chaînes, lacunes dans le modèle lib/export/dokument.js ; mappePdfHerunterladen → erzeugePremiumPdf (téléchargement). Aucune écriture de magasin."
+    ]
+   ]
+  },
+  "src/modules/audit/mappeQuellen.js": {
+   "lignes": 313,
+   "tranches": [
+    [
+     1,
+     100,
+     "baustellenAusWochen (chantiers du plan par A-Nummer/titre), mappeBaustellen (projets d'abord, plan sans doublon, planSchluessel), mappeZusammenfuehren. Pur."
+    ],
+    [
+     101,
+     199,
+     "tageDerBaustelle (jours passés ≤ Stichtag, non storniert) ; wochenBefunde : leistungsnachweis (lnTagGedeckt + LN digital signé), besetzung (state:durchfuehrung), kontrolle (state:elkontrolle), abweichungen (nkFuerBaustellen) ; semaine illisible → aucun « vorhanden ». Pur."
+    ],
+    [
+     200,
+     239,
+     "mappeQuellenLaden : LECTURE SEULE — listWeeks/wochenLesen/readWeek par lots de 6, sGet LN, Durchführung, Kontrolle, NK, Qualis, liste des documents ; source illisible → null. Aucune écriture."
+    ],
+    [
+     240,
+     313,
+     "kettenBefunde : qualifikation (qualifikationenFuerProbe), unterweisung (einweisungenFuerProbe), material (lignes de matériel du plan) ; PSA reste « nicht gemessen ». Pur."
+    ]
+   ]
   }
  },
- "gestes": [],
+ "gestes": [
+  {
+   "id": "audit.nkErfassen",
+   "titre_de": "Abweichung erfassen (Register)",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:250",
+    "src/modules/audit/components/NkRegister.jsx:273",
+    "src/modules/audit/components/NkRegister.jsx:878",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:526",
+    "src/lib/audit/nichtkonformitaeten.js:598"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (nichtkonformitaetenRepository.erfassen, seriellesRepository)"
+    }
+   ],
+   "ecran": "NkRegister › Abweichungen & Maßnahmen (vue abweichungen, src/legacy/App.jsx:6011)",
+   "bouton": "Abweichung erfassen → Erfassen",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkBewerten",
+    "audit.nkSofortmassnahme"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1661 (nichtkonformitaet_melden = ALLE_PROFILE) ; garde de porte src/lib/audit/nichtkonformitaeten.js:1132 ; bouton NkRegister.jsx:253 (NK_BEREICH.melden)",
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
+     "quoi": "nichtkonformitaet nk:<id>:<rolle> à teamleiter/chefin/qm/einsatzleiter (sauf l'auteur)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:609",
+     "quoi": "nichtkonformitaet_qm_neu (clé qm:nk_eigene_glocke)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:599",
+     "quoi": "nichtkonformitaet_erfasst",
+     "devrait": false
+    }
+   ],
+   "doutes": "L'écran est ouvert aux quinze profils (signaler = ALLE_PROFILE) ; profil = qm parce que c'est l'écran du QM (abweichungen) qui porte la saisie multi-origine. Le second appui sur le même fait est refusé (schon_erfasst) sauf origine meldung (Ergänzung)."
+  },
+  {
+   "id": "audit.nkMelden",
+   "titre_de": "Abweichung melden (Mitarbeiter)",
+   "appels": [
+    "src/modules/audit/components/MaAbweichungMelden.jsx:232",
+    "src/modules/audit/components/MaAbweichungMelden.jsx:124",
+    "src/modules/audit/components/MaAbweichungMelden.jsx:127",
+    "src/lib/audit/nichtkonformitaeten.js:573",
+    "src/lib/audit/nichtkonformitaeten.js:598"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (erfassen herkunft meldung, ou Ergänzung d'un dossier ouvert)"
+    },
+    {
+     "art": "storage",
+     "cible": "photo nkf-… (onFoto de l'hôte ou abweichungFotoAblegen, clé zwilling:uploads_verbunden_1214)"
+    }
+   ],
+   "ecran": "MaAbweichungMelden › Heute (src/legacy/App.jsx:19991)",
+   "bouton": "Abweichung melden → Melden",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkBewerten"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1661 (nichtkonformitaet_melden = ALLE_PROFILE) ; drole 'mitarbeiter' passé à la porte MaAbweichungMelden.jsx:137, la torWache se tait devant ce mot (en-tête l.6-8) ; garde src/lib/audit/nichtkonformitaeten.js:1132",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
+     "quoi": "nichtkonformitaet nk:<id> (ou nk-ergaenzt l.578) aux quatre destinataires",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:599",
+     "quoi": "nichtkonformitaet_erfasst / nichtkonformitaet_ergaenzt (l.574)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le jour du fait voyage dans la description (la porte date la saisie). Une photo qui échoue n'empêche pas la Meldung."
+  },
+  {
+   "id": "audit.nkBewerten",
+   "titre_de": "Abweichung bewerten",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:457",
+    "src/modules/audit/components/NkRegister.jsx:601",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:616",
+    "src/lib/audit/nichtkonformitaeten.js:1094"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (bewertung: schwere, wesentlich, begruendung)"
+    }
+   ],
+   "ecran": "NkRegister › Dossier › Panneau Bewerten (NkRegister.jsx:596)",
+   "bouton": "Bewerten → Bewertung festhalten",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkUrsacheFesthalten",
+    "audit.nkMassnahmeHinzufuegen",
+    "audit.nkErklaerungAnfordern"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1662 (nichtkonformitaet : master, chefin, teamleiter, qm) ; bouton NkRegister.jsx:459 (NK_BEREICH.bearbeiten)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
+     "quoi": "spur de bewerten (aendern)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:616",
+     "quoi": "aucune cloche à l'Einsatzleitung quand un écart est jugé « wesentlich » : la mesure attendue n'est pas annoncée",
+     "devrait": true
+    }
+   ],
+   "doutes": "Pas de meldung dans bewerten (l.616-635) : seuls le Verlauf et la relecture d'écran signalent l'évaluation."
+  },
+  {
+   "id": "audit.nkSofortmassnahme",
+   "titre_de": "Sofortmaßnahme festhalten",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:463",
+    "src/modules/audit/components/NkRegister.jsx:630",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:636",
+    "src/lib/audit/nichtkonformitaeten.js:1094"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (sofortmassnahme)"
+    }
+   ],
+   "ecran": "NkRegister › Dossier › Panneau Sofortmaßnahme (NkRegister.jsx:625)",
+   "bouton": "Sofortmaßnahme → Festhalten",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkMassnahmeHinzufuegen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme : master, chefin, teamleiter, qm, einsatzleiter) ; garde src/lib/audit/nichtkonformitaeten.js:1149",
+   "peutAussi": [
+    "qm",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:650",
+     "quoi": "nichtkonformitaet nk-sofort:<id>",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
+     "quoi": "spur sofortmassnahme",
+     "devrait": false
+    }
+   ],
+   "doutes": "Profil einsatzleiter : le domaine massnahme a été créé pour lui (rechte.js l.31-54)."
+  },
+  {
+   "id": "audit.nkUrsacheFesthalten",
+   "titre_de": "Ursachen festhalten (5 Warum)",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:469",
+    "src/modules/audit/components/NkRegister.jsx:643",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:663",
+    "src/lib/audit/nichtkonformitaeten.js:1094"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (ursache.warum[], ergebnis — remplace l'analyse)"
+    }
+   ],
+   "ecran": "NkRegister › Dossier › Panneau Ursachenanalyse (NkRegister.jsx:638)",
+   "bouton": "Ursachen festhalten",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkMassnahmeHinzufuegen"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1662 (nichtkonformitaet) ; bouton NkRegister.jsx:471",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:680",
+     "quoi": "nichtkonformitaet nk-ursache:<id>",
+     "devrait": false
+    }
+   ],
+   "doutes": "La porte remplace l'analyse entière ; le panneau repart des Warum existants (warumVorher l.918) pour ne pas les effacer."
+  },
+  {
+   "id": "audit.nkMassnahmeHinzufuegen",
+   "titre_de": "Maßnahme hinzufügen",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:481",
+    "src/modules/audit/components/NkRegister.jsx:666",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:691",
+    "src/lib/audit/nichtkonformitaeten.js:1094"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (massnahmen[] : art, text, verantwortlich(Id), frist, clientRequestId)"
+    }
+   ],
+   "ecran": "NkRegister › Dossier › Panneau Maßnahme hinzufügen (NkRegister.jsx:660)",
+   "bouton": "Maßnahme hinzufügen → Maßnahme festhalten",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkKorrekturMelden",
+    "audit.nkMassnahmeZurueckziehen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1150",
+   "peutAussi": [
+    "qm",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
+     "quoi": "nichtkonformitaet nk-massnahme:<id>:<mid>",
+     "devrait": false
+    }
+   ],
+   "doutes": "La Frist de la mesure est saisie mais aucun code de ce lot ne la surveille (pas de rappel à échéance)."
+  },
+  {
+   "id": "audit.nkMassnahmeZurueckziehen",
+   "titre_de": "Maßnahme zurückziehen",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:417",
+    "src/modules/audit/components/NkRegister.jsx:761",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:765"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (mesure marquée zurückgezogen avec grund)"
+    }
+   ],
+   "ecran": "NkRegister › Dossier › Maßnahme › Panneau Maßnahme zurückziehen (NkRegister.jsx:756)",
+   "bouton": "Zurückziehen",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkMassnahmeHinzufuegen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1151",
+   "peutAussi": [
+    "qm",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
+     "quoi": "spur massnahmeZurueckziehen",
+     "devrait": false
+    }
+   ],
+   "doutes": "Retour en arrière de audit.nkMassnahmeHinzufuegen."
+  },
+  {
+   "id": "audit.nkKorrekturMelden",
+   "titre_de": "Korrektur als erledigt melden",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:411",
+    "src/modules/audit/components/NkRegister.jsx:745",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:799"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (massnahme.gemeldetAm)"
+    }
+   ],
+   "ecran": "NkRegister › Dossier › Maßnahme › Panneau Erledigt melden (NkRegister.jsx:741)",
+   "bouton": "Erledigt melden → Als erledigt melden",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkWirksamkeitPruefen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1681 (nichtkonformitaet_massnahme) ; garde src/lib/audit/nichtkonformitaeten.js:1152",
+   "peutAussi": [
+    "qm",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:836",
+     "quoi": "nichtkonformitaet nk-korrektur:<id>:<mid>",
+     "devrait": false
+    }
+   ],
+   "doutes": "Une correction déclarée ne ferme rien : la Wirksamkeit est un geste QM distinct."
+  },
+  {
+   "id": "audit.nkWirksamkeitPruefen",
+   "titre_de": "Wirksamkeit prüfen",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:498",
+    "src/modules/audit/components/NkRegister.jsx:774",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:849"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (wirksamkeit: wirksam, nachweis, text)"
+    }
+   ],
+   "ecran": "NkRegister › Dossier › Panneau Wirksamkeit prüfen (NkRegister.jsx:769)",
+   "bouton": "Wirksamkeit prüfen → Prüfung festhalten",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkSchliessen",
+    "audit.nkMassnahmeHinzufuegen"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1662 (nichtkonformitaet) ; bouton NkRegister.jsx:500, visible seulement si nkAlleMassnahmenGemeldet (l.497)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:885",
+     "quoi": "nichtkonformitaet nk-wirksam:<id>:<am>",
+     "devrait": false
+    }
+   ],
+   "doutes": "« Nein » relance le cycle (nouvelle mesure) ; le bouton revient (S093-7)."
+  },
+  {
+   "id": "audit.nkErklaerungAnfordern",
+   "titre_de": "Erklärung anfordern",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:475",
+    "src/modules/audit/components/NkRegister.jsx:710",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:903"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (erklaerungen[] : maId, name, frage, clientRequestId)"
+    }
+   ],
+   "ecran": "NkRegister › Dossier › Panneau Erklärung anfordern (NkRegister.jsx:696)",
+   "bouton": "Erklärung anfordern → Frage senden",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkErklaerungAbgeben",
+    "audit.nkErklaerungZurueckziehen"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1662 (nichtkonformitaet) ; bouton NkRegister.jsx:477",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:939",
+     "quoi": "nichtkonformitaet nk-erklaerung:<eid> an ma:<maId>",
+     "devrait": false
+    }
+   ],
+   "doutes": "La personne est choisie par maId (S094-1)."
+  },
+  {
+   "id": "audit.nkErklaerungZurueckziehen",
+   "titre_de": "Frage zurückziehen",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:445",
+    "src/modules/audit/components/NkRegister.jsx:733",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:956"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (erklaerung.zurueckgezogenAm/Grund)"
+    }
+   ],
+   "ecran": "NkRegister › Dossier › Erklärungen › Panneau Frage zurückziehen (NkRegister.jsx:727)",
+   "bouton": "Frage zurückziehen → Zurückziehen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1662 (nichtkonformitaet) ; bouton NkRegister.jsx:447",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:972",
+     "quoi": "retrait de la cloche nk-erklaerung:<eid>",
+     "devrait": false
+    }
+   ],
+   "doutes": "Retour en arrière de audit.nkErklaerungAnfordern."
+  },
+  {
+   "id": "audit.nkErklaerungAbgeben",
+   "titre_de": "Erklärung abgeben (Mitarbeiter)",
+   "appels": [
+    "src/modules/audit/components/MaNkErklaerungen.jsx:86",
+    "src/modules/audit/components/MaNkErklaerungen.jsx:55",
+    "src/lib/audit/nichtkonformitaeten.js:981"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (erklaerung.antwort, antwortAm)"
+    }
+   ],
+   "ecran": "MaNkErklaerungen › Anträge (src/legacy/App.jsx:20042)",
+   "bouton": "Erklärung senden",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkUrsacheFesthalten"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/audit/nichtkonformitaeten.js:1136 (erklaerungAbgeben sous nichtkonformitaet_melden) + darfErklaerungAbgeben sur la personne de session src/lib/audit/nichtkonformitaeten.js:991",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1001",
+     "quoi": "nichtkonformitaet nk-erklaerung-antwort:<eid>",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:983",
+     "quoi": "retrait « Deine Erklärung ist gefragt » sous qm:erklaerung_glocke_faellt_1121",
+     "devrait": false
+    }
+   ],
+   "doutes": "Seule la personne interrogée passe (jugée sur la session)."
+  },
+  {
+   "id": "audit.nkSchliessen",
+   "titre_de": "Abweichung schließen",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:516",
+    "src/modules/audit/components/NkRegister.jsx:804",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:1013"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (abschluss {am, von, text, ausnahme})"
+    }
+   ],
+   "ecran": "NkRegister › Dossier › Panneau Dossier schließen (NkRegister.jsx:795)",
+   "bouton": "Dossier schließen → Schließen",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkWiedereroeffnen"
+   ],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1683 (nichtkonformitaet_abschluss : master, chefin, teamleiter) ; garde src/lib/audit/nichtkonformitaeten.js:1153",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1014",
+     "quoi": "nk-abschluss-ma:<NK> au signaleur (nkAbschlussMaNach, clé audit:nk_abschluss_ma)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1031",
+     "quoi": "aucune cloche au QM qui a vérifié : la clôture ne lui est pas annoncée",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le QM ne peut pas clore (Wortlaut 287) ; refus si Wirksamkeit non vérifiée ou non confirmée, Ausnahme motivée si étapes R13 manquantes."
+  },
+  {
+   "id": "audit.nkWiedereroeffnen",
+   "titre_de": "Abweichung wieder öffnen",
+   "appels": [
+    "src/modules/audit/components/NkRegister.jsx:520",
+    "src/modules/audit/components/NkRegister.jsx:829",
+    "src/modules/audit/components/NkRegister.jsx:198",
+    "src/lib/audit/nichtkonformitaeten.js:1042"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (abschluss null, wirksamkeit null)"
+    }
+   ],
+   "ecran": "NkRegister › Dossier geschlossen › Panneau Wieder öffnen (NkRegister.jsx:824)",
+   "bouton": "Wieder öffnen",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.nkWirksamkeitPruefen"
+   ],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1683 (nichtkonformitaet_abschluss) ; garde src/lib/audit/nichtkonformitaeten.js:1154",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1061",
+     "quoi": "nichtkonformitaet_wiedereroeffnet",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1059",
+     "quoi": "aucune cloche au QM ni à l'Einsatzleitung : le dossier rouvert attend une nouvelle vérification sans que personne en soit averti",
+     "devrait": true
+    }
+   ],
+   "doutes": "Rouvrir remet aussi wirksamkeit à null (JOSAN-V2-R09)."
+  },
+  {
+   "id": "audit.qmNachfassen",
+   "titre_de": "Offene Anfrage nachfassen (QM)",
+   "appels": [
+    "src/modules/audit/components/QmUebersicht.jsx:143",
+    "src/modules/audit/components/QmUebersicht.jsx:147",
+    "src/modules/audit/components/QmUebersicht.jsx:270",
+    "src/modules/audit/components/QmUebersicht.jsx:272",
+    "src/modules/audit/nachfassenRepository.js:119",
+    "src/modules/audit/nachfassenRepository.js:159",
+    "src/modules/audit/nachfassenRepository.js:166"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nachfassen (eintraege[qm-nachfass:<art>:<refId>])"
+    },
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sendeAlle / zurueckziehenAlle (state:notifv2)"
+    }
+   ],
+   "ecran": "QmUebersicht › Offene Tankanfragen / Offene Urlaubsanträge (vue qmcockpit, src/legacy/App.jsx:5709)",
+   "bouton": "Nachfassen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1608 (nachfassen : master, chefin, qm) ; garde src/modules/audit/nachfassenRepository.js:137 ; bouton QmUebersicht.jsx:121",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/audit/nachfassenRepository.js:159",
+     "quoi": "qm_nachfass qm-nachfass:<art>:<refId>[#n]:<rolle> aux décideurs (kraftstoff / antraege)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/audit/nachfassenRepository.js:121",
+     "quoi": "qm_nachgefasst",
+     "devrait": false
+    }
+   ],
+   "doutes": "Même geste appelé hors lot par kraftstoff/LeitstandAnfragen.jsx:658. La relance ne touche jamais l'état de la demande (Wortlaut 287)."
+  },
+  {
+   "id": "audit.mappeAnlegen",
+   "titre_de": "Audit-Mappe anlegen",
+   "appels": [
+    "src/modules/audit/components/AuditMappe.jsx:296",
+    "src/modules/audit/components/AuditMappe.jsx:354",
+    "src/modules/audit/components/AuditParcours.jsx:190",
+    "src/modules/audit/components/AuditParcours.jsx:368",
+    "src/data/repositories/auditMappe.js:193"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:auditmappen (auditMappeRepository.anlegen)"
+    }
+   ],
+   "ecran": "AuditMappe › Audit-Mappe (vue auditmappe, src/legacy/App.jsx:5711) ; parcours pas 1",
+   "bouton": "Neue Audit-Mappe / Audit anlegen und weiter",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.mappeUmfangSetzen",
+    "audit.mappeRahmenSetzen"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1695 (audit_mappe : master, chefin, qm) ; garde src/data/repositories/auditMappe.js:400 ; écran AuditMappe.jsx:247",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/data/repositories/auditMappe.js:194",
+     "quoi": "auditmappe_angelegt (spure domaine audit)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Aucune cloche : la Mappe est un outil personnel du QM."
+  },
+  {
+   "id": "audit.mappeRahmenSetzen",
+   "titre_de": "Audit-Rahmen festlegen (Art, DB-Anforderungen)",
+   "appels": [
+    "src/modules/audit/components/AuditParcours.jsx:195",
+    "src/data/repositories/auditMappe.js:463"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:auditmappen (rahmen art/anforderungen, rahmenSetzen)"
+    }
+   ],
+   "ecran": "AuditParcours › Pas 1 Umfang (AuditParcours.jsx:320)",
+   "bouton": "Weiter zu den Baustellen",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.mappeUmfangSetzen"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1695 (audit_mappe) ; garde src/data/repositories/auditMappe.js:468",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/data/repositories/auditMappe.js:463",
+     "quoi": "auditmappe_rahmen",
+     "devrait": false
+    }
+   ],
+   "doutes": "Seulement sous audit:parcours_gefuehrt."
+  },
+  {
+   "id": "audit.mappeUmfangSetzen",
+   "titre_de": "Umfang der Audit-Mappe festlegen",
+   "appels": [
+    "src/modules/audit/components/AuditMappe.jsx:299",
+    "src/modules/audit/components/AuditMappe.jsx:429",
+    "src/modules/audit/components/AuditParcours.jsx:203",
+    "src/modules/audit/components/AuditParcours.jsx:410",
+    "src/data/repositories/auditMappe.js:205"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:auditmappen (umfang, baustellen, auswahl, graine)"
+    }
+   ],
+   "ecran": "AuditMappe › 1 Umfang (AuditMappe.jsx:391) ; parcours pas 2",
+   "bouton": "Umfang festlegen / Umfang festlegen und Nachweise übernehmen",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.mappeBefundSetzen",
+    "audit.mappeGleisSetzen",
+    "audit.parcoursKorrekturZuweisen"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1695 (audit_mappe) ; garde src/data/repositories/auditMappe.js:400",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/data/repositories/auditMappe.js:277",
+     "quoi": "auditmappe_umfang",
+     "devrait": false
+    }
+   ],
+   "doutes": "Tirage reproductible par graine (umfangWaehlen)."
+  },
+  {
+   "id": "audit.mappeBefundSetzen",
+   "titre_de": "Glied der Nachweiskette von Hand setzen",
+   "appels": [
+    "src/modules/audit/components/AuditMappe.jsx:473",
+    "src/modules/audit/components/AuditParcours.jsx:457",
+    "src/data/repositories/auditMappe.js:284"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:auditmappen (hand[aNummer][glied])"
+    }
+   ],
+   "ecran": "AuditMappe › 2 Nachweiskette (AuditMappe.jsx:438) ; parcours pas 3",
+   "bouton": "Auswahl des Stands (vorhanden / fehlt / nicht gemessen)",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.parcoursKorrekturZuweisen"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1695 (audit_mappe) ; garde src/data/repositories/auditMappe.js:400 ; seulement maillon non mesuré AuditMappe.jsx:470",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/data/repositories/auditMappe.js:309",
+     "quoi": "auditmappe_befund",
+     "devrait": false
+    }
+   ],
+   "doutes": "Un maillon mesuré par une source ne se corrige pas à la main."
+  },
+  {
+   "id": "audit.mappeGleisSetzen",
+   "titre_de": "Gleissicherung der Baustelle erfassen",
+   "appels": [
+    "src/modules/audit/components/AuditMappe.jsx:224",
+    "src/modules/audit/components/AuditMappe.jsx:484",
+    "src/data/repositories/auditMappe.js:317"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:auditmappen (gleis[aNummer] : sicherungsplan, posten)"
+    }
+   ],
+   "ecran": "AuditMappe › 2 Nachweiskette › Gleissicherung (AuditMappe.jsx:145)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.mappeBefundSetzen"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1695 (audit_mappe) ; garde src/data/repositories/auditMappe.js:400",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/data/repositories/auditMappe.js:355",
+     "quoi": "auditmappe_gleis",
+     "devrait": false
+    }
+   ],
+   "doutes": "Ses verdicts (gleisBefunde) font trois maillons : Sicherungsplan, Fortbildung, Befähigung."
+  },
+  {
+   "id": "audit.mappeZurueckziehen",
+   "titre_de": "Audit-Mappe zurückziehen",
+   "appels": [
+    "src/modules/audit/components/AuditMappe.jsx:379",
+    "src/data/repositories/auditMappe.js:363"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:auditmappen (zurueckgezogen {grund})"
+    }
+   ],
+   "ecran": "AuditMappe › Audit-Mappe zurückziehen (AuditMappe.jsx:372)",
+   "bouton": "Zurückziehen",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.mappeWiederherstellen"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1695 (audit_mappe) ; garde src/data/repositories/auditMappe.js:400",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/data/repositories/auditMappe.js:377",
+     "quoi": "auditmappe_zurueckgezogen",
+     "devrait": false
+    }
+   ],
+   "doutes": "Une Mappe retirée se lit et ne s'écrit plus."
+  },
+  {
+   "id": "audit.mappeWiederherstellen",
+   "titre_de": "Audit-Mappe wiederherstellen",
+   "appels": [
+    "src/modules/audit/components/AuditMappe.jsx:365",
+    "src/data/repositories/auditMappe.js:383"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:auditmappen (zurueckgezogen null)"
+    }
+   ],
+   "ecran": "AuditMappe › bandeau Zurückgezogen (AuditMappe.jsx:360)",
+   "bouton": "Wiederherstellen",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.mappeUmfangSetzen"
+   ],
+   "profil": "qm",
+   "droit": "src/lib/roles.js:1695 (audit_mappe) ; garde src/data/repositories/auditMappe.js:400",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/data/repositories/auditMappe.js:391",
+     "quoi": "auditmappe_wiederhergestellt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Retour en arrière de audit.mappeZurueckziehen."
+  },
+  {
+   "id": "audit.parcoursKorrekturZuweisen",
+   "titre_de": "Korrektur für eine Audit-Lücke zuweisen",
+   "appels": [
+    "src/modules/audit/components/AuditParcours.jsx:596",
+    "src/modules/audit/components/AuditParcours.jsx:218",
+    "src/modules/audit/parcours.js:228",
+    "src/modules/audit/parcours.js:239"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (erfassen herkunft audit + massnahmeHinzufuegen)"
+    }
+   ],
+   "ecran": "AuditParcours › Pas 5 Korrekturen zuweisen (AuditParcours.jsx:543)",
+   "bouton": "Korrektur zuweisen",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.parcoursKorrekturErledigt"
+   ],
+   "profil": "qm",
+   "droit": "src/modules/audit/components/AuditParcours.jsx:119 (darfNkZuweisen = nichtkonformitaet_melden ET nichtkonformitaet_massnahme) ; src/lib/roles.js:1681",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
+     "quoi": "nichtkonformitaet nk:<id> (saisie d'origine audit)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
+     "quoi": "nk-massnahme:<id>:<mid>",
+     "devrait": false
+    }
+   ],
+   "doutes": "Seulement sous audit:parcours_gefuehrt ; vue auditmappe réservée à master/chefin/qm (roles.js:551)."
+  },
+  {
+   "id": "audit.parcoursKorrekturErledigt",
+   "titre_de": "Audit-Korrektur als erledigt melden",
+   "appels": [
+    "src/modules/audit/components/AuditParcours.jsx:602",
+    "src/modules/audit/components/AuditParcours.jsx:227",
+    "src/lib/audit/nichtkonformitaeten.js:799"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (korrekturMelden de la mesure vivante)"
+    }
+   ],
+   "ecran": "AuditParcours › Pas 5 (AuditParcours.jsx:600)",
+   "bouton": "Als erledigt melden",
+   "declencheur": "clic",
+   "suivants": [
+    "audit.parcoursWirksamkeit"
+   ],
+   "profil": "qm",
+   "droit": "src/modules/audit/components/AuditParcours.jsx:120 (darfNkMelden = nichtkonformitaet_massnahme) ; src/lib/roles.js:1681",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:836",
+     "quoi": "nk-korrektur:<id>:<mid>",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le responsable de la mesure (souvent un Einsatzleiter) n'a pas la vue auditmappe : depuis le parcours, c'est le QM qui déclare faite une correction d'un autre."
+  },
+  {
+   "id": "audit.parcoursWirksamkeit",
+   "titre_de": "Wirksamkeit einer Audit-Korrektur festhalten",
+   "appels": [
+    "src/modules/audit/components/AuditParcours.jsx:640",
+    "src/modules/audit/components/AuditParcours.jsx:233",
+    "src/lib/audit/nichtkonformitaeten.js:849"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:nichtkonformitaeten (wirksamkeitPruefen, nachweis Beleg/Nachkontrolle)"
+    }
+   ],
+   "ecran": "AuditParcours › Pas 5 (AuditParcours.jsx:612)",
+   "bouton": "Wirksamkeit festhalten",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "qm",
+   "droit": "src/modules/audit/components/AuditParcours.jsx:121 (darfNkPruefen = nichtkonformitaet) ; src/lib/roles.js:1662",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:885",
+     "quoi": "nk-wirksam:<id>:<am>",
+     "devrait": false
+    }
+   ],
+   "doutes": "La clôture du dossier reste au registre (teamleiter)."
+  }
+ ],
  "ablaeufe": [],
- "techniques": [],
+ "techniques": [
+  {
+   "id": "tech.audit.mappePaketDownload",
+   "appels": [
+    "src/modules/audit/components/AuditMappe.jsx:279",
+    "src/modules/audit/mappePaket.js:110",
+    "src/modules/audit/mappePaket.js:112"
+   ],
+   "raison": "téléchargement local du Nachweis-Paket (manifeste JSON + PDF) par la porte du Datencenter ; la Mappe n'est pas écrite"
+  },
+  {
+   "id": "tech.audit.mappePdf",
+   "appels": [
+    "src/modules/audit/components/AuditMappe.jsx:520",
+    "src/modules/audit/mappePdf.js:86"
+   ],
+   "raison": "export PDF de la Mappe (clé audit:mappe_pdf), téléchargement seulement"
+  },
+  {
+   "id": "tech.audit.nkInfoStil",
+   "appels": [
+    "src/modules/audit/components/nkInfoZielStil.js:32",
+    "src/modules/audit/components/NkRegister.jsx:139"
+   ],
+   "raison": "insertion d'une feuille de style dans <head> (zone tactile du ⓘ), affichage seulement"
+  }
+ ],
  "nonEcritures": [],
  "doutes": [],
- "bugs": [],
+ "bugs": [
+  {
+   "ort": "src/modules/audit/components/AuditParcours.jsx:702",
+   "quoi": "La Prüfmappe du parcours affirme que Umfang et Lücken ne sont pas remis au Datencenter, alors que l'écran classique (AuditMappe.jsx:279, mappePaket.js) les remet depuis P80/G21 : le parcours n'offre pas ce bouton et dit une chose fausse."
+  }
+ ],
  "manques": [
   {
    "ort": "src/modules/audit/components/NkRegister.jsx:198",
    "raison": "appel indexé REGISTER[nom](…) — toutes les écritures du registre des écarts passent par cette ligne, invisible au grep (ni `.methode(` ni sSet)"
+  },
+  {
+   "ort": "src/modules/audit/components/MaAbweichungMelden.jsx:127",
+   "raison": "REGISTER.erfassen(…) via alias d'import (nichtkonformitaetenRepository as REGISTER) : non vu par le grep"
+  },
+  {
+   "ort": "src/modules/audit/components/MaAbweichungMelden.jsx:124",
+   "raison": "fotoAblage(foto) = abweichungFotoAblegen ou onFoto : écriture de fichier invisible au grep"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditMappe.jsx:296",
+   "raison": "MAGASIN.anlegen — alias auditMappeRepository as MAGASIN, invisible au grep"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditMappe.jsx:299",
+   "raison": "MAGASIN.umfangSetzen (alias)"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditMappe.jsx:365",
+   "raison": "MAGASIN.wiederherstellen (alias)"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditMappe.jsx:379",
+   "raison": "MAGASIN.zurueckziehen (alias)"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditMappe.jsx:473",
+   "raison": "MAGASIN.befundSetzen (alias)"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditMappe.jsx:484",
+   "raison": "MAGASIN.gleisSetzen (alias)"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditParcours.jsx:190",
+   "raison": "MAGASIN.anlegen (alias)"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditParcours.jsx:195",
+   "raison": "MAGASIN.rahmenSetzen (alias)"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditParcours.jsx:203",
+   "raison": "MAGASIN.umfangSetzen (alias)"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditParcours.jsx:227",
+   "raison": "REGISTER.korrekturMelden (alias nichtkonformitaetenRepository as REGISTER)"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditParcours.jsx:233",
+   "raison": "REGISTER.wirksamkeitPruefen (alias)"
+  },
+  {
+   "ort": "src/modules/audit/components/AuditParcours.jsx:457",
+   "raison": "MAGASIN.befundSetzen (alias)"
+  },
+  {
+   "ort": "src/modules/audit/parcours.js:228",
+   "raison": "register.erfassen — dépôt injecté en paramètre"
+  },
+  {
+   "ort": "src/modules/audit/parcours.js:239",
+   "raison": "register.massnahmeHinzufuegen — dépôt injecté en paramètre"
   }
  ],
  "regler_ohne_wirkung": [],

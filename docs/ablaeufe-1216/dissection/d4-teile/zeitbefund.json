@@ -115,6 +115,436 @@
      "Clé lohn:zb_ma_id_1118 ; zbMaIdFuellen : sous EIN, une entrée de state:zeitbefunde sans maId reçoit le maId de la personne effective de sa cellule (sGet plan:week:<tag>, effektiveZelle de lib/woche.js non lu), sauf entrée d'un autre écrite par une session MA (fremd). l.25 forciert.delete = Map en mémoire (faux positif). Aucune écriture KV propre."
     ]
    ]
+  },
+  "src/modules/zeitbefund/istAbweichungGlocke.js": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     47,
+     "n°140 : sous zeitbefund:ist_abweichung_glocke_1121 (AUS), une écriture BUREAU qui laisse la case state:ist hors « offen » (validée/effacée) retire la cloche ist-abweichung:<case> par repo.zurueckziehenAlle en tâche de fond ; une case restée offen ne retire rien. Appelé depuis repository.js istSetzen."
+    ],
+    [
+     48,
+     80,
+     "n°227a : sous zeitbefund:ist_abweichung_ok_refus_1121 (AUS), istEntscheidGlockeNach enchaîne sur la promesse de setIst (Cockpit legacy « bestätigen ✓/ablehnen », Präsenz-Kontrolle) et retire la cloche de la case si st ok/abgelehnt et écriture acceptée. Signal de retrait, aucune écriture d'Ist."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/istDurchfuehrung.js": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     33,
+     "Clé lohn:ist_durchfuehrung_schreiben_1118 (lohnEntscheidAn) : sous elle, l'Istzeit de la Lohnbuchhaltung ne rattrape QUE la Durchführung, et seulement si la Schicht est « bestaetigt » ; offen/abgelehnt/pendeln → rien ; istNichtBestaetigt rend le motif. Pur."
+    ],
+    [
+     34,
+     64,
+     "istDurchfuehrungHinweis : textes de retour à la masque (bestätigung illisible, Durchführung en file d'attente « wartet », déjà posée à la main). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/istSchritte.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     35,
+     "Clé lohn:ist_schritte_schreiben_1117 : l'Istzeit saisie par la Lohnbuchhaltung (kanal lohn, rôle de session lohn vérifié par verlaufAkteur().drole) rattrape seule les étapes « offen » ; istSchrittBestaetigung laisse passer la Bestätigung stellvertretend pour le rôle lohn sous la clé."
+    ],
+    [
+     36,
+     70,
+     "istSchritteNachholen : lit la semaine (planungRepository.readWeek) et la Bestätigung ; ÉCRIT l.53 la Bestätigung « bestaetigt » via istzeitBestaetigungRepository.antwortDurchIstzeit (grund « durch Lohnbuchhaltung (Istzeit) ») et l.64 la Durchführung « durchgefuehrt » via durchfuehrungRepository.setzen ; ne réécrit jamais un état posé par un humain ; sous 1118 seule la Durchführung, et seulement si bestaetigt. Chaîne automatique réelle (sous clé AUS)."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/qualifiziertGlocke.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Sous zeitbefund:qualifiziert_glocke_1121 (AUS) : retire la cloche zeitbefund:<id> (« Anwesenheit gemeldet — bitte qualifizieren ») quand la case qui portait abwesend est qualifiée/corrigée, ou par prudence si la case était illisible (session MA). Retrait de fond via zurueckziehenAlle, aucune écriture Zeitbefund."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/istMaId.js": {
+   "lignes": 138,
+   "tranches": [
+    [
+     1,
+     62,
+     "Règle ist-maid : la case state:ist porte le maId de la personne effective de sa cellule (effektiveZelle, lib/woche.js non lu) ; istSchluesselTeile, wocheEntpackt, istZelle, istZellenMaId, istMitMaId. Pur."
+    ],
+    [
+     63,
+     138,
+     "istKarteMitMaId / istSetzerWert : enveloppe le setIst legacy (carte entière) pour poser le maId sur chaque case neuve/changée, la cellule gagne ; marque zugeordnet (D6) conservée si cellule sans maId ; istMaIdWahl règle pure pour repository.js. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/istOhnePerson.js": {
+   "lignes": 108,
+   "tranches": [
+    [
+     1,
+     59,
+     "D6 « Stunden ohne Person » : clé zeit:ist_person_zuordnen + droit sonder.ist_person_zuordnen (rechtOderStandard, standard Lohn/GF/Admin) ; vorschlagFuer propose la fiche Stammdaten au même nom si unique ; ohnePersonListe liste les cases sans maId dont la cellule n'en a pas. Pur."
+    ],
+    [
+     60,
+     108,
+     "personenZuordnen : relit state:ist fraîche (versionVergessen + gelesenVersion), refuse si une case a entre-temps une personne, puis ÉCRIT par la RPC ist_person_zuordnen (p_version, p_eintraege) l.102 via echtesRpc (supabase.rpc l.83) ; le serveur juge droit, mois clos, et journalise event_log."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/components/IstOhnePerson.jsx": {
+   "lignes": 113,
+   "tranches": [
+    [
+     1,
+     49,
+     "Composant monté dans la Zeiterfassung : rendu nul sans zuordnenSichtbar (clé + droit) ; ohnePersonLaden lit state:ist, app:stammdaten et les plan:week concernés ; Vorschlag pré-choisi."
+    ],
+    [
+     50,
+     113,
+     "Bouton « Stunden ohne Person » → dialogue, choix d'une personne par ligne (JosanWahl), « Zuordnen » après frage() → personenZuordnen (RPC ist_person_zuordnen), toast et relecture. Pas de cloche ni Verlauf côté client (event_log côté serveur)."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maIstHinweis.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Phrases affichées au MA sous « Zeiten erfassen » : tolérance stammdaten.istToleranz (défaut 15) et paliers de pause dérivés en sondant pauseMinFor (lib/lohn.js, paie non lu) ; clé zeit:ist_hinweis_strikt pour la sonde demi-minute. Affichage seul."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maLohnSicht.js": {
+   "lignes": 163,
+   "tranches": [
+    [
+     1,
+     92,
+     "Règles d'affichage pour le MA quand le Lohn-Manager touche sa Zeit : korrekturStelle selon le rôle du tampon, geprueftNichtFrei, lohnKorrektur (heure ≠ Meldung), maIstLage. Pur."
+    ],
+    [
+     93,
+     163,
+     "Forme des cloches au MA (typ ma_ist_lohn_korrigiert, ma_zeit_abgerechnet, cible ma:<maId>, info) et korrekturGlockeWeg ; maLohnGlockeSenden/maLohnGlockeZurueckziehen envoient/retirent en tâche de fond sous zeitbefund:ma_lohn_glocke_1130 (AUS). Signaux, appelés depuis repository.js."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maRecht.js": {
+   "lignes": 90,
+   "tranches": [
+    [
+     1,
+     49,
+     "EXT-20 : la règle de ce que le Mitarbeiter écrit dans la Zeiterfassung — sa propre case, ou les cases de SA Schicht s'il y est Sakra (isSakraEinsatz, lib/lohn.js non lu), jamais une case geprüft ; miroir serveur 20261030260000 (trg_15z). Textes de refus."
+    ],
+    [
+     50,
+     90,
+     "istMaRolle, istGeprueft, sakraDerSchicht, eigeneZelle, maZeitFehler (refus) et pruefStempel (tampon geprueft posé quand l'écrivain a sonder.zeit_abrechnen via abrechnungRolleFehler). Pur, lu par la porte istSetzen."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maStundenZeitraum.js": {
+   "lignes": 84,
+   "tranches": [
+    [
+     1,
+     84,
+     "Écran Stunden du MA : schichtEnde/istGeleistet séparent les Schichten finies des planifiées ; maStundenZeitraum fixe 12 semaines closes + la semaine courante ; maStundenTeilen et wocheImZeitraum. Calcul pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/namenUmhaengen.js": {
+   "lignes": 69,
+   "tranches": [
+    [
+     1,
+     48,
+     "zeitbefundeUmhaengen (pur) recopie les Befunde d'un ancien nom sous le nouveau (clé s:<sid>|p:<nom>), sans écraser ; spure journalise au Verlauf."
+    ],
+    [
+     49,
+     69,
+     "zeitbefundNamenRepository.umhaengen : refuse les homonymes, ÉCRIT state:zeitbefunde par sSet l.58 et trace zeitbefunde_umbenannt l.59 ; seriellesRepository avec torWache(zeitbefund). Appelé par App.jsx:3050 mitarbeiterUmbenennen dans imClient (repli démo/hors ligne quand umbenennenAmServer rend null)."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/sakraRolleKnoepfe.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Clé ze:sakra_rolle_knoepfe_aus : masque dans la vue sakra les boutons que le rôle MA ne peut utiliser ; GRUND_NEUTRAL « abwesend » (clé serveur sakra:grund_neutral_1122) ; durchfuehrungLesen formate l'état. Affichage seul."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/spaeteKorrektur.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "grundNachAbschluss : sur un mois clos, si korrekturPruefen (durchfuehrung/abschluss.js) permet le profil, demande un motif obligatoire par frage() avant le geste ; spaetGesperrt rend le refus nommé avant le clic. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/spiegel.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "spiegelFuer(e, karte) : reflet d'un Einsatz pour le MA via istEinsatz (lib/lohn.js, arbitre de paie non lu) — minutes retenues, plage, istZeit, décompte en vigueur ; gemessen:false tant que la carte n'est pas chargée. Pur."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zeitTag.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     83,
+     "Règles de jour : tagPlus, istTagVon (jour vécu via istTagVersatz de lib/lohn.js), abweichungAmGelebtenTag (differenz.js), tagIsoAus (date allemande → ISO), tagDeutsch pour les cloches. Pur."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/logic.js": {
+   "lignes": 465,
+   "tranches": [
+    [
+     1,
+     141,
+     "Définit l'objet Zeitbefund (clé state:zeitbefunde, domaine de droits zeitbefund), les six canaux (sakra, einsatzleiter, lohn, lnb, import, nach_plan), les états de présence, l'identité s:<sid>|p:<nom> ou t:<tag>|p:<nom>, quelleVon/quelleFehler (provenance obligatoire). Pur, aucune écriture."
+    ],
+    [
+     142,
+     284,
+     "Règles de porte : praesenzStatusFehler, sakraFehler (propre équipe, jour même, sans motif), catalogue KORREKTUR_KATEGORIEN, GESEHEN_ROLLEN chefin/teamleiter/master, korrekturFehler, gesehenFehler (droit sonder.korrektur_gesehen via rechtOderStandard), nachPlanFehler (reprise du plan seulement sur confirmation explicite)."
+    ],
+    [
+     285,
+     393,
+     "leererZeitbefund (seul constructeur, valeurs d'ignorance), PRAESENZ_META, wasFehlt (ce qui manque à la clôture : présence, motif, Durchführung, Ist, Ist non tranché ZF-04), istUnentschieden, offeneNamen. Pur."
+    ],
+    [
+     394,
+     465,
+     "korrekturKategorieAus (normalise la saisie libre), uhrzeitMinuten/gleicheUhrzeit, textes de refus d'istSetzen (durée nulle, jour futur, > 14 h IST_PLAUSIBEL_MAX_MINUTEN à confirmer), istBruttoMinuten, refus du Sakra qui rouvrirait une qualification. Pur."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/leser.js": {
+   "lignes": 236,
+   "tranches": [
+    [
+     1,
+     107,
+     "Porte de lecture Z3 des consommateurs (paie, Nachweis, LNW, Klärung, clôture) : tagIsoVon unifie les trois formes de date, clé de cache par case+identité ; MAGAZINE nomme les cinq magasins lus. Pur, aucune écriture."
+    ],
+    [
+     108,
+     236,
+     "befundKarte : fuerEinsatz (cache, zeitbefundFuerEinsatz), istFuer (avec décompte du Lohn-Manager via istMitAbrechnung), praesenzFuer/durchfuehrungFuer avec gemessen, abwesenheitFuer/AmTag, wirkungFuer (NICHT_DURCHGEFUEHRT, statusWirkung de lib/lohn.js) ; karteOder. Lecture pure."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/einbindung.js": {
+   "lignes": 240,
+   "tranches": [
+    [
+     1,
+     119,
+     "Z4 : traduction d'une clé de case (weekTag_bi_d_pi) en identité complète pour les commandes du repository ; motifs nommés (OHNE_SCHLUESSEL/WOCHEN/EINSATZ/ZEITBEFUND_STATUS) ; FAHRT_STATUS hors Zeitbefund ; einsatzFinden/ortAus (maId: null en dur). Pur."
+    ],
+    [
+     120,
+     240,
+     "anwesenAuftrag route vers melden (wert.von === sakra, sans motif) ou qualifizieren (motif) ; istAuftrag prépare istSetzen ; karteUnterschied/einzelneAenderung : seule une carte changée d'UNE case passe par les commandes, les restaurations gardent l'ancienne plume. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/adapter.js": {
+   "lignes": 632,
+   "tranches": [
+    [
+     1,
+     167,
+     "Adaptateur pur quatre magasins ↔ Zeitbefund : eKey (= e.id), anwesenLesen (objet ou chaîne), praesenzBrancheVon (liste blanche PRAESENZ_STATUS) / fahrtBrancheVon (unterwegs/vorort/feierabend à part), istBrancheVon (garde geprueft/meldung), tagVonEinsatz, sidVonZelle. Aucune écriture."
+    ],
+    [
+     168,
+     345,
+     "zeitbefundFuerEinsatz : plan (copie), versprechen (state:conf2 via wochenEintrag), présence (sous zeit:schicht_fahrt_nachtrag la branche fahrt est séparée ; anwesenGehoertZu), ist (istGehoertZu), Durchführung (dwKey/dsKey), absence approuvée, puis mitZusatz ; zeitbefundAus par semaine, une ligne par personne et Schicht (weitereFunktionen). Lecture pure."
+    ],
+    [
+     346,
+     488,
+     "Absences sans Schicht (un Zeitbefund de jour abwesend par Antrag en vigueur), antragInKraft (abwesenheit/regeln.js), antragDecktTag, antraegeMaTeil (part MA : motif d'un collègue réduit à « abwesend »), antragFuerTag, zusatzFuerZeitbefund/mitZusatz (provenances, corrections, abrechnungVon dérivé). Pur."
+    ],
+    [
+     489,
+     632,
+     "zurueckInAlteSchluessel : calcule les écritures miroir (anwesen, ist, durchfuehrung) d'un Zeitbefund sans les exécuter (null = retirer la case) ; zeitbefundFinden ; interrupteurs zeitbefund:ist_folgt_person (L25), zeitbefund:abrechnung_ohne_sid (AB-ZB1), zeitbefund:anwesen_folgt_person_1121. Calcul pur ; l'écriture est faite par repository.js."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/abrechnung.js": {
+   "lignes": 807,
+   "tranches": [
+    [
+     1,
+     153,
+     "Décompte du Lohn-Manager (update 16, clauses 222/223) : quatre motifs terrain dérivés du catalogue, ABRECHNUNG_ROLLEN lohn/chefin/master, BLICK_ROLLEN = GESEHEN_ROLLEN, BLICK_ZIELE dispo:chefin/teamleiter/master (cible des cloches) ; Nachtrag après clôture réservé à chefin (sonder.zeit_nachtrag). Pur."
+    ],
+    [
+     154,
+     271,
+     "Pièce (beleg) = référence à state:dokumente seulement (belegNorm refuse un fichier) ; belegName/belegOptionen ; abrechnungRolleFehler (sonder.zeit_abrechnen), IST_FREIGABE_ROLLEN = décompte + lnb (sonder.ist_freigabe), blickRolleFehler (sonder.korrektur_gesehen). Pur."
+    ],
+    [
+     272,
+     405,
+     "Minutes : plafond du jour réel (tagesMinutenMax, 1500 le 25.10), minutenZahl, abrechnungFehler ; abgleichBeimSpeichern l.374 = fonction PURE (la marque st que garde une Ist enregistrée : ≠ plan → « offen » ZF-04) — faux positif du grep ; istMarkeNachKorrektur pour la Präsenz-Kontrolle."
+    ],
+    [
+     406,
+     603,
+     "vorschlagVon (Ist « ok » au jour vécu sinon plan sinon rien), abweichungVon (minutes/centimes arrondi symétrique), letzteAbrechnung (liste append-only, reprises marquées), abrechnungVon, doppelwert (ZF-03 vorschlagGeaendert), blickStand (trois regards non bloquants). Pur."
+    ],
+    [
+     604,
+     807,
+     "wochenMitAbrechnung, ungeseheneAbrechnungen (écarts non vus par les trois regards, redevenus à voir après correction d'Ist), entscheidungsQuelleAbrechnung (source de la file lohn_abrechnung_ungesehen), istAbweichungFuerLohn (Ist ok hors tolérance non décomptée → file Lohn), istMitAbrechnung (point unique où le décompte commande la paie), minutenAmTag/minutenGrenzeText. Lecture/calcul pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zeiterfassung.js": {
+   "lignes": 767,
+   "tranches": [
+    [
+     1,
+     132,
+     "Moitié calculable de l'écran : satzFuer/saetzeCentAm (taux via rateFor de lib/lohn.js, null = unbekannt), SICHTEN durchfuehrung/ln/lohn/sakra et SICHT_REGEL (canal d'écriture par porte : einsatzleiter, lnb, lohn, sakra ; sakra = jour même et propre équipe), clé lohn:sakra_abrechnung_knapp_1118, sichtHindernis. Pur."
+    ],
+    [
+     133,
+     279,
+     "zeilenAus : une ligne par Zeitbefund (plan, Ist, écart au jour vécu, présence, Durchführung, absence, doppelwert du décompte, fehlt, Klärungen via refKey de ln/klaerung.js, canaux) + andereMinutenTag pour le motif 8 h par jour. Lecture pure."
+    ],
+    [
+     280,
+     395,
+     "Filtres (vor_abschluss, ohne_befund, abweichung, klaerung) cumulés, zaehler, filterWerte, gruppieren par chantier puis Kasten-jour, flachAusGruppen. Pur."
+    ],
+    [
+     396,
+     485,
+     "Gestes de masse PRÉPARÉS (pas écrits) : kastenAnwesendAuftrag (seules les lignes offen, pas de jour futur, erwartet offen), kastenNachPlanAuftrag (pas d'Ist déjà saisie), ruecknahmeUebersprungen, kastenDurchfuehrungAuftrag (pas de ligne déjà constatée, REV-ZB-19). Aucune écriture."
+    ],
+    [
+     486,
+     640,
+     "Clôture du mois : ABSCHLUSS_OHNE_ZIEL (« im Lohn-Monat abgeschlossen ») et EXPORT_WO, abschlussSperrGrund (quatre causes), abschlussHindernis (offeneNamen) ; clavier SPALTEN/tastenZiel ; historieVon (provenances, corrections, Verlauf lu). Pur."
+    ],
+    [
+     641,
+     767,
+     "Sorties fuerLnwVorbereitung et fuerNachweis (carte ist via zurueckInAlteSchluessel, nomme ce qui n'est pas freigegeben) ; abwesenheitPerson (résolution sur la fiche) ; imLauf (refus dit, rend null) ; istRueckfrage (Ist > 14 h ou passant minuit à confirmer). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/repository.js": {
+   "lignes": 1567,
+   "tranches": [
+    [
+     1,
+     144,
+     "En-tête : sept commandes, une garde torWache(zeitbefund) ; chaque commande écrit la case d'hier par miroir ET la provenance dans le sidecar state:zeitbefunde. Imports dont ../lohn/auditFix1208.js et ../lohn/mindestGrund.js (paie, non lus). ALTE_LESER nomme les lecteurs des anciennes clés ; spiegelNoetig ; invalidiere (react-query + abschlussWecken sous clé)."
+    ],
+    [
+     145,
+     242,
+     "Garde du mois clos abschlussKontext/abschlussWachePruefen (korrekturPruefen §5.2 ; mois illisible = clos sauf mois courant hors ligne M1.ba-01) et par période monatsPruefTage/abschlussWacheZeitraum. zusatzSchreiben l.219 ÉCRIT state:zeitbefunde (sGet + sSet l.226, avec zbMaIdFuellen) ; leeresZusatz/zusatzBasis (clé lohn:zb_fremd_schreiben_1118)."
+    ],
+    [
+     243,
+     332,
+     "Miroirs : spiegelEintrag (sSeriell + sSet l.250/254, retrait annoncé entfernen) puis zf06Wache (clé zf06_restrisiken) ; spiegelEintragWennFrei (l.295/299, pose seulement si aucune heure) ; spiegelEintragWennGleich (l.311/318, retire seulement si bornes inchangées). Mécanismes partagés d'écriture KV des commandes."
+    ],
+    [
+     333,
+     416,
+     "melden (Sakra) : statut, sakraFehler, identité, mois clos ; relit state:anwesen, refuse de rouvrir une qualification de la Leitung (D3) ; ÉCRIT state:anwesen (miroir l.384) + sidecar l.388 ; Verlauf zeitbefund_gemeldet l.393 ; si abwesend cloche dispo:einsatzleiter zeitbefund_gemeldet « Anwesenheit gemeldet — bitte qualifizieren » l.405 ; sinon retrait de cloche qualifiziertGlockeAus (clé AUS)."
+    ],
+    [
+     417,
+     470,
+     "qualifizieren (Einsatzleitung) : statut, pas de « anwesend » futur, motif Pflicht pour abwesend, canal, mois clos ; même verdict reposé = no-op ; REV-ZB-19 erwartet ; ÉCRIT state:anwesen (miroir l.453) + sidecar l.456 ; Verlauf zeitbefund_qualifiziert ; retrait de la cloche « bitte qualifizieren » sous clé. Aucune cloche émise vers le MA."
+    ],
+    [
+     471,
+     560,
+     "istSetzen : identité, case, mois clos ; erwartet (REV) ; Mitarbeiter limité à sa case/Schicht Sakra (maZeitFehler) ; tampon geprueft si profil sonder.zeit_abrechnen ; plausibilité (0 h, futur, > 14 h) ; maId de la cellule ; no-op si identique ; ÉCRIT state:ist (miroir l.515) + sidecar l.517 ; Verlauf zeitbefund_ist_gesetzt ; cloche ist_abweichung dispo:einsatzleiter si st offen l.535 ; cloche ist_nach_abrechnung dispo:lohn si déjà décompté l.549 ; cloches MA sous clé ; istSchritteNachholen (rattrapage Bestätigung/Durchführung, clés lohn AUS) ; retrait cloche Abweichung sous clé."
+    ],
+    [
+     561,
+     640,
+     "abwesenheitEintragen : canal, nom, dates (tagIsoAus), type urlaub/krank, abwesenheitDatumFehler, mois clos sur toute la période ; clientRequestId idempotent ; chevauchement refusé ; ÉCRIT state:antraege (sSeriell l.609, sSet l.614) statut genehmigt (ou eingereicht pour un Urlaub sans droit urlaubkonto), quelle buero ; sidecar par jour l.626 ; Verlauf zeitbefund_abwesenheit. Aucune cloche (Verwaltung/Lohn non prévenus)."
+    ],
+    [
+     641,
+     692,
+     "durchfuehrungSetzen : pas de « durchgefuehrt » futur, identité, Schicht obligatoire ; garde n°237 durchfuehrungErwartetFehler l.663 (clé) ; REV-ZB-19 relit state:durchfuehrung ; DÉLÈGUE l'écriture à durchfuehrungRepository.setzen (cloche MA, fiabilité, Fahrgemeinschaft, mois clos là-bas) ; sidecar l.676 ; Verlauf zeitbefund_durchfuehrung."
+    ],
+    [
+     693,
+     809,
+     "korrigieren : catégorie+texte, clientRequestId, mois clos (le texte vaut motif) ; ÉCRIT une entrée append-only dans sidecar.korrekturen l.732 ; Verlauf zeitbefund_korrigiert(_nach_abschluss). korrekturAlsGelesen : droit sonder.korrektur_gesehen (chefin/teamleiter/master), même regard reposé = no-op, ÉCRIT gesehen + gesehenVon[rolle] l.781 ; Verlauf zeitbefund_korrektur_gesehen. Aucune cloche à l'auteur de la correction."
+    ],
+    [
+     810,
+     955,
+     "abrechnungSetzen (Lohn-Manager) : sonder.zeit_abrechnen, abrechnungFehler, mindestGrundPruefen (paie), beleg référence, mois clos strict (ABRECHNUNG_NACH_ABSCHLUSS) ; clientRequestId ; REV-ZB-17 erwartetAbrechnung ; ÉCRIT entrée art abrechnung (version, écart minutes/centimes) dans sidecar l.918 ; Verlauf zeitbefund_abgerechnet ; cloches dispo:chefin/teamleiter/master zeitbefund_abgerechnet l.940 ; cloche MA « Zeit abgerechnet » sous clé ma_lohn_glocke_1130."
+    ],
+    [
+     956,
+     1158,
+     "abrechnungZuruecknehmen : motif, sonder.zeit_abrechnen, mois clos strict ; marque zurueckgenommen l.981 ; Verlauf. abrechnungNachtragen : chefin seule (sonder.zeit_nachtrag), motif du terrain + motif post-clôture, mois DOIT être clos ; idempotence clientRequestId et contenu identique sous zeit:schicht_fahrt_nachtrag ; ÉCRIT entrée nachtrag l.1125 ; Verlauf zeitbefund_nachtrag ; cloches aux trois regards l.1147."
+    ],
+    [
+     1159,
+     1242,
+     "kastenNachPlan : confirmation explicite (nachPlanFehler), lignes sans heure/avec Ist/futures/mois clos sautées et nommées ; ÉCRIT state:ist par spiegelEintragWennFrei l.1207 (sans marque st sauf abgleich fourni) et sidecar provenance nach_plan avec bornes l.1215 ; Verlauf zeitbefund_nach_plan. Aucune cloche."
+    ],
+    [
+     1243,
+     1383,
+     "Chemins de retour avec motif : qualifizierungZuruecknehmen (vide state:anwesen l.1270, retire quellen.praesenz l.1272), abwesenheitZuruecknehmen (seulement quelle buero ; mois clos sur la période ; retire l'Antrag de state:antraege l.1305/1308 ; provenance l.1314), kastenNachPlanZuruecknehmen (ne retire que nach_plan inchangé via spiegelEintragWennGleich ; sidecar l.1365). Verlauf pour chacun, aucune cloche."
+    ],
+    [
+     1384,
+     1490,
+     "tageZwischen (≤ 366 jours), textes de refus, zeitbefundRepository = seriellesRepository(state:zeitbefunde, torWache(zeitbefund), list en lecture) ; abwesenheitMonatsWache exposée pour telErfassen (App.jsx) ; istUhrzeit (HH:MM) ; maSchreiber, wocheLesen (plan:week), istMaIdFuer (la cellule gagne)."
+    ],
+    [
+     1491,
+     1567,
+     "istPlausibelPruefen (0 h, futur, > 14 h sans langBestaetigt pour le bureau) ; urlaubOhneKonto (droit urlaubkonto via darfSchreiben) ; vonLeitungQualifiziert ; clé zeitbefund:ist_glocke_rueckwirkend_sammeln : istGlockeKopf regroupe les cloches Abweichung rétroactives (> 7 jours) par auteur et jour. Aucune écriture propre."
+    ]
+   ]
   }
  },
  "gestes": [],
@@ -134,6 +564,12 @@
     "src/modules/zeitbefund/zbMaId.js:25"
    ],
    "raison": "forciert.delete : Map en mémoire du banc (zbMaIdSetzen), aucune écriture persistante"
+  },
+  {
+   "appels": [
+    "src/modules/zeitbefund/abrechnung.js:374"
+   ],
+   "raison": "abgleichBeimSpeichern : fonction pure qui calcule la marque st (offen/ok/null) d'une Ist enregistrée ; le verbe « Speichern » trompe le grep, aucune écriture"
   }
  ],
  "doutes": [],

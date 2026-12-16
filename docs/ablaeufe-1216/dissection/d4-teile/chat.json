@@ -80,15 +80,1114 @@
      "laeuteBearbeitung (clé chat:bearbeitung_glocke_1121, l.29-30) : après correction d'un message, relit les cloches chat_nachricht du message (meldungenVomTyp l.54), rebâtit celles posées chez d'autres via chatNachrichtNotifs aux ids nachrichtGlockenIds (l.61-67) et les renvoie aux mêmes ids par notificationsRepository.sendeAlle (l.69) — signal de la correction, best-effort, ne lève jamais."
     ]
    ]
+  },
+  "src/modules/chat/bilderSchlank.js": {
+   "lignes": 163,
+   "tranches": [
+    [
+     1,
+     60,
+     "Cache des photos de groupe : Map mémoire « lieu|empreinte » bornée à 600 (l.49 Map.delete) et localStorage josan:team-bilder borné 48 photos/1,5 Mo (l.53) ; merken garde une seule empreinte par lieu (l.57 Map.delete). Écritures purement locales (cache), aucune écriture métier."
+    ],
+    [
+     61,
+     111,
+     "Lecture groupée team_bilder_lesen via rpcMitCode (supabase.rpc l.67, lecture) en lots de 20 ms ; unterwegs.delete (l.97) nettoie une promesse en mémoire. Aucune écriture serveur."
+    ],
+    [
+     112,
+     163,
+     "schlankRufen : essaie la RPC « _schlank » puis retombe sur la lecture d'origine (PGRST202/42883, retry 10 min) ; quatre adaptateurs de lecture (team_gruppen_meine, dispo_gruppe_lesen, team_gruppe_lesen, alle_kanal_profil_lesen) qui remettent `bild` ; _bilderZuruecksetzen pour bancs. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/chat/components/ChatAnhang.jsx": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "Bulle de pièce jointe : lit le fichier par dateiFuerAnsicht (cache 5 min sous perf:datei_ansicht_merken), chargement différé par IntersectionObserver (NAH_RAND l.21), miniature ou lien 📎, ouverture via onOpen (DateiVorschau). Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/chat/components/ChatSprache.jsx": {
+   "lignes": 159,
+   "tranches": [
+    [
+     1,
+     70,
+     "SpracheAufnahmeAnsicht : vue pure de l'enregistreur (phases startet/nimmt-auf/stoppt/fertig, boutons 🗑, ■, ➤ « Sprachnachricht senden », 🎤 « Sprachnachricht aufnehmen »). Aucune écriture."
+    ],
+    [
+     71,
+     114,
+     "SpracheAufnahme : branche aufnahmeErstellen ; senden (l.94-106) stoppe la prise puis appelle onSenden(e) fourni par l'appelant (MaChatSchichten → spracheRepository.ablegen) avec verrou anti double-toucher busyRef ; erreurs affichées en clair. L'écriture est chez l'appelant."
+    ],
+    [
+     115,
+     159,
+     "SpracheBlase : lecteur dans la bulle, charge l'URL par repo.url(id) (RPC de lecture) au premier ▶, une seule lecture à la fois (laufend), note « abgelaufen » après 90 jours sans appel serveur. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/chat/components/ChatStatus.jsx": {
+   "lignes": 104,
+   "tranches": [
+    [
+     1,
+     57,
+     "StatusPuce et MeinStatus : lit le statut par repo.meiner() (pas en viewAs/nurLesen l.35-40) ; speichern (l.46-57) écrit par statusRepository.setzen (RPC, status.js) avec bis=heuteBis si « nur heute » ; 42501 → « Dafür fehlt die Berechtigung »."
+    ],
+    [
+     58,
+     104,
+     "Éditeur : six propositions, emojis, texte 60 signes, case « Nur für heute » ; boutons « Status entfernen » (l.93-94, speichern emoji null/texte vide) et « Speichern » (l.97-98). Deux clics qui écrivent le statut du Mitarbeiter lui-même (geste chat.statusSetzen)."
+    ]
+   ]
+  },
+  "src/modules/chat/components/ChatTermin.jsx": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     42,
+     "TerminKarte : carte calendrier dans la bulle, bouton « Zusagen »/« Zugesagt ✓ » (onZusagen, l.33-35) et « Termin absagen » pour l'auteur seul (termin.eigene, l.36-37) ; l'écriture est chez l'appelant (useTermine)."
+    ],
+    [
+     43,
+     93,
+     "TerminErstellen : formulaire nom/jour/heure/lieu, validation terminFehler, bouton « Senden » → onErstellen ; erreurs 42501 et 54000 (quota du jour) dites en clair. Écriture déléguée."
+    ]
+   ]
+  },
+  "src/modules/chat/components/ChatUmfrage.jsx": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     47,
+     "UmfrageKarte : une ligne par réponse, un toucher vote (onWaehlen l.30), « Umfrage beenden » pour l'auteur (onSchliessen l.42-43) ; barres de part ; écriture chez l'appelant (useUmfragen)."
+    ],
+    [
+     48,
+     101,
+     "UmfrageErstellen : question + 2 à 10 réponses + « Mehrere Antworten erlauben », bouton « Umfrage senden » → onErstellen ; erreurs 42501/54000. Écriture déléguée."
+    ]
+   ]
+  },
+  "src/modules/chat/components/AlleMitarbeiterKanal.jsx": {
+   "lignes": 227,
+   "tranches": [
+    [
+     1,
+     85,
+     "Fil « Alle Mitarbeiter » (MA et Dispo, même composant) : lit team_alle_lesen par teamServer, le profil du groupe (alleProfilRepository.lesen) et les noms complets ; uebernehmen pose MON « gelesen » par server.alleGelesen (l.65) sauf nurLesen ; relecture 30 s par useWiederLesen (delta p_seit)."
+    ],
+    [
+     86,
+     138,
+     "senden (l.86-105) : garde darfSchreiben (membre et pas nurLesen), texte 1–2000, id de rédaction entwurfFuer, citation → alleZitatSenden, sinon alleSenden via alleSendenSchritt (team_alle_senden) ; anniversaire : gratulieren (l.123-130) envoie un vœu à id glueckwunschId (un par collègue/jour) ou, sous chat:glueckwunsch_selbst_1119, gebSchreiben (l.117-122/124) préremplit seulement la saisie sans rien envoyer ; zurueckziehen (l.134-138) retire SON message (team_alle_zurueckziehen). Aucune diffusion à chaque salarié."
+    ],
+    [
+     139,
+     227,
+     "Rendu : bulles palette/classique, bouton « zurückziehen » sur ses messages (l.155, l.213), « ↩ Antworten » (citation), état « Zurzeit nicht abrufbar » si non membre, barre « Nur lesen » sinon saisie + « Senden » (l.199, l.223). Aucun bouton de retrait par la direction ici (alleEntfernen non monté dans ce composant)."
+    ]
+   ]
+  },
+  "src/modules/chat/components/DispoChatFaeden.jsx": {
+   "lignes": 504,
+   "tranches": [
+    [
+     1,
+     140,
+     "Écran Dispo du chat de chantier (vue msgs) : fils de la semaine par wochenFaeden(week), même id que côté MA ; compteurs non lus useSchichtUnread ; le droit d'écrire darfDispoChatSchreiben(drole, schreibRechte) et pas nurLesen (l.103) ; ouverture d'un fil ciblé par la cloche (fokusKonvId, l.112-122)."
+    ],
+    [
+     141,
+     271,
+     "Fadenliste/FadenKarte/FadenStatus/FadenMeta : liste actifs + « Archiv (n) » repliée, bandeau « Nur Lesen » si pas le droit, chips de prénoms (teamRufnamen), méta date/heure/jours. Rendu seul, aucune écriture."
+    ],
+    [
+     272,
+     356,
+     "DispoFaden : droit darfAbteilungChat pour un fil d'Abteilung sinon darfDispoChatSchreiben, et ni nurLesen ni archiviert (l.313-316) ; destinataires de la cloche = l'équipe sans l'auteur (fadenGlockenEmpfaenger l.321-325) ; effet qui solde la cloche du bureau en marquant lu avec kanal dispo:<rolle> (chatRepository.alsGelesen l.353, à chaque nouveau message)."
+    ],
+    [
+     357,
+     474,
+     "senden (l.357-380) : clé d'envoi par rédaction, chatRepository.dispoSenden (l.363) avec drole/schreibRechte/empfaenger, verdict sendeGelungen, affichage optimiste eigeneZeigen ; refus keinRecht/archiviert dits en clair ; rendu des bulles par jour, réactions (useReaktionen), pièce jointe ouvrable, bouton ➤ (l.458)."
+    ],
+    [
+     475,
+     504,
+     "gruppiereNachTagen/fmtTag/fmtZeit : découpage par jour et formatage d'heure, pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/components/DispoPosteingang.jsx": {
+   "lignes": 216,
+   "tranches": [
+    [
+     1,
+     98,
+     "Posteingang du bureau (courrier des MA à MON Abteilung) : Abteilungen du profil chatAbteilungenFuer(drole) (l.50), fils par useAbteilungPosteingang ; le fil ouvert est dit à l'écran voisin (onFaden) et rendu par DispoFaden avec nurLesen renforcé par abteilungGesteVerboten (l.94)."
+    ],
+    [
+     99,
+     128,
+     "Filtres par Abteilung et par Mitarbeiter (posteingangNachMitarbeiter) ; archiviere (l.115-121) écrit chatRepository.archivieren(konvId,{akteur,drole}) (l.117) ; hole (l.122-128) écrit chatRepository.reaktivieren (l.124) ; toasts de succès/échec."
+    ],
+    [
+     129,
+     216,
+     "Rendu : compteur non lus, onglets Posteingang/Archiv, filtres, cartes de fil « wartet auf Antwort / zuletzt geantwortet », boutons « 🗃 Archivieren » (l.208-209) et « ↩ Wieder öffnen » (l.206-207) masqués en nurLesen et désactivés sous abteilungGesteVerboten."
+    ]
+   ]
+  },
+  "src/modules/chat/components/GeburtstagKarte.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Carte de fête en tête du fil Alle : un bouton par personne (« Glückwunsch senden » ou, sous chat:glueckwunsch_selbst_1119, « Glückwunsch schreiben ») qui appelle onGratulieren ; « ✓ Gratuliert » si déjà envoyé ; puces « Andere Vorschläge ». Rendu seul, l'écriture est chez l'appelant."
+    ]
+   ]
+  },
+  "src/modules/chat/components/MaChatSchichten.jsx": {
+   "lignes": 868,
+   "tranches": [
+    [
+     1,
+     72,
+     "En-tête et imports du chat MA par Schicht (statut, Umfragen, Sprachnachrichten, Termine, réactions, TodoKarten) ; Initialen (pastille) ; rappel que viewAs (nurLesen) ne doit rien écrire, ni quittance ni création de fil privé."
+    ],
+    [
+     73,
+     168,
+     "Liste MA : fils par Baustelle (useMaBaustellen), jours par fil (useMaSchichten), non lus, fils d'Abteilung (useMeineAbteilungsFaeden) ; oeffneEinreichen (l.159-168) ouvre le fil d'Abteilung préréglé (einreichenZiel/abteilungKonvId) ou délègue au formulaire d'App (einreichen), sans écriture propre."
+    ],
+    [
+     169,
+     250,
+     "oeffneGruppe (l.169-184) résout l'id de conversation par chatRepository.schichtKonvId (l.172, lecture/trigger serveur) ; oeffneDirekt (l.185-208) CRÉE ou rouvre la conversation privée par chatRepository.direktOeffnen (l.196, RPC direkt_konversation_oeffnen), refusé en nurLesen (l.186) ; erreurs d'ouverture dites à l'écran ; héros MaTeamHeld, recherche, MeinStatus, MaEinreichen."
+    ],
+    [
+     251,
+     376,
+     "Rendu de la liste : cartes de Baustelle (archiviert/aktiv, badges, jours, équipe), cartes « An eine Abteilung schreiben » actives et « Frühere Unterhaltungen » archivées, bouton flottant ✎ « Neue Nachricht » (absent en nurLesen) qui ouvre un fil de Baustelle ou d'Abteilung. Aucune écriture directe."
+    ],
+    [
+     377,
+     490,
+     "ChatFil : hooks du fil (konversation, réactions, statuts, Umfragen, Termine) ; effet qui marque lu à l'ouverture et à chaque message (chatRepository.alsGelesen l.444, pas en nurLesen) ; speichereKorrektur (l.459-465) → konv.bearbeiten ; zieheZurueck (l.471-490) demande un motif obligatoire (frage) puis konv.zuruecknehmen (l.484) et archive le son d'une Sprachnachricht (spracheRepository.archivieren l.488)."
+    ],
+    [
+     491,
+     611,
+     "senden (l.492-559) : clé d'envoi par rédaction, pièce jointe enregistrée une fois par saveFile (l.512, files.js) puis konv.senden (l.526) avec baustelle pour le titre de la cloche ; umfrageSenden (l.562-573) : um.anlegen (l.566) puis bulle konv.senden (l.567) ; spracheSenden (l.576-596) : spracheRepository.ablegen (l.584) puis bulle (l.590) ; terminSenden (l.599-610) : ter.anlegen (l.603) puis bulle (l.604). Refus nurLesen/archiviert dits."
+    ],
+    [
+     612,
+     711,
+     "Titres du fil (Abteilung, privé, Baustelle) ; liste des bulles mémoïsée : « mine » par vonId, korrigierbar par darfBearbeiten (30 min, pas Umfrage/Sprache/Termin), boutons ✎ (l.674-675) et 🗑 (l.676-677), éditeur « Speichern » (l.694), cartes Termin/Umfrage/Sprache dans la bulle, réactions."
+    ],
+    [
+     712,
+     868,
+     "Rendu du fil : en-tête, contact direct, « ＋ Anträge & Belege » (EinreichenBlatt), bouton « ↩ gelesen » qui rend le fil non lu (konv.alsUngelesen l.746) ; équipe avec « Privat schreiben » (onDirekt l.765) ; saisie avec 🎤, 📎 (Dokument/Galerie/Umfrage/Termin), 📷 et ➤ « Senden » (l.834) ; note archiviert/MA_ANSICHT_SPERRWORT ; MaChatSchichten aiguille vers MaGesendet ou MaFuerDich (l.861-868)."
+    ]
+   ]
+  },
+  "src/modules/chat/components/MaEinreichen.jsx": {
+   "lignes": 56,
+   "tranches": [
+    [
+     1,
+     56,
+     "EinreichenBlatt et MaEinreichen : feuille « ＋ Einreichen » (groupes einreichenGruppen, destinataire einreichenAbteilungLabel), absente en nurLesen ; « 📋 Meine Anträge » ; choisir une entrée appelle onWahl (ouvre le fil d'Abteilung ou le formulaire d'App). N'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/chat/components/MaGesendet.jsx": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Segment « Gesendet » : lit state:antraege par sGet (l.21) filtré au nom du MA, rend gesendetAnsicht (titre, étapes, motif de refus). Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/components/MaTeamHeld.jsx": {
+   "lignes": 123,
+   "tranches": [
+    [
+     1,
+     52,
+     "Héros « Heute » de Team MA : CSS injectée une fois (stilEinsetzen, DOM local) ; réutilise le geste « Ich bin da » de MaSonstigeAntraege via checkinAusfuehren (maHeute/checkin.js), aucune donnée neuve."
+    ],
+    [
+     53,
+     103,
+     "MaTeamHeldInnen : lit « Für dich » par anforderungenRepository.fuerDich (l.61, lecture) pour le compteur « offene Punkte » ; bouton « Ich bin da » (l.91) → checkinAusfuehren (l.75) qui écrit sa.checkinBuchen puis statusMelden('vorort') (maHeute/checkin.js:25,29), refusé en nurLesen et hors du jour ; « Chat » ouvre le fil de la Schicht du jour."
+    ],
+    [
+     104,
+     123,
+     "MaTeamHeld ne monte rien en nurLesen (viewAs lit auth.uid du compte connecté) ; TeamSuche : champ de recherche d'affichage. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/components/MitgliedPastille.jsx": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Pastille d'initiales colorée devant un message (pastilleFarbe/pastilleInitialen), rendu seul, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/components/Reaktionen.jsx": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "ReaktionenUnter : barre 👍❤️😂😮😢🙏 et puces de comptes sous une bulle ; chaque clic appelle rk.waehlen(id, emoji) (écriture chez useReaktionen → team_reaktion_setzen) ; désactivé si gesperrt (nurLesen/archiviert/retiré)."
+    ]
+   ]
+  },
+  "src/modules/chat/components/WaEmoji.jsx": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "Sélecteur d'émojis à gauche de la saisie (style WhatsApp) : ajoute l'émoji au texte via onWahl, fermeture Échap/clic dehors ; rien n'est envoyé d'ici."
+    ]
+   ]
+  },
+  "src/modules/chat/components/mitgliedPastille.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Règles pures de la pastille : initiales (2 premiers mots) et couleur stable par hachage du nom dans PASTILLE_PALETTE. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/components/TeamGruppen.jsx": {
+   "lignes": 232,
+   "tranches": [
+    [
+     1,
+     76,
+     "Bande « Gruppen » de l'onglet Team : lit server.meine (team_gruppen_meine), « + Neue Gruppe » seulement si darf_anlegen (droit schreiben.chat_gruppen jugé au serveur) et pas nurLesen (l.40, l.45) ; fenêtre modale maison (Fenster)."
+    ],
+    [
+     77,
+     143,
+     "GruppeFenster : lit le fil (team_gruppe_lesen), relecture 30 s ; senden (l.95-105) → server.senden (team_gruppe_senden, id idempotent par rédaction, « Mit Lesebestätigung » pour le Verwalter d'une Unterweisung) ; bouton « Gelesen und verstanden — bestätigen » → server.bestaetigen (l.122) ; « zurückziehen » sur ses messages (l.126) ; « Gruppe verwalten » pour le Verwalter (l.111). Rien en nurLesen."
+    ],
+    [
+     144,
+     213,
+     "GruppeBearbeiten : speichern (l.160-171) → server.anlegen (nouvelle, l.164) ou umbenennen (l.165) + mitgliederSetzen (hinzu/weg/Verwalter, l.168) ; bild (recadrage BildZuschnitt) → server.bildSetzen (l.180) et « Bild entfernen » (l.197) ; liste des candidats team_gruppe_kandidaten. Bouton « Gruppe anlegen »/« Speichern » (l.210)."
+    ],
+    [
+     214,
+     232,
+     "GruppenNachweise (Profil) : lit team_gruppen_meine_nachweise et liste les Lesebestätigungen comme Nachweis d'Unterweisung. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/chat/eigeneVorab.js": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     79,
+     "Registre mémoire des messages propres envoyés avec succès (Map offen konvId→Map) jusqu'à ce que le serveur les rende ou 5 min (VORAB_MAX_MS) ; mitEigenen les mêle à la liste serveur et nettoie par Map.delete (l.71, l.74). Aucune écriture de magasin."
+    ]
+   ]
+  },
+  "src/modules/chat/gruppen.js": {
+   "lignes": 256,
+   "tranches": [
+    [
+     1,
+     89,
+     "Règles pures des groupes Team : types (allgemein/unterweisung/projekt), nom ≤80, texte ≤4000, id d'envoi g_… ou <uid>_… sous chat:teamchat_id_drossel (l.54-73), état de Lesebestätigung, darfBestaetigungVerlangen = Verwalter d'une Unterweisung (l.85), image data-URL ≤400 000."
+    ],
+    [
+     90,
+     122,
+     "Chemin serveur (rpc l.93-98, supabase.rpc l.95) : meine/lesen/kandidaten/zitate/nachrichtInfo/nachweise/unterweisungOffenBuero (lectures) ; écritures RPC team_gruppe_anlegen(_einmal), _umbenennen, _bild_setzen, _mitglieder_setzen, _senden/_zitat_senden/_dringend_senden, _zurueckziehen, _verlassen, _bestaetigen (l.117, via geteiltSchreiben qui oublie le cache Nachweise). Droit jugé au serveur (schreiben.chat_gruppen + Verwalter, membres)."
+    ],
+    [
+     123,
+     256,
+     "Magasin de démonstration en mémoire (personnes inventées) reproduisant les règles serveur (42501 hors membre/Verwalter, au moins un Verwalter, Bestätigung pas par l'auteur) ; gruppenServer choisit démo ou serveur selon DEMO (l.255). Aucune écriture réelle en démo."
+    ]
+   ]
+  },
+  "src/modules/chat/einreichen.js": {
+   "lignes": 102,
+   "tranches": [
+    [
+     1,
+     76,
+     "Table « Einreichen » du MA : 10 entrées (Problem, Schicht-Tausch, Urlaub, Krank, Gespräch, Sonstiges, Vorschuss, LN, Tankbeleg, Material) avec début de message et formulaire d'App (modal/bereich) ; einreichenZiel lit la cible dans EINREICHEN_ZIEL (Disposition ou Abteilung). Pur, aucun stockage."
+    ],
+    [
+     77,
+     102,
+     "Groupes de la feuille « Anträge & Belege » (Schicht & Baustelle / Weitere Anträge) et « Hier im Chat · <Abteilung> » depuis un fil d'Abteilung. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/einreichenZiel.js": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     85,
+     "Table unique de routage EINREICHEN_ZIEL (urlaub/krank/gespraech/sonstiges→verwaltung, vorschuss→lohn, material, ln, tankbeleg→kraftstoff, problem/schicht_tausch→disposition), miroir de public.team_einreichen_ziel ; EINREICHEN_EMPFAENGER (krank→verwaltung+lohn ; gespraech/sonstiges→verwaltung+chefin+einsatzleitung) et rôles destinataires pour les cloches ; libellés. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/fadenNetz.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Relecture 3 s du fil ouvert quand le canal realtime chat:<id> est refusé (CHANNEL_ERROR/TIMED_OUT, l.20-24) ; eigeneZeigen (l.28-31) inscrit le message propre (eigeneVormerken) et touche le cache react-query chatQK par setQueryData. Cache client seulement."
+    ]
+   ]
+  },
+  "src/modules/chat/faktFaden.js": {
+   "lignes": 121,
+   "tranches": [
+    [
+     1,
+     58,
+     "Fil de fait délégué (Q5) : id f_<fait>__<profilA>__<profilB> trié, seulement entre deux profils connus (istProfil) ; aucun droit ajouté. Pur."
+    ],
+    [
+     59,
+     121,
+     "faktFadenRollen relit les deux profils de l'id ; darfFaktFadenSchreiben = l'un des deux bouts seulement ; faktFadenEroeffnung bâtit le premier message (fait id/règle/écran). Pur : l'écriture passe par la porte du repository (appelant hors de ce fichier)."
+    ]
+   ]
+  },
+  "src/modules/chat/geburtstagFeier.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     62,
+     "Fête d'anniversaire du fil Alle : jour de Berlin AAAAMMJJ, prénom, liste propre ; textes allemands de la carte (titre, texte, appel, aperçu). Pur."
+    ],
+    [
+     63,
+     101,
+     "glueckwunschText (vœu long), glueckwunschId geb-<ma>-<jour>-<empreinte expéditeur> (un vœu par personne et par jour), schonGratuliert ; geburtstageHeute lit la RPC team_alle_geburtstage_heute (l.87, lecture seule, [] en démo/erreur) ; ichSchluessel lit l'id de session. Aucune écriture : le vœu part par team_alle_senden chez l'appelant."
+    ]
+   ]
+  },
+  "src/modules/chat/geburtstagSelbst.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     83,
+     "Sous chat:glueckwunsch_selbst_1119 (l.21) : le clic n'envoie plus, il préremplit une proposition courte choisie par empreinte FNV (expéditeur, personne, jour) parmi 100, avec 3 « andere Vorschläge » ; wunschZumSenden refuse le vide ; focus en fin de champ. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/gesendetAnsicht.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Modèle pur du segment « Gesendet » : étape Gesendet/In Bearbeitung/Ergebnis selon le statut serveur, titres par type, jours ouvrés d'Urlaub sans fériés (feiertageFuerJahr importé de lib/lohn.js — appel de calendrier, pas de paie lue ici), motif de refus, jour d'envoi Berlin. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/glueckwunschVorschlaege.js": {
+   "lignes": 111,
+   "tranches": [
+    [
+     1,
+     111,
+     "Liste figée de 100 propositions de vœux d'anniversaire en allemand ({v} = prénom). Donnée pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/gruppeAnlegen.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "gruppeAnlegenEinmal : une clé uuid par tentative (même nom/type/membres = même clé), RPC team_gruppe_anlegen_einmal (l.42) sinon repli team_gruppe_anlegen (l.45) si la fonction manque (retry 10 min) ; clé oubliée après succès. Écriture de création de groupe (appelée par gruppen.js:104)."
+    ]
+   ]
+  },
+  "src/modules/chat/gruppeSeit.js": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     79,
+     "Lecture incrémentale du groupe Dispo (dispo_gruppe_seit_lesen p_seit=stand) fusionnée par id/Vermerk, lecture complète toutes les 10 min, repli dispoGruppeSchlank ; cache mémoire `lager` par compte. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/chat/hooks.js": {
+   "lignes": 116,
+   "tranches": [
+    [
+     1,
+     34,
+     "useMaBaustellen/useMaSchichten (mémo sur data, jour recalculé après minuit) ; useKonversation lit chatRepository.nachrichten (l.26) par react-query, relecture 3 s si canal refusé, abonnement broadcast chat:<id> (l.32)."
+    ],
+    [
+     35,
+     75,
+     "Actions du fil : senden (l.45-49) → chatRepository.senden puis eigeneZeigen ; alsGelesen (l.50) ; bearbeiten (l.55-60) → nachrichtBearbeiten avec michId ; zuruecknehmen (l.61-66) → nachrichtZuruecknehmen avec motif ; alsUngelesen (l.67-72) → lesungZuruecknehmen + invalidation chat-unread. Toutes passent par la porte du repository qui juge nurLesen/archiviert."
+    ],
+    [
+     76,
+     116,
+     "useSchichtUnread : compte des non lus par fil (bilan serveur chatUngelesenServer/Tables sous chatBilanzServer, sinon lecture du fil et chatBilan, l.83-86 lectures) ; useMeineAbteilungsFaeden (l.101) et useAbteilungPosteingang (l.110) : lectures react-query des fils d'Abteilung. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/index.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Surface publique du module chat : réexporte DispoChatFaeden, hooks, chatRepository, seedeDemoChat, CHAT_KONV_KEY et les fonctions pures de logic.js. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/logic.js": {
+   "lignes": 1022,
+   "tranches": [
+    [
+     1,
+     119,
+     "Ids de conversation s_<semaine>_b<block>_t<jour> et d_<schicht>_<paire> ; schichtTeam ; maSchichten : les Schichten d'un MA à travers les semaines, archivée quand la fin réelle (nuit → lendemain, schichtEndeTag) est passée. Pur (import maByName de lib/lohn.js non lu, simple recherche de fiche)."
+    ],
+    [
+     120,
+     350,
+     "Un fil par (semaine, Baustelle) : baustelleKonvId b_<semaine>_b<block>, regroupement des Kästen de même nom sur le plus petit index (baustelleFadenGruppen, n°485), fragments, wocheZuKonvId pour le lien de cloche, maBaustellen (équipe = union, archivé si tous les jours passés), archivierteNachUnten. Pur."
+    ],
+    [
+     351,
+     526,
+     "wochenFaeden (vue Dispo de la semaine) ; DISPO_CHAT_BEREICHE = plan ∪ material (l.419) et darfDispoChatSchreiben (l.421-425, darfSchreiben de roles.js) ; dispoIch/vonNameAnzeige (jamais l'e-mail) ; dispoKanal dispo:<rolle> ; dispoChatRollen = écrivains de la matrice + teamleiter toujours (l.507-516) : destinataires des cloches du chantier ; istBaustellenFaden exclut d_ et a_."
+    ],
+    [
+     527,
+     746,
+     "CHAT_ABTEILUNGEN (10 adresses : einsatzleitung, lohn, kraftstoff, material, fuhrpark, verwaltung, ln, unterkunft, fahrgemeinschaft, chefin ; l.556-567) ; abteilungKonvId a_<abt>_<slug nom> (null si slug vide) ; collisions de slug dites (abteilungNamensKonflikte) ; chatAbteilungenFuer via sonder.chat_alle_abteilungen (master, chefin) sinon par rôle (l.663-668) ; posteingangNachMitarbeiter ; darfAbteilungChat (l.724) ; abteilungEmpfaenger = rôles de l'Abteilung sans l'émetteur. Pur."
+    ],
+    [
+     747,
+     950,
+     "baueChatNachricht (id c-<slug clé d'envoi> pour rejeu idempotent), sortNachrichten, chatBilanz, darfSenden (nurLesen/archiviert), konvArchiviert relu dans l'id, nachrichtLeer, neuerSendeSchluessel, sendeGelungen (verboten/leer/msg/ok/doppelt), brouillonNachSenden, partnerAus. Pur, aucune écriture."
+    ],
+    [
+     951,
+     1022,
+     "todayMitternacht ; fenêtre de correction 30 min BEARBEITEN_FENSTER_MIN et darfBearbeiten (à moi, non retiré, ni archivé ni nurLesen ; l.997-1013) ; commentaire historique l.965 (aucune écriture) ; maFadenSichtbar sous komm:tl_ohne_dispo_faden (OHNE_MA_DIREKT teamleiter/statistiker/projektmanager). Pur."
+    ]
+   ]
+  },
+  "src/modules/chat/maKanaele/MaTeamKanaele.jsx": {
+   "lignes": 100,
+   "tranches": [
+    [
+     1,
+     61,
+     "Team côté MA : monte TeamGruppen et l'entrée Sakra-Kanal (SakraKanal du module ln) ; CSS injectée une fois ; rien de neuf côté droits (le serveur ne rend que les groupes du membre, darf_anlegen faux pour un MA)."
+    ],
+    [
+     62,
+     100,
+     "Proxy MA_GRUPPEN_SERVER : en DEMO force darf_anlegen:false (l.65-69) ; TeamGruppen non monté en nurLesen (lectures auth.uid) ; fenêtre Sakra-Kanal pour un Sakra seulement (zeigtSakraKanal). Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/chat/maKanaele/MaTodoKarten.jsx": {
+   "lignes": 109,
+   "tranches": [
+    [
+     1,
+     69,
+     "Cartes « à faire » en tête d'un fil MA : lit anforderungenRepository.fuerDich et les Erklärungen de Nichtkonformität (lectures, useFrischeLesung sous glockeFrisch), rien en nurLesen ni au nom d'un autre."
+    ],
+    [
+     70,
+     109,
+     "antworten (l.75-81) écrit la réponse du MA à SA Anforderung par repo.antworten (team_anforderung_antworten) — Bestätigen/Ablehnen, Checkliste, Gelesen/Gesehen ; umschalten (l.83) ne coche qu'un état local (Set.delete en mémoire) ; boutons « vorlage » préremplissent le champ du fil, « ziel » naviguent vers un onglet."
+    ]
+   ]
+  },
+  "src/modules/chat/maKanaele/kanaele.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Textes du Sakra-Kanal (qui écrit : LN-Management, Sakras, BÜPs, GF, Admin, Teamleitung) et zeigtSakraKanal = Sakra (istSakra du module ln) hors nurLesen. Pur."
+    ]
+   ]
+  },
+  "src/modules/chat/maKanaele/todoKarten.js": {
+   "lignes": 133,
+   "tranches": [
+    [
+     1,
+     53,
+     "Textes des cartes et HEIM_ABTEILUNG (fil où se range une Anforderung sans fil : schicht_bestaetigen/aushang/checkliste/wochenplan → einsatzleitung, ln_anfordern → ln, tankbeleg → kraftstoff). Pur."
+    ],
+    [
+     54,
+     133,
+     "anforderungKarte (boutons Bestätigen/Ablehnen {ja}, Checkliste {punkte}, Gelesen/Gesehen sous antwortVorOrtAn, sinon lien d'onglet), checklisteKnopf, erklaerungKarte, rueckgabeKarte (« Bitte abholen » préremplit seulement), nachweisKarte, kartenFuerFaden. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/msgZitat.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Citation d'un message du fil MA↔Dispo (state:msgs) : auteur en mots, citation bornée à 140 signes, jamais d'e-mail comme nom, défilement jusqu'au message cité avec un éclat de 1,4 s (attribut DOM local). Aucune écriture de magasin."
+    ]
+   ]
+  },
+  "src/modules/chat/nachAbschluss.js": {
+   "lignes": 74,
+   "tranches": [
+    [
+     1,
+     74,
+     "Sous read_from chat:nach_abschluss = « ein » (AUS par défaut) : le fil d'une Baustelle terminée reste écrivable N jours (chat:nach_abschluss_tage, 0…365, défaut 30) ; jour de fin J relu dans l'id du fil ; nachAbschlussRest/Offen/Text. Pur ; le serveur lit les mêmes clés (en-tête l.7)."
+    ]
+   ]
+  },
+  "src/modules/chat/postAufbewahrung.js": {
+   "lignes": 89,
+   "tranches": [
+    [
+     1,
+     89,
+     "Décision PK.2 en code : la poste interne state:dispomsgs migre vers chat_kv_nachrichten (kv/dual/tables) et n'est jamais effacée par âge ; darfPostVerfallen rend toujours non avec la raison. Module feuille, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/privatEmpfaenger.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     97,
+     "Destinataire d'un fil privé d_… : relit les deux slugs de l'id (dernier morceau après __), les confronte au registre des Mitarbeiter, rend maIds (jamais l'émetteur) et unbekannt (slug sans compte, pour ne pas taire un non-envoi). Pur ; utilisé par la porte senden pour la cloche ma:<id>."
+    ]
+   ]
+  },
+  "src/modules/chat/pultAntwort.js": {
+   "lignes": 100,
+   "tranches": [
+    [
+     1,
+     70,
+     "r363.8 : tant qu'un fil d'Abteilung est ouvert dans le Posteingang, la réponse de la zone MsgsView va au propriétaire du fil (pultFadenInhaber : maId du fil si le slug concorde, sinon un seul homonyme, sinon null) ; pultAntwortZiel faden|msgs. Pur."
+    ],
+    [
+     71,
+     100,
+     "fadenGlockenEmpfaenger : destinataires de cloche = équipe sans l'auteur, id du fil prioritaire, nom hors registre écarté avec console.warn ; pultAntwortSenden (l.93-100) écrit par chat.dispoSenden (l.97) dans chat:konv:<id>, rien dans state:msgs. Appelant : mitteilungen/MsgsView.jsx:78."
+    ]
+   ]
+  },
+  "src/modules/chat/reaktionen.js": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     71,
+     "Réactions (7 emojis, liste = CHECK serveur) : clé KV du fil (demo: en démo), regroupement par message, même emoji = retirer, état optimiste ; reaktionenRepository.lesen (team_reaktionen_lesen) et setzen (team_reaktion_setzen, l.69-70) via rpc (supabase.rpc l.62). Porte serveur app_state_schreibbar du fil."
+    ]
+   ]
+  },
+  "src/modules/chat/repository.js": {
+   "lignes": 1842,
+   "tranches": [
+    [
+     1,
+     87,
+     "En-tête du dépôt chat (backends kv chat:konv:<id> et tables konversationen/nachrichten), imports (logEreignis du Verlauf, chatNachrichtNotifs, gardes de logic.js) ; CHAT_KONV_KEY, chatQK, CHAT_MAX=300 ; chatBackend (DEMO → kv, sinon backendFuer('chat')) ; invalidate des caches react-query ; schonGesendet (mémoire de rejeu par clé d'envoi)."
+    ],
+    [
+     88,
+     211,
+     "Juges purs partagés par les deux backends : bearbeitenEntscheid (darfBearbeiten, vide → porte de retrait, inchangé) et zuruecknehmenEntscheid (motif obligatoire, sinon verboten:'grund') ; tablesZeileZuNachricht ; istRejeuKollision (23505 sur nachrichten_sende_schluessel_unique) ; mitPaletteFaden (monde palette DEV, rien écrit)."
+    ],
+    [
+     212,
+     267,
+     "chatIndexEintragen (l.252-266) : sGet puis sSet state:chatindex (l.259), l'index de sauvegarde et de visibilité du Posteingang ; échec dit par console.warn sans faire échouer l'envoi (n°442)."
+    ],
+    [
+     268,
+     397,
+     "Lecture d'un fil de chantier avec ses fragments (fragmenteVon/fadenIds, plan:index et plan:week relus par « passe » de 3 s vidée à toute écriture par aufSchreiben l.335) ; fadenLesen par sGetViele ; zusammenLegen dédoublonne ; étagère konvVorrat (l.368-396) vidée par aufSchreiben (l.373) et Map.delete (l.378). Lectures et caches seulement."
+    ],
+    [
+     398,
+     476,
+     "kv.nachrichten (lecture) ; kv.senden (l.406-449) : refuse le vide, rejeu par clé → doppelt, sinon sSet chat:konv:<id> (l.417) avec borne 300 et débordement vers archiv, index (l.420), Verlauf logEreignis chat/nachricht_gesendet sans le texte (l.431-446) ; kv.alsGelesen (l.458-476) : ajoute michId à gelesenVon sur le fil et ses fragments, sSet l.472, aucun Verlauf (Q8)."
+    ],
+    [
+     477,
+     613,
+     "kv.nachrichtBearbeiten (l.490-520) : juge, sSet l.509 là où le message est, Verlauf nachricht_bearbeitet (longueurs) ; kv.nachrichtZuruecknehmen (l.530-558) : bulle vidée et marquée, sSet l.547, Verlauf nachricht_zurueckgenommen avec motif ; kv.lesungZuruecknehmen (l.576-600) : retire michId de gelesenVon, sSet l.592, Verlauf lesung_zurueckgenommen ; bilanz ; schichtKonvId/direktOeffnen kv = ids calculés, aucune écriture."
+    ],
+    [
+     614,
+     727,
+     "Backend tables : konvUuid résout s_/b_/d_ vers konversationen (lectures schichten/konversationen, cache des seuls succès) ; autorNamen lit les Stammdaten ; tables.nachrichten lit les 300 derniers de nachrichten (repli kv si pas d'uuid)."
+    ],
+    [
+     728,
+     848,
+     "tables.senden (l.728-772) : insert nachrichten (l.757) avec sende_schluessel et von_ma_id (auteur forcé par trigger), rejeu 23505 → doppelt, puis miroir kv.senden ; tables.nachrichtBearbeiten : update text/bearbeitet_am/bearbeitet_von (l.816) puis miroir ; tables.nachrichtZuruecknehmen : update text/datei null, zurueckgezogen (l.837) puis miroir."
+    ],
+    [
+     849,
+     915,
+     "tables.alsGelesen : update konversation_teilnehmer.letzte_lesung_am pour le compte de session (l.863), erreur levée, puis miroir kv ; tables.bilanz : compte des messages postérieurs à letzte_lesung_am (lecture) ; schichtKonvId lit konversationen (lecture) ; direktOeffnen : RPC direkt_konversation_oeffnen (l.910, crée la conversation privée, contrôle collègue côté serveur)."
+    ],
+    [
+     916,
+     1037,
+     "Façade : fassadeSenden (l.930-936) refuse archivé (konvArchiviert avec grâce de nuit, sauf nachAbschlussOffen) et nurLesen ; schreibRechteAusStammdaten/stammdatenRoh (lectures) ; laeuteAlle (l.998-1005) émet le lot de cloches par notificationsRepository.sendeAlle (l.1003), best-effort ; empfaengerMaIdsVon ; raeumeFadenGlocken (l.1028-1036) retire les cloches chat_nachricht du lecteur par zurueckziehenAlle (l.1034)."
+    ],
+    [
+     1038,
+     1136,
+     "_chatRepositoryRoh.senden (l.1050-1135) : après l'écriture, fil d'Abteilung → reaktivieren automatique (l.1065) puis cloche aux rôles de l'Abteilung (l.1067-1082) ; fil privé → cloche ma:<id> du collègue (privatEmpfaenger, l.1093-1114) ; fil de chantier → cloche aux écrivains du plan/material + teamleiter (dispoChatRollen, l.1121-1133)."
+    ],
+    [
+     1137,
+     1306,
+     "dispoSenden (l.1163-1270) : fil de fait (deux profils, darfFaktFadenSchreiben, cloche au profil d'en face) ; fil d'Abteilung (darfAbteilungChat, reaktivieren automatique l.1224, cloche ma:<id> de l'homme) ; fil de chantier (darfDispoChatSchreiben l.1241, cloche équipe + autres profils Dispo). alsGelesen façade (l.1276-1280) solde la cloche du lecteur ; nachrichtBearbeiten (l.1296-1299) + laeuteBearbeitung sous clé ; nachrichtZuruecknehmen (l.1300-1303) + raeumeNachrichtGlocken sous clé ; lesungZuruecknehmen toujours vers kv (l.1304)."
+    ],
+    [
+     1307,
+     1357,
+     "archivieren (l.1330-1341) : garde abteilungGesteVerboten, sSet chat:konv:<id> archiviertAm/Von/Grund (l.1335), Verlauf faden_archiviert ; reaktivieren (l.1344-1356) : retire les marques d'archive, sSet l.1350, Verlauf faden_wieder_geoeffnet (grund « neue Nachricht » si automatique)."
+    ],
+    [
+     1358,
+     1491,
+     "abteilungPosteingang : candidats calculés (Abteilungen lues par chatAbteilungenLesen × registre) + index, lecture groupée sGetViele ou bilan serveur ; réparation de l'index au passage dans la file chat:schreiben (sSeriell l.1444) si le profil a le droit (abteilungChatRolleFehler), Verlauf chatindex_repariert ; lignes de boîte (wer, maId, non lus, archivé, namensKonflikt)."
+    ],
+    [
+     1492,
+     1589,
+     "meineAbteilungsFaeden : les 10 fils d'Abteilung d'un homme lus en un sGetViele (lecture) ; schichtKonvId/direktOeffnen délégués ; bloeckeVerschieben (l.1543-1588) : après duplication d'un Kasten, décale les fils bi ≥ abBi (+1) : lecture sûre d'abord (H3), sSet cible puis source null (l.1566), sSet state:chatindex + RPC chat_faeden_nebendaten_verschieben (l.1568), Verlauf faeden_verschoben."
+    ],
+    [
+     1590,
+     1689,
+     "chatRepository = seriellesRepository('chat:schreiben') avec lectures hors file et torWache('nachrichten') (dispoSenden → domaine nachrichten) ; seedeDemoChat (démo) : sSet de fils semés idempotents (l.1654, l.1674) ; maByNameSafe."
+    ],
+    [
+     1690,
+     1842,
+     "Bilan serveur sous chatBilanzServer (sChatBilanz, posteingangAusBilanz avec la même réparation d'index l.1740) ; chatUngelesenTables lit la RPC chat_ungelesen_tabellen (l.1783, lecture) ; h3FaedenSicherLesen et h3VerschiebenAbgebrochen : refus nommé et relance par verschiebenAnkuendigen (l.1840)."
+    ]
+   ]
+  },
+  "src/modules/chat/ruecknahmeGlocken.js": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     75,
+     "Sous chat:ruecknahme_glocke_1121 (AUS, l.40-42) : raeumeNachrichtGlocken retire les cloches d'un message retiré — celles que la session lit (meldungenVomTyp) et celles posées chez d'autres (nachrichtGlockenIds, même fabrique chatNachrichtNotifs) — par notificationsRepository.zurueckziehenAlle (l.73) ; best-effort, en tâche de fond, serveur glocke_zurueckziehen limité à l'émetteur/lecteur."
+    ]
+   ]
+  },
+  "src/modules/chat/schalter.js": {
+   "lignes": 5,
+   "tranches": [
+    [
+     1,
+     5,
+     "Lecteur de la clé komm:tl_ohne_dispo_faden (AUS) : masque le fil Disposition aux profils sans lien direct avec les MA. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/chat/sendeFehler.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "sendeFehlerText : l'exception d'un envoi devient « Nicht gesendet — <motif clair> » (fehlerKlartext), jamais vide ni objet. Pur."
+    ]
+   ]
+  },
+  "src/modules/chat/sprache/aufnahme.js": {
+   "lignes": 176,
+   "tranches": [
+    [
+     1,
+     88,
+     "Enregistreur sans React (copie de dispoteam/audio) : textes d'erreur micro, environnement injectable, fehlerArt, arrêt des pistes, mesure de niveau. Aucune écriture de données."
+    ],
+    [
+     89,
+     176,
+     "starten (getUserMedia, MediaRecorder 32 kbit/s, délai 15 s, arrêt si page cachée, borne 2 min), stoppen, abbrechen (l'annulation gagne), entsorgen. Rend un blob local ; l'envoi est chez l'appelant. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/chat/sprache/repository.js": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     46,
+     "Dépôt des Sprachnachrichten : ablegen → RPC ma_chat_sprache_ablegen (son base64, clé du fil, durée, forme d'onde ; l.33-35) ; url → ma_chat_sprache_lesen (lecture, URL blob: gardée) ; archivieren → RPC ma_chat_sprache_archivieren (l.45) après revokeObjectURL et Map.delete local. Wrapper rpc l.9-14 (supabase.rpc l.11)."
+    ]
+   ]
+  },
+  "src/modules/chat/sprache/vertrag.js": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     76,
+     "Contrat de la Sprachnachricht (bornes serveur : ≤1 Mo, 0,3–120 s, formats webm/ogg/mp4/mpeg, onde ≤64 points), échéance 90 jours (SPRACHE_FRIST_TAGE), texte de bulle, choix du format, normalisation de l'onde, spracheFehler, spracheFeld, id spr-… Pur."
+    ]
+   ]
+  },
+  "src/modules/chat/status.js": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     65,
+     "Statut personnel MA : 9 emojis (🤒 retiré, Art. 9 DSGVO), 60 signes, propositions, clé du fil, normalisation (contrôles retirés), « nur heute » = 23:59 local, statusAktiv/statusKarte/statusLabel. Pur."
+    ],
+    [
+     66,
+     80,
+     "statusRepository : meiner (ma_chat_status_meiner, lecture), setzen → RPC ma_chat_status_setzen (l.75-78 ; poser = soi seul côté serveur, migration 20261108220000), lesen (ma_chat_status_lesen, membres du fil). Wrapper rpc l.66-71 (supabase.rpc l.68)."
+    ]
+   ]
+  },
+  "src/modules/chat/teamHeld.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "heutigeSchicht (la Schicht du jour de Berlin qui a lieu, checkinTagFehler vide), bsKurz (BS-014), trifft (recherche sans diacritiques). Pur."
+    ]
+   ]
+  },
+  "src/modules/chat/teamRechte.js": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     50,
+     "Miroir client des droits Team T2 : ré-export de la table Einreichen, libellés d'Eingang, BAULEITUNG_DROLES (chefin, einsatzleiter, master, material, teamleiter) ; wrappers rpc (supabase.rpc l.43, lève) et still (rend null sur refus)."
+    ],
+    [
+     51,
+     80,
+     "teamServer : fadenRunde/eingaengeLesen/alleLesen/alleZitate (lectures) ; écritures RPC team_eingang_melden (l.55, appelée par App.jsx:19728 après un Antrag MA), team_alle_senden (l.61), team_alle_zitat_senden (l.63), team_alle_gelesen_setzen (l.66), team_alle_zurueckziehen (l.67) et team_alle_entfernen (l.74-79, supabase.rpc l.76, code serveur gardé ; appelée par dispoteam/komm/KommTeam.jsx:909)."
+    ]
+   ]
+  },
+  "src/modules/chat/teamRufnamen.js": {
+   "lignes": 63,
+   "tranches": [
+    [
+     1,
+     63,
+     "teamRufnamen : prénoms distincts dans une équipe (initiale du nom allongée lettre à lettre entre homonymes), capitales remises en casse normale, aucun dédoublonnage. Pur."
+    ]
+   ]
+  },
+  "src/modules/chat/teamZitate.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Citations des fils Alle et groupes : teamZitatVon (pour la bande « Antwort an »), teamZitatLesen (citation retirée → « Nachricht zurückgezogen »), zitateEinmischen. Pur."
+    ]
+   ]
+  },
+  "src/modules/chat/termine.js": {
+   "lignes": 104,
+   "tranches": [
+    [
+     1,
+     91,
+     "Termin (RSVP) du chat MA : bornes serveur (titre 80, lieu 60, ≤1 jour passé, ≤1 an devant), id ter-…, beginnAus, morgenVorschlag (demain 07:00), terminFehler, kalenderBlatt, wannText, terminText, termineKarte, zusageAnwenden (optimiste). Pur."
+    ],
+    [
+     92,
+     104,
+     "termineRepository : lesen (lecture), anlegen → RPC ma_chat_termin_anlegen (l.101), zusagen → ma_chat_termin_zusagen (l.102), absagen → ma_chat_termin_absagen (l.103) ; porte serveur du fil (20261108220300). Wrapper rpc l.92-97 (supabase.rpc l.94)."
+    ]
+   ]
+  },
+  "src/modules/chat/umfragen.js": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     80,
+     "Umfrage du chat MA : bornes (question 200, réponse 80, 2–10, pas de doublon), id umf-…, normalisation, umfrageText, umfragenKarte, naechsteWahl (une/plusieurs, même = retirer), wahlAnwenden optimiste, anteil. Pur."
+    ],
+    [
+     81,
+     93,
+     "umfragenRepository : lesen (lecture), anlegen → RPC ma_chat_umfrage_anlegen (l.90), abstimmen → ma_chat_umfrage_abstimmen (l.91), schliessen → ma_chat_umfrage_schliessen (l.92) ; porte serveur du fil (20261108220100). Wrapper rpc l.81-86 (supabase.rpc l.83)."
+    ]
+   ]
+  },
+  "src/modules/chat/useFadenStatus.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "useFadenStatus : lit les statuts des auteurs d'un fil (statusRepository.lesen) au montage puis chaque minute, rend maId → statut. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/chat/useReaktionen.js": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     47,
+     "useReaktionen : lecture des réactions du fil au montage, toutes les 30 s et quand le fil bouge (pas sur un fil vide, BA09-R1) ; ohneEigenes masque « meine » en nurLesen."
+    ],
+    [
+     48,
+     78,
+     "waehlen (l.48-57) : état optimiste puis repo.setzen (team_reaktion_setzen) — même emoji retire — refusé en nurLesen ; gestes appui long 420 ms / clic droit / double-clic 👍 sur la bulle ; fermeture de la barre au clic dehors ou Échap."
+    ]
+   ]
+  },
+  "src/modules/chat/useTabbarHoehe.js": {
+   "lignes": 104,
+   "tranches": [
+    [
+     1,
+     60,
+     "Mesure de la barre d'onglets fixe du MA et du bouton Josan, pose --ma-tabbar-h sur la saisie (style DOM local), suivi resize/ResizeObserver. Aucune écriture de données."
+    ],
+    [
+     61,
+     104,
+     "kopfUnten, fadenEndeZeigen (défile la liste puis la page au plus juste pour garder la saisie visible), josanPlatzSetzen (--ma-josan-platz). Mise en page seule."
+    ]
+   ]
+  },
+  "src/modules/chat/useTermine.js": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "useTermine : lecture 30 s ; zusagen (l.39-45, optimiste puis repo.zusagen), absagen (l.46-49), anlegen (l.50) ; rien en nurLesen ni sur un Termin abgesagt ; ohneEigenes masque meine/eigene en viewAs."
+    ]
+   ]
+  },
+  "src/modules/chat/useUmfragen.js": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "useUmfragen : lecture 30 s ; waehlen (l.39-45, optimiste puis repo.abstimmen), schliessen (l.46-49), anlegen (l.50) ; rien en nurLesen ni sur une Umfrage geschlossen ; ohneEigenes en viewAs."
+    ]
+   ]
+  },
+  "src/modules/chat/verschiebenAnkuendigen.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Annonce le refus de bloeckeVerschieben par la boîte frage (« Chat-Verläufe nicht verschoben », Kästen nommés) avec « Erneut versuchen » qui relance le même déplacement ; marque angekuendigt pour ne pas le dire deux fois. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/chat/wiederLesen.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "Relecture d'un fil ouvert sans temps réel : toutes les 30 s si visible et au retour sur l'onglet (anti-doublon 1 s) ; nurNeueste n'applique que la dernière réponse lancée ; useWiederLesen. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/chat/zeichen.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "ganzSchnitt coupe sans laisser de demi-paire UTF-16 (sinon 22P02 au serveur) ; erstesZeichen rend une initiale entière. Pur."
+    ]
+   ]
   }
  },
  "gestes": [],
  "ablaeufe": [],
- "techniques": [],
- "nonEcritures": [],
+ "techniques": [
+  {
+   "id": "chat.bilderCache",
+   "appels": [
+    "src/modules/chat/bilderSchlank.js:49",
+    "src/modules/chat/bilderSchlank.js:57",
+    "src/modules/chat/bilderSchlank.js:97"
+   ],
+   "raison": "cache local des photos de groupe (Map mémoire + localStorage josan:team-bilder) ; Map.delete en mémoire, aucune écriture métier"
+  },
+  {
+   "id": "chat.eigeneVorab",
+   "appels": [
+    "src/modules/chat/eigeneVorab.js:71",
+    "src/modules/chat/eigeneVorab.js:74"
+   ],
+   "raison": "affichage optimiste : registre mémoire des messages propres pas encore rendus par le serveur ; Map.delete en mémoire seulement"
+  },
+  {
+   "id": "chat.eigeneZeigen",
+   "appels": [
+    "src/modules/chat/fadenNetz.js:30"
+   ],
+   "raison": "affichage optimiste : setQueryData du cache react-query du fil après un envoi abouti, aucune écriture de magasin"
+  },
+  {
+   "id": "chat.indexEintragen",
+   "appels": [
+    "src/modules/chat/repository.js:259",
+    "src/modules/chat/repository.js:1444"
+   ],
+   "raison": "index state:chatindex (chemin de sauvegarde et complément du Posteingang) écrit à l'envoi et réparé au passage dans la file chat:schreiben ; mécanisme partagé, pas un geste humain"
+  },
+  {
+   "id": "chat.passeCache",
+   "appels": [
+    "src/modules/chat/repository.js:335",
+    "src/modules/chat/repository.js:373"
+   ],
+   "raison": "abonnements aufSchreiben qui vident les caches de lecture (passe plan:index/plan:week, étagère konvVorrat) ; aucune écriture de magasin"
+  },
+  {
+   "id": "chat.demoSeed",
+   "appels": [
+    "src/modules/chat/repository.js:1654",
+    "src/modules/chat/repository.js:1674"
+   ],
+   "raison": "seedeDemoChat : semence idempotente de fils de démonstration (DEMO, MEM), aucune donnée réelle"
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/chat/bilderSchlank.js:67"
+   ],
+   "raison": "supabase.rpc du wrapper rpcMitCode, utilisé seulement pour la lecture team_bilder_lesen et les lectures « _schlank » (l.71, l.131-153)"
+  },
+  {
+   "appels": [
+    "src/modules/chat/components/MaTeamHeld.jsx:61"
+   ],
+   "raison": "anforderungenRepository.fuerDich() : lecture des points ouverts « Für dich » pour le compteur du héros, aucune écriture"
+  },
+  {
+   "appels": [
+    "src/modules/chat/hooks.js:26",
+    "src/modules/chat/hooks.js:85",
+    "src/modules/chat/hooks.js:86",
+    "src/modules/chat/hooks.js:101"
+   ],
+   "raison": "lectures react-query (chatRepository.nachrichten, bilanz, meineAbteilungsFaeden) : aucune écriture"
+  },
+  {
+   "appels": [
+    "src/modules/chat/logic.js:965"
+   ],
+   "raison": "commentaire historique qui cite `.update()` / `.delete()`, aucune écriture"
+  },
+  {
+   "appels": [
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:83"
+   ],
+   "raison": "Set.delete sur l'état local des cases cochées (useState), aucune écriture"
+  },
+  {
+   "appels": [
+    "src/modules/chat/repository.js:378"
+   ],
+   "raison": "Map.delete de l'étagère konvVorrat en mémoire"
+  },
+  {
+   "appels": [
+    "src/modules/chat/repository.js:1783"
+   ],
+   "raison": "RPC chat_ungelesen_tabellen : lecture du compte de non lus (SECURITY INVOKER)"
+  }
+ ],
  "doutes": [],
- "bugs": [],
- "manques": [],
+ "bugs": [
+  {
+   "ou": "src/modules/chat/repository.js:1304",
+   "quoi": "lesungZuruecknehmen de la façade appelle toujours kv, même en mode tables : konversation_teilnehmer.letzte_lesung_am n'est pas remis en arrière, et le badge tables (tables.bilanz l.886-897) compte depuis ce curseur — « ↩ gelesen » n'a donc aucun effet sur le badge en mode tables."
+  },
+  {
+   "ou": "src/modules/chat/repository.js:1331",
+   "quoi": "archivieren/reaktivieren n'écrivent que le magasin KV chat:konv:<id> ; en mode tables la conversation n'a pas d'état archivé côté table (rien ne l'écrit ici)."
+  }
+ ],
+ "manques": [
+  {
+   "ort": "src/modules/chat/repository.js:1335",
+   "raison": "déjà au grep ; noter que logEreignis (Verlauf) l.431, 510, 548, 593, 1336, 1351, 1453, 1578, 1743 n'est pas une famille du grep"
+  }
+ ],
  "regler_ohne_wirkung": [],
  "schutz": []
 }

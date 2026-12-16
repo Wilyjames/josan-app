@@ -140,6 +140,701 @@
      "vorschlagBestaetigen (sSet l.484, Verlauf bestaetigt, retire la question), vorschlagVerwerfen = zeigerSchliessen avec motif obligatoire ; zeigerSetzenViele (sSet l.531) ; deux seriellesRepository gardés torWache(\"dateien\") ; stand() lecture ; façade registerRepository."
     ]
    ]
+  },
+  "src/modules/datencenter/hooks.js": {
+   "lignes": 317,
+   "tranches": [
+    [
+     1,
+     106,
+     "QUELL_KEYS (18 clés sources) ; quelleGeaendert relit seulement la source changée (gezieltLesen → datencenterRepository.quellen({nur}) puis setQueryData) ou invalide tout ; state:dateien_status invalide sa requête ; aucune écriture métier, seulement du cache."
+    ],
+    [
+     107,
+     131,
+     "useQuellenSynchron : abonnement aufSchreiben l.113 (écoute des sSet locaux) et window.storage.subscribe (temps réel) qui appellent quelleGeaendert ; mécanisme de rafraîchissement, aucune écriture."
+    ],
+    [
+     132,
+     263,
+     "useDatencenter : lit einstellungen l.134, quellen (bornées par catégorie ou par voile B3 derrière datencenter:nur_sichtbare_quellen) et bearbStatusList l.159 ; calcule aktive/alle/meine/alleSichtbar/badge/bilanz par wendeOverlayAn et le voile nurSichtbareKategorien ; pur affichage."
+    ],
+    [
+     264,
+     317,
+     "anzeigeSetzen : tri/ordre des catégories appliqués en session, persistés par einstellungenSpeichern l.267 seulement si darfSchreiben(\"dateien\") ; expose bearbStatusSetzen l.285, unterlageAnfordern l.289, dokumentSetzen l.293 en passant drole à la porte ; refresh relit les trois requêtes."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DatencenterView.jsx": {
+   "lignes": 977,
+   "tranches": [
+    [
+     1,
+     126,
+     "Imports et état : akteur = personne de session sinon libellé du profil ; darfDateien = darfSchreiben(\"dateien\") l.97 cache les boutons d'écriture ; protocole de suppression lu par loeschProtokollLesen, relu sur aufSchreiben(BAUSTELLE_DELETE_AUDIT_KEY) l.115 (écoute, pas écriture) ; dokumentAnsicht ouvre phaseC."
+    ],
+    [
+     127,
+     216,
+     "Trois regards (dokumente, dossiers, situationen) calculés par useDatencenterLesung + blicke ; veilleAusLesung ; abschlussRepository.list en lecture ; zielKandidaten ; zeigerAufmachen appelle zeigerWiederOeffnenAusfuehren (planSchritt) l.170/175 ; recherche plein texte ; textLesen lance l'OCR local par paquet de 20 (textFuerEintraege, index de l'appareil)."
+    ],
+    [
+     217,
+     297,
+     "ansehen (getFile, dernier clic gagne), herunterladen, details/ficheVonEintrag via alleSichtbar (voile), fiche calculée par ficheAus/abgedeckteAnforderungen ; adresse ortMelden et réouverture par empreinte avec attente de 6 s ; aucune écriture."
+    ],
+    [
+     298,
+     346,
+     "entfernen (frage puis schichtSetzen geloescht:true) et wiederherstellen (geloescht:false) écrivent la couche document ; suiviWiederherstellen appelle dateienRepository.wiederherstellen l.342 (suivi state:dateien_status remis à neu) après question."
+    ],
+    [
+     347,
+     445,
+     "suiviEntfernen : motif obligatoire puis dateienRepository.statusEntfernen l.379 (retrait terminal du suivi) ; standSetzen → dz.bearbStatusSetzen l.402 avec refus dit et refresh ; schichtSetzen → dz.dokumentSetzen l.421 ; bearbeitenSpeichern n'écrit que si bearbeitungGeaendert, verrou anti double tap."
+    ],
+    [
+     446,
+     620,
+     "verschieben réordonne les catégories via dz.kategorienSetzen (préférence) ; rendu : DatencenterZwilling, en-tête (Kategorien ordnen, Papierkorb), onglets des regards, DomaenenPostfach derrière POSTFACH_SCHALTER, KPI Neu/In Bearbeitung/Bearbeitet/Archiviert, barres Mein Bereich/Ganzes Haus/Nur unerledigte, recherche, tri (sortSetzen), bouton « Text der Dateien lesen »."
+    ],
+    [
+     621,
+     800,
+     "Filtres de catégorie, squelette, avis de lecture tombée, vides distincts ; tableau : select Stand (désactivé au Papierkorb ou sans droit) → standSetzen ; boutons Ansehen, Details, Dokument-Ansicht, puis si darfDateien : Wiederherstellen (Papierkorb) ou Prüfen, Bearbeiten, 🗑, « Wieder in Arbeit » (archiviert/geloescht), « Stand entfernen » (hatManuellenStand)."
+    ],
+    [
+     801,
+     937,
+     "DokumentPruefung (lecture), DokumentPruefDialog branché sur bearbStatusSetzen et unterlageAnfordern, DatencenterNachweisPaket sous DC_PAKET_TOR, LÖSCH-PROTOKOLL en lecture, modale d'aperçu avec DokumentFiche (onWiederOeffnen/onZuordnen si darfDateien) et DatencenterZuordnen, modale « Dokument bearbeiten » (nom, catégorie) → bearbeitenSpeichern."
+    ],
+    [
+     938,
+     977,
+     "Note SIM5 sur la traduction (werWort déplacé dans hausWorte.js) ; dokName traduit seulement les noms posés par le centre (istAutoName) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DatencenterSituationen.jsx": {
+   "lignes": 230,
+   "tranches": [
+    [
+     1,
+     66,
+     "Regard « Zu klären » : porte() traduit refus/erreur en toast ; état laeuft/plan/planErledigt, b5An = interrupteur datencenter:plan_erledigt_bleibt ; clé datencenter:zeiger_zeile_1123 pour data-zeiger."
+    ],
+    [
+     67,
+     106,
+     "bestaetigen → registerRepository.vorschlagBestaetigen l.69 ; verwerfen : frage avec motif obligatoire puis vorschlagVerwerfen l.83 ; planOeffnen relit planErledigtAnfang ; planSchritt → planSchrittAusfuehren puis planErledigtMerken (localStorage) si B5 ; suchen → vorschlaegeErzeugen à la main + vorschlagLaufMeldung."
+    ],
+    [
+     107,
+     171,
+     "Rendu : avis de sources non lues, DatencenterZuordnen et DatencenterPlan si darfSchreiben ; file ① « Zuordnungen zu bestätigen » avec boutons « Vorschläge suchen », « Bestätigen », « Verwerfen », « Plan ansehen » (tous gardés darfSchreiben = darfDateien de la vue)."
+    ],
+    [
+     172,
+     230,
+     "② Pflicht nicht gedeckt vor dem Einsatz (lecture de situationen.deckung, bouton Plan ansehen → planFuerFehlendeDeckung) ; ③ pièces du registre sans Zeiger avec « Ziel zuordnen » ; ④ DatencenterAuffaelligkeiten (veille)."
+    ]
+   ]
+  },
+  "src/modules/datencenter/planSchritt.js": {
+   "lignes": 105,
+   "tranches": [
+    [
+     1,
+     39,
+     "schrittZustand (erledigt/bereit/wartet, une seule étape armée) et textes des états ; aucune écriture."
+    ],
+    [
+     40,
+     84,
+     "planSchrittAusfuehren : pour zeigerSetzen relit la fiche (absente/supprimée → rien), pose la question frage (« Ja, diesen Schritt », motif si zeigerSchliessen sans motif), puis planAusfuehren sur le plan réduit à l'étape avec bestaetigt=[id] ; le oui humain est obligatoire à chaque étape."
+    ],
+    [
+     85,
+     105,
+     "zeigerWiederOeffnenAusfuehren : frage avec motif obligatoire puis repo.zeigerWiederOeffnen l.99 ; refus dit en toast."
+    ]
+   ]
+  },
+  "src/modules/datencenter/planAusfuehrung.js": {
+   "lignes": 84,
+   "tranches": [
+    [
+     1,
+     45,
+     "PLAN_STAND ; planAusfuehren refuse une porte hors ERLAUBTE_TORE et s'arrête à la première étape non confirmée."
+    ],
+    [
+     46,
+     64,
+     "vorschlagBestaetigen relit la précondition puis registerRepository.vorschlagBestaetigen l.49 ; zeigerSchliessen exige le motif puis registerRepository.zeigerSchliessen l.58 ; zeigerSetzen herkunft hand l.62."
+    ],
+    [
+     65,
+     84,
+     "unterlageAnfordern : relit datencenterRepository.quellen(), retrouve maDokumente, puis datencenterRepository.unterlageAnfordern l.72 (cloche au porteur) ; neuBerechnen appelle la fonction fournie ; rend erledigt + rueckweg."
+    ]
+   ]
+  },
+  "src/modules/datencenter/planErledigt.js": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     48,
+     "Repère d'écran B5 sous interrupteur datencenter:plan_erledigt_bleibt ; clé localStorage josan.datencenter.plan_erledigt.<profil> ; alles() lit, refus du stockage → {}."
+    ],
+    [
+     49,
+     79,
+     "schreiben → localStorage.setItem l.50 ; planErledigtAnfang (rend [] si AUS) ; planErledigtMerken l.69 et planErledigtVergessen l.78 (aucun appelant de Vergessen dans le lot) : préférence locale, pas une écriture métier."
+    ]
+   ]
+  },
+  "src/modules/datencenter/vorschlagLauf.js": {
+   "lignes": 86,
+   "tranches": [
+    [
+     1,
+     54,
+     "einsaetzeAusWochen tire les vacations planifiées (nom, maId, tag, baustelleKey) du plan ; pur."
+    ],
+    [
+     55,
+     86,
+     "vorschlaegeErzeugen : coupé si !VORSCHLAEGE_AKTIV ; lit quellen, registre, Zeiger ; calcule vorschlaegeFuer pour les fiches persistantes sans Zeiger ouvert ; pose chacune par registerRepository.zeigerSetzen herkunft vorschlag l.73 (cloche dokumentregister_vorschlag) ; Verlauf dokumentregister_vorschlaege si au moins une posée."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DatencenterZuordnen.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Parcours « Ziel zuordnen » : ZielWahl → zuordnungsPlan (refus en toast) → DatencenterPlan, chaque étape par planSchrittAusfuehren ; aucune écriture directe."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DatencenterPlan.jsx": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Panneau de plan : liste des étapes avec état, précondition, Rückweg, « Verantwortlich » (anlass.loesbarDurch) et un bouton « Schritt ausführen » armé seulement sur l'étape prête ; n'exécute rien lui-même."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx": {
+   "lignes": 121,
+   "tranches": [
+    [
+     1,
+     50,
+     "Lecture du report partagé (tuer.reportLesen) au montage, mode geteilt/lokal ; filtre les anomalies de la veille masquées par ausgeblendet."
+    ],
+    [
+     51,
+     79,
+     "zurueckstellen : frage avec date TT.MM.JJJJ (défaut +7 j), date future obligatoire, puis tuer.zurueckstellen({id,bis,fakt}) ; zurueckholen → tuer.zurueckholen(id)."
+    ],
+    [
+     80,
+     121,
+     "Rendu : liste des Auffälligkeiten avec « Plan ansehen », « Ziel zuordnen » (zeiger_ohne_ziel/ohne_zeiger), « Zurückstellen » ; liste des reportées avec « Zurückholen » ; boutons gardés darfSchreiben."
+    ]
+   ]
+  },
+  "src/modules/datencenter/zurueckRepository.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     54,
+     "Porte du report partagé : table datencenter_zurueckstellungen, détecteurs tabelleFehlt/verweigert ; reportLesen select zustand=aktiv, repli local sur zurueckLesen."
+    ],
+    [
+     55,
+     75,
+     "zurueckstellen : upsert l.62 (anomalie_id, bis, fakt, zustand aktiv) + Verlauf datencenter_zurueckgestellt ; RLS refusée → refus nommé ; table absente → repli zurueckSchreiben local l.73."
+    ],
+    [
+     76,
+     97,
+     "zurueckholen : update zustand gehoben l.83 (la ligne reste) + Verlauf datencenter_zurueckgeholt ; data vide → refus ; repli local l.95."
+    ]
+   ]
+  },
+  "src/modules/datencenter/zurueckstellung.js": {
+   "lignes": 114,
+   "tranches": [
+    [
+     1,
+     50,
+     "Clé locale josan.datencenter.zurueckgestellt.<profil> ; interrupteur datencenter:fakt_ohne_ids ; faktRoh (ids en clair)."
+    ],
+    [
+     51,
+     90,
+     "faktEmpreinte (FNV-1a ×4, préfixe h1:) ; faktVon choisit la forme selon l'interrupteur ; ausgeblendet compare dans la forme rangée et appelle wiedervorlage."
+    ],
+    [
+     91,
+     114,
+     "zurueckLesen lit la clé du profil puis l'ancienne clé ; zurueckSchreiben → localStorage.setItem l.113 avec marque __altUebernommen : repli local, pas une écriture serveur."
+    ]
+   ]
+  },
+  "src/modules/datencenter/meldungen.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "vorschlagLaufMeldung : phrase du compte-rendu d'une recherche de propositions (aus / gesetzt / geprüft / abgelehnt) et son ton ; pur."
+    ]
+   ]
+  },
+  "src/modules/datencenter/registerNachfuehrung.js": {
+   "lignes": 107,
+   "tranches": [
+    [
+     1,
+     63,
+     "Nachführung : écoute de sSet ; chargement paresseux de registerSaat et vorschlagLauf ; rapport par domaine (nachfuehrungsBericht)."
+    ],
+    [
+     64,
+     98,
+     "lauf(d) : retire de geplant (Map.delete l.65, en mémoire), lance registerSaen dry:false sur les modules du domaine, puis vorschlaegeErzeugen si des fiches neuves ; laufend.delete l.92 en mémoire ; plane() regroupe par setTimeout warteMs."
+    ],
+    [
+     99,
+     107,
+     "aufSchreiben l.99 : abonnement qui planifie le semis pour chaque domaine allumé dont la clé vient d'être écrite ; rend la fonction de retrait. Lancé par src/main.jsx:190 avec weeksLesen: () => [] et von null."
+    ]
+   ]
+  },
+  "src/modules/datencenter/registerSaat.js": {
+   "lignes": 229,
+   "tranches": [
+    [
+     1,
+     60,
+     "Semis du registre : à blanc par défaut, correspondance calculée (registerWurzel), motifs ZU_PRUEFEN_GRUND."
+    ],
+    [
+     61,
+     129,
+     "zaehlen calcule neu/ergänzt/inchangé par source sans écrire ; zuPruefen liste les pièces douteuses avec motif."
+    ],
+    [
+     130,
+     189,
+     "registerSaen lit quellen (bornées), einstellungen l.140 et bearbStatusList l.141 (lectures), lit les deux côtés de la corbeille, filtre par module, compte ; dry → rapport sans écriture."
+    ],
+    [
+     190,
+     229,
+     "Vrai passage : registerRepository.ablegenViele l.195 puis zeigerSetzenViele l.202, échec rapporté avec ce qui a été écrit ; saatZeile met le rapport en une ligne."
+    ]
+   ]
+  },
+  "src/modules/datencenter/domaenen.js": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     48,
+     "K2_DOMAENEN : tankbelege (tb, anf, source state:fuelreq, lesen state:fuelreq, autorité kraftstoff, nachfuehren true, fichePflege fname)."
+    ],
+    [
+     49,
+     99,
+     "personal, fuhrpark, antraege, aushang, berichte, lohn, unterkunft tous nachfuehren:false ; domaenenFuerSchluessel ne rend que les domaines allumés ; ausgangsBedingung compte fichePflege ; pur."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DokumentPruefDialog.jsx": {
+   "lignes": 180,
+   "tranches": [
+    [
+     1,
+     51,
+     "Boîte « Dokument prüfen » (S68) : état status/notiz, traegerVon(dok) ; la date de validité est lue, jamais écrite (autorité Personalakte)."
+    ],
+    [
+     52,
+     111,
+     "speichern → onStand(id,status,akteur,notiz) (= dz.bearbStatusSetzen), refus dit « Keine Berechtigung », boîte reste ouverte ; anfordern : frage « Dokument beim Mitarbeiter anfordern? » avec motif optionnel puis onAnfordern (= dz.unterlageAnfordern), refus dit."
+    ],
+    [
+     112,
+     180,
+     "Rendu : catégorie, nom, Zuordnung, gültig bis (berlinDatum), Stand, select Bearbeitungsstand, Notiz ; bouton « Dokument anfordern » seulement si un porteur existe ; « Speichern »."
+    ]
+   ]
+  },
+  "src/modules/datencenter/katalogRepository.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     67,
+     "Magasin de l'histoire du catalogue des exigences (state:dokumentkatalog) ; historie/am en lecture ; domaine dateien."
+    ],
+    [
+     68,
+     97,
+     "katalogBeobachten (@feststellung) : n'écrit que si la version change, sSet(KATALOG_KEY) l.81, invalidate, Verlauf dokumentkatalog_beobachtet ; aucun retour (constat) ; seriellesRepository torWache(\"dateien\")."
+    ]
+   ]
+  },
+  "src/modules/datencenter/nachweisPaketVorbereiten.js": {
+   "lignes": 133,
+   "tranches": [
+    [
+     1,
+     65,
+     "erwartungenFuer filtre les attentes du Postfach LN par Kasten et période ; pur."
+    ],
+    [
+     66,
+     98,
+     "kastenDeckungLesen : lit quellen, registre, Zeiger, têtes state:dokumente et lnPostfachRepository.stand() l.73 (lecture), postfachRechnen, puis schichtDeckung avec accès = sichtbareKategorien(drole) ; aucune écriture."
+    ],
+    [
+     99,
+     133,
+     "nachweisPaketVorbereiten : couverture, katalogAusHaus, constat dokumentkatalogRepository.katalogBeobachten l.124 (écriture state:dokumentkatalog), regelStand, nachweisPaketErstellen ; rend manifest/deckung/regeln."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DatencenterNachweisPaket.jsx": {
+   "lignes": 130,
+   "tranches": [
+    [
+     1,
+     45,
+     "Panneau Nachweis-Paket : choix du Kasten (kaestenAusWochen), période, option « alle Wochen dieser Baustelle » (kaestenImZeitraum) ; motif de refus du bouton."
+    ],
+    [
+     46,
+     62,
+     "vorbereiten → nachweisPaketVorbereiten puis nachweisPaketHerunterladen (JSON) et PDF sur l'appareil ; erreurs dites par klartextBreit ; aucune garde de profil sur ce bouton (le droit tombe sur la porte katalogBeobachten)."
+    ],
+    [
+     63,
+     130,
+     "Rendu : sélecteurs, bouton « Nachweis-Paket vorbereiten », avis de période réellement couverte, résultat (anzahl, Lücken, vollständig, deckung, Schichten offen) et phrase « un export n'est pas un dossier complet »."
+    ]
+   ]
+  },
+  "src/modules/datencenter/deckungLage.js": {
+   "lignes": 341,
+   "tranches": [
+    [
+     1,
+     105,
+     "Déclencheur pur de la règle pflicht_vor_einsatz : OEFFNET_VOR_EINSATZ (fehlt, abgelaufen, abgelehnt, konflikt), fensterVon (aujourd'hui → horizon Vorschau 30 j), einsaetzeImFenster (vacations planifiées dans la fenêtre) ; aucune I/O."
+    ],
+    [
+     106,
+     145,
+     "personVon (identifiant d'abord, nom unique sinon, maId inconnu → null) et einsatzFunktionen (paire de fonctions comme la porte du plan) ; pur."
+    ],
+    [
+     146,
+     265,
+     "personenDeckungsLage : sources manquantes → faelle null ; katalogAusHaus, leseDatencenter, deckungAusLesung par vacation à sa date ; agrège un cas par (personne, code) avec pflichtId, première vacation, frist la plus proche, blockierend OU ; pièces non contrôlées à part (pruefungOffen → ma_nicht_planbar) ; aucune écriture."
+    ],
+    [
+     266,
+     341,
+     "pflichtVorEinsatzAusLage met les cas à la forme de la file (frist = première vacation, abgelaufenAm à part) ; pflichtVorEinsatzFuerSchale (un seul bâtisseur pour GfCockpit et la coque) ; radarAusLage compte les hommes bloqués aujourd'hui ; pur."
+    ]
+   ]
+  },
+  "src/modules/datencenter/logic.js": {
+   "lignes": 1002,
+   "tranches": [
+    [
+     1,
+     157,
+     "KATEGORIEN (16 catégories avec rollen de routage), ALLES_ROLLEN, ohneLohn (siehtLohnJePerson), dokumentationMitBetraegen, VERTRAULICH (au, ma_dokument, lohn) ; kategorienFuer via rechtOderStandard(\"sonder.datencenter_alles\") ; pur."
+    ],
+    [
+     158,
+     276,
+     "BEARB_STATUS/BEARB_META, bearbStatusVon (suivi sinon startStatus), bearbNotizVon, traegerVon (porteur si herkunft.view stamm), bearbBilanz (hors geloescht), gueltigTag (jour local, format allemand validé), forme dok() avec identité économique (lieferant, belegNr, betragCt) ; pur."
+    ],
+    [
+     277,
+     519,
+     "sammleDokumente §1–§8 : LN (state:ln, startStatus selon st), Tankbelege (un fichier = une ligne, tb:<id>#n), Anfragen, Rechnungen, Fahrzeugpostfach (tuevBis repris pour art tuev), Protokolle (révoqué dit), maDokumente (gueltigBis = ablaufAm), AU, début qualis ; aucune écriture."
+    ],
+    [
+     520,
+     815,
+     "qualis (porteur résolu en nom, gueltigBis = ablauf), Lohnabrechnungen, Fotos, Aushang, Dokumentationen (Lohnbuch sous lohn), Ausgangsdokumente (export + retour signé, systemerzeugt), Berichte, Lohn-Exporte (archiviert si remplacé), pièces d'un chantier supprimé (sonstiges par défaut) ; pur."
+    ],
+    [
+     816,
+     940,
+     "SORT_FELDER, kategorieReihenfolge, sortiereDokumente (stable, départage par date), filtereDokumente, zaehleNachKategorie, wendeOverlayAn (couche document : nom, catégorie, quellKategorie, zuordnungHerkunft/entferntHerkunft, statut et note du suivi), nurMeineKategorien, sichtbareKategorien (le voile), datencenterBadge ; pur."
+    ],
+    [
+     941,
+     1002,
+     "AUTO_NAME/istAutoName ; hatManuellenStand (trois adresses du suivi) ; bearbeitungGeaendert et bearbeitungPatch (seuls les champs changés partent) ; mitQuellKategorie ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/datencenter/blicke.js": {
+   "lignes": 389,
+   "tranches": [
+    [
+     1,
+     105,
+     "Libellés des regards, natures de cible, sens des Zeiger, champs de recherche ; zielNamen résout personne/véhicule/Kasten depuis les sources, sinon null ; pur."
+    ],
+    [
+     106,
+     229,
+     "dossiersAus : un dossier par objet visé par un Zeiger ouvert, propositions comptées à part, lacunes de la lage et pruefungOffen rattachées aux personnes ; situationenAus : trois files (vorschlaege non confirmés, deckung de la lage, pièces persistantes sans Zeiger) ; pur."
+    ],
+    [
+     230,
+     336,
+     "suchTrefferZeilen (pont entrée→lignes), textStandAnzeige, eintragZurZeile, abgedeckteAnforderungen (deckungAusLesung par personne visée par un Zeiger confirmé), ficheAus (versions, verwendetVon, liens clos) ; aucune écriture."
+    ],
+    [
+     337,
+     389,
+     "zeigerUnterSchleier retire les Zeiger de pièces voilées ; mitPlanEintraegen ajoute au calcul les pièces sans fichier ; zielWort dit une Baustelle en mots ; pur."
+    ]
+   ]
+  },
+  "src/modules/datencenter/quellenTeil.js": {
+   "lignes": 181,
+   "tranches": [
+    [
+     1,
+     58,
+     "QUELLE_FELDER (16 sources → champs), ALLE_QUELLEN, quelleGeteilt (lecture en vol partagée via imFlug), nurNormal ; aucune écriture."
+    ],
+    [
+     59,
+     102,
+     "quellenVereinen reporte une lecture partielle sur la précédente sans confondre non lue/vide/illisible ; quellenLauf fournit nimm() et stand() pour quellen({nur}) ; pur."
+    ],
+    [
+     103,
+     181,
+     "PRAEFIX_QUELLEN/KATEGORIE_PRAEFIXE ; quellenFuerKategorie (reclassements compris, origine inconnue → tout lire) ; quellenFuerKategorien ; interrupteur datencenter:nur_sichtbare_quellen et quellenFuerSicht (AUS → null) ; pur."
+    ]
+   ]
+  },
+  "src/modules/datencenter/textExtraktion.js": {
+   "lignes": 161,
+   "tranches": [
+    [
+     1,
+     73,
+     "Index de texte de l'appareil (textIndexNeu, perdu au rechargement) ; pdfSeitenText via pdf.js dynamique, ocrText via kraftstoff/ocr.js ; zeilenOhneDoppel ; aucune écriture persistante."
+    ],
+    [
+     74,
+     143,
+     "textAusDatei : lit le fichier (getFile), couche texte PDF d'abord, OCR pour les scans et images, motifs nommés (pdf_ohne_seiten, ocr_ohne_ergebnis…) ; écrit seulement l'index en mémoire (textSetzen)."
+    ],
+    [
+     144,
+     161,
+     "textFuerEintraege : un fichier à la fois, saute les entrées fraîches, compte gelesen/fehler/schon ; mémoire seulement."
+    ]
+   ]
+  },
+  "src/modules/datencenter/lesungHook.js": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     69,
+     "useDatencenterLesung : requête [dokumentregister, dc-blicke] (liste + zeiger), jour de Berlin rafraîchi chaque minute, instant = midi local du jour de Berlin ; lecture seule."
+    ],
+    [
+     70,
+     103,
+     "lesung = leseDatencenter avec registre ; lage = personenDeckungsLage (chute → null + lageFehler nommé) ; refresh relit le registre ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/datencenter/antworten.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "lnFehlenAntwort met la couverture des Schichten en trois réponses (fehlt, nichts_fehlt, nicht_beantwortbar) avec exigence, périodes, documents examinés et sources lues ; lnFehlenFragen lit par kastenDeckungLesen ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/datencenter/anker.js": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     58,
+     "Constantes d'ancres : DC_PAKET_ANKER, DC_PAKET_BAUTEIL, DC_PAKET_TOR, DC_BLICK_ANKER, lues par l'écran, le registre des écrans et les bancs ; aucune logique ni écriture."
+    ]
+   ]
+  },
+  "src/modules/datencenter/veilleQuelle.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     43,
+     "auffaelligkeitenAusQuellen : lecture commune + veille pure, index de cible personnes/véhicules seulement, undefined si une source manque ; pur."
+    ],
+    [
+     44,
+     67,
+     "veilleAusLesung (veille complète pour l'affichage) ; useDokumentAuffaelligkeiten (crochet du cockpit : trois requêtes, option aktiv) alimente la règle dokument_auffaelligkeit de la file ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/datencenter/zielWahl.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     70,
+     "kastenMonate (mois touchés par une semaine, jour de Berlin) ; zielKandidaten (personnes, véhicules, Kästen avec mention « Monat abgeschlossen ») ; zuordnungsPlan refuse nommément puis planFuerZuordnung ; pur."
+    ]
+   ]
+  },
+  "src/modules/datencenter/paketZeitraum.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "kastenZeitraumHinweis dit la période réellement couverte par un Kasten ; kaestenImZeitraum rassemble les Kästen de la même Baustelle dans la période ; pur."
+    ]
+   ]
+  },
+  "src/modules/datencenter/loeschProtokoll.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Cache de cinq minutes du protocole de suppression (sGet state:baustelle_delete_audit), lecture en vol partagée, relecture fraîche sur demande ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/datencenter/hausWorte.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "werWort traduit un libellé de profil, remplace une adresse de compte par « Konto », laisse les noms tels quels ; ROLLEN_WORTE ; pur."
+    ]
+   ]
+  },
+  "src/modules/datencenter/datencenterZieleStil.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Feuille CSS des cibles 44 px posée une fois dans <head> par stilEinsetzen (DOM seulement) ; aucune écriture de données."
+    ]
+   ]
+  },
+  "src/modules/datencenter/index.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Façade publique : réexporte DatencenterView, useDatencenter, fonctions de logic.js et datencenterRepository ; aucune logique."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DatencenterDossiers.jsx": {
+   "lignes": 128,
+   "tranches": [
+    [
+     1,
+     128,
+     "Regard « Dossiers » : un <details> par objet avec compte, propositions, état de couverture (nicht gemessen / Pflicht offen / Prüfung offen / gedeckt), lacunes, lignes ⓘ Details ; rubriques « Ohne Zuordnung » et « Vom System erzeugt » ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DokumentFiche.jsx": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     103,
+     "Fiche d'une pièce : origine, validité, versions, « Wer nutzt es » (bouton Ziel zuordnen si onZuordnen), liens clos (bouton « Wieder öffnen » si onWiederOeffnen), exigences couvertes ; n'écrit rien, appelle les rappels de la vue."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/ZielWahl.jsx": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "Sélecteur « Ziel zuordnen » : listes cible et sens sans valeur par défaut, bouton « Plan ansehen » fermé tant que les deux manquent ; n'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DokumentPruefung.jsx": {
+   "lignes": 290,
+   "tranches": [
+    [
+     1,
+     70,
+     "Panneau PRÜFUNG : doublons (dubletten de dateien/qualitaet.js, archivées exclues, identité économique transmise) ; lecture seule."
+    ],
+    [
+     71,
+     152,
+     "Complétude par Baustelle (clé normalisée, nom de la planification), qualité (six défauts), pièces échues (vollstaendigkeit, archivées exclues) ; rien n'est affiché s'il n'y a rien."
+    ],
+    [
+     153,
+     290,
+     "Rendu des quatre onglets (abgelaufen, Qualität, Dubletten, unvollständig) avec boutons « ansehen » (onOeffnen → aperçu) ; aucune écriture, aucune suppression."
+    ]
+   ]
+  },
+  "src/modules/datencenter/components/DokumentWaehler.jsx": {
+   "lignes": 135,
+   "tranches": [
+    [
+     1,
+     65,
+     "Sélecteur de document : useDatencenter avec drole (voile), vue Ganzes Haus, catégories visibles seulement, filtre texte et « nur mit Datei » ; lecture seule."
+    ],
+    [
+     66,
+     135,
+     "Rendu modal : recherche, catégorie, squelette, vide/erreur (LeerOderFehlerSchalter), tableau avec « Übernehmen » qui rend le choix à l'appelant (onWaehlen) ; n'écrit rien lui-même."
+    ]
+   ]
   }
  },
  "gestes": [],
