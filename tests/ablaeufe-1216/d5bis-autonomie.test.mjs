@@ -47,7 +47,7 @@ describe("DISSECTION-5bis", () => {
     expect(faux).toEqual([]);
   });
   it("chaque ligne citée existe (Abläufe, Regler ohne Wirkung, Schutz, Altkatalog, paie)", () => {
-    const faux = belege({ a: d5.ablaeufe, r: d5.regler_ohne_wirkung, s: d5.schutz, k: d5.katalog_alt, l: d5.lohn_einstiege,
+    const faux = belege({ a: d5.ablaeufe, r: d5.regler_ohne_wirkung, s: d5.schutz, k: d5.katalog_alt, l: d5.lohn_einstiege, y: d5.synthese,
       g: d5.gestes.filter((g) => String(g.notiz || "").startsWith("D5bis")) })
       .filter(([f, n]) => zeilenVon(f) < n || n < 1).map(([f, n]) => `${f}:${n}`);
     expect([...new Set(faux)]).toEqual([]);

@@ -22323,6 +22323,106 @@
    ]
   }
  ],
+ "synthese": {
+  "regler_wo": {
+   "keiner": 213,
+   "autopilot_stufen_lesen": 12,
+   "Regler": 4,
+   "zwilling_autonomie_setzen": 4,
+   "netzSteuerung": 12
+  },
+  "regler_ebene": {
+   "keine": 208,
+   "bereich": 13,
+   "ablauf": 9,
+   "schritt": 11,
+   "global": 4
+  },
+  "verkettung_stufe": {
+   "keine": 119,
+   "eigen": 16,
+   "geerbt": 6
+  },
+  "schutz_art": {
+   "lohn_0": 28,
+   "garde_1": 24,
+   "garde_ja": 2,
+   "garde_person": 1,
+   "garde_signatur": 1,
+   "garde_2": 5,
+   "person_2": 1,
+   "global_1": 1,
+   "garde_aus": 1,
+   "garde_zeit": 2,
+   "garde_mensch": 1,
+   "mensch_entscheidet": 1,
+   "signal_geschuetzt": 1,
+   "eskalation_geschuetzt": 1,
+   "eigenes_ja": 1,
+   "garde_3": 2,
+   "alarm_direkt": 1,
+   "lohn_1": 3,
+   "lohn_einzeln": 1,
+   "lohn_weg_fest": 1,
+   "lohn_zielschirm": 1,
+   "lohn_nach_ja": 1,
+   "gesundheit_fest": 1,
+   "lohn_schirm": 1,
+   "lohn_anzeige": 2,
+   "garde_grenze": 1,
+   "garde_0": 6,
+   "garde_vorrang": 1,
+   "lohn_markierung": 1,
+   "datenschutz": 2,
+   "gesundheit_0": 2,
+   "garde_empfaenger": 1,
+   "grenze": 1,
+   "garde_nicht_umkehrbar": 1,
+   "lohn_klick": 2,
+   "garde_doppelt": 1,
+   "garde_freigabe": 1,
+   "garde_recht": 2,
+   "garde_menge": 1,
+   "garde_ruhe": 1,
+   "garde_quelle": 1,
+   "garde_sicherung": 1,
+   "garde_pfad": 1,
+   "test_0": 1,
+   "geld_2": 1,
+   "inhalt_garde": 1,
+   "mensch_2": 1,
+   "frist_fest": 2,
+   "spam_deckel": 2,
+   "zeitfenster": 1,
+   "lohn_3": 1
+  },
+  "regler_ohne_wirkung_art": {
+   "gelesen_ohne_wirkung": 33,
+   "nie_gelesen": 37,
+   "server_ignoriert": 14
+  },
+  "ereignis_art": {
+   "frist_cron": 61,
+   "app_eingabe": 34,
+   "db_schreiben": 35,
+   "signal": 11
+  },
+  "erkennung_fehlt": 76,
+  "stufen_speicher_de": [
+   "Katalogzeile (zwilling_autonomie, 1–5): gesetzt über RPC zwilling_autonomie_setzen supabase/migrations/20261213090000_zwilling_regler.sql:459 (Regler); gelesen nur vom gemeinsamen Ja der Ketten src/lib/ketten/eineHand.js:66 (ab Stufe 3) und dauerauftragHand src/lib/ketten/eineHand.js:82 (ab Stufe 4); Kern- und zugewiesene Schritte ignorieren die Stufe src/lib/ketten/eineHand.js:67.",
+   "Autopilot-Domäne (1–5): gelesen einmal beim Start über autopilot_stufen_lesen src/lib/autopilot/autopilot.js:45, ausgewertet in autopilotStufe/autopilotDarf src/lib/autopilot/autopilot.js:51; nach einer Änderung am Regler bis zum Neuladen veraltet.",
+   "Netz-Steuerung (0–3, je Funktion oder global): Auswahl nur 0–3 src/modules/tagesbericht/components/NetzSteuerung.jsx:257, angewandt über src/modules/planspiel1215/gesten/netzSteuerung.js:72; Lohn auf 0, Schutz auf 1 gedeckelt src/modules/tagesbericht/components/NetzSteuerung.jsx:261; Stufen 4 und 5 gibt es dort nicht.",
+   "Katalog-Standard: NIVEAU_MAX = 3 src/lib/zwilling/katalog.js:76, ein Schutz deckelt auf 1 src/lib/zwilling/katalog.js:360 — als Konstante, nicht als Regler.",
+   "Stufe 5 „Lernt selbst“ ist in STUFEN als „Noch nicht verfügbar“ beschrieben src/modules/zwillingRegler/etape7/stand.js:100."
+  ],
+  "anschluss_de": [
+   "EIN Lesepunkt für die Stufe: eine RPC zwilling_stufe_fuer(ablauf, schritt), die Schritt > Ablauf > Bereich > Standard auflöst und die heutigen vier Speicher (Katalogzeile, Autopilot-Domäne, Netz-Steuerung, katalog.js) zusammenführt; JEDER Ausführer (Ketten-Repository, Netz-Motor, Autopilot-Crons, verhalten/*, Edge-Funktionen) fragt sie vor jedem Schritt — heute lesen 213 von 245 Schritten keine Stufe.",
+   "Verkettung: das Folge-Ablauf startet mit der Stufe seines Auslösers (geerbt), außer es hat eine eigene Zeile; ein Regler „Kette“ setzt die Stufe aller Abläufe einer Kette mit einem Schieber.",
+   "Schutz als Regler: jeder Deckel (Liste `schutz`) wird eine Zeile zwilling_schutz_deckel(art, deckel_standard, deckel) — Standard = heutiger Wert, von der Geschäftsführung bis Stufe 5 anhebbar, mit Verlauf.",
+   "Stufe 4/5 brauchen Ausführungswege: für die Schritte ohne `ausfuehrung[4]`/`ausfuehrung[5]` fehlt der Code, der den Schritt selbst ausführt (mit Einspruchsfrist) bzw. aus dem Verlauf lernt.",
+   "Erkennung: Abläufe mit `erkennung.fehlt_de` werden heute nur beim Öffnen eines Schirms erkannt — ein Server-Cron oder Trigger muss das Ereignis melden (zwilling_ereignis_melden)."
+  ]
+ },
  "ereignisse": [
   {
    "ablauf": "D5.abwesenheit.auFehlt",

@@ -173,6 +173,34 @@ for (const a of liste) for (const id of a.katalog_alt) if (modelle.includes(id) 
 const katalogAlt = modelle.filter((id) => urteil.has(id)).map((id) => { const u = urteil.get(id); return { ...u, durch: umleiten(u.durch), urteile_der_lots: katAlt.filter((k) => k.id === id).map((k) => `Lot ${k.lot}: ${k.urteil}${k.durch ? ` → ${umleiten(k.durch)}` : ""}`) }; });
 const nichtBeruehrt = modelle.filter((id) => !urteil.has(id));
 
+// ---------- synthèse : où les niveaux se règlent, qui les exécute ----------
+const alleSchritte = liste.flatMap((a) => a.schritte);
+const verteil = (xs) => xs.reduce((m, x) => ((m[x || "—"] = (m[x || "—"] || 0) + 1), m), {});
+const synthese = {
+  regler_wo: verteil(alleSchritte.map((s) => s.regler?.wo)),
+  regler_ebene: verteil(alleSchritte.map((s) => s.regler?.ebene)),
+  verkettung_stufe: verteil(liste.map((a) => a.verkettung_stufe?.art)),
+  schutz_art: verteil(schutz.map((x) => x.art)),
+  regler_ohne_wirkung_art: verteil(row.map((x) => x.art)),
+  ereignis_art: verteil(liste.map((a) => a.ereignis?.art)),
+  erkennung_fehlt: liste.filter((a) => a.erkennung?.fehlt_de).length,
+  // Le constat d'ensemble, écrit d'après les lignes citées (lues dans les lots) :
+  stufen_speicher_de: [
+    "Katalogzeile (zwilling_autonomie, 1–5): gesetzt über RPC zwilling_autonomie_setzen supabase/migrations/20261213090000_zwilling_regler.sql:459 (Regler); gelesen nur vom gemeinsamen Ja der Ketten src/lib/ketten/eineHand.js:66 (ab Stufe 3) und dauerauftragHand src/lib/ketten/eineHand.js:82 (ab Stufe 4); Kern- und zugewiesene Schritte ignorieren die Stufe src/lib/ketten/eineHand.js:67.",
+    "Autopilot-Domäne (1–5): gelesen einmal beim Start über autopilot_stufen_lesen src/lib/autopilot/autopilot.js:45, ausgewertet in autopilotStufe/autopilotDarf src/lib/autopilot/autopilot.js:51; nach einer Änderung am Regler bis zum Neuladen veraltet.",
+    "Netz-Steuerung (0–3, je Funktion oder global): Auswahl nur 0–3 src/modules/tagesbericht/components/NetzSteuerung.jsx:257, angewandt über src/modules/planspiel1215/gesten/netzSteuerung.js:72; Lohn auf 0, Schutz auf 1 gedeckelt src/modules/tagesbericht/components/NetzSteuerung.jsx:261; Stufen 4 und 5 gibt es dort nicht.",
+    "Katalog-Standard: NIVEAU_MAX = 3 src/lib/zwilling/katalog.js:76, ein Schutz deckelt auf 1 src/lib/zwilling/katalog.js:360 — als Konstante, nicht als Regler.",
+    "Stufe 5 „Lernt selbst“ ist in STUFEN als „Noch nicht verfügbar“ beschrieben src/modules/zwillingRegler/etape7/stand.js:100.",
+  ],
+  anschluss_de: [
+    "EIN Lesepunkt für die Stufe: eine RPC zwilling_stufe_fuer(ablauf, schritt), die Schritt > Ablauf > Bereich > Standard auflöst und die heutigen vier Speicher (Katalogzeile, Autopilot-Domäne, Netz-Steuerung, katalog.js) zusammenführt; JEDER Ausführer (Ketten-Repository, Netz-Motor, Autopilot-Crons, verhalten/*, Edge-Funktionen) fragt sie vor jedem Schritt — heute lesen 213 von 245 Schritten keine Stufe.",
+    "Verkettung: das Folge-Ablauf startet mit der Stufe seines Auslösers (geerbt), außer es hat eine eigene Zeile; ein Regler „Kette“ setzt die Stufe aller Abläufe einer Kette mit einem Schieber.",
+    "Schutz als Regler: jeder Deckel (Liste `schutz`) wird eine Zeile zwilling_schutz_deckel(art, deckel_standard, deckel) — Standard = heutiger Wert, von der Geschäftsführung bis Stufe 5 anhebbar, mit Verlauf.",
+    "Stufe 4/5 brauchen Ausführungswege: für die Schritte ohne `ausfuehrung[4]`/`ausfuehrung[5]` fehlt der Code, der den Schritt selbst ausführt (mit Einspruchsfrist) bzw. aus dem Verlauf lernt.",
+    "Erkennung: Abläufe mit `erkennung.fehlt_de` werden heute nur beim Öffnen eines Schirms erkannt — ein Server-Cron oder Trigger muss das Ereignis melden (zwilling_ereignis_melden).",
+  ],
+};
+
 const zaehl = (k) => liste.flatMap((a) => a.schritte).reduce((m, s) => ((m[s[k]] = (m[s[k]] || 0) + 1), m), {});
 const d5 = {
   _was: "DISSECTION-5bis : jumeau, autopilot, chaînes, crons — LECTURE LIGNE PAR LIGNE de 621 fichiers (registre d5bis/registre-lecture.json), rassemblée par d5bis/zusammenfuehren.mjs. gestes/techniques : base grep de d5-erzeugen.py + gestes relevés par les lecteurs.",
@@ -181,7 +209,7 @@ const d5 = {
   stufen: STUFEN,
   lecture: { lots: lotsGelesen.map(Number), fichiers: Object.keys(registre.fichiers).length, lignes: Object.values(registre.fichiers).reduce((s, e) => s + (e.lignes || 0), 0) },
   gestes, ablaeufe: liste, techniques: basis.techniques,
-  ereignisse, isoliert,
+  synthese, ereignisse, isoliert,
   regler_ohne_wirkung: row, schutz, lohn_einstiege: lohnE,
   katalog_alt: katalogAlt, katalog_alt_nicht_beruehrt: nichtBeruehrt,
   ablaeufe_erzeugt: basis.ablaeufe,
@@ -205,7 +233,15 @@ L.push(`| Abläufe | ${d5.zaehlung.ablaeufe} |`, `| Ereignisse | ${d5.zaehlung.e
 for (const s of STUFEN) L.push(`| Schritte mit Code für Stufe ${s.n} (${s.name}) | ${stufenZahl[s.n]} (ohne: ${stufenOhne[s.n]}) |`);
 L.push(`| Regler ohne Wirkung | ${row.length} |`, `| Schutz-Deckel | ${schutz.length} |`, `| Lohn — D-LOHN Einstiege | ${lohnE.length} |`, `| Isolierte Abläufe | ${isoliert.length} |`);
 L.push(`| Altkatalog | ${Object.entries(d5.zaehlung.katalog_alt).map(([k, v]) => `${k} ${v}`).join(" · ")} · nicht berührt ${nichtBeruehrt.length} |`, "");
-L.push("## Abläufe", "");
+L.push("## Synthese — wo die Stufe sich einstellt, wer sie ausführt", "");
+L.push(`- Regler je Schritt: ${Object.entries(synthese.regler_wo).map(([k, v]) => `${k} ${v}`).join(" · ")}`);
+L.push(`- Ebene: ${Object.entries(synthese.regler_ebene).map(([k, v]) => `${k} ${v}`).join(" · ")}`);
+L.push(`- Verkettung der Stufe: ${Object.entries(synthese.verkettung_stufe).map(([k, v]) => `${k} ${v}`).join(" · ")}`);
+L.push(`- Ereignisse: ${Object.entries(synthese.ereignis_art).map(([k, v]) => `${k} ${v}`).join(" · ")} · Erkennung fehlt: ${synthese.erkennung_fehlt}`);
+L.push(`- Regler ohne Wirkung: ${Object.entries(synthese.regler_ohne_wirkung_art).map(([k, v]) => `${k} ${v}`).join(" · ")}`, "");
+L.push("### Die Stufen-Speicher heute", ""); for (const x of synthese.stufen_speicher_de) L.push(`- ${x}`);
+L.push("", "### Anschluss (was gebaut werden muss, damit ein Regler wirkt)", ""); for (const x of synthese.anschluss_de) L.push(`- ${x}`);
+L.push("", "## Abläufe", "");
 for (const a of liste) {
   L.push(`### \`${a.id}\` — ${t(a.titre_de)}`, "");
   L.push(`- Ereignis (${t(a.ereignis?.art)}): ${t(a.ereignis?.text_de)} — \`${t(a.ereignis?.beleg)}\``);
