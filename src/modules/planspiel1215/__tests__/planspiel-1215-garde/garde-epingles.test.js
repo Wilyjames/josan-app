@@ -20,7 +20,7 @@ export const EPINGLES = [
   ["src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx", 195, WC],
   ["src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx", 131, WC],
   ["src/modules/zwillingRegler/verhalten/AppZwilling.jsx", 202, WC],
-  ["src/modules/tagesbericht/components/MeinZwilling.jsx", 266, WC],   // H1 monte le Planspiel en COMPLÉTANT une ligne existante (contrat)
+  ["src/modules/tagesbericht/components/MeinZwilling.jsx", 268, WC],   // 16.12 pose 1216-e : +2 lignes de FIX-SERVEUR lot 3 (2e960c4331, « nicht freigegeben » sous zwilling:freigabe_vorab_1216), hors Planspiel ;   // H1 monte le Planspiel en COMPLÉTANT une ligne existante (contrat)
 ];
 const ASSISTENT = ["src/modules/assistent/components/AssistentFrage.jsx", "7f1fb6867bfc3848f6cd8463dc1fbc6d1b8331dc7bc8082057c886c56f67f657"];
 

@@ -1595,21 +1595,11 @@ const PFADE = {
     PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/host/planspiel.gen.js : \"P §5 ; listen.json#rattachement\"":
     PLANSPIEL_PROVENANCE,
-  "src/modules/planspiel1215/host/planspiel.gen.js : \"Stand laut Inventar: P; laut Schicht Netz (stadt.json konzept.schritte): „nein“.\"":
-    PLANSPIEL_PROVENANCE,
-  "src/modules/planspiel1215/host/planspiel.gen.js : \"Stand laut Inventar: TEIL; laut Schicht Netz (stadt.json konzept.schritte): „an“.\"":
-    PLANSPIEL_PROVENANCE,
-  "src/modules/planspiel1215/host/planspiel.gen.js : \"Stand laut Inventar: TEIL; laut Schicht Netz (stadt.json konzept.schritte): „nein“.\"":
-    PLANSPIEL_PROVENANCE,
-  "src/modules/planspiel1215/host/planspiel.gen.js : \"Stand laut Inventar: TEIL; laut Schicht Netz (stadt.json konzept.schritte): „teil“.\"":
-    PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/host/planspiel.gen.js : \"daten.json\"":
     PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/ZWILLING-1213/KATALOG-1213.json\"":
     PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/planspiel-1215/stadt.json\"":
-    PLANSPIEL_PROVENANCE,
-  "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/planspiel-1215/zahlen-register.json (periode)\"":
     PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/host/planspiel.gen.js : \"docs/planspiel-1215/zahlen-register.json\"":
     PLANSPIEL_PROVENANCE,
@@ -1624,10 +1614,6 @@ const PFADE = {
   "src/modules/planspiel1215/host/planspiel.gen.js : \"listen.json#rattachement ; P §5\"":
     PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/host/planspiel.gen.js : \"netzKern.gen.json#register\"":
-    PLANSPIEL_PROVENANCE,
-  "src/modules/planspiel1215/host/planspiel.gen.js : \"netz_profil_verteilung_liste() · profilVerteilungV2.json / V3.json\"":
-    PLANSPIEL_PROVENANCE,
-  "src/modules/planspiel1215/host/planspiel.gen.js : \"signalRegister() · VORRAT_STANDARD (vorrat.js) · netzKern.gen.json#register\"":
     PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/host/planspiel.gen.js : \"src/lib/zwilling/katalogModelle-1204.gen.json\"":
     PLANSPIEL_PROVENANCE,
@@ -1656,10 +1642,6 @@ const PFADE = {
   "src/modules/planspiel1215/host/planspiel.gen.js : \"…e seule du 28.11 (ablaeufe-prod-20261128.json) — ids, fonctions et délais seulem…\"":
     PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/host/planspiel.gen.js : \"…e seule du 28.11 (ablaeufe-prod-20261128.json, sha256 10d3afec5d5745ab6e93390132…\"":
-    PLANSPIEL_PROVENANCE,
-  "src/modules/planspiel1215/host/planspiel.gen.js : \"…e, localStorage zps-bestaetigt) · listen.json#rattachement…\"":
-    PLANSPIEL_PROVENANCE,
-  "src/modules/planspiel1215/host/planspiel.gen.js : \"…oeffne) · adapter.js (zugriff) · motor-*.json…\"":
     PLANSPIEL_PROVENANCE,
   "src/modules/planspiel1215/host/planspiel.gen.js : \"…quelle\":\"docs/ZWILLING-1213/KATALOG-1213.json (ohne Spalte fr) = Seed 2026121303…\"":
     PLANSPIEL_PROVENANCE,
