@@ -48,6 +48,8 @@ Le document complet, chapitre par chapitre, est `docs/v2-1216/ADAPTATION.md` (po
 | Total `src/modules/v2` | 53/53 | 53/53 |
 | Bancs qui parcourent le dépôt (30 fichiers, 379 tests) | — | 379/379 |
 
+Suite complète (Europe/Berlin), lancée à part : 3 échecs vus, **hérités de la base**, sans lien avec V2 — `tagesbericht/__tests__/erfassungs-stand.test.jsx`, `tagesbericht/__tests__/app-kopplung.test.js`, `todo/__tests__/tb-ersatz-bericht-tag.test.jsx` (état de patch d'App.jsx / enteteModell « ni offen ni gesetzt »). Le diff R-A ne touche aucun fichier existant (14 fichiers nouveaux sous `src/modules/v2/` et `docs/v2-1216/`). À voir par REPRISE sur le socle.
+
 Commande : `TZ=UTC npx vitest run src/modules/v2` puis `TZ=Europe/Berlin npx vitest run src/modules/v2` (node_modules : `npm ci` du hook de session).
 Changement d'heure testé : 29.03.2026 (02:30 → 03:30, jour de 23 h, nuit de 7 h) et 25.10.2026 (02:30 deux fois, jour de 25 h, nuit de 9 h).
 
