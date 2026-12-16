@@ -720,6 +720,101 @@
      "dokumentAblaufMelden (126), schulung* (127-129), urlaubSpeichern (132), urlaubJahrUebernehmen (140), kosten* (141-143), funktionenSetzen (144), psa* (145-152) ; état de relecture reposé hors memo (l.161-164). Aucune écriture propre."
     ]
    ]
+  },
+  "src/modules/verwaltung/logic.js": {
+   "lignes": 1472,
+   "tranches": [
+    [
+     1,
+     35,
+     "Module pur (miroir des règles serveur P5) ; imports dont einTagEineKategorie/arbeitsTageVon de ../lohn/nachweis.js (paie, non lu) ; tageBis avec cache des minuits (20 000 entrées). Aucune I/O."
+    ],
+    [
+     36,
+     147,
+     "Dokumente : catégories, WARNUNG_STANDARD [30,7], warnungTageParsen/Text (grammaire des paliers), dokumentStatus (unbefristet/gueltig/laeuft_ab/abgelaufen), warnStufe (palier le plus serré franchi : une cloche par palier), statusInfo. Pur."
+    ],
+    [
+     148,
+     244,
+     "dokumentPruefung : pruefung explicite, sinon ungeprueft si changée (p046), sinon Bestandsschutz avant 2026-08-04 (sauf AV-02) ; doctrine pro Funktion : Pflicht ferme tout (sauf Bahnarzt/Psycho pour Helfer/BAE/SAS), sinon voraussetzungFuerFunktionen ; istVoraussetzung, betroffeneFunktionen. Pur."
+    ],
+    [
+     245,
+     331,
+     "Régimes nur_abgelaufen (défaut) / auch_fehlend (einstellungen.dokumentRegel) ; maPlanbarRoh : lecture tombée → « Prüfung nicht möglich », médical masqué → juge serveur ; un exemplaire valable ET geprüft par type satisfait ; motifs avec typId/ablaufAm ; strengFuer (Plansperre je Funktion) ; hinweise. Pur."
+    ],
+    [
+     332,
+     441,
+     "maPlanbarFuerEinsaetzeRoh : porte de la paie — juge chaque journée travaillée à SA date et SA fonction, motifs dédoublonnés (appelée par la paie, hors lot) ; sperrGrundText/sperrGruendeText : la phrase unique du motif (type, état, date, « nicht planbar als »)."
+    ],
+    [
+     442,
+     518,
+     "funktionenVon (Zuordnung Verwaltung d'abord, sinon fiche) ; nichtPlanbar (radar : MA bloqués avec fonctions fermées) ; sperrChipText ; funktionsLage (état fonction par fonction via maPlanbar). Pur."
+    ],
+    [
+     519,
+     632,
+     "veralteteAblaufMeldungen : ids de cloches dok-ablauf périmées (date changée, pièce supprimée) à retirer chez bureau et porteur ; laeuftAbListe : par personne|type l'exemplaire qui fait foi (couvre le plus loin, valable ET geprüft), statut, palier stufe, maFehlt ; seulement laeuft_ab/abgelaufen. Pur."
+    ],
+    [
+     633,
+     690,
+     "dokumenteVon (pièces d'un MA enrichies : Voraussetzung, fonctions, statut, tri par gravité) ; dokumentFehler / dokumentTypFehler (nom obligatoire ≤ 120, catégorie connue, doublon refusé). Pur."
+    ],
+    [
+     691,
+     753,
+     "schulungFehler (Thema, date sous T44, Kosten ≥ 0, Stunden/Tag 0–24, Bis ≥ Von sur les deux graphies) ; schulungsSperren : Map id|jour (et *|jour pour la Gruppenschulung) qui bloque la planification. Pur."
+    ],
+    [
+     754,
+     829,
+     "MA_ABLAUF_STICHTAG 2026-09-05 : warnStufeTag/maAblaufFaellig (un palier franchi avant ne réveille pas le porteur) ; inSchulung (thème, Gruppenschulung en repli) ; kommendeSchulungen (sienne et « alle »). Pur."
+    ],
+    [
+     830,
+     883,
+     "S23 : ALLGEMEIN, schulungenKosten (total, par chantier, coût général), schulungenAngereichert (maName, maFehlt, statut). Pur."
+    ],
+    [
+     884,
+     999,
+     "Urlaub : urlaubRest (Anspruch saisi ou du contrat, report effectif, genommen effectif n°235), urlaubRestAnzeige ({wert, unbekannt}), urlaubKontoAnzeige (replie la poche en lecture, jamais d'écriture), urlaubAnspruchAnzeige. Pur."
+    ],
+    [
+     1000,
+     1113,
+     "URLAUB_ARTEN repris d'antraege/logic.js ; istUrlaubAnrechenbar (Fortbildung, unbezahlt, sonstiges ne débitent pas) ; urlaubstage/urlaubstageListe (jours ouvrés, par personne sous T44, corps dans lib/arbeitstage.js) ; wirksameUrlaubstage. Pur."
+    ],
+    [
+     1114,
+     1229,
+     "n°235 : belegteTageAusFakten (Büro validé, Krank/Urlaub en vigueur rattachés par id, Schulungen UP dont Gruppenschulung, Feiertage, jour avec Schicht payée → « Arbeit » via la lecture paie arbeitsTageVon) ; gebuchteUrlaubstage ; verdraengteUrlaubstage (année du compte, demi-journées, mois clos) ; urlaubGenommenEffektiv. Pur."
+    ],
+    [
+     1230,
+     1328,
+     "neueUrlaubstage (aucun jour compté deux fois), urlaubStornoPlan (transfert des jours couverts par un autre Antrag), jahreVonTagen (coupe au 31.12), jahresUebergang (poche de l'année visée, réversible ; sous JAHRESWECHSEL délégué à jahreswechsel.js). Pur ; l.1251 « delete » ne touche qu'une copie locale."
+    ],
+    [
+     1329,
+     1355,
+     "uebertragVerfaelltAm (01.04), uebertragGueltig (année du report, avertissement U2 sous clé), uebertragWirksam (seule la part non consommée meurt), urlaubFehler (nombre, ≥ 0, année 2000–2100). Pur."
+    ],
+    [
+     1356,
+     1419,
+     "Kosten : catégories et répartitions, libellés (dont catégories du Statistiker), kostenFehler (Verpflegung > 0), verpflegungFehler (jour obligatoire), kostenSumme, kostenNachKategorie, kostenLabel. Pur."
+    ],
+    [
+     1420,
+     1472,
+     "PSA : statuts, psaArtikelFehler, psaBestellungFehler, psaUnterMindest (aucune alerte émise : lecture seule), psaBestellungenSumme ; fin de fichier : maPlanbar/maPlanbarFuerEinsaetze/funktionenWirksam passent par sipo425 (Sipo ⇒ 425 couvert, sauf paie). Pur."
+    ]
+   ]
   }
  },
  "gestes": [

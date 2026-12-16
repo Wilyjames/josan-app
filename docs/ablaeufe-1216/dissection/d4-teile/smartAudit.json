@@ -380,6 +380,251 @@
      "kettenBefunde : qualifikation (qualifikationenFuerProbe), unterweisung (einweisungenFuerProbe), material (lignes de matériel du plan) ; PSA reste « nicht gemessen ». Pur."
     ]
    ]
+  },
+  "src/modules/smart/zeilenTuer.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Enregistre la porte ligne-par-ligne de state:dossiers : listenTuerAnmelden(domaine dossiers, rpc dossiers_zeilen_setzen) l.9, active sous read_from schreib_zeile.dossiers ; mécanisme partagé d'écriture, aucune donnée écrite à l'import."
+    ]
+   ]
+  },
+  "src/modules/smart/lageZiele.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "lageZieleVon : objectifs du jour et de la semaine de l'Abteilung (zieleMeinerAbteilung), sans les clos, dédoublonnés. Pur, lecture."
+    ]
+   ]
+  },
+  "src/modules/smart/lageTuer.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "lageSichtErlaubt : une porte de la Lage ne s'offre que vers une vue du menu vivant du profil (ansichtenVon). Pur, garde d'affichage."
+    ]
+   ]
+  },
+  "src/modules/smart/index.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Porte du module smart : ré-exporte JosanBand/Marke/Satz, Lage, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, JosanKnopf, SMART_ANKER, geraeteSpeicher. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/verbundenSchalter.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Interrupteur smart.verbunden_alle (« ein ») et liste des cinq objets neufs du volet Verbunden ; lecture de read_from. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/bilanzWorte.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Tables de mots du bilan (cinq listes, DANACH_WORT, GRUND_WORT, QUELLE_WORT). Constantes pures."
+    ]
+   ]
+  },
+  "src/modules/smart/components/StartIcon.jsx": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Jeu d'icônes SVG de la page d'accueil (PFADE) ; rendu pur."
+    ]
+   ]
+  },
+  "src/modules/smart/components/KiSchalter.jsx": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Bouton « Assistent KI: an/aus » dans AssistentFrage (grand écran) ; visible seulement sous smart.ki_knopf + droit sonder.josan_ki ; umlegen l.22-28 → ÉCRITURE kiSetzen (RPC smart_ki_setzen) qui bascule read_from smart.kein_modell ; affiche l'état rendu par le serveur."
+    ]
+   ]
+  },
+  "src/modules/smart/maPastille.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "maPastille : sous smart.ma_pastille compte les phrases de la bande du MA (beifahrerMitarbeiterBand), « nicht gelesen » si une source se tait, rouge si pièce périmée ; AUS → null. Pur."
+    ]
+   ]
+  },
+  "src/modules/smart/schalter.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "SMART_SCHALTER (ma_pastille, morgen_abend, band_sieben, kein_modell, ziele_44, smart:bilanz_luecke) et smartSchalterAn (valeur « ein » dans read_from, lecteur injectable pour les bancs). Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/smart/kiSchalter.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "kiKnopfAn/kiRecht (sonder.josan_ki par rechtOderStandard)/kiIstAn ; kiSetzen l.49 → ÉCRITURE rpc smart_ki_setzen (l.42 supabase.rpc) qui met à jour app_config.read_from[smart.kein_modell] avec log_event (supabase/migrations/20261113432960_smart_ki_schalter.sql:58) ; refus → null."
+    ]
+   ]
+  },
+  "src/modules/smart/zieleStil.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Feuille CSS des cibles 44 px (tactile) de la Lage et du Josan Assistant ; zieleStilEinsetzen la pose dans <head> sous smart.ziele_44. Écriture DOM d'affichage seulement."
+    ]
+   ]
+  },
+  "src/modules/smart/components/LageZiele.jsx": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "Tafel « Deine Ziele » de la Lage : useKoordination → lageZieleVon, cinq premiers objectifs, bouton vers todos ; muet sans QueryClient. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/smart/components/BilanzWoche.jsx": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Hôte du bilan « Was hat Josan verhindert? » : choisit la semaine parmi les photos (bilanzZeitraeume), calcule bilanzDerWoche, nomme les semaines sans photo sous smart:bilanz_luecke, BilanzStunden (zwilling:raccord_36_1213). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/components/VerbundenKnopf.jsx": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Bouton « Verbunden » des cinq objets neufs (smart.verbunden_alle) ; calcule verbundenFuer seulement à l'ouverture. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/components/JosanKnopf.jsx": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "Bouton Josan fixe avec pastille (zahl/dringend/anderswo) et retrait au défilement pour le MA (rolltWache) ; navigation seule (onOeffnen). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/components/LageKetten.jsx": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "Carte « Ketten » de la Lage (kettenLage, smart.kette_kompass) : ce qui attend ce profil depuis quand ; bouton « Ketten öffnen » (navigation). Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/smart/bilanzRepository.js": {
+   "lignes": 66,
+   "tranches": [
+    [
+     1,
+     40,
+     "Magasin state:smart-bilanz ; BILANZ_PROFILE master/chefin/teamleiter/qm ; rolleFehler juge sonder.josan_bilanz et trace un refus (zugriffVerweigert)."
+    ],
+    [
+     41,
+     66,
+     "wochen() lecture ; wochenbildVormerken l.51 : refus droit, règle wochenbildEintragen (une photo par semaine), ÉCRITURE sSet(BILANZ_KEY) l.57 et Verlauf bilanz_momentaufnahme_angelegt l.58 ; seriellesRepository nurLesen wochen."
+    ]
+   ]
+  },
+  "src/modules/smart/components/BilanzSchirm.jsx": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     73,
+     "Écran du bilan : cinq listes (angenommen, verschwunden, vertagt, abgelehnt, geschlossen) avec pastille, « nicht gemessen » si source non lue ; BilanzPremium sous zwilling:premium_ueberall_1213. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/hooks.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     36,
+     "useWoerterbuch : lit woerterbuchRepository.liste ; enveloppe les trois gestes vorschlagen l.30, annehmen l.31, ablehnen l.32 (écritures du Wörterbuch) puis relit."
+    ],
+    [
+     37,
+     58,
+     "useBilanzWochen : lecture bilanzRepository.wochen l.45 (enabled si l'écran est montré) ; vormerken l.51-55 → ÉCRITURE bilanzRepository.wochenbildVormerken l.52, appelée automatiquement par l'effet App.jsx:4609-4617."
+    ],
+    [
+     59,
+     95,
+     "useDossiers : lit dossierRepository.liste ; enveloppe huit gestes (anlegen l.85, abgleichen l.86, aufschieben l.87, entscheiden l.88, loesungBestaetigen l.89, wiederOeffnen l.90, weitergeben l.91, ketteVermerken l.92) puis relit Dossiers et Koordination."
+    ]
+   ]
+  },
+  "src/modules/smart/relaisRepository.js": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     52,
+     "Interrupteur smart.staffelstab_lage ; relaisStellen l.37 → ÉCRITURE rpc smart_relais_stellen (insert smart_relais, migration 20261112420300:101) appelée par AssistentFrage.jsx:638 et PlanungsPanel.jsx:296 ; relaisBeantworten l.46 → ÉCRITURE rpc smart_relais_beantworten (migration :131) appelée par NotificationBell.jsx:226 ; l.28 supabase.rpc commun."
+    ],
+    [
+     53,
+     73,
+     "relaisLageLesen (rpc smart_relais_lage, lecture) et useRelaisLage pour la Lage : undefined si AUS, null non lu, {wartet, meine}."
+    ]
+   ]
+  },
+  "src/modules/smart/radarRepository.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     60,
+     "Interrupteur smart.radar_lage, droit sonder.smart_radar (six profils) ; radarAblegen l.50 → ÉCRITURE rpc audit_probe_ablegen (migration 20261112420200:128) appelée automatiquement par AkteAnsicht.jsx:262 à chaque probe calculée ; l.36 supabase.rpc commun."
+    ],
+    [
+     61,
+     97,
+     "radarLageLesen (rpc audit_probe_lage, lecture), radarZusammenfassung (score = points couverts / examinés), useRadarLage. Lecture."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1389,6 +1634,160 @@
     }
    ],
    "doutes": "La clôture du dossier reste au registre (teamleiter)."
+  },
+  {
+   "id": "smart.kiSetzen",
+   "titre_de": "Assistent KI ein- oder ausschalten",
+   "appels": [
+    "src/modules/smart/components/KiSchalter.jsx:31",
+    "src/modules/smart/components/KiSchalter.jsx:25",
+    "src/modules/smart/kiSchalter.js:51",
+    "src/modules/smart/kiSchalter.js:42"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
+    }
+   ],
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:720)",
+   "bouton": "Assistent KI: an / aus",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/lib/rechteKatalog.js:119 (sonder.josan_ki : master, chefin) ; serveur supabase/migrations/20261113432960_smart_ki_schalter.sql:77",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/smart/kiSchalter.js:51",
+     "quoi": "event_log smart.ki_schalter (log_event côté serveur, migration :89)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Ce réglage n'est pas un niveau d'autonomie : il coupe l'appel au modèle de langue (smart.kein_modell)."
+  },
+  {
+   "id": "smart.bilanzWochenbild",
+   "titre_de": "Momentaufnahme der Woche anlegen",
+   "appels": [
+    "src/legacy/App.jsx:4616",
+    "src/modules/smart/hooks.js:52",
+    "src/modules/smart/bilanzRepository.js:57"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:smart-bilanz (wochen[])"
+    }
+   ],
+   "ecran": "Lage › bilan « Was hat Josan verhindert? » (BilanzWoche, effet App.jsx:4609)",
+   "bouton": null,
+   "declencheur": "ouverture d'écran",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/modules/smart/bilanzRepository.js:36 (sonder.josan_bilanz, standard master/chefin/teamleiter/qm l.30)",
+   "peutAussi": [
+    "teamleiter",
+    "qm",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/smart/bilanzRepository.js:58",
+     "quoi": "bilanz_momentaufnahme_angelegt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Écriture automatique à la première ouverture de la semaine par l'un des quatre profils ; profil chefin choisi (premier lecteur visé, concept §9)."
+  },
+  {
+   "id": "smart.relaisStellen",
+   "titre_de": "Weitergegebene Frage in der Lage ablegen",
+   "appels": [
+    "src/modules/smart/relaisRepository.js:42",
+    "src/modules/smart/relaisRepository.js:28"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "smart_relais_stellen → table smart_relais (insert)"
+    }
+   ],
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:638) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:296)",
+   "bouton": null,
+   "declencheur": "événement:relais envoyé (notification partie)",
+   "suivants": [
+    "smart.relaisBeantworten"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261112420300_smart_relais.sql:77 (smart_relais_mein_profil : tout profil actif, clé smart.staffelstab_lage)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Ouvert à tout profil actif ; profil einsatzleiter retenu car PlanungsPanel est son écran. Sous clé AUS aucun appel."
+  },
+  {
+   "id": "smart.relaisBeantworten",
+   "titre_de": "Weitergegebene Frage beantworten (Lage schließen)",
+   "appels": [
+    "src/modules/smart/relaisRepository.js:50",
+    "src/modules/smart/relaisRepository.js:28"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "smart_relais_beantworten → table smart_relais (update antwort)"
+    }
+   ],
+   "ecran": "NotificationBell › réponse à la cloche (src/modules/notifications/components/NotificationBell.jsx:226)",
+   "bouton": null,
+   "declencheur": "geste:smart.relaisStellen",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "supabase/migrations/20261112420300_smart_relais.sql:152 (seul le profil cible répond)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Le profil qui répond est celui que le relais vise (variable) ; teamleiter retenu comme cible fréquente."
+  },
+  {
+   "id": "smart.radarAblegen",
+   "titre_de": "Audit-Probe einer Baustelle für den Radar ablegen",
+   "appels": [
+    "src/modules/projekte/components/AkteAnsicht.jsx:262",
+    "src/modules/smart/radarRepository.js:54",
+    "src/modules/smart/radarRepository.js:36"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "audit_probe_ablegen → dernière probe par chantier"
+    }
+   ],
+   "ecran": "AkteAnsicht › Audit-Probe (src/modules/projekte/components/AkteAnsicht.jsx:262)",
+   "bouton": null,
+   "declencheur": "événement:probe calculée dans l'Akte",
+   "suivants": [],
+   "profil": "qm",
+   "droit": "src/modules/smart/radarRepository.js:28 (sonder.smart_radar : master, chefin, teamleiter, qm, lnb, projektmanager) ; serveur supabase/migrations/20261112420200_audit_probe_ablage.sql:120",
+   "peutAussi": [
+    "teamleiter",
+    "lnb",
+    "projektmanager",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Écriture automatique à chaque calcul de probe ; refus silencieux pour un profil hors des six."
   }
  ],
  "ablaeufe": [
@@ -2410,9 +2809,30 @@
     "src/modules/audit/components/NkRegister.jsx:139"
    ],
    "raison": "insertion d'une feuille de style dans <head> (zone tactile du ⓘ), affichage seulement"
+  },
+  {
+   "id": "tech.smart.zeilenTuer",
+   "appels": [
+    "src/modules/smart/zeilenTuer.js:9"
+   ],
+   "raison": "enregistrement de la porte ligne-par-ligne de state:dossiers (rpc dossiers_zeilen_setzen) — mécanisme partagé, écrit seulement quand dossierRepository écrit"
+  },
+  {
+   "id": "tech.smart.zieleStil",
+   "appels": [
+    "src/modules/smart/zieleStil.js:47"
+   ],
+   "raison": "feuille de style posée dans <head> (cibles 44 px), affichage seulement"
   }
  ],
- "nonEcritures": [],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/smart/hooks.js:45"
+   ],
+   "raison": "bilanzRepository.wochen() : lecture (queryFn)"
+  }
+ ],
  "doutes": [],
  "bugs": [
   {

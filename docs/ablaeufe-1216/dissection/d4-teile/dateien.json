@@ -275,6 +275,191 @@
      "Zones de signature (onKundenModus l.1614, pad l.1659, « Unterschrift speichern » l.1672), lecteurs plein écran (Wortlaut 475/513), dépôt du retour signé (l.1736, darfSchreiben && !eingefroren), versions chaînées (onVersion, navigation), Verlauf du document (lecture), KundePad (saisie, aucune écriture propre)."
     ]
    ]
+  },
+  "src/modules/papierkorb/repository.js": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     47,
+     "papierkorbLesen : SELECT sur la table papierkorb (RLS, l.17) — lecture ; papierkorbWiederherstellen : RPC papierkorb_wiederherstellen (l.24, droit jugé au serveur) ; papierkorbVerlaufNachziehen écrit au Verlauf (logEreignis l.43) hors mode tables."
+    ],
+    [
+     48,
+     99,
+     "papierkorbEndgueltigLoeschen : RPC papierkorb_endgueltig_archivieren (l.71, archive puis retire), repli papierkorb_leeren (l.77) si la porte neuve manque ; papierkorbEndgueltigVerlaufNachziehen écrit papierkorb_endgueltig_geloescht au Verlauf (l.91) sauf si le serveur l'a déjà écrit là où le poste lit."
+    ]
+   ]
+  },
+  "src/modules/papierkorb/components/PapierkorbAnsicht.jsx": {
+   "lignes": 135,
+   "tranches": [
+    [
+     1,
+     54,
+     "Écran Papierkorb : lecture gardée darfPapierkorbLesen ; verrou par ligne (Set en mémoire l.33) ; zurueck() : refus avant appel d'un Büro-Projekt sans vollzugriff, RPC wiederherstellen (l.42), ligne Verlauf (l.46), Nachträge du même Projekt ramenés (ganz.js, l.47), invalidations."
+    ],
+    [
+     55,
+     135,
+     "endgueltigLoeschen() : mot LÖSCHEN exigé, RPC endgueltig (l.83), Verlauf si nécessaire (l.86) ; rendu tableau Domäne/Was/Wer/Wann/Grund, bouton Wiederherstellen (darfZurueck) et Endgültig löschen (administrateur seul), « Ältere Einträge laden »."
+    ]
+   ]
+  },
+  "src/modules/papierkorb/ganz.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     70,
+     "papierkorbMitgeloescht : Nachträge du Projekt partis ±2 min avec lui, et lignes du même entfernt_am ; papierkorbGanzZurueck les restaure une par une par la même porte (l.57) + Verlauf (l.60), dit ce qui reste."
+    ]
+   ]
+  },
+  "src/modules/papierkorb/logic.js": {
+   "lignes": 173,
+   "tranches": [
+    [
+     1,
+     92,
+     "Miroirs des droits serveur : lire = sonder.vollzugriff ou (sonder.papierkorb_lesen + schreiben.dateien) l.30 ; restaurer = vollzugriff ET schreiben.dateien l.33 ; supprimer définitivement = administrateur seul l.52. Libellés QUELLE/DOMAENE, werText. Pur."
+    ],
+    [
+     93,
+     173,
+     "papierkorbZeile (ce que la liste affiche), PAPIERKORB_GRUND (refus serveur en phrases, dont monat_geschlossen, nicht_planbar), clés react-query par domaine, garde Büro-Projekt (trg_18d), textes PAPIERKORB_HINWEIS (purge quotidienne à 30 jours avec sauvegarde). Pur."
+    ]
+   ]
+  },
+  "src/modules/postfachDomaenen/DomaenenPostfach.jsx": {
+   "lignes": 133,
+   "tranches": [
+    [
+     1,
+     133,
+     "Boîte commune par domaine montée au Datencenter sous read_from postfach:domaenen ; lit les sources des domaines visibles (kraftstoff, material, lohn) et renvoie par zuSchirm à l'écran qui traite ; masque montants/noms Lohn sans siehtLohnJePerson. N'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/postfachDomaenen/logik.js": {
+   "lignes": 188,
+   "tranches": [
+    [
+     1,
+     93,
+     "DOMAENEN (kraftstoff→fuel, material, lohn), sichtbareDomaenen par les vues du profil, forme commune d'une entrée, quelleErgebnis (source muette ≠ zéro), quellenLesen. Pur, aucune écriture."
+    ],
+    [
+     94,
+     188,
+     "Trois lectures : zuErledigen (urgence : überfällig/heute/diese Woche/später, année ISO), nachZeitraum (tag/woche/monat/jahr), abdeckung (vorhanden/teilweise/fehlt) ; zaehler. Pur."
+    ]
+   ]
+  },
+  "src/modules/postfachDomaenen/quellen.js": {
+   "lignes": 147,
+   "tranches": [
+    [
+     1,
+     147,
+     "Adaptateurs purs : kraftstoffEintraege (Tankgeld à décider, Tankbeleg à prüfen/fehlt), materialEintraege (locations, retour en retard), lohnEintraege (retenues Kraftstoff proposées), lohnSichtMaskieren ; standardQuellen lit leitstand/uebersicht/lohnabzuege en lecture seule. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/rueckgaengig/wiederMelden.js": {
+   "lignes": 153,
+   "tranches": [
+    [
+     1,
+     97,
+     "wiederEingeplante (personnes rendues au plan par l'annulation), entferntAvisIds (avis schicht_entfernt de la case), glockeOffen (cloche « bitte bestätigen » encore ouverte, simple ou groupée). Pur."
+    ],
+    [
+     98,
+     153,
+     "meldeWieder : efface les clés de dédup en mémoire (Set.delete l.116/118), retire les avis « NICHT mehr eingeplant » par notificationsRepository.zurueckziehenAlle (l.127), repose la cloche d'affectation par melde (l.146) pour qui n'avait pas confirmé, si le plan lui avait déjà été envoyé. Ne jette jamais."
+    ]
+   ]
+  },
+  "src/modules/rueckgaengig/angebot.js": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     81,
+     "Offre « Rückgängig » 8 s sous read_from ui:toast_rueckgaengig (AUS par défaut, l.38) ; angebotBauen exige stand + standJetzt ; angebotAnnehmen relit l'état, refuse si changé, sinon défait par la même porte (angebot.zurueck l.78)."
+    ]
+   ]
+  },
+  "src/modules/rueckgaengig/monatGarde.js": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "beruehrteTage : jours que l'annulation réécrit (vorher≠nachher, sid exclu) ; rueckgaengigGesperrt : refuse l'annulation si un de ces jours tombe dans un mois de paie clos (monatSperrt). Pur, garde."
+    ]
+   ]
+  },
+  "src/modules/rueckgaengig/RueckgaengigLeiste.jsx": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "useRueckgaengig : porte l'offre et la retire à l'échéance ; annehmen relit, compare et défait (angebotAnnehmen), toast « Zurückgenommen ». RueckgaengigLeiste : bandeau avec le bouton « Rückgängig » (l.47)."
+    ]
+   ]
+  },
+  "src/modules/suche/ziel.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "zielSetzen/zielNehmen : une cible de recherche en attente 10 s (mémoire) ; zuSchirm navigue par l'adresse (history.pushState + popstate) ; zielAnwenden pose la ligne en vue et la marque (attributs DOM). Navigation, aucune donnée métier écrite."
+    ]
+   ]
+  },
+  "src/modules/suche/SucheKopf.jsx": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Rend ModulSuche et, sur l'écran arrivé, prend la cible et réessaie 14 × 80 ms de se poser sur la ligne. Navigation seule."
+    ]
+   ]
+  },
+  "src/modules/suche/FilterSuche.jsx": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Champ de filtre au dessin de la barre de recherche (loupe, Échap et × vident) ; appelle setzen(v) de l'écran. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/navigation/NavFaden.jsx": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     55,
+     "Fil d'Ariane sous la barre : morceaux de fadenBauen, nom de la Zentrale du profil, boutons ★ favori (onFavorit de l'hôte, préférence d'appareil) et 🔗 Link kopieren. Aucune écriture dans ce fichier."
+    ]
+   ]
+  },
+  "src/modules/navigation/Tastenblatt.jsx": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Feuille des raccourcis « ? » filtrée par les vues permises (GEHE_ZU ∩ allow), fermeture par Échap. Affichage seul."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1243,6 +1428,154 @@
    "bouton": "Angaben stimmen nicht",
    "profil": "mitarbeiter",
    "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1110 (onKorrekturAnfordern && istLnw) ; src/components/MaDokument.jsx:494"
+  },
+  {
+   "id": "papierkorb.wiederherstellen",
+   "titre_de": "Eintrag aus dem Papierkorb wiederherstellen",
+   "appels": [
+    "src/modules/papierkorb/components/PapierkorbAnsicht.jsx:42",
+    "src/modules/papierkorb/repository.js:24",
+    "src/modules/papierkorb/components/PapierkorbAnsicht.jsx:46",
+    "src/modules/papierkorb/repository.js:43",
+    "src/modules/papierkorb/components/PapierkorbAnsicht.jsx:47",
+    "src/modules/papierkorb/ganz.js:57",
+    "src/modules/papierkorb/ganz.js:60"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "papierkorb_wiederherstellen (remet la fiche dans app_state / le plan, marque wiederhergestellt_am)"
+    },
+    {
+     "art": "kv",
+     "cible": "Verlauf papierkorb_wiederhergestellt (logEreignis) hors mode tables"
+    }
+   ],
+   "ecran": "Verwaltung › Papierkorb (src/modules/papierkorb/components/PapierkorbAnsicht.jsx:99, monté src/modules/verwaltung/components/VerwaltungBereich.jsx:3111)",
+   "bouton": "Wiederherstellen",
+   "declencheur": "clic",
+   "suivants": [
+    "papierkorb.endgueltigLoeschen"
+   ],
+   "profil": "chefin",
+   "peutAussi": [
+    "master"
+   ],
+   "droit": "src/modules/papierkorb/logic.js:33 (sonder.vollzugriff ET schreiben.dateien) ; serveur supabase/migrations/20261130140000_papierkorb_zeitbefund_monat_zu.sql:75",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/papierkorb/repository.js:43",
+     "quoi": "papierkorb_wiederhergestellt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Les Nachträge d'un Projekt reviennent avec lui (ganz.js) ; les autres lignes du même geste sont seulement comptées."
+  },
+  {
+   "id": "papierkorb.endgueltigLoeschen",
+   "titre_de": "Eintrag endgültig aus dem Papierkorb löschen",
+   "appels": [
+    "src/modules/papierkorb/components/PapierkorbAnsicht.jsx:83",
+    "src/modules/papierkorb/repository.js:71",
+    "src/modules/papierkorb/repository.js:77",
+    "src/modules/papierkorb/components/PapierkorbAnsicht.jsx:86",
+    "src/modules/papierkorb/repository.js:91"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "papierkorb_endgueltig_archivieren (copie dans papierkorb_verfallen puis retrait) ; repli papierkorb_leeren"
+    },
+    {
+     "art": "kv",
+     "cible": "Verlauf papierkorb_endgueltig_geloescht"
+    }
+   ],
+   "ecran": "Verwaltung › Papierkorb (src/modules/papierkorb/components/PapierkorbAnsicht.jsx:99, monté src/modules/verwaltung/components/VerwaltungBereich.jsx:3111)",
+   "bouton": "Endgültig löschen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "master",
+   "peutAussi": [],
+   "droit": "src/modules/papierkorb/logic.js:52 (rôle administrateur seul) ; serveur supabase/migrations/20261111302000_papierkorb_endgueltig_archiviert.sql:76",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/papierkorb/repository.js:91",
+     "quoi": "papierkorb_endgueltig_geloescht",
+     "devrait": false
+    }
+   ],
+   "doutes": "Profil master seul (la règle « seuls → chefin » ne s'applique pas : chefin n'a PAS ce droit, l.52)."
+  },
+  {
+   "id": "rueckgaengig.avisWiederherstellen",
+   "titre_de": "Hinweise nach Rückgängig einer Schicht-Löschung zurücksetzen",
+   "appels": [
+    "src/modules/rueckgaengig/wiederMelden.js:127",
+    "src/modules/rueckgaengig/wiederMelden.js:146"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.zurueckziehenAlle (avis schicht_entfernt)"
+    },
+    {
+     "art": "repository",
+     "cible": "melde → cloche schicht_zuweisung (porte « Plan an alle senden »)"
+    }
+   ],
+   "ecran": "Wochenplan › bandeau Rückgängig (src/legacy/App.jsx:8317)",
+   "bouton": "Rückgängig",
+   "declencheur": "geste:Wochenplan dupRueckgaengig (src/legacy/App.jsx:8302)",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "droit": "src/lib/roles.js:1096 (plan) ; garde nurLesen + mois clos src/legacy/App.jsx:8302 (rueckgaengigGesperrt, src/modules/rueckgaengig/monatGarde.js:46)",
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/rueckgaengig/wiederMelden.js:146",
+     "quoi": "schicht_zuweisung « bitte bestätigen » reposée",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/rueckgaengig/wiederMelden.js:127",
+     "quoi": "retrait de schicht_entfernt",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "rueckgaengig.angebotAnnehmen",
+   "titre_de": "Archivierung einer Baustelle rückgängig machen",
+   "appels": [
+    "src/modules/rueckgaengig/angebot.js:78",
+    "src/modules/rueckgaengig/RueckgaengigLeiste.jsx:47"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "angebot.zurueck = mutiereStammdaten (geste inverse, src/modules/stammdaten/archivRueckgaengig.js:46)"
+    }
+   ],
+   "ecran": "Stammdaten › Baustellen-Adressen (src/modules/stammdaten/BaustellenAdressenPanel.jsx:71)",
+   "bouton": "Rückgängig",
+   "declencheur": "clic (8 s après le geste)",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "peutAussi": [
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "droit": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:67 (darfSchreiben plan ou verwaltung) ; clé ui:toast_rueckgaengig src/modules/rueckgaengig/angebot.js:38",
+   "signaux": []
   }
  ],
  "ablaeufe": [
@@ -2191,7 +2524,6 @@
     "naechsteAktion calcule l'étape suivante mais personne ne la déclenche"
    ],
    "alt": [
-    "sicherungsplan",
     "qualitaet_baustelle"
    ]
   },
@@ -2544,6 +2876,286 @@
    "alt": [
     "ln_anforderung"
    ]
+  },
+  {
+   "id": "D4.papierkorb.zurueckholen",
+   "titre_de": "Gelöschtes aus dem Papierkorb zurückholen",
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "papierkorb.wiederherstellen",
+     "profil": "chefin",
+     "ecran": "Verwaltung › Papierkorb (src/modules/papierkorb/components/PapierkorbAnsicht.jsx:99, monté src/modules/verwaltung/components/VerwaltungBereich.jsx:3111)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "papierkorb (domaene, entfernt_am, grund) — PapierkorbAnsicht.jsx:32",
+      "schwelle": "suppression contestée ou annulée dans le délai ; jamais sur mois clos (refus serveur monat_geschlossen)",
+      "sichtbar": "Verlauf papierkorb_wiederhergestellt + toast",
+      "zurueck": "src/modules/papierkorb/repository.js:71 (re-supprimer) ou nouvelle suppression"
+     },
+     "stufen": {
+      "1": "signaler une suppression récente avec motif faible",
+      "2": "proposer la restauration",
+      "3": "restaurer après Ja",
+      "4": "restaurer seul les suppressions de cascade erronées (ex. Projekt sans Nachträge)",
+      "5": "apprendre les suppressions annulées"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.papierkorb.endgueltig"
+   ],
+   "weiter_extern": [
+    "l'objet revient dans son écran (invalidation PAPIERKORB_ZIEL_QK)"
+   ],
+   "ereignis": {
+    "art": "db",
+    "quoi": "papierkorb insert (trigger sur app_state / plan)",
+    "ou": "supabase/migrations/20261030270000_ext21_papierkorb.sql:238"
+   },
+   "erkennung": {
+    "heute": "supabase/migrations/20261030270000_ext21_papierkorb.sql:238 (trigger qui remplit la table)",
+    "brancher": "rien n'avertit le jumeau d'une ligne entrée au Papierkorb : brancher un signal sur l'insert"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "papierkorb_wiederhergestellt",
+     "ou": "src/modules/papierkorb/repository.js:43",
+     "soll": false
+    }
+   ],
+   "endSignal": "wiederhergestellt_am posé (supabase/migrations/20261130140000_papierkorb_zeitbefund_monat_zu.sql:75)",
+   "regler": {
+    "wo": [
+     "src/modules/papierkorb/logic.js:33"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/papierkorb/logic.js:121",
+     "plafond": "paie : mois clos refusé",
+     "quoi": "monat_geschlossen"
+    }
+   ],
+   "trous": [
+    "Aucun signal à l'entrée d'une ligne au Papierkorb"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.papierkorb.endgueltig",
+   "titre_de": "Papierkorb-Eintrag endgültig löschen und Frist-Purge",
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "papierkorb.endgueltigLoeschen",
+     "profil": "master",
+     "ecran": "Verwaltung › Papierkorb (src/modules/papierkorb/components/PapierkorbAnsicht.jsx:99, monté src/modules/verwaltung/components/VerwaltungBereich.jsx:3111)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "cron",
+      "daten": "papierkorb.entfernt_am",
+      "schwelle": "30 jours (cron papierkorb-frist déjà quotidien)",
+      "sichtbar": "Verlauf papierkorb_endgueltig_geloescht",
+      "zurueck": "fehlt à l'écran (archive papierkorb_verfallen côté serveur)"
+     },
+     "stufen": {
+      "1": "signaler",
+      "2": "proposer",
+      "3": "après le mot LÖSCHEN",
+      "4": "déjà fait par la purge à 30 jours (hors de ce geste)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "purge quotidienne papierkorb-frist (supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160)"
+   ],
+   "ereignis": {
+    "art": "frist",
+    "quoi": "ligne au Papierkorb depuis 30 jours",
+    "ou": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160"
+   },
+   "erkennung": {
+    "heute": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160",
+    "brancher": ""
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "papierkorb_endgueltig_geloescht",
+     "ou": "src/modules/papierkorb/repository.js:91",
+     "soll": false
+    }
+   ],
+   "endSignal": "ligne copiée dans papierkorb_verfallen (supabase/migrations/20261111302000_papierkorb_endgueltig_archiviert.sql:76)",
+   "regler": {
+    "wo": [
+     "src/modules/papierkorb/logic.js:52"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "le cron tourne seul, sans niveau",
+   "schutz": [
+    {
+     "ou": "src/modules/papierkorb/components/PapierkorbAnsicht.jsx:76",
+     "plafond": "garde-fou",
+     "quoi": "mot LÖSCHEN"
+    }
+   ],
+   "trous": [],
+   "alt": []
+  },
+  {
+   "id": "D4.rueckgaengig.schichtAvis",
+   "titre_de": "Schicht-Löschung zurücknehmen: Hinweise nachziehen",
+   "domaene": "plan",
+   "schritte": [
+    {
+     "geste": "rueckgaengig.avisWiederherstellen",
+     "profil": "einsatzleiter",
+     "ecran": "Wochenplan (src/legacy/App.jsx:8317)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/rueckgaengig/wiederMelden.js:98 (meldeWieder, appelé par dupRueckgaengig src/legacy/App.jsx:8317)",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "eintraege vorher/nachher + notifications",
+      "schwelle": "annulation acceptée",
+      "sichtbar": "cloche rendue",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "suit l'annulation, toujours",
+      "2": "idem",
+      "3": "idem",
+      "4": "idem",
+      "5": "idem"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/rueckgaengig/wiederMelden.js:98",
+      "2": "src/modules/rueckgaengig/wiederMelden.js:98",
+      "3": "src/modules/rueckgaengig/wiederMelden.js:98",
+      "4": "src/modules/rueckgaengig/wiederMelden.js:98",
+      "5": "src/modules/rueckgaengig/wiederMelden.js:98"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Mitarbeiter : confirme de nouveau la Schicht (bestaetigung)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "clic Rückgängig après suppression d'une Schicht",
+    "ou": "src/legacy/App.jsx:8302"
+   },
+   "erkennung": {
+    "heute": "src/legacy/App.jsx:8317",
+    "brancher": ""
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "schicht_zuweisung",
+     "ou": "src/modules/rueckgaengig/wiederMelden.js:146",
+     "soll": false
+    }
+   ],
+   "endSignal": "cloches reposées (src/modules/rueckgaengig/wiederMelden.js:146)",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "hérite de l'annulation (pas de niveau propre)",
+   "schutz": [
+    {
+     "ou": "src/modules/rueckgaengig/monatGarde.js:46",
+     "plafond": "paie : mois clos",
+     "quoi": "annulation refusée sur un mois clos"
+    }
+   ],
+   "trous": [],
+   "alt": [
+    "schicht_tausch"
+   ]
+  },
+  {
+   "id": "D4.rueckgaengig.archivRueckgaengig",
+   "titre_de": "Baustellen-Archivierung zurücknehmen",
+   "domaene": "plan",
+   "schritte": [
+    {
+     "geste": "rueckgaengig.angebotAnnehmen",
+     "profil": "einsatzleiter",
+     "ecran": "Stammdaten › Baustellen-Adressen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "archivStand (src/modules/stammdaten/archivRueckgaengig.js:28)",
+      "schwelle": "8 s et état inchangé",
+      "sichtbar": "bandeau Rückgängig",
+      "zurueck": "src/modules/rueckgaengig/angebot.js:78 (geste inverse)"
+     },
+     "stufen": {
+      "1": "offre visible 8 s",
+      "2": "idem",
+      "3": "humain clique",
+      "4": "interdit (l'annulation est un choix humain)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Baustelle archivée",
+    "ou": "src/modules/stammdaten/archivRueckgaengig.js:40"
+   },
+   "erkennung": {
+    "heute": "src/modules/stammdaten/archivRueckgaengig.js:40",
+    "brancher": ""
+   },
+   "signal_aus": [],
+   "endSignal": null,
+   "regler": {
+    "wo": [
+     "src/modules/rueckgaengig/angebot.js:38 ui:toast_rueckgaengig"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [],
+   "trous": [
+    "Offre éteinte par défaut (ui:toast_rueckgaengig AUS) : sans clé, aucune annulation"
+   ],
+   "alt": []
   }
  ],
  "techniques": [
@@ -2601,11 +3213,31 @@
     "src/modules/dateien/components/BaustellenPostfach.jsx:1010"
    ],
    "raison": "fotoPapierkorb : lecture de la corbeille."
+  },
+  {
+   "appels": [
+    "src/modules/papierkorb/components/PapierkorbAnsicht.jsx:33"
+   ],
+   "raison": "Set.delete en mémoire (verrou de ligne)."
+  },
+  {
+   "appels": [
+    "src/modules/papierkorb/repository.js:17"
+   ],
+   "raison": "SELECT papierkorb (lecture RLS)."
+  },
+  {
+   "appels": [
+    "src/modules/rueckgaengig/wiederMelden.js:116",
+    "src/modules/rueckgaengig/wiederMelden.js:118"
+   ],
+   "raison": "Set.delete des clés de déduplication en mémoire de l'écran."
   }
  ],
  "doutes": [
   "Profils : Postfach LN/RE → lnb (DARF_LN), Tankbeleg → kraftstoff (DARF_TANK), photos → einsatzleiter (DARF_FOTO, propriétaire déclaré au Datencenter), Datencenter-Status → verwaltung.",
-  "DokumentAnsicht n'écrit rien lui-même : chaque geste est rangé avec la ligne du fil `on*` et la porte cible dans lib/dokument/ablage.js. Profil Dispo = einsatzleiter (hôte PhaseC, droit dateien), LN = lnb, terrain = mitarbeiter (MaDokument, darfSchreiben=false)."
+  "DokumentAnsicht n'écrit rien lui-même : chaque geste est rangé avec la ligne du fil `on*` et la porte cible dans lib/dokument/ablage.js. Profil Dispo = einsatzleiter (hôte PhaseC, droit dateien), LN = lnb, terrain = mitarbeiter (MaDokument, darfSchreiben=false).",
+  "postfachDomaenen, suche, navigation : lecture/navigation seulement, aucun geste. NavFaden ★ (favori) est une préférence d'appareil posée par l'hôte, hors de ce fichier."
  ],
  "bugs": [
   {
@@ -2619,6 +3251,10 @@
   {
    "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:873",
    "quoi": "setRefusText reçoit une chaîne allemande nue (« Keine Person mit Zugang zur App ausgewählt. ») ; elle passe par tt au rendu (l.1037), donc traduite — pas un bug, mais le refus n'est pas dit par toast."
+  },
+  {
+   "ou": "src/modules/papierkorb/components/PapierkorbAnsicht.jsx:48",
+   "quoi": "Après un refus (r.ok faux) la ligne n'écrit rien au Verlauf : un refus serveur de restauration ne laisse aucune trace."
   }
  ],
  "manques": [
@@ -2657,6 +3293,18 @@
   {
    "ort": "src/modules/dateien/components/DokumentAnsicht.jsx:917",
    "raison": "écritures via callbacks de l'hôte (onRueckgabe, onZustand, onFreigeben…) : le grep ne voit pas les fils `on*` ; famille à ajouter"
+  },
+  {
+   "ort": "src/modules/papierkorb/ganz.js:57",
+   "raison": "wiederherstellen passé en argument (RPC indirecte)"
+  },
+  {
+   "ort": "src/modules/rueckgaengig/wiederMelden.js:127",
+   "raison": "zurueckziehenAlle (retrait de notifications)"
+  },
+  {
+   "ort": "src/modules/rueckgaengig/angebot.js:78",
+   "raison": "angebot.zurueck (porte passée en fonction)"
   }
  ],
  "regler_ohne_wirkung": [
@@ -3492,6 +4140,111 @@
    "stufe": 5,
    "fall": "nicht gelesen",
    "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokBauueberwacherUnterschrift ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.papierkorb.zurueckholen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste papierkorb.wiederherstellen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.papierkorb.zurueckholen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste papierkorb.wiederherstellen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.papierkorb.zurueckholen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste papierkorb.wiederherstellen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.papierkorb.zurueckholen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste papierkorb.wiederherstellen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.papierkorb.zurueckholen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste papierkorb.wiederherstellen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.papierkorb.endgueltig",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste papierkorb.endgueltigLoeschen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.papierkorb.endgueltig",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste papierkorb.endgueltigLoeschen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.papierkorb.endgueltig",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste papierkorb.endgueltigLoeschen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.papierkorb.endgueltig",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste papierkorb.endgueltigLoeschen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.papierkorb.endgueltig",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste papierkorb.endgueltigLoeschen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.rueckgaengig.archivRueckgaengig",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"plan\") avant le geste rueckgaengig.angebotAnnehmen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.rueckgaengig.archivRueckgaengig",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"plan\") avant le geste rueckgaengig.angebotAnnehmen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.rueckgaengig.archivRueckgaengig",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"plan\") avant le geste rueckgaengig.angebotAnnehmen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.rueckgaengig.archivRueckgaengig",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"plan\") avant le geste rueckgaengig.angebotAnnehmen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.rueckgaengig.archivRueckgaengig",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"plan\") avant le geste rueckgaengig.angebotAnnehmen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
   }
  ],
  "schutz": [
@@ -3504,6 +4257,16 @@
    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:460",
    "plafond": "garde-fou",
    "quoi": "montant Tankbeleg illisible refusé"
+  },
+  {
+   "ou": "src/modules/papierkorb/logic.js:52",
+   "plafond": "garde-fou",
+   "quoi": "suppression définitive réservée à l'administrateur"
+  },
+  {
+   "ou": "src/modules/rueckgaengig/monatGarde.js:46",
+   "plafond": "paie : mois clos",
+   "quoi": "annulation refusée"
   }
  ]
 }

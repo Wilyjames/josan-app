@@ -545,6 +545,81 @@
      "istPlausibelPruefen (0 h, futur, > 14 h sans langBestaetigt pour le bureau) ; urlaubOhneKonto (droit urlaubkonto via darfSchreiben) ; vonLeitungQualifiziert ; clé zeitbefund:ist_glocke_rueckwirkend_sammeln : istGlockeKopf regroupe les cloches Abweichung rétroactives (> 7 jours) par auteur et jour. Aucune écriture propre."
     ]
    ]
+  },
+  "src/modules/zeitbefund/components/Zeiterfassung.jsx": {
+   "lignes": 1778,
+   "tranches": [
+    [
+     1,
+     135,
+     "Imports de l'écran (repository Z1, logique pure, abrechnung.js, lohn/mindestGrund.js paie non lu, PlanIstAbgleich du jumeau sous zwilling:modul_verhalten_1213, IstOhnePerson) ; libellés de canaux ; neuerRuf (clientRequestId par geste) ; monatZuIn ; festeGesten (gestes fixes pour lignes mémorisées)."
+    ],
+    [
+     136,
+     215,
+     "Props de l'hôte (week/wochen/monat, drole, sicht, quatre magasins, saetzeCent, onExport, onMonatAbschliessen, onKlaerung). Droits dérivés : darf = rechteDienst.darf(zeitbefund) l.163 (pas pour une session MA), darfAbrechnen (sonder.zeit_abrechnen), darfNachtrag, darfFreigeben (sonder.ist_freigabe), istSperreVon (règle MA maZeitFehler) ; pile de retours de session (12)."
+    ],
+    [
+     216,
+     357,
+     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture."
+    ],
+    [
+     358,
+     408,
+     "Gestes unitaires : praesenzSetzen → melden (vue sakra) l.360 ou qualifizieren l.364 (erwartet REV-ZB-19) ; istSetzen l.378 avec istRueckfrage, pause ZF-m3, abgleichBeimSpeichern l.380 ; istFreigeben l.393 (abgleich ok, erwartet) + hinweis istDurchfuehrung ; durchfuehrungSetzen l.402 (monatZuVorab sous clé, Krankmeldung manquée dite)."
+    ],
+    [
+     409,
+     532,
+     "korrigieren l.433 (deux boîtes : catégorie jugée avant le texte, clientRequestId) ; nachtragen l.454 et abrechnen l.465 (vorschlag figé, satzFuer, erwartetAbrechnung REV-ZB-17, clientRequestId) ; abrechnungZurueck l.487 (motif) ; alsGesehen l.504 (commentaire facultatif) ; gestes posés dans festeGesten."
+    ],
+    [
+     533,
+     661,
+     "Gestes de masse avec boîte qui nomme les sautés : kastenAnwesend (boucle qualifizieren l.578, pile même si la boucle casse), kastenNachPlan l.604 (bestaetigt true), kastenDurchfuehrung (boucle durchfuehrungSetzen l.626) ; abwesenheitEintragen l.648 (ligne « Name; Art; von; bis », personne résolue sur la fiche) puis abwesenheitWirkung l.656 (compte, avis, message MA, hors lot)."
+    ],
+    [
+     662,
+     755,
+     "Annulation de session « Letzten Schritt zurücknehmen » avec motif obligatoire : kastenNachPlanZuruecknehmen l.689, qualifizierungZuruecknehmen l.694, abwesenheitZuruecknehmen l.698 + abwesenheitWirkung storno l.702 ; la Durchführung n'a pas de retour. Exports fuerNachweis/fuerLnwVorbereitung remis à onExport (hôte) ; Monat abschließen → onMonatAbschliessen (hôte, hors lot)."
+    ],
+    [
+     756,
+     887,
+     "Bande des décomptes non vus (ungeseheneAbrechnungen) sans bloquer la clôture ; clavier ; en-tête : boutons An den Nachweis, An die LNW-Vorbereitung, Monat abschließen, IstOhnePerson, et ZeitbefundAbgleichPanel l.846 (proposition jumeau « gesammelt freigeben » sous zwilling:modul_verhalten_1213, branchée sur istFreigeben)."
+    ],
+    [
+     888,
+     1074,
+     "Filtres collants (marques, Baustelle, Person, Erfasst von), états vides motivés, grille par chantier/Kasten avec boutons Alle anwesend l.988, Planzeiten übernehmen l.993, Kasten durchgeführt l.998 (fermés : droit, mois clos §5.2, sans Schicht) ; lignes mémorisées ; boutons au pouce Abwesenheit über einen Zeitraum l.1061 et Letzten Schritt zurücknehmen l.1066."
+    ],
+    [
+     1075,
+     1212,
+     "ZeiterfassungZeile : état dérivé (frappe en cours gardée, « Inzwischen gespeichert »), sperrPraesenz (le Sakra melde sans droit général), sperrIst (règle MA), champs ZeitFeld von/bis, pause sous zeit:zf_mineurs, bouton Speichern l.1184, bouton Freigeben l.1207 fermé avec motif ; marques geprüft/korrigiert."
+    ],
+    [
+     1213,
+     1345,
+     "Colonnes Abweichung, Abrechnung (AbrechnungZelle), Präsenz (« abwesend » ouvre le champ motif sans écrire, onBlur pose l'absence), Durchführung (motif AUSFALL_GRUENDE, GRUND_NEUTRAL affiché seulement), Mehr : Verlauf, Korrektur l.1301, Klärung (onKlaerung de l'hôte, fermé sans vue ln), détail de provenance."
+    ],
+    [
+     1346,
+     1492,
+     "AbrechnungZelle : euro seulement pour siehtLohnJePerson ; refus avant clic (droit, sans Schicht, mois clos → Nachtrag) ; formFehler = abrechnungFehler + motif Nachtrag + mindestGrundFehler (paie) ; speichernGesperrt l.1469 verrou double tap puis speichern → onNachtrag/onAbrechnen, saisie vidée seulement sur true."
+    ],
+    [
+     1493,
+     1687,
+     "Rendu de la double valeur : Vorschlag, Abrechnung, écart minutes/euros, motif/auteur/version/Beleg/Nachtrag (masqués en vue Sakra sous lohn:sakra_abrechnung_knapp_1118), trois regards + bouton Gesehen l.1586, formulaire (minutes, catégorie, texte, motif Nachtrag, MindestGrundFeld, Beleg du dépôt), boutons Abrechnen/Nachtrag eintragen l.1656, Stunden abrechnen l.1665, Nachtrag l.1669, Zurücknehmen l.1678."
+    ],
+    [
+     1688,
+     1778,
+     "HistorieTafel : provenance par champ, corrections, fils de Klärung (lus, jamais copiés), journal Verlauf filtré sur la ligne ; chaque section dit « nicht gelesen » plutôt que « keine ». Lecture seule."
+    ]
+   ]
   }
  },
  "gestes": [
