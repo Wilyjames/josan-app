@@ -1,0 +1,152 @@
+{
+ "lot": "app5",
+ "fichiers": {
+  "src/legacy/App.jsx": {
+   "lignes": 22520,
+   "tranches": [
+    [
+     14249,
+     14448,
+     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop."
+    ],
+    [
+     14449,
+     14648,
+     "Suite LNView : LN_STATI, akzeptanzZurueck (frage motif obligatoire → lnManagementRepository.akzeptanzZuruecknehmen l.14486, setLnState l.14491, updateWeek ln='' l.14493), setStatus du <select> (renvoie vers akzeptanzZurueck ou ablehnen, sinon 'fehlt' → lnLog ln_entfernt + delete state:ln l.14533 + updateWeek ln='' l.14534, autres statuts → setRec + updateWeek l.14540 + lnNotify + lnLog), pruefen « ✓ geprüft » (setRec + updateWeek X l.14547-14548), ablehnen (frage motif, setRec abgelehnt + anzahlAblehnungen l.14575, updateWeek l.14576, cloche lnNotify), download (getFile, setSeen local), anmahnen « ⏰ Fehlende anmahnen » (frage puis setMsgs l.14603), stChip, Verlauf toutes semaines, setFlag LN/RE → updateWeek (l.14627), début du rendu (data-anker='loehne', boutons Woche/Verlauf). Bug : l.14575 « await setRec(...)===false » ne peut jamais être vrai (setRec rend undefined) ; data-anker 'loehne' sur la vue LN."
+    ],
+    [
+     14649,
+     14848,
+     "Rendu des lignes LNView : colonne Sakra/Team ('ohne Schicht'), puce statut, bouton téléchargement, <select> statut (visible si lnDarf, grisé si nurLesen), « 📱 per WhatsApp erhalten ✓ », « ✓ geprüft », « Sakra/Team anschreiben », « ablehnen », « Im Dossier öffnen » ; sections 07 « OHNE LN » (bouton « LN setzen ✓ » → setFlag ln, grisé sans lnDarf seulement sous ft3) et 08 « OHNE RE » (« RE setzen ✓ » → setFlag re, sans contrôle lnDarf), onglet Verlauf (téléchargement, lien dossier), LnDateiVorschau reçoit setLnState. Puis LnDossierMontage : useQuery rechnungRepository.list, calcul rechnungen (null si registre non lu), droit darfSchreiben('ln'), écritures lnDossierRepository.phaseSetzen/phaseZuruecknehmen (l.14832-14833). Enfin import SpeicherView (déporté) et export ; lignes 14841-14848 vides (réserve de numérotation)."
+    ],
+    [
+     14849,
+     15098,
+     "Lignes 14849-14977 vides (réserve de numérotation laissée par le déport de SpeicherView, T36 W1). Puis KraftstoffFuelView (profil kraftstoff) : droit kann = darfSchreiben('tankbeleg_zuordnung') && darfSchreiben('dateien') (l.14985, surcharge schreibrechte passée seulement sous ft3), useLeitstand, useQuery tankbelegZuordnungList et fahrgemeinschaftenRepository.liste, fgKonflikte (kraftstoffKonflikte). Écritures : tbZuordnen → lnManagementRepository.tankbelegZuordnen (l.15020), tbAufheben (frage motif obligatoire) → tankbelegAufheben (l.15034), invalidations de queries. Rendu : bandeau d'erreur de lecture, barre Leitstand/Auswertung, conflits Fahrgemeinschaft, KraftstoffLeitstand (onZuordnen/onAufheben seulement si kann), KraftstoffView v1. Début du commentaire Q23 (répartition carburant par mois)."
+    ],
+    [
+     15099,
+     15298,
+     "wochenMonatsAnteile / wochenMonatsTitel (répartition par mois du proTag carburant), puis KraftstoffView v1 (profil kraftstoff) : carnet d'adresses des chantiers, setAdr → setStammdaten baustellenAdr (l.15133, sans garde de droit dans la fonction), calc « berechnen/↻ neu » gardé par darfSchreiben('kraftstoff') → calcFuelWeek → setFuelwk state:fuelwk (l.15135-15136), monthRows/monthSum Q23, rapports WhatsApp semaine/mois (wkBericht, moBericht, sendWA = window.open, aucune écriture), canParam = stammGruppeDarf('kraftstoff'), rendu Woche (FuelSec, MitAutoRecap), prognose, tableau Verlauf avec bouton « 📲 Bericht ». Bug : l.15216 sous AUS ft3, sd.verbrauch brut peut écrire 'undefined l/100 km' dans le rapport ; sous-titres Sec (l.15265, 15280) en allemand hors tt()."
+    ],
+    [
+     15299,
+     15498,
+     "Fin KraftstoffView : sélection du mois, « WhatsApp Monats-Bericht », « Kopieren », KPI du mois, champ « Monats-Budget € » → setStammdaten fuelBudget (l.15315, visible si canParam), onglet Adressen (input onBlur → setAdr, verrouillé sans darfBaustellenAdresseBearbeiten). AdressePruefChip (lecture geo.js, aucun stockage). MatTeamMsg : message matériel à l'équipe du jour → setMsgs topic material (l.15368) + cloches notificationsRepository.sendeAlle (l.15377), sans garde de droit propre (gardé par l'appelant via interrupteur). MatVerfolgungStandalone (darfStorno = darfSchreiben('material'), onPlanMengeAendern → zentralerMonatsStopp puis updateWeek mat.menge l.15409). Début MaterialView : kannMaterial = darfSchreiben('material') l.15430, schichten, verbrauchDaten, planVerlauf, verlauf filtré, horloge uhrTick, radar offeneRueckgaben."
+    ],
+    [
+     15499,
+     15698,
+     "Suite MaterialView (profil material) : engpass, inventar, radarW, bedarfVorschlag (historie par Baustelle), invSpeichern → mat.inventarSpeichern avec clientRequestId (l.15548), invLoeschen (frage avec portée + motif obligatoire) → mat.inventarLoeschen (l.15579), openMaterialDokument (getFile), mut/mutStumm → updateWeek avec verrou de mois (l.15587), setPlanMaterial + matNormalisieren (l.15588-15601). Rendu : MaterialModulKopf, onglets (Woche, Verlauf, Bestand & Radar, Material-Lage mit Verbrauch, QR-Verfolgung, Lage & Analyse, Lager-Abgleich, Mietmaterial, Ausgabe · Rückgabe), bandeau cascade storno, MaterialMiete/LagerAbgleich (kannSchreiben), Engpass, table de plan par Kasten : jour (mut l.15659), nom/menge/boxen/statut/standort (setPlanMaterial), « × » Position löschen (frage puis mut splice l.15695), « + Material » (doppelklick, mut push l.15698). Bug : l.15695 toast appelé DANS l'updater de updateWeek (effet de bord dans un updater)."
+    ],
+    [
+     15699,
+     15868,
+     "MaterialView suite : « 📋 Bedarf aus der Historie », proposition (« alle übernehmen » → mut push l.15714, doppelklick seulement sous ft3 ; « + übernehmen » → mut push l.15726 sans anti-double-clic), MatTeamMsg selon interrupteur material_tagesnachricht_schreibrecht, onglet Verlauf filtrable (période, recherche, statut, photo), QR-Verfolgung embarquée (onPlanMengeAendern → updateWeek l.15761), MaterialLage (positions dehors, bestand, verbrauch30), segment Verbrauch : choix de Schicht, MaterialLageVerbrauch (onVerbrauchBuchen → mat.verbrauchBuchen l.15810, onVerbrauchZuruecknehmen l.15814, lesen si !kannMaterial), onglet Bestand : KPI, « + Artikel » et formulaire inventaire (états locaux setInvForm uniquement)."
+    ],
+    [
+     15869,
+     16032,
+     "Table d'inventaire : MaterialVerbrauchsart → mat.verbrauchsartSetzen (l.15871), colonnes stock/défaut/disponible, ✎ et 🗑 (invLoeschen) si kannMaterial ; Nachbestell-Radar ; Rückgabe-Radar ; cascade storno avec « Position entfernen » (zentralerMonatsStopp, frage, updateWeek splice l.15945 — toast dans l'updater) ou « Rückgabe erfassen » ; DateiVorschau. Puis ZuschlagConfig (profil lohn, aucune garde de droit interne : la garde est le fieldset darfZuschlaegeBearbeiten de l'appelant l.16912) : journal → logEreignis domaene lohn (l.15974), upd → setStammdaten zuschlaege (l.15983-15984), updTage, add « + Zuschlag-Regel » (l.15999), del (frage, l.16009), addF « + Feiertag » (l.16014), delF (l.16017), en-tête de table et cellules Aktiv/Name."
+    ],
+    [
+     16033,
+     16033,
+     "Ligne longue (1576 car., lue en deux morceaux par sed|cut) : cellule « Satz » de ZuschlagConfig — ZahlFeld € pro Stunde ou % selon r.einheit, sous ft3 en defaultValue+onBlur sinon en value+onChange, chaque modification journalisée (spur → logEreignis lohn) puis upd → setStammdaten zuschlaege ; ZuschlagEinheitWahl change l'unité avec journal."
+    ],
+    [
+     16034,
+     16213,
+     "Fin ZuschlagConfig : Art (select ZUSCHLAG_TYP), von/bis, Tage (cases jours ou UezSchwelle), « gültig ab » (DatumFeld), Lohnart DATEV (alerte « Nummer doppelt vergeben »), « × » (del), « + Zuschlag-Regel », Feiertage (« + Feiertag », × par date) — toutes via upd/setStammdaten. printEinsatzplan : HTML du plan de semaine ouvert dans window.open + print (aucune écriture). Import ft3/fixTranche3 et modules lohn au milieu du fichier, printLohnabrechnung : bulletin PDF (lohnVoll, catégories, plancher 8 h, esc des données) en fenêtre imprimable, aucune écriture. Début de la signature de LohnMonatView."
+    ],
+    [
+     16214,
+     16373,
+     "LohnMonatView (profil lohn) : props befund/onKlaerung/saetzeCent, vwLohn, geldSicht = siehtLohnJePerson (euros masqués sinon), darfExport = darfLohn('lohn_export') l.16249, query Klärungen, all/monatsQuelle/months, mk et verrou central du mois (useZentraleMonatssperre), zeitWochen, sélection du Mitarbeiter (selMa/selMaId3 sous ft3), recherche, list, stumm (Schichten non confirmées, stummeLohnzeilen). Aucune écriture dans cette tranche (états locaux seulement) ; long commentaire n°377 sur nom vs clé."
+    ],
+    [
+     16374,
+     16523,
+     "LohnMonatView : la vue lit useLohnMonatQuellen / useGrundlageAusgleich / lohnMonatEinheitlich (rows, tot). toggleAb (case « abgerechnet » = libération du salaire) : interrupteur lohn:toggleab_garde_1119 (mois clos, homonymes), garde darfLohn('lohn_freigabe') (sous AUS seulement pour cocher), contrôle Verwaltung maPlanbarFuerEinsaetze (+ medizinVorab), puis sous ft3 relecture sGet state:lohnabschluss et setLohnAb(lohnAbZusammen) sinon setLohnAb direct (l.16488). vermerkFuerExport (lecture ABSCHLUSS_KEY), csv « CSV exportieren » gardé par darfExport → downloadText (aucune écriture d'état). Bug : sous AUS, décocher « abgerechnet » ne passe par aucune garde de droit (l.16451)."
+    ],
+    [
+     16524,
+     16673,
+     "datev « DATEV-Export » : garde darfExport, contrôle Personalnummer (datevPnrPruefliste/Verweigern, datevOhnePnrFragen), datevGrundlageCsv puis downloadText (fichier, pas d'état) ; commentaires L-B3 résiduels. maAll/maWochen (Wochen-Verlauf, catégories payées, plancher 8 h), maMonat, monatsEnde/zuNames (règles en vigueur), barre de mois mp, début du rendu (LohnZustaendig, onglets Alle Mitarbeiter / Mitarbeiter-Verlauf / Zuschläge & Feiertage). Aucune écriture persistante."
+    ],
+    [
+     16674,
+     16823,
+     "Onglet Zeiterfassung, case « nur Erfolgreich / Ausfall bezahlt », recherche, boutons « CSV exportieren » / « DATEV-Export » (si darfExport), « Drucken ». Table LOHN-GRUNDLAGE : puces ohne Satz / ausgeschieden / Abw. bez. / Krank / unbezahlt / Nicht bestätigt, case « abgerechnet » → toggleAb (écrit state:lohnabschluss via setLohnAb l.16488), détail par Einsatz avec satzHerkunft (montants masqués sans geldSicht), ligne Summe, début de la table des Schichten non confirmées. Bug : l.16701 l'id de la case vient de maByName alors que toggleAb sous garde le calcule sur la liste des homonymes ; l.16748 v.rows.sort trie en place le tableau mémoïsé sous AUS."
+    ],
+    [
+     16824,
+     16983,
+     "Fin table stumm ; section LO « LOHN-FREIGABE » : « LO setzen ✓ » → updateWeek days[tag].lo='X' (l.16856), grisé si mois clos, verrou central, ou interrupteur lo_setzen_nur_schreiber sans droit plan/ln — aucune garde darfLohn sinon. Onglet Verlauf : choix MA, « 📄 Lohnabrechnung als PDF » (si geldSicht), Wochen-Verlauf, détail du mois avec bouton Sonderfall ⚐/⚑ (frage motif obligatoire → sfall.setzen / sfall.aufheben, garde darfSchreiben('lohn') l.16895 — ÉCRITURE NON CITÉE dans D1), plancher 8 h. Onglet regeln : fieldset darfZuschlaegeBearbeiten + ZuschlagConfig ; onglet zeit : Zeiterfassung sicht lohn. Puis LineChart, StackBars (SVG) et début BstManuell (add : contrôle storno/doublon puis setFin rechnungen l.16983). Bug : l.16895 « if(!a8.ok) » plante si frage rend null (erreur avalée par le catch en toast)."
+    ],
+    [
+     16984,
+     17133,
+     "Fin BstManuell : reSync du drapeau RE, propagateNr de la Rechnungs-Nr., auditManuell si rien journalisé, formulaire « Betrag für Einsatzzeitraum eintragen … » / « speichern ✓ » (aucune garde de droit). FinanzenView (profil statistiker/chefin, kannStatistik = vue rentab) : buildGeld, useStatistik, mois/semaines, computeFuel « Jetzt berechnen » gardé darfSchreiben('kraftstoff') → calcFuelWeek puis setFuelwk (l.17025-17026), auditZuordnung → rechnungRepository.bestaetigen / aufheben (l.17068, l.17071), auditManuell → logEreignis ln rechnung_manuell_erfasst (l.17108), auditManuellWeg → rechnungRepository.list puis aufheben ou logEreignis (l.17119-17123). Bug : toasts de BstManuell en allemand brut hors tt() (l.16980, l.16994)."
+    ],
+    [
+     17134,
+     17283,
+     "propagateNr : kaestenFuerZeitraum, exclut les semaines abgerechnet, updateWeek blocks[bi].rechnr (l.17147-17148) puis auditZuordnung. Calculs de période (KM kostenmodell, ausgaben, agg byTag/byBst/byFn/byKunde, useFirmenErgebnisse, proMonat, proWoche, vorjahr, radar). addK « + Pauschale » → setFin kostenmodell (l.17218), upReg import Rechnungsausgang xlsx (registerV5, frage de remplacement) → setRechnreg (l.17227), csv (downloadText), bericht texte, copyB, TABS, rendu toolbar. Aucune garde de droit sur addK/upReg. Bug : messages de upReg en allemand brut (l.17228-17229)."
+    ],
+    [
+     17284,
+     17403,
+     "Onglet Baustellen de FinanzenView : regByNr/regAll, stornoNr, kmap des Kästen de la période, recherche, reSync → updateWeek days[d].re recalculé (l.17326, sauté si semaine abgerechnet), reQuellen, setKasten → updateWeek blocks[bi].rechnr (l.17349) + reSync + auditZuordnung (verrou abgerechnet seulement sous FIX4), KPI, bandeau des factures payées non rattachées (G.unmatched), bouton « Jetzt berechnen » (computeFuel). Bug : sous AUS FIX4, setKasten écrit une Rechnungs-Nr. dans une semaine déjà abgerechnet (l.17347)."
+    ],
+    [
+     17404,
+     17513,
+     "Carte par Baustelle : vorschlaege, manuelle, storno, doppeltMit, tableau des recettes par jour, champ « Rechnungs-Nr. (Kasten) » onBlur → setKasten, Leistungszeitraum → setFin regZeit (l.17465, l.17469) et « zurücksetzen » (l.17470), boutons « Vorschlag: Nr. … übernehmen » (setKasten + propagateNr l.17473-17474), BstManuell, puces des factures manuelles « → offen/→ bezahlt » → setFin (l.17483) et « × » → setFin + reSync + auditManuellWeg (l.17486, confirmation seulement sous FIX4). Onglet Überblick : KPI Gewinn/Marge lus de la Statistik, radar, LineChart. Bug : textes storno et toasts (l.17435-17436, l.17454, l.17475) en allemand brut hors tt()."
+    ],
+    [
+     17514,
+     17663,
+     "FinanzenView suite : StackBars, table par jour, onglet Zeit & Trend (Vorjahr codé en dur 2025 hors FIX4, l.17530), Rentabilität (Selbstkosten par Funktion, par Kunde, coût des statuts), Bericht (« Kopieren », « Drucken », lien WhatsApp, CSV), onglet Stammdaten : upload Rechnungsausgang, « 🗑 Entfernen » (frage avec mot LÖSCHEN → setRechnreg vide l.17580), Kostenmodell « + Pauschale » et « × » (setFin l.17601), Ausgaben en lecture seule avec liens vers les Abteilungen, « Marge-Ziel % » → setFin margeZiel (l.17627), scénario prix carburant (état local). FIX4 et import useLeseFehler. Début ZertPflege (liste des Nachweise par MA, aperçu getFile)."
+    ],
+    [
+     17664,
+     17804,
+     "ZertPflege : « × » Nachweis löschen (frage) → setQualis(qualisOhne) + logEreignis stammdaten nachweis_entfernt (l.17664). demoAdmin : comptes de démo en mémoire (list/invite avec limite d'envoi/reinvite/setRole/setDroles/setActive/delete, l.17696-17711). meldeZugangEntzug → notificationsRepository.sende rechtEntzogenNotif konto:<id> (l.17751). KontoView (tout profil disposition ; isAdmin = istAdmin, kontenLesen QM) : saveInfo validé (nom, téléphone, date) → setDispoProfiles (l.17775), upFoto → sSet foto:<id> (l.17778), delFoto (frage) → sSet null (l.17786), callAdmin → supabase.functions.invoke admin-accounts (l.17796), début loadKonten (cache kontenCache). Bug : l.17786 delFoto sans try/catch (échec sSet = rejet non traité, aucun toast) ; l.17779 une erreur d'écriture sSet est annoncée comme « Foto konnte nicht verarbeitet werden »."
+    ]
+   ]
+  }
+ },
+ "manques": [
+  {
+   "ort": "src/legacy/App.jsx:16895",
+   "ecrit": "repository:useLohnSonderfaelle().setzen / .aufheben (Sonderfall du plancher Mindestvergütung 8 h, par MA et jour, motif obligatoire)",
+   "ecran": "LohnMonatView › Mitarbeiter-Verlauf › « <Monat> im Detail »",
+   "bouton": "Sonderfall setzen / Sonderfall aufheben (⚐/⚑)",
+   "profil": "lohn",
+   "droit": "src/legacy/App.jsx:16895 (darfSchreiben(\"lohn\"))",
+   "proposition": {
+    "id": "lohn.sonderfallSetzen",
+    "titre_de": "Sonderfall (8-h-Mindestvergütung) setzen oder aufheben",
+    "declencheur": "clic",
+    "technique": false
+   }
+  }
+ ],
+ "bugs": [
+  "src/legacy/App.jsx:14575 — sous ft3, « if(await setRec(...)===false)return » ne peut jamais être vrai : setRec rend undefined (ou rien quand la garde refuse) ; l escalade lnAblehnungZaehlen part donc aussi quand l écriture a été refusée par lnMonatStop/nurLesenStop, et lnNotify/updateWeek suivent sans vérification.",
+  "src/legacy/App.jsx:14378 — setRec/waErhalten/setFlag/sakraAn/anmahnen ne testent pas lnDarf (darfSchreiben ln, l.14414) : seul le rendu masque certains boutons ; « RE setzen ✓ » (l.14719) et « Fehlende anmahnen » (l.14634) n ont aucune garde de droit, « LN setzen ✓ » seulement sous ft3 (l.14710).",
+  "src/legacy/App.jsx:14628 — la vue LN (LNView) porte data-anker=\"loehne\", l ancre de la vue Stundenlöhne : collision d ancre entre deux écrans.",
+  "src/legacy/App.jsx:16451 — sous AUS (ft3 éteint), décocher « abgerechnet » (retirer une libération de salaire) ne demande aucun droit (darfLohn lohn_freigabe seulement pour cocher).",
+  "src/legacy/App.jsx:16701 — l id de la case « abgerechnet » vient de maByName(sd,n) alors que toggleAb sous lohn:toggleab_garde_1119 résout l id sur la liste des homonymes : l affichage coché et l écriture peuvent viser des ids différents.",
+  "src/legacy/App.jsx:16856 — « LO setzen ✓ » écrit days[].lo sans darfLohn/darfSchreiben sauf si l interrupteur lo_setzen_nur_schreiber est sur ein ; le onClick ne revérifie pas ce droit.",
+  "src/legacy/App.jsx:16895 — Sonderfall : « if(!a8.ok) » plante si frage rend null/undefined (annulation) ; l erreur est avalée et affichée en toast d erreur.",
+  "src/legacy/App.jsx:17347 — setKasten n applique le verrou de semaine abgerechnet que sous FIX4 ; sous AUS une Rechnungs-Nr. s écrit dans une semaine décomptée, alors que reSync/propagateNr la refusent.",
+  "src/legacy/App.jsx:15695 — toast appelé à l intérieur de l updater de updateWeek (aussi l.15945) : effet de bord dans un updater, peut se répéter (StrictMode) ou s afficher alors que la mutation est rejouée.",
+  "src/legacy/App.jsx:15725 — « + übernehmen » (proposition Bedarf) pousse une position sans anti-double-clic ; « alle übernehmen » (l.15713) ne l a que sous ft3 : doublons possibles dans le plan matériel.",
+  "src/legacy/App.jsx:15216 — sous AUS ft3, le rapport WhatsApp Kraftstoff écrit sd.verbrauch brut (« undefined l/100 km » si non réglé).",
+  "src/legacy/App.jsx:17530 — année de comparaison Vorjahr codée en dur 2025 hors FIX4.",
+  "src/legacy/App.jsx:17786 — delFoto sans try/catch : un échec de sSet laisse une promesse rejetée sans message ; l.17779 un échec d écriture est annoncé « Foto konnte nicht verarbeitet werden ».",
+  "src/legacy/App.jsx:16980 — plusieurs toasts/messages en allemand brut hors tt() dans BstManuell/FinanzenView (l.16980, 16994, 17228, 17229, 17348, 17435, 17454, 17475)."
+ ]
+}

@@ -1,0 +1,1952 @@
+{
+  "teil": "bestdurch",
+  "gestes": [
+    {
+      "id": "bestaetigung.schichtBeantworten",
+      "titre_de": "Eigene Schicht bestätigen / ablehnen / noch unsicher",
+      "appels": [
+        "src/modules/bestaetigung/hooks.js:131",
+        "src/modules/bestaetigung/befehle.js:133",
+        "src/modules/bestaetigung/befehle.js:212",
+        "src/modules/bestaetigung/repository.js:215",
+        "src/modules/bestaetigung/repository.js:328",
+        "src/modules/bestaetigung/repository.js:388"
+      ],
+      "ecrit": [
+        {
+          "art": "befehl",
+          "cible": "schichtBestaetigen"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        },
+        {
+          "art": "rpc",
+          "cible": "schicht_bestaetigen | schicht_ablehnen | schicht_pendeln (dualSchreiben, best-effort)"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf (projection v1, par l'hôte via onLegacy, hors part)"
+        }
+      ],
+      "ecran": "SchichtBestaetigung (Schichtkarte, MA-App) src/modules/bestaetigung/components/SchichtBestaetigung.jsx:39",
+      "bouton": "✓ Bestätigen | ✓ Neu bestätigen | ⏳ Noch unsicher | ✕ Ablehnen",
+      "declencheur": "clic",
+      "suivants": [
+        "bestaetigung.ablehnungKorrigieren",
+        "bestaetigung.rueckmeldungErfassen",
+        "durchfuehrung.durchgefuehrtFesthalten",
+        "ma.confProjektionSetzen"
+      ],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) + src/modules/bestaetigung/repository.js:83 (antwortRechtFehler : nur die eigene Schicht) + src/modules/bestaetigung/befehle.js:158 (rechte) + supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql + supabase/migrations/20261107180000_ps01_conf2_inhalt_richter.sql",
+      "peutAussi": [
+        "einsatzleiter",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/repository.js:403",
+          "quoi": "zuweisungStatusNotif an die Einsatzplanung (« X hat bestätigt / abgesagt / ist unsicher »), mit Instant",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/repository.js:61",
+          "quoi": "melde → notificationsRepository.sende (Durchreiche der Cloche)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/repository.js:407",
+          "quoi": "solde la cloche « Bitte bestätigen » du MA (schichtGlockenErledigen)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:224",
+          "quoi": "schicht_<status> (vorher → nachher, Grund, Quelle)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/gehalteneGlocke.js:63",
+          "quoi": "réponse GARDÉE hors ligne : la cloche part quand même (clé bestaetigung:gehalten_*_1121)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/gehaltenerVerlauf.js:40",
+          "quoi": "ligne Verlauf de la réponse gardée (clé bestaetigung:gehalten_verlauf_1121)",
+          "devrait": false
+        }
+      ],
+      "doutes": "Le même befehl sert aussi la procuration (stellvertretend:true, motif+source) appelée depuis App.jsx:5173/5211 (Tausch) : geste rangé ici côté MA ; la procuration est un geste de la part app3/app1. L'id 'ma.confProjektionSetzen' (setConf de l'hôte via onLegacy, hooks.js:140) est deviné. Profil MA : aucune garde de profil côté client sinon antwortRechtFehler (drole=mitarbeiter)."
+    },
+    {
+      "id": "bestaetigung.wocheBestaetigen",
+      "titre_de": "Wochenplan bestätigen (ganze Woche)",
+      "appels": [
+        "src/modules/bestaetigung/hooks.js:162",
+        "src/modules/bestaetigung/hooks.js:166",
+        "src/modules/bestaetigung/hooks.js:168",
+        "src/modules/bestaetigung/hooks.js:172",
+        "src/modules/bestaetigung/befehle.js:246",
+        "src/modules/bestaetigung/befehle.js:270",
+        "src/modules/bestaetigung/befehle.js:508",
+        "src/modules/bestaetigung/repository.js:271",
+        "src/modules/bestaetigung/repository.js:337",
+        "src/modules/bestaetigung/repository.js:417"
+      ],
+      "ecrit": [
+        {
+          "art": "befehl",
+          "cible": "wocheBestaetigen (+ schichtBestaetigen pour les Schichten « geändert »)"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        },
+        {
+          "art": "rpc",
+          "cible": "woche_bestaetigen (ou schicht_bestaetigen par Schicht sous bestaetigung:woche_nur_gezeigt_1213)"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf (projection v1 par l'hôte, hors part)"
+        }
+      ],
+      "ecran": "GanzeWocheLeiste (MA-Plan) src/modules/bestaetigung/components/GanzeWocheLeiste.jsx:18",
+      "bouton": "✓✓ Ganze Woche bestätigen",
+      "declencheur": "clic",
+      "suivants": [
+        "bestaetigung.schichtBeantworten"
+      ],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) + src/modules/bestaetigung/repository.js:415 (antwortRechtFehler) + src/modules/bestaetigung/befehle.js:250 (rechte OHNE) + supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql",
+      "peutAussi": [],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/repository.js:438",
+          "quoi": "zuweisungStatusNotif woche:true « Ganze Woche bestätigt » an die Einsatzplanung",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/repository.js:444",
+          "quoi": "solde les cloches « Bitte bestätigen » de chaque Schicht",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:273",
+          "quoi": "woche_bestaetigt (Liste der Schichten)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/gehalteneGlocke.js:121",
+          "quoi": "semaine GARDÉE hors ligne sonne quand même (clé gehalten_woche_glocke_1121)",
+          "devrait": false
+        }
+      ],
+      "doutes": "Le bouton est aussi porté par « Deine Woche » dans MaPlan (sammeln=false ici, hors part). Les Schichten « geändert » passent une par une par schichtBestaetigen (hooks.js:172)."
+    },
+    {
+      "id": "bestaetigung.rueckmeldungErfassen",
+      "titre_de": "Rückmeldung des Mitarbeiters erfassen (WhatsApp / Telefon / manuell)",
+      "appels": [
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:421",
+        "src/modules/bestaetigung/befehle.js:284",
+        "src/modules/bestaetigung/befehle.js:317",
+        "src/modules/bestaetigung/repository.js:719"
+      ],
+      "ecrit": [
+        {
+          "art": "befehl",
+          "cible": "rueckmeldungErfassen"
+        },
+        {
+          "art": "repository",
+          "cible": "rueckRepository.erfassen"
+        },
+        {
+          "art": "kv",
+          "cible": "state:warueck"
+        }
+      ],
+      "ecran": "UnbestaetigtBoard « Wer hat nicht bestätigt » src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:73 (Panel l.701)",
+      "bouton": "Rückmeldung erfassen → ✓ Ganze Woche bestätigt | ✕ Ganze Woche abgelehnt | ✓ | ✕",
+      "declencheur": "clic",
+      "suivants": [
+        "bestaetigung.rueckmeldungValidieren"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1101 (bestaetigung) ; UnbestaetigtBoard.jsx:114 (darf) ; befehle.js:290 (rechte) ; repository.js:1090 (torWache bestaetigung) ; supabase/migrations/20261113432950_d5_wa_ohne_umbenennen.sql (state:warueck)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:733",
+          "quoi": "whatsapp_rueckmeldung_erfasst (Quelle, Grund, umfang)",
+          "devrait": false
+        }
+      ],
+      "doutes": "Sous bestaetigung:erfassen_nach_conf2_1118 (AN) rien n'est rangé ici (AUSSTEHEND en mémoire, repository.js:714) : l'écriture warueck passe dans validieren. L'écran enchaîne toujours validieren dans la foulée (UnbestaetigtBoard.jsx:422)."
+    },
+    {
+      "id": "bestaetigung.rueckmeldungValidieren",
+      "titre_de": "Rückmeldung validieren & übernehmen",
+      "appels": [
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:422",
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:469",
+        "src/modules/bestaetigung/befehle.js:327",
+        "src/modules/bestaetigung/befehle.js:338",
+        "src/modules/bestaetigung/repository.js:863",
+        "src/modules/bestaetigung/repository.js:872",
+        "src/modules/bestaetigung/repository.js:879",
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:241",
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:242"
+      ],
+      "ecrit": [
+        {
+          "art": "befehl",
+          "cible": "rueckmeldungValidieren"
+        },
+        {
+          "art": "repository",
+          "cible": "rueckRepository.validieren"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        },
+        {
+          "art": "kv",
+          "cible": "state:warueck"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf (projiziere → setConf de l'hôte)"
+        }
+      ],
+      "ecran": "UnbestaetigtBoard, section « WhatsApp-Rückmeldungen — Validierung Einsatzleitung » src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:843",
+      "bouton": "✓ Validieren & übernehmen",
+      "declencheur": "clic",
+      "suivants": [
+        "bestaetigung.rueckmeldungZuruecknehmen",
+        "durchfuehrung.durchgefuehrtFesthalten"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1101 (bestaetigung) ; befehle.js:332 ; repository.js:1090 (torWache bestaetigung) ; repository.js:861 (monatGeschlossenSperre)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:882",
+          "quoi": "whatsapp_rueckmeldung_validiert (angewendet/übersprungen)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:874",
+          "quoi": "whatsapp_rueckmeldung_erfasst (cas M3 b : saisie rangée à la validation)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/repository.js:895",
+          "quoi": "solde les cloches « Bitte bestätigen » du MA pour les Schichten couvertes",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": null,
+          "quoi": "Le Mitarbeiter n'est pas averti qu'une réponse a été inscrite en son nom (seule sa carte montre « in Vertretung »)",
+          "devrait": true
+        }
+      ],
+      "doutes": "Déclenché aussi automatiquement par erfasse (geste:bestaetigung.rueckmeldungErfassen, UnbestaetigtBoard.jsx:422) et à la main sur la file (l.469)."
+    },
+    {
+      "id": "bestaetigung.rueckmeldungZuruecknehmen",
+      "titre_de": "Entscheidung zurücknehmen (Rückgängig)",
+      "appels": [
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:537",
+        "src/modules/bestaetigung/befehle.js:367",
+        "src/modules/bestaetigung/befehle.js:375",
+        "src/modules/bestaetigung/repository.js:813",
+        "src/modules/bestaetigung/repository.js:814",
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:242"
+      ],
+      "ecrit": [
+        {
+          "art": "befehl",
+          "cible": "rueckmeldungZuruecknehmen"
+        },
+        {
+          "art": "repository",
+          "cible": "rueckRepository.zuruecknehmen"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        },
+        {
+          "art": "kv",
+          "cible": "state:warueck"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf (projiziere → setConf)"
+        }
+      ],
+      "ecran": "UnbestaetigtBoard, section « Antworten & Entscheidungen » src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:788",
+      "bouton": "↩ Rückgängig",
+      "declencheur": "clic",
+      "suivants": [
+        "bestaetigung.schichtBeantworten",
+        "bestaetigung.rueckmeldungErfassen"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1101 (bestaetigung) ; befehle.js:371 ; repository.js:1090 ; repository.js:803 (Grund Pflicht) ; repository.js:810 (monatGeschlossenSperre)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:819",
+          "quoi": "whatsapp_rueckmeldung_zurueckgenommen (Grund)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/zurueckGlocke.js:90",
+          "quoi": "repose la cloche « Bitte bestätigen » au MA pour les Schichten redevenues offen (repository.js:823, tâche de fond)",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "bestaetigung.rueckmeldungVerwerfen",
+      "titre_de": "Rückmeldung verwerfen",
+      "appels": [
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:503",
+        "src/modules/bestaetigung/repository.js:929"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "rueckRepository.verwerfen"
+        },
+        {
+          "art": "kv",
+          "cible": "state:warueck"
+        }
+      ],
+      "ecran": "UnbestaetigtBoard, file de validation src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:863",
+      "bouton": "✕ Verwerfen",
+      "declencheur": "clic",
+      "suivants": [
+        "bestaetigung.rueckmeldungErfassen"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1101 (bestaetigung) ; UnbestaetigtBoard.jsx:114 (darf, bouton masqué sinon) ; repository.js:1090 (torWache bestaetigung)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:934",
+          "quoi": "whatsapp_rueckmeldung_verworfen (Grund Pflicht à l'écran, facultatif à la porte)",
+          "devrait": false
+        }
+      ],
+      "doutes": "Pas de befehl : appel direct du repository depuis l'écran. Le motif n'est exigé qu'à l'écran (frage eingabe.pflicht)."
+    },
+    {
+      "id": "bestaetigung.alleErinnern",
+      "titre_de": "Unbestätigte erinnern (alle)",
+      "appels": [
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:344",
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:345",
+        "src/modules/bestaetigung/repository.js:785"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "rueckRepository.erinnern"
+        },
+        {
+          "art": "kv",
+          "cible": "state:erinner"
+        },
+        {
+          "art": "kv",
+          "cible": "state:msgs (setMsgs de l'hôte : Mitteilungen in-app)"
+        }
+      ],
+      "ecran": "UnbestaetigtBoard src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:585",
+      "bouton": "Alle erinnern",
+      "declencheur": "clic",
+      "suivants": [
+        "bestaetigung.schichtBeantworten",
+        "bestaetigung.wocheBestaetigen"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1101 (bestaetigung) ; UnbestaetigtBoard.jsx:585 (darf) ; repository.js:1090",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "nachricht",
+          "ou": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:345",
+          "quoi": "Mitteilung in-app (planErinnerung) à chaque MA joignable",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/erinnernGlocke.js:41",
+          "quoi": "cloche par Mitteilung (sendeAlle), sous bestaetigung:erinnern_glocke_1121",
+          "devrait": false
+        },
+        {
+          "type": "nachricht",
+          "ou": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:343",
+          "quoi": "onglets wa.me pré-remplis (WhatsApp, hors app)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:786",
+          "quoi": "bestaetigung_erinnert (namen, anzahl)",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": null,
+          "quoi": "Stufe 3 affiche « Eskalation Teamleitung » (UnbestaetigtBoard.jsx:636) mais aucun Teamleiter n'est prévenu",
+          "devrait": true
+        }
+      ]
+    },
+    {
+      "id": "bestaetigung.einzelnErinnern",
+      "titre_de": "Per WhatsApp erinnern (eine Person)",
+      "appels": [
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:686",
+        "src/modules/bestaetigung/repository.js:785"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "rueckRepository.erinnern"
+        },
+        {
+          "art": "kv",
+          "cible": "state:erinner"
+        }
+      ],
+      "ecran": "UnbestaetigtBoard, ligne d'une personne src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:684",
+      "bouton": "WhatsApp",
+      "declencheur": "clic",
+      "suivants": [
+        "bestaetigung.schichtBeantworten"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1101 (bestaetigung) ; UnbestaetigtBoard.jsx:684 (tel && darf) ; repository.js:1090",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "nachricht",
+          "ou": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:685",
+          "quoi": "lien wa.me avec le texte de rappel (WhatsApp, hors app)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:786",
+          "quoi": "bestaetigung_erinnert",
+          "devrait": false
+        }
+      ],
+      "doutes": "Pas de busy : seul le dédoublonnage de fenêtre (REJEU_FENSTER_MS) protège du double clic."
+    },
+    {
+      "id": "bestaetigung.ablehnungKorrigieren",
+      "titre_de": "Ablehnung korrigieren — Schicht doch bestätigen",
+      "appels": [
+        "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:245",
+        "src/modules/bestaetigung/befehle.js:439",
+        "src/modules/bestaetigung/befehle.js:469",
+        "src/modules/bestaetigung/repository.js:215",
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:241"
+      ],
+      "ecrit": [
+        {
+          "art": "befehl",
+          "cible": "ablehnungKorrigieren"
+        },
+        {
+          "art": "repository",
+          "cible": "bestaetigungRepository.antwort (stellvertretend)"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf (projiziere, depuis le board Unbestätigt seulement)"
+        }
+      ],
+      "ecran": "AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
+      "bouton": "↺ Ablehnung korrigieren → ✓ Doch bestätigen",
+      "declencheur": "clic",
+      "suivants": [
+        "durchfuehrung.durchgefuehrtFesthalten"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1101 (bestaetigung) ; befehle.js:443 (rechte) ; befehle.js:463 (mois clos) ; repository.js:83",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/repository.js:403",
+          "quoi": "zuweisungStatusNotif « bestätigt » à l'Einsatzplanung",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:224",
+          "quoi": "schicht_bestaetigt avec ablehnungKorrigiert, vorherGrund",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/repository.js:407",
+          "quoi": "solde la cloche « Bitte bestätigen »",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": null,
+          "quoi": "Le Mitarbeiter n'apprend pas que son refus a été corrigé et que la Schicht compte pour sa paie",
+          "devrait": true
+        }
+      ]
+    },
+    {
+      "id": "bestaetigung.planungsfallErledigen",
+      "titre_de": "Planungs-Fall als entschieden markieren",
+      "appels": [
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886",
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:903",
+        "src/modules/bestaetigung/repository.js:958"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "rueckRepository.fallErledigt"
+        },
+        {
+          "art": "kv",
+          "cible": "state:planungsfaelle"
+        }
+      ],
+      "ecran": "UnbestaetigtBoard, section « Planungs-Fälle » src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:871",
+      "bouton": "✓ Als entschieden markieren",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1101 (bestaetigung) ; UnbestaetigtBoard.jsx:881 (darf) ; repository.js:1090 ; supabase/migrations/20261031094000_ext_f2_planung.sql (state:planungsfaelle)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:962",
+          "quoi": "planungs_fall_entschieden",
+          "devrait": false
+        }
+      ],
+      "doutes": "l.903 : même geste pour les Fälle d'autres semaines (clé bestaetigung:planungsfaelle_alle_1130). Ne ferme pas la ligne planungs_faelle de la table (seul le KV change)."
+    },
+    {
+      "id": "bestaetigung.abwesenheitAbgleichen",
+      "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
+      "appels": [
+        "src/modules/bestaetigung/repository.js:1049",
+        "src/modules/bestaetigung/repository.js:1050",
+        "src/modules/bestaetigung/repository.js:1058",
+        "src/modules/bestaetigung/repository.js:1066"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "rueckRepository.abwesenheitAbgleichen"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        },
+        {
+          "art": "kv",
+          "cible": "state:planungsfaelle"
+        },
+        {
+          "art": "table",
+          "cible": "planungs_faelle (dualSchreiben, best-effort)"
+        }
+      ],
+      "ecran": "Wochenplan Dispo (hôte src/legacy/App.jsx:7641, hors part)",
+      "bouton": null,
+      "declencheur": "chargement",
+      "suivants": [
+        "bestaetigung.planungsfallErledigen",
+        "bestaetigung.schichtBeantworten"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/modules/bestaetigung/repository.js:1090 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "notification",
+          "ou": "src/modules/bestaetigung/repository.js:1070",
+          "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:1052",
+          "quoi": "abwesenheit_abgeglichen (akteur System)",
+          "devrait": false
+        }
+      ],
+      "doutes": "Écrivain automatique lancé à l'ouverture du Wochenplan par tout profil Dispo ; la garde torWache('bestaetigung') refuse les profils sans le domaine (teamleiter…) : le rapprochement n'a alors lieu que lorsqu'un einsatzleiter/chefin/master ouvre le plan. Profil choisi : einsatzleiter (le plus spécifique du domaine)."
+    },
+    {
+      "id": "bestaetigung.wocheZuruecknehmen",
+      "titre_de": "Bestätigung der Woche zurücknehmen",
+      "appels": [
+        "src/modules/bestaetigung/repository.js:466"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "bestaetigungRepository.zuruecknehmen"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        }
+      ],
+      "ecran": "Hôte App.jsx (toggleConf, vue WhatsApp/Plan) src/legacy/App.jsx:12825 — hors part",
+      "bouton": null,
+      "declencheur": "geste:app.bestaetigungZuruecknehmen",
+      "suivants": [
+        "bestaetigung.schichtBeantworten"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/modules/bestaetigung/repository.js:629 (torWache bestaetigung) → src/lib/roles.js:1101 ; repository.js:463 (Grund Pflicht)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:468",
+          "quoi": "bestaetigung_zurueckgenommen (Grund)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/bestaetigung/zurueckGlocke.js:90",
+          "quoi": "repose « Bitte bestätigen » au MA (repository.js:469, tâche de fond)",
+          "devrait": false
+        }
+      ],
+      "doutes": "Le geste d'écran (bouton, droit d'écran) vit dans App.jsx (part app3) ; id du déclencheur deviné."
+    },
+    {
+      "id": "bestaetigung.bloeckeVerschieben",
+      "titre_de": "Bestätigungen beim Duplizieren eines Kastens nachziehen",
+      "appels": [
+        "src/modules/bestaetigung/repository.js:555",
+        "src/modules/bestaetigung/repository.js:556",
+        "src/modules/bestaetigung/repository.js:365"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "bestaetigungRepository.bloeckeVerschieben"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        },
+        {
+          "art": "kv",
+          "cible": "state:warueck"
+        },
+        {
+          "art": "kv",
+          "cible": "state:planungsfaelle"
+        }
+      ],
+      "ecran": "Wochenplan Dispo (dupB) src/legacy/App.jsx:8568 — hors part",
+      "bouton": null,
+      "declencheur": "geste:app.kastenDuplizieren",
+      "suivants": [],
+      "profil": "einsatzleiter",
+      "droit": "src/modules/bestaetigung/repository.js:629 (torWache bestaetigung) → src/lib/roles.js:1101",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:558",
+          "quoi": "bestaetigungen_verschoben",
+          "devrait": false
+        }
+      ],
+      "doutes": "Cascade d'un geste de plan : un profil qui peut planifier (DISPO_PLAN_SCHREIBT, ex. teamleiter) sans le domaine bestaetigung serait refusé par la garde — la cascade n'est pas déclarée ohneWache."
+    },
+    {
+      "id": "bestaetigung.zeileEntfernt",
+      "titre_de": "Bestätigungen nach Löschen einer Personenzeile nachziehen",
+      "appels": [
+        "src/modules/bestaetigung/repository.js:610",
+        "src/modules/bestaetigung/repository.js:365"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "bestaetigungRepository.zeileEntfernt"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        },
+        {
+          "art": "kv",
+          "cible": "state:warueck"
+        },
+        {
+          "art": "kv",
+          "cible": "state:planungsfaelle"
+        }
+      ],
+      "ecran": "Wochenplan Dispo (delPersonenZeile) src/legacy/App.jsx:9483 — hors part",
+      "bouton": null,
+      "declencheur": "geste:app.personenZeileLoeschen",
+      "suivants": [],
+      "profil": "einsatzleiter",
+      "droit": "src/modules/bestaetigung/repository.js:629 (torWache bestaetigung) → src/lib/roles.js:1101 ; repository.js:601 (Grund Pflicht)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:611",
+          "quoi": "bestaetigungen_verschoben (Grund)",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": null,
+          "quoi": "Le MA dont la réponse disparaît avec la rangée effacée n'est pas prévenu",
+          "devrait": true
+        }
+      ],
+      "doutes": "Même réserve de garde que bloeckeVerschieben."
+    },
+    {
+      "id": "bestaetigung.namenUmhaengen",
+      "titre_de": "Bestätigungen beim Umbenennen eines Mitarbeiters umhängen",
+      "appels": [
+        "src/modules/bestaetigung/namenUmhaengen.js:49",
+        "src/modules/bestaetigung/namenUmhaengen.js:50",
+        "src/modules/bestaetigung/namenUmhaengen.js:58"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "bestaetigungNamenRepository.umhaengen"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        },
+        {
+          "art": "kv",
+          "cible": "state:warueck (retours offen seulement)"
+        }
+      ],
+      "ecran": "Stammdaten › Mitarbeiter umbenennen (hôte src/legacy/App.jsx:3050) — hors part",
+      "bouton": null,
+      "declencheur": "geste:app.mitarbeiterUmbenennen",
+      "suivants": [],
+      "profil": "verwaltung",
+      "droit": "src/modules/bestaetigung/namenUmhaengen.js:70 (torWache verwaltung) → src/lib/roles.js:1746 (verwaltung)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/namenUmhaengen.js:59",
+          "quoi": "bestaetigungen_umbenannt",
+          "devrait": false
+        }
+      ],
+      "doutes": "namenUmhaengen.js:49 est une lecture (sGet) relevée par l'inventaire : rangée dans les appels du geste (elle prépare l'écriture l.50). Le serveur refuse state:warueck à la Verwaltung (commentaire l.37-39) : l'écriture l.50 peut échouer, rattrapée en console."
+    },
+    {
+      "id": "bestaetigung.istzeitNachholen",
+      "titre_de": "Bestätigung über die Istzeit nachholen (Lohnbuchhaltung)",
+      "appels": [
+        "src/modules/bestaetigung/istzeitTor.js:25",
+        "src/modules/bestaetigung/repository.js:215"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "istzeitBestaetigungRepository.antwortDurchIstzeit"
+        },
+        {
+          "art": "kv",
+          "cible": "state:conf2"
+        }
+      ],
+      "ecran": "Zeitbefund / Ist-Schritte (src/modules/zeitbefund/istSchritte.js:53) — hors part",
+      "bouton": null,
+      "declencheur": "geste:zeitbefund.istSchritteNachholen",
+      "suivants": [],
+      "profil": "lohn",
+      "droit": "src/modules/bestaetigung/istzeitTor.js:29 (torWache durchfuehrung) + istzeitTor.js:24 (istSchrittBestaetigung, rôle lohn) → src/lib/roles.js:1106",
+      "peutAussi": [],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/bestaetigung/repository.js:224",
+          "quoi": "schicht_bestaetigt stellvertretend",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": null,
+          "quoi": "Ni l'Einsatzplanung ni le MA ne sont prévenus de la bestätigung posée par la Lohnbuchhaltung",
+          "devrait": true
+        }
+      ],
+      "doutes": "N'existe que sous lohn:ist_schritte_schreiben_1117 (AUS). Passe par bestaetigungAntwortRoh (repository.js:363 → _bestaetigungRepositoryRoh.antwort) et NON par la façade : ni dualSchreiben RPC, ni cloche zuweisungStatusNotif, ni solde de la cloche « Bitte bestätigen ». Touche la paie indirectement (conf2 ouvre la porte de paie) mais n'écrit aucune clé lohn : gardé comme geste."
+    },
+    {
+      "id": "durchfuehrung.durchgefuehrtFesthalten",
+      "titre_de": "Schicht als durchgeführt festhalten",
+      "appels": [
+        "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:234",
+        "src/modules/durchfuehrung/hooks.js:35",
+        "src/modules/durchfuehrung/repository.js:315",
+        "src/modules/durchfuehrung/repository.js:118"
+      ],
+      "ecrit": [
+        {
+          "art": "befehl",
+          "cible": "durchfuehrungAbschliessen (src/lib/befehle.metier.js:71)"
+        },
+        {
+          "art": "repository",
+          "cible": "durchfuehrungRepository.setzen"
+        },
+        {
+          "art": "kv",
+          "cible": "state:durchfuehrung"
+        },
+        {
+          "art": "repository",
+          "cible": "notationRepository.bewertungZuruecknehmen"
+        },
+        {
+          "art": "repository",
+          "cible": "fahrgemeinschaft fahrerZurueck (si vorher nicht durchgeführt)"
+        }
+      ],
+      "ecran": "DurchfuehrungBoard « Beendete Schichten » src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:53",
+      "bouton": "✓ Durchgeführt | ✓ Korrektur speichern (Monat abgeschlossen)",
+      "declencheur": "clic",
+      "suivants": [
+        "durchfuehrung.situationBestaetigen",
+        "durchfuehrung.kontrolleAbschliessen",
+        "durchfuehrung.feststellungZuruecknehmen"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1106 (durchfuehrung) ; DurchfuehrungBoard.jsx:94 (darf) ; src/lib/befehle.metier.js:74 (rechte) ; durchfuehrung/repository.js:629 (torWache durchfuehrung) ; durchfuehrung/abschluss.js:608 (korrekturPruefen, mois clos) ; supabase/migrations/20261031096000_ext_f2_legacy_form.sql",
+      "peutAussi": [
+        "teamleiter",
+        "lohn",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/repository.js:339",
+          "quoi": "durchfuehrung_durchgefuehrt ou korrektur_<art>",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/durchfuehrung/repository.js:466",
+          "quoi": "« Schicht erfasst » (info) au MA si la semaine lui a été envoyée",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/durchfuehrung/repository.js:53",
+          "quoi": "melde → notificationsRepository.sende en tâche de fond",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/durchfuehrung/repository.js:65",
+          "quoi": "retrait de la cloche négative si l'état d'avant était nicht durchgeführt",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": "src/modules/durchfuehrung/krankZurueck.js:32",
+          "quoi": "Verwaltung : « Krank gemeldet zurückgenommen — Krankmeldung prüfen » (clé durchfuehrung:krank_zurueck_melden)",
+          "devrait": false
+        }
+      ],
+      "doutes": "L'écran passe par le befehl ; le wrapper hooks.js:35 (df.setzen) n'est appelé par aucun écran de la part (gardé ici). ✗→✓ peut exiger un motif sous durchfuehrung.haken_mit_grund (DurchfuehrungBoard.jsx:671)."
+    },
+    {
+      "id": "durchfuehrung.nichtDurchgefuehrtFesthalten",
+      "titre_de": "Schicht als nicht durchgeführt festhalten (mit Grund)",
+      "appels": [
+        "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:234",
+        "src/modules/durchfuehrung/repository.js:315",
+        "src/modules/durchfuehrung/repository.js:428"
+      ],
+      "ecrit": [
+        {
+          "art": "befehl",
+          "cible": "durchfuehrungAbschliessen"
+        },
+        {
+          "art": "kv",
+          "cible": "state:durchfuehrung"
+        },
+        {
+          "art": "repository",
+          "cible": "notationRepository.bewertungEinmalig (−5, ou rien sous notation:abzug_nach_grund)"
+        },
+        {
+          "art": "repository",
+          "cible": "fahrgemeinschaft fahrerAusgefallen"
+        },
+        {
+          "art": "repository",
+          "cible": "abwesenheit krankAusDurchfuehrung (Krankmeldung si Grund = krank)"
+        }
+      ],
+      "ecran": "DurchfuehrungBoard, formulaire Ausfall src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:612",
+      "bouton": "✗ Nicht durchgeführt → ✓ Speichern & Mitarbeiter informieren",
+      "declencheur": "clic",
+      "suivants": [
+        "durchfuehrung.feststellungZuruecknehmen",
+        "durchfuehrung.kontrolleAbschliessen",
+        "abwesenheit.krankmeldungPruefen",
+        "fahrgemeinschaft.fahrerErsetzen"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1106 (durchfuehrung) ; src/lib/befehle.metier.js:74 ; durchfuehrung/repository.js:248 (ausfallGrundFehler) ; durchfuehrung/repository.js:629",
+      "peutAussi": [
+        "teamleiter",
+        "lohn",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/durchfuehrung/repository.js:384",
+          "quoi": "kritisch au MA « Schicht als NICHT durchgeführt erfasst — wird nicht vergütet »",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/durchfuehrung/repository.js:53",
+          "quoi": "melde en tâche de fond",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/durchfuehrung/repository.js:73",
+          "quoi": "retrait de la cloche positive « Schicht erfasst »",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/repository.js:339",
+          "quoi": "durchfuehrung_nicht_durchgefuehrt ou korrektur_<art>",
+          "devrait": false
+        }
+      ],
+      "doutes": "Sans maId (nom inconnu des Stammdaten) ni cloche ni note. Les cascades fahrgemeinschaft/abwesenheit écrivent dans d'autres parts (ids suivants devinés)."
+    },
+    {
+      "id": "durchfuehrung.feststellungZuruecknehmen",
+      "titre_de": "Feststellung zurücknehmen",
+      "appels": [
+        "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:234",
+        "src/modules/durchfuehrung/repository.js:315",
+        "src/modules/durchfuehrung/repository.js:118"
+      ],
+      "ecrit": [
+        {
+          "art": "befehl",
+          "cible": "durchfuehrungAbschliessen (status offen)"
+        },
+        {
+          "art": "kv",
+          "cible": "state:durchfuehrung"
+        },
+        {
+          "art": "repository",
+          "cible": "notationRepository.bewertungZuruecknehmen"
+        },
+        {
+          "art": "repository",
+          "cible": "abwesenheit krankAusDurchfuehrungZuruecknehmen (sous abwesenheit:krank_df_zuruecknehmen)"
+        }
+      ],
+      "ecran": "DurchfuehrungBoard src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:586",
+      "bouton": "↩ Feststellung zurücknehmen",
+      "declencheur": "clic",
+      "suivants": [
+        "durchfuehrung.durchgefuehrtFesthalten",
+        "durchfuehrung.nichtDurchgefuehrtFesthalten"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1106 (durchfuehrung) ; src/lib/befehle.metier.js:74 ; durchfuehrung/repository.js:629",
+      "peutAussi": [
+        "teamleiter",
+        "lohn",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/repository.js:339",
+          "quoi": "durchfuehrung_offen (Grund Pflicht à l'écran)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/durchfuehrung/repository.js:65",
+          "quoi": "retrait de la cloche négative",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/durchfuehrung/repository.js:73",
+          "quoi": "retrait de la cloche positive",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": "src/modules/durchfuehrung/repository.js:352",
+          "quoi": "Verwaltung « Durchführung korrigiert — Krankmeldung prüfen » si le retrait automatique échoue",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": "src/modules/durchfuehrung/krankZurueck.js:32",
+          "quoi": "Verwaltung « Krank gemeldet zurückgenommen » (clé krank_zurueck_melden)",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": null,
+          "quoi": "Le MA n'est pas prévenu que sa Schicht redevient « offen » (la cloche est seulement retirée)",
+          "devrait": true
+        }
+      ]
+    },
+    {
+      "id": "durchfuehrung.alleDurchgefuehrt",
+      "titre_de": "Alle offenen Schichten als durchgeführt bestätigen",
+      "appels": [
+        "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:313",
+        "src/modules/durchfuehrung/hooks.js:36",
+        "src/modules/durchfuehrung/repository.js:587",
+        "src/modules/durchfuehrung/repository.js:118"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "durchfuehrungRepository.alleDurchgefuehrt"
+        },
+        {
+          "art": "kv",
+          "cible": "state:durchfuehrung"
+        },
+        {
+          "art": "repository",
+          "cible": "notationRepository.bewertungZuruecknehmen (constats négatifs démentis)"
+        }
+      ],
+      "ecran": "DurchfuehrungBoard src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:499",
+      "bouton": "✓ Alle offenen als durchgeführt bestätigen",
+      "declencheur": "clic",
+      "suivants": [
+        "durchfuehrung.nichtDurchgefuehrtFesthalten",
+        "durchfuehrung.kontrolleAbschliessen"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1106 (durchfuehrung) ; DurchfuehrungBoard.jsx:499 (darf) ; durchfuehrung/repository.js:629 (torWache)",
+      "peutAussi": [
+        "teamleiter",
+        "lohn",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/repository.js:599",
+          "quoi": "durchfuehrung_durchgefuehrt par Schicht (sammelbestaetigung)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/durchfuehrung/repository.js:65",
+          "quoi": "retrait des cloches négatives démenties",
+          "devrait": false
+        }
+      ],
+      "doutes": "Pas de befehl (appel direct du hook) : le droit n'est jugé qu'à l'écran et par torWache. Aussi déclenché par DurchfuehrungAbgleichPanel (zwillingRegler, hors part). Volontairement sans cloche au MA."
+    },
+    {
+      "id": "durchfuehrung.lnKlaerungBeantworten",
+      "titre_de": "Klärung des LN-Managements beantworten",
+      "appels": [
+        "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:432"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "klaerungRepository.antworten (src/modules/ln/klaerung.js:117)"
+        }
+      ],
+      "ecran": "DurchfuehrungBoard « Klärungen des LN-Managements » src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:417",
+      "bouton": "Antworten",
+      "declencheur": "clic",
+      "suivants": [
+        "ln.klaerungAbschliessen"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/modules/ln/klaerung.js:177 (torWache ln, je antworten: durchfuehrung) → src/lib/roles.js:1106 ; DurchfuehrungBoard.jsx:417 (darf)",
+      "peutAussi": [
+        "teamleiter",
+        "lohn",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/ln/klaerung.js:133",
+          "quoi": "« Antwort der Einsatzleitung » an dispo:lnb (hors part)",
+          "devrait": false
+        }
+      ],
+      "doutes": "L'écriture vit dans le module ln (hors part) ; id suivant deviné."
+    },
+    {
+      "id": "durchfuehrung.situationBestaetigen",
+      "titre_de": "Situation bestätigen (Präsenz-Kontrolle)",
+      "appels": [
+        "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:292",
+        "src/modules/durchfuehrung/kontrolle.js:199"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "kontrolleRepository.setzen (status bestaetigt)"
+        },
+        {
+          "art": "kv",
+          "cible": "state:elkontrolle"
+        }
+      ],
+      "ecran": "PraesenzKontrolle src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:52",
+      "bouton": "✓ Situation bestätigen",
+      "declencheur": "clic",
+      "suivants": [
+        "durchfuehrung.kontrolleAbschliessen",
+        "durchfuehrung.kontrolleWiederOeffnen"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1106 (durchfuehrung) ; PraesenzKontrolle.jsx:87 (darf) ; kontrolle.js:230 (torWache durchfuehrung) ; kontrolle.js:184 (pas une Schicht future) ; supabase/migrations/20261027020100_kvs_elkontrolle.sql",
+      "peutAussi": [
+        "teamleiter",
+        "lohn",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/kontrolle.js:201",
+          "quoi": "kontrolle_bestaetigt ou korrektur_<art>",
+          "devrait": false
+        }
+      ],
+      "doutes": "Le bouton porte data-anker « teamleiter-praesenz-kontrolle » : le geste est aussi pensé pour le Teamleiter ; profil retenu einsatzleiter (statut « vom Einsatzleiter bestätigt »)."
+    },
+    {
+      "id": "durchfuehrung.kontrolleAbschliessen",
+      "titre_de": "Präsenz-Kontrolle abschließen",
+      "appels": [
+        "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:292",
+        "src/modules/durchfuehrung/kontrolle.js:199"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "kontrolleRepository.setzen (status abgeschlossen)"
+        },
+        {
+          "art": "kv",
+          "cible": "state:elkontrolle"
+        }
+      ],
+      "ecran": "PraesenzKontrolle src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:730",
+      "bouton": "🔒 Kontrolle abschließen",
+      "declencheur": "clic",
+      "suivants": [
+        "durchfuehrung.kontrolleWiederOeffnen"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1106 (durchfuehrung) ; PraesenzKontrolle.jsx:87 ; kontrolle.js:230 ; PraesenzKontrolle.jsx:209 (refus si absent non constaté)",
+      "peutAussi": [
+        "teamleiter",
+        "lohn",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/kontrolle.js:201",
+          "quoi": "kontrolle_abgeschlossen (Bemerkung)",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": null,
+          "quoi": "La boîte dit que les Ist-Zeiten « gehen so in den Lohn » mais la Lohnbuchhaltung n'est pas prévenue que la Schicht est verrouillée",
+          "devrait": true
+        }
+      ]
+    },
+    {
+      "id": "durchfuehrung.kontrolleWiederOeffnen",
+      "titre_de": "Präsenz-Kontrolle wieder öffnen",
+      "appels": [
+        "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:292",
+        "src/modules/durchfuehrung/kontrolle.js:199"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "kontrolleRepository.setzen (status offen = suppression)"
+        },
+        {
+          "art": "kv",
+          "cible": "state:elkontrolle"
+        }
+      ],
+      "ecran": "PraesenzKontrolle src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:732",
+      "bouton": "↩ wieder öffnen",
+      "declencheur": "clic",
+      "suivants": [
+        "durchfuehrung.anwesenheitSetzen",
+        "durchfuehrung.istZeitKorrigieren"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1106 (durchfuehrung) ; kontrolle.js:230 ; kontrolle.js:193 (Grund sous durchfuehrung.wiederoeffnen_mit_grund)",
+      "peutAussi": [
+        "teamleiter",
+        "lohn",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/kontrolle.js:201",
+          "quoi": "kontrolle_offen (ersetzt sous clé)",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "durchfuehrung.anwesenheitSetzen",
+      "titre_de": "Anwesenheit festhalten (anwesend / abwesend mit Grund)",
+      "appels": [
+        "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:624",
+        "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:64",
+        "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:65"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:anwesen (mutiereAnwesen / setAnwesen de l'hôte App.jsx)"
+        }
+      ],
+      "ecran": "PraesenzKontrolle, ligne de personne src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:705",
+      "bouton": "🟢 anwesend | 🔴 abwesend",
+      "declencheur": "clic",
+      "suivants": [
+        "durchfuehrung.nichtDurchgefuehrtFesthalten",
+        "durchfuehrung.situationBestaetigen"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1106 (durchfuehrung) ; PraesenzKontrolle.jsx:452 (gesteSpalte = darf && !zu) ; PraesenzKontrolle.jsx:337 (korrekturKontext, mois clos)",
+      "peutAussi": [
+        "teamleiter",
+        "lohn",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:634",
+          "quoi": "praesenz_gesetzt / praesenz_korrigiert (vorher → nachher, Grund)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:362",
+          "quoi": "korrektur_<art> (mois clos)",
+          "devrait": false
+        }
+      ],
+      "doutes": "Pas de repository : l'écran écrit par le setter de l'hôte ; la garde de droit est seulement d'écran (et celle du setter App.jsx, hors part). Une absence ne commande pas la paie (seul le constat Durchführung)."
+    },
+    {
+      "id": "durchfuehrung.istZeitKorrigieren",
+      "titre_de": "Ist-Zeit korrigieren (Ist von / Ist bis)",
+      "appels": [
+        "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:533"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:ist (setIst de l'hôte App.jsx)"
+        }
+      ],
+      "ecran": "PraesenzKontrolle, colonne Ist src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:671",
+      "bouton": null,
+      "declencheur": "saisie",
+      "suivants": [
+        "durchfuehrung.kontrolleAbschliessen",
+        "zeitbefund.istEntscheiden"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1106 (durchfuehrung) ; PraesenzKontrolle.jsx:671 (darf && !zu && setIst) ; PraesenzKontrolle.jsx:528 (istMarkeNachKorrektur, sonder.ist_freigabe)",
+      "peutAussi": [
+        "teamleiter",
+        "lohn",
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:533",
+          "quoi": "istEntscheidGlockeNach (zeitbefund) après la promesse de setIst",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:362",
+          "quoi": "korrektur_<art> (mois clos seulement)",
+          "devrait": false
+        }
+      ],
+      "doutes": "En mois ouvert aucune ligne de Verlauf n'est écrite par cet écran (peut-être par setIst de l'hôte, hors part). state:ist alimente la paie mais n'est pas une clé lohn : gardé comme geste."
+    },
+    {
+      "id": "durchfuehrung.sakraMelden",
+      "titre_de": "Team melden (Sakra): Anwesenheit vom Handy",
+      "appels": [
+        "src/modules/durchfuehrung/repository.js:218"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "durchfuehrungRepository.sakraMeldung (Verlauf seul)"
+        },
+        {
+          "art": "kv",
+          "cible": "state:anwesen (écrit par l'hôte MaPlan, hors part)"
+        }
+      ],
+      "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:109 — hors part",
+      "bouton": "⭐ Team melden (Sakra)",
+      "declencheur": "clic",
+      "suivants": [
+        "durchfuehrung.anwesenheitSetzen",
+        "durchfuehrung.nichtDurchgefuehrtFesthalten"
+      ],
+      "profil": "mitarbeiter",
+      "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht) ; durchfuehrung/repository.js:629 (torWache se tait sans profil Dispo)",
+      "peutAussi": [],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/durchfuehrung/repository.js:218",
+          "quoi": "praesenz_sakra_gemeldet (melder, vorher → nachher)",
+          "devrait": false
+        },
+        {
+          "type": "notification",
+          "ou": null,
+          "quoi": "L'Einsatzleitung n'est pas prévenue quand le Sakra déclare quelqu'un absent (elle doit qualifier et constater)",
+          "devrait": true
+        }
+      ],
+      "doutes": "Seul le journal vit dans ma part ; le droit « Sakra » (rôle de chantier) n'est pas un profil : profil mitarbeiter."
+    }
+  ],
+  "ablaeufe": [
+    {
+      "id": "D1.bestaetigung.maAntwortet",
+      "titre_de": "Mitarbeiter beantwortet seine Schichten",
+      "schritte": [
+        {
+          "geste": "bestaetigung.schichtBeantworten",
+          "profil": "mitarbeiter",
+          "ecran": "SchichtBestaetigung",
+          "frist": "bis Schichtende (selbstAntwortErlaubt, src/modules/bestaetigung/logic.js:105) ; Deadline 24 h nach Versand (src/modules/bestaetigung/rueck.js:27)",
+          "teile": [
+            [
+              "bestaetigung.schichtBeantworten"
+            ],
+            [
+              "bestaetigung.wocheBestaetigen"
+            ]
+          ]
+        }
+      ],
+      "weiter": [
+        "D1.bestaetigung.einsatzleitungNimmtAuf",
+        "D1.bestaetigung.ablehnungKorrigieren",
+        "D1.durchfuehrung.feststellen"
+      ]
+    },
+    {
+      "id": "D1.bestaetigung.wocheBestaetigen",
+      "titre_de": "Wochenplan als Ganzes bestätigen",
+      "schritte": [
+        {
+          "geste": "bestaetigung.wocheBestaetigen",
+          "profil": "mitarbeiter",
+          "ecran": "GanzeWocheLeiste",
+          "frist": "nur noch nicht beendete Schichten (rueckwirkendeFaellige, src/modules/bestaetigung/logic.js:140)"
+        }
+      ],
+      "weiter": [
+        "D1.durchfuehrung.feststellen"
+      ]
+    },
+    {
+      "id": "D1.bestaetigung.erinnern",
+      "titre_de": "Unbestätigte erinnern",
+      "schritte": [
+        {
+          "geste": "bestaetigung.alleErinnern",
+          "profil": "einsatzleiter",
+          "ecran": "UnbestaetigtBoard",
+          "frist": "Deadline 24 h nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:396)",
+          "teile": [
+            [
+              "bestaetigung.alleErinnern"
+            ],
+            [
+              "bestaetigung.einzelnErinnern"
+            ]
+          ]
+        }
+      ],
+      "weiter": [
+        "D1.bestaetigung.maAntwortet"
+      ]
+    },
+    {
+      "id": "D1.bestaetigung.einsatzleitungNimmtAuf",
+      "titre_de": "Antwort per WhatsApp/Telefon erfassen, validieren, ggf. zurücknehmen",
+      "schritte": [
+        {
+          "geste": "bestaetigung.rueckmeldungErfassen",
+          "profil": "einsatzleiter",
+          "ecran": "UnbestaetigtBoard",
+          "frist": "nach Schichtende Grund + Quelle Pflicht (src/modules/bestaetigung/repository.js:681)"
+        },
+        {
+          "geste": "bestaetigung.rueckmeldungValidieren",
+          "profil": "einsatzleiter",
+          "ecran": "UnbestaetigtBoard",
+          "teile": [
+            [
+              "bestaetigung.rueckmeldungValidieren"
+            ],
+            [
+              "bestaetigung.rueckmeldungVerwerfen"
+            ]
+          ]
+        },
+        {
+          "geste": "bestaetigung.rueckmeldungZuruecknehmen",
+          "profil": "einsatzleiter",
+          "ecran": "UnbestaetigtBoard"
+        }
+      ],
+      "weiter": [
+        "D1.bestaetigung.maAntwortet",
+        "D1.durchfuehrung.feststellen"
+      ]
+    },
+    {
+      "id": "D1.bestaetigung.ablehnungKorrigieren",
+      "titre_de": "Abgelehnte Schicht nachträglich bestätigen",
+      "schritte": [
+        {
+          "geste": "bestaetigung.ablehnungKorrigieren",
+          "profil": "einsatzleiter",
+          "ecran": "AblehnungKorrigieren (Unbestätigt-Board / Durchführung)",
+          "frist": "nicht in einem abgeschlossenen Monat (src/modules/bestaetigung/befehle.js:463)"
+        }
+      ],
+      "weiter": [
+        "D1.durchfuehrung.feststellen"
+      ]
+    },
+    {
+      "id": "D1.bestaetigung.abwesenheitKonflikt",
+      "titre_de": "Abwesenheit kollidiert mit bestätigter Zuweisung",
+      "schritte": [
+        {
+          "geste": "bestaetigung.abwesenheitAbgleichen",
+          "profil": "einsatzleiter",
+          "ecran": "Wochenplan (automatisch)",
+          "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:984) ; nie in einem geschlossenen Monat (repository.js:997)"
+        },
+        {
+          "geste": "bestaetigung.planungsfallErledigen",
+          "profil": "einsatzleiter",
+          "ecran": "UnbestaetigtBoard"
+        }
+      ],
+      "weiter": [
+        "D1.bestaetigung.maAntwortet"
+      ]
+    },
+    {
+      "id": "D1.bestaetigung.wocheZuruecknehmen",
+      "titre_de": "Wochenbestätigung zurücknehmen",
+      "schritte": [
+        {
+          "geste": "bestaetigung.wocheZuruecknehmen",
+          "profil": "einsatzleiter",
+          "ecran": "App.jsx (toggleConf)"
+        }
+      ],
+      "weiter": [
+        "D1.bestaetigung.maAntwortet"
+      ]
+    },
+    {
+      "id": "D1.bestaetigung.planUmbau",
+      "titre_de": "Bestätigungen folgen dem Umbau des Plans",
+      "schritte": [
+        {
+          "geste": "bestaetigung.bloeckeVerschieben",
+          "profil": "einsatzleiter",
+          "ecran": "Wochenplan",
+          "teile": [
+            [
+              "bestaetigung.bloeckeVerschieben"
+            ],
+            [
+              "bestaetigung.zeileEntfernt"
+            ]
+          ]
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "D1.bestaetigung.umbenennen",
+      "titre_de": "Bestätigungen beim Umbenennen mitnehmen",
+      "schritte": [
+        {
+          "geste": "bestaetigung.namenUmhaengen",
+          "profil": "verwaltung",
+          "ecran": "Stammdaten (Umbenennen)"
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "D1.bestaetigung.istzeitNachholen",
+      "titre_de": "Bestätigung über die Istzeit nachholen",
+      "schritte": [
+        {
+          "geste": "bestaetigung.istzeitNachholen",
+          "profil": "lohn",
+          "ecran": "Zeitbefund (Ist-Schritte)"
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "D1.durchfuehrung.sakraMeldung",
+      "titre_de": "Sakra meldet das Team vom Handy",
+      "schritte": [
+        {
+          "geste": "durchfuehrung.sakraMelden",
+          "profil": "mitarbeiter",
+          "ecran": "MaPlan"
+        }
+      ],
+      "weiter": [
+        "D1.durchfuehrung.praesenzKontrolle"
+      ]
+    },
+    {
+      "id": "D1.durchfuehrung.feststellen",
+      "titre_de": "Durchführung der beendeten Schichten feststellen",
+      "schritte": [
+        {
+          "geste": "durchfuehrung.durchgefuehrtFesthalten",
+          "profil": "einsatzleiter",
+          "ecran": "DurchfuehrungBoard",
+          "frist": "erst nach Schichtende (istFaellig, src/modules/durchfuehrung/logic.js:201) ; Monat geschlossen → Grund Pflicht (src/modules/durchfuehrung/repository.js:289)",
+          "teile": [
+            [
+              "durchfuehrung.durchgefuehrtFesthalten"
+            ],
+            [
+              "durchfuehrung.nichtDurchgefuehrtFesthalten"
+            ],
+            [
+              "durchfuehrung.alleDurchgefuehrt"
+            ]
+          ]
+        },
+        {
+          "geste": "durchfuehrung.feststellungZuruecknehmen",
+          "profil": "einsatzleiter",
+          "ecran": "DurchfuehrungBoard"
+        },
+        {
+          "geste": "durchfuehrung.lnKlaerungBeantworten",
+          "profil": "einsatzleiter",
+          "ecran": "DurchfuehrungBoard"
+        }
+      ],
+      "weiter": [
+        "D1.durchfuehrung.praesenzKontrolle"
+      ]
+    },
+    {
+      "id": "D1.durchfuehrung.praesenzKontrolle",
+      "titre_de": "Präsenz-Kontrolle: korrigieren, bestätigen, abschließen",
+      "schritte": [
+        {
+          "geste": "durchfuehrung.anwesenheitSetzen",
+          "profil": "einsatzleiter",
+          "ecran": "PraesenzKontrolle",
+          "teile": [
+            [
+              "durchfuehrung.anwesenheitSetzen"
+            ],
+            [
+              "durchfuehrung.istZeitKorrigieren"
+            ]
+          ]
+        },
+        {
+          "geste": "durchfuehrung.situationBestaetigen",
+          "profil": "einsatzleiter",
+          "ecran": "PraesenzKontrolle",
+          "frist": "nicht vor Schichtbeginn (src/modules/durchfuehrung/bestaetigenPruefung.js:45 ; src/modules/durchfuehrung/kontrolle.js:184)"
+        },
+        {
+          "geste": "durchfuehrung.kontrolleAbschliessen",
+          "profil": "einsatzleiter",
+          "ecran": "PraesenzKontrolle"
+        },
+        {
+          "geste": "durchfuehrung.kontrolleWiederOeffnen",
+          "profil": "einsatzleiter",
+          "ecran": "PraesenzKontrolle"
+        }
+      ],
+      "weiter": []
+    }
+  ],
+  "techniques": [
+    {
+      "id": "bestaetigung.uhrzeitMarkeQuittieren",
+      "appels": [
+        "src/modules/bestaetigung/logic.js:608",
+        "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
+      ],
+      "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage"
+    },
+    {
+      "id": "bestaetigung.ohneNetzNotieren",
+      "appels": [
+        "src/modules/bestaetigung/conf2RejeuTor.js:51"
+      ],
+      "raison": "journal local (localStorage) des réponses parties hors ligne, pour la porte de rejeu"
+    },
+    {
+      "id": "bestaetigung.conf2Rejeu",
+      "appels": [
+        "src/modules/bestaetigung/conf2RejeuTor.js:128",
+        "src/modules/bestaetigung/conf2RejeuTor.js:129",
+        "src/modules/bestaetigung/conf2RejeuTor.js:133"
+      ],
+      "raison": "rejeu technique de la file hors ligne par la même porte (antwort/wocheBestaetigen) ; cloche d'échec au MA"
+    },
+    {
+      "id": "bestaetigung.demoSeed",
+      "appels": [
+        "src/modules/bestaetigung/repository.js:1140",
+        "src/modules/bestaetigung/repository.js:1159",
+        "src/modules/bestaetigung/repository.js:1160",
+        "src/modules/bestaetigung/repository.js:1161"
+      ],
+      "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner"
+    },
+    {
+      "id": "bestaetigung.boardStil",
+      "appels": [
+        "src/modules/bestaetigung/boardStil.js:41"
+      ],
+      "raison": "pose d'une feuille de style dans <head> (présentation)"
+    }
+  ],
+  "nonEcritures": [
+    {
+      "appels": [
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:383",
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:437"
+      ],
+      "raison": "Map.delete sur OFFENE_RUFE (clé d'envoi en mémoire)"
+    },
+    {
+      "appels": [
+        "src/modules/bestaetigung/erfassenNachConf2Schalter.js:23",
+        "src/modules/bestaetigung/planTorSchalter.js:20",
+        "src/modules/bestaetigung/sperreAlleSchichtenSchalter.js:21",
+        "src/modules/durchfuehrung/planTor.js:39"
+      ],
+      "raison": "Map.delete du forçage d'interrupteur (bancs seulement)"
+    },
+    {
+      "appels": [
+        "src/modules/bestaetigung/repository.js:873"
+      ],
+      "raison": "Map.delete AUSSTEHEND (file mémoire de validieren, M3 b)"
+    },
+    {
+      "appels": [
+        "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:244",
+        "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:71"
+      ],
+      "raison": "Set.delete du verrou anti double-tap (laeuft)"
+    },
+    {
+      "appels": [
+        "src/modules/bestaetigung/zuruecknehmenRefus.js:5"
+      ],
+      "raison": "commentaire"
+    },
+    {
+      "appels": [
+        "src/modules/bestaetigung/erinnerungenWoche.js:22"
+      ],
+      "raison": "rpc de lecture bestaetigung_erinnerungen_woche (SECURITY DEFINER, 20261106150200)"
+    },
+    {
+      "appels": [
+        "src/modules/bestaetigung/repository.js:310"
+      ],
+      "raison": "rpc de lecture eigene_mitarbeiter_id (résolution de zuweisung_id)"
+    },
+    {
+      "appels": [
+        "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:462"
+      ],
+      "raison": "paie — hors dissection (ABL garde les titres existants)"
+    }
+  ],
+  "ecrans": [
+    {
+      "ecran": "UnbestaetigtBoard (Wer hat nicht bestätigt)",
+      "ou": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:73",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "lohn",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "BestaetigungsStand (Stand der ganzen Woche, lecture)",
+      "ou": "src/modules/bestaetigung/components/BestaetigungsStand.jsx:92",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "lohn",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "SchichtBestaetigung (Schichtkarte MA)",
+      "ou": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:39",
+      "profils_vue": [
+        "mitarbeiter"
+      ]
+    },
+    {
+      "ecran": "GanzeWocheLeiste (MA)",
+      "ou": "src/modules/bestaetigung/components/GanzeWocheLeiste.jsx:18",
+      "profils_vue": [
+        "mitarbeiter"
+      ]
+    },
+    {
+      "ecran": "AblehnungKorrigieren",
+      "ou": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "lohn"
+      ]
+    },
+    {
+      "ecran": "ErinnerungVermerk (lecture, liste WhatsApp)",
+      "ou": "src/modules/bestaetigung/components/ErinnerungVermerk.jsx:5",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter"
+      ]
+    },
+    {
+      "ecran": "ZuvorBestaetigtMarke (lecture, Wochenplan)",
+      "ou": "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx:11",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter"
+      ]
+    },
+    {
+      "ecran": "RueckzugHinweis (lecture, carte MA)",
+      "ou": "src/modules/bestaetigung/components/RueckzugHinweis.jsx:20",
+      "profils_vue": [
+        "mitarbeiter"
+      ]
+    },
+    {
+      "ecran": "DurchfuehrungBoard",
+      "ou": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:53",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "lohn",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "PraesenzKontrolle",
+      "ou": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:52",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "lohn",
+        "qm",
+        "lnb"
+      ]
+    }
+  ],
+  "doutes": [
+    "Profils de vue déduits de DISPO_ALLOW (src/lib/roles.js:222-551 : vues 'unbest' et 'durchfuehrung') ; lnb lit PraesenzKontrolle via LnManagementView (sans setter) ; ErinnerungVermerk/ZuvorBestaetigtMarke : profils de la vue Wochenplan/WhatsApp supposés.",
+    "Écritures sans befehl ni garde métier au client : rueckmeldungVerwerfen, alleErinnern/einzelnErinnern, planungsfallErledigen, alleDurchgefuehrt, anwesenheitSetzen, istZeitKorrigieren (droit seulement d'écran + torWache du repository, ou rien pour les setters de l'hôte).",
+    "Cascades déclenchées par d'autres parts (bloeckeVerschieben, zeileEntfernt, wocheZuruecknehmen, namenUmhaengen, abwesenheitAbgleichen, istzeitNachholen) : ids de déclencheur deviné (app.kastenDuplizieren, app.personenZeileLoeschen, app.bestaetigungZuruecknehmen, app.mitarbeiterUmbenennen, zeitbefund.istSchritteNachholen). Leur garde torWache('bestaetigung') peut refuser un profil qui planifie sans le domaine (teamleiter).",
+    "Signaux manquants relevés (devrait) : escalade Stufe 3 « Eskalation Teamleitung » sans aucun avis au Teamleiter ; MA non prévenu d'une réponse inscrite en son nom, d'un refus corrigé, d'un constat retiré, d'une réponse disparue avec une rangée ; Einsatzleitung non prévenue d'une Meldung Sakra « abwesend » ; Lohn non prévenu de la clôture d'une Präsenz-Kontrolle.",
+    "La réponse à une Lohn-Klärung (DurchfuehrungBoard.jsx:462, lohnKlaerungRepository.antworten) est classée « paie — hors dissection » ; c'est pourtant un geste de l'Einsatzleitung sur l'écran Durchführung.",
+    "Le 'profil' retenu pour tout le domaine durchfuehrung est einsatzleiter (liste standard master, chefin, einsatzleiter, teamleiter, lohn, roles.js:1106) ; teamleiter et lohn ont le même droit.",
+    "Plusieurs comportements sont sous interrupteurs AUS (plan_tor, kollision_gehalten, erfassen_nach_conf2, haken_mit_grund, kontrolle_cadenas, masse_gesehen, wiederoeffnen_mit_grund, erinnern_glocke…) : la dissection décrit le code AUS par défaut et note les branches AN."
+  ]
+}

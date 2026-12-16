@@ -1,0 +1,3592 @@
+{
+ "teil": "dispoteam",
+ "gestes": [
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:53",
+     "quoi": "dmGlocke « Neue Nachricht/Frage/Empfehlung/Erinnerung von <Name> » an konto:<Empfänger> (notificationsRepository.sende, Push par la chaîne ; Erinnerung : sichtbarAb)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:102",
+     "quoi": "Verlauf dispo_nachricht_gesendet (art, dringend ; jamais le texte)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "dispoteam.direktnachrichtZustellen",
+    "dispoteam.direktnachrichtGelesen",
+    "dispoteam.frageBeantworten",
+    "dispoteam.empfehlungAlsAufgabe",
+    "dispoteam.reagierenDirekt",
+    "dispoteam.direktnachrichtZuruecknehmen",
+    "dispoteam.erinnerungAbsagen"
+   ],
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "id": "dispoteam.direktnachrichtSenden",
+   "titre_de": "Direktnachricht an einen Dispo-Kollegen senden (Nachricht, Frage, Empfehlung, Verweis, Erinnerung, Anhang)",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:858",
+    "src/modules/dispoteam/komm/KommTeam.jsx:873",
+    "src/modules/dispoteam/komm/KommTeam.jsx:875",
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:401",
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:404",
+    "src/modules/dispoteam/nachrichtenRepository.js:70",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_senden"
+    },
+    {
+     "art": "datei",
+     "cible": "file:<dateiId> (lib/files.js saveFile)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:dispomsgs (DEMO seulement, sSet)"
+    },
+    {
+     "art": "repository",
+     "cible": "dispoNachrichtenRepository.senden"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Deux écrans portent le même geste : KommTeam (écran Team, chemin actuel) et DispoTeamPanel (fenêtre de la Kopfleiste, montée seulement si `go` n'est pas une fonction — DispoTeamKopf.jsx:35, quasi mort). Le serveur écrit via rpcAusDiff (dispomsgsGarde.js) → dispo_nachricht_senden."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:53",
+     "quoi": "« Neue Aufgabe von <Name> » an konto:<Empfänger>",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:238",
+     "quoi": "Verlauf dispo_empfehlung_als_aufgabe (vermerkt)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:102",
+     "quoi": "dispo_nachricht_gesendet art aufgabe",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "dispoteam.aufgabeErledigtDirekt",
+    "koordination.todoStatusSetzen"
+   ],
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "id": "dispoteam.aufgabeGeben",
+   "titre_de": "Aufgabe per Direktnachricht an einen Kollegen geben",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:858",
+    "src/modules/dispoteam/komm/KommTeam.jsx:867",
+    "src/modules/dispoteam/komm/KommTeam.jsx:875",
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:446",
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:404",
+    "src/modules/dispoteam/nachrichtenRepository.js:107",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_senden"
+    },
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoSpeichern"
+    },
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_feld (aufgabe_vermerkt)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "profil": "teamleiter",
+   "droit": "src/modules/dispoteam/logic.js:55 (AUFGABE_GEBER chefin/teamleiter/master ; composerArten, aufgabeGueltig)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "doutes": "KommTeam propose le type « Aufgabe » à TOUT profil (arten = ORDER, KommTeam.jsx:690 — pas de composerArten) : pour un non-Geber, nachrichtAlsAufgabe lève, la Nachricht part quand même et le toast dit « die Aufgabe wurde nicht angelegt » (KommTeam.jsx:876). DispoTeamPanel filtre (composerArten). Id suivant koordination.todoStatusSetzen deviné."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:53",
+     "quoi": "« Sprachnachricht von <Name> » an konto:<Empfänger>",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:102",
+     "quoi": "dispo_nachricht_gesendet art audio",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "dispoteam.direktnachrichtGelesen",
+    "dispoteam.reagierenDirekt"
+   ],
+   "bouton": "Sprachnachricht aufnehmen",
+   "declencheur": "clic",
+   "id": "dispoteam.sprachnachrichtDirekt",
+   "titre_de": "Sprachnachricht an einen Kollegen senden",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:415",
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:417",
+    "src/modules/dispoteam/komm/KommTeam.jsx:880",
+    "src/modules/dispoteam/komm/kommAudio.js:25",
+    "src/modules/dispoteam/audio/audioSpeichern.js:69",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "datei",
+     "cible": "file:<dateiId> (Sprachnachricht, saveFile)"
+    },
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_senden (art audio)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Als gelesen markieren",
+   "declencheur": "chargement",
+   "id": "dispoteam.direktnachrichtGelesen",
+   "titre_de": "Direktnachrichten als gelesen vermerken (Faden öffnen / « Als gelesen markieren »)",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:371",
+    "src/modules/dispoteam/komm/KommTeam.jsx:793",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1007",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_vermerken (gelesen, antwort_gesehen)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Geste silencieux (still: gelesen, sans Verlauf — nachrichtenRepository.js:256). Le second déclencheur est le menu « Als gelesen markieren » (clic)."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": null,
+   "declencheur": "evenement:neue Direktnachricht im Magazin (Laden oder Echtzeit)",
+   "id": "dispoteam.direktnachrichtZustellen",
+   "titre_de": "Zustellung der Direktnachrichten vermerken (dieses Gerät hat sie)",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamKopf.jsx:58",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_vermerken (zugestellt)"
+    }
+   ],
+   "ecran": "Kopfleiste Dispo-Team (DispoTeamKopf) src/modules/dispoteam/components/DispoTeamKopf.jsx:24",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Écriture d'arrière-plan (still: zustellen) — valeur métier faible (coches grises du Absender) ; gardée comme geste car le serveur la stocke."
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:146",
+     "quoi": "dispo_nachricht_zurueckgenommen mit Grund",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:147",
+     "quoi": "Glocke beim Empfänger zurückgezogen (zurueckziehenAlle)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Zurücknehmen",
+   "declencheur": "clic",
+   "id": "dispoteam.direktnachrichtZuruecknehmen",
+   "titre_de": "Eigene Direktnachricht mit Grund zurücknehmen",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:472",
+    "src/modules/dispoteam/komm/KommTeam.jsx:880",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_feld (zuruecknehmen)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü) ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:177",
+     "quoi": "« Reaktion von <Name>: <Emoji> » an den Autor",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:179",
+     "quoi": "Reaktionsglocke zurückgezogen, wenn keine Reaktion mehr",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:182",
+     "quoi": "Reaktionsglocke ersetzt (anderes Emoji)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:186",
+     "quoi": "dispo_reaktion",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Reagieren",
+   "declencheur": "clic",
+   "id": "dispoteam.reagierenDirekt",
+   "titre_de": "Auf eine Direktnachricht mit Emoji reagieren",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:495",
+    "src/modules/dispoteam/komm/KommTeam.jsx:886",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_reagieren"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:198",
+     "quoi": "« Antwort von <Name> » an den Fragenden (glocken → sende, l. 53)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:200",
+     "quoi": "dispo_frage_beantwortet",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": null,
+   "declencheur": "clic",
+   "id": "dispoteam.frageBeantworten",
+   "titre_de": "Frage eines Kollegen beantworten",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:487",
+    "src/modules/dispoteam/komm/KommTeam.jsx:961",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_feld (antwort)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Le bouton porte le texte de l'option de réponse (dynamique, m.antworten)."
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:212",
+     "quoi": "dispo_aufgabe_erledigt",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "Le Geber de l'Aufgabe n'est pas prévenu (seule la coche dans sa bulle change)",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "Erledigt",
+   "declencheur": "clic",
+   "id": "dispoteam.aufgabeErledigtDirekt",
+   "titre_de": "Per Direktnachricht erhaltene Aufgabe als erledigt abhaken",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:489",
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:490",
+    "src/modules/dispoteam/komm/KommTeam.jsx:967",
+    "src/modules/dispoteam/komm/KommTeam.jsx:968",
+    "src/modules/dispoteam/komm/KommTeam.jsx:969",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoStatus"
+    },
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_feld (aufgabe_erledigt)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Ordre inversé selon la clé projekte:fix_gros3_1208 (KommTeam.jsx:967) : message puis todo."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:224",
+     "quoi": "geplante Glocke zurückgezogen",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:226",
+     "quoi": "dispo_erinnerung_abgesagt",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Erinnerung absagen",
+   "declencheur": "clic",
+   "id": "dispoteam.erinnerungAbsagen",
+   "titre_de": "Eigene geplante Erinnerung absagen",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:492",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_feld (absagen)"
+    }
+   ],
+   "ecran": "Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Seulement dans l'ancienne fenêtre DispoTeamPanel ; KommTeam (écran Team actuel) n'offre plus « Erinnerung absagen »."
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:238",
+     "quoi": "dispo_empfehlung_als_aufgabe",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "koordination.todoStatusSetzen"
+   ],
+   "bouton": "Als Aufgabe übernehmen",
+   "declencheur": "clic",
+   "id": "dispoteam.empfehlungAlsAufgabe",
+   "titre_de": "Empfehlung (oder Nachricht, Q2) als eigene Aufgabe übernehmen",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:482",
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:483",
+    "src/modules/dispoteam/komm/KommTeam.jsx:880",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoSpeichern"
+    },
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_feld (aufgabe_vermerkt)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü) ; Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (schreiben.koordination) + src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Sous la clé zwilling:q2_konzept_1213 (q2An), tout message reçu peut devenir tâche (nachrichtZurAufgabe)."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "id": "dispoteam.statusSetzen",
+   "titre_de": "Eigenen Dispo-Status setzen oder löschen",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:620",
+    "src/modules/dispoteam/komm/KommRubriken.jsx:247",
+    "src/modules/dispoteam/modern.js:313",
+    "src/modules/dispoteam/modern.js:320",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_status_setzen"
+    },
+    {
+     "art": "kv",
+     "cible": "state:dispoprofiles (DEMO : setDispoProfiles)"
+    }
+   ],
+   "ecran": "Team › Profil (ProfilPanel) src/modules/dispoteam/komm/KommRubriken.jsx:230 ; Dispo-Team-Fenster (MeinStatus) src/modules/dispoteam/components/DispoTeamPanel.jsx:610",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261106150050_dispoteam_status_setzen.sql:27 (dispo_status_setzen : seulement l'entrée de l'appelant)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Dans ProfilPanel le geste part du clic sur une ligne « Info » (Verfügbar, Auf der Baustelle…) ou du bouton « OK » ; « Speichern » est celui de StatusWahl (Moderne.jsx:108)."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:190",
+     "quoi": "Serveur : « Dispo · <Vorname> » an alle nicht stummen Mitglieder (notification_upsert)",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": "src/modules/dispoteam/hooks.js:129",
+     "quoi": "Realtime-Broadcast « gruppe » : die anderen Tabs laden neu (gruppeAnkuendigen)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "dispoteam.gruppeGelesen",
+    "dispoteam.gruppeReagieren",
+    "dispoteam.gruppeNachrichtLoeschen",
+    "dispoteam.nachrichtBearbeiten"
+   ],
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "id": "dispoteam.gruppeSenden",
+   "titre_de": "Nachricht in der Gruppe « Ganzes Team » senden",
+   "appels": [
+    "src/modules/dispoteam/components/DispoGruppe.jsx:72",
+    "src/modules/dispoteam/komm/KommTeam.jsx:840",
+    "src/modules/dispoteam/gruppe.js:196",
+    "src/modules/dispoteam/gruppe.js:228",
+    "src/modules/dispoteam/gruppe.js:234"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_senden"
+    },
+    {
+     "art": "kv",
+     "cible": "demo:dispogruppe (DEMO)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Ganzes Team) ; Dispo-Team-Fenster › Gruppe Dispo (DispoGruppe) src/modules/dispoteam/components/DispoGruppe.jsx:29",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:155 (dispo_gruppe_* : membre du groupe Dispo = compte Dispo actif, auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:190",
+     "quoi": "Serveur : Glocke an alle Mitglieder",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Sprachnachricht aufnehmen",
+   "declencheur": "clic",
+   "id": "dispoteam.gruppeSprachnachricht",
+   "titre_de": "Sprachnachricht im Ganzen Team senden",
+   "appels": [
+    "src/modules/dispoteam/components/DispoGruppe.jsx:80",
+    "src/modules/dispoteam/components/DispoGruppe.jsx:83",
+    "src/modules/dispoteam/komm/KommTeam.jsx:880",
+    "src/modules/dispoteam/komm/kommAudio.js:21",
+    "src/modules/dispoteam/audio/audioSpeichern.js:69",
+    "src/modules/dispoteam/gruppe.js:228",
+    "src/modules/dispoteam/gruppe.js:234"
+   ],
+   "ecrit": [
+    {
+     "art": "datei",
+     "cible": "file:<dateiId>"
+    },
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_senden (art audio)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gruppe Dispo (DispoGruppe) src/modules/dispoteam/components/DispoGruppe.jsx:29",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:155 (dispo_gruppe_* : membre du groupe Dispo = compte Dispo actif, auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "nachricht",
+     "ou": "src/modules/dispoteam/hooks.js:129",
+     "quoi": "Broadcast « gruppe » (die Haken der anderen)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Als gelesen markieren",
+   "declencheur": "chargement",
+   "id": "dispoteam.gruppeGelesen",
+   "titre_de": "Ganzes Team als gelesen vermerken",
+   "appels": [
+    "src/modules/dispoteam/components/DispoGruppe.jsx:57",
+    "src/modules/dispoteam/komm/KommTeam.jsx:800",
+    "src/modules/dispoteam/komm/KommTeam.jsx:989",
+    "src/modules/dispoteam/gruppe.js:207",
+    "src/modules/dispoteam/gruppe.js:228",
+    "src/modules/dispoteam/gruppe.js:235"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_vermerken (gelesen)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057 ; Dispo-Team-Fenster › Gruppe Dispo (DispoGruppe) src/modules/dispoteam/components/DispoGruppe.jsx:29",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:155 (dispo_gruppe_* : membre du groupe Dispo = compte Dispo actif, auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": null,
+   "declencheur": "chargement",
+   "id": "dispoteam.gruppeZustellen",
+   "titre_de": "Zustellung im Ganzen Team vermerken",
+   "appels": [
+    "src/modules/dispoteam/gruppeSpeicher.js:37",
+    "src/modules/dispoteam/gruppe.js:207",
+    "src/modules/dispoteam/gruppe.js:228",
+    "src/modules/dispoteam/gruppe.js:235"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_vermerken (zugestellt)"
+    }
+   ],
+   "ecran": "Kopfleiste (DispoTeamKopf → gruppeLaden) src/modules/dispoteam/components/DispoTeamKopf.jsx:73",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:155 (dispo_gruppe_* : membre du groupe Dispo = compte Dispo actif, auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/gruppe.js:276",
+     "quoi": "Reaktionsglocke an den Autor (ziel dispoTeam gruppe:dispo)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/gruppe.js:277",
+     "quoi": "Reaktionsglocke zurückgezogen",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Reagieren",
+   "declencheur": "clic",
+   "id": "dispoteam.gruppeReagieren",
+   "titre_de": "Auf eine Nachricht im Ganzen Team reagieren",
+   "appels": [
+    "src/modules/dispoteam/components/DispoGruppe.jsx:93",
+    "src/modules/dispoteam/komm/KommTeam.jsx:882",
+    "src/modules/dispoteam/gruppe.js:212",
+    "src/modules/dispoteam/gruppe.js:228",
+    "src/modules/dispoteam/gruppe.js:236"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_reagieren"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Dispo-Team-Fenster › Gruppe Dispo (DispoGruppe) src/modules/dispoteam/components/DispoGruppe.jsx:29",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:155 (dispo_gruppe_* : membre du groupe Dispo = compte Dispo actif, auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Stummschalten",
+   "declencheur": "clic",
+   "id": "dispoteam.gruppeStumm",
+   "titre_de": "Ganzes Team stummschalten / Stummschaltung aufheben",
+   "appels": [
+    "src/modules/dispoteam/components/DispoGruppe.jsx:88",
+    "src/modules/dispoteam/komm/KommTeam.jsx:952",
+    "src/modules/dispoteam/gruppe.js:224",
+    "src/modules/dispoteam/gruppe.js:228",
+    "src/modules/dispoteam/gruppe.js:237"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_stumm_setzen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Kopfmenü) ; Dispo-Team-Fenster › Gruppe Dispo (DispoGruppe) src/modules/dispoteam/components/DispoGruppe.jsx:29",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:155 (dispo_gruppe_* : membre du groupe Dispo = compte Dispo actif, auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Libellés : « Stummschalten » / « Stummschaltung aufheben » (KommTeam), « Gruppe stummschalten » (DispoGruppe)."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Für alle löschen",
+   "declencheur": "clic",
+   "id": "dispoteam.gruppeNachrichtLoeschen",
+   "titre_de": "Eigene Nachricht im Ganzen Team für alle löschen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:894",
+    "src/modules/dispoteam/gruppe.js:223",
+    "src/modules/dispoteam/gruppe.js:228",
+    "src/modules/dispoteam/gruppe.js:238"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_zurueckziehen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:155 (dispo_gruppe_* : membre du groupe Dispo = compte Dispo actif, auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "id": "dispoteam.gruppeProfilSetzen",
+   "titre_de": "Name, Beschreibung und Bild des Ganzen Teams ändern",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:1254",
+    "src/modules/dispoteam/komm/DispoGruppeProfil.jsx:40",
+    "src/modules/dispoteam/gruppe.js:183",
+    "src/modules/dispoteam/gruppe.js:228",
+    "src/modules/dispoteam/gruppe.js:240"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_profil_setzen"
+    }
+   ],
+   "ecran": "Team › Gruppe verwalten (DispoGruppeProfil) src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21",
+   "profil": "teamleiter",
+   "droit": "supabase/migrations/20261109100000_komm12_dispo_gruppe_name_bild.sql:99 (sonder.betriebsregeln ; src/lib/roles.js:1754 BETRIEBSREGELN_ROLLEN)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Als erledigt markieren",
+   "declencheur": "clic",
+   "id": "dispoteam.gruppeErinnerungErledigt",
+   "titre_de": "Erinnerung im Ganzen Team als erledigt markieren",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:963",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:193",
+    "src/modules/dispoteam/gruppe.js:220"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_erledigt_setzen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108260970_dispo_gruppe_erledigt.sql:43 (dispo_gruppe_erledigt_setzen, membre)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261118100000_hotfix_team_alle_glocke_intern.sql:6",
+     "quoi": "Serveur team_alle_glocke_nach (clé glocke:team_alle) : Glocke an konto:/ma: der Mitglieder",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "dispoteam.alleGelesen",
+    "dispoteam.alleReagieren",
+    "dispoteam.alleErledigt",
+    "dispoteam.alleNachrichtLoeschen",
+    "ma.alleLesen"
+   ],
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "id": "dispoteam.alleSenden",
+   "titre_de": "Nachricht an « Alle Mitarbeiter » senden (auch Erinnerung, Dringend, Antwort)",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:847",
+    "src/modules/dispoteam/komm/KommTeam.jsx:849",
+    "src/modules/dispoteam/komm/KommTeam.jsx:850",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:146",
+    "src/modules/dispoteam/kommServer.js:150",
+    "src/modules/dispoteam/kommServer.js:153"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_alle_senden"
+    },
+    {
+     "art": "rpc",
+     "cible": "team_alle_zitat_senden"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Alle Mitarbeiter)",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108260600_team_alle_typisiert.sql:75 (team_alle_senden : team_alle_mitglied)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Le fil est aussi celui de l'app MA (Team) : id ma.alleLesen deviné. La cloche serveur dépend de la clé glocke:team_alle (AUS par défaut)."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Glückwunsch senden",
+   "declencheur": "clic",
+   "id": "dispoteam.alleGratulieren",
+   "titre_de": "Geburtstagsglückwunsch im Fil « Alle Mitarbeiter » senden",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:822",
+    "src/modules/dispoteam/komm/KommTeam.jsx:823",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:150"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_alle_senden"
+    }
+   ],
+   "ecran": "Team › Alle Mitarbeiter › GeburtstagKarte (src/modules/chat/components/GeburtstagKarte.jsx:11)",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108260600_team_alle_typisiert.sql:75 (team_alle_senden : team_alle_mitglied)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Sous la clé chat:glueckwunsch_selbst_1119 le clic remplit seulement la saisie (« Glückwunsch schreiben ») ; l'envoi passe alors par dispoteam.alleSenden."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Als gelesen markieren",
+   "declencheur": "chargement",
+   "id": "dispoteam.alleGelesen",
+   "titre_de": "« Alle Mitarbeiter » als gelesen vermerken",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:804",
+    "src/modules/dispoteam/komm/KommTeam.jsx:986"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_alle_gelesen_setzen (teamServer.alleGelesen)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:135 (team_alle_gelesen_setzen, team_alle_mitglied)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "Aucune cloche au Autor d'Alle (contrairement aux DM/Ganzes Team)",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "Reagieren",
+   "declencheur": "clic",
+   "id": "dispoteam.alleReagieren",
+   "titre_de": "Auf eine Nachricht in « Alle Mitarbeiter » reagieren",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:885",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:186"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_reaktion_setzen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203100_team_reaktionen.sql:82 (team_reaktion_setzen)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Als erledigt markieren",
+   "declencheur": "clic",
+   "id": "dispoteam.alleErledigt",
+   "titre_de": "Erinnerung in « Alle Mitarbeiter » als erledigt markieren (persönlich)",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:962",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:168"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_alle_erledigt_setzen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108260600_team_alle_typisiert.sql:117 (team_alle_erledigt_setzen)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Für alle löschen",
+   "declencheur": "clic",
+   "id": "dispoteam.alleNachrichtLoeschen",
+   "titre_de": "Eigene Nachricht in « Alle Mitarbeiter » für alle löschen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:895"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_alle_zurueckziehen (teamServer.alleZurueckziehen)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:154 (team_alle_zurueckziehen : l'auteur)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": null,
+     "quoi": "journal serveur team.alle.entfernt (cité KommTeam.jsx:902, non vérifié ici)",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": null,
+     "quoi": "L'auteur du message retiré n'est pas prévenu",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "Entfernen",
+   "declencheur": "clic",
+   "id": "dispoteam.alleNachrichtEntfernen",
+   "titre_de": "Fremde Nachricht in « Alle Mitarbeiter » als Leitung entfernen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:909"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "teamServer.alleEntfernen (masque + marque entfernt_von)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
+   "profil": "chefin",
+   "droit": "src/modules/chat/alleEntfernen.js:57 (darfAlleEntfernen : clé chat:alle_entfernen_leitung + sonder.vollzugriff, src/lib/roles.js:833)",
+   "peutAussi": [
+    "master"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "id": "dispoteam.alleProfilSetzen",
+   "titre_de": "Name und Bild von « Alle Mitarbeiter » ändern",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:1257"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "alleProfilRepository.setzen (rpc alle_kanal_profil_setzen)"
+    }
+   ],
+   "ecran": "Team › Gruppe verwalten (DispoGruppeProfil) src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21",
+   "profil": "teamleiter",
+   "droit": "src/modules/chat/alleProfil.js:3 (sonder.betriebsregeln, src/lib/roles.js:1754)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261118120000_hotfix_team_glocke_an_konto.sql:38",
+     "quoi": "Serveur team_gruppe_glocke_nach : Glocke an die Mitglieder",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "dispoteam.teamGruppeBestaetigen",
+    "dispoteam.teamGruppeGelesen"
+   ],
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "id": "dispoteam.teamGruppeSenden",
+   "titre_de": "Nachricht in einer Team-Gruppe senden",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:855"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "gruppenServer.senden (team_gruppen)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Team-Gruppe)",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203200_team_gruppen.sql:190 (team_gruppen : membre du groupe ; serveur juge)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "nachricht",
+     "ou": null,
+     "quoi": "Les membres ajoutés ne reçoivent aucune notification de leur ajout",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "dispoteam.teamGruppeSenden"
+   ],
+   "bouton": "Erstellen",
+   "declencheur": "clic",
+   "id": "dispoteam.teamGruppeAnlegen",
+   "titre_de": "Neue Team-Gruppe anlegen (mit Bild)",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:890",
+    "src/modules/dispoteam/komm/KommTeam.jsx:891",
+    "src/modules/dispoteam/komm/NeueGruppe.jsx:29"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "gruppenServer.anlegen (team_gruppe_anlegen)"
+    },
+    {
+     "art": "repository",
+     "cible": "gruppenServer.bildSetzen"
+    }
+   ],
+   "ecran": "Team › Neue Gruppe (NeueGruppe) src/modules/dispoteam/komm/NeueGruppe.jsx:14",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.chat_gruppen) ; supabase/migrations/20261108203200_team_gruppen.sql:190",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Gruppe verlassen",
+   "declencheur": "clic",
+   "id": "dispoteam.teamGruppeVerlassen",
+   "titre_de": "Team-Gruppe verlassen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:954"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "gruppenServer.verlassen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Kopfmenü)",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203200_team_gruppen.sql:190 (team_gruppen : membre du groupe ; serveur juge)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Für alle löschen",
+   "declencheur": "clic",
+   "id": "dispoteam.teamGruppeNachrichtLoeschen",
+   "titre_de": "Eigene Nachricht in einer Team-Gruppe für alle löschen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:896"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "gruppenServer.zurueckziehen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203200_team_gruppen.sql:190 (team_gruppen : membre du groupe ; serveur juge)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Gelesen und verstanden — bestätigen",
+   "declencheur": "clic",
+   "id": "dispoteam.teamGruppeBestaetigen",
+   "titre_de": "Nachricht mit Lesebestätigung bestätigen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:965"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "gruppenServer.bestaetigen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Team-Gruppe)",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203200_team_gruppen.sql:190 (team_gruppen : membre du groupe ; serveur juge)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Als gelesen markieren",
+   "declencheur": "chargement",
+   "id": "dispoteam.teamGruppeGelesen",
+   "titre_de": "Team-Gruppe als gelesen vermerken",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:652",
+    "src/modules/dispoteam/komm/KommTeam.jsx:991",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:129"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_gruppe_gelesen_setzen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 ; Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108260950_team_gruppen_liste.sql:44 (team_gruppe_gelesen_setzen)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Anheften",
+   "declencheur": "clic",
+   "id": "dispoteam.nachrichtAnheften",
+   "titre_de": "Nachricht im Ganzen Team oder Direktchat anheften / lösen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:956",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:202"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_anheften"
+    },
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_anheften"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)",
+   "profil": "teamleiter",
+   "droit": "src/modules/dispoteam/komm/KommTeam.jsx:956 (rechtOderStandard schreiben.chat_anheften, standard master/chefin/teamleiter) ; supabase/migrations/20261108240000_team_dispo_anheften.sql:226",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "Aucune cloche aux membres du fil pour une nouvelle Umfrage",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "dispoteam.umfrageAbstimmen",
+    "dispoteam.umfrageBeenden"
+   ],
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "id": "dispoteam.umfrageAnlegen",
+   "titre_de": "Umfrage in einem Dispo-Faden erstellen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:959",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:219",
+    "src/modules/dispoteam/komm/KommMenue.jsx:51"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_chat_umfrage_anlegen"
+    }
+   ],
+   "ecran": "Team › Umfrage erstellen (KommMenue.UmfrageNeu) src/modules/dispoteam/komm/KommMenue.jsx:43",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql:119 (dispo_chat_umfrage_anlegen : membre du fil)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": null,
+   "declencheur": "clic",
+   "id": "dispoteam.umfrageAbstimmen",
+   "titre_de": "In einer Umfrage abstimmen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:957",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:233"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_chat_umfrage_abstimmen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql:171",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Le bouton porte le texte de l'option (dynamique)."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Umfrage beenden",
+   "declencheur": "clic",
+   "id": "dispoteam.umfrageBeenden",
+   "titre_de": "Eigene Umfrage beenden",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:958",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:239"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_chat_umfrage_schliessen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql:203",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Zusagen",
+   "declencheur": "clic",
+   "id": "dispoteam.terminZusagen",
+   "titre_de": "Termin im Faden zusagen / Zusage zurückziehen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:960",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:245"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_chat_termin_zusagen"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql:309",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Aucun geste de création de Termin dans cette part (lecture seule ici) : qui crée les Termine (tagesbericht/zielgespraechTermin ?) est hors part."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Änderung speichern",
+   "declencheur": "clic",
+   "id": "dispoteam.nachrichtBearbeiten",
+   "titre_de": "Eigene Nachricht innerhalb 15 Minuten bearbeiten",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:768",
+    "src/modules/dispoteam/komm/nachrichtBearbeiten.js:23",
+    "src/modules/dispoteam/komm/nachrichtBearbeiten.js:63"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_nachricht_bearbeiten"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261109112200_komm12_nachricht_bearbeiten.sql:61 (l'auteur, 15 min)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:53",
+     "quoi": "DM : Glocke an den Empfänger",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261106150100_dispoteam_gruppe.sql:190",
+     "quoi": "Ganzes Team : Glocke serveur",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "id": "dispoteam.weiterleiten",
+   "titre_de": "Nachricht an bis zu fünf Chats weiterleiten",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:936",
+    "src/modules/dispoteam/komm/KommTeam.jsx:937",
+    "src/modules/dispoteam/komm/KommTeam.jsx:938",
+    "src/modules/dispoteam/komm/KommTeam.jsx:941",
+    "src/modules/dispoteam/komm/WeiterleitenDialog.jsx:16",
+    "src/modules/dispoteam/gruppe.js:228",
+    "src/modules/dispoteam/gruppe.js:234",
+    "src/modules/dispoteam/kommServer.js:24",
+    "src/modules/dispoteam/kommServer.js:150",
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_gruppe_senden"
+    },
+    {
+     "art": "rpc",
+     "cible": "team_alle_senden"
+    },
+    {
+     "art": "repository",
+     "cible": "gruppenServer.senden"
+    },
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_senden"
+    }
+   ],
+   "ecran": "Team › Weiterleiten an … (WeiterleitenDialog) src/modules/dispoteam/komm/WeiterleitenDialog.jsx:9",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Stummschalten",
+   "declencheur": "clic",
+   "id": "dispoteam.dmStummSchalten",
+   "titre_de": "Direktchat stummschalten / aufheben",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:953",
+    "src/modules/dispoteam/komm/dmStumm.js:11",
+    "src/modules/dispoteam/komm/dmStumm.js:17",
+    "src/modules/dispoteam/komm/dmStumm.js:21"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_dm_stumm_setzen"
+    },
+    {
+     "art": "kv",
+     "cible": "demo:dispo-dm-stumm (DEMO)"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Kopfmenü)",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108240100_team_dispo_dm_stumm.sql:73 (dispo_dm_stumm_setzen, personnel)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Chat archivieren",
+   "declencheur": "clic",
+   "id": "dispoteam.chatArchivieren",
+   "titre_de": "Chat für mich archivieren / zurückholen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:1023",
+    "src/modules/dispoteam/komm/chatArchiv.js:17",
+    "src/modules/dispoteam/komm/chatArchiv.js:26",
+    "src/modules/dispoteam/komm/chatArchiv.js:32"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_chat_archiv_setzen"
+    },
+    {
+     "art": "kv",
+     "cible": "demo:team-chat-archiv (DEMO)"
+    }
+   ],
+   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261109112000_komm12_chat_archiv.sql:52 (personnel)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Chat anheften",
+   "declencheur": "clic",
+   "id": "dispoteam.chatMerken",
+   "titre_de": "Chat anheften oder zu Favoriten hinzufügen (für mich)",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:1028",
+    "src/modules/dispoteam/komm/chatMerker.js:19",
+    "src/modules/dispoteam/komm/chatMerker.js:62"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_chat_merker_setzen"
+    }
+   ],
+   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261109112300_komm12_chat_merker.sql:40 (personnel, 3 au plus)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Markieren",
+   "declencheur": "clic",
+   "id": "dispoteam.nachrichtMarkieren",
+   "titre_de": "Nachricht markieren / Markierung entfernen",
+   "appels": [
+    "src/modules/dispoteam/komm/MarkierenEintrag.jsx:20",
+    "src/modules/dispoteam/komm/KommRubriken.jsx:174",
+    "src/modules/dispoteam/komm/markiert.js:18",
+    "src/modules/dispoteam/komm/markiert.js:50",
+    "src/modules/dispoteam/komm/markiert.js:57"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_nachricht_markieren"
+    },
+    {
+     "art": "rpc",
+     "cible": "team_nachricht_entmarkieren"
+    }
+   ],
+   "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü) ; Team › Einstellungen › Markierte Nachrichten src/modules/dispoteam/komm/KommRubriken.jsx:167",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108270200_team_markierte_nachrichten.sql:102 (personnel)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/komm/MaFaden.jsx:43",
+     "quoi": "mitteilungNotif an ma:<id> (notificationsRepository.sendeAlle, best-effort)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "ma.nachrichtLesen",
+    "ma.nachrichtAntworten"
+   ],
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "id": "dispoteam.maNachrichtSenden",
+   "titre_de": "Nachricht an einen Mitarbeiter senden (Thema)",
+   "appels": [
+    "src/modules/dispoteam/komm/MaFaden.jsx:40"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs (setMsgs, App.jsx)"
+    }
+   ],
+   "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:21",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1028 (ROLE_TOPICS : thèmes permis du profil) ; setter state:msgs (App.jsx setMsgs)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Ids ma.* devinés (côté app MA, hors part). Profils qui écrivent : ceux qui ont au moins un thème (ROLE_TOPICS)."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Alle als gelesen markieren",
+   "declencheur": "chargement",
+   "id": "dispoteam.maFadenGelesen",
+   "titre_de": "Nachrichten eines Mitarbeiters als gelesen vermerken",
+   "appels": [
+    "src/modules/dispoteam/komm/MaFaden.jsx:29",
+    "src/modules/dispoteam/komm/KommTeam.jsx:996",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1018"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs (rd:true, setMsgs)"
+    }
+   ],
+   "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:21 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1064",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1028 (ROLE_TOPICS) ; setter state:msgs",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Als gelesen markieren",
+   "declencheur": "clic",
+   "id": "dispoteam.baustellenChatGelesen",
+   "titre_de": "Baustellen-Chat als gelesen markieren",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:999"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "chatRepository.alsGelesen"
+    }
+   ],
+   "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:198 (DISPO_ALLOW showroom = vue Team, tous les profils Dispo ; RPC personnelle auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Archivieren",
+   "declencheur": "clic",
+   "id": "dispoteam.postfachArchivieren",
+   "titre_de": "Unterhaltung des Abteilungs-Postfachs archivieren",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:1120"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "chatRepository.archivieren"
+    }
+   ],
+   "ecran": "Team › Anfragen › Detail (AnfrageDetail) src/modules/dispoteam/komm/AnfragenTeam.jsx:49",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Le serveur peut répondre nurAnsicht (seule l'Abteilung archive) — droit exact dans le module chat (hors part)."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261108203000_team_anforderungen.sql:478",
+     "quoi": "Serveur : notification_upsert team_anforderung an die Mitarbeiter ohne Antwort",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "ma.anforderungBeantworten"
+   ],
+   "bouton": "Alle Überfälligen erinnern",
+   "declencheur": "clic",
+   "id": "dispoteam.anforderungenErinnern",
+   "titre_de": "Alle überfälligen Anforderungen erinnern",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:1145"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "anforderungenRepository.erinnern (team_anforderung_erinnern)"
+    }
+   ],
+   "ecran": "Team › Anforderungen (AnforderungenPanel) src/modules/dispoteam/komm/KommRubriken.jsx:321",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108203000_team_anforderungen.sql:456 (team_anforderung_erinnern : team_dispo_konto)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "nachricht",
+     "ou": null,
+     "quoi": "Le donneur de la tâche n'est pas prévenu de la prise en charge",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "Für meine Abteilung übernehmen",
+   "declencheur": "clic",
+   "id": "dispoteam.aufgabeUebernehmen",
+   "titre_de": "Aufgabe für meine Abteilung übernehmen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommRubriken.jsx:145"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoSpeichern (useMeineTodos.todoSpeichern)"
+    }
+   ],
+   "ecran": "Team › Aufgaben (AufgabenPanel) src/modules/dispoteam/komm/KommRubriken.jsx:133",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1567 (schreiben.koordination)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Alle als gelesen markieren",
+   "declencheur": "clic",
+   "id": "dispoteam.mitteilungGelesen",
+   "titre_de": "Mitteilungen (Glocke) als gelesen markieren",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:807",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1125",
+    "src/modules/dispoteam/komm/KommRubriken.jsx:56"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "useNotifications.markGelesen / markAlleGelesen (notifications)"
+    }
+   ],
+   "ecran": "Team › Benachrichtigungen (MitteilungenPanel) src/modules/dispoteam/komm/KommRubriken.jsx:49",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:198 (DISPO_ALLOW showroom = vue Team, tous les profils Dispo ; RPC personnelle auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Aussi automatique à l'ouverture d'un fil qui porte des Mitteilungen (KommTeam.jsx:807, chargement)."
+  },
+  {
+   "signaux": [
+    {
+     "type": "push",
+     "ou": "src/modules/dispoteam/components/TeamPushHinweis.jsx:29",
+     "quoi": "pushProbeSenden : Testnachricht « Benachrichtigungen sind aktiv ✓ »",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Auf diesem Gerät aktivieren ›",
+   "declencheur": "clic",
+   "id": "dispoteam.pushAktivieren",
+   "titre_de": "Push-Benachrichtigungen auf diesem Gerät aktivieren",
+   "appels": [
+    "src/modules/dispoteam/components/TeamPushHinweis.jsx:28",
+    "src/modules/dispoteam/komm/KommTeam.jsx:471"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notifications/push.subscribeToPush (abonnement push)"
+    }
+   ],
+   "ecran": "Team › Bandeau Push (TeamPushHinweis) src/modules/dispoteam/components/TeamPushHinweis.jsx:14 ; Team › Einstellungen src/modules/dispoteam/komm/KommRubriken.jsx:192",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:198 (DISPO_ALLOW showroom = vue Team, tous les profils Dispo ; RPC personnelle auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Benachrichtigungen",
+   "declencheur": "clic",
+   "id": "dispoteam.pushDeaktivieren",
+   "titre_de": "Push-Benachrichtigungen auf diesem Gerät abschalten",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:481"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notifications/push.unsubscribeFromPush"
+    }
+   ],
+   "ecran": "Team › Einstellungen src/modules/dispoteam/komm/KommRubriken.jsx:192",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:198 (DISPO_ALLOW showroom = vue Team, tous les profils Dispo ; RPC personnelle auth.uid())",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "id": "dispoteam.anzeigenameSetzen",
+   "titre_de": "Eigenen Anzeigenamen in Team setzen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommRubriken.jsx:262",
+    "src/modules/dispoteam/komm/teamNamen.js:16",
+    "src/modules/dispoteam/komm/teamNamen.js:62"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_name_setzen (p_profil null = moi)"
+    }
+   ],
+   "ecran": "Team › Profil (ProfilPanel) src/modules/dispoteam/komm/KommRubriken.jsx:230",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261109112500_komm12_team_anzeigename.sql:63 (soi-même)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "nachricht",
+     "ou": null,
+     "quoi": "La personne renommée n'est pas prévenue",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "id": "dispoteam.anzeigenameFuerAndere",
+   "titre_de": "Anzeigenamen eines anderen Dispo-Kontos setzen",
+   "appels": [
+    "src/modules/dispoteam/komm/KommRubriken.jsx:262",
+    "src/modules/dispoteam/komm/teamNamen.js:16",
+    "src/modules/dispoteam/komm/teamNamen.js:62"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_name_setzen (p_profil = autre)"
+    }
+   ],
+   "ecran": "Team › Profil › Namen der Disposition src/modules/dispoteam/komm/KommRubriken.jsx:293",
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261109112500_komm12_team_anzeigename.sql:78 (sonder.vollzugriff) ; src/modules/dispoteam/komm/KommRubriken.jsx:254",
+   "peutAussi": [
+    "master"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "Aucun Prüfer n'est prévenu qu'une correction attend (file « Zu prüfen » visible seulement en ouvrant les Aktionen de ce Mitarbeiter)",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "dispoteam.checkinKorrekturUebernehmen",
+    "dispoteam.checkinKorrekturVerwerfen"
+   ],
+   "bouton": "Zur Prüfung senden",
+   "declencheur": "clic",
+   "id": "dispoteam.checkinKorrigieren",
+   "titre_de": "Check-in-Korrektur zur Prüfung vorschlagen (vier Augen)",
+   "appels": [
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:43",
+    "src/modules/dispoteam/komm/postfachAktionen.js:30",
+    "src/modules/dispoteam/komm/postfachAktionen.js:64"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_checkin_korrigieren"
+    }
+   ],
+   "ecran": "Team › Postfach › Aktionen (PostfachAktionen) src/modules/dispoteam/komm/PostfachAktionen.jsx:18",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:209 (durchfuehrung.write ou zeitbefund.write)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master",
+    "lohn",
+    "lnb"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/komm/checkinKorrekturGlocke.js:55",
+     "quoi": "« Dein Check-in wurde korrigiert » an ma:<id> (clé zeit:checkin_korrektur_glocke_1121, AUS par défaut)",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": null,
+     "quoi": "L'auteur de la correction n'est pas prévenu de la décision",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "Übernehmen",
+   "declencheur": "clic",
+   "id": "dispoteam.checkinKorrekturUebernehmen",
+   "titre_de": "Check-in-Korrektur übernehmen (Prüfer)",
+   "appels": [
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:82",
+    "src/modules/dispoteam/komm/checkinKorrekturGlocke.js:62",
+    "src/modules/dispoteam/komm/postfachAktionen.js:30",
+    "src/modules/dispoteam/komm/postfachAktionen.js:89"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_checkin_pruefung_entscheiden (uebernommen)"
+    }
+   ],
+   "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77",
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:222 (Prüfer : schreiben.verwaltung ou lohn.write ; jamais l'auteur)",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "lohn"
+   ],
+   "doutes": "Le droit serveur accepte lohn.write : le geste corrige un temps de check-in (durchfuehrung), pas la paie elle-même ; gardé ici."
+  },
+  {
+   "signaux": [
+    {
+     "type": "nachricht",
+     "ou": null,
+     "quoi": "L'auteur de la correction n'est pas prévenu du rejet",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "Verwerfen",
+   "declencheur": "clic",
+   "id": "dispoteam.checkinKorrekturVerwerfen",
+   "titre_de": "Check-in-Korrektur verwerfen (Prüfer)",
+   "appels": [
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:81",
+    "src/modules/dispoteam/komm/postfachAktionen.js:30",
+    "src/modules/dispoteam/komm/postfachAktionen.js:89"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_checkin_pruefung_entscheiden (verworfen)"
+    }
+   ],
+   "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77",
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:222 (Prüfer : schreiben.verwaltung ou lohn.write ; jamais l'auteur)",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "lohn"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/dispoteam/komm/schulungZuweisungGlocke.js:47",
+     "quoi": "« Schulung zugewiesen » an ma:<id> (clé schulung:zuweisung_glocke_1121, AUS par défaut)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "dispoteam.schulungArchivieren"
+   ],
+   "bouton": "Zuweisen",
+   "declencheur": "clic",
+   "id": "dispoteam.schulungZuweisen",
+   "titre_de": "Schulung einem Mitarbeiter zuweisen",
+   "appels": [
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:47",
+    "src/modules/dispoteam/komm/postfachAktionen.js:30",
+    "src/modules/dispoteam/komm/postfachAktionen.js:104"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_schulung_zuweisen"
+    }
+   ],
+   "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84",
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:658 (schulungen.write ; vue schulungen src/lib/roles.js:339)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "doutes": "peutAussi approximatif : schulungen.write n'est pas dans SCHREIB_BEREICHE (policy 20260718400000:867) ; déduit de la vue « schulungen »."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Archivieren",
+   "declencheur": "clic",
+   "id": "dispoteam.schulungArchivieren",
+   "titre_de": "Zugewiesene Schulung archivieren",
+   "appels": [
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:90",
+    "src/modules/dispoteam/komm/postfachAktionen.js:30",
+    "src/modules/dispoteam/komm/postfachAktionen.js:110"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_schulung_archivieren"
+    }
+   ],
+   "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84",
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261108270100_team_postfach_aktionen.sql:695 (schulungen.write)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ]
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dispoteam/nachrichtenRepository.js:128",
+     "quoi": "dispo_nachrichten_uebernommen (Zahlen)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": null,
+   "declencheur": "geste:app.dispoMsgsSetzen",
+   "id": "dispoteam.nachrichtenUebernehmen",
+   "titre_de": "Showroom-/Nachrichtenliste ins Dispo-Magazin übernehmen (setDispoMsgs)",
+   "appels": [
+    "src/modules/dispoteam/nachrichtenRepository.js:76",
+    "src/modules/dispoteam/nachrichtenRepository.js:278"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_nachricht_* (rpcAusDiff)"
+    },
+    {
+     "art": "repository",
+     "cible": "dispoNachrichtenRepository.uebernehmen"
+    }
+   ],
+   "ecran": "App.jsx setDispoMsgs (src/legacy/App.jsx:2208)",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (schreiben.nachrichten, garde torWache(\"nachrichten\") src/modules/dispoteam/nachrichtenRepository.js:256)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "doutes": "Chemin d'écriture appelé par App.jsx (MsgsView l. 18157/18203 via setDispoMsgs) ; le geste d'écran est dans la part app. Id app.dispoMsgsSetzen deviné."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D1.dispoteam.direktnachricht",
+   "titre_de": "Direktnachricht schreiben und Zustellung",
+   "schritte": [
+    {
+     "geste": "dispoteam.direktnachrichtSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.sprachnachrichtDirekt",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.direktnachrichtZuruecknehmen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)"
+    }
+   ],
+   "weiter": [
+    "D1.dispoteam.direktnachrichtEmpfangen"
+   ]
+  },
+  {
+   "id": "D1.dispoteam.direktnachrichtEmpfangen",
+   "titre_de": "Direktnachricht empfangen, lesen, beantworten",
+   "schritte": [
+    {
+     "geste": "dispoteam.direktnachrichtZustellen",
+     "profil": "einsatzleiter",
+     "ecran": "Kopfleiste Dispo-Team (DispoTeamKopf) src/modules/dispoteam/components/DispoTeamKopf.jsx:24"
+    },
+    {
+     "geste": "dispoteam.direktnachrichtGelesen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.reagierenDirekt",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "teile": [
+      [
+       "dispoteam.reagierenDirekt"
+      ],
+      [
+       "dispoteam.frageBeantworten"
+      ],
+      [
+       "dispoteam.empfehlungAlsAufgabe"
+      ]
+     ]
+    },
+    {
+     "geste": "dispoteam.frageBeantworten",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.empfehlungAlsAufgabe",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.aufgabeGeben",
+   "titre_de": "Aufgabe per Direktnachricht geben",
+   "schritte": [
+    {
+     "geste": "dispoteam.aufgabeGeben",
+     "profil": "teamleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "frist": "faellig (KommTeam.jsx:863 : due → T23:59 ; DispoTeamPanel.jsx:441)"
+    }
+   ],
+   "weiter": [
+    "D1.dispoteam.aufgabeErledigen"
+   ]
+  },
+  {
+   "id": "D1.dispoteam.aufgabeErledigen",
+   "titre_de": "Erhaltene Aufgabe erledigen",
+   "schritte": [
+    {
+     "geste": "dispoteam.direktnachrichtGelesen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.aufgabeErledigtDirekt",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.erinnerung",
+   "titre_de": "Erinnerung planen und absagen",
+   "schritte": [
+    {
+     "geste": "dispoteam.direktnachrichtSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "frist": "sichtbarAb (KommTeam.jsx:865 erinnerungAb ; DispoTeamPanel.jsx:443, défaut 08:00)"
+    },
+    {
+     "geste": "dispoteam.erinnerungAbsagen",
+     "profil": "einsatzleiter",
+     "ecran": "Dispo-Team-Fenster › Gespräch (DispoTeamPanel.Gespraech) src/modules/dispoteam/components/DispoTeamPanel.jsx:313"
+    }
+   ],
+   "weiter": [
+    "D1.dispoteam.direktnachrichtEmpfangen"
+   ]
+  },
+  {
+   "id": "D1.dispoteam.ganzesTeam",
+   "titre_de": "Gruppe « Ganzes Team » : schreiben, lesen, reagieren",
+   "schritte": [
+    {
+     "geste": "dispoteam.gruppeZustellen",
+     "profil": "einsatzleiter",
+     "ecran": "Kopfleiste (DispoTeamKopf → gruppeLaden) src/modules/dispoteam/components/DispoTeamKopf.jsx:73"
+    },
+    {
+     "geste": "dispoteam.gruppeGelesen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.gruppeSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Ganzes Team)",
+     "teile": [
+      [
+       "dispoteam.gruppeSenden"
+      ],
+      [
+       "dispoteam.gruppeSprachnachricht"
+      ]
+     ]
+    },
+    {
+     "geste": "dispoteam.gruppeSprachnachricht",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.gruppeReagieren",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.nachrichtBearbeiten",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73",
+     "frist": "15 Minuten (nachrichtBearbeiten.js:14 FRIST_MS)"
+    },
+    {
+     "geste": "dispoteam.gruppeNachrichtLoeschen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)"
+    },
+    {
+     "geste": "dispoteam.gruppeErinnerungErledigt",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.gruppeStumm",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Kopfmenü)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.gruppeVerwalten",
+   "titre_de": "Ganzes Team / Alle Mitarbeiter verwalten (Name, Bild)",
+   "schritte": [
+    {
+     "geste": "dispoteam.gruppeProfilSetzen",
+     "profil": "teamleiter",
+     "ecran": "Team › Gruppe verwalten (DispoGruppeProfil) src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21"
+    },
+    {
+     "geste": "dispoteam.alleProfilSetzen",
+     "profil": "teamleiter",
+     "ecran": "Team › Gruppe verwalten (DispoGruppeProfil) src/modules/dispoteam/komm/DispoGruppeProfil.jsx:21"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.alleMitarbeiter",
+   "titre_de": "Fil « Alle Mitarbeiter »",
+   "schritte": [
+    {
+     "geste": "dispoteam.alleGelesen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.alleSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Alle Mitarbeiter)",
+     "frist": "Erinnerung : frist (KommTeam.jsx:848 faelligAus)"
+    },
+    {
+     "geste": "dispoteam.alleGratulieren",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Alle Mitarbeiter › GeburtstagKarte (src/modules/chat/components/GeburtstagKarte.jsx:11)"
+    },
+    {
+     "geste": "dispoteam.alleReagieren",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.alleErledigt",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.alleNachrichtLoeschen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)"
+    }
+   ],
+   "weiter": [
+    "D1.dispoteam.alleModeration"
+   ]
+  },
+  {
+   "id": "D1.dispoteam.alleModeration",
+   "titre_de": "Leitung entfernt Nachricht aus « Alle Mitarbeiter »",
+   "schritte": [
+    {
+     "geste": "dispoteam.alleNachrichtEntfernen",
+     "profil": "chefin",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.teamGruppe",
+   "titre_de": "Team-Gruppe anlegen und nutzen",
+   "schritte": [
+    {
+     "geste": "dispoteam.teamGruppeAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Neue Gruppe (NeueGruppe) src/modules/dispoteam/komm/NeueGruppe.jsx:14"
+    },
+    {
+     "geste": "dispoteam.teamGruppeSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Team-Gruppe)"
+    },
+    {
+     "geste": "dispoteam.teamGruppeGelesen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.teamGruppeBestaetigen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Team-Gruppe)"
+    },
+    {
+     "geste": "dispoteam.teamGruppeNachrichtLoeschen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)"
+    },
+    {
+     "geste": "dispoteam.teamGruppeVerlassen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Kopfmenü)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.anheften",
+   "titre_de": "Nachricht anheften",
+   "schritte": [
+    {
+     "geste": "dispoteam.nachrichtAnheften",
+     "profil": "teamleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.umfrage",
+   "titre_de": "Umfrage und Termin im Faden",
+   "schritte": [
+    {
+     "geste": "dispoteam.umfrageAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Umfrage erstellen (KommMenue.UmfrageNeu) src/modules/dispoteam/komm/KommMenue.jsx:43"
+    },
+    {
+     "geste": "dispoteam.umfrageAbstimmen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.umfrageBeenden",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    },
+    {
+     "geste": "dispoteam.terminZusagen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.chatOrdnen",
+   "titre_de": "Chats ordnen (persönlich)",
+   "schritte": [
+    {
+     "geste": "dispoteam.chatArchivieren",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057"
+    },
+    {
+     "geste": "dispoteam.chatMerken",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057"
+    },
+    {
+     "geste": "dispoteam.dmStummSchalten",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Kopfmenü)"
+    },
+    {
+     "geste": "dispoteam.nachrichtMarkieren",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Gespräch (KommTeam.Gespraech) src/modules/dispoteam/komm/KommTeam.jsx:73 (Nachrichtenmenü)"
+    },
+    {
+     "geste": "dispoteam.baustellenChatGelesen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Chat-Menü src/modules/dispoteam/komm/KommTeam.jsx:1057"
+    },
+    {
+     "geste": "dispoteam.mitteilungGelesen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Benachrichtigungen (MitteilungenPanel) src/modules/dispoteam/komm/KommRubriken.jsx:49"
+    },
+    {
+     "geste": "dispoteam.weiterleiten",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Weiterleiten an … (WeiterleitenDialog) src/modules/dispoteam/komm/WeiterleitenDialog.jsx:9"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.profil",
+   "titre_de": "Eigenes Team-Profil und Gerät",
+   "schritte": [
+    {
+     "geste": "dispoteam.statusSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Profil (ProfilPanel) src/modules/dispoteam/komm/KommRubriken.jsx:230"
+    },
+    {
+     "geste": "dispoteam.anzeigenameSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Profil (ProfilPanel) src/modules/dispoteam/komm/KommRubriken.jsx:230"
+    },
+    {
+     "geste": "dispoteam.pushAktivieren",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Bandeau Push (TeamPushHinweis) src/modules/dispoteam/components/TeamPushHinweis.jsx:14"
+    },
+    {
+     "geste": "dispoteam.pushDeaktivieren",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Einstellungen src/modules/dispoteam/komm/KommRubriken.jsx:192"
+    }
+   ],
+   "weiter": [
+    "D1.dispoteam.namenVerwalten"
+   ]
+  },
+  {
+   "id": "D1.dispoteam.namenVerwalten",
+   "titre_de": "Namen der Disposition verwalten",
+   "schritte": [
+    {
+     "geste": "dispoteam.anzeigenameFuerAndere",
+     "profil": "chefin",
+     "ecran": "Team › Profil › Namen der Disposition src/modules/dispoteam/komm/KommRubriken.jsx:293"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.mitarbeiterFaden",
+   "titre_de": "Mitarbeiter anschreiben",
+   "schritte": [
+    {
+     "geste": "dispoteam.maFadenGelesen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:21"
+    },
+    {
+     "geste": "dispoteam.maNachrichtSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:21"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.anfragen",
+   "titre_de": "Anfragen, Anforderungen und Aufgaben aus Team",
+   "schritte": [
+    {
+     "geste": "dispoteam.postfachArchivieren",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Anfragen › Detail (AnfrageDetail) src/modules/dispoteam/komm/AnfragenTeam.jsx:49"
+    },
+    {
+     "geste": "dispoteam.anforderungenErinnern",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Anforderungen (AnforderungenPanel) src/modules/dispoteam/komm/KommRubriken.jsx:321"
+    },
+    {
+     "geste": "dispoteam.aufgabeUebernehmen",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Aufgaben (AufgabenPanel) src/modules/dispoteam/komm/KommRubriken.jsx:133"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.checkinKorrektur",
+   "titre_de": "Check-in-Korrektur vorschlagen",
+   "schritte": [
+    {
+     "geste": "dispoteam.checkinKorrigieren",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Postfach › Aktionen (PostfachAktionen) src/modules/dispoteam/komm/PostfachAktionen.jsx:18"
+    }
+   ],
+   "weiter": [
+    "D1.dispoteam.checkinPruefung"
+   ]
+  },
+  {
+   "id": "D1.dispoteam.checkinPruefung",
+   "titre_de": "Check-in-Korrektur prüfen (anderer Prüfer)",
+   "schritte": [
+    {
+     "geste": "dispoteam.checkinKorrekturUebernehmen",
+     "profil": "verwaltung",
+     "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77",
+     "teile": [
+      [
+       "dispoteam.checkinKorrekturUebernehmen"
+      ],
+      [
+       "dispoteam.checkinKorrekturVerwerfen"
+      ]
+     ]
+    },
+    {
+     "geste": "dispoteam.checkinKorrekturVerwerfen",
+     "profil": "verwaltung",
+     "ecran": "Team › Postfach › Aktionen › Zu prüfen src/modules/dispoteam/komm/PostfachAktionen.jsx:77"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.schulung",
+   "titre_de": "Schulung zuweisen und archivieren",
+   "schritte": [
+    {
+     "geste": "dispoteam.schulungZuweisen",
+     "profil": "verwaltung",
+     "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84"
+    },
+    {
+     "geste": "dispoteam.schulungArchivieren",
+     "profil": "verwaltung",
+     "ecran": "Team › Postfach › Aktionen › Schulungen src/modules/dispoteam/komm/PostfachAktionen.jsx:84"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.dispoteam.showroomUebernahme",
+   "titre_de": "Nachrichten aus App.jsx übernehmen",
+   "schritte": [
+    {
+     "geste": "dispoteam.nachrichtenUebernehmen",
+     "profil": "einsatzleiter",
+     "ecran": "App.jsx setDispoMsgs (src/legacy/App.jsx:2208)"
+    }
+   ],
+   "weiter": []
+  }
+ ],
+ "techniques": [
+  {
+   "id": "dispoteam.praesenzKanal",
+   "appels": [
+    "src/modules/dispoteam/hooks.js:103",
+    "src/modules/dispoteam/hooks.js:104",
+    "src/modules/dispoteam/hooks.js:128",
+    "src/modules/dispoteam/hooks.js:130",
+    "src/modules/dispoteam/hooks.js:161"
+   ],
+   "raison": "Présence Realtime éphémère (track/untrack, broadcast « schreibt ») — rien n'est stocké (hooks.js:2-11)."
+  },
+  {
+   "id": "dispoteam.emojiZuletzt",
+   "appels": [
+    "src/modules/dispoteam/emojiTabelle.js:61"
+   ],
+   "raison": "Préférence d'affichage : emojis récents (localStorage)."
+  },
+  {
+   "id": "dispoteam.ungelesenMarke",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:434",
+    "src/modules/dispoteam/komm/KommTeam.jsx:458"
+   ],
+   "raison": "« Als ungelesen markieren » : marque locale à l'appareil (localStorage), aucune écriture serveur."
+  },
+  {
+   "id": "dispoteam.chatHintergrund",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:527",
+    "src/modules/dispoteam/komm/KommTeam.jsx:528"
+   ],
+   "raison": "Préférence d'affichage : fond du chat (localStorage)."
+  },
+  {
+   "id": "dispoteam.entwurf",
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:77"
+   ],
+   "raison": "Brouillon local par chat (Map en mémoire)."
+  },
+  {
+   "id": "dispoteam.kopfZu",
+   "appels": [
+    "src/modules/dispoteam/komm/kommAnsicht.js:55"
+   ],
+   "raison": "Préférence d'affichage : bloc du haut replié (localStorage)."
+  },
+  {
+   "id": "dispoteam.reaktionenGesehen",
+   "appels": [
+    "src/modules/dispoteam/modern.js:285",
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:652"
+   ],
+   "raison": "Marques de réactions vues, cet appareil (localStorage)."
+  },
+  {
+   "id": "dispoteam.teamBuendel",
+   "appels": [
+    "src/modules/dispoteam/teamBuendel.js:153"
+   ],
+   "raison": "Regroupeur de lectures RPC (enveloppe supabase.rest.fetch), lecture seule."
+  },
+  {
+   "id": "dispoteam.aufgabeAbgelehnt",
+   "appels": [
+    "src/modules/dispoteam/nachrichtenRepository.js:230"
+   ],
+   "raison": "Journal (Verlauf) seul, aucun appelant dans le code (dispoNachrichtenRepository.aufgabeAbgelehnt)."
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/dispoteam/audio/wiedergabe.js:48",
+    "src/modules/dispoteam/audio/wiedergabe.js:51"
+   ],
+   "raison": "Map/WeakMap.delete du lecteur audio (mémoire)."
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/bearbeitung.js:119",
+    "src/modules/dispoteam/bearbeitung.js:133",
+    "src/modules/dispoteam/bearbeitung.js:151",
+    "src/modules/dispoteam/bearbeitung.js:190",
+    "src/modules/dispoteam/bearbeitung.js:200"
+   ],
+   "raison": "Set/Map.delete de « bearbeitet gerade » (mémoire du tab, rien n'est écrit)."
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:373",
+    "src/modules/dispoteam/komm/KommTeam.jsx:795"
+   ],
+   "raison": "Set.delete de la ref « markiert » après un échec (mémoire)."
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/gruppeSpeicher.js:19",
+    "src/modules/dispoteam/praesenzSpeicher.js:22",
+    "src/modules/dispoteam/praesenzSpeicher.js:54",
+    "src/modules/dispoteam/praesenzSpeicher.js:62",
+    "src/modules/dispoteam/hooks.js:193"
+   ],
+   "raison": "Désabonnement d'écouteurs / minuterie (Set/Map.delete)."
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/hooks.js:170"
+   ],
+   "raison": "WARTESCHLANGE.delete / wsHoerer.delete : file locale en mémoire."
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/komm/NeueGruppe.jsx:24",
+    "src/modules/dispoteam/komm/WeiterleitenDialog.jsx:15"
+   ],
+   "raison": "Set.delete d'une sélection d'écran (état React)."
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/komm/chatMerker.js:46",
+    "src/modules/dispoteam/komm/markiert.js:115"
+   ],
+   "raison": "Map/Set.delete en mémoire du tab (démo / état connu), l'écriture réelle est ailleurs dans le geste."
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/komm/langDruck.js:8"
+   ],
+   "raison": "Map.delete d'une minuterie d'appui long."
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/kontenLeser.js:15"
+   ],
+   "raison": "Lecture RPC dispo_team_konten."
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:508"
+   ],
+   "raison": "Lecture chatRepository.nachrichten (useQueries)."
+  }
+ ],
+ "ecrans": [
+  {
+   "ecran": "Team (KommTeam)",
+   "ou": "src/modules/dispoteam/komm/KommTeam.jsx:436",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "ecran": "Kopfleiste Dispo-Team (DispoTeamKopf)",
+   "ou": "src/modules/dispoteam/components/DispoTeamKopf.jsx:24",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "ecran": "Dispo-Team-Fenster (DispoTeamPanel)",
+   "ou": "src/modules/dispoteam/components/DispoTeamPanel.jsx:635",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "ecran": "Gruppe Dispo (DispoGruppe)",
+   "ou": "src/modules/dispoteam/components/DispoGruppe.jsx:29",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "ecran": "Leiste Team online (DispoTeamLeiste)",
+   "ou": "src/modules/dispoteam/components/DispoTeamLeiste.jsx:16",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "ecran": "Mitarbeiter-Faden (MaFaden)",
+   "ou": "src/modules/dispoteam/komm/MaFaden.jsx:21",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "ecran": "Postfach-Aktionen (PostfachAktionen)",
+   "ou": "src/modules/dispoteam/komm/PostfachAktionen.jsx:18",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  },
+  {
+   "ecran": "Team-Rubriken (KommRubriken : Aufgaben, Anforderungen, Profil, Einstellungen, Mitteilungen)",
+   "ou": "src/modules/dispoteam/komm/KommRubriken.jsx:1",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ]
+  }
+ ],
+ "doutes": [
+  "Profil par défaut « einsatzleiter » : la vue Team (showroom) et schreiben.nachrichten sont ouvertes à TOUS les profils Dispo (DISPO_ALLOW, roles.js:1556) — aucun profil métier plus spécifique ; App.jsx:6136 passe nurLesen={false} en dur (le droit d'écrire dans Team n'est pas tranché).",
+  "KommTeam propose « Aufgabe » à tout profil (KommTeam.jsx:690) alors que seuls chefin/teamleiter/master peuvent en donner (logic.js:55) : le message part, la tâche échoue (toast).",
+  "« Erinnerung absagen » n'existe plus dans l'écran Team actuel (seulement DispoTeamPanel, fenêtre quasi morte depuis go → Team).",
+  "Plusieurs gestes n'avertissent personne alors qu'un autre profil doit agir (correction de check-in à prüfen, décision du Prüfer, Aufgabe erledigt pour le Geber, Umfrage neuve, membres ajoutés à un groupe) — signaux devrait:true.",
+  "Les cloches d'Alle et des groupes Team, de la correction de check-in et de la Schulung sont derrière des clés AUS par défaut (glocke:team_alle, zeit:checkin_korrektur_glocke_1121, schulung:zuweisung_glocke_1121).",
+  "checkinKorrekturUebernehmen : le droit serveur accepte lohn.write ; classé ici (correction de temps de check-in), pas en paie.",
+  "Les écritures DEMO (sSet demo:*) sont rangées dans le geste réel correspondant."
+ ]
+}

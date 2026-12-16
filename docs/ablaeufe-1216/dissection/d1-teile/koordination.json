@@ -1,0 +1,2504 @@
+{
+  "teil": "koordination",
+  "gestes": [
+    {
+      "id": "koordination.aufgabeZuweisen",
+      "titre_de": "Aufgabe an eine Abteilung zuweisen",
+      "appels": [
+        "src/modules/koordination/hooks.js:89",
+        "src/modules/koordination/repository.js:397",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:998",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:530",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:601",
+        "src/modules/koordination/components/GfCockpit.jsx:378"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoSpeichern"
+        },
+        {
+          "art": "datei",
+          "cible": "file:todo-<id> (Anhang, lib/files.js saveFile)"
+        }
+      ],
+      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeFormular (src/modules/koordination/components/TeamleiterBereich.jsx:523) ; GfCockpit › ZahlenCockpit › ZuweisenBox (src/modules/koordination/components/GfCockpit.jsx:367)",
+      "bouton": "Zuweisen",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.organisationVorschlagen",
+        "koordination.aufgabeStatusSetzen",
+        "koordination.aufgabeKommentieren",
+        "koordination.aufgabeLoeschen",
+        "koordination.aufgabeEskalationMelden"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen, qm exclu) + src/modules/koordination/repository.js:270 (garde GF-03)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:421",
+          "quoi": "aufgabeZugewiesenNotif an die Abteilung (besitzerRolle)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:422",
+          "quoi": "Neuzuweisung: Glocke an neue Abteilung, alte Glocke zurückgezogen",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:410",
+          "quoi": "aufgabe_angelegt / aufgabe_geaendert",
+          "devrait": false
+        }
+      ],
+      "doutes": "Vue todosall ouverte aussi à einsatzleiter et qm (DISPO_ALLOW) ; qm bloqué par darfAufgabeZuweisen. Le Anhang (saveFile) est écrit AVANT l'envoi : un formulaire abandonné laisse un file:todo-* orphelin."
+    },
+    {
+      "id": "koordination.aufgabeUnteraufgabeSetzen",
+      "titre_de": "Unteraufgabe hinzufügen / abhaken",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:736",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:795",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:879",
+        "src/modules/koordination/hooks.js:89",
+        "src/modules/koordination/repository.js:397"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoSpeichern"
+        }
+      ],
+      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+      "bouton": "+ Unteraufgabe",
+      "declencheur": "saisie",
+      "suivants": [],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:410",
+          "quoi": "aufgabe_geaendert",
+          "devrait": false
+        }
+      ],
+      "doutes": "Aucune garde de rôle à l'écran : quiconque voit la ligne coche les sous-tâches d'une autre Abteilung."
+    },
+    {
+      "id": "koordination.aufgabeAnhangHinzufuegen",
+      "titre_de": "Anhang an eine bestehende Aufgabe hängen",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:893",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:894",
+        "src/modules/koordination/hooks.js:89",
+        "src/modules/koordination/repository.js:397"
+      ],
+      "ecrit": [
+        {
+          "art": "datei",
+          "cible": "file:todo-<id>"
+        },
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoSpeichern"
+        }
+      ],
+      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+      "bouton": "📎 Anhang",
+      "declencheur": "saisie",
+      "suivants": [],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:410",
+          "quoi": "aufgabe_geaendert",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": null,
+          "quoi": "le porteur (besitzerRolle) n'apprend pas qu'une pièce a été ajoutée",
+          "devrait": true
+        }
+      ]
+    },
+    {
+      "id": "koordination.aufgabeStatusSetzen",
+      "titre_de": "Status einer Aufgabe setzen (In Bearbeitung / Weiter / Erledigt / Wieder öffnen / Stornieren)",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:713",
+        "src/modules/koordination/hooks.js:98",
+        "src/modules/koordination/repository.js:529"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoStatus"
+        }
+      ],
+      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+      "bouton": "✓ Erledigt",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.aufgabePruefen",
+        "koordination.aufgabeUnzureichend"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/todo/aufgabe.js (aufgabeStatusFehler, appelé src/modules/koordination/repository.js:479)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:580",
+          "quoi": "erledigt → aufgabeRueckmeldungNotif an den Poseur (bitte prüfen)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:588",
+          "quoi": "Wiederöffnen einer stornierten/verworfenen Aufgabe → aufgabeWiedergeoeffnetNotifs",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:592",
+          "quoi": "Wiederöffnen einer geprüften Aufgabe → aufgabePruefungAufgehobenNotif",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:594",
+          "quoi": "Rückmeldungs-Glocke zurückgezogen wenn nicht erledigt",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:600",
+          "quoi": "Erinnerung und Zuweisungs-Glocke zurückgezogen bei Abschluss",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:546",
+          "quoi": "aufgabe_status_geaendert",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": null,
+          "quoi": "Stornieren durch den Poseur: die tragende Abteilung wird nicht benachrichtigt",
+          "devrait": true
+        }
+      ],
+      "doutes": "Boutons « In Bearbeitung », « Weiter », « Erledigt », « Wieder öffnen », « Ja, stornieren » partagent la même porte ; la rolle n'est nommée que pour geprueft/unzureichend (T:711), donc la garde de rôle dort pour les autres statuts. Wiederöffnen d'un état final exige GF/Admin (aufgabeStatusFehler)."
+    },
+    {
+      "id": "koordination.aufgabeBlockieren",
+      "titre_de": "Aufgabe mit Grund blockieren",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:732",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:713",
+        "src/modules/koordination/hooks.js:98",
+        "src/modules/koordination/repository.js:529"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoStatus"
+        }
+      ],
+      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+      "bouton": "⛔ Blockiert",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.aufgabeStatusSetzen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:546",
+          "quoi": "aufgabe_blockiert mit Grund",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": null,
+          "quoi": "weder Poseur noch Porteur werden über die Blockade benachrichtigt (kein melde für blockiert)",
+          "devrait": true
+        }
+      ],
+      "doutes": "Boîte frage okLabel « Blockieren »."
+    },
+    {
+      "id": "koordination.aufgabePruefen",
+      "titre_de": "Erledigte Aufgabe abschließen (geprüft)",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:832",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:839",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:713",
+        "src/modules/koordination/hooks.js:98",
+        "src/modules/koordination/repository.js:529"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoStatus"
+        }
+      ],
+      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+      "bouton": "✓ Abschließen (geprüft)",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.aufgabePruefungAufheben"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen : poseur ou chefin/master)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:583",
+          "quoi": "aufgabeUrteilNotif an die Abteilung (geprüft)",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:600",
+          "quoi": "Erinnerung + Zuweisungs-Glocke zurückgezogen",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:546",
+          "quoi": "aufgabe_status_geaendert → geprueft",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "koordination.aufgabeUnzureichend",
+      "titre_de": "Aufgabe als unzureichend zurückgeben",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:725",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:713",
+        "src/modules/koordination/hooks.js:98",
+        "src/modules/koordination/repository.js:529"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoStatus"
+        }
+      ],
+      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+      "bouton": "↩ Unzureichend",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.aufgabeStatusSetzen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:583",
+          "quoi": "aufgabeUrteilNotif an die Abteilung mit Nachbesserung",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:546",
+          "quoi": "aufgabe_unzureichend mit Grund",
+          "devrait": false
+        }
+      ],
+      "doutes": "Boîte frage okLabel « Zurückgeben »."
+    },
+    {
+      "id": "koordination.aufgabePruefungAufheben",
+      "titre_de": "Endabnahme einer Aufgabe aufheben",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:689",
+        "src/modules/koordination/hooks.js:103",
+        "src/modules/koordination/repository.js:775"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoPruefungAufheben"
+        }
+      ],
+      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+      "bouton": "Ja, Prüfung aufheben",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.aufgabePruefen",
+        "koordination.aufgabeStatusSetzen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2048 (darfPruefungAufheben : sonder.pruefung_aufheben teamleiter/master, koordination_ueber)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:785",
+          "quoi": "aufgabePruefungAufgehobenNotif an die Abteilung",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:776",
+          "quoi": "aufgabe_pruefung_aufgehoben",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "koordination.aufgabeKommentieren",
+      "titre_de": "Kommentar zu einer Aufgabe schreiben",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:925",
+        "src/modules/koordination/hooks.js:104",
+        "src/modules/koordination/repository.js:852"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoNachricht"
+        }
+      ],
+      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+      "bouton": null,
+      "declencheur": "saisie",
+      "suivants": [],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "lohn",
+        "material",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:863",
+          "quoi": "aufgabe_nachricht_gesendet",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": null,
+          "quoi": "l'autre bout du fil (porteur ou demandeur) n'est pas prévenu d'un nouveau message",
+          "devrait": true
+        }
+      ],
+      "doutes": "Champ « Kommentar … » validé par Entrée. Même porte depuis TodoEcke (todo) côté porteur."
+    },
+    {
+      "id": "koordination.aufgabeLoeschen",
+      "titre_de": "Aufgabe mit Grund löschen",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:901",
+        "src/modules/koordination/hooks.js:105",
+        "src/modules/koordination/repository.js:909"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoLoeschen"
+        }
+      ],
+      "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+      "bouton": "🗑",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, seulement si Schalter koordination:loeschen_nur_poseur src/modules/koordination/hooks.js:105)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:927",
+          "quoi": "aufgabeGeloeschtNotif an zugewiesenVon",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:933",
+          "quoi": "Rückmeldungs-/Status-/Erinnerungs-Glocken zurückgezogen",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:912",
+          "quoi": "aufgabe_geloescht mit Grund",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": null,
+          "quoi": "la tragende Abteilung (besitzerRolle) n'est pas prévenue que sa tâche est supprimée",
+          "devrait": true
+        }
+      ],
+      "doutes": "Schalter AUS par défaut : aucune garde de rôle à la porte, tout profil voyant la ligne peut supprimer."
+    },
+    {
+      "id": "koordination.organisationVorschlagen",
+      "titre_de": "Organisation (Frist) an Auftraggeber:in melden",
+      "appels": [
+        "src/modules/koordination/hooks.js:99",
+        "src/modules/koordination/repository.js:658"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoOrganisation"
+        }
+      ],
+      "ecran": "TodoEcke (src/modules/todo/components/TodoEcke.jsx:641, hors part)",
+      "bouton": "📤 An Auftraggeber:in melden",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.organisationAkzeptieren"
+      ],
+      "profil": "fuhrpark",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2151 (darfAufgabeMelden, si rolle nommée)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "kraftstoff",
+        "verwaltung",
+        "lohn",
+        "material",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:679",
+          "quoi": "organisationVorgeschlagenNotif an zugewiesenVon",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:668",
+          "quoi": "aufgabe_organisation_vorgeschlagen",
+          "devrait": false
+        }
+      ],
+      "doutes": "Le porteur est l'Abteilung besitzerRolle (n'importe quel profil) ; fuhrpark retenu d'après la tâche de démo td-zu-fuhrpark. TodoEcke n'envoie PAS de rolle (TodoEcke.jsx:641) : la garde darfAufgabeMelden dort."
+    },
+    {
+      "id": "koordination.organisationAkzeptieren",
+      "titre_de": "Vorgeschlagene Organisation akzeptieren",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1548",
+        "src/modules/koordination/hooks.js:100",
+        "src/modules/koordination/repository.js:814"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoOrganisationAkzeptieren"
+        }
+      ],
+      "ecran": "TeamleiterBereich › UeberwachungTab (src/modules/koordination/components/TeamleiterBereich.jsx:1478)",
+      "bouton": "✓ Organisation akzeptieren",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.organisationZuruecknehmen",
+        "koordination.aufgabeStatusSetzen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:828",
+          "quoi": "organisationAkzeptiertNotif an die Abteilung",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:820",
+          "quoi": "aufgabe_organisation_akzeptiert",
+          "devrait": false
+        }
+      ],
+      "doutes": "La porte n'a AUCUNE garde de rôle (n'importe quel profil de la vue ueberwachung, qm compris, accepte au nom du demandeur)."
+    },
+    {
+      "id": "koordination.organisationZuruecknehmen",
+      "titre_de": "Akzeptierte Organisation mit Grund zurücknehmen",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1561",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1466",
+        "src/modules/koordination/hooks.js:102",
+        "src/modules/koordination/repository.js:719"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoOrganisationZurueckziehen"
+        }
+      ],
+      "ecran": "TeamleiterBereich › UeberwachungTab (src/modules/koordination/components/TeamleiterBereich.jsx:1478) › OrganisationRuecknahme (src/modules/koordination/components/TeamleiterBereich.jsx:1435)",
+      "bouton": "↺ Zurücknehmen",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.organisationVorschlagen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:1977 (darfOrganisationZuruecknehmen : zugewiesenVon ou chefin/master)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:730",
+          "quoi": "organisationZurueckgezogenNotif an die Abteilung mit Grund",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:720",
+          "quoi": "aufgabe_organisation_zurueckgezogen",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "koordination.berichtSpeichern",
+      "titre_de": "Bericht der Abteilung hochmelden",
+      "appels": [
+        "src/modules/koordination/hooks.js:112",
+        "src/modules/koordination/repository.js:1388"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.berichtSpeichern"
+        }
+      ],
+      "ecran": "TodoEcke › BerichtFormular (src/modules/todo/components/TodoEcke.jsx:121, hors part)",
+      "bouton": "Senden",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.berichtAlsGelesen",
+        "koordination.berichtStatusSetzen"
+      ],
+      "profil": "kraftstoff",
+      "droit": "src/lib/roles.js:1567 (koordination)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "fuhrpark",
+        "verwaltung",
+        "lohn",
+        "material",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1424",
+          "quoi": "berichtGemeldetNotifs an die Leser (chefin, master, teamleiter)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1405",
+          "quoi": "bericht_erstellt / bericht_geaendert",
+          "devrait": false
+        }
+      ],
+      "doutes": "Toute Abteilung remonte sa Lage ; kraftstoff retenu d'après la démo (br-kraftstoff)."
+    },
+    {
+      "id": "koordination.berichtAlsGelesen",
+      "titre_de": "Bericht öffnen (als gelesen markieren)",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:227",
+        "src/modules/koordination/components/GfCockpit.jsx:816",
+        "src/modules/koordination/hooks.js:125",
+        "src/modules/koordination/hooks.js:120",
+        "src/modules/koordination/repository.js:1604"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.berichtAlsGelesen"
+        }
+      ],
+      "ecran": "TeamleiterBereich › BerichteBlock (src/modules/koordination/components/TeamleiterBereich.jsx:191) / GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756)",
+      "bouton": "📖 Lesen",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.berichtStatusSetzen",
+        "koordination.berichtArchivieren",
+        "koordination.berichtAufgabeAnlegen",
+        "koordination.berichtAufgabeVerknuepfen",
+        "koordination.berichtAnlageNachreichen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1475 (berichte_lesen) (torWache je src/modules/koordination/repository.js:2062) + src/modules/koordination/logic.js:830 (darfBerichteLesen)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1613",
+          "quoi": "berichtGelesenNotif (Empfangsbestätigung) an den Autor, nur beim ersten Öffnen",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1605",
+          "quoi": "bericht_gelesen_markiert",
+          "devrait": false
+        }
+      ],
+      "doutes": "Écriture déclenchée par l'ouverture (clic sur la ligne entière ou « Lesen »), en best-effort ; écriture de repository.js:1604."
+    },
+    {
+      "id": "koordination.berichtStatusSetzen",
+      "titre_de": "Bericht einordnen (Gelesen / In Bearbeitung / Erledigt)",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:233",
+        "src/modules/koordination/components/GfCockpit.jsx:823",
+        "src/modules/koordination/components/BerichtLeser.jsx:316",
+        "src/modules/koordination/hooks.js:119",
+        "src/modules/koordination/repository.js:1546"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.berichtStatusSetzen"
+        }
+      ],
+      "ecran": "TeamleiterBereich › BerichteBlock (src/modules/koordination/components/TeamleiterBereich.jsx:191) / GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756) ; BerichtLeser (src/modules/koordination/components/BerichtLeser.jsx:147) monté par TeamleiterBereich (src/modules/koordination/components/TeamleiterBereich.jsx:271) et GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:907)",
+      "bouton": "In Bearbeitung",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.berichtArchivieren"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1475 (berichte_lesen) + src/modules/koordination/logic.js:830 (darfBerichteLesen)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1555",
+          "quoi": "berichtGelesenNotif an den Autor beim ersten Kontakt",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1547",
+          "quoi": "bericht_status",
+          "devrait": false
+        }
+      ],
+      "doutes": "torWache : berichtStatusSetzen n'est pas dans la table `je` → domaine koordination à la porte, puis darfBerichteLesen dans le corps."
+    },
+    {
+      "id": "koordination.berichtArchivieren",
+      "titre_de": "Bericht archivieren",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:246",
+        "src/modules/koordination/components/GfCockpit.jsx:873",
+        "src/modules/koordination/hooks.js:115",
+        "src/modules/koordination/repository.js:1446"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.berichtArchivieren"
+        }
+      ],
+      "ecran": "TeamleiterBereich › BerichteBlock (src/modules/koordination/components/TeamleiterBereich.jsx:191) / GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756)",
+      "bouton": "🗂 Archivieren",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.berichtWiederherstellen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1475 (berichte_lesen) + src/modules/koordination/logic.js:836 (darfBerichtArchivieren, qm exclu)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1449",
+          "quoi": "bericht_archiviert",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "koordination.berichtWiederherstellen",
+      "titre_de": "Archivierten Bericht mit Grund wiederherstellen",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:260",
+        "src/modules/koordination/components/GfCockpit.jsx:888",
+        "src/modules/koordination/hooks.js:116",
+        "src/modules/koordination/repository.js:1474"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.berichtWiederherstellen"
+        }
+      ],
+      "ecran": "TeamleiterBereich › BerichteBlock (src/modules/koordination/components/TeamleiterBereich.jsx:191) / GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756)",
+      "bouton": "Wiederherstellen",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.berichtStatusSetzen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1475 (berichte_lesen) + src/modules/koordination/logic.js:836 (darfBerichtArchivieren)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1475",
+          "quoi": "bericht_wiederhergestellt mit Grund",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "koordination.berichtLoeschen",
+      "titre_de": "Bericht mit Grund löschen",
+      "appels": [
+        "src/modules/koordination/components/GfCockpit.jsx:859",
+        "src/modules/koordination/hooks.js:128",
+        "src/modules/koordination/repository.js:1732"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.berichtLoeschen"
+        }
+      ],
+      "ecran": "GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756)",
+      "bouton": "Ja, löschen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "chefin",
+      "droit": "src/lib/roles.js:1567 (koordination) (aucune garde propre ; vue berichte DISPO_ALLOW src/lib/roles.js:198)",
+      "peutAussi": [
+        "master",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1733",
+          "quoi": "bericht_geloescht mit Grund",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": null,
+          "quoi": "l'Abteilung autrice n'apprend pas que son rapport (et ses Kennzahlen) a été supprimé",
+          "devrait": true
+        }
+      ],
+      "doutes": "Le 🗑 est rendu sans condition dans BerichteTab (GfCockpit.jsx:1003) : qm, qui a la vue berichte, peut supprimer ; aucune garde de droit à la porte hors domaine koordination (tous profils)."
+    },
+    {
+      "id": "koordination.berichtAnlageNachreichen",
+      "titre_de": "Anhang zu einem Bericht nachreichen",
+      "appels": [
+        "src/modules/koordination/components/BerichtLeser.jsx:296",
+        "src/modules/koordination/components/BerichtLeser.jsx:297",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:277",
+        "src/modules/koordination/components/GfCockpit.jsx:913",
+        "src/modules/koordination/hooks.js:126",
+        "src/modules/koordination/repository.js:1667"
+      ],
+      "ecrit": [
+        {
+          "art": "datei",
+          "cible": "file:br-<id>"
+        },
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.berichtAnlageNachreichen"
+        }
+      ],
+      "ecran": "BerichtLeser (src/modules/koordination/components/BerichtLeser.jsx:147) monté par TeamleiterBereich (src/modules/koordination/components/TeamleiterBereich.jsx:271) et GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:907)",
+      "bouton": "Senden",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1475 (berichte_lesen) (torWache je src/modules/koordination/repository.js:2062) + src/modules/koordination/logic.js:1348 (darfAnlageNachreichen)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1674",
+          "quoi": "berichtAnlageNachgereichtNotifs an Leser/Autor",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1668",
+          "quoi": "bericht_anlage_nachgereicht",
+          "devrait": false
+        }
+      ],
+      "doutes": "darfAnlageNachreichen ouvre aussi à l'auteur et à son Abteilung, mais la torWache exige berichte_lesen : l'auteur sans ce droit est refusé à la porte."
+    },
+    {
+      "id": "koordination.berichtAnlageEntfernen",
+      "titre_de": "Anhang eines Berichts entfernen (archivieren)",
+      "appels": [
+        "src/modules/koordination/components/BerichtLeser.jsx:453",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:280",
+        "src/modules/koordination/components/GfCockpit.jsx:916",
+        "src/modules/koordination/hooks.js:127",
+        "src/modules/koordination/repository.js:1703"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.berichtAnlageEntfernen"
+        }
+      ],
+      "ecran": "BerichtLeser (src/modules/koordination/components/BerichtLeser.jsx:147) monté par TeamleiterBereich (src/modules/koordination/components/TeamleiterBereich.jsx:271) et GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:907)",
+      "bouton": "Anhang entfernen",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.berichtAnlageNachreichen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:1033 (darfAnlageEntfernen : auteur/Abteilung tant que non lu)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "lohn",
+        "material",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1704",
+          "quoi": "bericht_anlage_archiviert",
+          "devrait": false
+        }
+      ],
+      "doutes": "La règle réserve le geste à l'auteur tant que personne n'a lu ; or le lecteur n'est monté que chez les lecteurs et l'ouverture marque « gelesen » : bouton quasi toujours grisé. Profil incertain."
+    },
+    {
+      "id": "koordination.berichtAufgabeAnlegen",
+      "titre_de": "Bericht als Aufgabe übernehmen",
+      "appels": [
+        "src/modules/koordination/components/BerichtLeser.jsx:334",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:282",
+        "src/modules/koordination/components/GfCockpit.jsx:918",
+        "src/modules/koordination/hooks.js:89",
+        "src/modules/koordination/repository.js:397"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoSpeichern"
+        }
+      ],
+      "ecran": "BerichtLeser (src/modules/koordination/components/BerichtLeser.jsx:147) monté par TeamleiterBereich (src/modules/koordination/components/TeamleiterBereich.jsx:271) et GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:907)",
+      "bouton": "Als Aufgabe übernehmen",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.organisationVorschlagen",
+        "koordination.aufgabeStatusSetzen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:421",
+          "quoi": "aufgabeZugewiesenNotif an die Abteilung des Berichts",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:410",
+          "quoi": "aufgabe_angelegt",
+          "devrait": false
+        }
+      ],
+      "doutes": "Frist « Termin der Aufgabe (Pflicht) » sous Schalter koordination:frist_pflicht_auftrag (BerichtLeser.jsx:542)."
+    },
+    {
+      "id": "koordination.berichtAufgabeVerknuepfen",
+      "titre_de": "Bericht an bestehende Aufgabe hängen",
+      "appels": [
+        "src/modules/koordination/components/BerichtLeser.jsx:344",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:283",
+        "src/modules/koordination/components/GfCockpit.jsx:919",
+        "src/modules/koordination/hooks.js:89",
+        "src/modules/koordination/repository.js:397"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoSpeichern"
+        }
+      ],
+      "ecran": "BerichtLeser (src/modules/koordination/components/BerichtLeser.jsx:147) monté par TeamleiterBereich (src/modules/koordination/components/TeamleiterBereich.jsx:271) et GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:907)",
+      "bouton": "Verknüpfen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:410",
+          "quoi": "aufgabe_geaendert",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "koordination.zielAnlegen",
+      "titre_de": "Tages-/Wochenziel anlegen und senden",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1327",
+        "src/modules/koordination/hooks.js:106",
+        "src/modules/koordination/repository.js:1017",
+        "src/modules/koordination/repository.js:2189",
+        "src/modules/koordination/repository.js:2200"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.zielSpeichern"
+        }
+      ],
+      "ecran": "TeamleiterBereich › ZieleTab (src/modules/koordination/components/TeamleiterBereich.jsx:1301)",
+      "bouton": "Speichern",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.zielRueckmelden",
+        "koordination.zielStatusSetzen",
+        "koordination.zielLoeschen"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1569 (ziele) (torWache je src/modules/koordination/repository.js:2061) ; serveur supabase/migrations/20261031160200_c15_e18_schreibmatrix_luecken.sql:138",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1048",
+          "quoi": "zielZugewiesenNotif an die Abteilung",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1055",
+          "quoi": "alte Abteilung: Glocke zurückgezogen",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:2200",
+          "quoi": "mehrere Empfänger: sendeAlle (Abteilungen, MA, Dispo-Personal)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1030",
+          "quoi": "ziel_angelegt / ziel_geaendert",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:2190",
+          "quoi": "ziel_angelegt (mehrere Empfänger)",
+          "devrait": false
+        }
+      ],
+      "doutes": "Deux branches : un Ziel (l.1017) ou plusieurs Empfänger/« Alle Abteilungen » (zielAnAlleSchreiben, l.2189). La vue ziele est ouverte à qm mais le domaine ziele l'exclut."
+    },
+    {
+      "id": "koordination.zielRueckmelden",
+      "titre_de": "Ziel als erledigt melden",
+      "appels": [
+        "src/modules/koordination/components/MeineZiele.jsx:252",
+        "src/modules/koordination/hooks.js:109",
+        "src/modules/koordination/repository.js:1097"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.zielRueckmelden"
+        }
+      ],
+      "ecran": "MeineZiele (src/modules/koordination/components/MeineZiele.jsx:246), monté dans TodoEcke",
+      "bouton": "✓ Erledigt melden",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.zielPruefen",
+        "koordination.zielZurueckgeben"
+      ],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:518 (darfZielMelden : Abteilung visée ou chefin/master)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "lohn",
+        "material",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1107",
+          "quoi": "zielRueckmeldungNotif an den Poseur (bitte prüfen)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1100",
+          "quoi": "ziel_gemeldet",
+          "devrait": false
+        }
+      ],
+      "doutes": "Le profil est l'Abteilung visée par le Ziel (z.rolle) ; einsatzleiter retenu d'après la démo zl-tag-1. Boîte okLabel « Ja, melden »."
+    },
+    {
+      "id": "koordination.zielPruefen",
+      "titre_de": "Gemeldetes Ziel abschließen",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1359",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1351",
+        "src/modules/koordination/hooks.js:110",
+        "src/modules/koordination/repository.js:1197"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.zielStatus"
+        }
+      ],
+      "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+      "bouton": "✓ Abschließen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) (torWache, zielStatus hors table je) + src/modules/koordination/logic.js:528 (darfZielPruefen : poseur ou chefin/master)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1230",
+          "quoi": "zielZugewiesenNotif (Urteil) an die Abteilung",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1240",
+          "quoi": "Rückmeldungs-Glocke zurückgezogen",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1211",
+          "quoi": "ziel_status_geaendert → erreicht",
+          "devrait": false
+        }
+      ],
+      "doutes": "zielStatus est gardé par le domaine koordination (tous profils) et non ziele : seule darfZielPruefen (si rolle nommée) protège."
+    },
+    {
+      "id": "koordination.zielZurueckgeben",
+      "titre_de": "Ziel als unzureichend zurückgeben",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1365",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1351",
+        "src/modules/koordination/hooks.js:110",
+        "src/modules/koordination/repository.js:1197"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.zielStatus"
+        }
+      ],
+      "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+      "bouton": "↩ Unzureichend",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.zielRueckmelden"
+      ],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:528 (darfZielPruefen)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1230",
+          "quoi": "zielZugewiesenNotif (Urteil, Nachbesserung) an die Abteilung",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1211",
+          "quoi": "ziel_unzureichend mit Grund",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "koordination.zielStatusSetzen",
+      "titre_de": "Ziel manuell auf erreicht / verfehlt / offen setzen",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1280",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1351",
+        "src/modules/koordination/hooks.js:110",
+        "src/modules/koordination/repository.js:1197"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.zielStatus"
+        }
+      ],
+      "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+      "bouton": "✓ erreicht",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:528 (darfZielPruefen)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1230",
+          "quoi": "zielZugewiesenNotif (Urteil) an die Abteilung ; sonst zielGesendetNotif an die Adresse",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1211",
+          "quoi": "ziel_status_geaendert",
+          "devrait": false
+        }
+      ],
+      "doutes": "Trois boutons « erreicht », « verfehlt », « offen » (T:1280-1282)."
+    },
+    {
+      "id": "koordination.zielLoeschen",
+      "titre_de": "Ziel mit Grund löschen",
+      "appels": [
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1290",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1216",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1204",
+        "src/modules/koordination/hooks.js:111",
+        "src/modules/koordination/repository.js:1262"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.zielLoeschen"
+        }
+      ],
+      "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+      "bouton": "OK, löschen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "teamleiter",
+      "droit": "src/lib/roles.js:1569 (ziele) (torWache je src/modules/koordination/repository.js:2061)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1279",
+          "quoi": "Ziel-Glocken der Abteilung zurückgezogen",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1269",
+          "quoi": "ziel_geloescht mit Grund",
+          "devrait": false
+        },
+        {
+          "type": "cloche",
+          "ou": null,
+          "quoi": "l'Abteilung visée voit sa cloche disparaître sans apprendre que le Ziel est supprimé",
+          "devrait": true
+        }
+      ]
+    },
+    {
+      "id": "koordination.entscheidungUebernehmen",
+      "titre_de": "Entscheidung übernehmen (Aufgabe zum Fakt)",
+      "appels": [
+        "src/modules/koordination/components/Entscheidungsfeld.jsx:587",
+        "src/modules/koordination/components/GfCockpit.jsx:1240",
+        "src/modules/koordination/hooks.js:89",
+        "src/modules/koordination/repository.js:397"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoSpeichern"
+        }
+      ],
+      "ecran": "GfCockpit › Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:482, monté src/modules/koordination/components/GfCockpit.jsx:1235)",
+      "bouton": "Übernehmen",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.aufgabeStatusSetzen"
+      ],
+      "profil": "chefin",
+      "droit": "src/lib/roles.js:1567 (koordination) ; vue entscheidungen DISPO_ALLOW src/lib/roles.js:198",
+      "peutAussi": [
+        "master",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:606",
+          "quoi": "entscheidung_uebernommen (logEreignis à l'écran)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:410",
+          "quoi": "aufgabe_angelegt",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "koordination.entscheidungDelegieren",
+      "titre_de": "Entscheidung an eine Abteilung delegieren (mit Gesprächsfaden)",
+      "appels": [
+        "src/modules/koordination/components/Entscheidungsfeld.jsx:587",
+        "src/modules/koordination/components/Entscheidungsfeld.jsx:621",
+        "src/modules/koordination/components/GfCockpit.jsx:1240",
+        "src/modules/koordination/components/GfCockpit.jsx:1241",
+        "src/modules/koordination/hooks.js:89",
+        "src/modules/koordination/hooks.js:96",
+        "src/modules/koordination/repository.js:397"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoSpeichern"
+        },
+        {
+          "art": "repository",
+          "cible": "chatRepository.dispoSenden"
+        }
+      ],
+      "ecran": "GfCockpit › Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:482, monté src/modules/koordination/components/GfCockpit.jsx:1235)",
+      "bouton": "Delegieren",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.organisationVorschlagen",
+        "koordination.aufgabeStatusSetzen"
+      ],
+      "profil": "chefin",
+      "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2300 (darfAufgabeZuweisen)",
+      "peutAussi": [
+        "master"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:421",
+          "quoi": "aufgabeZugewiesenNotif an die gewählte Abteilung",
+          "devrait": false
+        },
+        {
+          "type": "nachricht",
+          "ou": "src/modules/koordination/hooks.js:96",
+          "quoi": "Gesprächsfaden im Dispo-Chat mit der Abteilung eröffnet",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:606",
+          "quoi": "entscheidung_delegiert",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "koordination.entscheidungSchliessen",
+      "titre_de": "Fakt mit Grund schließen",
+      "appels": [
+        "src/modules/koordination/components/Entscheidungsfeld.jsx:656",
+        "src/modules/koordination/components/GfCockpit.jsx:1240",
+        "src/modules/koordination/hooks.js:131",
+        "src/modules/koordination/repository.js:1786"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.entscheidungSchliessen"
+        }
+      ],
+      "ecran": "GfCockpit › Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:482, monté src/modules/koordination/components/GfCockpit.jsx:1235) › SchliessBox (src/modules/koordination/components/Entscheidungsfeld.jsx:149)",
+      "bouton": "Mit Grund schließen",
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.entscheidungZuruecknehmen"
+      ],
+      "profil": "chefin",
+      "droit": "src/lib/roles.js:1567 (koordination) ; vue entscheidungen src/lib/roles.js:198",
+      "peutAussi": [
+        "master",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1796",
+          "quoi": "entscheidungGeschlossenNotif an den Besitzer des Fakts",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1787",
+          "quoi": "entscheidung_geschlossen",
+          "devrait": false
+        }
+      ],
+      "doutes": "Même porte appelée aussi par smart/dossierRepository.js:186 (dossier « entscheiden »)."
+    },
+    {
+      "id": "koordination.entscheidungZuruecknehmen",
+      "titre_de": "Geschlossene Entscheidung mit Grund zurücknehmen",
+      "appels": [
+        "src/modules/koordination/hooks.js:132",
+        "src/modules/koordination/repository.js:1961"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.entscheidungZuruecknehmen"
+        }
+      ],
+      "ecran": "Dossier (src/modules/smart/dossierRepository.js:231) / GedaechtnisZwilling (src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:46), hors part",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "chefin",
+      "droit": "src/lib/roles.js:1567 (koordination) ; dossier src/lib/roles.js:1695 (dossier)",
+      "peutAussi": [
+        "master",
+        "teamleiter"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1985",
+          "quoi": "entscheidungGeoeffnetNotif an den Besitzer",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1976",
+          "quoi": "entscheidung_wieder_geoeffnet",
+          "devrait": false
+        }
+      ],
+      "doutes": "Aucun écran de ma part ne l'appelle : l'exposition ko.entscheidungZuruecknehmen (hooks) n'a pas d'appelant ; les appelants réels attaquent le repository directement (hors part)."
+    },
+    {
+      "id": "koordination.entscheidungVertagen",
+      "titre_de": "Fakt bis zu einem Datum vertagen",
+      "appels": [
+        "src/modules/koordination/hooks.js:135",
+        "src/modules/koordination/repository.js:1852"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.entscheidungVertagen"
+        }
+      ],
+      "ecran": "Dossier aufschieben (src/modules/smart/dossierRepository.js:166), hors part",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.entscheidungAufschubZuruecknehmen"
+      ],
+      "profil": "chefin",
+      "droit": "src/lib/roles.js:1567 (koordination) ; dossier src/lib/roles.js:1695",
+      "peutAussi": [
+        "master",
+        "teamleiter"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1858",
+          "quoi": "entscheidungVertagtNotif an den Besitzer",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1853",
+          "quoi": "entscheidung_vertagt",
+          "devrait": false
+        }
+      ],
+      "doutes": "Frist = `bis` (date obligatoire, repository.js:1832). Profil incertain : le droit dossier est large."
+    },
+    {
+      "id": "koordination.entscheidungAblehnen",
+      "titre_de": "Fakt mit Grund ablehnen (bleibt offen)",
+      "appels": [
+        "src/modules/koordination/hooks.js:136",
+        "src/modules/koordination/repository.js:1904"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.entscheidungAblehnen"
+        }
+      ],
+      "ecran": "aucun écran (porte exposée par le hook sans appelant)",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": [
+        "koordination.entscheidungAufschubZuruecknehmen"
+      ],
+      "profil": "chefin",
+      "droit": "src/lib/roles.js:1567 (koordination)",
+      "peutAussi": [
+        "master"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1913",
+          "quoi": "entscheidungAbgelehntNotif an den Besitzer",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1905",
+          "quoi": "entscheidung_abgelehnt",
+          "devrait": false
+        }
+      ],
+      "doutes": "Geste ORPHELIN : aucun appelant dans src (hors bancs)."
+    },
+    {
+      "id": "koordination.entscheidungAufschubZuruecknehmen",
+      "titre_de": "Vertagung/Ablehnung mit Grund zurücknehmen",
+      "appels": [
+        "src/modules/koordination/hooks.js:137",
+        "src/modules/koordination/repository.js:1935"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.entscheidungAufschubZuruecknehmen"
+        }
+      ],
+      "ecran": "Dossier wiederOeffnen (src/modules/smart/dossierRepository.js:233) / GedaechtnisZwilling.jsx:45, hors part",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "chefin",
+      "droit": "src/lib/roles.js:1567 (koordination) ; dossier src/lib/roles.js:1695",
+      "peutAussi": [
+        "master",
+        "teamleiter"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:1944",
+          "quoi": "entscheidungAufschubZurueckNotif an den Besitzer",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:1937",
+          "quoi": "entscheidung_aufschub_zurueckgenommen",
+          "devrait": false
+        }
+      ]
+    },
+    {
+      "id": "koordination.faktenGesehen",
+      "titre_de": "Gesehene Fakten des Morgen-Digest vermerken (Wiederkehr → Aufgabe)",
+      "appels": [
+        "src/modules/koordination/hooks.js:99",
+        "src/modules/koordination/repository.js:2221",
+        "src/modules/koordination/repository.js:2231"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:koordination"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.faktenGesehen"
+        },
+        {
+          "art": "repository",
+          "cible": "koordinationRepository.todoSpeichern"
+        }
+      ],
+      "ecran": "aucun écran (Morgen-Digest prévu, non câblé)",
+      "bouton": null,
+      "declencheur": "evenement:digest-gesehen",
+      "suivants": [
+        "koordination.aufgabeStatusSetzen"
+      ],
+      "profil": "chefin",
+      "droit": "src/lib/roles.js:1567 (koordination)",
+      "peutAussi": [
+        "master",
+        "teamleiter",
+        "einsatzleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "lohn",
+        "material",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "cloche",
+          "ou": "src/modules/koordination/repository.js:421",
+          "quoi": "Wiederkehr-Aufgabe: aufgabeZugewiesenNotif an den Teamleiter (via todoSpeichern)",
+          "devrait": false
+        },
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/repository.js:410",
+          "quoi": "aufgabe_angelegt",
+          "devrait": false
+        }
+      ],
+      "doutes": "Derrière l'interrupteur koordination:befund_wiederkehr (AUS) ; ko.faktenGesehen n'a aucun appelant dans src. Le profil de l'appelant est déduit (digest GF)."
+    },
+    {
+      "id": "koordination.aufgabeEskalationMelden",
+      "titre_de": "Eskalation überfälliger Aufgaben senden / räumen",
+      "appels": [
+        "src/modules/koordination/components/KoordinationWaechter.jsx:94",
+        "src/modules/koordination/components/KoordinationWaechter.jsx:98"
+      ],
+      "ecrit": [
+        {
+          "art": "repository",
+          "cible": "notificationsRepository.sendeAlle"
+        },
+        {
+          "art": "repository",
+          "cible": "notificationsRepository.raeumeAuf"
+        }
+      ],
+      "ecran": "KoordinationWaechter (src/modules/koordination/components/KoordinationWaechter.jsx:45, monté dans la coque Dispo src/legacy/App.jsx:5577)",
+      "bouton": null,
+      "declencheur": "planifie:aufgabe-eskalation",
+      "suivants": [
+        "koordination.aufgabeStatusSetzen",
+        "koordination.organisationAkzeptieren"
+      ],
+      "profil": "teamleiter",
+      "droit": "aucun droit explicite (sentinelle) — notifications : waechterTor src/modules/notifications/waechterTor.js",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "lohn",
+        "material",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ],
+      "signaux": [
+        {
+          "type": "notification",
+          "ou": "src/modules/koordination/components/KoordinationWaechter.jsx:94",
+          "quoi": "aufgabeEskalationNotifikationen (kritisch) an Poseur und Geschäftsführung",
+          "devrait": false
+        }
+      ],
+      "doutes": "Sentinelle automatique, s'exécute sous la session de QUICONQUE ouvre la coque Dispo ; profil teamleiter retenu comme destinataire métier. Délai AUFGABE_ESKALATION_STUNDEN = 24 h (logic.js:2107). Éteinte si eskalation_server_1130 (eskalationServer.js)."
+    },
+    {
+      "id": "koordination.gfLeitlinienSpeichern",
+      "titre_de": "Leitlinien, Schwerpunkte und Ampel-Schwellen speichern",
+      "appels": [
+        "src/modules/koordination/components/GfKontrolle.jsx:27",
+        "src/modules/koordination/gfLeitlinien.js:82",
+        "src/modules/koordination/components/GfLeitlinien.jsx:28"
+      ],
+      "ecrit": [
+        {
+          "art": "kv",
+          "cible": "state:gfleitlinien"
+        },
+        {
+          "art": "repository",
+          "cible": "gfLeitlinienRepository.speichern"
+        }
+      ],
+      "ecran": "GfCockpit › GfKontrolle › GfLeitlinien (src/modules/koordination/components/GfLeitlinien.jsx:20)",
+      "bouton": "Änderung speichern (wird im Verlauf protokolliert)",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "chefin",
+      "droit": "src/lib/roles.js:1695 (leitlinien) ; serveur supabase/migrations/20261113432570_gf38_leitlinien_schreibmatrix.sql:53",
+      "peutAussi": [
+        "master"
+      ],
+      "signaux": [
+        {
+          "type": "verlauf",
+          "ou": "src/modules/koordination/gfLeitlinien.js:84",
+          "quoi": "gf_leitlinien_geaendert",
+          "devrait": false
+        }
+      ],
+      "doutes": "Écran sous interrupteur gf:profil_v2 (AUS) ; vues gfkontrolle/gfsteuerung absentes de DISPO_ALLOW."
+    }
+  ],
+  "ablaeufe": [
+    {
+      "id": "D1.koordination.aufgabeZuweisenUndPruefen",
+      "titre_de": "Aufgabe zuweisen, überwachen und abnehmen (Teamleiter)",
+      "schritte": [
+        {
+          "geste": "koordination.aufgabeZuweisen",
+          "profil": "teamleiter",
+          "ecran": "Alle Aufgaben",
+          "frist": "deadline saisie (TeamleiterBereich.jsx:533) ; escalade après 24 h (logic.js:2107)"
+        },
+        {
+          "geste": "koordination.aufgabeKommentieren",
+          "profil": "teamleiter",
+          "ecran": "Alle Aufgaben"
+        },
+        {
+          "geste": "koordination.aufgabePruefen",
+          "profil": "teamleiter",
+          "ecran": "Alle Aufgaben",
+          "teile": [
+            [
+              "koordination.aufgabePruefen"
+            ],
+            [
+              "koordination.aufgabeUnzureichend"
+            ]
+          ]
+        },
+        {
+          "geste": "koordination.aufgabePruefungAufheben",
+          "profil": "teamleiter",
+          "ecran": "Alle Aufgaben"
+        }
+      ],
+      "weiter": [
+        "D1.koordination.organisationVorschlagen"
+      ]
+    },
+    {
+      "id": "D1.koordination.aufgabePflegen",
+      "titre_de": "Aufgabe pflegen (Unteraufgaben, Anhang, Status, Blockade, Löschen)",
+      "schritte": [
+        {
+          "geste": "koordination.aufgabeUnteraufgabeSetzen",
+          "profil": "teamleiter",
+          "ecran": "Alle Aufgaben"
+        },
+        {
+          "geste": "koordination.aufgabeAnhangHinzufuegen",
+          "profil": "teamleiter",
+          "ecran": "Alle Aufgaben"
+        },
+        {
+          "geste": "koordination.aufgabeStatusSetzen",
+          "profil": "teamleiter",
+          "ecran": "Alle Aufgaben",
+          "teile": [
+            [
+              "koordination.aufgabeStatusSetzen"
+            ],
+            [
+              "koordination.aufgabeBlockieren"
+            ]
+          ]
+        },
+        {
+          "geste": "koordination.aufgabeLoeschen",
+          "profil": "teamleiter",
+          "ecran": "Alle Aufgaben"
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "D1.koordination.organisationVorschlagen",
+      "titre_de": "Abteilung schlägt Organisation (Frist) vor",
+      "schritte": [
+        {
+          "geste": "koordination.organisationVorschlagen",
+          "profil": "fuhrpark",
+          "ecran": "TodoEcke",
+          "frist": "organisationDeadline (repository.js:653)"
+        }
+      ],
+      "weiter": [
+        "D1.koordination.organisationAkzeptieren"
+      ]
+    },
+    {
+      "id": "D1.koordination.organisationAkzeptieren",
+      "titre_de": "Teamleiter akzeptiert oder nimmt die Organisation zurück",
+      "schritte": [
+        {
+          "geste": "koordination.organisationAkzeptieren",
+          "profil": "teamleiter",
+          "ecran": "Überwachung"
+        },
+        {
+          "geste": "koordination.organisationZuruecknehmen",
+          "profil": "teamleiter",
+          "ecran": "Überwachung"
+        }
+      ],
+      "weiter": [
+        "D1.koordination.organisationVorschlagen",
+        "D1.koordination.aufgabeZuweisenUndPruefen"
+      ]
+    },
+    {
+      "id": "D1.koordination.aufgabeEskalation",
+      "titre_de": "Überfällige Aufgabe eskaliert automatisch",
+      "schritte": [
+        {
+          "geste": "koordination.aufgabeEskalationMelden",
+          "profil": "teamleiter",
+          "ecran": "Coque Dispo (sentinelle)",
+          "frist": "24 h nach createdAt/uebergabeAm (logic.js:2107)"
+        }
+      ],
+      "weiter": [
+        "D1.koordination.organisationAkzeptieren"
+      ]
+    },
+    {
+      "id": "D1.koordination.berichtHochmelden",
+      "titre_de": "Abteilung meldet ihren Bericht hoch",
+      "schritte": [
+        {
+          "geste": "koordination.berichtSpeichern",
+          "profil": "kraftstoff",
+          "ecran": "TodoEcke"
+        }
+      ],
+      "weiter": [
+        "D1.koordination.berichtLesenUndBearbeiten",
+        "D1.koordination.berichtGfVerwalten"
+      ]
+    },
+    {
+      "id": "D1.koordination.berichtLesenUndBearbeiten",
+      "titre_de": "Teamleiter liest, ordnet und archiviert Berichte",
+      "schritte": [
+        {
+          "geste": "koordination.berichtAlsGelesen",
+          "profil": "teamleiter",
+          "ecran": "Koordination › Berichte"
+        },
+        {
+          "geste": "koordination.berichtStatusSetzen",
+          "profil": "teamleiter",
+          "ecran": "BerichtLeser",
+          "teile": [
+            [
+              "koordination.berichtAufgabeAnlegen"
+            ],
+            [
+              "koordination.berichtAufgabeVerknuepfen"
+            ],
+            [
+              "koordination.berichtAnlageNachreichen"
+            ],
+            [
+              "koordination.berichtAnlageEntfernen"
+            ]
+          ]
+        },
+        {
+          "geste": "koordination.berichtArchivieren",
+          "profil": "teamleiter",
+          "ecran": "Koordination › Berichte"
+        },
+        {
+          "geste": "koordination.berichtWiederherstellen",
+          "profil": "teamleiter",
+          "ecran": "Koordination › Archiv"
+        }
+      ],
+      "weiter": [
+        "D1.koordination.organisationVorschlagen"
+      ]
+    },
+    {
+      "id": "D1.koordination.berichtGfVerwalten",
+      "titre_de": "Geschäftsführung löscht einen Bericht",
+      "schritte": [
+        {
+          "geste": "koordination.berichtLoeschen",
+          "profil": "chefin",
+          "ecran": "Berichte"
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "D1.koordination.zielSetzenUndPruefen",
+      "titre_de": "Ziel setzen und nach Rückmeldung prüfen (Teamleiter)",
+      "schritte": [
+        {
+          "geste": "koordination.zielAnlegen",
+          "profil": "teamleiter",
+          "ecran": "Ziele",
+          "frist": "datum + periode tag/woche (TeamleiterBereich.jsx:1392)"
+        },
+        {
+          "geste": "koordination.zielPruefen",
+          "profil": "teamleiter",
+          "ecran": "Ziele",
+          "teile": [
+            [
+              "koordination.zielPruefen"
+            ],
+            [
+              "koordination.zielZurueckgeben"
+            ],
+            [
+              "koordination.zielStatusSetzen"
+            ]
+          ]
+        },
+        {
+          "geste": "koordination.zielLoeschen",
+          "profil": "teamleiter",
+          "ecran": "Ziele"
+        }
+      ],
+      "weiter": [
+        "D1.koordination.zielRueckmelden"
+      ]
+    },
+    {
+      "id": "D1.koordination.zielRueckmelden",
+      "titre_de": "Abteilung meldet ihr Ziel als erledigt",
+      "schritte": [
+        {
+          "geste": "koordination.zielRueckmelden",
+          "profil": "einsatzleiter",
+          "ecran": "Meine Ziele (TodoEcke)"
+        }
+      ],
+      "weiter": [
+        "D1.koordination.zielSetzenUndPruefen"
+      ]
+    },
+    {
+      "id": "D1.koordination.entscheidungsfeld",
+      "titre_de": "Geschäftsführung bearbeitet die Entscheidungs-Warteschlange",
+      "schritte": [
+        {
+          "geste": "koordination.entscheidungUebernehmen",
+          "profil": "chefin",
+          "ecran": "Entscheidungen",
+          "teile": [
+            [
+              "koordination.entscheidungUebernehmen"
+            ],
+            [
+              "koordination.entscheidungDelegieren"
+            ],
+            [
+              "koordination.entscheidungSchliessen"
+            ]
+          ]
+        }
+      ],
+      "weiter": [
+        "D1.koordination.organisationVorschlagen",
+        "D1.koordination.entscheidungKorrigieren"
+      ]
+    },
+    {
+      "id": "D1.koordination.entscheidungKorrigieren",
+      "titre_de": "Entscheidung vertagen, ablehnen oder zurücknehmen",
+      "schritte": [
+        {
+          "geste": "koordination.entscheidungVertagen",
+          "profil": "chefin",
+          "ecran": "Dossier",
+          "frist": "bis (repository.js:1832)",
+          "teile": [
+            [
+              "koordination.entscheidungVertagen"
+            ],
+            [
+              "koordination.entscheidungAblehnen"
+            ]
+          ]
+        },
+        {
+          "geste": "koordination.entscheidungAufschubZuruecknehmen",
+          "profil": "chefin",
+          "ecran": "Dossier"
+        },
+        {
+          "geste": "koordination.entscheidungZuruecknehmen",
+          "profil": "chefin",
+          "ecran": "Dossier"
+        }
+      ],
+      "weiter": [
+        "D1.koordination.entscheidungsfeld"
+      ]
+    },
+    {
+      "id": "D1.koordination.befundWiederkehr",
+      "titre_de": "Wiederkehrender Fakt wird zur Aufgabe",
+      "schritte": [
+        {
+          "geste": "koordination.faktenGesehen",
+          "profil": "chefin",
+          "ecran": "Morgen-Digest (nicht verdrahtet)",
+          "frist": "dritter Tag (faktenVerlauf.js)"
+        }
+      ],
+      "weiter": [
+        "D1.koordination.aufgabeZuweisenUndPruefen"
+      ]
+    },
+    {
+      "id": "D1.koordination.gfSteuerung",
+      "titre_de": "GF pflegt Leitlinien und Schwellen",
+      "schritte": [
+        {
+          "geste": "koordination.gfLeitlinienSpeichern",
+          "profil": "chefin",
+          "ecran": "GF-Kontrolle / Steuerung"
+        }
+      ],
+      "weiter": []
+    }
+  ],
+  "techniques": [
+    {
+      "id": "koordination.leserBreiteMerken",
+      "appels": [
+        "src/modules/koordination/logic.js:1421"
+      ],
+      "raison": "préférence d'affichage : largeur du BerichtLeser en localStorage (BerichtLeser.jsx:191/202)"
+    },
+    {
+      "id": "koordination.demoSeed",
+      "appels": [
+        "src/modules/koordination/repository.js:2163"
+      ],
+      "raison": "démo : seedeDemoKoordination écrit les todos/ziele/berichte de démonstration (App.jsx:1473/3009)"
+    }
+  ],
+  "nonEcritures": [
+    {
+      "appels": [
+        "src/modules/koordination/repository.js:121",
+        "src/modules/koordination/repository.js:129"
+      ],
+      "raison": "définitions des aides génériques melde/ziehZurueck (best-effort) ; chaque appel réel est cité dans les signaux du geste concerné"
+    },
+    {
+      "appels": [
+        "src/modules/koordination/components/entscheidungsfeldZielStil.js:34"
+      ],
+      "raison": "injection d'une feuille de style dans le DOM, aucune persistance"
+    },
+    {
+      "appels": [
+        "src/modules/koordination/components/GfCockpit.jsx:1135"
+      ],
+      "raison": "archivAbrufen : déclenche une LECTURE planifiée des archives du plan"
+    },
+    {
+      "appels": [
+        "src/modules/koordination/repository.js:2166",
+        "src/modules/koordination/repository.js:2236",
+        "src/modules/koordination/hooks.js:59"
+      ],
+      "raison": "invalidateQueries : rafraîchissement du cache react-query, pas une écriture"
+    },
+    {
+      "appels": [
+        "src/modules/koordination/components/GfCockpit.jsx:218",
+        "src/modules/koordination/components/TeamleiterBereich.jsx:1588",
+        "src/modules/koordination/sichten.js:259",
+        "src/modules/koordination/sichten.js:338",
+        "src/modules/koordination/gfKontrolle.js:81",
+        "src/modules/koordination/logic.js:326",
+        "src/modules/koordination/logic.js:785"
+      ],
+      "raison": "Map.set en mémoire (calcul)"
+    }
+  ],
+  "ecrans": [
+    {
+      "ecran": "TeamleiterBereich › koord (Koordination-Cockpit + Berichte)",
+      "ou": "src/modules/koordination/components/TeamleiterBereich.jsx:377",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "TeamleiterBereich › todosall (Alle Aufgaben)",
+      "ou": "src/modules/koordination/components/TeamleiterBereich.jsx:939",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "TeamleiterBereich › ziele (ZieleTab)",
+      "ou": "src/modules/koordination/components/TeamleiterBereich.jsx:1301",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "TeamleiterBereich › ueberwachung (UeberwachungTab)",
+      "ou": "src/modules/koordination/components/TeamleiterBereich.jsx:1478",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "GfCockpit › gfcockpit (ZahlenCockpit + ZuweisenBox)",
+      "ou": "src/modules/koordination/components/GfCockpit.jsx:433",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "GfCockpit › berichte (BerichteTab)",
+      "ou": "src/modules/koordination/components/GfCockpit.jsx:756",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "GfCockpit › entscheidungen (Entscheidungsfeld)",
+      "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:482",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "GfCockpit › gfkontrolle / gfsteuerung (GfKontrolle, GfLeitlinien)",
+      "ou": "src/modules/koordination/components/GfKontrolle.jsx:21",
+      "profils_vue": [
+        "chefin"
+      ]
+    },
+    {
+      "ecran": "BerichtLeser (lecteur unique)",
+      "ou": "src/modules/koordination/components/BerichtLeser.jsx:147",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "MeineZiele (dans TodoEcke)",
+      "ou": "src/modules/koordination/components/MeineZiele.jsx:246",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "lohn",
+        "material",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ]
+    },
+    {
+      "ecran": "KoordinationWaechter (sentinelle invisible, coque Dispo)",
+      "ou": "src/modules/koordination/components/KoordinationWaechter.jsx:45",
+      "profils_vue": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "lohn",
+        "material",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ]
+    }
+  ],
+  "doutes": [
+    "zielStatus (verdict sur un Ziel) est gardé par le domaine koordination (tous profils) et non ziele (torWache je, repository.js:2061) : seule la garde facultative darfZielPruefen protège quand l'écran nomme sa rolle.",
+    "todoOrganisationAkzeptieren n'a aucune garde de rôle à la porte (repository.js:791) : tout profil de la vue ueberwachung (qm compris) accepte au nom du demandeur.",
+    "berichtLoeschen : le 🗑 de BerichteTab (GfCockpit.jsx:1003) n'est conditionné à rien ; qm (vue berichte) peut supprimer, et l'Abteilung autrice n'est jamais prévenue.",
+    "Gestes orphelins : entscheidungAblehnen et faktenGesehen n'ont aucun appelant dans src ; entscheidungZuruecknehmen/Vertagen/AufschubZuruecknehmen ne sont appelés que hors part (smart/dossierRepository, GedaechtnisZwilling), jamais via le hook.",
+    "Profils des gestes portés par « une Abteilung quelconque » (organisationVorschlagen, berichtSpeichern, zielRueckmelden) choisis d'après la démo (fuhrpark, kraftstoff, einsatzleiter) : le droit réel est le domaine koordination = tous les profils.",
+    "berichtAnlageNachreichen : darfAnlageNachreichen ouvre le geste à l'auteur, mais la torWache exige berichte_lesen ; berichtAnlageEntfernen est réservé à l'auteur tant que non lu, alors que seul un lecteur ouvre le BerichtLeser (qui marque « gelesen ») : bouton quasi mort.",
+    "Silences : blocage, storno, message de fil, ajout d'Anhang et suppression d'un Ziel ou d'un Bericht ne préviennent pas l'autre bout (signaux devrait:true).",
+    "KoordinationWaechter écrit des notifications sous la session de n'importe quel profil Dispo : le profil du geste est le destinataire métier (teamleiter), pas l'exécutant.",
+    "Les numéros de ligne de TodoEcke/smart/zwilling cités dans « ecran » sont hors part et non vérifiés au-delà d'un grep."
+  ]
+}

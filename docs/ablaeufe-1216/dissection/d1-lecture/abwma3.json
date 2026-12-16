@@ -1,0 +1,162 @@
+{
+ "lot": "abwma3",
+ "fichiers": {
+  "src/modules/ma/MaPlan.jsx": {
+   "lignes": 789,
+   "tranches": [
+    [
+     1,
+     200,
+     "En-tête T36 (corps sorti d'App.jsx), imports (Bestätigung, LN, durchfuehrung, notifications, abschluss, Zeiterfassung importée d'App.jsx), composant MaPlan (onglet « Plan » du profil mitarbeiter ; garde nurLesen → gesperrt/sperrHinweis avec MA_ANSICHT_SPERRWORT). upLn (l.87-101) : dépôt LN = lnFotosAlsPdf/nurPdfPruefen/prepFile + saveFile (l.96, fichier) puis setLnState sous rueckmeldung 'state:ln' (l.99, une meta par jour du Leistungszeitraum) et lnPlanVerbinden (l.100, cloche ln_eingereicht sous zwilling:uploads_verbunden_1214). saveIst (l.153-197) : mois clos (abschlussRepository.istGeschlossen, course 800 ms) → frage avec motif obligatoire, cloche notificationsRepository.sende an dispo:lohn typ lohn_klaerung (l.171) + logEreignis ist_korrektur_nach_abschluss (l.175) ; sinon setIst 'state:ist' (l.183) + logEreignis ist_gemeldet (l.185) + cloche dispo:einsatzleiter ist_abweichung hors tolérance (l.191). Bug : si ersterGesperrterMonat rejette (l.95), l'exception sort du onChange sans toast et lnForm reste ouvert."
+    ],
+    [
+     201,
+     319,
+     "eins = Schichten de la personne (istMeineSchicht sous mae:client, sinon gleicherName) ; sakraHeute (Sakra aujourd'hui, nuit commencée hier incluse). useBestaetigung avec onLegacy qui projette state:conf : setConf ajoute/retire la clé wKey(semaine, cellule|nom) (l.243-244, écriture au seul affichage, bloquée en nurLesen). antworte (l.276-294) : verrou synchrone bstLaufend, porte wocheFreigegeben, best.antworten (l.282 → conf2/Verlauf/cloche via repository bestaetigung), refus → setMsgs ligne « ✕ ABGELEHNT » (l.284, aussi l.290 sur réponse gardée). wocheOk (l.298-306) : best.wocheBestaetigen (l.303). sendProblem (l.309-314) : setMsgs topic problem (l.312) dont le verdict est lu, puis maMeldungSenden 'problem' (l.313, cloche). Incohérence : setConf part de la copie conf de la fermeture (pas de mise à jour fonctionnelle), deux rendus rapprochés peuvent s'écraser."
+    ],
+    [
+     320,
+     439,
+     "Bouton push : état notif lu par getPushStatus (import dynamique de push.js, l.330). askNotif (l.342-354) : actif → pushProbeSenden test (l.343) ; sinon frage puis subscribeToPush (l.351, abonnement push serveur) et notification de test (l.352). Rendu : MQ2.plan → composant Plan (maDesign2) qui reçoit tous les setters/gestes (zuWoche = setWi + archivAbrufen, lecture différée du catalogue) ; sinon WeekPicker, MaWocheKalender (naechsteAktion, bouton « Wochenplan bestätigen » → wocheOk), vue Sakra Zeiterfassung (sicht sakra, sans saetzeCent), carte « NÄCHSTE SCHICHT » (tageBis, MaTreffpunkt, PSA à préparer), MaErinnerungen : téléchargement .ics (l.436, downloadText local). Incohérence l.357 : la branche onAktion « akt.art==='geaendert' » est morte (naechsteAktion ne rend plus 'geaendert', le cas update rend 'bestaetigen'), et l'art 'vorbei' n'affiche pas la prochaine Schicht."
+    ],
+    [
+     440,
+     539,
+     "Freie Tage (MaFreieTage), lnZeile/josanZeile du MA-Schirm ; GanzeWocheLeiste (onAlle=wocheOk), MaBestZaehler ; cartes de jour (maSichtbareKarten) avec schichtModell (équipe, Kunde, Ansprechpartner), Sakra (sakraBinIch), SchichtUnterkunft, MaCab.SchichtFahrgemeinschaft (gestes délégués au module maHeute), SchichtBestaetigung (onAntwort=antworte, busy si nurLesen ou plan non freigegeben). Le jour même : boutons « unterwegs / vor Ort / feierabend » → mutiereAnwesen(e.id,{st,ts,name}) (l.530, state:anwesen par la file) ; profil mitarbeiter, garde nurLesen. Défaut : .catch(()=>{}) avale tout refus de mutiereAnwesen, aucun toast d'échec."
+    ],
+    [
+     540,
+     639,
+     "Bloc « Team melden (Sakra) » visible au seul Sakra de la Schicht du jour : boutons « anwesend / abwesend » par collègue → mutiereAnwesen(k2.id,{st,von:'sakra',grund conservé}, {heute, melderTeam}) (l.574, state:anwesen avec garde sakraFehler) puis durchfuehrungRepository.sakraMeldung (l.586, ligne Verlauf). Bloc LN : darfLn (pas de Sakra ou c'est moi), statut du LN (geprüft/abgelehnt/digital/hochgeladen/fehlt), mot du mois clos ; début du bouton « entfernen » (calcul des clés de même fileId encore non jugées). Défaut : sakraMeldung est écrit même si mutiereAnwesen a échoué (le catch muet ne coupe pas la suite) → Verlauf d'une Meldung non enregistrée."
+    ],
+    [
+     640,
+     789,
+     "Suite « entfernen » LN (l.644-649) : frage avec mot LÖSCHEN, dateiEntfernen du fichier si plus aucun jour jugé n'en dépend, entfernenAnkuendigen + setLnState delete 'state:ln' (l.649), logEreignis ln_entfernt si mois clos. « hochladen » ouvre le formulaire LN (setLnForm, l.651). Bloc Ist : maIstLage, istAbweichung, saisie von/bis → saveIst (l.680). « Problem melden » (setProb), « Kann nicht » : frage + setMsgs ABSAGE + maMeldungSenden 'absage' (l.691). PSA : case « PSA vollständig — hiermit bestätigt » → setPsaq 'state:psaq' (l.698). Barre cbar (jours vorbei / nicht bestätigbar nommés). Notfall : 112, appel Geschäftsführung, « Meinen Standort senden » → setMsgs topic problem + maMeldungSenden 'notfall' (l.757). Modales LN (input fichier → upLn, l.760-776) et Problem (l.777-787, « Jetzt melden » → sendProblem). Bugs : l.649 le fichier est effacé AVANT setLnState, dont le verdict n'est pas lu (toast « LN entfernt » même si refusé ; logEreignis sans catch) ; l.691 le verdict de setMsgs n'est pas lu avant la cloche (contrairement à sendProblem/Notfall) ; l.698 setPsaq part d'une copie de fermeture, sans rueckmeldung ; l.680 le formulaire Ist se ferme et la saisie est jetée même quand saveIst refuse."
+    ]
+   ]
+  },
+  "src/modules/ma/MeineUnterschriften.jsx": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Section « MEINE UNTERSCHRIFTEN » du Profil mitarbeiter : liste pure (meineUnterschriften, interrupteur ma.psa_unterschrift_streng lu par schalterAn) des documents signés et confirmations PSA, bouton « Ansehen » → onOeffnen(id) (lecture), et monte PsaAusgabeUnterschreiben (l.21). Aucune écriture propre. Défaut : PsaAusgabeUnterschreiben est monté sans prop toast, donc la signature réussie ne produit aucun toast de confirmation."
+    ]
+   ]
+  },
+  "src/modules/ma/PsaAusgabeUnterschreiben.jsx": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "Composant « PSA erhalten — bitte unterschreiben » sous psa:ausgabe_signatur_1130 (psaAusgabeAn) : lit les remises (ausgabenLesen), filtre les miennes non signées par maId (meineOffenenAusgaben), bouton « Erhalt bestätigen und unterschreiben » → ausgabeUnterschreiben(id) (l.32, RPC psa_ausgabe_unterschreiben, serveur pose heure et compte), puis mise à jour locale unterschrieben_am. Profil mitarbeiter (sa propre fiche). Aucune cloche vers Verwaltung après signature ; sans person.maId la liste est vide."
+    ]
+   ]
+  },
+  "src/modules/ma/abgelehntZeile.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Définit REFUS_GLOCKE_MSGS_SCHALTER 'ma:refus_glocke_msgs_1121', refusGlockeMsgsAn() et abgelehntZeile() qui fabrique l'objet de message « ✕ ABGELEHNT · Baustelle · Tag Datum: Grund » (from ma, topic allgemein) pour le refus depuis la cloche. Pure, aucune écriture ici (l'appelant fait setMsgs). Duplication assumée avec MaPlan.jsx l.284/290 (expression recopiée, gardée identique par un banc)."
+    ]
+   ]
+  },
+  "src/modules/ma/auditFix1208.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     70,
+     "Règles pures de l'audit MA 08.12 (clé ma:audit_fix_1208) : meldungAngenommen/meldungFehler (verdict de la porte d'Antrag), constantes pièce jointe hors réseau (krank/sonstige/vorschuss), glockenTag (ISO → TT.MM.JJJJ), fzQrUrteil (lien profond QR véhicule : oeffnen/fehlt/lesefehler/warten), sitzungsMaIdFuer (maId de la session via verlaufAkteur), texte VORLAGE_LESEFEHLER. Aucune écriture, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma/lnZiel.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "lnZiel(weeks,f,name) : cible de la ligne « LN fehlt » (semaine, bloc, jour) ; sous sakraMaId renvoie directement f.block, sinon cherche la Schicht par nom (gleicherName). Lecture pure. Incohérence : si aucune Schicht n'est trouvée par le nom, block devient null même quand f.block est connu (l.15), le lien perd la carte visée."
+    ]
+   ]
+  },
+  "src/modules/ma/maPlanLogik.js": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     93,
+     "Aides pures du Plan : ohneEmoji, cbarKlasse (ne lit plus que week), blickPunkt, wochenBlickTage (jours de la semaine avec Schichten et statut, storno via stornoUndLabel), startZeit, WOCHENPLAN_KNOPF et naechsteAktion (leer/gesperrt/bestaetigen/ok/vorbei ; le cas geändert rend art 'bestaetigen' update:true). Import de stornoSchalter en fin de fichier. Aucune écriture. Incohérence avec MaPlan.jsx l.357 qui teste encore art 'geaendert'."
+    ]
+   ]
+  },
+  "src/modules/ma/maPlanSchirm.jsx": {
+   "lignes": 170,
+   "tranches": [
+    [
+     1,
+     170,
+     "Composants d'affichage du Plan MA : MaTreffpunkt (lieu + lien carte/route), MaLnZeile (lignes « LEISTUNGSNACHWEIS FEHLT » et « TANKBELEG FEHLT » cliquables via onLn/onBeleg), table d'icônes PFADE et MaIcon, MaErinnerungen (bouton .ics, bouton push désactivé en nurLesen ou état inconnu, chip Fahrzeug-Start), MaFreieTage, MaWochenBlick et MaWochenBlickAusPlan. Aucune écriture : les gestes sont des callbacks des parents. Note : MaWochenBlick/MaWochenBlickAusPlan ne sont pas utilisés par MaPlan (remplacés par MaWocheKalender)."
+    ]
+   ]
+  },
+  "src/modules/ma/maVers.js": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     77,
+     "Liste figée MA_VERSE (42 versets Lutherbibel 1912 avec référence) et versFuerTag(datum) qui choisit un verset par numéro de jour calendaire local (Date.UTC sur A/M/J, date invalide → aujourd'hui). Module pur : aucune donnée, aucune écriture, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma/maWocheKalender.jsx": {
+   "lignes": 69,
+   "tranches": [
+    [
+     1,
+     69,
+     "MaWocheKalender : en-tête « Deine Woche », sept jours (Tag : bouton désactivé sans Schicht, startZeit, points de statut, Schichten storno masquées) → onTag, et bloc « nächste Aktion » avec bouton CTA (aktion.knopf, désactivé si busy) → onAktion. Affichage seul, aucune écriture. Remarque : si aktion.knopf existe mais onAktion est null, le bouton reste actif et ne fait rien."
+    ]
+   ]
+  },
+  "src/modules/ma/meineUnterschriften.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "Logique pure de « Meine Unterschriften » : istMeineUnterschrift (maId d'abord, jamais une signature sur l'appareil du Sakra, sinon nom), meineUnterschriften (une ligne par version de document signée avec date de dernière signature, drapeau neuere via aktuelleVersion, plus une ligne par confirmation PSA de psaq rapprochée des Einsätze), tri du plus récent, PSA_STRENG_SCHALTER 'ma.psa_unterschrift_streng'. Aucune écriture. Faille connue l.76 : interrupteur éteint, une entrée PSA sans nom ni maId s'affiche chez tout le monde."
+    ]
+   ]
+  },
+  "src/modules/ma/stornoSchalter.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Interrupteur ma:plan_nur_echter_storno (nurEchterStornoAn) et stornoUndLabel(e) : AUS = toute Schicht non comptée et confirmée est « storno » ; AN = seul le libellé « Storniert » vaut storno, les autres statuts (Ausfall, Nicht durchgeführt) gardent leur libellé. Pur, aucune écriture."
+    ]
+   ]
+  }
+ },
+ "manques": [],
+ "bugs": [
+  "src/modules/ma/MaPlan.jsx:649 — « entfernen » LN : dateiEntfernen efface le fichier AVANT setLnState('state:ln'), dont le verdict n'est pas lu ; si la porte refuse, les clés LN pointent vers un fichier supprimé et le toast dit « LN entfernt » ; logEreignis sans .catch.",
+  "src/modules/ma/MaPlan.jsx:691 — « Kann nicht » : la cloche maMeldungSenden('absage') part sans lire le verdict de setMsgs (sendProblem l.313 et Notfall l.757 le lisent) → cloche vers une Meldung possiblement refusée.",
+  "src/modules/ma/MaPlan.jsx:586 — durchfuehrungRepository.sakraMeldung écrit la ligne Verlauf même si mutiereAnwesen (l.574) a échoué : le .catch(()=>{}) muet (aussi l.530) cache l'échec au Sakra.",
+  "src/modules/ma/MaPlan.jsx:95 — si ersterGesperrterMonat rejette, l'erreur est relancée hors du try : rejet non géré dans le onChange, pas de toast, la modale LN reste ouverte.",
+  "src/modules/ma/MaPlan.jsx:680 — le formulaire Ist se ferme et la saisie (istTipp) est jetée même quand saveIst refuse (retour false).",
+  "src/modules/ma/MaPlan.jsx:698 — setPsaq({...psaq,…}) et l.243-244 setConf({...conf,…}) partent d'une copie de fermeture, sans mise à jour fonctionnelle ni rueckmeldung (perte possible d'une écriture concurrente, refus silencieux).",
+  "src/modules/ma/MaPlan.jsx:357 — branche onAktion art==='geaendert' morte (naechsteAktion, maPlanLogik.js:85, rend 'bestaetigen' update:true) ; variable g inutile.",
+  "src/modules/ma/MeineUnterschriften.jsx:21 — PsaAusgabeUnterschreiben monté sans toast : signature réussie sans confirmation visible.",
+  "src/modules/ma/lnZiel.js:15 — block null si la recherche par nom échoue alors que f.block est connu."
+ ]
+}
