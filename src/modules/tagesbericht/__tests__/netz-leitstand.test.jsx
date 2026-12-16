@@ -18,6 +18,7 @@ import { zwillingLeitstandAn, LEITSTAND_SCHALTER } from "../schalter.js";
 import { leitstandSicht, zaehlText } from "../netzLeitstand.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { P, V, M, F, GF } from "./_netz-leitstand-daten.js";
+import { mitFesterZeit } from "./_feste-zeit.js";
 
 const HIER = { false: ["31f15794c3d988223422e79c2dffc74f927f1501be426ff0b3b5e79a25a13b0c", 1686],
   true: ["2c4e078b528464cc44538a04c16e878654f09d3f650d9c61285e045fa6beb2e7", 2766] };
@@ -37,7 +38,7 @@ describe("NETZ · Leitstand (client)", () => {
     expect(zwillingLeitstandAn()).toBe(false);
   });
 
-  it("② AUS : les octets d'hier, Netz éteint comme allumé", () => {
+  it("② AUS : les octets d'hier, Netz éteint comme allumé", () => mitFesterZeit(() => {   // date figée : « Älter als 14 Tage » suit l'horloge
     for (const netz of [false, true]) {
       const p = { ...P, netz, start: { ...P.start, vorschlaege: V, leitstand: GF } };
       const aus = renderToStaticMarkup(createElement(AblaufVerwaltung, { ...p, leitstand: false }));
@@ -50,7 +51,7 @@ describe("NETZ · Leitstand (client)", () => {
       expect(ein).toBe(aus);
       expect(aus).not.toMatch(/leitstand|Leitstand/);
     }
-  });
+  }));
 
   it("③ AN : la section, ses 5 niveaux, ses 4 motifs, ses mesures — en allemand, libellés de l'écran", () => {
     const p = { ...P, netz: false, start: { ...P.start, leitstand: GF } };
