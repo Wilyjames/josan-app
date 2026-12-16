@@ -36,7 +36,7 @@
     if (APP) { if (!hat(ICH)) ICH = "chefin"; } else if (!hat(ICH) || ICH === "lohn") ICH = "chefin";
     M.rolle(ICH);
     K.bauen(document.getElementById("pl-buehne")); B.bauen(blattEl); S.bauen(spielEl);
-    try { K.zuege(S.dossiers()); } catch (e) { console.error(e); }
+    try { K.zuege(APP ? ((PL.appLeben && PL.appLeben()) || { zuege: [] }).zuege : S.dossiers()); } catch (e) { console.error(e); }   // HOTFIX 16.12 : dans l'app, les dossiers lus (jamais ceux de l'Übungswelt)
 
     // ---------- l'en-tête, les signes, les cinq questions ----------
     const kopfMalen = () => { if ($(".pl-wk.ich")) $(".pl-wk.ich").innerHTML = `${K.bild("person", 17)}<span>Ich bin: <b>${esc(PL.pname(ICH))}</b></span>`; if ($(".pl-du")) $(".pl-du").textContent = `Du bist ${PL.pname(ICH)} · aus deiner Anmeldung`; $(".pl-wk.finden").innerHTML = `${K.bild("lupe", 17)}<span>Alles finden</span>`; };

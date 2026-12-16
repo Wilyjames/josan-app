@@ -4,5 +4,7 @@ export function neuMalen() {
   // HOTFIX 16.12 (Chefin : « Ist nicht gelesen » sur toutes les gares) : la carte était peinte AVANT les lectures et jamais repeinte —
   // gares, voie, étiquettes et lumière du Kreislauf disent maintenant ce que les lecteurs ont lu, dès qu'ils l'ont lu
   try { if (window.PL && window.PL.karte && window.PL.karte.neuZeichnen) window.PL.karte.neuZeichnen(); } catch { /* ville pas prête */ }
+  // les dossiers lus (« Was läuft? ») : leurs pastilles, puis la ville se remet à vivre
+  try { const L = window.PL && window.PL.appLeben && window.PL.appLeben(); if (L && window.PL.karte.zuege) window.PL.karte.zuege(L.zuege); if (window.PL.karte.wecken) window.PL.karte.wecken(); } catch { /* ville pas prête */ }
   try { const st = window.PL_SEITE && window.PL_SEITE.stand(); if (st && st.frage) window.PL_SEITE.frage(st.frage, true); } catch { /* ville pas prête */ }
 }

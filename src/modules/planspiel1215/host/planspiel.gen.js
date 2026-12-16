@@ -15071,6 +15071,19 @@ window.PL_KORREKTUR = (() => {
       return { nr: n, gemessen: ist != null, ist, verlust: x && typeof x.verlust === "number" ? x.verlust : 0 }; });
     return { engpass: eng && eng.gemessen && Number.isFinite(eng.nr) ? eng.nr : null, glieder };
   };
+  // HOTFIX 16.12 (Chefin : « pourquoi est-elle figée ? ») : la vie de la ville = ce que l'app a lu. Les dossiers EN ROUTE (lecteur
+  // « Was läuft? », ablaufRepository.liste) : une pastille par Ablauf actif devant le profil qui a le pas, couleur par état
+  // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille
+  // (« nicht gelesen » dans « Was läuft? »), jamais les dossiers inventés de l'Übungswelt.
+  PL.appLeben = () => {
+    const A = APP(); if (!A || !A.lesen) return null;
+    const L = A.lesen.laeuft, st = L && L.stand, hat = (p) => !!p && PL.ORT.has(`prof.${p}`);
+    const erstes = (s) => (s && Array.isArray(s.profile) ? s.profile.find((p) => p !== "lohn" && hat(p)) || null : null);
+    const zuege = (L && Array.isArray(L.laeuft) ? L.laeuft : []).filter((d) => d && !d.lohn && d.jetzt && erstes(d.jetzt)).slice(0, 24)
+      .map((d) => ({ id: `prof.${erstes(d.jetzt)}`, name: sauber(String(d.name || "Ablauf")), von: erstes(d.jetzt), nach: erstes(d.naechster), zustand: d.zustand === "ueberfaellig" ? "eng" : d.zustand === "wartet" ? "zb" : "ok",
+        text: d.zustand === "ueberfaellig" ? "überfällig" : d.zustand === "wartet" ? "wartet" : "läuft", ort: `prof.${erstes(d.jetzt)}` }));
+    return { gelesen: !!(st && st.gelesen && st.gelesen.liste), zuege, autopilot: st && typeof st.autopilot === "boolean" ? st.autopilot : null };
+  };
   PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();
@@ -15793,7 +15806,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function zuege(liste) {
     if (!gZuege) return; gZuege.textContent = ""; const je = {};
     (liste || []).forEach((d) => { const o = ORT[ortVon(d.ort) || "netz"]; if (!o) return; const n = (je[o.id] = (je[o.id] || 0) + 1) - 1, x = f1(o.x + o.aa + 20 + n * 30), y = f1(o.y + 8 + n * 15), f = d.zustand === "eng" || /blockiert/.test(d.text || "") ? ROT : d.zustand === "zb" || /versp/.test(d.text || "") ? GELB : MINT; // garde:null-ok compteur ou géométrie du plan, pas un affichage (relu 15.12)
-      const g = el("g", { class: "o zug-o", tabindex: 0, role: "button", "aria-label": `Dossier: ${d.name} · ${d.text || ""}` }, gZuege); g.dataset.o = d.id;
+      const g = el("g", { class: "o zug-o", tabindex: 0, role: "button", "aria-label": `Dossier: ${d.name} · ${d.text || ""}` }, gZuege); g.dataset.o = d.id; el("title", {}, g).textContent = `${d.name} · ${d.text || ""}`;
       g.innerHTML = `<ellipse cx="${x + 2}" cy="${y + 3}" rx="17" ry="8" fill="#02080D" fill-opacity=".5"/>${quader(x, y, 0.5, 0.2, 7.5, { saat: n + 3, an: 1, l: "#DCE7EE", r: "#9FB6C6", t: f, licht: "#0A1B27", licht2: "#0A1B27" })}<rect class="treffer" x="${x - 20}" y="${y - 18}" width="40" height="32"/>`; });
   }
 
@@ -15828,6 +15841,21 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // aucun effet en cours, et le décor (lumières des voies, tour du Kreislauf, pulsations) n'anime que STILL_NACH secondes
   // après le dernier geste — jamais avec prefers-reduced-motion. Tout geste, tout vol, tout effet la réveille (wecken).
   const STILL_NACH = 12;
+  // HOTFIX 16.12 (Chefin) : dans l'app, la ville VIT tant qu'elle est à l'écran (onglet visible, ville affichée, sans
+  // prefers-reduced-motion) : décor continu à 20 images/s, les dossiers lus roulent, l'autopilot allumé se voit agir.
+  // Elle s'arrête toujours quand l'onglet est caché, quand on quitte la ville, et avec prefers-reduced-motion (état fixe lisible).
+  const stillNach = () => (PL.appLeben && PL.appLeben() ? Infinity : STILL_NACH);
+  let lebenT = 0, lebenI = 0, handT = 0;
+  const ZUSTAND_FARBE = () => ({ ok: MINT, zb: GELB, eng: ROT });
+  function lebenTakt(dt) {
+    const L = PL.appLeben ? PL.appLeben() : null; if (!L) return;
+    lebenT += dt; handT += dt;
+    if (L.zuege.length && lebenT >= Math.max(1.1, 3.2 / Math.min(4, L.zuege.length))) { lebenT = 0; const d = L.zuege[lebenI++ % L.zuege.length], f = ZUSTAND_FARBE()[d.zustand] || MINT, von = `prof.${d.von}`, nach = d.nach ? `prof.${d.nach}` : "netz";
+      const weg = gleisWeg(von, nach); const p = wo(von), q = wo(nach);
+      if (p && q && (weg || p !== q)) lauf(weg || bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }, 60), (g) => { el("circle", { r: 16, class: "fx-hof" }, g); el("circle", { r: 7.5, fill: f, stroke: "#06141D", "stroke-width": 2 }, g); }, { cls: "sp-gleis", dauer: 2.6 }); }
+    if (L.autopilot === true && handT >= 7) { handT = 0; const p = wo("org.haende"); if (p) { const hx = p.x + p.w / 2 - 2, hy = p.y - p.h / 2 + 4, g = el("g", { class: "fx-hand", transform: `translate(${hx} ${hy})` }, gFx); el("circle", { r: 19 }, g); bild(g, "hand", 0, 0, 24); let t = 0;
+      fxDazu((dt) => { t += dt; g.style.opacity = t < 0.4 ? t / 0.4 : t > 2.6 ? Math.max(0, (3.2 - t) / 0.6) : 1; g.setAttribute("transform", `translate(${hx} ${hy - Math.sin(Math.min(1, t / 1.6) * Math.PI) * 8})`); if (t > 3.2) { g.remove(); return false; } return true; }); } }   // l'autopilot allumé (lu) : la main dorée agit
+  }
   let laeuft = false, wach = 0, dekorDt = 0;
   function wecken() { wach = 0; if (laeuft || !host) return; laeuft = true; letzt = 0; requestAnimationFrame(takt); }
   function still(an) { if (svg && svg.classList.contains("still") !== an) svg.classList.toggle("still", an); }
@@ -15839,7 +15867,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (schmutz) { leinwand(false); schmutz = false; } else if (scharfNoetig) { ruhe += dt; if (ruhe > 0.18) leinwand(true); }
     FX = FX.filter((f) => { try { return f(dt) !== false; } catch (er) { return false; } });
     ruf("takt", dt);
-    const dekor = !PL.ruhig() && !pausiert && wach < STILL_NACH; still(!dekor);
+    const dekor = !PL.ruhig() && !pausiert && wach < stillNach(); still(!dekor);
+    if (dekor) lebenTakt(dt);
     if (dekor) { wach += dt; zeit += dt; dekorDt += dt; }
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
       for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
@@ -15863,7 +15892,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   PL.karte = { W, H, BAND, POS, ORT, BILD, FARBE, bauen, malen, neuZeichnen, an, pos, wo, ortVon, fliegen, ganz, istGanz, anfang, rahmen, zeigen, zoom: (f) => fliegen({ k: cam.k * f }, 220), kamera: () => cam, zuSchirm, zuWelt,
     einsatz: (e) => { const f0 = frei(), x0 = einsatz.l + f0.w / 2, y0 = einsatz.o + f0.h / 2; einsatz = Object.assign({ l: 0, r: 0, o: 0, u: 0 }, e); const fn = frei(), x1 = einsatz.l + fn.w / 2, y1 = einsatz.o + fn.h / 2; if (x0 === x1 && y0 === y1) return;
       const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); },
-    fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, gewaehlt: () => gewaehlt,
+    fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, wecken: () => wecken(), gewaehlt: () => gewaehlt,
     fxLeeren, fxSignal, fxKarte, fxHand, fxBlitz, fxZug, fxAlarm, fxFrist, gleisWeg, lauf, zugBau, ebeneFx: () => gFx, pause: (p) => { pausiert = !!p; wecken(); }, wecken,
     haus: (id) => HAUS.get(id) || null, hausName, zeileVon, viertel: (ort) => VIERTEL.get(ort) || { n: 0, fehlt: 0 }, haeuser: () => ZELLEN, frei: () => FREI, freiJe: () => FREI_Z,
     hausZeile: (n) => ZHAUS.get(n) || null,
@@ -16691,7 +16720,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
     if (APP) { if (!hat(ICH)) ICH = "chefin"; } else if (!hat(ICH) || ICH === "lohn") ICH = "chefin";
     M.rolle(ICH);
     K.bauen(document.getElementById("pl-buehne")); B.bauen(blattEl); S.bauen(spielEl);
-    try { K.zuege(S.dossiers()); } catch (e) { console.error(e); }
+    try { K.zuege(APP ? ((PL.appLeben && PL.appLeben()) || { zuege: [] }).zuege : S.dossiers()); } catch (e) { console.error(e); }   // HOTFIX 16.12 : dans l'app, les dossiers lus (jamais ceux de l'Übungswelt)
 
     // ---------- l'en-tête, les signes, les cinq questions ----------
     const kopfMalen = () => { if ($(".pl-wk.ich")) $(".pl-wk.ich").innerHTML = `${K.bild("person", 17)}<span>Ich bin: <b>${esc(PL.pname(ICH))}</b></span>`; if ($(".pl-du")) $(".pl-du").textContent = `Du bist ${PL.pname(ICH)} · aus deiner Anmeldung`; $(".pl-wk.finden").innerHTML = `${K.bild("lupe", 17)}<span>Alles finden</span>`; };
