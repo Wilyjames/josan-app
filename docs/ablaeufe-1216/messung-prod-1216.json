@@ -2816,16 +2816,16 @@
  ],
  "cron_24h": [
   {
-   "jobname": "netz-perf-weiter",
-   "laeufe_24h": 1440,
-   "fehler_24h": 0,
-   "mittel_ms": 16
-  },
-  {
    "jobname": "dokumente-blob-nachzug",
    "laeufe_24h": 1440,
    "fehler_24h": 0,
    "mittel_ms": 9
+  },
+  {
+   "jobname": "netz-perf-weiter",
+   "laeufe_24h": 1440,
+   "fehler_24h": 0,
+   "mittel_ms": 16
   },
   {
    "jobname": "push-uhr",
@@ -2834,22 +2834,16 @@
    "mittel_ms": 22
   },
   {
+   "jobname": "waechter-uhr",
+   "laeufe_24h": 288,
+   "fehler_24h": 0,
+   "mittel_ms": 3072
+  },
+  {
    "jobname": "kraftstoff-lexoffice",
    "laeufe_24h": 288,
    "fehler_24h": 0,
    "mittel_ms": 22
-  },
-  {
-   "jobname": "waechter-uhr",
-   "laeufe_24h": 288,
-   "fehler_24h": 0,
-   "mittel_ms": 3076
-  },
-  {
-   "jobname": "tagesbericht-anhang-loeschen",
-   "laeufe_24h": 144,
-   "fehler_24h": 0,
-   "mittel_ms": 14
   },
   {
    "jobname": "ln-mail",
@@ -2858,28 +2852,22 @@
    "mittel_ms": 24
   },
   {
-   "jobname": "geld-lexoffice-auto-freigabe",
-   "laeufe_24h": 96,
+   "jobname": "tagesbericht-anhang-loeschen",
+   "laeufe_24h": 144,
    "fehler_24h": 0,
-   "mittel_ms": 11
-  },
-  {
-   "jobname": "netz-motor",
-   "laeufe_24h": 96,
-   "fehler_24h": 0,
-   "mittel_ms": 1701
-  },
-  {
-   "jobname": "netz-vorschlaege-folgen",
-   "laeufe_24h": 96,
-   "fehler_24h": 0,
-   "mittel_ms": 308
+   "mittel_ms": 14
   },
   {
    "jobname": "team-anforderung-auto-erinnern",
    "laeufe_24h": 96,
    "fehler_24h": 0,
-   "mittel_ms": 268
+   "mittel_ms": 267
+  },
+  {
+   "jobname": "netz-signal-digest",
+   "laeufe_24h": 96,
+   "fehler_24h": 0,
+   "mittel_ms": 20
   },
   {
    "jobname": "smart-dauerauftraege",
@@ -2888,16 +2876,28 @@
    "mittel_ms": 32
   },
   {
+   "jobname": "netz-motor",
+   "laeufe_24h": 96,
+   "fehler_24h": 0,
+   "mittel_ms": 1698
+  },
+  {
+   "jobname": "netz-vorschlaege-folgen",
+   "laeufe_24h": 96,
+   "fehler_24h": 0,
+   "mittel_ms": 302
+  },
+  {
    "jobname": "netz-vorschlaege",
    "laeufe_24h": 96,
    "fehler_24h": 0,
-   "mittel_ms": 62
+   "mittel_ms": 61
   },
   {
-   "jobname": "netz-signal-digest",
+   "jobname": "geld-lexoffice-auto-freigabe",
    "laeufe_24h": 96,
    "fehler_24h": 0,
-   "mittel_ms": 20
+   "mittel_ms": 11
   },
   {
    "jobname": "komm-autopilot-1214",
@@ -2912,16 +2912,22 @@
    "mittel_ms": 95
   },
   {
-   "jobname": "kv-spiegel-fehler-alarm",
+   "jobname": "l3-klaerung-fristen",
    "laeufe_24h": 24,
    "fehler_24h": 0,
-   "mittel_ms": 21
+   "mittel_ms": 22
   },
   {
    "jobname": "l1-abgelehnt-ohne-ersatz",
    "laeufe_24h": 24,
    "fehler_24h": 0,
-   "mittel_ms": 280
+   "mittel_ms": 279
+  },
+  {
+   "jobname": "material-bestand",
+   "laeufe_24h": 24,
+   "fehler_24h": 0,
+   "mittel_ms": 83
   },
   {
    "jobname": "l2-fristen-glocken",
@@ -2933,19 +2939,49 @@
    "jobname": "waisen-berechnen-stuendlich",
    "laeufe_24h": 24,
    "fehler_24h": 0,
-   "mittel_ms": 4831
+   "mittel_ms": 4834
   },
   {
-   "jobname": "l3-klaerung-fristen",
+   "jobname": "kv-spiegel-fehler-alarm",
    "laeufe_24h": 24,
    "fehler_24h": 0,
-   "mittel_ms": 22
+   "mittel_ms": 21
   },
   {
-   "jobname": "material-bestand",
-   "laeufe_24h": 24,
+   "jobname": "tagesbericht-auto-erinnerung-nachmittag",
+   "laeufe_24h": 2,
    "fehler_24h": 0,
-   "mittel_ms": 83
+   "mittel_ms": 206
+  },
+  {
+   "jobname": "au-fehlt-server",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 27
+  },
+  {
+   "jobname": "fuhrpark-adac",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 34
+  },
+  {
+   "jobname": "fuhrpark-fs-60",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 38
+  },
+  {
+   "jobname": "fuhrpark-fristen",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 34
+  },
+  {
+   "jobname": "tagesbericht-auto-erinnerung-morgen",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 161
   },
   {
    "jobname": "n3-fz-tuev-sortie",
@@ -2960,10 +2996,10 @@
    "mittel_ms": 76
   },
   {
-   "jobname": "fuhrpark-fs-60",
+   "jobname": "fuhrpark-tuev-60",
    "laeufe_24h": 2,
    "fehler_24h": 0,
-   "mittel_ms": 38
+   "mittel_ms": 25
   },
   {
    "jobname": "material-miete-ende",
@@ -2972,52 +3008,10 @@
    "mittel_ms": 30
   },
   {
-   "jobname": "fuhrpark-fristen",
-   "laeufe_24h": 2,
-   "fehler_24h": 0,
-   "mittel_ms": 34
-  },
-  {
-   "jobname": "au-fehlt-server",
-   "laeufe_24h": 2,
-   "fehler_24h": 0,
-   "mittel_ms": 27
-  },
-  {
-   "jobname": "tagesbericht-auto-erinnerung-nachmittag",
-   "laeufe_24h": 2,
-   "fehler_24h": 0,
-   "mittel_ms": 206
-  },
-  {
-   "jobname": "fuhrpark-tuev-60",
-   "laeufe_24h": 2,
-   "fehler_24h": 0,
-   "mittel_ms": 25
-  },
-  {
-   "jobname": "tagesbericht-auto-erinnerung-morgen",
-   "laeufe_24h": 2,
-   "fehler_24h": 0,
-   "mittel_ms": 161
-  },
-  {
-   "jobname": "fuhrpark-adac",
-   "laeufe_24h": 2,
-   "fehler_24h": 0,
-   "mittel_ms": 34
-  },
-  {
-   "jobname": "zwilling-kette-woche-mahnen",
+   "jobname": "ma-fristen-glocken",
    "laeufe_24h": 1,
    "fehler_24h": 0,
-   "mittel_ms": 90
-  },
-  {
-   "jobname": "bestaetigung-ep-erinnern",
-   "laeufe_24h": 1,
-   "fehler_24h": 0,
-   "mittel_ms": 936
+   "mittel_ms": 8052
   },
   {
    "jobname": "g6-event-log-pflege",
@@ -3026,34 +3020,10 @@
    "mittel_ms": 3291
   },
   {
-   "jobname": "geld-lexoffice-auto-abgleich",
-   "laeufe_24h": 1,
-   "fehler_24h": 0,
-   "mittel_ms": 25
-  },
-  {
-   "jobname": "ma-fristen-glocken",
-   "laeufe_24h": 1,
-   "fehler_24h": 0,
-   "mittel_ms": 8052
-  },
-  {
    "jobname": "n3-bg-frist",
    "laeufe_24h": 1,
    "fehler_24h": 0,
    "mittel_ms": 66
-  },
-  {
-   "jobname": "n3-lv-verbrauch",
-   "laeufe_24h": 1,
-   "fehler_24h": 0,
-   "mittel_ms": 65
-  },
-  {
-   "jobname": "notify-auto-taeglich",
-   "laeufe_24h": 1,
-   "fehler_24h": 0,
-   "mittel_ms": 1397
   },
   {
    "jobname": "papierkorb-frist",
@@ -3062,10 +3032,16 @@
    "mittel_ms": 21
   },
   {
-   "jobname": "psa-ausgabe-erinnern",
+   "jobname": "unterkunft-fristen-glocken",
    "laeufe_24h": 1,
    "fehler_24h": 0,
-   "mittel_ms": 51
+   "mittel_ms": 40
+  },
+  {
+   "jobname": "push-uhr-kehraus",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 103
   },
   {
    "jobname": "push-abo-erinnerung",
@@ -3074,16 +3050,22 @@
    "mittel_ms": 45
   },
   {
-   "jobname": "push-uhr-kehraus",
+   "jobname": "notify-auto-taeglich",
    "laeufe_24h": 1,
    "fehler_24h": 0,
-   "mittel_ms": 85
+   "mittel_ms": 1397
   },
   {
-   "jobname": "s2-profil-austritt",
+   "jobname": "bestaetigung-ep-erinnern",
    "laeufe_24h": 1,
    "fehler_24h": 0,
-   "mittel_ms": 17
+   "mittel_ms": 936
+  },
+  {
+   "jobname": "zwilling-kette-woche-mahnen",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 90
   },
   {
    "jobname": "sicherung-taeglich",
@@ -3092,60 +3074,78 @@
    "mittel_ms": 11665
   },
   {
-   "jobname": "unterkunft-fristen-glocken",
-   "laeufe_24h": 1,
-   "fehler_24h": 0,
-   "mittel_ms": 40
-  },
-  {
    "jobname": "verlauf-archiv-tage",
    "laeufe_24h": 1,
    "fehler_24h": 0,
    "mittel_ms": 247
+  },
+  {
+   "jobname": "s2-profil-austritt",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 17
+  },
+  {
+   "jobname": "geld-lexoffice-auto-abgleich",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 25
+  },
+  {
+   "jobname": "psa-ausgabe-erinnern",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 51
+  },
+  {
+   "jobname": "n3-lv-verbrauch",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 65
   }
  ],
  "rpc_last": [
   {
    "funktion": "netz_perf_weiter",
-   "aufrufe": 19511,
-   "ms_gesamt": 164266,
+   "aufrufe": 19539,
+   "ms_gesamt": 164419,
    "ms_mittel": "8.4"
   },
   {
    "funktion": "team_anforderung_auto_erinnern",
-   "aufrufe": 3718,
-   "ms_gesamt": 67051,
-   "ms_mittel": "18.0"
+   "aufrufe": 3719,
+   "ms_gesamt": 67262,
+   "ms_mittel": "18.1"
   },
   {
    "funktion": "tagesbericht_netz_ticken",
-   "aufrufe": 1649,
-   "ms_gesamt": 71255,
+   "aufrufe": 1650,
+   "ms_gesamt": 71312,
    "ms_mittel": "43.2"
   },
   {
    "funktion": "netz_motor_ticken",
-   "aufrufe": 1465,
-   "ms_gesamt": 1356630,
-   "ms_mittel": "926.0"
+   "aufrufe": 1466,
+   "ms_gesamt": 1358114,
+   "ms_mittel": "926.4"
   },
   {
    "funktion": "netz_vorschlaege_folgen",
-   "aufrufe": 1271,
-   "ms_gesamt": 399179,
-   "ms_mittel": "314.1"
+   "aufrufe": 1273,
+   "ms_gesamt": 399525,
+   "ms_mittel": "313.8"
   },
   {
    "funktion": "netz_signal_kanal_ticken",
-   "aufrufe": 983,
-   "ms_gesamt": 14683,
+   "aufrufe": 985,
+   "ms_gesamt": 14702,
    "ms_mittel": "14.9"
   },
   {
    "funktion": "_fristen_glocken_ticken",
-   "aufrufe": 383,
-   "ms_gesamt": 19087,
-   "ms_mittel": "49.8"
+   "aufrufe": 384,
+   "ms_gesamt": 19166,
+   "ms_mittel": "49.9"
   },
   {
    "funktion": "_klaerung_fristen_ticken",
@@ -3167,9 +3167,9 @@
   },
   {
    "funktion": "komm_autopilot_1214_ticken",
-   "aufrufe": 66,
-   "ms_gesamt": 13616,
-   "ms_mittel": "206.3"
+   "aufrufe": 67,
+   "ms_gesamt": 13837,
+   "ms_mittel": "206.5"
   },
   {
    "funktion": "tagesbericht_auto_erinnerung_1128",
@@ -3485,6 +3485,10 @@
    "stand": "∅"
   },
   {
+   "schluessel": "fix:nur_hauptprofil_1213",
+   "stand": "an"
+  },
+  {
    "schluessel": "kraftstoff:lexoffice_1201",
    "stand": "an"
   },
@@ -3519,5 +3523,70 @@
    "jobs": 1
   }
  ],
+ "konten_profil": [
+  {
+   "profil": "chefin",
+   "konten_aktiv": 3
+  },
+  {
+   "profil": "einsatzleiter",
+   "konten_aktiv": 2
+  },
+  {
+   "profil": "lnb",
+   "konten_aktiv": 3
+  },
+  {
+   "profil": "lohn",
+   "konten_aktiv": 1
+  },
+  {
+   "profil": "master",
+   "konten_aktiv": 2
+  },
+  {
+   "profil": "material",
+   "konten_aktiv": 2
+  },
+  {
+   "profil": "projektmanager",
+   "konten_aktiv": 1
+  },
+  {
+   "profil": "qm",
+   "konten_aktiv": 2
+  },
+  {
+   "profil": "teamleiter",
+   "konten_aktiv": 1
+  },
+  {
+   "profil": "verwaltung",
+   "konten_aktiv": 3
+  }
+ ],
+ "traeger_gewaehlt": [
+  {
+   "profil": "fahrgemeinschaft",
+   "konten": 1
+  },
+  {
+   "profil": "fuhrpark",
+   "konten": 1
+  },
+  {
+   "profil": "kraftstoff",
+   "konten": 2
+  },
+  {
+   "profil": "statistiker",
+   "konten": 1
+  },
+  {
+   "profil": "unterkunft",
+   "konten": 1
+  }
+ ],
+ "vertretung": [],
  "schalter": []
 }

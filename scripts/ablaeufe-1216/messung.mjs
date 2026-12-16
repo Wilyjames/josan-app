@@ -63,9 +63,14 @@ export const ABFRAGEN = {
   read_from: `select k schluessel, coalesce(rf.value ->> k, '∅') stand
     from unnest(array['autopilot:geld_1214', 'zwilling:autopilot_1214', 'kraftstoff:lexoffice_1201', 'netz:signal_einmal_1204',
       'concept:planspiel_1215', 'concept:ablaeufe_v2_1216', 'netz:profil_verteilung_1207', 'netz:profil_empfang_1206',
-      'netz:profil_teile_1206', 'zwilling:katalog_verteilung_1213']) k
+      'netz:profil_teile_1206', 'zwilling:katalog_verteilung_1213', 'fix:nur_hauptprofil_1213']) k
     left join public.app_config rf on rf.key = 'read_from' order by 1`,
   motor_cron: `select command ~* 'netz_motor_ticken' ruft_motor, count(*)::int jobs from cron.job where jobname = 'netz-motor' group by 1`,
+  // RESPONSABLES (REPRISE 16.12, 2e message) : comptes actifs par profil, Träger choisis, Vertretung réglée — comptes et profils, aucun id ni nom
+  konten_profil: `select p.drole profil, count(*)::int konten_aktiv from public.profiles p
+    where p.role = 'disposition' and coalesce(p.aktiv, true) and p.drole is not null group by 1 order by 1`,
+  traeger_gewaehlt: `select g.profil, count(*)::int konten from public.zwilling_profil_traeger g where g.entfernt_am is null group by 1 order by 1`,
+  vertretung: `select v.profil, coalesce(v.vertretung, '∅') vertretung from public.zwilling_vertretung v order by 1`,
   schalter: `select key, case when value::text ~* '"?(an|true|on)"?' then 'an' else 'aus/anders' end stand
     from public.app_config where key like 'concept:ablaeufe%' or key like 'autopilot:%' or key like 'netz:profil_%'
        or key like 'concept:planspiel%' order by 1`,

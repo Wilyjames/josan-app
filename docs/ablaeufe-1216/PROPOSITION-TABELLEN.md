@@ -2,7 +2,7 @@
 
 > GÉNÉRÉ par `scripts/ablaeufe-1216/katalog-bauen.mjs` (spec.mjs, signale-spec.mjs). Ne pas modifier à la main.
 
-Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
+Abläufe : 53 → 58. Pas : 252 → 182 (74 retirés, 23 neufs, 13 fondus).
 
 ## 1. Les Abläufe : avant → après
 
@@ -30,11 +30,11 @@ Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
 | mietmaterial — Mietmaterial: Anmietung bis Rückgabe | 6 | mietmaterial — Mietmaterial: Anmietung bis Rückgabe | 4 | gardé |  |
 | mitarbeitergespraech — Mitarbeitergespräch oder sonstiger Antrag | 3 | mitarbeitergespraech — Mitarbeitergespräch oder sonstiger Antrag | 3 | gardé |  |
 | monatsabschluss_lohn — Monatsabschluss Stunden und Lohn | 7 | monatsabschluss_lohn — Monatsabschluss Stunden und Lohn | 5 | gardé |  |
-| nachtrag — Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung | 7 | nachtrag — Nachtrag bei einem Projekt: vom Erkennen bis zur Entscheidung | 5 | gardé |  |
+| nachtrag — Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung | 7 | nachtrag — Nachtrag bei einem Projekt: vom Erkennen bis zur Entscheidung | 6 | gardé |  |
 | nachweis_ablauf — Ablauf eines Nachweises: Erneuerung | 4 | nachweis_ablauf — Ablauf eines Nachweises: Erneuerung | 4 | gardé |  |
 | neue_baustelle — Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette) | 7 | angebot_auftrag — Angebot und Auftrag: von der Machbarkeit bis zur Zusage ; neue_baustelle — Baustellenstart vorbereiten | 5 + 4 | coupé / partagé |  |
 | neueinstellung — Neueinstellung eines Mitarbeiters (Ergänzung zur Kette) | 6 | neueinstellung — Neueinstellung eines Mitarbeiters | 6 | gardé |  |
-| nichtkonformitaet — Nichtkonformität: Bewertung bis Abschluss | 5 | nichtkonformitaet — Nichtkonformität: Bewertung bis Abschluss | 4 | gardé |  |
+| nichtkonformitaet — Nichtkonformität: Bewertung bis Abschluss | 5 | nichtkonformitaet — Nichtkonformität: Bewertung bis Abschluss | 5 | gardé |  |
 | problem_baustelle — Problem auf der Baustelle (Meldung eines Mitarbeiters) | 3 | problem_baustelle — Problem auf der Baustelle (Meldung eines Mitarbeiters) | 2 | gardé |  |
 | projekt_controlling — Projekt-Controlling: Budget, Soll/Ist und Rentabilität | 5 | projekt_controlling — Projekt-Controlling: Budget, Soll/Ist und Rentabilität | 5 | gardé |  |
 | prozess_verbesserung — Prozess verbessern (App, Tabellen, Vorlagen) | 3 | — | 0 | retiré | Améliorer l'app et les tableurs n'est pas un geste de l'app. |
@@ -68,7 +68,7 @@ Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
 | — | 0 | vertretung — Vertretung bei Abwesenheit eines Büro-Profils | 1 | neuf | Gestes de l'app sans Ablauf (inventaire, tableau B) ; déclencheur : Ein Büro-Profil ist abwesend; der Zwilling schlägt eine Vertretung vor. |
 | — | 0 | bewertung_stellungnahme — Bewertung und Stellungnahme eines Mitarbeiters | 3 | neuf | Gestes de l'app sans Ablauf (inventaire, tableau B) ; déclencheur : Die Einsatzleitung erfasst ein Ereignis oder eine Pünktlichkeit. |
 | — | 0 | aushang — Aushang am Schwarzen Brett | 1 | neuf | Gestes de l'app sans Ablauf (inventaire, tableau B) ; déclencheur : Die Verwaltung erstellt in der App einen Aushang. |
-| — | 0 | einstufung_funktionen — Einstufung und Funktionen eines Mitarbeiters | 3 | neuf | Gestes de l'app sans Ablauf (inventaire, tableau B) ; déclencheur : Die Einsatzleitung schlägt in der App eine neue Einstufung vor. |
+| — | 0 | einstufung_funktionen — Funktionen eines Mitarbeiters | 2 | neuf | Gestes de l'app sans Ablauf (inventaire, tableau B) ; déclencheur : Die Verwaltung ändert in der App die Funktionen eines Mitarbeiters. |
 | — | 0 | fahrgemeinschaft_problem — Problem in der Fahrgemeinschaft | 1 | neuf | Gestes de l'app sans Ablauf (inventaire, tableau B) ; déclencheur : Ein Mitarbeiter meldet in der App ein Problem in der Fahrgemeinschaft. |
 | — | 0 | bautagebuch — Bautagebuch führen | 1 | neuf | Gestes de l'app sans Ablauf (inventaire, tableau B) ; déclencheur : Jeder Arbeitstag auf der Baustelle. |
 
@@ -181,7 +181,7 @@ Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
 | nachtrag#2 | Nachträge erfassen und prüfen | projektmanager | 2 WT | nachtrag#2 — Nachträge erfassen und prüfen | 2 WT |  |
 | nachtrag#3 | Brücke Einsatzleitung–Rechnungswesen: LN und Nachweise der Mehrleistung beifügen | lnb + einsatzleiter | 2 WT | nachtrag#3 — Brücke Einsatzleitung–Rechnungswesen: LN und Nachweise der Mehrleistung beifügen | 2 WT |  |
 | nachtrag#4 | Nachtrag beim Kunden einreichen und der Geschäftsführung zur Entscheidung vorlegen | projektmanager | 2 WT | nachtrag#4 — Nachtrag der Geschäftsführung zur Entscheidung vorlegen | 2 WT | Titre ramené au geste de l'app. |
-| nachtrag#5 | Verfolgung Nachträge: Entscheidung nachhalten und abrechnen | projektmanager | 10 WT | nachtrag#5 — Entscheidung zum Nachtrag nachhalten | 5 WT | Titre ramené au geste de l'app. Frist corrigée. |
+| nachtrag#5 | Verfolgung Nachträge: Entscheidung nachhalten und abrechnen | projektmanager | 10 WT | nachtrag#6 — Entscheidung zum Nachtrag nachhalten | 5 WT | Titre ramené au geste de l'app. Frist corrigée. |
 | nachtrag#6 | Ausgangsrechnungs-Tabelle pflegen | lnb | 10 WT | retiré | — | Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN). |
 | nachtrag#7 | Nachtragsrechnung in Lexoffice zuordnen | master | 2 WT | retiré | — | Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel). |
 | nachweis_ablauf#1 | Ablauf von Nachweisen überwachen: Dokument beim Mitarbeiter anfordern | verwaltung | 2 WT | nachweis_ablauf#1 — Ablauf von Nachweisen überwachen: Dokument beim Mitarbeiter anfordern | 2 WT |  |
@@ -202,8 +202,8 @@ Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
 | nichtkonformitaet#1 | Nichtkonformitäten bewerten und Maßnahmen festlegen | qm | 1 WT | nichtkonformitaet#1 — Nichtkonformitäten bewerten und Maßnahmen festlegen | 1 WT |  |
 | nichtkonformitaet#2 | Maßnahme auf der Baustelle umsetzen und melden | einsatzleiter | 3 WT | nichtkonformitaet#2 — Maßnahme auf der Baustelle umsetzen und melden | 3 WT |  |
 | nichtkonformitaet#3 | Baustellencheck: Wirksamkeit der Maßnahme prüfen | einsatzleiter | 3 WT | nichtkonformitaet#3 — Baustellencheck: Wirksamkeit der Maßnahme prüfen | 3 WT |  |
-| nichtkonformitaet#4 | Nichtkonformität zum Abschluss vorlegen und dokumentieren | qm | 2 WT | nichtkonformitaet#4 — Kundenbezug prüfen, Nichtkonformität dokumentieren und abschließen | 2 WT | Fondu avec nichtkonformitaet#5 : même moment, porteurs en parallèle ou même personne au même écran. |
-| nichtkonformitaet#5 | Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Kundenbezug prüfen, Meldung vorbereiten | qm | 2 WT | nichtkonformitaet#4 — Kundenbezug prüfen, Nichtkonformität dokumentieren und abschließen | 2 WT | Fondu avec nichtkonformitaet#4 : même moment, porteurs en parallèle ou même personne au même écran. |
+| nichtkonformitaet#4 | Nichtkonformität zum Abschluss vorlegen und dokumentieren | qm | 2 WT | nichtkonformitaet#4 — Kundenbezug prüfen und Nichtkonformität dokumentieren | 2 WT | Fondu avec nichtkonformitaet#5 : même moment, porteurs en parallèle ou même personne au même écran. |
+| nichtkonformitaet#5 | Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Kundenbezug prüfen, Meldung vorbereiten | qm | 2 WT | nichtkonformitaet#4 — Kundenbezug prüfen und Nichtkonformität dokumentieren | 2 WT | Fondu avec nichtkonformitaet#4 : même moment, porteurs en parallèle ou même personne au même écran. |
 | problem_baustelle#1 | Problemmeldung des Mitarbeiters aufnehmen und klären | teamleiter + einsatzleiter | 0 WT | problem_baustelle#1 — Problemmeldung des Mitarbeiters aufnehmen und klären | 2 Std. | Frist corrigée. |
 | problem_baustelle#2 | Baustelle koordinieren: vor Ort klären und Sicherung anpassen | einsatzleiter | 1 WT | retiré | — | Geste sur place (Unfallort, Sicherung) : l'app ne le voit pas et ne le rend pas possible. |
 | problem_baustelle#3 | Lösung umsetzen und dem Mitarbeiter antworten | einsatzleiter | 2 WT | problem_baustelle#2 — Lösung eintragen und dem Mitarbeiter antworten | 8 Std. | Titre ramené au geste de l'app. Frist corrigée. |
@@ -267,7 +267,7 @@ Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
 | unterkunft_auszug#2 | Auszug, Schlüssel und Schäden abwickeln | unterkunft | 2 WT | unterkunft_auszug#2 — Auszug, Schlüssel und Schäden abwickeln | 2 WT |  |
 | unterkunft_auszug#3 | Unterkunft: Kündigung des Mietvertrags und Rückzahlung der Kaution | unterkunft | 5 WT | unterkunft_auszug#3 — Unterkunft: Kündigung des Mietvertrags und Rückzahlung der Kaution | 5 WT |  |
 | unterkunft_auszug#4 | Schlussrechnung der Unterkunft in Lexoffice zuordnen | verwaltung | 2 WT | retiré | — | Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel). |
-| unterkunft_auszug#5 | Kaution und Zahlungen in der Kontoführung abgleichen | master | 3 WT | unterkunft_auszug#4 — Kaution und Zahlungen in der Kontoführung abgleichen | 3 WT |  |
+| unterkunft_auszug#5 | Kaution und Zahlungen in der Kontoführung abgleichen | master | 3 WT | unterkunft_auszug#4 — Kaution und Zahlungen der Unterkunft abgleichen | 3 WT | Titre ramené au geste de l'app. |
 | unterkunft_einzug#1 | Freies Bett suchen und Mitarbeiter zuweisen (Belegung) | unterkunft | 1 WT | unterkunft_einzug#1 — Freies Bett suchen und Mitarbeiter zuweisen (Belegung) | 1 WT |  |
 | unterkunft_einzug#2 | Adresse, Schlüssel und Hausregeln an den Mitarbeiter senden | unterkunft | 1 WT | unterkunft_einzug#2 — Adresse, Schlüssel und Hausregeln an den Mitarbeiter senden | 1 WT |  |
 | unterkunft_einzug#3 | Fahrgemeinschaft ab der Unterkunft einteilen | fahrgemeinschaft + fuhrpark | 1 WT | unterkunft_einzug#3 — Fahrgemeinschaft ab der Unterkunft einteilen | 1 WT |  |
@@ -334,7 +334,9 @@ Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
 | après | titre | porteur | Frist | geste (fichier:ligne) |
 | --- | --- | --- | --- | --- |
 | abwesenheit_ersatz#1 | Ersatz für die offene Schicht einplanen | einsatzleiter | 4 Std. | src/modules/wochenplan (Schicht neu besetzen) |
-| tankbeleg#3 | Tankbeleg für Lexoffice von Hand freigeben | verwaltung | 2 WT | src/modules/kraftstoff/lexofficeStatus.js (Freigabe, nie automatisch) |
+| nachtrag#5 | Nachtrag entscheiden (genehmigen oder ablehnen) | chefin | 2 WT | src/lib/befehle.metier.js:217-256 (nachtrag_entscheiden) |
+| nichtkonformitaet#5 | Nichtkonformität abschließen | teamleiter | 2 WT | src/lib/audit/nichtkonformitaeten.js (SCHREIB_BEREICHE.nichtkonformitaet_abschluss) |
+| tankbeleg#3 | Tankbeleg für Lexoffice von Hand freigeben | kraftstoff | 2 WT | src/modules/kraftstoff/lexofficeStatus.js (Freigabe, nie automatisch) |
 | fall_dossier#1 | Fall-Dossier anlegen und Unterlagen sammeln | projektmanager | 5 WT | src/modules/smart/dossierRepository.js:108 |
 | fall_dossier#2 | Über den Fall entscheiden | chefin | 3 WT | src/modules/smart/dossierRepository.js:175 |
 | fall_dossier#3 | Lösung umsetzen und bestätigen | projektmanager | 5 WT | src/modules/smart/dossierRepository.js:201 |
@@ -350,9 +352,8 @@ Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
 | bewertung_stellungnahme#2 | Vorgeschlagenes Ereignis entscheiden | chefin | 2 WT | src/modules/notation/repository.js:555 |
 | bewertung_stellungnahme#3 | Stellungnahme des Mitarbeiters beantworten | einsatzleiter | 2 WT | src/modules/notation/repository.js:763 |
 | aushang#1 | Aushang erstellen, ändern oder abnehmen | verwaltung | 1 WT | src/modules/anschlaege/repository.js:74,213,323 |
-| einstufung_funktionen#1 | Einstufung wechseln | einsatzleiter | 2 WT | src/modules/einsatzsteuerung/repository.js:75 |
-| einstufung_funktionen#2 | Funktionen des Mitarbeiters setzen | verwaltung | 2 WT | src/modules/verwaltung/repository.js:3027 |
-| einstufung_funktionen#3 | Funktionsliste bestätigen | chefin | 2 WT | src/modules/verwaltung/funktionenRepository.js:103 |
+| einstufung_funktionen#1 | Funktionen des Mitarbeiters setzen | verwaltung | 2 WT | src/modules/verwaltung/repository.js:3027 |
+| einstufung_funktionen#2 | Funktionsliste bestätigen | chefin | 2 WT | src/modules/verwaltung/funktionenRepository.js:103 |
 | fahrgemeinschaft_problem#1 | Problem der Fahrgemeinschaft klären und als geklärt melden | fahrgemeinschaft | 8 Std. | src/modules/fahrgemeinschaft/repository.js:1585-1638 |
 | bautagebuch#1 | Bautagebuch des Tages schreiben und senden | teamleiter | 8 Std. | src/modules/bautagebuch/repository.js:74,90 |
 
@@ -379,7 +380,7 @@ Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
 | fuehrerschein_laeuft_ab | nicht gemessen (pas de Glocke en 30 j.) | fuhrpark, mitarbeiter | digest | 30 Tage vor dem Ablauf (nicht danach) | fuehrerschein_kontrolle#1 | Partait une fois le permis expiré ; allait aussi à material. |
 | fahrzeug_zugeordnet | mitarbeiter:14 | mitarbeiter | sofort | Bei der Zuordnung | fahrzeug_nehmen#1 | inchangé |
 | fahrzeug_entzogen | mitarbeiter:8 | mitarbeiter | sofort | Beim Entzug | fahrzeug_rueckgabe#1 | inchangé |
-| unterkunft_entscheidung | master:114 einsatzleiter:57 verwaltung:51 chefin:38 lnb:38 qm:19 lohn:19 | unterkunft, einsatzleiter | sofort | Wenn eine Unterkunft zur Entscheidung steht | unterkunft#2 | Allait à 7 profils (dont lohn, qm, lnb) sauf Unterkunft. |
+| unterkunft_entscheidung | master:114 einsatzleiter:57 verwaltung:51 chefin:38 lnb:38 qm:19 lohn:19 | traeger | sofort | Wenn eine Unterkunft zur Entscheidung steht | unterkunft#2 | Allait à 7 profils (dont lohn, qm, lnb) sauf Unterkunft ; va aux deux porteurs du pas (Unterkunft et Kraftstoff : Tankgeld oder Unterkunft). |
 | unterkunft_pruefung_kandidat | lnb:18 master:18 einsatzleiter:9 | unterkunft | digest | Einmal täglich | unterkunft#3 | Allait à lnb, master, EL. |
 | unterkunft_abgewaehlt | lnb:10 master:10 einsatzleiter:5 | unterkunft | still | Bei der Abwahl | unterkunft#3 | Allait à lnb, master, EL. |
 | unterkunft_freigegeben | mitarbeiter:35 verwaltung:6 master:4 | mitarbeiter | sofort | Bei der Zuweisung | unterkunft_einzug#2 | Les copies verwaltung / master tombent. |
@@ -395,7 +396,7 @@ Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
 | ma_checkin_erinnerung | mitarbeiter:34 | mitarbeiter | sofort | Zum Schichtbeginn | wochenplan_bestaetigung#2 | inchangé |
 | notenvorschlag_offen | einsatzleiter:28 master:22 chefin:22 | einsatzleiter | digest | Einmal täglich | bewertung_stellungnahme#1 | Copies chefin / master tombent. |
 | material_geplant | master:12 material:12 einsatzleiter:12 | material | digest | Einmal täglich | wochenbedarf#1 | Copies master / EL tombent. |
-| material_vorschlag_entschieden | einsatzleiter:12 master:12 chefin:12 | einsatzleiter | still | Bei der Entscheidung | materialbestellung#2 | Copies chefin / master tombent. |
+| material_vorschlag_entschieden | einsatzleiter:12 master:12 chefin:12 | einsatzleiter | still | Bei der Entscheidung | mietmaterial#1 | Copies chefin / master tombent ; retour à qui a demandé le matériel (mietmaterial#1). |
 | einweisung_fehlt | nicht gemessen (pas de Glocke en 30 j.) | einsatzleiter | sofort | 1 Werktag vor Schichtbeginn | sicherungsplan#4 | Partait au début de la Schicht : trop tard. |
 | dokument_ablauf | mitarbeiter:1313 verwaltung:240 master:162 einsatzleiter:154 qm:81 lohn:81 | mitarbeiter, verwaltung | digest | 30 Tage vor dem Ablauf, einmal | nachweis_ablauf#1 | Allait aussi à lohn, qm, master, EL (≈ 2000 / 30 Tage) ; l'EL n'est concerné que si une Schicht est touchée (nachweis_ablauf#2). |
 | nachweis_eingereicht | verwaltung:21 master:6 lohn:3 qm:3 | verwaltung | sofort | Beim Einreichen | nachweis_ablauf#3 | Copies master / lohn / qm tombent. |
@@ -416,7 +417,7 @@ Abläufe : 53 → 58. Pas : 252 → 181 (74 retirés, 22 neufs, 13 fondus).
 | anforderung_ueberfaellig | nicht gemessen (pas de Glocke en 30 j.) | traeger | sofort | 1 Werktag nach der Frist | aufgabe_delegieren#2 | Les 6 flux partageaient une ligne de catalogue → einsatzleiter + lohn : lohn recevait 6 signaux hors paie. |
 | bg_anzeige_frist | nicht gemessen (pas de Glocke en 30 j.) | verwaltung, chefin | sofort | Am Tag nach dem Unfall (Kalendertage), GF am 2. Kalendertag | arbeitsunfall#2 | GF appelée à J+3 (le jour de l'échéance) et Frist comptée en WT au lieu de jours calendaires. |
 | problem_gemeldet | nicht gemessen (pas de Glocke en 30 j.) | teamleiter, einsatzleiter | sofort | Bei der Meldung | problem_baustelle#1 | Hors registre (ni fonction ni lien Netz). |
-| nk_frist | nicht gemessen (pas de Glocke en 30 j.) | qm | sofort | 1 Werktag vor der Frist der Maßnahme | nichtkonformitaet#2 | S110/S111 démarraient l'Ablauf NK après la Frist. |
+| nk_frist | nicht gemessen (pas de Glocke en 30 j.) | einsatzleiter | sofort | 1 Werktag vor der Frist der Maßnahme | nichtkonformitaet#2 | S110/S111 démarraient l'Ablauf NK après la Frist ; va à qui met la mesure en œuvre (Einsatzleitung), le QM en escalade. |
 | material_rueckgabe_faellig | nicht gemessen (pas de Glocke en 30 j.) | mitarbeiter | sofort | Am Tag nach dem Nutzungsende | material_qr#2 | Signalé à 7 jours pour un pas à Frist 1 WT. |
 | push_fehlt | mitarbeiter:176 einsatzleiter:9 verwaltung:9 qm:8 material:6 lnb:5 lohn:5 projektmanager:5 master:4 | mitarbeiter | digest | Einmal wöchentlich | hors Planspiel | Technique ; les copies bureau (8 profils) tombent. |
 | chat_nachricht | master:46 einsatzleiter:18 chefin:18 material:16 teamleiter:4 lnb:4 verwaltung:4 lohn:3 mitarbeiter:3 | traeger | sofort | — | hors Planspiel | inchangé |
@@ -429,20 +430,20 @@ Paliers d'escalade — avant : 1/2/3/5 Werktage nach der Frist, für alle Schrit
 
 | profil | pas avant | pas après | signaux reçus en prod (30 j.) | types de signaux après |
 | --- | --- | --- | --- | --- |
-| master | 24 | 2 | 2969 | — |
-| chefin | 0 | 6 | 1663 | schicht_ohne_ersatz_eskalation, bg_anzeige_frist |
-| teamleiter | 4 | 5 | 93 | schicht_ohne_ersatz_eskalation, problem_gemeldet |
-| einsatzleiter | 43 | 39 | 1762 | unterkunft_entscheidung, zuweisung_status, bestaetigung_offen, ma_absage, abwesenheit_konflikt, schicht_abgelehnt_ohne_ersatz, ist_abweichung, ma_checkin_fehlt, notenvorschlag_offen, material_vorschlag_entschieden, einweisung_fehlt, ln_abgelehnt_eskalation, problem_gemeldet |
+| master | 24 | 1 | 2969 | — |
+| chefin | 0 | 7 | 1663 | schicht_ohne_ersatz_eskalation, bg_anzeige_frist |
+| teamleiter | 4 | 6 | 93 | schicht_ohne_ersatz_eskalation, problem_gemeldet |
+| einsatzleiter | 43 | 39 | 1762 | zuweisung_status, bestaetigung_offen, ma_absage, abwesenheit_konflikt, schicht_abgelehnt_ohne_ersatz, ist_abweichung, ma_checkin_fehlt, notenvorschlag_offen, material_vorschlag_entschieden, einweisung_fehlt, ln_abgelehnt_eskalation, problem_gemeldet, nk_frist |
 | statistiker | 4 | 4 | 0 | statistik_daten_unvollstaendig |
-| kraftstoff | 13 | 9 | 0 | kraftstoff_anfrage, kraftstoff_freigabe, tankbeleg_eingereicht, tankbeleg_ergaenzt, tankbeleg_doppelt |
+| kraftstoff | 13 | 10 | 0 | kraftstoff_anfrage, kraftstoff_freigabe, tankbeleg_eingereicht, tankbeleg_ergaenzt, tankbeleg_doppelt |
 | fuhrpark | 26 | 24 | 0 | fz_bedarf, fz_tuev, fahrzeug_tuev, fz_protokoll, fuehrerschein_laeuft_ab |
-| verwaltung | 36 | 20 | 617 | dokument_ablauf, nachweis_eingereicht, bg_anzeige_frist |
+| verwaltung | 36 | 18 | 617 | dokument_ablauf, nachweis_eingereicht, bg_anzeige_frist |
 | lohn | 15 | 15 | 244 | — |
 | material | 17 | 16 | 372 | material_geplant |
-| lnb | 23 | 15 | 513 | ln_eingereicht, ln_fehlt, ln_digital_zurueckgesetzt, ln_abgelehnt_eskalation, rechnung_fehlt |
+| lnb | 23 | 14 | 513 | ln_eingereicht, ln_fehlt, ln_digital_zurueckgesetzt, ln_abgelehnt_eskalation, rechnung_fehlt |
 | projektmanager | 25 | 12 | 107 | plan_lv |
-| unterkunft | 18 | 16 | 0 | unterkunft_entscheidung, unterkunft_pruefung_kandidat, unterkunft_abgewaehlt |
+| unterkunft | 18 | 17 | 0 | unterkunft_pruefung_kandidat, unterkunft_abgewaehlt |
 | fahrgemeinschaft | 4 | 4 | 0 | — |
-| qm | 22 | 17 | 141 | nk_frist |
+| qm | 22 | 17 | 141 | — |
 | mitarbeiter | — | — (déclencheur) | 2543 | tankbeleg_mahnung, tankbeleg_fehlt, tankbeleg_geprueft, kraftstoff_anfrage_angenommen, kraftstoff_anfrage_abgelehnt, fuehrerschein_laeuft_ab, fahrzeug_zugeordnet, fahrzeug_entzogen, unterkunft_freigegeben, bestaetigung_erinnerung, ma_checkin_erinnerung, dokument_ablauf, schicht_zuweisung, antrag_entschieden, material_rueckgabe_faellig, push_fehlt, team_nachricht |
 

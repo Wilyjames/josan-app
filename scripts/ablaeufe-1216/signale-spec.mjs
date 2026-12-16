@@ -39,8 +39,8 @@ export const SIGNALE = [
   { typ: "fahrzeug_zugeordnet", profile: ["mitarbeiter"], kanal: "sofort", wann: "Bei der Zuordnung", ablauf: "fahrzeug_nehmen#1", grund: "" },
   { typ: "fahrzeug_entzogen", profile: ["mitarbeiter"], kanal: "sofort", wann: "Beim Entzug", ablauf: "fahrzeug_rueckgabe#1", grund: "" },
   // ---- Unterkunft : 0 reçu en 30 jours ----------------------------------------------------------------------------
-  { typ: "unterkunft_entscheidung", profile: ["unterkunft", "einsatzleiter"], kanal: "sofort", wann: "Wenn eine Unterkunft zur Entscheidung steht", ablauf: "unterkunft#2",
-    grund: "Allait à 7 profils (dont lohn, qm, lnb) sauf Unterkunft." },
+  { typ: "unterkunft_entscheidung", profile: ["traeger"], kanal: "sofort", wann: "Wenn eine Unterkunft zur Entscheidung steht", ablauf: "unterkunft#2",
+    grund: "Allait à 7 profils (dont lohn, qm, lnb) sauf Unterkunft ; va aux deux porteurs du pas (Unterkunft et Kraftstoff : Tankgeld oder Unterkunft)." },
   { typ: "unterkunft_pruefung_kandidat", profile: ["unterkunft"], kanal: "digest", wann: "Einmal täglich", ablauf: "unterkunft#3", grund: "Allait à lnb, master, EL." },
   { typ: "unterkunft_abgewaehlt", profile: ["unterkunft"], kanal: "still", wann: "Bei der Abwahl", ablauf: "unterkunft#3", grund: "Allait à lnb, master, EL." },
   { typ: "unterkunft_freigegeben", profile: ["mitarbeiter"], kanal: "sofort", wann: "Bei der Zuweisung", ablauf: "unterkunft_einzug#2", grund: "Les copies verwaltung / master tombent." },
@@ -62,7 +62,7 @@ export const SIGNALE = [
   { typ: "ma_checkin_erinnerung", profile: ["mitarbeiter"], kanal: "sofort", wann: "Zum Schichtbeginn", ablauf: "wochenplan_bestaetigung#2", grund: "" },
   { typ: "notenvorschlag_offen", profile: ["einsatzleiter"], kanal: "digest", wann: "Einmal täglich", ablauf: "bewertung_stellungnahme#1", grund: "Copies chefin / master tombent." },
   { typ: "material_geplant", profile: ["material"], kanal: "digest", wann: "Einmal täglich", ablauf: "wochenbedarf#1", grund: "Copies master / EL tombent." },
-  { typ: "material_vorschlag_entschieden", profile: ["einsatzleiter"], kanal: "still", wann: "Bei der Entscheidung", ablauf: "materialbestellung#2", grund: "Copies chefin / master tombent." },
+  { typ: "material_vorschlag_entschieden", profile: ["einsatzleiter"], kanal: "still", wann: "Bei der Entscheidung", ablauf: "mietmaterial#1", grund: "Copies chefin / master tombent ; retour à qui a demandé le matériel (mietmaterial#1)." },
   { typ: "einweisung_fehlt", profile: ["einsatzleiter"], kanal: "sofort", wann: "1 Werktag vor Schichtbeginn", ablauf: "sicherungsplan#4", grund: "Partait au début de la Schicht : trop tard." },
   // ---- Mitarbeiter-Dossiers -----------------------------------------------------------------------------------------
   { typ: "dokument_ablauf", profile: ["mitarbeiter", "verwaltung"], kanal: "digest", wann: "30 Tage vor dem Ablauf, einmal", ablauf: "nachweis_ablauf#1",
@@ -91,7 +91,7 @@ export const SIGNALE = [
   { typ: "bg_anzeige_frist", profile: ["verwaltung", "chefin"], kanal: "sofort", wann: "Am Tag nach dem Unfall (Kalendertage), GF am 2. Kalendertag", ablauf: "arbeitsunfall#2",
     grund: "GF appelée à J+3 (le jour de l'échéance) et Frist comptée en WT au lieu de jours calendaires." },
   { typ: "problem_gemeldet", profile: ["teamleiter", "einsatzleiter"], kanal: "sofort", wann: "Bei der Meldung", ablauf: "problem_baustelle#1", grund: "Hors registre (ni fonction ni lien Netz)." },
-  { typ: "nk_frist", profile: ["qm"], kanal: "sofort", wann: "1 Werktag vor der Frist der Maßnahme", ablauf: "nichtkonformitaet#2", grund: "S110/S111 démarraient l'Ablauf NK après la Frist." },
+  { typ: "nk_frist", profile: ["einsatzleiter"], kanal: "sofort", wann: "1 Werktag vor der Frist der Maßnahme", ablauf: "nichtkonformitaet#2", grund: "S110/S111 démarraient l'Ablauf NK après la Frist ; va à qui met la mesure en œuvre (Einsatzleitung), le QM en escalade." },
   { typ: "material_rueckgabe_faellig", profile: ["mitarbeiter"], kanal: "sofort", wann: "Am Tag nach dem Nutzungsende", ablauf: "material_qr#2", grund: "Signalé à 7 jours pour un pas à Frist 1 WT." },
   // ---- hors Planspiel : technique, communication, système -----------------------------------------------------------
   { typ: "push_fehlt", profile: ["mitarbeiter"], kanal: "digest", wann: "Einmal wöchentlich", ablauf: null, grund: "Technique ; les copies bureau (8 profils) tombent." },

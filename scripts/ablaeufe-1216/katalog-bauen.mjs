@@ -12,7 +12,9 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { KATALOG, RAUS, ABLAUF_RAUS, GRUENDE, TRAEGER_TEXT } from "./spec.mjs";
+import { KATALOG, RAUS, ABLAUF_RAUS, GRUENDE, TRAEGER_TEXT, BEREICH, KORREKTUREN } from "./spec.mjs";
+import { SCHREIB_BEREICHE } from "../../src/lib/roles.js";
+import { VERTRETUNG_VORSCHLAG } from "../../src/modules/zwillingRegler/vertretungVorschlag.js";
 import { SIGNALE, PALIERS, SIGNAL_NAMEN } from "./signale-spec.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -85,6 +87,46 @@ export function bauen() {
     });
     ablaeufe.push({ ...a, schritte });
   }
+  // ---- responsables : un domaine d'écriture par porteur, le droit vérifié, un suppléant qui a le même droit -----------
+  const LEITUNG = ["master", "chefin"];
+  const darf = (bereich, p) => !!SCHREIB_BEREICHE[bereich] && SCHREIB_BEREICHE[bereich].standard.includes(p);
+  /** Le suppléant : la Vertretung proposée par le code (aucune n'est réglée en prod), s'il a le droit ; sinon le premier profil
+   *  du domaine (hors direction) qui l'a ; sinon la Geschäftsführung (qui a tous les droits du bureau). */
+  const vertreterFuer = (bereich, p) => {
+    const v = VERTRETUNG_VORSCHLAG[p];
+    if (v && v !== p && darf(bereich, v)) return { profil: v, quelle: "vorschlag" };
+    const andere = (SCHREIB_BEREICHE[bereich] ? SCHREIB_BEREICHE[bereich].standard : []).find((x) => x !== p && !LEITUNG.includes(x));
+    if (andere) return { profil: andere, quelle: "bereich" };
+    return { profil: p === "chefin" ? "master" : "chefin", quelle: "leitung" };
+  };
+  for (const a of ablaeufe) for (const s of a.schritte) {
+    if (s.grund) continue;
+    const ziel = `${a.id}#${s.nr}`;
+    const pruefe = (p, key) => {
+      const bereich = BEREICH[key];
+      if (!bereich) { fehler.push(`${key} : aucun domaine d'écriture`); return null; }
+      if (!SCHREIB_BEREICHE[bereich]) { fehler.push(`${key} : domaine inconnu ${bereich}`); return null; }
+      if (!darf(bereich, p)) fehler.push(`${key} : ${p} n'a pas le droit « ${bereich} »`);
+      return { bereich, berechtigt: SCHREIB_BEREICHE[bereich].standard.filter((x) => BUERO.includes(x)), vertreter: vertreterFuer(bereich, p) };
+    };
+    if (s.teile) s.teile = s.teile.map((t) => ({ ...t, ...(pruefe(t.profil, `${ziel}:${t.profil}`) || {}) }));
+    else Object.assign(s, pruefe(s.profil, ziel) || {});
+  }
+  // un signal rattaché à un Schritt va à SON responsable (ou à ses parties), jamais à un autre profil du bureau
+  for (const z of SIGNALE) {
+    if (!z.ablauf || z.ablauf === "*") continue;
+    const [id, nr] = z.ablauf.split("#"); const a = ablaeufe.find((x) => x.id === id), st = a && a.schritte[Number(nr) - 1];
+    if (!st) continue;
+    const verantw = st.teile ? st.teile.map((t) => t.profil) : st.profil ? [st.profil] : [];
+    const eskal = z.typ.includes("eskal") || z.typ.endsWith("_frist") ? ["chefin", "teamleiter"] : [];
+    for (const p of z.profile) if (BUERO.includes(p) && !verantw.includes(p) && !eskal.includes(p)) fehler.push(`signal ${z.typ} → ${p} : pas responsable de ${z.ablauf} (${verantw.join("+") || "fonction"})`);
+  }
+  for (const k of KORREKTUREN) if (!k.schritt || !k.grund) fehler.push("correction sans pas ou sans raison");
+  for (const k of Object.keys(BEREICH)) {
+    const [ref, teil] = k.split(":"); const [id, nr] = ref.split("#");
+    const a = ablaeufe.find((x) => x.id === id), s = a && a.schritte[Number(nr) - 1];
+    if (!s || (teil ? !(s.teile || []).some((t) => t.profil === teil) : !!s.teile || !!s.grund)) fehler.push(`BEREICH : clé sans pas ${k}`);
+  }
   for (const k of ALT.keys()) {
     if (benutzt.has(k) && RAUS[k]) fehler.push(`${k} à la fois repris et retiré`);
     if (!benutzt.has(k) && !RAUS[k]) fehler.push(`${k} ni repris ni retiré`);
@@ -109,13 +151,14 @@ export function katalogJson({ ablaeufe, nichtAnwendbar }) {
     codes: V2.codes,
     ablaeufe: ablaeufe.map((a) => ({
       id: a.id, name: a.name, ausloeser: a.ausloeser,
-      schritte: a.schritte.filter((s) => !s.grund).map((s) => ({ nr: s.nr, titel: s.titel, kennung: s.kennung, ...(s.teile ? { teile: s.teile } : { profil: s.profil }),
+      schritte: a.schritte.filter((s) => !s.grund).map((s) => ({ nr: s.nr, titel: s.titel, kennung: s.kennung, ...(s.teile ? { teile: s.teile } : { profil: s.profil, bereich: s.bereich, berechtigt: s.berechtigt, vertreter: s.vertreter }),
         frist_werktage: s.frist_werktage, ...(s.frist_std != null ? { frist_std: s.frist_std } : {}), ...(s.wo ? { wo: s.wo } : {}) })),
     })),
     nicht_anwendbar: nichtAnwendbar,
     hinweise: [],
     signale: SIGNALE.map((z) => ({ typ: z.typ, name: SIGNAL_NAMEN[z.typ], profile: z.profile, kanal: z.kanal, wann: z.wann, ablauf: z.ablauf })),
     paliers: { normal: PALIERS.normal, dringend: PALIERS.dringend },
+    korrekturen: KORREKTUREN,
   };
 }
 
@@ -187,6 +230,36 @@ export function tabellen(b) {
   return L.join("\n");
 }
 
+// ---- le tableau des responsables (AUDIT.md, entre les balises ; comptes de la prod, sans nom ni id) ----------------------
+const NAMEN = { master: "Administrator", chefin: "Geschäftsführung", teamleiter: "Teamleiter", einsatzleiter: "Einsatzleitung", statistiker: "Statistiker",
+  kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", verwaltung: "Verwaltung", lohn: "Lohnbuchhaltung", material: "Materialwirtschaft", lnb: "LN-Management",
+  projektmanager: "Projektmanager", unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", qm: "Qualitätsmanagement" };
+export function verantwortungTabelle(b) {
+  // la règle du serveur (zwilling_traeger_lesen) : les comptes choisis, sinon les comptes actifs du profil principal
+  const gew = new Map((PROD.traeger_gewaehlt || []).map((r) => [r.profil, r.konten]));
+  const haupt = new Map((PROD.konten_profil || []).map((r) => [r.profil, r.konten_aktiv]));
+  const vt = new Map((PROD.vertretung || []).filter((r) => r.vertretung !== "∅").map((r) => [r.profil, r.vertretung]));
+  const konten = (p) => (gew.get(p) || haupt.get(p) || 0);
+  const L = [], zeilen = [];
+  for (const a of b.ablaeufe) for (const s of a.schritte) {
+    if (s.grund) { zeilen.push([`${a.id}#${s.nr}`, `Funktion (${s.grund})`, "— (porté par la fonction ce jour-là)", "—", "—"]); continue; }
+    for (const t of s.teile ? s.teile.map((x) => ({ ...x, teil: true })) : [s]) {
+      const k = konten(t.profil), v = vt.get(t.profil) && SCHREIB_BEREICHE[t.bereich].standard.includes(vt.get(t.profil)) ? { profil: vt.get(t.profil), quelle: "eingestellt" } : t.vertreter;
+      zeilen.push([`${a.id}#${s.nr}${t.teil ? ` (Teil)` : ""}`, NAMEN[t.profil], `ja — ${t.bereich}`, k ? `${k}` : "**0 — kein Verantwortlicher**",
+        `${NAMEN[v.profil]} (${{ vorschlag: "Vorschlag", bereich: "Bereich", leitung: "Leitung", eingestellt: "eingestellt" }[v.quelle]}, ${konten(v.profil)} Konto${konten(v.profil) === 1 ? "" : "en"})`]);
+    }
+  }
+  const ohne = zeilen.filter((z) => z[3].includes("kein")).length;
+  L.push(`Profils sans compte en prod : ${[...new Set(b.ablaeufe.flatMap((a) => a.schritte.flatMap((s) => (s.teile || [s]).map((t) => t.profil))))].filter((p) => p && !konten(p)).map((p) => NAMEN[p]).join(", ") || "aucun"}. `
+    + `Vertretung réglée en prod : ${vt.size} profil(s) sur 15. Porteurs (pas + parties) : ${zeilen.length}, dont ${ohne} « kein Verantwortlicher ». Corrections de responsable : ${KORREKTUREN.length}.`, "");
+  L.push("| Schritt | profil responsable | droit vérifié (domaine) | comptes (prod) | suppléant (source, comptes) |", "|---|---|---|---|---|");
+  for (const z of zeilen) L.push(`| ${z.join(" | ")} |`);
+  L.push("", "**Corrections**", "", "| Schritt | avant | après | raison |", "|---|---|---|---|");
+  for (const k of KORREKTUREN) L.push(`| ${k.schritt} | ${k.vorher} | ${k.nachher} | ${k.grund} |`);
+  return L.join("\n");
+}
+const MARKE = ["<!-- VERANTWORTUNG:BEGIN (généré par scripts/ablaeufe-1216/katalog-bauen.mjs) -->", "<!-- VERANTWORTUNG:END -->"];
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const b = bauen();
   const json = `${JSON.stringify(katalogJson(b), null, 1)}\n`;
@@ -196,6 +269,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   ];
   if (process.argv.includes("--src") || existsSync(path.join(ROOT, "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json")))
     ziele.push(["src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json", json]);
+  {
+    const f = path.join(ROOT, "docs/ablaeufe-1216/AUDIT.md");
+    const t = readFileSync(f, "utf8"), i = t.indexOf(MARKE[0]), j = t.indexOf(MARKE[1]);
+    if (i >= 0 && j > i) ziele.push(["docs/ablaeufe-1216/AUDIT.md", `${t.slice(0, i + MARKE[0].length)}\n${verantwortungTabelle(b)}\n${t.slice(j)}`]);
+  }
   let alt = 0;
   for (const [p, inhalt] of ziele) {
     const f = path.join(ROOT, p);

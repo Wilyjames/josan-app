@@ -33,6 +33,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 0,
      "frist_std": 4,
      "wo": "src/modules/wochenplan (Schicht neu besetzen)"
@@ -47,6 +57,16 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -59,6 +79,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     }
    ]
@@ -81,12 +111,36 @@
       {
        "profil": "teamleiter",
        "titel": "Unfall vor Ort melden",
-       "frist_werktage": 0
+       "frist_werktage": 0,
+       "bereich": "durchfuehrung",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "teamleiter",
+        "lohn"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "vorschlag"
+       }
       },
       {
        "profil": "einsatzleiter",
        "titel": "Baustelle und Ersatz sichern",
-       "frist_werktage": 0
+       "frist_werktage": 0,
+       "bereich": "durchfuehrung",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "teamleiter",
+        "lohn"
+       ],
+       "vertreter": {
+        "profil": "teamleiter",
+        "quelle": "vorschlag"
+       }
       }
      ],
      "frist_werktage": 0,
@@ -102,6 +156,16 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -114,6 +178,17 @@
       }
      ],
      "profil": "qm",
+     "bereich": "nichtkonformitaet",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 3
     },
     {
@@ -126,6 +201,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 5
     }
    ]
@@ -148,12 +233,32 @@
       {
        "profil": "lnb",
        "titel": "Fehlende LN nachreichen",
-       "frist_werktage": 3
+       "frist_werktage": 3,
+       "bereich": "ln",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "lnb"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "qm",
        "titel": "Nachweis-Paket zusammenstellen",
-       "frist_werktage": 3
+       "frist_werktage": 3,
+       "bereich": "audit_mappe",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "qm"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 3
@@ -175,6 +280,19 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "antraege",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "einsatzleiter",
+      "verwaltung",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     },
     {
@@ -187,6 +305,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     }
    ]
@@ -206,6 +334,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -221,22 +359,65 @@
       {
        "profil": "fuhrpark",
        "titel": "Fahrzeugrückgabe prüfen (Rückgabeprotokoll)",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "material",
        "titel": "Material und PSA zurücknehmen",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "material",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "unterkunft",
        "titel": "Auszug aus der Unterkunft abwickeln",
-       "frist_werktage": 3
+       "frist_werktage": 3,
+       "bereich": "unterkunft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung",
+        "unterkunft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "kraftstoff",
        "titel": "Offene Tankbelege und Rückzahlungen klären",
-       "frist_werktage": 3
+       "frist_werktage": 3,
+       "bereich": "kraftstoff",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "kraftstoff"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 3
@@ -258,6 +439,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 5
     }
    ]
@@ -277,6 +468,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -292,17 +493,50 @@
       {
        "profil": "fuhrpark",
        "titel": "Fahrzeugrückgabe der Baustelle prüfen (Protokoll)",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "material",
        "titel": "Material und Mietmaterial der Baustelle zurücknehmen",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "material",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "unterkunft",
        "titel": "Belegung der Baustelle beenden",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "unterkunft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung",
+        "unterkunft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       }
      ],
      "frist_werktage": 2
@@ -317,6 +551,16 @@
       }
      ],
      "profil": "qm",
+     "bereich": "audit_mappe",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     }
    ]
@@ -339,12 +583,32 @@
       {
        "profil": "einsatzleiter",
        "titel": "Einsatz in der Einsatztabelle aktualisieren",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "plan",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "lnb",
        "titel": "Schichtverfolgung abschließen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "ln",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "lnb"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 1
@@ -359,6 +623,16 @@
       }
      ],
      "profil": "lnb",
+     "bereich": "ln",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lnb"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -371,6 +645,16 @@
       }
      ],
      "profil": "lnb",
+     "bereich": "ln",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lnb"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -383,6 +667,17 @@
       }
      ],
      "profil": "lnb",
+     "bereich": "erloes_zuordnung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker",
+      "lnb"
+     ],
+     "vertreter": {
+      "profil": "statistiker",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     }
    ]
@@ -409,12 +704,36 @@
       {
        "profil": "fahrgemeinschaft",
        "titel": "Neuen Fahrer bestimmen und Mitfahrer informieren",
-       "frist_werktage": 0
+       "frist_werktage": 0,
+       "bereich": "fahrgemeinschaft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "fuhrpark",
+        "fahrgemeinschaft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "fuhrpark",
        "titel": "Fahrzeug für den neuen Fahrer bereitstellen",
-       "frist_werktage": 0
+       "frist_werktage": 0,
+       "bereich": "fahrgemeinschaft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "fuhrpark",
+        "fahrgemeinschaft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       }
      ],
      "frist_werktage": 0,
@@ -430,6 +749,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 0,
      "frist_std": 4
     }
@@ -450,6 +779,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 5
     },
     {
@@ -466,6 +805,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -482,6 +831,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     },
     {
@@ -494,6 +853,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     }
    ]
@@ -513,6 +882,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -525,6 +904,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     }
    ]
@@ -547,12 +936,32 @@
       {
        "profil": "fuhrpark",
        "titel": "Fahrzeugrückgabe prüfen und Fahrzeug im Plan freigeben",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "kraftstoff",
        "titel": "Tankstand und Tankverlauf abgleichen",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "kraftstoff",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "kraftstoff"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 1
@@ -577,12 +986,32 @@
       {
        "profil": "fuhrpark",
        "titel": "Panne oder Schaden aufnehmen und Ersatzfahrzeug stellen",
-       "frist_werktage": 0
+       "frist_werktage": 0,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "einsatzleiter",
        "titel": "Fahrzeugausfall in der Einsatzplanung berücksichtigen",
-       "frist_werktage": 0
+       "frist_werktage": 0,
+       "bereich": "plan",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 0,
@@ -598,6 +1027,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     },
     {
@@ -610,6 +1049,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     },
     {
@@ -622,6 +1071,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 5
     }
    ]
@@ -641,6 +1100,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -653,6 +1122,16 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     },
     {
@@ -672,12 +1151,32 @@
       {
        "profil": "fuhrpark",
        "titel": "Ersatzfahrer bestimmen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "einsatzleiter",
        "titel": "Betroffene Schichten umplanen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "plan",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 1
@@ -702,12 +1201,33 @@
       {
        "profil": "material",
        "titel": "Inventur: Lagerbestand erfassen",
-       "frist_werktage": 5
+       "frist_werktage": 5,
+       "bereich": "material",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "fuhrpark",
        "titel": "Inventur: Fahrzeuge und Anlagen erfassen",
-       "frist_werktage": 5
+       "frist_werktage": 5,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 5
@@ -733,6 +1253,17 @@
       }
      ],
      "profil": "lnb",
+     "bereich": "ln_anforderung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lnb",
+      "teamleiter"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 0
     },
     {
@@ -745,6 +1276,17 @@
       }
      ],
      "profil": "lnb",
+     "bereich": "ln_anforderung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lnb",
+      "teamleiter"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -757,6 +1299,16 @@
       }
      ],
      "profil": "lnb",
+     "bereich": "ln",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lnb"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -772,12 +1324,32 @@
       {
        "profil": "lnb",
        "titel": "Abweichungen klären: LN-Seite",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "ln",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "lnb"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "einsatzleiter",
        "titel": "Abweichungen klären: Einsatz bestätigen",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "plan",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 2
@@ -792,6 +1364,16 @@
       }
      ],
      "profil": "lnb",
+     "bereich": "ln",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lnb"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 5
     }
    ]
@@ -811,6 +1393,17 @@
       }
      ],
      "profil": "material",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     },
     {
@@ -823,6 +1416,17 @@
       }
      ],
      "profil": "material",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     }
    ]
@@ -842,6 +1446,17 @@
       }
      ],
      "profil": "material",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 0,
      "frist_std": 8
     },
@@ -862,12 +1477,34 @@
       {
        "profil": "einsatzleiter",
        "titel": "Ersatzmaterial für die Baustelle anfordern",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "material",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "material",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "material",
        "titel": "Ersatzmaterial bereitstellen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "material",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       }
      ],
      "frist_werktage": 1
@@ -882,6 +1519,17 @@
       }
      ],
      "profil": "material",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -894,6 +1542,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     }
    ]
@@ -917,6 +1575,17 @@
       }
      ],
      "profil": "material",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     },
     {
@@ -926,24 +1595,20 @@
       {
        "funktion_id": "qm",
        "titel": "Materialbestellung auslösen"
-      },
-      {
-       "funktion_id": "lager_fuhrpark",
-       "titel": "Lagerbestand verfolgen: Material bestellen"
       }
      ],
-     "teile": [
-      {
-       "profil": "material",
-       "titel": "Material bestellen",
-       "frist_werktage": 2
-      },
-      {
-       "profil": "verwaltung",
-       "titel": "PSA bestellen",
-       "frist_werktage": 2
-      }
+     "profil": "material",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
      ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -956,6 +1621,17 @@
       }
      ],
      "profil": "material",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     }
    ]
@@ -979,6 +1655,17 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "material",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     },
     {
@@ -991,6 +1678,17 @@
       }
      ],
      "profil": "material",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -1003,6 +1701,17 @@
       }
      ],
      "profil": "material",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -1015,6 +1724,16 @@
       }
      ],
      "profil": "statistiker",
+     "bereich": "kosten",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     }
    ]
@@ -1034,6 +1753,19 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "antraege",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "einsatzleiter",
+      "verwaltung",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -1046,6 +1778,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -1058,6 +1800,16 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     }
    ]
@@ -1077,6 +1829,16 @@
       }
      ],
      "profil": "lnb",
+     "bereich": "ln",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lnb"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -1089,6 +1851,16 @@
       }
      ],
      "profil": "kraftstoff",
+     "bereich": "kraftstoff",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "kraftstoff"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -1101,6 +1873,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     },
     {
@@ -1117,6 +1899,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     }
    ]
@@ -1139,12 +1931,44 @@
       {
        "profil": "einsatzleiter",
        "titel": "Mehrleistung melden (Menge, Fotos)",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "dokumentation",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "projektmanager",
+        "lohn",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "material",
+        "lnb",
+        "qm"
+       ],
+       "vertreter": {
+        "profil": "teamleiter",
+        "quelle": "vorschlag"
+       }
       },
       {
        "profil": "lnb",
        "titel": "LN der Mehrleistung",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "ln",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "lnb"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 1
@@ -1159,6 +1983,16 @@
       }
      ],
      "profil": "projektmanager",
+     "bereich": "nachtrag",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "projektmanager"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -1174,12 +2008,44 @@
       {
        "profil": "lnb",
        "titel": "LN und Nachweise beifügen",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "ln",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "lnb"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "einsatzleiter",
        "titel": "Mehrleistung bestätigen",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "dokumentation",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "projektmanager",
+        "lohn",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "material",
+        "lnb",
+        "qm"
+       ],
+       "vertreter": {
+        "profil": "teamleiter",
+        "quelle": "vorschlag"
+       }
       }
      ],
      "frist_werktage": 2
@@ -1194,10 +2060,42 @@
       }
      ],
      "profil": "projektmanager",
+     "bereich": "nachtrag",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "projektmanager"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
      "nr": 5,
+     "titel": "Nachtrag entscheiden (genehmigen oder ablehnen)",
+     "kennung": [
+      {
+       "funktion_id": "geschaeftsfuehrung",
+       "titel": "Nachtrag entscheiden (genehmigen oder ablehnen)"
+      }
+     ],
+     "profil": "chefin",
+     "bereich": "nachtrag_entscheiden",
+     "berechtigt": [
+      "master",
+      "chefin"
+     ],
+     "vertreter": {
+      "profil": "master",
+      "quelle": "leitung"
+     },
+     "frist_werktage": 2,
+     "wo": "src/lib/befehle.metier.js:217-256 (nachtrag_entscheiden)"
+    },
+    {
+     "nr": 6,
      "titel": "Entscheidung zum Nachtrag nachhalten",
      "kennung": [
       {
@@ -1206,6 +2104,16 @@
       }
      ],
      "profil": "projektmanager",
+     "bereich": "nachtrag",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "projektmanager"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 5
     }
    ]
@@ -1225,6 +2133,16 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -1237,6 +2155,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -1249,6 +2177,16 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -1261,6 +2199,16 @@
       }
      ],
      "profil": "qm",
+     "bereich": "audit_mappe",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     }
    ]
@@ -1283,17 +2231,48 @@
       {
        "profil": "projektmanager",
        "titel": "Machbarkeit: Zeitraum und Kalkulation",
-       "frist_werktage": 3
+       "frist_werktage": 3,
+       "bereich": "projekte",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "statistiker",
+        "projektmanager"
+       ],
+       "vertreter": {
+        "profil": "statistiker",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "einsatzleiter",
        "titel": "Machbarkeit: Personal",
-       "frist_werktage": 3
+       "frist_werktage": 3,
+       "bereich": "plan",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "fuhrpark",
        "titel": "Machbarkeit: Fahrzeuge",
-       "frist_werktage": 3
+       "frist_werktage": 3,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 3
@@ -1308,6 +2287,28 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "dokumentation",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "projektmanager",
+      "lohn",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "material",
+      "lnb",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     },
     {
@@ -1320,6 +2321,17 @@
       }
      ],
      "profil": "projektmanager",
+     "bereich": "projekte",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker",
+      "projektmanager"
+     ],
+     "vertreter": {
+      "profil": "statistiker",
+      "quelle": "bereich"
+     },
      "frist_werktage": 3
     },
     {
@@ -1332,6 +2344,20 @@
       }
      ],
      "profil": "qm",
+     "bereich": "checkliste_abzeichnen",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker",
+      "projektmanager",
+      "qm",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "statistiker",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -1347,12 +2373,33 @@
       {
        "profil": "projektmanager",
        "titel": "Angebot erstellen und Auftrag bestätigen",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "projekte",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "statistiker",
+        "projektmanager"
+       ],
+       "vertreter": {
+        "profil": "statistiker",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "einsatzleiter",
        "titel": "Machbarkeit: Personal",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "plan",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 2
@@ -1374,6 +2421,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     },
     {
@@ -1389,22 +2446,69 @@
       {
        "profil": "fuhrpark",
        "titel": "Fahrzeugbedarf der neuen Baustelle decken",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "unterkunft",
        "titel": "Unterkunftsbedarf prüfen und Unterkünfte buchen",
-       "frist_werktage": 3
+       "frist_werktage": 3,
+       "bereich": "unterkunft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung",
+        "unterkunft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "material",
        "titel": "Materialvorbereitung der neuen Baustelle",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "material",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "qm",
        "titel": "Baustellencheckliste und Qualitätsvorgaben prüfen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "checkliste_abzeichnen",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "statistiker",
+        "projektmanager",
+        "qm",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "statistiker",
+        "quelle": "bereich"
+       }
       }
      ],
      "frist_werktage": 3
@@ -1419,6 +2523,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -1431,6 +2545,20 @@
       }
      ],
      "profil": "qm",
+     "bereich": "checkliste_abzeichnen",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker",
+      "projektmanager",
+      "qm",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "statistiker",
+      "quelle": "bereich"
+     },
      "frist_werktage": 5
     }
    ]
@@ -1450,6 +2578,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 2
     },
     {
@@ -1462,6 +2600,16 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -1474,6 +2622,17 @@
       }
      ],
      "profil": "material",
+     "bereich": "material",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     },
     {
@@ -1486,6 +2645,18 @@
       }
      ],
      "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -1498,6 +2669,16 @@
       }
      ],
      "profil": "master",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 2
     }
    ]
@@ -1517,6 +2698,17 @@
       }
      ],
      "profil": "qm",
+     "bereich": "nichtkonformitaet",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     },
     {
@@ -1529,6 +2721,18 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "nichtkonformitaet_massnahme",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "qm",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     },
     {
@@ -1541,19 +2745,65 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "nichtkonformitaet_massnahme",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "qm",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     },
     {
      "nr": 4,
-     "titel": "Kundenbezug prüfen, Nichtkonformität dokumentieren und abschließen",
+     "titel": "Kundenbezug prüfen und Nichtkonformität dokumentieren",
      "kennung": [
       {
        "funktion_id": "qm",
-       "titel": "Kundenbezug prüfen, Nichtkonformität dokumentieren und abschließen"
+       "titel": "Kundenbezug prüfen und Nichtkonformität dokumentieren"
       }
      ],
      "profil": "qm",
+     "bereich": "nichtkonformitaet",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "titel": "Nichtkonformität abschließen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Nichtkonformität abschließen"
+      }
+     ],
+     "profil": "teamleiter",
+     "bereich": "nichtkonformitaet_abschluss",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
+     "frist_werktage": 2,
+     "wo": "src/lib/audit/nichtkonformitaeten.js (SCHREIB_BEREICHE.nichtkonformitaet_abschluss)"
     }
    ]
   },
@@ -1575,12 +2825,36 @@
       {
        "profil": "teamleiter",
        "titel": "Meldung aufnehmen",
-       "frist_werktage": 0
+       "frist_werktage": 0,
+       "bereich": "durchfuehrung",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "teamleiter",
+        "lohn"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "vorschlag"
+       }
       },
       {
        "profil": "einsatzleiter",
        "titel": "Problem klären",
-       "frist_werktage": 0
+       "frist_werktage": 0,
+       "bereich": "durchfuehrung",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "teamleiter",
+        "lohn"
+       ],
+       "vertreter": {
+        "profil": "teamleiter",
+        "quelle": "vorschlag"
+       }
       }
      ],
      "frist_werktage": 0,
@@ -1596,6 +2870,18 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "durchfuehrung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "teamleiter",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 0,
      "frist_std": 8
     }
@@ -1616,6 +2902,17 @@
       }
      ],
      "profil": "projektmanager",
+     "bereich": "projekte",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker",
+      "projektmanager"
+     ],
+     "vertreter": {
+      "profil": "statistiker",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -1628,6 +2925,16 @@
       }
      ],
      "profil": "statistiker",
+     "bereich": "kosten",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     },
     {
@@ -1640,6 +2947,17 @@
       }
      ],
      "profil": "projektmanager",
+     "bereich": "projekte",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker",
+      "projektmanager"
+     ],
+     "vertreter": {
+      "profil": "statistiker",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -1652,6 +2970,28 @@
       }
      ],
      "profil": "statistiker",
+     "bereich": "dokumentation",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "projektmanager",
+      "lohn",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "material",
+      "lnb",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "projektmanager",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 2
     }
    ]
@@ -1671,6 +3011,20 @@
       }
      ],
      "profil": "qm",
+     "bereich": "checkliste_abzeichnen",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker",
+      "projektmanager",
+      "qm",
+      "einsatzleiter",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "statistiker",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -1686,12 +3040,40 @@
       {
        "profil": "einsatzleiter",
        "titel": "Baustellencheck durchführen",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "checkliste_abzeichnen",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "statistiker",
+        "projektmanager",
+        "qm",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "statistiker",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "qm",
        "titel": "Baustellencheck begleiten und auswerten",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "checkliste_abzeichnen",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "statistiker",
+        "projektmanager",
+        "qm",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "statistiker",
+        "quelle": "bereich"
+       }
       }
      ],
      "frist_werktage": 2
@@ -1706,6 +3088,18 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "nichtkonformitaet_massnahme",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "qm",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     },
     {
@@ -1718,6 +3112,16 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     },
     {
@@ -1730,6 +3134,16 @@
       }
      ],
      "profil": "qm",
+     "bereich": "audit_mappe",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     }
    ]
@@ -1749,6 +3163,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -1764,17 +3188,49 @@
       {
        "profil": "fuhrpark",
        "titel": "Fahrzeugzuordnung nach dem Tausch anpassen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "unterkunft",
        "titel": "Belegung der Unterkunft nach dem Tausch anpassen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "unterkunft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung",
+        "unterkunft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "lnb",
        "titel": "Schichtverfolgung und LN-Zuordnung nach dem Tausch anpassen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "ln",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "lnb"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 1
@@ -1796,6 +3252,28 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "dokumentation",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "projektmanager",
+      "lohn",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "material",
+      "lnb",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 5
     },
     {
@@ -1812,6 +3290,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -1824,6 +3312,16 @@
       }
      ],
      "profil": "qm",
+     "bereich": "audit_mappe",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     }
    ]
@@ -1843,6 +3341,22 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "dateien",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "einsatzleiter",
+      "lnb",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     },
     {
@@ -1855,6 +3369,16 @@
       }
      ],
      "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -1867,6 +3391,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -1879,6 +3413,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     }
    ]
@@ -1898,6 +3442,16 @@
       }
      ],
      "profil": "kraftstoff",
+     "bereich": "kraftstoff",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "kraftstoff"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -1910,6 +3464,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -1922,6 +3486,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     }
    ]
@@ -1941,6 +3515,16 @@
       }
      ],
      "profil": "kraftstoff",
+     "bereich": "kraftstoff",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "kraftstoff"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     },
     {
@@ -1960,12 +3544,32 @@
       {
        "profil": "kraftstoff",
        "titel": "Tankverlauf prüfen",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "kraftstoff",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "kraftstoff"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "fuhrpark",
        "titel": "Kilometerstände der Übergabeprotokolle liefern",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 2
@@ -1980,6 +3584,16 @@
       }
      ],
      "profil": "statistiker",
+     "bereich": "kosten",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     }
    ]
@@ -1999,6 +3613,16 @@
       }
      ],
      "profil": "kraftstoff",
+     "bereich": "kraftstoff",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "kraftstoff"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 0,
      "frist_std": 4
     },
@@ -2012,6 +3636,16 @@
       }
      ],
      "profil": "kraftstoff",
+     "bereich": "kraftstoff",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "kraftstoff"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -2019,11 +3653,21 @@
      "titel": "Tankbeleg für Lexoffice von Hand freigeben",
      "kennung": [
       {
-       "funktion_id": "bilanz_eingang",
+       "funktion_id": "tank_ln",
        "titel": "Tankbeleg für Lexoffice von Hand freigeben"
       }
      ],
-     "profil": "verwaltung",
+     "profil": "kraftstoff",
+     "bereich": "kraftstoff",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "kraftstoff"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2,
      "wo": "src/modules/kraftstoff/lexofficeStatus.js (Freigabe, nie automatisch)"
     }
@@ -2044,6 +3688,18 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "verwaltung",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     },
     {
@@ -2059,12 +3715,34 @@
       {
        "profil": "kraftstoff",
        "titel": "Tankgeld oder Unterkunft: Fahrtkosten",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "kraftstoff",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "kraftstoff"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "unterkunft",
        "titel": "Tankgeld oder Unterkunft: Unterkunftskosten",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "unterkunft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung",
+        "unterkunft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       }
      ],
      "frist_werktage": 1
@@ -2079,6 +3757,18 @@
       }
      ],
      "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 3
     },
     {
@@ -2091,6 +3781,18 @@
       }
      ],
      "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     }
    ]
@@ -2110,6 +3812,18 @@
       }
      ],
      "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -2122,6 +3836,18 @@
       }
      ],
      "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -2134,18 +3860,42 @@
       }
      ],
      "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 5
     },
     {
      "nr": 4,
-     "titel": "Kaution und Zahlungen in der Kontoführung abgleichen",
+     "titel": "Kaution und Zahlungen der Unterkunft abgleichen",
      "kennung": [
       {
        "funktion_id": "buchhaltung",
-       "titel": "Kaution und Zahlungen in der Kontoführung abgleichen"
+       "titel": "Kaution und Zahlungen der Unterkunft abgleichen"
       }
      ],
-     "profil": "master",
+     "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 3
     }
    ]
@@ -2165,6 +3915,18 @@
       }
      ],
      "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     },
     {
@@ -2177,6 +3939,18 @@
       }
      ],
      "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1
     },
     {
@@ -2196,12 +3970,36 @@
       {
        "profil": "fahrgemeinschaft",
        "titel": "Fahrgemeinschaft ab der Unterkunft einteilen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "fahrgemeinschaft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "fuhrpark",
+        "fahrgemeinschaft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "fuhrpark",
        "titel": "Fahrzeug zuordnen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "fahrgemeinschaft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "fuhrpark",
+        "fahrgemeinschaft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       }
      ],
      "frist_werktage": 1
@@ -2223,6 +4021,18 @@
       }
      ],
      "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 0,
      "frist_std": 8
     },
@@ -2236,6 +4046,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -2248,6 +4068,18 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     },
     {
@@ -2260,6 +4092,18 @@
       }
      ],
      "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 3
     },
     {
@@ -2272,6 +4116,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 5
     }
    ]
@@ -2291,6 +4145,28 @@
       }
      ],
      "profil": "qm",
+     "bereich": "koordination",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "lohn",
+      "material",
+      "lnb",
+      "projektmanager",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "verwaltung",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     },
     {
@@ -2303,6 +4179,16 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     },
     {
@@ -2315,6 +4201,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -2327,6 +4223,16 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 3
     },
     {
@@ -2339,6 +4245,16 @@
       }
      ],
      "profil": "qm",
+     "bereich": "audit_mappe",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 5
     }
    ]
@@ -2361,12 +4277,38 @@
       {
        "profil": "verwaltung",
        "titel": "Urlaubsantrag prüfen und zur Entscheidung vorlegen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "antraege",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "verwaltung",
+        "lohn"
+       ],
+       "vertreter": {
+        "profil": "teamleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "teamleiter",
        "titel": "Urlaubsantrag prüfen (Teamleitung)",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "antraege",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "verwaltung",
+        "lohn"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "vorschlag"
+       }
       }
      ],
      "frist_werktage": 1
@@ -2381,6 +4323,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2
     },
     {
@@ -2396,12 +4348,38 @@
       {
        "profil": "verwaltung",
        "titel": "Entscheidung im Antrag eintragen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "antraege",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "verwaltung",
+        "lohn"
+       ],
+       "vertreter": {
+        "profil": "teamleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "teamleiter",
        "titel": "Mitarbeiter über die Entscheidung informieren",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "antraege",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "verwaltung",
+        "lohn"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "vorschlag"
+       }
       }
      ],
      "frist_werktage": 1
@@ -2416,6 +4394,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3
     }
    ]
@@ -2435,6 +4423,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 1
     },
     {
@@ -2447,6 +4445,16 @@
       }
      ],
      "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 10
     }
    ]
@@ -2466,6 +4474,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1
     },
     {
@@ -2477,7 +4495,19 @@
        "titel": "Ankunft prüfen: Check-in der Mitarbeiter zum Schichtbeginn"
       }
      ],
-     "profil": "lnb",
+     "profil": "einsatzleiter",
+     "bereich": "durchfuehrung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "teamleiter",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 0,
      "frist_std": 1
     }
@@ -2501,22 +4531,67 @@
       {
        "profil": "fuhrpark",
        "titel": "Fahrzeugbedarf aus dem Wochenplan decken (Spalte Auto)",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       },
       {
        "profil": "fahrgemeinschaft",
        "titel": "Fahrgemeinschaften der Woche einteilen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "fahrgemeinschaft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "fuhrpark",
+        "fahrgemeinschaft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "unterkunft",
        "titel": "Unterkunftsbedarf prüfen und Mitarbeiter zuweisen",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "unterkunft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung",
+        "unterkunft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "material",
        "titel": "Materialvorbereitung der Woche je Baustelle",
-       "frist_werktage": 1
+       "frist_werktage": 1,
+       "bereich": "material",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
       }
      ],
      "frist_werktage": 1
@@ -2538,6 +4613,17 @@
       }
      ],
      "profil": "qm",
+     "bereich": "nichtkonformitaet",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 10
     },
     {
@@ -2550,6 +4636,17 @@
       }
      ],
      "profil": "qm",
+     "bereich": "qm_freigabe",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 5
     }
    ]
@@ -2572,12 +4669,33 @@
       {
        "profil": "projektmanager",
        "titel": "Wochenstand erheben",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "projekte",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "statistiker",
+        "projektmanager"
+       ],
+       "vertreter": {
+        "profil": "statistiker",
+        "quelle": "bereich"
+       }
       },
       {
        "profil": "einsatzleiter",
        "titel": "Termine und Mengen der Baustelle liefern",
-       "frist_werktage": 2
+       "frist_werktage": 2,
+       "bereich": "plan",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
       }
      ],
      "frist_werktage": 2
@@ -2592,6 +4710,17 @@
       }
      ],
      "profil": "projektmanager",
+     "bereich": "projekte",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "statistiker",
+      "projektmanager"
+     ],
+     "vertreter": {
+      "profil": "statistiker",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2
     }
    ]
@@ -2611,6 +4740,27 @@
       }
      ],
      "profil": "projektmanager",
+     "bereich": "dossier",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "teamleiter",
+      "verwaltung",
+      "lohn",
+      "lnb",
+      "kraftstoff",
+      "fuhrpark",
+      "statistiker",
+      "projektmanager",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "lnb",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 5,
      "wo": "src/modules/smart/dossierRepository.js:108"
     },
@@ -2624,6 +4774,27 @@
       }
      ],
      "profil": "chefin",
+     "bereich": "dossier",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "teamleiter",
+      "verwaltung",
+      "lohn",
+      "lnb",
+      "kraftstoff",
+      "fuhrpark",
+      "statistiker",
+      "projektmanager",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 3,
      "wo": "src/modules/smart/dossierRepository.js:175"
     },
@@ -2637,6 +4808,27 @@
       }
      ],
      "profil": "projektmanager",
+     "bereich": "dossier",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "teamleiter",
+      "verwaltung",
+      "lohn",
+      "lnb",
+      "kraftstoff",
+      "fuhrpark",
+      "statistiker",
+      "projektmanager",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "material"
+     ],
+     "vertreter": {
+      "profil": "lnb",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 5,
      "wo": "src/modules/smart/dossierRepository.js:201"
     }
@@ -2663,6 +4855,28 @@
       }
      ],
      "profil": "chefin",
+     "bereich": "koordination",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "lohn",
+      "material",
+      "lnb",
+      "projektmanager",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 1,
      "wo": "src/modules/tagesbericht/repository.js:294"
     }
@@ -2683,6 +4897,16 @@
       }
      ],
      "profil": "chefin",
+     "bereich": "ziele",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 1,
      "wo": "src/modules/tagesbericht/repository.js:647-652"
     },
@@ -2696,6 +4920,16 @@
       }
      ],
      "profil": "chefin",
+     "bereich": "ziele",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 5,
      "wo": "src/modules/tagesbericht/zielgespraechRepository.js:169-176"
     }
@@ -2722,6 +4956,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "notation",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 1,
      "wo": "src/modules/notation/repository.js:264,463"
     },
@@ -2735,6 +4979,16 @@
       }
      ],
      "profil": "chefin",
+     "bereich": "notation",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2,
      "wo": "src/modules/notation/repository.js:555"
     },
@@ -2748,6 +5002,16 @@
       }
      ],
      "profil": "einsatzleiter",
+     "bereich": "notation",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2,
      "wo": "src/modules/notation/repository.js:763"
     }
@@ -2768,6 +5032,21 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "anschlaege",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "einsatzleiter",
+      "material",
+      "unterkunft",
+      "verwaltung",
+      "projektmanager"
+     ],
+     "vertreter": {
+      "profil": "teamleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 1,
      "wo": "src/modules/anschlaege/repository.js:74,213,323"
     }
@@ -2775,24 +5054,11 @@
   },
   {
    "id": "einstufung_funktionen",
-   "name": "Einstufung und Funktionen eines Mitarbeiters",
-   "ausloeser": "Die Einsatzleitung schlägt in der App eine neue Einstufung vor.",
+   "name": "Funktionen eines Mitarbeiters",
+   "ausloeser": "Die Verwaltung ändert in der App die Funktionen eines Mitarbeiters.",
    "schritte": [
     {
      "nr": 1,
-     "titel": "Einstufung wechseln",
-     "kennung": [
-      {
-       "funktion_id": "einsatzleitung",
-       "titel": "Einstufung wechseln"
-      }
-     ],
-     "profil": "einsatzleiter",
-     "frist_werktage": 2,
-     "wo": "src/modules/einsatzsteuerung/repository.js:75"
-    },
-    {
-     "nr": 2,
      "titel": "Funktionen des Mitarbeiters setzen",
      "kennung": [
       {
@@ -2801,11 +5067,21 @@
       }
      ],
      "profil": "verwaltung",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
      "frist_werktage": 2,
      "wo": "src/modules/verwaltung/repository.js:3027"
     },
     {
-     "nr": 3,
+     "nr": 2,
      "titel": "Funktionsliste bestätigen",
      "kennung": [
       {
@@ -2814,6 +5090,16 @@
       }
      ],
      "profil": "chefin",
+     "bereich": "verwaltung",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "verwaltung"
+     ],
+     "vertreter": {
+      "profil": "verwaltung",
+      "quelle": "bereich"
+     },
      "frist_werktage": 2,
      "wo": "src/modules/verwaltung/funktionenRepository.js:103"
     }
@@ -2834,6 +5120,18 @@
       }
      ],
      "profil": "fahrgemeinschaft",
+     "bereich": "fahrgemeinschaft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "fuhrpark",
+      "fahrgemeinschaft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
      "frist_werktage": 0,
      "frist_std": 8,
      "wo": "src/modules/fahrgemeinschaft/repository.js:1585-1638"
@@ -2855,6 +5153,28 @@
       }
      ],
      "profil": "teamleiter",
+     "bereich": "dokumentation",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "einsatzleiter",
+      "unterkunft",
+      "fahrgemeinschaft",
+      "statistiker",
+      "projektmanager",
+      "lohn",
+      "kraftstoff",
+      "fuhrpark",
+      "verwaltung",
+      "material",
+      "lnb",
+      "qm"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "vorschlag"
+     },
      "frist_werktage": 0,
      "frist_std": 8,
      "wo": "src/modules/bautagebuch/repository.js:74,90"
@@ -3167,8 +5487,7 @@
    "typ": "unterkunft_entscheidung",
    "name": "Unterkunft zur Entscheidung",
    "profile": [
-    "unterkunft",
-    "einsatzleiter"
+    "traeger"
    ],
    "kanal": "sofort",
    "wann": "Wenn eine Unterkunft zur Entscheidung steht",
@@ -3333,7 +5652,7 @@
    ],
    "kanal": "still",
    "wann": "Bei der Entscheidung",
-   "ablauf": "materialbestellung#2"
+   "ablauf": "mietmaterial#1"
   },
   {
    "typ": "einweisung_fehlt",
@@ -3543,7 +5862,7 @@
    "typ": "nk_frist",
    "name": "Frist einer Maßnahme (Nichtkonformität)",
    "profile": [
-    "qm"
+    "einsatzleiter"
    ],
    "kanal": "sofort",
    "wann": "1 Werktag vor der Frist der Maßnahme",
@@ -3635,5 +5954,49 @@
     }
    ]
   }
- }
+ },
+ "korrekturen": [
+  {
+   "schritt": "materialbestellung#2",
+   "vorher": "Materialwirtschaft + Verwaltung (teile)",
+   "nachher": "Materialwirtschaft",
+   "grund": "La Verwaltung n'a pas le droit d'écrire « Material » (SCHREIB_BEREICHE.material)."
+  },
+  {
+   "schritt": "tankbeleg#3",
+   "vorher": "Verwaltung",
+   "nachher": "Kraftstoff",
+   "grund": "La Freigabe Lexoffice d'un Tankbeleg exige le droit « Kraftstoff » (kraftstoff/lexofficeStatus.js:110) : la Verwaltung ne l'a pas."
+  },
+  {
+   "schritt": "nichtkonformitaet#4",
+   "vorher": "QM : dokumentieren UND abschließen",
+   "nachher": "QM : dokumentieren ; nouveau #5 Teamleiter : abschließen",
+   "grund": "« Nichtkonformität abschließen » est réservé à master, chefin, teamleiter (SCHREIB_BEREICHE.nichtkonformitaet_abschluss) : le QM ne peut pas clore."
+  },
+  {
+   "schritt": "nachtrag#5",
+   "vorher": "aucun pas : la décision n'avait pas de responsable",
+   "nachher": "Geschäftsführung : Nachtrag entscheiden",
+   "grund": "« Nachträge entscheiden » = master, chefin (SCHREIB_BEREICHE.nachtrag_entscheiden) ; entre « vorlegen » et « nachhalten », personne ne décidait."
+  },
+  {
+   "schritt": "wochenplan_bestaetigung#2",
+   "vorher": "LN-Management",
+   "nachher": "Einsatzleitung",
+   "grund": "Le contrôle d'arrivée (check-in) se fait en « Durchführung », que le LN-Management n'a pas le droit d'écrire."
+  },
+  {
+   "schritt": "unterkunft_auszug#4",
+   "vorher": "Administrator",
+   "nachher": "Unterkunft",
+   "grund": "Le dépôt de garantie est dans le domaine « Unterkunft », que le profil Unterkunft écrit : l'Administrator n'a pas à porter le pas."
+  },
+  {
+   "schritt": "einstufung_funktionen#1",
+   "vorher": "Einsatzleitung : Einstufung wechseln",
+   "nachher": "retiré",
+   "grund": "Le changement de classement (einsatzsteuerung) n'a aucune ligne dans la matrice des droits : le droit de l'Einsatzleitung n'est pas vérifiable, donc le pas ne lui est pas donné."
+  }
+ ]
 }

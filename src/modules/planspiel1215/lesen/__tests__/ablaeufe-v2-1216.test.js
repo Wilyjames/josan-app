@@ -16,6 +16,8 @@ import { lesenAblaeufe, ablaufModelle } from "../ablaeufe.js";
 import { lesenSignale } from "../signale.js";
 import { lesenGeschichten } from "../geschichten.js";
 import { ABLAEUFE_V2_SCHALTER, ablaeufeV2An } from "../../host/schalter.js";
+import { verantwortungLesen, verantwortungWort } from "../verantwortung.js";
+import { SCHREIB_BEREICHE } from "../../../../lib/roles.js";
 
 const BUERO = ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn",
   "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"];
@@ -39,10 +41,10 @@ describe("① le fichier généré", () => {
 });
 
 describe("② la forme du catalogue", () => {
-  it("58 Abläufe, 181 pas, version v2-1216", () => {
+  it("58 Abläufe, 182 pas, version v2-1216", () => {
     expect(KAT.version).toBe("v2-1216");
     expect(KAT.ablaeufe.length).toBe(58);
-    expect(alleSchritte().length).toBe(181);
+    expect(alleSchritte().length).toBe(182);
   });
   it("chaque pas a un porteur (profil du bureau, teile ou fonction) et une Frist", () => {
     for (const s of alleSchritte()) {
@@ -93,7 +95,7 @@ describe("② la forme du catalogue", () => {
     expect(fuer("lohn")).toEqual([]);
     expect(fuer("kraftstoff")).toContain("kraftstoff_anfrage");
     expect(fuer("fuhrpark")).toContain("fz_tuev");
-    expect(fuer("unterkunft")).toContain("unterkunft_entscheidung");
+    expect(fuer("unterkunft")).toContain("unterkunft_pruefung_kandidat");
     expect(fuer("statistiker")).toContain("statistik_daten_unvollstaendig");
   });
 });
@@ -119,7 +121,9 @@ describe("③ ④ l'hôte : AUS à l'octet, AN sans lecture de plus", async () =
     expect(r.fiche.ablaufModelle.ablaeufe.length).toBe(58);
   });
   it("aucune lecture de plus : les mêmes lectures asynchrones qu'au 15.12 (le catalogue est un fichier statique)", () => {
-    expect(Object.keys(H.LESER_PLUS).sort()).toEqual(["draehte", "ereignisStarts", "eskalation", "katalog", "leitstand", "netzVerlauf", "verteilung", "verteilungLesung"]);
+    // une seule lecture de plus, « traeger », et SEULEMENT clé an : AUS elle rend null sans aucune requête
+    expect(Object.keys(H.LESER_PLUS).sort()).toEqual(["draehte", "ereignisStarts", "eskalation", "katalog", "leitstand", "netzVerlauf", "traeger", "verteilung", "verteilungLesung"]);
+    expect(H.LESER_PLUS.traeger({ profil: "chefin", heute: "2026-12-16" })).toBe(null);
     const src = readFileSync(new URL("../../host/quellenLeser.js", import.meta.url), "utf8");
     expect(src).not.toMatch(/setInterval|fetch\(|\.rpc\(/);
   });
@@ -168,5 +172,91 @@ describe("⑤ les lecteurs purs lisent le catalogue v2-1216", () => {
     expect(e.schritte.some((s) => /Frist: 4 Std\./.test(s.text))).toBe(true);
     const ad = g.eintraege.find((x) => x.id === "abl:aufgabe_delegieren");
     expect(ad.schritte.some((s) => /wer die Aufgabe bekommen hat/.test(s.text))).toBe(true);
+  });
+});
+
+
+// ============================================================
+//  ⑥ LE RESPONSABLE DE CHAQUE SCHRITT (REPRISE 16.12, 2e message)
+// ============================================================
+const porteurs = () => KAT.ablaeufe.flatMap((a) => a.schritte.flatMap((s) => (s.teile ? s.teile.map((t) => ({ ...t, ablauf: a.id, nr: s.nr, teil: true })) : [{ ...s, ablauf: a.id }])));
+
+describe("⑥ responsable = profil qui a le droit = au moins un compte, ou « kein Verantwortlicher »", () => {
+  it("chaque porteur a un domaine d'écriture, et le droit réel de SCHREIB_BEREICHE (src/lib/roles.js)", () => {
+    for (const x of porteurs()) {
+      expect(SCHREIB_BEREICHE[x.bereich], `${x.ablauf}#${x.nr} ${x.profil}`).toBeTruthy();
+      expect(SCHREIB_BEREICHE[x.bereich].standard, `${x.ablauf}#${x.nr} ${x.profil} « ${x.bereich} »`).toContain(x.profil);
+      expect(x.berechtigt).toEqual(SCHREIB_BEREICHE[x.bereich].standard.filter((p) => BUERO.includes(p)));
+    }
+  });
+  it("un seul responsable par Schritt ; chaque partie « teile » a le sien ; jamais « tout le monde »", () => {
+    const v = verantwortungLesen(KAT);
+    const k = v.schritte.map((x) => `${x.ablauf}#${x.nr}:${x.teil || ""}`);
+    expect(new Set(k).size).toBe(k.length);
+    for (const x of porteurs()) expect(typeof x.profil).toBe("string");
+  });
+  it("le suppléant a le même droit que le responsable (ou c'est la direction)", () => {
+    for (const x of porteurs()) {
+      expect(x.vertreter.profil, `${x.ablauf}#${x.nr}`).not.toBe(x.profil);
+      if (x.vertreter.quelle !== "leitung") expect(SCHREIB_BEREICHE[x.bereich].standard, `${x.ablauf}#${x.nr} → ${x.vertreter.profil}`).toContain(x.vertreter.profil);
+    }
+  });
+  it("les 7 corrections sont tracées (avant, après, raison)", () => {
+    expect(KAT.korrekturen.length).toBe(7);
+    for (const c of KAT.korrekturen) { expect(c.vorher).toMatch(/\S/); expect(c.nachher).toMatch(/\S/); expect(c.grund).toMatch(/\S/); }
+    expect(porteurs().find((x) => x.ablauf === "tankbeleg" && x.nr === 3).profil).toBe("kraftstoff");
+  });
+  it("Träger non lus : « nicht gemessen », jamais 0", () => {
+    const v = verantwortungLesen(KAT);
+    expect(v.zahlen.ok).toBe(null);
+    expect(v.schritte.filter((x) => x.stand !== "funktion").every((x) => x.stand === "nicht_gemessen" && x.konten === null)).toBe(true);
+    expect(v.nichtGemessen.map((x) => x.id)).toEqual(["traeger", "vertretung"]);
+  });
+  it("Träger lus : comptes, suppléant qui reprend, « kein Verantwortlicher » explicite ; aucun nom en sortie", async () => {
+    const H = await import("../../host/quellenLeser.js");
+    // forme de traegerLesen() : des comptes avec un nom — l'hôte doit le retirer
+    const roh = { profile: [{ profil: "kraftstoff", konten: [{ id: "k-1", name: "Erika Beispiel" }, { id: "k-2", name: "Max Muster" }] }, { profil: "fuhrpark", konten: [] }, { profil: "unterkunft", konten: [] }, { profil: "fahrgemeinschaft", konten: [] }],
+      konten: [{ id: "k-1", name: "Erika Beispiel", drole: "kraftstoff" }] };
+    const t = H.traegerOhneNamen(roh);
+    expect(JSON.stringify(t)).not.toMatch(/Erika|Max/);
+    const v = verantwortungLesen(KAT, { traeger: t, regler: { matrix: [{ profil: "fuhrpark", vertretung: "verwaltung" }] } });
+    expect(JSON.stringify(v)).not.toMatch(/Erika|Max|name/);
+    const tb = v.schritte.find((x) => x.ablauf === "tankbeleg" && x.nr === 1);
+    expect(tb).toMatchObject({ profil: "kraftstoff", konten: 2, stand: "ok", recht: true });
+    // Fuhrpark sans compte : son suppléant du catalogue (Kraftstoff a le droit « Fuhrpark »? non → premier du domaine) reprend, dit en clair
+    const fz = v.schritte.find((x) => x.ablauf === "fahrzeug" && x.nr === 1);
+    expect(fz.konten).toBe(0);
+    expect(fz.vertreter.abgelehnt).toBe("verwaltung");   // la Vertretung réglée n'a pas le droit « Fuhrpark » : refusée
+    expect(["nur_vertreter", "kein_verantwortlicher"]).toContain(fz.stand);
+    // Unterkunft et Fahrgemeinschaft se suppléent : tous deux sans compte → kein Verantwortlicher, jamais envoyé en silence
+    const uk = v.schritte.find((x) => x.ablauf === "unterkunft_einzug" && x.nr === 1);
+    expect(uk.stand).toBe("kein_verantwortlicher");
+    expect(verantwortungWort(uk)).toBe("kein Verantwortlicher");
+    expect(v.zahlen.keinVerantwortlicher).toBeGreaterThan(0);
+  });
+  it("le signal d'un Schritt va à SON responsable (les profils du bureau nommés portent le pas)", () => {
+    for (const z of KAT.signale) {
+      if (!z.ablauf || z.ablauf === "*") continue;
+      const [id, nr] = z.ablauf.split("#");
+      const v = porteurs().filter((x) => x.ablauf === id && x.nr === Number(nr)).map((x) => x.profil);
+      for (const p of z.profile.filter((x) => BUERO.includes(x))) if (!/eskal|_frist$/.test(z.typ)) expect(v, `${z.typ} → ${p}`).toContain(p);
+    }
+  });
+  it("Lohn ne reçoit aucun signal ; la direction seulement en escalade", () => {
+    expect(KAT.signale.filter((z) => z.profile.includes("lohn"))).toEqual([]);
+    expect(KAT.signale.filter((z) => z.profile.includes("chefin")).map((z) => z.typ).sort()).toEqual(["bg_anzeige_frist", "schicht_ohne_ersatz_eskalation"]);
+    expect(KAT.signale.filter((z) => z.profile.includes("master"))).toEqual([]);
+  });
+  it("l'hôte, clé an : le lecteur Abläufe dit le responsable de chaque pas en comptes", async () => {
+    const H = await import("../../host/quellenLeser.js");
+    const q = { schalter: AN, traeger: { profile: [{ profil: "kraftstoff", konten: ["k-1"] }] }, regler: { matrix: [] } };
+    const r = H.quellenFuer(q, { heute: "2026-12-16", karte: { ...KARTE_AN, [ABLAEUFE_V2_SCHALTER]: "an" }, profil: null });
+    const a = lesenAblaeufe(r.ablaeufe, { profil: null, heute: "2026-12-16" });
+    const tb = a.eintraege.find((e) => e.id === "tankbeleg");
+    expect(tb.schritte[0].wer).toMatch(/^Kraftstoff: 1 Konto, Vertretung \S/);
+    expect(tb.schritte[0].wer).not.toMatch(/k-1/);
+    expect(a.stand.verantwortung.gesamt).toBeGreaterThan(180);
+    const aus = H.quellenFuer(q, { heute: "2026-12-16", karte: { ...KARTE_AN }, profil: null });
+    expect("verantwortung" in aus.ablaeufe).toBe(false);
   });
 });

@@ -217,9 +217,17 @@ export function lesenAblaeufe(quellen = {}, { profil = null, heute = null } = {}
   let meine = null;
   if (!p) {
     // Überblick : tous les Abläufe, avec qui porte chaque pas
+    // v2-1216 (q.verantwortung, seulement clé concept:ablaeufe_v2_1216) : le responsable de chaque pas et de chaque partie, en comptes
+    const vMap = istObj(q.verantwortung) && Array.isArray(q.verantwortung.schritte) ? q.verantwortung.schritte : null;
+    const vWort = (aid, nr, prof) => {
+      if (!vMap) return "";
+      const l = vMap.filter((v) => v.ablauf === aid && v.nr === nr && v.stand !== "funktion" && (!prof || v.profil === prof));
+      return l.map((v) => `${nameVon(q, v.profil)}: ${v.stand === "nicht_gemessen" ? "Konten nicht gemessen" : v.stand === "ok" ? `${v.konten} ${v.konten === 1 ? "Konto" : "Konten"}, Vertretung ${v.vertreter ? nameVon(q, v.vertreter.profil) : "keine"}`
+        : v.stand === "nur_vertreter" ? `kein Konto, übernimmt ${nameVon(q, v.vertreter.profil)}` : "kein Verantwortlicher"}`).join(" · ");
+    };
     for (const a of modelle) eintraege.push({ art: "ablauf", id: a.id, name: a.name, von: a.schritte.length,
       schritte: a.schritte.map((s) => ({ nr: s.nr, titel: s.titel, traeger: verteilungAn ? s.traeger : "funktion", profile: verteilungAn ? s.profile : [],
-        wer: !verteilungAn || s.traeger === "funktion" ? "Wer die Funktion heute trägt" : s.profile.map((x) => nameVon(q, x)).join(" · "),
+        wer: !verteilungAn || s.traeger === "funktion" ? "Wer die Funktion heute trägt" : vMap ? vWort(a.id, s.nr) || s.profile.map((x) => nameVon(q, x)).join(" · ") : s.profile.map((x) => nameVon(q, x)).join(" · "),
         frist: s.frist, geschuetzt: s.geschuetzt, ...(s.grundText ? { grund: s.grundText } : {}) })) });
   } else if (verteilungAn) {
     meine = profilSchritte(modelle, p);
@@ -299,6 +307,9 @@ export function lesenAblaeufe(quellen = {}, { profil = null, heute = null } = {}
     v3Uebernommen: v3, ausVorlagen,
     dranJeProfil: D && verteilungAn ? D.jeProfil : null,
     modelleGelesen: !!mk,
+    // v2-1216 : les comptes des responsables (comptes, jamais de nom ni d'id) — seulement quand l'hôte les donne (clé an)
+    ...(istObj(q.verantwortung) && istObj(q.verantwortung.zahlen) ? { verantwortung: q.verantwortung.zahlen } : {}),
   };
+  if (istObj(q.verantwortung) && Array.isArray(q.verantwortung.nichtGemessen)) for (const x of q.verantwortung.nichtGemessen) nichtGemessen.push(x);
   return { stand, eintraege, nichtGemessen };
 }

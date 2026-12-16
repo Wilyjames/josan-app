@@ -41,6 +41,8 @@ import { SELBST_STUFEN } from "../../zwillingRegler/selbst/selbst.js";
 import { autopilotAn, autopilotStufe, AUTOPILOT_REGEL } from "../../../lib/autopilot/autopilot.js";
 import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 import { ablaufModelle } from "../lesen/ablaeufe.js";
+import { verantwortungLesen } from "../lesen/verantwortung.js";
+import { traegerLesen, nurHauptprofilAn } from "../../zwillingRegler/traeger.js";
 import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, ablaeufeV2An } from "./schalter.js";
 // O7, O8, O9 (15.12.) : les constantes du code de la prod qu'ils lisent (aucune lecture serveur de plus)
 import { PROFIL_REGELKREISE, GLIEDER as RK_GLIEDER, BEDINGUNGEN as RK_BEDINGUNGEN, regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";
@@ -67,7 +69,16 @@ export const LESER_PLUS = Object.freeze({
   ereignisStarts: ({ profil }) => ereignisStartsLesen({ drole: profil || "" }),
   katalog: () => katalogLesen(),                                   // O7, O8 : RPC zwilling_katalog_lesen
   verteilungLesung: () => profilVerteilungRepository.lesen(),      // O1 : netz_profil_verteilung_lesen (v3 éventuelle)
+  // ABL 16.12 : les Träger de chaque profil (zwilling_traeger_lesen, la lecture de l'écran Verteilung) — SEULEMENT clé
+  // concept:ablaeufe_v2_1216 « an » (et fix:nur_hauptprofil_1213, la garde du serveur) ; sinon aucune requête.
+  traeger: () => (ablaeufeV2An(readFromKarte()) && nurHauptprofilAn() ? traegerLesen().then(traegerOhneNamen) : null),
 });
+
+/** Les Träger SANS noms : { profile: [{ profil, konten: [ids] }] } — aucun nom ne sort de l'hôte. */
+export function traegerOhneNamen(t) {
+  if (!t || t.fehler || !Array.isArray(t.profile)) return null;
+  return { profile: t.profile.map((x) => ({ profil: x && x.profil, konten: Array.isArray(x && x.konten) ? x.konten.map((k) => (k && typeof k === "object" ? k.id : k)).filter(Boolean) : [] })) };
+}
 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
 
@@ -113,7 +124,8 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], p
   const KAT = v2An ? V2_1216 : V2;
   return {
     ablaeufe: { verteilung: KAT, schalter: q.schalter || null, dossiers: q.dossiers, modelle: q.modelle, profilNamen: DROLE_LABEL,
-      meinZwilling: q.meinZwilling ? { profil, antwort: q.meinZwilling } : null, verteilungLesung: q.verteilungLesung || null },
+      meinZwilling: q.meinZwilling ? { profil, antwort: q.meinZwilling } : null, verteilungLesung: q.verteilungLesung || null,
+      ...(v2An ? { verantwortung: verantwortungLesen(V2_1216, { traeger: traegerOhneNamen(q.traeger), regler: q.regler || null }) } : {}) },
     signale: { schalter: karte, verteilungStand: q.verteilung || null, katalogZeile, regelVon, zielFuer, ansichtenVon, rechtOderStandard, profilLabel: DROLE_LABEL, profilVerteilung: KAT, ereignisStarts: q.ereignisStarts || null,
       ...(v2An ? { signalPlan: V2_1216.signale } : {}) },
     regelkreis: { schalter: karte, soll: q.soll || (d && d.soll) || null, ketteWoche: d && d.historie ? arr(d.historie.zeilen) : null, kette: v ? v.kette : null, bedingungen: BEDINGUNGEN,

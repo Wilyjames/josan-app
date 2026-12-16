@@ -16,7 +16,7 @@ Le script refuse un catalogue où un pas de la v2 n'est ni repris ni retiré ave
 4. **Chaque Ablauf dit ce qui le démarre** (`ausloeser`), et c'est toujours un geste de l'app ou un terme fixe. 36 Abläufe n'ont jamais tourné en prod parce que rien ne les démarrait.
 5. **Les Fristen collent au métier.** Un pas urgent a sa Frist en Std. (`frist_std`) et des paliers en Std. Un pas normal a sa Frist en WT, avec des paliers à +0, +1 et +3 WT (porteur, puis Vertretung, puis Geschäftsführung). Avant, les paliers étaient de 1/2/3/5 WT pour tout le monde.
 6. **Lohn** : les pas gardent leur titre, gris, sans geste (`nicht_anwendbar`, grund « lohn ») ; on ne lit aucune donnée de paie. `austritt_lohn`, `vorschuss` et `monatsabschluss_lohn` ne portent plus que des titres et les pas d'app des autres profils.
-7. **Partage par profil** : avant → après, Admin 24 → 2 pas (ses pas étaient Zahlung et Lexoffice), GF 0 → 6 (ses décisions dans l'app), Verwaltung 36 → 20, Projektmanager 25 → 12. Le détail est dans le tableau §5 des tableaux générés.
+7. **Partage par profil** : avant → après, Admin 24 → 1 pas (ses pas étaient Zahlung et Lexoffice), GF 0 → 7 (ses décisions dans l'app), Verwaltung 36 → 18, Projektmanager 25 → 12. Le détail est dans le tableau §5 des tableaux générés.
 
 ## 2. Abläufe : avant → après
 
