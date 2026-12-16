@@ -4,6 +4,7 @@
 //  { fehler, code } ; le texte montré vient de REFUS (allemand, sans mot technique), jamais le message brut du serveur.
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
+import { freigabeTor, zwillingBuero, NICHT_FREIGEGEBEN } from "../freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : l'appel d'hier)
 
 export const REGLER_SCHALTER = "zwilling:regler_1213";
 export function reglerAn() {
@@ -18,6 +19,7 @@ export const REFUS = Object.freeze({
   "23P01": "Noch zu wenig gemessener Verlauf für diese Stufe.",
   "0A000": "Das geht hier nicht: eine Übung ändert nichts, und Stufe 5 gibt es noch nicht.",
   "PT409": "Seit dem Durchspielen hat sich die Grundlage geändert — bitte neu durchspielen.",   // t7 · Q5 348 (zwilling:q5_t7_1213)
+  "FREIGABE": NICHT_FREIGEGEBEN,   // FIX-SERVEUR 16.12 B1 : seulement rendu clé zwilling:freigabe_vorab_1216 AN (AUS : jamais)
 });
 export const REFUS_SONST = "Nicht gespeichert — bitte erneut versuchen.";
 export const refusText = (r) => REFUS[String((r && r.code) || "")] || REFUS_SONST;
@@ -47,9 +49,9 @@ async function verlauf(aktion, ref, vorher, nachher, grund) {
 export function reglerPorten(rpc = echtesRpc) {
   const t = (n, a) => tor(n, a, rpc);
   return {
-    lesen: () => t("zwilling_regler_lesen", {}),
+    lesen: () => freigabeTor("zwilling_regler_lesen", {}, zwillingBuero, () => t("zwilling_regler_lesen", {})),
     ziel: (modell) => t("zwilling_regler_ziel", { p_modell: modell }),
-    autonomieLesen: () => t("zwilling_autonomie_lesen", {}),
+    autonomieLesen: () => freigabeTor("zwilling_autonomie_lesen", {}, zwillingBuero, () => t("zwilling_autonomie_lesen", {})),
     async fristSetzen({ art, element, portee = "firma", ref = "", wert, einheit = "werktage", grund = "" }) {
       const r = await t("zwilling_frist_setzen", { p_art: art, p_element: element, p_portee: portee, p_portee_ref: ref, p_wert: wert, p_einheit: einheit, p_grund: grund || null });
       if (!r.fehler) await verlauf("zwilling_frist", `${art}:${element}@${portee}`, null, { wert, einheit }, grund || null);

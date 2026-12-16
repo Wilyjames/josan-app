@@ -9,6 +9,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { verteilungAn, verteilungStandSetzen, verteilungAbonnieren, verteilungVersion } from "./stand.js";
 import { schalterAn } from "../../data/backendFlag.js";   // Z1-HF4 (13.12) : clé zwilling:verteilung_sofort_1213
+import { vorabGesperrt, refusMerken, zwillingBuero, freigabeTor } from "./freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : l'appel d'hier)
 import { zwillingEchtzeit } from "../zwillingZustand/echtzeit.js"; import { zustandAn } from "../zwillingZustand/zustand.js";   // HF1 ligne 11
 
 export const NEU_LESEN_MS = 5 * 60 * 1000;
@@ -23,8 +24,9 @@ async function echtesRpc(name, args) {
 /** Une lecture : pose l'état et le rend ; null si la clé est éteinte ou si le serveur n'a pas répondu. */
 export async function verteilungLesen({ rpc = echtesRpc, an = verteilungAn } = {}) {
   if (!an()) return null;
+  if (vorabGesperrt("zwilling_katalog_stand", {}, zwillingBuero)) return null;   // FIX-SERVEUR 16.12 B1
   let d;
-  try { d = await rpc("zwilling_katalog_stand", {}); } catch { return null; }
+  try { d = await rpc("zwilling_katalog_stand", {}); } catch (e) { refusMerken("zwilling_katalog_stand", {}, e && e.code); return null; }
   if (!d || !Array.isArray(d.zeilen)) return null;
   const stand = { zeilen: d.zeilen, vertreten: Array.isArray(d.vertreten) ? d.vertreten : [], gelesenAm: d.gelesen_am || null, ...(Array.isArray(d.meine) ? { meine: d.meine } : {}) };   // Z1-HF4 l. 181 : la règle unique (zwilling:eine_verteilung_1213 ; AUS : le serveur ne l'envoie pas — l'état d'hier)
   verteilungStandSetzen(stand);
@@ -130,7 +132,8 @@ export async function vertretungSetzen({ profil, vertretung }, { rpc } = {}) {
 /** Les étapes ouvertes des Abläufe dont la ligne du catalogue nomme un de mes profils (titres seulement). */
 export async function meineAblaeufeLesen({ rpc, an = verteilungAn } = {}) {
   if (!an()) return null;
-  const r = await tor("zwilling_meine_ablaeufe", {}, rpc);
+  const r = await freigabeTor("zwilling_meine_ablaeufe", {}, zwillingBuero, () => tor("zwilling_meine_ablaeufe", {}, rpc));   // FIX-SERVEUR 16.12 B1 (AUS : tor tel quel)
+  if (r && r.nichtFreigegeben) return r;
   if (istFehler(r) || r.gelesen !== true || !Array.isArray(r.schritte)) return { fehler: true };
   return r;
 }

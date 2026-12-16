@@ -8,6 +8,7 @@
 //  Une lecture tombée : la source manque (« nicht gemessen »), jamais un zéro. Le geste : zwilling_messung_geste_setzen.
 // ============================================================
 import { tor } from "../leitstand/laden.js";
+import { freigabeTor, messungDarf } from "../freigabe1216.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : l'appel d'hier)
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");
@@ -27,7 +28,8 @@ export const gesteRefusText = (r) => GESTE_REFUS[String((r && r.code) || "")] ||
 export function messungPorten(rpc = echtesRpc) {
   return {
     // Revue Z1/HF2 (13.12) : la lecture d'un profil dont l'appelant est le Träger résolu (le serveur juge) ; sans profil : son principal.
-    lesen: (profil = null) => tor("zwilling_messung_lesen", profil ? { p_profil: profil } : {}, rpc),
+    lesen: (profil = null) => freigabeTor("zwilling_messung_lesen", profil ? { p_profil: profil } : {},
+      () => messungDarf(profil, (zustandStand() || {}).ich || null), () => tor("zwilling_messung_lesen", profil ? { p_profil: profil } : {}, rpc)),
     gesteSetzen: (art, ref) => tor("zwilling_messung_geste_setzen", { p_art: art, p_ref: ref }, rpc),
     /** Ligne 76 : les heures en jeu mesurées sur le plan, déposées fait par fait ; la somme, faite au serveur. */
     stundenSetzen: (mess) => tor("zwilling_messung_stunden_setzen", { p_mess: mess }, rpc),
@@ -97,5 +99,5 @@ export async function messungLesen(profil, { heute = null, lv = null, porten = m
     try { const mod = await import("./schalterManifest.json"); const m = schalterFicheMessen(mod.default || mod); if (m) lokal.schalter_fiche = m; } catch { /* idem */ }
   }
   const gelesen = !!(r && !r.fehler && r.quellen && typeof r.quellen === "object");
-  return { quellen: gelesen ? r.quellen : {}, seit: gelesen ? r.stand : null, lokal, gelesen };
+  return { quellen: gelesen ? r.quellen : {}, seit: gelesen ? r.stand : null, lokal, gelesen, ...(r && r.nichtFreigegeben ? { nichtFreigegeben: true } : {}) };   // FIX-SERVEUR 16.12 B1 (AUS : jamais)
 }

@@ -3563,6 +3563,16 @@
    "fiche": "docs/schalter/notifications-purge-gelesen-1216.md",
    "migration": "20261216100100_notifications_muster_index_purge.sql",
    "bemerkung": "16.12 (FIX-SERVEUR, audit 3 A5) : garde lue par 20261216100100_notifications_muster_index_purge.sql (notifications_purge_gelesen_an), purge nocturne des notifications lues > 90 jours. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Clé absente en prod le 16.12 (lecture seule) ; une bascule par REPRISE = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:regler_schnell_1216",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-regler-schnell-1216.md",
+   "migration": "20261216100200_zwilling_regler_schnell.sql",
+   "bemerkung": "16.12 (FIX-SERVEUR, audit 3 A4) : garde lue par 20261216100200_zwilling_regler_schnell.sql (zwilling_regler_schnell_an) ; netz_stufe statique, einheitlich calcule une fois par ligne. null = clé absente = AUS. Clé absente en prod le 16.12 (lecture seule)."
   }
 ]
 }

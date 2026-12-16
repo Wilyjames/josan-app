@@ -92,7 +92,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   const katLaden = useCallback(async () => {
     if (!katAn) return;
     const r = lesbarAn() ? await Promise.resolve().then(katalogLesen).catch(() => ({ fehler: "nicht gelesen" })) : await katalogLesen();
-    setKatalog(r && !r.fehler ? r.schritte : r ? "fehler" : null);
+    setKatalog(r && !r.fehler ? r.schritte : r && r.nichtFreigegeben ? "frei" : r ? "fehler" : null);   // FIX-SERVEUR 16.12 B1 : « frei » = nicht freigegeben (clé zwilling:freigabe_vorab_1216 ; AUS : jamais)
   }, [katAn, katalogLesen]);
   useEffect(() => { katLaden(); }, [katLaden]);
   const rgAn = reglerAn();   // Z1 · étape 7 (clé zwilling:regler_1213) : la carte « Regler & Simulation » pour tout le bureau (AUS : rien)
@@ -102,6 +102,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
     zusatz: (
       <>
         {katAn && katalog === "fehler" ? <p className="tb-fehler" role="alert" data-anker="zwilling.katalog.nicht-gelesen">{tt("Schritte aus dem Katalog: nicht gelesen.")}</p> : null}
+        {katAn && katalog === "frei" ? <p className="tb-hinweis" data-anker="zwilling.katalog.nicht-freigegeben">{tt("Schritte aus dem Katalog: nicht freigegeben.")}</p> : null}
         {katAn && !eingebettet && LEITUNG.includes(ich && ich.drole) ? <VerteilungKarte {...(verteilungLesen ? { lesen: verteilungLesen } : {})} /> : null}
         {rgAn && !eingebettet ? <ReglerKarte {...(reglerPorten ? { porten: reglerPorten } : {})} /> : null}
       </>
@@ -143,7 +144,8 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
 
   // M3 audit-fix 08.12 (19) : clé netz:audit_fix_1208 AN → « nicht gelesen » sans le mot brut du serveur, et un geste pour
   // relire ; AUS → la ligne d'hier, à l'octet (mein-zwilling-premium-aus-1205 épingle ce rendu).
-  const nichtGelesen = !auditFix1208An() ? <p className="tb-fehler" role="alert">{tt(MZ_NICHT_GELESEN)} {daten && daten.fehler ? `(${daten.fehler})` : ""}</p> : (
+  const nichtGelesen = daten && daten.nichtFreigegeben ? <p className="tb-hinweis" role="status" data-anker="mein-zwilling.nicht-freigegeben">{tt(daten.fehler || "Nicht freigegeben.")}</p>   // FIX-SERVEUR 16.12 B1 (clé zwilling:freigabe_vorab_1216 ; AUS : jamais)
+    : !auditFix1208An() ? <p className="tb-fehler" role="alert">{tt(MZ_NICHT_GELESEN)} {daten && daten.fehler ? `(${daten.fehler})` : ""}</p> : (
     <div className="tb-ablauf-aktion" data-anker="mein-zwilling.nicht-gelesen">
       <p className="tb-fehler" role="alert">{tt(MZ_NICHT_GELESEN)}</p>
       <button type="button" className="tb-knopf" disabled={laeuft} data-geste="mz-erneut-laden" onClick={async () => { setLaeuft(true); try { await laden(); } finally { setLaeuft(false); } }}>{tt("Erneut laden")}</button>

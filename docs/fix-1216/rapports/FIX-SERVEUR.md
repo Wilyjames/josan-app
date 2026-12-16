@@ -104,3 +104,86 @@ $ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/registre-lecture.json 
 périmètre : 5 fichiers, 655 lignes ; registre : 21 fichiers
 LECTURE INTÉGRALE PROUVÉE
 ```
+
+## LOT 3 — B1 : un écran du jumeau n'appelle plus une porte que le profil n'a pas (clé `zwilling:freigabe_vorab_1216`, AUS)
+
+Périmètre (`docs/fix-1216/perimetre-lot3.txt`) : `src/modules/zwillingRegler/freigabe1216.js` (neuf), son banc,
+`zwillingZustand/laden.js`, `zwillingRegler/laden.js`, `zwillingRegler/etape7/stand.js`, `zwillingRegler/messung/laden.js`,
+`tagesbericht/repository.js`, `tagesbericht/components/MeinZwilling.jsx`, `zwillingRegler/stand.js`,
+`zwillingRegler/leitstand/laden.js`, `src/lib/akteurKarte.js`.
+
+**Mesure (prod, lecture seule, 14 jours, refus 42501 par porte)** : messung_lesen 30, bautagebuch_liste 29,
+mein_zwilling_lesen 28, stamm_lesen 28, regler_lesen / autonomie_lesen / fakten_lesen / katalog_stand / meine_ablaeufe 7
+chacune, app_state_eigen_schreiben 6, glocke_senden 6, fristen_wirksam 3.
+
+**Correction (client seulement, aucune migration)** : avant l'appel, les règles DU SERVEUR sont rejouées sur ce que le
+client sait déjà (acteur de la session ; liste `ich` rendue par la dernière lecture de la file) — aucune lecture de plus :
+- bureau du Zwilling (`zwilling_konto_profile` non vide) = session sans maId ET un profil principal ou secondaire dans
+  `BUERO_PROFILE` → `zwilling_fakten_lesen`, `zwilling_katalog_stand`, `zwilling_meine_ablaeufe_lesen`,
+  `zwilling_regler_lesen`, `zwilling_autonomie_lesen` ;
+- `zwilling_messung_lesen` : le profil demandé ∈ `ich` (sinon les profils du bureau du compte) ;
+- `mein_zwilling_lesen` (`tagesbericht_konto`, role disposition) : session sans maId.
+Acteur inconnu → on appelle (le serveur juge, comme hier). Filet : un 42501 reçu est retenu pour la session (même
+porte, mêmes arguments) et n'est plus redemandé. À la place de l'appel : `{fehler:true, code:"FREIGABE",
+nichtFreigegeben:true}` ; MeinZwilling affiche « Nicht freigegeben. » (hinweis `mein-zwilling.nicht-freigegeben`), le
+Regler montre `REFUS.FREIGABE` = « Nicht freigegeben. ».
+
+AUS : `freigabeTor` rend `ruf()` tel quel, `vorabGesperrt` rend false, rien n'est retenu → app identique.
+
+**Gain chiffré** : portes couvertes ≈ 100 refus / 14 jours sur ≈ 160 (messung 30 + mein_zwilling 28 + 5 × 7). Après la
+bascule : **nicht gemessen** (clé non posée) ; à remesurer sur le même relevé.
+
+Reste (nommé, hors du jumeau, non traité) : bautagebuch_liste 29, stamm_lesen 28, app_state_eigen_schreiben 6,
+glocke_senden 6, fristen_wirksam 3 (cette dernière : garde `zwilling_leitstand_garde(true)` sur le Leitstand, qui n'est
+pas une porte des écrans B1). Les écrans de mesure reçoivent `nichtFreigegeben` mais l'affichent encore « nicht gemessen »
+(texte juste, pas le plus précis).
+
+Bancs : `freigabe-vorab-1216.test.js` 6/6 (UTC, Europe/Berlin). Lint : seule l'erreur préexistante
+`MeinZwilling.jsx:97` (set-state-in-effect, identique sur la base).
+Non-régression (Europe/Berlin) : `tagesbericht/**`, `zwillingRegler/**`, `zwillingZustand/**` = 525 fichiers, 6 204 tests ;
+13 fichiers rouges sur la branche, rejoués sur la base (`f1677c774b`) : mêmes échecs (bancs « AUS à l'octet » et F5B
+qui figent App.jsx et des md5 de rendu, préexistants) **sauf deux, corrigés** :
+- `hotfix-profil-1213-transversal-pglite` ① : la garde refuse un fichier client NEUF qui lit `droles`. `freigabe1216.js`
+  le lit pour un DROIT (rejouer `zwilling_konto_profile`), pas pour une distribution : ajouté à l'instantané
+  `CLIENT_DROLES` avec sa justification, sur le modèle de `behinderungKandidaten.js` (même but : éviter un 42501) ;
+- `vertretung-pglite` : le banc fige la liste des migrations après D1 ; il rougissait depuis le lot 1 (mes trois
+  migrations 100000, 100100, 100200). Ajout de liste seulement, comme les lots précédents.
+Les deux : 43/43 (UTC, Europe/Berlin).
+Bancs qui figent la liste des migrations ou en excluent (`ohne`) : 26 fichiers, 323 tests, 0 rouge (Europe/Berlin).
+
+## LOT 4 — A4 : Regler et autonomie font moins de travail (clé `zwilling:regler_schnell_1216`, AUS)
+
+Périmètre (`docs/fix-1216/perimetre-lot4.txt`) : migration `20261216100200_zwilling_regler_schnell.sql`, son inverse,
+son banc, `20261213140000_zwilling_leitstand_voll.sql`, `20261213600300_n1_zwilling_lesen_schneller.sql`.
+
+**Mesure avant (prod, pg_stat_statements, lecture seule)** : `zwilling_regler_lesen` 2 216 ms en moyenne (max 7 356,
+91 appels), `zwilling_autonomie_lesen` 2 121 ms (47), `zwilling_autonomie_einheitlich` 4 524 ms (22) ; 57014 au-delà de
+2,2 s. Plan interne en prod : **nicht gemessen** (le rôle lecture seule n'a pas le droit d'exécuter ces fonctions,
+42501 ; `track_functions = none`). Décomposition au banc PGlite avec les 143 clés de prod (an/aus) :
+`zwilling_autonomie_stufe` ×1 535 ≈ 640 ms, `zwilling_autonomie_grenze` ≈ 145, verlauf ≈ 37, `zwilling_netz_stufe`
+≈ 210 (un EXECUTE dynamique par appel), matrix du Regler ≈ 1 200, corps d'autonomie_lesen ≈ 760, corps d'einheitlich
+≈ 1 900 (netz_stufe jusqu'à 3 fois par ligne, `zwilling_autonomie` lue 2 fois). En prod : `netz_motor_stufen` 0 ligne,
+`zwilling_autonomie` 0, `zwilling_autonomie_messung` 0.
+
+**Correction** : `zwilling_netz_stufe` en requête statique ; `zwilling_autonomie_einheitlich` calcule netz_stufe, la
+Stufe posée et son existence UNE fois par ligne (sous-requête `offset 0`). Même sortie, ligne par ligne (banc ①).
+AUS : corps d'hier mot pour mot. Inverse : corps de 140000 remis, fonction de clé retirée.
+
+**Gain chiffré** : au banc, einheitlich 1 482 ms AUS → 577 ms AN (− 61 %). En prod après pose : **nicht gemessen**.
+
+Reste (nommé, non traité, trop large pour un correctif sûr aujourd'hui) : `zwilling_regler_lesen` et
+`zwilling_autonomie_lesen` restent dominés par `zwilling_autonomie_stufe` ×1 535 et la matrix (≈ 1,2 s) : il faudrait
+précalculer la Stufe par tic de l'autopilote (table d'état) — à décider par REPRISE.
+
+Bancs : `regler-schnell-1216-pglite.test.js` 3/3 (UTC, Europe/Berlin) ; `m2-t12/t12-etat-cible` 6/6.
+
+## Lecture intégrale prouvée (lots 3 et 4)
+```
+$ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/registre-lecture.json $(cat docs/fix-1216/perimetre-lot3.txt)
+périmètre : 11 fichiers, 2035 lignes ; registre : 38 fichiers
+LECTURE INTÉGRALE PROUVÉE
+
+$ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/registre-lecture.json $(cat docs/fix-1216/perimetre-lot4.txt)
+périmètre : 5 fichiers, 518 lignes ; registre : 38 fichiers
+LECTURE INTÉGRALE PROUVÉE
+```

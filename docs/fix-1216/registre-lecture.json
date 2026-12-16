@@ -191,22 +191,22 @@
    ]
   },
   "src/modules/zwillingZustand/laden.js": {
-   "lignes": 89,
+   "lignes": 91,
    "tranches": [
     [
      1,
-     36,
-     "zustandLesen → rpc zwilling_fakten_lesen ; zustandNeuLesen fusionne les lectures en cours (pas dans le temps)"
+     38,
+     "zustandLesen → rpc zwilling_fakten_lesen ; AN : vorabGesperrt(zwillingBuero) rend nichtFreigegeben, refusMerken dans le catch (25-27) ; zustandNeuLesen fusionne les lectures en cours"
     ],
     [
-     37,
-     72,
+     39,
+     74,
      "assistentMelden / ereignisMelden / ausfallMelden : chaque geste relit la file"
     ],
     [
-     73,
-     89,
-     "useZwillingZustand : lecture au montage, toutes les 2 min, au retour d'onglet, ET à chaque signal zwilling (zwillingEchtzeit) — maillon client de la boucle"
+     75,
+     91,
+     "useZwillingZustand : montage, 2 min, retour d'onglet, signal zwilling (drossel du lot 1 quand echo_still AN)"
     ]
    ]
   },
@@ -286,22 +286,22 @@
    ]
   },
   "src/modules/zwillingRegler/laden.js": {
-   "lignes": 136,
+   "lignes": 139,
    "tranches": [
     [
      1,
-     40,
-     "verteilungLesen (zwilling_katalog_stand) et fusion des lectures en cours"
+     42,
+     "verteilungLesen (zwilling_katalog_stand) : AN → vorabGesperrt + refusMerken (27-29) ; fusion des lectures en cours"
     ],
     [
-     41,
-     80,
-     "stempelPruefen (clé verteilung_sofort) ; useZwillingVerteilung relit aussi à chaque signal zwilling — 2e abonné de la boucle"
+     43,
+     82,
+     "stempelPruefen ; useZwillingVerteilung relit sur signal zwilling"
     ],
     [
-     81,
-     136,
-     "REFUS allemands, katalogLesen, zeileSetzen/vertretungSetzen (écrivent le Verlauf puis relisent), meineAblaeufeLesen"
+     83,
+     139,
+     "REFUS, katalogLesen, zeileSetzen/vertretungSetzen ; meineAblaeufeLesen par freigabeTor (135-136), rend r si nichtFreigegeben"
     ]
    ]
   },
@@ -467,6 +467,431 @@
      191,
      224,
      "retrait final quelle_id like 'planungsfall-offen:%' (indexable avec text_pattern_ops) + not exists left() ; trace spur ; grants"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/repository.js": {
+   "lignes": 706,
+   "tranches": [
+    [
+     1,
+     115,
+     "en-tête (droits par RPC, aucun montant, aucune table de paie) ; imports supabase, schalterKarte (M9), freigabe1216 (lot 3, ligne 114)"
+    ],
+    [
+     116,
+     211,
+     "textes allemands (KONFLIKT, OHNE_NETZ, PROBELAUF, STEUERUNG_AUS), fehlerAus (42501/40001/55000 → texte), aufruf, demo, tagNutzlast"
+    ],
+    [
+     212,
+     416,
+     "tagesberichtRepository : lesen/schreiben/abgeben… ; meinZwillingLesen (354-356) : AN → vorabGesperrt(bueroSitzung) rend nichtFreigegeben sans appeler, puis refusMerken sur 42501 ; AUS : l'appel d'hier"
+    ],
+    [
+     417,
+     498,
+     "lernenRepository : entscheide démo, lernQuellenLesen (von/bis), aucune donnée de paie"
+    ],
+    [
+     499,
+     586,
+     "vertretungRepository : VERTRETUNG_RPC, fensterNutzlast, rangOp, geteiltOp"
+    ],
+    [
+     587,
+     691,
+     "rappel Team (teamSendenEcht, kanalVermerken, TEAM_ID_PREFIX) et zieleRepository"
+    ],
+    [
+     692,
+     706,
+     "dsgvoStufenRepository : champs à noircir par niveau"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZwilling.jsx": {
+   "lignes": 268,
+   "tranches": [
+    [
+     1,
+     63,
+     "imports (repository, ablauf, schalter, zwillingRegler stand/laden, lesbar…) ; textes MZ_* allemands en « du » ; ichVon, Karte, Leer ; aucun import de paie"
+    ],
+    [
+     64,
+     111,
+     "composant : lecture (holen/laden), file Schlange ; katLaden (95 : katalog → \"frei\" si nichtFreigegeben + hinweis « Schritte aus dem Katalog: nicht freigegeben. ») ; l. 97 useEffect(katLaden) = erreur lint set-state-in-effect PRÉEXISTANTE (même ligne sur la base) ; katProps"
+    ],
+    [
+     112,
+     168,
+     "melden, quittieren, kopf ; nichtGelesen (147-148) : daten.nichtFreigegeben → hinweis data-anker mein-zwilling.nicht-freigegeben « Nicht freigegeben. » au lieu de MZ_NICHT_GELESEN"
+    ],
+    [
+     169,
+     268,
+     "rendu : funktionen, schritte, aufträge, signale, Vertretung ; aucun select/date/time, aucun #000, px seulement 1px"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/laden.js": {
+   "lignes": 314,
+   "tranches": [
+    [
+     1,
+     25,
+     "imports (hotfixPeriode, schalter, kontoOhneAkte, q1, messung, stundenKette, kette, wahrheit) ; echtesRpc ; aucun fichier de paie"
+    ],
+    [
+     26,
+     61,
+     "tor() rend {fehler,code} sans lever ; REFUS allemands ; leitstandPorten : 15 portes dont autonomieEinheitlich (zwilling_autonomie_einheitlich, 4,5 s en prod, cible lot 4) et fristenWirksam"
+    ],
+    [
+     62,
+     91,
+     "verlauf() → logEreignis ; wochenLesen3 / wochenLesenZwischen (Wochenplan ±1 semaine) ; nurFreigabeStatus et nurIstErfasst ne gardent aucune heure"
+    ],
+    [
+     92,
+     125,
+     "wahrLesenLeitstand (sGetStand explicite, lecture tombée = null, jamais 0) ; ohneBetrag retire les montants des Anträge"
+    ],
+    [
+     126,
+     165,
+     "f2bQuellenLesen : sources par profil (diagnose, fiches, konto_akte, wirtschaft, fuhrpark réduit, unterkunft sans montant)"
+    ],
+    [
+     166,
+     244,
+     "leitstandLesen : Promise.all de 12 lectures (weeks, state:ln, state:ist pour la Leitung, lv, soll, historie 12/26 semaines, fristen, koord, befunde, anträge, ersatz, vorausblick) ; Q1 #42/#56 ; messung"
+    ],
+    [
+     245,
+     290,
+     "vorwocheSichern (semaine close écrite une fois), geteilteLesung (une lecture en vol par jour+profil), prognoseSichern, leitstandLeserSetzen"
+    ],
+    [
+     291,
+     314,
+     "useLeitstandDaten : lecture au montage et à chaque changement de dépendance, AUCUN abonnement realtime ; imports q6/leitstandSchnell en fin de fichier"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/stand.js": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     26,
+     "en-tête (état lu de zwilling_katalog_stand, pas de réseau) ; BUERO_PROFILE (15 profils, l. 19 ; « lohn » y est un NOM de profil, aucun code de paie), TERRAIN_PROFILE, COCKPIT ; import anker.js (sans import)"
+    ],
+    [
+     27,
+     51,
+     "verteilungAn, eineVerteilungAn ; profileDerZeile (cockpit déplié dans l'ordre de roles.js)"
+    ],
+    [
+     52,
+     77,
+     "verteilungStandSetzen : zeilen, vertreten, meine (HF4) ; version et écouteurs"
+    ],
+    [
+     78,
+     103,
+     "katalogVerteilung, katalogProfileFuerRegel, empfangsProfile (meine + Vertretung), katalogGibt"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape7/stand.js": {
+   "lignes": 109,
+   "tranches": [
+    [
+     1,
+     25,
+     "en-tête, imports (+ freigabe1216 l. 7), REGLER_SCHALTER, REFUS allemands (+ FREIGABE → NICHT_FREIGEGEBEN l. 22), refusText"
+    ],
+    [
+     26,
+     48,
+     "echtesRpc, tor (rend {fehler,code}), verlauf → logEreignis"
+    ],
+    [
+     49,
+     95,
+     "reglerPorten : lesen (l. 52) et autonomieLesen (l. 54) passent par freigabeTor(zwillingBuero) ; fristSetzen, sollSetzen, autonomieSetzen, szenarien inchangés"
+    ],
+    [
+     96,
+     109,
+     "STUFEN (échelle ch. 14), rejeuText"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/messung/laden.js": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     18,
+     "en-tête, imports (tor du Leitstand ; freigabeTor, messungDarf, zustandStand l. 11) ; echtesRpc"
+    ],
+    [
+     19,
+     40,
+     "GESTE_REFUS ; messungPorten.lesen (31-32) par freigabeTor(messungDarf(profil, ich de la dernière file)) ; gesteSetzen, stundenSetzen, imSpiel inchangés"
+    ],
+    [
+     41,
+     84,
+     "ausserLvMessen (pur, « Std. ohne LV-Position »), schalterFicheMessen (pur), alleWochen"
+    ],
+    [
+     85,
+     103,
+     "messungLesen : l. 102 ajoute nichtFreigegeben au retour ; les écrans de mesure l'affichent encore comme « nicht gemessen » (noté au rapport, reste)"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/freigabe1216.js": {
+   "lignes": 84,
+   "tranches": [
+    [
+     1,
+     16,
+     "en-tête : règles du serveur rejouées côté client, aucune lecture de plus ; inconnu → on appelle"
+    ],
+    [
+     17,
+     60,
+     "clé, NICHT_FREIGEGEBEN, nichtFreigegeben(), lecteur injectable, bueroSitzung, zwillingBuero, messungDarf"
+    ],
+    [
+     61,
+     84,
+     "vorabGesperrt (AUS false), refusMerken (42501 seulement), freigabeTor (AUS : ruf() tel quel)"
+    ]
+   ]
+  },
+  "src/lib/akteurKarte.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "verlaufAkteur() → {name, rolle, drole, droles, maId?, email?} depuis la session ; aucun réseau"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213600300_n1_zwilling_lesen_schneller.sql": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     13,
+     "N1 : matrix calculée une fois par ligne (au lieu de 15×) ; index (katalog_id, am) sur zwilling_autonomie_messung"
+    ],
+    [
+     14,
+     60,
+     "corps de zwilling_regler_lesen en vigueur : ziele (ablauf_rejeu 28 j), matrix (zeile_profile + autonomie_stufe ×1535), fristen, szenarien, verlauf ; index conditionnel — reste lent (2,2 s en prod), non traité par le lot 4"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql": {
+   "lignes": 251,
+   "tranches": [
+    [
+     1,
+     48,
+     "tables zwilling_kette_woche et zwilling_autonomie_beleg (RLS, aucun accès direct)"
+    ],
+    [
+     49,
+     90,
+     "clés leitstand_voll/fristen_wirken, garde 42501/55000, montag_heute"
+    ],
+    [
+     91,
+     170,
+     "kette_woche_schreiben/lesen, leitstand_soll_setzen (23514 sans mesure)"
+    ],
+    [
+     171,
+     218,
+     "autonomie_melden ; zwilling_netz_stufe en EXECUTE dynamique (to_regclass à chaque appel) ; netz_als_stufe"
+    ],
+    [
+     219,
+     251,
+     "zwilling_autonomie_einheitlich : netz_stufe jusqu'à 3× et zwilling_autonomie 2× par ligne (cible du lot 4) ; fristen_wirksam"
+    ]
+   ]
+  },
+  "supabase/migrations/20261216100200_zwilling_regler_schnell.sql": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     26,
+     "en-tête : mesures prod (pg_stat_statements) et PGlite (143 clés de prod), ce qui change, ce qui ne change pas"
+    ],
+    [
+     27,
+     33,
+     "zwilling_regler_schnell_an() (clé zwilling:regler_schnell_1216), service_role seulement"
+    ],
+    [
+     34,
+     80,
+     "zwilling_netz_stufe (AN : requête statique) et zwilling_autonomie_einheitlich (AN : offset 0, une évaluation par ligne) ; AUS : corps d'hier ; revoke/grant identiques"
+    ]
+   ]
+  },
+  "supabase/rollback/20261216100200_zwilling_regler_schnell_inverse.sql": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "corps de 20261213140000 remis, drop de zwilling_regler_schnell_an"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/__tests__/freigabe-vorab-1216.test.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     43,
+     "monde de banc (rpc espion, lecteur injecté) ; AUS : chaque porte appelée comme hier"
+    ],
+    [
+     44,
+     77,
+     "règles (bureau, session, mesure) ; sans profil du bureau : aucune porte appelée ; mesure d'un autre profil non demandée"
+    ],
+    [
+     78,
+     101,
+     "acteur inconnu : appel ; 42501 demandé une fois ; rendu MeinZwilling : hinweis « Nicht freigegeben. »"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/__tests__/regler-schnell-1216-pglite.test.js": {
+   "lignes": 89,
+   "tranches": [
+    [
+     1,
+     46,
+     "monde PGlite (weltAufbauen), aides schalter/ohne/zeit"
+    ],
+    [
+     47,
+     73,
+     "mêmes réponses AUS/AN sans Stufe, avec Stufen du Netz et une Stufe posée, autopilote éteint puis allumé"
+    ],
+    [
+     74,
+     89,
+     "AN plus rapide que AUS (3 passages) ; l'inverse remet les corps d'hier"
+    ]
+   ]
+  },
+  "src/lib/files.js": {
+   "lignes": 488,
+   "tranches": [
+    [
+     1,
+     39,
+     "imports (storage, fileindex, empreinte, dateiAusgabe) ; compressImage (1600 px, JPEG 0,82), prepFile (borne DATEI_DATA_URL_MAX / 4 Mo sous clé) : le binaire voyage en data URL base64 dans app_state"
+    ],
+    [
+     40,
+     63,
+     "saveFile : sha256 recalculé, sSet(\"file:\"+id) dans app_state (KV), reçu sKopf, puis dateiIndexieren ; AUCUNE recherche de doublon sur ce chemin"
+    ],
+    [
+     64,
+     121,
+     "perf-0311 : dateiAblegen (einmal:true) — même SHA+nom+type < 15 min, ou parmi les 200 dernières de l'index lisibles (app_state_datei_meta) → id existante, rien réécrit ; mesuré le 03.11 : 40,6 Mo dont 22 Mo de doublons"
+    ],
+    [
+     122,
+     170,
+     "dateiIndexieren : state:fileindex sérialisé (sSeriell), lecture tombée ≠ index vide, index illisible jamais écrasé"
+    ],
+    [
+     171,
+     245,
+     "dateiEntfernen (Art. 17) : file:<id> → null puis la ligne d'index ; getFile, getFileStand (da/fehlt/nicht_lesbar)"
+    ],
+    [
+     246,
+     308,
+     "dateiEmpreinte, downloadDataUrl, demoPreviewDataUrl ; dateiNamen par app_state_datei_meta puis sGetViele par 8 ; note « SUITE NOMMÉE : passage des binaires à Supabase Storage » jamais faite"
+    ],
+    [
+     309,
+     366,
+     "anhangOderOhneNetz (Krankmeldung, einmal optionnel) ; indexRechtRefus (mort, gardé)"
+    ],
+    [
+     367,
+     394,
+     "BA06-T2 : lignes d'index notées hors ligne (localStorage), dateiIndexNachholen"
+    ],
+    [
+     395,
+     467,
+     "L-REFUS-7 : binaire hors ligne en file IndexedDB, renvoyé sous la même id au retour du réseau ; refus définitif marqué"
+    ],
+    [
+     468,
+     488,
+     "AUDIT A2 : réseau tombé pendant l'envoi → même file"
+    ]
+   ]
+  },
+  "supabase/migrations/20261113432750_app_state_datei_waise_marke.sql": {
+   "lignes": 279,
+   "tranches": [
+    [
+     1,
+     59,
+     "en-tête : marque des file:* orphelins (accès, PAS une purge), clé read_from app_state.datei_waise_eng = 'ein', AUS par défaut ; jamais de DELETE"
+    ],
+    [
+     60,
+     92,
+     "table app_state_datei_waise, index partiel, classe betrieb ; app_state_datei_waise_an()"
+    ],
+    [
+     93,
+     203,
+     "app_state_datei_waisen_berechnen : candidats file:* > 1 h, recherche strpos dans app_state, registre kv_lese_quellen, colonnes de fichier, tables kv ; marque/démarque, rend des compteurs"
+    ],
+    [
+     204,
+     234,
+     "trg_97 démarque à l'écriture d'une référence (AUS : rien)"
+    ],
+    [
+     235,
+     279,
+     "app_state_datei_waise_urteil (lecture par auteur / vollzugriff) ; greffe dans app_state_lesbar"
+    ]
+   ]
+  },
+  "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "job pg_cron waisen-berechnen-stuendlich (:23) : ne calcule QUE si app_state_datei_waise_an() — clé absente en prod (16.12) → le job ne fait rien → 0 file:* sur 258 contrôlé"
     ]
    ]
   }

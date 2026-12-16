@@ -111,6 +111,7 @@ import { demoTagesbericht, demoStoerung } from "./demo.js";
 import { demoAuftrag } from "./auftragDemo.js";
 import { HINWEIS_TEXT_FASSUNG } from "./konstanten.js"; import { heuteIso } from "../../lib/dates.js";
 import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) netz-cockpit-1202 r3 : les deux 55000 du réseau seulement sous netz:cockpit_1202 (hier : sans)
+import { vorabGesperrt, refusMerken, bueroSitzung, NICHT_FREIGEGEBEN } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
 
 export const KONFLIKT_CODE = "40001";
 export const OHNE_NETZ_TEXT = "Keine Verbindung — bitte später erneut versuchen.";
@@ -350,7 +351,9 @@ export const tagesberichtRepository = Object.freeze({
   /** Mein digitaler Zwilling (clé zwilling:mein_zwilling_1205) : la part de la personne, filtrée AU SERVEUR. Démo : non lue. */
   meinZwillingLesen() {
     if (demoAktiv()) return Promise.resolve({ fehler: "In der Demo nicht verfügbar.", code: null });
-    return aufruf("Mein digitaler Zwilling konnte nicht geladen werden.", (supabase) => supabase.rpc("tagesbericht_mein_zwilling_lesen", {}));
+    if (vorabGesperrt("tagesbericht_mein_zwilling_lesen", {}, bueroSitzung)) return Promise.resolve({ fehler: NICHT_FREIGEGEBEN, code: "FREIGABE", nichtFreigegeben: true });   // FIX-SERVEUR 16.12 B1
+    return aufruf("Mein digitaler Zwilling konnte nicht geladen werden.", (supabase) => supabase.rpc("tagesbericht_mein_zwilling_lesen", {}))
+      .then((r) => { if (r && r.fehler) refusMerken("tagesbericht_mein_zwilling_lesen", {}, r.code); return r; });
   },
   /** Z1 · t7 lignes 144/188 (clé zwilling:q2_konzept_1213 + ein_zustand) : la même part, servie par la file PAR PROFIL. */
   meinZwillingProfilLesen() {
