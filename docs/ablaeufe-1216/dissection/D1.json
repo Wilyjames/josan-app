@@ -25567,9 +25567,16 @@
   "[mab] Plusieurs boutons/écritures sont dans des modules hors part (KraftstoffAnfrage, TransaktionsChat, Teilbelege, ChatSprache, Reaktionen, zeitMeldung) : appels cités côté part + porte du repository, libellés parfois null.",
   "[mab] Quittances de lecture (fil, Dispo rm:true, cloches, canal Sakra) rangées en techniques ; la Lesebestätigung du Schwarzes Brett et l'Unterweisung (signature) sont des gestes métier.",
   "[mab] MaterialMa ouvre l'ancien écran MaterialMaBereich (scan, Rückgabe) et MaterialScan : leurs écritures appartiennent au module material (hors part), non recensées ici.",
+  "[coordinatrice] Relecture intégrale : 6 lots ; 0 gestes et 0 techniques ajoutés pour des écritures que la première dissection n'avait pas citées (teil « lecture »).",
   "[coordinatrice] Les parts koordination et abwma ont contrôlé leurs fichiers de pure logique (logic.js, sichten.js, regeln, deckung…) par grep d'écriture et non ligne à ligne : aucune écriture n'y a été trouvée, mais la lecture intégrale reste à faire si ABL l'exige.",
   "[coordinatrice] Doublons d'écran assumés : les écritures du Plan MA existent sous ma.* (MaPlan.jsx, ancien écran) et maDesign2.* (Plan palette, écran rendu sous MQ2) — même écriture, deux écrans ; le check-in existe sous maHeute.* et maTeamB1.*.",
   "[coordinatrice] Les setters persistants de App.jsx (setConf, setMsgs, updateWeek, setStammdaten…) sont rangés en techniques « app.mechanik.* » par la part app1 ; les gestes métier qui les appellent (dans les autres parts) citent les mêmes lignes.",
   "[coordinatrice] weiter_extern et schritte_extern nomment des Abläufe/gestes hors périmètre D1 avec des ids DEVINÉS (kraftstoff.*, ln.*, fuhrpark.*, zeitbefund.*, antraege.*…) : ABL les relie aux dissections D2-D5."
- ]
+ ],
+ "bugs": [],
+ "lecture": {
+  "registre": "docs/ablaeufe-1216/dissection/registre-lecture.json",
+  "perimetre": "docs/ablaeufe-1216/dissection/perimetre-d1.txt",
+  "controle": "node scripts/lecture/registre-pruefen.mjs docs/ablaeufe-1216/dissection/registre-lecture.json $(cat docs/ablaeufe-1216/dissection/perimetre-d1.txt)"
+ }
 }

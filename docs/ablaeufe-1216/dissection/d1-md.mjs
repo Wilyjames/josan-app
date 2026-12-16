@@ -70,6 +70,9 @@ L.push("## Faux positifs du grep (pas des écritures métier)", "");
 const nz = {}; for (const n of D1.nonEcritures || []) nz[n.raison] = (nz[n.raison] || 0) + (n.appels || []).length;
 for (const [r, n] of Object.entries(nz)) L.push(`- ${esc(r)} — ${n} ligne(s)`);
 L.push("");
+L.push("## Lecture intégrale", "");
+L.push("Chaque fichier du périmètre (`perimetre-d1.txt`) a été lu de la ligne 1 à la dernière, par tranches, avec un constat par tranche : `registre-lecture.json`. Preuve : `node scripts/lecture/registre-pruefen.mjs docs/ablaeufe-1216/dissection/registre-lecture.json $(cat docs/ablaeufe-1216/dissection/perimetre-d1.txt)` → « LECTURE INTÉGRALE PROUVÉE ». Paie : exclue (non ouverte).", "");
+if ((D1.bugs || []).length) { L.push("## Bugs et incohérences relevés à la lecture", ""); for (const b of D1.bugs) L.push(`- [${b.lot}] ${esc(b.text)}`); L.push(""); }
 L.push("## Doutes généraux", "");
 for (const d of D1.doutes || []) L.push(`- ${esc(d)}`);
 L.push("");
