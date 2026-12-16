@@ -8,7 +8,8 @@
 --  ② public.zwilling_automatik_alle_heute() → jsonb : ce que les autopilotes ont fait SEULS aujourd'hui (jour de Berlin),
 --     par Bereich, depuis leurs journaux — comptes seulement, aucun nom, aucun montant, aucune donnée de paie :
 --       terrain       : autopilot_terrain_1214_journal, stand 'erledigt', erledigt_am (sinon am) dans le jour ;
---       geld          : geld_autopilot_verlauf, art 'lexoffice_freigabe' et automatisch ;
+--       geld          : geld_autopilot_verlauf, automatisch, hors Einspruch (art einspruch / einspruch_aufgehoben) —
+--                       en prod : lexoffice_freigabe, woche_archiviert (13 le 14.12) ;
 --       kommunikation : Σ anzahl de komm_autopilot_1214_spur du jour, hors les « …_erloschen » (une glocke éteinte n'est
 --                       pas un geste) ;
 --       planung       : Σ anzahl de autopilot_planung_spur du jour.
@@ -51,7 +52,7 @@ begin
                and coalesce(j.erledigt_am, j.am) >= $1 and coalesce(j.erledigt_am, j.am) < $2' into v_terrain using v_von, v_bis;
   end if;
   if to_regclass('public.geld_autopilot_verlauf') is not null then
-    execute 'select count(*)::int from public.geld_autopilot_verlauf g where g.art = ''lexoffice_freigabe'' and g.automatisch
+    execute 'select count(*)::int from public.geld_autopilot_verlauf g where g.automatisch and g.art not in (''einspruch'', ''einspruch_aufgehoben'')
                and g.am >= $1 and g.am < $2' into v_geld using v_von, v_bis;
   end if;
   if to_regclass('public.komm_autopilot_1214_spur') is not null then

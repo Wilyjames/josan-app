@@ -36,6 +36,7 @@ beforeAll(async () => {
   await q("insert into public.autopilot_terrain_1214_journal (art, ref, grund, stand, erledigt_am) values ('checkin_ma', 'banc:gestern', 'banc', 'erledigt', now() - interval '2 days')");
   for (let i = 0; i < 3; i += 1) await q("insert into public.geld_autopilot_verlauf (art, ref, automatisch, grund) values ('lexoffice_freigabe', $1, true, 'banc')", [`banc:${i}`]);
   await q("insert into public.geld_autopilot_verlauf (art, ref, automatisch, grund) values ('lexoffice_freigabe', 'banc:hand', false, 'banc')");
+  await q("insert into public.geld_autopilot_verlauf (art, ref, automatisch, grund) values ('einspruch', 'banc:ein', true, 'banc')");
   await q("insert into public.komm_autopilot_1214_spur (art, grund, anzahl) values ('vertretung_glocke', 'banc', 2), ('glocke_erloschen', 'banc', 5)");
   await q("insert into public.autopilot_planung_spur (art, grund, profil, anzahl) values ('banc', 'banc', 'einsatzleiter', 1)");
 }, 600000);

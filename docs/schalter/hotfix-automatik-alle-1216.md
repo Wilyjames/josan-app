@@ -14,6 +14,6 @@ AVANT : « 765 Aktionen im Katalog, heute 3 durch das Netz der Abläufe ausgefü
 APRÈS : « 765 Aktionen im Katalog, heute 47 automatisch ausgeführt (Netz 3 · Terrain 44 · Geld 0 · Kommunikation 0 · Planung 0) » ;
 un journal non lisible : « heute mindestens N … · Geld: nicht gemessen ».
 
-Sources : `autopilot_terrain_1214_journal` (stand erledigt), `geld_autopilot_verlauf` (lexoffice_freigabe automatisch),
+Sources : `autopilot_terrain_1214_journal` (stand erledigt), `geld_autopilot_verlauf` (automatisch, hors Einspruch : lexoffice_freigabe, woche_archiviert),
 `komm_autopilot_1214_spur` (Σ anzahl hors « …_erloschen »), `autopilot_planung_spur` (Σ anzahl). Aucun nom, aucun montant,
 aucune donnée de paie.
