@@ -24,7 +24,7 @@
   // « Konzept », « programmiert », ancres de code (« x#y ») — ne se lisent jamais : retirées, ou dites avec les mots de la ville.
   const ENTWICKLUNG = [[/die Datei ist da und getestet, aber auf keinem Bildschirm eingebaut/g, "sie ist fertig, aber noch auf keinem Bildschirm zu sehen"], [/\b\w+ (?:json|jsx?|sql)#\S+(?: [a-zäöü]\w*)?/gi, ""], [/\s*\((?:im |siehe )?Kap\. ?\d+(?:\s*[–-]\s*\d+)?[^)]*\)/g, ""], [/\bKap\. ?\d+(?:\s*[–-]\s*\d+)?(?:\s*\+\s*Auftrag)?/g, ""],
     [/\s*\(?\b(?:[EIZ]|PH)-(?:[A-Z]{2,4}-)?\d{2,4}\b\)?/g, ""], [/\bRPC\s*/g, ""], [/\s*\(?\b[a-z][a-z0-9]{1,12}:„[^“]*“\)?/g, ""], [/\s*\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{10,40}\b/g, ""], [/^\s*[a-z]{1,8}\d?\.[A-Za-z0-9_.]+\s*$/g, ""], [/\s*\(?Korrektur(?:en)? \d+(?:\s+(?:offen|teilweise|in Arbeit|in der Produktion))?\)?/g, ""],
-    [/\S*#\S*/g, ""], [/\s*\(Manifest\)/g, ""], [/\bNachbar-Crons\b/g, "Zeitpläne nebenan"], [/\bMigrationen\b/g, "Änderungen der Datenbank"],
+    [/\S*#\S*/g, ""], [/\s*\(Manifest\)/g, ""], [/\bNachbar-Crons\b/g, "Zeitpläne nebenan"], [/\bMigrationen\b/g, "Änderungen der Datenbank"], [/\btechnische Migration\b/g, "technische Umstellung"],
     [/Noch nicht gebaut \(im Konzept vorgesehen\)/g, "Noch nicht in der App"], [/\bnoch nicht gebaut\b/g, "noch nicht da"], [/\b([Nn])och nicht programmiert\b/g, "$1och nicht in der App"], [/\bnicht programmiert\b/g, "noch nicht in der App"],
     [/\bprogrammiert\b/g, "in der App"], [/\bist Konzept\b/g, "ist geplant"], [/\b[Ii]m Konzept vorgesehen\b/g, "geplant"], [/\b([Ii])m Konzept\b/g, "$1n der Planung"],
     [/\bKonzept · /g, "Geplant · "], [/\bKonzepts?\b/g, "Plan"], [/\bUmsetzungsschritte?\b/g, "Bauschritt"]];
