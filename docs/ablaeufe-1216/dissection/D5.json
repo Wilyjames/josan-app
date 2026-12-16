@@ -1,0 +1,4370 @@
+{
+ "_was": "DISSECTION-5 (16.12.2026) — gestes qui écrivent, Abläufe et techniques du périmètre D5, relevés dans le code. Fabriqué par d5-erzeugen.py ; vérifié par tests/ablaeufe-1216/d5-abdeckung.test.mjs.",
+ "perimetre": [
+  "src/modules/zwillingRegler",
+  "zwillingZustand",
+  "zwillingMa",
+  "zwillingRechner",
+  "ketten",
+  "autopilotPlanung",
+  "planspiel1215",
+  "erfahrung",
+  "diagnose",
+  "src/lib/autopilot",
+  "src/lib/zwilling",
+  "src/lib/ketten",
+  "src/lib/erfahrung",
+  "supabase/functions",
+  "crons des migrations"
+ ],
+ "gestes": [
+  {
+   "id": "zwillingRegler.katalog_zeile_setzen",
+   "titel": "Profile einer Katalogzeile festlegen",
+   "schreibt": "RPC zwilling_katalog_setzen → zwilling_katalog (update) + zwilling_katalog_verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Zwilling › Regler › Verteilung (VerteilungRegler.jsx, « Speichern » d'une ligne)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:195 (zwilling_darf_regeln : chefin, master)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [
+    "zwillingZustand.fakten_lesen_klingel"
+   ],
+   "signale": [
+    "zwilling_katalog_verlauf (serveur)",
+    "src/modules/zwillingRegler/laden.js:108 Verlauf « zwilling_katalog_zeile »",
+    "les étapes de la ligne arrivent dans « Mein Zwilling » des profils choisis (zwilling_meine_ablaeufe)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:274",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:329",
+    "src/modules/zwillingRegler/laden.js:108",
+    "src/modules/zwillingRegler/laden.js:113",
+    "src/modules/zwillingRegler/laden.js:114"
+   ]
+  },
+  {
+   "id": "zwillingRegler.vertretung_setzen",
+   "titel": "Vertretung eines Profils festlegen",
+   "schreibt": "RPC zwilling_vertretung_setzen → zwilling_vertretung + zwilling_katalog_verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Verteilung (VerteilungRegler.jsx « Alle Vorschläge » / Vertretung), Eine Seite (EineSeite.jsx), Einstellen (q6/Einstellen.jsx), Planspiel (geste vertretung)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:195 (zwilling_darf_regeln : chefin, master)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "zwilling_katalog_verlauf (serveur)",
+    "Verlauf « zwilling_vertretung »",
+    "les étapes du profil absent vont au profil remplaçant (zwilling_vertreten_von)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:369",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:380",
+    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:86",
+    "src/modules/zwillingRegler/laden.js:122",
+    "src/modules/zwillingRegler/laden.js:123",
+    "src/modules/zwillingRegler/q6/Einstellen.jsx:55"
+   ]
+  },
+  {
+   "id": "zwillingRegler.traeger_setzen",
+   "titel": "Träger (Konten) eines Profils festlegen",
+   "schreibt": "RPC zwilling_profil_traeger_setzen → zwilling_profil_traeger + _verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Verteilung › Träger (VerteilungRegler.jsx TraegerTab « Speichern » / « Wahl aufheben »), Eine Seite",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:195 (zwilling_darf_regeln : chefin, master)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "zwilling_profil_traeger_verlauf (serveur)",
+    "Verlauf « zwilling_profil_traeger »",
+    "le compte choisi porte désormais « Mein Zwilling » du profil"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:505",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:553",
+    "src/modules/zwillingRegler/components/VerteilungRegler.jsx:555",
+    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:80",
+    "src/modules/zwillingRegler/traeger.js:31",
+    "src/modules/zwillingRegler/traeger.js:32",
+    "src/modules/zwillingRegler/traeger.js:37"
+   ]
+  },
+  {
+   "id": "zwillingRegler.frist_setzen",
+   "titel": "Frist eines Elements setzen oder entfernen",
+   "schreibt": "RPC zwilling_frist_setzen → zwilling_frist + zwilling_regler_verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Fristen (leitstand/ReglerVoll.jsx, reglerPremium/FristenPremium.jsx), Planspiel (geste fristen)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213090000_zwilling_regler.sql:127 (zwilling_regler_leitung : 'chefin' | 'master')",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "zwilling_regler_verlauf (serveur)",
+    "Verlauf « zwilling_frist »",
+    "la Frist agit dans les étapes ouvertes (zwilling_fristen_wirksam) → « Mein Zwilling » des profils porteurs"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/etape7/stand.js:42",
+    "src/modules/zwillingRegler/etape7/stand.js:54",
+    "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx:76",
+    "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:78"
+   ]
+  },
+  {
+   "id": "zwillingRegler.regler_soll_setzen",
+   "titel": "Soll eines Ziels setzen (oder wieder ableiten)",
+   "schreibt": "RPC zwilling_regler_soll_setzen → zwilling_regler_soll + zwilling_regler_verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Ziel (etape7/ReglerSeite.jsx, reglerPremium/ZielDetailPremium.jsx), Eine Seite (EineSeite.jsx)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213090000_zwilling_regler.sql:127 (zwilling_regler_leitung : 'chefin' | 'master')",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "zwilling_regler_verlauf (serveur)",
+    "Verlauf « zwilling_regler_soll »"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:269",
+    "src/modules/zwillingRegler/etape7/stand.js:59",
+    "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:75"
+   ]
+  },
+  {
+   "id": "zwillingRegler.leitstand_soll_setzen",
+   "titel": "Soll der Stundenkette (gesamt / Glied / Bedingung) setzen",
+   "schreibt": "RPC zwilling_leitstand_soll_setzen → zwilling_soll_setzen → zwilling_soll + zwilling_soll_verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Leitstand (Leitstand.jsx, LeitstandPremium ×2, ReglerF2b.jsx), Tempo (q5t7/TempoKarte.jsx), Einstellen (q6/Einstellen.jsx), Soll-Ziele (eineSeite/SollZiele.jsx Bedingung), Planspiel (geste soll)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:195 (zwilling_darf_regeln : chefin, master)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "zwilling_soll_verlauf (serveur)",
+    "Verlauf « zwilling_soll »"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:99",
+    "src/modules/zwillingRegler/eineSeite/sollZiele.js:28",
+    "src/modules/zwillingRegler/leitstand/Leitstand.jsx:171",
+    "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:124",
+    "src/modules/zwillingRegler/leitstand/laden.js:52",
+    "src/modules/zwillingRegler/leitstand/laden.js:69",
+    "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:54",
+    "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:55",
+    "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
+    "src/modules/zwillingRegler/q6/Einstellen.jsx:32"
+   ]
+  },
+  {
+   "id": "zwillingRegler.stundenkette_soll_setzen",
+   "titel": "Soll der Stundenkette (Etappe 3) setzen",
+   "schreibt": "RPC zwilling_soll_setzen → zwilling_soll + zwilling_soll_verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Kettenziele (etape7/KettenZiele.jsx, components/StundenKette.jsx)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql:195 (zwilling_darf_regeln : chefin, master)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "zwilling_soll_verlauf (serveur)",
+    "Verlauf « zwilling_soll »"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/stundenKetteLaden.js:35",
+    "src/modules/zwillingRegler/stundenKetteLaden.js:40"
+   ]
+  },
+  {
+   "id": "zwillingRegler.profilziel_soll_setzen",
+   "titel": "Soll eines Profilziels setzen",
+   "schreibt": "RPC zwilling_profilziel_soll_setzen → zwilling_profilziel_soll + zwilling_regler_verlauf",
+   "ecran": "Soll-Ziele (eineSeite/SollZiele.jsx, ligne d'un profil)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213090000_zwilling_regler.sql:127 (zwilling_regler_leitung : 'chefin' | 'master')",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "zwilling_regler_verlauf (serveur)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:93",
+    "src/modules/zwillingRegler/eineSeite/sollZiele.js:26"
+   ]
+  },
+  {
+   "id": "zwillingRegler.autonomie_setzen",
+   "titel": "Autonomiestufe einer Katalogzeile setzen",
+   "schreibt": "RPC zwilling_autonomie_setzen → zwilling_autonomie + zwilling_regler_verlauf (+ zwilling_stufe5) ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Autonomie (etape7/ReglerSeite.jsx, reglerPremium/AutonomiePremium.jsx, boutons Stufe n)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261214120200_autopilot_autonomie.sql:148 (autonomie : seule la Geschäftsführung)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "zwilling_regler_verlauf (serveur)",
+    "Verlauf « zwilling_autonomie »"
+   ],
+   "fuer": null,
+   "notiz": "La porte refuse le master (« Nur die Geschäftsführung »).",
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:430",
+    "src/modules/zwillingRegler/etape7/stand.js:64",
+    "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx:75"
+   ]
+  },
+  {
+   "id": "zwillingRegler.selbststaendigkeit_setzen",
+   "titel": "Selbstständigkeit 1–5 (global oder Bereich) setzen",
+   "schreibt": "RPC zwilling_selbststaendigkeit_setzen → zwilling_selbststaendigkeit + zwilling_regler_verlauf",
+   "ecran": "Regler › Selbstständigkeit (selbst/SelbstWahl.jsx, boutons 1–5 et par Bereich), Planspiel (geste selbst)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261214120200_autopilot_autonomie.sql:148 (autonomie : seule la Geschäftsführung)",
+   "peutAussi": [],
+   "folge": [
+    "autopilotPlanung.tausch_auto_umsetzen"
+   ],
+   "signale": [
+    "zwilling_regler_verlauf (serveur, art autonomie)",
+    "les niveaux relus par autopilot_stufen_lesen (src/lib/autopilot/autopilot.js)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/planspiel1215/gesten/selbst.js:56",
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:50",
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108",
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:117",
+    "src/modules/zwillingRegler/selbst/selbst.js:69"
+   ]
+  },
+  {
+   "id": "zwillingRegler.selbst_zusatz_kippen",
+   "titel": "Zusatzschalter einer Selbstständigkeit kippen",
+   "schreibt": "porte setzen() du module qui s'inscrit (maHeute/autopilotTerrain/selbst.js) — écriture hors périmètre",
+   "ecran": "Regler › Selbstständigkeit (SelbstWahl.jsx, Zusatz)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:59",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": "Droit et écriture dans le module inscrit (maHeute) : à recouper avec la dissection qui couvre maHeute.",
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:67"
+   ]
+  },
+  {
+   "id": "zwillingRegler.stufe5_setzen",
+   "titel": "Stufe 5 (lernt selbst) mit Grenzen einschalten",
+   "schreibt": "RPC zwilling_stufe5_setzen → zwilling_stufe5 + zwilling_autonomie + zwilling_regler_verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Stufe 5 (stufe5/Stufe5Zeile.jsx)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213775000_zwilling_stufe5.sql:195 (Stufe 5 : seule la Geschäftsführung)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "zwilling_regler_verlauf",
+    "Verlauf « zwilling_autonomie »"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:67",
+    "src/modules/zwillingRegler/stufe5/stand.js:42",
+    "src/modules/zwillingRegler/stufe5/stand.js:51",
+    "src/modules/zwillingRegler/stufe5/stand.js:52"
+   ]
+  },
+  {
+   "id": "zwillingRegler.stufe5_rueckgaengig",
+   "titel": "Anpassung des Zwillings (Stufe 5) zurücknehmen",
+   "schreibt": "RPC zwilling_stufe5_rueckgaengig → zwilling_frist / zwilling_stufe5 + zwilling_regler_verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Stufe 5 (Stufe5Zeile.jsx « Zurücknehmen »)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213090000_zwilling_regler.sql:127 (zwilling_regler_leitung : 'chefin' | 'master')",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "zwilling_regler_verlauf",
+    "Verlauf « zwilling_frist »"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:75",
+    "src/modules/zwillingRegler/stufe5/stand.js:57"
+   ]
+  },
+  {
+   "id": "zwillingRegler.szenario_ueben",
+   "titel": "Szenario als Übung speichern",
+   "schreibt": "RPC zwilling_szenario_speichern (modus training) → zwilling_szenario ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Szenarien / Ziel / Simulator (« Als Übung speichern » : ReglerSeite, ZielDetailPremium, SzenarienPremium, ReglerF2b, Übungswelt)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213640800_q6_ereignis_simulation.sql:160 (Entwurf : Leitung ; Übung : tout le bureau)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [
+    "Verlauf « zwilling_szenario » (gespeichert)"
+   ],
+   "fuer": null,
+   "notiz": "Une Übung n'agit sur rien : tout compte de bureau peut l'enregistrer (zwilling_regler_garde).",
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:345",
+    "src/modules/zwillingRegler/etape7/stand.js:70",
+    "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:328",
+    "src/modules/zwillingRegler/leitstand/uebungswelt.js:43",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:116",
+    "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:64"
+   ]
+  },
+  {
+   "id": "zwillingRegler.szenario_entwurf",
+   "titel": "Szenario als Entwurf speichern",
+   "schreibt": "RPC zwilling_szenario_speichern (modus entwurf) → zwilling_szenario ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Szenarien, Vergleich (reglerPremium/VergleichPremium.jsx), Ausfall übernehmen (q6/AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (q6/fgUebernehmen.js)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213640800_q6_ereignis_simulation.sql:160 (Entwurf : Leitung ; Übung : tout le bureau)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [
+    "zwillingRegler.szenario_annehmen",
+    "zwillingRegler.szenario_uebernehmen",
+    "zwillingRegler.szenario_verwerfen"
+   ],
+   "signale": [
+    "Verlauf « zwilling_szenario »"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:345",
+    "src/modules/zwillingRegler/etape7/stand.js:70",
+    "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:47",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:116",
+    "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:240",
+    "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:252",
+    "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:64"
+   ]
+  },
+  {
+   "id": "zwillingRegler.szenario_annehmen",
+   "titel": "Szenario annehmen (Werte übernehmen)",
+   "schreibt": "RPC zwilling_szenario_annehmen → zwilling_szenario + zwilling_regler_verlauf + zwilling_katalog_verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Ziel (ReglerSeite.jsx, ZielDetailPremium.jsx « Übernehmen »), Szenarienliste",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213090000_zwilling_regler.sql:127 (zwilling_regler_leitung : 'chefin' | 'master')",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "zwilling_regler_verlauf",
+    "Verlauf « zwilling_szenario » (angenommen)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:261",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
+    "src/modules/zwillingRegler/etape7/stand.js:75",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:79",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:210",
+    "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67"
+   ]
+  },
+  {
+   "id": "zwillingRegler.szenario_uebernehmen",
+   "titel": "Plan-Szenario übernehmen (Rückfrage, dann Ja)",
+   "schreibt": "RPC zwilling_szenario_uebernehmen → zwilling_szenario + zwilling_regler_verlauf ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Szenarien (SzenarienPremium.jsx), Ausfall übernehmen (AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (FgSzenarioUebernehmen.jsx)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213090000_zwilling_regler.sql:127 (zwilling_regler_leitung : 'chefin' | 'master')",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [
+    "zwillingRegler.plan_aktionen_anwenden",
+    "zwillingRegler.fg_vorschlaege_speichern",
+    "zwillingRegler.szenario_angewendet"
+   ],
+   "signale": [
+    "zwilling_regler_verlauf",
+    "Verlauf « zwilling_szenario » (plan)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/etape7/stand.js:81",
+    "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:35",
+    "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:59",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:83",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92"
+   ]
+  },
+  {
+   "id": "zwillingRegler.plan_aktionen_anwenden",
+   "titel": "Aktionen des Szenarios in den Wochenplan schreiben",
+   "schreibt": "planungRepository.writeWeekZusammengefuehrt (Wochenplan)",
+   "ecran": "Regler › Szenarien (SzenarienPremium.jsx, après le Ja)",
+   "ausloeser": "autre geste (szenario_uebernehmen)",
+   "profil": "chefin",
+   "recht": "src/lib/roles.js:922 (plan : master, chefin, einsatzleiter) ∩ supabase/migrations/20261213090000_zwilling_regler.sql:127 (zwilling_regler_leitung : 'chefin' | 'master')",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [
+    "zwillingRegler.szenario_angewendet",
+    "zwillingZustand.ereignis_melden"
+   ],
+   "signale": [
+    "le plan modifié est relu par les profils du plan (Einsatztabelle)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/q6/planUebernehmen.js:30",
+    "src/modules/zwillingRegler/q6/planUebernehmen.js:35",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:103"
+   ]
+  },
+  {
+   "id": "zwillingRegler.szenario_angewendet",
+   "titel": "Anwendung eines übernommenen Szenarios bestätigen",
+   "schreibt": "RPC zwilling_szenario_angewendet → zwilling_regler_verlauf",
+   "ecran": "Regler › Szenarien, Fahrgemeinschaft übernehmen",
+   "ausloeser": "autre geste (plan_aktionen_anwenden / fg_vorschlaege_speichern)",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213090000_zwilling_regler.sql:127 (zwilling_regler_leitung : 'chefin' | 'master')",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "zwilling_regler_verlauf"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/etape7/stand.js:85",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:63",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:65",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:66",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104"
+   ]
+  },
+  {
+   "id": "zwillingRegler.szenario_verwerfen",
+   "titel": "Szenario verwerfen",
+   "schreibt": "RPC zwilling_szenario_verwerfen → zwilling_szenario (update) ; Verlauf de l'app (logEreignis)",
+   "ecran": "Regler › Szenarien (ReglerSeite.jsx, SzenarienPremium.jsx « Verwerfen ») ; Ausfall/Fahrgemeinschaft (abandon)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213090000_zwilling_regler.sql:671 (l'auteur ou la Leitung)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [
+    "Verlauf « zwilling_szenario » (verworfen)"
+   ],
+   "fuer": null,
+   "notiz": "Un autre profil du bureau ne peut écarter que SES Übungen.",
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:399",
+    "src/modules/zwillingRegler/etape7/stand.js:87",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:206",
+    "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:208"
+   ]
+  },
+  {
+   "id": "zwillingRegler.fg_vorschlaege_speichern",
+   "titel": "Fahrgemeinschaften aus dem Szenario als Vorschläge ablegen",
+   "schreibt": "fgVorschlagRepository.speichern (Vorschläge Fahrgemeinschaft)",
+   "ecran": "Fahrgemeinschaft übernehmen (q6/FgSzenarioUebernehmen.jsx : Fragen, puis Ja)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "src/lib/roles.js:1311 (master, chefin, einsatzleiter, fuhrpark, fahrgemeinschaft) ∩ supabase/migrations/20261213090000_zwilling_regler.sql:127 (zwilling_regler_leitung : 'chefin' | 'master')",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [
+    "zwillingRegler.szenario_angewendet"
+   ],
+   "signale": [
+    "les Vorschläge apparaissent chez le profil fahrgemeinschaft (FgVorschlaege) : suite hors périmètre"
+   ],
+   "fuer": "fahrgemeinschaft",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:35",
+    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:48",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:58",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:64"
+   ]
+  },
+  {
+   "id": "zwillingRegler.vorwarnung_melden",
+   "titel": "Vorwarnung vor einer Frist melden",
+   "schreibt": "RPC zwilling_vorwarnung_melden → zwilling_fakten",
+   "ecran": "Leitstand (ouverture : leitstandLesen)",
+   "ausloeser": "ouverture d'écran (automatique, clé zwilling:q6_konzept_1213)",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:59 (tout compte de bureau)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [
+    "un fait « Vorwarnung » dans la file : « Mein Zwilling » des profils porteurs (frist aujourd'hui/demain)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/leitstand/laden.js:48",
+    "src/modules/zwillingRegler/leitstand/laden.js:170"
+   ]
+  },
+  {
+   "id": "zwillingRegler.kette_woche_schreiben",
+   "titel": "Abgeschlossene Vorwoche der Kette festhalten",
+   "schreibt": "RPC zwilling_kette_woche_schreiben → zwilling_kette_woche",
+   "ecran": "Leitstand (ouverture : vorwocheSichern, le premier compte qui ouvre)",
+   "ausloeser": "ouverture d'écran (automatique)",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:59 (tout compte de bureau)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [
+    "server.cron.zwilling-kette-woche-mahnen"
+   ],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/leitstand/laden.js:50",
+    "src/modules/zwillingRegler/leitstand/laden.js:254"
+   ]
+  },
+  {
+   "id": "zwillingRegler.prognose_schreiben",
+   "titel": "Prognose der nächsten Woche festhalten",
+   "schreibt": "RPC zwilling_prognose_schreiben → zwilling_prognose_woche",
+   "ecran": "Leitstand (ouverture : prognoseSichern)",
+   "ausloeser": "ouverture d'écran (automatique)",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:59 (tout compte de bureau)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/leitstand/laden.js:60",
+    "src/modules/zwillingRegler/leitstand/laden.js:283"
+   ]
+  },
+  {
+   "id": "zwillingRegler.autonomie_melden",
+   "titel": "Ausgeführte Aktion der Liste als Beleg melden",
+   "schreibt": "RPC zwilling_autonomie_melden → zwilling_autonomie_beleg",
+   "ecran": "Leitstand / Profilziele (Leitstand.jsx, ProfilZieleVoll.jsx, LeitstandPremium ×2 : première action de la liste exécutée)",
+   "ausloeser": "autre geste (action exécutée)",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:59 (tout compte de bureau)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [
+    "le beleg nourrit la mesure de l'autonomie (zwilling_autonomie_lesen)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/leitstand/Leitstand.jsx:178",
+    "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:97",
+    "src/modules/zwillingRegler/leitstand/laden.js:56",
+    "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:119",
+    "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:62"
+   ]
+  },
+  {
+   "id": "zwillingRegler.messung_geste_setzen",
+   "titel": "Messgeste des eigenen Profils setzen",
+   "schreibt": "RPC zwilling_messung_geste_setzen → zwilling_messung_geste",
+   "ecran": "Messung (messung/MessungGesten.jsx)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213630000_zwilling_messung_alles.sql:68 (son propre profil seulement)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": "Chaque profil pour lui-même (profil principal).",
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/messung/MessungGesten.jsx:35",
+    "src/modules/zwillingRegler/messung/laden.js:31"
+   ]
+  },
+  {
+   "id": "zwillingRegler.messung_stunden_setzen",
+   "titel": "Gemessene Stunden beim Server ablegen",
+   "schreibt": "RPC zwilling_messung_stunden_setzen → zwilling_fakt_stunden + _verlauf",
+   "ecran": "Bande du Zwilling (conceptReste/bandReste.js → useStundenAbgleich)",
+   "ausloeser": "ouverture d'écran (automatique)",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213121300_zwilling_nur_hauptprofil.sql:110 (profils du compte)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/messung/laden.js:33",
+    "src/modules/zwillingRegler/messung/stundenAbgleich.js:43"
+   ]
+  },
+  {
+   "id": "zwillingRegler.prognose_ist_merken",
+   "titel": "Prognose-Schnappschuss des Tages ablegen",
+   "schreibt": "RPC n3_prognose_ist_merken → n3_prognose_ist",
+   "ecran": "Vorausblick (q2rest/prognoseIstLaden.js, une fois par jour)",
+   "ausloeser": "ouverture d'écran (automatique)",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213660000_n3_prognose_ist.sql:60 (bureau de la Disposition)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+   ]
+  },
+  {
+   "id": "zwillingRegler.plan_lv_melden",
+   "titel": "Nach dem Plan-Senden: geplante Stunden gegen LV-Rest melden",
+   "schreibt": "notificationsRepository.sendeAlle (cloches plan_lv → dispo:projektmanager)",
+   "ecran": "Wochenplan (PlanSendenKnopf → planGesendetMelden)",
+   "ausloeser": "autre geste (plan gesendet)",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:922 (plan : master, chefin, einsatzleiter)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [
+    "src/modules/zwillingRegler/q5t7/planLv.js:89 cloche « Plan gesendet · geplante Stunden und LV-Rest »"
+   ],
+   "fuer": "projektmanager",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/q5t7/planLv.js:112",
+    "src/modules/zwillingRegler/q5t7/planLv.js:119",
+    "src/modules/zwillingZustand/planAenderung.js:26"
+   ]
+  },
+  {
+   "id": "zwillingRegler.notation_fakt_vorschlagen",
+   "titel": "Fakt für die Bewertung vorschlagen",
+   "schreibt": "notationRepository.faktVorschlagen",
+   "ecran": "Notation › Fakten (q2/NotationFakten.jsx « Vorschlagen »)",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1571 (notation : master, chefin, einsatzleiter)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/q2/NotationFakten.jsx:43"
+   ]
+  },
+  {
+   "id": "zwillingRegler.datencenter_anfrage_schliessen",
+   "titel": "Anfrage durch eingegangenes Dokument erledigen",
+   "schreibt": "datencenter bearbStatusSetzen (bearbeitet) + notificationsRepository.zurueckziehenAlle",
+   "ecran": "Zwilling · Datencenter (verhalten/AlarmZwilling.jsx)",
+   "ausloeser": "clic",
+   "profil": "verwaltung",
+   "recht": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "folge": [],
+   "signale": [
+    "la cloche de la demande est retirée chez son destinataire"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:58",
+    "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:60"
+   ]
+  },
+  {
+   "id": "zwillingRegler.anforderung_erfuellt",
+   "titel": "Offene Dokument-Anforderungen schließen, wenn das Dokument da ist",
+   "schreibt": "notificationsRepository.zurueckziehenAlle + Verlauf « anforderung_erfuellt »",
+   "ecran": "Verwaltung (verwaltung/repository.js, après l'enregistrement d'un document)",
+   "ausloeser": "autre geste (document enregistré)",
+   "profil": "verwaltung",
+   "recht": "src/lib/roles.js:1746 (master, chefin, verwaltung)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/q2/anforderungErfuellt.js:40"
+   ]
+  },
+  {
+   "id": "zwillingRegler.vorhersage_festhalten",
+   "titel": "Vorhersage der Wochen festhalten",
+   "schreibt": "KV state:zwilling-vorhersage (sSet) + Verlauf « zwilling_vorhersage_festgehalten »",
+   "ecran": "Zwilling · Diagnose (verhalten/DiagnoseZwilling.jsx « Vorhersage festhalten »)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:27 (master, chefin)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:34",
+    "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:43",
+    "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:44"
+   ]
+  },
+  {
+   "id": "zwillingRegler.entscheidung_zuruecknehmen",
+   "titel": "Entscheidung (oder Aufschub) zurücknehmen",
+   "schreibt": "koordinationRepository.entscheidungZuruecknehmen / entscheidungAufschubZuruecknehmen",
+   "ecran": "Zwilling · Gedächtnis › Rückweg (verhalten/GedaechtnisZwilling.jsx)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "src/lib/roles.js:1375 (master, chefin, teamleiter ; la porte lit la vue « entscheidungen »)",
+   "peutAussi": [
+    "master",
+    "teamleiter"
+   ],
+   "folge": [],
+   "signale": [
+    "le cas redevient ouvert ; Verlauf écrit par la porte koordination"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:45",
+    "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:46"
+   ]
+  },
+  {
+   "id": "zwillingRegler.papierkorb_wiederherstellen",
+   "titel": "Gelöschtes Objekt aus dem Papierkorb wiederherstellen",
+   "schreibt": "RPC papierkorb_wiederherstellen (event_log + objet) via papierkorbGanzZurueck",
+   "ecran": "Zwilling · Gedächtnis › Rückweg (verhalten/GedaechtnisZwilling.jsx)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "src/modules/papierkorb/logic.js:33 (sonder.vollzugriff master/chefin + schreiben.dateien)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [
+    "Verlauf « papierkorb_wiederhergestellt »"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:39"
+   ]
+  },
+  {
+   "id": "zwillingRegler.natur_alle_bestaetigen",
+   "titel": "Alle Karten einer Natur bestätigen",
+   "schreibt": "netz annehmen (proposition) ou leitungRepo.entscheiden (geste du moteur), une carte après l'autre",
+   "ecran": "Netz-Cockpit (tagesbericht/NetzCockpit.jsx « Alle bestätigen »)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261201001100_netz_motor_lauf.sql:52 (tagesbericht_ablauf_konto = 'leitung' : Geschäftsführung)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": "Écran hors périmètre (tagesbericht) ; la boucle d'écriture est ici.",
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125"
+   ]
+  },
+  {
+   "id": "zwillingRegler.band_unterschrift_anfordern",
+   "titel": "Fehlende LN-Unterschrift automatisch anfordern (Bande, Stufe ≥ Sammel)",
+   "schreibt": "notificationsRepository.sende (cloches ln_unterschrift_angefordert) ; Rückgängig : zurueckziehenAlle ; Verlauf « band_handeln »",
+   "ecran": "LN-Postfach, bande du Zwilling (etape5/ZwillingModulBand.jsx → useBandHandeln)",
+   "ausloeser": "ouverture d'écran (automatique, niveau d'autonomie de la ligne ≥ BAND_HANDELN_STUFE)",
+   "profil": "lnb",
+   "recht": "src/modules/ln/postfachFile.js:357 (domaine dateien) ; src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn"
+   ],
+   "folge": [],
+   "signale": [
+    "cloche « Unterschrift angefordert » chez les destinataires",
+    "Verlauf band_handeln (gehandelt / zurück)"
+   ],
+   "fuer": "destinataires du document (dokumentEmpfaenger)",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:61",
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:63",
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:74"
+   ]
+  },
+  {
+   "id": "zwillingRegler.band_ln_anfordern",
+   "titel": "LN automatisch anfordern (erste Anforderung, Bande)",
+   "schreibt": "mgmt.lnAnfordern (lnAnfrageRepository.anfordern) ; Rückgängig : lnAnfrageRepository.erledigen",
+   "ecran": "LN-Management › Zeitraum, bande du Zwilling",
+   "ausloeser": "ouverture d'écran (automatique)",
+   "profil": "lnb",
+   "recht": "src/lib/roles.js:1213 (master, chefin, lnb, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "folge": [],
+   "signale": [
+    "cloche LN angefordert chez les responsables de la box"
+   ],
+   "fuer": "verantwortliche der Box",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:109",
+    "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:119"
+   ]
+  },
+  {
+   "id": "zwillingZustand.fakten_lesen_klingel",
+   "titel": "Gemeinsame Schlange lesen (Klingel der neuen Fakten)",
+   "schreibt": "RPC zwilling_fakten_lesen → zwilling_fakt_klingel (insert)",
+   "ecran": "toute vue avec la coque du Zwilling (useZwillingZustand)",
+   "ausloeser": "ouverture d'écran (automatique) / Echtzeit",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213050000_zwilling_ein_zustand.sql:62 (tout compte de bureau)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [
+    "la Klingel des faits neufs de SES profils (« Mein Zwilling »)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingZustand/laden.js:25"
+   ]
+  },
+  {
+   "id": "zwillingZustand.assistent_melden",
+   "titel": "Befunde eines Assistenten in die Schlange melden",
+   "schreibt": "RPC zwilling_fakten_melden (quelle assistent) → zwilling_fakten",
+   "ecran": "écrans des assistants (LnPostfach, LnPruefPanel, MaterialWaechter, LvWaechter, VerwaltungBereich… via useAssistentMelden)",
+   "ausloeser": "ouverture d'écran (automatique, à chaque changement)",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213050000_zwilling_ein_zustand.sql:62 (tout compte de bureau)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [
+    "zwillingZustand.fakten_lesen_klingel"
+   ],
+   "signale": [
+    "le fait part aux profils de sa ligne de catalogue → « Mein Zwilling »"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingZustand/laden.js:48"
+   ]
+  },
+  {
+   "id": "zwillingZustand.kompass_melden",
+   "titel": "Kompass-Messung in die Schlange melden (≤ 1/Minute)",
+   "schreibt": "RPC zwilling_fakten_melden (quelle kompass) → zwilling_fakten",
+   "ecran": "toute vue (lib/entscheidungen.js → zustandBeobachten)",
+   "ausloeser": "événement (mesure changée, au plus une fois par minute)",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261213050000_zwilling_ein_zustand.sql:62 (tout compte de bureau)",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [
+    "zwillingZustand.fakten_lesen_klingel"
+   ],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingZustand/zustand.js:156"
+   ]
+  },
+  {
+   "id": "zwillingZustand.ereignis_melden",
+   "titel": "Ereignis (Krankmeldung, Planänderung, neuer Auftrag …) melden",
+   "schreibt": "RPC zwilling_ereignis_melden → zwilling_fakten",
+   "ecran": "Plan senden (planAenderung.js), Projekte anlegen (n3Emittenten1213.js), assistants (ereignisEinmal)",
+   "ausloeser": "autre geste",
+   "profil": "einsatzleiter",
+   "recht": "supabase/migrations/20261213050000_zwilling_ein_zustand.sql:62 (tout compte de bureau) ; routage supabase/migrations/20261213170000_zwilling_concept_reste.sql:84 (destinataires par genre d'événement)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [
+    "zwillingZustand.fakten_lesen_klingel"
+   ],
+   "signale": [
+    "un fait adressé d'un coup à tous les profils de l'événement"
+   ],
+   "fuer": "profils du genre (zwilling_ereignis_profile)",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingZustand/laden.js:56"
+   ]
+  },
+  {
+   "id": "zwillingZustand.ausfall_melden",
+   "titel": "Ausfall einer Schicht melden",
+   "schreibt": "RPC zwilling_ausfall_melden → zwilling_fakten",
+   "ecran": "Bestätigung (rueckRepository.abwesenheitAbgleichen → pont ausfall.js)",
+   "ausloeser": "autre geste (absence confirmée)",
+   "profil": "einsatzleiter",
+   "recht": "supabase/migrations/20261213050000_zwilling_ein_zustand.sql:62 (tout compte de bureau)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [
+    "zwillingRegler.szenario_entwurf"
+   ],
+   "signale": [
+    "fait « Ausfall » dans « Mein Zwilling » d'einsatzleiter ; Ersatz-Optionen (zwilling_ersatz_offene)"
+   ],
+   "fuer": "einsatzleiter (p_handelt)",
+   "notiz": "Garde serveur « Nur wer den Plan führt » : relue sur le message d'erreur, ligne exacte à recouper.",
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingZustand/laden.js:67"
+   ]
+  },
+  {
+   "id": "zwillingZustand.ln_plan_verbinden",
+   "titel": "Nach LN-Upload im Plan: LN-Management melden, Anforderung schließen",
+   "schreibt": "ln meldeEingereicht (cloche) + lnAnforderungSchliessen",
+   "ecran": "App Mitarbeiter › Plan (ma/MaPlan.jsx, dépôt d'un LN)",
+   "ausloeser": "autre geste (dépôt réussi)",
+   "profil": "mitarbeiter",
+   "recht": "src/modules/ma/MaPlan.jsx:100",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloche « LN eingereicht » au LN-Management"
+   ],
+   "fuer": "lnb",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingZustand/uploadsVerbunden1214.js:39",
+    "src/modules/zwillingZustand/uploadsVerbunden1214.js:45",
+    "src/modules/zwillingZustand/uploadsVerbunden1214.js:46"
+   ]
+  },
+  {
+   "id": "zwillingZustand.abweichung_foto_ablegen",
+   "titel": "Foto einer gemeldeten Abweichung ablegen",
+   "schreibt": "files.saveFile (magasin des fichiers)",
+   "ecran": "App Mitarbeiter › Abweichung melden (audit/MaAbweichungMelden.jsx)",
+   "ausloeser": "clic",
+   "profil": "mitarbeiter",
+   "recht": "src/modules/audit/components/MaAbweichungMelden.jsx:40",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/zwillingZustand/uploadsVerbunden1214.js:67"
+   ]
+  },
+  {
+   "id": "ketten.vorbereiten",
+   "titel": "Handlungskette öffnen (Dossier vorbereiten)",
+   "schreibt": "KV state:ketten (sSet) ; Verlauf domaine kette",
+   "ecran": "Ersatz-/Aufgabenkette (modules/ketten/components/ErsatzKetteHost.jsx « Kette öffnen » / « Ersatz wählen »), depuis Wochenplan, Akte, Verwaltung, Erneuerung",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1721 (kette : master, chefin, einsatzleiter, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "folge": [
+    "ketten.starten",
+    "ketten.freigeben"
+   ],
+   "signale": [
+    "Verlauf « kette » (spure)"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/repository.js:175",
+    "src/lib/ketten/repository.js:723",
+    "src/lib/ketten/repository.js:746",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:237",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:253"
+   ]
+  },
+  {
+   "id": "ketten.starten",
+   "titel": "Kette starten",
+   "schreibt": "KV state:ketten ; Verlauf",
+   "ecran": "ErsatzKetteHost.jsx (« Starten »)",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1721 (kette : master, chefin, einsatzleiter, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "folge": [
+    "ketten.freigeben"
+   ],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:255"
+   ]
+  },
+  {
+   "id": "ketten.freigeben",
+   "titel": "Ketten-Schritt freigeben (Ja)",
+   "schreibt": "KV state:ketten ; cloches kette_freigabe_noetig (sendeAlle) quand le bereich d'une étape n'est pas le sien",
+   "ecran": "ErsatzKetteHost.jsx (« Ja » d'une étape)",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1721 (kette : master, chefin, einsatzleiter, teamleiter) ; par étape : darfSchreiben(bereich)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "folge": [
+    "ketten.schritt_ausfuehren",
+    "ketten.freigeben"
+   ],
+   "signale": [
+    "src/lib/ketten/repository.js:556 cloche « Freigabe für einen Ketten-Schritt nötig » aux profils du bereich"
+   ],
+   "fuer": "profils du bereich de l'étape (schreibRollen)",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/repository.js:566",
+    "src/lib/ketten/repository.js:804",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
+   ]
+  },
+  {
+   "id": "ketten.schritt_ausfuehren",
+   "titel": "Freigegebenen Schritt ausführen",
+   "schreibt": "KV state:ketten ; RPC zwilling_eine_hand_messen ; puis la porte de l'étape (voir ketten.schritt.*)",
+   "ecran": "ErsatzKetteHost.jsx (« Ausführen »)",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1721 (kette : master, chefin, einsatzleiter, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "folge": [
+    "ketten.schritt.plan_ersetzen",
+    "ketten.schritt.bestaetigung_anfordern",
+    "ketten.schritt.informationen",
+    "ketten.schritt.dokumente_pruefen",
+    "ketten.schritt.aufgabe"
+   ],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/eineHand.js:104",
+    "src/lib/ketten/repository.js:913",
+    "src/lib/ketten/repository.js:945",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:257"
+   ]
+  },
+  {
+   "id": "ketten.schritt.plan_ersetzen",
+   "titel": "Schritt « Plan ersetzen »: Ersatz in den Wochenplan schreiben",
+   "schreibt": "planungRepository.writeWeekZusammengefuehrt",
+   "ecran": "ErsatzKetteHost.jsx (étape 1 de l'absence)",
+   "ausloeser": "autre geste (schritt_ausfuehren)",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:922 (plan : master, chefin, einsatzleiter)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/repository.js:351"
+   ]
+  },
+  {
+   "id": "ketten.schritt.bestaetigung_anfordern",
+   "titel": "Schritt « Bestätigung anfordern »: Glocke an den Ersatz",
+   "schreibt": "notificationsRepository.sende",
+   "ecran": "ErsatzKetteHost.jsx (étape 2)",
+   "ausloeser": "autre geste",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1748 (meldungen : tous les profils)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": "mitarbeiter (Ersatz)",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/repository.js:399"
+   ]
+  },
+  {
+   "id": "ketten.schritt.informationen",
+   "titel": "Schritt « Informationen »: Glocken an die Beteiligten",
+   "schreibt": "notificationsRepository.sendeAlle",
+   "ecran": "ErsatzKetteHost.jsx (étape 3)",
+   "ausloeser": "autre geste",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1748 (meldungen : tous les profils)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/repository.js:438"
+   ]
+  },
+  {
+   "id": "ketten.schritt.dokumente_pruefen",
+   "titel": "Schritt « Dokumente prüfen »: Ablage nachführen",
+   "schreibt": "dokumentAblage.nachfuehren",
+   "ecran": "ErsatzKetteHost.jsx (étape 4)",
+   "ausloeser": "autre geste",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/repository.js:465"
+   ]
+  },
+  {
+   "id": "ketten.schritt.aufgabe",
+   "titel": "Aufgabe eines Schritts beim Träger anlegen",
+   "schreibt": "todoRepository.todoSpeichern (la tâche chez le profil porteur)",
+   "ecran": "ErsatzKetteHost.jsx / AufgabenKetteBlock.jsx (étapes à tâche : absence 5–6, Baustellenende, neuer Auftrag, Aufnahme, Audit-Probe, Erneuerung)",
+   "ausloeser": "autre geste",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1567 (koordination : tous les profils) ; kundeninformation : src/lib/roles.js:1594 (tous sauf qm)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [
+    "la tâche apparaît dans la liste du profil porteur (« Mein Zwilling » / Aufgaben)"
+   ],
+   "fuer": "traeger de l'étape (définitions src/lib/ketten/*.js)",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/repository.js:511"
+   ]
+  },
+  {
+   "id": "ketten.schritt_zurueckziehen",
+   "titel": "Ausgeführten Schritt zurückziehen",
+   "schreibt": "KV state:ketten ; inverse : plan réécrit, cloche retirée (zurueckziehen) ou tâches effacées (todoLoeschen)",
+   "ecran": "ErsatzKetteHost.jsx (« Zurückziehen »), ersatzAbgelehnt.js",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1721 (kette : master, chefin, einsatzleiter, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/ersatzAbgelehnt.js:115",
+    "src/lib/ketten/repository.js:1001",
+    "src/lib/ketten/repository.js:1005",
+    "src/lib/ketten/repository.js:1013",
+    "src/lib/ketten/repository.js:1022",
+    "src/lib/ketten/repository.js:1074",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
+   ]
+  },
+  {
+   "id": "ketten.abbrechen",
+   "titel": "Kette abbrechen",
+   "schreibt": "KV state:ketten ; Verlauf",
+   "ecran": "ErsatzKetteHost.jsx (« Kette abbrechen »)",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1721 (kette : master, chefin, einsatzleiter, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/repository.js:1106",
+    "src/modules/ketten/steuerung.js:57",
+    "src/modules/ketten/steuerung.js:62"
+   ]
+  },
+  {
+   "id": "ketten.schritt_wiederholen",
+   "titel": "Schritt wiederholen",
+   "schreibt": "kettenRepository.schrittWiederholen (KV state:ketten)",
+   "ecran": "ErsatzKetteHost.jsx (« Wiederholen »)",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1721 (kette : master, chefin, einsatzleiter, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/ketten/steuerung.js:66",
+    "src/modules/ketten/steuerung.js:72"
+   ]
+  },
+  {
+   "id": "ketten.ersatz_abgelehnt_weiter",
+   "titel": "Abgelehnten Ersatz durch den nächsten ersetzen",
+   "schreibt": "schritt_zurueckziehen puis vorbereiten (KV state:ketten)",
+   "ecran": "ErsatzKetteHost.jsx (ErsatzAbgelehnt)",
+   "ausloeser": "clic",
+   "profil": "einsatzleiter",
+   "recht": "src/lib/roles.js:1721 (kette : master, chefin, einsatzleiter, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "folge": [
+    "ketten.schritt_zurueckziehen",
+    "ketten.vorbereiten"
+   ],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/ketten/ersatzAbgelehnt.js:96",
+    "src/lib/ketten/ersatzAbgelehnt.js:120",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:249"
+   ]
+  },
+  {
+   "id": "erfahrung.lehre_schreiben",
+   "titel": "Lehre festhalten",
+   "schreibt": "KV (LEHREN_KEY, sSet) ; Verlauf domaine erfahrung",
+   "ecran": "ErfahrungAbschnitt (LN, Material, Unterkunft : « + Lehre festhalten »)",
+   "ausloeser": "clic",
+   "profil": "teamleiter",
+   "recht": "src/lib/roles.js:1740 (erfahrung : master, chefin, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [
+    "erfahrung.lehre_schliessen"
+   ],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/erfahrung/repository.js:61",
+    "src/lib/erfahrung/repository.js:167",
+    "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:491"
+   ]
+  },
+  {
+   "id": "erfahrung.lehre_schliessen",
+   "titel": "Lehre schließen",
+   "schreibt": "KV (LEHREN_KEY) ; cloche lehre_geschlossen au profil de l'auteur",
+   "ecran": "ErfahrungAbschnitt (« Schließen »)",
+   "ausloeser": "clic",
+   "profil": "teamleiter",
+   "recht": "src/lib/roles.js:1740 (erfahrung : master, chefin, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [
+    "erfahrung.lehre_wiederoeffnen"
+   ],
+   "signale": [
+    "src/lib/erfahrung/repository.js:94 cloche « Eine Lehre wurde geschlossen / wieder geöffnet »"
+   ],
+   "fuer": "profil de l'auteur (autorRolle)",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/erfahrung/repository.js:92",
+    "src/lib/erfahrung/repository.js:199",
+    "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:497"
+   ]
+  },
+  {
+   "id": "erfahrung.lehre_wiederoeffnen",
+   "titel": "Lehre wieder öffnen",
+   "schreibt": "KV (LEHREN_KEY) ; cloche lehre_wiedergeoeffnet",
+   "ecran": "ErfahrungAbschnitt (« Wieder öffnen »)",
+   "ausloeser": "clic",
+   "profil": "teamleiter",
+   "recht": "src/lib/roles.js:1740 (erfahrung : master, chefin, teamleiter)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": "profil de l'auteur",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/lib/erfahrung/repository.js:92",
+    "src/lib/erfahrung/repository.js:229",
+    "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:503"
+   ]
+  },
+  {
+   "id": "diagnose.divergenz_aufheben",
+   "titel": "Divergenz-Marke aufheben",
+   "schreibt": "RPC divergenz_marke_aufheben → divergenz_marken (update)",
+   "ecran": "Diagnose (DivergenzAufheben.jsx)",
+   "ausloeser": "clic",
+   "profil": "master",
+   "recht": "supabase/migrations/20260718990000_seed_config.sql:153 (config.write : administrator = master, geschaeftsfuehrung = chefin) ; src/lib/roles.js:203 (vue diagnose : Administrator)",
+   "peutAussi": [
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/diagnose/divergenzAufheben.js:33"
+   ]
+  },
+  {
+   "id": "diagnose.meldungen_zurueckziehen",
+   "titel": "Benachrichtigungen ohne Empfänger zurückziehen",
+   "schreibt": "notificationsRepository.zurueckziehenAlle",
+   "ecran": "Diagnose › Reparatur (DiagnoseView.jsx)",
+   "ausloeser": "clic",
+   "profil": "master",
+   "recht": "src/lib/roles.js:203 (vue diagnose : Administrator)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/diagnose/components/DiagnoseView.jsx:198"
+   ]
+  },
+  {
+   "id": "diagnose.backfill",
+   "titel": "Backfill KV → Tabellen auslösen",
+   "schreibt": "fonction serveur backfill (tables du plan, fahrzeug_*, notifications…)",
+   "ecran": "Diagnose (DiagnoseView.jsx « Backfill »)",
+   "ausloeser": "clic",
+   "profil": "master",
+   "recht": "src/lib/roles.js:203 (vue diagnose : Administrator) ; supabase/functions/backfill/index.ts:151",
+   "peutAussi": [],
+   "folge": [
+    "server.edge.backfill"
+   ],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/diagnose/components/DiagnoseView.jsx:609"
+   ]
+  },
+  {
+   "id": "autopilotPlanung.tausch_auto_umsetzen",
+   "titel": "Genehmigten Tausch automatisch im Plan eintragen",
+   "schreibt": "sonstigeAntraege tauschUmsetzen (plan) + RPC autopilot_planung_melden → autopilot_planung_spur",
+   "ecran": "Anträge › Tausch (useTauschAutoUmsetzen)",
+   "ausloeser": "événement (Antrag genehmigt, niveau ≥ 4)",
+   "profil": "einsatzleiter",
+   "recht": "supabase/migrations/20261214120400_autopilot_lecteur.sql:17 ; src/lib/roles.js:922 (plan : master, chefin, einsatzleiter)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:21 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
+   "aktiv": false,
+   "wo": [
+    "src/modules/autopilotPlanung/tauschAuto.js:39",
+    "src/modules/autopilotPlanung/tauschAuto.js:49"
+   ]
+  },
+  {
+   "id": "planspiel1215.einstellen_ja",
+   "titel": "Im Planspiel einstellen (Probe, dann « Ja, so einstellen »)",
+   "schreibt": "délègue au geste existant : leitstand_soll_setzen, selbststaendigkeit_setzen, frist_setzen, vertretung_setzen, netz_steuern",
+   "ecran": "Planspiel › Einstellen (host/einstellen/steuerung.js, gestenBruecke.js)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "src/modules/planspiel1215/gesten/rechte.js:9 (master, chefin)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [
+    "zwillingRegler.leitstand_soll_setzen",
+    "zwillingRegler.selbststaendigkeit_setzen",
+    "zwillingRegler.frist_setzen",
+    "zwillingRegler.vertretung_setzen",
+    "planspiel1215.netz_steuern"
+   ],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/planspiel1215/host/einstellen/steuerung.js:198",
+    "src/modules/planspiel1215/host/einstellen/steuerung.js:213",
+    "src/modules/planspiel1215/host/gestenBruecke.js:62"
+   ]
+  },
+  {
+   "id": "planspiel1215.netz_steuern",
+   "titel": "Netz steuern (simulieren, dann übernehmen)",
+   "schreibt": "RPC netz_steuerung_simulation_melden → netz_steuerung_simulationen ; netz_steuerung_anwenden → netz_steuerung_versionen",
+   "ecran": "Planspiel › Einstellen (geste netzSteuerung)",
+   "ausloeser": "clic",
+   "profil": "chefin",
+   "recht": "supabase/migrations/20261201001100_netz_motor_lauf.sql:52 (tagesbericht_ablauf_konto = 'leitung' : Geschäftsführung)",
+   "peutAussi": [
+    "master"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "src/modules/planspiel1215/gesten/netzSteuerung.js:67",
+    "src/modules/planspiel1215/gesten/netzSteuerung.js:72"
+   ]
+  },
+  {
+   "id": "server.cron.au-fehlt-server",
+   "titel": "Zeitplan au-fehlt-server (7 4,5 * * *)",
+   "schreibt": "RPC au_fehlt_server_ticken → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 7 4,5 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36",
+    "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:77"
+   ]
+  },
+  {
+   "id": "server.cron.aufbewahrung-inventar",
+   "titel": "Zeitplan aufbewahrung-inventar (17 4 3 * *)",
+   "schreibt": "RPC aufbewahrung_inventar → archiv",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 17 4 3 * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:174 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:174",
+    "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:73"
+   ]
+  },
+  {
+   "id": "server.cron.bestaetigung-ep-erinnern",
+   "titel": "Zeitplan bestaetigung-ep-erinnern (41 6 * * *)",
+   "schreibt": "RPC bestaetigung_einsatzplanung_erinnern → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 41 6 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql:154 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:einsatzleiter"
+   ],
+   "fuer": "einsatzleiter",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql:154",
+    "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:224"
+   ]
+  },
+  {
+   "id": "server.cron.dokumente-ablauf",
+   "titel": "Zeitplan dokumente-ablauf (0 6 * * *)",
+   "schreibt": "RPC dokumente_ablauf_pruefen → erinnerungen, ma_dokumente, notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 0 6 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:647 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:verwaltung",
+    "via mitarbeiter_planbar_setzen"
+   ],
+   "fuer": "verwaltung",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:647",
+    "supabase/migrations/20261130030000_perf_timeouts.sql:51"
+   ]
+  },
+  {
+   "id": "server.cron.dokumente-blob-nachzug",
+   "titel": "Zeitplan dokumente-blob-nachzug (* * * * *)",
+   "schreibt": "RPC dokumente_blob_nachziehen → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « * * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261103171300_lotb_dokumente_blob_nachzug_ein.sql:49 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261103171300_lotb_dokumente_blob_nachzug_ein.sql:49",
+    "supabase/migrations/20261103171100_lotb_dokumente_blob_nachzug.sql:626"
+   ]
+  },
+  {
+   "id": "server.cron.erinnerungen-verarbeiten",
+   "titel": "Zeitplan erinnerungen-verarbeiten (*/5 * * * *)",
+   "schreibt": "RPC erinnerungen_verarbeiten → erinnerungen",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « */5 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20260717100002_p2_notification_triggers.sql:342 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20260717100002_p2_notification_triggers.sql:342",
+    "supabase/migrations/20260717100002_p2_notification_triggers.sql:264"
+   ]
+  },
+  {
+   "id": "server.cron.event-log-partitionen",
+   "titel": "Zeitplan event-log-partitionen (0 3 1 * *)",
+   "schreibt": "RPC event_log_partitionen_vorbereiten → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 0 3 1 * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20260717000003_event_log.sql:253 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20260717000003_event_log.sql:253",
+    "supabase/migrations/20261130030000_perf_timeouts.sql:146"
+   ]
+  },
+  {
+   "id": "server.cron.fuhrpark-adac",
+   "titel": "Zeitplan fuhrpark-adac (39 4,5 * * *)",
+   "schreibt": "RPC fuhrpark_adac_ticken → notificati",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 39 4,5 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:327 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:fuhrpark"
+   ],
+   "fuer": "fuhrpark",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:327",
+    "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:21"
+   ]
+  },
+  {
+   "id": "server.cron.fuhrpark-fristen",
+   "titel": "Zeitplan fuhrpark-fristen (9 4,5 * * *)",
+   "schreibt": "RPC fuhrpark_fristen_ticken → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 9 4,5 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:176 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:176",
+    "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:19"
+   ]
+  },
+  {
+   "id": "server.cron.fuhrpark-fs-60",
+   "titel": "Zeitplan fuhrpark-fs-60 (27 4,5 * * *)",
+   "schreibt": "RPC fuhrpark_fs60_ticken → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 27 4,5 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql:172 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql:172",
+    "supabase/migrations/20261205100920_fuhrpark_glocke_lot2_d10.sql:20"
+   ]
+  },
+  {
+   "id": "server.cron.fuhrpark-glocken",
+   "titel": "Zeitplan fuhrpark-glocken (0 4,5 * * *)",
+   "schreibt": "RPC fuhrpark_glocken_ticken → notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 0 4,5 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:286 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:286",
+    "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:200"
+   ]
+  },
+  {
+   "id": "server.cron.fuhrpark-tuev-60",
+   "titel": "Zeitplan fuhrpark-tuev-60 (19 4,5 * * *)",
+   "schreibt": "RPC fuhrpark_tuev60_ticken → notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 19 4,5 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql:180 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql:180",
+    "supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:24"
+   ]
+  },
+  {
+   "id": "server.cron.g6-event-log-pflege",
+   "titel": "Zeitplan g6-event-log-pflege (37 4 * * *)",
+   "schreibt": "RPC audit_g6_event_log_pflege → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 37 4 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261104030600_audit_g6_warnlisten_und_pflege.sql:242 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261104030600_audit_g6_warnlisten_und_pflege.sql:242",
+    "supabase/migrations/20261104030600_audit_g6_warnlisten_und_pflege.sql:213"
+   ]
+  },
+  {
+   "id": "server.cron.geld-lexoffice-auto-abgleich",
+   "titel": "Zeitplan geld-lexoffice-auto-abgleich (52 4 * * *)",
+   "schreibt": "RPC geld_lexoffice_auto_abgleichen → geld_autopilot_verlauf, kraftstoff_lexoffice_uhr",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 52 4 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261214160100_geld_autopilot_lot2.sql:250 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:250",
+    "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:191"
+   ]
+  },
+  {
+   "id": "server.cron.geld-lexoffice-auto-freigabe",
+   "titel": "Zeitplan geld-lexoffice-auto-freigabe (4,19,34,49 * * * *)",
+   "schreibt": "RPC geld_lexoffice_auto_freigeben → via geld_autopilot_glocke",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 4,19,34,49 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:494 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "via geld_autopilot_glocke"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:494",
+    "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:37"
+   ]
+  },
+  {
+   "id": "server.cron.komm-autopilot-1214",
+   "titel": "Zeitplan komm-autopilot-1214 (11,41 * * * *)",
+   "schreibt": "RPC komm_autopilot_1214_ticken → via komm_autopilot_1214_glocken_erloeschen, komm_autopilot_1214_uebergabe_glocken",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 11,41 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261214190000_komm_autopilot_1214.sql:523 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "via komm_autopilot_1214_glocken_erloeschen",
+    "via komm_autopilot_1214_uebergabe_glocken"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261214190000_komm_autopilot_1214.sql:523",
+    "supabase/migrations/20261214190000_komm_autopilot_1214.sql:466"
+   ]
+  },
+  {
+   "id": "server.cron.kraftstoff-lexoffice",
+   "titel": "Zeitplan kraftstoff-lexoffice (*/5 * * * *)",
+   "schreibt": "RPC kraftstoff_lexoffice_ticken → kraftstoff_lexoffice_uhr",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « */5 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:20 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:20",
+    "supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql:42"
+   ]
+  },
+  {
+   "id": "server.cron.kv-spiegel-fehler-alarm",
+   "titel": "Zeitplan kv-spiegel-fehler-alarm (17 * * * *)",
+   "schreibt": "RPC kv_spiegel_fehler_alarm → kv_spiegel_fehler_alarm_stand, notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 17 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:180 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:chefin"
+   ],
+   "fuer": "chefin",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:180",
+    "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:84"
+   ]
+  },
+  {
+   "id": "server.cron.l1-abgelehnt-ohne-ersatz",
+   "titel": "Zeitplan l1-abgelehnt-ohne-ersatz (17 * * * *)",
+   "schreibt": "RPC l1_abgelehnt_ohne_ersatz_ticken → via e6_glocke_setzen",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 17 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:192 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:einsatzleiter",
+    "cloches dispo:teamleiter",
+    "via e6_glocke_setzen"
+   ],
+   "fuer": "einsatzleiter, teamleiter",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:192",
+    "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:104"
+   ]
+  },
+  {
+   "id": "server.cron.l2-fristen-glocken",
+   "titel": "Zeitplan l2-fristen-glocken (41 * * * *)",
+   "schreibt": "RPC l2_fristen_glocken_ticken → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 41 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:364 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:364",
+    "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:255"
+   ]
+  },
+  {
+   "id": "server.cron.l3-klaerung-fristen",
+   "titel": "Zeitplan l3-klaerung-fristen (47 * * * *)",
+   "schreibt": "RPC l3_klaerung_fristen_ticken → notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 47 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207",
+    "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:140"
+   ]
+  },
+  {
+   "id": "server.cron.ln-mail",
+   "titel": "Zeitplan ln-mail (3,13,23,33,43,53 * * * *)",
+   "schreibt": "RPC ln_mail_ticken → ln_mail_uhr",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 3,13,23,33,43,53 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261203001200_ln_mail.sql:774 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261203001200_ln_mail.sql:774",
+    "supabase/migrations/20261203001200_ln_mail.sql:593"
+   ]
+  },
+  {
+   "id": "server.cron.ln-offenbach-ln-fehlt",
+   "titel": "Zeitplan ln-offenbach-ln-fehlt (30 5 * * 1)",
+   "schreibt": "RPC ln_offenbach_ln_fehlt_ticken → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 30 5 * * 1 » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261208003400_ln_offenbach_signal.sql:344 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261208003400_ln_offenbach_signal.sql:344",
+    "supabase/migrations/20261208003400_ln_offenbach_signal.sql:323"
+   ]
+  },
+  {
+   "id": "server.cron.ma-fristen-glocken",
+   "titel": "Zeitplan ma-fristen-glocken (23 6 * * *)",
+   "schreibt": "RPC ma_fristen_glocken → via dok_ablauf_ma_glocken, uw_faellig_glocken",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 23 6 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:41 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "via dok_ablauf_ma_glocken",
+    "via uw_faellig_glocken"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:41",
+    "supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql:226"
+   ]
+  },
+  {
+   "id": "server.cron.material-bestand",
+   "titel": "Zeitplan material-bestand (47 * * * *)",
+   "schreibt": "RPC material_bestand_ticken → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 47 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261204200140_material_bestand_niedrig_server.sql:324 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:material"
+   ],
+   "fuer": "material",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261204200140_material_bestand_niedrig_server.sql:324",
+    "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:19"
+   ]
+  },
+  {
+   "id": "server.cron.material-miete-ende",
+   "titel": "Zeitplan material-miete-ende (49 4,5 * * *)",
+   "schreibt": "RPC material_miete_ende_ticken → notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 49 4,5 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261204200130_material_miete_ende_server.sql:187 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:material"
+   ],
+   "fuer": "material",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261204200130_material_miete_ende_server.sql:187",
+    "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:122"
+   ]
+  },
+  {
+   "id": "server.cron.n3-bg-frist",
+   "titel": "Zeitplan n3-bg-frist (17 6 * * *)",
+   "schreibt": "RPC n3_bg_frist_ticken → notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 17 6 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261213200200_n3_bg_frist.sql:87 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:chefin",
+    "cloches dispo:verwaltung"
+   ],
+   "fuer": "chefin, verwaltung",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261213200200_n3_bg_frist.sql:87",
+    "supabase/migrations/20261213200200_n3_bg_frist.sql:32"
+   ]
+  },
+  {
+   "id": "server.cron.n3-fz-tuev-sortie",
+   "titel": "Zeitplan n3-fz-tuev-sortie (20 4,5 * * *)",
+   "schreibt": "RPC n3_fz_tuev_aufraeumen → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 20 4,5 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:62 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:62",
+    "supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:22"
+   ]
+  },
+  {
+   "id": "server.cron.n3-ln-kw-fehlt-alle",
+   "titel": "Zeitplan n3-ln-kw-fehlt-alle (35 5 * * 1)",
+   "schreibt": "RPC n3_ln_kw_fehlt_alle_ticken → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 35 5 * * 1 » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:177 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:177",
+    "supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:155"
+   ]
+  },
+  {
+   "id": "server.cron.n3-lv-verbrauch",
+   "titel": "Zeitplan n3-lv-verbrauch (23 5 * * *)",
+   "schreibt": "RPC n3_lv_verbrauch_ticken → notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 23 5 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:206 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:chefin",
+    "cloches dispo:projektmanager"
+   ],
+   "fuer": "chefin, projektmanager",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:206",
+    "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:138"
+   ]
+  },
+  {
+   "id": "server.cron.netz-perf-weiter",
+   "titel": "Zeitplan netz-perf-weiter (* * * * *)",
+   "schreibt": "RPC netz_perf_weiter → via netz_motor_ticken",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « * * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261202000400_netz_perf_lauf.sql:48 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "via netz_motor_ticken"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261202000400_netz_perf_lauf.sql:48",
+    "supabase/migrations/20261202000400_netz_perf_lauf.sql:111"
+   ]
+  },
+  {
+   "id": "server.cron.notify-auto-taeglich",
+   "titel": "Zeitplan notify-auto-taeglich (41 6 * * *)",
+   "schreibt": "RPC notify_auto_taeglich → via e6_glocke_setzen",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 41 6 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:170 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "via e6_glocke_setzen"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:170",
+    "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:126"
+   ]
+  },
+  {
+   "id": "server.cron.papierkorb-frist",
+   "titel": "Zeitplan papierkorb-frist (41 2 * * *)",
+   "schreibt": "RPC papierkorb_frist_leeren → papierkorb_verfallen",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 41 2 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160",
+    "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:118"
+   ]
+  },
+  {
+   "id": "server.cron.planungsfall-offen-erinnern",
+   "titel": "Zeitplan planungsfall-offen-erinnern (13 * * * *)",
+   "schreibt": "RPC planungsfall_offen_erinnern → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 13 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:165 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:einsatzleiter"
+   ],
+   "fuer": "einsatzleiter",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:165",
+    "supabase/migrations/20261214130000_autopilot_planung.sql:98"
+   ]
+  },
+  {
+   "id": "server.cron.psa-ausgabe-erinnern",
+   "titel": "Zeitplan psa-ausgabe-erinnern (23 6 * * *)",
+   "schreibt": "RPC psa_ausgabe_erinnern_ticken → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 23 6 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261130170210_psa_ausgabe_cron.sql:20 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261130170210_psa_ausgabe_cron.sql:20",
+    "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:132"
+   ]
+  },
+  {
+   "id": "server.cron.push-abo-erinnerung",
+   "titel": "Zeitplan push-abo-erinnerung (37 7 * * *)",
+   "schreibt": "RPC push_abo_erinnern → via e6_glocke_setzen",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 37 7 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261106150350_rappels_push_abdeckung.sql:177 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "via e6_glocke_setzen"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261106150350_rappels_push_abdeckung.sql:177",
+    "supabase/migrations/20261106150351_rappels_push_aktivitaet.sql:105"
+   ]
+  },
+  {
+   "id": "server.cron.push-uhr",
+   "titel": "Zeitplan push-uhr (* * * * *)",
+   "schreibt": "RPC push_uhr_ticken → push_uhr",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « * * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20260925090100_push_kette_die_uhr.sql:37 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20260925090100_push_kette_die_uhr.sql:37",
+    "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:174"
+   ]
+  },
+  {
+   "id": "server.cron.push-uhr-kehraus",
+   "titel": "Zeitplan push-uhr-kehraus (17 3 * * *)",
+   "schreibt": "RPC None → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 17 3 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20260925090100_push_kette_die_uhr.sql:40 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20260925090100_push_kette_die_uhr.sql:40"
+   ]
+  },
+  {
+   "id": "server.cron.s2-aufbewahrung",
+   "titel": "Zeitplan s2-aufbewahrung (23 3 2 * *)",
+   "schreibt": "RPC s2_aufbewahrung_purgen → via fonctions appelées",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 23 3 2 * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:164 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:164",
+    "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:127"
+   ]
+  },
+  {
+   "id": "server.cron.s2-profil-austritt",
+   "titel": "Zeitplan s2-profil-austritt (7 1 * * *)",
+   "schreibt": "RPC s2_profile_austritt_abgleichen → event_log",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 7 1 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:124 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:124",
+    "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:19"
+   ]
+  },
+  {
+   "id": "server.cron.sicherung-taeglich",
+   "titel": "Zeitplan sicherung-taeglich (17 1 * * *)",
+   "schreibt": "RPC sicherung_taeglich → audit_kette, public, sicherungen",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 17 1 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261213500100_n5_sicherung_schlank.sql:347 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:347",
+    "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:160"
+   ]
+  },
+  {
+   "id": "server.cron.smart-dauerauftraege",
+   "titel": "Zeitplan smart-dauerauftraege (*/15 * * * *)",
+   "schreibt": "RPC smart_dauerauftraege_vorbereiten → smart_vorbereitungen",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « */15 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:329 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:329",
+    "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:235"
+   ]
+  },
+  {
+   "id": "server.cron.tagesbericht-auto-erinnerung-morgen",
+   "titel": "Zeitplan tagesbericht-auto-erinnerung-morgen (30 6,7 * * 1-5)",
+   "schreibt": "RPC tagesbericht_auto_erinnerung_1128 → via tagesbericht_auto_glocke_1128",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 30 6,7 * * 1-5 » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:310 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "via tagesbericht_auto_glocke_1128"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:310",
+    "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:200"
+   ]
+  },
+  {
+   "id": "server.cron.tagesbericht-auto-erinnerung-nachmittag",
+   "titel": "Zeitplan tagesbericht-auto-erinnerung-nachmittag (0 14,15 * * 1-5)",
+   "schreibt": "RPC tagesbericht_auto_erinnerung_1128 → via tagesbericht_auto_glocke_1128",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 0 14,15 * * 1-5 » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:308 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "via tagesbericht_auto_glocke_1128"
+   ],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:308",
+    "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:200"
+   ]
+  },
+  {
+   "id": "server.cron.team-anforderung-auto-erinnern",
+   "titel": "Zeitplan team-anforderung-auto-erinnern (*/15 * * * *)",
+   "schreibt": "RPC team_anforderung_auto_erinnern → team_anforderung_verlauf",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « */15 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:19 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:19",
+    "supabase/migrations/20261214140000_autopilot_terrain.sql:343"
+   ]
+  },
+  {
+   "id": "server.cron.unterkunft-fristen-glocken",
+   "titel": "Zeitplan unterkunft-fristen-glocken (47 5 * * *)",
+   "schreibt": "RPC uk_fristen_glocken → notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 47 5 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:367 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:367",
+    "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:102"
+   ]
+  },
+  {
+   "id": "server.cron.verlauf-archiv-tage",
+   "titel": "Zeitplan verlauf-archiv-tage (23 4 * * *)",
+   "schreibt": "RPC eventlog_kv_tage_archivieren → _ekt_quelle, archiv",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 23 4 * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165",
+    "supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:52"
+   ]
+  },
+  {
+   "id": "server.cron.waechter-uhr",
+   "titel": "Zeitplan waechter-uhr (*/5 * * * *)",
+   "schreibt": "RPC waechter_uhr_ticken → waechter_uhr",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « */5 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261031122000_w1k2_waechter_uhr.sql:226 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261031122000_w1k2_waechter_uhr.sql:226",
+    "supabase/migrations/20261130194100_material_rueckgabe_server.sql:527"
+   ]
+  },
+  {
+   "id": "server.cron.waisen-berechnen-stuendlich",
+   "titel": "Zeitplan waisen-berechnen-stuendlich (23 * * * *)",
+   "schreibt": "RPC app_state_datei_waisen_berechnen → app_state_datei_waise",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 23 * * * * » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:21 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:21",
+    "supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:71"
+   ]
+  },
+  {
+   "id": "server.cron.zwilling-kette-woche-mahnen",
+   "titel": "Zeitplan zwilling-kette-woche-mahnen (23 6 * * 1-5)",
+   "schreibt": "RPC zwilling_kette_woche_mahnen → notifications",
+   "ecran": "aucun (pg_cron)",
+   "ausloeser": "tâche planifiée « 23 6 * * 1-5 » (UTC)",
+   "profil": "system",
+   "recht": "pg_cron supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:80 (security definer, aucun profil)",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [
+    "cloches dispo:chefin",
+    "cloches dispo:master"
+   ],
+   "fuer": "chefin, master",
+   "notiz": null,
+   "aktiv": true,
+   "wo": [
+    "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:80",
+    "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:24"
+   ]
+  },
+  {
+   "id": "server.edge.admin-accounts",
+   "titel": "Fonction serveur admin-accounts",
+   "schreibt": "profiles (insert/update/delete), invitations, verlauf_anhaengen",
+   "ecran": "Stammdaten › Konten, Diagnose (liste)",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "master",
+   "recht": "supabase/functions/admin-accounts/index.ts:409",
+   "peutAussi": [
+    "chefin",
+    "verwaltung"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.assistent-ki",
+   "titel": "Fonction serveur assistent-ki",
+   "schreibt": "aucune table métier (edge_drossel_zaehlen : compteur)",
+   "ecran": "aucun appelant trouvé dans src/ (doute)",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "system",
+   "recht": "supabase/functions/assistent-ki/index.ts:160",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.backfill",
+   "titel": "Fonction serveur backfill",
+   "schreibt": "tables du plan, fahrzeug_*, notification_upsert, schicht_konversation_sichern (KV → tables)",
+   "ecran": "Diagnose (DiagnoseView.jsx)",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "master",
+   "recht": "supabase/functions/backfill/index.ts:151",
+   "peutAussi": [
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.kartenlink",
+   "titel": "Fonction serveur kartenlink",
+   "schreibt": "compteur edge_drossel_zaehlen seulement",
+   "ecran": "lib/kartenlink.js",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "system",
+   "recht": "supabase/functions/kartenlink/index.ts:70",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.konfig",
+   "titel": "Fonction serveur konfig",
+   "schreibt": "RPC konfig_read_from_setzen (clés read_from), profiles.update",
+   "ecran": "data/backendFlag.js (réglages)",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "master",
+   "recht": "supabase/functions/konfig/index.ts:250",
+   "peutAussi": [
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.ks-schaetz-waechter",
+   "titel": "Fonction serveur ks-schaetz-waechter",
+   "schreibt": "RPC ks_schaetz_glocken_fuehren (cloches Kraftstoff)",
+   "ecran": "aucun appelant trouvé dans src/ ni cron (doute)",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "system",
+   "recht": "supabase/functions/ks-schaetz-waechter/index.ts:5",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.lexoffice-tankbeleg",
+   "titel": "Fonction serveur lexoffice-tankbeleg",
+   "schreibt": "RPC kraftstoff_lexoffice_* (résultats, catégories)",
+   "ecran": "kraftstoff/lexofficeStatus.js + migration 20261201005100 (net.http_post)",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "kraftstoff",
+   "recht": "supabase/functions/lexoffice-tankbeleg/index.ts:4",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.ln-mail",
+   "titel": "Fonction serveur ln-mail",
+   "schreibt": "RPC ln_mail_eingang_ablegen, ln_mail_glocke…",
+   "ecran": "projekte/lnVersand/lnVersandDaten.js + cron ln-mail",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "lnb",
+   "recht": "supabase/functions/ln-mail/index.ts:134",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.netz-vorschlaege",
+   "titel": "Fonction serveur netz-vorschlaege",
+   "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben",
+   "ecran": "migration 20261128900300 (déclencheur serveur)",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "system",
+   "recht": "supabase/functions/netz-vorschlaege/index.ts:4",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.notify",
+   "titel": "Fonction serveur notify",
+   "schreibt": "RPC notification_upsert_gruppe (cloches)",
+   "ecran": "notifications/repository.js, notifyForm.js",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "chefin",
+   "recht": "supabase/functions/notify/index.ts:264",
+   "peutAussi": [
+    "master",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.push-dispatch",
+   "titel": "Fonction serveur push-dispatch",
+   "schreibt": "push_subscriptions.update, push_ergebnis_melden, web push",
+   "ecran": "migration 20260925090000 (push-uhr, chaque minute)",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "system",
+   "recht": "supabase/functions/push-dispatch/index.ts:22",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  },
+  {
+   "id": "server.edge.tagesbericht-anhang-loeschen",
+   "titel": "Fonction serveur tagesbericht-anhang-loeschen",
+   "schreibt": "RPC tagesbericht_anhang_loeschauftraege_* (suppression des pièces)",
+   "ecran": "aucun appelant trouvé dans src/ (doute)",
+   "ausloeser": "appel de l'app ou du serveur",
+   "profil": "system",
+   "recht": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:19",
+   "peutAussi": [],
+   "folge": [],
+   "signale": [],
+   "fuer": null,
+   "notiz": null,
+   "aktiv": true,
+   "wo": []
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D5-A01",
+   "titel_de": "Verteilung nach Katalog einstellen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.katalog_zeile_setzen",
+     "profil": "chefin",
+     "ecran": "Zwilling › Regler › Verteilung (VerteilungRegler.jsx, « Speichern » d'une ligne)",
+     "teile": [
+      "zwillingRegler.vertretung_setzen",
+      "zwillingRegler.traeger_setzen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A02",
+   "titel_de": "Ziele und Fristen des Reglers festlegen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.regler_soll_setzen",
+     "profil": "chefin",
+     "ecran": "Regler › Ziel (etape7/ReglerSeite.jsx, reglerPremium/ZielDetailPremium.jsx), Eine Seite (EineSeite.jsx)",
+     "teile": [
+      "zwillingRegler.frist_setzen",
+      "zwillingRegler.leitstand_soll_setzen",
+      "zwillingRegler.stundenkette_soll_setzen",
+      "zwillingRegler.profilziel_soll_setzen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A03",
+   "titel_de": "Selbstständigkeit des Zwillings einstellen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.selbststaendigkeit_setzen",
+     "profil": "chefin",
+     "ecran": "Regler › Selbstständigkeit (selbst/SelbstWahl.jsx, boutons 1–5 et par Bereich), Planspiel (geste selbst)",
+     "teile": [
+      "zwillingRegler.autonomie_setzen",
+      "zwillingRegler.selbst_zusatz_kippen"
+     ]
+    },
+    {
+     "geste": "zwillingRegler.stufe5_setzen",
+     "profil": "chefin",
+     "ecran": "Regler › Stufe 5 (stufe5/Stufe5Zeile.jsx)"
+    },
+    {
+     "geste": "zwillingRegler.stufe5_rueckgaengig",
+     "profil": "chefin",
+     "ecran": "Regler › Stufe 5 (Stufe5Zeile.jsx « Zurücknehmen »)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A04",
+   "titel_de": "Szenario durchspielen und annehmen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.szenario_entwurf",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien, Vergleich (reglerPremium/VergleichPremium.jsx), Ausfall übernehmen (q6/AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (q6/fgUebernehmen.js)",
+     "teile": [
+      "zwillingRegler.szenario_verwerfen"
+     ]
+    },
+    {
+     "geste": "zwillingRegler.szenario_annehmen",
+     "profil": "chefin",
+     "ecran": "Regler › Ziel (ReglerSeite.jsx, ZielDetailPremium.jsx « Übernehmen »), Szenarienliste"
+    }
+   ]
+  },
+  {
+   "id": "D5-A05",
+   "titel_de": "Plan-Szenario übernehmen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.szenario_entwurf",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien, Vergleich (reglerPremium/VergleichPremium.jsx), Ausfall übernehmen (q6/AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (q6/fgUebernehmen.js)"
+    },
+    {
+     "geste": "zwillingRegler.szenario_uebernehmen",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien (SzenarienPremium.jsx), Ausfall übernehmen (AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (FgSzenarioUebernehmen.jsx)"
+    },
+    {
+     "geste": "zwillingRegler.plan_aktionen_anwenden",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien (SzenarienPremium.jsx, après le Ja)"
+    },
+    {
+     "geste": "zwillingRegler.szenario_angewendet",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien, Fahrgemeinschaft übernehmen"
+    }
+   ]
+  },
+  {
+   "id": "D5-A06",
+   "titel_de": "Fahrgemeinschaft aus dem Szenario übernehmen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.szenario_entwurf",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien, Vergleich (reglerPremium/VergleichPremium.jsx), Ausfall übernehmen (q6/AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (q6/fgUebernehmen.js)"
+    },
+    {
+     "geste": "zwillingRegler.szenario_uebernehmen",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien (SzenarienPremium.jsx), Ausfall übernehmen (AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (FgSzenarioUebernehmen.jsx)"
+    },
+    {
+     "geste": "zwillingRegler.fg_vorschlaege_speichern",
+     "profil": "chefin",
+     "ecran": "Fahrgemeinschaft übernehmen (q6/FgSzenarioUebernehmen.jsx : Fragen, puis Ja)",
+     "fuer": "fahrgemeinschaft"
+    },
+    {
+     "geste": "zwillingRegler.szenario_angewendet",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien, Fahrgemeinschaft übernehmen"
+    }
+   ]
+  },
+  {
+   "id": "D5-A07",
+   "titel_de": "Szenario als Übung durchspielen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.szenario_ueben",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien / Ziel / Simulator (« Als Übung speichern » : ReglerSeite, ZielDetailPremium, SzenarienPremium, ReglerF2b, Übungswelt)",
+     "teile": [
+      "zwillingRegler.szenario_verwerfen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A08",
+   "titel_de": "Ausfall einer Schicht → Ersatz über den Regler",
+   "schritte": [
+    {
+     "geste": "zwillingZustand.ausfall_melden",
+     "profil": "einsatzleiter",
+     "ecran": "Bestätigung (rueckRepository.abwesenheitAbgleichen → pont ausfall.js)",
+     "fuer": "einsatzleiter (p_handelt)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A09",
+   "titel_de": "Ausfall übernehmen (Leitung)",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.szenario_entwurf",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien, Vergleich (reglerPremium/VergleichPremium.jsx), Ausfall übernehmen (q6/AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (q6/fgUebernehmen.js)"
+    },
+    {
+     "geste": "zwillingRegler.szenario_uebernehmen",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien (SzenarienPremium.jsx), Ausfall übernehmen (AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (FgSzenarioUebernehmen.jsx)"
+    },
+    {
+     "geste": "zwillingRegler.plan_aktionen_anwenden",
+     "profil": "chefin",
+     "ecran": "Regler › Szenarien (SzenarienPremium.jsx, après le Ja)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A10",
+   "titel_de": "Leitstand öffnen: Woche sichern, Prognose, Vorwarnung",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.kette_woche_schreiben",
+     "profil": "chefin",
+     "ecran": "Leitstand (ouverture : vorwocheSichern, le premier compte qui ouvre)",
+     "teile": [
+      "zwillingRegler.prognose_schreiben",
+      "zwillingRegler.vorwarnung_melden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A11",
+   "titel_de": "Kette der Woche: Mahnung",
+   "schritte": [
+    {
+     "geste": "server.cron.zwilling-kette-woche-mahnen",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "chefin, master"
+    }
+   ]
+  },
+  {
+   "id": "D5-A12",
+   "titel_de": "Aktion aus dem Leitstand ausführen und belegen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.autonomie_melden",
+     "profil": "chefin",
+     "ecran": "Leitstand / Profilziele (Leitstand.jsx, ProfilZieleVoll.jsx, LeitstandPremium ×2 : première action de la liste exécutée)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A13",
+   "titel_de": "Eigene Messung pflegen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.messung_geste_setzen",
+     "profil": "chefin",
+     "ecran": "Messung (messung/MessungGesten.jsx)",
+     "teile": [
+      "zwillingRegler.messung_stunden_setzen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A14",
+   "titel_de": "Vorausblick: Prognose gegen Ist",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.prognose_ist_merken",
+     "profil": "chefin",
+     "ecran": "Vorausblick (q2rest/prognoseIstLaden.js, une fois par jour)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A15",
+   "titel_de": "Fakten in die gemeinsame Schlange",
+   "schritte": [
+    {
+     "geste": "zwillingZustand.assistent_melden",
+     "profil": "chefin",
+     "ecran": "écrans des assistants (LnPostfach, LnPruefPanel, MaterialWaechter, LvWaechter, VerwaltungBereich… via useAssistentMelden)",
+     "teile": [
+      "zwillingZustand.kompass_melden"
+     ]
+    },
+    {
+     "geste": "zwillingZustand.fakten_lesen_klingel",
+     "profil": "chefin",
+     "ecran": "toute vue avec la coque du Zwilling (useZwillingZustand)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A16",
+   "titel_de": "Plan gesendet → Planänderung und LV-Rest",
+   "schritte": [
+    {
+     "geste": "zwillingZustand.ereignis_melden",
+     "profil": "einsatzleiter",
+     "ecran": "Plan senden (planAenderung.js), Projekte anlegen (n3Emittenten1213.js), assistants (ereignisEinmal)",
+     "teile": [
+      "zwillingRegler.plan_lv_melden"
+     ],
+     "fuer": "profils du genre (zwilling_ereignis_profile)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A17",
+   "titel_de": "Ereignis an alle betroffenen Profile",
+   "schritte": [
+    {
+     "geste": "zwillingZustand.ereignis_melden",
+     "profil": "einsatzleiter",
+     "ecran": "Plan senden (planAenderung.js), Projekte anlegen (n3Emittenten1213.js), assistants (ereignisEinmal)",
+     "fuer": "profils du genre (zwilling_ereignis_profile)"
+    },
+    {
+     "geste": "zwillingZustand.fakten_lesen_klingel",
+     "profil": "projektmanager",
+     "ecran": "toute vue avec la coque du Zwilling (useZwillingZustand)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A18",
+   "titel_de": "Abwesenheit: Ersatzkette",
+   "schritte": [
+    {
+     "geste": "ketten.vorbereiten",
+     "profil": "einsatzleiter",
+     "ecran": "Ersatz-/Aufgabenkette (modules/ketten/components/ErsatzKetteHost.jsx « Kette öffnen » / « Ersatz wählen »), depuis Wochenplan, Akte, Verwaltung, Erneuerung"
+    },
+    {
+     "geste": "ketten.starten",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Starten »)"
+    },
+    {
+     "geste": "ketten.freigeben",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Ja » d'une étape)",
+     "fuer": "profils du bereich de l'étape (schreibRollen)"
+    },
+    {
+     "geste": "ketten.schritt_ausfuehren",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Ausführen »)",
+     "teile": [
+      "ketten.schritt.plan_ersetzen",
+      "ketten.schritt.bestaetigung_anfordern",
+      "ketten.schritt.informationen",
+      "ketten.schritt.dokumente_pruefen",
+      "ketten.schritt.aufgabe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A19",
+   "titel_de": "Ersatzkette vom Teamleiter geöffnet: Freigabe nötig",
+   "schritte": [
+    {
+     "geste": "ketten.vorbereiten",
+     "profil": "teamleiter",
+     "ecran": "Ersatz-/Aufgabenkette (modules/ketten/components/ErsatzKetteHost.jsx « Kette öffnen » / « Ersatz wählen »), depuis Wochenplan, Akte, Verwaltung, Erneuerung"
+    },
+    {
+     "geste": "ketten.freigeben",
+     "profil": "teamleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Ja » d'une étape)",
+     "fuer": "einsatzleiter (bereich plan : DISPO_PLAN_SCHREIBT ∩ kette)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A19B",
+   "titel_de": "Ersatzkette: Einsatzleitung gibt den Plan-Schritt frei und führt ihn aus",
+   "schritte": [
+    {
+     "geste": "ketten.freigeben",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Ja » d'une étape)",
+     "fuer": "profils du bereich de l'étape (schreibRollen)"
+    },
+    {
+     "geste": "ketten.schritt_ausfuehren",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Ausführen »)",
+     "teile": [
+      "ketten.schritt.plan_ersetzen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A20",
+   "titel_de": "Ersatzkette korrigieren",
+   "schritte": [
+    {
+     "geste": "ketten.schritt_zurueckziehen",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Zurückziehen »), ersatzAbgelehnt.js",
+     "teile": [
+      "ketten.abbrechen",
+      "ketten.schritt_wiederholen",
+      "ketten.ersatz_abgelehnt_weiter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A21",
+   "titel_de": "Aufgabenkette Baustellenende",
+   "schritte": [
+    {
+     "geste": "ketten.vorbereiten",
+     "profil": "teamleiter",
+     "ecran": "Ersatz-/Aufgabenkette (modules/ketten/components/ErsatzKetteHost.jsx « Kette öffnen » / « Ersatz wählen »), depuis Wochenplan, Akte, Verwaltung, Erneuerung"
+    },
+    {
+     "geste": "ketten.schritt_ausfuehren",
+     "profil": "teamleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Ausführen »)"
+    },
+    {
+     "geste": "ketten.schritt.aufgabe",
+     "profil": "teamleiter",
+     "ecran": "ErsatzKetteHost.jsx / AufgabenKetteBlock.jsx (étapes à tâche : absence 5–6, Baustellenende, neuer Auftrag, Aufnahme, Audit-Probe, Erneuerung)",
+     "fuer": "traeger des étapes (baustellenende)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A22",
+   "titel_de": "Aufgabenkette Neuer Auftrag",
+   "schritte": [
+    {
+     "geste": "ketten.vorbereiten",
+     "profil": "einsatzleiter",
+     "ecran": "Ersatz-/Aufgabenkette (modules/ketten/components/ErsatzKetteHost.jsx « Kette öffnen » / « Ersatz wählen »), depuis Wochenplan, Akte, Verwaltung, Erneuerung"
+    },
+    {
+     "geste": "ketten.schritt_ausfuehren",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Ausführen »)"
+    },
+    {
+     "geste": "ketten.schritt.aufgabe",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx / AufgabenKetteBlock.jsx (étapes à tâche : absence 5–6, Baustellenende, neuer Auftrag, Aufnahme, Audit-Probe, Erneuerung)",
+     "fuer": "traeger des étapes (neuer_auftrag)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A23",
+   "titel_de": "Aufgabenkette Aufnahme eines Mitarbeiters",
+   "schritte": [
+    {
+     "geste": "ketten.vorbereiten",
+     "profil": "einsatzleiter",
+     "ecran": "Ersatz-/Aufgabenkette (modules/ketten/components/ErsatzKetteHost.jsx « Kette öffnen » / « Ersatz wählen »), depuis Wochenplan, Akte, Verwaltung, Erneuerung"
+    },
+    {
+     "geste": "ketten.schritt_ausfuehren",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Ausführen »)"
+    },
+    {
+     "geste": "ketten.schritt.aufgabe",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx / AufgabenKetteBlock.jsx (étapes à tâche : absence 5–6, Baustellenende, neuer Auftrag, Aufnahme, Audit-Probe, Erneuerung)",
+     "fuer": "traeger des étapes (aufnahme)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A24",
+   "titel_de": "Aufgabenkette Audit-Probe",
+   "schritte": [
+    {
+     "geste": "ketten.vorbereiten",
+     "profil": "teamleiter",
+     "ecran": "Ersatz-/Aufgabenkette (modules/ketten/components/ErsatzKetteHost.jsx « Kette öffnen » / « Ersatz wählen »), depuis Wochenplan, Akte, Verwaltung, Erneuerung"
+    },
+    {
+     "geste": "ketten.schritt_ausfuehren",
+     "profil": "teamleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Ausführen »)"
+    },
+    {
+     "geste": "ketten.schritt.aufgabe",
+     "profil": "teamleiter",
+     "ecran": "ErsatzKetteHost.jsx / AufgabenKetteBlock.jsx (étapes à tâche : absence 5–6, Baustellenende, neuer Auftrag, Aufnahme, Audit-Probe, Erneuerung)",
+     "fuer": "traeger des étapes (audit_probe)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A25",
+   "titel_de": "Aufgabenkette Erneuerung (Nachweis, TÜV, Führerschein, Material, Ersatz-Schichten)",
+   "schritte": [
+    {
+     "geste": "ketten.vorbereiten",
+     "profil": "einsatzleiter",
+     "ecran": "Ersatz-/Aufgabenkette (modules/ketten/components/ErsatzKetteHost.jsx « Kette öffnen » / « Ersatz wählen »), depuis Wochenplan, Akte, Verwaltung, Erneuerung"
+    },
+    {
+     "geste": "ketten.schritt_ausfuehren",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx (« Ausführen »)"
+    },
+    {
+     "geste": "ketten.schritt.aufgabe",
+     "profil": "einsatzleiter",
+     "ecran": "ErsatzKetteHost.jsx / AufgabenKetteBlock.jsx (étapes à tâche : absence 5–6, Baustellenende, neuer Auftrag, Aufnahme, Audit-Probe, Erneuerung)",
+     "fuer": "traeger des étapes (erneuerung)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A26",
+   "titel_de": "Erfahrung: Lehre festhalten, schließen, wieder öffnen",
+   "schritte": [
+    {
+     "geste": "erfahrung.lehre_schreiben",
+     "profil": "teamleiter",
+     "ecran": "ErfahrungAbschnitt (LN, Material, Unterkunft : « + Lehre festhalten »)"
+    },
+    {
+     "geste": "erfahrung.lehre_schliessen",
+     "profil": "teamleiter",
+     "ecran": "ErfahrungAbschnitt (« Schließen »)",
+     "fuer": "profil de l'auteur (autorRolle)"
+    },
+    {
+     "geste": "erfahrung.lehre_wiederoeffnen",
+     "profil": "teamleiter",
+     "ecran": "ErfahrungAbschnitt (« Wieder öffnen »)",
+     "fuer": "profil de l'auteur"
+    }
+   ]
+  },
+  {
+   "id": "D5-A27",
+   "titel_de": "Diagnose: Reparaturen",
+   "schritte": [
+    {
+     "geste": "diagnose.divergenz_aufheben",
+     "profil": "master",
+     "ecran": "Diagnose (DivergenzAufheben.jsx)",
+     "teile": [
+      "diagnose.meldungen_zurueckziehen",
+      "diagnose.backfill"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A28",
+   "titel_de": "Rückweg: Entscheidung zurücknehmen oder wiederherstellen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.entscheidung_zuruecknehmen",
+     "profil": "chefin",
+     "ecran": "Zwilling · Gedächtnis › Rückweg (verhalten/GedaechtnisZwilling.jsx)",
+     "teile": [
+      "zwillingRegler.papierkorb_wiederherstellen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A29",
+   "titel_de": "Vorhersage festhalten",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.vorhersage_festhalten",
+     "profil": "chefin",
+     "ecran": "Zwilling · Diagnose (verhalten/DiagnoseZwilling.jsx « Vorhersage festhalten »)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A30",
+   "titel_de": "Netz: alle Karten bestätigen / steuern",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.natur_alle_bestaetigen",
+     "profil": "chefin",
+     "ecran": "Netz-Cockpit (tagesbericht/NetzCockpit.jsx « Alle bestätigen »)",
+     "teile": [
+      "planspiel1215.netz_steuern"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A31",
+   "titel_de": "Planspiel: einstellen",
+   "schritte": [
+    {
+     "geste": "planspiel1215.einstellen_ja",
+     "profil": "chefin",
+     "ecran": "Planspiel › Einstellen (host/einstellen/steuerung.js, gestenBruecke.js)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A32",
+   "titel_de": "Bande handelt: LN-Unterschrift oder LN anfordern",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.band_unterschrift_anfordern",
+     "profil": "lnb",
+     "ecran": "LN-Postfach, bande du Zwilling (etape5/ZwillingModulBand.jsx → useBandHandeln)",
+     "teile": [
+      "zwillingRegler.band_ln_anfordern"
+     ],
+     "fuer": "destinataires du document (dokumentEmpfaenger)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A33",
+   "titel_de": "Bewertung: Fakt vorschlagen",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.notation_fakt_vorschlagen",
+     "profil": "einsatzleiter",
+     "ecran": "Notation › Fakten (q2/NotationFakten.jsx « Vorschlagen »)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A34",
+   "titel_de": "Datencenter: Anforderung erledigt",
+   "schritte": [
+    {
+     "geste": "zwillingRegler.datencenter_anfrage_schliessen",
+     "profil": "verwaltung",
+     "ecran": "Zwilling · Datencenter (verhalten/AlarmZwilling.jsx)",
+     "teile": [
+      "zwillingRegler.anforderung_erfuellt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5-A35",
+   "titel_de": "Mitarbeiter: LN aus dem Plan hochladen, Abweichung mit Foto",
+   "schritte": [
+    {
+     "geste": "zwillingZustand.ln_plan_verbinden",
+     "profil": "mitarbeiter",
+     "ecran": "App Mitarbeiter › Plan (ma/MaPlan.jsx, dépôt d'un LN)",
+     "teile": [
+      "zwillingZustand.abweichung_foto_ablegen"
+     ],
+     "fuer": "lnb"
+    }
+   ]
+  },
+  {
+   "id": "D5-A36",
+   "titel_de": "Tausch automatisch im Plan (ausgeschaltet)",
+   "schritte": [
+    {
+     "geste": "autopilotPlanung.tausch_auto_umsetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Anträge › Tausch (useTauschAutoUmsetzen)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A37",
+   "titel_de": "Zeitplan au-fehlt-server (7 4,5 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.au-fehlt-server",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A38",
+   "titel_de": "Zeitplan aufbewahrung-inventar (17 4 3 * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.aufbewahrung-inventar",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A39",
+   "titel_de": "Zeitplan bestaetigung-ep-erinnern (41 6 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.bestaetigung-ep-erinnern",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "id": "D5-A40",
+   "titel_de": "Zeitplan dokumente-ablauf (0 6 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.dokumente-ablauf",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "verwaltung"
+    }
+   ]
+  },
+  {
+   "id": "D5-A41",
+   "titel_de": "Zeitplan dokumente-blob-nachzug (* * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.dokumente-blob-nachzug",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A42",
+   "titel_de": "Zeitplan erinnerungen-verarbeiten (*/5 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.erinnerungen-verarbeiten",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A43",
+   "titel_de": "Zeitplan event-log-partitionen (0 3 1 * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.event-log-partitionen",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A44",
+   "titel_de": "Zeitplan fuhrpark-adac (39 4,5 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.fuhrpark-adac",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "id": "D5-A45",
+   "titel_de": "Zeitplan fuhrpark-fristen (9 4,5 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.fuhrpark-fristen",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A46",
+   "titel_de": "Zeitplan fuhrpark-fs-60 (27 4,5 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.fuhrpark-fs-60",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A47",
+   "titel_de": "Zeitplan fuhrpark-glocken (0 4,5 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.fuhrpark-glocken",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A48",
+   "titel_de": "Zeitplan fuhrpark-tuev-60 (19 4,5 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.fuhrpark-tuev-60",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A49",
+   "titel_de": "Zeitplan g6-event-log-pflege (37 4 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.g6-event-log-pflege",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A50",
+   "titel_de": "Zeitplan geld-lexoffice-auto-abgleich (52 4 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.geld-lexoffice-auto-abgleich",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A51",
+   "titel_de": "Zeitplan geld-lexoffice-auto-freigabe (4,19,34,49 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.geld-lexoffice-auto-freigabe",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A52",
+   "titel_de": "Zeitplan komm-autopilot-1214 (11,41 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.komm-autopilot-1214",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A53",
+   "titel_de": "Zeitplan kraftstoff-lexoffice (*/5 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.kraftstoff-lexoffice",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A54",
+   "titel_de": "Zeitplan kv-spiegel-fehler-alarm (17 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.kv-spiegel-fehler-alarm",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "chefin"
+    }
+   ]
+  },
+  {
+   "id": "D5-A55",
+   "titel_de": "Zeitplan l1-abgelehnt-ohne-ersatz (17 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.l1-abgelehnt-ohne-ersatz",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "einsatzleiter, teamleiter"
+    }
+   ]
+  },
+  {
+   "id": "D5-A56",
+   "titel_de": "Zeitplan l2-fristen-glocken (41 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.l2-fristen-glocken",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A57",
+   "titel_de": "Zeitplan l3-klaerung-fristen (47 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.l3-klaerung-fristen",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A58",
+   "titel_de": "Zeitplan ln-mail (3,13,23,33,43,53 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.ln-mail",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A59",
+   "titel_de": "Zeitplan ln-offenbach-ln-fehlt (30 5 * * 1)",
+   "schritte": [
+    {
+     "geste": "server.cron.ln-offenbach-ln-fehlt",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A60",
+   "titel_de": "Zeitplan ma-fristen-glocken (23 6 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.ma-fristen-glocken",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A61",
+   "titel_de": "Zeitplan material-bestand (47 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.material-bestand",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "material"
+    }
+   ]
+  },
+  {
+   "id": "D5-A62",
+   "titel_de": "Zeitplan material-miete-ende (49 4,5 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.material-miete-ende",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "material"
+    }
+   ]
+  },
+  {
+   "id": "D5-A63",
+   "titel_de": "Zeitplan n3-bg-frist (17 6 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.n3-bg-frist",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "chefin, verwaltung"
+    }
+   ]
+  },
+  {
+   "id": "D5-A64",
+   "titel_de": "Zeitplan n3-fz-tuev-sortie (20 4,5 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.n3-fz-tuev-sortie",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A65",
+   "titel_de": "Zeitplan n3-ln-kw-fehlt-alle (35 5 * * 1)",
+   "schritte": [
+    {
+     "geste": "server.cron.n3-ln-kw-fehlt-alle",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A66",
+   "titel_de": "Zeitplan n3-lv-verbrauch (23 5 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.n3-lv-verbrauch",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "chefin, projektmanager"
+    }
+   ]
+  },
+  {
+   "id": "D5-A67",
+   "titel_de": "Zeitplan netz-perf-weiter (* * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.netz-perf-weiter",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A68",
+   "titel_de": "Zeitplan notify-auto-taeglich (41 6 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.notify-auto-taeglich",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A69",
+   "titel_de": "Zeitplan papierkorb-frist (41 2 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.papierkorb-frist",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A70",
+   "titel_de": "Zeitplan planungsfall-offen-erinnern (13 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.planungsfall-offen-erinnern",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)",
+     "fuer": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "id": "D5-A71",
+   "titel_de": "Zeitplan psa-ausgabe-erinnern (23 6 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.psa-ausgabe-erinnern",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A72",
+   "titel_de": "Zeitplan push-abo-erinnerung (37 7 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.push-abo-erinnerung",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A73",
+   "titel_de": "Zeitplan push-uhr (* * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.push-uhr",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A74",
+   "titel_de": "Zeitplan push-uhr-kehraus (17 3 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.push-uhr-kehraus",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A75",
+   "titel_de": "Zeitplan s2-aufbewahrung (23 3 2 * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.s2-aufbewahrung",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A76",
+   "titel_de": "Zeitplan s2-profil-austritt (7 1 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.s2-profil-austritt",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A77",
+   "titel_de": "Zeitplan sicherung-taeglich (17 1 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.sicherung-taeglich",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A78",
+   "titel_de": "Zeitplan smart-dauerauftraege (*/15 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.smart-dauerauftraege",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A79",
+   "titel_de": "Zeitplan tagesbericht-auto-erinnerung-morgen (30 6,7 * * 1-5)",
+   "schritte": [
+    {
+     "geste": "server.cron.tagesbericht-auto-erinnerung-morgen",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A80",
+   "titel_de": "Zeitplan tagesbericht-auto-erinnerung-nachmittag (0 14,15 * * 1-5)",
+   "schritte": [
+    {
+     "geste": "server.cron.tagesbericht-auto-erinnerung-nachmittag",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A81",
+   "titel_de": "Zeitplan team-anforderung-auto-erinnern (*/15 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.team-anforderung-auto-erinnern",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A82",
+   "titel_de": "Zeitplan unterkunft-fristen-glocken (47 5 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.unterkunft-fristen-glocken",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A83",
+   "titel_de": "Zeitplan verlauf-archiv-tage (23 4 * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.verlauf-archiv-tage",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A84",
+   "titel_de": "Zeitplan waechter-uhr (*/5 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.waechter-uhr",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  },
+  {
+   "id": "D5-A85",
+   "titel_de": "Zeitplan waisen-berechnen-stuendlich (23 * * * *)",
+   "schritte": [
+    {
+     "geste": "server.cron.waisen-berechnen-stuendlich",
+     "profil": "system",
+     "ecran": "aucun (pg_cron)"
+    }
+   ]
+  }
+ ],
+ "techniques": [
+  {
+   "titel": "localStorage SCHLEIFE_SPEICHER (q1Konzept/regelschleife.js)",
+   "grund": "mémoire du poste de la boucle de réglage, sans effet métier",
+   "wo": [
+    "src/modules/zwillingRegler/q1Konzept/regelschleife.js:95"
+   ]
+  },
+  {
+   "titel": "localStorage MERK_SCHLUESSEL (prognoseIstLaden.js)",
+   "grund": "marqueur « déjà photographié aujourd'hui » (anti-doublon local)",
+   "wo": [
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:29",
+    "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:32"
+   ]
+  },
+  {
+   "titel": "sessionStorage simAbsicht / weitere / ablaeufeNeu",
+   "grund": "onglet à rouvrir, intention de simulation (préférence d'affichage)",
+   "wo": [
+    "src/modules/zwillingRegler/q6/simAbsicht.js:21",
+    "src/modules/zwillingRegler/q6/simAbsicht.js:29"
+   ]
+  },
+  {
+   "titel": "sessionStorage q6/weitere.js",
+   "grund": "passage d'une saisie entre deux onglets (affichage)",
+   "wo": [
+    "src/modules/zwillingRegler/q6/weitere.js:41",
+    "src/modules/zwillingRegler/q6/weitere.js:43"
+   ]
+  },
+  {
+   "titel": "sessionStorage SIM_KEY (ablaeufeNeu/schalter.js)",
+   "grund": "onglet de la Steuerung à ouvrir (affichage)",
+   "wo": [
+    "src/modules/zwillingRegler/ablaeufeNeu/schalter.js:157"
+   ]
+  },
+  {
+   "titel": "Planspiel : moteur d'exercice local (planspiel.gen.js MOTOR, localStorage)",
+   "grund": "Übung dans le navigateur : n'écrit rien dans l'app (le vrai geste passe par planspiel1215.einstellen_ja)",
+   "wo": [
+    "src/modules/planspiel1215/host/planspiel.gen.js:3994",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15060",
+    "src/modules/planspiel1215/host/planspiel.gen.js:15137",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16141",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16146",
+    "src/modules/planspiel1215/host/planspiel.gen.js:16614"
+   ]
+  },
+  {
+   "titel": "Journal des erreurs client (errorLog.js)",
+   "grund": "journalisation technique « client_fehler » au Verlauf système",
+   "wo": [
+    "src/modules/diagnose/errorLog.js:221"
+   ]
+  }
+ ],
+ "zaehlung_gestes": {
+  "chefin": 38,
+  "einsatzleiter": 18,
+  "kraftstoff": 1,
+  "lnb": 3,
+  "master": 6,
+  "mitarbeiter": 2,
+  "system": 56,
+  "teamleiter": 3,
+  "verwaltung": 2
+ },
+ "zaehlung_schritte": {
+  "chefin": 29,
+  "einsatzleiter": 21,
+  "lnb": 1,
+  "master": 1,
+  "mitarbeiter": 1,
+  "projektmanager": 1,
+  "system": 50,
+  "teamleiter": 11,
+  "verwaltung": 1
+ },
+ "occurrences": 194
+}
