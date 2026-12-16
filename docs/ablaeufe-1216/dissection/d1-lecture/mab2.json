@@ -1,0 +1,347 @@
+{
+ "lot": "mab2",
+ "fichiers": {
+  "src/modules/maDesign2/stunden/Stunden.jsx": {
+   "tranches": [
+    [
+     1,
+     210,
+     "En-tête et imports (stundenNachFiche, woche, spiegel, maRecht, maLohnSicht, verwaltung, abwesenheit, zeitMeldung, kontoErklaerung) ; constantes SRC/icônes ; fonctions pures exportées urlaubVerplant, wirdGeprueft, konstatWartet, stundenSumme, zeile (source Ist/korr/pruef/plan/geplant/konstat, istFehlt) ; StdRow et WeekChart (SVG). Composant Stunden (profil mitarbeiter, écran « Stunden ») : lectures seules sGetStand state:antraege / state:buero (marque « Nicht gelesen » si tombée) et sGet state:antraege pour MeineMeldungen ; calcule rows, boden (maTagesBoden), sommes du mois, miss (Ist fehlt hors mois clos), proWoche. Aucune écriture dans la tranche. Bizarrerie : l'effet de lecture dépend de vwMa.urlaubKonto (relit Anträge/Büro à chaque changement du compte)."
+    ],
+    [
+     211,
+     416,
+     "Suite de Stunden : ws (wochenRaster), proMonat, Urlaubskonto (urlaubMaKonto, Anspruch, genommen, Übertrag, Rest, verplant), Stundenkonto (stundenkontoSoll + Gutschrift, saldo, « Nicht gelesen »), explication M9 (kontoWochen/kontoLuecken). Rendu : held avec flèches Vormonat/Nächster Monat, KPI (bouton « Jetzt nachtragen » ouvre le Tag), Verlauf Tag/Woche/Monat, carte Urlaub avec boutons « Urlaub beantragen » (onUrlaub → AntragModal d'App.jsx), « Tag nachmelden », « Welche Wochen? ». Feuilles : TagBlatt (« Zeiten erfassen »/« Im Plan öffnen » → navigation onZuSchicht l.364, pas d'écriture locale), NachmeldenForm/ReklamierenForm l.385/386 qui écrivent via la porte onMeldung (App.jsx, citées dans D1). Aucune écriture directe ; l.232/234 citent des numéros de ligne périmés (l.226/l.225 au lieu de 230/229) ; KPI Stundenkonto prend la classe « g » quand saldo>=0 même si « Nicht gelesen »."
+    ]
+   ],
+   "lignes": 416
+  },
+  "src/modules/maDesign2/stunden/gemeldet.js": {
+   "tranches": [
+    [
+     1,
+     13,
+     "Fonction pure gemeldeteZeit(befund,e) : lit befund.istFuer(e) et rend {von,bis} de la Meldung déclarée par le Mitarbeiter (st offen + meldung), null sinon ; sert la ligne « wird geprüft » de Stunden. Aucune écriture, aucun droit."
+    ]
+   ],
+   "lignes": 13
+  },
+  "src/modules/maDesign2/stunden/kontoErklaerung.js": {
+   "tranches": [
+    [
+     1,
+     87,
+     "Interrupteur stunden:konto_erklaerung_1202 (kontoErklaerungAn via schalterAn, kontoErklaerungSetzen = forçage de banc en mémoire, pas persistant) ; fonctions pures montagVon, kontoWochen (Soll par semaine par télescopage des arrondis, Gutschrift rangée par lundi, diff), vertragGruppen, kontoLuecken (wartet en minutes, jours sans Ist distincts). Affichage seul, aucune écriture ni garde de profil."
+    ]
+   ],
+   "lignes": 87
+  },
+  "src/modules/maDesign2/stunden/monate.js": {
+   "tranches": [
+    [
+     1,
+     45,
+     "Fonctions pures monatsBereich (suite continue de mois AAAA-MM, 11 mois avant à 1 après, bornée à 36), wochenRaster (8 semaines calendaires -6..+1 par date, robuste au changement d'heure) et wocheFuer (semaine contenant une date). Import placé au milieu du fichier (l.28) après du code — légal en ESM (hoisting) mais inhabituel. Aucune écriture."
+    ]
+   ],
+   "lignes": 45
+  },
+  "src/modules/maDesign2/stunden/stundenNachFiche.js": {
+   "tranches": [
+    [
+     1,
+     49,
+     "Interrupteur ma:stunden_nach_fiche_1121 (stundenNachFicheAn, forçage banc en Map mémoire) ; stundenSitzungMaId lit verlaufAkteur() et ne rend le maId que pour un compte drole mitarbeiter au même nom ; stundenSchichtGehoert (par maId si connu, sinon par nom) et stundenFiche (fiche par id, repli maByName). Lecture seule, garde de profil implicite (drole mitarbeiter), aucune écriture."
+    ]
+   ],
+   "lignes": 49
+  },
+  "src/modules/maHeute/aufgabenQuellen.js": {
+   "tranches": [
+    [
+     1,
+     198,
+     "Hooks de la liste à faire de Heute (profil mitarbeiter, Sakra pour Präsenz) : tagKurz, teamUnterweisung (groupe unterweisung offen>0 de team_gruppen_meine), aeltesteZuerst (tri des lignes datées seit), useHeuteAufgaben (lectures useKraftstoff, useAnschlaege, gruppenServer.meine désactivé en nurLesen, fahrgemeinschaftenRepository.liste, lnRepository.list ; calcule lignes Einweisung, PSA, Präsenz, Unterweisung/Aushang, Fahrgemeinschaft, Tankbeleg, Verfügbarkeit — chaque ligne n'est qu'une porte onSchicht/onTab/onProfil/onTeamGruppe/scroll), fuerDichLaden/useFuerDichKarten (repo.fuerDich, aucun appel en vue empruntée). Seul effet de bord : qc.invalidateQueries(team-gruppen-meine) l.85 (cache, pas une écriture serveur, déjà cité). Aucune écriture persistante. Remarque : le compteur done++ pour Einweisung soldée et PSA confirmée peut compter plusieurs fois la même Schicht si mappe et heute se recouvrent."
+    ]
+   ],
+   "lignes": 198
+  },
+  "src/modules/maHeute/autopilotTerrain.js": {
+   "tranches": [
+    [
+     1,
+     99,
+     "Client du domaine terrain AUTO : autopilotTerrainAn (clés zwilling:autopilot_1214 ET autopilot:terrain_1214), terrainKarteSicht (vue de la carte), lectures rpc autopilot_terrain_1214_heute l.49 et _meldung_gf_lesen l.75, ÉCRITURES rpc autopilot_terrain_1214_einspruch l.57 (Einspruch d'un geste annoncé, MA) et autopilot_terrain_1214_meldung_gf_setzen l.65 (interrupteur Eskalation an die GF, chefin/GF, garde serveur seule) ; terrainSchalterBeschreibung pour la page Selbstständigkeit (message « Nur die Geschäftsführung kann das einstellen. » sur échec). Toutes ces lignes sont citées dans D1. terrainEinspruch et terrainMeldungGfSetzen ne testent pas autopilotTerrainAn côté client (le serveur garde)."
+    ]
+   ],
+   "lignes": 99
+  },
+  "src/modules/maHeute/autopilotTerrain/selbst.js": {
+   "tranches": [
+    [
+     1,
+     7,
+     "Effet de bord à l'import : selbstSchalterRegistrieren(terrainSchalterBeschreibung()) inscrit l'interrupteur « Eskalation an die GF » sur la page Selbstständigkeit d'AUTO ; l'écriture réelle passe par rpc autopilot_terrain_1214_meldung_gf_setzen (citée l.7 dans D1), droit jugé par le serveur (Geschäftsführung)."
+    ]
+   ],
+   "lignes": 7
+  },
+  "src/modules/maHeute/cablage.js": {
+   "tranches": [
+    [
+     1,
+     7,
+     "Point d'entrée unique du câblage MA pour App.jsx : réexporte TankPastille, TeamPastille, PlanPastille (TabBadges.jsx), KopfZeile et SchichtFahrgemeinschaft. Aucune logique, aucune écriture."
+    ]
+   ],
+   "lignes": 7
+  },
+  "src/modules/maHeute/checkin.js": {
+   "tranches": [
+    [
+     1,
+     33,
+     "Geste « Ich bin vor Ort » (profil mitarbeiter) : checkinAusfuehren avec gardes nurLesen / tagFehler / me / schicht, anti double tap par Set UNTERWEGS par schicht.ref ; ÉCRITURES sa.checkinBuchen (zuweisungRef, mitarbeiterId, startIso, baustelle) l.25 puis statusMelden(status vorort) l.29, toasts « Check-in gespeichert » / « Status nicht gespeichert ». Lignes 19/25/29 citées dans D1. Le Set UNTERWEGS est déclaré après la fonction qui l'utilise (l.21) : correct à l'exécution (initialisé au chargement du module)."
+    ]
+   ],
+   "lignes": 33
+  },
+  "src/modules/maHeute/components/AutopilotTerrainKarte.jsx": {
+   "tranches": [
+    [
+     1,
+     48,
+     "Carte « Mitarbeiter-App » (Heute, profil mitarbeiter, clés autopilot terrain) : AutopilotTerrainKarteAnsicht affiche « Heute automatisch erledigt », la liste « Wartet auf dich » avec bouton « Nicht ausführen » ; le composant lit terrainHeuteLesen et sur clic appelle einspruch(id) → rpc autopilot_terrain_1214_einspruch (l.42 citée dans D1), toasts « Wird nicht ausgeführt » / « Nicht mehr möglich » / « Nicht gespeichert », relecture par runde. Pas de garde nurLesen : le bouton reste offert en vue empruntée si l'hôte monte la carte."
+    ]
+   ],
+   "lignes": 48
+  },
+  "src/modules/maHeute/components/DeinStand.jsx": {
+   "tranches": [
+    [
+     1,
+     224,
+     "Carte « Dein Stand » (clé ma:zwilling_einfach_1213, profil mitarbeiter) : maEinfachAn, BUERO_WOERTER, ohneBetrag (retire les montants), DeinStandKarte (Nächste Schicht / Jetzt dran / Alles erledigt, null en nurLesen), useMaKetteDaten (lectures useFuhrpark, unterkunftRepository.liste, plan, mappe, Lage → schicht, fahrt, fahrzeug, Führerschein, Unterkunft, Material, Dokumente), DeinStandKetteKarte (naechsterSchritt, bouton ZpAktion « Öffnen » = porte), MeinZwillingSichtbar (clé ma:mein_zwilling_sichtbar_1214, bouton « Alles ansehen » → meinZwillingOeffnen, navigation), DeinStandKette. Lecture seule, aucune écriture."
+    ]
+   ],
+   "lignes": 224
+  },
+  "src/modules/maHeute/components/FuerDichPlatz.jsx": {
+   "tranches": [
+    [
+     1,
+     16,
+     "Monte MaFuerDich (team_fuer_dich_lesen) sous la liste de Heute ; null en vue empruntée (nurLesen) car la RPC lit auth.uid() ; onZiel transmet l'onglet cible à l'hôte. Aucune écriture ici (les gestes éventuels sont dans MaFuerDich, hors lot)."
+    ]
+   ],
+   "lignes": 16
+  },
+  "src/modules/maHeute/components/HeuteAufgaben.jsx": {
+   "tranches": [
+    [
+     1,
+     59,
+     "Liste à faire de Heute : AufgabenListe pure (groupes Dringend/Heute & morgen/Später via aufgabenGruppieren, anneau aufgabenRing, « noch nicht alles gelesen » sous lesbarAn, chaque ligne bouton = porte z.tuer) et HeuteAufgabenQuellen qui branche useHeuteAufgaben. Aucune écriture, aucun droit lu."
+    ]
+   ],
+   "lignes": 59
+  },
+  "src/modules/maHeute/components/HeuteFreiQuellen.jsx": {
+   "tranches": [
+    [
+     1,
+     20,
+     "« Heute frei » avec le compte des Fristen du jour : useHeuteAufgaben + useFuerDichKarten (désactivé en nurLesen) → fristHeuteZahl → HeuteFrei. Lecture seule, aucune écriture."
+    ]
+   ],
+   "lignes": 20
+  },
+  "src/modules/maHeute/components/HeuteHeld.jsx": {
+   "tranches": [
+    [
+     1,
+     68,
+     "Héros de Heute (profil mitarbeiter/Sakra) : HeuteCheckin lit useSonstigeAntraege, montre « Vor Ort seit … » ou le bouton « Ich bin vor Ort » qui appelle checkinAusfuehren (ÉCRITURE checkinBuchen + statusMelden, l.31 citée) ; absent en nurLesen, grisé si checkinTagFehler. HeuteHeld : phase de la Schicht, Treffpunkt, équipe, Sakra, boutons « Zur Unterschrift · n », « Route » (lien), « Fahrgemeinschaft », BautagebuchKnopf (T48, Sakra), « Schicht-Chat » — portes de l'hôte."
+    ]
+   ],
+   "lignes": 68
+  },
+  "src/modules/maHeute/components/HeuteKarten.jsx": {
+   "tranches": [
+    [
+     1,
+     159,
+     "Composants purs de Heute : HeuteWoche (Mo–So, bouton « Zum Plan », clic jour → onTag), NeuInTeam (messages, bouton « Team öffnen »), SchichtPanelInhalt (Kontakte avec liens tel:, Hinweise, Maßnahme, Dokumente avec « Öffnen und unterschreiben »/« Öffnen » → onDokument, Material), AllesZurSchicht (feuille modale, focus J4 sous ui:barrierefrei, Échap), HeuteFrei (« Erhol dich gut », « n mit Frist heute », « Nächste Schicht »). Seul état local (offen) ; aucune écriture persistante."
+    ]
+   ],
+   "lignes": 159
+  },
+  "src/modules/maHeute/components/KopfZeile.jsx": {
+   "tranches": [
+    [
+     1,
+     27,
+     "En-tête de Heute : date « Mo., TT.MM.JJJJ · KW » (kopfDatum, useTagWechsel à minuit) et pastille « Nicht stören » lue via kopfNichtStoerenLaden (rpc nicht_stoeren_lesen, aucune lecture en nurLesen). Lecture seule."
+    ]
+   ],
+   "lignes": 27
+  },
+  "src/modules/maHeute/components/MeinZwillingPlatz.jsx": {
+   "tranches": [
+    [
+     1,
+     78,
+     "Carte « Mein digitaler Zwilling · keine Funktion » (clé zwilling:mein_zwilling_ma_1205 + module tagesbericht) : constantes de texte, mzmaStilEinsetzen injecte une balise style dans le head (DOM, pas de persistance), MeinZwillingMaKarte statique, MeinZwillingPlatz via useSyncExternalStore ; null en nurLesen ou sous maEinfachAn ; variante premium MeinZwillingMaPremium. Aucune RPC, aucune écriture."
+    ]
+   ],
+   "lignes": 78
+  },
+  "src/modules/maHeute/components/NeuInTeamQuellen.jsx": {
+   "tranches": [
+    [
+     1,
+     31,
+     "Carte « Neu in Team » mêlée (profil mitarbeiter) : lit useMaBaustellen, useQueries chatRepository.nachrichten sur au plus 6 fils (clé chatQK, sans alsGelesen), useSchichtUnread, useMeineAbteilungsFaeden, useTeamRest ; compose neuInTeamGemischt et teamUngelesenSumme. Lecture seule, rien n'est marqué lu (l.25 citée en nonEcriture dans D1)."
+    ]
+   ],
+   "lignes": 31
+  },
+  "src/modules/maHeute/components/SchichtFahrgemeinschaft.jsx": {
+   "tranches": [
+    [
+     1,
+     61,
+     "Fahrgemeinschaft dans la carte de Schicht (profil mitarbeiter / fahrgemeinschaft) : lit fahrgemeinschaftenRepository.liste, fgDerSchicht ; boutons « Ich komme » → ÉCRITURE empfangBestaetigen l.27 (anti double tap KOMMEN_LAEUFT), « Kann nicht mitfahren » → frage avec motif obligatoire puis mitfahrtAbsagen l.36, « Problem » → fgProblemRepository.melden(typ sonstiges) l.44 ; en nurLesen boutons grisés + toast MA_ANSICHT_SPERRWORT (garde locale l.23-24). Toutes les écritures citées dans D1. absagen/problem n'ont pas de garde anti double tap (deux frage successives possibles mais modales)."
+    ]
+   ],
+   "lignes": 61
+  },
+  "src/modules/maHeute/components/TabBadges.jsx": {
+   "tranches": [
+    [
+     1,
+     62,
+     "Pastilles de la barre du bas : Pastille (classe via PastilleKlasseKontext, 99+), TankPastille (Tankbelege manquants via useKraftstoff/tankUebersicht), TeamPastille (non-lus Dispo + Baustellen + Abteilungen + reste), PlanPastille (Schichten à confirmer de la semaine en cours via useBestaetigung/wochenplanListe, plus semaine N+1 publiée sous ma:plan_pastille_n1_1121, relue à minuit par useTagWechsel). Lecture seule, rien n'est marqué lu."
+    ]
+   ],
+   "lignes": 62
+  },
+  "src/modules/maHeute/components/TeamRestZaehler.jsx": {
+   "tranches": [
+    [
+     1,
+     32,
+     "Compteur invisible du « reste » de Team (team:pastille_vollstaendig_1121) : lit teamLeser.alleLesen et gruppenMeine (désactivés en nurLesen ou sans meId, toutes les 120 s), useSakraKanal (Sakra jugé au maId sous ma:sakra_aushang_maid_1122), useAnschlaege ; range la somme dans le store mémoire teamRestSetzen (non persistant), remis à 0 au démontage. Aucune écriture serveur. Ne vérifie pas lui-même teamPastilleAn (dépend de l'hôte qui le monte)."
+    ]
+   ],
+   "lignes": 32
+  },
+  "src/modules/maHeute/fgAbgefahren.js": {
+   "tranches": [
+    [
+     1,
+     20,
+     "Interrupteur heute:fg_abgefahren_weg (schalterAn de data/backendFlag.js) et fonction pure ohneAbgefahrene : retire de la liste « Ich komme? » les voitures du jour dont l'heure de départ (fixée sinon recommandée, format HH:MM) est passée. Aucune écriture."
+    ]
+   ],
+   "lignes": 20
+  },
+  "src/modules/maHeute/homonymSchalter.js": {
+   "tranches": [
+    [
+     1,
+     14,
+     "Interrupteur maheute:homonym_maid_1121 (heuteHomonymAn via schalterAn de data/backendFlag.js) : sous AN, Heute juge « ma » Schicht au maId. Pas de comparaison === true (contrairement aux autres clés du module) : dépend du type rendu par schalterAn. Aucune écriture."
+    ]
+   ],
+   "lignes": 14
+  },
+  "src/modules/maHeute/kopfNichtStoeren.js": {
+   "tranches": [
+    [
+     1,
+     14,
+     "Garde de l'en-tête MA : kopfNichtStoerenLaden n'appelle nichtStoerenLesen (rpc nicht_stoeren_lesen) que hors vue empruntée ; kopfNichtStoerenSichtbar affiche la pastille si moeglich && an. Lecture seule."
+    ]
+   ],
+   "lignes": 14
+  },
+  "src/modules/maHeute/logic.js": {
+   "tranches": [
+    [
+     1,
+     140,
+     "Logique pure de Heute : abZeit (« ab 09:00 » → 09:00), teamUngelesenSumme, aktuelleWoche, heuteSchichten (inclut la nuit commencée hier, vortag), schichtEndeMin, meineSchicht (maId sous maheute:homonym_maid_1121 + mae:client, sinon nom), ohneHomonymSchichten, tagesSchichten (équipe, Sakra via sakraOf/sakraBinIch, ref checkinRef, startIso), schichtPhase (vor/laeuft/nach, minutes réelles malgré changement d'heure), wocheMoSo, AUFGABEN_GRUPPEN, aufgabenGruppieren, aufgabenRing. Aucune écriture. L.11 : déclaration exportée et commentaire JSDoc placés après le code sur la même ligne (lisibilité)."
+    ],
+    [
+     141,
+     275,
+     "Suite pure : verfuegbarkeitOffen (3 semaines à venir chacune avec au moins un jour posé), fgOffen (Fahrgemeinschaften Bestätigt/Problem sans empfangen ni absage, nom vide exclu), neuInTeam, kopfDatum (KW ISO), alleszurSchichtZeilen (Kontakte, Hinweise, Arbeit & Sicherung, Dokumente, Material, Schicht-Chat), fgDerSchicht, heuteHauptSchicht, neuInTeamGemischt (schonDa filtre les messages futurs), fristHeuteZahl (null si une source n'est pas lue). Aucune écriture. Incohérence : fgDerSchicht l.213 ne protège pas le nom blanc comme fgOffen l.166 (rev-maheute 2) : un name \"  \" matche un fahrer/mitfahrer sans nom."
+    ]
+   ],
+   "lignes": 275
+  },
+  "src/modules/maHeute/maKette.js": {
+   "tranches": [
+    [
+     1,
+     155,
+     "Chaîne pure du Mitarbeiter (ma:zwilling_einfach_1213) : tagKurz, maKette construit les maillons Schicht, Fahrt (permis abgelaufen/fehlt/läuft ab, véhicule manquant, Mitfahrt abgesagt), Unterkunft, Material, Dokumente (pièce qui expire et Schicht perdue, à signer, Aushänge), avec undefined = « noch nicht bekannt » ; STAND_WORT ; naechsterSchritt choisit le maillon gefahr puis warn, sinon la tâche Für dich, et mappe ziel chat/profil vers les portes. Aucune lecture ni écriture."
+    ]
+   ],
+   "lignes": 155
+  },
+  "src/modules/maHeute/planPastilleN1.js": {
+   "tranches": [
+    [
+     1,
+     26,
+     "Interrupteur ma:plan_pastille_n1_1121 et naechsteVeroeffentlichteWoche : la semaine N+1 (jetzt + 7 j) seulement si publiée selon le juge freigegeben fourni. Pur, aucune écriture."
+    ]
+   ],
+   "lignes": 26
+  },
+  "src/modules/maHeute/sakraAushangMaId.js": {
+   "tranches": [
+    [
+     1,
+     21,
+     "Interrupteur ma:sakra_aushang_maid_1122 : sakraAushangIstSakra juge le lecteur Sakra des Aushänge au maId (istSakraRolle) sous AN, au nom (istSakra) sous AUS. Pur, aucune écriture ; garde de lecture pour les Aushänge Sakra."
+    ]
+   ],
+   "lignes": 21
+  },
+  "src/modules/maHeute/stil.js": {
+   "tranches": [
+    [
+     1,
+     134,
+     "Feuille de style du câblage MA (MA_CABLAGE_CSS, portée .maapp, jetons du thème, responsive 360/721 px : héros, boutons, stat, cartes, lignes, pastilles, anneau, semaine, messages, frise, feuille modale) et stilEinsetzen qui pose une balise style id ma-cablage-stil une fois dans le head (DOM seulement). Aucune écriture persistante."
+    ]
+   ],
+   "lignes": 134
+  },
+  "src/modules/maHeute/tagWechsel.js": {
+   "tranches": [
+    [
+     1,
+     26,
+     "Minuterie de changement de jour : tagWechselUhr arme un setTimeout à minuit +1 s, appelle onWechsel(isoDay) et se réarme ; useTagWechsel rend le jour local qui change à minuit. Pur/hook, aucune écriture."
+    ]
+   ],
+   "lignes": 26
+  },
+  "src/modules/maHeute/teamRest.js": {
+   "tranches": [
+    [
+     1,
+     41,
+     "Store mémoire du reste de Team (team:pastille_vollstaendig_1121) : teamPastilleAn, teamRestSumme (alle non lus non miens, Gruppen max(ungelesen, offen), Sakra bilanz, Brett), teamRestSetzen/teamRestStand/abonnieren/useTeamRest via useSyncExternalStore. Variable module, aucune écriture persistante (l.39 citée dans D1)."
+    ]
+   ],
+   "lignes": 41
+  }
+ },
+ "manques": [],
+ "bugs": []
+}

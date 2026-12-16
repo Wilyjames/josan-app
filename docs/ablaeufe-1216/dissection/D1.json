@@ -8,7 +8,7 @@
   "inventaire": "docs/ablaeufe-1216/dissection/d1-inventar.mjs (banc tests/ablaeufe-1216/d1-dissection.test.js)",
   "paie": "hors dissection (lohn*, AbwesenheitenView.jsx non lus) ; ABL garde les titres existants",
   "decompte_profils": {
-   "einsatzleiter": 207,
+   "einsatzleiter": 209,
    "verwaltung": 24,
    "teamleiter": 36,
    "chefin": 34,
@@ -24,9 +24,9 @@
    "fuhrpark": 1,
    "lohn": 1
   },
-  "n_gestes": 472,
-  "n_ablaeufe": 182,
-  "n_techniques": 101
+  "n_gestes": 474,
+  "n_ablaeufe": 183,
+  "n_techniques": 113
  },
  "gestes": [
   {
@@ -14383,7 +14383,8 @@
     "durchfuehrung.feststellungZuruecknehmen",
     "durchfuehrung.kontrolleAbschliessen",
     "abwesenheit.krankmeldungPruefen",
-    "fahrgemeinschaft.fahrerErsetzen"
+    "fahrgemeinschaft.fahrerErsetzen",
+    "durchfuehrung.fahrerAusfallKaskade"
    ],
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1106 (durchfuehrung) ; src/lib/befehle.metier.js:74 ; durchfuehrung/repository.js:248 (ausfallGrundFehler) ; durchfuehrung/repository.js:629",
@@ -14453,7 +14454,8 @@
    "declencheur": "clic",
    "suivants": [
     "durchfuehrung.durchgefuehrtFesthalten",
-    "durchfuehrung.nichtDurchgefuehrtFesthalten"
+    "durchfuehrung.nichtDurchgefuehrtFesthalten",
+    "durchfuehrung.fahrerZurueckKaskade"
    ],
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1106 (durchfuehrung) ; src/lib/befehle.metier.js:74 ; durchfuehrung/repository.js:629",
@@ -18507,6 +18509,52 @@
    ],
    "doutes": "Confirmation « Ja, Bestätigung zurücknehmen ».",
    "teil": "mab"
+  },
+  {
+   "id": "durchfuehrung.fahrerAusfallKaskade",
+   "titre_de": "Fahrer der Fahrgemeinschaft als ausgefallen markieren (Folge eines negativen Befunds)",
+   "appels": [
+    "src/modules/durchfuehrung/repository.js:102"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "fahrgemeinschaftRepository.fahrerAusgefallen (state:fahrgemeinschaft, fahrerId→null, fahrerAusgefallenId, cloche profil fahrgemeinschaft) — cible nommée dans D1 sans aucune ligne citée"
+    }
+   ],
+   "ecran": "DurchfuehrungBoard / PraesenzKontrolle (cascade du constat négatif, via setzen l.438)",
+   "bouton": "✓ Speichern & Mitarbeiter informieren",
+   "declencheur": "geste:durchfuehrung.nichtDurchgefuehrtFesthalten",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung) ; fahrgemeinschaft/repository.js:454 (écrivain de fond hintergrund:true)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot bestdurch3) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "durchfuehrung.fahrerZurueckKaskade",
+   "titre_de": "Fahrer der Fahrgemeinschaft zurückgeben (Befund zurückgenommen)",
+   "appels": [
+    "src/modules/durchfuehrung/repository.js:108"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "fahrgemeinschaftRepository.fahrerZurueck (state:fahrgemeinschaft, conducteur rendu) — appelé de setzen l.499 et alleDurchgefuehrt l.617"
+    }
+   ],
+   "ecran": "DurchfuehrungBoard « Beendete Schichten »",
+   "bouton": "↩ Feststellung zurücknehmen",
+   "declencheur": "geste:durchfuehrung.feststellungZuruecknehmen",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1106 (durchfuehrung) ; fahrgemeinschaft/repository.js:485",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot bestdurch3) — écriture absente de la première dissection",
+   "teil": "lecture"
   }
  ],
  "ablaeufe": [
@@ -21842,6 +21890,11 @@
      "geste": "durchfuehrung.lnKlaerungBeantworten",
      "profil": "einsatzleiter",
      "ecran": "DurchfuehrungBoard"
+    },
+    {
+     "geste": "durchfuehrung.fahrerZurueckKaskade",
+     "profil": "einsatzleiter",
+     "ecran": "DurchfuehrungBoard « Beendete Schichten »"
     }
    ],
    "weiter": [
@@ -22818,6 +22871,19 @@
    ],
    "weiter": [],
    "teil": "mab"
+  },
+  {
+   "id": "D1.durchfuehrung.fahrerAusfallKaskade",
+   "titre_de": "Fahrer der Fahrgemeinschaft als ausgefallen markieren (Folge eines negativen Befunds)",
+   "schritte": [
+    {
+     "geste": "durchfuehrung.fahrerAusfallKaskade",
+     "profil": "einsatzleiter",
+     "ecran": "DurchfuehrungBoard / PraesenzKontrolle (cascade du constat négatif, via setzen l.438)"
+    }
+   ],
+   "weiter": [],
+   "teil": "lecture"
   }
  ],
  "techniques": [
@@ -23781,6 +23847,102 @@
    ],
    "raison": "outillage de mesure (fichiers JSON locaux, hors app)",
    "teil": "mab"
+  },
+  {
+   "id": "zwilling.planungsassistentFaktenMelden",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:195"
+   ],
+   "raison": "Befunde des Planungs-Assistenten an den Zwilling melden (relecture intégrale, lot einsatz1)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatSaeen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:87"
+   ],
+   "raison": "Skala-Saat: Prüf-Mitarbeiter und Stundensätze anlegen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatSaeen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:91"
+   ],
+   "raison": "Skala-Saat: Prüf-Baustellen in die Woche einfügen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatSaeen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:114"
+   ],
+   "raison": "Saat: Prüf-Mitarbeiter und Stundensätze anlegen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatSaeen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:121"
+   ],
+   "raison": "Saat: Prüf-Baustelle in die Woche einfügen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatSaeen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:129"
+   ],
+   "raison": "Saat: Prüf-Scheine (SIPO/SAKRA) eintragen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatSaeen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:137"
+   ],
+   "raison": "Saat: Ist-Zeiten der Prüf-Baustelle eintragen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatPurgieren",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:250"
+   ],
+   "raison": "Saat purgieren: Ist-Zeiten entfernen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatPurgieren",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:273"
+   ],
+   "raison": "Saat purgieren: Baustellen-Anhänge kaskadiert löschen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatPurgieren",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:279"
+   ],
+   "raison": "Saat purgieren: Prüf-Baustellen aus den Wochen entfernen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatPurgieren",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:325"
+   ],
+   "raison": "Saat purgieren: Prüf-Scheine entfernen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.saatPurgieren",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:328"
+   ],
+   "raison": "Saat purgieren: Prüf-Mitarbeiter und Stundensätze entfernen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
   }
  ],
  "nonEcritures": [
@@ -25567,13 +25729,130 @@
   "[mab] Plusieurs boutons/écritures sont dans des modules hors part (KraftstoffAnfrage, TransaktionsChat, Teilbelege, ChatSprache, Reaktionen, zeitMeldung) : appels cités côté part + porte du repository, libellés parfois null.",
   "[mab] Quittances de lecture (fil, Dispo rm:true, cloches, canal Sakra) rangées en techniques ; la Lesebestätigung du Schwarzes Brett et l'Unterweisung (signature) sont des gestes métier.",
   "[mab] MaterialMa ouvre l'ancien écran MaterialMaBereich (scan, Rückgabe) et MaterialScan : leurs écritures appartiennent au module material (hors part), non recensées ici.",
-  "[coordinatrice] Relecture intégrale : 6 lots ; 0 gestes et 0 techniques ajoutés pour des écritures que la première dissection n'avait pas citées (teil « lecture »).",
+  "[coordinatrice] Relecture intégrale : 11 lots ; 2 gestes et 12 techniques ajoutés pour des écritures que la première dissection n'avait pas citées (teil « lecture »).",
   "[coordinatrice] Les parts koordination et abwma ont contrôlé leurs fichiers de pure logique (logic.js, sichten.js, regeln, deckung…) par grep d'écriture et non ligne à ligne : aucune écriture n'y a été trouvée, mais la lecture intégrale reste à faire si ABL l'exige.",
   "[coordinatrice] Doublons d'écran assumés : les écritures du Plan MA existent sous ma.* (MaPlan.jsx, ancien écran) et maDesign2.* (Plan palette, écran rendu sous MQ2) — même écriture, deux écrans ; le check-in existe sous maHeute.* et maTeamB1.*.",
   "[coordinatrice] Les setters persistants de App.jsx (setConf, setMsgs, updateWeek, setStammdaten…) sont rangés en techniques « app.mechanik.* » par la part app1 ; les gestes métier qui les appellent (dans les autres parts) citent les mêmes lignes.",
   "[coordinatrice] weiter_extern et schritte_extern nomment des Abläufe/gestes hors périmètre D1 avec des ids DEVINÉS (kraftstoff.*, ln.*, fuhrpark.*, zeitbefund.*, antraege.*…) : ABL les relie aux dissections D2-D5."
  ],
- "bugs": [],
+ "bugs": [
+  {
+   "lot": "abwma2",
+   "text": "src/modules/ma-design/heuteBasis.js:61 — la ligne « Schichten bestätigen » reçoit due « diese Woche » par le groupe quand lage.bestaetigen est absent alors que le compte de repli peut couvrir plus que la semaine (contredit le commentaire P001-6 l.37)."
+  },
+  {
+   "lot": "abwma2",
+   "text": "src/modules/ma-design/WeitereSchichten.jsx:11 — une valeur simplement absente (Treffpunkt, Kunde…) est affichée « nicht gemessen » ; la carte jumelle MaWeitereSchichten.jsx:12 dit « nicht angegeben » : deux cartes concurrentes pour la même donnée, libellés divergents."
+  },
+  {
+   "lot": "bestdurch3",
+   "text": "src/modules/durchfuehrung/repository.js:352 — schichtDatum est passé BRUT (non tagIso) à krankAusDurchfuehrung/krankAusDurchfuehrungZuruecknehmen et dans l'id/texte de la cloche Verwaltung ; si l'appelant passe un objet Date (cas que tagIso l.129 existe pour couvrir), l'id devient « Mon Aug 03 2026 … » et la Krankmeldung est cherchée sur un jour illisible. Même défaut, moindre, dans le ref du Verlauf l.344."
+  },
+  {
+   "lot": "bestdurch3",
+   "text": "src/modules/durchfuehrung/repository.js:575 — le geste de masse alleDurchgefuehrt dément un « nicht durchgeführt — krank » sans retirer sa Krankmeldung krank-df ni prévenir la Verwaltung (logique l.352 absente) : la règle n'existe que dans setzen, contraire à la doctrine S-072 du fichier."
+  },
+  {
+   "lot": "bestdurch3",
+   "text": "src/modules/durchfuehrung/repository.js:587 — alleDurchgefuehrt ne teste pas le cadenas « Kontrolle abgeschlossen » (cadenasZu, l.646) : il réécrit ✗→✓ (paie) sous une Kontrolle close ; dette avouée l.641."
+  },
+  {
+   "lot": "bestdurch3",
+   "text": "src/modules/durchfuehrung/repository.js:384 — les cloches, la note (l.426) et la cascade conducteur (l.438) utilisent `maId` du paramètre, alors que les retraits (l.495/499) utilisent maIdEintrag : un appel sans maId mais avec maId déjà rangé écrit le constat négatif sans prévenir le MA ni le noter."
+  },
+  {
+   "lot": "bestdurch3",
+   "text": "src/modules/durchfuehrung/repository.js:352 — deux cloches Verwaltung possibles pour le même retour à offen (krank_aus_durchfuehrung si storno refusé ET krank_aus_durchfuehrung_zurueck via krankZurueckMelden) quand les deux interrupteurs sont EIN."
+  },
+  {
+   "lot": "bestdurch3",
+   "text": "src/modules/durchfuehrung/repository.js:103 — les profils teamleiter et lohn écrivent la Durchführung (roles.js:1106) mais pas la Fahrgemeinschaft : la cascade fahrerAusgefallen est refusée pour eux (kaskadeRefus.js:25 le reconnaît) — le transport reste faux."
+  },
+  {
+   "lot": "bestdurch3",
+   "text": "src/modules/durchfuehrung/sucheQuellen.js:22 — `{...label}` avec status:undefined écrase la fonction par défaut et L.status(…) plante."
+  },
+  {
+   "lot": "dispoteam1",
+   "text": "src/modules/dispoteam/components/DispoTeamKopf.jsx:40 — avec `go` défini (cas normal), l'écouteur OEFFNEN_EREIGNIS fait go(TEAM_KOPF) et jette e.detail.email : un clic sur un collègue (DispoTeamLeiste.jsx:45, dispoTeamOeffnen(k.email)) ou une cloche n'ouvre pas la conversation visée, seulement l'écran Team."
+  },
+  {
+   "lot": "dispoteam1",
+   "text": "src/modules/dispoteam/components/DispoTeamKopf.jsx:80 — la garde ansichtenVon(drole).includes(TEAM_KOPF) n'intervient qu'après les hooks : présence Realtime (l. 29), écriture zustellen (l. 58-64) et gruppeLaden (l. 73) tournent aussi pour un profil sans vue Team."
+  },
+  {
+   "lot": "dispoteam1",
+   "text": "src/modules/dispoteam/components/DispoGruppe.jsx:79 — audioSenden ne vérifie ni ne pose le verrou `busy` : un envoi audio et un envoi texte peuvent partir en parallèle avec la même citation `zitat`."
+  },
+  {
+   "lot": "dispoteam1",
+   "text": "src/modules/dispoteam/components/DispoTeamPanel.jsx:482 — « Als Aufgabe übernehmen » : todoSpeichern (l. 482) puis aufgabeVermerken (l. 483) sans transaction ni id stable ; si la seconde écriture échoue, le bouton reste affiché et un nouveau clic crée une tâche Koordination en double."
+  },
+  {
+   "lot": "dispoteam1",
+   "text": "src/modules/dispoteam/components/DispoTeamPanel.jsx:652 — reaktionenGesehenMerken (écriture stockage local) appelé à l'intérieur de l'updater de setGesehen : effet de bord dans une fonction censée être pure (double exécution en StrictMode)."
+  },
+  {
+   "lot": "einsatz1",
+   "text": "src/lib/befehle.metier.js:102 — rechte.fehler sans overrides pour fahrgemeinschaft/unterkunft(l.168)/nachtrag(l.221-222)/kosten(l.276)/entscheidung(l.334) : une surcharge Stammdaten › Schreibrechte accordée à l'écran est refusée par la commande (ou l'inverse), contrairement à schichtAendern/materialAusgeben qui la transmettent."
+  },
+  {
+   "lot": "einsatz1",
+   "text": "src/lib/befehle.metier.js:123 — tankAnfrageEinreichen déclare rechte=OHNE : aucune vérification que le demandeur demande pour LUI-MÊME (anfrage.maId n'est pas comparé à l'acteur) ; n'importe quel profil peut déposer une demande au nom d'un autre Mitarbeiter."
+  },
+  {
+   "lot": "einsatz1",
+   "text": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:222 — ablehnen() n'est gardé ni par nurLesen ni par tapSperre : le bouton « Nicht vorschlagen » (l.370) reste actif en lecture seule et peut écrire le refus d'une proposition chez l'appelant."
+  },
+  {
+   "lot": "einsatz2",
+   "text": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:250 — purgieren écrit setIst(istOhneSaat(ist, …)) avec l'`ist` capturé à l'entrée, APRÈS les awaits unterkunft liste/loeschen : le correctif S125-7 (istJetzt.current, l.63) n'est appliqué qu'au semis ; une heure réelle saisie pendant la purge est écrasée."
+  },
+  {
+   "lot": "einsatz2",
+   "text": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:328 — setStammdaten(stammdatenOhneSaat(data.stammdaten)) après une douzaine d'awaits réseau : Stammdaten périmées réécrites (même classe que S125-7) ; de même l.87/l.114 avant awaits sont sûrs, mais pas l.328."
+  },
+  {
+   "lot": "einsatz2",
+   "text": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:279 — updateWeek(i, …) prend l'index de `alleWeeks` ; en repli `[week]` (data.weeks absent) l'index vaut 0 et non `wi` : la purge filtrerait les blocs de la mauvaise semaine."
+  },
+  {
+   "lot": "einsatz2",
+   "text": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:122 — neuBi = week.blocks.length lu sur la prop avant la mutation d'updateWeek : si la semaine a reçu un bloc entre-temps, les Ist-Zeiten du semis (l.137) visent un autre Kasten."
+  },
+  {
+   "lot": "einsatz2",
+   "text": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:56 — le commentaire affirme que setQualis/setIst de l'hôte refusent une fonction de mise à jour, or src/legacy/App.jsx:1984 (setQualis) accepte `typeof v === \"function\"` : commentaire périmé, le correctif par relecture de ref pourrait être un updater."
+  },
+  {
+   "lot": "einsatz2",
+   "text": "src/modules/einsatzsteuerung/components/WochePruefen.jsx:33 — tt(e.posten === 1 ? \"Posten offen\" : \"Posten offen\") : branches identiques."
+  },
+  {
+   "lot": "einsatz2",
+   "text": "src/modules/einsatzsteuerung/ersatzListe.js:77 — `fuer` compte les remplacés par nom en minuscules alors que `leute` compte par maId : deux homonymes remplacés n'en font qu'un."
+  },
+  {
+   "lot": "einsatz2",
+   "text": "src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx:51 — onClick async sans try/catch (idem l.129) : un rejet de medizinVorab ou du calcul n'affiche rien et reste une promesse non gérée."
+  },
+  {
+   "lot": "einsatz2",
+   "text": "src/modules/einsatzsteuerung/entferntMaId.js:15 — schalterAn importé de data/backendFlag.js alors qu'entferntWieder.js:23 et kastenFluss1121.js:12 lisent lib/schalterKarte.js : deux sources pour les interrupteurs read_from du même module (à vérifier si équivalentes)."
+  },
+  {
+   "lot": "einsatz4",
+   "text": "src/modules/einsatzsteuerung/planSenden.js:898 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client)."
+  },
+  {
+   "lot": "einsatz4",
+   "text": "src/modules/einsatzsteuerung/planSenden.js:576 — waSchluesselSchreibbar.aktuell compare D.stand.am brut par chaîne (am > t) au lieu de planAm/amVergleich : le tampon d'une saisie MA ou un format différent fait juger « changée » une cellule à jour (incohérent avec HF5 l.451 et la Lage l.411-412)."
+  },
+  {
+   "lot": "einsatz4",
+   "text": "src/modules/einsatzsteuerung/planSenden.js:882 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque."
+  }
+ ],
  "lecture": {
   "registre": "docs/ablaeufe-1216/dissection/registre-lecture.json",
   "perimetre": "docs/ablaeufe-1216/dissection/perimetre-d1.txt",

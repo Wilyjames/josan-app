@@ -1,0 +1,157 @@
+{
+ "lot": "einsatz3",
+ "fichiers": {
+  "src/modules/einsatzsteuerung/maHeuteKarte.js": {
+   "lignes": 109,
+   "tranches": [
+    [
+     1,
+     110,
+     "MSK.A, côté écriture de la carte « Heute » du MA (importée seulement par App.jsx). Définit MA_HEUTE_KEY='josan:ma:heute', heuteKarteBauen (pure : konto+tag obligatoires, ligne du jour + prochaine), les interrupteurs ma:heute_karte et ma:heute_karte_lesung (heuteKarteSchalterLesen exige les deux à true), heuteKarteAn. ÉCRITURE l.107 : localStorage.setItem('josan:ma:heute', JSON) par heuteKarteSchreiben, seulement si schalter===true ; profil mitarbeiter (appareil), aucune garde de droit (donnée locale). Pas de signal. Pas de bug ; la ligne citée dans D1 est la 106 (garde) et non la 107 (setItem), décalage d'une ligne."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/meineSchicht.js": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "D3/mi-6 : à qui est cette Schicht. ficheMehrdeutig (deux fiches au même nom sans maId qui tranche), istMeineSchicht (maId cellule vs id fiche d'abord, sinon gleicherName), meineFiche (maId de session d'abord ; si l'interrupteur mae:fiche_mehrdeutig_streng est allumé et le nom ambigu → null ; sinon maByName = premier homonyme). Lecture pure, aucune écriture, aucun signal, profil mitarbeiter (MaPlan). Remarque : à AUS (défaut) le second homonyme sans maId voit encore les Schichten du premier (fuite connue, assumée)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/nachVersandStreng.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "M2 : lecture de l'interrupteur serveur schicht:nach_versand_streng (valeur exacte 'an'). Définit NACH_VERSAND_TEXT (texte du refus serveur 42501), nachVersandStrengAn (try/catch → false) et nachVersandNurLesen(week,e) = streng && week.nurLesenIds contient e.id. Logique pure, aucune écriture, aucun signal ; profil mitarbeiter (barre de réponse du Plan MA, befehle bestaetigung). Pas de bug vu."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/nachweisAnker.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "S1 : liste figée NACHWEIS_ANKER des ancres data-anker fixes du NachweisPanel (nw, nw-kasten, nw-material(-tbl), nw-team(-tbl), nw-meldung(-bem), nw-vorschau*), séparée du composant pour react-refresh ; historique Wortlaut 293 des ancres retirées. Constantes seules, aucune écriture, aucun profil, aucun signal, pas de bug."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/nachweisSperre1213.js": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     80,
+     "Z1/N3 : garde d'envoi du plan pour Nachweis échu (interrupteur business:nachweis_abgelaufen_sperre_1213, AUS → KEIN). abgelaufeneEinsaetze (pure, expiredCerts au jour de la Schicht, maId d'abord sinon nom) ; nachweisSperre lit sGet('state:qualis') (lecture), registre illisible → toast warn et rien bloqué ; GF (drole chefin|master, GF_PROFILE l.26, garde locale) : boîte 'Mit Begründung senden' avec motif obligatoire → ÉCRITURE l.71 logEreignis aktion 'plan.nachweis_abgelaufen_freigegeben' (Verlauf, domaine planung) ; hors GF ou sans motif → toast 'Nicht gesendet — Nachweis abgelaufen' et gesperrt(e). Profil einsatzleiter/chefin. D1 cite l.71. Doute : rolle: a.drole est lu sans garde sur a (mais a est non nul si gf)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/namen.js": {
+   "lignes": 150,
+   "tranches": [
+    [
+     1,
+     150,
+     "W3/W7/EXT-15 : liste de noms des Stammdaten pour les champs de choix. codesVon (fonctions effectives via verwaltung funktionenWirksam, paires dépliées), fuerFunktionMarkieren (Helfer = tout le monde passt ; sinon passt/hinweis 'nicht für diese Funktion eingetragen' / 'noch nicht eingeordnet', rien retiré), namenEintraege (exclut Büro sauf mitBuero), namenVorschlaege, namenAufloesen (mitBuero:true), texteEintraege (Kunde/Material dédoublonnés). Pure, aucune écriture, aucun signal ; profil einsatzleiter (planification). Pas de bug ; les numéros de ligne App.jsx cités en commentaire (4565, 8279…) sont sûrement périmés."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/logic.js": {
+   "lignes": 5462,
+   "tranches": [
+    [
+     1,
+     200,
+     "En-tête du module 360° (logique pure, ni réseau ni KV ni React) et imports (tagMarken, format, abwesenheit/regeln, verwaltung maPlanbar, funktionen, unterkunft, notation, planungsAssistent, lohn maByName/rateFor, geoNaehe, woche weekEinsaetze, schalterKarte, befaehigungen, fahrzeugTuevHinweis). Définit ID_FELD/NAMENSFELDER, maSuchen (tous les homonymes), istNamensPraefix (n°423, nom complet exact ≠ frappe en cours), maNachId, idFuerName (id seulement si nom unique), unterscheider (commune, téléphone retiré), namensListe (discriminant unique ' · ' commune → rang → id, belegt prérempli), eintragFuerWert. Aucune écriture, aucun signal, aucun droit lu ; profil einsatzleiter (liste de noms du plan)."
+    ],
+    [
+     201,
+     430,
+     "namensPatch (patch {gemeldet|abgerechnet, maId|abMaId} : vider efface l'id, entrée de liste → id sûr, sinon idFuerName), personDerZelle (quelle id/name/unbekannt + grund 'Mitarbeiter nicht mehr vorhanden' / 'Kein Mitarbeiter mit diesem Namen' / 'Mehrere Mitarbeiter…'), zellenMaId ; U0.2 : SPERRE (dokument/abwesend/schulung/nicht_verfuegbar/unbekannt/kein_datum), UNBEKANNT_TEXT, KEIN_DATUM_TEXT 'Bitte Datum wählen.', imZeitraum, isoVon (ISO pris tel quel), abwesenheitAm (index par id ET par nom, départage par ordre source ; balayage urlaub/krank/abwesend en vigueur, id d'abord), schulungAm (nominative puis Gruppenschulung). Pur : pas d'écriture (namensPatch ne fait que construire le patch). Doute : la voie indexée d'abwesenheitAm ne refiltre ni le typ ni abwesenheitInKraft — elle dépend de planungsKontext pour l'avoir fait."
+    ],
+    [
+     431,
+     660,
+     "P026-1 : interrupteur tuer_nachtschicht_ende (nachtEndeAn, kontext.nachtEnde prioritaire). darfEingeplantWerden = LA porte couche A : refus UNBEKANNT si nom inconnu et effectif chargé, KEIN_DATUM si date illisible, puis Abwesenheit (Krank/Abwesend/Urlaub genehmigt), Schulung, verfuegbarkeit 'nein', documents via maPlanbar au jour de la Schicht (et au jour de fin si Nacht + interrupteur), fonction + Zweitfunktion, sans fonction = Helfer. sperrPraedikat, sperrText (motifs formatés à midi local, 'nicht planbar als' + sigles). Début U0.3 : LAGE (gemessen/berechnet/geschaetzt/unbekannt), LAGE_RANG, darfRanken. Pur, aucune écriture ni signal ; la porte sert l'écran et setP (einsatzleiter). Remarque : sans date lisible maPlanbar est jugé à new Date() (aujourd'hui), sans effet car KEIN_DATUM refuse déjà."
+    ],
+    [
+     661,
+     900,
+     "U0.3 suite : posten (inconnu forcé à betrag null, chaîne vide/booléen ≠ 0), summe (betrag null si rien de connu, lage = plus faible, vollstaendig, vergleichbar), lageText ('ca.', 'ohne … — motif'). E1 U1.1 : expiredCerts (Scheine échus au jour, id d'abord puis slug(nom), option nurId, Schein renouvelé du même nom ignoré), EBENE A/B/D, HINWEIS (arbzg, ruhezeit, zertifikat, kein_bett, keine_adresse, person_unklar, keine_entfernung, qualis_ungelesen, doppelt_eingeplant, fahrer_fuehrerschein, fahrzeug_tuev), interrupteurs planung:fahrer_fuehrerschein_warnung_1130 et planung:fahrzeug_tuev_warnung_1130 (AUS), REPARATUR (textes de réparation), doppelSchluessel, doppelteAmTag (comptage des doubles par jour), item, début de befund. Pur, aucune écriture ni signal ; profil einsatzleiter (Befund du plan)."
+    ],
+    [
+     901,
+     1120,
+     "Corps de befund(kontext, entwurf) : par poste, personne résolue (U0.1) → D PERSON_UNKLAR ; A = motifs de darfEingeplantWerden (fonction + Zweitfunktion) ; B : DOPPELT 'Am selben Tag mehrfach eingeplant', ArbZG/Ruhezeit (clé par nom, tus si homonymes), Zertifikat via expiredCerts (nurId pour homonymes résolus par id), permis du Fahrer échu et TÜV du véhicule (cases auto, interrupteurs AUS), KEIN_BETT si maBedarfStufe='bedarf' et pas d'Unterkunft (id puis nom hors homonyme) ; D : KEINE_ADRESSE, KEINE_ENTFERNUNG (planungsDistanz, compte par Schicht), QUALIS_UNGELESEN ; dédoublonnage einmal() par ebene|code|wer|texte ; erlaubt = couche A vide. Pur, aucune écriture, aucun signal. Remarque : 'void iso' résiduel ; planungsDistanz/MATRIX_ART sont utilisés avant leur définition plus bas (fonctionne car appel différé)."
+    ],
+    [
+     1121,
+     1350,
+     "U1.2 planungsKontext(roh) : contexte gelé (Object.freeze) avec index abw (par id, typ urlaub/krank/abwesend en vigueur), abwName (sans id, par nom), sch (Schulungen nominatives) ; qualis null = non lu, stunden/stundenLage, distanzMatrix, fuehrerscheine, fahrzeuge, fahrzeugZuordnungen. wochenBefund (befund de chaque jour planifié de chaque bloc, doppelteAmTag mémoïsé par jour, adresse du bloc). dayDateVon (ISO nu construit en local, horodatage via new Date). U1.3 EBENE_TITEL ('Nicht möglich'/'Hinweise'/'Datenlage'), befundAnsicht (sections groupées par personne). U1.4 qualitaetsZeilen (compte des Schichten par code|texte, tri A>B>D). Pur, aucune écriture, aucun signal ; profil einsatzleiter. L'index confirme le filtre attendu par abwesenheitAm (doute de 201-430 levé)."
+    ],
+    [
+     1351,
+     1580,
+     "U1.5 meineAngaben(kontext, ma) : écran 'Meine Angaben' du MA — Scheine (id ou slug, tus si nom partagé ou registre non lu), absences validées (id d'abord, nom seulement si non partagé), adresse, luecken (PERSON_UNKLAR, KEINE_ADRESSE, ZERTIFIKAT sauf renouvelé, QUALIS_UNGELESEN non compté), verfuegbarTage à venir ('plus'/'nein'), heures lues (null = unbekannt). E2 U2.1 scoreBeitraege : contributions nommées du score (willArbeiten, Schein, Nähe via naeheStufe, Leistungsnote via zuverlaessigkeitFuer, Stundensatz rateFor au jour, minutes mois/semaine plafonnées, zertifikat, arbzg, bereitsGeplant). Pur, aucune écriture ni signal ; profils mitarbeiter (Meine Angaben) et einsatzleiter (assistant). Remarque : scoreBeitraege résout la personne par maByName (premier homonyme) — taux, note et Scheine d'un homonyme peuvent être prêtés à l'autre."
+    ],
+    [
+     1581,
+     1820,
+     "Fin de scoreBeitraege (gesamt). U2.2 : NOTE_GEWICHT_PRO_PUNKT 0,4, ALT_BEWERTUNG_STICHTAG/LABEL 'alte Bewertung (bis 14.08.2026)', notenBeitrag (absente = 100). U2.3 : ABDECKUNG_SCHWELLE 0,5, ABDECKUNG_AUS_TEXT 'Zuverlässigkeit nicht berücksichtigt', median, zuverlaessigkeitsDimension (éteinte sous 50 % de couverture, inconnu = médiane). U2.4 bascheVergleich (ancien ★×8 vs nouveau 0–100×0,4, platzwechsel, alteNotenGesetzt). leereZelle/leereZeile (cellule vide avec maId/abMaId/zweitfunktion), zeileSichtbarAmTag (poste fraîchement ouvert visible). Début de l'en-tête S33 (branche Wochenplan de l'Austritt). Pur : aucune écriture ni signal ; profil einsatzleiter/chefin (assistant, plan)."
+    ],
+    [
+     1821,
+     2060,
+     "S33 : AUSTRITT_PLAN_GRUND 'Mitarbeiter wurde aus dem Datencenter entfernt', austrittSchichten(weeks,{name,maId,stichtag,gesperrt}) — cases après le Stichtag à vider (gemeldet ET abgerechnet, id d'abord, nom si case sans id), jour du départ et avant = behalten, mois clos = gesperrt ; austrittZelleLeeren(week,…) MUTE EN PLACE la semaine dépliée (gemeldet/maId, abgerechnet/abMaId, auto si personne effective) — l'écriture persistante est faite par l'updater appelant (App.jsx, Austritt Datencenter, profil verwaltung/chefin), pas ici. S34 : austrittOffeneZusagen (cases gardées non confirmées via weekEinsaetze.unbestaetigt), stummeLohnzeilen (par namensSchluessel : nombre et minutes des Schichten non confirmées, aucun euro). Pas de signal. Incohérence : le commentaire ③ dit que 'abgerechnet ne se touche pas' puis la révision du 07.10 le vide après Stichtag — le texte de tête est contradictoire."
+    ],
+    [
+     2061,
+     2300,
+     "E3 U3.1 : Fall à clé dérivée stable. FALL_ART (abwesenheit, unterkunft), FALL_STATUS (offen/uebernommen/geloest/hinfaellig), schluesselTeil (normalisation minimale, ':' → '-'), fallSchluessel 'fall:<art>:<baustelle>:<datum>' (vide si segment manque), schluesselKonflikt (deux libellés sous une clé), fallAnlegen (id = clé, betroffene = ids dédoublonnés, antwort = fil), fallEinordnen (pas de second cas, fusion des betroffene, statut gardé), istFallStatus. U3.2 : FAKT (besteht/weg/unklar), unterkunftFakt (tous les betroffene logés via maUnterkunftAm → weg), FALL_FAKT_PRUEFER (abwesenheit volontairement absent), fallFakt. Pur : construit des valeurs, l'écriture du stock est faite par l'appelant ; aucun signal ; profils einsatzleiter/unterkunft."
+    ],
+    [
+     2301,
+     2540,
+     "U3.2 suite : schichtLageDesFalls (da/weg/unbekannt via aktiveSchichten), gegenstandslos, FALL_GRUND (gegenstandslos/fakt_weg/wieder_da) et textes allemands, fallGrundText, faelleAbgleichen (recalcul des statuts depuis les faits : hinfaellig si Schicht disparue, geloest si fait parti, rouvert si fait revient sauf uebernommen, hinfaellig → offen si Schicht revenue ; aenderungen avec motif ; kontext null toléré), jugeableArten. U3.3 : ESKALATION (ruhig/erinnerung/dringend/alarm), ESKALATION_TAGE 2/5/10, tageZwischen, fristAusSchicht (échéance depuis la date de Schicht, n°154), fristUeberschritten, eskalation (depuis seitTag), fallLebt, vorschlagKeyVon 'aufgabe:<clé>', début d'aufgabenVorschlaege. Pur ; aucune écriture (l'estampille 'seit' est rendue à l'appelant pour persistance), aucun signal. Note : défaut n°154 d'autoTodos (échéance glissante) nommé mais non corrigé ici."
+    ],
+    [
+     2541,
+     2780,
+     "Fin d'aufgabenVorschlaege (propositions issues des cas vivants, besitzer vide, frist depuis la Schicht, ueberfaellig, seitTag = première vue sinon aujourd'hui, mémoire 'seit' rendue à repersister), vorschlagUebernehmen (refus 'kein_besitzer' si nom vide). U3.4 fallBeantworten (réponse ajoutée au fil antwort avec bereich/wer/text/am/vomZielbereich, statut jamais touché ; refus kein_fall/kein_absender/kein_text), letzteAntwort, beantwortetAberOffen. E4 U4.1 : MATRIX_ART (ma_bau/bau_bau), GEO_PAUSE_MS 1100, distanzSchluessel 'dist:<art>:<von>:<nach>' (bau_bau trié), distanzEintrag (km arrondi, 0 refusé pour chaîne vide/booléen, grund/endgueltig transmis), matrixLesen (absent = unbekannt, jamais 0), matrixSchreiben (rend une NOUVELLE matrice, pas de persistance ici), début de fehlendeStrecken. Pur, aucune écriture persistante, aucun signal ; profils einsatzleiter/unterkunft/kraftstoff (distances)."
+    ],
+    [
+     2781,
+     3020,
+     "Fin de fehlendeStrecken (file des trajets manquants : case tranchée si km connu ou endgueltig ; MA×Baustelle depuis start/adresse, Baustelle×Baustelle sans A→A). darfGeoAufrufen (rythme sans horloge cachée). U4.2 : distanzSchluesselTeile (relit exactement 4 segments), zeilenAusMatrix (lignes pour l'écran DistanzKorrektur, filtre des deux côtés), matrixInvalidieren (retire seulement les cases touchant l'adresse normalisée, clés illisibles gardées), adresseGeaendert, adresseAktualisieren. U4.3 en-tête : DISTANZ_QUELLE (route/manuell/luftlinie), DISTANZ_LAGE (gemessen/berechnet/geschaetzt), distanzLage (inconnu = unbekannt), DISTANZ_GRUND (adresse_fehlt/nicht_berechnet/nicht_ermittelbar). Pur : valeurs rendues, l'écriture du store de matrice se fait ailleurs ; aucun signal ni droit."
+    ],
+    [
+     3021,
+     3260,
+     "DISTANZ_TEXT ('Adresse fehlt'/'wird berechnet'/'nicht ermittelbar'), planungsDistanz (lecture synchrone de la matrice : adresse_fehlt, nicht_berechnet ou nicht_ermittelbar si endgueltig, sinon km + rankfaehig via darfRanken), distanzAnzeige ('geschätzt' marqué), streckenSumme (summe de posten). E5 U5.1 : KOSTEN_ART (lohn/fahrzeug/unterkunft/vma/kraftstoff), KOSTEN_LABEL, KOSTEN_REIHENFOLGE, MOTIV_STANDARD (motifs allemands des briques absentes), schichtKosten (assemble les briques fournies, montant vide = unbekannt), KOSTEN_GETEILT, jeKopf (fahrzeug et kraftstoff divisés par têtes). U5.2 en-tête : VERBRAUCH_QUELLE/LAGE/GRUND. Pur : aucun calcul de paie ici (les montants viennent de l'appelant), aucune écriture, aucun signal ; profils einsatzleiter/kraftstoff/fuhrpark."
+    ],
+    [
+     3261,
+     3500,
+     "verbrauchJe100 (descente gemessen liter/km → norme du véhicule → moyenne maison geschaetzt, sinon inconnu), kraftstoffKosten (poste carburant : km/consommation/prix vides = unbekannt avec motif, lage = maillon le plus faible, motif nommé si geschaetzt), verbrauchAbweichung (réel contre la norme du véhicule seulement). U5.3 fahrtKostenTeilen (part par occupant, jamais division par 1 si occupants inconnus : 'Insassen unbekannt — Kosten werden niemandem zugerechnet' ; centime d'arrondi non attribué, décision en attente du propriétaire), fahrtPosten (poste au nom du trajet). U5.4 kostenText, kostenZeilen. E6 U6.1 en-tête (simulation = liste d'actions avec vorher), AKTION_ART (zuweisen/entfernen/funktion). Pur, aucune écriture ni signal ; profils kraftstoff/einsatzleiter. Remarque : km = 0 donne un coût carburant 0 avec lage réelle (distanzEintrag accepte 0 numérique)."
+    ],
+    [
+     3501,
+     3740,
+     "U6.1 aktion (action nommant exactement bi/pi/tag entiers, wert, vorher ; refus des indices non entiers S129-7), zellSchluessel, simulationAnlegen (actions dédoublonnées par cellule, nom et fonction séparés, vorher de la première gardé, angelegtAm/gueltigBis/wer), aktionNochGueltig (zelle_geaendert), betroffeneZellen, simulationAbgelaufen. U6.2 UEBERNAHME (anwendbar/veraltet/gesperrt/ungueltig), aktionVerdikt (lesen + porte tuer, entfernen jamais bloqué), uebernahmePlan (quatre listes), uebernahmeBericht ('übernommen'/'inzwischen geändert'/'nicht mehr möglich'/'ungültig'). U6.3 SIMULATION_VERBOTEN, SIMULATION_FAEHIGKEITEN [lesen, tuer], simulationMarkieren ('SIMULATION', 'niemand wurde benachrichtigt'), nurLesefaehigkeiten. Pur : la simulation ne peut ni écrire ni notifier (structurel) ; profil einsatzleiter."
+    ],
+    [
+     3741,
+     3980,
+     "U6.4 AENDERUNG (hinzugefuegt/entfernt/funktion_geaendert) et textes 'Neue Schicht zugewiesen'/'Schicht entfernt'/'Funktion geändert', aenderungText, betroffenePersonen (le partant aussi prévenu), benachrichtigungenBuendeln (une entrée par personne, seulement les actions applicables, triées par jour), benachrichtigungText. U6.5 en-tête + début de zellenEntscheidung({zelle, feld, wert, stammdaten, tuer, funktion, zweitfunktion, nurLesen}) : décision d'écriture d'une cellule sans effet ; champ fonction/zweitfunktion (paire dépliée, seconde ≠ première, la porte juge la paire si la cellule a déjà quelqu'un) ; champ nom via namensPatch, et écrire 'gemeldet' recopie dans 'abgerechnet' si vide ou identique à l'ancien. Pur : les écritures réelles (setP/updateWeek, cloches) restent dans App.jsx ; profil einsatzleiter (DISPO_PLAN_SCHREIBT côté appelant). Remarque : les bündel regroupent par NOM (wer), pas par maId — deux homonymes reçoivent un seul paquet."
+    ]
+   ]
+  }
+ },
+ "manques": [],
+ "bugs": []
+}

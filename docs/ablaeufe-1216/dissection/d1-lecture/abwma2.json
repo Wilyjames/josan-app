@@ -1,0 +1,322 @@
+{
+ "lot": "abwma2",
+ "fichiers": {
+  "src/modules/ma-design/MaKopfTor.jsx": {
+   "lignes": 154,
+   "tranches": [
+    [
+     1,
+     84,
+     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA)."
+    ],
+    [
+     85,
+     154,
+     "Composant MaKopfTor : états locaux (ns, menu, lageBlatt, standBlatt), calcul de phase via heuteSchichten/heuteHauptSchicht, effet de lecture « Nicht stören » (sauté sous nurLesen/viewAs), effet glockePalette(glockeWer) à 0/4/10 s (écrit des avis démo seulement en monde palette DEV, voir paletteKopf.js:29), kopfMenuSetzen, paletteWeltMarkieren, écoute de l'événement MZ_OEFFNEN. Rendu : TeamRestZaehler sous interrupteur, header .mx-top (date/KW ou EntlastenMaGruss, salut prénom, cloche NotificationBell reprise de l'ancien header si saatBereit, bouton avatar « Menü »), feuilles Sheet du menu, de « Deine Lage » et de « Mein Stand ». Pas d'écriture propre au composant ; signal : la cloche est seulement réaffichée. Petite incohérence : glockeWer est recalculé à chaque rendu mais l'effet ne dépend que de werId (eslint-disable)."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaLage.jsx": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Carte repliable « Deine Lage · Heute, 7 und 30 Tage » à l'habit palette : composant Horizont (comptes Schichten/offen/Kompass/Vorschau, jusqu'à 3 points Kompass et 3 Nachweise expirants, « +n »), helper deDatum, et MaLage par défaut qui liste les dimensions mesurées (bouton lage-ma-dimension-oeffnen → onDimension(id)) et regroupe les raisons « nicht gemessen ». Pur rendu, aucune écriture, aucune garde de droit (profil mitarbeiter), aucun signal. Le +mehr ne compte que les points Kompass, pas les Nachweise au-delà de 3 (troncature silencieuse)."
+    ]
+   ]
+  },
+  "src/modules/ma-design/MaWeitereSchichten.jsx": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Carte « Weitere Schichten heute » (palette) : composant Wert (« nicht angegeben »), Kopf (Kopfpunkte « Noch offen vor der Schicht », stumm = « Nicht gemessen ») et MaWeitereSchichten qui rend une <article> par autre Schicht du jour avec Baustelle, heure, Treffpunkt, Funktion/Zweitfunktion, Kunde, A-Nr. Lecture seule, aucune écriture ni signal, profil mitarbeiter. Doublon fonctionnel avec WeitereSchichten.jsx (deux implémentations de la même carte, libellés et ancres différents)."
+    ]
+   ]
+  },
+  "src/modules/ma-design/WeitereSchichten.jsx": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     58,
+     "Deuxième implémentation de la carte des autres Schichten de la Mappe : fonction pure weitereSchichten(mappe, ms) qui exclut la Schicht déjà montrée (par identité ou einsatz.id), composant Kopf (Kopfpunkte, stumm/leer) et WeitereSchichtenKarte (une <details> par Schicht, compteur de Kopfpunkte, faits Treffpunkt/Funktion/Kunde/A-Nr. ; valeur vide affichée « nicht gemessen »). Aucune écriture, aucun droit, aucun signal. Incohérence : une donnée absente (Treffpunkt vide) est dite « nicht gemessen » ici alors que MaWeitereSchichten dit « nicht angegeben »."
+    ]
+   ]
+  },
+  "src/modules/ma-design/deineLageQuelle.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Petit registre module-level : variable quelle et fonctions deineLageSetzen(q) (garde seulement si q.lage) et deineLageQuelle(). Pont mémoire entre MaHeuteTor et le menu de l'en-tête ; aucune écriture persistante, aucun profil, aucun signal. État global de module : survit au changement d'utilisateur tant que MaHeuteTor ne le remet pas à null."
+    ]
+   ]
+  },
+  "src/modules/ma-design/heuteAntraege.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "Définit heuteAntraegeLesen = sGet(\"state:antraege\", []) : simple LECTURE de la clé kv state:antraege pour masquer la Schicht d'un jour d'absence accordée (AUDIT2 A2-ma-15). Aucune écriture, aucun profil propre, aucun signal ; contourne TanStack volontairement."
+    ]
+   ]
+  },
+  "src/modules/ma-design/heuteBasis.js": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     64,
+     "Construit la liste « à faire » de Heute : bsKurz (code BS-xxx), tagDatum, lnReihenfolge (LN refusés d'abord puis plus récents) et heuteBasis() qui empile les lignes bestaetigen (Schicht(en) bestätigen, compte toutes semaines ou horizon woche, « davon geändert »), unterschreiben (ZU_ART.UNTERSCHREIBEN), ln (Leistungsnachweis offen, ouvre la Schicht via onSchicht), Kompass du jour (3 max) et nachweise (Nachweis erneuern → onDimension(\"vorschau\")), puis groupes/due. Fonction pure, aucune écriture, profil mitarbeiter. Incohérence : la ligne bestaetigen porte due « ab heute » si lage.bestaetigen, sinon le groupe impose « diese Woche » alors que le commentaire P001-6 dit « jamais diese Woche » — vrai seulement si alle existe."
+    ]
+   ]
+  },
+  "src/modules/ma-design/heuteSchalter.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Définit les bascules de repli lues dans localStorage : HEUTE_SCHALTER « ma.heute » → heuteAlt(), KOPF_SCHALTER « ma.kopf » → kopfAlt(), avec try/catch. Lecture seule (aucun setItem ici), aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-design/icons.jsx": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "Table IC des tracés SVG copiés de la maquette (heute, plan, stunden, team, tank, material, bell, pin, check, pen, …, archive, tool) et composant Ic({n,c}) qui injecte le tracé par dangerouslySetInnerHTML (contenu constant, pas de donnée utilisateur). Aucune écriture, aucun profil, aucun signal. Coexiste avec un autre Ic exporté par MaHeute.jsx (importé par MaKopfTor) : deux sources d'icônes."
+    ]
+   ]
+  },
+  "src/modules/ma-design/josanOeffnen.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Fonctions DOM josanFeldOeffnen (cherche [data-anker=assistent.feld], pose data-mx-offen, défile, met le focus) et josanUeberKnopf (clique le bouton caché josan-knopf puis réessaie l'ouverture du champ jusqu'à 60 frames). Pas d'écriture de données, seulement des attributs DOM ; profil mitarbeiter (menu avatar « Frag Josan ») ; aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-design/kopfLogik.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Logique pure de l'en-tête MA : kopfGruss (Gute Arbeit après la Schicht, sinon selon l'heure), initialen (chiffres de « MA-13 » ou initiales par caractère entier), TITEL/kopfTitel par onglet (chat → Team), offeneUebergaben (Übergaben matériel encore en route pour moi via uebergabeNochUnterwegs), kopfOhneKw, nichtStoerenAbfrage (aucune lecture sous alt/nurLesen) et grussVorname (rejette identifiants, chiffres, @). Aucune écriture, aucun signal. offeneUebergaben compare aussi par nom en minuscules : deux homonymes se verraient la pastille de l'autre."
+    ]
+   ]
+  },
+  "src/modules/ma-design/kopfMenu.js": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "Registre de module oeffner : kopfMenuSetzen(f) enregistre l'ouvreur du menu de l'en-tête et rend un nettoyeur conditionnel, kopfMenuOeffnen() l'appelle (utilisé par le panneau bureau « MA-13 · Profil »). Aucune écriture persistante, aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-design/ma-stil.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Fichier d'effet de bord : commentaire sur le style commun de l'app MA puis import des feuilles ma-shell.css et ma-responsiv.css. Aucune logique, aucune écriture, aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-design/maAppMarke.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Définit maAppMarke(el), callback ref de la racine .maapp qui bascule l'attribut data-maapp sur <html> (remplace les sélecteurs :has). Écriture DOM seulement, aucune donnée persistante, aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-design/mappeSchicht.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Fonction pure mappeSchichtVon(mappe, s0) : retrouve la Schicht de la Mappe correspondant au héros de Heute, d'abord par einsatz.id puis seulement par Baustelle. Aucune écriture, aucun profil, aucun signal ; le repli par Baustelle garde le risque historique (deux Schichten même Baustelle sans id) qu'il voulait corriger, mais seulement pour les Mappen sans id."
+    ]
+   ]
+  },
+  "src/modules/ma-design/neuInTeamAnzeige.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Helpers d'affichage « Neu in Team » : tagKey (jour calendaire local), neuZeit(ts, jetzt) (heure aujourd'hui, « gestern », sinon date courte) et neuAvatar (« D » pour la Disposition, sinon initialen). Pur, aucune écriture, aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-design/neuInTeamDaten.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Hook useNeuInTeamDaten(q, name) : lit les Baustellen du MA (useMaBaustellen), charge jusqu'à 6 fils via useQueries(chatRepository.nachrichten) — lecture citée en nonEcriture D1 (l.21) —, compte les non-lus (useSchichtUnread), les fils d'Abteilung et le reste Team, puis mélange les entrées (neuInTeamGemischt) et rend {eintraege, ungelesen, onTeam → onglet chat}. Aucune écriture (pas d'alsGelesen), profil mitarbeiter. Hooks appelés avant le `if (!q) return null` : ordre des hooks respecté."
+    ]
+   ]
+  },
+  "src/modules/ma-design/neuInTeamVorschau.js": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     79,
+     "Fonctions pures pour l'aperçu « Neu in Team » : constantes VORSCHAU_ZEILEN/TITEL/ZEICHEN, buendeln() (regroupe les entrées voisines du même expéditeur, garde le texte du plus récent), amWort (coupe au mot) et vorschau() (titre = première ligne, corps borné, indicateur gekuerzt et ellipse). Aucune écriture, aucun profil, aucun signal. buendeln compare les horodatages en chaîne (zeit) : correct seulement pour des ISO de même format."
+    ]
+   ]
+  },
+  "src/modules/ma-design/paletteKopf.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Aides DEV du monde « palette » (import.meta.env.DEV && paletteAktiv, éliminées en production) : palettePastille (pastilles figées Plan 5/Team 7/Tank 2, Material réel), glockePalette(who) qui ÉCRIT par notificationsRepository.markGelesen(who, id) sur les plus anciennes non lues au-delà de 5 puis invalide la requête [\"notifications\"] (l.29, déjà cité dans D1), nichtStoerenPaletteLeser (« Nicht stören » allumé les jours libres) et paletteWeltMarkieren (data-welt=palette sur <html>). Profil mitarbeiter, DEV seulement ; la cloche (signal) est manipulée en lecture/acquittement réels du monde démo. zaehleUngelesen(liste) peut compter des avis « kritisch » que la liste offen exclut : zuViel peut dépasser offen.length, la tranche slice reste bornée mais l'objectif 5 n'est pas atteint."
+    ]
+   ]
+  },
+  "src/modules/ma-design/paletteSaat.js": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     72,
+     "Synchronisation DEV du semis démo pour la cloche : paletteSaatAktiv (dev=ma|demo=ma & welt=palette), état module fertig/ketteFertig/offen/hoerer, paletteSaatFertig, paletteSaatWarten(p), paletteSaatIstFertig, paletteSaatZuruecksetzen, filet setTimeout 20 s ; puis demoSaatAktiv/demoSaatKette/demoSaatZuruecksetzen (semis démo hors palette, filet 20 s) et les hooks useGlockeSaatBereit/usePaletteSaatBereit (useSyncExternalStore). Aucune écriture persistante, aucun profil ; agit sur le moment où la cloche (signal) est montée. En production tout vaut « prêt » d'emblée."
+    ]
+   ]
+  },
+  "src/modules/ma-design/patchs/ba01-app-heute-tueren.js": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "Patch textuel à appliquer à App.jsx (V-18/V-19) : constantes APP_HEUTE_TUEREN.alt/neu (ajout d'abschnitt à setSchichtZiel, onTeamGruppe(gid) → setTeamZiel + setTab(\"chat\"), onBrett → teamZiel {brett:true}) et appHeuteTuerenAnwenden(text) qui lève si l'ancre n'apparaît pas exactement une fois. Aucune écriture de données (setters d'état UI non persistants dans le texte), aucun profil, aucun signal ; code d'outillage, pas chargé par l'app."
+    ]
+   ]
+  },
+  "src/modules/ma-design/seedPalette.heute.js": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     52,
+     "Fragment DEV du monde palette (Heute) : constantes BS014, Zusatz z014 (Hinweise, Eigentum, Einweisung SAS dépendant de l'horloge, Kontakte), z021, MAT et materialPalette (inventaire + 3 bewegungen « ausgabe » pour ma-13), imports baueAnschlag/sKey/wKey/schnappschuss/fingerprint/weekEinsaetze, et samstagBestaetigt(welt, montage) qui remplit welt.demoStates.conf2 de confirmations « bestaetigt » (quelle app) au samedi soir. Écritures uniquement dans l'objet de démo en mémoire (pas de sSet/rpc), profil mitarbeiter fictif, aucun signal."
+    ],
+    [
+     53,
+     103,
+     "Fonction par défaut heute(welt, h) : pose un Aushang de démo (anschlaege, vonRolle chefin), crée 5 personnes fictives, les blocs KW45/KW46/KW49 (BS-021, BS-014, BS-040) s'ils manquent, confirme le samedi si avant le 09.11, complète Zusatz/ap/mat du bloc BS-014, le matériel et un check-in « pünktlich » (sonstige_antraege) après 06:52 lundi. Données DEV en mémoire seulement (h.beitrag → welt.demoStates), aucune écriture persistante réelle, aucun signal. Dépend de Date.now() : le monde change selon l'heure de lancement (attendu pour les captures, mais non déterministe pour les bancs)."
+    ]
+   ]
+  },
+  "src/modules/ma-design/seedPalette.js": {
+   "lignes": 104,
+   "tranches": [
+    [
+     1,
+     66,
+     "Assembleur DEV du monde « palette » : PALETTE_WELT, paletteAktiv(suche, dev) et hilfen(welt) qui fournit woche(mondayIso) (crée/trie les semaines), block(w, titel, tage) (emptyBlock + leereZeile par personne), person(ma) (ajoute un MA avec pin « 0000 » de démo) et beitrag(b) (fusionne semaines, MA, et toute autre clé dans welt.demoStates). Mutations d'un objet de démo en mémoire, aucune écriture persistante, aucun profil, aucun signal."
+    ],
+    [
+     67,
+     104,
+     "paletteWelt(basis, fragmente) : assemble le monde (copie de stammdaten sans semaines), trie et exécute les fragments (default ou fonctions …Palette), puis marque chaque semaine « envoyée » dans demoStates.wa (wKey) au 06.11. FRAGMENTE chargé par import.meta.glob non eager avec top-level await en DEV palette seulement ; seedPalette(basis) rend basis tel quel hors DEV/palette. Aucune écriture persistante (objet de démo) ; aucun profil ; aucun signal. Le top-level await rend tout le module (et demoData qui l'importe) asynchrone en DEV."
+    ]
+   ]
+  },
+  "src/modules/ma-design/sheetFokus.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Helper pur sheetOeffnen({doc, zuRef, knopf}) pour la feuille Sheet de Heute : une seule écoute keydown Échap qui appelle zuRef.current, focus sur le bouton « Schließen » à l'ouverture et retour du focus à l'élément précédent à la fermeture ; fokus() protège l'appel. Aucune écriture, aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-design/vorschau/heuteSeed.js": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     91,
+     "Seed DEV (jamais en prod, importé seulement par HeuteVorschau.jsx) pour le banc d'écart : SEED_JETZT (vor/laeuft/nach/frei), une Schicht s5 BS-014, la semaine KW46, la table Z des lignes à faire (unterschreiben, PSA, Einweisung, Präsenz, LN, Unterweisung, FG, Tankbeleg, bestätigen, Verfügbarkeit), zuDok/zu (documents à signer), mappe, aushaenge, neuInTeam, josanHinweis, et heuteSeed(moment) qui rend les props de MaHeute, l'en-tête et les check-ins. Données fictives en mémoire, callbacks vides : aucune écriture, aucun profil réel, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-design/zeileBild.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Table ZEILE_BILD (regex d'id de ligne → icône et couleur : unterschreiben/ln rouges, bestaetigen bleu, nachweise ambre, psa/praesenz/fg or, tankbeleg…) et zeileBild(id) avec repli « list »/« blue ». Pur, aucune écriture, aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-einreichen/MaC2Antrag.jsx": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     56,
+     "Hôte palette des formulaires Krank/Gespräch/Sonstige/Vorschuss monté à la place d'AntragModal : imports (prepFile, abwesenheitDatumFehler, C2*, ma-c2-verdrahtung, antragVorlageNehmen/p57aAn, arbeitsunfallRepository, KrankUnfallFeld, auditFix1208, useRueckTaste), table SICHT, datumFehlerWort ; dans MaC2Antrag : entwurfId né avec le formulaire, textAnfang pré-rempli (sonstige sous ma:profil_p57a), verrou sendetRef, états busy/anhangFehlt/fehler/feld, Retour téléphone (auditFix1208An), lecture arbeitsunfallRepository.eigene() sous ma:arbeitsunfall (l.49, citée D1), écoute Échap. Profil mitarbeiter ; aucune écriture dans cette tranche. L'écoute Échap (l.53) appelle onClose directement même quand rueckAn est vrai, sans passer par zuRueck : l'entrée d'historique posée par useRueckTaste reste (incohérence avec onAktion l.59)."
+    ],
+    [
+     57,
+     97,
+     "onAktion (fermeture via zuRueck ou onClose, zurueckMelden sur « w-sheet ») et onSenden : validations (date Krank, abwesenheitDatumFehler, bis<von, Betrag Vorschuss, Anliegen Sonstige, choix d'Arbeitsunfall), verrou, prepFile 1400 px, puis ÉCRITURE via onSubmit(typ, payload{entwurfId, von, bis, betrag, fileAtt, grund, detail krankDetail}) = submit d'App (l.79, cité D1) avec gardes viewAs côté App ; refus G1 affiché si meldungAngenommen faux ; puis ÉCRITURE best-effort arbeitsunfallRepository.krankVerknuepfen(unfall.id, entwurfId) (l.90, cité D1). Bouton « Ohne Anhang senden » renvoie sans pièce. Profil mitarbeiter. Si verdikt est undefined l'envoi est réputé réussi mais la feuille n'est pas fermée ici (fermeture laissée à l'hôte)."
+    ]
+   ]
+  },
+  "src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Hôte de la feuille « Anträge & Belege » (C2Menu) : état ansicht menu/problem/unfall, Retour téléphone (useRueckTaste), onAktion qui traduit les clés de la maquette en entrées EINREICHEN (c2Eintrag, c2ProblemZiel + ankerAnsteuern sous auditFix1208) et les rend à onWahl ; ouvre ArbeitsunfallMelden sous ma:arbeitsunfall. Aucune écriture ici (le Tankbeleg renvoie à l'onglet Tank, RPC tankbeleg_einreichen ailleurs) ; garde nurLesen (viewAs) bloque toute sélection ; profil mitarbeiter ; aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-einreichen/MaC2ProblemWahl.jsx": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Feuille palette « Problem melden » : tracés SVG X/WARN/ZURUECK, composant C2ProblemWahl (Échap via useC2Escape, fond cliquable, boutons « Zurück »/« Schließen », une ligne par catégorie PROBLEM_KATEGORIEN, plus PROBLEM_UNFALL si mitUnfall, mention « Bei Unfall bitte zusätzlich anrufen. ») ; sous nurLesen seulement le texte NUR_ANSICHT_EINREICHEN. Aucune écriture (chaque catégorie renvoie au geste existant via onAktion), profil mitarbeiter, aucun signal. Libellés allemands en dur sans tt() (pas traduits, contrairement au reste)."
+    ]
+   ]
+  }
+ },
+ "manques": [],
+ "bugs": [
+  "src/modules/ma-design/heuteBasis.js:61 — la ligne « Schichten bestätigen » reçoit due « diese Woche » par le groupe quand lage.bestaetigen est absent alors que le compte de repli peut couvrir plus que la semaine (contredit le commentaire P001-6 l.37).",
+  "src/modules/ma-design/WeitereSchichten.jsx:11 — une valeur simplement absente (Treffpunkt, Kunde…) est affichée « nicht gemessen » ; la carte jumelle MaWeitereSchichten.jsx:12 dit « nicht angegeben » : deux cartes concurrentes pour la même donnée, libellés divergents.",
+  "src/modules/ma-einreichen/MaC2Antrag.jsx:53 — Échap appelle onClose directement même quand le Retour téléphone (rueckAn/useRueckTaste) est actif ; onAktion l.59 passe par zuRueck : l'entrée d'historique reste orpheline après Échap.",
+  "src/modules/ma-einreichen/MaC2ProblemWahl.jsx:24 — libellés « Problem melden », « Worum geht es? », « Bei Unfall bitte zusätzlich anrufen. » en dur sans tt() : non traduits pour les MA non germanophones."
+ ]
+}

@@ -35,20 +35,25 @@ let lose = [];
 try { lose = readdirSync(path.join(HIER, "d1-lecture")).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(path.join(HIER, "d1-lecture", f), "utf8"))); } catch { /* pas encore de lecture */ }
 const zitiert = () => { const s = new Set(); for (const g of gestes) { for (const a of g.appels || []) s.add(a); for (const x of g.signaux || []) if (x.ou) s.add(x.ou); } for (const t of [...techniques, ...nonEcritures]) for (const a of t.appels || []) s.add(a); return s; };
 const schonDa = zitiert();
-let nNeu = 0, nTech = 0;
+let nNeu = 0, nTech = 0; const neuGesehen = new Set();
 for (const l of lose) {
   for (const b of l.bugs || []) bugs.push({ lot: l.lot, text: String(b) });
   for (const m of l.manques || []) {
-    if (!m || !m.ort || schonDa.has(m.ort)) continue;
-    schonDa.add(m.ort);
     const p = m.proposition || {};
-    if (p.technique) { techniques.push({ id: p.id || `lecture.${l.lot}.${nTech}`, appels: [m.ort], raison: `${p.titre_de || m.ecrit} (relecture intégrale, lot ${l.lot})`, teil: "lecture" }); nTech++; continue; }
+    if (!m || !m.ort || schonDa.has(m.ort) || neuGesehen.has(m.ort + "|" + p.id)) continue;   // une ligne déjà citée n'est pas « manquée » ; une même ligne peut porter plusieurs gestes nouveaux
+    neuGesehen.add(m.ort + "|" + p.id);
+    const ausloeser = /^geste:/.test(String(p.declencheur || "")) ? String(p.declencheur).slice(6).trim() : null;   // une cascade déclenchée par un geste est un pas MÉTIER suivant, pas une technique
+    if (p.technique && !ausloeser) { techniques.push({ id: p.id || `lecture.${l.lot}.${nTech}`, appels: [m.ort], raison: `${p.titre_de || m.ecrit} (relecture intégrale, lot ${l.lot})`, teil: "lecture" }); nTech++; continue; }
     const alt = gestes.find((g) => g.id === p.id);
     if (alt) { alt.appels = [...new Set([...alt.appels, m.ort])]; continue; }
     gestes.push({ id: p.id, titre_de: p.titre_de, appels: [m.ort], ecrit: [{ art: String(m.ecrit || "").split(":")[0] || "kv", cible: String(m.ecrit || "").split(":").slice(1).join(":") || m.ecrit }],
       ecran: m.ecran, bouton: m.bouton ?? null, declencheur: p.declencheur || "clic", suivants: [], profil: m.profil, droit: m.droit, peutAussi: m.peutAussi || [],
       signaux: [], doutes: `trouvé à la relecture intégrale (lot ${l.lot}) — écriture absente de la première dissection`, teil: "lecture" });
-    ablaeufe.push({ id: `D1.${p.id}`, titre_de: p.titre_de, schritte: [{ geste: p.id, profil: m.profil, ecran: m.ecran }], weiter: [], teil: "lecture" });
+    const ag = ausloeser && gestes.find((g) => g.id === ausloeser);
+    if (ag) ag.suivants = [...new Set([...(ag.suivants || []), p.id])];
+    const aa = ausloeser && ablaeufe.find((a) => (a.schritte || []).some((x) => x.geste === ausloeser));
+    if (aa && aa.schritte[0].profil === m.profil) aa.schritte.push({ geste: p.id, profil: m.profil, ecran: m.ecran });
+    else { ablaeufe.push({ id: `D1.${p.id}`, titre_de: p.titre_de, schritte: [{ geste: p.id, profil: m.profil, ecran: m.ecran }], weiter: [], teil: "lecture" }); if (aa) aa.weiter = [...new Set([...(aa.weiter || []), `D1.${p.id}`])]; }
     nNeu++;
   }
 }

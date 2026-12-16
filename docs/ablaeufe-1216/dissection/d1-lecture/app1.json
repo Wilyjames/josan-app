@@ -1,0 +1,84 @@
+{
+ "lot": "app1",
+ "fichiers": {
+  "src/legacy/App.jsx": {
+   "lignes": 22520,
+   "tranches": [
+    [
+     1,
+     150,
+     "En-tête du monolithe legacy (eslint-disable, bannière JOSAN v15_1) puis uniquement des imports : helpers de plan (tagMarken, tagDuplizieren, aenderungUebertragen, schichtSpuren, hotfixRundUmDieUhr1215), menu (lib/menue.js), file des décisions (entscheidungen), coordination/GF, rückgängig, dates, verlauf (logEreignis, akteurPerson), ladeplan/laufendeWoche, storage (sGet/sSet/sSeriell, file hors ligne), kollisionsText, schreibFile, planNachricht/planSenden, verwaltung (repository, logic, einladung), planung (vertragsKontingent, arbzg, bestaetigteSchichtSchutz), echtzeitAbgleich, SitzungsWache, personen.js (effektivePerson/empfaengerWechsel), NamensWahl. Définitions inline : tranche1Fix() (l.38, lit l'interrupteur app:fix_tranche1_1208), BILANZ_GEFRAGT (ref module) et PASSWORT_MIN() (l.129, 10 si auth:passwort_zehn sinon 6), `export { WochenboardGrid }` l.74. Aucune écriture, aucun profil, aucune cloche ; doublon d'import EINGANG_ART/C2_ANTRAG_TYPEN depuis le même module en deux instructions (l.99), sans effet."
+    ],
+    [
+     151,
+     300,
+     "Suite des imports et définitions paresseuses (faul) : AssistentPanel (l.160), DurchfuehrungBoard (l.203), Zeiterfassung (l.214), LageMitarbeiter/KatalogSchirm/WochePruefen/ZwillingReglerAnsicht (l.225), DossierSchirm (l.252), BueroPersonal (l.294). Import massif de modules/einsatzsteuerung/logic.js (personDerZelle, befund, austrittSchichten, SPERRE…), de lib/roles.js (darfSchreiben, SCHREIB_BEREICHE, ansichtenVon, startAnsicht, istAdmin…), lib/rechte.js, files.js (saveFile/getFile), navigation (adresse, ort, merkliste), assistent (auftraege, aufschub, planTuer, planZurueck), smart (Lage, Bilanz, Dossier), et des modules de paie (imports seuls, non ouverts). Aucune écriture exécutée ici, seulement des liaisons ; `faul` est importé l.283 alors qu'il est déjà appelé l.160/203/214 — fonctionne grâce au hissage des imports ES, mais lisibilité trompeuse."
+    ],
+    [
+     301,
+     450,
+     "Imports seulement, plus quelques définitions : SchichtDetail et ImportVorschau en faul (l.348, l.367), BootWache (l.377, LadeWache compact), TeamChat faul + feuilles CSS du chat Dispo (l.388), MaNkErklaerungen et FahrzeugProtokollSheet faul (l.406, l.438), et la fonction datumFehlerWort (l.397) qui formule le refus d'une date d'absence (bis_vor_von ou DATUM_UNGUELTIG). Imports des repositories d'écriture qui servent plus bas (planungRepository, notificationsRepository, bestaetigungRepository, rueckRepository, abschlussRepository, chatRepository, fuhrparkRepository, unterkunftRepository, lnAnfrageRepository, erloesSchichtRepository, funktionenRepository, abwesenheitTor) et des fabriques de cloches (schichtZuweisungNotif, stornoNotifikationen, rechtEntzogenNotif, uhrzeitAenderungNotif, startpunktGeaendertNotif). Aucune écriture exécutée dans la tranche ; commentaire l.348 renvoie à « l.12253 » pour le point d'usage — numéro non vérifiable depuis cette tranche."
+    ],
+    [
+     451,
+     600,
+     "Imports et faul : SaatPanel, GeoLauf, AdressenErfassen (l.519-527), VertragsWochenstunden (l.531), MaStellungnahme (l.591), LagerAbgleich (l.597). Repositories liés pour plus bas : unterkunftEntscheidung*, unterkunftElMarkeRepository, kraftstoffRepository, fahrgemeinschaften/fgProblem/fgVorschlag, durchfuehrungRepository, zeitbefundRepository (portes Z1 qui remplacent l'écriture directe de state:anwesen/state:ist, commentaire l.477-488), distanz/barem/faelleRepository, klaerungRepository, lohnKlaerungRepository, sonstigeAntraegeRepository, anschlaegeRepository, seedeDemo* de chaque module, installFehlerCapture. Aucune écriture exécutée ; commentaire l.540 cite « la l.429 » pour seedeDemoLohn alors que l'import est l.585 — renvoi de ligne périmé."
+    ],
+    [
+     601,
+     750,
+     "Derniers imports (geld.js, baustelleCascade/duplikation, storage setGlobalDemo/antwortAnwenden, tutorial, lohnsaetze stammdatenSchreiben, projekte) puis déstructuration des hooks React (l.623) et la longue liste des écrans paresseux faul() : KraftstoffBereich/Leitstand, DatencenterView, SakraLnBereich, MaTeamKanaele, KastenLeistungsnachweise, MaDokument, KundenModusSperre, SakraMappe, LnManagementView, ProfilMaquette (MQ_PROFIL=true l.654), LnDossier, chats Dispo/MA, BaustellenPostfach, Fuhrpark/Verwaltung/Kunden/Funktions/Unterkunft/Fahrgemeinschaft/Statistik/Lohn/Teamleiter/GfCockpit, NkRegister, QmUebersicht, AuditMappe, PlanungsPanel, TodoEcke, AufgabeSchirm, VerlaufView, AbwesenheitenView (faul seulement), Projekte/Projektierung, Tagesbericht (MeinTagesbericht, TagesberichteTeam, Stand), Material*. Seul effet de bord à l'import : l.717, en DEV et avec ?demo=dispo&tagesbericht=an, `tagesberichtDemoKarte` pose une carte read_from locale (tagesbericht:modul, tagesbericht:erinnerung) — écriture locale de navigateur, jamais au build, non métier. Commentaires l.657/676/685/727 renvoient à des numéros de ligne périmés (l.262, l.330, l.429, l.358)."
+    ],
+    [
+     751,
+     900,
+     "Commentaire-historique des versions V9 à V15.1 (fonctionnalités, langues, rôles PIN) et note de suppression de `exportSeedApp` (Audit 19-M1, protection des données). Définitions : composant Ic et table d'icônes I (cockpit, plan, … calc, zurueck l.846), atomes Ring (anneau de pourcentage), Spark (mini-histogramme, valeurs négatives ramenées à 0), Sec (section titrée avec ancre/ordre/saut, ttSatz du titre). Début de StammTextFeld (l.889) : champ texte local qui sauvegarde à la sortie ; l'effet l.896-899 déclenche speichern() 120 ms après un changement sans focus (écriture programmée) — l'écriture réelle dépend du onSpeichern passé par l'appelant, pas de clé ici. Pas de profil ni de cloche."
+    ],
+    [
+     901,
+     1050,
+     "Fin de StammTextFeld (speichern lit la valeur dans l'événement DOM, normalise, appelle onSpeichern si changé ; Entrée = blur). Atomes : kvFarbe/Kpi (tuile cliquable si onOpen, rôle button, libellé « Öffnen »), Empty (LeerOderFehler si quelle ou schalterQuelle sous ui:fehlerzustand), KeineWoche (bouton « Woche anlegen » → go(\"plan\")), applyUi (thème/police sur documentElement) avec appel au chargement du module anzeigeAnwenderMelden(applyUi) l.935, cache FOTO + fotoHolen et Avatar (photo ou initiales aria-hidden), LogoChip, WelcomeSplash (salut par prénom, 2,4 s). Exports purs HAUS_STUFEN, hausStufeSeau (fall/unklar/kein) et stableJson (sérialisation à clés triées). Début du composant racine App (l.1032) : états data/loaded/screen/session/viewAsMa/welcome/kundenSperre, refs welcomedRef, ablaufGemeldetRef, routedRef, dpEintragRef, demoOn lu dans sessionStorage josan_demo. Aucune écriture persistante dans la tranche ; le commentaire l.947-952 contient des noms complets de personnes en dur (exemples de mesure) — donnée personnelle dans le code source."
+    ],
+    [
+     1051,
+     1180,
+     "Racine App, suite : tutorial (tutAuftrag mémo, tutOffen/tutOeffnen, tutRolleRef) ; setDemoMode (l.1069) écrit sessionStorage josan_demo puis location.reload() — cité D1 app.demo.modus ; applyDemoRole (l.1071-1075) bascule de rôle démo : pour « new » écrit setStammdaten (premier MA avec setupOk:false, persistant via le setter de stammdaten, cité D1 l.1073) et ouvre la session MA ; « d: » ouvre la session dispo avec drole, « m: » la session MA par nom (maByName). useMemo l.1077 pose setDemo(demoOn||__devDemo) — effet de bord dans un useMemo (anti-pattern React, fonctionne au premier rendu). Déclaration des états métier en mémoire : dispoVorschau, antraege, hinweise, conf, durchfuehrung/conf2 (null tant que non lus), waState, msgs, lohn, fin, fuelwk, lohnAb, abschluss, qualis, rechnreg, lnState, ist, verf, brett, brettAck, psaq, anwesen, zeitbefunde, dispoProfiles, dispoMsgs, showroom, ui, toasts ; normaliseurs confGeladen/waGeladen/conf2Geladen/dfGeladen (normalisation en mémoire seulement, plus de ré-écriture au chargement ; dfGeladen pousse aussi la variable de module setDurchfuehrung). Aucun garde de profil : applyDemoRole n'est accessible qu'en démo (garde côté appelant)."
+    ],
+    [
+     1181,
+     1290,
+     "Ref frischLesen (poignée de relecture après refus), toast() (l.1197 : file de toasts dédoublonnée par toastHinzu, purge si message « ⏳ », durée TOAST_MS par type — toastText/TOAST_MS définis l.3688/3709). Effet de montage ladeDiagnose + installFehlerCapture (journal d'erreurs localStorage). Multi-profil : droleList, droleKey josan_drole:<mail>, chooseDrole (l.1215, garde droleList.includes ; écrit sessionStorage puis session dispo — cité D1 app.navigateur.profilMerken), zurProfilwahl (l.1219, efface la clé), akteDesKontos/eigeneFiche (double casquette, monde WELT_MA seulement), chooseEigeneAkte (l.1238, sessionStorage EIGENE_AKTE, session MA en écriture). Grand effet de routage l.1241-1290 (une seule fois via routedRef) : compte disposition entré par le monde MA → maWeltEinstieg (fiche ou refus onWeltVerweigert) ; sinon profilEinstieg → page « profilwahl », fiche propre ou session dispo avec drole (plus aucun repli « master ») ; compte mitarbeiter hors monde MA → refus « kein_dispo », sinon maStartZiel puis session MA avec maId de eigeneAkte. Pas d'écriture serveur ; seulement sessionStorage (déjà cité). Le commentaire l.1223 cite des prénoms réels comme exemples. Bug mineur : l'effet n'a que [account,data] en dépendances alors qu'il lit kontoWelt/eigeneFiche/droleList (dérivés des mêmes, donc sans effet pratique)."
+    ],
+    [
+     1291,
+     1400,
+     "Effet de retrait de droit (l.1325-1339) : pour un compte disposition, si le drole tenu par l'onglet n'est plus dans droleList frais, efface sessionStorage droleKey, rebascule la session sur le premier profil restant ou KEIN_PROFIL et toaste « Deine Rolle wurde geändert… » (warn) — pas d'écriture serveur. Effet acteur du journal (l.1345-1352) : setVerlaufAkteur pour MA (maId du compte, sinon recherche par nom, unique si app:fix_tranche1_1208) ou pour dispo (prénom, drole, droles, email, maId sous verlauf:akteur_ma_id). Dérivation des documents depuis le plan (l.1367-1391) : abonnement planGeschriebenAbonnieren, puis au repos (leerlaufNach) import dynamique de lib/dokument/planFolger.js et planFolgenAufGeraet(data,{ablage:dokumentAblage,…}) qui ÉCRIT les Leistungsnachweis/Checkliste dans la Dokumentenablage (state:dokumente) pour toute session dispo — la porte juge le droit, pas d'autre garde ici ; toast « Aus dem Wochenplan abgeleitet » (cité D1 l.1373/1379/1381). L.1395 : setSchreibRechteAktuell (module) + kontingentDurchgehendMerken (lecture des déblocages), ref frisch.current (instantané des états), ré-ancrage de wi par wocheNeuVerankern. Début de l'effet d'accueil (welcomedRef)."
+    ],
+    [
+     1401,
+     1480,
+     "Fin de l'effet d'accueil (WelcomeSplash : prénom MA via maByName, ou prénom dispo via dispoVorname + dpAvatarId). Effet K-1728 (l.1424-1428) : au boot, si ablaufBootErlaubt(session,stammdaten), ablaufAmBootMelden → cloches dok-ablauf (cité D1 app.dokumentAblaufMelden). Effet tutorial (l.1430-1435) : applyDemoRole du rôle d'exercice ou tutorialBeenden. Chargement DÉMO (l.1438+) : demoData() → setData (packWeek/unpackWeek), semaine du jour, états React semés, puis écriture dans le magasin démo via demoHostMagazineVersen/demoStammdatenVersen/demoDispoTeamVersen (sSet en DEMO), seedeDemoBestaetigung, paletteVersen (DEV), seedeDemoKraftstoff, seedeDemoLn/LnManagement, seedeDemoSakraKanal, puis seedeDemoChat, Anschlaege, Dateien, Verwaltung, Statistik, Lohn, Material, Koordination, Notation, SonstigeAntraege, Diagnose, Unterkunft, Fahrgemeinschaft, Buero, LnKlaerung (l.1466-1480). Toutes ces écritures ne visent que le magasin démo local ; D1 les range dans la technique app.demo.bootSaat mais ne cite pas les lignes 1466-1480. Le commentaire l.1466 cite un prénom réel du monde démo."
+    ],
+    [
+     1481,
+     1550,
+     "Fin du semis démo : seedeDemoNotifications (l.1481, cloches démo routées, non citée dans D1), chaîne MaHeuteTor.demoSaatKette → seedeDemoRest puis seedeDemoOktober avec toast d'erreur « Demo-Saat fehlgeschlagen » (l.1484-1494). État demoGlobal. Grand effet de chargement réel (l.1498+) : en DEMO, seulement l'affichage local puis setLoaded ; sinon akteurErwarten, planungBackendBereit, flaggeUndIndex (drapeau de démo globale setGlobalDemo + planungRepository.listWeeks), toast « Keine Verbindung zum Server » si l'index échoue. Chemin __SEED__ (l.1503-1511) : si aucun index et window.__SEED__, persistAll(nd) (écrit les semaines et stammdaten) et sSet(\"state:hinweise\") — cité D1 app.seed.fenster. bootVorab (l.1517) : stammdatenLesen, migration anschlaegeRepository.migriereVomLegacy() si brettMigrationErlaubt (écriture, citée D1 app.migration.anschlaege), lecture lohn konfig/konditionen, app:ui, états groupés. wochenLesen(fenster.sofort), setData, setWi de la semaine du jour ; début du commentaire de la décision 25 (création de la semaine courante absente). Aucune garde de profil avant persistAll/migration côté client."
+    ],
+    [
+     1551,
+     1630,
+     "Création de la semaine courante absente (décision 25) : laufendeWocheFehlt → ajout local de la semaine, indexMitWoche, setData/setWi, puis laufendeWocheAnlegen(neuW,idx) (l.1568) qui écrit planungRepository.writeWeek/writeIndex + Verlauf plan/woche_angelegt dans lib/laufendeWoche.js — cité D1 app.laufendeWocheAnlegen. Aucune garde de profil côté écran : tout compte (MA, lohn…) déclenche la tentative ; seule la porte refuse (doute déjà noté par D1). Vague d'états groupée vorab.zust() puis setters dans l'ordre BOOT_ZUSTAND : antraege, hinweise, conf/conf2 + setBestaetigungsTor (porte de confirmation branchée avant les totaux), wa, msgs, lohn, fin, fuelwk, lohnAb, abschluss, qualis (qualisAusLesung), rechnreg, ln, ist, verf, brett, brettAck, attente de la migration vorab.mig(), psaq, anwesen, dispoProfiles/Msgs, showroom, dfGeladen, zeitbefunde. Paie : setAusfallBezahltZuschlaege et konditionenAnwenden (état de module) et lecture lohnEinstellungenRepository.alle() (l.1626, lecture, cité D1 nonEcritures). Pas de cloche."
+    ],
+    [
+     1631,
+     1720,
+     "Fin du boot : vorab.ui() → setUiS/applyUi, setLoaded(true) ; hydratation progressive des semaines hors fenêtre (archivPlanen, vagues de 20, wochenLesen basis:false, planBasisUebernehmen seulement pour les semaines adoptées, ré-ancrage wi). Effet temps réel (l.1659+, hors DEMO) : refresh en einzelLauf, normalisation des clés demo:, oubli des tranches du Verlauf, garde anti-écho inTipparbeit (file saveT, écriture en vol, kuerzlichGeschrieben), relecture par semaine planungRepository.readWeek(tag,{basis:false}) (l.1700, lecture citée D1 nonEcritures) puis remplacement/insertion/retrait dans data.weeks et ré-ancrage. Aucune écriture serveur. BUG connu sous interrupteur AUS (défaut) : une lecture tombée rend undefined (catch l.1700), planRtLesungAnwendbar laisse passer, et `if(!w)` l.1714 RETIRE la semaine de l'écran comme si elle était supprimée ; corrigé seulement si planung:rt_lesefehler_behalten_1206 = an."
+    ]
+   ]
+  }
+ },
+ "manques": [],
+ "bugs": [
+  "src/legacy/App.jsx:1714 — relecture temps réel : une lecture readWeek tombée (catch → undefined, l.1700) est traitée comme une semaine supprimée et retire la semaine de data.weeks ; la garde planRtLesungAnwendbar n'agit que si planung:rt_lesefehler_behalten_1206 est « an », AUS par défaut = la semaine disparaît de l'écran jusqu'au tick suivant."
+ ]
+}

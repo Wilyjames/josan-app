@@ -1,0 +1,107 @@
+{
+ "lot": "koordination3",
+ "fichiers": {
+  "src/modules/koordination/schirmRegeln.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     70,
+     "Module de règles d'écran pures (aucune écriture, aucun I/O) : aufgabeTeil (édition partielle = id + champ changé), nurUeberfaellige (filtre tuile Überfällig via istUeberfaellig), anfragenLage (laedt/ungemessen/beantwortet/offen pour les demandes Kraftstoff/LN), et les gestes par élément aufgabeUnterKreuz/aufgabeUnterDazu/aufgabeDateiDazu + leurs applicateurs unterGeste/dateienGeste consommés par todoSpeichern (repository.js). Incohérence : aufgabeUnterKreuz porte erledigt = !(u.erledigt) donc une valeur calculée depuis l'instantané de l'écran ; le commentaire l. 46 affirme que 'la même coche dans deux onglets reste cochée', ce qui n'est vrai que si les deux onglets avaient le même état initial (deux onglets périmés en sens inverse s'annulent quand même). unterGeste ajoute une sous-tâche sans id ni erledigt (l. 62)."
+    ]
+   ]
+  },
+  "src/modules/koordination/stammZiel.js": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Helpers purs du saut Cockpit GF → Stammdaten : stammZielFuer(m) rend ['stamm',{maId,name}] (ou ['stamm'] sans nom ni id) ; constante d'interrupteur STAMM_START_SUCHE_SCHALTER='stammdaten:start_suche' lue par stammdatenStartSucheAn() via schalterAn (lecture seule, AUS par défaut et sur erreur) ; stammStartSuche(ziel) rend le texte de recherche (nom trimé). Aucune écriture, aucun droit, aucune cloche. Remarque : stammZielFuer transporte maId mais stammStartSuche ne recherche que par nom (homonymes non distingués)."
+    ]
+   ]
+  },
+  "src/modules/koordination/sucheQuellen.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Source de recherche <ModulSuche> pour les Entscheidungen : helpers s()/liste(), entSchluessel(e)='ent:'+id, et entscheidungSuchQuellen({faelle,label,oeffnen}) qui rend une source unique 'fakt' (lesen filtre les faits sans id, felder indexe texte/objets/baustelle/besitzer/schwere, zeile construit titre/art/bezug, oeffnen délègue au callback de l'écran). Lecture seule, aucune écriture ni garde de droit (le filtrage par profil est en amont dans entscheidungenFuer). Rien d'anormal hormis felder qui indexe e.text deux fois (libellé et brut), sans effet."
+    ]
+   ]
+  },
+  "src/modules/koordination/sichten.js": {
+   "lignes": 385,
+   "tranches": [
+    [
+     1,
+     200,
+     "En-tête doctrinal D4/U7 puis vues pures de la file des décisions : imports de lib/entscheidungen.js et BERICHT_ZIEL ; constantes D4_ANKER (5 ancres), BERICHT_ANKER_JE_PROFIL (chefin/master/teamleiter) et berichtZielMitAnker ; ESKALATION_REGEL (8 paramètres d'eskalationen → règle) ; zielMitAnker(e,profil) ; weltFuerKoordination (recopie seulement les clés mesurées, undefined exclu) ; BEKANNTE_QUELLEN/unbekannteQuellen ; fileGelesen ; radarSicht (faits mesurés vs stumm). Aucune écriture, aucun signal, aucune garde de droit (le profil n'est qu'un paramètre de entscheidungenFuer). Remarque : weltFuerKoordination accepte un monde non-objet en {} — fileGelesen devient alors vrai et un appelant sans mesure obtient une file 'lue' (tout en nicht gemessen), pas 'non lue'."
+    ],
+    [
+     201,
+     385,
+     "Suite des vues pures : DIGEST_AUSSERHALB (4 lignes hors file dokAb/baustellenMinus/baustellenOhneErloes/matUeberfaellig), digestSicht (zuerst = premier fait mesuré), abteilungsSicht (Map par besitzer) et faktenDerAbteilung, KACHEL_REGEL/kachelRegel (4 cases du Zahlen-Cockpit), faktenIds/ankerFuerRegel/faktenJeRegel, réexport NICHT_GEMESSEN, puis R3.3 : AUFGABE_ZU, aufgabenZurEntscheidung (tâches refTabelle=ENTSCHEIDUNG_REF_TABELLE et refId=id), offeneAufgabeZurEntscheidung, vorgangsSchluessel (id nu puis '<id>#<n>'). Aucune écriture ici (les lignes 259/338 citées par D1 sont des Map.set locaux, pas des écritures persistantes). Doute : AUFGABE_ZU contient 'verworfen' qui n'est pas forcément un statut de TODO_STATUS ; vorgangsSchluessel compte TOUTES les tâches du fait, une tâche supprimée fait donc revenir une clé déjà utilisée."
+    ]
+   ]
+  },
+  "src/modules/koordination/repository.js": {
+   "lignes": 2238,
+   "tranches": [
+    [
+     1,
+     199,
+     "En-tête historique du repository Koordination (backend KV state:koordination {todos, ziele, berichte, entscheidungen, entscheidungAufschuebe, faktenVerlauf}) ; imports (sGet/sSet, torWache, queryClient, schirmRegeln, faktenVerlauf, schalterAn, leseFehlerFuer, ~40 règles de logic.js, todo/aufgabe.js, verlauf, notifications + ~20 fabriques de cloches). Interrupteur ANHANG_GLOCKE_WIE_BERICHT='koordination:anhang_glocke_wie_bericht' (lecture). Helpers d'écriture best-effort : melde() → notificationsRepository.sende (l. 121), ziehZurueck() → notificationsRepository.zurueckziehen (l. 129), spure() → logEreignis domaene koordination (l. 136, non citée seule mais appelée partout). KOORD_KEY, koordinationBackend() rend toujours 'kv' (bloc try vide mort l. 144-147), uid, LEER/norm, jetzt, leseListe (reprise de gelesenAm). Profil : aucun garde ici."
+    ],
+    [
+     200,
+     399,
+     "schonGelesenVon ; objet kv : faktenGesehen délègue à faktenGesehenLauf (fin de fichier) ; uebersicht({drole,akteur,schreibRechte}) lit KOORD_KEY et filtre les berichte par sichtbareBerichte seulement si drole est nommé (appelant anonyme voit tout — limite assumée), rend leseFehler. todoSpeichern : todoFehler sur création, anlagenVerbot, relecture du magasin, garde GF-03 (profil de session sans darfAufgabeZuweisen = qm ne pose pas de tâche chez un autre service, l. 270-283), blocage du changement de statut d'une tâche close (l. 288), liste blanche felder avec règle 'non nommé = conservé', garde 'Schon übernommen' (l. 381), idempotence clientRequestId, construction neu (statusVerlauf, uebergabeAm), ÉCRITURE sSet(state:koordination) l. 397. Bug : un changement de statut via todoSpeichern ne passe PAS par aufgabeStatusFehler (seul todoStatus le juge) — un appelant peut poser 'geprueft' ou 'erledigt' par la porte d'édition sans garde de rôle ni règle d'auto-validation."
+    ],
+    [
+     400,
+     599,
+     "Fin de todoSpeichern : spure aufgabe_angelegt/aufgabe_geaendert (l. 410), cloche aufgabeZugewiesenNotif à la création zugewiesen (l. 421) et à la réattribution avec retrait de l'ancienne cloche ziehZurueck(aufgabeZugewiesenId) (l. 422), retour mitGlockeFehler. todoStatus({id,status,wer,rolle,nachbesserung,blockGrund,nachweis,grund,konto}) : TODO_STATUS, garde unique aufgabeStatusFehler (rolle résolue par urteilRolle / session, exécutant ne s'auto-valide pas, Wiederöffnen GF/Admin avec motif), idempotence même statut, construction neu (statusVerlauf, blockGrund/blockiertAm, nachweis, erledigtAm, pruefungVerlauf sur réouverture d'un geprüft, nachbesserung, geprueftVon), ÉCRITURE sSet l. 529, spure aufgabe_unzureichend/aufgabe_blockiert/aufgabe_status_geaendert l. 546, cloches aufgabeRueckmeldungNotif (poseur, l. 580), aufgabeUrteilNotif (besitzerRolle, l. 583), aufgabeWiedergeoeffnetNotifs (l. 588-590), aufgabePruefungAufgehobenNotif (l. 592), retrait de la cloche rueckmeldung (l. 594). Profils : tous ceux qui voient une tâche ; garde de rôle dans todo/aufgabe.js. Incohérence : à l. 552 le grund de réouverture écrase celui de blocage/unzureichend si les deux s'appliquent (spread dans le même objet)."
+    ],
+    [
+     600,
+     799,
+     "Fin de todoStatus : retrait des cloches erinnerungsId et, sous interrupteur glocke:erledigt_raeumt, de aufgabeZugewiesenId (l. 600). todoOrganisation({id,organisationDeadline,wer,rolle}) : refus si déjà akzeptiert ou tâche close, garde FACULTATIVE darfAufgabeMelden si rolle nommée, idempotence, passage offen→in_arbeit, ÉCRITURE sSet l. 658, spure aufgabe_organisation_vorgeschlagen l. 668, cloche organisationVorgeschlagenNotif au zugewiesenVon l. 679. todoOrganisationZurueckziehen({id,wer,grund}) : exige akzeptiert + motif + darfOrganisationZuruecknehmen(t, wer), sSet l. 719, spure l. 720, cloche organisationZurueckgezogenNotif l. 730. todoPruefungAufheben({id,wer,grund,status}) : exige geprueft + motif + darfPruefungAufheben(t,wer), archive geprueftVon dans pruefungVerlauf, sSet l. 775, spure l. 776, cloche aufgabePruefungAufgehobenNotif l. 785. Début de todoOrganisationAkzeptieren. Bug : les gardes de droit de ces portes jugent , un argument fourni par l'appelant, et non le profil de session (verlaufAkteur) ; todoOrganisation sans rolle n'a aucune garde."
+    ],
+    [
+     800,
+     999,
+     "todoOrganisationAkzeptieren({id}) : refus sans proposition, idempotence sur organisationAkzeptiertAm, ÉCRITURE sSet l. 814, spure aufgabe_organisation_akzeptiert l. 820, cloche organisationAkzeptiertNotif au porteur l. 828 (sans glocke-verdict). todoNachricht({id,von,text}) : anti-doublon 4 s, ÉCRITURE sSet l. 852, spure aufgabe_nachricht_gesendet l. 863 (aucune cloche au destinataire). todoLoeschen(id,grund,{rolle}) : motif obligatoire, garde FACULTATIVE darfAufgabePruefen si rolle nommée, auteur = verlaufAkteur().name, ÉCRITURE sSet (filtre) l. 909, spure aufgabe_geloescht l. 912, cloche aufgabeGeloeschtNotif au zugewiesenVon l. 927, retraits de cloches rueckmeldung (l. 933), ':status' du porteur (l. 934) et erinnerungsId (l. 937). Début zielSpeichern : zielFehler, statut hors ZIEL_STATUS refusé, uebernehmen, felder periode/datum/titel/beschreibung/rolle/status. Bugs : todoOrganisationAkzeptieren n'a AUCUNE garde de droit (n'importe quel profil accepte au nom du demandeur) ; todoNachricht n'envoie aucune cloche alors que le fil est le seul canal de relance ; titel de zielSpeichern n'utilise pas la règle 'non nommé = conservé' (l. 991)."
+    ],
+    [
+     1000,
+     1199,
+     "Fin de zielSpeichern : gesetztVon (repli ZIEL_POSEUR_STANDARD), branchement vers zielAnAlleSchreiben si rolle = ZIEL_AN_ALLE ou empfaenger (l. 1004), idempotence clientRequestId, ÉCRITURE sSet l. 1017, spure ziel_angelegt/ziel_geaendert l. 1030, cloche zielZugewiesenNotif à la rolle l. 1048, retrait de la cloche de l ancienne Abteilung ziehZurueck(ziel:id:alteRolle) l. 1055. zielRueckmelden({id,wer,notiz}) : garde darfZielMelden(z, wer) (wer = rôle fourni par l appelant), ZIEL_MELDBAR, ÉCRITURE sSet l. 1097, spure ziel_gemeldet l. 1100, cloche zielRueckmeldungNotif au poseur l. 1107. zielStatus({id,status,wer,rolle,nachbesserung}) : refuse gemeldet et hors ZIEL_URTEIL, garde FACULTATIVE darfZielPruefen si rolle nommée, motif exigé pour unzureichend, entschiedenAm/erreichtAm (première atteinte jamais réécrite), ÉCRITURE sSet l. 1197. Bugs : zielSpeichern n a aucune garde de droit dans la porte (seul l écran ziele limite à master/chefin/teamleiter) ; zielStatus n est pas idempotent (un double clic réécrit entschiedenAm et ajoute une ligne au journal)."
+    ],
+    [
+     1200,
+     1399,
+     "Fin de zielStatus : spure ziel_unzureichend/ziel_status_geaendert l. 1211, cloche zielZugewiesenNotif (verdict) à la rolle l. 1230 OU, si pas de rolle, zielGesendetNotif à l adresse z.an l. 1232 (HOTFIX Nr. 3), retrait de la cloche rueckmeldung l. 1240. zielLoeschen(id,grund) : un id inconnu écrit tout de même une ligne de journal ziel_geloescht {unbekannt:true} (l. 1254), motif obligatoire, ÉCRITURE sSet (filtre) l. 1262, spure l. 1269, retraits des cloches ziel:id:rolle (l. 1279), :status (l. 1280), :rueckmeldung et des deux cloches d adresse z.an (l. 1284). Début berichtSpeichern : berichtFehler, behalten/mitStandard (conservation abteilung/periode/datum/autor/baustelle/sid), anlagen normalisées, idempotence clientRequestId, ÉCRITURE sSet(berichte) l. 1388. Profils : aucune garde de droit dans zielLoeschen ni berichtSpeichern (écran seul). Bug : titel, text et kennzahlen du rapport ne suivent PAS la règle de conservation (l. 1339-1342) — une édition partielle efface texte et Kennzahlen."
+    ],
+    [
+     1400,
+     1599,
+     "Fin de berichtSpeichern : compte des Kennzahlen, spure bericht_erstellt/bericht_geaendert l. 1405 (akteur = autor), cloches berichtGemeldetNotifs (Teamleiter/GF/Admin) l. 1424. berichtArchivieren({id,akteur,rolle,schreibRechte}) : garde darfBerichtArchivieren (droit berichte_lesen), idempotent, ÉCRITURE sSet l. 1446, spure bericht_archiviert l. 1449. berichtWiederherstellen : même garde + motif obligatoire, idempotent, sSet l. 1474, spure bericht_wiederhergestellt l. 1475. berichtStatusSetzen({id,status,...}) : garde darfBerichteLesen, istBerichtStatus, marque gelesenAm à la première ouverture, leseHistorie par personne, bearbeitungsHistorie + bearbeitungLueckenhaft, sSet l. 1546, spure bericht_status l. 1547, accusé berichtGelesenNotif à l auteur l. 1555. Début berichtAlsGelesen (garde darfBerichteLesen, no-op si la personne est déjà inscrite). Profils : ceux qui ont berichte_lesen (master/chefin/teamleiter par défaut, surcharge schreibRechte). Bug : la garde juge `rolle` passé par l appelant, pas la session ; berichtStatusSetzen sur premier regard avec même statut écrit une ligne bearbeitungsHistorie von=nach (transition fictive)."
+    ],
+    [
+     1600,
+     1799,
+     "Fin de berichtAlsGelesen : neu → gelesen (les autres états restent), ÉCRITURE sSet l. 1604, spure bericht_gelesen_markiert l. 1605, accusé berichtGelesenNotif à la première ouverture l. 1613 ; alias berichtGelesen. berichtAnlageNachreichen({id,anlage,...}) : garde darfAnlageNachreichen(b, akteur, rolle, schreibRechte), dateiId exigé, anlageFehler, anti-doublon, sSet l. 1667, spure bericht_anlage_nachgereicht l. 1668, cloches berichtAnlageNachgereichtNotifs (interrupteur koordination:anhang_glocke_wie_bericht) l. 1674. berichtAnlageEntfernen : garde darfAnlageEntfernen (auteur, rapport non lu), archive la pièce (jamais détruite), sSet l. 1703, spure bericht_anlage_archiviert l. 1704. berichtLoeschen(id,grund) : id inconnu → ligne de journal bericht_geloescht {unbekannt:true} l. 1723, motif obligatoire, sSet (filtre) l. 1732, spure l. 1733. En-tête D4 puis entscheidungSchliessen({id,grund,wer,regel,sid,baustelle,besitzer,ziel,text}) : motif obligatoire, refus si déjà fermé, ajout d une akte dans entscheidungen, sSet l. 1786, spure entscheidung_geschlossen l. 1787, cloche entscheidungGeschlossenNotif au besitzer l. 1796. Bugs : berichtLoeschen et entscheidungSchliessen n ont aucune garde de droit dans la porte ; berichtLoeschen ne retire aucune des cloches berichtGemeldetNotifs (clic mort vers un rapport effacé, contraire au §11.1 appliqué aux todos et ziele)."
+    ],
+    [
+     1800,
+     1999,
+     "En-tête S4 puis entscheidungVertagen({id,bis,grund,wer,...,abdruck}) : date + motif obligatoires, ligne lfd id|vertagt|bis idempotente, ÉCRITURE sSet(entscheidungAufschuebe) l. 1852, spure entscheidung_vertagt l. 1853, cloche entscheidungVertagtNotif l. 1858. entscheidungAblehnen : motif obligatoire, lfd à la seconde, sSet l. 1904, spure entscheidung_abgelehnt (bleibtOffen) l. 1905, cloche entscheidungAbgelehntNotif l. 1913. entscheidungAufschubZuruecknehmen({lfd,grund,wer}) : retire la ligne vivante, sSet l. 1935, spure entscheidung_aufschub_zurueckgenommen l. 1937, cloche l. 1944. entscheidungZuruecknehmen({id,grund,wer}) : filtre l akte hors du registre, sSet l. 1961, spure entscheidung_wieder_geoeffnet l. 1976, cloche entscheidungGeoeffnetNotif l. 1985. Fin de l objet kv ; début de la façade _koordinationRepositoryRoh (faktenGesehen, uebersicht, todoSpeichern délèguent à kv). Aucune garde de droit sur les quatre portes de décision (wer libre, profil non jugé). Bug : l en-tête l. 1757-1762 promet que la décision reprise « rejoint verlauf » ; entscheidungZuruecknehmen la SUPPRIME du registre (l. 1974) et le champ akte.verlauf (l. 1784) n est jamais rempli — seule la ligne de journal garde la trace."
+    ]
+   ]
+  }
+ },
+ "manques": [],
+ "bugs": []
+}
