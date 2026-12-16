@@ -60,6 +60,12 @@ export const ABFRAGEN = {
    where query ~* '(signal|frist|erinner|eskal|netz_|zwilling_|tagesbericht_|notification|motor|autopilot)[a-z_0-9]*[[:space:]]*[(]'
    group by 1 order by 2 desc limit 60`,
   rpc_stats_seit: `select stats_reset from extensions.pg_stat_statements_info`,
+  read_from: `select k schluessel, coalesce(rf.value ->> k, '∅') stand
+    from unnest(array['autopilot:geld_1214', 'zwilling:autopilot_1214', 'kraftstoff:lexoffice_1201', 'netz:signal_einmal_1204',
+      'concept:planspiel_1215', 'concept:ablaeufe_v2_1216', 'netz:profil_verteilung_1207', 'netz:profil_empfang_1206',
+      'netz:profil_teile_1206', 'zwilling:katalog_verteilung_1213']) k
+    left join public.app_config rf on rf.key = 'read_from' order by 1`,
+  motor_cron: `select command ~* 'netz_motor_ticken' ruft_motor, count(*)::int jobs from cron.job where jobname = 'netz-motor' group by 1`,
   schalter: `select key, case when value::text ~* '"?(an|true|on)"?' then 'an' else 'aus/anders' end stand
     from public.app_config where key like 'concept:ablaeufe%' or key like 'autopilot:%' or key like 'netz:profil_%'
        or key like 'concept:planspiel%' order by 1`,
