@@ -1444,6 +1444,96 @@
      "Banc G15/G16 écrit et relu : maGefallen, rendu MA AUS « 0 bei dir » / AN « mind. 0 bei dir », refus voulu sans « mind. », Fokus : quatre tuiles « mind. N » sous la clé, Offen aligné même sans la clé 1215."
     ]
    ]
+  },
+  "src/modules/zwillingRegler/q2/abwesenheitPrognose.js": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     30,
+     "En-tête Q2 (prévision des absences, 4 KW, sicher/moeglich/schichten, aucune maladie devinée) ; imports regeln/logic d'abwesenheit (non suivis), woche, dates, kwVon et (L16) hotfixPrognoseKlar1216 ; helpers txt/norm/plusTage/montagVon, TYPEN, wer()."
+    ],
+    [
+     31,
+     47,
+     "abwesenheitPrognose : Anträge illisibles → nicht_gemessen ; filtre urlaub/krank/abwesend en vigueur ou Urlaub demandé ; index des Schichten planifiées par jour (hors Storniert) ; trifft() par maId sinon par nom normalisé."
+    ],
+    [
+     48,
+     68,
+     "Boucle des semaines : AUS k=1..4, lundi→vendredi, un jour compté par Antrag (doublons possibles) ; sous hotfix:prognose_klar_1216 (L49-52,60,64) k=0..3 depuis aujourd'hui, 7 jours, treffer dédoublonnés par abwesenheitZaehlen (accordé l'emporte) ; Schichten touchées inchangées."
+    ],
+    [
+     69,
+     81,
+     "abwesenheitKacheln : une tuile par KW, valeur = personnes sûres, pied jours/Schichten touchées/+beantragt, ton gefahr/warn/ok ; ABW_HINWEIS (absences connues seulement)."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q3/abdeckung.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     29,
+     "En-tête Q3 A1 (Soll de « Geplant » pour le Planungsassistent, heures du plan pause non déduite) ; imports et (L15) hotfixPrognoseKlar1216 ; abdeckungsSoll : glied:2 en anteil de la Leitung sinon STARTWERTE[2], gelesen/code."
+    ],
+    [
+     30,
+     54,
+     "abdeckungsLage : base = Schichten nommées + postes ouverts, geplant = Schichten qui comptent + brouillon ; stundenSumme brut ; heure inconnue → ungemessen ; anteil, fehlenStunden, stand erreicht/darunter/leer."
+    ],
+    [
+     55,
+     72,
+     "Textes : pz/h avec espace insécable ; herkunft du Soll ; L68 sous la clé abdeckungIst ajoute « Planzeiten inkl. Pause » (G20), AUS la phrase d'hier ; pastilles « Soll erreicht » / « N Std. unter Soll »."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q3/vorausO2Laden.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Fabrique O2 : charge wochePruefen et wochenPrognose, puis distances, parc, règles, logements ; L19-20 sous hotfix:prognose_klar_1216 ajoute basis.annahmen (kraftstoffAnnahmen) — matrice vide, règles ou logements illisibles nommés (G21) ; mitO2 n'agit que sous q3."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q3/vorausO2.js": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     44,
+     "En-tête O2 (juges injectés, source non lue = nicht gemessen) ; L12 imports dont prognoseKlarAn/kachelMitAnnahmen avant le commentaire ; kommendeWochen depuis le lundi en cours (la même origine que G19 sous la clé) ; machbarkeitJeKw par semaine."
+    ],
+    [
+     45,
+     80,
+     "kraftstoffJeKw : prognose par semaine, prix des Stammdaten, L58 joint basis.annahmen quand présentes ; tuiles : machbarkeitKachel ; L72 kraftstoffKachel sous la clé enveloppe kraftstoffKachelHier avec « teilweise gemessen » (G21), AUS la tuile d'hier à l'identique."
+    ]
+   ]
+  },
+  "src/lib/hotfixPrognoseKlar1216.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "Fichier écrit et relu : clé hotfix:prognose_klar_1216, wochenTage (lundi→dimanche sans jours passés), abwesenheitZaehlen (personne×jour, accordé l'emporte), abdeckungIst (pause dite), kraftstoffAnnahmen, kachelMitAnnahmen (warn, titre)."
+    ]
+   ]
+  },
+  "src/__tests__/fix-chiffres-1216/prognose-klar-1216.test.js": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     73,
+     "Banc G19/G20/G21 écrit et relu : semaine en cours d'abord et 7 jours sûrs sans doublon sous la clé, phrase d'Abdeckung avec la pause, tuile Kraftstoff « teilweise gemessen » ; AUS à l'identique."
+    ]
+   ]
   }
  }
 }
