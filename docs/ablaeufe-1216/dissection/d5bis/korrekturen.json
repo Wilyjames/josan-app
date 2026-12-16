@@ -70,5 +70,13 @@
   "src/modules/zwillingZustand/uploadsVerbunden1214.js:131": "src/modules/zwillingZustand/uploadsVerbunden1214.js:39",
   "src/modules/zwillingZustand/uploadsVerbunden1214.js:156": "src/modules/zwillingZustand/uploadsVerbunden1214.js:61",
   "src/modules/zwillingZustand/uploadsVerbunden1214.js:158": "src/modules/zwillingZustand/uploadsVerbunden1214.js:64"
+ },
+ "zweifel": [
+  "netz.motorTick: der Lot-Leser zitiert supabase/migrations/20261202000400_netz_perf_lauf.sql; der geltende Körper von netz_motor_ticken steht in supabase/migrations/20261208022000 (Verkettungs-Prüfung).",
+  "Duplikate (verkettung.json): bei zwei geltenden Körpern (Takt/Edge, Schirm/lib, planAenderung, mieteFristen) wurde die Id behalten, die die Logik bzw. den jüngsten Körper trägt; material.mieteFristen und material.mieteEnde läuten heute dieselbe Frist zweimal."
+ ],
+ "katalog_hinweis": {
+  "monatsabschluss_lohn": "veraltet nur im D5-Perimeter: Lohn — D-LOHN muss bestätigen, bevor das Modell gelöscht wird (Lohn-Code nicht gelesen).",
+  "vorschuss": "veraltet nur im D5-Perimeter: der Vorschuss liegt im Lohn-Bereich — Lohn — D-LOHN muss bestätigen, bevor das Modell gelöscht wird."
  }
 }

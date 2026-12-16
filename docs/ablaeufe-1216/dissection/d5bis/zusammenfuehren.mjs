@@ -87,6 +87,8 @@ for (const n of lotsGelesen) {
   for (const x of b.zweifel || []) zweifel.push({ lot: Number(n), text: typeof x === "string" ? x : JSON.stringify(x) });
 }
 
+for (const x of (da("korrekturen.json") ? lesen("korrekturen.json").zweifel : null) || []) zweifel.push({ lot: "Fusion", text: x });
+
 // ---------- gestes : base grep + gestes des lecteurs ----------
 const gestes = basis.gestes.map((g) => ({ ...g }));
 const gIds = new Set(gestes.map((g) => g.id));
@@ -170,7 +172,7 @@ const urteil = new Map();
 const rang = { ersetzt: 3, identisch: 2, veraltet: 1 };
 for (const k of katAlt) { if (!modelle.includes(k.id)) continue; const alt = urteil.get(k.id); if (!alt || (rang[k.urteil] || 0) > (rang[alt.urteil] || 0)) urteil.set(k.id, { ...k, belege: uniq([...(alt?.belege || []), k.beleg]) }); else alt.belege = uniq([...(alt.belege || []), k.beleg]); }
 for (const a of liste) for (const id of a.katalog_alt) if (modelle.includes(id) && !urteil.has(id)) urteil.set(id, { id, urteil: "ersetzt", durch: a.id, belege: [a.ereignis?.beleg].filter(Boolean) });
-const katalogAlt = modelle.filter((id) => urteil.has(id)).map((id) => { const u = urteil.get(id); return { ...u, durch: umleiten(u.durch), urteile_der_lots: katAlt.filter((k) => k.id === id).map((k) => `Lot ${k.lot}: ${k.urteil}${k.durch ? ` → ${umleiten(k.durch)}` : ""}`) }; });
+const katalogAlt = modelle.filter((id) => urteil.has(id)).map((id) => { const u = urteil.get(id); const h = (da("korrekturen.json") ? lesen("korrekturen.json").katalog_hinweis : null) || {}; return { ...u, ...(h[id] ? { hinweis_de: h[id] } : {}), durch: umleiten(u.durch), urteile_der_lots: katAlt.filter((k) => k.id === id).map((k) => `Lot ${k.lot}: ${k.urteil}${k.durch ? ` → ${umleiten(k.durch)}` : ""}`) }; });
 const nichtBeruehrt = modelle.filter((id) => !urteil.has(id));
 
 // ---------- synthèse : où les niveaux se règlent, qui les exécute ----------
@@ -261,7 +263,7 @@ for (const x of schutz) L.push(`| ${t(x.id)} | ${t(x.art)} | ${t(x.deckel)} | \`
 L.push("", "## Isolierte Abläufe (Lücke, mit Anschluss)", "");
 for (const x of isoliert) L.push(`- \`${x.ablauf}\` ${t(x.titel_de)} — ${t(x.anschluss_de)}`);
 L.push("", "## Altkatalog (53 Modelle, src/lib/zwilling/katalogModelle-1204.gen.json)", "", "| Modell | Urteil | durch | Beleg |", "|---|---|---|---|");
-for (const k of katalogAlt) L.push(`| ${k.id} | ${k.urteil} | ${t(k.durch)} | ${(k.belege || [k.beleg]).map((b) => `\`${t(b)}\``).join(" ")} |`);
+for (const k of katalogAlt) L.push(`| ${k.id} | ${k.urteil}${k.hinweis_de ? `<br><sub>${t(k.hinweis_de)}</sub>` : ""} | ${t(k.durch)} | ${(k.belege || [k.beleg]).map((b) => `\`${t(b)}\``).join(" ")} |`);
 L.push("", `Nicht berührt durch diesen Perimeter (andere Dissektionen): ${nichtBeruehrt.join(", ") || "—"}`);
 L.push("", "## Lohn — D-LOHN (Einstiege in die Lohn-Dissektion, nicht geöffnet)", "");
 for (const x of lohnE) L.push(`- \`${t(x.beleg)}\` ${t(x.text_de)}`);
