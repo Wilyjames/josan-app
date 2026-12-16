@@ -124,6 +124,21 @@ describe("8.3 — fragilité", () => {
     expect(b.erweitert).toEqual([{ ressourceId: "S1", rolle: "SI", warum: "V-R → S1" }]);
     expect(b.stundenBetroffen).toBe("24 Std.");                              // équipe indivisible : R + SI + véhicule
   });
+  it("vague 2 — un repli qui dépend de la même ressource n'est pas un repli (même agence de renfort)", () => {
+    const ag = (r) => ({ ...r, eigenschaften: { ...r.eigenschaften, haengtAn: ["Agentur-X"] } });
+    const ea2 = { typ: "person", id: "E-A2", verfuegbar: W.ressourcen[0].verfuegbar, eigenschaften: { funktionen: ["SI"], zulaessig: ["A"], extern: true, preis: { betrag: 330, quelle: "Testdaten" }, haengtAn: ["Agentur-X"] } };
+    const w = { ...W, ressourcen: [...W.ressourcen.map((r) => (["E-A", "E-B"].includes(r.id) ? ag(r) : r)), ea2] };
+    const e = entfernen(w, besteZuteilung(w, AB), { ohne: ["E-A"], geschuetzt: ["A", "B"] });
+    const a = e.betroffen.find((x) => x.engagementId === "A");
+    expect(e.gemeinsamAusgeschlossen).toEqual(["E-A2", "E-B"]);
+    expect(a.ersatz).toBeNull();
+    expect(a.verdikt.zustand).toBe("nicht_moeglich");
+    expect(a.nurAbhaengigerErsatz).toEqual(["E-A2"]);
+    expect(a.gemeinsam).toEqual([{ id: "E-A2", gemeinsam: ["Agentur-X"] }]);
+    // sans la dépendance commune, E-A2 serait un vrai repli
+    const frei = entfernen({ ...W, ressourcen: [...W.ressourcen, { ...ea2, eigenschaften: { ...ea2.eigenschaften, haengtAn: [] } }] }, besteZuteilung(W, AB), { ohne: ["E-A"], geschuetzt: ["A", "B"] });
+    expect(frei.betroffen[0].ersatz.unabhaengig).toBe(true);
+  });
   it("« bereit » interdit si une source obligatoire n'est pas lue", () => {
     const w = welt09({ quellen: { plan: "gelesen", fuhrpark: "nicht gelesen" } });
     const wSans = { ...w, ressourcen: w.ressourcen.map((r) => ({ ...r, eigenschaften: { ...r.eigenschaften, bestaetigt: undefined } })) };

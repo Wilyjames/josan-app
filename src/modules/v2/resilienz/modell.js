@@ -70,6 +70,22 @@ export function unbrauchbar(ressourcen = [], ohne = []) {
   return aus;
 }
 
+/**
+ * Les ressources qui PARTAGENT une dépendance avec ce qu'on retire (même conducteur unique, même bailleur, même
+ * qualification portée par un autre) : Map<id, [dépendances communes]>. Un repli qui en fait partie n'est pas un repli (8.3).
+ */
+export function gemeinsameAbhaengigkeit(ressourcen = [], ohne = [], weg = unbrauchbar(ressourcen, ohne)) {
+  const h = (r) => liste(r && r.eigenschaften && r.eigenschaften.haengtAn).map(txt).filter(Boolean);
+  const hx = new Set(liste(ressourcen).filter((r) => r && liste(ohne).includes(r.id)).flatMap(h));
+  const out = new Map();
+  for (const r of liste(ressourcen)) {
+    if (!r || weg.has(r.id)) continue;
+    const g = h(r).filter((x) => hx.has(x) || weg.has(x));
+    if (g.length) out.set(r.id, g);
+  }
+  return out;
+}
+
 /** Lecture d'un prix : un montant seulement si sa source est citée (table + colonne, ou « Testdaten »). */
 export function preisVon(r) {
   const e = (r && r.eigenschaften) || {};
