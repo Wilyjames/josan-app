@@ -179,4 +179,43 @@ Adresses factices (`VITE_SUPABASE_URL_STAGING=https://bank.supabase.co`, product
 
 ## Lecture intégrale
 
-PREUVE_ICI
+**Périmètre** (39 fichiers, lus de la première à la dernière ligne, par tranches) :
+- **mon lot :** `src/modules/v2/gedaechtnis` (avec `lesen/` et `__tests__/`), `src/modules/v2/autonomie` (avec `__tests__/`), `scripts/v2-gedaechtnis` ;
+- **sources réelles reprises :**
+  - code d'app : `src/modules/statistik/entscheidungen.js`, `zwillingRegler/q6/wirkung.js`, `q6/wirkungDatum.js`, `q1Konzept/regelschleife.js`, `src/lib/autopilot/autopilot.js`, `zwillingRegler/selbst/selbst.js`, `stufe5/stand.js`, `autopilotPlanung/tauschAuto.js` ;
+  - moteurs V2 : `v2/dossier/entscheidung.js`, `v2/zeit/zeitachse.js`, `v2/zeit/lesen/ketteWoche.js`, `v2/l0/regeln.js` ;
+  - migrations : `20261213140000`, `20261213650100`, `20261214130000`, `20261214130100` ;
+  - scripts : `scripts/v10/balayage/sql-mondes.mjs`, `scripts/lecture/registre-pruefen.mjs`.
+
+**Exclus (paie), jamais ouverts :** `lohn*`, `lohnsaetze`, `src/lib/lohn*`, `src/modules/lohn/**`, `AbwesenheitenView.jsx`, `woche.js`, `vertretungQuelle.js`.
+
+**Lu en partie seulement, donc hors périmètre prouvé :** `20260912220000_projekte_statistik_doku_tabellen.sql` (lignes 440-500 et 1835-1890, pour la forme de la table du registre).
+
+Registre : `docs/v2-1216/rapports/registre-T-D.json`. Commande :
+`node scripts/lecture/registre-pruefen.mjs docs/v2-1216/rapports/registre-T-D.json <les chemins ci-dessus>`
+
+```
+périmètre : 39 fichiers, 4834 lignes ; registre : 39 fichiers
+LECTURE INTÉGRALE PROUVÉE
+```
+
+**Défauts trouvés à la lecture, corrigés** (`dfa4b85621`, nombre de lignes inchangé, tests ajoutés ou ajustés) :
+- `assistent.js:33` : `\b` ignore « ü », donc « Üben » et « Übung » étaient classés « frage » ;
+- `assistent.js:88` : « 1 offene Schritt » est devenu « 1 offener Schritt » ;
+- `nutzen.js:36` : une liste de dossiers vide donnait « teilweise » avec 0 ; l'indicateur reste maintenant « nicht gemessen » ;
+- `dossierBezug.js:2` : coquille de commentaire.
+
+**Gardés après examen :**
+- `lesen/register.js:64` : un potentiel 0 + 0 donne `null`. 0 est la valeur par défaut de la base quand rien n'est saisi, donc « nicht gemessen » est juste.
+- `profil.js` : le compteur « offen » inclut « Entschieden ». Décidé sans aucune exécution, ça reste un clic sans gain.
+
+**Constats sur les sources réelles** (confirment ou bornent ce que suppose T-D) :
+- `tauschAuto.js:21` : `TAUSCH_AUTO_FREIGEGEBEN = false`. Le compteur `tausch_umgesetzt` vaut 0 parce que le geste est désactivé, pas parce qu'on l'a mesuré.
+- `20261214130000:194, :212-213` : `v_geschr` compte des cloches, réécritures comprises. La trace n'existe qu'avec l'autopilote, et `objekt` est NULL.
+- q7b `:212` : `geschrieben_am` est réécrit. `:215-216` : une insertion par correction a `vorher` NULL, ce qui confirme le cas `bekannt = null`.
+- `20261213140000:129` : la RPC `zwilling_kette_woche_lesen` ne rend pas `geschrieben_am`. Le rejeu doit lire la table, ce que fait mon lecteur.
+- `entscheidungen.js:111-112` : `verantwortlichDrole` n'est pas stocké. Le profil se rabat sur la règle de domaine et peut différer du vrai destinataire.
+- `entscheidungen.js:234-235` : une correction ajoute une ligne « Vorgeschlagen » au verlauf. Dans le verlauf, « Vorgeschlagen » ne veut donc pas toujours dire une nouvelle proposition.
+- `wirkungDatum.js:74` : même avec le hotfix, une corrélation négative n'est pas signalée. Seule la méthode alignée liste « gegenläufig ».
+- `l0/regeln.js:187` : une semaine reçue deux fois est exclue. `wochen.js` la garde en résolvant par révision.
+- `sql-mondes.mjs:168-182` : la porte SQL exécute n'importe quelle requête. La garde de lecture seule n'existe que dans `gedaechtnis-lesen.mjs` (`nurLesend`).
