@@ -17,6 +17,8 @@
   const pt = (i, j) => [MX + (i - j) * a, MY + (i + j) * b];
   const gitter = (x, y) => { const u = (x - MX) / a, v = (y - MY) / b; return [(u + v) / 2, (v - u) / 2]; };
   const hash = (i, j, s = 0) => { let h = (Math.imul(i | 0, 374761393) + Math.imul(j | 0, 668265263) + Math.imul(s | 0, 2147483647)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return ((h >>> 0) % 100000) / 100000; };
+  // KORREKTUR 16.12 (INHALT) : dans l'app, la chaîne lue du Leitstand (p1b-app.js PL.appKette) ; hors app : null (la maquette telle quelle)
+  const appK = () => (PL.appKette ? PL.appKette() : null);
   const MINT = "#3FE0B0", GRAU = "#8FA6BC", ROT = "#FF5A4E", GELB = "#FFB547", GOLD = "#FFD27A", GLAS = "#9FEAFF", BLAU = "#7CC0FF", STAHL = "#7FA0B8";
   const FARBE = { chefin: "#E8C468", projektmanager: "#6FB7FF", einsatzleiter: "#56C2E6", teamleiter: "#9BD46A", mitarbeiter: "#FFD27A", sakra: "#F5A66B", lnb: "#B79CFF", lohn: "#7D8590", statistiker: "#7FD0FF", verwaltung: "#FF9EB5", qm: "#C9E265", fuhrpark: "#FFB36B", fahrgemeinschaft: "#8FE0A0", unterkunft: "#D6A5E8", material: "#E3B27A", kraftstoff: "#FF8F7A", master: "#9FB4C8" };
   const rgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
@@ -243,7 +245,7 @@
     // la Geschäftsführung donne le Ziel au Regler
     { const c = o("prof.chefin"), z = o("zw.tuerme"); ln("prof.chefin", "zw.tuerme", "ln-ziel", `<path d="${bogen({ x: c.x, y: c.y - c.hh }, { x: z.x - 30, y: z.y - 120 }, 90)}" fill="none" stroke="#F4F8FB" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="1 6" stroke-linecap="round"/>`); }
     // une Störung frappe de l'extérieur ; l'avertissement monte à la Vorausschau
-    { const s = o("rk.stoerung"), e = o(`g${A.kette().engpass || 3}`), v = o("org.voraus"); ln("rk.stoerung", e.id, "ln-stoer", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: e.x, y: e.y - 14 }, 70)}" fill="none" stroke="${BLAU}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 6"/>`); ln("rk.stoerung", "org.voraus", "ln-stoer l-b", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: v.x, y: v.y - v.hh }, 240)}" fill="none" stroke="${BLAU}" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="1 7" stroke-linecap="round"/>`); }
+    { const ak = appK(), s = o("rk.stoerung"), e = o(`g${ak ? ak.engpass || 1 : A.kette().engpass || 3}`), v = o("org.voraus"); ln("rk.stoerung", e.id, "ln-stoer", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: e.x, y: e.y - 14 }, 70)}" fill="none" stroke="${BLAU}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 6"/>`); ln("rk.stoerung", "org.voraus", "ln-stoer l-b", `<path d="${bogen({ x: s.x, y: s.y - s.hh }, { x: v.x, y: v.y - v.hh }, 240)}" fill="none" stroke="${BLAU}" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="1 7" stroke-linecap="round"/>`); }
     // les noms des lieux écrits sur le sol
     const boden = (s, g, grad, cls) => { const [x, y] = P(g); T.push(`<text class="t-boden ${cls || ""}" font-size="17" transform="translate(${f1(x)} ${f1(y)}) rotate(${grad})">${PL.esc(s)}</text>`); };
     boden("DER WEG DER STUNDE", [4.2, 43.75], 26.57); boden("8 BEDINGUNGEN", [21.95, 47.9], -26.57); boden("8 BEDINGUNGEN", [43.3, 21.95], 26.57); boden("DRAUSSEN: MITARBEITER UND BAUSTELLEN", [23.95, 41.6], -26.57, "l-b"); T.push(`<text class="t-boden" font-size="17" text-anchor="middle" x="${W / 2}" y="${H - 26}">DAS FUNDAMENT · WORAUF ALLES LÄUFT</text>`);
@@ -281,7 +283,7 @@
   let SEGP = [], LICHTER = [];
   function wegMalen() {
     gWeg.textContent = ""; gLicht.textContent = ""; SEGP = []; LICHTER = [];
-    const k = PL.kette ? PL.kette() : null, G = (n) => (k ? k.glieder[n - 1] : A.glied(n)), std = (g) => (g.ist != null ? g.ist : g.stunden), basis = G(1).gemessen ? std(G(1)) : null;
+    const k = appK() || (PL.kette ? PL.kette() : null), G = (n) => (k ? k.glieder[n - 1] : A.glied(n)), std = (g) => (g.ist != null ? g.ist : g.stunden), basis = G(1).gemessen ? std(G(1)) : null;
     const HP = [pt(0.2, 42.5)]; for (let n = 1; n <= 7; n += 1) HP.push([ORT[`g${n}`].x, ORT[`g${n}`].y]); HP.push(pt(42.5, 0.2));
     let s = ""; for (let n = 0; n < 8; n += 1) { const gem = G(Math.max(1, n)).gemessen && G(Math.min(7, n + 1)).gemessen; s += gleisStr(M_(HP[n], HP[n + 1]), { b: 11, farbe: gem ? MINT : "#B4C6D4", deck: gem ? 1 : 0.85, glut: gem ? MINT : null }); }
     gWeg.innerHTML = s;
@@ -303,7 +305,7 @@ ${glas(x2, y2, a2, h2, 31)}${[46, 84, 116].map((k) => `<path d="M${x + 6} ${y + 
 <path d="M${x} ${y - h - 2}v-26" stroke="#DDF6FF" stroke-width="1.6"/><circle class="bake" cx="${x}" cy="${y - h - 30}" r="3.4" fill="#FFFFFF" filter="url(#k-glut)"/><path d="M${x2} ${y2 - h2 - 2}v-14" stroke="#DDF6FF" stroke-width="1.3"/><circle cx="${x2}" cy="${y2 - h2 - 17}" r="2.2" fill="#FF6A5E"/>`;
   }
   function bahnhofStr(o) {
-    const n = o.n, p = n < 4 ? 1.3 : n > 4 ? 0.62 : 0.95, q = n < 4 ? 0.62 : n > 4 ? 1.3 : 0.95, k = PL.kette ? PL.kette() : null, g = A.glied(n), eng = (k ? k.engpass : A.kette().engpass) === n;
+    const n = o.n, p = n < 4 ? 1.3 : n > 4 ? 0.62 : 0.95, q = n < 4 ? 0.62 : n > 4 ? 1.3 : 0.95, ak = appK(), k = ak || (PL.kette ? PL.kette() : null), g = ak ? { ...A.glied(n), ...ak.glieder[n - 1] } : A.glied(n), eng = (k ? k.engpass : A.kette().engpass) === n;
     const f = n === 6 ? "#7D8590" : !g.gemessen ? GRAU : eng ? ROT : g.verlust > 0 ? GELB : MINT; o.zf = f; o.eng = eng; const matt = n === 6 || !g.gemessen, x = o.x, y = o.y, pp = p + 0.14, qq = q + 0.14, hd = 15.5;
     const D = [[x - (pp + qq) * a, y + (qq - pp) * b - hd], [x + (qq - pp) * a, y - (pp + qq) * b - hd], [x + (pp + qq) * a, y + (pp - qq) * b - hd], [x + (pp - qq) * a, y + (pp + qq) * b - hd]].map((c) => c.map(f1));
     return `${eng ? `<ellipse class="puls" cx="${x}" cy="${y}" rx="58" ry="29" fill="none" stroke="${ROT}" stroke-width="2.6"/>` : ""}<ellipse cx="${x}" cy="${y}" rx="64" ry="32" fill="none" stroke="${f}" stroke-opacity=".22" stroke-width="1.5"/><ellipse cx="${x + 4}" cy="${y + 4}" rx="50" ry="25" fill="#02080D" fill-opacity=".45"/>${quader(x, y, p, q, 12, { saat: n, an: 0.75, l: "#22404F", r: "#152C3A", t: "#1A3443" })}<path d="M${D[0]}L${D[3]}L${D[2]}v2.4L${D[3][0]} ${D[3][1] + 2.4}L${D[0][0]} ${D[0][1] + 2.4}z" fill="#0A1B27" fill-opacity=".75"/><path d="M${D[0]}L${D[1]}L${D[2]}L${D[3]}z" fill="${f}" fill-opacity="${matt ? 0.45 : 0.94}"${matt ? "" : ' filter="url(#k-glut)"'}/>`;
@@ -555,7 +557,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // ---------- l'horloge du dessin : seules les choses qui roulent bougent ----------
   let letzt = 0, zeit = 0, kreisP = null, kreisL = 0, kreisG = null, pausiert = false;
   function kreisBauen() {   // la lumière qui fait le tour du Regelkreis : la gare où ça coince → Sinne → autour de l'anneau → Stimme → le profil qui tient la gare → la gare
-    const eng = (PL.kette ? PL.kette().engpass : A.kette().engpass) || 3, e = ORT[`g${eng}`], si = ORT["org.sinne"], st = ORT["org.stimme"], h = A.glied(eng) ? A.glied(eng).profil : null, hp = h && ORT[`prof.${h}`] ? `prof.${h}` : "prof.einsatzleiter", w = gleisWeg("org.stimme", hp), p = ORT[hp];
+    const ak = appK(), eng = (ak ? ak.engpass || 1 : (PL.kette ? PL.kette().engpass : A.kette().engpass) || 3), e = ORT[`g${eng}`], si = ORT["org.sinne"], st = ORT["org.stimme"], h = A.glied(eng) ? A.glied(eng).profil : null, hp = h && ORT[`prof.${h}`] ? `prof.${h}` : "prof.einsatzleiter", w = gleisWeg("org.stimme", hp), p = ORT[hp];
     const d = `${bogen({ x: e.x, y: e.y - 16 }, { x: si.x, y: si.y - si.hh }, 150)} L${si.x} ${si.y} A${RING.rx} ${RING.ry} 0 1 1 ${st.x} ${st.y} ${w ? w.replace(/^M[^L]*L/, "L") : ""} ${bogen({ x: p.x, y: p.y - p.hh }, { x: e.x, y: e.y - 16 }, 40).replace(/^M/, "L")}`;
     gKreis.textContent = ""; kreisP = el("path", { d, fill: "none", stroke: "none" }, gKreis); kreisL = kreisP.getTotalLength(); kreisG = el("g", { class: "kreis-licht" }, gKreis); el("circle", { r: 17, class: "fx-hof" }, kreisG); el("circle", { r: 5.5, class: "kreis-p" }, kreisG);
   }
