@@ -83,7 +83,8 @@ for (const n of lotsGelesen) {
     for (const k of ["erkennung", "signal", "endSignal"]) if (!alt[k]?.beleg && a[k]?.beleg) alt[k] = a[k];
   }
   for (const x of b.regler_ohne_wirkung || []) row.push({ ...x, lot: Number(n) });
-  for (const x of b.schutz || []) schutz.push({ ...x, lot: Number(n) });
+  const SB = (da("korrekturen.json") ? lesen("korrekturen.json").schutz_beleg : null) || {};   // B2 : preuve d'un plafond corrigée (relue)
+  for (const x of b.schutz || []) schutz.push({ ...x, ...(SB[x.id] ? { beleg: SB[x.id], beleg_vorher: x.beleg } : {}), lot: Number(n) });
   for (const x of b.einstiege || b.lohn_einstiege || []) lohnE.push({ ...x, lot: Number(n) });
   for (const x of b.katalog_alt || []) katAlt.push({ ...x, lot: Number(n) });
   for (const x of b.schreibgesten || []) schreib.push({ ...x, lot: Number(n) });
@@ -131,6 +132,14 @@ for (const l of verk.links || []) {
   linkBeleg.set(`${von.id}>${nach}`, { schreibt: l.schreibt, liest: l.liest, signal: l.signal });
   pruef(l.schreibt, `link ${von.id}>${nach}`); pruef(l.liest, `link ${von.id}>${nach}`);
 }
+const extern = new Map(); const externVon = new Map();   // B2 : enchaînement avec D5 (verkettung.json « extern »)
+for (const l of verk.extern || []) {
+  const von = umleiten(l.von), nach = umleiten(l.nach);
+  pruef(l.schreibt, `extern ${von}>${nach}`); pruef(l.liest, `extern ${von}>${nach}`);
+  const e = { schreibt: l.schreibt, liest: l.liest, signal: l.signal };
+  if (ablaeufe.has(von)) extern.set(von, [...(extern.get(von) || []), { nach, ...e }]);
+  if (ablaeufe.has(nach)) externVon.set(nach, [...(externVon.get(nach) || []), { von, ...e }]);
+}
 for (const x of verk.soll || []) { const a = ablaeufe.get(umleiten(x.von)); if (a) a.weiter_soll = [...(a.weiter_soll || []), { nach: umleiten(x.nach), anschluss_de: x.anschluss_de }]; }
 const anschlussVon = new Map((verk.anschluss || []).map((x) => [umleiten(x.ablauf), x.anschluss_de]));
 for (const a of ablaeufe.values()) {
@@ -154,7 +163,7 @@ const liste = [...ablaeufe.values()].sort((x, y) => x.id.localeCompare(y.id)).ma
   const weiter = (a.weiter || []).filter((w) => ids.has(w));
   const weiterOffen = (a.weiter || []).filter((w) => !ids.has(w));
   const von = eingehend.get(a.id) || [];
-  if (!weiter.length && !weiterOffen.length && !von.length) isoliert.push({ ablauf: a.id, titel_de: a.titel_de,
+  if (!weiter.length && !weiterOffen.length && !von.length && !extern.has(a.id) && !externVon.has(a.id)) isoliert.push({ ablauf: a.id, titel_de: a.titel_de,
     anschluss_de: anschlussVon.get(a.id) || (a.weiter_soll || []).map((x) => `${x.nach}: ${x.anschluss_de}`).join(" ; ") || "kein Anschluss im Code: Endsignal als Ereignis eines Folge-Ablaufs registrieren" });
   return {
     id: a.id, titre_de: a.titel_de, lot: a.lot,
@@ -164,7 +173,7 @@ const liste = [...ablaeufe.values()].sort((x, y) => x.id.localeCompare(y.id)).ma
       stufen: Object.fromEntries(["1", "2", "3", "4", "5"].map((k) => { const v = String(s.stufen?.[k] ?? "—");
         return [k, !(s.ausfuehrung?.[k]) && !/^Regler ohne Wirkung/.test(v) ? `Regler ohne Wirkung: ${v}` : v]; })),
       ausfuehrung: Object.fromEntries(["1", "2", "3", "4", "5"].map((k) => [k, s.ausfuehrung?.[k] || null])), regler: s.regler, schutz: s.schutz || null })),
-    weiter, weiter_beleg: weiter.map((w) => linkBeleg.get(`${a.id}>${w}`) || { im_lot: true }), ...(weiterOffen.length ? { weiterOffen } : {}), ...(a.fusioniert ? { fusioniert: a.fusioniert } : {}), weiter_soll: a.weiter_soll || [], von,
+    weiter, weiter_beleg: weiter.map((w) => linkBeleg.get(`${a.id}>${w}`) || { im_lot: true }), ...(weiterOffen.length ? { weiterOffen } : {}), ...(a.fusioniert ? { fusioniert: a.fusioniert } : {}), weiter_soll: a.weiter_soll || [], von, ...(extern.has(a.id) ? { weiter_extern: extern.get(a.id) } : {}), ...(externVon.has(a.id) ? { von_extern: externVon.get(a.id) } : {}),
     verkettung_stufe: a.verkettung_stufe, katalog_alt: a.katalog_alt || [],
   };
 });
@@ -175,7 +184,7 @@ const urteil = new Map();
 const rang = { ersetzt: 3, identisch: 2, veraltet: 1 };
 for (const k of katAlt) { if (!modelle.includes(k.id)) continue; const alt = urteil.get(k.id); if (!alt || (rang[k.urteil] || 0) > (rang[alt.urteil] || 0)) urteil.set(k.id, { ...k, belege: uniq([...(alt?.belege || []), k.beleg]) }); else alt.belege = uniq([...(alt.belege || []), k.beleg]); }
 for (const a of liste) for (const id of a.katalog_alt) if (modelle.includes(id) && !urteil.has(id)) urteil.set(id, { id, urteil: "ersetzt", durch: a.id, belege: [a.ereignis?.beleg].filter(Boolean) });
-const katalogAlt = modelle.filter((id) => urteil.has(id)).map((id) => { const u = urteil.get(id); const h = (da("korrekturen.json") ? lesen("korrekturen.json").katalog_hinweis : null) || {}; return { ...u, ...(h[id] ? { hinweis_de: h[id] } : {}), durch: umleiten(u.durch), urteile_der_lots: katAlt.filter((k) => k.id === id).map((k) => `Lot ${k.lot}: ${k.urteil}${k.durch ? ` → ${umleiten(k.durch)}` : ""}`) }; });
+const katalogAlt = modelle.filter((id) => urteil.has(id)).map((id) => { const u = urteil.get(id); const h = (da("korrekturen.json") ? lesen("korrekturen.json").katalog_hinweis : null) || {}; return { ...u, ...(h[id] ? { hinweis_de: h[id] } : {}), durch: umleiten(((da("korrekturen.json") ? lesen("korrekturen.json").katalog_durch : null) || {})[id] || u.durch), urteile_der_lots: katAlt.filter((k) => k.id === id).map((k) => `Lot ${k.lot}: ${k.urteil}${k.durch ? ` → ${umleiten(k.durch)}` : ""}`) }; });
 const nichtBeruehrt = modelle.filter((id) => !urteil.has(id));
 
 // ---------- synthèse : où les niveaux se règlent, qui les exécute ----------
@@ -251,6 +260,7 @@ for (const a of liste) {
   L.push(`- Ereignis (${t(a.ereignis?.art)}): ${t(a.ereignis?.text_de)} — \`${t(a.ereignis?.beleg)}\``);
   L.push(`- Erkennung heute: ${t(a.erkennung?.heute)}${a.erkennung?.fehlt_de ? ` — fehlt: ${t(a.erkennung.fehlt_de)}` : ""}`);
   L.push(`- Signal: ${t(a.signal?.name)} (\`${t(a.signal?.beleg)}\`) · Endsignal: ${t(a.endSignal?.name)} (\`${t(a.endSignal?.beleg)}\`)`);
+  if (a.weiter_extern || a.von_extern) L.push(`- D5 : ${[...(a.von_extern || []).map((x) => `von ${x.von}`), ...(a.weiter_extern || []).map((x) => `weiter ${x.nach}`)].join(" · ")}`);
   L.push(`- weiter: ${a.weiter.join(", ") || "—"}${a.weiterOffen ? ` · offen: ${a.weiterOffen.join(", ")}` : ""} · von: ${a.von.join(", ") || "—"}`);
   if (a.weiter_soll.length) L.push(`- weiter (Soll): ${a.weiter_soll.map((x) => `${t(x.nach)} — ${t(x.anschluss_de)}`).join(" ; ")}`);
   L.push(`- Verkettung der Stufe: ${t(a.verkettung_stufe?.art)} (\`${t(a.verkettung_stufe?.beleg)}\`) · Altkatalog: ${a.katalog_alt.join(", ") || "—"}`, "");
