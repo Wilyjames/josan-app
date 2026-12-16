@@ -2588,7 +2588,12 @@
       "3": "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
       "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
-     }
+     },
+     "teile": [
+      [
+       "verwaltung.dokumentAnfordernAuto"
+      ]
+     ]
     },
     {
      "geste": "verwaltung.nachweisUebernehmen",
