@@ -4,7 +4,8 @@
 //  en-tête documente. Deux lecteurs peuvent nommer pareil des formes différentes (schalter, fristen) : d'où une table par
 //  lecteur ci-dessous. Rien n'est écrit, aucune fonction serveur neuve, aucune clé interdite.
 //   · leitstand   : leitstandLesen(heute, { profil })  (zwillingRegler/leitstand/laden.js — la lecture du Leitstand)
-//   · kette       : ketteVoll(semaine en cours, …)     (leitstand/kette.js — le même chemin que leitstandPremium/modell.js)
+//   · kette       : leitstandRechnen(daten, [], heute, "woche").kette (leitstandPremium/modell.js — LE modèle du Leitstand :
+//                   KORREKTUR 16.12, audit 1 B2 : même Ist prouvé, même offen, même goulot Soll, même « geschätzt », même KW)
 //   · sollOptionen: q1SollOptionen(daten, heute)       (q1Konzept/rechnen.js)
 //   · eskalation  : ketteRepository.lesen()            (tagesbericht/zwillingEskalation.js · netz_eskalation_lesen)
 //   · draehte     : verbindungenRepository.lesen()     (tagesbericht/netzVorschlaege.js · tagesbericht_draehte_lesen)
@@ -14,9 +15,12 @@
 //   · karte       : readFromKarte()                    (lib/schalterKarte.js)
 // ============================================================
 import { leitstandLesen } from "../../zwillingRegler/leitstand/laden.js";
-import { ketteVoll, sollJeGliederVoll, anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
+import { sollJeGliederVoll, anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
+import { leitstandRechnen } from "../../zwillingRegler/leitstandPremium/modell.js";
+import { kwText } from "../../../lib/hotfixLesbar1215.js";
+import { zeitraumHotfix } from "../../../lib/hotfixAnzeige1214.js";
+import { chiffresReglerAn, vorschauOhneDoppel } from "../../../lib/hotfixChiffresRegler1215.js";
 import { q1SollOptionen } from "../../zwillingRegler/q1Konzept/rechnen.js";
-import { fensterFrei } from "../../zwillingRegler/q6/zeitraum.js";
 import { BEDINGUNGEN } from "../../zwillingRegler/stundenKette.js";
 import { SELBST_BEREICHE, vorschauSatz } from "../../zwillingRegler/selbst/selbst.js";
 import { fristenKatalog, fristGefunden } from "../../zwillingRegler/leitstand/fristenWirken.js";
@@ -32,7 +36,7 @@ import { ansichtenVon, DROLE_LABEL } from "../../../lib/roles.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { readFromKarte } from "../../../lib/schalterKarte.js";
 import V2 from "../../tagesbericht/profilVerteilungV2.json";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import V2_1216 from "../lesen/ablaeufeV2_1216.gen.json";   // ABL-AUDIT 16.12 : le catalogue retravaillé, seulement sous concept:ablaeufe_v2_1216
 import { katalogLesen } from "../../zwillingRegler/laden.js";
 import { profilVerteilungRepository } from "../../tagesbericht/profilVerteilung.js";
 import { GLIEDER } from "../../zwillingRegler/stundenKette.js";
@@ -40,7 +44,7 @@ import { SELBST_STUFEN } from "../../zwillingRegler/selbst/selbst.js";
 import { autopilotAn, autopilotStufe, AUTOPILOT_REGEL } from "../../../lib/autopilot/autopilot.js";
 import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 import { ablaufModelle } from "../lesen/ablaeufe.js";
-import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
+import { PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, ablaeufeV2An } from "./schalter.js";
 // O7, O8, O9 (15.12.) : les constantes du code de la prod qu'ils lisent (aucune lecture serveur de plus)
 import { PROFIL_REGELKREISE, GLIEDER as RK_GLIEDER, BEDINGUNGEN as RK_BEDINGUNGEN, regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";
 import { HEBEL, zieleDefinition } from "../../zwillingRegler/leitstand/ziele.js";
@@ -55,6 +59,7 @@ import { KATALOG_KETTEN } from "../../../lib/zwilling/katalog.js";
 import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
 import { AUFGABEN_KETTE_TEXT } from "../../ketten/aufgabenKetteText.js";
 import { drahtQuelleText } from "../../tagesbericht/netzVorschlaege.js";
+import { signaleV2An, planspielPlan } from "../../signale1216/signalPlan.js";   // SIGNALE 16.12 : la source unique des signaux, seulement sous concept:signale_v2_1216
 
 /** Les lectures (asynchrones) que les lecteurs O2–O4 ajoutent à celles de quellen.js. */
 export const LESER_PLUS = Object.freeze({
@@ -68,17 +73,24 @@ export const LESER_PLUS = Object.freeze({
   verteilungLesung: () => profilVerteilungRepository.lesen(),      // O1 : netz_profil_verteilung_lesen (v3 éventuelle)
 });
 
-const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
-
-/** La chaîne de la semaine en cours, comme le Leitstand (null si les semaines ne sont pas lues). */
+/**
+ * La chaîne de la semaine en cours, PAR LE MODÈLE DU LEITSTAND (KORREKTUR 16.12, audit 1 B2) : leitstandRechnen, la fonction
+ * que l'écran du Leitstand appelle (Leitstand.jsx → LeitstandPremiumAnsicht), sur la même lecture (leitstandLesen) et la même
+ * fenêtre de départ (zeitraumHotfix : « woche », le lundi « vorwoche » sous hotfix:anzeige_1214). Aucune copie du calcul : l'Ist prouvé (g.ist si des heures sont offen), l'offen, « geschätzt » et le
+ * goulot choisi par le Soll (ketteMitSollEngpass, clé Q1) sont ceux du Leitstand. Les Fälle de la Lage ne servent qu'aux
+ * Ausnahmen (q1Rechnen, ausnahmen) : la chaîne et le Soll n'en dépendent pas. Null si les semaines ne sont pas lues.
+ */
 export function ketteAus(daten, heute) {
   if (!daten || !Array.isArray(daten.weeks)) return null;
   try {
-    const f = fensterFrei("woche", heute);
-    const w = daten.weeks.filter((x) => isoVonWoche(x) === f.montag);
-    return ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: f.bis, stand: daten.stand, vorschau: f.vorschau, wahr: daten.wahr || null, historie: daten.historie });
+    // la période de DÉPART du Leitstand (LeitstandPremium.jsx : zeitraumHotfix("woche", heute)) : le lundi, sous hotfix:anzeige_1214,
+    // la dernière semaine close — sinon « woche »
+    const r = leitstandRechnen(daten, [], heute, zeitraumHotfix("woche", heute));
+    return r ? { ...r, kw: kwText(r.fenster ? r.fenster.montag : null) || null } : null;
   } catch { return null; }
 }
+/** L'aperçu de la Selbstständigkeit comme l'écran Regler le compte (hotfix:chiffres_regler_1215 : sans double compte ; AUS : tel quel). */
+const selbstJetzt = (v) => { try { return chiffresReglerAn() ? vorschauOhneDoppel(v) : v; } catch { return v; } };
 
 const REGELN = Object.freeze({ ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, C2_REGELN, N3_REGELN, Q2_REGELN, ZB_LN_REGELN });
 const arr = (x) => (Array.isArray(x) ? x : null);
@@ -89,10 +101,10 @@ const REGEL_LISTE = () => [...ENTSCHEIDUNG_REGELN, ...SCHALTER_REGELN, ...C2_REG
 const ansichtenAlle = () => { const o = {}; for (const p of PLANSPIEL_PROFILE) { try { const l = ansichtenVon(p); o[p] = Array.isArray(l) ? l : l ? [...l] : []; } catch { o[p] = []; } } return o; };
 
 /** Les modèles des Abläufe pour les fiches : la v2 telle qu'appliquée (O1), seulement si les deux clés de la répartition sont « an ». */
-function modelleFuerFiche(q) {
+function modelleFuerFiche(q, katalog = V2) {
   const s = q.schalter || {};
   if (s["netz:profil_verteilung_1207"] !== true || s["netz:profil_empfang_1206"] !== true) return null;
-  try { return { ablaeufe: ablaufModelle(V2, { teileAn: s["netz:profil_teile_1206"] === true, modelle: Array.isArray(q.modelle) ? q.modelle : null }) }; } catch { return null; }
+  try { return { ablaeufe: ablaufModelle(katalog, { teileAn: s["netz:profil_teile_1206"] === true, modelle: Array.isArray(q.modelle) ? q.modelle : null }) }; } catch { return null; }
 }
 
 const kAn = (karte, k) => !!(karte && (karte[k] === "an" || karte[k] === "ein"));
@@ -107,31 +119,35 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], p
   try { sollOptionen = d ? q1SollOptionen(d, heute) || {} : {}; } catch { sollOptionen = {}; }
   const eskal = q.eskalation && !q.eskalation.fehler ? q.eskalation : null;
   const draehte = arr(q.draehte) || (q.draehte && arr(q.draehte.zeilen)) || null;
+  // concept:ablaeufe_v2_1216 « an » : le catalogue v2-1216 à la place de la v2, pour tous les lecteurs ; AUS : la v2, à l'octet
+  const v2An = ablaeufeV2An(karte);
+  const KAT = v2An ? V2_1216 : V2;
   return {
-    ablaeufe: { verteilung: V2, schalter: q.schalter || null, dossiers: q.dossiers, modelle: q.modelle, profilNamen: DROLE_LABEL,
+    ablaeufe: { verteilung: KAT, schalter: q.schalter || null, dossiers: q.dossiers, modelle: q.modelle, profilNamen: DROLE_LABEL,
       meinZwilling: q.meinZwilling ? { profil, antwort: q.meinZwilling } : null, verteilungLesung: q.verteilungLesung || null },
-    signale: { schalter: karte, verteilungStand: q.verteilung || null, katalogZeile, regelVon, zielFuer, ansichtenVon, rechtOderStandard, profilLabel: DROLE_LABEL, profilVerteilung: V2, ereignisStarts: q.ereignisStarts || null },
-    regelkreis: { schalter: karte, soll: q.soll || (d && d.soll) || null, ketteWoche: d && d.historie ? arr(d.historie.zeilen) : null, kette: v ? v.kette : null, bedingungen: BEDINGUNGEN,
+    signale: { schalter: karte, verteilungStand: q.verteilung || null, katalogZeile, regelVon, zielFuer, ansichtenVon, rechtOderStandard, profilLabel: DROLE_LABEL, profilVerteilung: KAT, ereignisStarts: q.ereignisStarts || null,
+      ...(signaleV2An(karte) ? { signalPlan: planspielPlan() } : v2An ? { signalPlan: V2_1216.signale } : {}) },
+    regelkreis: { schalter: karte, soll: q.soll || (d && d.soll) || null, ketteWoche: d && d.historie ? arr(d.historie.zeilen) : null, kette: v ? v.kette : null, ketteKw: v ? v.kw : null, bedingungen: BEDINGUNGEN, selbstJetzt, selbstSatz: vorschauSatz,
       selbst: q.selbst || null, selbstBereiche: SELBST_BEREICHE, fristenKatalog: (() => { try { return fristenKatalog(); } catch { return null; } })(), fristen: d ? arr(d.fristen) : null,
       eskalation: eskal, draehte, regeln: REGELN },
     // REPRISE 15.12 (H4 ④) : le lecteur O4 ne tire plus ces modules (ils tirent supabase) ; l'hôte, qui a le droit de lire, les lui donne
     wasWaere: { code: { sollJeGliederVoll, anteileAusHistorie, GLIEDER, fristGefunden, SELBST_BEREICHE, SELBST_STUFEN, vorschauSatz, HEBEL, zieleDefinition }, leitstand: d, gemessen: v ? [...v.gemessen] : null, sollOptionen, regler: q.regler || null, fristen: d && arr(d.fristen) ? { fristen: d.fristen } : null, selbst: q.selbst || null,
       netzVerlauf: q.netzVerlauf || null, versuche: Array.isArray(versuche) ? versuche : [], messung: d && d.messung ? d.messung : null },
     fiche: { katalog: q.katalog && Array.isArray(q.katalog.zeilen) ? q.katalog.zeilen : null, signalRegeln: REGEL_LISTE(), geschuetzt: ZWILLING_GESCHUETZT, dispoAllow: ansichtenAlle(),
-      profilNamen: DROLE_LABEL, ablaufModelle: modelleFuerFiche(q), soll: q.soll ? { soll: (q.soll.soll || []).filter((z) => z && z.ziel !== "glied:6") } : null, kette: null,
+      profilNamen: DROLE_LABEL, ablaufModelle: modelleFuerFiche(q, KAT), soll: q.soll ? { soll: (q.soll.soll || []).filter((z) => z && z.ziel !== "glied:6") } : null, kette: null,
       profilRegelkreise: PROFIL_REGELKREISE, hebel: HEBEL, startAnsicht: DROLE_START, kompassSchwerpunkt: KOMPASS_SCHWERPUNKT, woProfil: WO_PROFIL, vertretungVorschlag: VERTRETUNG_VORSCHLAG,
       vertretungGesetzt: vertretungAus(q.regler),
       // traeger (noms de personnes) : PAS passé — aucun nom dans le Planspiel (« Getragen von » reste dans l'app)
       schalterStand: karte ? Object.fromEntries(["zwilling:profil_regelkreis_1213", "zwilling:mein_zwilling_1205", "netz:cockpit_alle_1204"].map((k) => [k, kAn(karte, k)])) : null },
     // O8 (66ca2101fb) : plus de funktionAbteilung (décision REPRISE 15.12. : les pas hors v2 = « Wer die Funktion heute trägt »)
-    laeuft: { autopilotRegel: AUTOPILOT_REGEL, liste: q.dossiers, modelle: Array.isArray(q.modelle) ? q.modelle : null, verteilung: V2, glieder: GLIEDER, bedingungen: BEDINGUNGEN, stufen: SELBST_STUFEN,
+    laeuft: { autopilotRegel: AUTOPILOT_REGEL, liste: q.dossiers, modelle: Array.isArray(q.modelle) ? q.modelle : null, verteilung: KAT, glieder: GLIEDER, bedingungen: BEDINGUNGEN, stufen: SELBST_STUFEN,
       autopilot: (() => { try { return { an: autopilotAn("netz"), stufe: autopilotStufe("netz") }; } catch { return null; } })(),
       stufe5An: !!(karte && karte["zwilling:stufe5_1213"] === "an"), katalog: q.katalog || null,
       regelkreise: PROFIL_REGELKREISE, regelkreisNamen: { glieder: RK_GLIEDER, bedingungen: RK_BEDINGUNGEN },
       ansichten: { regelkreis: sicherAn(leitstandAn) || sicherAn(regelkreisAn), meinZwilling: sicherAn(raccord7An), cockpit: (() => { try { return !PLANSPIEL_LEITUNG.includes(profil) && cockpitAlleHier(profil); } catch { return null; } })(),
         maZwilling: karte ? kAn(karte, "ma:zwilling_einfach_1213") && kAn(karte, "ma:mein_zwilling_sichtbar_1214") : null, maErweitert: karte ? kAn(karte, "zwilling:ma_erweitert_1208") : null } },
     // O9 Geschichten (Zusehen) : toutes facultatives
-    geschichten: { schalter: karte, verteilung: V2, modelle: Array.isArray(q.modelle) ? q.modelle : null, verteilungStand: q.verteilung || null, regelVon, zielFuer, ansichtenVon, rechtOderStandard,
+    geschichten: { schalter: karte, verteilung: KAT, modelle: Array.isArray(q.modelle) ? q.modelle : null, verteilungStand: q.verteilung || null, regelVon, zielFuer, ansichtenVon, rechtOderStandard,
       drahtQuelleText, draehte, selbst: q.selbst || null, regler: q.regler || null, glieder: GLIEDER, bedingungen: BEDINGUNGEN, ketten: KATALOG_KETTEN, ketteWorte: SCHRITT_WORT, ketteTitel: AUFGABEN_KETTE_TEXT, profilNamen: DROLE_LABEL },
   };
 }

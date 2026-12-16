@@ -1,0 +1,2150 @@
+{
+ "_quelle": "scripts/planspiel-1215/stadt-daten.mjs — Profile aus dem Code, Listen aus dem Konzept (übersetzt). Nicht von Hand ändern.",
+ "profile": {
+  "chefin": {
+   "rolle": "Regelt das Gesamtziel und entscheidet, was das Unternehmen bindet.",
+   "glied": null,
+   "glieder": null,
+   "bedingung": null,
+   "last": 275,
+   "ziele": [
+    {
+     "id": "entscheidung_2t",
+     "text": "Keine Entscheidung länger als 2 Werktage offen (Urlaub, Vorschuss, Sonderfälle)",
+     "regeln": [
+      "abwesenheit_offen",
+      "tausch_offen",
+      "lohn_abrechnung_ungesehen"
+     ],
+     "messbar": true,
+     "quelle": "Quelle: Entscheidungsliste und Anträge (Vorschuss: Status und Datum)",
+     "ohneMessung": null,
+     "hebel": [
+      "Urlaubsantrag genehmigen / ablehnen",
+      "Vorschuss genehmigen / ablehnen",
+      "Abwesenheit klären",
+      "Ersatz einplanen"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": false
+    },
+    {
+     "id": "lv_takt",
+     "text": "LV-Hüllen im Takt des Baufortschritts verbraucht",
+     "regeln": [
+      "lv_alarm"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Wochenkontingent freigeben",
+      "Nachtrag erfassen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "kreise_gruen",
+     "text": "Alle Regelkreise grün oder mit laufender Aktion",
+     "regeln": [
+      "aufgabe_ueberfaellig",
+      "aufgabe_blockiert"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Planungs-Strategie wählen",
+      "Aufgabe übernehmen",
+      "Neu zuweisen",
+      "Blockade lösen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "notenpunkte",
+     "text": "Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Kraftstoff-Anfragen ohne Tankbeleg (ab 7 Tagen) und offene Notenvorschläge der Notation",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": true
+    }
+   ],
+   "hebel": [
+    "Urlaubsantrag genehmigen / ablehnen",
+    "Vorschuss genehmigen / ablehnen",
+    "Wochenkontingent freigeben",
+    "Planungs-Strategie wählen",
+    "Abweichende Abrechnung „Gesehen“"
+   ]
+  },
+  "teamleiter": {
+   "rolle": "Hält die Organisation: Aufgaben, Ziele, Ablaufschritte.",
+   "glied": null,
+   "glieder": null,
+   "bedingung": null,
+   "last": 170,
+   "ziele": [
+    {
+     "id": "ablauf_frist",
+     "text": "Kein Ablaufschritt verspätet ohne Aktion",
+     "regeln": [
+      "kette_schritt_wartet"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Aufgabe zuweisen",
+      "Fakt: Delegieren / Übernehmen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "blockiert_2t",
+     "text": "Keine Aufgabe länger als 2 Tage blockiert",
+     "regeln": [
+      "aufgabe_blockiert",
+      "aufgabe_ueberfaellig"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Aufgabe zuweisen",
+      "Abschließen (geprüft) / Unzureichend",
+      "Blockade lösen",
+      "Aufgabe übernehmen"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "tage"
+     },
+     "neu": false
+    },
+    {
+     "id": "ziele_zu",
+     "text": "Tages- und Wochenziele abgeschlossen (erreicht / verfehlt)",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "ziele",
+     "ohneMessung": null,
+     "hebel": [
+      "Ziel anlegen",
+      "Abschließen (geprüft) / Unzureichend"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    }
+   ],
+   "hebel": [
+    "Aufgabe zuweisen",
+    "Abschließen (geprüft) / Unzureichend",
+    "Fakt: Delegieren / Übernehmen",
+    "Ziel anlegen",
+    "Organisation akzeptieren"
+   ]
+  },
+  "master": {
+   "rolle": "Hält das System: Rechte, Konten, Daten, Einstellungen.",
+   "glied": null,
+   "glieder": null,
+   "bedingung": "system",
+   "last": 141,
+   "ziele": [
+    {
+     "id": "konto_akte",
+     "text": "Kein Konto ohne Personalakte, keine Dublette",
+     "regeln": [
+      "dokument_auffaelligkeit"
+     ],
+     "messbar": true,
+     "quelle": "konto_akte",
+     "ohneMessung": null,
+     "hebel": [
+      "Rechte und Rollen setzen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "diagnose",
+     "text": "Keine wiederholten Fehler im Diagnose",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Fehlerzähler der App (gleicher Fehler ≥ 2× in 7 Tagen)",
+     "ohneMessung": null,
+     "hebel": [
+      "Befund reparieren"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "schalter_fiche",
+     "text": "Jeder Schalter mit Beschreibung und Rückweg",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Schalter-Verzeichnis der App (Beschreibung und Rückweg je Schalter)",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "datenqualitaet",
+     "text": "Jede geplante Person mit Personen-ID im Plan",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Wochenplan, nächste 28 Tage · Einheit: Planzeilen mit Namen ohne Personen-ID",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": null,
+     "neu": true
+    },
+    {
+     "id": "lexoffice",
+     "text": "Jeder Tankbeleg in Lexoffice angekommen",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Lexoffice-Übertragung der Tankbelege · Einheit: Belege (fehlgeschlagen, aufgegeben, über 24 Std. wartend)",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": null,
+     "neu": true
+    }
+   ],
+   "hebel": [
+    "Rechte und Rollen setzen",
+    "Aufgabe löschen (mit Grund)",
+    "Wiederherstellen aus dem Papierkorb",
+    "Planungs-Strategie wählen"
+   ]
+  },
+  "einsatzleiter": {
+   "rolle": "Besetzt jede Schicht mit der richtigen Person am richtigen Ort.",
+   "glied": "geplant",
+   "glieder": [
+    "geplant",
+    "bestaetigt",
+    "durchgefuehrt"
+   ],
+   "bedingung": null,
+   "last": 264,
+   "ziele": [
+    {
+     "id": "unbesetzt",
+     "text": "0 unbesetzte Schichten",
+     "regeln": [
+      "schicht_problem",
+      "ma_nicht_planbar"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Ersatz vorschlagen / Ersetzen",
+      "Schicht umplanen",
+      "Kunde informieren",
+      "Akte vervollständigen",
+      "Ersatz einplanen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "plan_bestaetigt",
+     "text": "Plan zwei Tage vor Wochenbeginn bestätigt",
+     "regeln": [
+      "schicht_unbestaetigt"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Plan senden",
+      "Bestätigung nachfassen",
+      "Ersatz vorschlagen"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "vor_woche",
+      "wert": 2,
+      "einheit": "tage"
+     },
+     "neu": false
+    },
+    {
+     "id": "abwesenheit_tag",
+     "text": "Jede Abwesenheit am selben Tag qualifiziert",
+     "regeln": [
+      "abwesenheit_offen"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Krankmeldung bestätigen / ablehnen",
+      "Anwesenheit qualifizieren",
+      "Abwesenheit klären",
+      "Ersatz einplanen"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 1,
+      "einheit": "tage"
+     },
+     "neu": false
+    },
+    {
+     "id": "einweisung_nachweis",
+     "text": "Keine Schicht ohne Einweisung oder gültigen Nachweis",
+     "regeln": [
+      "einweisung_fehlt",
+      "pflicht_vor_einsatz"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Ersatz vorschlagen / Ersetzen",
+      "Einweisung festhalten",
+      "Nachweis erneuern"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "notenpunkte",
+     "text": "Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Kraftstoff-Anfragen ohne Tankbeleg (ab 7 Tagen) und offene Notenvorschläge der Notation",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": true
+    }
+   ],
+   "hebel": [
+    "Ersatz vorschlagen / Ersetzen",
+    "Plan senden",
+    "Krankmeldung bestätigen / ablehnen",
+    "Anwesenheit qualifizieren",
+    "Kasten durchgeführt"
+   ]
+  },
+  "lohn": {
+   "rolle": "Erhält alles, was Stunden, Abwesenheiten und Geld ändert. Die Lohnberechnung ändert der Zwilling nie.",
+   "glied": "freigegeben",
+   "glieder": null,
+   "bedingung": null,
+   "last": 190,
+   "ziele": [
+    {
+     "id": "monatsabschluss",
+     "text": "Monatsabschluss zum geplanten Datum",
+     "regeln": [
+      "monat_nicht_abschliessbar"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Ist-Zeit „Freigeben“",
+      "Monat schließen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "ist_freigabe",
+     "text": "Keine Ist-Zeit am Wochenende ohne Freigabe",
+     "regeln": [
+      "lohn_ist_abweichung"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Ist-Zeit „Freigeben“"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "wochenende",
+      "wert": 0,
+      "einheit": "tage"
+     },
+     "neu": false
+    },
+    {
+     "id": "au_3t",
+     "text": "Keine fehlende AU nach 3 Tagen",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Abwesenheiten (Krankmeldung ohne AU, ab 3 Tagen)",
+     "ohneMessung": null,
+     "hebel": [
+      "AU-Bescheinigung für den Mitarbeiter hochladen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "vorschuss_2t",
+     "text": "Vorschüsse binnen 2 Werktagen entschieden",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Anträge (Vorschuss: Status und Datum)",
+     "ohneMessung": null,
+     "hebel": [
+      "Vorschuss genehmigen / ablehnen",
+      "Genehmigten Vorschuss vom Lohn abziehen"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": false
+    }
+   ],
+   "hebel": [
+    "Ist-Zeit „Freigeben“",
+    "Vorschuss genehmigen / ablehnen",
+    "Genehmigten Vorschuss vom Lohn abziehen",
+    "Urlaubskonto prüfen"
+   ]
+  },
+  "verwaltung": {
+   "rolle": "Hält die Akten: Personen, Kunden, Baustellen, Nachweise.",
+   "glied": null,
+   "glieder": null,
+   "bedingung": "person",
+   "last": 148,
+   "ziele": [
+    {
+     "id": "nachweis_schicht",
+     "text": "Kein Nachweis läuft vor einer geplanten Schicht ab",
+     "regeln": [
+      "nachweis_laeuft_ab",
+      "pflicht_vor_einsatz"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Nachweis erneuern",
+      "Einsatz prüfen",
+      "Person tauschen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "nicht_planbar",
+     "text": "Kein Mitarbeiter „nicht planbar“ wegen unvollständiger Akte",
+     "regeln": [
+      "ma_nicht_planbar"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Nachweis erneuern",
+      "Mitarbeiter anlegen / ändern",
+      "Ersatz einplanen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "stammdaten",
+     "text": "Stammdaten vollständig für jede geplante Person",
+     "regeln": [
+      "dokument_auffaelligkeit"
+     ],
+     "messbar": true,
+     "quelle": "konto_akte",
+     "ohneMessung": null,
+     "hebel": [
+      "Mitarbeiter anlegen / ändern"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "unfall",
+     "text": "Jeder Arbeitsunfall im Verbandbuch bearbeitet",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Verbandbuch (bearbeitet)",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": null,
+     "neu": true
+    }
+   ],
+   "hebel": [
+    "Nachweis erneuern",
+    "Mitarbeiter anlegen / ändern",
+    "BG-Unfallanzeige erstattet",
+    "AU-Bescheinigung hochladen"
+   ]
+  },
+  "lnb": {
+   "rolle": "Schickt jeden Leistungsnachweis vollständig, unterschrieben und pünktlich.",
+   "glied": "nachgewiesen",
+   "glieder": null,
+   "bedingung": null,
+   "last": 111,
+   "ziele": [
+    {
+     "id": "ln_3t",
+     "text": "LN der Woche spätestens 3 Werktage danach versendet",
+     "regeln": [
+      "ln_fehlt",
+      "ln_freigabe_ohne_empfaenger"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "LN freigeben",
+      "LN versenden (Vorschau, Senden)",
+      "LN vorbereiten",
+      "Sakra erinnern"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "nach_woche",
+      "wert": 3,
+      "einheit": "werktage"
+     },
+     "neu": false
+    },
+    {
+     "id": "ln_unterschrift",
+     "text": "0 LN ohne Unterschrift oder Dokument",
+     "regeln": [
+      "ln_unterschrift_fehlt",
+      "ln_scan_ohne_zuordnung",
+      "ln_zuordnung_abweichung"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Rücklauf prüfen / Korrektur anfordern",
+      "Nachweis-Vorlage wählen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "ruecklauf_2t",
+     "text": "Jeder Rücklauf binnen 2 Werktagen geprüft",
+     "regeln": [
+      "ln_ruecklauf_zu_pruefen",
+      "ln_korrektur_angefordert",
+      "ln_abgelehnt"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Rücklauf prüfen / Korrektur anfordern"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": false
+    }
+   ],
+   "hebel": [
+    "LN freigeben",
+    "LN versenden (Vorschau, Senden)",
+    "Rücklauf prüfen / Korrektur anfordern",
+    "Nachweis-Vorlage wählen"
+   ]
+  },
+  "projektmanager": {
+   "rolle": "Hält jedes Projekt im Vertrag: Ziel, Ist, Nachtrag.",
+   "glied": "bestellt",
+   "glieder": [
+    "bestellt",
+    "bilanz"
+   ],
+   "bedingung": null,
+   "last": 70,
+   "ziele": [
+    {
+     "id": "lv_verbrauch",
+     "text": "Verbrauch jeder LV-Hülle ≤ Baufortschritt",
+     "regeln": [
+      "lv_alarm"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Ziel je Funktion setzen",
+      "Nachtrag erfassen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "nachtrag_frueh",
+     "text": "Nachtrag vor Erschöpfung einer Hülle eingereicht",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "lv_erschoepft",
+     "ohneMessung": null,
+     "hebel": [
+      "Nachtrag erfassen / einreichen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "ausser_lv",
+     "text": "Keine Stunde außerhalb des LV ohne Nachtrag",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Wochenplan × LV-Soll × Nachträge",
+     "ohneMessung": null,
+     "hebel": [
+      "Mehrleistung bestätigen",
+      "Nachtrag erfassen / einreichen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    }
+   ],
+   "hebel": [
+    "Nachtrag erfassen / einreichen",
+    "Mehrleistung bestätigen",
+    "Ziel je Funktion setzen"
+   ]
+  },
+  "kraftstoff": {
+   "rolle": "Prüft den Kraftstoff und sendet ihn an Lexoffice — die einzige Verbindung der App zu Lexoffice.",
+   "glied": null,
+   "glieder": null,
+   "bedingung": "kraftstoff",
+   "last": 100,
+   "ziele": [
+    {
+     "id": "beleg_48h",
+     "text": "Jeder Tankbeleg binnen 48 Std. geprüft",
+     "regeln": [
+      "kraftstoff_offen"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Tankbeleg prüfen",
+      "Zuordnung freigeben / verwerfen",
+      "Anfrage entscheiden"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 48,
+      "einheit": "stunden"
+     },
+     "neu": false
+    },
+    {
+     "id": "lexoffice",
+     "text": "Jeder freigegebene Beleg an Lexoffice gesendet",
+     "regeln": [
+      "beleg_fehlt"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "An Lexoffice senden"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "anfrage",
+     "text": "Keine Anfrage beim Büro blockiert",
+     "regeln": [
+      "anforderung_ueberfaellig_kraftstoff"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Tankgeld-Anfrage entscheiden"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    }
+   ],
+   "hebel": [
+    "Tankbeleg prüfen",
+    "Tankgeld-Anfrage entscheiden",
+    "Zuordnung freigeben / verwerfen",
+    "An Lexoffice senden"
+   ]
+  },
+  "fuhrpark": {
+   "rolle": "Hält Fahrzeuge und Fahrer in Ordnung; erhält auch die Arbeitsunfälle.",
+   "glied": null,
+   "glieder": null,
+   "bedingung": "fahrzeug",
+   "last": 101,
+   "ziele": [
+    {
+     "id": "tuev",
+     "text": "0 geplante Fahrzeuge mit abgelaufenem TÜV",
+     "regeln": [
+      "fahrzeug_tuev_laeuft_ab"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "TÜV-Termin für das Fahrzeug vereinbaren",
+      "Fahrzeug zuordnen / entziehen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "fuehrerschein",
+     "text": "0 geplante Fahrer ohne gültigen Führerschein",
+     "regeln": [
+      "fuehrerschein_laeuft_ab"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Erneuerung des Führerscheins anstoßen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "schaden",
+     "text": "Jeder Schaden und jeder Arbeitsunfall bearbeitet",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Schadensmeldungen (Status) und Verbandbuch (bearbeitet)",
+     "ohneMessung": null,
+     "hebel": [
+      "Schaden bearbeiten",
+      "Arbeitsunfall als bearbeitet markieren"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    }
+   ],
+   "hebel": [
+    "Fahrzeug zuordnen / entziehen",
+    "Übergabe dokumentieren",
+    "Schaden bearbeiten",
+    "Arbeitsunfall als bearbeitet markieren"
+   ]
+  },
+  "material": {
+   "rolle": "Bringt das richtige Material auf die Baustelle und holt es zurück.",
+   "glied": null,
+   "glieder": null,
+   "bedingung": "material",
+   "last": 132,
+   "ziele": [
+    {
+     "id": "bereit",
+     "text": "Material vor jeder Schicht bereit",
+     "regeln": [
+      "material_nicht_bereit",
+      "bestand_niedrig"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Bereitstellung bestätigen",
+      "Nachbestellen prüfen",
+      "Schicht verschieben"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "rueckgabe_ende",
+     "text": "Rückgaben nach jedem Baustellenende",
+     "regeln": [
+      "material_rueckgabe_ueberfaellig"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Rückgabe buchen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "miete",
+     "text": "Kein Mietmaterial verspätet zurückgegeben",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Mietmaterial (geplante Rückgabe)",
+     "ohneMessung": null,
+     "hebel": [
+      "Rückgabe buchen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    }
+   ],
+   "hebel": [
+    "Bereitstellung bestätigen",
+    "Rückgabe buchen",
+    "Nachbestellen prüfen",
+    "Material einem Einsatz zuordnen"
+   ]
+  },
+  "unterkunft": {
+   "rolle": "Bringt jede entsandte Person unter, ohne leere Betten zu bezahlen.",
+   "glied": null,
+   "glieder": null,
+   "bedingung": "unterkunft",
+   "last": 82,
+   "ziele": [
+    {
+     "id": "entscheidung",
+     "text": "Keine entfernte Schicht ohne Entscheidung Unterkunft oder Tankgeld",
+     "regeln": [
+      "unterkunft_fehlt"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Entscheidung festhalten (Unterkunft oder Tankgeld)"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "anpassung",
+     "text": "Buchungen nach jeder Planänderung angepasst",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Planänderungen × „Belegung angepasst“",
+     "ohneMessung": null,
+     "hebel": [
+      "Belegung ändern"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 2,
+      "einheit": "werktage"
+     },
+     "neu": false
+    },
+    {
+     "id": "leer",
+     "text": "Keine bezahlte Unterkunft ohne Belegung",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Verträge × Belegungen (letzte 28 Nächte)",
+     "ohneMessung": null,
+     "hebel": [
+      "Vertrag beenden / stornieren"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    }
+   ],
+   "hebel": [
+    "Entscheidung festhalten (Unterkunft oder Tankgeld)",
+    "Belegung ändern",
+    "Vertrag beenden / stornieren",
+    "Parameter bearbeiten"
+   ]
+  },
+  "fahrgemeinschaft": {
+   "rolle": "Sorgt nach jeder Änderung dafür, dass jeder eine Fahrt hat.",
+   "glied": null,
+   "glieder": null,
+   "bedingung": "fahrt",
+   "last": 56,
+   "ziele": [
+    {
+     "id": "fahrt_person",
+     "text": "Jede geplante Person mit bestätigter Fahrt",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Antworten der Mitarbeiter-App („Ich komme“, „Kann nicht mitfahren“)",
+     "ohneMessung": null,
+     "hebel": [
+      "Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt)"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "gruppe_fahrer",
+     "text": "Keine Gruppe ohne Fahrer nach einer Änderung",
+     "regeln": [
+      "fahrt_nach_planaenderung"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Gruppe neu bilden nach Planänderung",
+      "Plan prüfen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    }
+   ],
+   "hebel": [
+    "Vorschlag bestätigen (Fahrer, Fahrzeug, Treffpunkt)",
+    "Vorschlag ablehnen",
+    "Gruppe neu bilden nach Planänderung"
+   ]
+  },
+  "qm": {
+   "rolle": "Prüft, dass richtig gearbeitet wird und Abweichungen dauerhaft behoben sind.",
+   "glied": null,
+   "glieder": null,
+   "bedingung": "einweisung",
+   "last": 114,
+   "ziele": [
+    {
+     "id": "nk_5t",
+     "text": "Jede Nichtkonformität binnen 5 Werktagen bewertet",
+     "regeln": [
+      "nk_bewertung_offen"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Nichtkonformität bewerten"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 5,
+      "einheit": "werktage"
+     },
+     "neu": false
+    },
+    {
+     "id": "massnahme",
+     "text": "Keine Maßnahme verspätet",
+     "regeln": [
+      "nk_frist_ueberschritten"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Abschließen (geprüft) / Unzureichend"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "wirksamkeit",
+     "text": "Wirksamkeit jeder abgeschlossenen Maßnahme geprüft",
+     "regeln": [
+      "nk_wirksamkeit_offen"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Wirksamkeit prüfen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "einweisung",
+     "text": "Keine Schicht ohne Einweisung",
+     "regeln": [
+      "einweisung_fehlt",
+      "kontrolle_offen"
+     ],
+     "messbar": true,
+     "quelle": null,
+     "ohneMessung": null,
+     "hebel": [
+      "Einweisung Pflicht setzen",
+      "Kontrolle vervollständigen",
+      "Einweisung festhalten",
+      "Person tauschen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    },
+    {
+     "id": "unfall_ursache",
+     "text": "Ursache jedes Arbeitsunfalls bewertet",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: Nichtkonformitäten aus Arbeitsunfällen (Bewertung)",
+     "ohneMessung": null,
+     "hebel": [],
+     "ohneHebel": true,
+     "frist": null,
+     "neu": true
+    }
+   ],
+   "hebel": [
+    "Nichtkonformität bewerten",
+    "Wirksamkeit prüfen",
+    "Abschließen (geprüft) / Unzureichend",
+    "Kontrolle vervollständigen",
+    "Einweisung Pflicht setzen"
+   ]
+  },
+  "statistiker": {
+   "rolle": "Misst die Wirtschaftlichkeit und bereitet die Zahlen der anderen Kreise vor.",
+   "glied": "bilanz",
+   "glieder": null,
+   "bedingung": null,
+   "last": 22,
+   "ziele": [
+    {
+     "id": "wirtschaft",
+     "text": "Wirtschaftlichkeit jeder aktiven Baustelle aktuell",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "Quelle: aktive Projekte × „Wirtschaftlichkeit geprüft“",
+     "ohneMessung": null,
+     "hebel": [
+      "Befund anlegen und den Eigentümer benachrichtigen"
+     ],
+     "ohneHebel": false,
+     "frist": {
+      "art": "alter",
+      "wert": 7,
+      "einheit": "tage"
+     },
+     "neu": false
+    },
+    {
+     "id": "befund",
+     "text": "Jeder Befund mit Ergebnis abgeschlossen",
+     "regeln": [],
+     "messbar": true,
+     "quelle": "befunde",
+     "ohneMessung": null,
+     "hebel": [
+      "Befund abschließen"
+     ],
+     "ohneHebel": false,
+     "frist": null,
+     "neu": false
+    }
+   ],
+   "hebel": [
+    "Befund abschließen",
+    "Pauschale setzen / entfernen",
+    "Rechnung bezahlt / offen markieren"
+   ]
+  }
+ },
+ "extra": {
+  "mitarbeiter": 186,
+  "sakra": 22,
+  "cockpit": 76
+ },
+ "bereiche": {
+  "Planung": [
+   {
+    "view": "plan",
+    "modul": "Einsatzsteuerung · Wochenplan",
+    "satz": "Wirkung jeder Änderung vor dem Speichern, Abdeckung der nächsten Wochen, Ersatz nach Wirkung gereiht.",
+    "simulator": "Was wäre wenn? — im Planungsassistenten"
+   },
+   {
+    "view": "unbest",
+    "modul": "Bestätigung",
+    "satz": "Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet.",
+    "simulator": "Was wäre wenn? — im Planungsassistenten"
+   },
+   {
+    "view": "bestaetigungen",
+    "modul": "Bestätigung",
+    "satz": "Bestätigungen mit Risiko zuerst; Schichten, die bis Montag nicht halten, werden vorher gemeldet.",
+    "simulator": "Was wäre wenn? — im Planungsassistenten"
+   },
+   {
+    "view": "durchfuehrung",
+    "modul": "Durchführung · Zeitbefund",
+    "satz": "Nur Widersprüche zwischen Plan und Ist; was übereinstimmt, wird gesammelt zur Feststellung vorgeschlagen. Plan, Präsenz und gemeldete Stunden abgeglichen; die Freigabe wird vorgeschlagen, wenn alles übereinstimmt.",
+    "simulator": null
+   },
+   {
+    "view": "abwesenheiten",
+    "modul": "Abwesenheit",
+    "satz": "Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen.",
+    "simulator": "Was wäre wenn? — im Planungsassistenten"
+   },
+   {
+    "view": "urlaubverw",
+    "modul": "Abwesenheit",
+    "satz": "Zu jedem Antrag: betroffene Schichten und Stunden, Abdeckung, Optionen.",
+    "simulator": "Was wäre wenn? — im Planungsassistenten"
+   },
+   {
+    "view": "antr",
+    "modul": "Anträge",
+    "satz": "Tausch: Qualifikation, Einweisung und Wirkung vor der Entscheidung. Vorschuss: nur der Weg zum richtigen Profil, nie die Rechnung.",
+    "simulator": null
+   },
+   {
+    "view": "wa",
+    "modul": "Bestätigung · Planversand",
+    "satz": "Erinnerung zum richtigen Zeitpunkt, nach den Antwortgewohnheiten.",
+    "simulator": null
+   },
+   {
+    "view": "msgs",
+    "modul": "Dispoteam",
+    "satz": "Eine Nachricht wird eine Aufgabe an ihrem Objekt; offene Anfragen nach Wirkung gereiht.",
+    "simulator": null
+   }
+  ],
+  "Abläufe & Koordination": [
+   {
+    "view": "koord",
+    "modul": "Koordination",
+    "satz": "Aufgaben entstehen aus einer Abweichung und schließen sich zur Abnahme vor, wenn sie verschwunden ist.",
+    "simulator": "Was wäre, wenn? — im Netz"
+   },
+   {
+    "view": "todos",
+    "modul": "Aufgaben",
+    "satz": "Aufgaben entstehen aus einer Abweichung, hängen an ihrem Objekt und werden nach Wirkung gereiht.",
+    "simulator": null
+   },
+   {
+    "view": "todosall",
+    "modul": "Aufgaben",
+    "satz": "Aufgaben entstehen aus einer Abweichung, hängen an ihrem Objekt und werden nach Wirkung gereiht.",
+    "simulator": null
+   },
+   {
+    "view": "berichte",
+    "modul": "Berichte",
+    "satz": "Kritische Berichte mit ihrer Ursachenkette; der Tagesbericht ist mit dem vorbelegt, was wirklich getan wurde.",
+    "simulator": null
+   }
+  ],
+  "LN & Projekte": [
+   {
+    "view": "ln",
+    "modul": "Leistungsnachweise",
+    "satz": "LN aus Plan und Durchführung vorbereitet, vor dem Versand geprüft, Rücklauf vorhergesagt.",
+    "simulator": null
+   },
+   {
+    "view": "postfach",
+    "modul": "LN-Postfach",
+    "satz": "Erwartete LN, die noch nicht da sind, mit dem richtigen Zeitpunkt zum Nachfassen.",
+    "simulator": null
+   },
+   {
+    "view": "projekte",
+    "modul": "Projekte",
+    "satz": "LV-Hülle bis zum Ende der Baustelle vorhergesagt; Nachtrag rechtzeitig; Funktion außerhalb des LV schon beim Planen.",
+    "simulator": null
+   }
+  ],
+  "Geld": [
+   {
+    "view": "fuel",
+    "modul": "Kraftstoff",
+    "satz": "Tankbeleg mit der geplanten Fahrt und dem Fahrzeug abgeglichen; geprüfte Belege gesammelt zum Versand an Lexoffice.",
+    "simulator": null
+   },
+   {
+    "view": "lohn",
+    "modul": "Lohn",
+    "satz": "Nur der Fortschritt: was die Freigabe blockiert. Keine Rechnung, kein Lohnbetrag.",
+    "simulator": null
+   },
+   {
+    "view": "lohnauto",
+    "modul": "Lohn",
+    "satz": "Nur der Fortschritt: was die Freigabe blockiert. Keine Rechnung, kein Lohnbetrag.",
+    "simulator": null
+   },
+   {
+    "view": "lohnmonat",
+    "modul": "Lohn",
+    "satz": "Nur der Fortschritt: was den Monatsabschluss blockiert. Keine Rechnung, kein Lohnbetrag.",
+    "simulator": null
+   },
+   {
+    "view": "loehne",
+    "modul": "Lohn",
+    "satz": "Nur der Fortschritt. Keine Rechnung, kein Lohnbetrag.",
+    "simulator": null
+   },
+   {
+    "view": "finanzen",
+    "modul": "Statistik",
+    "satz": "Wirtschaftlichkeit je Baustelle, gemessen und vorhergesagt.",
+    "simulator": null
+   },
+   {
+    "view": "rentab",
+    "modul": "Statistik",
+    "satz": "Wirtschaftlichkeit je Baustelle, gemessen und vorhergesagt.",
+    "simulator": null
+   },
+   {
+    "view": "statzuord",
+    "modul": "Statistik",
+    "satz": "Kosten-Zuordnung vorgeschlagen.",
+    "simulator": null
+   },
+   {
+    "view": "statkosten",
+    "modul": "Statistik",
+    "satz": "Kosten je Baustelle, gemessen und vorhergesagt.",
+    "simulator": null
+   },
+   {
+    "view": "kosten",
+    "modul": "Statistik",
+    "satz": "Kosten je Baustelle, gemessen und vorhergesagt.",
+    "simulator": null
+   },
+   {
+    "view": "defizit",
+    "modul": "Statistik",
+    "satz": "Defizite mit ihrer Ursache in der Kette.",
+    "simulator": null
+   },
+   {
+    "view": "quartal",
+    "modul": "Statistik",
+    "satz": "Das Quartal, gemessen und vorhergesagt.",
+    "simulator": null
+   },
+   {
+    "view": "monat",
+    "modul": "Statistik",
+    "satz": "Der Monat, gemessen und vorhergesagt.",
+    "simulator": null
+   },
+   {
+    "view": "bilanz",
+    "modul": "Bilanz",
+    "satz": "Was diese Woche verhindert wurde, in Stunden.",
+    "simulator": null
+   }
+  ],
+  "Ressourcen": [
+   {
+    "view": "fzliste",
+    "modul": "Fuhrpark",
+    "satz": "Fahrzeug aus dem Plan vorgeschlagen; TÜV und Führerschein gegen künftige Schichten geprüft.",
+    "simulator": null
+   },
+   {
+    "view": "fzzuord",
+    "modul": "Fuhrpark",
+    "satz": "Fahrzeug aus dem Plan vorgeschlagen; ein Schaden macht es unverfügbar und ordnet die Fahrten neu.",
+    "simulator": null
+   },
+   {
+    "view": "fzprotokoll",
+    "modul": "Fuhrpark",
+    "satz": "Übergaben und Schäden mit ihrer Wirkung auf die Fahrten.",
+    "simulator": null
+   },
+   {
+    "view": "fzpostfach",
+    "modul": "Fuhrpark",
+    "satz": "Eingänge des Fuhrparks an ihrem Fahrzeug.",
+    "simulator": null
+   },
+   {
+    "view": "fzfuehrerschein",
+    "modul": "Fuhrpark",
+    "satz": "Führerscheine gegen die künftigen Schichten geprüft, bevor sie ablaufen.",
+    "simulator": null
+   },
+   {
+    "view": "fzadac",
+    "modul": "Fuhrpark",
+    "satz": "Pannen mit ihrer Wirkung auf die Schichten.",
+    "simulator": null
+   },
+   {
+    "view": "fzwartung",
+    "modul": "Fuhrpark",
+    "satz": "TÜV und Wartung gegen die künftigen Schichten geprüft.",
+    "simulator": null
+   },
+   {
+    "view": "fzereignis",
+    "modul": "Fuhrpark",
+    "satz": "Ereignisse am Fahrzeug mit ihrer Wirkung auf die Fahrten.",
+    "simulator": null
+   },
+   {
+    "view": "fzfahrten",
+    "modul": "Fuhrpark",
+    "satz": "Fahrten gegen den Plan abgeglichen.",
+    "simulator": null
+   },
+   {
+    "view": "fzversicherung",
+    "modul": "Fuhrpark",
+    "satz": "Versicherungen vor ihrem Ablauf.",
+    "simulator": null
+   },
+   {
+    "view": "fzkosten",
+    "modul": "Fuhrpark",
+    "satz": "Kosten je Fahrzeug, gemessen und vorhergesagt.",
+    "simulator": null
+   },
+   {
+    "view": "fahrgemeinschaft",
+    "modul": "Fahrgemeinschaft",
+    "satz": "Gruppen bei jeder Planänderung neu gerechnet, bester Kompromiss der Kilometer.",
+    "simulator": "Was wäre wenn? — im Planungsassistenten"
+   },
+   {
+    "view": "material",
+    "modul": "Material",
+    "satz": "Bedarf aus Plan und Projektierung; Mindestbestand vorhergesagt; Rückgaben am Baustellenende.",
+    "simulator": null
+   },
+   {
+    "view": "matverfolgung",
+    "modul": "Material",
+    "satz": "Rückgaben am Baustellenende ausgelöst, überfällige Rückgaben zuerst.",
+    "simulator": null
+   },
+   {
+    "view": "unterkunft",
+    "modul": "Unterkunft",
+    "satz": "Unterkunft oder Tankgeld verglichen; Buchungen folgen dem Plan; bezahltes leeres Bett gemeldet.",
+    "simulator": "Was wäre wenn? — im Planungsassistenten"
+   }
+  ],
+  "Verwaltung & Konformität": [
+   {
+    "view": "stamm",
+    "modul": "Stammdaten",
+    "satz": "Nachweise gegen den künftigen Plan; ein Eintritt startet die Aufnahme, ein Austritt listet die neu zu besetzenden Schichten.",
+    "simulator": null
+   },
+   {
+    "view": "dokumente",
+    "modul": "Pflichten · Nachweise",
+    "satz": "Nachweise gegen den künftigen Plan geprüft, bevor sie ablaufen.",
+    "simulator": null
+   },
+   {
+    "view": "schulungen",
+    "modul": "Schulungen",
+    "satz": "Fehlende Unterweisungen als rote Bedingung vor der Schicht.",
+    "simulator": null
+   },
+   {
+    "view": "psakleidung",
+    "modul": "PSA",
+    "satz": "Fehlende Ausrüstung als Bedingung vor der Schicht.",
+    "simulator": null
+   },
+   {
+    "view": "medizinisch",
+    "modul": "Vorsorge",
+    "satz": "Fällige Vorsorge vor der Schicht — ohne Gesundheitsangaben in der Bande.",
+    "simulator": null
+   },
+   {
+    "view": "datencenter",
+    "modul": "Datencenter",
+    "satz": "Ein eingegangenes Dokument hängt sich an sein Objekt und schließt die passende Anfrage.",
+    "simulator": null
+   },
+   {
+    "view": "auditmappe",
+    "modul": "Audit",
+    "satz": "Eine Nichtkonformität ist mit ihrer Ursache in der Kette verbunden.",
+    "simulator": null
+   },
+   {
+    "view": "abweichungen",
+    "modul": "Abweichungen",
+    "satz": "Die Wirksamkeit einer Maßnahme wird gemessen: ist die Abweichung wiedergekommen?",
+    "simulator": null
+   },
+   {
+    "view": "qmcockpit",
+    "modul": "QM",
+    "satz": "Kontrollen dorthin, wo das Risiko am höchsten ist.",
+    "simulator": null
+   },
+   {
+    "view": "ueberwachung",
+    "modul": "Überwachung",
+    "satz": "Kontrollen dorthin, wo das Risiko am höchsten ist.",
+    "simulator": null
+   },
+   {
+    "view": "dokumentation",
+    "modul": "Dokumentation",
+    "satz": "Nachweise und Leitfäden an ihrem Objekt.",
+    "simulator": null
+   },
+   {
+    "view": "notation",
+    "modul": "Notation",
+    "satz": "Objektive Punkte aus den erfassten Fakten vorgeschlagen.",
+    "simulator": null
+   },
+   {
+    "view": "verlauf",
+    "modul": "Verlauf",
+    "satz": "Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen.",
+    "simulator": null
+   },
+   {
+    "view": "speicher",
+    "modul": "Papierkorb",
+    "satz": "Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen.",
+    "simulator": null
+   }
+  ],
+  "Kommunikation & Smart": [
+   {
+    "view": "diagnose",
+    "modul": "Diagnose",
+    "satz": "Die Gesundheit des Zwillings: Frische der Messungen, Fehler, Vorhersage gegen Ist.",
+    "simulator": null
+   }
+  ],
+  "Leitung": [
+   {
+    "view": "cockpit",
+    "modul": "Cockpit",
+    "satz": "Die Kette der Stunde und ihre Ausnahmen.",
+    "simulator": "Was wäre, wenn? — im Netz"
+   },
+   {
+    "view": "gfcockpit",
+    "modul": "Cockpit",
+    "satz": "Die Kette der Stunde und ihre Ausnahmen.",
+    "simulator": "Was wäre, wenn? — im Netz"
+   },
+   {
+    "view": "ziele",
+    "modul": "Ziele",
+    "satz": "Jedes Ziel mit seinem Ist, gemessen, nie erfasst.",
+    "simulator": null
+   }
+  ],
+  "Zwilling": [
+   {
+    "view": "lage",
+    "modul": "Lage",
+    "satz": "",
+    "simulator": null
+   },
+   {
+    "view": "entscheidungen",
+    "modul": "Kompass",
+    "satz": "",
+    "simulator": null
+   },
+   {
+    "view": "assistent",
+    "modul": "Josan",
+    "satz": "",
+    "simulator": null
+   },
+   {
+    "view": "konto",
+    "modul": "Mein Konto",
+    "satz": "",
+    "simulator": null
+   },
+   {
+    "view": "showroom",
+    "modul": "Showroom",
+    "satz": "",
+    "simulator": null
+   },
+   {
+    "view": "mein_zwilling",
+    "modul": "Mein Zwilling",
+    "satz": "",
+    "simulator": null
+   },
+   {
+    "view": "tagesbericht",
+    "modul": "Mein Tagesbericht",
+    "satz": "",
+    "simulator": null
+   },
+   {
+    "view": "tagesberichte_team",
+    "modul": "Digitaler Zwilling",
+    "satz": "",
+    "simulator": null
+   },
+   {
+    "view": "tagesbericht_stand",
+    "modul": "Tagesbericht · Stand",
+    "satz": "",
+    "simulator": null
+   }
+  ]
+ },
+ "konzept": {
+  "regeln": [
+   {
+    "id": "frisch",
+    "t": "Kein Ziel ohne frische Messung",
+    "s": "Ein Ziel, das die App nicht rechtzeitig messen kann, wird grau.",
+    "status": "an",
+    "code": "profilRegelkreis.js · regeln leer → „noch nicht messbar“"
+   },
+   {
+    "id": "hebel",
+    "t": "Kein Ziel ohne Hebel",
+    "s": "Jedes Ziel hängt an mindestens einer Zeile des Katalogs. Ohne Hebel: durchgestrichen.",
+    "status": "an",
+    "code": "q1Konzept/aktoren.js · OPTION_ZEILE"
+   },
+   {
+    "id": "wartezeit",
+    "t": "Die Wartezeit wird gemessen",
+    "s": "Zeit zwischen Ereignis und Messung: Schicht Minuten, LN Tage. Je länger, desto mehr schätzt der Beobachter.",
+    "status": "teil",
+    "code": "messung/schaetzung.js · ketteSchaetzen"
+   },
+   {
+    "id": "goulot",
+    "t": "Der Engpass führt",
+    "s": "Der Bahnhof mit dem größten Abstand zu seinem Ziel geht bei allen Profilen zuerst; ein nicht gemessener Bahnhof ist nie der Engpass.",
+    "status": "an",
+    "code": "q1Konzept.js · REGEL_GLIED, engpassNachSoll"
+   }
+  ],
+  "sollSatz": "Jede beauftragte Stunde wird geplant, bestätigt, durchgeführt, nachgewiesen und freigegeben, im Rahmen des Vertrags und mit allen Bedingungen in Ordnung.",
+  "sollRang": [
+   "Leitung",
+   "Vertrag",
+   "Fristen",
+   "Gesamt-Soll",
+   "Historie",
+   "Startwert"
+  ],
+  "fristen": [
+   {
+    "t": "Ziel",
+    "b": "LN binnen 3 Werktagen",
+    "wo": "Regler › Ziel"
+   },
+   {
+    "t": "Schritt-Frist",
+    "b": "Ersatz bestätigen: 2 Std.",
+    "wo": "Regler › Ablauf-Schritt"
+   },
+   {
+    "t": "Erinnerung",
+    "b": "fehlende AU: nach 3, 7, 14 Tagen",
+    "wo": "Regler › Hinweis",
+    "glocke": true
+   },
+   {
+    "t": "Vorwarnung",
+    "b": "Nachweis: 30 Tage vorher melden",
+    "wo": "Regler › Hinweis",
+    "glocke": true
+   },
+   {
+    "t": "Veraltet nach",
+    "b": "Messung gilt als veraltet nach 24 Std.",
+    "wo": "Regler › Fristen"
+   }
+  ],
+  "schloss": [
+   "Gültigkeit eines Nachweises",
+   "TÜV",
+   "Führerschein",
+   "Vertragsdaten"
+  ],
+  "faehigkeiten": [
+   [
+    "Sehen",
+    "an",
+    {
+     "ansichten": 63,
+     "halb": 0,
+     "von": 63,
+     "text": "Ein lebendiger Stand dessen, was man ansieht"
+    }
+   ],
+   [
+    "Verstehen",
+    "an",
+    {
+     "ansichten": 63,
+     "halb": 0,
+     "von": 63,
+     "text": "Die Ursachenkette einer Abweichung („Warum?“)"
+    }
+   ],
+   [
+    "Ablauf prüfen",
+    "an",
+    {
+     "ansichten": 10,
+     "halb": 0,
+     "von": 63,
+     "text": "Jeder reale Ablauf gegen sein Modell: Schritt fehlt, Schritt verspätet"
+    }
+   ],
+   [
+    "Vorhersagen",
+    "an",
+    {
+     "ansichten": 27,
+     "halb": 0,
+     "von": 63,
+     "text": "Die kommenden Wochen berechnet"
+    }
+   ],
+   [
+    "Auffälliges erkennen",
+    "an",
+    {
+     "ansichten": 11,
+     "halb": 0,
+     "von": 63,
+     "text": "Was aus dem Plan oder der Gewohnheit fällt"
+    }
+   ],
+   [
+    "Empfehlen",
+    "an",
+    {
+     "ansichten": 63,
+     "halb": 0,
+     "von": 63,
+     "text": "Die beste Aktion auf dem Schirm, auf dem man ist"
+    }
+   ],
+   [
+    "Simulieren",
+    "an",
+    {
+     "ansichten": 56,
+     "halb": 0,
+     "von": 63,
+     "text": "Die Wirkung vor dem Speichern („Was wäre wenn?“)"
+    }
+   ],
+   [
+    "Optimieren",
+    "an",
+    {
+     "ansichten": 4,
+     "halb": 0,
+     "von": 63,
+     "text": "Die beste Variante unter allen"
+    }
+   ],
+   [
+    "Handeln",
+    "an",
+    {
+     "ansichten": 1,
+     "halb": 0,
+     "von": 63,
+     "text": "Führt aus, nach der gewährten Autonomiestufe"
+    }
+   ],
+   [
+    "Nachvollziehen",
+    "an",
+    {
+     "ansichten": 50,
+     "halb": 0,
+     "von": 63,
+     "text": "Nachspielen und belegen: der Faden des Objekts, wer wann was wusste"
+    }
+   ],
+   [
+    "Lernen",
+    "an",
+    {
+     "ansichten": 3,
+     "halb": 0,
+     "von": 63,
+     "text": "Korrigiert Schwellen, bewahrt Lektionen („Erfahrung“)"
+    }
+   ],
+   [
+    "Antworten & Üben",
+    "teil",
+    {
+     "ansichten": 0,
+     "halb": 63,
+     "von": 63,
+     "text": "„Frage an Josan“ und Üben auf einer Kopie"
+    }
+   ]
+  ],
+  "gesten": [
+   {
+    "t": "Zwilling-Band",
+    "wo": "etape5/ZwillingModulBand.jsx",
+    "status": "an"
+   },
+   {
+    "t": "Wirkung vor dem Speichern",
+    "wo": "vorSpeichern/WirkungVorab.jsx",
+    "status": "teil"
+   },
+   {
+    "t": "Nach Wirkung sortiert",
+    "wo": "leitstand/ausnahmen.js",
+    "status": "teil"
+   },
+   {
+    "t": "Warum?",
+    "wo": "ZwillingModulBand · Warum?",
+    "status": "an"
+   },
+   {
+    "t": "Und wenn?",
+    "wo": "ZwillingModulBand · Was wäre wenn?",
+    "status": "an"
+   },
+   {
+    "t": "Faden des Objekts",
+    "wo": "modulKarte.js · faden",
+    "status": "teil"
+   }
+  ],
+  "anschluesse": [
+   {
+    "nr": 1,
+    "t": "Ein Zustand",
+    "s": "Browser-Kompass und Server-Netz werden eine Datei.",
+    "status": "an"
+   },
+   {
+    "nr": 2,
+    "t": "Alle Sinne schreiben hinein",
+    "s": "Jeder Befund eines Assistenten wird ein Fakt der Datei.",
+    "status": "teil"
+   },
+   {
+    "nr": 3,
+    "t": "Eine Reihung",
+    "s": "Alle Vorschläge nach Wirkung auf die Kette gereiht.",
+    "status": "an"
+   },
+   {
+    "nr": 4,
+    "t": "Ein Simulator",
+    "s": "Alle Simulatoren auf derselben Kopie.",
+    "status": "teil"
+   },
+   {
+    "nr": 5,
+    "t": "Eine Hand",
+    "s": "Aufträge, Ketten, Daueraufträge und Netz mit einer Autonomie-Stufe.",
+    "status": "teil"
+   },
+   {
+    "nr": 6,
+    "t": "Ein Gedächtnis",
+    "s": "Erfahrung wird von Machbarkeit, Ketten und Planung gelesen.",
+    "status": "teil"
+   },
+   {
+    "nr": 7,
+    "t": "Eine Stimme",
+    "s": "Josan spricht für den Zwilling.",
+    "status": "teil"
+   }
+  ],
+  "verteilung": [
+   "Das Fachprofil des Moduls",
+   "Betroffene Profile in anderen Modulen",
+   "Lohnbuchhaltung: alles, was Stunden, Abwesenheit oder Geld ändert",
+   "Geschäftsführung: Entscheidungen mit Autorität",
+   "Teamleiter: Organisation",
+   "Administrator: System",
+   "Qualitätsmanagement: Kontrollen und ihre Folgen",
+   "Arbeitsunfall: Fuhrpark, Verwaltung, Einsatzleitung, QM",
+   "Kommunikation: alle Profile im Cockpit",
+   "Vor Ort: was die Person selbst tut, bleibt bei ihr",
+   "Vertretung: bei Abwesenheit an die Vertretung, danach zurück"
+  ],
+  "geschwindigkeiten": [
+   {
+    "id": "unternehmen",
+    "t": "Unternehmen",
+    "takt": "Monat",
+    "warte": "Wochen",
+    "hebel": "Entscheidungen der Geschäftsführung, Strategie, Kontingent"
+   },
+   {
+    "id": "projekt",
+    "t": "Projekt",
+    "takt": "Woche",
+    "warte": "7 bis 14 Tage",
+    "hebel": "Nachtrag, Verteilung der Funktionen, Rücklauf nachfassen"
+   },
+   {
+    "id": "profil",
+    "t": "Profil",
+    "takt": "Tag",
+    "warte": "1 bis 3 Tage",
+    "hebel": "Aktionen des Profils, Vertretung, Delegation"
+   },
+   {
+    "id": "schicht",
+    "t": "Schicht",
+    "takt": "Stunde",
+    "warte": "Minuten",
+    "hebel": "Ersatz, Nachfassen, Fahrzeug, Fahrgemeinschaft"
+   }
+  ],
+  "ereignisse": [
+   {
+    "id": "krank",
+    "t": "Ausfall (aus Krankmeldung)",
+    "an": [
+     "chefin",
+     "einsatzleiter"
+    ],
+    "bed": [
+     "person_regel",
+     "fahrt",
+     "unterkunft"
+    ],
+    "glieder": [
+     2,
+     3,
+     5
+    ],
+    "kette": "abwesenheit",
+    "alarm": true,
+    "herkunft": "Die Krankmeldung selbst wird nie ein Ereignis (Gesundheit: die Tür lehnt sie ab). Der Server macht daraus das Ereignis „Ausfall“: Schicht ohne Besetzung, ohne Art und ohne Motiv. Melden darf es nur, wer den Plan führt (GF, Administrator, Einsatzleitung, Teamleitung).",
+    "quelle": "supabase/migrations/20261213731400_n3_krank_ausfall.sql:1-24 · 20261213110500_zwilling_ausfall.sql:119-150"
+   },
+   {
+    "id": "planaenderung",
+    "t": "Planänderung",
+    "an": [
+     "unterkunft",
+     "material",
+     "fahrgemeinschaft",
+     "fuhrpark",
+     "projektmanager"
+    ],
+    "bed": [
+     "unterkunft",
+     "material",
+     "fahrt",
+     "fahrzeug"
+    ],
+    "glieder": [
+     2
+    ],
+    "kette": null,
+    "herkunft": "Feste Liste ohne Katalogzeile. Die Planänderung benachrichtigt, startet aber keinen Ablauf.",
+    "quelle": "supabase/migrations/20261213170000_zwilling_concept_reste.sql:84-116 · 20261213661000_n3_ereignis_start.sql:79-90"
+   },
+   {
+    "id": "auftrag",
+    "t": "Neuer Auftrag",
+    "an": [
+     "statistiker",
+     "fuhrpark",
+     "projektmanager"
+    ],
+    "bed": [
+     "material",
+     "unterkunft"
+    ],
+    "glieder": [
+     1
+    ],
+    "kette": "neuerAuftrag",
+    "herkunft": "Entsteht beim Anlegen eines Projekts. Empfänger aus der Katalogzeile allein.",
+    "quelle": "src/modules/zwillingZustand/n3Emittenten1213.js · supabase/migrations/20261213170000_zwilling_concept_reste.sql:84-116 · 20261213661000_n3_ereignis_start.sql:79-90"
+   },
+   {
+    "id": "baustellenende",
+    "t": "Baustellenende",
+    "an": [
+     "einsatzleiter",
+     "fuhrpark"
+    ],
+    "bed": [
+     "material",
+     "unterkunft"
+    ],
+    "glieder": [
+     5,
+     7
+    ],
+    "kette": "baustellenende",
+    "herkunft": "Entsteht beim Archivieren einer Baustelle. Empfänger aus der Katalogzeile allein.",
+    "quelle": "src/modules/zwillingZustand/n3Emittenten1213.js · supabase/migrations/20261213170000_zwilling_concept_reste.sql:84-116 · 20261213661000_n3_ereignis_start.sql:79-90"
+   },
+   {
+    "id": "aufnahme",
+    "t": "Neue Person",
+    "an": [
+     "lohn",
+     "material"
+    ],
+    "bed": [
+     "person_regel",
+     "einweisung"
+    ],
+    "glieder": [
+     2
+    ],
+    "kette": "aufnahme",
+    "herkunft": "Entsteht beim Anlegen eines Mitarbeiters. Empfänger aus der Katalogzeile allein.",
+    "quelle": "src/modules/zwillingZustand/n3Emittenten1213.js · supabase/migrations/20261213170000_zwilling_concept_reste.sql:84-116 · 20261213661000_n3_ereignis_start.sql:79-90"
+   },
+   {
+    "id": "ablauf",
+    "t": "Nachweis läuft ab",
+    "an": [
+     "verwaltung"
+    ],
+    "bed": [
+     "person_regel",
+     "fahrzeug"
+    ],
+    "glieder": [
+     2
+    ],
+    "kette": "erneuerung",
+    "herkunft": "Entsteht aus der Vorschau der Nachweise. TÜV und Führerschein sind keine Ereignisse, sondern Signale (an Fuhrpark und Materialwirtschaft).",
+    "quelle": "src/modules/zwillingZustand/n3Emittenten1213.js · supabase/migrations/20261213170000_zwilling_concept_reste.sql:84-116 · 20261213661000_n3_ereignis_start.sql:79-90"
+   },
+   {
+    "id": "ln_abgelehnt",
+    "t": "LN abgelehnt",
+    "an": [
+     "lnb"
+    ],
+    "bed": [],
+    "glieder": [
+     5
+    ],
+    "kette": null,
+    "herkunft": "Empfänger aus der Katalogzeile allein. Es meldet Schritt 4 der LN-Anforderung.",
+    "quelle": "supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:32-34"
+   },
+   {
+    "id": "unfall",
+    "t": "Arbeitsunfall",
+    "an": [
+     "chefin",
+     "fuhrpark",
+     "verwaltung",
+     "einsatzleiter",
+     "qm"
+    ],
+    "bed": [],
+    "glieder": [
+     4
+    ],
+    "kette": null,
+    "alarm": true,
+    "herkunft": "Wird nie ein Ereignis (Gesundheit: die Tür lehnt es ab). Es kommt als Meldung (Glocke) an Verwaltung, Einsatzleitung, QM und Fuhrpark, als Alarm an die GF; der Draht S07 schlägt den Ablauf „Arbeitsunfall“ vor.",
+    "quelle": "src/modules/arbeitsunfall/logic.js:61-88 · src/modules/zwillingRegler/verhalten/alarmZwilling.js"
+   }
+  ],
+  "autonomie": [
+   {
+    "n": 1,
+    "t": "informiert",
+    "status": "an"
+   },
+   {
+    "n": 2,
+    "t": "schlägt mit Zahlen vor",
+    "status": "an"
+   },
+   {
+    "n": 3,
+    "t": "führt nach Ja aus",
+    "status": "an"
+   },
+   {
+    "n": 4,
+    "t": "führt allein in Grenzen aus",
+    "status": "an"
+   },
+   {
+    "n": 5,
+    "t": "stellt eigene Schwellen nach",
+    "status": "teil"
+   }
+  ],
+  "sichten": [
+   {
+    "id": "leitstand",
+    "t": "Leitstand",
+    "s": "Die Kette, ihr Engpass, vier Zustände, dann die Ausnahmen."
+   },
+   {
+    "id": "mein",
+    "t": "Mein Zwilling",
+    "s": "Ziele des Profils, ihr Gewicht, höchstens drei Aktionen."
+   },
+   {
+    "id": "regler",
+    "t": "Regler",
+    "s": "Ein Ziel, alle Stellschrauben, Wirkung auf 4 Wochen."
+   }
+  ],
+  "schritte": [
+   {
+    "nr": 1,
+    "t": "Katalog als einzige Verteiltabelle",
+    "status": "an"
+   },
+   {
+    "nr": 2,
+    "t": "Ein Zustand für alle Module",
+    "status": "an"
+   },
+   {
+    "nr": 3,
+    "t": "Die Kette der Stunde gemessen",
+    "status": "an"
+   },
+   {
+    "nr": 4,
+    "t": "15 Profile als Glieder und Bedingungen",
+    "status": "teil"
+   },
+   {
+    "nr": 5,
+    "t": "Zwilling in jedem Modul",
+    "status": "teil"
+   },
+   {
+    "nr": 6,
+    "t": "Vorschau, Beobachter, Auffälliges",
+    "status": "teil"
+   },
+   {
+    "nr": 7,
+    "t": "Regler, Fristen, ein Simulator, eine Autonomie",
+    "status": "teil"
+   },
+   {
+    "nr": 8,
+    "t": "Alte Karten und Verteiler entfernt",
+    "status": "teil"
+   }
+  ],
+  "schutz": [
+   "Die Lohnberechnung wird nie geändert",
+   "Jede Aktion über die bestehenden Rechte und mit Spur",
+   "Nur was die App hat, wird gemessen",
+   "Jeder Schalter mit Fiche und Rückweg"
+  ]
+ }
+}

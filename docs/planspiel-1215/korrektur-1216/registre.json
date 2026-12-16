@@ -1,0 +1,490 @@
+{
+ "perimetre": "voir RAPPORT.md",
+ "fichiers": {
+  "docs/planspiel-1215/plan/p1-daten.js": {
+   "lignes": 331,
+   "tranches": [
+    [
+     1,
+     60,
+     "En-tête V19 (données du dessin), IIFE window.PL : esc, zahl, std, anzahl, ruhig() = matchMedia prefers-reduced-motion, bus auf/ruf. Table KLAR (l.20-57) : ~90 regex qui réécrivent le vocabulaire 3D/code (Viertel, Schranke, Soll→Ziel, Glied→Bahnhof, Engpass, Lücke, Draht→Auslöser, retire fichiers .js/.sql entre parenthèses l.53, codes (rk.xxx) l.51, (A-123) l.51, « (Schloss) » ; l.24 mappe « — noch nicht programmiert. » → « Noch nicht gebaut. » ; l.24 garde « Lohn bleibt immer auf Stufe 1 »). Aucune écriture, aucun réseau."
+    ],
+    [
+     61,
+     120,
+     "Dictionnaire code→mots : WORT/GANZ/MERK, ABK, KLEIN, uml() (ae/oe/ue→umlauts), menschlich() coupe _1213 final et met en mots ; quelleWort pour glocke/regel/kette/ende/schritt/kalender ; SCHUTZ_WORT paie→« Lohn » (l.79). FAMILIE l.91 contient concept→« Konzept » et lohn→« Lohn » : schluesselName() peut afficher « Konzept · … » (mot de chantier) si une clé concept:* passe. woerter() l.95-113 remplace clés zwilling:/autopilot:/… par « ein Schalter der App », sonder.* par « Recht … », mais pas les préfixes hotfix:/n3:/ma:/hf: (liste l.107 fermée) → « hotfix:„Abdeckung Nenner“ » possible. klar() mémoïse (MERK ≤ 30000). Aucune écriture."
+    ],
+    [
+     121,
+     180,
+     "ORTE (l.121-148) : 8 organes, 7 profils, Kommunikation, Mitarbeiter, Sakra, 3 Baustellen, Störungen, Gleis 28 Tage, Netz, Katalog, Fenster, Zeit, ort.umsetzung « Umsetzung und Schalter » dont le satz (l.147) parle de Phasen, Korrekturen, Schalter (écrasé seulement dans l'app, l.320). prof.lohn kurz « rechnet ab · bleibt außen », lohn:true (l.135). roh() l.159 interroge les couches ZS.SCHICHTEN puis PL_KORREKTUR. (c) ENTWICKLUNG_GRUPPEN l.165 = Phasen, Korrekturen, Audit, Umsetzungsschritte, Umsetzung, Schalter, Anschlüsse ; entwicklung(id) faux pour les ORT. Risque : bezug() l.161 filtre par gibt() et NON par entwicklung → renvoie aussi des ids de chantier (les consommateurs doivent tester info()). TECH_NAME/TECH_WERT l.170-171 séparent les faits techniques (E-/I-xxxx, .js, pg_cron)."
+    ],
+    [
+     181,
+     240,
+     "info() l.181-191 : dans l'app (window.PL_APP) renvoie null pour un élément de groupe chantier (l.184) ; filtre les faits Inventar/Im Code/Tür ; Lohn → zustand « nm », oeffnen null. Risque : name(id) l.192 renvoie l'identifiant brut si info() est null (ex. ww.49, as.L1, g5.s1 visibles si un appelant affiche name() d'un id de chantier). heim() l.205-229 place chaque id (NACH_GRUPPE envoie Phasen/Korrekturen/Umsetzung/Schalter/Audit vers ort.umsetzung, Anschlüsse vers zw.tuerme). bewohner() l.231-234 groupe par lieu en ignorant info null. KANAELE début (Glocke, Chat, Josan). Aucune écriture."
+    ],
+    [
+     241,
+     290,
+     "Fin KANAELE (Entscheidungen, Lage) ; kanalVon, zeilenAn/zeilenVon, KOMM ; austausch(p) lit GEN.mitarbeiter (vom/an). PROFILE liste 15 profils dont lohn (l.259). profil(p) l.264-275 : pas des Abläufe, signaux via GEN.signale, Bedingungen, Bahnhöfe, Vertretung (proposition). ablaufWeg marque lohn:true si p==='lohn' (l.277). ablaufName/funktionName/signalName ; wortBauen() l.284-290 remplit WORT depuis noms de signaux, Abläufe, Funktionen, modules, ketten. Aucune écriture."
+    ],
+    [
+     291,
+     331,
+     "wortBauen suite : types Glocke depuis le catalogue, verh.* depuis le début de phrase, vide MERK/INFO (l.295). ablaeufeAm via rattachement (« proposition, à confirmer » — note uniquement en commentaire). schluessel(k) l.303 : dans l'app lit PL_APP.karte (an/aus) sinon GEN. start() l.307-324 : await A.laden ; fetch réseau RELATIF « katalog-1213.json » si PL_DATEI absent (l.309, lecture GET, échec → KAT=[]) ; crée gares g1-g7, Bedingungen, Baustellen kurz « (erfunden) » (l.316) ; satz profil Lohn « sichtbar, aber nie gespielt und nie einstellbar » (l.317) ; IDS exclut les éléments de chantier dans l'app (l.318) ; dans l'app ort.umsetzung devient « Werkstatt » mais son satz direct (non passé par klar) dit « steht in seinem Viertel » (l.320, mot 3D resté). Export PL (l.326-330). Aucune écriture storage."
+    ]
+   ]
+  },
+  "docs/planspiel-1215/plan/p1a-korrektur.js": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     40,
+     "window.PL_KORREKTUR : table K id→{name,satz,programmiert,quelle} (corrections du 15.12. avec citations fichier:ligne/migration en champ quelle). Entrées auto.5, ww.49, kachel.*, ap.ln (programmiert:false, Schalter LN aus), sim.ereignisse, uw.kopie (« simKopie » identifiant camelCase dans le satz l.18, retiré dans l'app par CODE_RE), motor.uhr (satz cite la table « zwilling_autopilot_uhr » l.21 → klar/CODE_RE la retire), faehig/grenze, schritt.2 (« Schritt 2 der Umsetzung »), frist.*, kachel.luecke « In der Übungswelt: 69 Std. » (retiré dans l'app par ohneUebung/VB). (c) textes de chantier : « Umsetzung » l.27. Aucune écriture."
+    ],
+    [
+     41,
+     77,
+     "Suite K : ma.band, ter.unfall, ww.18 avec z « programmiert (n3:q2_reste_1213) » (l.43) → zustandText : klar la réécrit en « n3:„Q2 Reste“ », CODE_RE ne retire pas « n3: » (préfixe < 3 lettres) → risque d'identifiant à l'écran via zustandText (p4 zeile l.16) hors fiche lue ; ww.18 satz cite « Draht S25 » (S25 non filtré). as.L1 Lohn-Prüfassistent « nie ein Betrag » (paie, l.45). schritt.8 satz « (Konzept Kap. 17) » et clé zwilling:alt_rueckbau_1213 (l.51) — groupe Umsetzungsschritte donc masqué dans l'app, visible hors app. luecke.g2-5 reformulés (l.54). GELIEFERT + korrWort l.56-57 : RÉÉCRIT « Korrektur N offen » en « Korrektur N in der Produktion » → note de chantier injectée dans satz (retirée dans l'app par ENTWICKLUNG de p1b, visible hors app). ASSISTENT l.59 : satz des 38 assistants. korrigieren() l.60-76 applique tout, ReglerSeite→ReglerAnsicht. Aucune écriture."
+    ]
+   ]
+  },
+  "docs/planspiel-1215/plan/p1b-app.js": {
+   "lignes": 198,
+   "tranches": [
+    [
+     1,
+     51,
+     "Rendu « dans l'app » (PL_APP). VOKAB l.16-21 (Engpass, Glied, Soll, Regelkreis, Lücke, Totzeit, Quelle, Median, Beobachter). (b) CODE_RE l.22 retire : ids pointés à préfixe ≥3 lettres, camelCase, mots_avec_underscore, CONST_MAJ, préfixe≥3:clé, fichiers .js/.jsx/.mjs/.sql/.json. NE retire PAS : ids à préfixe 1-2 lettres (ww.49, as.L1, g5.s1, bs.A, n3:…), codes majuscule+chiffres (S25, S11, KS5, K6, O3, Z-MON-04), chemins sans extension (src/modules/antraege), fichiers .ts/.cjs/.css/.md, numéros de migration (20261213775000), hachés de commit (68cdb3a561). ENTWICKLUNG l.25-30 retire Kap. N, E-/I-/Z-/PH-xxxx, RPC, « Korrektur N … », tout mot contenant #, (Manifest) ; Konzept→Plan, programmiert→in der App ; bug : « Noch nicht programmiert » donne « Noch noch nicht in der App » (regex « (?:noch )? » sans i). Ne couvre pas « Phase N », « Audit », « Schritt N der Umsetzung », « D-xxxx », « Übungswelt » (géré ailleurs). DEV_LABEL l.32 ancré : « Name im Code », « Schalter zwilling:x », « Spur », « Tabelle », « Rechner », « Edge », « Lampe » ne sont PAS retirés. devZeilen ne traite que dt/dd. wortSauber → « nicht gelesen » si plus de lettres. textSauber parcourt les nœuds texte (pas les attributs). · relu après ajout : devZeilen retire aussi les blocs .pl-tech et le tiroir « Für die Technik » (section .pl-fach) — rien de technique à l’écran dans l’app · relu après modification (l. 27) : « technische Migration » d’une ligne du catalogue dite « technische Umstellung »"
+    ],
+    [
+     52,
+     101,
+     "MutationObserver l.53-59 installé SEULEMENT si PL_WURZEL existe au moment de l'évaluation, jamais déconnecté ; observe childList/characterData mais pas les attributs → title=, aria-label, placeholder (ex. aria-label des chips/zuege p3 l.333/532, title de pl-app p4 l.285) non nettoyés. Helpers txt/kn/dl/leer ; quelleZeile l.66 ne montre que les textes avec espace (identifiant seul écarté). MENGE l.71 (quantités → « nicht gelesen »), WORTE l.73-74 (Lohn : « rechnet ab », « hier nie gespielt »), ohneUebung, VB = PL_VERBOTEN + Übungswelt + (erfunden), trifft sans lookbehind (iOS < 16.4), ohneVerboten, ohneZahl, textOhneZahl, stOhneZahl. chip() début : gare → Ist lu (O3) et Ziel lu (werte soll.glied.N). Aucune écriture."
+    ],
+    [
+     102,
+     151,
+     "chip() : gare 6 → « Lohn · nur sichtbar » (paie, l.102) ; autres étiquettes sans chiffre. fiche(id) passe la fiche O7 par sauber (ohneUebung/worte/ohneVerboten, clés ziel/id/element/ort non touchées). wasIst : satz, schutz, kreis, « Sein Haus steht im Viertel » (l.119, mot 3D), faits chiffrés → NG ; commentaire : Für die Technik jamais dans l'app. passiert/wennListe (O4). blatt() l.142-147 : sans fiche lue, name = PL.info(id).name || id → identifiant brut possible (ids à préfixe court non retirés par CODE_RE) ; « Die Beschreibung wird geladen … ». Aucune écriture."
+    ],
+    [
+     152,
+     198,
+     "laeuft() (O8) : Läuft gerade, Vorgänge, zusehen (classe lohn si titre Lohn, l.156), Geschichten fuerMich. platz() : Profil, Kette, Bedingungen, meineSchritte (lecture serveur faite par l'hôte), dates jj.mm. ueberblick() : signaux fuerMich avec fallback « e.name || e.id » (l.180) et Regelkreis « e.titel || e.id » (l.182) → id brut possible si nom absent ; Lohn « nur sichtbar » ; rubriques « Drähte », « Regeln ». frage() ; PL.sauber et PL.app exportés. Aucune écriture, aucun réseau direct."
+    ]
+   ]
+  },
+  "docs/planspiel-1215/plan/p2-motor.js": {
+   "lignes": 176,
+   "tranches": [
+    [
+     1,
+     45,
+     "Moteur : (e) localStorage clé « planspiel-motor-1215c » LU l.13 et ÉCRIT l.14 (merken, try/catch) — s'applique aussi dans l'app (même origine que l'app). NACH_GRUPPE/NACH_THEMA : Korrekturen, Umsetzung, Schalter → ort.umsetzung (la « Werkstatt » de l'app) : ces réglages de chantier ne sont PAS filtrés par ENTWICKLUNG_GRUPPEN. PROD_SCHLUESSEL autopilot.*. BED_SOLL_SATZ, KORR_PROD (hotfix:*_1215), LOHN_SATZ « Lohn bleibt außen », MACHBAR_SATZ, optSperre bloque lohn/personal_lohn/paie. katalog() début : lieux de chaque réglage."
+    ],
+    [
+     46,
+     90,
+     "katalog() : machbar → zu ; soll.bedingung → zu + quelleApp migration ; dans l'app valeur réelle PL_APP.werte sinon null (« nicht gelesen ») l.52 ; korr.N livrés → sperre avec reg « Geliefert und in der Produktion eingeschaltet (hotfix:…_1215) » (l.53) : note de chantier + clé, klar la laisse en « hotfix:„…“ » visible au lieu Werkstatt hors O5 ; PROD_SCHLUESSEL lit PL.schluessel. rolle/ebene, LEITUNG chefin+master, darfStellen, key/hat/wert/schritt, text(). (d) pruefen() l.84 : « Noch nicht programmiert: im Konzept vorgesehen … » si s.prog===false, après sperre/zu et darfStellen → atteint par probeBlock (p4 l.199-201) et la geste (p4 l.320) pour chefin/master ; dans l'app déformé en « Noch noch nicht in der App: geplant, … ». Stufe 5 bloquée si zwilling:stufe5_1213 éteinte."
+    ],
+    [
+     91,
+     135,
+     "(e) speichern() l.91-96 écrit MOTOR.w et le Verlauf (≤ 400 entrées, rôle, horodatage) dans localStorage via merken ; zurueck() l.97 et allesZurueck() l.98 réécrivent aussi localStorage. echtStarten : allume les schalter du paquet ZS_ECHT, WELT de l'Übungswelt (quelle « Übungswelt », stand 2026-12-14). sollZeilen, QUELLE_WORT « Startwert des Konzepts » (l.116, devient « Startwert des Plan » dans l'app). kette() via E.kette (sinon « wird in der App gerechnet »), gewichte, draht/netz/erkennen/ausloeser/ausfall/netzStufe : calcul pur, aucune écriture serveur."
+    ],
+    [
+     136,
+     176,
+     "Selbstständigkeit : STUFEN 1-5, DU[5] « Lohn und Geld bleiben trotzdem bei dir » ; selbstStufe('lohn') = 1 toujours (paie, l.143) ; DOM_BEREICH recopiée de la migration ; domStand() appelle E.schalter.setzen/selbst.stufenSetzen sur le paquet moteur local (état mémoire, pas de réseau) ; schleife() regelschleife.schritt/starten (rien écrit) ; liveSetzen(w) remplace PL_APP.werte et recalcule. Export PL.motor et PL.kette. Pas de timer, pas de fetch."
+    ]
+   ]
+  },
+  "docs/planspiel-1215/plan/p3-karte.js": {
+   "lignes": 608,
+   "tranches": [
+    [
+     1,
+     60,
+     "En-tête de la carte isométrique ; constantes W 2600 × H 1700, pt()/gitter() de grille, hash déterministe, couleurs (lohn gris #7D8590), BILD : pictogrammes SVG 24×24 (organes, glocke, schloss, blitz, kran…), bild() injecte via innerHTML des chaînes fixes. RING du Zwilling. Aucune écriture, aucun timer."
+    ],
+    [
+     61,
+     120,
+     "ORGAN_GRAD (organes sur l'anneau), GP coordonnées de chaque lieu (prof.lohn à l'écart [48.5,12.5]), LAGE, R_PLATZ ; planen() calcule positions, hauteurs (profils selon nb de lignes catalogue), POS ; ortVon/wo ; cellules fleuve/quai/zone, SPERRE ; wegeAnlegen début : antennes (STICHE), antenne Lohn vers RK.R. Aucune écriture."
+    ],
+    [
+     121,
+     180,
+     "Fin wegeAnlegen (ponts, axe central, anneau, places). viertelBauen() : une maison par élément de PL.ids() (déjà sans chantier dans l'app) avec info non nulle, et une par ligne du catalogue ; maisons Lohn teinte grise (l.154-155), geist = programmiert===false (maison en pointillés). hausName() via PL.name/klar. stadtMalen() début (canvas : fond, terrain, fleuve et reflets). Aucune écriture."
+    ],
+    [
+     181,
+     240,
+     "stadtMalen suite : avenues, lampadaires, halo du Mitarbeiter, maisons (pointillées si geist, sans fenêtres allumées si Lohn l.192), halos de quartier, brume, vignette. Déclarations d'état caméra/LOD/schmutz/scharfNoetig/ruhe ; quader(), gleisStr(), bogen(). linienMalen() : anneau de service, antenne Lohn classe ln-grau, anneau du Regelkreis avec ellipse classe « dreh » (animation CSS infinie pl-dreh 80s, mise en pause par .pl-svg.still dans plan.css:156). Aucune écriture."
+    ],
+    [
+     241,
+     300,
+     "linienMalen fin : arcs « qui tient quelle gare » (prof.lohn → g6 en gris), Ziel de la Geschäftsführung, Störung ; textes au sol « DER WEG DER STUNDE », « 8 BEDINGUNGEN », « DAS FUNDAMENT » (sans identifiant). Petit réseau ferré KN/ANKER, gleisWeg() Dijkstra. wegMalen() : voie des 7 gares, lumières LICHTER (animées en JS par takt seulement). turmStr début. Aucune écriture."
+    ],
+    [
+     301,
+     360,
+     "turmStr (classe « bake » = animation CSS infinie, pausée par .still), bahnhofStr (gare où ça coince : ellipse « puls » animation CSS infinie, pausée par .still ; gare 6 Lohn grise), kanalStr (« welle » ×3 + « bake »), bauStr (« bake »), brueckeStr, stoerStr, hallStr. heldMalen() : g avec aria-label = i.name (attribut NON nettoyé par l'observateur de p1b ; si info null → id brut). chipInhalt début : gare « nicht gemessen »/« hier hakt es », A.goldwert('Z-MON-04') (code non affiché), gare 6 « Lohn bleibt außen », profil Lohn « bleibt außen · ohne Link ». Aucune écriture."
+    ],
+    [
+     361,
+     420,
+     "chipInhalt : organe Hände « Stufe N von 5 », Baustellen « (erfunden) » (retiré dans l'app par VB de p1b.chip), Bedingungen « N offen ». chipMalen() : dans l'app passe par PL.app.chip (seules valeurs lues) ; appelle wecken() à CHAQUE repeinte d'étiquette (remet wach=0 → relance 12 s de décor ; une repeinte périodique venant d'un autre module empêcherait la mise en veille). Pille ZST sans chiffre dans l'app. chipBauen, RANG, entzerren() (repli KNAPP/WEG ; dans l'app une étiquette qui touche encore est retirée). malen()."
+    ],
+    [
+     421,
+     480,
+     "neuZeichnen() ; caméra : frei/kMin/setzen() (LOD 0/a/b/c/d, seuil 0,25 dans l'app ; appelle wecken), grenzen, fliegen() (instantané si PL.ruhig()), ganz/anfang/rahmen, sichtbar/zeigen, zuWelt/zuSchirm, zoomAn. cacheBauen() : image complète une fois (S0 0,85/1,25) ; leinwand(scharf) redessine net quand on s'arrête (scharfNoetig). zelleBei, hausUmriss, hausUeber. gesten() : wheel (passive:false, preventDefault), pointerdown/move. Aucune écriture."
+    ],
+    [
+     481,
+     540,
+     "gesten suite : dblclick, clavier (flèches, +/-, 0, Entrée), focusin. fokus(), waehlen(), zustand() (états forcés), marke(), karteProbe(), probeZeilen() (Probe sans écriture). bezuege() : liens tracés avec classe bz-linie (animation CSS infinie pl-fluss, pausée par .still), étiquettes bezuegeStellen. zuege() : petits trains avec aria-label « Dossier: name · text » (attribut non nettoyé). FX : fxDazu() appelle wecken ; lauf() début. Aucune écriture."
+    ],
+    [
+     541,
+     570,
+     "lauf() : si PL.ruhig() pose l'objet à l'arrivée sans animer ; sinon effet qui se termine (ou s'arrête si bleibt). fxSignal/fxKarte/fxZug via lauf ; fxHand, fxBlitz, fxAlarm : sans prefers-reduced-motion, effet qui renvoie true tant que t < 60 → garde la boucle rAF à pleine cadence pendant 60 s APRÈS chaque appel (borné, pas infini ; rien avec reduced-motion). kreisBauen() : chemin de la lumière du Regelkreis. (a) Commentaire KORREKTUR 16.12 + STILL_NACH = 12 ; wecken() ne lance qu'une boucle (garde laeuft) et seulement si host existe ; still(an) bascule la classe « still » du SVG."
+    ],
+    [
+     571,
+     608,
+     "(a) takt() : s'arrête (laeuft=false, still(true)) si host absent, détaché (!isConnected), caché (offsetParent===null — attention : vrai aussi pour un hôte position:fixed, la boucle ne tournerait jamais) ou document.hidden ; dekor = !ruhig() && !pausiert && wach < 12 s → avec prefers-reduced-motion pas de décor, still(true) ; relance rAF seulement si dekor/ziel/schmutz/scharfNoetig/entzerrNoetig/FX, sinon s'arrête. Seul requestAnimationFrame des 6 fichiers (l.568, l.583), aucun setInterval/setTimeout. CSS infinies (puls, dreh, bake, welle, bz-linie) pausées par .pl-svg.still (plan.css:156) et coupées par reduced-motion (plan.css:98). ruf('takt') ne s'exécute que boucle active. bauen() : ResizeObserver et listener document visibilitychange jamais retirés (fuite si bauen est rappelé) ; réveil au retour d'onglet. Export PL.karte (pause(p) suspend le décor). Aucune écriture."
+    ]
+   ]
+  },
+  "docs/planspiel-1215/plan/p4-blatt.js": {
+   "lignes": 343,
+   "tranches": [
+    [
+     1,
+     60,
+     "La fiche (maquette). zeile() : Lohn → « Lohn · nur sichtbar » (l.16), sinon nom + zustandText (peut porter « n3:„Q2 Reste“ » venu de p1a). technik() l.21 : fach « Für die Technik » (noms exacts des clés/fichiers). wasIst() : Lohn « nur sichtbar » ; « Sein Haus steht im Viertel » ; Stand « Noch nicht gebaut (im Konzept vorgesehen) » (l.34, chantier) ; faits ; bloc technik avec « Schalter <clé> » (l.39). Dans l'app ce wasIst n'est pas utilisé quand PL.app.blatt répond (l.278-279). kreisBlock() : Ziel/Gemessen/Abstand/Wer handelt, A.goldwert('Z-MON-04'), gare 6 « Lohn bleibt außen ». Aucune écriture."
+    ],
+    [
+     61,
+     120,
+     "passiert() (maquette ; remplacé dans l'app par la fiche lue) : Je Baustelle, « Zuordnung zum Bahnhof: Vorschlag, von der Inhaberin zu bestätigen » (l.65, note de chantier hors app), profil Lohn « Sichtbar, nie gespielt » (l.68), Mitarbeiter, Sakra, Bedingung, Baustelle « Erfundene Baustelle der Übungswelt », Störungen, Netz, Katalog ; ort.umsetzung : schalterInhalt seulement hors app (l.80). Liens « Verbunden mit » filtrés par info() (exclut le chantier dans l'app). dran() : dans l'app meineSchritte lus par l'hôte ; pas Lohn (l.104) ; texte « Beispiele der Übungswelt (erfunden) » (l.120). Aucune écriture."
+    ],
+    [
+     121,
+     180,
+     "meinZwilling(p) : Anteil am Abstand (gewichte), Ziele, Bahnhöfe, Schritte, Signale, Vom/An Mitarbeiter, Dossiers weiter, Vertretung (« Vorschlag aus dem Code »). mitarbeiter(), MELDUNG, kanal() (11 Regeln), netzInhalt() (53 Abläufe, 17 Funktionen, recherche). schalterInhalt() (hors app seulement) : liste des clés en prod + technik avec clés brutes. stListe(). Aucune écriture."
+    ],
+    [
+     181,
+     240,
+     "regler() : sperre/lesen/zahl/schalter/wahl/geste ; options Lohn désactivées (optSperre) ; indication « noch nicht gebaut » si prog false (l.190, « noch nicht da » dans l'app) ; « Schritte der Lohnbuchhaltung bleiben immer bei dir ». stInfo() l.195-196 : <p> « Für die Technik: » + dt « Schalter <clé> » et « Name im Code » = s.k — dans l'app ces libellés NE sont PAS dans DEV_LABEL : « Für die Technik: » reste visible, « Name im Code » s'affiche avec « nicht gelesen » ou un id court non filtré. probeBlock() : (d) affiche M.pruefen → « Noch nicht programmiert … » (l.199-201), jaKn ; wirkung() via moteur (« Übungswelt (erfunden) »). stellen() : Lohn « nichts eingestellt » ; hauptRegler ; wenn() début. Aucune écriture ici."
+    ],
+    [
+     241,
+     295,
+     "wenn() : Ausfall d'un profil (M.ausfall), Szenarien, Und wenn?. zeileMalen() l.255-269 (ligne du catalogue) : N'UTILISE PAS PL.app.blatt même dans l'app → affiche le fach « Für die Technik » (Ausgelöst durch, Zuständig, Modul z.m, Zeile z.id, l.267) : en-tête de note dev visible dans la ville, valeurs seulement en partie nettoyées par CODE_RE ; Lohn « nur sichtbar ». zeichnen() : dans l'app O5 (einstellenMontieren) pour Einstellen, sinon stellen() de la maquette ; AB = PL.app.blatt ; footer Warum/Verlauf masqué dans l'app ; title « In der App » ; PL.sauber(wurzel). grp/ORT_WORT ; oeffnen() refuse un id sans info. Aucune écriture."
+    ],
+    [
+     296,
+     343,
+     "zeileOeffnen, schliessen, probeZeigen (Probe sur la carte, Lohn exclu l.301), einst() = PL_APP.einstellen. klick() : d.geste → M.pruefen puis M.speichern(…, true) → (e) ÉCRITURE localStorage même dans l'app si le régleur maquette est affiché ; d.ja : dans l'app E.ja(k,v) = geste existante de l'app (écriture serveur par l'hôte, Promise, messages « In der App gespeichert » / « Nicht gespeichert ») ; hors app M.speichern → localStorage + neuZeichnen + marke. ziehen()/taste()/eingabe() (curseur, clavier, recherche). bauen() : listeners click/pointerdown/keydown/input, M.an. Export PL.blatt. Aucun timer, aucun fetch."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/quellenLeser.js": {
+   "lignes": 149,
+   "tranches": [
+    [
+     1,
+     103,
+     "En-tête : table des lectures de l'hôte (leitstandLesen, ketteRepository.lesen=RPC netz_eskalation_lesen, verbindungenRepository.lesen=tagesbericht_draehte_lesen, steuerungRepository.verlauf(28), verteilungLesen+verteilungStand=zwilling_katalog_stand, ereignisStartsLesen, readFromKarte). Imports : leitstandRechnen (leitstandPremium/modell.js, nouveau 16.12), kwText, chiffresReglerAn/vorschauOhneDoppel, vorschauSatz, roles.js, entscheidungen.js, etc. (f) : ces imports tirent transitivement des modules paie (leitstand/laden.js > hotfixPeriode1215 > backendFlag > lohnEntscheide1111.js, modules/lohn/lohnGruppeQuelle.js ; modell.js > stundenKette > woche.js > src/lib/lohn.js ; laden.js > unterkunft/repository … > src/lib/lohnsaetze.js) : code chargé, aucune lecture paie faite ici. LESER_PLUS (l.62-71) = lectures async : leitstand, eskalation, draehte, netzVerlauf, verteilung, ereignisStarts (profil), katalog (RPC zwilling_katalog_lesen), verteilungLesung (netz_profil_verteilung_lesen) ; aucune écriture. ketteAus (l.80-86) : leitstandRechnen(daten, [], heute, 'woche') + kw ; faelle=[] n'influe ni sur kette ni sur soll (q1Rechnen : soll via q1SollOptionen, indépendant des Fälle) → même chaîne que le Leitstand POUR LA SEMAINE 'woche'. BUG B2 : le Leitstand (LeitstandPremium.jsx:106) démarre sur zeitraumHotfix('woche', heute) = 'vorwoche' le lundi sous hotfix:anzeige_1214 (hotfixAnzeige1214.js:27-29) ; le Planspiel reste sur 'woche' → le lundi, Ist/goulot/KW diffèrent. selbstJetzt (l.88) = vorschauOhneDoppel sous chiffres_regler_1215. ansichtenAlle via ansichtenVon par profil PLANSPIEL_PROFILE ; modelleFuerFiche exige les deux clés netz:profil_verteilung_1207 et netz:profil_empfang_1206. · relu après ajout : import de zeitraumHotfix (hotfixAnzeige1214.js), la période de départ du Leitstand · relu après ajout : ketteAus prend zeitraumHotfix(\"woche\", heute) — le lundi sous hotfix:anzeige_1214, « vorwoche », comme LeitstandPremium.jsx:106 · relu après ajout : commentaire de la période de départ (suite)"
+    ],
+    [
+     104,
+     149,
+     "Fin de modelleFuerFiche (ablaufModelle(V2,…), null sinon). kAn/sicherAn/vertretungAus (matrix de zwilling_regler_lesen → { profil → vertretung }). quellenFuer construit la forme de chaque lecteur : regelkreis{schalter=karte, soll=q.soll||d.soll, ketteWoche=d.historie.zeilen, kette=v.kette (modèle Leitstand), ketteKw, bedingungen, selbstJetzt, selbstSatz=vorschauSatz, selbst, fristenKatalog(), fristen=d.fristen, eskalation (sans fehler), draehte, regeln}. wasWaere.code donne les fonctions pures (sollJeGliederVoll…) + gemessen=[...v.gemessen] + versuche (toujours [] depuis alleLesen). fiche : katalog.zeilen, REGEL_LISTE, ZWILLING_GESCHUETZT, dispoAllow, soll filtré sans glied:6 (paie jamais passée), kette:null EN DUR → l'Ist des Bahnhöfe dans la fiche est toujours 'nicht gemessen' alors que le Regelkreis l'affiche (incohérence d'écran, pas un faux 0) ; traeger (noms) non passé. laeuft : autopilotAn/Stufe('netz'), stufe5An, ansichten (leitstandAn/regelkreisAn, raccord7An, cockpitAlleHier), clés ma:*. geschichten : karte, V2, modelle, verteilungStand, fonctions de entscheidungen/roles, draehte, selbst, regler, GLIEDER, BEDINGUNGEN, KATALOG_KETTEN… Ré-export readFromKarte. Pur hormis les appels déjà lus."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/appDaten.jsx": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     68,
+     "Module chargé par import() (spaet.js) à l'ouverture de l'onglet. schritteAusLesen : « Du bist dran » depuis le lecteur O1 (art 'dran'), sinon schritteAus(meinZwilling), sinon null. appDatenLaden(app, profil, laden=quellenLesen) : heuteIso() (date locale du navigateur), lit toutes les sources (RPC via quellen.js), alleLesen, rechteAus, werteAus(soll, regler, selbst) → app.werte. (c) C3 confirmé l.39-48 : fiche.js n'est plus importé à l'ouverture ; ficheHolen() fait import('../lesen/fiche.js') au premier app.fiche(element) (retour null + ficheLaedt()=true pendant le chargement), puis ficheLeser(...) et repeint la fiche ouverte via window.PL.blatt.oeffnen si window.PL_APP===app. Effets de bord : import() mémorisé par closure (ficheImport) ; à chaque nachher()/réouverture un nouvel appDatenLaden recrée la closure (le module reste en cache du bundler, ficheLeser recalcule quellenFuer) ; échec d'import → lesenFiche=null → ficheFn rend toujours null (« nicht gelesen ») et n'est jamais retenté dans cette closure ; repaint ignoré si la ville a changé d'app. Écritures : einstellenBauen (pont des gestes O5, nachher relit) ; einstellenMontieren monte <Einstellen/> par createRoot (un seul à la fois, unmount du précédent). porten : soll/historie/selbst/fristen (regler.fristen)/matrix/netzVerlauf ; pas de paie."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/PlanspielTor.jsx": {
+   "lignes": 115,
+   "tranches": [
+    [
+     1,
+     100,
+     "Porte de « Mein Zwilling » (clé concept:planspiel_1215). Imports statiques : react, i18n tt, verlaufAkteur (lib/verlauf.js — (f) tire storage>frische>backendFlag>lohnEntscheide1111.js et roles.js>lohnKontoProfile.js, déjà dans l'app), schalter.js, neuMalen. genLaden/datenLaden : import() mémorisés de planspiel.gen.js (≈4 Mo) et spaet.js (données) ; reset à null en cas d'erreur. appDatenLaden délègue à spaet.js. PlanspielBuehne : un HALTER div unique .ps1215 rattaché/détaché ; window.PL_APP réutilisé ; app.blick ('ausnahmen'|'einstellen') ; planspielStarten une fois (garde PL_BEREIT/PL_LAEUFT dans le gen) ; PL_SEITE.frage pour O6 ; relit les données à CHAQUE ouverture (appDatenLaden puis neuMalen) ; message d'erreur si la ville ne charge pas. FINITION_CSS (contraste or --akzent-tx, 390 px, scroll-margin 0) posée une fois. PlanspielReiter : onglets « Mein Zwilling » / « Planspiel », profil = akteur.drole ; hors PLANSPIEL_PROFILE → écran d'hier. Aucune écriture serveur ici."
+    ],
+    [
+     101,
+     115,
+     "Fin du rendu des onglets : PlanspielBuehne monté seulement si reiter='planspiel' (sinon Inner). mitPlanspiel(Inner, {an, akteur, starten, laden}) : clé AUS ou props.eingebettet → Inner tel quel ; sinon akteur() protégé par try et PlanspielReiter. Pas de lecture ni d'écriture, pas de paie."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/leser.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "Registre des lecteurs purs O1–O9 : imports lesenAblaeufe, lesenSignale, lesenRegelkreis, lesenWasWaere, lesenLaeuft, lesenGeschichten et quellenFuer. Factices (stand 'faktisch', tout nicht gemessen) conservés mais plus dans LESER_O. alleLesen : quellenFuer une fois, chaque lecteur sur sa forme, exception ou forme invalide → { stand:'fehler', nichtGemessen:[n] } (jamais 0). ficheLeser(lesenFiche, quellen, {profil, heute}) : quellenFuer(...).fiche, cache Map par element (null aussi mis en cache), premier eintrag + nichtGemessen. Commentaires l.14 et l.51 périmés (« chargé par import() à l'ouverture ») depuis C3 (désormais à la première fiche). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/regelkreis.js": {
+   "lignes": 438,
+   "tranches": [
+    [
+     1,
+     90,
+     "En-tête O3 (module pur) et table des quellen (RPC zwilling_soll_lesen, zwilling_kette_woche_lesen, zwilling_selbststaendigkeit_lesen, zwilling_fristen_wirksam, netz_eskalation_lesen, tagesbericht_draehte_lesen) ; l.16-17 parle encore de ketteSumme alors que l'hôte passe désormais leitstandRechnen().kette (doc périmée). Imports purs : eskalationKette, verdrahtungKern, catalogues de Drähte, JSON D1 — aucun module paie (vérifié : graphe de 14 modules, sans supabase ni lohn*). Constantes NICHT_GEMESSEN, REGELN_PROFILE [master, chefin], Q1_SCHALTER, ESKALATION_SCHALTER. zahl/zahlText (virgule, milliers en points, null → nicht gemessen), stdText, prozent, dauerText, montagVon (Europe/Berlin)."
+    ],
+    [
+     91,
+     180,
+     "tagMinus, an, darfProfil. sollGarde : réplique de la garde serveur zwilling_soll_setzen sous la clé Q1 (bedingung toujours refusée, glied:n exige une mesure dans les 35 j, gesamt exige glied 1 >0 et glied ≥5 mesuré) ; null si zeilen/heute absent. regelkreisTeil : Soll gesamt et glieder 2–7 (glied 1 jamais réglé, glied 6 non exclu ici — l'hôte filtre glied:6 seulement pour la fiche, pas pour le regelkreis) ; darfEinstellen = profil master/chefin ET darf_regeln serveur ET garde libre. Bedingungen : Soll toujours gesperrt sous Q1. Σ Lücke : kette.luecke, nicht gemessen si absent. Champs quelle='RPC zwilling_soll_lesen' / 'stundenKette.js#ketteSumme' (l.142,175,178) : internes (aucun rendu de .quelle dans plan/*.js), et désormais faux pour Σ (la valeur vient de leitstandRechnen)."
+    ],
+    [
+     181,
+     250,
+     "(a) B2 : rk.engpass = kette.engpass du modèle Leitstand (sous Q1 : ketteMitSollEngpass, phrase « am weitesten unter seinem Ziel » si 'engpassLuecke' in kette) ; null → nicht gemessen. rk.ist.glied.N : gemessen → offen>0 ? g.ist : (g.wirksam ?? g.stunden) = gliedAnzeige (kette.js:281-284) sauf repli g.stunden si wirksam manque ; non mesuré → stdText(null)='nicht gemessen', jamais 0 ; offen et 'geschätzt' à part, KW ajoutée. Égal au Leitstand pour la même fenêtre ('woche'). Selbstständigkeit : selbst.global/bereiche (zahl(aktionen)), Lohn toujours Stufe 1 gesperrt, darf = chefin && s.darf. (b) B3 l.241-245 : satz = q.selbstSatz(s.jetzt) = vorschauSatz de selbst.js qui applique LUI-MÊME vorschauOhneDoppel sous la clé (selbst.js:46) → pas de double soustraction ; zahlen viennent de selbstJetzt (dédoublé) → cohérents ; repli local selbstSatz(jetzt) sans l'appendice katalogSatz. quelle internes."
+    ],
+    [
+     251,
+     345,
+     "fristGilt (profil > firma ; projet non pris), fristenTeil : catalogue fristenKatalog, valeur réglée si unité identique et >0 sinon standard k.hier, nombre de projets à Frist propre ; quelle 'RPC zwilling_fristen_wirksam' ou 'fristenWirken.js#fristenKatalog (Standard)' (interne). standardKette/eskalationJeSchritt : chaîne par étape (étape, puis Ablauf #0, puis standard), étapes protégées (paie, geld…) → paliers vertretung et gf fermés. eskalationTeil : entrées esk.standard/schutz/eigen/schritt, darfEinstellen = chefin && clé zwilling:eskalation_1204. drahtKatalogFuer : début de la composition du catalogue sur la carte."
+    ],
+    [
+     346,
+     438,
+     "Fin drahtKatalogFuer (T45, QE, T15, T15bis, LnOffenbach, NkVerw, ResPsa). D1_ZEILEN (décisions du 28.11, JSON). drahtZahlen via draehteMitEntscheidung ; BUG potentiel l.358 : nachId.get(d.id).stufe sans garde si un draht geltend n'a pas de ligne (dépend de draehteMitEntscheidung). draehteTeil : draht.stand (darf chefin) et draht.d1 (quelle = chemin du JSON, interne). regelnZahlen/regelnTeil : compte regelnMitSchalter sur la carte (null sans carte → nicht gemessen). lesenRegelkreis : assemble les 6 parties, stand.quellen gelesen/nicht gelesen. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/hilfe/ficheSaeubern.js": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     87,
+     "Nettoyage pur du relevé V23 : NENNT (numéros qui nomment), MESSWORT, UEBUNG, hatMenge, istUebung, istMessung, ZEITSTEMPEL ; VERBOTEN = état MODULE global mutable posé par verbotenSetzen (effet de bord partagé entre fiche.js et le script de génération). satzSaeubern retire les phrases qui comptent ; faktSaeubern → 'nicht gelesen' ; nameSaeubern retire codes d'assistant, mots d'Übung, nombres qui comptent, motifs interdits ; elementSaeubern : Lohn → LOHN_SATZ_EINSTELLEN, nom réduit à un code → 'Assistent im Fenster …', zustandText vidé. Aucune lecture serveur, aucun import."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/fiche.js": {
+   "lignes": 409,
+   "tranches": [
+    [
+     1,
+     70,
+     "En-tête O7 (pur) : contrat lesenFiche, quellen attendues (katalog, signalRegeln, geschuetzt, dispoAllow, profilRegelkreise, hebel, …, soll sans glied:6, kette facultative). Imports : fiche.gen.json (relevé ≈1,3 Mo), ficheSaeubern, REGEL_ANKER (anker.js) — graphe de 4 modules, ni supabase ni paie. À l'import : verbotenSetzen(RELEVE_ROH.verboten) (effet de bord global) et RELEVE nettoyé une fois. REITER, LOHN_SATZ, BEREICH_WORT."
+    ],
+    [
+     71,
+     130,
+     "BAHNHOF 1–7 (6 = lohn), ART_SATZ, KANAELE/kanalVon : BUG l.86-90 — le dernier motif /./ ne correspond pas à une chaîne vide, donc une ligne du catalogue sans colonne b fait find()→undefined puis [0] → TypeError ; ficheLeser l'attrape (fiche 'nicht gelesen'), mais lesenFiche sans element (toutes les fiches) jette entièrement. CODE/klar : codes → mots (profils, textes de règles, 'Code'), 'h' → 'Std.'. quellenVon : index katalogNach, modelleNach, regelNach, sollListe, ketteListe. schrittProfile."
+    ],
+    [
+     131,
+     180,
+     "profilSchritte, zeilenAn (cockpit = chefin), istLohnZeile. zeileFiche : fiche d'une ligne du catalogue ; (d) technik l.165 = id, Modul (nom de fichier/module), Bereich, Auslöser, Empfänger codes → tiroir « Für die Technik » rendu à l'écran par p4-blatt.js:39 quand on l'ouvre ; quellen l.166 ['katalog','profilNamen','signalTexte'] = clés internes, non rendues (aucun .quellen dans plan/*.js). Lohn : 'Lohn · nur sichtbar', pas de schluessel Einstellen/WasWäre. GEBAUT, gruppiert, début elementName."
+    ],
+    [
+     181,
+     220,
+     "elementName (abl → nom du modèle, ziel/hebel → texte exact PROFIL_REGELKREISE/HEBEL). bahnhofKreis : Lohn → aucun chiffre ; Ziel depuis sollListe (anteil → %) ; Ist = g.ist si g.gemessen !== false — l'hôte passe kette:null (quellenLeser.js:128) → toujours 'nicht gemessen' ; et si une chaîne était passée, g.ist ≠ gliedAnzeige quand offen=0 (wirksam) : divergence latente avec le Leitstand. EIGENE_ANSICHTEN (schalter + datei, partent en technik), LEITUNG, schalterWort, schrittKlasse (paie/geld), début profilEigenes."
+    ],
+    [
+     221,
+     260,
+     "profilEigenes : Meine Ziele, Deine Hebel (lien kat:), Fenster propres avec état de clé lu, Kompass, Vertretung réglée (vertretungGesetzt) puis Vorschlag, 'Getragen von' pour la Leitung seulement (traeger jamais passé par l'hôte → 'nicht gelesen'), 'Bleibt bei dir' (pas Lohn/Geld). passiertMitarbeiter, passiertSakra, début passiertProfil (schritte nicht gelesen sans modèles)."
+    ],
+    [
+     261,
+     300,
+     "passiertProfil : schritte par Ablauf, Bahnhöfe tenus, lignes du catalogue reçues par art, signaux via REGEL_ANKER. passiertAblauf : pas, porteurs, Frist en Werktage, flag lohn. geschuetztEmpfaenger : signaux protégés → profils dont dispoAllow contient l'écran cible (zielJeProfil, nurFuer). passiertSignal (début) : GESCHUETZT_STANDARD utilisé l.293 avant sa définition l.315 — sans risque (const évaluée à l'import, fonction appelée plus tard)."
+    ],
+    [
+     301,
+     340,
+     "Fin passiertSignal (destinataires depuis la ligne du catalogue, 'Zuordnung nicht sicher'). VERBOTEN_DATEI/VERBOTEN_TEXT : katalogModelle-1204 remplacé par profilVerteilungV2.json. PFAD, GESCHUETZT_STANDARD (4 signaux paie/absence), ABLAUF_MOTOR {datei, funktion:'netz_profil_verteilung_lesen (…)'} : (d) nom de RPC/fichier injecté dans technik (affiché dans le tiroir). fensterWort, ablaufSatz recalculé sur les modèles de prod. elementFiche (début) : faits avec chemin → technik."
+    ],
+    [
+     341,
+     409,
+     "(d) technik l.340-341, 353-354 : Datei, Funktion im Code, Fenster, Weg, Komponente, Schalter, Startansicht, chemins EIGENE_ANSICHTEN — destinés au tiroir « Für die Technik » (visible si ouvert, la sonde korrektur-messen l'ouvre via aria-expanded) ; quellen l.379 = liste interne. Reiter was/passiert/einstellen/wasWaere ; Lohn : jamais de schluessel ; profil lohn → 'Sichtbar, nie gespielt'. ELEMENT_IDS. lesenFiche : nichtGemessen (katalog, ablaufModelle, signalTexte, profilNamen, geschuetzteSignale), élément / kat:<id> / tout ; flag du. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/geschichten.js": {
+   "lignes": 600,
+   "tranches": [
+    [
+     1,
+     75,
+     "En-tête O9 : imports purs (profilVerteilungV2.json, netzKern.gen.json, drahtVorschlaege + T15/T15bis/LnOffenbach/NkVerw/ResPsa, verdrahtungKern, anker.js, katalogAuszug, vertretungVorschlag) — graphe de 14 modules sans supabase ni paie. Quellen attendues listées avec noms de RPC (tagesbericht_ablaeufe_lesen, zwilling_katalog_stand, tagesbericht_draehte_lesen, zwilling_selbststaendigkeit_lesen, zwilling_regler_lesen). GESCHICHTEN_QUELLE = chemin de fichier (constante)."
+    ],
+    [
+     76,
+     150,
+     "Tables recopiées : BUERO (15 profils), GESCHUETZT, EREIGNIS_ALT (lohn reçoit krankmeldung/aufnahme), EREIGNIS_IMMER_ALT, START_ZIEL, EREIGNISSE (10, 2 sous concept_reste), SCHALTER (clés lues), TAKT, ANTRAG, AUSLOESER_ART, SCHUTZ_WORT, LAGE, MACHBAR. Outils txt/liste/istObj/fn/an/und/kurz/werktage (NaN → nicht gelesen), début bueroDerZeile."
+    ],
+    [
+     151,
+     225,
+     "bueroDerZeile (cockpit déplié). normDraht (recopie). drahtKatalogFuer : même composition que l'edge netz-vorschlaege ; diffère de regelkreis.drahtKatalogFuer (ici t2Schalter(k) passé, et t15Schalter(k) au lieu de t15Schalter(lesen)) → les deux lecteurs peuvent compter des catalogues différents. ablaufModelle (v2 + nicht_anwendbar + neu, appariement des Fristen serveur par titre, grau si Lohn). lesenGeschichten début : v2, verteilungAn (clés 1207+1206), teileAn, ng. pName retombe sur l'id brut du profil (code à l'écran) si le nom manque."
+    ],
+    [
+     226,
+     295,
+     "werVon/istIch/werText ; Drähte filtrés par les contrôles de verdrahten (source/ciblé connues), protection 'paie' ajoutée si le signal du registre est paie ; entscheidung lue (draehte) sinon ng. netzStufe depuis selbst.bereiche 'ablaeufe' ou global ; startSatz (paie → rien, schutz → humain, autopilot aus → Vorschlag, Stufe ≥4 allein, 3 Ja). regelName, wennKlar, faktName (repli 'Auslöser für …')."
+    ],
+    [
+     296,
+     365,
+     "ablaufTeil : pas avec Frist, MELDET/STARTET, Lohn gris sans montant, vier_augen ; fin du dossier et suites. ablaufGeschichte (intro). erkennenTeil : paie → grau ; Ja/Nein avec nur/wennNein. drahtGeschichte : (d) quelle l.351 'Verbindung <id> (drahtVorschlaege.js)' — interne (aucun rendu .quelle trouvé dans plan/*.js). Signaux : zeileProfile (verteilungStand Map/tableau ou katalogZeile du fichier)."
+    ],
+    [
+     366,
+     425,
+     "darf (nurRecht sous entscheidungen:nur_recht), zielschirm, signalEmpfaenger (protégés → écran cible ; katalog ; rueckbau aus → union). signalGeschichte : lohn gris, destinataires, Ablauf verdrahtet ; quelle l.417 'REGEL_ANKER → Katalogzeile …' interne. Début Handlungsketten (ketteTeil)."
+    ],
+    [
+     426,
+     485,
+     "ketteTeil : Schritte avec Ja explicite, Lohn gris, Machbarkeit humaine. ketteTitel (repli code lisible). Événements : ereignisProfile (alt / katalog selon clés ueberall et rueckbau), ereignisGeschichte : Arbeitsunfall → GF ; si buero=[] la phrase devient « … Karte: . » (liste vide, défaut mineur) ; krankmeldung trie alphabétiquement (ordre ≠ BUERO). Start par START_ZIEL selon n3:q2_reste_1213."
+    ],
+    [
+     486,
+     545,
+     "Fin ereignisGeschichte ; (d) quelle l.488 = noms de fonction SQL et migrations ('public.zwilling_ereignis_profile (20261213170000) · n3_ereignis_start_ziel …') — interne. profilGeschichte (Bahnhöfe/Bedingungen tenus, Abläufe, signaux — appelle signalEmpfaenger 2× par règle, coût), Lohn : phrase grise. ausfallGeschichte : Abläufe bloqués, Vertretung réglée ('keine' respecté) ou proposée, décision Leitung."
+    ],
+    [
+     546,
+     600,
+     "Assemblage : Abläufe, Ketten (quelle l.552 'KATALOG_KETTEN (src/lib/zwilling/katalog.js)', interne), événements, signaux, Drähte hors Machbarkeit, profils/ausfall. Normalisation des pas (nur/wennNein +1), fuerMich, zusehen (4 tours par sorte de déclencheur), compteurs. durchspielen (Ja aux décisions impaires, ≤80 pas). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/wasWaere.js": {
+   "lignes": 300,
+   "tranches": [
+    [
+     1,
+     75,
+     "En-tête O4 : quellen (leitstand.soll/historie RPC zwilling_soll_lesen/kette_woche_lesen, gemessen, sollOptionen, regler RPC zwilling_regler_lesen, selbst, netzVerlauf netz_zwilling_verlauf, versuche, messung). Imports : vertretungVorschlag, netzSteuerung, reglerSimulation, roles.js (DROLE_LABEL), aktoren, messung/ziele — (f) roles.js tire src/lib/lohnKontoProfile.js (module paie) transitivement ; pas de supabase (graphe 16 modules). C = état MODULE mutable (code injecté par l'hôte). GRAU Lohn/Machbarkeit, GESPERRT_GLIED 6, prozent/zahlText (null → nicht gemessen)."
+    ],
+    [
+     76,
+     150,
+     "sollEintrag : glied:6 gris, glied:1 refusé, validation, avant/après par C.sollJeGliederVoll(anteileAusHistorie, sollOptionen + gemessen de l'hôte) ; glied non mesuré → ng 'nicht gemessen'. (d) quelle l.111 'sollJeGliederVoll (zwillingRegler/leitstand/kette.js)' et l.142 'fristGefunden (…fristenWirken.js)' : internes (non rendus par plan/*.js). fristEintrag : validation, regler.fristen sinon fristen, fristGefunden avant/après ; la ligne affichée l.140 porte l'identifiant brut 'element' (ex. code de Frist) — possible code à l'écran. Début vertretungEintrag."
+    ],
+    [
+     151,
+     225,
+     "vertretungEintrag (lohn gris, profils connus, auto-vertretung refusée, abwesend). selbstEintrag : vorschau serveur de la Stufe + C.vorschauSatz (dédoublement fait dans vorschauSatz sous chiffres_regler_1215) ; NUR_GF. netzEintrag : entwurfAuswerten + simuliereEinstellung (28 j), lohn/paie → gris, zéros possibles des compteurs dits via zahlText (null → nicht gemessen). (d) quelle l.161, 185, 219 = noms de fonctions/fichiers/RPC — internes. LEXOFFICE_SATZ."
+    ],
+    [
+     226,
+     300,
+     "HEBEL_GRAU, hebelEintraege (zieleDefinition + extraZiele si messung, zielHebel sans OPTION_ZEILE, effet 'nicht gemessen') ; quelle l.243 interne. lesenWasWaere : sans code injecté → tout gris + ng 'code' ; sinon versuche (l'hôte passe toujours []) → seulement propositions de Vertretung (offeneVorschlaege, lohn exclu), Hebel et gris ; darfEinstellen selon stellt. Ré-export vorschlagFuer. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstandPremium/modell.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Modèle pur du Leitstand premium. leitstandRechnen(daten, faelle, heute, zeitraum) : fenêtre fensterFrei, semaines filtrées sur le lundi, ketteVoll (+chiffresV), q1Rechnen (Fälle → seulement faelle/organisation/ausnahmen ; soll via q1SollOptionen indépendant des Fälle), bedingungenMessen, sollJeGliederVoll, kq = ketteMitSollEngpass sous Q1 (goulot = plus grand écart au Soll), ausnahmen, gewichte, kacheln, ohneUhrzeit. Avec faelle=[] (Planspiel) la kette/soll/goulot sont identiques à l'écran ; ausnahmen/kacheln/bed diffèrent mais ne sont pas utilisés par le regelkreis. heldSatz : phrase du héros (part prouvée si offen). (f) importe stundenKette, kettePremium/wahrheit, q1Konzept… qui tirent transitivement src/lib/lohn.js, lohnEntscheide1111.js, modules/lohn/* (graphe 237 modules). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstandPremium/chiffresLage1215.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Compléments hotfix:chiffres_lage_1215 : chiffresV (verlustAngleichen sur kette si clé AN, sinon v tel quel), chiffresKacheln (fenêtre/KW par tuile), ohneUhrzeitFenster (compte des Einsätze sans heure dans la fenêtre). Imports dates, hotfixChiffresLage1215, woche.js (→ lohn.js transitivement), wocheErsetzenPlan, kwText, bedingungVorlauf. Pur, aucune écriture ; appliqué dans leitstandRechnen donc identique pour Leitstand et Planspiel."
+    ]
+   ]
+  },
+  "src/lib/hotfixChiffresRegler1215.js": {
+   "lignes": 122,
+   "tranches": [
+    [
+     1,
+     100,
+     "Clé hotfix:chiffres_regler_1215 (affichage seul). chiffresReglerAn via schalterAn. wartenEinspruch, autopilotKacheln. vorschauOhneDoppel (l.62-70) : si nach_ja>0 et bleiben entier, bleiben -= min(nach_ja, bleiben), warum.stufe -= idem ; NON idempotent (un double appel soustrairait deux fois) — dans le Planspiel, appliqué une fois pour zahlen (selbstJetzt) et une fois dans vorschauSatz sur l'objet BRUT s.jetzt : pas de double compte. katalogSatzKlar (heuteAusgefuehrt de lesbarZahlen1215 → tire stundenKette > woche.js > lohn.js transitivement). Début Autonomie : nichtsGemessen, verlaufNichtGemessen."
+    ],
+    [
+     101,
+     122,
+     "autonomieHeld ('nicht gemessen' quand aucun Lauf mesuré, jamais '0 bereit'), stufe5LegendeKlar, UEBERSICHT_ZEILEN. Pur, sans exception, aucune écriture."
+    ]
+   ]
+  },
+  "scripts/planspiel-1215/app-bauen.mjs": {
+   "lignes": 159,
+   "tranches": [
+    [
+     1,
+     80,
+     "Script de build Node : lit docs/planspiel-1215 (plan.html, plan.css…), préfixe le CSS sous .ps1215 (praefix/sel), cadre aux jetons de l'app (ton/farbe/rahmen, NACHT exclu). Écrit seulement le fichier cible passé en argument."
+    ],
+    [
+     81,
+     159,
+     "Assemblage : polices/tailles --fs-*, scripts (p0, adapter, kern, schicht-*, motor-echt, p*), PL_GEN (clés interdites retirées), PL_DATEI, PL_VERBOTEN sans lookbehind, nullOk. (e) stellFuerApp l.142-149 (fichier modifié pendant la lecture : +l.143-144 STELL_GRUPPEN_WEG) : regex gourmande /window.ZS_STELL = (\\[…\\]);/ (sûre ici : schicht-stell.js a 2 lignes et un seul '];' ; sinon JSON.parse jette, échec bruyant) ; retire les 57 réglages prog:false ET les groupes Korrekturen/Umsetzung/Schalter/Anschlüsse (57 réglages dont 45 prog!==false) → 1168 restent ; supprime les champs code/inv. Effets : tous les korr.* disparaissent (y compris korr.7/10/13/14/15 que p2-motor.js:33/53 KORR_PROD déclare livrés et allumés → code mort dans l'app) ; sans 'code', le tiroir « Für die Technik » d'un réglage (p4-blatt.js:196, gardé par s.code) disparaît ; la branche s.prog===false (p2-motor.js:84, p4-blatt.js:181) devient morte ; e.quelleApp (chemin de migration posé par p2-motor.js:50) n'est pas retiré. Remplacement des clés interdites par 'gesperrter Schalter', 'h'→'Std.', écriture du seul fichier cible. planspiel.gen.js actuel : 0 korr.*."
+    ]
+   ]
+  },
+  "scripts/planspiel-1215/korrektur-messen.mjs": {
+   "lignes": 147,
+   "tranches": [
+    [
+     1,
+     75,
+     "Sonde Playwright avant/après (audits B2/B3, D1/C3, §3.1/6.1). DEV_MUSTER : motifs développeur (fichier, ancre, clé, identifiant, registre E-/RPC/Inventar, notes de dev) ; devFunde. SPION : espion fillText/strokeText, compteur rAF, document.hidden simulé, journal fetch. oeffnen : vite local, toute requête hors 127.0.0.1 abandonnée, ?dev=dispo, profil chefin, carte de bancs (_readFromFuerBank : tagesbericht:modul, mein_zwilling, concept:planspiel_1215), clic onglet Planspiel, attente PL_BEREIT."
+    ],
+    [
+     76,
+     147,
+     "Témoin d'écriture : PL_APP.einstellen.ja remplacé (refuse) — aucune écriture. texte() ouvre chaque lieu × 4 onglets en dépliant tout (aria-expanded=false, donc aussi le tiroir Technik), chaque élément, chaque ligne, les 5 questions. cpu() : CDP TaskDuration/ScriptDuration, rAF, CPU×4, états ouvert/caché/quitté/reduced-motion. --bild : captures clair/sombre. Écrit messung-<g>.json et texte-<g>.txt dans --aus (tmp par défaut). Aucun accès paie."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/__tests__/korrektur-1216/gleich-leitstand-1216.test.js": {
+   "lignes": 127,
+   "tranches": [
+    [
+     1,
+     119,
+     "Banc vitest B2/B3 sur données inventées (welt.js). lade : localStorage stub, carte de clés, woche.js (bestaetigungsTor), schichtLv. beide : leitstandRechnen(d, [], HEUTE, 'woche') vs quellenFuer({leitstand:d}) → lesenRegelkreis. ① chaque glied : wert = gliedAnzeige().wert, offen à part, nicht gemessen si non mesuré, au moins un glied avec offen. ② goulot = libellé du Leitstand. KW. ③ Q1 éteinte : même goulot/Ist. Limites : les deux côtés reçoivent faelle=[] et zeitraum 'woche' fixé — le cas du lundi (zeitraumHotfix → 'vorwoche' côté écran) et les Fälle réels ne sont pas testés. ④ début : JETZT {allein 3, nach_ja 2, bleiben 6}. · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW · relu après ajout : bloc ⑤ — un lundi (2026-12-14) sous hotfix:anzeige_1214, Leitstand et Planspiel sur « vorwoche » : même Ist par maillon (gliedAnzeige), même KW"
+    ],
+    [
+     120,
+     127,
+     "④ suite : sous chiffres_regler_1215, wert = vorschauSatz(JETZT) et contient '4 bleiben bei dir', zahlen.bleiben=4 ; clé éteinte : même phrase des deux côtés. Compare au vorschauSatz de JETZT, pas au rendu SelbstWahl.jsx:132 (qui passe sa propre 'vorschau')."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,474 @@
+{
+ "fichiers": {
+  "supabase/migrations/20261213050000_zwilling_ein_zustand.sql": {
+   "lignes": 476,
+   "tranches": [
+    [
+     1,
+     60,
+     "tables zwilling_fakten (id déterministe, letzte_am, offen) et zwilling_fakt_klingel, RLS sans accès direct ; index (offen,quelle,herkunft) ; clé zwilling:ein_zustand_1213 lue par zwilling_zustand_an, garde 42501/55000"
+    ],
+    [
+     61,
+     113,
+     "zwilling_geschuetzt (liste fermée paie/absence), zwilling_daten_filtern (liste blanche de champs, aucun montant) ; revoke public, grant service_role"
+    ],
+    [
+     114,
+     190,
+     "zwilling_fakten_melden (Kompass/assistant) : upsert par fait avec letzte_am=now() et melder, puis retrait du témoin et fermeture ; écrit à chaque appel (client : ≤1/min et sur changement, zustand.js)"
+    ],
+    [
+     191,
+     258,
+     "zwilling_ereignis_profile / zwilling_ereignis_melden (geste réel, upsert letzte_am) / zwilling_fakt_schliessen (titulaires ou Leitung, sinon 42501)"
+    ],
+    [
+     259,
+     343,
+     "zwilling_netz_spiegeln : UNE instruction INSERT…ON CONFLICT DO UPDATE par étape ouverte, letzte_am=now() même sans changement, puis UPDATE de fermeture (souvent 0 ligne) — source de la boucle A1 ; branche 2b, ids hachés md5"
+    ],
+    [
+     344,
+     439,
+     "zwilling_ereignisse_spiegeln : chaînes ouvertes → événements ; santé (krank, unfall) neutralisée par « if false » ; upsert CTE avec RETURNING qui alimente ids, puis fermeture des non-vus — d'où la correction q-based sous clé AN"
+    ],
+    [
+     440,
+     476,
+     "zwilling_fakten_lesen (version 050000, remplacée par 121300) : garde, appelle les deux miroirs (écriture à chaque lecture), filtre sicht/meins, klingel on conflict do nothing"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213730500_zwilling_echtzeit.sql": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     33,
+     "en-tête HF1 ligne 11 et policy de lecture du topic privé zwilling (si realtime.messages existe) ; rollback décrit"
+    ],
+    [
+     34,
+     52,
+     "zwilling_echtzeit_melden : realtime.send({}, geaendert, zwilling) à CHAQUE instruction, sans tester les lignes ; exception avalée"
+    ],
+    [
+     53,
+     65,
+     "trg_99_zwilling_echtzeit FOR EACH STATEMENT sur 7 tables (fakten, katalog, regler_soll, soll, frist, profil_traeger, vertretung) : part même à 0 ligne"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213121300_zwilling_nur_hauptprofil.sql": {
+   "lignes": 523,
+   "tranches": [
+    [
+     1,
+     60,
+     "en-tête hotfix profil principal (clé fix:nur_hauptprofil_1213), tables zwilling_profil_traeger et _verlauf (RLS, nie löschen)"
+    ],
+    [
+     61,
+     176,
+     "résolution des Träger (zwilling_hp_traeger 4 niveaux), verteil_konten/verteil_profile sous clé, profil d'une étape (Funktion→Abteilung, besitzerRolle), empfaenger ; grants service_role"
+    ],
+    [
+     177,
+     250,
+     "zwilling_profil_abwesend, zwilling_vertreten_von, zwilling_e6_profil_da, zwilling_verteilung (garde bureau, quelle/ohne_haupttraeger sous clé)"
+    ],
+    [
+     251,
+     339,
+     "zwilling_meine_ablaeufe : lecture stable de state:ketten/state:koordination, étapes par profil, traeger_quelle ; aucune écriture"
+    ],
+    [
+     340,
+     379,
+     "zwilling_fakten_lesen (version EN PROD) : verteil_profile + Vertretung, PUIS zwilling_netz_spiegeln() et zwilling_ereignisse_spiegeln() — la lecture écrit ; insertion klingel"
+    ],
+    [
+     380,
+     438,
+     "zwilling_darf_schliessen : clé schliessen_katalog, paie/geld jamais par catalogue, profil de l'étape sous clé hauptprofil"
+    ],
+    [
+     439,
+     523,
+     "zwilling_traeger_lesen (liste des comptes bureau, noms renvoyés à l'écran Verteilung) et zwilling_profil_traeger_setzen (Leitung, journal, entfernt_am)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql": {
+   "lignes": 281,
+   "tranches": [
+    [
+     1,
+     52,
+     "en-tête Q2 : Mein Zwilling servi par la file ; interrupteur zwilling_q2_mz_an (q2_konzept ET ein_zustand)"
+    ],
+    [
+     53,
+     97,
+     "zwilling_mz_auftraege_spiegeln : upsert par Auftrag ouvert (letzte_am=now() à chaque passage), fermeture des übernommen ; corrigé sous clé echo_still"
+    ],
+    [
+     98,
+     260,
+     "zwilling_mein_zwilling_profil_lesen : lecture STABLE (pure), filtre de la file, garde paie/geld via netz_schutz_klassen, Vertretung en profils"
+    ],
+    [
+     261,
+     281,
+     "zwilling_mein_zwilling_spiegeln : gardes puis les deux miroirs — appelée par le client avant la lecture (176 appels, 507 ms en prod)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213760000_l7_frist_rejeu.sql": {
+   "lignes": 172,
+   "tranches": [
+    [
+     1,
+     38,
+     "en-tête L7 : veraltet lit letzte_am comme « dernière mesure » — contrainte respectée par le pouls de 10 min de la correction"
+    ],
+    [
+     39,
+     62,
+     "vorschuss_2t : dates et statut des demandes (aucun montant), sous clé L7 et droit Träger"
+    ],
+    [
+     63,
+     119,
+     "objektiv/vorwarnung/relance/veraltet : comptes sur zwilling_fakten ; veraltet (unité stunden, min. 1) = letzte_am + durée"
+    ],
+    [
+     120,
+     172,
+     "zwilling_frist_rejeu : garde regler, clé q2, liste fermée (veraltet/messung en stunden ≥1 et ≤8760), heute/simuliert"
+    ]
+   ]
+  },
+  "supabase/migrations/20261216100000_zwilling_echo_still.sql": {
+   "lignes": 365,
+   "tranches": [
+    [
+     1,
+     35,
+     "en-tête : constat mesuré, correction ①② sous clé zwilling:echo_still_1216, additif, rollback, banc"
+    ],
+    [
+     36,
+     96,
+     "zwilling_echo_still_an ; zwilling_echo_melden (tables de transition, diff hors letzte_am, une fois par transaction via set_config local) ; 3 déclencheurs trg_98 par table"
+    ],
+    [
+     97,
+     297,
+     "zwilling_netz_spiegeln et zwilling_ereignisse_spiegeln : corps 050000 + WHERE is distinct from / pouls 10 min ; ids des événements tirés de q sous clé AN"
+    ],
+    [
+     298,
+     365,
+     "zwilling_mz_auftraege_spiegeln : même garde ; zwilling_echtzeit_melden se tait sous clé AN ; grants inchangés"
+    ]
+   ]
+  },
+  "supabase/rollback/20261216100000_zwilling_echo_still_inverse.sql": {
+   "lignes": 271,
+   "tranches": [
+    [
+     1,
+     22,
+     "retire les trois déclencheurs trg_98 sur les 7 tables (to_regclass)"
+    ],
+    [
+     23,
+     271,
+     "corps d'hier copiés à l'identique (050000 ×2, 731000, 730500) puis drop des deux fonctions neuves ; aucune donnée touchée"
+    ]
+   ]
+  },
+  "src/modules/zwillingZustand/laden.js": {
+   "lignes": 89,
+   "tranches": [
+    [
+     1,
+     36,
+     "zustandLesen → rpc zwilling_fakten_lesen ; zustandNeuLesen fusionne les lectures en cours (pas dans le temps)"
+    ],
+    [
+     37,
+     72,
+     "assistentMelden / ereignisMelden / ausfallMelden : chaque geste relit la file"
+    ],
+    [
+     73,
+     89,
+     "useZwillingZustand : lecture au montage, toutes les 2 min, au retour d'onglet, ET à chaque signal zwilling (zwillingEchtzeit) — maillon client de la boucle"
+    ]
+   ]
+  },
+  "src/modules/zwillingZustand/echtzeit.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     13,
+     "en-tête HF1 ligne 11 ; import echoStill (clé zwilling:echo_still_1216)"
+    ],
+    [
+     14,
+     28,
+     "zwillingEchtzeit : abonnement topic zwilling ; clé AN → signalDrossel (≤1 relecture / 2 s), AUS → beiSignal tel quel ; stop au départ"
+    ]
+   ]
+  },
+  "src/modules/zwillingZustand/echoStill.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     12,
+     "clé ECHO_STILL_SCHALTER lue par schalterAn (backendFlag), fenêtre 2000 ms"
+    ],
+    [
+     13,
+     31,
+     "signalDrossel pur : immédiat si fenêtre passée, sinon une seule relecture planifiée en fin de fenêtre ; stop annule"
+    ]
+   ]
+  },
+  "src/modules/zwillingZustand/zustand.js": {
+   "lignes": 162,
+   "tranches": [
+    [
+     1,
+     34,
+     "clé ein_zustand_1213, liste GESCHUETZT, état STAND/VERSION/HOERER"
+    ],
+    [
+     35,
+     95,
+     "faktAlsEintrag et zustandMischen : un fait serveur → entrée de file ; filtre d'atteignabilité"
+    ],
+    [
+     96,
+     140,
+     "zustandNurServer (Q2) et messungAus (aucun montant, champs FELDER)"
+    ],
+    [
+     141,
+     162,
+     "publication Kompass : au plus 1/min et seulement si l'empreinte change → n'entretient pas la boucle"
+    ]
+   ]
+  },
+  "src/data/broadcast.js": {
+   "lignes": 106,
+   "tranches": [
+    [
+     1,
+     40,
+     "en-tête, un canal par topic partagé entre abonnés"
+    ],
+    [
+     41,
+     82,
+     "ouverture/retrait du canal privé, self:false (le serveur émet, donc un onglet reçoit quand même le signal de sa propre lecture)"
+    ],
+    [
+     83,
+     106,
+     "subscribeBroadcast : debounce 500 ms par abonné, beiNachricht appelé par rafale"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/laden.js": {
+   "lignes": 136,
+   "tranches": [
+    [
+     1,
+     40,
+     "verteilungLesen (zwilling_katalog_stand) et fusion des lectures en cours"
+    ],
+    [
+     41,
+     80,
+     "stempelPruefen (clé verteilung_sofort) ; useZwillingVerteilung relit aussi à chaque signal zwilling — 2e abonné de la boucle"
+    ],
+    [
+     81,
+     136,
+     "REFUS allemands, katalogLesen, zeileSetzen/vertretungSetzen (écrivent le Verlauf puis relisent), meineAblaeufeLesen"
+    ]
+   ]
+  },
+  "src/modules/zwillingZustand/__tests__/echo-still-1216.test.js": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     30,
+     "① AUS : l'abonné d'hier reçu tel quel, 3 signaux = 3 relectures ; nom de clé"
+    ],
+    [
+     31,
+     58,
+     "② AN : rafale de 40 signaux = 2 relectures, annulation au départ, horloge injectée"
+    ]
+   ]
+  },
+  "src/modules/zwillingZustand/__tests__/echo-still-1216-pglite.test.js": {
+   "lignes": 142,
+   "tranches": [
+    [
+     1,
+     55,
+     "monde PGlite entier, faux realtime.send qui compte, chaînes inventées"
+    ],
+    [
+     56,
+     100,
+     "① AUS boucle prouvée (n>1 par lecture sans changement) ; ② AN 0 signal sans changement (xmin identique), 1 signal sur changement"
+    ],
+    [
+     101,
+     142,
+     "③ pouls 10 min sans signal ; ④ événement inchangé reste ouvert, geste réel signale ; ⑤ même file AUS/AN, inverse"
+    ]
+   ]
+  },
+  "scripts/fix-1216/messung-serveur.mjs": {
+   "lignes": 107,
+   "tranches": [
+    [
+     1,
+     24,
+     "garde nurLesend + transaction read only, agrégats seulement, filtre lohn"
+    ],
+    [
+     25,
+     80,
+     "requêtes : realtime par jour/heure, zwilling_fakten, pg_stat_statements des fonctions en cause, notifications (tables, index, âge, types, cron), file:* du KV (comptes, md5)"
+    ],
+    [
+     81,
+     107,
+     "lesen via Management-API read_only, sortie tableau ou JSON, jeton jamais imprimé"
+    ]
+   ]
+  },
+  "supabase/migrations/20261216100100_notifications_muster_index_purge.sql": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     29,
+     "en-tête : constat mesuré (collation en_US, Seq Scan sur LIKE de préfixe), purge 6 mois existante, clé AUS, aucun DELETE lancé, rollback"
+    ],
+    [
+     30,
+     41,
+     "index notifications_quelle_muster_idx (quelle_id text_pattern_ops) partiel quelle_id not null ; clé notifications_purge_gelesen_an, service_role seul"
+    ],
+    [
+     42,
+     82,
+     "notifications_gelesen_purgen : AUS → {an:false} sans lecture ; AN : lues > N jours (N≥30), sans Quittung, paquets ≤ p_max, trace event_log ; droits retirés à tous (cron seul)"
+    ],
+    [
+     83,
+     91,
+     "cron.schedule notifications-gelesen-purge 03:29 si pg_cron, sinon notice"
+    ]
+   ]
+  },
+  "supabase/rollback/20261216100100_notifications_muster_index_purge_inverse.sql": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "unschedule de la tâche si pg_cron, drop des deux fonctions et de l'index ; aucune donnée touchée"
+    ]
+   ]
+  },
+  "src/modules/notifications/__tests__/notif-purge-1216-pglite.test.js": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     35,
+     "monde PGlite ; 9 cloches inventées : 6 lues vieilles, 1 non lue, 1 jeune, 1 avec Quittung"
+    ],
+    [
+     36,
+     56,
+     "① définition de l'index et plan possible ; ② AUS rend {an:false} sans effacer"
+    ],
+    [
+     57,
+     93,
+     "③ AN : compte 6 sans effacer, paquets 4 puis 2, reste exact, 2 traces Verlauf, N<30 refusé ; ④ 42501 pour authenticated, inverse"
+    ]
+   ]
+  },
+  "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql": {
+   "lignes": 234,
+   "tranches": [
+    [
+     1,
+     22,
+     "en-tête T38/R16 : la rétention S2 (6 mois) scelle la chaîne audit_kette"
+    ],
+    [
+     23,
+     58,
+     "contrainte art purge ; audit_kette_siegel_inhalt (sha256 de l'event_log restant), purge_kopf"
+    ],
+    [
+     59,
+     126,
+     "reprise_inhalt sur le sceau commun ; audit_kette_pruefen (droit verlauf.select, 42501)"
+    ],
+    [
+     127,
+     234,
+     "s2_aufbewahrung_purgen : partitions event_log > 6 mois détachées, DELETE de TOUTES les notifications > 6 mois, sauvegardes datées supprimées, sceau, trace event_log — la purge existe donc déjà (audit : « sans purge » faux)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261214130000_autopilot_planung.sql": {
+   "lignes": 224,
+   "tranches": [
+    [
+     1,
+     45,
+     "en-tête AUTO-PLAN, autopilot_planung_an, table autopilot_planung_spur append-only"
+    ],
+    [
+     46,
+     90,
+     "autopilot_planung_heute : garde dispo actif 42501, carte « heute automatisch »"
+    ],
+    [
+     91,
+     150,
+     "planungsfall_offen_erinnern : garde clé, nuit, lecture state:planungsfaelle, boucle des fälle"
+    ],
+    [
+     151,
+     190,
+     "insert notifications on conflict (empfaenger_id, quelle_id) where is distinct from — puis UPDATE par fall avec left(quelle_id, length(v_basis)) = v_basis : non indexable → un Seq Scan par fall (mesuré : +6 scans à :13)"
+    ],
+    [
+     191,
+     224,
+     "retrait final quelle_id like 'planungsfall-offen:%' (indexable avec text_pattern_ops) + not exists left() ; trace spur ; grants"
+    ]
+   ]
+  }
+ }
+}
