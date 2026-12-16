@@ -1,0 +1,3523 @@
+{
+ "vorgaenge": [
+  {
+   "ablauf_id": "abwesenheit_ersatz",
+   "herkunft": "dossier",
+   "n": 18,
+   "offen": 18,
+   "ungedeckt": 0,
+   "ohne_signal": 18,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 18,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "audit_probe",
+   "herkunft": "motor",
+   "n": 1,
+   "offen": 1,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 1,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "herkunft": "motor",
+   "n": 1,
+   "offen": 1,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 0,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "herkunft": "motor",
+   "n": 1,
+   "offen": 1,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 1,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "herkunft": "dossier",
+   "n": 22,
+   "offen": 21,
+   "ungedeckt": 0,
+   "ohne_signal": 22,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 13,
+   "mittel_std": 85,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "herkunft": "motor",
+   "n": 4,
+   "offen": 1,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 1,
+   "offen_ueberfaellig": 0,
+   "mittel_std": 40,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "fahrzeug_rueckgabe",
+   "herkunft": "motor",
+   "n": 3,
+   "offen": 3,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 0,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "herkunft": "dossier",
+   "n": 10,
+   "offen": 10,
+   "ungedeckt": 0,
+   "ohne_signal": 10,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 5,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "herkunft": "motor",
+   "n": 3,
+   "offen": 3,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 0,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "fuehrerschein_kontrolle",
+   "herkunft": "motor",
+   "n": 1,
+   "offen": 1,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 1,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "herkunft": "motor",
+   "n": 1,
+   "offen": 1,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 1,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "herkunft": "dossier",
+   "n": 4,
+   "offen": 4,
+   "ungedeckt": 0,
+   "ohne_signal": 4,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 4,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "projekt_controlling",
+   "herkunft": "dossier",
+   "n": 2,
+   "offen": 2,
+   "ungedeckt": 0,
+   "ohne_signal": 2,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 1,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "tank_kontrolle",
+   "herkunft": "motor",
+   "n": 1,
+   "offen": 1,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 1,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "ust_bwa",
+   "herkunft": "motor",
+   "n": 1,
+   "offen": 1,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 0,
+   "offen_ueberfaellig": 1,
+   "mittel_std": null,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "herkunft": "motor",
+   "n": 3,
+   "offen": 1,
+   "ungedeckt": 0,
+   "ohne_signal": 0,
+   "nach_frist": 2,
+   "offen_ueberfaellig": 0,
+   "mittel_std": 132,
+   "erster_monat": "2026-12",
+   "letzter_monat": "2026-12"
+  }
+ ],
+ "vorgaenge_nr": [
+  {
+   "ablauf_id": "abwesenheit_ersatz",
+   "nr": 1,
+   "n": 9,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "abwesenheit_ersatz",
+   "nr": 2,
+   "n": 9,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "audit_probe",
+   "nr": 1,
+   "n": 1,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "nr": 1,
+   "n": 1,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "nr": 1,
+   "n": 1,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "nr": 1,
+   "n": 13,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "nr": 2,
+   "n": 13,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "fahrzeug_rueckgabe",
+   "nr": 1,
+   "n": 3,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "nr": 1,
+   "n": 8,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "nr": 2,
+   "n": 5,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "fuehrerschein_kontrolle",
+   "nr": 1,
+   "n": 1,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "nr": 1,
+   "n": 1,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "nr": 1,
+   "n": 2,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "nr": 2,
+   "n": 2,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "projekt_controlling",
+   "nr": 1,
+   "n": 1,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "projekt_controlling",
+   "nr": 2,
+   "n": 1,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "tank_kontrolle",
+   "nr": 1,
+   "n": 1,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "ust_bwa",
+   "nr": 1,
+   "n": 1,
+   "ungedeckt": 0
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "nr": 1,
+   "n": 3,
+   "ungedeckt": 0
+  }
+ ],
+ "aktionen": [
+  {
+   "ablauf_id": "abwesenheit_ersatz",
+   "aktion": "erinnern",
+   "zustand": "vorgeschlagen",
+   "n": 9,
+   "ohne_empfaenger": 9
+  },
+  {
+   "ablauf_id": "audit_probe",
+   "aktion": "erinnern",
+   "zustand": "ausgefuehrt",
+   "n": 4,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "audit_probe",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 1,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 1,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "aktion": "erinnern",
+   "zustand": "ausgefuehrt",
+   "n": 4,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 1,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "aktion": "erinnern",
+   "zustand": "hinfaellig",
+   "n": 1,
+   "ohne_empfaenger": 1
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "aktion": "schliessen",
+   "zustand": "ausgefuehrt",
+   "n": 5,
+   "ohne_empfaenger": 5
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 4,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "aktion": "starten",
+   "zustand": "hinfaellig",
+   "n": 1,
+   "ohne_empfaenger": 1
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "aktion": "starten",
+   "zustand": "wartet",
+   "n": 1,
+   "ohne_empfaenger": 1
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "aktion": "weitergeben",
+   "zustand": "wartet",
+   "n": 1,
+   "ohne_empfaenger": 1
+  },
+  {
+   "ablauf_id": "fahrzeug_rueckgabe",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 3,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "aktion": "erinnern",
+   "zustand": "ausgefuehrt",
+   "n": 6,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 3,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "fuehrerschein_kontrolle",
+   "aktion": "erinnern",
+   "zustand": "ausgefuehrt",
+   "n": 4,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "fuehrerschein_kontrolle",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 1,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "aktion": "erinnern",
+   "zustand": "ausgefuehrt",
+   "n": 4,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 1,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "ln_anforderung",
+   "aktion": "schliessen",
+   "zustand": "ausgefuehrt",
+   "n": 1,
+   "ohne_empfaenger": 1
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "aktion": "erinnern",
+   "zustand": "vorgeschlagen",
+   "n": 3,
+   "ohne_empfaenger": 3
+  },
+  {
+   "ablauf_id": "tank_beleg_fehlt",
+   "aktion": "schliessen",
+   "zustand": "ausgefuehrt",
+   "n": 7,
+   "ohne_empfaenger": 7
+  },
+  {
+   "ablauf_id": "tank_beleg_fehlt",
+   "aktion": "schliessen",
+   "zustand": "hinfaellig",
+   "n": 1,
+   "ohne_empfaenger": 1
+  },
+  {
+   "ablauf_id": "tank_beleg_fehlt",
+   "aktion": "schliessen",
+   "zustand": "wartet",
+   "n": 3,
+   "ohne_empfaenger": 3
+  },
+  {
+   "ablauf_id": "tank_kontrolle",
+   "aktion": "erinnern",
+   "zustand": "wartet",
+   "n": 1,
+   "ohne_empfaenger": 1
+  },
+  {
+   "ablauf_id": "tank_kontrolle",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 1,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "tankbeleg",
+   "aktion": "schliessen",
+   "zustand": "ausgefuehrt",
+   "n": 21,
+   "ohne_empfaenger": 21
+  },
+  {
+   "ablauf_id": "ust_bwa",
+   "aktion": "erinnern",
+   "zustand": "ausgefuehrt",
+   "n": 1,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "ust_bwa",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 1,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "aktion": "erinnern",
+   "zustand": "ausgefuehrt",
+   "n": 2,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "aktion": "erinnern",
+   "zustand": "simuliert",
+   "n": 1,
+   "ohne_empfaenger": 0
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "aktion": "schliessen",
+   "zustand": "ausgefuehrt",
+   "n": 2,
+   "ohne_empfaenger": 2
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "aktion": "schliessen",
+   "zustand": "simuliert",
+   "n": 3,
+   "ohne_empfaenger": 3
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "aktion": "starten",
+   "zustand": "ausgefuehrt",
+   "n": 3,
+   "ohne_empfaenger": 0
+  }
+ ],
+ "aktionen_signal": [
+  {
+   "signal_familie": "glocke:tankbeleg_eingereicht",
+   "n": 21
+  },
+  {
+   "signal_familie": "∅:",
+   "n": 20
+  },
+  {
+   "signal_familie": "ereignis:plan",
+   "n": 11
+  },
+  {
+   "signal_familie": "glocke:tankbeleg_mahnung",
+   "n": 11
+  },
+  {
+   "signal_familie": "kalender:jaehrlich",
+   "n": 10
+  },
+  {
+   "signal_familie": "kalender:woechentlich",
+   "n": 8
+  },
+  {
+   "signal_familie": "ereignis:fuhrpark",
+   "n": 8
+  },
+  {
+   "signal_familie": "kalender:halbjaehrlich",
+   "n": 5
+  },
+  {
+   "signal_familie": "kalender:monatlich",
+   "n": 4
+  },
+  {
+   "signal_familie": "glocke:fahrzeug_entzogen",
+   "n": 3
+  },
+  {
+   "signal_familie": "glocke:bestaetigung_offen",
+   "n": 3
+  },
+  {
+   "signal_familie": "glocke:ln_eingereicht",
+   "n": 1
+  },
+  {
+   "signal_familie": "glocke:ln_akzeptiert",
+   "n": 1
+  }
+ ],
+ "notifications_typ": [
+  {
+   "typ": "zuweisung_status",
+   "n": 3847,
+   "gelesen": 765,
+   "letzte_30_tage": 1904,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "dokument_ablauf",
+   "n": 2268,
+   "gelesen": 193,
+   "letzte_30_tage": 2031,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "ist_abweichung",
+   "n": 1986,
+   "gelesen": 15,
+   "letzte_30_tage": 336,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "n": 1251,
+   "gelesen": 339,
+   "letzte_30_tage": 1041,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "n": 914,
+   "gelesen": 164,
+   "letzte_30_tage": 336,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "n": 798,
+   "gelesen": 20,
+   "letzte_30_tage": 654,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "n": 711,
+   "gelesen": 62,
+   "letzte_30_tage": 570,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "n": 655,
+   "gelesen": 138,
+   "letzte_30_tage": 228,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "n": 479,
+   "gelesen": 48,
+   "letzte_30_tage": 406,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "bestaetigung_offen",
+   "n": 430,
+   "gelesen": 26,
+   "letzte_30_tage": 388,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "abwesenheit_konflikt",
+   "n": 395,
+   "gelesen": 16,
+   "letzte_30_tage": 385,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "antrag_neu",
+   "n": 283,
+   "gelesen": 81,
+   "letzte_30_tage": 165,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "push_fehlt",
+   "n": 280,
+   "gelesen": 33,
+   "letzte_30_tage": 228,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "dokument_geloescht",
+   "n": 228,
+   "gelesen": 108,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "aufgabe_eskaliert",
+   "n": 215,
+   "gelesen": 22,
+   "letzte_30_tage": 210,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "statistik_daten_unvollstaendig",
+   "n": 207,
+   "gelesen": 58,
+   "letzte_30_tage": 35,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "chat_nachricht",
+   "n": 195,
+   "gelesen": 46,
+   "letzte_30_tage": 116,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "schicht_entfernt",
+   "n": 179,
+   "gelesen": 43,
+   "letzte_30_tage": 84,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "unterkunft_pruefung_kandidat",
+   "n": 176,
+   "gelesen": 0,
+   "letzte_30_tage": 45,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "material_geplant",
+   "n": 174,
+   "gelesen": 20,
+   "letzte_30_tage": 36,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "netz_motor",
+   "n": 147,
+   "gelesen": 26,
+   "letzte_30_tage": 147,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "kraftstoff_anfrage_angenommen",
+   "n": 132,
+   "gelesen": 17,
+   "letzte_30_tage": 111,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "schicht_erfasst",
+   "n": 125,
+   "gelesen": 23,
+   "letzte_30_tage": 118,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "n": 123,
+   "gelesen": 7,
+   "letzte_30_tage": 90,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "dispo_nachricht",
+   "n": 118,
+   "gelesen": 25,
+   "letzte_30_tage": 29,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "fz_protokoll",
+   "n": 118,
+   "gelesen": 39,
+   "letzte_30_tage": 114,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "team_nachricht",
+   "n": 102,
+   "gelesen": 17,
+   "letzte_30_tage": 102,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "fz_bedarf",
+   "n": 99,
+   "gelesen": 11,
+   "letzte_30_tage": 99,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "fz_tuev",
+   "n": 96,
+   "gelesen": 3,
+   "letzte_30_tage": 60,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "dokument_unterschrieben",
+   "n": 87,
+   "gelesen": 20,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "notenvorschlag_offen",
+   "n": 82,
+   "gelesen": 15,
+   "letzte_30_tage": 72,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "tankbeleg_geprueft",
+   "n": 79,
+   "gelesen": 11,
+   "letzte_30_tage": 79,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "material_rueckgabe_faellig",
+   "n": 77,
+   "gelesen": 3,
+   "letzte_30_tage": 7,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "ma_absage",
+   "n": 77,
+   "gelesen": 15,
+   "letzte_30_tage": 51,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "dokument_unterschrieben_zurueck",
+   "n": 72,
+   "gelesen": 15,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "schicht_aenderung",
+   "n": 71,
+   "gelesen": 16,
+   "letzte_30_tage": 2,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "bestaetigung_erinnerung",
+   "n": 69,
+   "gelesen": 6,
+   "letzte_30_tage": 62,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "baustelle_storniert",
+   "n": 68,
+   "gelesen": 21,
+   "letzte_30_tage": 11,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "n": 67,
+   "gelesen": 6,
+   "letzte_30_tage": 49,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "unterkunft_abgewaehlt",
+   "n": 66,
+   "gelesen": 15,
+   "letzte_30_tage": 25,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "material_vorschlag_entschieden",
+   "n": 65,
+   "gelesen": 12,
+   "letzte_30_tage": 36,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "ln_eingereicht",
+   "n": 64,
+   "gelesen": 13,
+   "letzte_30_tage": 28,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "nicht_planbar",
+   "n": 60,
+   "gelesen": 0,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "baustelle_geloescht",
+   "n": 60,
+   "gelesen": 22,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "schicht_abgelehnt_ohne_ersatz",
+   "n": 58,
+   "gelesen": 2,
+   "letzte_30_tage": 58,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "plan_lv",
+   "n": 53,
+   "gelesen": 0,
+   "letzte_30_tage": 53,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "ma_ist_lohn_korrigiert",
+   "n": 36,
+   "gelesen": 3,
+   "letzte_30_tage": 36,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "ma_checkin_erinnerung",
+   "n": 34,
+   "gelesen": 4,
+   "letzte_30_tage": 34,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "nachweis_eingereicht",
+   "n": 33,
+   "gelesen": 3,
+   "letzte_30_tage": 33,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "recht_geaendert",
+   "n": 33,
+   "gelesen": 16,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "n": 30,
+   "gelesen": 6,
+   "letzte_30_tage": 27,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "tankbeleg_fehlt",
+   "n": 29,
+   "gelesen": 1,
+   "letzte_30_tage": 26,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "funktionen_bestaetigt",
+   "n": 27,
+   "gelesen": 7,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "ma_checkin_fehlt",
+   "n": 26,
+   "gelesen": 0,
+   "letzte_30_tage": 26,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "ln_unterwegs_reexamen",
+   "n": 24,
+   "gelesen": 5,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "ln_digital_zurueckgesetzt",
+   "n": 21,
+   "gelesen": 3,
+   "letzte_30_tage": 21,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "tankbeleg_korrektur",
+   "n": 21,
+   "gelesen": 1,
+   "letzte_30_tage": 18,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "n": 20,
+   "gelesen": 5,
+   "letzte_30_tage": 20,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "schicht_ohne_ersatz_eskalation",
+   "n": 19,
+   "gelesen": 0,
+   "letzte_30_tage": 19,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "nachweis_erzeugt",
+   "n": 17,
+   "gelesen": 4,
+   "letzte_30_tage": 11,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "fahrzeug_zugeordnet",
+   "n": 16,
+   "gelesen": 2,
+   "letzte_30_tage": 14,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "n": 16,
+   "gelesen": 0,
+   "letzte_30_tage": 16,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "material_ausgegeben",
+   "n": 15,
+   "gelesen": 2,
+   "letzte_30_tage": 1,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "material_rueckgabe_akzeptiert",
+   "n": 15,
+   "gelesen": 2,
+   "letzte_30_tage": 7,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "ma_notfall",
+   "n": 14,
+   "gelesen": 4,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "ziel_zugewiesen",
+   "n": 14,
+   "gelesen": 2,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "tankbeleg_differenz",
+   "n": 13,
+   "gelesen": 1,
+   "letzte_30_tage": 11,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "n": 12,
+   "gelesen": 2,
+   "letzte_30_tage": 12,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "tankbeleg_doppelt",
+   "n": 11,
+   "gelesen": 1,
+   "letzte_30_tage": 11,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "push_probe",
+   "n": 11,
+   "gelesen": 0,
+   "letzte_30_tage": 6,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "aufgabe_zugewiesen",
+   "n": 10,
+   "gelesen": 3,
+   "letzte_30_tage": 4,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "n": 10,
+   "gelesen": 2,
+   "letzte_30_tage": 10,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "zeitbefund_gemeldet",
+   "n": 10,
+   "gelesen": 3,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "antrag_entschieden",
+   "n": 9,
+   "gelesen": 5,
+   "letzte_30_tage": 3,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "fahrzeug_entzogen",
+   "n": 8,
+   "gelesen": 2,
+   "letzte_30_tage": 8,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "ln_aktualisieren",
+   "n": 8,
+   "gelesen": 2,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "material_rueckgabe_pruefung",
+   "n": 7,
+   "gelesen": 2,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "ln_abrechenbar",
+   "n": 7,
+   "gelesen": 1,
+   "letzte_30_tage": 7,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "statistik_lohn_vorlaeufig",
+   "n": 7,
+   "gelesen": 2,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "mitteilung",
+   "n": 6,
+   "gelesen": 3,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "ln_akzeptiert",
+   "n": 6,
+   "gelesen": 1,
+   "letzte_30_tage": 6,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "kraftstoff_anfrage_abgelehnt",
+   "n": 6,
+   "gelesen": 1,
+   "letzte_30_tage": 4,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "kraftstoff_freigabe_korrigiert",
+   "n": 5,
+   "gelesen": 2,
+   "letzte_30_tage": 5,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "ma_feierabend_erinnerung",
+   "n": 5,
+   "gelesen": 1,
+   "letzte_30_tage": 5,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "ziel_rueckmeldung",
+   "n": 5,
+   "gelesen": 1,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "fahrzeug_tuev",
+   "n": 4,
+   "gelesen": 1,
+   "letzte_30_tage": 4,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "statistik_stunden_ohne_ln",
+   "n": 4,
+   "gelesen": 2,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "tagesbericht_braucht_gf",
+   "n": 3,
+   "gelesen": 0,
+   "letzte_30_tage": 3,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "eskalation_dokument_ablauf",
+   "n": 3,
+   "gelesen": 0,
+   "letzte_30_tage": 3,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "tankbeleg_doppelt_verworfen",
+   "n": 2,
+   "gelesen": 0,
+   "letzte_30_tage": 2,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "ln_angefordert",
+   "n": 2,
+   "gelesen": 1,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "tankbeleg_doppelt_freigegeben",
+   "n": 2,
+   "gelesen": 1,
+   "letzte_30_tage": 2,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "geld_autopilot_lexoffice_hinweis",
+   "n": 2,
+   "gelesen": 0,
+   "letzte_30_tage": 2,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "aufgabe_geloescht",
+   "n": 2,
+   "gelesen": 1,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "aufgabe_rueckmeldung",
+   "n": 2,
+   "gelesen": 1,
+   "letzte_30_tage": 2,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "schicht_problem",
+   "n": 2,
+   "gelesen": 2,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "tankbeleg_abgelehnt",
+   "n": 2,
+   "gelesen": 1,
+   "letzte_30_tage": 2,
+   "letzter_monat": "2026-12"
+  },
+  {
+   "typ": "dashboards_zurueckgesetzt",
+   "n": 2,
+   "gelesen": 1,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "urlaub_storniert",
+   "n": 1,
+   "gelesen": 0,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "kraftstoff_aufrechnung",
+   "n": 1,
+   "gelesen": 0,
+   "letzte_30_tage": 1,
+   "letzter_monat": "2026-11"
+  },
+  {
+   "typ": "dokument_unklar",
+   "n": 1,
+   "gelesen": 0,
+   "letzte_30_tage": 0,
+   "letzter_monat": "2026-10"
+  },
+  {
+   "typ": "ln_abgelehnt",
+   "n": 1,
+   "gelesen": 0,
+   "letzte_30_tage": 1,
+   "letzter_monat": "2026-11"
+  }
+ ],
+ "notifications_profil": [
+  {
+   "profil": "disposition",
+   "n": 14934,
+   "letzte_30_tage": 8481,
+   "gelesen": 2191
+  },
+  {
+   "profil": "mitarbeiter",
+   "n": 3624,
+   "letzte_30_tage": 2543,
+   "gelesen": 482
+  }
+ ],
+ "profile": [
+  {
+   "profil": "disposition/chefin",
+   "personen": 3
+  },
+  {
+   "profil": "disposition/einsatzleiter",
+   "personen": 3
+  },
+  {
+   "profil": "disposition/fahrgemeinschaft",
+   "personen": 1
+  },
+  {
+   "profil": "disposition/fuhrpark",
+   "personen": 1
+  },
+  {
+   "profil": "disposition/kraftstoff",
+   "personen": 1
+  },
+  {
+   "profil": "disposition/lnb",
+   "personen": 4
+  },
+  {
+   "profil": "disposition/lohn",
+   "personen": 2
+  },
+  {
+   "profil": "disposition/master",
+   "personen": 2
+  },
+  {
+   "profil": "disposition/material",
+   "personen": 3
+  },
+  {
+   "profil": "disposition/projektmanager",
+   "personen": 2
+  },
+  {
+   "profil": "disposition/qm",
+   "personen": 3
+  },
+  {
+   "profil": "disposition/statistiker",
+   "personen": 1
+  },
+  {
+   "profil": "disposition/teamleiter",
+   "personen": 2
+  },
+  {
+   "profil": "disposition/unterkunft",
+   "personen": 1
+  },
+  {
+   "profil": "disposition/verwaltung",
+   "personen": 4
+  },
+  {
+   "profil": "mitarbeiter/∅",
+   "personen": 90
+  }
+ ],
+ "notifications_drole": [
+  {
+   "profil": "master",
+   "n": 5384,
+   "letzte_30_tage": 2969,
+   "gelesen": 2049
+  },
+  {
+   "profil": "einsatzleiter",
+   "n": 3709,
+   "letzte_30_tage": 1762,
+   "gelesen": 17
+  },
+  {
+   "profil": "mitarbeiter",
+   "n": 3624,
+   "letzte_30_tage": 2543,
+   "gelesen": 482
+  },
+  {
+   "profil": "chefin",
+   "n": 2830,
+   "letzte_30_tage": 1663,
+   "gelesen": 0
+  },
+  {
+   "profil": "verwaltung",
+   "n": 841,
+   "letzte_30_tage": 617,
+   "gelesen": 6
+  },
+  {
+   "profil": "lnb",
+   "n": 763,
+   "letzte_30_tage": 513,
+   "gelesen": 12
+  },
+  {
+   "profil": "material",
+   "n": 484,
+   "letzte_30_tage": 372,
+   "gelesen": 101
+  },
+  {
+   "profil": "lohn",
+   "n": 413,
+   "letzte_30_tage": 244,
+   "gelesen": 2
+  },
+  {
+   "profil": "qm",
+   "n": 208,
+   "letzte_30_tage": 141,
+   "gelesen": 4
+  },
+  {
+   "profil": "projektmanager",
+   "n": 148,
+   "letzte_30_tage": 107,
+   "gelesen": 0
+  },
+  {
+   "profil": "teamleiter",
+   "n": 104,
+   "letzte_30_tage": 93,
+   "gelesen": 0
+  },
+  {
+   "profil": "unterkunft",
+   "n": 25,
+   "letzte_30_tage": 0,
+   "gelesen": 0
+  },
+  {
+   "profil": "statistiker",
+   "n": 18,
+   "letzte_30_tage": 0,
+   "gelesen": 0
+  },
+  {
+   "profil": "kraftstoff",
+   "n": 4,
+   "letzte_30_tage": 0,
+   "gelesen": 0
+  },
+  {
+   "profil": "fuhrpark",
+   "n": 3,
+   "letzte_30_tage": 0,
+   "gelesen": 0
+  }
+ ],
+ "typ_drole": [
+  {
+   "typ": "abwesenheit_konflikt",
+   "profil": "einsatzleiter",
+   "n": 134
+  },
+  {
+   "typ": "abwesenheit_konflikt",
+   "profil": "master",
+   "n": 124
+  },
+  {
+   "typ": "abwesenheit_konflikt",
+   "profil": "chefin",
+   "n": 124
+  },
+  {
+   "typ": "abwesenheit_konflikt",
+   "profil": "mitarbeiter",
+   "n": 3
+  },
+  {
+   "typ": "antrag_entschieden",
+   "profil": "mitarbeiter",
+   "n": 3
+  },
+  {
+   "typ": "antrag_neu",
+   "profil": "master",
+   "n": 82
+  },
+  {
+   "typ": "antrag_neu",
+   "profil": "chefin",
+   "n": 28
+  },
+  {
+   "typ": "antrag_neu",
+   "profil": "lohn",
+   "n": 23
+  },
+  {
+   "typ": "antrag_neu",
+   "profil": "verwaltung",
+   "n": 17
+  },
+  {
+   "typ": "antrag_neu",
+   "profil": "qm",
+   "n": 8
+  },
+  {
+   "typ": "antrag_neu",
+   "profil": "einsatzleiter",
+   "n": 4
+  },
+  {
+   "typ": "antrag_neu",
+   "profil": "teamleiter",
+   "n": 3
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "profil": "lnb",
+   "n": 216
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "profil": "master",
+   "n": 168
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "profil": "einsatzleiter",
+   "n": 103
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "profil": "projektmanager",
+   "n": 73
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "profil": "material",
+   "n": 52
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "profil": "chefin",
+   "n": 24
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "profil": "verwaltung",
+   "n": 18
+  },
+  {
+   "typ": "aufgabe_eskaliert",
+   "profil": "master",
+   "n": 120
+  },
+  {
+   "typ": "aufgabe_eskaliert",
+   "profil": "chefin",
+   "n": 90
+  },
+  {
+   "typ": "baustelle_storniert",
+   "profil": "mitarbeiter",
+   "n": 11
+  },
+  {
+   "typ": "bestaetigung_erinnerung",
+   "profil": "mitarbeiter",
+   "n": 62
+  },
+  {
+   "typ": "bestaetigung_offen",
+   "profil": "einsatzleiter",
+   "n": 144
+  },
+  {
+   "typ": "bestaetigung_offen",
+   "profil": "chefin",
+   "n": 122
+  },
+  {
+   "typ": "bestaetigung_offen",
+   "profil": "master",
+   "n": 122
+  },
+  {
+   "typ": "chat_nachricht",
+   "profil": "master",
+   "n": 46
+  },
+  {
+   "typ": "chat_nachricht",
+   "profil": "einsatzleiter",
+   "n": 18
+  },
+  {
+   "typ": "chat_nachricht",
+   "profil": "chefin",
+   "n": 18
+  },
+  {
+   "typ": "chat_nachricht",
+   "profil": "material",
+   "n": 16
+  },
+  {
+   "typ": "chat_nachricht",
+   "profil": "teamleiter",
+   "n": 4
+  },
+  {
+   "typ": "chat_nachricht",
+   "profil": "lnb",
+   "n": 4
+  },
+  {
+   "typ": "chat_nachricht",
+   "profil": "verwaltung",
+   "n": 4
+  },
+  {
+   "typ": "chat_nachricht",
+   "profil": "lohn",
+   "n": 3
+  },
+  {
+   "typ": "chat_nachricht",
+   "profil": "mitarbeiter",
+   "n": 3
+  },
+  {
+   "typ": "dispo_nachricht",
+   "profil": "master",
+   "n": 6
+  },
+  {
+   "typ": "dispo_nachricht",
+   "profil": "verwaltung",
+   "n": 5
+  },
+  {
+   "typ": "dispo_nachricht",
+   "profil": "material",
+   "n": 5
+  },
+  {
+   "typ": "dispo_nachricht",
+   "profil": "qm",
+   "n": 3
+  },
+  {
+   "typ": "dispo_nachricht",
+   "profil": "einsatzleiter",
+   "n": 3
+  },
+  {
+   "typ": "dokument_ablauf",
+   "profil": "mitarbeiter",
+   "n": 1313
+  },
+  {
+   "typ": "dokument_ablauf",
+   "profil": "verwaltung",
+   "n": 240
+  },
+  {
+   "typ": "dokument_ablauf",
+   "profil": "master",
+   "n": 162
+  },
+  {
+   "typ": "dokument_ablauf",
+   "profil": "einsatzleiter",
+   "n": 154
+  },
+  {
+   "typ": "dokument_ablauf",
+   "profil": "qm",
+   "n": 81
+  },
+  {
+   "typ": "dokument_ablauf",
+   "profil": "lohn",
+   "n": 81
+  },
+  {
+   "typ": "eskalation_dokument_ablauf",
+   "profil": "teamleiter",
+   "n": 3
+  },
+  {
+   "typ": "fahrzeug_entzogen",
+   "profil": "mitarbeiter",
+   "n": 8
+  },
+  {
+   "typ": "fahrzeug_zugeordnet",
+   "profil": "mitarbeiter",
+   "n": 14
+  },
+  {
+   "typ": "fz_bedarf",
+   "profil": "master",
+   "n": 44
+  },
+  {
+   "typ": "fz_bedarf",
+   "profil": "chefin",
+   "n": 33
+  },
+  {
+   "typ": "fz_bedarf",
+   "profil": "material",
+   "n": 22
+  },
+  {
+   "typ": "fz_protokoll",
+   "profil": "master",
+   "n": 46
+  },
+  {
+   "typ": "fz_protokoll",
+   "profil": "material",
+   "n": 46
+  },
+  {
+   "typ": "fz_protokoll",
+   "profil": "mitarbeiter",
+   "n": 22
+  },
+  {
+   "typ": "fz_tuev",
+   "profil": "master",
+   "n": 24
+  },
+  {
+   "typ": "fz_tuev",
+   "profil": "chefin",
+   "n": 18
+  },
+  {
+   "typ": "fz_tuev",
+   "profil": "material",
+   "n": 14
+  },
+  {
+   "typ": "fz_tuev",
+   "profil": "mitarbeiter",
+   "n": 4
+  },
+  {
+   "typ": "ist_abweichung",
+   "profil": "chefin",
+   "n": 112
+  },
+  {
+   "typ": "ist_abweichung",
+   "profil": "einsatzleiter",
+   "n": 112
+  },
+  {
+   "typ": "ist_abweichung",
+   "profil": "master",
+   "n": 112
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "profil": "master",
+   "n": 190
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "profil": "verwaltung",
+   "n": 106
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "profil": "einsatzleiter",
+   "n": 95
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "profil": "lnb",
+   "n": 95
+  },
+  {
+   "typ": "kraftstoff_anfrage",
+   "profil": "material",
+   "n": 84
+  },
+  {
+   "typ": "kraftstoff_anfrage_abgelehnt",
+   "profil": "mitarbeiter",
+   "n": 4
+  },
+  {
+   "typ": "kraftstoff_anfrage_angenommen",
+   "profil": "mitarbeiter",
+   "n": 111
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "profil": "master",
+   "n": 564
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "profil": "chefin",
+   "n": 312
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "profil": "lohn",
+   "n": 92
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "profil": "teamleiter",
+   "n": 73
+  },
+  {
+   "typ": "kraftstoff_freigabe_korrigiert",
+   "profil": "mitarbeiter",
+   "n": 5
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "profil": "master",
+   "n": 6
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "profil": "einsatzleiter",
+   "n": 3
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "profil": "lnb",
+   "n": 3
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "profil": "material",
+   "n": 3
+  },
+  {
+   "typ": "kraftstoff_nachricht",
+   "profil": "verwaltung",
+   "n": 3
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "profil": "master",
+   "n": 4
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "profil": "einsatzleiter",
+   "n": 3
+  },
+  {
+   "typ": "ln_abrechenbar",
+   "profil": "lnb",
+   "n": 3
+  },
+  {
+   "typ": "ln_akzeptiert",
+   "profil": "mitarbeiter",
+   "n": 6
+  },
+  {
+   "typ": "ln_digital_zurueckgesetzt",
+   "profil": "lnb",
+   "n": 9
+  },
+  {
+   "typ": "ln_digital_zurueckgesetzt",
+   "profil": "master",
+   "n": 6
+  },
+  {
+   "typ": "ln_digital_zurueckgesetzt",
+   "profil": "projektmanager",
+   "n": 3
+  },
+  {
+   "typ": "ln_digital_zurueckgesetzt",
+   "profil": "einsatzleiter",
+   "n": 3
+  },
+  {
+   "typ": "ln_eingereicht",
+   "profil": "lnb",
+   "n": 12
+  },
+  {
+   "typ": "ln_eingereicht",
+   "profil": "master",
+   "n": 8
+  },
+  {
+   "typ": "ln_eingereicht",
+   "profil": "einsatzleiter",
+   "n": 4
+  },
+  {
+   "typ": "ln_eingereicht",
+   "profil": "projektmanager",
+   "n": 4
+  },
+  {
+   "typ": "ma_absage",
+   "profil": "master",
+   "n": 18
+  },
+  {
+   "typ": "ma_absage",
+   "profil": "einsatzleiter",
+   "n": 18
+  },
+  {
+   "typ": "ma_absage",
+   "profil": "chefin",
+   "n": 15
+  },
+  {
+   "typ": "ma_checkin_erinnerung",
+   "profil": "mitarbeiter",
+   "n": 34
+  },
+  {
+   "typ": "ma_checkin_fehlt",
+   "profil": "einsatzleiter",
+   "n": 14
+  },
+  {
+   "typ": "ma_checkin_fehlt",
+   "profil": "mitarbeiter",
+   "n": 12
+  },
+  {
+   "typ": "ma_feierabend_erinnerung",
+   "profil": "mitarbeiter",
+   "n": 5
+  },
+  {
+   "typ": "ma_ist_lohn_korrigiert",
+   "profil": "mitarbeiter",
+   "n": 36
+  },
+  {
+   "typ": "material_geplant",
+   "profil": "master",
+   "n": 12
+  },
+  {
+   "typ": "material_geplant",
+   "profil": "material",
+   "n": 12
+  },
+  {
+   "typ": "material_geplant",
+   "profil": "einsatzleiter",
+   "n": 12
+  },
+  {
+   "typ": "material_rueckgabe_akzeptiert",
+   "profil": "mitarbeiter",
+   "n": 7
+  },
+  {
+   "typ": "material_vorschlag_entschieden",
+   "profil": "einsatzleiter",
+   "n": 12
+  },
+  {
+   "typ": "material_vorschlag_entschieden",
+   "profil": "master",
+   "n": 12
+  },
+  {
+   "typ": "material_vorschlag_entschieden",
+   "profil": "chefin",
+   "n": 12
+  },
+  {
+   "typ": "nachweis_eingereicht",
+   "profil": "verwaltung",
+   "n": 21
+  },
+  {
+   "typ": "nachweis_eingereicht",
+   "profil": "master",
+   "n": 6
+  },
+  {
+   "typ": "nachweis_eingereicht",
+   "profil": "lohn",
+   "n": 3
+  },
+  {
+   "typ": "nachweis_eingereicht",
+   "profil": "qm",
+   "n": 3
+  },
+  {
+   "typ": "nachweis_erzeugt",
+   "profil": "mitarbeiter",
+   "n": 11
+  },
+  {
+   "typ": "netz_motor",
+   "profil": "material",
+   "n": 36
+  },
+  {
+   "typ": "netz_motor",
+   "profil": "einsatzleiter",
+   "n": 33
+  },
+  {
+   "typ": "netz_motor",
+   "profil": "chefin",
+   "n": 28
+  },
+  {
+   "typ": "netz_motor",
+   "profil": "master",
+   "n": 27
+  },
+  {
+   "typ": "netz_motor",
+   "profil": "lnb",
+   "n": 11
+  },
+  {
+   "typ": "netz_motor",
+   "profil": "verwaltung",
+   "n": 5
+  },
+  {
+   "typ": "netz_motor",
+   "profil": "qm",
+   "n": 4
+  },
+  {
+   "typ": "netz_motor",
+   "profil": "projektmanager",
+   "n": 3
+  },
+  {
+   "typ": "notenvorschlag_offen",
+   "profil": "einsatzleiter",
+   "n": 28
+  },
+  {
+   "typ": "notenvorschlag_offen",
+   "profil": "master",
+   "n": 22
+  },
+  {
+   "typ": "notenvorschlag_offen",
+   "profil": "chefin",
+   "n": 22
+  },
+  {
+   "typ": "plan_lv",
+   "profil": "master",
+   "n": 26
+  },
+  {
+   "typ": "plan_lv",
+   "profil": "projektmanager",
+   "n": 14
+  },
+  {
+   "typ": "plan_lv",
+   "profil": "einsatzleiter",
+   "n": 13
+  },
+  {
+   "typ": "push_fehlt",
+   "profil": "mitarbeiter",
+   "n": 176
+  },
+  {
+   "typ": "push_fehlt",
+   "profil": "einsatzleiter",
+   "n": 9
+  },
+  {
+   "typ": "push_fehlt",
+   "profil": "verwaltung",
+   "n": 9
+  },
+  {
+   "typ": "push_fehlt",
+   "profil": "qm",
+   "n": 8
+  },
+  {
+   "typ": "push_fehlt",
+   "profil": "material",
+   "n": 6
+  },
+  {
+   "typ": "push_fehlt",
+   "profil": "lnb",
+   "n": 5
+  },
+  {
+   "typ": "push_fehlt",
+   "profil": "lohn",
+   "n": 5
+  },
+  {
+   "typ": "push_fehlt",
+   "profil": "projektmanager",
+   "n": 5
+  },
+  {
+   "typ": "push_fehlt",
+   "profil": "master",
+   "n": 4
+  },
+  {
+   "typ": "push_probe",
+   "profil": "mitarbeiter",
+   "n": 6
+  },
+  {
+   "typ": "schicht_abgelehnt_ohne_ersatz",
+   "profil": "einsatzleiter",
+   "n": 26
+  },
+  {
+   "typ": "schicht_abgelehnt_ohne_ersatz",
+   "profil": "chefin",
+   "n": 16
+  },
+  {
+   "typ": "schicht_abgelehnt_ohne_ersatz",
+   "profil": "master",
+   "n": 16
+  },
+  {
+   "typ": "schicht_entfernt",
+   "profil": "mitarbeiter",
+   "n": 84
+  },
+  {
+   "typ": "schicht_erfasst",
+   "profil": "mitarbeiter",
+   "n": 118
+  },
+  {
+   "typ": "schicht_ohne_ersatz_eskalation",
+   "profil": "master",
+   "n": 8
+  },
+  {
+   "typ": "schicht_ohne_ersatz_eskalation",
+   "profil": "teamleiter",
+   "n": 7
+  },
+  {
+   "typ": "schicht_ohne_ersatz_eskalation",
+   "profil": "lohn",
+   "n": 4
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "profil": "mitarbeiter",
+   "n": 156
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "profil": "verwaltung",
+   "n": 36
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "profil": "master",
+   "n": 18
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "profil": "lohn",
+   "n": 9
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "profil": "qm",
+   "n": 9
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "profil": "master",
+   "n": 4
+  },
+  {
+   "typ": "startpunkt_geaendert",
+   "profil": "einsatzleiter",
+   "n": 3
+  },
+  {
+   "typ": "statistik_daten_unvollstaendig",
+   "profil": "master",
+   "n": 20
+  },
+  {
+   "typ": "statistik_daten_unvollstaendig",
+   "profil": "chefin",
+   "n": 15
+  },
+  {
+   "typ": "tagesbericht_braucht_gf",
+   "profil": "chefin",
+   "n": 3
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "profil": "verwaltung",
+   "n": 3
+  },
+  {
+   "typ": "tagesbericht_erinnerung",
+   "profil": "lnb",
+   "n": 3
+  },
+  {
+   "typ": "tankbeleg_differenz",
+   "profil": "mitarbeiter",
+   "n": 11
+  },
+  {
+   "typ": "tankbeleg_doppelt",
+   "profil": "master",
+   "n": 4
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "profil": "master",
+   "n": 140
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "profil": "verwaltung",
+   "n": 73
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "profil": "lnb",
+   "n": 70
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "profil": "einsatzleiter",
+   "n": 70
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "profil": "material",
+   "n": 53
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "profil": "master",
+   "n": 10
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "profil": "lnb",
+   "n": 5
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "profil": "verwaltung",
+   "n": 5
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "profil": "einsatzleiter",
+   "n": 5
+  },
+  {
+   "typ": "tankbeleg_fehlt",
+   "profil": "mitarbeiter",
+   "n": 26
+  },
+  {
+   "typ": "tankbeleg_geprueft",
+   "profil": "mitarbeiter",
+   "n": 79
+  },
+  {
+   "typ": "tankbeleg_korrektur",
+   "profil": "mitarbeiter",
+   "n": 18
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "profil": "mitarbeiter",
+   "n": 62
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "profil": "verwaltung",
+   "n": 8
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "profil": "material",
+   "n": 8
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "profil": "master",
+   "n": 6
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "profil": "lnb",
+   "n": 3
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "profil": "einsatzleiter",
+   "n": 3
+  },
+  {
+   "typ": "team_nachricht",
+   "profil": "mitarbeiter",
+   "n": 84
+  },
+  {
+   "typ": "team_nachricht",
+   "profil": "lnb",
+   "n": 3
+  },
+  {
+   "typ": "team_nachricht",
+   "profil": "verwaltung",
+   "n": 3
+  },
+  {
+   "typ": "unterkunft_abgewaehlt",
+   "profil": "lnb",
+   "n": 10
+  },
+  {
+   "typ": "unterkunft_abgewaehlt",
+   "profil": "master",
+   "n": 10
+  },
+  {
+   "typ": "unterkunft_abgewaehlt",
+   "profil": "einsatzleiter",
+   "n": 5
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "profil": "master",
+   "n": 114
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "profil": "einsatzleiter",
+   "n": 57
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "profil": "verwaltung",
+   "n": 51
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "profil": "chefin",
+   "n": 38
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "profil": "lnb",
+   "n": 38
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "profil": "qm",
+   "n": 19
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "profil": "lohn",
+   "n": 19
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "profil": "mitarbeiter",
+   "n": 35
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "profil": "verwaltung",
+   "n": 6
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "profil": "master",
+   "n": 4
+  },
+  {
+   "typ": "unterkunft_pruefung_kandidat",
+   "profil": "lnb",
+   "n": 18
+  },
+  {
+   "typ": "unterkunft_pruefung_kandidat",
+   "profil": "master",
+   "n": 18
+  },
+  {
+   "typ": "unterkunft_pruefung_kandidat",
+   "profil": "einsatzleiter",
+   "n": 9
+  },
+  {
+   "typ": "zuweisung_status",
+   "profil": "einsatzleiter",
+   "n": 656
+  },
+  {
+   "typ": "zuweisung_status",
+   "profil": "chefin",
+   "n": 624
+  },
+  {
+   "typ": "zuweisung_status",
+   "profil": "master",
+   "n": 624
+  }
+ ],
+ "signale_typen": [
+  {
+   "funktion_id": "einsatzleitung",
+   "typen": 8,
+   "aktiv": 8
+  },
+  {
+   "funktion_id": "fuhrpark_uebergabe",
+   "typen": 2,
+   "aktiv": 2
+  },
+  {
+   "funktion_id": "lager_fuhrpark",
+   "typen": 1,
+   "aktiv": 1
+  },
+  {
+   "funktion_id": "ln_ausgang",
+   "typen": 10,
+   "aktiv": 10
+  },
+  {
+   "funktion_id": "material_logistik",
+   "typen": 3,
+   "aktiv": 3
+  },
+  {
+   "funktion_id": "qm",
+   "typen": 3,
+   "aktiv": 3
+  },
+  {
+   "funktion_id": "rechnung_unterkunft",
+   "typen": 1,
+   "aktiv": 1
+  },
+  {
+   "funktion_id": "rechnungswesen",
+   "typen": 1,
+   "aktiv": 1
+  },
+  {
+   "funktion_id": "sicherung",
+   "typen": 1,
+   "aktiv": 1
+  },
+  {
+   "funktion_id": "tank_ln",
+   "typen": 3,
+   "aktiv": 3
+  },
+  {
+   "funktion_id": "verwaltung",
+   "typen": 5,
+   "aktiv": 5
+  }
+ ],
+ "zustellung": [],
+ "cron_jobs": [
+  {
+   "jobname": "au-fehlt-server",
+   "schedule": "7 4,5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "aufbewahrung-inventar",
+   "schedule": "17 4 3 * *",
+   "active": true
+  },
+  {
+   "jobname": "bestaetigung-ep-erinnern",
+   "schedule": "41 6 * * *",
+   "active": true
+  },
+  {
+   "jobname": "dokumente-blob-nachzug",
+   "schedule": "* * * * *",
+   "active": true
+  },
+  {
+   "jobname": "fuhrpark-adac",
+   "schedule": "39 4,5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "fuhrpark-fristen",
+   "schedule": "9 4,5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "fuhrpark-fs-60",
+   "schedule": "27 4,5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "fuhrpark-glocken",
+   "schedule": "0 4,5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "fuhrpark-tuev-60",
+   "schedule": "19 4,5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "g6-event-log-pflege",
+   "schedule": "37 4 * * *",
+   "active": true
+  },
+  {
+   "jobname": "geld-lexoffice-auto-abgleich",
+   "schedule": "52 4 * * *",
+   "active": true
+  },
+  {
+   "jobname": "geld-lexoffice-auto-freigabe",
+   "schedule": "4,19,34,49 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "komm-autopilot-1214",
+   "schedule": "11,41 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "kraftstoff-lexoffice",
+   "schedule": "*/5 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "kv-spiegel-fehler-alarm",
+   "schedule": "17 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "l1-abgelehnt-ohne-ersatz",
+   "schedule": "17 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "l2-fristen-glocken",
+   "schedule": "41 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "l3-klaerung-fristen",
+   "schedule": "47 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "ln-mail",
+   "schedule": "3,13,23,33,43,53 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "ln-offenbach-ln-fehlt",
+   "schedule": "30 5 * * 1",
+   "active": true
+  },
+  {
+   "jobname": "ma-fristen-glocken",
+   "schedule": "23 6 * * *",
+   "active": true
+  },
+  {
+   "jobname": "material-bestand",
+   "schedule": "47 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "material-miete-ende",
+   "schedule": "49 4,5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "n3-bg-frist",
+   "schedule": "17 6 * * *",
+   "active": true
+  },
+  {
+   "jobname": "n3-fz-tuev-sortie",
+   "schedule": "20 4,5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "n3-ln-kw-fehlt-alle",
+   "schedule": "35 5 * * 1",
+   "active": true
+  },
+  {
+   "jobname": "n3-lv-verbrauch",
+   "schedule": "23 5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "netz-motor",
+   "schedule": "*/15 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "netz-perf-weiter",
+   "schedule": "* * * * *",
+   "active": true
+  },
+  {
+   "jobname": "netz-signal-digest",
+   "schedule": "7,22,37,52 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "netz-vorschlaege",
+   "schedule": "*/15 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "netz-vorschlaege-folgen",
+   "schedule": "3,18,33,48 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "notify-auto-taeglich",
+   "schedule": "41 6 * * *",
+   "active": true
+  },
+  {
+   "jobname": "papierkorb-frist",
+   "schedule": "41 2 * * *",
+   "active": true
+  },
+  {
+   "jobname": "planungsfall-offen-erinnern",
+   "schedule": "13 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "psa-ausgabe-erinnern",
+   "schedule": "23 6 * * *",
+   "active": true
+  },
+  {
+   "jobname": "push-abo-erinnerung",
+   "schedule": "37 7 * * *",
+   "active": true
+  },
+  {
+   "jobname": "push-uhr",
+   "schedule": "* * * * *",
+   "active": true
+  },
+  {
+   "jobname": "push-uhr-kehraus",
+   "schedule": "17 3 * * *",
+   "active": true
+  },
+  {
+   "jobname": "s2-aufbewahrung",
+   "schedule": "23 3 2 * *",
+   "active": true
+  },
+  {
+   "jobname": "s2-profil-austritt",
+   "schedule": "7 1 * * *",
+   "active": true
+  },
+  {
+   "jobname": "sicherung-taeglich",
+   "schedule": "17 1 * * *",
+   "active": true
+  },
+  {
+   "jobname": "smart-dauerauftraege",
+   "schedule": "*/15 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "tagesbericht-anhang-loeschen",
+   "schedule": "*/10 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "tagesbericht-auto-erinnerung-morgen",
+   "schedule": "30 6,7 * * 1-5",
+   "active": true
+  },
+  {
+   "jobname": "tagesbericht-auto-erinnerung-nachmittag",
+   "schedule": "0 14,15 * * 1-5",
+   "active": true
+  },
+  {
+   "jobname": "team-anforderung-auto-erinnern",
+   "schedule": "*/15 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "unterkunft-fristen-glocken",
+   "schedule": "47 5 * * *",
+   "active": true
+  },
+  {
+   "jobname": "verlauf-archiv-tage",
+   "schedule": "23 4 * * *",
+   "active": true
+  },
+  {
+   "jobname": "waechter-uhr",
+   "schedule": "*/5 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "waisen-berechnen-stuendlich",
+   "schedule": "23 * * * *",
+   "active": true
+  },
+  {
+   "jobname": "zwilling-kette-woche-mahnen",
+   "schedule": "23 6 * * 1-5",
+   "active": true
+  }
+ ],
+ "cron_24h": [
+  {
+   "jobname": "netz-perf-weiter",
+   "laeufe_24h": 1440,
+   "fehler_24h": 0,
+   "mittel_ms": 16
+  },
+  {
+   "jobname": "dokumente-blob-nachzug",
+   "laeufe_24h": 1440,
+   "fehler_24h": 0,
+   "mittel_ms": 9
+  },
+  {
+   "jobname": "push-uhr",
+   "laeufe_24h": 1440,
+   "fehler_24h": 0,
+   "mittel_ms": 22
+  },
+  {
+   "jobname": "kraftstoff-lexoffice",
+   "laeufe_24h": 288,
+   "fehler_24h": 0,
+   "mittel_ms": 22
+  },
+  {
+   "jobname": "waechter-uhr",
+   "laeufe_24h": 288,
+   "fehler_24h": 0,
+   "mittel_ms": 3076
+  },
+  {
+   "jobname": "tagesbericht-anhang-loeschen",
+   "laeufe_24h": 144,
+   "fehler_24h": 0,
+   "mittel_ms": 14
+  },
+  {
+   "jobname": "ln-mail",
+   "laeufe_24h": 144,
+   "fehler_24h": 0,
+   "mittel_ms": 24
+  },
+  {
+   "jobname": "geld-lexoffice-auto-freigabe",
+   "laeufe_24h": 96,
+   "fehler_24h": 0,
+   "mittel_ms": 11
+  },
+  {
+   "jobname": "netz-motor",
+   "laeufe_24h": 96,
+   "fehler_24h": 0,
+   "mittel_ms": 1701
+  },
+  {
+   "jobname": "netz-vorschlaege-folgen",
+   "laeufe_24h": 96,
+   "fehler_24h": 0,
+   "mittel_ms": 308
+  },
+  {
+   "jobname": "team-anforderung-auto-erinnern",
+   "laeufe_24h": 96,
+   "fehler_24h": 0,
+   "mittel_ms": 268
+  },
+  {
+   "jobname": "smart-dauerauftraege",
+   "laeufe_24h": 96,
+   "fehler_24h": 0,
+   "mittel_ms": 32
+  },
+  {
+   "jobname": "netz-vorschlaege",
+   "laeufe_24h": 96,
+   "fehler_24h": 0,
+   "mittel_ms": 62
+  },
+  {
+   "jobname": "netz-signal-digest",
+   "laeufe_24h": 96,
+   "fehler_24h": 0,
+   "mittel_ms": 20
+  },
+  {
+   "jobname": "komm-autopilot-1214",
+   "laeufe_24h": 48,
+   "fehler_24h": 0,
+   "mittel_ms": 234
+  },
+  {
+   "jobname": "planungsfall-offen-erinnern",
+   "laeufe_24h": 24,
+   "fehler_24h": 0,
+   "mittel_ms": 95
+  },
+  {
+   "jobname": "kv-spiegel-fehler-alarm",
+   "laeufe_24h": 24,
+   "fehler_24h": 0,
+   "mittel_ms": 21
+  },
+  {
+   "jobname": "l1-abgelehnt-ohne-ersatz",
+   "laeufe_24h": 24,
+   "fehler_24h": 0,
+   "mittel_ms": 280
+  },
+  {
+   "jobname": "l2-fristen-glocken",
+   "laeufe_24h": 24,
+   "fehler_24h": 0,
+   "mittel_ms": 71
+  },
+  {
+   "jobname": "waisen-berechnen-stuendlich",
+   "laeufe_24h": 24,
+   "fehler_24h": 0,
+   "mittel_ms": 4831
+  },
+  {
+   "jobname": "l3-klaerung-fristen",
+   "laeufe_24h": 24,
+   "fehler_24h": 0,
+   "mittel_ms": 22
+  },
+  {
+   "jobname": "material-bestand",
+   "laeufe_24h": 24,
+   "fehler_24h": 0,
+   "mittel_ms": 83
+  },
+  {
+   "jobname": "n3-fz-tuev-sortie",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 66
+  },
+  {
+   "jobname": "fuhrpark-glocken",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 76
+  },
+  {
+   "jobname": "fuhrpark-fs-60",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 38
+  },
+  {
+   "jobname": "material-miete-ende",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 30
+  },
+  {
+   "jobname": "fuhrpark-fristen",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 34
+  },
+  {
+   "jobname": "au-fehlt-server",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 27
+  },
+  {
+   "jobname": "tagesbericht-auto-erinnerung-nachmittag",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 206
+  },
+  {
+   "jobname": "fuhrpark-tuev-60",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 25
+  },
+  {
+   "jobname": "tagesbericht-auto-erinnerung-morgen",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 161
+  },
+  {
+   "jobname": "fuhrpark-adac",
+   "laeufe_24h": 2,
+   "fehler_24h": 0,
+   "mittel_ms": 34
+  },
+  {
+   "jobname": "zwilling-kette-woche-mahnen",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 90
+  },
+  {
+   "jobname": "bestaetigung-ep-erinnern",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 936
+  },
+  {
+   "jobname": "g6-event-log-pflege",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 3291
+  },
+  {
+   "jobname": "geld-lexoffice-auto-abgleich",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 25
+  },
+  {
+   "jobname": "ma-fristen-glocken",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 8052
+  },
+  {
+   "jobname": "n3-bg-frist",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 66
+  },
+  {
+   "jobname": "n3-lv-verbrauch",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 65
+  },
+  {
+   "jobname": "notify-auto-taeglich",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 1397
+  },
+  {
+   "jobname": "papierkorb-frist",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 21
+  },
+  {
+   "jobname": "psa-ausgabe-erinnern",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 51
+  },
+  {
+   "jobname": "push-abo-erinnerung",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 45
+  },
+  {
+   "jobname": "push-uhr-kehraus",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 85
+  },
+  {
+   "jobname": "s2-profil-austritt",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 17
+  },
+  {
+   "jobname": "sicherung-taeglich",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 11665
+  },
+  {
+   "jobname": "unterkunft-fristen-glocken",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 40
+  },
+  {
+   "jobname": "verlauf-archiv-tage",
+   "laeufe_24h": 1,
+   "fehler_24h": 0,
+   "mittel_ms": 247
+  }
+ ],
+ "rpc_last": [
+  {
+   "funktion": "netz_perf_weiter",
+   "aufrufe": 19511,
+   "ms_gesamt": 164266,
+   "ms_mittel": "8.4"
+  },
+  {
+   "funktion": "team_anforderung_auto_erinnern",
+   "aufrufe": 3718,
+   "ms_gesamt": 67051,
+   "ms_mittel": "18.0"
+  },
+  {
+   "funktion": "tagesbericht_netz_ticken",
+   "aufrufe": 1649,
+   "ms_gesamt": 71255,
+   "ms_mittel": "43.2"
+  },
+  {
+   "funktion": "netz_motor_ticken",
+   "aufrufe": 1465,
+   "ms_gesamt": 1356630,
+   "ms_mittel": "926.0"
+  },
+  {
+   "funktion": "netz_vorschlaege_folgen",
+   "aufrufe": 1271,
+   "ms_gesamt": 399179,
+   "ms_mittel": "314.1"
+  },
+  {
+   "funktion": "netz_signal_kanal_ticken",
+   "aufrufe": 983,
+   "ms_gesamt": 14683,
+   "ms_mittel": "14.9"
+  },
+  {
+   "funktion": "_fristen_glocken_ticken",
+   "aufrufe": 383,
+   "ms_gesamt": 19087,
+   "ms_mittel": "49.8"
+  },
+  {
+   "funktion": "_klaerung_fristen_ticken",
+   "aufrufe": 381,
+   "ms_gesamt": 6344,
+   "ms_mittel": "16.7"
+  },
+  {
+   "funktion": "planungsfall_offen_erinnern",
+   "aufrufe": 376,
+   "ms_gesamt": 24609,
+   "ms_mittel": "65.4"
+  },
+  {
+   "funktion": "tagesbericht_draht_entscheiden",
+   "aufrufe": 324,
+   "ms_gesamt": 538,
+   "ms_mittel": "1.7"
+  },
+  {
+   "funktion": "komm_autopilot_1214_ticken",
+   "aufrufe": 66,
+   "ms_gesamt": 13616,
+   "ms_mittel": "206.3"
+  },
+  {
+   "funktion": "tagesbericht_auto_erinnerung_1128",
+   "aufrufe": 48,
+   "ms_gesamt": 6811,
+   "ms_mittel": "141.9"
+  },
+  {
+   "funktion": "papierkorb_frist_leeren",
+   "aufrufe": 46,
+   "ms_gesamt": 2338,
+   "ms_mittel": "50.8"
+  },
+  {
+   "funktion": "ma_fristen_glocken",
+   "aufrufe": 44,
+   "ms_gesamt": 160684,
+   "ms_mittel": "3651.9"
+  },
+  {
+   "funktion": "tagesbericht_netz_ereignisse_fuhrpark",
+   "aufrufe": 43,
+   "ms_gesamt": 310,
+   "ms_mittel": "7.2"
+  },
+  {
+   "funktion": "uk_fristen_glocken",
+   "aufrufe": 41,
+   "ms_gesamt": 1351,
+   "ms_mittel": "32.9"
+  },
+  {
+   "funktion": "push_abo_erinnern",
+   "aufrufe": 39,
+   "ms_gesamt": 1749,
+   "ms_mittel": "44.9"
+  },
+  {
+   "funktion": "bestaetigung_einsatzplanung_erinnern",
+   "aufrufe": 38,
+   "ms_gesamt": 10712,
+   "ms_mittel": "281.9"
+  },
+  {
+   "funktion": "zwilling_katalog_stand",
+   "aufrufe": 37,
+   "ms_gesamt": 945,
+   "ms_mittel": "25.5"
+  },
+  {
+   "funktion": "fuhrpark_fristen_ticken",
+   "aufrufe": 35,
+   "ms_gesamt": 889,
+   "ms_mittel": "25.4"
+  },
+  {
+   "funktion": "tagesbericht_netz_ereignisse_rechnung",
+   "aufrufe": 30,
+   "ms_gesamt": 103,
+   "ms_mittel": "3.4"
+  },
+  {
+   "funktion": "netz_zwilling_verlauf_roh",
+   "aufrufe": 29,
+   "ms_gesamt": 38181,
+   "ms_mittel": "1316.6"
+  },
+  {
+   "funktion": "netz_motor_stufe",
+   "aufrufe": 29,
+   "ms_gesamt": 1852,
+   "ms_mittel": "63.9"
+  },
+  {
+   "funktion": "zwilling_regler_lesen",
+   "aufrufe": 29,
+   "ms_gesamt": 75265,
+   "ms_mittel": "2595.4"
+  },
+  {
+   "funktion": "tagesbericht_netz_ereignisse_verwaltung",
+   "aufrufe": 25,
+   "ms_gesamt": 80,
+   "ms_mittel": "3.2"
+  },
+  {
+   "funktion": "tagesbericht_netz_ereignisse_projektierung",
+   "aufrufe": 25,
+   "ms_gesamt": 76,
+   "ms_mittel": "3.1"
+  },
+  {
+   "funktion": "zwilling_ablauf_kontrolle",
+   "aufrufe": 24,
+   "ms_gesamt": 760,
+   "ms_mittel": "31.7"
+  },
+  {
+   "funktion": "tagesbericht_aufbewahrung_purgen",
+   "aufrufe": 24,
+   "ms_gesamt": 7,
+   "ms_mittel": "0.3"
+  },
+  {
+   "funktion": "zwilling_meine_ablaeufe",
+   "aufrufe": 22,
+   "ms_gesamt": 501,
+   "ms_mittel": "22.8"
+  },
+  {
+   "funktion": "zwilling_fakten_lesen",
+   "aufrufe": 21,
+   "ms_gesamt": 635,
+   "ms_mittel": "30.3"
+  },
+  {
+   "funktion": "zwilling_zeile_profile",
+   "aufrufe": 21,
+   "ms_gesamt": 120,
+   "ms_mittel": "5.7"
+  },
+  {
+   "funktion": "netz_motor_schutz",
+   "aufrufe": 20,
+   "ms_gesamt": 3549,
+   "ms_mittel": "177.4"
+  },
+  {
+   "funktion": "zwilling_soll_lesen",
+   "aufrufe": 18,
+   "ms_gesamt": 68,
+   "ms_mittel": "3.8"
+  },
+  {
+   "funktion": "tagesbericht_auskunft",
+   "aufrufe": 18,
+   "ms_gesamt": 5,
+   "ms_mittel": "0.3"
+  },
+  {
+   "funktion": "netz_zwilling_verlauf",
+   "aufrufe": 16,
+   "ms_gesamt": 2837,
+   "ms_mittel": "177.3"
+  },
+  {
+   "funktion": "psa_ausgabe_erinnern_ticken",
+   "aufrufe": 15,
+   "ms_gesamt": 573,
+   "ms_mittel": "38.2"
+  },
+  {
+   "funktion": "zwilling_profil_traeger_setzen",
+   "aufrufe": 15,
+   "ms_gesamt": 53,
+   "ms_mittel": "3.5"
+  },
+  {
+   "funktion": "zwilling_ereignis_melden",
+   "aufrufe": 15,
+   "ms_gesamt": 6,
+   "ms_mittel": "0.4"
+  },
+  {
+   "funktion": "netz_geld_stufe1_verlauf",
+   "aufrufe": 15,
+   "ms_gesamt": 26292,
+   "ms_mittel": "1752.8"
+  },
+  {
+   "funktion": "tagesbericht_hinweis_textfassung",
+   "aufrufe": 15,
+   "ms_gesamt": 2,
+   "ms_mittel": "0.1"
+  },
+  {
+   "funktion": "tagesbericht_netz_vorschlaege_lesen",
+   "aufrufe": 14,
+   "ms_gesamt": 93,
+   "ms_mittel": "6.6"
+  },
+  {
+   "funktion": "netz_steuerung_zurueck",
+   "aufrufe": 14,
+   "ms_gesamt": 3,
+   "ms_mittel": "0.2"
+  },
+  {
+   "funktion": "tagesbericht_team",
+   "aufrufe": 13,
+   "ms_gesamt": 1880,
+   "ms_mittel": "144.6"
+  },
+  {
+   "funktion": "netz_eskalation_ketten",
+   "aufrufe": 13,
+   "ms_gesamt": 60,
+   "ms_mittel": "4.6"
+  },
+  {
+   "funktion": "netz_motor_vorgang_oeffnen",
+   "aufrufe": 12,
+   "ms_gesamt": 1,
+   "ms_mittel": "0.1"
+  },
+  {
+   "funktion": "tagesbericht_tag_schreiben",
+   "aufrufe": 12,
+   "ms_gesamt": 117,
+   "ms_mittel": "9.7"
+  },
+  {
+   "funktion": "netz_motor_einstellungen_setzen",
+   "aufrufe": 12,
+   "ms_gesamt": 3,
+   "ms_mittel": "0.2"
+  },
+  {
+   "funktion": "tagesbericht_stamm_schreiben",
+   "aufrufe": 12,
+   "ms_gesamt": 96,
+   "ms_mittel": "8.0"
+  },
+  {
+   "funktion": "zwilling_mein_zwilling_profil_lesen",
+   "aufrufe": 11,
+   "ms_gesamt": 1367,
+   "ms_mittel": "124.3"
+  },
+  {
+   "funktion": "netz_motor_traeger",
+   "aufrufe": 11,
+   "ms_gesamt": 6581,
+   "ms_mittel": "598.3"
+  },
+  {
+   "funktion": "zwilling_ereignis_profile",
+   "aufrufe": 11,
+   "ms_gesamt": 4,
+   "ms_mittel": "0.4"
+  },
+  {
+   "funktion": "zwilling_szenario_annehmen",
+   "aufrufe": 11,
+   "ms_gesamt": 5,
+   "ms_mittel": "0.4"
+  },
+  {
+   "funktion": "netz_plan_server_fakten",
+   "aufrufe": 10,
+   "ms_gesamt": 1,
+   "ms_mittel": "0.1"
+  },
+  {
+   "funktion": "netz_motor_stufe_setzen",
+   "aufrufe": 10,
+   "ms_gesamt": 2,
+   "ms_mittel": "0.2"
+  },
+  {
+   "funktion": "geld_autopilot_heute",
+   "aufrufe": 10,
+   "ms_gesamt": 6,
+   "ms_mittel": "0.6"
+  },
+  {
+   "funktion": "netz_motor_ausfuehren",
+   "aufrufe": 10,
+   "ms_gesamt": 2,
+   "ms_mittel": "0.2"
+  },
+  {
+   "funktion": "aufgabe_eskalation_soll",
+   "aufrufe": 10,
+   "ms_gesamt": 13,
+   "ms_mittel": "1.3"
+  },
+  {
+   "funktion": "netz_reglage_schutz",
+   "aufrufe": 10,
+   "ms_gesamt": 2,
+   "ms_mittel": "0.2"
+  },
+  {
+   "funktion": "zwilling_buero_profile",
+   "aufrufe": 10,
+   "ms_gesamt": 1,
+   "ms_mittel": "0.1"
+  },
+  {
+   "funktion": "zwilling_messung_lesen",
+   "aufrufe": 10,
+   "ms_gesamt": 6,
+   "ms_mittel": "0.6"
+  }
+ ],
+ "rpc_stats_seit": [
+  {
+   "stats_reset": "2026-10-22 16:03:12.253864+00"
+  }
+ ],
+ "read_from": [
+  {
+   "schluessel": "autopilot:geld_1214",
+   "stand": "aus"
+  },
+  {
+   "schluessel": "concept:ablaeufe_v2_1216",
+   "stand": "∅"
+  },
+  {
+   "schluessel": "concept:planspiel_1215",
+   "stand": "∅"
+  },
+  {
+   "schluessel": "kraftstoff:lexoffice_1201",
+   "stand": "an"
+  },
+  {
+   "schluessel": "netz:profil_empfang_1206",
+   "stand": "an"
+  },
+  {
+   "schluessel": "netz:profil_teile_1206",
+   "stand": "an"
+  },
+  {
+   "schluessel": "netz:profil_verteilung_1207",
+   "stand": "an"
+  },
+  {
+   "schluessel": "netz:signal_einmal_1204",
+   "stand": "an"
+  },
+  {
+   "schluessel": "zwilling:autopilot_1214",
+   "stand": "an"
+  },
+  {
+   "schluessel": "zwilling:katalog_verteilung_1213",
+   "stand": "an"
+  }
+ ],
+ "motor_cron": [
+  {
+   "ruft_motor": true,
+   "jobs": 1
+  }
+ ],
+ "schalter": []
+}

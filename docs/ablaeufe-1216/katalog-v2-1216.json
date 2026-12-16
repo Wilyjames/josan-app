@@ -1,0 +1,3579 @@
+{
+ "_quelle": "GÉNÉRÉ par scripts/ablaeufe-1216/katalog-bauen.mjs depuis spec.mjs et signale-spec.mjs — ne pas modifier à la main. Catalogue v2-1216 (ABL-AUDIT), clé concept:ablaeufe_v2_1216.",
+ "version": "v2-1216",
+ "codes": {
+  "EL": "einsatzleiter",
+  "TL": "teamleiter",
+  "LN": "lnb",
+  "KS": "kraftstoff",
+  "UK": "unterkunft",
+  "FG": "fahrgemeinschaft",
+  "FP": "fuhrpark",
+  "MW": "material",
+  "VW": "verwaltung",
+  "LB": "lohn",
+  "PM": "projektmanager",
+  "QM": "qm",
+  "ST": "statistiker",
+  "AD": "master"
+ },
+ "ablaeufe": [
+  {
+   "id": "abwesenheit_ersatz",
+   "name": "Krankmeldung oder Absage: Ersatz und Folgen",
+   "ausloeser": "Ein Mitarbeiter meldet sich in der App krank oder sagt eine Schicht ab.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Ersatz für die offene Schicht einplanen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Ersatz für die offene Schicht einplanen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 0,
+     "frist_std": 4,
+     "wo": "src/modules/wochenplan (Schicht neu besetzen)"
+    },
+    {
+     "nr": 3,
+     "titel": "Nachweise des Ersatzes prüfen (Führerschein, Schulungen)",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Nachweise des Ersatzes prüfen (Führerschein, Schulungen)"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "titel": "Abwesenheit für die Stundenprüfung vermerken",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Abwesenheit für die Stundenprüfung vermerken"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "arbeitsunfall",
+   "name": "Arbeitsunfall eines Mitarbeiters",
+   "ausloeser": "Ein Arbeitsunfall wird in der App gemeldet.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Unfallmeldung aufnehmen, Baustelle und Ersatz sichern",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Unfallmeldung aufnehmen, Baustelle und Ersatz sichern"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "teamleiter",
+       "titel": "Unfall vor Ort melden",
+       "frist_werktage": 0
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Baustelle und Ersatz sichern",
+       "frist_werktage": 0
+      }
+     ],
+     "frist_werktage": 0,
+     "frist_std": 2
+    },
+    {
+     "nr": 2,
+     "titel": "Arbeitsunfall: Verbandbuch prüfen und BG-Unfallanzeige fristgerecht erledigen",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Arbeitsunfall: Verbandbuch prüfen und BG-Unfallanzeige fristgerecht erledigen"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "titel": "Unfall als Nichtkonformität bewerten und Maßnahme festlegen",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Unfall als Nichtkonformität bewerten und Maßnahme festlegen"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "titel": "Ausfallzeit für die Lohnabrechnung vermerken",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Ausfallzeit für die Lohnabrechnung vermerken"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "audit_probe",
+   "name": "Audit-Probe und Nachweis-Paket",
+   "ausloeser": "Der Zwilling startet die Audit-Probe (fester Termin).",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Fehlende LN zur Audit-Probe nachreichen",
+     "kennung": [
+      {
+       "funktion_id": "ln_ausgang",
+       "titel": "Fehlende LN zur Audit-Probe nachreichen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "lnb",
+       "titel": "Fehlende LN nachreichen",
+       "frist_werktage": 3
+      },
+      {
+       "profil": "qm",
+       "titel": "Nachweis-Paket zusammenstellen",
+       "frist_werktage": 3
+      }
+     ],
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "auslagen",
+   "name": "Auslage eines Mitarbeiters",
+   "ausloeser": "Ein Mitarbeiter stellt in der App einen Antrag mit Beleg.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Antrag und Beleg des Mitarbeiters aufnehmen",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Antrag und Beleg des Mitarbeiters aufnehmen"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Auslagenerstattung prüfen und mit der Lohnabrechnung erstatten",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Auslagenerstattung prüfen und mit der Lohnabrechnung erstatten"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "austritt",
+   "name": "Austritt: Einsatz und Rückgaben",
+   "ausloeser": "Das Austrittsdatum eines Mitarbeiters steht in der App.",
+   "schritte": [
+    {
+     "nr": 2,
+     "titel": "Mitarbeiter aus der Einsatzplanung nehmen und Ersatz einplanen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Mitarbeiter aus der Einsatzplanung nehmen und Ersatz einplanen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "titel": "Rückgaben abwickeln (Fahrzeug, Material, Unterkunft, Tank)",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Rückgaben abwickeln (Fahrzeug, Material, Unterkunft, Tank)"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "fuhrpark",
+       "titel": "Fahrzeugrückgabe prüfen (Rückgabeprotokoll)",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "material",
+       "titel": "Material und PSA zurücknehmen",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "unterkunft",
+       "titel": "Auszug aus der Unterkunft abwickeln",
+       "frist_werktage": 3
+      },
+      {
+       "profil": "kraftstoff",
+       "titel": "Offene Tankbelege und Rückzahlungen klären",
+       "frist_werktage": 3
+      }
+     ],
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "austritt_lohn",
+   "name": "Austritt: Lohn und Papiere",
+   "ausloeser": "Ende von „Austritt: Einsatz und Rückgaben“.",
+   "schritte": [
+    {
+     "nr": 2,
+     "titel": "Austritt: Endabrechnung und Arbeitspapiere",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Austritt: Endabrechnung und Arbeitspapiere"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "baustellenende",
+   "name": "Baustellenende: Abschluss einer Baustelle",
+   "ausloeser": "Das Baustellenende steht in der Einsatztabelle.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Baustellenende in der Einsatztabelle eintragen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Baustellenende in der Einsatztabelle eintragen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Rücknahmen der Baustelle (Fahrzeuge, Material, Unterkünfte)",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Rücknahmen der Baustelle (Fahrzeuge, Material, Unterkünfte)"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "fuhrpark",
+       "titel": "Fahrzeugrückgabe der Baustelle prüfen (Protokoll)",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "material",
+       "titel": "Material und Mietmaterial der Baustelle zurücknehmen",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "unterkunft",
+       "titel": "Belegung der Baustelle beenden",
+       "frist_werktage": 2
+      }
+     ],
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Baustellendokumentation prüfen und archivieren",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Baustellendokumentation prüfen und archivieren"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "einsatz_zur_rechnung",
+   "name": "Vom Einsatz zur abrechenbaren LN",
+   "ausloeser": "Ein Einsatz ist abgeschlossen.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Einsatz abgeschlossen: Einsatztabelle aktualisieren",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Einsatz abgeschlossen: Einsatztabelle aktualisieren"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "einsatzleiter",
+       "titel": "Einsatz in der Einsatztabelle aktualisieren",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "lnb",
+       "titel": "Schichtverfolgung abschließen",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Schichtverfolgung abschließen und LN pflegen",
+     "kennung": [
+      {
+       "funktion_id": "ln_ausgang",
+       "titel": "Schichtverfolgung abschließen und LN pflegen"
+      }
+     ],
+     "profil": "lnb",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "titel": "Aktuelle Leistungsnachweise verarbeiten und Eingang in der Einsatztabelle eintragen",
+     "kennung": [
+      {
+       "funktion_id": "tank_ln",
+       "titel": "Aktuelle Leistungsnachweise verarbeiten und Eingang in der Einsatztabelle eintragen"
+      }
+     ],
+     "profil": "lnb",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "titel": "Rechnung der Baustelle im Plan bestätigen (RE-Haken)",
+     "kennung": [
+      {
+       "funktion_id": "ln_ausgang",
+       "titel": "Rechnung der Baustelle im Plan bestätigen (RE-Haken)"
+      }
+     ],
+     "profil": "lnb",
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft_ausfall",
+   "name": "Fahrer einer Fahrgemeinschaft fällt aus",
+   "ausloeser": "Der Fahrer meldet sich krank oder sagt ab.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Fahrgemeinschaften einteilen: neuen Fahrer bestimmen und Mitfahrer informieren",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Fahrgemeinschaften einteilen: neuen Fahrer bestimmen und Mitfahrer informieren"
+      },
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Fahrgemeinschaften und Fahrzeuge je Baustelle einteilen: neuen Fahrer bestimmen und Mitfahrer informieren"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "fahrgemeinschaft",
+       "titel": "Neuen Fahrer bestimmen und Mitfahrer informieren",
+       "frist_werktage": 0
+      },
+      {
+       "profil": "fuhrpark",
+       "titel": "Fahrzeug für den neuen Fahrer bereitstellen",
+       "frist_werktage": 0
+      }
+     ],
+     "frist_werktage": 0,
+     "frist_std": 2
+    },
+    {
+     "nr": 2,
+     "titel": "Fahrzeug an den neuen Fahrer übergeben (Übernahmeprotokoll)",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Fahrzeug an den neuen Fahrer übergeben (Übernahmeprotokoll)"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 0,
+     "frist_std": 4
+    }
+   ]
+  },
+  {
+   "id": "fahrzeug",
+   "name": "Fahrzeug: TÜV, Wartung und Versicherung",
+   "ausloeser": "Fester Termin: TÜV oder Wartung wird fällig.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Fuhrpark: Anmeldung, TÜV oder Wartung terminieren",
+     "kennung": [
+      {
+       "funktion_id": "lager_fuhrpark",
+       "titel": "Fuhrpark: Anmeldung, TÜV oder Wartung terminieren"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 2,
+     "titel": "Fahrten des Fahrzeugs bis zum TÜV absichern",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Fahrten des Fahrzeugs bis zum TÜV absichern"
+      },
+      {
+       "funktion_id": "lager_fuhrpark",
+       "titel": "Fuhrpark — Anmeldung, TÜV, Wartung: Fahrten des Fahrzeugs bis zum TÜV absichern"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "titel": "Autoversicherung prüfen und aktualisieren",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Autoversicherung prüfen und aktualisieren"
+      },
+      {
+       "funktion_id": "lager_fuhrpark",
+       "titel": "Autoversicherung prüfen und aktualisieren"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "titel": "Kfz-Kosten des Fahrzeugs erfassen",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Kfz-Kosten des Fahrzeugs erfassen"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "fahrzeug_nehmen",
+   "name": "Fahrzeug nehmen: Übernahme durch einen Mitarbeiter",
+   "ausloeser": "Ein Mitarbeiter fragt in der App ein Fahrzeug an.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Fahrzeuganfrage bearbeiten, Fahrzeug zuordnen und im Plan vermerken",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Fahrzeuganfrage bearbeiten, Fahrzeug zuordnen und im Plan vermerken"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Fahrzeugübernahme prüfen (Protokoll, km, Tank, Fotos, Vorschäden)",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Fahrzeugübernahme prüfen (Protokoll, km, Tank, Fotos, Vorschäden)"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "fahrzeug_rueckgabe",
+   "name": "Fahrzeug zurückgeben: Rückgabe durch einen Mitarbeiter",
+   "ausloeser": "Ein Mitarbeiter gibt in der App ein Fahrzeug zurück (Protokoll).",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Rückgabe prüfen, Tank abgleichen und Fahrzeug freigeben",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Rückgabe prüfen, Tank abgleichen und Fahrzeug freigeben"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "fuhrpark",
+       "titel": "Fahrzeugrückgabe prüfen und Fahrzeug im Plan freigeben",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "kraftstoff",
+       "titel": "Tankstand und Tankverlauf abgleichen",
+       "frist_werktage": 2
+      }
+     ],
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "fahrzeug_schaden",
+   "name": "Panne, Schaden oder Unfall mit einem Fahrzeug",
+   "ausloeser": "Ein Mitarbeiter meldet in der App eine Panne oder einen Schaden.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Panne aufnehmen, Ersatzfahrzeug stellen und Plan anpassen",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Panne aufnehmen, Ersatzfahrzeug stellen und Plan anpassen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "fuhrpark",
+       "titel": "Panne oder Schaden aufnehmen und Ersatzfahrzeug stellen",
+       "frist_werktage": 0
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Fahrzeugausfall in der Einsatzplanung berücksichtigen",
+       "frist_werktage": 0
+      }
+     ],
+     "frist_werktage": 0,
+     "frist_std": 4
+    },
+    {
+     "nr": 2,
+     "titel": "Autoversicherung: Schaden melden und Werkstatt beauftragen",
+     "kennung": [
+      {
+       "funktion_id": "lager_fuhrpark",
+       "titel": "Autoversicherung: Schaden melden und Werkstatt beauftragen"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "titel": "Schuldfrage klären und Kfz-Kosten erfassen",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Schuldfrage klären und Kfz-Kosten erfassen"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "fuehrerschein_kontrolle",
+   "name": "Führerschein: Kontrolle und Erneuerung",
+   "ausloeser": "Fester Termin (halbjährlich) oder ein Führerschein läuft in 30 Tagen ab.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Führerscheine der Fahrer kontrollieren (Ablauf, Klasse)",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Führerscheine der Fahrer kontrollieren (Ablauf, Klasse)"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "titel": "Führerschein & Schulung: Nachweis in der Personalakte erneuern",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Führerschein & Schulung: Nachweis in der Personalakte erneuern"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "titel": "Fahrer für die betroffenen Schichten absichern",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Fahrer für die betroffenen Schichten absichern"
+      },
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Führerscheine der Fahrer kontrollieren: Ersatzfahrer für die betroffenen Schichten bestimmen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "fuhrpark",
+       "titel": "Ersatzfahrer bestimmen",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Betroffene Schichten umplanen",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "inventur",
+   "name": "Inventur zum Jahresende",
+   "ausloeser": "Fester Termin: Jahresende.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Inventur: Lager, Fahrzeuge und Anlagen erfassen",
+     "kennung": [
+      {
+       "funktion_id": "material_logistik",
+       "titel": "Inventur: Lager, Fahrzeuge und Anlagen erfassen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "material",
+       "titel": "Inventur: Lagerbestand erfassen",
+       "frist_werktage": 5
+      },
+      {
+       "profil": "fuhrpark",
+       "titel": "Inventur: Fahrzeuge und Anlagen erfassen",
+       "frist_werktage": 5
+      }
+     ],
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "ln_anforderung",
+   "name": "Leistungsnachweis: Anforderung bis Eingang",
+   "ausloeser": "Eine Woche ist abgeschlossen und der Zeitbefund bestätigt.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "LN-Anforderungen an die Baustelle senden (Baustelle, Mitarbeiter)",
+     "kennung": [
+      {
+       "funktion_id": "ln_ausgang",
+       "titel": "LN-Anforderungen an die Baustelle senden (Baustelle, Mitarbeiter)"
+      },
+      {
+       "funktion_id": "ln_ausgang",
+       "titel": "LN-Anforderungen an die Baustelle senden (Sakra, Mitarbeiter)"
+      }
+     ],
+     "profil": "lnb",
+     "frist_werktage": 0
+    },
+    {
+     "nr": 2,
+     "titel": "LN anmahnen (digitale Unterschrift in der App)",
+     "kennung": [
+      {
+       "funktion_id": "ln_ausgang",
+       "titel": "LN anmahnen (digitale Unterschrift in der App)"
+      }
+     ],
+     "profil": "lnb",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Eingegangenen LN verarbeiten und Einsatztabelle mit dem Eingang aktualisieren",
+     "kennung": [
+      {
+       "funktion_id": "tank_ln",
+       "titel": "Eingegangenen LN verarbeiten und Einsatztabelle mit dem Eingang aktualisieren"
+      }
+     ],
+     "profil": "lnb",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "titel": "Abweichungen zwischen LN und Einsatztabelle klären",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Abweichungen zwischen LN und Einsatztabelle klären"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "lnb",
+       "titel": "Abweichungen klären: LN-Seite",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Abweichungen klären: Einsatz bestätigen",
+       "frist_werktage": 2
+      }
+     ],
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "titel": "Alte Leistungsnachweise nachsuchen und ablegen",
+     "kennung": [
+      {
+       "funktion_id": "tank_ln",
+       "titel": "Alte Leistungsnachweise nachsuchen und ablegen"
+      }
+     ],
+     "profil": "lnb",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "material_qr",
+   "name": "Material per QR-Code nehmen und zurückgeben",
+   "ausloeser": "Ein Mitarbeiter scannt in der App einen QR-Code.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "QR-Ausgabe des Mitarbeiters prüfen und Bestand buchen",
+     "kennung": [
+      {
+       "funktion_id": "material_logistik",
+       "titel": "QR-Ausgabe des Mitarbeiters prüfen und Bestand buchen"
+      }
+     ],
+     "profil": "material",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "QR-Rückgabe des Mitarbeiters prüfen und entscheiden (Zustand, Menge)",
+     "kennung": [
+      {
+       "funktion_id": "material_logistik",
+       "titel": "QR-Rückgabe des Mitarbeiters prüfen und entscheiden (Zustand, Menge)"
+      }
+     ],
+     "profil": "material",
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "material_verlust",
+   "name": "Material nicht erhalten, verloren oder defekt",
+   "ausloeser": "Ein Mitarbeiter meldet in der App Verlust oder Defekt.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Nicht erhalten, Verlust und Defekt bearbeiten: Meldung prüfen",
+     "kennung": [
+      {
+       "funktion_id": "material_logistik",
+       "titel": "Nicht erhalten, Verlust und Defekt bearbeiten: Meldung prüfen"
+      }
+     ],
+     "profil": "material",
+     "frist_werktage": 0,
+     "frist_std": 8
+    },
+    {
+     "nr": 2,
+     "titel": "Ersatzmaterial für die Baustelle sicherstellen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Ersatzmaterial für die Baustelle sicherstellen"
+      },
+      {
+       "funktion_id": "material_logistik",
+       "titel": "Nicht erhalten, Verlust und Defekt bearbeiten: Ersatzmaterial für die Baustelle sicherstellen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "einsatzleiter",
+       "titel": "Ersatzmaterial für die Baustelle anfordern",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "material",
+       "titel": "Ersatzmaterial bereitstellen",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "titel": "Verlust buchen oder Defekt erledigen (Reparatur, Ersatz)",
+     "kennung": [
+      {
+       "funktion_id": "material_logistik",
+       "titel": "Verlust buchen oder Defekt erledigen (Reparatur, Ersatz)"
+      }
+     ],
+     "profil": "material",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "materialbestellung",
+   "name": "Material- und PSA-Bestellung",
+   "ausloeser": "Der Lagerbestand fällt unter die Mindestmenge.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Lagerbestand prüfen und Bedarf melden",
+     "kennung": [
+      {
+       "funktion_id": "material_logistik",
+       "titel": "Lagerbestand prüfen und Bedarf melden"
+      },
+      {
+       "funktion_id": "lager_fuhrpark",
+       "titel": "Lagerbestand verfolgen: Bestand prüfen und Bedarf melden"
+      }
+     ],
+     "profil": "material",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Materialbestellung auslösen",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Materialbestellung auslösen"
+      },
+      {
+       "funktion_id": "lager_fuhrpark",
+       "titel": "Lagerbestand verfolgen: Material bestellen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "material",
+       "titel": "Material bestellen",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "verwaltung",
+       "titel": "PSA bestellen",
+       "frist_werktage": 2
+      }
+     ],
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Wareneingang prüfen und Lagerbestand verfolgen",
+     "kennung": [
+      {
+       "funktion_id": "lager_fuhrpark",
+       "titel": "Wareneingang prüfen und Lagerbestand verfolgen"
+      }
+     ],
+     "profil": "material",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "mietmaterial",
+   "name": "Mietmaterial: Anmietung bis Rückgabe",
+   "ausloeser": "Die Einsatzleitung meldet in der App Bedarf an Mietmaterial.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Bedarf an Mietmaterial melden (Baustelle, Zeitraum)",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Bedarf an Mietmaterial melden (Baustelle, Zeitraum)"
+      },
+      {
+       "funktion_id": "sicherung",
+       "titel": "Sicherungspläne erstellen: Bedarf an Mietmaterial melden (Baustelle, Zeitraum)"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Mietmaterial: anmieten, Preis und Kaution erfassen",
+     "kennung": [
+      {
+       "funktion_id": "material_logistik",
+       "titel": "Mietmaterial: anmieten, Preis und Kaution erfassen"
+      }
+     ],
+     "profil": "material",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Mietmaterial zum Nutzungsende zurückgeben und Rückgabe bestätigen",
+     "kennung": [
+      {
+       "funktion_id": "lager_fuhrpark",
+       "titel": "Mietmaterial zum Nutzungsende zurückgeben und Rückgabe bestätigen"
+      }
+     ],
+     "profil": "material",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "titel": "Mietkosten der Baustelle zuordnen",
+     "kennung": [
+      {
+       "funktion_id": "buchhaltung",
+       "titel": "Mietkosten der Baustelle zuordnen"
+      }
+     ],
+     "profil": "statistiker",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "mitarbeitergespraech",
+   "name": "Mitarbeitergespräch oder sonstiger Antrag",
+   "ausloeser": "Ein Mitarbeiter stellt in der App einen sonstigen Antrag.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Antrag aufnehmen und Termin mit der Geschäftsführung vereinbaren",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Antrag aufnehmen und Termin mit der Geschäftsführung vereinbaren"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "titel": "Termin mit dem Einsatz abstimmen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Termin mit dem Einsatz abstimmen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "titel": "Ergebnis in der Personalakte dokumentieren und dem Mitarbeiter antworten",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Ergebnis in der Personalakte dokumentieren und dem Mitarbeiter antworten"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "monatsabschluss_lohn",
+   "name": "Monatsabschluss Stunden und Lohn",
+   "ausloeser": "Fester Termin: Monatsende.",
+   "schritte": [
+    {
+     "nr": 2,
+     "titel": "Schichtverfolgung und LN des Monats abgleichen (Einsatz-T. – Pflege)",
+     "kennung": [
+      {
+       "funktion_id": "ln_ausgang",
+       "titel": "Schichtverfolgung und LN des Monats abgleichen (Einsatz-T. – Pflege)"
+      }
+     ],
+     "profil": "lnb",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Rückzahlungen und Lohnabzüge aus Tank des Monats melden",
+     "kennung": [
+      {
+       "funktion_id": "tank_ln",
+       "titel": "Rückzahlungen und Lohnabzüge aus Tank des Monats melden"
+      }
+     ],
+     "profil": "kraftstoff",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "titel": "Stundenprüfung mit den Mitarbeitern",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Stundenprüfung mit den Mitarbeitern"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "titel": "Lohnabrechnung erstellen und Monatsabschluss schließen",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Lohnabrechnung erstellen und Monatsabschluss schließen"
+      },
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Lohnabrechnung mit Niquelle erstellen und Monatsabschluss schließen"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "nachtrag",
+   "name": "Nachtrag bei einem Projekt: vom Erkennen bis zur Entscheidung",
+   "ausloeser": "Die Einsatzleitung meldet in der App eine Mehrleistung.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Mehrleistung auf der Baustelle melden (Menge, Fotos, LN)",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Mehrleistung auf der Baustelle melden (Menge, Fotos, LN)"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "einsatzleiter",
+       "titel": "Mehrleistung melden (Menge, Fotos)",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "lnb",
+       "titel": "LN der Mehrleistung",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Nachträge erfassen und prüfen",
+     "kennung": [
+      {
+       "funktion_id": "rechnungswesen",
+       "titel": "Nachträge erfassen und prüfen"
+      }
+     ],
+     "profil": "projektmanager",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Brücke Einsatzleitung–Rechnungswesen: LN und Nachweise der Mehrleistung beifügen",
+     "kennung": [
+      {
+       "funktion_id": "ln_ausgang",
+       "titel": "Brücke Einsatzleitung–Rechnungswesen: LN und Nachweise der Mehrleistung beifügen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "lnb",
+       "titel": "LN und Nachweise beifügen",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Mehrleistung bestätigen",
+       "frist_werktage": 2
+      }
+     ],
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "titel": "Nachtrag der Geschäftsführung zur Entscheidung vorlegen",
+     "kennung": [
+      {
+       "funktion_id": "rechnungswesen",
+       "titel": "Nachtrag der Geschäftsführung zur Entscheidung vorlegen"
+      }
+     ],
+     "profil": "projektmanager",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "titel": "Entscheidung zum Nachtrag nachhalten",
+     "kennung": [
+      {
+       "funktion_id": "rechnungswesen",
+       "titel": "Entscheidung zum Nachtrag nachhalten"
+      }
+     ],
+     "profil": "projektmanager",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "nachweis_ablauf",
+   "name": "Ablauf eines Nachweises: Erneuerung",
+   "ausloeser": "Ein Nachweis läuft in 30 Tagen ab.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Ablauf von Nachweisen überwachen: Dokument beim Mitarbeiter anfordern",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Ablauf von Nachweisen überwachen: Dokument beim Mitarbeiter anfordern"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "titel": "Betroffene Schichten bis zur Erneuerung absichern",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Betroffene Schichten bis zur Erneuerung absichern"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "titel": "Eingereichtes Dokument prüfen und freigeben",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Eingereichtes Dokument prüfen und freigeben"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "titel": "Nachweis im Nachweis-Paket ablegen",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Nachweis im Nachweis-Paket ablegen"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "angebot_auftrag",
+   "name": "Angebot und Auftrag: von der Machbarkeit bis zur Zusage",
+   "ausloeser": "Der Projektmanager legt in der App eine Ausschreibung oder Anfrage an.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Machbarkeit neuer Aufträge prüfen (Personal, Fahrzeuge, Zeitraum der Ausschreibung)",
+     "kennung": [
+      {
+       "funktion_id": "rechnungswesen",
+       "titel": "Machbarkeit neuer Aufträge prüfen (Personal, Fahrzeuge, Zeitraum der Ausschreibung)"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "projektmanager",
+       "titel": "Machbarkeit: Zeitraum und Kalkulation",
+       "frist_werktage": 3
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Machbarkeit: Personal",
+       "frist_werktage": 3
+      },
+      {
+       "profil": "fuhrpark",
+       "titel": "Machbarkeit: Fahrzeuge",
+       "frist_werktage": 3
+      }
+     ],
+     "frist_werktage": 3
+    },
+    {
+     "nr": 2,
+     "titel": "Sicherungspläne erstellen: Sicherungskonzept für das Angebot skizzieren",
+     "kennung": [
+      {
+       "funktion_id": "sicherung",
+       "titel": "Sicherungspläne erstellen: Sicherungskonzept für das Angebot skizzieren"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "titel": "Leistungsverzeichnis in der App kalkulieren und Preise festlegen",
+     "kennung": [
+      {
+       "funktion_id": "rechnungswesen",
+       "titel": "Leistungsverzeichnis in der App kalkulieren und Preise festlegen"
+      }
+     ],
+     "profil": "projektmanager",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Nachweise beifügen, zur Freigabe vorlegen",
+     "kennung": [
+      {
+       "funktion_id": "ausschreibung_qm",
+       "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Nachweise beifügen, zur Freigabe vorlegen"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "titel": "Auftrag bestätigen und Baustelle anlegen",
+     "kennung": [
+      {
+       "funktion_id": "rechnungswesen",
+       "titel": "Auftrag bestätigen und Baustelle anlegen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "projektmanager",
+       "titel": "Angebot erstellen und Auftrag bestätigen",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Machbarkeit: Personal",
+       "frist_werktage": 2
+      }
+     ],
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "neue_baustelle",
+   "name": "Baustellenstart vorbereiten",
+   "ausloeser": "Ende von „Angebot und Auftrag“ (Auftrag bestätigt).",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Sicherungspläne erstellen und Baustelle koordinieren",
+     "kennung": [
+      {
+       "funktion_id": "sicherung",
+       "titel": "Sicherungspläne erstellen und Baustelle koordinieren"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 2,
+     "titel": "Bedarf der neuen Baustelle decken (Fahrzeuge, Unterkunft, Material, Checkliste)",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Bedarf der neuen Baustelle decken (Fahrzeuge, Unterkunft, Material, Checkliste)"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "fuhrpark",
+       "titel": "Fahrzeugbedarf der neuen Baustelle decken",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "unterkunft",
+       "titel": "Unterkunftsbedarf prüfen und Unterkünfte buchen",
+       "frist_werktage": 3
+      },
+      {
+       "profil": "material",
+       "titel": "Materialvorbereitung der neuen Baustelle",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "qm",
+       "titel": "Baustellencheckliste und Qualitätsvorgaben prüfen",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "titel": "Baustellenstart bestätigen und Baustelle verfolgen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Baustellenstart bestätigen und Baustelle verfolgen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Erstkontrolle nach dem Baustellenstart",
+     "kennung": [
+      {
+       "funktion_id": "ausschreibung_qm",
+       "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Erstkontrolle nach dem Baustellenstart"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "neueinstellung",
+   "name": "Neueinstellung eines Mitarbeiters",
+   "ausloeser": "Ein neuer Mitarbeiter wird in der App angelegt.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Personalwesen: Vertrag erstellen",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Personalwesen: Vertrag erstellen"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "PSA & Materialbestellung: PSA bestellen",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "PSA & Materialbestellung: PSA bestellen"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "titel": "PSA und Arbeitsmaterial ausgeben",
+     "kennung": [
+      {
+       "funktion_id": "material_logistik",
+       "titel": "PSA und Arbeitsmaterial ausgeben"
+      }
+     ],
+     "profil": "material",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 5,
+     "titel": "Unterkunft organisieren, falls nötig",
+     "kennung": [
+      {
+       "funktion_id": "rechnung_unterkunft",
+       "titel": "Unterkunft organisieren, falls nötig"
+      }
+     ],
+     "profil": "unterkunft",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 6,
+     "titel": "Konto in der App einrichten",
+     "kennung": [
+      {
+       "funktion_id": "buchhaltung",
+       "titel": "Konto in der App einrichten"
+      }
+     ],
+     "profil": "master",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "nichtkonformitaet",
+   "name": "Nichtkonformität: Bewertung bis Abschluss",
+   "ausloeser": "Eine Nichtkonformität wird in der App erfasst.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Nichtkonformitäten bewerten und Maßnahmen festlegen",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Nichtkonformitäten bewerten und Maßnahmen festlegen"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Maßnahme auf der Baustelle umsetzen und melden",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Maßnahme auf der Baustelle umsetzen und melden"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "titel": "Baustellencheck: Wirksamkeit der Maßnahme prüfen",
+     "kennung": [
+      {
+       "funktion_id": "sicherung",
+       "titel": "Baustellencheck: Wirksamkeit der Maßnahme prüfen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "titel": "Kundenbezug prüfen, Nichtkonformität dokumentieren und abschließen",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Kundenbezug prüfen, Nichtkonformität dokumentieren und abschließen"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "problem_baustelle",
+   "name": "Problem auf der Baustelle (Meldung eines Mitarbeiters)",
+   "ausloeser": "Ein Mitarbeiter meldet in der App ein Problem.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Problemmeldung des Mitarbeiters aufnehmen und klären",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Problemmeldung des Mitarbeiters aufnehmen und klären"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "teamleiter",
+       "titel": "Meldung aufnehmen",
+       "frist_werktage": 0
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Problem klären",
+       "frist_werktage": 0
+      }
+     ],
+     "frist_werktage": 0,
+     "frist_std": 2
+    },
+    {
+     "nr": 2,
+     "titel": "Lösung eintragen und dem Mitarbeiter antworten",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Lösung eintragen und dem Mitarbeiter antworten"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 0,
+     "frist_std": 8
+    }
+   ]
+  },
+  {
+   "id": "projekt_controlling",
+   "name": "Projekt-Controlling: Budget, Soll/Ist und Rentabilität",
+   "ausloeser": "Fester Termin: monatlich.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Projekt-Budget und Soll/Ist pflegen",
+     "kennung": [
+      {
+       "funktion_id": "rechnungswesen",
+       "titel": "Projekt-Budget und Soll/Ist pflegen"
+      }
+     ],
+     "profil": "projektmanager",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Kosten- und Erlös-Zuordnung je Baustelle prüfen",
+     "kennung": [
+      {
+       "funktion_id": "buchhaltung",
+       "titel": "Kosten- und Erlös-Zuordnung je Baustelle prüfen"
+      }
+     ],
+     "profil": "statistiker",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "titel": "Abweichungen Soll/Ist und mögliche Nachträge erkennen",
+     "kennung": [
+      {
+       "funktion_id": "rechnungswesen",
+       "titel": "Abweichungen Soll/Ist und mögliche Nachträge erkennen"
+      }
+     ],
+     "profil": "projektmanager",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 5,
+     "titel": "Statistik: Rentabilität an die Geschäftsführung berichten",
+     "kennung": [
+      {
+       "funktion_id": "buchhaltung",
+       "titel": "Statistik: Rentabilität an die Geschäftsführung berichten"
+      }
+     ],
+     "profil": "statistiker",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "qualitaet_baustelle",
+   "name": "Qualitätsprüfung auf der Baustelle",
+   "ausloeser": "Fester Termin: Baustellencheck.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Baustellencheck planen (Ecota, Nachhaltigkeit)",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Baustellencheck planen (Ecota, Nachhaltigkeit)"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "titel": "Baustellencheck mit der Baustellencheckliste durchführen",
+     "kennung": [
+      {
+       "funktion_id": "sicherung",
+       "titel": "Baustellencheck mit der Baustellencheckliste durchführen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "einsatzleiter",
+       "titel": "Baustellencheck durchführen",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "qm",
+       "titel": "Baustellencheck begleiten und auswerten",
+       "frist_werktage": 2
+      }
+     ],
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Mängel aus dem Baustellencheck beheben",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Mängel aus dem Baustellencheck beheben"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "titel": "Schulungsnachweise der Mitarbeiter prüfen",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Schulungsnachweise der Mitarbeiter prüfen"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "titel": "Ergebnis des Baustellenchecks dokumentieren",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Ergebnis des Baustellenchecks dokumentieren"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "schicht_tausch",
+   "name": "Schicht-Tausch zwischen zwei Mitarbeitern",
+   "ausloeser": "Zwei Mitarbeiter beantragen in der App einen Tausch.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Tausch prüfen (Qualifikation, Fahrzeug, Unterkunft) und im Plan umsetzen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Tausch prüfen (Qualifikation, Fahrzeug, Unterkunft) und im Plan umsetzen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Folgen des Tauschs anpassen (Fahrzeug, Unterkunft, LN)",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Folgen des Tauschs anpassen (Fahrzeug, Unterkunft, LN)"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "fuhrpark",
+       "titel": "Fahrzeugzuordnung nach dem Tausch anpassen",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "unterkunft",
+       "titel": "Belegung der Unterkunft nach dem Tausch anpassen",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "lnb",
+       "titel": "Schichtverfolgung und LN-Zuordnung nach dem Tausch anpassen",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "sicherungsplan",
+   "name": "Sicherungsplan: Planung, Vier-Augen-Prüfung und Betra",
+   "ausloeser": "Ein Auftrag braucht einen Sicherungsplan.",
+   "schritte": [
+    {
+     "nr": 3,
+     "titel": "Betra-Antrag stellen und verfolgen",
+     "kennung": [
+      {
+       "funktion_id": "sicherung",
+       "titel": "Betra-Antrag stellen und verfolgen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 4,
+     "titel": "Einweisung der Mitarbeiter für die Baustelle vorbereiten",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Einweisung der Mitarbeiter für die Baustelle vorbereiten"
+      },
+      {
+       "funktion_id": "sicherung",
+       "titel": "Baustelle koordinieren: Einweisung der Mitarbeiter für die Baustelle vorbereiten"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 5,
+     "titel": "Geprüften Sicherungsplan im Nachweis-Paket ablegen",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Geprüften Sicherungsplan im Nachweis-Paket ablegen"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "strafzettel",
+   "name": "Strafzettel bearbeiten",
+   "ausloeser": "Ein Strafzettel wird im Datencenter abgelegt.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Strafzettelbrief scannen und erfassen",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Strafzettelbrief scannen und erfassen"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Fahrer zur Tatzeit aus Zuordnung und Protokollen ermitteln",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Fahrer zur Tatzeit aus Zuordnung und Protokollen ermitteln"
+      }
+     ],
+     "profil": "fuhrpark",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Fahrer am Tattag in der Einsatztabelle bestätigen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Fahrer am Tattag in der Einsatztabelle bestätigen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "titel": "Lohnabzüge prüfen: Bußgeld erstatten oder abziehen",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Lohnabzüge prüfen: Bußgeld erstatten oder abziehen"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "tank_beleg_fehlt",
+   "name": "Tankbeleg fehlt: Rückfrage, Belegverlust und Rückzahlung",
+   "ausloeser": "Zu einer Tankfreigabe fehlt nach 2 Werktagen der Beleg.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Fehlenden Tankbeleg beim Mitarbeiter anmahnen",
+     "kennung": [
+      {
+       "funktion_id": "tank_ln",
+       "titel": "Fehlenden Tankbeleg beim Mitarbeiter anmahnen"
+      }
+     ],
+     "profil": "kraftstoff",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "titel": "Fahrten und Einsatz am Tanktag bestätigen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Fahrten und Einsatz am Tanktag bestätigen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "titel": "Lohnabzüge prüfen: vorgeschlagenen Tank-Abzug entscheiden",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Lohnabzüge prüfen: vorgeschlagenen Tank-Abzug entscheiden"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "tank_kontrolle",
+   "name": "Monatliche Tankkontrolle: Verbrauch und Fahrtkosten",
+   "ausloeser": "Fester Termin: monatlich.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Tankverlauf und Verbrauch je Fahrzeug kontrollieren",
+     "kennung": [
+      {
+       "funktion_id": "tank_ln",
+       "titel": "Tankverlauf und Verbrauch je Fahrzeug kontrollieren"
+      }
+     ],
+     "profil": "kraftstoff",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 2,
+     "titel": "Kilometerstände der Übergabeprotokolle abgleichen",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Kilometerstände der Übergabeprotokolle abgleichen"
+      },
+      {
+       "funktion_id": "tank_ln",
+       "titel": "Tankverlauf prüfen und freigeben: Kilometerstände der Übergabeprotokolle abgleichen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "kraftstoff",
+       "titel": "Tankverlauf prüfen",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "fuhrpark",
+       "titel": "Kilometerstände der Übergabeprotokolle liefern",
+       "frist_werktage": 2
+      }
+     ],
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Statistik: Tankkosten je Baustelle prüfen",
+     "kennung": [
+      {
+       "funktion_id": "buchhaltung",
+       "titel": "Statistik: Tankkosten je Baustelle prüfen"
+      }
+     ],
+     "profil": "statistiker",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "tankbeleg",
+   "name": "Tankanfrage eines Mitarbeiters bis zur Lexoffice-Freigabe",
+   "ausloeser": "Ein Mitarbeiter stellt in der App eine Tankanfrage oder reicht einen Beleg ein.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Tankanfragen der Mitarbeiter prüfen und freigeben",
+     "kennung": [
+      {
+       "funktion_id": "tank_ln",
+       "titel": "Tankanfragen der Mitarbeiter prüfen und freigeben"
+      }
+     ],
+     "profil": "kraftstoff",
+     "frist_werktage": 0,
+     "frist_std": 4
+    },
+    {
+     "nr": 2,
+     "titel": "Tankbeleg prüfen (Betrag, OCR, Doppelbeleg) und zur Lexoffice-Freigabe vorlegen",
+     "kennung": [
+      {
+       "funktion_id": "tank_ln",
+       "titel": "Tankbeleg prüfen (Betrag, OCR, Doppelbeleg) und zur Lexoffice-Freigabe vorlegen"
+      }
+     ],
+     "profil": "kraftstoff",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Tankbeleg für Lexoffice von Hand freigeben",
+     "kennung": [
+      {
+       "funktion_id": "bilanz_eingang",
+       "titel": "Tankbeleg für Lexoffice von Hand freigeben"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 2,
+     "wo": "src/modules/kraftstoff/lexofficeStatus.js (Freigabe, nie automatisch)"
+    }
+   ]
+  },
+  {
+   "id": "unterkunft",
+   "name": "Unterkunft für eine Baustelle buchen",
+   "ausloeser": "Die Einsatzleitung meldet in der App Unterkunftsbedarf.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Bedarf melden: Baustelle, Zeitraum, Anzahl Personen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Bedarf melden: Baustelle, Zeitraum, Anzahl Personen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Tankgeld oder Unterkunft: Fahrtkosten abwägen",
+     "kennung": [
+      {
+       "funktion_id": "tank_ln",
+       "titel": "Tankgeld oder Unterkunft: Fahrtkosten abwägen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "kraftstoff",
+       "titel": "Tankgeld oder Unterkunft: Fahrtkosten",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "unterkunft",
+       "titel": "Tankgeld oder Unterkunft: Unterkunftskosten",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "titel": "Unterkünfte suchen und buchen",
+     "kennung": [
+      {
+       "funktion_id": "rechnung_unterkunft",
+       "titel": "Unterkünfte suchen und buchen"
+      }
+     ],
+     "profil": "unterkunft",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 4,
+     "titel": "Mietverträge, Kaution und Unterlagen ablegen",
+     "kennung": [
+      {
+       "funktion_id": "rechnung_unterkunft",
+       "titel": "Mietverträge, Kaution und Unterlagen ablegen"
+      }
+     ],
+     "profil": "unterkunft",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "unterkunft_auszug",
+   "name": "Auszug aus einer Unterkunft und Kündigung",
+   "ausloeser": "Die Belegung einer Unterkunft endet.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Belegung beenden, Auszug terminieren und Leerstand prüfen",
+     "kennung": [
+      {
+       "funktion_id": "rechnung_unterkunft",
+       "titel": "Belegung beenden, Auszug terminieren und Leerstand prüfen"
+      }
+     ],
+     "profil": "unterkunft",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "titel": "Auszug, Schlüssel und Schäden abwickeln",
+     "kennung": [
+      {
+       "funktion_id": "rechnung_unterkunft",
+       "titel": "Auszug, Schlüssel und Schäden abwickeln"
+      }
+     ],
+     "profil": "unterkunft",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Unterkunft: Kündigung des Mietvertrags und Rückzahlung der Kaution",
+     "kennung": [
+      {
+       "funktion_id": "rechnung_unterkunft",
+       "titel": "Unterkunft: Kündigung des Mietvertrags und Rückzahlung der Kaution"
+      }
+     ],
+     "profil": "unterkunft",
+     "frist_werktage": 5
+    },
+    {
+     "nr": 4,
+     "titel": "Kaution und Zahlungen in der Kontoführung abgleichen",
+     "kennung": [
+      {
+       "funktion_id": "buchhaltung",
+       "titel": "Kaution und Zahlungen in der Kontoführung abgleichen"
+      }
+     ],
+     "profil": "master",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "unterkunft_einzug",
+   "name": "Einzug eines Mitarbeiters in eine Unterkunft",
+   "ausloeser": "Ein Mitarbeiter braucht ein Bett (Wochenplan oder Buchung).",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Freies Bett suchen und Mitarbeiter zuweisen (Belegung)",
+     "kennung": [
+      {
+       "funktion_id": "rechnung_unterkunft",
+       "titel": "Freies Bett suchen und Mitarbeiter zuweisen (Belegung)"
+      }
+     ],
+     "profil": "unterkunft",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Adresse, Schlüssel und Hausregeln an den Mitarbeiter senden",
+     "kennung": [
+      {
+       "funktion_id": "rechnung_unterkunft",
+       "titel": "Adresse, Schlüssel und Hausregeln an den Mitarbeiter senden"
+      }
+     ],
+     "profil": "unterkunft",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "titel": "Fahrgemeinschaft ab der Unterkunft einteilen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Fahrgemeinschaft ab der Unterkunft einteilen"
+      },
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Fahrgemeinschaften und Fahrzeuge je Baustelle einteilen: Fahrgemeinschaft ab der Unterkunft einteilen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "fahrgemeinschaft",
+       "titel": "Fahrgemeinschaft ab der Unterkunft einteilen",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "fuhrpark",
+       "titel": "Fahrzeug zuordnen",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "unterkunft_problem",
+   "name": "Problem in der Unterkunft (Meldung eines Mitarbeiters)",
+   "ausloeser": "Ein Mitarbeiter meldet in der App ein Problem in der Unterkunft.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Problem in der Unterkunft übernehmen",
+     "kennung": [
+      {
+       "funktion_id": "rechnung_unterkunft",
+       "titel": "Problem in der Unterkunft übernehmen"
+      }
+     ],
+     "profil": "unterkunft",
+     "frist_werktage": 0,
+     "frist_std": 8
+    },
+    {
+     "nr": 2,
+     "titel": "Einsatz der betroffenen Mitarbeiter prüfen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Einsatz der betroffenen Mitarbeiter prüfen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 3,
+     "titel": "Schaden oder Mangel dokumentieren",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Schaden oder Mangel dokumentieren"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "titel": "Problem erledigen und dem Mitarbeiter antworten",
+     "kennung": [
+      {
+       "funktion_id": "rechnung_unterkunft",
+       "titel": "Problem erledigen und dem Mitarbeiter antworten"
+      }
+     ],
+     "profil": "unterkunft",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "titel": "Lohnabzüge prüfen: Kostenbeteiligung bei verursachtem Schaden",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Lohnabzüge prüfen: Kostenbeteiligung bei verursachtem Schaden"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "unterweisung_schulung",
+   "name": "Unterweisung und Schulung",
+   "ausloeser": "Fester Termin oder ein Schulungsbedarf wird erfasst.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Schulungsbedarf feststellen",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Schulungsbedarf feststellen"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 2,
+     "titel": "Unterweisungen und Schulungen planen und ankündigen",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Unterweisungen und Schulungen planen und ankündigen"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 3,
+     "titel": "Teilnehmer in der Einsatzplanung freistellen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Teilnehmer in der Einsatzplanung freistellen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 4,
+     "titel": "Teilnahme und Zertifikat in der Personalakte ablegen",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Teilnahme und Zertifikat in der Personalakte ablegen"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 3
+    },
+    {
+     "nr": 5,
+     "titel": "Wirksamkeit der Schulung dokumentieren",
+     "kennung": [
+      {
+       "funktion_id": "qm",
+       "titel": "Wirksamkeit der Schulung dokumentieren"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "urlaub_antrag",
+   "name": "Urlaubsantrag eines Mitarbeiters",
+   "ausloeser": "Ein Mitarbeiter stellt in der App einen Urlaubsantrag.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Anträge der Mitarbeiter bearbeiten: Urlaubsantrag prüfen und zur Entscheidung vorlegen",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Anträge der Mitarbeiter bearbeiten: Urlaubsantrag prüfen und zur Entscheidung vorlegen"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "verwaltung",
+       "titel": "Urlaubsantrag prüfen und zur Entscheidung vorlegen",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "teamleiter",
+       "titel": "Urlaubsantrag prüfen (Teamleitung)",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Urlaub mit dem Wochenplan abgleichen und Ersatz einplanen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Urlaub mit dem Wochenplan abgleichen und Ersatz einplanen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 2
+    },
+    {
+     "nr": 3,
+     "titel": "Entscheidung im Antrag eintragen und den Mitarbeiter informieren",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Entscheidung im Antrag eintragen und den Mitarbeiter informieren"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "verwaltung",
+       "titel": "Entscheidung im Antrag eintragen",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "teamleiter",
+       "titel": "Mitarbeiter über die Entscheidung informieren",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 1
+    },
+    {
+     "nr": 4,
+     "titel": "Urlaub für die Lohnabrechnung vermerken",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Urlaub für die Lohnabrechnung vermerken"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "vorschuss",
+   "name": "Vorschussantrag eines Mitarbeiters",
+   "ausloeser": "Ein Mitarbeiter stellt in der App einen Vorschussantrag.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Vorschussanträge bearbeiten: prüfen und entscheiden",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Vorschussanträge bearbeiten: prüfen und entscheiden"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Vorschuss in der Lohnabrechnung verrechnen",
+     "kennung": [
+      {
+       "funktion_id": "personal_lohn",
+       "titel": "Vorschuss in der Lohnabrechnung verrechnen"
+      }
+     ],
+     "profil": "lohn",
+     "frist_werktage": 10
+    }
+   ]
+  },
+  {
+   "id": "wochenplan_bestaetigung",
+   "name": "Wochenplan senden und Bestätigungen der Mitarbeiter",
+   "ausloeser": "Der Wochenplan ist fertig.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Wochenplan senden und Bestätigungen nachhalten (Absagen, offene Antworten)",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Wochenplan senden und Bestätigungen nachhalten (Absagen, offene Antworten)"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1
+    },
+    {
+     "nr": 2,
+     "titel": "Ankunft prüfen: Check-in der Mitarbeiter zum Schichtbeginn",
+     "kennung": [
+      {
+       "funktion_id": "ln_ausgang",
+       "titel": "Ankunft prüfen: Check-in der Mitarbeiter zum Schichtbeginn"
+      }
+     ],
+     "profil": "lnb",
+     "frist_werktage": 0,
+     "frist_std": 1
+    }
+   ]
+  },
+  {
+   "id": "wochenbedarf",
+   "name": "Wochenbedarf decken: Fahrzeuge, Unterkunft, Material",
+   "ausloeser": "Der Wochenplan ist gesendet.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Bedarf der Woche decken",
+     "kennung": [
+      {
+       "funktion_id": "fuhrpark_uebergabe",
+       "titel": "Bedarf der Woche decken"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "fuhrpark",
+       "titel": "Fahrzeugbedarf aus dem Wochenplan decken (Spalte Auto)",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "fahrgemeinschaft",
+       "titel": "Fahrgemeinschaften der Woche einteilen",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "unterkunft",
+       "titel": "Unterkunftsbedarf prüfen und Mitarbeiter zuweisen",
+       "frist_werktage": 1
+      },
+      {
+       "profil": "material",
+       "titel": "Materialvorbereitung der Woche je Baustelle",
+       "frist_werktage": 1
+      }
+     ],
+     "frist_werktage": 1
+    }
+   ]
+  },
+  {
+   "id": "qm_jahresbewertung",
+   "name": "QM-Jahresbewertung: Kennzahlen, Qualitätsziele und Maßnahmen",
+   "ausloeser": "Fester Termin: jährlich.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Kennzahlen und Nichtkonformitäten des Jahres auswerten",
+     "kennung": [
+      {
+       "funktion_id": "ausschreibung_qm",
+       "titel": "Kennzahlen und Nichtkonformitäten des Jahres auswerten"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 10
+    },
+    {
+     "nr": 2,
+     "titel": "Ziele vorschlagen, Vorlagen freigeben und Beteiligte informieren",
+     "kennung": [
+      {
+       "funktion_id": "ausschreibung_qm",
+       "titel": "Ziele vorschlagen, Vorlagen freigeben und Beteiligte informieren"
+      }
+     ],
+     "profil": "qm",
+     "frist_werktage": 5
+    }
+   ]
+  },
+  {
+   "id": "projekt_wochenstatus",
+   "name": "Großprojekt: Wochenstand und Steuerung",
+   "ausloeser": "Fester Termin: wöchentlich.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Koordination und Überwachung der Projektabwicklung: Wochenstand erheben (Termine, Mengen, offene Punkte)",
+     "kennung": [
+      {
+       "funktion_id": "projekt_altlasten_steuer",
+       "titel": "Koordination und Überwachung der Projektabwicklung: Wochenstand erheben (Termine, Mengen, offene Punkte)"
+      }
+     ],
+     "teile": [
+      {
+       "profil": "projektmanager",
+       "titel": "Wochenstand erheben",
+       "frist_werktage": 2
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Termine und Mengen der Baustelle liefern",
+       "frist_werktage": 2
+      }
+     ],
+     "frist_werktage": 2
+    },
+    {
+     "nr": 2,
+     "titel": "Soll/Ist pflegen und Statusbericht an die Geschäftsführung",
+     "kennung": [
+      {
+       "funktion_id": "rechnungswesen",
+       "titel": "Soll/Ist pflegen und Statusbericht an die Geschäftsführung"
+      }
+     ],
+     "profil": "projektmanager",
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "fall_dossier",
+   "name": "Fall-Dossier zur Entscheidung",
+   "ausloeser": "Ein Profil legt in der App ein Fall-Dossier an.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Fall-Dossier anlegen und Unterlagen sammeln",
+     "kennung": [
+      {
+       "funktion_id": "projektmanagement",
+       "titel": "Fall-Dossier anlegen und Unterlagen sammeln"
+      }
+     ],
+     "profil": "projektmanager",
+     "frist_werktage": 5,
+     "wo": "src/modules/smart/dossierRepository.js:108"
+    },
+    {
+     "nr": 2,
+     "titel": "Über den Fall entscheiden",
+     "kennung": [
+      {
+       "funktion_id": "geschaeftsfuehrung",
+       "titel": "Über den Fall entscheiden"
+      }
+     ],
+     "profil": "chefin",
+     "frist_werktage": 3,
+     "wo": "src/modules/smart/dossierRepository.js:175"
+    },
+    {
+     "nr": 3,
+     "titel": "Lösung umsetzen und bestätigen",
+     "kennung": [
+      {
+       "funktion_id": "projektmanagement",
+       "titel": "Lösung umsetzen und bestätigen"
+      }
+     ],
+     "profil": "projektmanager",
+     "frist_werktage": 5,
+     "wo": "src/modules/smart/dossierRepository.js:201"
+    }
+   ]
+  },
+  {
+   "id": "aufgabe_delegieren",
+   "name": "Aufgabe delegieren und nachhalten",
+   "ausloeser": "Ein Profil stellt in der App eine Anforderung oder ein Todo mit Frist.",
+   "schritte": []
+  },
+  {
+   "id": "tagesbericht",
+   "name": "Tagesbericht schreiben und lesen",
+   "ausloeser": "Jeder Arbeitstag (Büro).",
+   "schritte": [
+    {
+     "nr": 2,
+     "titel": "Tagesberichte lesen und Hinweise bestätigen",
+     "kennung": [
+      {
+       "funktion_id": "geschaeftsfuehrung",
+       "titel": "Tagesberichte lesen und Hinweise bestätigen"
+      }
+     ],
+     "profil": "chefin",
+     "frist_werktage": 1,
+     "wo": "src/modules/tagesbericht/repository.js:294"
+    }
+   ]
+  },
+  {
+   "id": "ziele_gespraech",
+   "name": "Wochenziele und Zielgespräch",
+   "ausloeser": "Fester Termin: wöchentlich.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Wochenziele und Messpunkte setzen",
+     "kennung": [
+      {
+       "funktion_id": "geschaeftsfuehrung",
+       "titel": "Wochenziele und Messpunkte setzen"
+      }
+     ],
+     "profil": "chefin",
+     "frist_werktage": 1,
+     "wo": "src/modules/tagesbericht/repository.js:647-652"
+    },
+    {
+     "nr": 2,
+     "titel": "Zielgespräch führen und Ergebnis eintragen",
+     "kennung": [
+      {
+       "funktion_id": "geschaeftsfuehrung",
+       "titel": "Zielgespräch führen und Ergebnis eintragen"
+      }
+     ],
+     "profil": "chefin",
+     "frist_werktage": 5,
+     "wo": "src/modules/tagesbericht/zielgespraechRepository.js:169-176"
+    }
+   ]
+  },
+  {
+   "id": "vertretung",
+   "name": "Vertretung bei Abwesenheit eines Büro-Profils",
+   "ausloeser": "Ein Büro-Profil ist abwesend; der Zwilling schlägt eine Vertretung vor.",
+   "schritte": []
+  },
+  {
+   "id": "bewertung_stellungnahme",
+   "name": "Bewertung und Stellungnahme eines Mitarbeiters",
+   "ausloeser": "Die Einsatzleitung erfasst ein Ereignis oder eine Pünktlichkeit.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Ereignis oder Pünktlichkeit erfassen",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Ereignis oder Pünktlichkeit erfassen"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 1,
+     "wo": "src/modules/notation/repository.js:264,463"
+    },
+    {
+     "nr": 2,
+     "titel": "Vorgeschlagenes Ereignis entscheiden",
+     "kennung": [
+      {
+       "funktion_id": "geschaeftsfuehrung",
+       "titel": "Vorgeschlagenes Ereignis entscheiden"
+      }
+     ],
+     "profil": "chefin",
+     "frist_werktage": 2,
+     "wo": "src/modules/notation/repository.js:555"
+    },
+    {
+     "nr": 3,
+     "titel": "Stellungnahme des Mitarbeiters beantworten",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Stellungnahme des Mitarbeiters beantworten"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 2,
+     "wo": "src/modules/notation/repository.js:763"
+    }
+   ]
+  },
+  {
+   "id": "aushang",
+   "name": "Aushang am Schwarzen Brett",
+   "ausloeser": "Die Verwaltung erstellt in der App einen Aushang.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Aushang erstellen, ändern oder abnehmen",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Aushang erstellen, ändern oder abnehmen"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 1,
+     "wo": "src/modules/anschlaege/repository.js:74,213,323"
+    }
+   ]
+  },
+  {
+   "id": "einstufung_funktionen",
+   "name": "Einstufung und Funktionen eines Mitarbeiters",
+   "ausloeser": "Die Einsatzleitung schlägt in der App eine neue Einstufung vor.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Einstufung wechseln",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Einstufung wechseln"
+      }
+     ],
+     "profil": "einsatzleiter",
+     "frist_werktage": 2,
+     "wo": "src/modules/einsatzsteuerung/repository.js:75"
+    },
+    {
+     "nr": 2,
+     "titel": "Funktionen des Mitarbeiters setzen",
+     "kennung": [
+      {
+       "funktion_id": "verwaltung",
+       "titel": "Funktionen des Mitarbeiters setzen"
+      }
+     ],
+     "profil": "verwaltung",
+     "frist_werktage": 2,
+     "wo": "src/modules/verwaltung/repository.js:3027"
+    },
+    {
+     "nr": 3,
+     "titel": "Funktionsliste bestätigen",
+     "kennung": [
+      {
+       "funktion_id": "geschaeftsfuehrung",
+       "titel": "Funktionsliste bestätigen"
+      }
+     ],
+     "profil": "chefin",
+     "frist_werktage": 2,
+     "wo": "src/modules/verwaltung/funktionenRepository.js:103"
+    }
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft_problem",
+   "name": "Problem in der Fahrgemeinschaft",
+   "ausloeser": "Ein Mitarbeiter meldet in der App ein Problem in der Fahrgemeinschaft.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Problem der Fahrgemeinschaft klären und als geklärt melden",
+     "kennung": [
+      {
+       "funktion_id": "fahrgemeinschaft",
+       "titel": "Problem der Fahrgemeinschaft klären und als geklärt melden"
+      }
+     ],
+     "profil": "fahrgemeinschaft",
+     "frist_werktage": 0,
+     "frist_std": 8,
+     "wo": "src/modules/fahrgemeinschaft/repository.js:1585-1638"
+    }
+   ]
+  },
+  {
+   "id": "bautagebuch",
+   "name": "Bautagebuch führen",
+   "ausloeser": "Jeder Arbeitstag auf der Baustelle.",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Bautagebuch des Tages schreiben und senden",
+     "kennung": [
+      {
+       "funktion_id": "einsatzleitung",
+       "titel": "Bautagebuch des Tages schreiben und senden"
+      }
+     ],
+     "profil": "teamleiter",
+     "frist_werktage": 0,
+     "frist_std": 8,
+     "wo": "src/modules/bautagebuch/repository.js:74,90"
+    }
+   ]
+  }
+ ],
+ "nicht_anwendbar": [
+  {
+   "id": "schritt:abwesenheit_ersatz#2",
+   "ablauf_id": "abwesenheit_ersatz",
+   "nr": 2,
+   "titel": "Krankmeldung des Mitarbeiters erfassen und AU-Bescheinigung anfordern",
+   "grund": "lohn",
+   "text": "Lohn-Schritt: Teamleiter, Verwaltung, Einsatzleitung stehen nicht auf der festen Liste der Lohn-Wache — was zum Lohn geht, bleibt beim Lohn.",
+   "frist_werktage": 1
+  },
+  {
+   "id": "schritt:austritt#1",
+   "ablauf_id": "austritt",
+   "nr": 1,
+   "titel": "Personalwesen: Kündigung und Austrittsdatum erfassen",
+   "grund": "lohn",
+   "text": "Lohn-Schritt: Verwaltung steht nicht auf der festen Liste der Lohn-Wache — was zum Lohn geht, bleibt beim Lohn.",
+   "frist_werktage": 2
+  },
+  {
+   "id": "schritt:austritt_lohn#1",
+   "ablauf_id": "austritt_lohn",
+   "nr": 1,
+   "titel": "Austritt: Sozialversicherung abmelden und Personalakte archivieren",
+   "grund": "lohn",
+   "text": "Lohn-Schritt: Verwaltung steht nicht auf der festen Liste der Lohn-Wache — was zum Lohn geht, bleibt beim Lohn.",
+   "frist_werktage": 5
+  },
+  {
+   "id": "schritt:monatsabschluss_lohn#1",
+   "ablauf_id": "monatsabschluss_lohn",
+   "nr": 1,
+   "titel": "Einsatztabelle des Monats abschließen",
+   "grund": "lohn",
+   "text": "Lohn-Schritt: Einsatzleitung, LN-Management stehen nicht auf der festen Liste der Lohn-Wache — was zum Lohn geht, bleibt beim Lohn.",
+   "frist_werktage": 2
+  },
+  {
+   "id": "schritt:neueinstellung#2",
+   "ablauf_id": "neueinstellung",
+   "nr": 2,
+   "titel": "Stammdaten anlegen und Sozialversicherung anmelden",
+   "grund": "lohn",
+   "text": "Lohn-Schritt: Verwaltung steht nicht auf der festen Liste der Lohn-Wache — was zum Lohn geht, bleibt beim Lohn.",
+   "frist_werktage": 2
+  },
+  {
+   "id": "schritt:projekt_controlling#2",
+   "ablauf_id": "projekt_controlling",
+   "nr": 2,
+   "titel": "Ist-Stunden und Einsätze je Projekt bestätigen",
+   "grund": "lohn",
+   "text": "Lohn-Schritt: Einsatzleitung steht nicht auf der festen Liste der Lohn-Wache — was zum Lohn geht, bleibt beim Lohn.",
+   "frist_werktage": 2
+  },
+  {
+   "id": "schritt:sicherungsplan#1",
+   "ablauf_id": "sicherungsplan",
+   "nr": 1,
+   "titel": "Sicherungspläne erstellen und das Dossier zur Prüfung geben",
+   "grund": "vier_augen",
+   "text": "Vier-Augen-Prüfung: ein Profil kann „eine andere Person als Schritt 1“ nicht ausdrücken — Schritt 1 und 2 bleiben bei ihren Funktionen.",
+   "frist_werktage": 3
+  },
+  {
+   "id": "schritt:sicherungsplan#2",
+   "ablauf_id": "sicherungsplan",
+   "nr": 2,
+   "titel": "Planprüfung der Sicherungspläne (Vier-Augen)",
+   "grund": "vier_augen",
+   "text": "Vier-Augen-Prüfung: ein Profil kann „eine andere Person als Schritt 1“ nicht ausdrücken — Schritt 1 und 2 bleiben bei ihren Funktionen.",
+   "frist_werktage": 2
+  },
+  {
+   "id": "schritt:tank_beleg_fehlt#3",
+   "ablauf_id": "tank_beleg_fehlt",
+   "nr": 3,
+   "titel": "Belegverlust erfassen oder Rückzahlung und Lohnabzug vorschlagen",
+   "grund": "lohn",
+   "text": "Lohn-Schritt: Kraftstoff steht nicht auf der festen Liste der Lohn-Wache — was zum Lohn geht, bleibt beim Lohn.",
+   "frist_werktage": 3
+  },
+  {
+   "id": "schritt:aufgabe_delegieren#1",
+   "ablauf_id": "aufgabe_delegieren",
+   "nr": 1,
+   "titel": "Aufgabe annehmen oder zurückgeben",
+   "grund": "empfaenger",
+   "text": "Den Schritt trägt, wer die Aufgabe bekommen hat.",
+   "frist_werktage": 1
+  },
+  {
+   "id": "schritt:aufgabe_delegieren#2",
+   "ablauf_id": "aufgabe_delegieren",
+   "nr": 2,
+   "titel": "Aufgabe erledigen und Rückmeldung geben",
+   "grund": "empfaenger",
+   "text": "Den Schritt trägt, wer die Aufgabe bekommen hat.",
+   "frist_werktage": 3
+  },
+  {
+   "id": "schritt:aufgabe_delegieren#3",
+   "ablauf_id": "aufgabe_delegieren",
+   "nr": 3,
+   "titel": "Rückmeldung prüfen und Aufgabe schließen",
+   "grund": "auftraggeber",
+   "text": "Den Schritt trägt, wer die Aufgabe gestellt hat.",
+   "frist_werktage": 1
+  },
+  {
+   "id": "schritt:tagesbericht#1",
+   "ablauf_id": "tagesbericht",
+   "nr": 1,
+   "titel": "Tagesbericht des Tages schreiben",
+   "grund": "jedes_profil",
+   "text": "Jedes Büro-Profil schreibt seinen eigenen Tagesbericht.",
+   "frist_werktage": 0
+  },
+  {
+   "id": "schritt:vertretung#1",
+   "ablauf_id": "vertretung",
+   "nr": 1,
+   "titel": "Vertretung annehmen oder ablehnen",
+   "grund": "empfaenger",
+   "text": "Den Schritt trägt, wer die Aufgabe bekommen hat.",
+   "frist_werktage": 0
+  }
+ ],
+ "hinweise": [],
+ "signale": [
+  {
+   "typ": "kraftstoff_anfrage",
+   "profile": [
+    "kraftstoff"
+   ],
+   "kanal": "sofort",
+   "wann": "Beim Eingang der Tankanfrage",
+   "ablauf": "tankbeleg#1"
+  },
+  {
+   "typ": "kraftstoff_freigabe",
+   "profile": [
+    "kraftstoff"
+   ],
+   "kanal": "digest",
+   "wann": "Nach der Freigabe, einmal täglich gesammelt",
+   "ablauf": "tankbeleg#1"
+  },
+  {
+   "typ": "tankbeleg_eingereicht",
+   "profile": [
+    "kraftstoff"
+   ],
+   "kanal": "sofort",
+   "wann": "Beim Einreichen des Belegs",
+   "ablauf": "tankbeleg#2"
+  },
+  {
+   "typ": "tankbeleg_ergaenzt",
+   "profile": [
+    "kraftstoff"
+   ],
+   "kanal": "still",
+   "wann": "Beim Ergänzen des Belegs",
+   "ablauf": "tankbeleg#2"
+  },
+  {
+   "typ": "tankbeleg_doppelt",
+   "profile": [
+    "kraftstoff"
+   ],
+   "kanal": "sofort",
+   "wann": "Wenn die Prüfung einen Doppelbeleg findet",
+   "ablauf": "tankbeleg#2"
+  },
+  {
+   "typ": "tankbeleg_mahnung",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Werktag 2 nach der Freigabe ohne Beleg (= Frist von tank_beleg_fehlt#1)",
+   "ablauf": "tank_beleg_fehlt#1"
+  },
+  {
+   "typ": "tankbeleg_fehlt",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Einmal, wenn die Frist überschritten ist",
+   "ablauf": "tank_beleg_fehlt#1"
+  },
+  {
+   "typ": "tankbeleg_geprueft",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "still",
+   "wann": "Nach der Prüfung",
+   "ablauf": "tankbeleg#2"
+  },
+  {
+   "typ": "kraftstoff_anfrage_angenommen",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Bei der Entscheidung",
+   "ablauf": "tankbeleg#1"
+  },
+  {
+   "typ": "kraftstoff_anfrage_abgelehnt",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Bei der Entscheidung",
+   "ablauf": "tankbeleg#1"
+  },
+  {
+   "typ": "fz_bedarf",
+   "profile": [
+    "fuhrpark"
+   ],
+   "kanal": "sofort",
+   "wann": "Wenn der Wochenplan einen Fahrzeugbedarf ohne Fahrzeug hat",
+   "ablauf": "wochenbedarf#1"
+  },
+  {
+   "typ": "fz_tuev",
+   "profile": [
+    "fuhrpark"
+   ],
+   "kanal": "digest",
+   "wann": "60 und 30 Tage vor dem TÜV-Termin (einmal je Stufe)",
+   "ablauf": "fahrzeug#1"
+  },
+  {
+   "typ": "fahrzeug_tuev",
+   "profile": [
+    "fuhrpark"
+   ],
+   "kanal": "still",
+   "wann": "—",
+   "ablauf": "fahrzeug#1"
+  },
+  {
+   "typ": "fz_protokoll",
+   "profile": [
+    "fuhrpark"
+   ],
+   "kanal": "sofort",
+   "wann": "Wenn der Mitarbeiter das Übernahme- oder Rückgabeprotokoll abschickt",
+   "ablauf": "fahrzeug_nehmen#2"
+  },
+  {
+   "typ": "fuehrerschein_laeuft_ab",
+   "profile": [
+    "fuhrpark",
+    "mitarbeiter"
+   ],
+   "kanal": "digest",
+   "wann": "30 Tage vor dem Ablauf (nicht danach)",
+   "ablauf": "fuehrerschein_kontrolle#1"
+  },
+  {
+   "typ": "fahrzeug_zugeordnet",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Bei der Zuordnung",
+   "ablauf": "fahrzeug_nehmen#1"
+  },
+  {
+   "typ": "fahrzeug_entzogen",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Beim Entzug",
+   "ablauf": "fahrzeug_rueckgabe#1"
+  },
+  {
+   "typ": "unterkunft_entscheidung",
+   "profile": [
+    "unterkunft",
+    "einsatzleiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Wenn eine Unterkunft zur Entscheidung steht",
+   "ablauf": "unterkunft#2"
+  },
+  {
+   "typ": "unterkunft_pruefung_kandidat",
+   "profile": [
+    "unterkunft"
+   ],
+   "kanal": "digest",
+   "wann": "Einmal täglich",
+   "ablauf": "unterkunft#3"
+  },
+  {
+   "typ": "unterkunft_abgewaehlt",
+   "profile": [
+    "unterkunft"
+   ],
+   "kanal": "still",
+   "wann": "Bei der Abwahl",
+   "ablauf": "unterkunft#3"
+  },
+  {
+   "typ": "unterkunft_freigegeben",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Bei der Zuweisung",
+   "ablauf": "unterkunft_einzug#2"
+  },
+  {
+   "typ": "zuweisung_status",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "kanal": "digest",
+   "wann": "Einmal am Morgen: offene Antworten des Wochenplans",
+   "ablauf": "wochenplan_bestaetigung#1"
+  },
+  {
+   "typ": "bestaetigung_offen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "kanal": "digest",
+   "wann": "Am Tag vor Schichtbeginn, wenn noch offen",
+   "ablauf": "wochenplan_bestaetigung#1"
+  },
+  {
+   "typ": "bestaetigung_erinnerung",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Einmal, 24 Std. nach dem Senden ohne Antwort",
+   "ablauf": "wochenplan_bestaetigung#1"
+  },
+  {
+   "typ": "ma_absage",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Bei der Absage",
+   "ablauf": "abwesenheit_ersatz#1"
+  },
+  {
+   "typ": "abwesenheit_konflikt",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Wenn eine Abwesenheit eine geplante Schicht trifft",
+   "ablauf": "abwesenheit_ersatz#1"
+  },
+  {
+   "typ": "schicht_abgelehnt_ohne_ersatz",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Bei der Ablehnung",
+   "ablauf": "abwesenheit_ersatz#1"
+  },
+  {
+   "typ": "schicht_ohne_ersatz_eskalation",
+   "profile": [
+    "teamleiter",
+    "chefin"
+   ],
+   "kanal": "sofort",
+   "wann": "2 Tage vor der Schicht, wenn noch ohne Ersatz",
+   "ablauf": "abwesenheit_ersatz#1"
+  },
+  {
+   "typ": "ist_abweichung",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "kanal": "digest",
+   "wann": "Einmal am Morgen für den Vortag",
+   "ablauf": "einsatz_zur_rechnung#1"
+  },
+  {
+   "typ": "ma_checkin_fehlt",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "kanal": "sofort",
+   "wann": "30 Min. nach Schichtbeginn ohne Check-in",
+   "ablauf": "wochenplan_bestaetigung#2"
+  },
+  {
+   "typ": "ma_checkin_erinnerung",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Zum Schichtbeginn",
+   "ablauf": "wochenplan_bestaetigung#2"
+  },
+  {
+   "typ": "notenvorschlag_offen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "kanal": "digest",
+   "wann": "Einmal täglich",
+   "ablauf": "bewertung_stellungnahme#1"
+  },
+  {
+   "typ": "material_geplant",
+   "profile": [
+    "material"
+   ],
+   "kanal": "digest",
+   "wann": "Einmal täglich",
+   "ablauf": "wochenbedarf#1"
+  },
+  {
+   "typ": "material_vorschlag_entschieden",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "kanal": "still",
+   "wann": "Bei der Entscheidung",
+   "ablauf": "materialbestellung#2"
+  },
+  {
+   "typ": "einweisung_fehlt",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "kanal": "sofort",
+   "wann": "1 Werktag vor Schichtbeginn",
+   "ablauf": "sicherungsplan#4"
+  },
+  {
+   "typ": "dokument_ablauf",
+   "profile": [
+    "mitarbeiter",
+    "verwaltung"
+   ],
+   "kanal": "digest",
+   "wann": "30 Tage vor dem Ablauf, einmal",
+   "ablauf": "nachweis_ablauf#1"
+  },
+  {
+   "typ": "nachweis_eingereicht",
+   "profile": [
+    "verwaltung"
+   ],
+   "kanal": "sofort",
+   "wann": "Beim Einreichen",
+   "ablauf": "nachweis_ablauf#3"
+  },
+  {
+   "typ": "schicht_zuweisung",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Bei der Zuweisung",
+   "ablauf": "wochenplan_bestaetigung#1"
+  },
+  {
+   "typ": "antrag_neu",
+   "profile": [
+    "traeger"
+   ],
+   "kanal": "sofort",
+   "wann": "Beim Eingang des Antrags",
+   "ablauf": "urlaub_antrag#1"
+  },
+  {
+   "typ": "antrag_entschieden",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Bei der Entscheidung",
+   "ablauf": "urlaub_antrag#3"
+  },
+  {
+   "typ": "aufgabe_erinnerung",
+   "profile": [
+    "traeger"
+   ],
+   "kanal": "sofort",
+   "wann": "Am Frist-Tag, einmal",
+   "ablauf": "aufgabe_delegieren#2"
+  },
+  {
+   "typ": "aufgabe_eskaliert",
+   "profile": [
+    "auftraggeber"
+   ],
+   "kanal": "sofort",
+   "wann": "1 Werktag nach der Frist",
+   "ablauf": "aufgabe_delegieren#3"
+  },
+  {
+   "typ": "kette_schritt_wartet",
+   "profile": [
+    "traeger"
+   ],
+   "kanal": "still",
+   "wann": "Wenn ein Schritt an dich übergeben wird",
+   "ablauf": "*"
+  },
+  {
+   "typ": "netz_motor",
+   "profile": [
+    "traeger"
+   ],
+   "kanal": "digest",
+   "wann": "Paliers: Frist-Tag, +1 Werktag, +3 Werktage (urgent: +2 Std., +4 Std., +8 Std.)",
+   "ablauf": "*"
+  },
+  {
+   "typ": "ln_eingereicht",
+   "profile": [
+    "lnb"
+   ],
+   "kanal": "sofort",
+   "wann": "Beim Einreichen",
+   "ablauf": "ln_anforderung#3"
+  },
+  {
+   "typ": "ln_fehlt",
+   "profile": [
+    "lnb"
+   ],
+   "kanal": "digest",
+   "wann": "Wenn der Zeitbefund der Woche bestätigt ist und der LN fehlt",
+   "ablauf": "ln_anforderung#2"
+  },
+  {
+   "typ": "ln_digital_zurueckgesetzt",
+   "profile": [
+    "lnb"
+   ],
+   "kanal": "sofort",
+   "wann": "Beim Zurücksetzen",
+   "ablauf": "ln_anforderung#4"
+  },
+  {
+   "typ": "ln_abgelehnt_eskalation",
+   "profile": [
+    "lnb",
+    "einsatzleiter"
+   ],
+   "kanal": "sofort",
+   "wann": "1 Werktag nach der Ablehnung ohne Klärung",
+   "ablauf": "ln_anforderung#4"
+  },
+  {
+   "typ": "rechnung_fehlt",
+   "profile": [
+    "lnb"
+   ],
+   "kanal": "digest",
+   "wann": "1 Werktag nach Wochenabschluss",
+   "ablauf": "einsatz_zur_rechnung#4"
+  },
+  {
+   "typ": "plan_lv",
+   "profile": [
+    "projektmanager"
+   ],
+   "kanal": "digest",
+   "wann": "Einmal täglich",
+   "ablauf": "angebot_auftrag#3"
+  },
+  {
+   "typ": "statistik_daten_unvollstaendig",
+   "profile": [
+    "statistiker"
+   ],
+   "kanal": "digest",
+   "wann": "Einmal wöchentlich",
+   "ablauf": "projekt_controlling#3"
+  },
+  {
+   "typ": "anforderung_ueberfaellig",
+   "profile": [
+    "traeger"
+   ],
+   "kanal": "sofort",
+   "wann": "1 Werktag nach der Frist",
+   "ablauf": "aufgabe_delegieren#2"
+  },
+  {
+   "typ": "bg_anzeige_frist",
+   "profile": [
+    "verwaltung",
+    "chefin"
+   ],
+   "kanal": "sofort",
+   "wann": "Am Tag nach dem Unfall (Kalendertage), GF am 2. Kalendertag",
+   "ablauf": "arbeitsunfall#2"
+  },
+  {
+   "typ": "problem_gemeldet",
+   "profile": [
+    "teamleiter",
+    "einsatzleiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Bei der Meldung",
+   "ablauf": "problem_baustelle#1"
+  },
+  {
+   "typ": "nk_frist",
+   "profile": [
+    "qm"
+   ],
+   "kanal": "sofort",
+   "wann": "1 Werktag vor der Frist der Maßnahme",
+   "ablauf": "nichtkonformitaet#2"
+  },
+  {
+   "typ": "material_rueckgabe_faellig",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "Am Tag nach dem Nutzungsende",
+   "ablauf": "material_qr#2"
+  },
+  {
+   "typ": "push_fehlt",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "digest",
+   "wann": "Einmal wöchentlich",
+   "ablauf": null
+  },
+  {
+   "typ": "chat_nachricht",
+   "profile": [
+    "traeger"
+   ],
+   "kanal": "sofort",
+   "wann": "—",
+   "ablauf": null
+  },
+  {
+   "typ": "team_nachricht",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "kanal": "sofort",
+   "wann": "—",
+   "ablauf": null
+  },
+  {
+   "typ": "dispo_nachricht",
+   "profile": [
+    "traeger"
+   ],
+   "kanal": "sofort",
+   "wann": "—",
+   "ablauf": null
+  }
+ ],
+ "paliers": {
+  "normal": {
+   "einheit": "Werktage",
+   "stufen": [
+    {
+     "nach": 0,
+     "an": "traeger"
+    },
+    {
+     "nach": 1,
+     "an": "vertretung"
+    },
+    {
+     "nach": 3,
+     "an": "chefin"
+    }
+   ]
+  },
+  "dringend": {
+   "einheit": "Std.",
+   "stufen": [
+    {
+     "nach": 2,
+     "an": "traeger"
+    },
+    {
+     "nach": 4,
+     "an": "vertretung"
+    },
+    {
+     "nach": 8,
+     "an": "chefin"
+    }
+   ]
+  }
+ }
+}
