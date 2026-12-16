@@ -1,0 +1,1337 @@
+[
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "dissection=D4 | stand=2026-12-16 | reprise=DISSECTION-4bis | perimetre=src/modules/{verwaltung, statistik, notifications, chat, datencenter, dateien, antraege, smart, audit, todo, verlauf, stammdaten, arbeitsunfall, anforderungen, pflichten, papierkorb, postfachDomaenen, zeitbefund, zeitMeldung, rechte, konto, mitteilungen, assistent, rueckgaengig, suche, navigation, pwa, tutorial, tutorial-integr"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "verwaltung.dokumentPruefen",
+  "text": "type=glocke | ou=src/modules/verwaltung/freigabeMelden.js:30 | quoi=dokument_freigegeben à dispo:einsatzleiter et dispo:lohn (clé verwaltung:pflicht_freigabe_glocke)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "verwaltung.dokumentPruefen",
+  "text": "type=glocke | ou=src/modules/verwaltung/repository.js:1315 | quoi=freigabeMeldungen : EL et Lohn apprennent le déblocage (AV-22)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "verwaltung.urlaubJahrUebernehmen",
+  "text": "id=verwaltung.urlaubJahrUebernehmen | titre_de=Jahreswechsel eines Urlaubskontos buchen | ecran=VerwaltungBereich › Urlaub-Verwaltung › Dossier / bandeau Jahreswechsel (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:70) | bouton=↻ erneut übernehmen / ↻ Jahreswechsel für alle buchen | declencheur=ouverture de la fiche (effet VB:1869) ; clic | profil=verwaltung | droit=src/modules/ve"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "verwaltung.urlaubSpeichern",
+  "text": "id=verwaltung.urlaubSpeichern | titre_de=Urlaubskonto bearbeiten | ecran=VerwaltungBereich › Urlaub-Verwaltung › tableau (src/modules/verwaltung/components/VerwaltungBereich.jsx:2041) | bouton=✎ bearbeiten / ✓ Speichern | declencheur=clic | profil=verwaltung | droit=src/modules/verwaltung/components/VerwaltungBereich.jsx:1742 (urlaubkonto) ; src/lib/roles.js:1746 | doutes=[verwaltungB] Le compte d"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "verwaltung.psaBestellungLiefern",
+  "text": "id=verwaltung.psaBestellungLiefern | titre_de=PSA-Bestellung als geliefert buchen | ecran=VerwaltungBereich › PSA & Kleidung › BESTELLUNGEN | bouton=📦 geliefert | declencheur=clic (frage « Buchen ») | profil=verwaltung | droit=src/modules/verwaltung/components/VerwaltungBereich.jsx:2916 (masqué si wacheBestellung) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte tor"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "verwaltung.mitarbeiterAnlegen",
+  "text": "id=verwaltung.mitarbeiterAnlegen | titre_de=Mitarbeiter mit fester Kennung anlegen (Tür außerhalb des Schirms) | ecran=aucun écran : porte exportée stammdaten.neuerMitarbeiterMitSpur (src/modules/verwaltung/mitarbeiterAnlegen.js:124) | declencheur=événement:appel programmatique (Drehbuch/banc ; aucun appelant dans l'app) | profil=verwaltung | droit=src/modules/verwaltung/mitarbeiterAnlegen.js:94 ("
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "verwaltung.urlaubEinheitUmstellen",
+  "text": "id=verwaltung.urlaubEinheitUmstellen | titre_de=Urlaubskonten auf Personentage umstellen | ecran=aucun écran : porte exportée einheitUmstellen (src/modules/verwaltung/urlaubEinheitSchreiben.js:72) | declencheur=événement:appel programmatique (aucun appelant dans l'app ; « mesurer → montrer au propriétaire → écrire ») | profil=verwaltung | droit=src/lib/roles.js:1746 (urlaubkonto : master, chefin, "
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "verwaltung.urlaubAnspruchAusFiche",
+  "text": "id=verwaltung.urlaubAnspruchAusFiche | titre_de=Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen | ecran=StammdatenSchirm › fiche › Urlaub/J. (src/modules/stammdaten/StammdatenSchirm.jsx:1173) | declencheur=geste:verwaltung.mitarbeiterFicheAnlegen (saisie Urlaub/J. sur la fiche, onCommit) | profil=verwaltung | droit=src/lib/roles.js:1746 (urlaubkonto : master, chefin, verwaltung, lohn — p"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "verwaltung.mitarbeiterEntfernt",
+  "text": "type=glocke | ou=src/modules/verwaltung/repository.js:1263 | quoi=aucune cloche à la Verwaltung/Lohn qu'un départ a été exécuté (seules les branches voisines sonnent)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "notifications.erledigteAufraeumen",
+  "text": "id=notifications.erledigteAufraeumen | titre_de=Erledigte Benachrichtigungen aufräumen | ecran=NotificationCenter src/modules/notifications/components/NotificationCenter.jsx:453 | declencheur=clic | profil=einsatzleiter | droit=src/modules/notifications/aufraeumen.js:193 (profil Dispo + darfSchreiben(\"meldungen\")) ; src/lib/roles.js:1748 | doutes=aufraeumen.js:357 importe ../lohn/klaerung.js (paie"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "chat.abteilungAntworten",
+  "text": "bouton=➤ | doutes=Profil « verwaltung » choisi comme porteur type ; le droit vaut pour le rôle de CHAQUE Abteilung (lohn, kraftstoff, material, fuhrpark, lnb, unterkunft, fahrgemeinschaft, einsatzleiter, chefin). Répondre à la Lohnbuchhaltung est un message, pas un geste de paie. | id=chat.abteilungAntworten | titre_de=Abteilung antwortet dem Mitarbeiter im Postfach | ecran=DispoPosteingang › Disp"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.praesenzQualifizieren",
+  "text": "doutes=Profil : einsatzleiter choisi parmi six profils égaux de la matrice (la clause 226 confie la qualification à l'Einsatzleitung). Pas de cloche au Mitarbeiter qualifié absent. | id=zeitbefund.praesenzQualifizieren | titre_de=Präsenz qualifizieren (Einsatzleitung) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.kastenAlleAnwesend",
+  "text": "doutes=Boucle de qualifizieren ; lignes futures et déjà qualifiées sautées et nommées (zeiterfassung.js:416). | id=zeitbefund.kastenAlleAnwesend | titre_de=Kasten: Alle anwesend | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › K"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.ruecknahmeQualifizierung",
+  "text": "doutes=Pile de session seulement (12 derniers gestes) : la reprise d'une qualification d'une autre session n'a pas de bouton. | id=zeitbefund.ruecknahmeQualifizierung | titre_de=Qualifizierung zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/L"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.istSetzen",
+  "text": "type=glocke | ou=src/modules/zeitbefund/repository.js:549 | quoi=ist_nach_abrechnung → dispo:lohn (déjà décompté)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.istSetzen",
+  "text": "type=glocke | ou=src/modules/zeitbefund/maLohnSicht.js:152 | quoi=retrait ma-ist-lohn:<case>"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.kastenNachPlan",
+  "text": "doutes=Les heures reprises partent SANS marque « ok » (pas de st) : elles restent à libérer. | id=zeitbefund.kastenNachPlan | titre_de=Kasten: Planzeiten übernehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/mo"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.ruecknahmeNachPlan",
+  "text": "id=zeitbefund.ruecknahmeNachPlan | titre_de=Planzeiten-Übernahme zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066) | bouton=Letzten Schritt zurücknehmen | decl"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.durchfuehrungSetzen",
+  "text": "doutes=Les retombées (cloche MA kritisch, fiabilité, Fahrgemeinschaft, Krankmeldung) vivent dans durchfuehrung/repository.js, hors lot. Garde n°237 erwartet sous clé (repository.js:663). | id=zeitbefund.durchfuehrungSetzen | titre_de=Durchführung befunden (Zeile) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legac"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.kastenDurchgefuehrt",
+  "text": "id=zeitbefund.kastenDurchgefuehrt | titre_de=Kasten durchgeführt | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:998) | bouton=Kasten durchgeführt | declencheur=clic |"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.abwesenheitEintragen",
+  "text": "doutes=La suite (compte d'Urlaub, Einsatzleitung, message MA) est abwesenheitWirkung (abwesenheit/wirkung.js, hors lot) appelée par l'écran l.656, pas par la porte : un autre appelant de la porte n'a pas de suite. | id=zeitbefund.abwesenheitEintragen | titre_de=Abwesenheit über einen Zeitraum eintragen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.ruecknahmeAbwesenheit",
+  "text": "id=zeitbefund.ruecknahmeAbwesenheit | titre_de=Abwesenheit zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066) | bouton=Letzten Schritt zurücknehmen | declencheu"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.korrigieren",
+  "text": "id=zeitbefund.korrigieren | titre_de=Korrektur eintragen (Kategorie + Text) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301) | bouton=Korrektur | declencheur=clic | profil"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.istFreigeben",
+  "text": "doutes=Profil lohn parmi lohn/lnb (deux profils métier égaux) ; l'Einsatzleitung, qui reçoit la cloche Abweichung, ne peut pas libérer. | id=zeitbefund.istFreigeben | titre_de=Ist-Zeit freigeben | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagement"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.istSchritteNachholen",
+  "text": "art=repository | cible=istzeitBestaetigungRepository.antwortDurchIstzeit (state:conf2, bestaetigt) — sous lohn:ist_schritte_schreiben_1117 seul"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.istSchritteNachholen",
+  "text": "art=repository | cible=durchfuehrungRepository.setzen (durchgefuehrt, notiz « durch Lohnbuchhaltung (Istzeit) »)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.abrechnungSetzen",
+  "text": "doutes=Paie : mindestGrundPruefen (lohn/mindestGrund.js) non lu. | id=zeitbefund.abrechnungSetzen | titre_de=Stunden abrechnen (Lohn-Manager) | ecran=Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1665) | bouton=Stunden abrechnen / Neu abrechnen → Abrechnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.abrechnungZuruecknehmen",
+  "text": "id=zeitbefund.abrechnungZuruecknehmen | titre_de=Abrechnung zurücknehmen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678) | bouton=Zurücknehmen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen) | lot=zeitbefund"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.abrechnungNachtragen",
+  "text": "id=zeitbefund.abrechnungNachtragen | titre_de=Nachtrag nach Monatsabschluss eintragen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669) | bouton=Nachtrag → Nachtrag eintragen | declencheur=clic | profil=chefin | droit=src/modules/zeitbefund/abrechnung.js:146 (nachtragRolleFehler, sonder.zeit_nachtrag, NACHTRAG_ROLLEN chefin abrechnung.js:136) | lot=zeitb"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitbefund.stundenZuordnen",
+  "text": "doutes=Clé zeit:ist_person_zuordnen (AN dans la carte de prod 05.12). Journal côté serveur seulement. | id=zeitbefund.stundenZuordnen | titre_de=Stunden ohne Person zuordnen | ecran=Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:833) | bouton=Zuordnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/istOhnePerson.js:42 (sonder.ist_person"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.standSetzen",
+  "text": "bouton=Stand (Auswahl) | id=datencenter.standSetzen | titre_de=Bearbeitungsstand eines Dokuments setzen | ecran=DatencenterView › Dokumente, colonne Stand (src/modules/datencenter/components/DatencenterView.jsx:719) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.pruefungSpeichern",
+  "text": "bouton=Speichern | id=datencenter.pruefungSpeichern | titre_de=Dokument prüfen: Stand und Notiz speichern | ecran=DatencenterView › Dokumente › 🔍 Prüfen › DokumentPruefDialog (src/modules/datencenter/components/DokumentPruefDialog.jsx:114) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, v"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.unterlageAnfordern",
+  "text": "bouton=📨 Dokument anfordern | id=datencenter.unterlageAnfordern | titre_de=Dokument beim Mitarbeiter anfordern | ecran=DokumentPruefDialog (src/modules/datencenter/components/DokumentPruefDialog.jsx:170) ; plan « Pflicht nicht gedeckt » (src/modules/datencenter/components/DatencenterSituationen.jsx:196) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.suiviWiederherstellen",
+  "text": "bouton=↩ Wieder in Arbeit | id=datencenter.suiviWiederherstellen | titre_de=Bearbeitungsstand wieder auf Neu setzen | ecran=DatencenterView › Dokumente, ligne archiviert/geloescht (src/modules/datencenter/components/DatencenterView.jsx:778) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, "
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.suiviEntfernen",
+  "text": "bouton=✕ Stand entfernen | id=datencenter.suiviEntfernen | titre_de=Bearbeitungsstand ganz entfernen | ecran=DatencenterView › Dokumente, ligne à Stand manuel (src/modules/datencenter/components/DatencenterView.jsx:785) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; g"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.dokumentEntfernen",
+  "text": "bouton=🗑 | id=datencenter.dokumentEntfernen | titre_de=Dokument aus dem Datencenter entfernen (Papierkorb) | ecran=DatencenterView › Dokumente (src/modules/datencenter/components/DatencenterView.jsx:777) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran dar"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.dokumentWiederherstellen",
+  "text": "bouton=↩ Wiederherstellen | id=datencenter.dokumentWiederherstellen | titre_de=Dokument aus dem Papierkorb wiederherstellen | ecran=DatencenterView › Papierkorb (src/modules/datencenter/components/DatencenterView.jsx:766) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ;"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.dokumentBearbeiten",
+  "text": "bouton=Speichern | id=datencenter.dokumentBearbeiten | titre_de=Dokument umbenennen oder umklassieren (nur im Datencenter) | ecran=DatencenterView › modale « Dokument bearbeiten » (src/modules/datencenter/components/DatencenterView.jsx:911) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, "
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.vorschlaegeSuchen",
+  "text": "bouton=✦ Vorschläge suchen | id=datencenter.vorschlaegeSuchen | titre_de=Zuordnungsvorschläge von Hand suchen | ecran=DatencenterView › Zu klären › Zuordnungen zu bestätigen (src/modules/datencenter/components/DatencenterSituationen.jsx:134) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark,"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.vorschlagBestaetigen",
+  "text": "bouton=✓ Bestätigen | id=datencenter.vorschlagBestaetigen | titre_de=Zuordnungsvorschlag bestätigen | ecran=DatencenterView › Zu klären (src/modules/datencenter/components/DatencenterSituationen.jsx:157) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran dar"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.vorschlagVerwerfen",
+  "text": "bouton=✕ Verwerfen | id=datencenter.vorschlagVerwerfen | titre_de=Zuordnungsvorschlag verwerfen (mit Grund) | ecran=DatencenterView › Zu klären (src/modules/datencenter/components/DatencenterSituationen.jsx:159) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'é"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.zielZuordnen",
+  "text": "bouton=✓ Schritt ausführen | id=datencenter.zielZuordnen | titre_de=Dokument einem Ziel zuordnen (Zeiger setzen) | ecran=Zu klären › Ziel zuordnen › Plan (src/modules/datencenter/components/DatencenterZuordnen.jsx:32) ; fiche (DokumentFiche.jsx:60) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fu"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.zeigerSchliessen",
+  "text": "bouton=✓ Schritt ausführen | id=datencenter.zeigerSchliessen | titre_de=Zuordnung schließen (Planschritt, mit Grund) | ecran=Zu klären › Auffälligkeiten › Plan ansehen (src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:96) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, v"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "datencenter.zeigerWiederOeffnen",
+  "text": "bouton=↺ Wieder öffnen | id=datencenter.zeigerWiederOeffnen | titre_de=Geschlossene Zuordnung wieder öffnen | ecran=Aperçu › fiche › Geschlossene Zuordnungen (src/modules/datencenter/components/DokumentFiche.jsx:82) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "dateien.alleUploadsFreigeben",
+  "text": "declencheur=clic | id=dateien.alleUploadsFreigeben | titre_de=Alle empfangenen Upload-Dateien löschen | ecran=SpeicherView › Speicher-Übersicht (src/modules/dateien/SpeicherView.jsx:118) ; vue « speicher » src/legacy/App.jsx:5932 | bouton=🗑 Alle empfangenen Uploads löschen | profil=lnb | droit=src/lib/roles.js:356 (vue speicher) ; vollzugriff istAdmin src/lib/roles.js:832 pour AU/Lohn | doutes=Pou"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "antraege.antragStellen",
+  "text": "id=antraege.antragStellen | titre_de=Antrag stellen (Schichttausch oder Vorschuss) | ecran=MA-App › Anträge › Schicht-Tausch / Vorschuss beantragen (src/modules/antraege/components/MaSonstigeAntraege.jsx:457) | bouton=Antrag senden | declencheur=clic | profil=mitarbeiter | droit=src/modules/antraege/repository.js:1821 (torWache('antraege') se tait devant le rôle mitarbeiter, cf. src/lib/torwache.j"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "antraege.vorschussEntscheiden",
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:657 | quoi=vorschuss_genehmigt « vom Lohn abziehen » aux profils lohn_abzuege"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "antraege.vorschussAbziehen",
+  "text": "id=antraege.vorschussAbziehen | titre_de=Vorschuss vom Lohn abziehen | ecran=Lohn › Abzüge (LohnabzuegeTab — paie, non lu) | declencheur=geste:antraege.vorschussEntscheiden | profil=lohn | droit=src/modules/antraege/repository.js:838 (darfLohn('lohn_abzuege', rolle, schreibRechte) quand l'écran nomme le rôle) | doutes=Paie — appelant non lu ; garde de rôle facultative à la porte (rolle absent = pa"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "antraege.abzugStornieren",
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:1214 | quoi=vorschuss_abgezogen « Lohnabzug zurückgenommen » au MA"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "antraege.abzugStornieren",
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:1221 | quoi=vorschuss_genehmigt réarmée au Lohn"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "antraege.genehmigungZuruecknehmen",
+  "text": "type=glocke | ou=src/modules/antraege/repository.js:998 | quoi=cloches Lohn et « im Plan eintragen » retirées"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "arbeitsunfall.verbandbuchBearbeiten",
+  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2826) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitMeldung.reklamieren",
+  "text": "type=glocke | ou=src/modules/zeitMeldung/logic.js:44 | quoi=dispo:lohn ; + Sakra ou Einsatzleitung (logic.js:157) sous zeit:ist_bestreiten_1121"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "zeitMeldung.folgeAufgabe",
+  "text": "art=glocke | cible=notifications zeit_meldung_folge (dispo:einsatzleiter / dispo:lohn)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "mitteilungen.gelesenQuittieren",
+  "text": "id=mitteilungen.gelesenQuittieren | titre_de=Nachrichten eines Mitarbeiters als gelesen markieren | ecran=Team › Mitteilungen (MsgsView, src/legacy/App.jsx:5824) | declencheur=ouverture d'écran (fil d'un MA choisi) | profil=einsatzleiter | droit=src/lib/roles.js:1028 (ROLE_TOPICS : einsatzleiter allgemein/problem ; les fils visibles seulement) ; vue msgs dans DISPO_ALLOW src/lib/roles.js:279 | dou"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "stammdaten.mitarbeiterAnlegen",
+  "text": "bouton=+ Mitarbeiter | id=stammdaten.mitarbeiterAnlegen | titre_de=Neuen Mitarbeiter anlegen | ecran=Stammdaten › Mitarbeiter (src/modules/stammdaten/StammdatenSchirm.jsx:1116) | declencheur=clic | profil=verwaltung | droit=src/lib/roles.js:966 (stammGruppeDarf('mitarbeiter') : Bereich plan|verwaltung|stammdaten_import ou mitarbeiter.write MITARBEITER_WRITE_SERVER) ; garde écran disabled={!maDarf}"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "stammdaten.austrittLohnMelden",
+  "text": "art=repository | cible=notificationsRepository.sende (cloche austritt_lohn_schluss → dispo:lohn)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "stammdaten.baustelleBundeslandSetzen",
+  "text": "id=stammdaten.baustelleBundeslandSetzen | titre_de=Bundesland der Baustelle (Feiertag am Arbeitsort) setzen | ecran=Stammdaten › Baustellen-Adressen, colonne Bundesland (src/modules/stammdaten/BaustellenAdressenPanel.jsx:105) | declencheur=clic (JosanWahl) | profil=einsatzleiter | droit=src/modules/stammdaten/baustellenAdressen.js:23 (même droit) ; colonne seulement sous lohn:feiertag_arbeitsort |"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "abschluss.monatSchliessen",
+  "text": "type=verlauf | ou=src/modules/abschluss/repository.js:246 | quoi=lohn/lohn_monat_geschlossen"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "abschluss.monatSchliessen",
+  "text": "type=glocke | ou=src/modules/abschluss/repository.js:275 | quoi=lohn_monat_geschlossen → dispo:lohn (+dispo:chefin si lohn:glocken_nur_lohn AUS)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "abschluss.monatSchliessen",
+  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:207 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "abschluss.monatsbuecherArchivieren",
+  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:419 (drole = rolle de la clôture, défaut master) ; src/li"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "abschluss.monatOeffnen",
+  "text": "type=verlauf | ou=src/modules/abschluss/repository.js:364 | quoi=lohn/lohn_monat_wieder_geoeffnet"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "abschluss.monatOeffnen",
+  "text": "type=glocke | ou=src/modules/abschluss/repository.js:381 | quoi=lohn_monat_wieder_geoeffnet (même id que la clôture, remplace)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.checklisteMitAkteErzeugen",
+  "text": "id=phasec.checklisteMitAkteErzeugen | titre_de=Checkliste mit der Akte erzeugen | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste | declencheur=geste:phasec.akteAnlegen | profil=einsatzleiter | droit=src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/Phase"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.checklisteEntwurfLegen",
+  "text": "id=phasec.checklisteEntwurfLegen | titre_de=Checkliste-Entwurf ins Baustellen-Postfach legen | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste | bouton=Entwurf in das Baustellen-Postfach legen / Neue Version aus dem aktuellen Plan erzeugen | declencheur=clic | profil=einsatzleiter | droit=src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, ei"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.checklisteNachfuehren",
+  "text": "id=phasec.checklisteNachfuehren | titre_de=Checkliste dem Wochenplan nachführen | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Checkliste (écran ouvert) | declencheur=événement:plan plus récent que la dernière version (nachfuehrEntscheid) pendant que la Checkliste est ouverte | profil=einsatzleiter | droit=src/lib/roles.js:1338 (dateien : master, chefin, team"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.nachPlanAktualisieren",
+  "text": "id=phasec.nachPlanAktualisieren | titre_de=Dokument nach Plan aktualisieren | ecran=PlanVeraltetLeiste (bas du Postfach, src/legacy/App.jsx:5937) | bouton=Nach Plan aktualisieren | declencheur=clic | profil=einsatzleiter | droit=src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde src/modules/phasec/PlanVeraltetLeiste.jsx:"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.kontrolleVorbereiten",
+  "text": "id=phasec.kontrolleVorbereiten | titre_de=Baustellenkontrolle vorbereiten | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Kontrolle vorbereiten | bouton=Kontrollbogen vorbereiten | declencheur=clic | profil=qm | droit=src/lib/rechteKatalog.js:163 (sonder.kontrolle_vorbereiten : master, einsatzleiter, qm, projektmanager) ou src/lib/roles.js:1338 (dateien : mast"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.kontrolleErfassen",
+  "text": "id=phasec.kontrolleErfassen | titre_de=Kontrolle in der App erfassen (Bewertungen, Mängel, Fotos) | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Kontrolle vorbereiten › In der App ausfüllen | bouton=In der App ausfüllen → Speichern | declencheur=clic | profil=qm | droit=src/lib/roles.js:1608 (qm_freigabe) ou src/lib/roles.js:1338 (dateien : master, chefin, te"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.lnwFreigeben",
+  "text": "id=phasec.lnwFreigeben | titre_de=LNW zur Unterschrift freigeben | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht | bouton=Freigeben | declencheur=clic | profil=lnb | droit=porte dokumentAblage.freigeben (garde interne) ; src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) | l"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.dokumentKorrigieren",
+  "text": "id=phasec.dokumentKorrigieren | titre_de=Leistungsnachweis von Hand korrigieren | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht | bouton=Korrigieren | declencheur=clic | profil=lnb | droit=src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) (jugé par la porte, src/modules/pha"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.dokumentExportieren",
+  "text": "id=phasec.dokumentExportieren | titre_de=Dokument exportieren (ablegen) | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle | bouton=Export / PDF ablegen | declencheur=clic | profil=lnb | droit=src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) | lot=schale"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.dokumentZustandSetzen",
+  "text": "id=phasec.dokumentZustandSetzen | titre_de=Zustand eines Dokuments setzen (versendet, unterschrieben, abgelehnt) | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle | bouton=Versendet / Unterschrieben / Abgelehnt | declencheur=clic | profil=lnb | droit=src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kra"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.dokumentRueckgabe",
+  "text": "id=phasec.dokumentRueckgabe | titre_de=Unterschriebene Rückgabe ablegen | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle | bouton=Rückgabe wählen | declencheur=clic | profil=lnb | droit=src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) | lot=schale"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "phasec.dokumentNeueVersion",
+  "text": "id=phasec.dokumentNeueVersion | titre_de=Neue Version eines Dokuments anlegen | ecran=PhaseCSchirme (hôte des panneaux phase C, monté par PhaseCTor dans App.jsx) › Dokument-Ansicht / Kontrolle | bouton=Neue Version | declencheur=clic | profil=lnb | droit=src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) | lot=schale"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.verwaltung.dokumentAblauf",
+  "text": "akteur=autopilot | daten=dokumentPruefung (src/modules/verwaltung/logic.js:159), dates et type de la pièce | schwelle=pièce neuve/renouvelée avec fichier, dates cohérentes (dokumentFehler logic.js:673) ; « unklar/ungültig » reste humain (motif) | sichtbar=pastille geprüft + Verlauf, cloche dokument_freigegeben à Einsatzleitung et Lohn (clé) | zurueck=le contrôle se re-signe (unklar/ungültig) : nou"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.statistik.kostenZuordnung",
+  "text": "ou=src/modules/statistik/repository.js:125 | plafond=mois de paie clos : 0 écriture sur un coût de paie | quoi=monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.statistik.eigeneKosten",
+  "text": "ou=src/modules/statistik/repository.js:125 | plafond=mois de paie clos : 0 écriture sur un coût de paie | quoi=monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.statistik.leistungszeitraum",
+  "text": "ou=src/modules/statistik/repository.js:125 | plafond=mois de paie clos : 0 écriture sur un coût de paie | quoi=monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.statistik.datevEinstellungen",
+  "text": "ou=src/modules/statistik/repository.js:125 | plafond=mois de paie clos : 0 écriture sur un coût de paie | quoi=monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.statistik.zuordnungenZuruecksetzen",
+  "text": "ou=src/modules/statistik/repository.js:125 | plafond=mois de paie clos : 0 écriture sur un coût de paie | quoi=monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.statistik.kostenmodell",
+  "text": "ou=src/modules/statistik/repository.js:125 | plafond=mois de paie clos : 0 écriture sur un coût de paie | quoi=monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.durchfuehrungBefund",
+  "text": "1=Regler ohne Wirkung | 2=Regler ohne Wirkung | 3=Regler ohne Wirkung | 4=src/modules/zeitbefund/istSchritte.js:64 (seulement après une Freigabe du kanal lohn, sous lohn:ist_schritte_schreiben_1117/ist_durchfuehrung_schreiben_1118, sans niveau) | 5=Regler ohne Wirkung"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.istFreigabe",
+  "text": "geste=zeitbefund.istFreigeben | profil=lohn | ecran=Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207) | auto=automatisierbar"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.istFreigabe",
+  "text": "1=src/modules/zeitbefund/istDurchfuehrung.js:44 | 2=Regler ohne Wirkung | 3=Regler ohne Wirkung | 4=src/modules/zeitbefund/istSchritte.js:64 (clé lohn, pas de niveau) | 5=Regler ohne Wirkung"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.istFreigabe",
+  "text": "art=glocke | typ=aux libérateurs (dispo:lohn/lnb) quand une Ist reste offen | ou=src/modules/zeitbefund/repository.js:536"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungSetzen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1656)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungZuruecknehmen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
+  "text": "art=signal | quoi=file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung | ou=src/modules/zeitbefund/abrechnung.js:728"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:111 | plafond=paie 1 | quoi=zwilling_autonomie_grenze modul lohn"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:113 | plafond=ancres de paie 2 | quoi=lohn_ist_abweichung, lohn_abrechnung_ungesehen"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.blick",
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.korrekturGesehen | profil=teamleiter | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.blick",
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:113 | plafond=ancres de paie 2 | quoi=lohn_abrechnung_ungesehen"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.nachtrag",
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungNachtragen | profil=chefin | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitbefund.stundenOhnePerson",
+  "text": "geste=zeitbefund.stundenZuordnen | profil=lohn | ecran=Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:833) | auto=automatisierbar"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.datencenter.registerNachfuehrung",
+  "text": "ou=src/modules/datencenter/domaenen.js:75 | plafond=paie 0 (lohn nachfuehren:false) | quoi=la paie n'entre jamais au registre par la Nachführung"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.datencenter.dokumentBearbeitung",
+  "text": "ou=src/modules/datencenter/logic.js:135 | plafond=paie/santé voilées | quoi=VERTRAULICH : au, ma_dokument, lohn hors du domaine propre"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.dateien.speicherFreigeben",
+  "text": "akteur=Regler | daten=lnState/antraege/lohn | schwelle=jamais automatique (masse, paie incluse) | sichtbar=toast | zurueck=fehlt"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.antraege.entfallenKaskade",
+  "text": "ou=src/modules/antraege/repository.js:1554 | plafond=Vorschuss genehmigt exclu | quoi=une dette accordée reste ouverte pour la dernière paie"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.antraege.vorschuss",
+  "text": "art=eingabe | quoi=le Mitarbeiter ouvre « Vorschuss beantragen » | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:503"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.antraege.vorschuss",
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:111 | plafond=paie 1 | quoi=zwilling_autonomie_grenze : modul lohn plafonné à 1"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.antraege.vorschuss",
+  "text": "geste=antraege.vorschussEntscheiden | profil=lohn | ecran=Dispo › Anträge › Vorschüsse | auto=Lohn — à disséquer après décision de la Chefin"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.antraege.vorschussStellen",
+  "text": "art=eingabe | quoi=formulaire Vorschuss du Mitarbeiter | ou=src/modules/antraege/components/MaSonstigeAntraege.jsx:509"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.antraege.vorschussStellen",
+  "text": "geste=antraege.antragStellen | profil=mitarbeiter | ecran=MA-App › Anträge › Vorschuss | auto=Lohn — à disséquer après décision de la Chefin"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitMeldung.reklamieren",
+  "text": "art=glocke | typ=Antrag reklamation → dispo:lohn | ou=src/modules/zeitMeldung/logic.js:44"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitMeldung.reklamieren",
+  "text": "geste=zeitMeldung.reklamieren | profil=mitarbeiter | ecran=MA-App › Stunden › Reklamieren | auto=Lohn — à disséquer après décision de la Chefin"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.zeitMeldung.folge",
+  "text": "art=glocke | typ=zeit_meldung_folge (dispo:einsatzleiter / dispo:lohn) | ou=src/modules/zeitMeldung/folge.js:119"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.mitteilungen.maNachrichtBeantworten",
+  "text": "akteur=autopilot | daten=message du MA non lu (state:msgs from ma, warteschlange.js:181) ; sujet msgTopic ; réponses-types | schwelle=question fréquente reconnue (Faktenraum) dans un sujet allgemein/problem, jamais lohn | sichtbar=message dans le fil + cloche mitteilungNotif au MA | zurueck=nachrichtLoeschen dans les 30 min (MsgsView.jsx:206)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.mitteilungen.maNachrichtBeantworten",
+  "text": "ou=src/lib/roles.js:1028 | plafond=lohn : fil réservé au profil lohn | quoi=les fils de paie ne sont lus/écrits que par lohn — Lohn — à disséquer après décision de la Chefin"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.stammdaten.austritt",
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:107 | plafond=paie 1 | quoi=zwilling_autonomie_grenze : lohn plafonné à 1 (la cloche Lohn reste information)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.stammdaten.austritt",
+  "text": "geste=stammdaten.austrittLohnMelden | profil=verwaltung | ecran=Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73) | lohn_einstieg=src/modules/stammdaten/austrittLohnGlocke.js:67 (austrittLohnMelden, clé lohn:austritt_glocke_1130) | auto=Lohn — à disséquer après décision de la Chefin"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.stammdaten.baustellenAdressen",
+  "text": "geste=stammdaten.baustelleBundeslandSetzen | profil=einsatzleiter | ecran=Baustellen-Adressen | lohn_einstieg=src/modules/stammdaten/BaustellenAdressenPanel.jsx:112 (mitBaustellenBundesland, colonne sous lohn:feiertag_arbeitsort) | auto=Lohn — à disséquer après décision de la Chefin"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.stammdaten.planungNachVertrag",
+  "text": "ou=src/modules/stammdaten/WochenkontingentListe.jsx:51 | plafond=jamais Lohn | quoi=Wochenkontingent : planification seulement"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.abschluss.monatSchliessen",
+  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=Lohn — à disséquer après décision de la Chefin"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.abschluss.monatSchliessen",
+  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.abschluss.monatSchliessen",
+  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:326)"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.abschluss.monatSchliessen",
+  "text": "art=glocke | typ=lohn_monat_geschlossen | ou=src/modules/abschluss/repository.js:275"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.abschluss.monatSchliessen",
+  "text": "art=verlauf | typ=lohn_monat_geschlossen | ou=src/modules/abschluss/repository.js:246"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.abschluss.monatOeffnen",
+  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=Lohn — à disséquer après décision de la Chefin"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.abschluss.monatOeffnen",
+  "text": "brancher=un refus 42501 « Monat … ist abgeschlossen » (monatZuKlartext.js:36) pourrait poser une demande de réouverture à dispo:lohn"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.abschluss.monatOeffnen",
+  "text": "art=glocke | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:381"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "D4.abschluss.monatOeffnen",
+  "text": "art=verlauf | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:364"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "raison=paie — hors dissection (lohnkostenAblegen, dépôt de l'agrégat Lohnkosten à l'ouverture de l'écran) | lot=statistikA"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "raison=paie — hors dissection (DATEV Lohn : navigation vers Lohn › Monat, aucune écriture) | lot=statistikA"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "raison=paie — hors dissection (freigebenLohn : setLohn sur state:lohn). | lot=dateien"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "raison=Pausenregel : setStammdaten/setPausenregel dans un fieldset toujours disabled (l.807) — code mort, l'écriture vit sous Lohn › Konditionen (paie, hors dissection). | lot=stammGemeinsam"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "raison=EinsatzbereichFeld (module lohn) reçoit mitarbeiterSchreiben : paie — hors dissection. | lot=stammGemeinsam"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "raison=LohnSaetze dans un fieldset disabled : paie — hors dissection, lecture seule ici. | lot=stammGemeinsam"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "raison=queryFn bueroRepository.konfigListe() : lecture préchargée (prefetchQuery), aucune écriture ; module lohn non lu. | lot=stammGemeinsam"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "raison=paie — hors dissection (lohnkostenBeimAbschluss, statistik/lohnkosten.js non lu : dépôt de la photo du coût salarial sous abschluss:lohnkosten_beim_abschluss) | lot=schale"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=src/modules/dateien/SpeicherView.jsx:76 | quoi=Suppression définitive de binaires sans aucune ligne de Verlauf (LN, AU, Lohn). | lot=dateien"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ort=src/modules/statistik/components/StatistikBereich.jsx:371 | raison=lohnkostenAblegen (écriture paie à l'ouverture) non vue par le grep | lot=statistikA"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:208 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze) | plafond=lohn 1, geld 3 hors clé, sinon 4 | quoi=plafond du catalogue jumeau (Kosten = geld) | lot=verwaltungA"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:107 | plafond=lohn 1 / geld 3 hors clé / sinon 4 | quoi=zwilling_autonomie_grenze | lot=verwaltungB"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=src/modules/statistik/repository.js:125 | plafond=mois de paie clos : 0 écriture sur un coût de paie | quoi=monatsWache → abschlussRepository.istGeschlossen (règle lohnMonatSperrtKosten, paie non lue) | lot=statistikB"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:106 | plafond=lohn 1 | quoi=plafond zwilling_autonomie_grenze ; le fil a_lohn reste un message, pas un geste de paie | lot=chat"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:111 | plafond=paie 1 | quoi=zwilling_autonomie_grenze : modul lohn | lot=zeitbefund"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:113 | plafond=ancres de paie 2 | quoi=lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:691, :728) | lot=zeitbefund"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=src/modules/datencenter/logic.js:135 | plafond=paie 0 / santé | quoi=VERTRAULICH (au, ma_dokument, lohn) voilées hors domaine | lot=datencenter"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=src/modules/datencenter/domaenen.js:75 | plafond=paie 0 | quoi=le domaine lohn n'est pas nachgeführt | lot=datencenter"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:107 | plafond=lohn 1, ancres paie 2, geld 3, sinon 4 | quoi=zwilling_autonomie_grenze borne la ligne lue par Josan | lot=assistent"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=src/lib/roles.js:1028 | plafond=fil lohn au seul profil lohn | quoi=paie hors dissection | lot=assistent"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": null,
+  "text": "ou=src/modules/stammdaten/austrittLohnGlocke.js:69 | plafond=paie : cloche seule | quoi=aucun calcul ni montant ; clé lohn:austritt_glocke_1130 | lot=stammGemeinsam"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "arbeitsunfall",
+  "text": "id=arbeitsunfall | verdikt=ersetzt | grund=le module arbeitsunfall porte la Meldung et le Verbandbuch/BG-Anzeige ; le pas Lohn (Ausfallzeit) reste titre de paie"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "austritt_lohn",
+  "text": "id=austritt_lohn | verdikt=ausserhalb_D4 | grund=paie : D4 ne voit que le point d'entrée (cloche du départ vers la paie) ; « Lohn — à disséquer après décision de la Chefin »"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "monatsabschluss_lohn",
+  "text": "id=monatsabschluss_lohn | verdikt=ausserhalb_D4 | grund=paie : D4 note les points d'entrée (clôture et réouverture du mois, Abrechnung des Stunden) ; « Lohn — à disséquer après décision de la Chefin »"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "neueinstellung",
+  "text": "id=neueinstellung | verdikt=ersetzt | grund=fiche, invitation, Funktionen, Nachweise : stammdaten + verwaltung ; le pas Lohn reste titre de paie"
+ },
+ {
+  "quelle": "D4",
+  "ablauf_oder_id": "vorschuss",
+  "text": "id=vorschuss | verdikt=ersetzt | grund=Antrag et décision dans antraege ; la Verrechnung dans la paie reste « Lohn — à disséquer après décision de la Chefin »"
+ },
+ {
+  "quelle": "D2/ln1.json",
+  "ablauf_oder_id": "ln.postfachKwSchliessen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln1.json",
+  "ablauf_oder_id": "ln.postfachKwOeffnen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln1.json",
+  "ablauf_oder_id": "ln.postfachErwartungBestaetigen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln1.json",
+  "ablauf_oder_id": "ln.postfachErwartungZuruecknehmen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln1.json",
+  "ablauf_oder_id": "ln.postfachAusnahmeSetzen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln1.json",
+  "ablauf_oder_id": "ln.postfachAusnahmeZuruecknehmen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln1.json",
+  "ablauf_oder_id": "ln.postfachPrioritaetSetzen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383 | doutes=Les t"
+ },
+ {
+  "quelle": "D2/ln2.json",
+  "ablauf_oder_id": "ln.lnEinreichen",
+  "text": "doutes=L'écriture du rec vit dans ln/repository.js (lot ln3) : ce geste est décrit ici côté appelant ; ln3 devrait y renvoyer. lohnMonatZu voyage jusqu'à l'écran (hooks.js:120). | id=ln.lnEinreichen | titre_de=Leistungsnachweis hochladen (Mitarbeiter) | fichier_ligne=src/modules/ln/hooks.js:108 | ecran=SakraLnBereich src/modules/ln/components/SakraLnBereich.jsx:37 (useSakraLn) | bouton=« Hochladen"
+ },
+ {
+  "quelle": "D2/ln2.json",
+  "ablauf_oder_id": "ln.lnAkzeptieren",
+  "text": "type=toast | ou=src/modules/ln/hooks.js:352 | quoi=« LN akzeptiert — Haken auf der Baustelle gesetzt ✓ » (+ vermerk Lohnmonat clos)"
+ },
+ {
+  "quelle": "D2/ln2.json",
+  "ablauf_oder_id": "ln.boxManuellZuordnen",
+  "text": "doutes=Domaine « dateien » : le Teamleiter, le Kraftstoff, la Verwaltung, le Lohn peuvent confirmer une période (= acceptation) sauf si ln.box_manuell_nur_ln est AN. Appelé aussi par le Baustellen-Postfach (dateien/components/BaustellenPostfach.jsx:392). | profil=lnb | declencheur=clic | id=ln.boxManuellZuordnen | titre_de=Leistungszeitraum manuell zuordnen | fichier_ligne=src/modules/ln/hooks.js:"
+ },
+ {
+  "quelle": "D2/ln2.json",
+  "ablauf_oder_id": "ln.dateiLoeschen",
+  "text": "doutes=Domaine « dateien », plus large que ln. Appelé aussi par le Baustellen-Postfach (BaustellenPostfach.jsx:1100). | profil=lnb | declencheur=clic | id=ln.dateiLoeschen | titre_de=LN-Datei in den Papierkorb legen (mit Grund) | fichier_ligne=src/modules/ln/hooks.js:925 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:227 | bouton=🗑 + Grund (frage) | droit=src/modules/ln/ma"
+ },
+ {
+  "quelle": "D2/ln2.json",
+  "ablauf_oder_id": "ln.lnAusDatencenterZuordnen",
+  "text": "profil=lnb | declencheur=clic | id=ln.lnAusDatencenterZuordnen | titre_de=LN aus dem Datencenter einer Box zuordnen | fichier_ligne=src/modules/ln/hooks.js:770 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:1014 | bouton=Datencenter-Auswahl « Zuordnen » | droit=src/modules/ln/managementRepository.js:1295 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, ch"
+ },
+ {
+  "quelle": "D2/ln2.json",
+  "ablauf_oder_id": "ln.lnSelbstHochladen",
+  "text": "profil=lnb | declencheur=clic | id=ln.lnSelbstHochladen | titre_de=LN selbst hochladen (LN-Management, Quelle c) | fichier_ligne=src/modules/ln/hooks.js:805 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:545 (onFilePicked) | bouton=« 🗂 LN selbst hochladen » | droit=src/modules/ln/managementRepository.js:1295 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master"
+ },
+ {
+  "quelle": "D2/ln2.json",
+  "ablauf_oder_id": null,
+  "text": "raison=abschlussRepository.istGeschlossen : lecture du mois clos (Lohnmonat) pour noter « keine Lohnwirkung »"
+ },
+ {
+  "quelle": "D2/ln2.json",
+  "ablauf_oder_id": null,
+  "text": "was=Lohnmonat clos : toujours noté « keine Lohnwirkung », jamais refusé (le LN ne touche pas la paie) | beleg=src/modules/ln/lnMonatSperre.js:33-47"
+ },
+ {
+  "quelle": "D2/ln3.json",
+  "ablauf_oder_id": "ln.lnEinreichen",
+  "text": "doutes=L'écriture du rec vit dans ln/repository.js (lot ln3) : ce geste est décrit ici côté appelant ; ln3 devrait y renvoyer. lohnMonatZu voyage jusqu'à l'écran (hooks.js:120). — Écriture côté ln3 : rec v1 hochgeladen (repository.js:165), RPC ln_einreichen en mode dual (repository.js:246), cloche wichtig ln_eingereicht/ln_korrigiert à dispo:lnb (meldeEingereicht repository.js:400), Verlauf via sp"
+ },
+ {
+  "quelle": "D2/ln3.json",
+  "ablauf_oder_id": "ln.postfachKwSchliessen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln3.json",
+  "ablauf_oder_id": "ln.postfachKwOeffnen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln3.json",
+  "ablauf_oder_id": "ln.postfachErwartungBestaetigen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln3.json",
+  "ablauf_oder_id": "ln.postfachErwartungZuruecknehmen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln3.json",
+  "ablauf_oder_id": "ln.postfachAusnahmeSetzen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln3.json",
+  "ablauf_oder_id": "ln.postfachAusnahmeZuruecknehmen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:1035 (onglet Deckung ; LnManagementView.jsx:716, Baustellen-Postfach encastré) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/module"
+ },
+ {
+  "quelle": "D2/ln3.json",
+  "ablauf_oder_id": "ln.postfachPrioritaetSetzen",
+  "text": "ecran=LnPostfach src/modules/ln/components/LnPostfach.jsx:614 (ligne d'un dossier, onglet Zu tun) | declencheur=clic | profil=lnb | droit=src/modules/ln/postfachRepository.js:489 torWache('dateien') → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde écran postfachRechte src/modules/ln/postfachFile.js:383 | doutes=Les t"
+ },
+ {
+  "quelle": "D2/projekte1.json",
+  "ablauf_oder_id": "projekte.lnVersandAbsenderAendern",
+  "text": "art=db | was=absence de la personne titulaire de l'adresse | brancher=Lohn — à disséquer après décision de la Chefin (Abwesenheiten = domaine paie, non lu)"
+ },
+ {
+  "quelle": "D2/projekte1.json",
+  "ablauf_oder_id": "projekte.lnVersandAbsenderAendern",
+  "text": "akteur=cron | schwelle=absence enregistrée couvrant le prochain Termin | sichtbar=case abwesend cochée + Verlauf | zurueck=décocher | brancher=dépend du lot Lohn"
+ },
+ {
+  "quelle": "D2/projekte1.json",
+  "ablauf_oder_id": "projekte.kontrolleErfassungSpeichern",
+  "text": "id=projekte.kontrolleErfassungSpeichern | titre_de=Kontrollbogen in der App ausfüllen und speichern (Mängel → Nichtkonformitäten) | fichier_ligne=src/modules/projekte/kontrolleErfassungSpeichern.js:35 | ecran=KontrolleErfassung src/modules/projekte/components/KontrolleErfassung.jsx:226 | bouton=« Erfassung speichern » / choix « In der App ausfüllen » | declencheur=clic | profil=qm | droit=src/modu"
+ },
+ {
+  "quelle": "D2/projekte2.json",
+  "ablauf_oder_id": "projekte.mehrleistungMelden",
+  "text": "akteur=autopilot | schwelle=fund sicherheit « gemessen » ET lohntSich (≥ 50 €, nachtrag.js:40) ou heures funktion_fremd > 0 ; aucune Mehrleistung gemeldet ouverte pour le même projet/fonction (clientRequestId déterministe) | sichtbar=Mehrleistung « gemeldet » marquée auto + cloche mehrleistung_gemeldet au projektmanager | zurueck=aucun retrait prévu (porte d'ajout seule) — brancher un statut « ver"
+ },
+ {
+  "quelle": "D2/tagesbericht2.json",
+  "ablauf_oder_id": "tagesbericht.stufe3VorschlagUebernehmen",
+  "text": "art=db | was=lignes de Stufe < 3 qui ne sont ni Lohn, ni Geld/Kunde, ni neu (calculées par netz_stufe3_vorschlag) | brancher=netz_stufe3_vorschlag lu par le tick : cloche Leitung quand anzahl > 0"
+ },
+ {
+  "quelle": "D2/tagesbericht2.json",
+  "ablauf_oder_id": null,
+  "text": "was=Steuerung : jamais 2/3 offert à un élément protégé (« max. Stufe 1 (Schutz) », « Lohn: Stufe 0 ») | beleg=src/modules/tagesbericht/components/NetzSteuerung.jsx:261"
+ },
+ {
+  "quelle": "D2/tagesbericht2.json",
+  "ablauf_oder_id": null,
+  "text": "was=Verbindung : au plus « Vorschlagen », plafond 0 sans Ja (Lohn bleibt aus) | beleg=src/modules/tagesbericht/components/NetzVerbindungen.jsx:7"
+ },
+ {
+  "quelle": "D2/tagesbericht2.json",
+  "ablauf_oder_id": null,
+  "text": "was=Stufe 3 proposée pour tout SAUF Lohn, Geld/Kunde et « neu » ; la liste est recalculée au serveur à l'Übernehmen | beleg=supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:6"
+ },
+ {
+  "quelle": "D2/tagesbericht2.json",
+  "ablauf_oder_id": "tagesbericht.netzVerbindungEntscheiden",
+  "text": "akteur=autopilot | schwelle=Verbindung dont le plafond ≥ 1 et dont la condition (wenn) a été vraie ≥ 3 fois en 4 semaines sans erreur → « ja » (Vorschlagen seulement) ; jamais si plafond 0 (Lohn) | sichtbar=Stand « erlaubt » + cloche Leitung | zurueck=« Zurücknehmen » (offen) ou « Nein » | brancher=compteur de conditions vraies par Verbindung"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/lib/zwilling/machbarkeit.js:78 Import netMinutes/statusWirkung aus src/lib/lohn.js (Stunden fuer Erloes, dayStatus zaehlt)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/lib/zwilling/machbarkeit.js:568 statusWirkung(dayStatus).zaehlt filtert Materialverlauf."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/lib/zwilling/machbarkeit.js:762 netMinutes fuer Erloesstunden."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/lib/zwilling/machbarkeit.js:75 Import weekEinsaetze/geplanteSchicht/emptyBlock aus src/lib/woche.js (Sperrdatei)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/lib/erfahrung/lesen.js:32 Import zusatzNormalisieren aus src/lib/woche.js (Sperrdatei)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/lib/ketten/planErsatz.js:143 Ersatz wird in abgerechnet/abMaId geschrieben - das Feld, das die Abrechnung (effektiveZelle) vorrangig liest."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/lib/zwilling/drahtVorschlaege.js:71 S47 kalender:monatlich -> monatsabschluss_lohn ohne Schutz (Entscheid 30.11), Stufe 1."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/lib/zwilling/katalog.js:153 SCHUTZ_ABLAUF/SCHUTZ_FUNKTION paie fuer monatsabschluss_lohn, urlaub_antrag, personal_lohn."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/diagnose/components/DiagnoseView.jsx:704 Knopf 'Stammdaten und Loehne abgleichen' ruft stammdatenAbgleichen aus lib/lohnsaetze.js (KV -> Tabellen)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/diagnose/components/SystemLupe.jsx:120 Anzeige der Sentinelle-Konstate lohn_cent mit Differenz, Brutto und Summe DATEV"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/diagnose/logic.js:214 centSumme der Lohn-Cent-Abweichungen fuer die Diagnose"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/diagnose/components/DiagnoseView.jsx:905 Wiederherstellung des Stands vor Wiedereroeffnung eines Lohnmonats (Monatsabschluss)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/diagnose/components/DiagnoseView.jsx:1091 Werksreset oeffnet geschlossene Monate (state:monatsabschluss) wieder"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/lib/zwilling/netzLauf.js:138 urlaubStornoBezug: Urlaubs-Storno-Glocke beendet Antrag-Ablauf (Objektkennung, kein Lohninhalt)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/lib/zwilling/reglerSimulation.js:965 lohnGezaehlt: Lohnzeilen des Verlaufs nur als Anzahl"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/diagnose/wiederherstellungRueckfrage.js:49 Backup-Wiederherstellung oeffnet geschlossene Monate und nimmt Lohnfreigaben zurueck (monateWiederOeffnenBestaetigen, Zeilen 49-56)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/erfahrung/lageQuellen.js:31 Import blockHatEinsatz aus lib/woche.js (gesperrte Datei) fuer baustellenDerWoche."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingMa/quellen.js:15 Import weekEinsaetze aus lib/woche.js (Schichten, Ist fehlt)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/conceptReste/plan.js:7 Import weekEinsaetze/geplanteSchicht aus lib/woche.js für planSchichten."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/conceptReste/vorplan.js:18 Import weekEinsaetze aus lib/woche.js für den Vorplan."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/conceptReste/premium.js:14 Import weekEinsaetze/sakraOf aus lib/woche.js."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingMa/quellen.js:200 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingMa/quellen.js:144 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx:95 Import weekEinsaetze aus lib/woche.js (Lohn-geschützt)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/kettePremium/lnFakten.js:17 Import weekEinsaetze/geplanteSchicht aus lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/kettePremium/lvBeobachter.js:21 Import weekEinsaetze aus lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/kettePremium/vertrag.js:16 Import weekEinsaetze aus lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/kettePremium/wahrheit.js:23 Import weekEinsaetze/geplanteSchicht/NICHT_DURCHGEFUEHRT aus lib/woche.js; Glied 6 liest Zeitbefund-Status (wahrheit.js:69)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/leitstand/kette.js:21 Import weekEinsaetze/geplanteSchicht aus lib/woche.js; Glied 6 Freigabe-Status aus state:ist"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/leitstand/laden.js:113 Lesen von state:ist und state:monatsabschluss (auf Status reduziert)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/leitstand/laden.js:181 Vorschuss-Anträge für Profil lohn/chefin gelesen, Betrag entfernt (ohneBetrag)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/leitstandPremium/chiffresLage1215.js:9 Import weekEinsaetze aus lib/woche.js (Lohn-Bereich, nicht geoeffnet)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/q2/abwesenheitPrognose.js:14 Import weekEinsaetze/geplanteSchicht aus lib/woche.js."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/q2/aushangRisiko.js:10 Import weekEinsaetze/geplanteSchicht aus lib/woche.js."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:37 GLIED_VIEW 6 -> 'lohnmonat': gliedHebel kann den Hebel 'Ist-Zeit Freigeben' des Lohn-Profils ueber 'Hebel starten' zum Lohnmonat oeffnen (Glied 6 nicht ausgeschlossen)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/premium/hebelKlick.js:27 Hebel 33e0ec36bd und 0b216c7c90 oeffnen die Ansicht 'lohn' (nur Navigation)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/q1Konzept/aktoren.js:40 HEBEL_GESTE biegt lohn 'Urlaubskonto pruefen' auf 0b216c7c90 (Urlaubsanspruch-Kuerzung) um; ZIEL_HEBEL lohn:* (Monat schliessen, Vorschuss vom Lohn abziehen) Z. 72-75."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/q2/abschlussHindernisse.js:18 Monatsabschluss-Pruefung: Punkte ohne Ansicht werden der Ansicht 'lohn' zugeordnet; AbschlussHindernisse.jsx zeigt den Block im Abschluss."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/leitstand/ziele.js:211 Quelle vorschuss liest Vorschuss-Antraege (nur Status/Datum, Betrag nie) fuer lohn:vorschuss_2t."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/q3/abdeckung.js:13 Import weekEinsaetze/geplanteSchicht aus lib/woche.js (Paie-Perimeter, nicht geöffnet)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/q3/schichtLv.js:13 Import weekEinsaetze aus lib/woche.js."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/r36/bilanzGemessen.js:17 Import weekEinsaetze aus lib/woche.js für Einsätze je sid."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/r36/bilanzGemessen.js:57 Ist-Datensatz mit abrechnung wird als nur_lohn markiert und nicht gezählt."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/raccord7/stimme.js:22 Import weekEinsaetze aus lib/woche.js für einsaetzeImZeitraum."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx:18 Import nextShifts aus lib/woche.js für die nächste Schicht."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/q6/HebelRejeu.jsx:27 hebelRejeu kann offene Vorschuss-Anträge messen (nur GF/Lohnbüro, Grund nur_traeger)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:45 Fehlergrund Vorschuss-Anträge nur für GF/Lohnbüro im Einstellungs-Szenario."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/raccord7/stimme.js:88 Mitarbeiter-Band schließt Fäden vorschuss, kf-abzug, bussgeld, mat-verlust aus."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/stundenKette.js:22 Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/AppZwilling.jsx:12 Import weekIndexForDate aus src/lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx:9 Import allEinsaetze aus src/lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/GeldZwilling.jsx:9 Import allEinsaetze aus src/lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/PersonalZwilling.jsx:12 Import weekEinsaetze aus src/lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/UnterkunftZwilling.jsx:7 Import weekEinsaetze aus src/lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/appZwilling.js:19 Import zusatzZusammenfassen/weekEinsaetze aus src/lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:24 Import weekEinsaetze/NICHT_DURCHGEFUEHRT aus src/lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/aushangVorSchicht.js:17 Import nextShifts aus src/lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/dispoNachStunden.js:17 Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/AushangVorSchicht.jsx:14 Import isSakraFn aus src/lib/lohn.js"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:151 istMinuten liest r.abrechnung.minuten (Abrechnung des Lohn-Managers) für den Tagesbericht"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/stundenKetteLaden.js:103 Liest state:monatsabschluss (auf Status reduziert) für die Kette der Stunde"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133 Gesammelte Ist-Zeit-Freigabe über onFreigeben (istFreigeben der Zeiterfassung)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/msgsZwilling.js:15 Import weekEinsaetze/geplanteSchicht aus lib/woche.js."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/periodeZwilling.js:10 Import weekEinsaetze aus lib/woche.js."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/planZwilling.js:24 Import weekEinsaetze, geplanteSchicht, zeileUnvollstaendig aus lib/woche.js."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/projekteLvZuordnung.js:21 Import geplanteSchicht aus lib/woche.js."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/projekteZwilling.js:61 Import weekEinsaetze aus lib/woche.js."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/uhrzeitOffen1215.js:11 Import weekEinsaetze aus lib/woche.js."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/uhrzeitOffen1215.js:13 Import statusWirkung aus lib/lohn.js (bezahlt/unbezahlt eines Status)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/planIstAbgleich.js:99 Freigabe-Vorschlag vergleicht ist.abgleich mit istOk (Marke aus abrechnung.js IST_MARKE_OK)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingRegler/verhalten/register.js:144 Lohn-Schirme lohn/lohnauto/lohnmonat/loehne nur mit Verhalten 'band'."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "src/modules/zwillingZustand/assistenten.js:389 lohnPruefKonstate (Lohn-Prüfassistent) nicht angeschlossen."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/functions/backfill/index.ts:785 Backfill Phase 2b fügt ma_konto_bewegungen (Aufrechnung/Lohnabzug) ein, ausser bei edge_backfill_streng."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/functions/admin-accounts/index.ts:296 Passwort von Lohn-Konten nur mit rechte.write (Schalter admin.passwort_nur_rechte)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:22 Serverquelle des Kraftstoff-Schätzwächters importiert normSd aus src/lib/lohn.js (Stammdaten-Normalisierung)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:21 Serverquelle importiert unpackWeek aus src/lib/woche.js (gesperrter Pfad laut Brief)."
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/migrations/20261202000400_netz_perf_lauf.sql:181 netz_motor_schutz(...)='paie' schließt Lohn-Schritte vom Netz-Motor aus"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:186 tagesbericht_vorrat_ist_lohn(typ) prüft Lohn-Familien (Ausschluss aus der Ruhe-Regel)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:405 tagesbericht_vorrat_ist_lohn(typ) im Material-Ruhe-Calcul"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:131 _au_fehlt_soll liefert die AU-fehlt-Empfänger; laut Funktionskommentar Eskalation an Verwaltung und Lohn"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36 Cron au-fehlt-server (Krankmeldung/AU, Nähe zur Lohnabrechnung)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:63 Taegliche Sicherung nimmt lohn_freigaben immer mit (auch ueber Budget)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:232 Wiederherstellung meldet zurueckgenommene Lohnfreigaben und verlangt Bestaetigung (wiederherstellung_pruefen)"
+ },
+ {
+  "quelle": "D5bis",
+  "ablauf_oder_id": null,
+  "text": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:271 Wiederherstellung spielt buero_monatsabschluss und lohn_freigaben zuletzt ein"
+ }
+]

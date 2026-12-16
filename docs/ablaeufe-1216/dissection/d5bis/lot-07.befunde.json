@@ -1,0 +1,998 @@
+{
+ "lot": 7,
+ "ablaeufe": [
+  {
+   "id": "D5.zwillingRegler.planGesendetNachziehen",
+   "titel_de": "Plan gesendet: Module neu lesen, Mitgezogen-Karte und LV-Glocke an den Projektmanager",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Erfolgreiches „Plan an alle senden“ im Wochenplan (PlanSendenKnopf ruft sendungMelden und planGesendetMelden nach ok === true).",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/q3/mitgezogenStand.js:19 (sendungMelden, nur Schalter zwilling:q3_konzept_1213)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "Sendung im Speicher (useSendung) + Query-Invalidierung",
+    "beleg": "src/modules/zwillingRegler/q3/mitgezogenStand.js:22"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "q3.vorschlaegeNachziehen",
+     "titel_de": "Vorschläge von Fahrgemeinschaft, Unterkunft, Material, Kraftstoff und Fuhrpark neu lesen lassen",
+     "beleg": "src/modules/zwillingRegler/q3/nachziehen.js:23",
+     "schreibt": "nur Query-Cache (invalidateQueries), keine Tabelle",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+     "schirm": "src/modules/zwillingRegler/q3/Mitgezogen.jsx:55",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Stufe gelesen; die Invalidierung läuft immer (nur Schalter q3).",
+      "2": "Regler ohne Wirkung: keine Stufe gelesen; die Invalidierung läuft immer (nur Schalter q3).",
+      "3": "Regler ohne Wirkung: keine Stufe gelesen; die Invalidierung läuft immer (nur Schalter q3).",
+      "4": "Selbst in Grenzen: invalidiert nach jeder Sendung automatisch die fünf Query-Wurzeln, ohne Rückfrage.",
+      "5": "Regler ohne Wirkung: keine Stufe gelesen; die Invalidierung läuft immer (nur Schalter q3)."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/modules/zwillingRegler/q3/nachziehen.js:27",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q3/nachziehen.js:24"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "q5t7.planLvMelden",
+     "titel_de": "Glocke je Baustelle an dispo:projektmanager: geplante Stunden gegen LV-Rest je Position",
+     "beleg": "src/modules/zwillingRegler/q5t7/planLv.js:112",
+     "schreibt": "Benachrichtigungen (notificationsRepository.sendeAlle, Typ plan_lv)",
+     "profil": "einsatzleiter",
+     "auch": [
+      "projektmanager"
+     ],
+     "rechtZeile": "src/modules/notifications/repository.js:353",
+     "schirm": null,
+     "stufen": {
+      "1": "Informieren: sendet nach jeder Sendung eine Glocke (Priorität wichtig bei Unterdeckung) — keine Entscheidung.",
+      "2": "Regler ohne Wirkung: keine Autonomiestufe gelesen; nur Schalter zwilling:q5_t7_1213.",
+      "3": "Regler ohne Wirkung: keine Autonomiestufe gelesen; nur Schalter zwilling:q5_t7_1213.",
+      "4": "Regler ohne Wirkung: keine Autonomiestufe gelesen; nur Schalter zwilling:q5_t7_1213.",
+      "5": "Regler ohne Wirkung: keine Autonomiestufe gelesen; nur Schalter zwilling:q5_t7_1213."
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/q5t7/planLv.js:119",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q5t7/planLv.js:113"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Karte „Mit dem Plan mitgezogen“ zeigt offene Module",
+    "beleg": "src/modules/zwillingRegler/q3/Mitgezogen.jsx:70"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Unterkunft-/Fahrgemeinschaft-Abläufe (unterkunft_einzug, fahrgemeinschaft_ausfall)",
+     "anschluss_de": "Offene Module der Mitgezogen-Karte (Bett fehlt, Fahrt neu ordnen) als Signal für den jeweiligen Ablauf auslösen statt nur anzeigen."
+    },
+    {
+     "nach": "D5 Projekt-Controlling",
+     "anschluss_de": "Glocke plan_lv mit Priorität wichtig als Ereignis für projekt_controlling verwenden."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zwillingRegler.ereignisStartAnzeige",
+   "titel_de": "Vom Ereignis gestartet: Ereignis legt Ablauf-Vorschlag an, Netz startet je nach Stufe oder wartet auf Ja",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ereignis im Journal: neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ausfall (Schicht ohne Besetzung), ln_abgelehnt.",
+    "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:34"
+   },
+   "erkennung": {
+    "heute": "serverseitig, Migration 20261213661000_n3_ereignis_start.sql (nicht in Lot 07 gelesen); Client liest nur n3_ereignis_starts_lesen",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "Netz-Vorschlag des Ablaufs (starten/melden)",
+    "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:61"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "n3.ereignisStartsLesen",
+     "titel_de": "Gestartete bzw. wartende Abläufe anzeigen (GF, Admin, Einsatzleitung)",
+     "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:25",
+     "schreibt": "nichts (RPC n3_ereignis_starts_lesen)",
+     "profil": "chefin",
+     "auch": [
+      "master",
+      "einsatzleiter"
+     ],
+     "rechtZeile": "supabase/migrations/20261213661000_n3_ereignis_start.sql:163",
+     "schirm": "src/modules/zwillingRegler/q2rest/EreignisStartKarte.jsx:40",
+     "stufen": {
+      "1": "Regler ohne Wirkung: Client in Lot 07 zeigt nur an; Stufe 0 (Lohn, Abwesenheit) startet laut Anzeige nie von selbst.",
+      "2": "Regler ohne Wirkung: Client zeigt „Wartet auf Ja“; Ausführung serverseitig, nicht in Lot 07.",
+      "3": "Regler ohne Wirkung: „Mit Ja bestätigt“ wird nur angezeigt; das Ja geschieht im Reiter Abläufe.",
+      "4": "Regler ohne Wirkung: „Gestartet — der Träger ist benachrichtigt“ wird nur angezeigt; Start serverseitig.",
+      "5": "Regler ohne Wirkung: keine Lern-Stufe im Code."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "ablauf",
+      "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:53"
+     },
+     "schutz": "S7.ereignisStartStufe0"
+    }
+   ],
+   "endSignal": {
+    "name": "Ablauf gestartet (erster Schritt geöffnet)",
+    "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:49"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Katalog-Abläufe neue_baustelle, baustellenende, nachweis_ablauf, abwesenheit_ersatz",
+     "anschluss_de": "Serverseitigen Start mit der Katalog-Stufe (zwilling_autonomie_setzen) statt nur Netz-Stufe koppeln, damit ein Regler gilt."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "eigen",
+    "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:53"
+   },
+   "katalog_alt": [
+    "neue_baustelle",
+    "baustellenende",
+    "nachweis_ablauf",
+    "abwesenheit_ersatz"
+   ]
+  },
+  {
+   "id": "D5.zwillingRegler.szenarioImPlanUebernehmen",
+   "titel_de": "Szenario Personal-/Baustellen-Ausfall durchspielen, als Entwurf speichern, nach Rückfrage im Wochenplan anwenden",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Leitung spielt im Reiter Vergleich einen Ausfall durch und speichert „A/B als Entwurf“.",
+    "beleg": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:230"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Kein Ereignis startet das Szenario; ein echter Ausfall (ausfall-Fakt) könnte das Szenario vorbelegen."
+   },
+   "signal": {
+    "name": "Szenario-Entwurf (zwilling_szenario_speichern)",
+    "beleg": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:240"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "regler.szenarioSpeichern",
+     "titel_de": "Entwurf mit exakten Zellen-Aktionen speichern",
+     "beleg": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:240",
+     "schreibt": "RPC zwilling_szenario_speichern + Verlauf",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361",
+     "schirm": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:293",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Stufe gelesen; Speichern ist immer menschlich.",
+      "2": "Vorschlagen: Durchspielen ändert nichts, Entwurf wird nur auf Knopfdruck der Leitung gespeichert.",
+      "3": "Regler ohne Wirkung: keine Stufe gelesen; Speichern ist immer menschlich.",
+      "4": "Regler ohne Wirkung: keine Stufe gelesen; Speichern ist immer menschlich.",
+      "5": "Regler ohne Wirkung: keine Stufe gelesen; Speichern ist immer menschlich."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:240",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:229"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "regler.szenarioUebernehmen",
+     "titel_de": "Rückfrage (bestaetigt false), dann Ja (bestaetigt true); Server prüft Planänderung",
+     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92",
+     "schreibt": "RPC zwilling_szenario_uebernehmen + Verlauf",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
+     "schirm": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:231",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Stufe gelesen; immer Rückfrage plus Ja.",
+      "2": "Regler ohne Wirkung: keine Stufe gelesen; immer Rückfrage plus Ja.",
+      "3": "Nach Ja ausführen: erst Rückfrage, dann Ja der Leitung.",
+      "4": "Regler ohne Wirkung: keine Stufe gelesen; immer Rückfrage plus Ja.",
+      "5": "Regler ohne Wirkung: keine Stufe gelesen; immer Rückfrage plus Ja."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:79"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "q6.aktionenAnwenden",
+     "titel_de": "Personen aus Zellen nehmen (ausfall_personal) bzw. Zellen leeren (plan_baustelle) im Wochenplan",
+     "beleg": "src/modules/zwillingRegler/q6/planUebernehmen.js:35",
+     "schreibt": "Wochenplan über planungRepository.writeWeekZusammengefuehrt (ausServer-Merge)",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "src/data/repositories/planung.js:937",
+     "schirm": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:103",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "2": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "3": "Nach Ja ausführen: schreibt die vom Server gelieferten Aktionen direkt nach dem Ja.",
+      "4": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "5": "Regler ohne Wirkung: keine Stufe gelesen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:103",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q6/planUebernehmen.js:30"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 4,
+     "geste": "regler.szenarioAngewendet",
+     "titel_de": "Anzahl angewendeter/abgelehnter Zellen dem Server melden",
+     "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
+     "schreibt": "RPC zwilling_szenario_angewendet",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "2": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "3": "Nach Ja ausführen: Quittung direkt nach Anwendung.",
+      "4": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "5": "Regler ohne Wirkung: keine Stufe gelesen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Meldung „Im Plan übernommen: n Schichten“",
+    "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:106"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Ersatzsuche (ErsatzOptionen, zwilling_ersatz_offene)",
+     "anschluss_de": "Nach ausfall_personal entstehen offene Bedarfe; die drei Ersatzoptionen sollten automatisch für diese Zellen gerechnet werden."
+    },
+    {
+     "nach": "Plan senden (D5.zwillingRegler.planGesendetNachziehen)",
+     "anschluss_de": "Geänderte Woche als „neu zu senden“ markieren."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zwillingRegler.fgSzenarioUebernehmen",
+   "titel_de": "Fahrgemeinschaft-Szenario A–D als Vorschläge übernehmen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Leitung wählt unter den Szenarien A–D der Fahrgemeinschaft „Szenario X …“.",
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:63"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Kein Ereignis (z. B. Planänderung) stößt den Szenariovergleich an."
+   },
+   "signal": {
+    "name": "Szenario-Entwurf art fahrgemeinschaft mit Gruppensignatur",
+    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:47"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "q6.fgFragen",
+     "titel_de": "Szenario speichern und Rückfrage holen",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
+     "schreibt": "RPC zwilling_szenario_speichern + zwilling_szenario_uebernehmen(false)",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
+     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "2": "Vorschlagen: legt Entwurf an und zeigt Rückfrage.",
+      "3": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "4": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "5": "Regler ohne Wirkung: keine Stufe gelesen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:24"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "fahrgemeinschaft.vorschlaegeSpeichern",
+     "titel_de": "Nach Ja: Analyse wiederholen, bei gleicher Signatur Vorschläge des Tages ersetzen",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+     "schreibt": "fgVorschlagRepository.speichern (Fahrgemeinschaft-Vorschläge) + zwilling_szenario_angewendet",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:699",
+     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "2": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "3": "Nach Ja ausführen: schreibt Vorschläge; Bestätigen bleibt im Modul.",
+      "4": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "5": "Regler ohne Wirkung: keine Stufe gelesen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:58"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Meldung „Szenario X übernommen: n Vorschläge“",
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:50"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Fahrgemeinschaft-Bestätigung",
+     "anschluss_de": "Nach Speichern die Betroffenen über den bestehenden Bestätigen-Schritt benachrichtigen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zwillingRegler.ausfallVertretungRegeln",
+   "titel_de": "Was wäre wenn „Funktion fällt aus“: Entscheidung festhalten und zum Reiter Vertretung",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Gültiges Ergebnis der Simulation „Jemand fällt aus“ im NetzCockpit, Knopf „Vertretung dafür regeln …“.",
+    "beleg": "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:59"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Abwesenheit eines Funktionsträgers (Ereignis) startet die Simulation nicht."
+   },
+   "signal": {
+    "name": "Szenario art ablauf_ausfall",
+    "beleg": "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "q6.ausfallUebernehmen",
+     "titel_de": "Entwurf speichern, Rückfrage, Ja, dann Reiter Vertretung öffnen",
+     "beleg": "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
+     "schreibt": "RPC zwilling_szenario_speichern / zwilling_szenario_uebernehmen; keine Vertretung",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
+     "schirm": "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:64",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "2": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "3": "Nach Ja ausführen: nach Ja wird nur der Reiter Vertretung geöffnet; Mensch trägt ein.",
+      "4": "Regler ohne Wirkung: keine Stufe gelesen.",
+      "5": "Regler ohne Wirkung: keine Stufe gelesen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:49",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:23"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Ereignis zwilling:netz_reiter (Reiter Vertretung)",
+    "beleg": "src/modules/zwillingRegler/q6/netzReiter.js:30"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Vertretung setzen (vertretungSetzen)",
+     "anschluss_de": "Vorschlag der Vertretung aus Engpass je Träger vorbelegen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zwillingRegler.schwellenLernen",
+   "titel_de": "Schwellen lernen: Frist- und Soll-Vorschläge aus dem gemessenen Verlauf",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Öffnen des Regler-Reiters Schwellen (Lesen von zwilling_regler_ziel je Modell).",
+    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:75"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Kein Cron rechnet die Vorschläge; nur beim Öffnen des Reiters."
+   },
+   "signal": {
+    "name": "Vorschlagsliste schwellenVorschlaege",
+    "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:104"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "regler.schwelleUebernehmen",
+     "titel_de": "Vorgeschlagene Frist bzw. Soll übernehmen",
+     "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:126",
+     "schreibt": "RPC zwilling_frist_setzen bzw. zwilling_regler_soll_setzen + Verlauf",
+     "profil": "chefin",
+     "auch": [
+      "master"
+     ],
+     "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361",
+     "schirm": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:58",
+     "stufen": {
+      "1": "Regler ohne Wirkung: Stufe 5 „Lernt selbst“ wird hier nie gelesen; nichts wird ohne Knopf übernommen.",
+      "2": "Vorschlagen: nur Vorschlag; Übernehmen per Knopf der Leitung.",
+      "3": "Regler ohne Wirkung: Stufe 5 „Lernt selbst“ wird hier nie gelesen; nichts wird ohne Knopf übernommen.",
+      "4": "Regler ohne Wirkung: Stufe 5 „Lernt selbst“ wird hier nie gelesen; nichts wird ohne Knopf übernommen.",
+      "5": "Regler ohne Wirkung: Stufe 5 „Lernt selbst“ wird hier nie gelesen; nichts wird ohne Knopf übernommen."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:88",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:67"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Meldung „Übernommen — der neue Wert gilt ab jetzt“",
+    "beleg": "src/modules/zwillingRegler/q2rest/SchwellenVorschlaege.jsx:89"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Stufe 5 (stufe5-Modul)",
+     "anschluss_de": "Bei Zeilen auf Stufe 5 sichere Vorschläge innerhalb der Grenzen selbst übernehmen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zwillingRegler.monatsSollLernen",
+   "titel_de": "Monatsschleife: Prognose gegen Ist, korrigierte Schwelle, Vorschlag neues Gesamt-Soll",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Öffnen des Leitstands mit Karte Monat/Soll-Kaskade (keine Monatsfrist, kein Cron).",
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:167"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Monatsende als frist_cron fehlt; die Schleife rechnet nur beim Anzeigen."
+   },
+   "signal": {
+    "name": "monatsLernen().vorschlag",
+    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "leitstand.gesamtSollSetzen",
+     "titel_de": "Vorgeschlagenes Gesamt-Soll übernehmen",
+     "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
+     "schreibt": "RPC zwilling_leitstand_soll_setzen (ziel gesamt)",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:138",
+     "schirm": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:153",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Stufe gelesen; fest auf Vorschlag.",
+      "2": "Vorschlagen: Vorschlag erstes/anziehen/zurücknehmen, Übernahme nur per Knopf wenn darf.",
+      "3": "Regler ohne Wirkung: keine Stufe gelesen; fest auf Vorschlag.",
+      "4": "Regler ohne Wirkung: keine Stufe gelesen; fest auf Vorschlag.",
+      "5": "Regler ohne Wirkung: keine Stufe gelesen; fest auf Vorschlag."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:152"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Meldung „Gesamt-Soll gespeichert“",
+    "beleg": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:86"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Cron Monatsabschluss",
+     "anschluss_de": "Am Monatsende Vorschlag als Fakt in die Schlange stellen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zwillingRegler.prognoseFotoMerken",
+   "titel_de": "Tägliches Prognosefoto (Deckung, Abwesenheit) speichern und mit Ist vergleichen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Erstes Öffnen des Vorausblicks am Berliner Tag (Merker im Modul und localStorage).",
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:46"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:23 (schonGemerkt)",
+    "fehlt_de": "Ein täglicher Cron fehlt: ohne Besuch des Vorausblicks entsteht kein Foto."
+   },
+   "signal": {
+    "name": "n3_prognose_ist_merken",
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "n3.prognoseIstMerken",
+     "titel_de": "Prognosezeilen künftiger KW je Art speichern",
+     "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54",
+     "schreibt": "RPC n3_prognose_ist_merken",
+     "profil": "chefin",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261213660000_n3_prognose_ist.sql:82",
+     "schirm": "src/modules/zwillingRegler/q2rest/PrognoseIstKarte.jsx:90",
+     "stufen": {
+      "1": "Regler ohne Wirkung: keine Stufe gelesen; nur Schalter n3:q2_reste_1213.",
+      "2": "Regler ohne Wirkung: keine Stufe gelesen; nur Schalter n3:q2_reste_1213.",
+      "3": "Regler ohne Wirkung: keine Stufe gelesen; nur Schalter n3:q2_reste_1213.",
+      "4": "Selbst in Grenzen: speichert ohne Rückfrage einmal pro Tag (Fehler verschluckt).",
+      "5": "Regler ohne Wirkung: keine Stufe gelesen; nur Schalter n3:q2_reste_1213."
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:43"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "Tabelle Prognose gegen Ist",
+    "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:61"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Cron (system)",
+     "anschluss_de": "Foto als frist_cron täglich durch eine Serverfunktion ziehen, unabhängig vom Bildschirm."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "ROW.schwellenStufe5",
+   "art": "nie_gelesen",
+   "regler": "Autonomiestufe 5 „Lernt selbst“ (zwilling_autonomie_setzen)",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:126",
+   "anschluss_de": "Für Zeilen auf Stufe 5 sichere Schwellen innerhalb der Stufe-5-Grenzen selbst setzen; sonst Vorschlag."
+  },
+  {
+   "id": "ROW.monatsLernen",
+   "art": "nie_gelesen",
+   "regler": "Autonomiestufe (Katalog) für Gesamt-Soll",
+   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180",
+   "anschluss_de": "Stufe der Monatsschleife lesen; ab Stufe 4 Vorschlag innerhalb Spanne selbst setzen."
+  },
+  {
+   "id": "ROW.planLvGlocke",
+   "art": "nie_gelesen",
+   "regler": "Autonomiestufe / autopilot_stufen_lesen",
+   "beleg": "src/modules/zwillingRegler/q5t7/planLv.js:112",
+   "anschluss_de": "Stufe lesen: 1 nur Glocke, 2 Vorschlag Nachtrag, höher nicht (Geld)."
+  },
+  {
+   "id": "ROW.nachziehen",
+   "art": "nie_gelesen",
+   "regler": "Autonomiestufe / autopilot_stufen_lesen",
+   "beleg": "src/modules/zwillingRegler/q3/nachziehen.js:23",
+   "anschluss_de": "Regler „Planänderung zieht Module nach“ einführen (Standard heute = automatisch)."
+  },
+  {
+   "id": "ROW.szenarioUebernahme",
+   "art": "nie_gelesen",
+   "regler": "Autonomiestufe der betroffenen Katalogzeile",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:79",
+   "anschluss_de": "Szenario-Übernahme bleibt Stufe 3; Stufe dokumentieren oder lesen."
+  },
+  {
+   "id": "ROW.prognoseFoto",
+   "art": "nie_gelesen",
+   "regler": "keiner (Schalter n3:q2_reste_1213)",
+   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:42",
+   "anschluss_de": "Als Systemaufgabe ohne Stufe in einen Cron verlegen."
+  },
+  {
+   "id": "ROW.einstellenStufe",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Selbstständigkeit im Reiter Einstellen (nur min–max angezeigt)",
+   "beleg": "src/modules/zwillingRegler/q6/Einstellen.jsx:78",
+   "anschluss_de": "Nur Anzeige mit Sprung zum Reiter autonomie — bewusst; kein eigener Regler."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "S7.ereignisStartStufe0",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:53",
+   "text_de": "Stufe 0: Lohn und Abwesenheit starten nie von selbst (Anzeige des Serverzustands).",
+   "als_regler_de": "Regler „Ereignisstart Lohn/Abwesenheit“ mit Deckel 0 (heute fest), sichtbar im Reiter Selbstständigkeit."
+  },
+  {
+   "id": "S7.engpassNieLohn",
+   "art": "garde_vorrang",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/q2rest/engpassFuehrt.js:21",
+   "text_de": "Glied 1 und 6 (Lohn) führen nie; Abläufe zu Abwesenheit, Lohn, Krankheit, Unfall werden nie vorgezogen (HEIKEL, Zeile 22).",
+   "als_regler_de": "Schalter „Engpass-Vorrang für heikle Abläufe“, Standard aus (heute)."
+  },
+  {
+   "id": "S7.autonomieObergrenze",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx:33",
+   "text_de": "Stufenknöpfe über z.grenze (Serverobergrenze, Lohn bei 1) und Stufe 3+ ohne Verlauf sind gesperrt.",
+   "als_regler_de": "Obergrenze je Zeile im Regler sichtbar machen; Standard = heutige Servergrenze."
+  },
+  {
+   "id": "S7.simulatorOhneLohn",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/q6/simAbsicht.js:14",
+   "text_de": "Kein Was-wäre-wenn-Verweis auf Lohnschirmen (m.schutz === lohn).",
+   "als_regler_de": "Fest lassen (Datenschutz), nur dokumentieren."
+  },
+  {
+   "id": "S7.stimmeLohnMarke",
+   "art": "lohn_markierung",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:79",
+   "text_de": "Beste Aktion einer Regel in ZWILLING_GESCHUETZT wird als schutz lohn gekennzeichnet.",
+   "als_regler_de": "Kennzeichnung an den Katalog-Schutz koppeln (katalog.js schutz → Deckel 1)."
+  },
+  {
+   "id": "S7.beobachterOhneLohn",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/q6/beobachter.js:25",
+   "text_de": "Beobachter schätzt nur Glieder 4 und 5; Freigegeben (Lohn) wird nie geschätzt.",
+   "als_regler_de": "Fest (keine Schätzung von Lohn)."
+  },
+  {
+   "id": "S7.verlaufNieVerknuepft",
+   "art": "datenschutz",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/q5t7/gesteObjekt.js:23",
+   "text_de": "Gesten aus Lohn, Personalakte, Zeitbefund, Anträge, Abwesenheit, Unfall, Gesundheit, Chat werden nie mit Objekten verknüpft.",
+   "als_regler_de": "Fest (DSGVO Art. 9), kein Regler."
+  }
+ ],
+ "lohn_einstiege": [
+  {
+   "beleg": "src/modules/zwillingRegler/q3/abdeckung.js:13",
+   "text_de": "Import weekEinsaetze/geplanteSchicht aus lib/woche.js (Paie-Perimeter, nicht geöffnet).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/q3/schichtLv.js:13",
+   "text_de": "Import weekEinsaetze aus lib/woche.js.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/r36/bilanzGemessen.js:17",
+   "text_de": "Import weekEinsaetze aus lib/woche.js für Einsätze je sid.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/r36/bilanzGemessen.js:57",
+   "text_de": "Ist-Datensatz mit abrechnung wird als nur_lohn markiert und nicht gezählt.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:22",
+   "text_de": "Import weekEinsaetze aus lib/woche.js für einsaetzeImZeitraum.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx:18",
+   "text_de": "Import nextShifts aus lib/woche.js für die nächste Schicht.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/q6/HebelRejeu.jsx:27",
+   "text_de": "hebelRejeu kann offene Vorschuss-Anträge messen (nur GF/Lohnbüro, Grund nur_traeger).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:45",
+   "text_de": "Fehlergrund Vorschuss-Anträge nur für GF/Lohnbüro im Einstellungs-Szenario.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/raccord7/stimme.js:88",
+   "text_de": "Mitarbeiter-Band schließt Fäden vorschuss, kf-abzug, bussgeld, mat-verlust aus.",
+   "marke": "Lohn — D-LOHN"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "neue_baustelle",
+   "urteil": "identisch",
+   "durch": "D5.zwillingRegler.ereignisStartAnzeige",
+   "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:35"
+  },
+  {
+   "id": "baustellenende",
+   "urteil": "identisch",
+   "durch": "D5.zwillingRegler.ereignisStartAnzeige",
+   "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:36"
+  },
+  {
+   "id": "nachweis_ablauf",
+   "urteil": "identisch",
+   "durch": "D5.zwillingRegler.ereignisStartAnzeige",
+   "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:38"
+  },
+  {
+   "id": "abwesenheit_ersatz",
+   "urteil": "identisch",
+   "durch": "D5.zwillingRegler.ereignisStartAnzeige",
+   "beleg": "src/modules/zwillingRegler/q2rest/ereignisStart.js:39"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "regler.autonomieSetzen",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx:75",
+   "schreibt": "RPC zwilling_autonomie_setzen + Verlauf zwilling_autonomie",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:362"
+  },
+  {
+   "id": "regler.fristSetzen",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/FristenPremium.jsx:78",
+   "schreibt": "RPC zwilling_frist_setzen + Verlauf",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"
+  },
+  {
+   "id": "regler.schwelleUebernehmen",
+   "beleg": "src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129",
+   "schreibt": "zwilling_frist_setzen bzw. zwilling_regler_soll_setzen",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"
+  },
+  {
+   "id": "leitstand.sollSetzen",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx:100",
+   "schreibt": "RPC zwilling_leitstand_soll_setzen (gesamt); auch TempoKarte.jsx:84, Einstellen.jsx:32, KettenZielBand.jsx:29",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:138"
+  },
+  {
+   "id": "regler.vertretungSetzen",
+   "beleg": "src/modules/zwillingRegler/q6/Einstellen.jsx:55",
+   "schreibt": "vertretungSetzen (Vertretung eines Profils)",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"
+  },
+  {
+   "id": "regler.szenarioSpeichern",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:116",
+   "schreibt": "RPC zwilling_szenario_speichern (Übung/Entwurf); auch VergleichPremium.jsx:240/252, AusfallUebernehmen.jsx:32, fgUebernehmen.js:47",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"
+  },
+  {
+   "id": "regler.szenarioUebernehmen",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:92",
+   "schreibt": "RPC zwilling_szenario_uebernehmen",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180"
+  },
+  {
+   "id": "regler.szenarioAnnehmen",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:210",
+   "schreibt": "RPC zwilling_szenario_annehmen",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"
+  },
+  {
+   "id": "regler.szenarioVerwerfen",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:208",
+   "schreibt": "RPC zwilling_szenario_verwerfen",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213090000_zwilling_regler.sql:361"
+  },
+  {
+   "id": "regler.szenarioAngewendet",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104",
+   "schreibt": "RPC zwilling_szenario_angewendet",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180"
+  },
+  {
+   "id": "q6.aktionenAnwenden",
+   "beleg": "src/modules/zwillingRegler/q6/planUebernehmen.js:35",
+   "schreibt": "Wochenplan (writeWeekZusammengefuehrt): Personen aus Zellen bzw. Zellen leeren",
+   "profil": "chefin",
+   "rechtZeile": "src/data/repositories/planung.js:937"
+  },
+  {
+   "id": "fahrgemeinschaft.vorschlaegeSpeichern",
+   "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+   "schreibt": "fgVorschlagRepository.speichern (Vorschläge eines Tages ersetzt)",
+   "profil": "chefin",
+   "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:699"
+  },
+  {
+   "id": "n3.prognoseIstMerken",
+   "beleg": "src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54",
+   "schreibt": "RPC n3_prognose_ist_merken",
+   "profil": "chefin",
+   "rechtZeile": "supabase/migrations/20261213660000_n3_prognose_ist.sql:82"
+  },
+  {
+   "id": "q5t7.planLvMelden",
+   "beleg": "src/modules/zwillingRegler/q5t7/planLv.js:119",
+   "schreibt": "notificationsRepository.sendeAlle (Glocken plan_lv an dispo:projektmanager)",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/modules/notifications/repository.js:353"
+  }
+ ],
+ "zweifel": [
+  "Profil für Plan senden (einsatzleiter) nicht aus Rechtecode von Lot 07 belegt; PlanSendenKnopf.jsx nicht vollständig gelesen.",
+  "rechtZeile der Szenario-RPCs zeigt auf die Funktionsdefinition (640700:180); der Rechtecheck im Funktionskörper wurde in Lot 07 nicht gelesen.",
+  "Ereignisstart (Migration 20261213661000) wurde nicht gelesen; Zuordnung Ereignis → Katalogmodell (ausfall → abwesenheit_ersatz, aufnahme, ln_abgelehnt) nur aus Anzeigetexten abgeleitet.",
+  "AutonomiePremium zeigt zwei Skalen (Katalogstufe und „Gilt: Stufe … · Netz“ aus useNetzStufen, Zeile 111): welche wirkt, entscheidet Code außerhalb von Lot 07.",
+  "Bei prognoseFotoMerken schreibt jedes Profil, das den Vorausblick öffnet; Profil chefin ist angenommen, Recht der RPC nicht gelesen.",
+  "vertretungSetzen-RPC-Name und Rechtszeile nicht in Lot 07 belegt (laden.js nicht gelesen); darf_regeln als Annäherung."
+ ]
+}

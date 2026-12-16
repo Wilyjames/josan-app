@@ -1,0 +1,646 @@
+{
+  "lot": 2,
+  "ablaeufe": [
+    {
+      "id": "D5.zwilling.netzVorschlagRechnen",
+      "titel_de": "Netz-Durchlauf: Fakten (Glocken, Kalender, Dossiers, D2-Ereignisse, T2-Ketten/Regeln) zu Ablauf-Vorschlaegen verdrahten",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Alle 15 min ruft der Cron die Edge-Funktion netz-vorschlaege; faellige Kalenderkadenzen ab erstem Werktag, neue Glocken, Dossier-Ende/-Schritt und D2-Gruppenfakten werden als Fakten gesammelt",
+        "beleg": "src/lib/zwilling/netzLauf.js:187"
+      },
+      "erkennung": {
+        "heute": "netzLauf() src/lib/zwilling/netzLauf.js:228 (aufgerufen von supabase/functions/netz-vorschlaege/index.ts:101)",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "Fakt <quelle>:<typ> (glocke|kalender|ende|schritt|ereignis|kette|regel)",
+        "beleg": "src/lib/zwilling/netzLauf.js:266"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "netz.vorschlagZeileSchreiben",
+          "titel_de": "Je Fakt und Draht eine Vorschlagszeile (starten/melden/beenden) erzeugen, gedeckelt auf Stufe 1",
+          "beleg": "src/lib/zwilling/netzLauf.js:291",
+          "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben (Tabelle der Netz-Vorschlaege, Edge)",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:101",
+          "schirm": null,
+          "stufen": {
+            "1": "Informieren: melden-Zeile fuer den Schritt, dessen Aufgabe das Signal traegt (Stufe VORSCHLAGEN gesetzt, nichts ausgefuehrt)",
+            "2": "Vorschlagen: starten/beenden-Zeile mit stufe 1; die GF nimmt ueber den bestehenden Start an",
+            "3": "Regler ohne Wirkung: Draht-Stufe 2 (mit Einspruch) wird auf 1 gedeckelt (verdrahtungKern.js:359, netzLauf.js:292); kein Start nach Ja aus diesem Lauf",
+            "4": "Regler ohne Wirkung: Draht-Stufe 3 (automatisch) wird auf 1 gedeckelt; der Netzlauf startet nie selbst",
+            "5": "Regler ohne Wirkung: kein Lernen; Stufenskala des Drahts kennt nur 0-3"
+          },
+          "ausfuehrung": {
+            "1": "src/lib/zwilling/netzLauf.js:289",
+            "2": "src/lib/zwilling/netzLauf.js:292",
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "ablauf",
+            "beleg": "src/lib/zwilling/verdrahtungKern.js:37"
+          },
+          "schutz": "S.verdrahtung.freigegeben_1"
+        }
+      ],
+      "endSignal": {
+        "name": "Dossier vollstaendig erledigt -> Fakt ende:<modell>",
+        "beleg": "src/lib/zwilling/netzLauf.js:217"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Start des Ablaufs durch den Netzmotor (netz_motor_ticken)",
+          "anschluss_de": "Die in tagesbericht_draht_entscheidungen entschiedene Stufe (2/3) bis in den Motor durchreichen statt auf STUFE_FREIGEGEBEN=1 zu deckeln; Deckel als Regler (Default 1) statt Konstante"
+        },
+        {
+          "nach": "Folge-Ablauf ueber ende:/schritt:-Draehte",
+          "anschluss_de": "Verkettung: Fakt ENDE eines Dossiers startet den Folge-Ablauf gemaess Draht, heute nur als Vorschlag"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "eigen",
+        "beleg": "src/lib/zwilling/verdrahtungKern.js:391"
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.autopilotPlanung.tauschImPlanEintragen",
+      "titel_de": "Genehmigter Schichttausch traegt sich ohne zweiten Klick in den Wochenplan ein",
+      "ereignis": {
+        "art": "db_schreiben",
+        "text_de": "Ein Antrag typ tausch wechselt auf status genehmigt (Entscheidung der Disposition bleibt menschlich)",
+        "beleg": "src/modules/autopilotPlanung/tauschAuto.js:29"
+      },
+      "erkennung": {
+        "heute": "useTauschAutoUmsetzen src/modules/autopilotPlanung/tauschAuto.js:56 (Hook im Antragsbereich, nur im offenen Browser der Disposition)",
+        "fehlt_de": "Serverseitige Erkennung (Trigger/Cron auf genehmigte Tausch-Antraege) fehlt; heute nur wenn der Antrag im Browser angezeigt wird, eine Versuch je Sitzung"
+      },
+      "signal": {
+        "name": null,
+        "beleg": null
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "planung.tauschUmsetzen",
+          "titel_de": "Tausch im Plan eintragen (gleicher Weg wie der Knopf, alle Garde-Pruefungen)",
+          "beleg": "src/modules/autopilotPlanung/tauschAuto.js:49",
+          "schreibt": "Wochenplan (sa.tauschUmsetzen -> tauschAnwenden des Hosts)",
+          "profil": "disposition",
+          "auch": [],
+          "rechtZeile": "src/modules/autopilotPlanung/tauschAuto.js:58",
+          "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:99",
+          "stufen": {
+            "1": "Regler ohne Wirkung: keine eigene Information; der Knopf von gestern bleibt",
+            "2": "Regler ohne Wirkung: kein Vorschlag erzeugt; autopilotPlanungAn(noetig 2) wird fuer den Tausch nicht genutzt",
+            "3": "Nach Ja: die Disposition klickt den bestehenden Knopf 'Tausch im Plan eintragen' (menschlich, nicht Zwilling)",
+            "4": "Regler ohne Wirkung: TAUSCH_AUTO_FREIGEGEBEN = false (tauschAuto.js:21) schaltet die Selbst-Ausfuehrung trotz Autopilot-Stufe 4 ab",
+            "5": "Regler ohne Wirkung: kein Lernen vorhanden"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:95",
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "src/modules/autopilotPlanung/schalter.js:41"
+          },
+          "schutz": "S.tausch.freigabe_false"
+        },
+        {
+          "nr": 2,
+          "geste": "autopilot.planungMelden",
+          "titel_de": "Spur 'automatisch' in autopilot_planung_spur schreiben",
+          "beleg": "src/modules/autopilotPlanung/tauschAuto.js:40",
+          "schreibt": "RPC autopilot_planung_melden -> autopilot_planung_spur",
+          "profil": "disposition",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:28",
+          "schirm": "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx:46",
+          "stufen": {
+            "1": "Regler ohne Wirkung: nichts gemeldet",
+            "2": "Regler ohne Wirkung: nichts gemeldet",
+            "3": "Regler ohne Wirkung: Spur nur bei automatischem Eintrag",
+            "4": "Regler ohne Wirkung: Server verlangt autopilot_darf('plan',4) (Migration Z.32), Client ruft nie, weil Schritt 1 abgeschaltet ist",
+            "5": "Regler ohne Wirkung: kein Lernen"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "autopilot_stufen_lesen",
+            "ebene": "bereich",
+            "beleg": "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:32"
+          },
+          "schutz": "S.tausch.freigabe_false"
+        }
+      ],
+      "endSignal": {
+        "name": "Anzeige 'Heute automatisch erledigt' (RPC autopilot_planung_heute)",
+        "beleg": "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx:17"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "D5.<fuhrpark/unterkunft/ln> Folgeschritte des Modells schicht_tausch",
+          "anschluss_de": "Nach dem Eintrag Signal 'tausch_umgesetzt' setzen, das Fuhrpark-Uebergabe, Unterkunft und LN-Ausgang (Schritte 2-4 des Altmodells) anstoesst"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": [
+        "schicht_tausch"
+      ]
+    },
+    {
+      "id": "D5.diagnose.clientFehlerMelden",
+      "titel_de": "Browser-Fehler erfassen, bereinigen und ans Ereignisjournal melden",
+      "ereignis": {
+        "art": "signal",
+        "text_de": "window error / unhandledrejection oder React-Fehlergrenze im Browser eines beliebigen Kontos",
+        "beleg": "src/modules/diagnose/errorLog.js:321"
+      },
+      "erkennung": {
+        "heute": "installFehlerCapture src/modules/diagnose/errorLog.js:298",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "pushFehler typ fehler",
+        "beleg": "src/modules/diagnose/errorLog.js:67"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "diagnose.fehlerJournal",
+          "titel_de": "Eintrag im lokalen Ringpuffer (diag:errors) und Benachrichtigung der Diagnose-Ansicht",
+          "beleg": "src/modules/diagnose/errorLog.js:79",
+          "schreibt": "localStorage diag:errors",
+          "profil": "jedes angemeldete Konto (lokal)",
+          "auch": [],
+          "rechtZeile": "src/modules/diagnose/errorLog.js:36",
+          "schirm": "src/modules/diagnose/components/DiagnoseView.jsx:1180",
+          "stufen": {
+            "1": "laeuft immer, unabhaengig von einer Stufe",
+            "2": "laeuft immer",
+            "3": "laeuft immer",
+            "4": "laeuft immer",
+            "5": "Regler ohne Wirkung: kein Lernen aus dem Journal"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/diagnose/errorLog.js:79",
+            "2": "src/modules/diagnose/errorLog.js:79",
+            "3": "src/modules/diagnose/errorLog.js:79",
+            "4": "src/modules/diagnose/errorLog.js:79",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/diagnose/errorLog.js:85"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "diagnose.clientFehlerServer",
+          "titel_de": "Bereinigter Fehler (ohne Stack, UUID/Mail/Zahlen maskiert, max 10 je Sitzung) an logEreignis system/client_fehler",
+          "beleg": "src/modules/diagnose/errorLog.js:221",
+          "schreibt": "Ereignisjournal (lib/verlauf.js logEreignis, domaene system)",
+          "profil": "jedes angemeldete Konto",
+          "auch": [],
+          "rechtZeile": "src/modules/diagnose/errorLog.js:203",
+          "schirm": "src/modules/diagnose/components/ClientFehlerTafel.jsx:217",
+          "stufen": {
+            "1": "laeuft immer (nur typ fehler)",
+            "2": "laeuft immer",
+            "3": "laeuft immer",
+            "4": "laeuft immer",
+            "5": "Regler ohne Wirkung: keine Auswertung, die Verhalten aendert"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/diagnose/errorLog.js:85",
+            "2": "src/modules/diagnose/errorLog.js:85",
+            "3": "src/modules/diagnose/errorLog.js:85",
+            "4": "src/modules/diagnose/errorLog.js:85",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/diagnose/errorLog.js:85"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "Aggregat client_fehler_uebersicht (Diagnose-Karte)",
+        "beleg": "src/modules/diagnose/clientFehler.js:147"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Zwilling-Diagnose (DiagnoseZwillingPanel)",
+          "anschluss_de": "Haeufung eines SQLSTATE/Ziels als Ereignis fuer einen Ablauf 'Stoerung pruefen' an die Administration melden"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.diagnose.meldungenOhneEmpfaengerZurueckziehen",
+      "titel_de": "Selbstpruefung findet Glocken ohne Empfaenger; Administrator zieht sie nach Rueckfrage zurueck",
+      "ereignis": {
+        "art": "app_eingabe",
+        "text_de": "Oeffnen der Diagnose: Pruefung meldungen_ohne_empfaenger liefert betroffene Glocken-Ids",
+        "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:565"
+      },
+      "erkennung": {
+        "heute": "diagnose(diagnoseDaten(...)) src/modules/diagnose/components/DiagnoseView.jsx:565 (nur beim Oeffnen des Bildschirms)",
+        "fehlt_de": "Kein Cron/Trigger: Pruefung laeuft nur, wenn der master die Diagnose oeffnet"
+      },
+      "signal": {
+        "name": "Befund meldungen_ohne_empfaenger (reparatur technisch)",
+        "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:195"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "diagnose.meldungenZurueckziehen",
+          "titel_de": "Glocken ohne Empfaenger zurueckziehen",
+          "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:198",
+          "schreibt": "notifications (zurueckziehenAlle)",
+          "profil": "master",
+          "auch": [],
+          "rechtZeile": "src/modules/diagnose/components/DiagnoseView.jsx:284",
+          "schirm": "src/modules/diagnose/components/DiagnoseView.jsx:281",
+          "stufen": {
+            "1": "Informieren: Befund mit Chip 'technisch reparierbar' und Liste der Ids",
+            "2": "Regler ohne Wirkung: kein eigener Vorschlag ausser dem Befundtext",
+            "3": "Nach Ja: Knopf 'Jetzt reparieren' mit Rueckfrage, dann zurueckziehenAlle",
+            "4": "Regler ohne Wirkung: kein Regler; fachlich bewusst nie automatisch, technisch waere es moeglich",
+            "5": "Regler ohne Wirkung: kein Lernen"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/diagnose/components/DiagnoseView.jsx:253",
+            "2": null,
+            "3": "src/modules/diagnose/components/DiagnoseView.jsx:221",
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:194"
+          },
+          "schutz": "S.diagnose.nur_mit_ja"
+        }
+      ],
+      "endSignal": {
+        "name": "Toast mit Anzahl zurueckgezogen",
+        "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:223"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Regler Diagnose-Reparatur",
+          "anschluss_de": "Technische Reparaturen (nur REPARATUREN-Liste) als Regler 'Selbst in Grenzen' anbieten, Default = heute (nur nach Ja)"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    }
+  ],
+  "regler_ohne_wirkung": [
+    {
+      "id": "R.draht.stufe_entscheidung",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "Stufe der Draht-Entscheidung (tagesbericht_draht_entscheidungen.stufe, 0-3)",
+      "beleg": "src/lib/zwilling/verdrahtungKern.js:359",
+      "anschluss_de": "Entschiedene Stufe 2/3 wird gelesen (verdrahtungKern.js:427) und dann immer auf STUFE_FREIGEGEBEN=1 gedeckelt; netzLauf deckelt zusaetzlich (netzLauf.js:292). Konstante durch Regler (Default 1) ersetzen und bis netz_motor durchreichen."
+    },
+    {
+      "id": "R.autopilot.plan_tausch_4",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "Autopilot-Stufe Domaene plan (autopilot_stufen_lesen) >= 4",
+      "beleg": "src/modules/autopilotPlanung/tauschAuto.js:57",
+      "anschluss_de": "TAUSCH_AUTO_FREIGEGEBEN = false (tauschAuto.js:21) verhindert die Selbst-Ausfuehrung; Konstante als Regler 'Tausch automatisch' (Default aus) fuehren."
+    },
+    {
+      "id": "R.netzmotor.stufen_4_5",
+      "art": "server_ignoriert",
+      "regler": "STUFEN 4 'Selbst in Grenzen' und 5 'Lernt selbst' gegenueber netz_motor (Skala 0-3)",
+      "beleg": "src/lib/zwilling/reglerSimulation.js:304",
+      "anschluss_de": "Der Motor-Spiegel kennt nur 0-3 (stufe_max <= 3, einstellungVon filtert > 3 weg Z.318); Abbildung der 5er-Skala auf den Motor festlegen."
+    },
+    {
+      "id": "R.netzmotor.stufen_standard",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "stufen_standard > 1 (globaler Default je Aktion)",
+      "beleg": "src/lib/zwilling/reglerSimulation.js:299",
+      "anschluss_de": "Globaler Default wird auf 1 gedeckelt, ausser schalter.standard_frei; Wert >1 ohne diese Entscheidung bleibt wirkungslos — im Regler sichtbar machen."
+    }
+  ],
+  "schutz": [
+    {
+      "id": "S.verdrahtung.paie_0",
+      "art": "lohn_0",
+      "deckel": 0,
+      "beleg": "src/lib/zwilling/verdrahtungKern.js:43",
+      "text_de": "Ein Draht mit Schutz paie hat Stufe 0: kein Vorschlag",
+      "als_regler_de": "Fest, kein Regler (Lohn bleibt bei D-LOHN)"
+    },
+    {
+      "id": "S.verdrahtung.person_2",
+      "art": "person_2",
+      "deckel": 2,
+      "beleg": "src/lib/zwilling/verdrahtungKern.js:44",
+      "text_de": "Entscheidung ueber eine Person hoechstens mit Einspruch (wirkt heute nicht, weil global 1 gilt)",
+      "als_regler_de": "Regler 'Personen-Entscheidungen' max 2, Default 1"
+    },
+    {
+      "id": "S.verdrahtung.geld_kunde_unumkehrbar_1",
+      "art": "garde_1",
+      "deckel": 1,
+      "beleg": "src/lib/zwilling/verdrahtungKern.js:45",
+      "text_de": "Geld ausgehend, Kunde, Unumkehrbares hoechstens Vorschlag",
+      "als_regler_de": "Je Schutzart Regler mit Deckel 1 als Default"
+    },
+    {
+      "id": "S.verdrahtung.freigegeben_1",
+      "art": "global_1",
+      "deckel": 1,
+      "beleg": "src/lib/zwilling/verdrahtungKern.js:37",
+      "text_de": "STUFE_FREIGEGEBEN = 1: kein Draht startet je selbst (Konstante, kein Bildschirmregler)",
+      "als_regler_de": "Globaler Regler 'Netz darf starten' 1..3, Default 1"
+    },
+    {
+      "id": "S.netzlauf.server_1",
+      "art": "garde_1",
+      "deckel": 1,
+      "beleg": "src/lib/zwilling/netzLauf.js:292",
+      "text_de": "Jede Zeile des Netzlaufs hat stufe <= 1, DB-Pruefung verlangt 0/1 (netzLauf.js:72)",
+      "als_regler_de": "Zeilen-Stufe aus dem Draht-Regler uebernehmen, Default 1"
+    },
+    {
+      "id": "S.netzlauf.antrag_gruppe",
+      "art": "lohn_0",
+      "deckel": 0,
+      "beleg": "src/lib/zwilling/netzLauf.js:34",
+      "text_de": "Keine D2-Gruppe 'antrag' (wuerde Urlaub/Abwesenheit = Lohn beruehren)",
+      "als_regler_de": "Fest"
+    },
+    {
+      "id": "S.register.paie_nie_geroutet",
+      "art": "lohn_0",
+      "deckel": 0,
+      "beleg": "src/lib/zwilling/signalRegister.js:73",
+      "text_de": "Lohnsignal bleibt Name, nie einer Funktion zugeordnet",
+      "als_regler_de": "Fest"
+    },
+    {
+      "id": "S.netzmotor.paie_schutz",
+      "art": "lohn_0",
+      "deckel": 0,
+      "beleg": "src/lib/zwilling/reglerSimulation.js:307",
+      "text_de": "Motor-Spiegel: Lohn 0 (unter allesFrei 1), andere Schutzkategorien (plan, person, signatur, kunde, geld, irreversibel, neu, extra) <= 1",
+      "als_regler_de": "Schutzkategorie-Deckel je Kategorie als Regler, Default heute"
+    },
+    {
+      "id": "S.netzmotor.geld_1",
+      "art": "garde_1",
+      "deckel": 1,
+      "beleg": "src/lib/zwilling/reglerSimulation.js:308",
+      "text_de": "Unter netz:geld_stufe1_1204 Geld/Kunde <= 1",
+      "als_regler_de": "Regler 'Geld' Default 1"
+    },
+    {
+      "id": "S.tausch.freigabe_false",
+      "art": "garde_aus",
+      "deckel": 3,
+      "beleg": "src/modules/autopilotPlanung/tauschAuto.js:21",
+      "text_de": "Tausch nie automatisch, nur Knopf (Entscheidung der Eigentuemerin 11.08)",
+      "als_regler_de": "Regler 'Tausch automatisch eintragen' an/aus, Default aus"
+    },
+    {
+      "id": "S.tausch.nur_zukunft",
+      "art": "garde_zeit",
+      "deckel": 3,
+      "beleg": "src/modules/autopilotPlanung/tauschAuto.js:33",
+      "text_de": "Nur datierte, nicht vergangene Schicht (vergangene koennten geleistete Stunden beruehren)",
+      "als_regler_de": "Fest"
+    },
+    {
+      "id": "S.diagnose.nur_mit_ja",
+      "art": "garde_mensch",
+      "deckel": 3,
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:217",
+      "text_de": "Reparaturen nur aus der Liste REPARATUREN und nur nach Rueckfrage; fachliche Befunde nie",
+      "als_regler_de": "Regler fuer technische Reparaturen, Default nach Ja"
+    }
+  ],
+  "lohn_einstiege": [
+    {
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:704",
+      "text_de": "Knopf 'Stammdaten und Loehne abgleichen' ruft stammdatenAbgleichen aus lib/lohnsaetze.js (KV -> Tabellen)",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/diagnose/components/SystemLupe.jsx:120",
+      "text_de": "Anzeige der Sentinelle-Konstate lohn_cent mit Differenz, Brutto und Summe DATEV",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/diagnose/logic.js:214",
+      "text_de": "centSumme der Lohn-Cent-Abweichungen fuer die Diagnose",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:905",
+      "text_de": "Wiederherstellung des Stands vor Wiedereroeffnung eines Lohnmonats (Monatsabschluss)",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:1091",
+      "text_de": "Werksreset oeffnet geschlossene Monate (state:monatsabschluss) wieder",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/lib/zwilling/netzLauf.js:138",
+      "text_de": "urlaubStornoBezug: Urlaubs-Storno-Glocke beendet Antrag-Ablauf (Objektkennung, kein Lohninhalt)",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/lib/zwilling/reglerSimulation.js:965",
+      "text_de": "lohnGezaehlt: Lohnzeilen des Verlaufs nur als Anzahl",
+      "marke": "Lohn — D-LOHN"
+    }
+  ],
+  "katalog_alt": [
+    {
+      "id": "schicht_tausch",
+      "urteil": "ersetzt",
+      "durch": "D5.autopilotPlanung.tauschImPlanEintragen",
+      "beleg": "src/modules/autopilotPlanung/tauschAuto.js:49"
+    }
+  ],
+  "schreibgesten": [
+    {
+      "id": "netz.vorschlagZeileSchreiben",
+      "beleg": "src/lib/zwilling/netzLauf.js:291",
+      "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben",
+      "profil": "system",
+      "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:101"
+    },
+    {
+      "id": "glocke.geschwisterQuittieren",
+      "beleg": "src/lib/zwilling/signalEinmal.js:316",
+      "schreibt": "notifications (markGelesen/bestaetigen/ablehnen fuer alle Glocken desselben Fakts, Schluessel netz:signal_einmal_1204)",
+      "profil": "jedes angemeldete Konto (eigene Glocken)",
+      "rechtZeile": "src/lib/zwilling/signalEinmal.js:309"
+    },
+    {
+      "id": "planung.tauschUmsetzen",
+      "beleg": "src/modules/autopilotPlanung/tauschAuto.js:49",
+      "schreibt": "Wochenplan",
+      "profil": "disposition",
+      "rechtZeile": "src/modules/autopilotPlanung/tauschAuto.js:58"
+    },
+    {
+      "id": "autopilot.planungMelden",
+      "beleg": "src/modules/autopilotPlanung/tauschAuto.js:40",
+      "schreibt": "autopilot_planung_spur",
+      "profil": "disposition",
+      "rechtZeile": "supabase/migrations/20261214130100_autopilot_planung_tausch.sql:28"
+    },
+    {
+      "id": "diagnose.meldungenZurueckziehen",
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:198",
+      "schreibt": "notifications",
+      "profil": "master",
+      "rechtZeile": "src/modules/diagnose/components/DiagnoseView.jsx:284"
+    },
+    {
+      "id": "diagnose.divergenzAufheben",
+      "beleg": "src/modules/diagnose/divergenzAufheben.js:72",
+      "schreibt": "divergenz_marken (RPC divergenz_marke_aufheben)",
+      "profil": "master|chefin (config.write)",
+      "rechtZeile": "src/modules/diagnose/divergenzAufheben.js:73"
+    },
+    {
+      "id": "diagnose.backfill",
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:609",
+      "schreibt": "Tabellen aus KV (Edge backfill Phasen 1-6)",
+      "profil": "master|chefin",
+      "rechtZeile": "src/modules/diagnose/backfill.js:107"
+    },
+    {
+      "id": "diagnose.lesequelleSetzen",
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:688",
+      "schreibt": "app_config.read_from",
+      "profil": "master|chefin (config.write)",
+      "rechtZeile": "src/modules/diagnose/components/DiagnoseView.jsx:671"
+    },
+    {
+      "id": "diagnose.rollenV2Setzen",
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:660",
+      "schreibt": "Server-Rollen der Konten",
+      "profil": "master",
+      "rechtZeile": "src/modules/diagnose/components/DiagnoseView.jsx:1274"
+    },
+    {
+      "id": "diagnose.clientFehlerServer",
+      "beleg": "src/modules/diagnose/errorLog.js:221",
+      "schreibt": "Ereignisjournal system/client_fehler",
+      "profil": "jedes angemeldete Konto",
+      "rechtZeile": "src/modules/diagnose/errorLog.js:203"
+    },
+    {
+      "id": "diagnose.warteschlangeRejeu",
+      "beleg": "src/modules/diagnose/components/WarteschlangeTafel.jsx:42",
+      "schreibt": "geparkte KV-Schreibung erneut senden",
+      "profil": "master",
+      "rechtZeile": "src/modules/diagnose/components/WarteschlangeTafel.jsx:70"
+    },
+    {
+      "id": "diagnose.dashboardsZuruecksetzen",
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:825",
+      "schreibt": "operative Tabellen/Protokolle (Backup vorher)",
+      "profil": "master",
+      "rechtZeile": "src/modules/diagnose/components/DiagnoseView.jsx:1517"
+    },
+    {
+      "id": "diagnose.protokolleLeeren",
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:944",
+      "schreibt": "System- und Materialprotokolle",
+      "profil": "master",
+      "rechtZeile": "src/modules/diagnose/components/DiagnoseView.jsx:1519"
+    },
+    {
+      "id": "diagnose.baustellenWaisenBereinigen",
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:988",
+      "schreibt": "Daten verwaister Baustellen",
+      "profil": "master",
+      "rechtZeile": "src/modules/diagnose/components/DiagnoseView.jsx:1518"
+    },
+    {
+      "id": "diagnose.globaleDemo",
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:1031",
+      "schreibt": "globaler Demo-Schalter mit Momentaufnahme",
+      "profil": "master",
+      "rechtZeile": "src/modules/diagnose/components/DiagnoseView.jsx:1112"
+    },
+    {
+      "id": "diagnose.werksReset",
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:1091",
+      "schreibt": "alle Bewegungsdaten (Backup vorher)",
+      "profil": "master",
+      "rechtZeile": "src/modules/diagnose/components/DiagnoseView.jsx:1148"
+    },
+    {
+      "id": "diagnose.backupWiederherstellen",
+      "beleg": "src/modules/diagnose/components/DiagnoseView.jsx:780",
+      "schreibt": "gesamter App-Stand",
+      "profil": "master",
+      "rechtZeile": "src/modules/diagnose/components/DiagnoseView.jsx:1399"
+    },
+    {
+      "id": "diagnose.kontoOhneAkteMelden",
+      "beleg": "src/modules/diagnose/kontoOhneAkte.js:164",
+      "schreibt": "lokales Diagnose-Journal (warnung)",
+      "profil": "jedes angemeldete Konto",
+      "rechtZeile": "src/modules/diagnose/kontoOhneAkte.js:159"
+    }
+  ],
+  "zweifel": [
+    "Netzlauf: Die 5er-STUFEN-Skala laesst sich nur grob auf die Draht-Skala 0-3 abbilden; 'Informieren' = melden-Zeile, 'Vorschlagen' = starten/beenden mit stufe 1 — Abbildung ist Deutung, nicht im Code festgelegt.",
+    "Wo die Draht-Stufe (tagesbericht_draht_entscheidungen.stufe) im Bildschirm gesetzt wird, liegt ausserhalb dieses Lots (tagesbericht/netzVerbindungen.js); Kommentar dort deutet an, dass 'ja' mit Stufe 1 gespeichert wird.",
+    "schicht_tausch als 'ersetzt' beurteilt, aber nur Schritt 1 (Einsatzleitung: Plan) wird getragen; Schritte 2-4 (Fuhrpark-Uebergabe, Unterkunft, LN-Ausgang) haben keinen Traeger in diesem Lot.",
+    "Rechte der master-Gesten der Diagnose: im gelesenen Code nur durch die Bildschirm-Sperre (nurLesen/nl) und die Routung belegt; die serverseitigen Tore (lib/backup.js, demo/global.js, backendFlag.js) sind nicht in diesem Lot.",
+    "reglerSimulation/reglerSimulationSchnell spiegeln den Servermotor netz_motor_ticken (Stufen 0-3, Testmodus, Schutz); ob der Server identisch arbeitet, ist hier nur durch Kommentare/Baenke behauptet, nicht nachgelesen.",
+    "AutopilotPlanKarte zeigt 'Heute automatisch erledigt'; da der Tausch abgeschaltet ist, bleibt die Zahl voraussichtlich 0, sofern kein anderer Weg autopilot_planung_spur schreibt."
+  ]
+}

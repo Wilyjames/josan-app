@@ -1,0 +1,845 @@
+{
+  "lot": 5,
+  "ablaeufe": [
+    {
+      "id": "D5.leitstand.wocheSichernUndLernen",
+      "titel_de": "Wochenabschluss: Vorwoche in die Historie, Prognose der nächsten Woche, fünfte Schleife schlägt ein Gesamt-Soll vor",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
+        "beleg": "src/modules/zwillingRegler/leitstand/laden.js:303"
+      },
+      "erkennung": {
+        "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:303-304",
+        "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
+      },
+      "signal": {
+        "name": "keins (Öffnen des Schirms)",
+        "beleg": null
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "leitstand.vorwocheSichern",
+          "titel_de": "Abgeschlossene Vorwoche einmal in die Wochenhistorie schreiben",
+          "beleg": "src/modules/zwillingRegler/leitstand/laden.js:245",
+          "schreibt": "RPC zwilling_kette_woche_schreiben (Tabelle zwilling_kette_woche)",
+          "profil": "chefin",
+          "auch": [
+            "master"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:303",
+          "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
+          "stufen": {
+            "1": "Schreibt die Vorwoche still beim Öffnen; keine Meldung",
+            "2": "Regler ohne Wirkung: kein Vorschlag, es wird sofort geschrieben",
+            "3": "Regler ohne Wirkung: kein Ja vorgesehen",
+            "4": "Läuft faktisch immer selbst (ohne Stufe), aber nur beim Öffnen",
+            "5": "Regler ohne Wirkung: kein Lernen in diesem Schritt"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/leitstand/laden.js:254",
+            "2": null,
+            "3": null,
+            "4": "src/modules/zwillingRegler/leitstand/laden.js:254",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/leitstand/laden.js:303"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "leitstand.prognoseSichern",
+          "titel_de": "Prognose der Glieder 1–3 der nächsten Woche festhalten",
+          "beleg": "src/modules/zwillingRegler/leitstand/laden.js:273",
+          "schreibt": "RPC zwilling_prognose_schreiben (zwilling_prognose_woche)",
+          "profil": "chefin",
+          "auch": [
+            "master"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:304",
+          "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
+          "stufen": {
+            "1": "Schreibt still beim Öffnen",
+            "2": "Regler ohne Wirkung: kein Vorschlag",
+            "3": "Regler ohne Wirkung: kein Ja",
+            "4": "Läuft immer selbst, nur beim Öffnen",
+            "5": "Regler ohne Wirkung: Prognose wird nie mit dem gelernten Faktor korrigiert (prognoseKorrigiert ungenutzt)"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/leitstand/laden.js:283",
+            "2": null,
+            "3": null,
+            "4": "src/modules/zwillingRegler/leitstand/laden.js:283",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/leitstand/laden.js:304"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 3,
+          "geste": "leitstand.gesamtSollAusLernen",
+          "titel_de": "Fünfte Schleife: neues Gesamt-Soll vorschlagen, Leitung übernimmt",
+          "beleg": "src/modules/zwillingRegler/leitstand/lernen.js:58",
+          "schreibt": "RPC zwilling_leitstand_soll_setzen (ziel gesamt, Quelle lernen) + App-Verlauf",
+          "profil": "chefin",
+          "auch": [
+            "master"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:110",
+          "schirm": "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:86",
+          "stufen": {
+            "1": "Abweichung Prognose/Ist je Glied angezeigt",
+            "2": "Vorschlag 'Neues Gesamt-Soll' (Median) in der LernenKarte",
+            "3": "Nach Klick 'Als Gesamt-Soll übernehmen' wird das Soll geschrieben",
+            "4": "Regler ohne Wirkung: nichts übernimmt der Zwilling selbst",
+            "5": "Regler ohne Wirkung: gelernter Faktor wirkt nirgends"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:79",
+            "2": "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:87",
+            "3": "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:124",
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/leitstand/lernen.js:5"
+          },
+          "schutz": "uebungswelt_regler"
+        }
+      ],
+      "endSignal": {
+        "name": "Soll gespeichert (zwilling_soll gesamt)",
+        "beleg": "src/modules/zwillingRegler/leitstand/laden.js:52"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Cron system",
+          "anschluss_de": "vorwocheSichern und prognoseSichern montags serverseitig als Cron ausführen, unabhängig vom Öffnen"
+        },
+        {
+          "nach": "D5.leitstand.ausnahmeOption",
+          "anschluss_de": "Neues Gesamt-Soll verschiebt Engpass und Ausnahmen; Leitstand neu berechnen und Signal an Ablauf-Listen"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.leitstand.vorwarnungMelden",
+      "titel_de": "Vorwarnung vor einer Fristabweichung (heute/morgen)",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Eine Frist läuft heute oder morgen ab",
+        "beleg": "src/modules/zwillingRegler/leitstand/laden.js:48"
+      },
+      "erkennung": {
+        "heute": "leitstandLesen ruft porten.vorwarnungMelden() bei jedem Lesen (q6An) src/modules/zwillingRegler/leitstand/laden.js:170",
+        "fehlt_de": "Auslösung durch Zeit (Cron) statt durch Öffnen eines Leitstand-/Regelkreis-Schirms"
+      },
+      "signal": {
+        "name": "zwilling_vorwarnung_melden",
+        "beleg": "src/modules/zwillingRegler/leitstand/laden.js:48"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "leitstand.vorwarnungMelden",
+          "titel_de": "Server meldet Vorwarnungen",
+          "beleg": "src/modules/zwillingRegler/leitstand/laden.js:170",
+          "schreibt": "RPC zwilling_vorwarnung_melden (Inhalt serverseitig, außerhalb des Lots)",
+          "profil": "chefin",
+          "auch": [
+            "master",
+            "jedes Profil mit Leitstand-Lesung (ProfilZieleVoll)"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:170",
+          "schirm": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:183",
+          "stufen": {
+            "1": "Meldet Vorwarnung beim Öffnen",
+            "2": "Regler ohne Wirkung: kein Vorschlag im Client",
+            "3": "Regler ohne Wirkung",
+            "4": "Regler ohne Wirkung",
+            "5": "Regler ohne Wirkung"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/leitstand/laden.js:170",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/leitstand/laden.js:170"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "unbekannt (Server)",
+        "beleg": null
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Relance-Fristen F2B (netz:erinnerung …)",
+          "anschluss_de": "Vorwarnung zeitgesteuert und mit den Relance-Fristen verketten"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.leitstand.ausnahmeOption",
+      "titel_de": "Ausnahme nach Stunden: Optionen vorschlagen, Wahl der Leitung als Autonomie-Verlauf melden",
+      "ereignis": {
+        "art": "db_schreiben",
+        "text_de": "Ein Fakt der Entscheidungsliste mit Aktion entsteht (Regel z.B. schicht_problem, ln_fehlt, lv_alarm)",
+        "beleg": "src/modules/zwillingRegler/leitstand/ausnahmen.js:57"
+      },
+      "erkennung": {
+        "heute": "ausnahmen() beim Rendern des Leitstands src/modules/zwillingRegler/leitstand/Leitstand.jsx:147",
+        "fehlt_de": "Kein Server-Trigger; Ausnahmen existieren nur, solange der Schirm offen ist"
+      },
+      "signal": {
+        "name": "useEngpassMelden (Engpass an die Ablauf-Listen)",
+        "beleg": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:150"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "leitstand.ausnahmeOptionWaehlen",
+          "titel_de": "Option der Ausnahme wählen (Zwilling-Option oder andere)",
+          "beleg": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:176",
+          "schreibt": "RPC zwilling_autonomie_melden (katalog_id, fakt-id, ausgefuehrt|korrigiert) — nur wenn hotfix Lesbar AUS",
+          "profil": "chefin",
+          "auch": [
+            "master"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:342",
+          "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:295",
+          "stufen": {
+            "1": "Kachel Ausnahmen mit Stunden",
+            "2": "Zwei bis drei Optionen, erste = Zwilling-Vorschlag",
+            "3": "Regler ohne Wirkung: Klick navigiert nur zum Ziel-Schirm, führt nichts aus",
+            "4": "Regler ohne Wirkung: Katalog-Stufe wird hier nie gelesen",
+            "5": "Regler ohne Wirkung"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:198",
+            "2": "src/modules/zwillingRegler/leitstand/ausnahmen.js:81",
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "zwilling_autonomie_setzen",
+            "ebene": "ablauf",
+            "beleg": "src/modules/zwillingRegler/etape7/stand.js:64"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "Navigation onGehZu",
+        "beleg": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:179"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Zielmodul der Option",
+          "anschluss_de": "Ab Stufe 3 die Option nach Ja ausführen (Geste des Zielmoduls), ab Stufe 4 selbst innerhalb der Grenze; Stufe aus zwilling_autonomie_lesen je Katalogzeile lesen"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.zwillingRegler.ablaufKontrolle",
+      "titel_de": "Ablauf-Kontrolle: Schritt in Verzug, übersprungen, Träger abwesend ohne Vertretung",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Frist eines Ablaufschritts überschritten oder Träger abwesend",
+        "beleg": "src/modules/zwillingRegler/etape6/kontrolle.js:27"
+      },
+      "erkennung": {
+        "heute": "RPC zwilling_ablauf_kontrolle beim Öffnen der Lage src/modules/zwillingRegler/etape6/components/AblaufKontrolle.jsx:90",
+        "fehlt_de": "Zeitgesteuerte Prüfung und Auslösung einer Erinnerung/Eskalation; heute nur Anzeige"
+      },
+      "signal": {
+        "name": "keins",
+        "beleg": null
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "zwillingRegler.ablaufKontrolleZeigen",
+          "titel_de": "Befunde anzeigen mit Ursachenkette",
+          "beleg": "src/modules/zwillingRegler/etape6/components/AblaufKontrolle.jsx:82",
+          "schreibt": "nichts (nur Lesen)",
+          "profil": "chefin",
+          "auch": [
+            "master"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/etape6/kontrolle.js:24",
+          "schirm": "src/modules/zwillingRegler/etape6/components/AblaufKontrolle.jsx:100",
+          "stufen": {
+            "1": "Informieren: Verzug, übersprungen, ohne Vertretung",
+            "2": "Regler ohne Wirkung: kein Vorschlag (keine Vertretung vorgeschlagen)",
+            "3": "Regler ohne Wirkung",
+            "4": "Regler ohne Wirkung",
+            "5": "Regler ohne Wirkung"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/etape6/components/AblaufKontrolle.jsx:122",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/etape6/kontrolle.js:11"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "keins",
+        "beleg": null
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Relance netz:erinnerung / netz:vertretung / netz:leitung",
+          "anschluss_de": "Befund verspaetet/ohne_vertretung startet die Relance-Kette mit den F2B-Fristen"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.zwillingRegler.katalogVerteilungSofort",
+      "titel_de": "Katalogzeile oder Vertretung geändert — alle Arbeitsplätze verteilen sofort neu",
+      "ereignis": {
+        "art": "app_eingabe",
+        "text_de": "Leitung ändert Profile einer Katalogzeile oder die Vertretung eines Profils",
+        "beleg": "src/modules/zwillingRegler/laden.js:113"
+      },
+      "erkennung": {
+        "heute": "Stempel zwilling_verteilung_stempel alle 30 s und Echtzeitsignal src/modules/zwillingRegler/laden.js:72-73",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "zwilling_verteilung_stempel / zwillingEchtzeit",
+        "beleg": "src/modules/zwillingRegler/laden.js:54"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "zwillingRegler.zeileSetzen",
+          "titel_de": "Profile einer Katalogzeile setzen",
+          "beleg": "src/modules/zwillingRegler/laden.js:113",
+          "schreibt": "RPC zwilling_katalog_setzen + App-Verlauf",
+          "profil": "chefin",
+          "auch": [
+            "master"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/laden.js:87",
+          "schirm": null,
+          "stufen": {
+            "1": "Menschliche Einstellung, keine Stufe",
+            "2": "Regler ohne Wirkung: keine Stufe für diesen Schritt",
+            "3": "Regler ohne Wirkung",
+            "4": "Regler ohne Wirkung",
+            "5": "Regler ohne Wirkung"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/laden.js:114",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/laden.js:113"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "zwillingRegler.vertretungSetzen",
+          "titel_de": "Vertretung eines Profils setzen",
+          "beleg": "src/modules/zwillingRegler/laden.js:122",
+          "schreibt": "RPC zwilling_vertretung_setzen + App-Verlauf",
+          "profil": "chefin",
+          "auch": [
+            "master"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/laden.js:87",
+          "schirm": null,
+          "stufen": {
+            "1": "Menschliche Einstellung",
+            "2": "Regler ohne Wirkung: Zwilling schlägt keine Vertretung vor (nur Szenario-Simulation)",
+            "3": "Regler ohne Wirkung",
+            "4": "Regler ohne Wirkung",
+            "5": "Regler ohne Wirkung"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/laden.js:123",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/laden.js:122"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 3,
+          "geste": "zwillingRegler.verteilungNeuLesen",
+          "titel_de": "Verteilung auf allen Arbeitsplätzen neu lesen",
+          "beleg": "src/modules/zwillingRegler/laden.js:58",
+          "schreibt": "verteilungStandSetzen (Browser-Zustand)",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "src/modules/zwillingRegler/laden.js:27",
+          "schirm": null,
+          "stufen": {
+            "1": "Liest automatisch neu",
+            "2": "Liest automatisch neu",
+            "3": "Liest automatisch neu",
+            "4": "Liest automatisch neu",
+            "5": "Liest automatisch neu"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/laden.js:59",
+            "2": "src/modules/zwillingRegler/laden.js:59",
+            "3": "src/modules/zwillingRegler/laden.js:59",
+            "4": "src/modules/zwillingRegler/laden.js:59",
+            "5": "src/modules/zwillingRegler/laden.js:59"
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/laden.js:45"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "verteilungVersion (Repaint)",
+        "beleg": "src/modules/zwillingRegler/laden.js:78"
+      },
+      "weiter": [],
+      "weiter_soll": [],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.regler.szenarioUebernehmen",
+      "titel_de": "Szenario durchspielen, als Entwurf speichern, nach Ja der Leitung übernehmen",
+      "ereignis": {
+        "art": "app_eingabe",
+        "text_de": "Leitung wählt Frist-Varianten oder abwesende Büros im Regler",
+        "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:251"
+      },
+      "erkennung": {
+        "heute": "keine (manuell im Regler)",
+        "fehlt_de": "Abwesenheit oder Fristverzug könnte das Szenario 'Büro fehlt' selbst vorschlagen"
+      },
+      "signal": {
+        "name": "keins",
+        "beleg": null
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "regler.szenarioSpeichern",
+          "titel_de": "Szenario als Übung oder Entwurf speichern",
+          "beleg": "src/modules/zwillingRegler/etape7/stand.js:69",
+          "schreibt": "RPC zwilling_szenario_speichern + App-Verlauf",
+          "profil": "chefin",
+          "auch": [
+            "master",
+            "Büro (Übung)"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:381",
+          "schirm": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:324",
+          "stufen": {
+            "1": "Simulation zeigt heute/simuliert",
+            "2": "Ergebnis als Vorschlag",
+            "3": "Speichern nach Klick",
+            "4": "Regler ohne Wirkung",
+            "5": "Regler ohne Wirkung"
+          },
+          "ausfuehrung": {
+            "1": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:253",
+            "2": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:316",
+            "3": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258",
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:255"
+          },
+          "schutz": "uebungswelt_regler"
+        },
+        {
+          "nr": 2,
+          "geste": "regler.szenarioAnnehmen",
+          "titel_de": "Entwurf übernehmen (genau wie durchgespielt)",
+          "beleg": "src/modules/zwillingRegler/etape7/stand.js:74",
+          "schreibt": "RPC zwilling_szenario_annehmen (setzt Fristen/Vertretung serverseitig) + App-Verlauf",
+          "profil": "chefin",
+          "auch": [
+            "master"
+          ],
+          "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:325",
+          "schirm": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
+          "stufen": {
+            "1": "Regler ohne Wirkung",
+            "2": "Regler ohne Wirkung",
+            "3": "Nach Ja der Leitung übernommen",
+            "4": "Regler ohne Wirkung: nie selbst",
+            "5": "Regler ohne Wirkung"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:261",
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400"
+          },
+          "schutz": "uebungswelt_regler"
+        }
+      ],
+      "endSignal": {
+        "name": "Szenario angenommen (Verlauf zwilling_szenario)",
+        "beleg": "src/modules/zwillingRegler/etape7/stand.js:76"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "q6/planUebernehmen.js",
+          "anschluss_de": "Plan-Szenarien (planAktionen) werden nach Ja vom Client angewendet; Kette mit zwilling_szenario_angewendet schließen"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    }
+  ],
+  "regler_ohne_wirkung": [
+    {
+      "id": "lernen.faktor",
+      "art": "nie_gelesen",
+      "regler": "Gelernter Korrekturfaktor der fünften Schleife",
+      "beleg": "src/modules/zwillingRegler/leitstand/lernen.js:63",
+      "anschluss_de": "prognoseKorrigiert ist im ganzen src ohne Aufrufer; prognoseSichern und Vorausblick sollten die Prognose mit glied.faktor korrigieren (Stufe 5 'Lernt selbst')"
+    },
+    {
+      "id": "frist.einheit",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "Frist im FristenTab mit frei wählbarer Einheit",
+      "beleg": "src/modules/zwillingRegler/leitstand/fristenWirken.js:70",
+      "anschluss_de": "Einheit im FristenTab (ReglerVoll.jsx:114) auf die Einheit des Katalogs festlegen oder umrechnen; heute fällt eine Frist mit anderer Einheit still auf den Code-Wert zurück"
+    },
+    {
+      "id": "frist.mitarbeiterwelt",
+      "art": "nie_gelesen",
+      "regler": "Eingestellte Fristen in einer Mitarbeiter-Sitzung",
+      "beleg": "src/modules/zwillingRegler/leitstand/fristenWirken.js:46",
+      "anschluss_de": "In der Mitarbeiter-Welt und nach einem 403 gelten immer die Code-Werte; serverseitig auswerten statt im Client"
+    },
+    {
+      "id": "autonomie.verlauf",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "Autonomie-Verlauf (zwilling_autonomie_melden) als Voraussetzung für Stufe 3/4",
+      "beleg": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:178",
+      "anschluss_de": "Meldung unabhängig von hotfix Lesbar senden (auch ProfilZieleVoll.jsx:97); sonst wächst verlauf.erlaubt nie und Stufe >2 bleibt gesperrt (ReglerSeite.jsx:457)"
+    },
+    {
+      "id": "autonomie.stufe.leitstand",
+      "art": "nie_gelesen",
+      "regler": "Stufe 1–5 je Katalogzeile (zwilling_autonomie_setzen)",
+      "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:430",
+      "anschluss_de": "Im Lot 05 liest kein Verhalten die Stufe: Leitstand-Optionen und Regelkreis-Aktionen navigieren auf jeder Stufe gleich; Stufe vor option() lesen und ab 3/4 ausführen"
+    }
+  ],
+  "schutz": [
+    {
+      "id": "lohn_band",
+      "art": "lohn_anzeige",
+      "deckel": 1,
+      "beleg": "src/modules/zwillingRegler/etape5/modulKarte.js:39",
+      "text_de": "Lohnschirme zeigen in der Band nur den Fortschritt; keine Person, kein Betrag, kein Faden",
+      "als_regler_de": "Regler 'Lohnschirm-Band' mit Standard 1 (nur Informieren); höher nur mit Lohn-Freigabe D-LOHN"
+    },
+    {
+      "id": "lohn_was_waere",
+      "art": "lohn_0",
+      "deckel": 0,
+      "beleg": "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js:135",
+      "text_de": "Auf lohn, lohnauto, lohnmonat, loehne gibt es keine Was-wäre-Simulation, auch nicht unter grenzen_l7",
+      "als_regler_de": "Regler 'Simulation auf Lohnschirmen' Standard 0 (aus), gesperrt bis D-LOHN"
+    },
+    {
+      "id": "lohn_warum_autor",
+      "art": "lohn_anzeige",
+      "deckel": 1,
+      "beleg": "src/modules/zwillingRegler/etape5/gesten.js:51",
+      "text_de": "Warum-Kette blendet Autor und Zeit des ersten Ereignisses auf Lohnschirmen aus",
+      "als_regler_de": "Teil des Reglers 'Lohnschirm-Band', Standard aus"
+    },
+    {
+      "id": "lohn_freigabe_impakt",
+      "art": "lohn_0",
+      "deckel": 0,
+      "beleg": "src/modules/zwillingRegler/etape5/impakt.js:217",
+      "text_de": "Impakt-Vorschau 'Einsatz freigeben' gebaut, aber wegen Lohn-Invarianzwache nicht eingehängt",
+      "als_regler_de": "Regler 'Impakt auf Abwesenheit' Standard 0; Einhängen nur mit D-LOHN"
+    },
+    {
+      "id": "lohn_ereignis_start",
+      "art": "garde_1",
+      "deckel": 1,
+      "beleg": "src/modules/zwillingRegler/leitstand/simulator.js:394",
+      "text_de": "Server meldet Ereignis-Ketten mit Lohn als 'nie automatisch'",
+      "als_regler_de": "Regler 'Lohn-Ketten' Standard 1, Obergrenze serverseitig"
+    },
+    {
+      "id": "autonomie_grenze",
+      "art": "garde_grenze",
+      "deckel": 4,
+      "beleg": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:457",
+      "text_de": "Stufe > Grenze der Zeile gesperrt, Stufe >2 nur mit Verlauf, Stufe 5 nur mit stufe5Frei; Hinweis 'Lohn bleibt bei 1' (Server 23514)",
+      "als_regler_de": "Grenze je Zeile ist schon Regler (Leitung), Standard heute"
+    },
+    {
+      "id": "uebungswelt_regler",
+      "art": "garde_0",
+      "deckel": 0,
+      "beleg": "src/modules/zwillingRegler/leitstand/uebungswelt.js:35",
+      "text_de": "Im Tutorial werden annehmen, uebernehmen, Frist, Soll, Autonomie ohne Serveraufruf abgelehnt (0A000)",
+      "als_regler_de": "Bleibt fest (Übung ändert nichts)"
+    }
+  ],
+  "lohn_einstiege": [
+    {
+      "beleg": "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx:95",
+      "text_de": "Import weekEinsaetze aus lib/woche.js (Lohn-geschützt)",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/zwillingRegler/kettePremium/lnFakten.js:17",
+      "text_de": "Import weekEinsaetze/geplanteSchicht aus lib/woche.js",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/zwillingRegler/kettePremium/lvBeobachter.js:21",
+      "text_de": "Import weekEinsaetze aus lib/woche.js",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/zwillingRegler/kettePremium/vertrag.js:16",
+      "text_de": "Import weekEinsaetze aus lib/woche.js",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/zwillingRegler/kettePremium/wahrheit.js:23",
+      "text_de": "Import weekEinsaetze/geplanteSchicht/NICHT_DURCHGEFUEHRT aus lib/woche.js; Glied 6 liest Zeitbefund-Status (wahrheit.js:69)",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/zwillingRegler/leitstand/kette.js:21",
+      "text_de": "Import weekEinsaetze/geplanteSchicht aus lib/woche.js; Glied 6 Freigabe-Status aus state:ist",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:113",
+      "text_de": "Lesen von state:ist und state:monatsabschluss (auf Status reduziert)",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:181",
+      "text_de": "Vorschuss-Anträge für Profil lohn/chefin gelesen, Betrag entfernt (ohneBetrag)",
+      "marke": "Lohn — D-LOHN"
+    }
+  ],
+  "katalog_alt": [],
+  "schreibgesten": [
+    {
+      "id": "regler.fristSetzen",
+      "beleg": "src/modules/zwillingRegler/etape7/stand.js:53",
+      "schreibt": "RPC zwilling_frist_setzen + Verlauf",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx:58"
+    },
+    {
+      "id": "regler.sollSetzen",
+      "beleg": "src/modules/zwillingRegler/etape7/stand.js:58",
+      "schreibt": "RPC zwilling_regler_soll_setzen + Verlauf",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:289"
+    },
+    {
+      "id": "regler.autonomieSetzen",
+      "beleg": "src/modules/zwillingRegler/etape7/stand.js:63",
+      "schreibt": "RPC zwilling_autonomie_setzen (Stufe je Katalogzeile) + Verlauf",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:427"
+    },
+    {
+      "id": "regler.szenarioSpeichern",
+      "beleg": "src/modules/zwillingRegler/etape7/stand.js:69",
+      "schreibt": "RPC zwilling_szenario_speichern",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:381"
+    },
+    {
+      "id": "regler.szenarioAnnehmen",
+      "beleg": "src/modules/zwillingRegler/etape7/stand.js:74",
+      "schreibt": "RPC zwilling_szenario_annehmen",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400"
+    },
+    {
+      "id": "regler.szenarioUebernehmen",
+      "beleg": "src/modules/zwillingRegler/etape7/stand.js:80",
+      "schreibt": "RPC zwilling_szenario_uebernehmen / angewendet",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/etape7/stand.js:80"
+    },
+    {
+      "id": "regler.szenarioVerwerfen",
+      "beleg": "src/modules/zwillingRegler/etape7/stand.js:86",
+      "schreibt": "RPC zwilling_szenario_verwerfen",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:399"
+    },
+    {
+      "id": "kette.sollSetzen",
+      "beleg": "src/modules/zwillingRegler/etape7/KettenZiele.jsx:57",
+      "schreibt": "RPC zwilling_soll_setzen (glied:N)",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/etape7/KettenZiele.jsx:44"
+    },
+    {
+      "id": "kettePremium.sollSetzen",
+      "beleg": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx:284",
+      "schreibt": "RPC zwilling_soll_setzen (glied:N)",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/kettePremium/KettePremium.jsx:331"
+    },
+    {
+      "id": "leitstand.sollSetzen",
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:51",
+      "schreibt": "RPC zwilling_leitstand_soll_setzen + Verlauf",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:342"
+    },
+    {
+      "id": "leitstand.autonomieMelden",
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:56",
+      "schreibt": "RPC zwilling_autonomie_melden",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:178"
+    },
+    {
+      "id": "leitstand.historieSchreiben",
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:50",
+      "schreibt": "RPC zwilling_kette_woche_schreiben",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:303"
+    },
+    {
+      "id": "leitstand.prognoseSchreiben",
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:60",
+      "schreibt": "RPC zwilling_prognose_schreiben",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:304"
+    },
+    {
+      "id": "leitstand.vorwarnungMelden",
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:48",
+      "schreibt": "RPC zwilling_vorwarnung_melden",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:170"
+    },
+    {
+      "id": "zwillingRegler.zeileSetzen",
+      "beleg": "src/modules/zwillingRegler/laden.js:113",
+      "schreibt": "RPC zwilling_katalog_setzen + Verlauf",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/laden.js:87"
+    },
+    {
+      "id": "zwillingRegler.vertretungSetzen",
+      "beleg": "src/modules/zwillingRegler/laden.js:122",
+      "schreibt": "RPC zwilling_vertretung_setzen + Verlauf",
+      "profil": "chefin",
+      "rechtZeile": "src/modules/zwillingRegler/laden.js:87"
+    },
+    {
+      "id": "band.simAbsicht",
+      "beleg": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:161",
+      "schreibt": "simAbsichtSetzen/ablaufSimSetzen (Browser-Zustand)",
+      "profil": "jedes Büro-Profil",
+      "rechtZeile": "src/modules/zwillingRegler/etape5/gesten.js:118"
+    }
+  ],
+  "zweifel": [
+    "Profil 'chefin'/'master' aus Code-Texten (REFUS 42501 'Geschäftsführung oder Administrator', laden.js:303); die eigentliche Rechteprüfung liegt serverseitig (darf_regeln, darf_autonomie, zwilling_regler_garde), Migrationen nicht in diesem Lot gelesen.",
+    "Ob zwilling_autonomie_setzen außerhalb des Lots (Server, autopilot, verhalten/bandHandeln.js) gelesen wird, ist hier nicht belegbar; 'nie_gelesen' gilt für die Verhalten in Lot 05.",
+    "zwilling_vorwarnung_melden wird für jedes Profil ausgelöst, das useLeitstandDaten nutzt (auch ProfilZieleVoll); Server-Wache unbekannt.",
+    "Die Selbsthandlung der Band (useBandHandeln, 'Vom Zwilling erledigt' mit Rückgängig) liegt in verhalten/ — nicht in diesem Lot; hier nur die Anzeige ZwillingModulBand.jsx:107-116.",
+    "VergleichVoll lädt app:stammdaten (ReglerF2b.jsx:293) und behält mitarbeiter vollständig — ob darin Lohnsätze stehen, nicht geprüft (Paie nicht geöffnet).",
+    "katalog_alt: keines der 53 Modelle wird in Lot 05 als Ablauf getragen; Simulationen/Vorschauen berühren abwesenheit_ersatz, schicht_tausch, wochenplan_bestaetigung, nachweis_ablauf, ohne sie zu ersetzen — daher kein Urteil.",
+    "Hinweis Werkzeug: das Register des Lots 12 hat durch ein geteiltes Hilfsskript fälschlich drei Einträge dieses Lots erhalten (etape5/ZwillingStimme.jsx, gesten.js, impakt.js); Entfernen wurde vom Auto-Modus verweigert, die Einträge stören dessen Prüfung nicht."
+  ]
+}

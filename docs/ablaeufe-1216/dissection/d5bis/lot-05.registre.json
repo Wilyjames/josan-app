@@ -1,0 +1,819 @@
+{
+ "fichiers": {
+  "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx": {
+   "lignes": 246,
+   "tranches": [
+    [
+     1,
+     95,
+     "Kopfkommentar (Schlüssel zwilling:was_waere_ueberall_1213), Importe, ECHT-Quellen: plan() liest Wochenplan über conceptReste/laden.js, netz() liest ablaufRepository.lesen/stammLesen/ablaufGesten.liste, vorschau() ruft reglerPorten().vorschau (RPC zwilling_szenario_vorschau); CSS des Panels. Nur Lesen, kein Schreiben."
+    ],
+    [
+     96,
+     150,
+     "WasWaereVergleich zeigt heute/simuliert/Delta je Messgröße (Einheit Std. unter hotfix chiffres_einsatz); Pas/Chips UI-Bausteine; WasWaerePanel-State: Art, Woche, Wahl, weeks/netz/vt. Kein Ereignis, keine Stufe, kein Regler."
+    ],
+    [
+     151,
+     246,
+     "Effekte lesen Plan bzw. Netz einmalig beim Klick; simulieren() läuft auf KOPIE der Woche/des Netzes, Vertretung über vertretungRechnen(Q.vorschau). Leere Zustände 'nicht gelesen' statt Null. Bei schutz lohn werden Betroffene ausgeblendet. Rein simulativ, schreibt nichts, keine Autonomiestufe wirkt hier."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": {
+   "lignes": 195,
+   "tranches": [
+    [
+     1,
+     90,
+     "Kopf, Importe (modulBandAn, wasWaereUeberallAn, simAbsichtSetzen, ablaufSimSetzen, useBandHandeln, BandPremium), tagKurz-Format, CSS der Band, KETTE_WORT. Keine Schreibgeste außer den importierten Sim-Absicht-Setzern."
+    ],
+    [
+     91,
+     135,
+     "Warum-Kette (warumKette), BandGehandelt zeigt 'Vom Zwilling erledigt' mit Rückgängig (h.rueckgaengig aus useBandHandeln — eigentliche Selbsthandlung lebt in verhalten/bandHandeln.js, nicht hier). ZwillingModulBand: bandStand berechnen, zwillingMelden legt Stand ab (KV im Speicher), useBandHandeln nur wenn bandAn und nicht Premium."
+    ],
+    [
+     136,
+     195,
+     "Render: WasWaere-Knopf/Panel, Premium-Band-Weiche, Satz 'Punkte warten hier', beste Aktion öffnet Anker, Simulator-Knopf setzt simAbsicht/ablaufSim (lokaler Zustand) und navigiert; Liste der Fälle mit Warum/BandReste/VerbundenKnopf, AbwesenheitErsatz bei Regel ausfall. Lohn-Schutz blendet Anzahl/Baustelle aus."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/ZwillingStimme.jsx": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Josan-Knopf-Abschnitt: liest den von der Band abgelegten Stand (useZwillingStand), zeigt Anzahl, Stunden, beste Aktion (Navigation onGehZu) und zwei Warum-Glieder; ohne Band unter raccord7 StimmeGesamt, unter Premium StimmePremium. Reine Anzeige, schreibt nichts, keine Stufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/gesten.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     74,
+     "Kopf; Importe entscheidungenFuer/entscheidungRang, modulFuer, gemeinsamerSimulator, REGEL_AUSLOESER, satzStand; stundenImSpiel gibt Stunden nur zurück wenn der Fakt sie trägt (null statt 0)."
+    ],
+    [
+     75,
+     146,
+     "nachEffekt sortiert Fakten nach Stunden, Rang, id; warumKette baut Kette Fakt/Ursache/Auslöser/Katalog/erstes Ereignis (Autor+Zeit ausgeblendet bei schutz lohn); fadenObjekt nur Schicht/Baustelle; simulatorFuer; bandStand filtert Entscheidungen auf ziel===view und setzt 'geplant' wenn satzStand != 'fait'. Reine Funktionen, kein Schreiben, keine Autonomiestufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/impakt.js": {
+   "lignes": 221,
+   "tranches": [
+    [
+     1,
+     100,
+     "Reine Funktionen der Impakt-Vorschau (Schlüssel zwilling:modul_band_1213): schichtStunden aus stunden/von-bis/uhrzeit (Nacht über Mitternacht, Pause nicht abgezogen), stundenSumme, impaktDiff vergleicht Entscheidungsliste vorher/nachher je Profil über entscheidungenFuerOhneVeroeffentlichung (keine Publikation an Server), beruehrteFaelle, nachWirkung-Rangfolge nach offenen Stunden und roten Fakten. Kein Schreiben."
+    ],
+    [
+     101,
+     221,
+     "Gesten-Vorschauen freigabeImpakt (gebaut, aber wegen Lohn-Invarianzwache AbwesenheitenView nicht eingehängt), tauschImpakt, planSendenImpakt (bestaetigungOffen + n), bestaetigungImpakt; IMPAKT_FORMULARE listet 10 Formulare mit Stand angebunden/offen (Präsenz feststellen offen). Reine Vorschau vor menschlichem Klick, keine Autonomiestufe, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/modulKarte.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     101,
+     "MODUL_KARTE: je App-Ansicht Bereich, Modul, Satz (was der Zwilling tun WIRD), Simulator (SIM_PLAN/SIM_NETZ), Faden; Lohn-Ansichten lohn/lohnauto/lohnmonat/loehne tragen schutz 'lohn' und leeren Faden (Band zeigt nur Fortschritt); Zwilling-Ansichten ohneBand. modulFuer. Reine Konfiguration ohne Schreiben und ohne Stufen."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/schalter.js": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Schalter zwilling:modul_band_1213 und zwilling:was_waere_ueberall_1213 über schalterAn (backendFlag), Fehler ergibt AUS. Feature-Schalter, kein Autonomieregler."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/regelAusloeser.js": {
+   "lignes": 372,
+   "tranches": [
+    [
+     1,
+     147,
+     "Generierte Tabelle REGEL_AUSLOESER (aus KATALOG-1213.json): je Regel der Entscheidungsliste Katalog-id, Eintrag, Auslöser, Modul, Schirm, eig-Flag; Regeln abwesenheit_offen bis fuehrerschein_laeuft_ab (anforderung_ueberfaellig_* mit Schalter entscheidungen:anforderung_ueberfaellig). Reine Daten, keine Wirkung."
+    ],
+    [
+     148,
+     290,
+     "Fortsetzung REGEL_AUSLOESER: kette_schritt_wartet (Schalter smart.kette_kompass), kontrolle_offen, kraftstoff_offen, LN-Regeln (abgelehnt, fehlt, Freigabe ohne Empfänger, Korrektur, Rücklauf, Scan, Unterschrift, Zuordnung), lohn_abrechnung_ungesehen und lohn_ist_abweichung (nur Katalogtext, kein Lohnaufruf), lv_alarm, ma_nicht_planbar."
+    ],
+    [
+     291,
+     372,
+     "Fortsetzung: material_nicht_bereit, material_rueckgabe_ueberfaellig, monat_nicht_abschliessbar (ab dem 25.), nachweis_laeuft_ab, nk_* QM-Regeln, pflicht_vor_einsatz, rechnung_fehlt, schicht_problem, schicht_unbestaetigt, tausch_offen, unterkunft_fehlt. Dient nur der Warum-Kette, wird nicht ausgeführt."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/wasWaereJeAnsicht.js": {
+   "lignes": 238,
+   "tranches": [
+    [
+     1,
+     124,
+     "Reine Zuordnung Ansicht → Simulationsarten (ausfall_personal, plan_baustelle, vertretung, ablauf_ausfall) mit Begründungstext und Woche; Lohnschirme lohn/lohnauto/lohnmonat/loehne bekommen nichtAnwendbar LOHN_GRUND (Lohnschutz: keine Simulation von Stunden je Person); Notation/Verlauf/Papierkorb nicht anwendbar. Kein Schreiben."
+    ],
+    [
+     125,
+     238,
+     "WAS_WAERE_L7 (unter zwilling:grenzen_l7_1213) öffnet Notation/Verlauf/Papierkorb für VT/AA, Lohnschirme bleiben gesperrt (L7_LOHN_OHNE); wasWaereFuer, wocheFuer, optionenAusEinsaetzen, vorbelegung (Büro-Profil aus drole), eingabenFuer, bereit, nichtGelesenText (42501 Büro vorbehalten, 55000 Regler ausgeschaltet). Rein, ohne Netz."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/wasWaereRechnen.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "vertretungErgebnis formt Server-Vorschau zwilling_szenario_vorschau (Art vertretung) in Simulatorzeilen um, Fehler werden 'nicht gelesen'; vertretungRechnen ruft die übergebene Vorschau nur lesend auf. Kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/zwillingStand.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Modulglobaler Speicher des Band-Stands (profil, view, welt, band): zwillingMelden setzt/löscht und benachrichtigt Hörer, useZwillingStand via useSyncExternalStore. Nur Speicher im Browser, keine Persistenz, keine Stufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape6/components/AblaufKontrolle.jsx": {
+   "lignes": 128,
+   "tranches": [
+    [
+     1,
+     80,
+     "Karte Ablauf-Kontrolle in der Lage (Schlüssel zwilling:ablauf_kontrolle_1213): Importe kontrolle.js, Premium, Engpass (n3:q2_reste_1213); CSS; Befund zeigt Art (verspaetet/ohne_vertretung/uebersprungen), Ablaufname, Schritt nr/anzahl, Träger als Profil, aufklappbare Ursachenkette. Nur Anzeige."
+    ],
+    [
+     81,
+     128,
+     "AblaufKontrolle liest per lesen() (RPC zwilling_ablauf_kontrolle) einmalig, sortiert Befunde (bei Engpass nach Engpass-Glied), zeigt Zähler, Ruhe-Satz oder Fehler mit 'Erneut prüfen'. Erkennt Verzug, löst aber nichts aus: keine Erinnerung, keine Eskalation, keine Stufe — reines Informieren."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape6/kontrolle.js": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     78,
+     "Schalter zwilling:ablauf_kontrolle_1213; ablaufKontrolleLesen ruft RPC zwilling_ablauf_kontrolle (nur lesen) und prüft gelesen/befunde; ART-Rangfolge, profilName, traegerText (Profil, nie Person), ursacheText (frist, abwesend, keine_vertretung, vorgaenger_spaet, start), befundZeile, sortieren. Kein Schreiben, keine Autonomiestufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx": {
+   "lignes": 245,
+   "tranches": [
+    [
+     1,
+     60,
+     "Vorausblick-Karte in der Lage (Schlüssel zwilling:ablauf_kontrolle_1213, Zusatz zwilling:alle_sinne_1213): Importe Prognose-Ist (n3:q2_reste_1213), Q2-Abwesenheitsprognose, Q3-O2; NEU_MS 5 Minuten, QUELLE_TEXT, CSS. Keine Schreibgeste."
+    ],
+    [
+     61,
+     102,
+     "vorausblickRechnen: bedarfsprognose und ablaufVorschau auf Host-Daten, abdeckung4Wochen, ablaufGegenPlan, optional LV bis Ende, Abwesenheiten (q2An), O2 Machbarkeit/Kraftstoff (q3An), ungewoehnlich. echteFabriken importiert u.a. lib/woche.js (weekEinsaetze) — Lohn-geschützte Datei, nur importiert, nicht gelesen (Lohn — D-LOHN)."
+    ],
+    [
+     103,
+     136,
+     "Vorausblick-Komponente: Rechnung nach erstem Render und alle 5 Minuten im Browser-Intervall, Ergebnis per vorausblickMelden an die Band (q2An); unter prognoseIstAn prognoseIstNachziehen (schreibt laut Kommentar eine Tagesaufnahme, Datei in q2rest, nicht in diesem Lot). Premium-Weiche."
+    ],
+    [
+     137,
+     245,
+     "Darstellung: Abdeckung je KW mit Defizit/Funktionen, fehlende Quellen 'teilweise gemessen', ablaufende Nachweise vor Einsatz, Abwesenheiten je KW, LV-Budget bis Projektende (geschätzt markiert), ungewöhnliche Planwerte. Reines Informieren (Stufe 1), keine Aktion, keine Autonomiestufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape6/vorausblick.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "Reine Beobachter-Funktionen: abdeckung4Wochen (Bedarf/Kapazität/Defizit je KW, hotfix abdeckung_1214), ablaufGegenPlan (Nachweise vor geplanter Schicht), lvBisEnde (LV-Alarme je Projekt), ungewoehnlich (reiheMessen nur ab MINDEST_PUNKTE), lvMitSchaetzung, kwVon, planReihe (Schichten je Woche über übergebenes zaehlen). Erkennt, schreibt nichts, keine Stufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape7/KettenZiele.jsx": {
+   "lignes": 118,
+   "tranches": [
+    [
+     1,
+     61,
+     "Ketten-Ziele im Regler (Schlüssel zwilling:regler_1213 und zwilling:stundenkette_1213): kettenZieleRechnen misst Ist je Glied 2–7 als Anteil der beauftragten Stunden (wochenMessen/ketteSumme), Soll aus sollJeGlieder; geste() schreibt über sollSetzen (RPC zwilling_soll_setzen, Tabelle zwilling_soll) ziel glied:N mit bestaetigen/ersetzen/zuruecksetzen; Fehler 23514 unter q1Konzept: kein Soll ohne Messung."
+    ],
+    [
+     62,
+     118,
+     "Darstellung der Glieder mit Balken, Engpass-Marke, Ist/Soll; Schreibknöpfe nur wenn Server darf_regeln=true liefert (Recht kommt vom Server, Leitung); Übernehmen/Wieder ableiten/Ersetzen (0–100 %). KettenZiele-Hülle nur unter stundenKetteAn. Soll ist ein Zielwert, keine Autonomiestufe; löst nichts aus."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape7/ReglerSeite.jsx": {
+   "lignes": 520,
+   "tranches": [
+    [
+     1,
+     133,
+     "Kopf des Reglers (Schlüssel zwilling:regler_1213): Tabs Ziele/Szenarien/Selbstständigkeit/Übersicht/Verlauf; Importe reglerPorten, STUFEN, KettenZiele, Premium-Tabs; Formatierer wt/zahl/zeit, HERKUNFT des Soll; CSS des Panels. Keine Logik mit Wirkung."
+    ],
+    [
+     134,
+     210,
+     "ReglerKarte öffnet Portal; ReglerPanel lädt über P.lesen (RPC via reglerPorten), Übungswelt entzieht Rechte (uebungsPorten/ohneRechte); Tabs abhängig von leitstandAn, fristenWirkenAn, q6An, schwellenAn, vuesAn, selbstAn (zwilling:autopilot_1214: SelbstWahl), eineSeiteAn, erweitertAn. Verteilt nur auf Unter-Komponenten."
+    ],
+    [
+     211,
+     332,
+     "Ziele: je Ablauf-Modell Ist-Quote fristgerecht (4 Wochen), Soll (Standard 90 wenn null), Erreichbar; Ziel-Detail: Soll setzen über P.sollSetzen (nur bei darf_regeln vom Server), Frist-Varianten mit Rejeu, Durchspielen über P.vorschau('frist'), Speichern als Übung/Entwurf über P.speichern, Übernehmen = speichern+P.annehmen (Leitung). Ändert Fristen der Abläufe nach menschlichem Klick, keine Autonomie."
+    ],
+    [
+     333,
+     411,
+     "Szenarien: Ersatz-Simulation abwesender Büro-Profile mit Vertretung über P.vorschau('vertretung') (Zeilen ohne Empfänger je Profil), Speichern Übung/Entwurf, Liste gespeicherter Szenarien mit Verwerfen (meins oder darf) und Übernehmen (darf, nicht für q6UebernehmenArt). Menschlich ausgelöst."
+    ],
+    [
+     412,
+     470,
+     "Autonomie-Tab: liest P.autonomieLesen (Zeilen des Katalogs mit stufe, grenze, verlauf), setzt Stufe 1–5 über P.autonomieSetzen nur bei darf_autonomie; Sperren: n>grenze, Stufe>2 nur nach verlauf.erlaubt, Stufe 5 nur mit stufe5Frei (zwilling:stufe5_1213); Hinweistext 'Lohn bleibt bei 1'. Netz-Stufe angezeigt (useNetzStufen). Dies ist der Regler je Katalogzeile."
+    ],
+    [
+     471,
+     520,
+     "Übersicht (Matrix Profil/Konten/Vertretung/Fristen/Zeilen/Stufen), Verlauf der Einstellungen (wer, wann, vorher/nachher), ReglerAnsicht nur unter reglerAn mit simAbsichtNehmen; Importe am Dateiende (leitstand, planspiel1215 vues, q6, eineSeite, selbst, schwellen, stufe5). Kein eigenes Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape7/stand.js": {
+   "lignes": 107,
+   "tranches": [
+    [
+     1,
+     45,
+     "Schalter zwilling:regler_1213; REFUS-Texte (55000 Regler aus, 42501 kein Recht, 23514 Stufe über Grenze, 23P01 zu wenig Verlauf, 0A000 Übung/Stufe 5, PT409 Grundlage geändert); tor() kapselt RPC-Fehler; verlauf() schreibt zusätzlich App-Verlauf über logEreignis (domaene system)."
+    ],
+    [
+     46,
+     93,
+     "reglerPorten: RPCs zwilling_regler_lesen, zwilling_regler_ziel, zwilling_autonomie_lesen, zwilling_frist_setzen, zwilling_regler_soll_setzen, zwilling_autonomie_setzen (p_id, p_stufe — die Stufe je Katalogzeile), zwilling_szenario_vorschau/speichern/annehmen/uebernehmen/angewendet/verwerfen; jede Schreibung zusätzlich in Verlauf. Recht serverseitig (zwilling_regler_garde)."
+    ],
+    [
+     94,
+     107,
+     "STUFEN 1 Informieren, 2 Vorschlagen, 3 Nach Ja ausführen, 4 Selbst in Grenzen, 5 Lernt selbst ('Noch nicht verfügbar'); rejeuText. Definition der Stufen, keine Ausführung."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape8/schalter.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Schalter zwilling:alt_rueckbau_1213 (rueckbauAn): wenn AN und Katalog gelesen, entscheidet nur der Katalog über Verteilung; Lohn- und Abwesenheitsfakten (ZWILLING_GESCHUETZT) bleiben laut Kommentar auf altem Weg. Nur Schalterfunktion hier."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/f5bAppHosts.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Relais-Reexporte der Verhalten-Panels (WaErinnerung, PeriodeZwilling, PlanZwilling, AntrZwilling, FinanzenZwilling, BilanzZwilling, CockpitKette, PersonalZwilling) für App.jsx, ohne eigene Logik oder Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/grenzenL7/ohneStundenwert.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "ohneStundenwert(e, lohn): markiert Band-Zeile 'ohne Stundenwert' wenn imSpiel vorhanden aber null, nie auf Lohnschirm, nur unter grenzenL7An. Reine Anzeigefunktion."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/grenzenL7/schalter.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Schalter zwilling:grenzen_l7_1213 über schalterAn, Fehler ergibt AUS. Feature-Schalter ohne Autonomiebezug."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/impaktMehr/impaktMehr.js": {
+   "lignes": 110,
+   "tranches": [
+    [
+     1,
+     55,
+     "Schalter zwilling:impakt_mehr_1213; bettZuweisenImpakt: Vorschau einer Bettzuweisung (fehlende Betten, schließt Fakten unterkunft_fehlt), betroffene Profile fahrgemeinschaft/einsatzleiter/unterkunft. Rein, schreibt nichts."
+    ],
+    [
+     56,
+     110,
+     "fahrtAendernImpakt (Abfahrt/Ort/Fahrzeug, fehlende Plätze, Fakten fahrt_nach_planaenderung), einweisungImpakt (Schicht rot ohne Nachweis, Fakten einweisung_fehlt), Dispatcher impaktMehr. Präsenz feststellen ausdrücklich ausgeklammert (führt zur Lohn). Reine Vorschau vor menschlichem Speichern."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/kettePremium/KettePremium.jsx": {
+   "lignes": 469,
+   "tranches": [
+    [
+     1,
+     150,
+     "Kopf (Schlüssel zwilling:kette_premium_1213), Importe wahrheit.js, VertragListe, useMitLnFakten, lvZeileText, sollSetzen/refusText aus stundenKetteLaden; Formatierer; erster Teil der CSS-Zeichenkette (Kennzahlen, Glieder, Balken, Bedingungen). Keine Logik mit Wirkung."
+    ],
+    [
+     151,
+     250,
+     "Rest der CSS; Balken-Segmente Ist/offen/Verlust/Soll; bedStatus für alte Bedingungen; LnStufen (LN-Schritte vorbereitet bis Rücklauf geprüft); LvBeobachter zeigt geschätzte LV-Hülle aus bestätigtem Plan, ausdrücklich keine Messung. Nur Anzeige."
+    ],
+    [
+     251,
+     348,
+     "KettePremium: ketteBerechnen über Plan + LN-Fakten, Lücke, offen, Engpass; geste() schreibt Soll je Glied über sollSetzen (RPC zwilling_soll_setzen) bestaetigen/zuruecksetzen/ersetzen nur wenn darf (vom Host); Detail je Glied mit Teile je Baustelle, VertragListe, LnFaktenListe, PremiumDrill."
+    ],
+    [
+     349,
+     469,
+     "Darstellung Kennzahlen (Beauftragt, Angekommen, Lücke, Engpass), Weg der Stunden mit 7 Gliedern, Verlust zwischen Gliedern, Soll-Marke; Bedingungen blockiert/nicht gemessen/in Ordnung der nächsten 4 Wochen. Erkennt Engpass, löst aber keinen Ablauf aus; kein Regler, keine Stufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/kettePremium/VertragListe.jsx": {
+   "lignes": 66,
+   "tranches": [
+    [
+     1,
+     66,
+     "VertragListe zeigt für Glied 1 Soll je Projekt/Funktion aus Vertrag gegen Plan (geschätzt anteilig), Mehr über Soll; LnFaktenListe zeigt für Glied 5 offene Stunden je LN-Fakt (ln_pruefscore, Postfach-Radar ln_fehlt) mit Zuständigkeit LN-Management. Reine Anzeige, schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/kettePremium/lnFakten.js": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     81,
+     "lnFaktenMessen: verknüpft Server-Fakten ln_pruefscore/ln_fehlt (über kurzHash von Woche|Kasten|Tag) mit offenen/verlorenen Schichten des Glieds 5 und summiert Stunden je Art; nutzt weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-geschützte Datei, Lohn — D-LOHN, nicht geöffnet). Rein, kein Schreiben, keine Stufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/kettePremium/useLnFakten.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Hook useMitLnFakten: ergänzt daten um die Faktenliste aus zwillingZustand (zustandStand().fakten) wenn wahrheitAn; keine neue Lesung, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/kettePremium/lvBeobachter.js": {
+   "lignes": 160,
+   "tranches": [
+    [
+     1,
+     70,
+     "LV-Beobachter (zwilling:messung_alles_1213): Importe weekEinsaetze aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), planSchichten, totzeitMessen, beobachterSchaetzen, lvAbrufe; lvHuelle summiert LV+NT der Stundenpositionen und letzten Abruf ≤ heute; wochenEinmal dedupliziert Wochen. Rein, kein Schreiben."
+    ],
+    [
+     71,
+     160,
+     "lvBeobachtenSchichten schätzt je Projekt abgerufen + vergangen (Totzeit-Quote) + bestätigt geplant, Spanne, Rest und Ton ueber/knapp/ok, immer geschaetzt=true; lvBeobachten ordnet Schichten per gehoertZuProjekt Projekten zu; lvZeileText formuliert. Erkennt drohende LV-Überschreitung, löst aber nichts aus (kein Nachtrag, keine Stufe)."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/kettePremium/vertrag.js": {
+   "lignes": 122,
+   "tranches": [
+    [
+     1,
+     60,
+     "Vertrags-Soll für Glied 1 (fix:stundenkette_wahrheit_1213): Importe weekEinsaetze aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), sollLvGruppen, trackerParameter, gehoertZuProjekt/fnCode; Helfer werktage. Rein."
+    ],
+    [
+     61,
+     122,
+     "sollPosten (Pools des LV einmal gezählt, eigene Funktions-Soll, sonst sollStunden), fensterAnteil nach Werktagen des Projektzeitraums, vertragFenster summiert Plan-Stunden je Projekt/Posten/Baustelle gegen anteiliges Soll. Reine Messung, kein Schreiben, keine Stufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/kettePremium/wahrheit.js": {
+   "lignes": 454,
+   "tranches": [
+    [
+     1,
+     115,
+     "Kopf (fix:stundenkette_wahrheit_1213, zwilling:kette_premium_1213); Importe u.a. weekEinsaetze/geplanteSchicht/NICHT_DURCHGEFUEHRT aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), praesenzBrancheVon (zeitbefund), bedingungVorlauf; freigabeStufe Glied 6 liest nur Zeitbefund-Status 'ok' (Lohnnähe), nurAbschlussStatus Monatsabschluss nur Status; schichtWeg je Schicht ja/offen/nein für Glieder 1–5 aus Durchführung/Ist/Anwesenheit/LN."
+    ],
+    [
+     116,
+     260,
+     "ketteWahrMessen summiert Stunden je Glied und Baustelle (Glied 6 nur mitFreigabe, abgeschlossene Stunden bei Monatsabschluss); bilanzEinrechnen Glied 7 aus LV-Abrufen bis zur Höhe des Glieds 5; LN_STUFEN und lnStufenMessen über Server-Lesung zwilling_messung_ln_stufen. Reine Messung, kein Schreiben."
+    ],
+    [
+     261,
+     403,
+     "ketteWahrRechnen: Vertrags-Soll als Glied 1, Status je Glied, Verlust aus kumulierten gerundeten Verlusten, Lücke, Engpass; zeitraum (Vorwoche bis heute, Zukunft nach bedingungVorlauf), standText, zukunftSchichten, bedingungenWahr (blockierte Stunden je Bedingung aus Fakten, nicht_gemessen ohne Regel). Erkennung ohne Aktion."
+    ],
+    [
+     404,
+     454,
+     "bedingungenOrdnen; ketteBerechnen als einzige Rechnung: AUS alte Messung, AN wahre Messung mit Glied 6, Bilanz, Vertrag, LN-Fakten, LN-Stufen, LV-Beobachter (messungAn). Kein Ereignis, keine Autonomiestufe, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/ketteReste1214/KetteResteKarte.jsx": {
+   "lignes": 164,
+   "tranches": [
+    [
+     1,
+     89,
+     "Kopf (concept:leitstand_kette_reste_1214), Importe ketteBerechnen, useStundenKetteDaten, VertragListe, vertragFenster, useEngpassMelden, wirkungText; FEU_WORT, CSS; feuer() Ampel je Glied gegen Soll (ketteAmpel); vertragZeilen Soll je Projekt/Funktion; WirkungZeilen Texte der Wirkung je Option. Rein darstellend."
+    ],
+    [
+     90,
+     164,
+     "KetteResteKarte: ruft useEngpassMelden(kette) — meldet den Engpass der Kette an die Listen der Abläufe (n3:q2_reste_1213, Signal in q2rest), liest StundenKette-Daten erneut, ketteBerechnen; zeigt Ampel, Vertrag, LN-Schritte, LN-Fakten, Quelle/Stand je Glied, 'veraltet'. Keine Schreibung, keine Stufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/ketteReste1214/schalter.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Schalter concept:leitstand_kette_reste_1214 (ketteResteAn) über schalterAn; Fehler ergibt AUS. Kein Autonomieregler."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/laden.js": {
+   "lignes": 136,
+   "tranches": [
+    [
+     1,
+     80,
+     "Katalog-Verteilung lesen (Schlüssel über verteilungAn): verteilungLesen ruft RPC zwilling_katalog_stand und setzt verteilungStandSetzen (Zeilen, vertreten, meine); verteilungNeuLesen entprellt; stempelPruefen (zwilling:verteilung_sofort_1213) prüft alle 30 s RPC zwilling_verteilung_stempel; useZwillingVerteilung liest alle 5 min, bei Sichtbarkeit und bei Server-Echtzeitsignal (zwillingEchtzeit, ein_zustand_1213). Erkennung von Reglerwechsel, im Browser."
+    ],
+    [
+     81,
+     136,
+     "REFUS-Texte (42501: nur Geschäftsführung/Administrator); katalogLesen (RPC zwilling_katalog_lesen); zeileSetzen schreibt Profile einer Katalogzeile (RPC zwilling_katalog_setzen) + App-Verlauf + Neulesen; vertretungSetzen schreibt Vertretung eines Profils (RPC zwilling_vertretung_setzen); meineAblaeufeLesen (RPC zwilling_meine_ablaeufe) offene Schritte meiner Profile. Menschliche Schreibgesten der Leitung."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/Leitstand.jsx": {
+   "lignes": 350,
+   "tranches": [
+    [
+     1,
+     123,
+     "Kopf Leitstand (zwilling:leitstand_voll_1213) für Geschäftsführung/Administrator; Importe ketteVoll, ausnahmen, leitstandPorten, q2/q1/premium-Bausteine; Formatierer; CSS. Ohne Wirkung."
+    ],
+    [
+     124,
+     180,
+     "LeitstandAnsicht: Kette je Zeitraum (ketteVoll), q1Rechnen, Bedingungen (bei ungelesener Liste nicht_gemessen), Soll je Glied aus Historie, Ausnahmen nach Stunden, Profilgewichte, Kacheln; useEngpassMelden meldet Engpass an Ablauf-Listen; geste() schreibt Soll über P.sollSetzen; option(): klickt die Leitung eine Ausnahme-Option, wird P.autonomieMelden(anker, faktId, i===0 ? 'ausgefuehrt' : 'korrigiert') aufgerufen — aber nur wenn lesbarAn() AUS ist (Hotfix Lesbar schaltet die Verlaufsmessung der Autonomie stillschweigend ab); danach nur Navigation."
+    ],
+    [
+     181,
+     334,
+     "Darstellung: Zeitraum-Schalter, WocheNachspielen, Kacheln, BilanzSchluss, RegelSchleife (q1), 7 Glieder mit Engpass/geschätzt/Soll/nie erreicht; Detail mit Verlust je Projekt/Profil/Ursache, Soll mit Vorschlag 'enger stellen' (nur Vorschlag, Übernehmen durch Mensch, darf); Ausnahmen nach Stunden mit Optionen (Navigation), Gewicht der Profile, Bedingungen."
+    ],
+    [
+     335,
+     350,
+     "Leitstand-Hülle: nur unter leitstandAn; darfR = darf && daten.soll.darf_regeln (Server); Premium-Weiche; Planspiel-Ausnahmen (vuesAn), VorwocheUebungTor, TempoKarte (q5_t7); Importe am Ende."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/NetzStufe.jsx": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "useNetzStufen liest unter leitstandAn über leitstandPorten().autonomieEinheitlich je Katalogzeile {netz 0–3, stufe, quelle leitung/netz/start}; NetzStufe zeigt 'Eine Skala: Stufe n · Quelle · Netz k'. Nur Lesen/Anzeige — die Netz-Stufe wird hier nicht gesetzt."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx": {
+   "lignes": 212,
+   "tranches": [
+    [
+     1,
+     100,
+     "Mein Regelkreis voll (zwilling:leitstand_voll_1213): Importe, STAND-Texte, schwelleText, CSS; ProfilZieleVollAnsicht: Klick auf erste Aktion ruft P.autonomieMelden(anker, id, 'ausgefuehrt') nur wenn lesbarAn() AUS (gleicher stiller Wegfall der Autonomie-Messung wie im Leitstand), danach Navigation; MessungGesten unter Messung-Schlüssel."
+    ],
+    [
+     101,
+     212,
+     "Darstellung Ziele des Profils mit Stand, Frist (Schwelle), im Takt, Hebel aus Katalog ('Kein Hebel — nicht geregelt'), Jetzt zuerst nach freigegebenen Stunden (≤3 Aktionen, Navigation), Hebel; ProfilZieleVoll rechnet Kette, Soll, Bedingungen, Gewicht, katalogGibt; profilBedingungen. Informieren/Vorschlagen ohne Ausführung."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx": {
+   "lignes": 364,
+   "tranches": [
+    [
+     1,
+     94,
+     "Kopf Regler-Tabs Glieder/Vergleich premium (zwilling:leitstand_voll_1213); Importe Simulator, Übungswelt, lernen, q6/q1/q2; CSS; LernenKarte (fünfte Schleife): Prognose gegen Ist je Glied, Faktor, Vorschlag neues Gesamt-Soll (Median), Knopf 'Als Gesamt-Soll übernehmen' nur bei darf — Lernen schlägt nur vor, wendet nichts selbst an (Stufe 5 nicht codiert)."
+    ],
+    [
+     95,
+     194,
+     "GliederVoll: liest Leitstand-Daten und P.lernenLesen, Soll je Glied aus Historie; sollUebernehmen schreibt über P.sollSetzen ziel 'gesamt' (Quelle lernen) nach Klick der Leitung; Karten je Glied mit Ist, Soll, Erreichbar, nie erreicht/enger möglich, gemessene Querwirkung, Stellschrauben mit 'Frist einstellen' (Navigation zum Fristen-Tab), WeitereStellschrauben."
+    ],
+    [
+     195,
+     260,
+     "Vergleich-Arten (ausfall_personal, plan_baustelle, vertretung, machbarkeit, einstellung unter q6), Schrauben aus FRISTEN_KATALOG, Wahl-Karte je Szenario, bereitF2b, VergleichTabelle. Reine Auswahl/Anzeige."
+    ],
+    [
+     261,
+     364,
+     "VergleichVoll: lädt bei Bedarf app:stammdaten (nur mitarbeiter-Liste behalten), Netz-Verlauf (steuerungRepository.verlauf 28) und Ablaufmodelle; rechnet A/B über simulierenGemeinsam/P.vorschau/hebelRejeu, alsUebung in Übungswelt; speichern nur als Übung (modus training) über P.speichern. Ändert nichts Wirksames."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/ReglerVoll.jsx": {
+   "lignes": 132,
+   "tranches": [
+    [
+     1,
+     56,
+     "Kopf Regler-Tabs Fristen/Glieder/Vergleich; Importe fristenKatalog, FristRejeu, FristDurchspielen, zielOhneHebelGrund; ARTEN (objektiv, schritt, relance, vorwarnung, veraltet), PORTEES firma/projekt/profil; GLIED_PARAMETER je Glied (u.a. vorwarnung abfahrt 72 h, plan_bestaetigt 2 Tage, ln_3t, ruecklauf_2t, vorschuss_2t für Glied 6) mit Querwirkungen."
+    ],
+    [
+     57,
+     132,
+     "FristenTab: bekannte Fristen mit eingestelltem/Standardwert; Formular schreibt über P.fristSetzen (RPC zwilling_frist_setzen) art/element/portee/ref/wert/einheit, Entfernen setzt wert null; nur bei darf_regeln; Q1: Ziel ohne Hebel gesperrt; FristRejeu (q2) und FristDurchspielen zeigen Wirkung vorab. Frist-Regler mit realer Schreibung (Wirkung hängt an fristen_wirken_1213/Lesern außerhalb des Lots). GliederTab/VergleichTab delegieren."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/WeitereStellschrauben.jsx": {
+   "lignes": 84,
+   "tranches": [
+    [
+     1,
+     84,
+     "Unter zwilling:fristen_wirken_1213: zeigt Stellschrauben für Glied 1 (BEAUFTRAGT_PARAMETER, Ort im Projekt) und je Bedingung (BEDINGUNG_PARAMETER) mit eingestelltem oder Standardwert; Knopf 'Frist einstellen' navigiert nur zum Fristen-Tab. Kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/ausnahmen.js": {
+   "lignes": 169,
+   "tranches": [
+    [
+     1,
+     93,
+     "OPTIONEN je Regel (2–3 echte App-Ansichten, z.B. schicht_problem → Ersatz vorschlagen/plan), Q1_OPTIONEN konto_fehlt; profileDerRegel (Katalog, sonst Bedingung, sonst Verantwortlicher); ausnahmen() gruppiert Fakten mit Aktion nach Regel, Stunden aus Plan/geschätzt im Fenster, Deckel auf Wochenstunden, sortiert (Engpass zuerst unter q1), erste Option 'Jetzt lösen', Q1 Wirkung/Gewicht. Nur Vorschlag mit Navigation, keine Ausführung."
+    ],
+    [
+     94,
+     169,
+     "ausnahmenDeckel, zustandKacheln (Lücke, Engpass, Bedingungen, Ausnahmen; Fälle ohne Stunden; ungelesene Liste ergibt null), fallTag, fensterPruefer, ZEITRAEUME Vorwoche/Woche/Nächste, montagVon, zeitraumFenster (Hotfix 14.12 nur abgeschlossene Tage), wocheMitMontag; Importe q1. Rein."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/bedingungParameter.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Daten: BEDINGUNG_PARAMETER je Bedingung (VORLAUF bedingung_vorlauf 28 Tage, ABFAHRT 72 h, beleg_48h für Kraftstoff, Ablaufschritt-Frist für system), BEAUFTRAGT_PARAMETER (Soll im Projekt). Reine Konfiguration der angezeigten Stellschrauben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/fristenWirken.js": {
+   "lignes": 180,
+   "tranches": [
+    [
+     1,
+     74,
+     "Fristen wirken (zwilling:fristen_wirken_1213): Cache der RPC zwilling_fristen_wirksam 10 min, nach 403 nie wieder gelesen (VERWEIGERT), in der Mitarbeiter-Welt (localStorage josan:anmelde-welt) nie gelesen; fristGefunden Profil vor Projekt vor Firma; fristWirkt gibt eingestellten Wert nur wenn Einheit exakt passt, sonst still den Code-Wert 'hier' (Regler ohne Wirkung bei falscher Einheit aus dem FristenTab)."
+    ],
+    [
+     75,
+     180,
+     "fristOrt (zwilling:fristen_portee_1213) liefert Projekt/Profil nur unter Schlüssel, sonst nur Firma-Reichweite; FRISTEN_KATALOG (11 Fristen, u.a. vorschuss_2t Ziel Lohn), F2B_FRISTEN (Relancen Netz/Bestätigung, TÜV/Führerschein-Stufen) unter zwilling:f2b_fristen_1213, Q1_FRISTEN; fristenKatalog, q1FristWirkt, q1Portee, BEDINGUNG_FRISTEN, bedingungVorlauf 1–90 Tage. Lesende Wirkung der Frist-Regler."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/kette.js": {
+   "lignes": 461,
+   "tranches": [
+    [
+     1,
+     98,
+     "Kopf volle Kette (zwilling:leitstand_voll_1213); Importe u.a. weekEinsaetze/geplanteSchicht aus lib/woche.js (Lohn-geschützt, Lohn — D-LOHN), schichtWeg/freigabeStufe, sollLvGruppen, trackerParameter; projektSoll (LV-Hülle oder Soll je Funktion), wochenAnteil nach Werktagen. Rein."
+    ],
+    [
+     99,
+     221,
+     "wocheMessenVoll: je Schicht Projekt, Glieder 1–3, unter wahr die Wege 4–6 mit offen/beurteilt, Glied 6 nur Status 'ok' der Ist-Zeit (Lohnnähe, Status ohne Beträge), Monatsabschluss; Glied 1 aus LV-Hülle (oder huelle unter messungAn), Glied 7 aus LV-Abrufen begrenzt durch Glied 5; wochenMessenVoll summiert. Reine Messung."
+    ],
+    [
+     222,
+     306,
+     "verlusteJeGlied verteilt verlorene Stunden je Profil/Regel (Fakt der Schicht, sonst Halter des Glieds); offenAnhaengen; gliedAnzeige; ketteVoll mit Schätzung aus Historie (messungAn) und gemessen-Set ohne Schätzungen."
+    ],
+    [
+     307,
+     461,
+     "anteileAusHistorie aus zwilling_kette_woche, sollJeGliederVoll (Rangfolge Leitung, Vertrag, Fristen, Gesamt, Historie, Start; unter q1 Deckelung durch vorheriges Glied), sollBewertung (erreichbar, gehalten → Vorschlag +2 Punkte, nie erreicht), profilSollAusGesamt (Gewicht je Profil, Budget unter q1, Bedingungs-Soll der Leitung), messbareGlieder, wochenZeile. Vorschläge, keine selbsttätige Soll-Änderung."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/laden.js": {
+   "lignes": 314,
+   "tranches": [
+    [
+     1,
+     72,
+     "Lesungen des Leitstands; REFUS (42501 nur Geschäftsführung/Administrator, 23514 Glied ohne Messung); leitstandPorten: RPCs zwilling_kette_woche_lesen/spanne, zwilling_hebel_rejeu, zwilling_ersatz_offene, zwilling_vorausblick_fakten, zwilling_vorwarnung_melden, zwilling_q6_titulare, zwilling_kette_woche_schreiben, zwilling_leitstand_soll_setzen (+App-Verlauf), zwilling_autonomie_melden (katalog_id, ref, ergebnis), zwilling_autonomie_einheitlich, zwilling_fristen_wirksam, zwilling_prognose_schreiben, zwilling_lernen_lesen."
+    ],
+    [
+     73,
+     160,
+     "wochenLesen3/wochenLesenZwischen über planungRepository; nurFreigabeStatus reduziert state:ist auf Status, nurIstErfasst auf Zeugen; wahrLesenLeitstand liest state:durchfuehrung, state:ist, state:anwesen, state:monatsabschluss (Lohn-nahe Speicher, auf Status reduziert); ohneBetrag entfernt Vorschuss-Beträge; f2bQuellenLesen je Profil (Diagnose client_fehler_uebersicht, Konto ohne Akte, Fuhrpark-Ereignisse, Unterkunft, Material, Fahrgemeinschaft)."
+    ],
+    [
+     161,
+     243,
+     "leitstandLesen: unter q6An ruft bei jedem Lesen porten.vorwarnungMelden() (Server-Vorwarnung ausgelöst durch Öffnen des Schirms, nicht durch Zeit); liest Plan, state:ln, state:ist (Leitung), LV-Cockpit, Soll, Historie, Fristen, Koordination, Befunde, Vorschuss-Anträge (profil lohn/chefin, ohne Betrag), Ersatz offen, Vorausblick-Fakten, Erreichbarkeit (q1), ln_mail_einstellungen (q1), Messung, LV-Alarme."
+    ],
+    [
+     244,
+     314,
+     "vorwocheSichern schreibt die abgeschlossene Vorwoche einmal in zwilling_kette_woche (RPC zwilling_kette_woche_schreiben), prognoseSichern schreibt die Prognose der nächsten Woche (zwilling_prognose_schreiben) — beide nur wenn Profil chefin/master den Leitstand öffnet (kein Cron: ohne Öffnen keine Historie, keine fünfte Schleife); geteilteLesung entdoppelt; useLeitstandDaten mit Perioden-Jeton (hotfix 1215)."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/lernen.js": {
+   "lignes": 96,
+   "tranches": [
+    [
+     1,
+     61,
+     "Fünfte Schleife (rein, Stufe 2 Vorschlagen laut Kopf): lernenMonat vergleicht Prognose (zwilling_prognose_woche) mit Ist (zwilling_kette_woche) der letzten 4 Wochen je Glied 1–3: Bias, Fehler, Faktor 0,5–1,5 ab 2 Wochen; sollVorschlag Median des tiefsten gemessenen Glieds (7/6/5)."
+    ],
+    [
+     62,
+     96,
+     "prognoseKorrigiert (Prognose × gelernter Faktor) — im ganzen src nirgends aufgerufen: der gelernte Faktor wirkt nie (Stufe 5 'Lernt selbst' ohne Wirkung); querwirkung Median der Weitergaberaten zwischen Gliedern (datiert unter wirkungDatumAn); querwirkungStunden."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/lvAbrufe.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "aktiveProjekte (ohne gelöscht/archiviert), bilanzStunden summiert LV-Abrufmengen der Stundenpositionen im Zeitraum (nur Mengen, kein Preis). Rein, ohne Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/quellenF2b.js": {
+   "lignes": 179,
+   "tranches": [
+    [
+     1,
+     80,
+     "F2B-Zielquellen (rein): QUELLE_ZIELE_F2B, QUELLE_VORBEHALT (Arbeitsunfälle als Gesundheitsdaten nicht gelesen), QUELLEN_F2B.diagnose (gleicher Fehler an ≥2 Tagen = wiederholt), schalter_fiche (eingeschalteter Schalter ohne Fiche/Rückweg). Erkennt, schreibt nichts."
+    ],
+    [
+     81,
+     179,
+     "ausser_lv (Plan-Stunden einer Funktion ohne LV-Position ohne offenen Nachtrag), schaden (offene Panne/Schaden/Unfall), uk_anpassung (Person ohne Bett laut ukBedarf), uk_leer (bezahlt aber leer, ohne Betrag), wirtschaft (Baustelle ohne Projekt), miete (Mietrückgabe überfällig), fahrt_person (geplante Person ohne bestätigte Fahrgemeinschaft 7 Tage). Reine Fakt-Erkennung, keine Aktion."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/reglerMessung.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Hotfix hotfix:regler_messung_1215: messungProfil ersetzt Etikett 'regler' durch drole chefin/master für zwilling_messung_lesen (sonst immer 42501); Server-Wache unverändert. Behebt Messung im Regler, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/schalter.js": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Schalter zwilling:leitstand_voll_1213 (leitstandAn) und zwilling:fristen_wirken_1213 (fristenWirkenAn — schaltet die Wirkung eingestellter Fristen ein); Fehler ergibt AUS."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/schnell.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Hotfix hotfix:leitstand_schnell_1214: useStabilNachInhalt (stabile Referenz per JSON-Signatur), leitstandVorladen lädt Module vor. Nur Leistung; unter diesem Schlüssel werden vorwocheSichern/prognoseSichern ohne Warten (fire-and-forget) gestartet."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/simulator.js": {
+   "lignes": 407,
+   "tranches": [
+    [
+     1,
+     80,
+     "Gemeinsamer Simulator (rein): SIM_ARTEN, SERVER_ART nur plan_baustelle→plan, Q6_ARTEN, serverEingaben (nur Zahlen, nie Namen); simulierenGemeinsam: einstellung über hebelRejeu (q6), Q6-Arten über simulierenQ6, sonst lokal + Serverprüfung über vorschau (zwilling_szenario_vorschau). Schreibt nichts."
+    ],
+    [
+     81,
+     211,
+     "wocheOhne (Kopie der Woche ohne Zellen), ketteZeilen, planWeg (n Personen einer Funktion bzw. eine Baustelle), simulieren/simulierenRoh für ausfall_personal, plan_baustelle, ablauf_ausfall (ausfallSzenario), fahrgemeinschaft, machbarkeit (wochePruefen); vorschauZeilen (vertretung/frist), vergleichen, delta. Auf Kopien, keine Schreibung."
+    ],
+    [
+     212,
+     300,
+     "Q6-Erweiterungen (zwilling:q6_konzept_1213): SIM_ARTEN_Q6 ersatz/einstellung, EINSTELLUNG_ELEMENTE (u.a. vorschuss_2t), UEBUNG_SATZ, machbarkeitAuftrag, simKopie, mitModus (Übung nie annehmbar), simulierenQ6 (ersatzSimulieren), einstellungZeilen (Rejeu-Quote), GEMISCHT_SCHRITTE, unterkunftLage."
+    ],
+    [
+     301,
+     407,
+     "simulierenGemischt (Plan, Unterkunft, Pendler, Frist-Rejeu auf einer Kopie); planAktionen liefert exakte Planzellen (b,t,p) für zwilling_szenario_speichern — dieselben werden bei Übernehmen von q6/planUebernehmen.js angewendet (Ausführung außerhalb des Lots, nach Ja der Leitung); EREIGNIS_ARTEN (neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ausfall, ln_abgelehnt, planaenderung) und EREIGNIS_START (selbst ab Stufe 2, wartet auf Ja, nie automatisch bei Lohn); ereignisZeilen."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/stundenEinmal.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     83,
+     "Hotfix hotfix:stunden_einmal_1215 (rein): schichtId, schichtenDesFalls (Schichten eines Fakts über faktTrifft), ausnahmeDazu zählt eine Schicht pro Ausnahme nur einmal, bedingungenEinmal (verschiedene Stunden, Blockaden, Schichten), bedingungenEinmalText, ausnahmenEinmal. Korrigiert Doppelzählung, keine Aktion, keine Stufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/stundenEinmalSchalter.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Schalter hotfix:stunden_einmal_1215 (stundenEinmalAn) über schalterAn, Fehler ergibt AUS. Nur Rechenkorrektur-Schalter."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/szeneF2b.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Szenen-/Bank-Weiche für Regler-Tabs: f2bSzeneSetzen setzt Ersatz-Leser für Lernen und Zusatzdaten, f2bLernenLeser/f2bZusatz geben sie zurück. Keine Produktionswirkung, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/uebungswelt.js": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Übungswelt des Tutorials (unter leitstandAn und Tutorial-Auftrag in sessionStorage): simModus 'training', alsUebung, ohneRechte entzieht darf_regeln/darf_autonomie; uebungsPorten erzwingt Speichern als Übung und lehnt annehmen/uebernehmen/angewendet/fristSetzen/sollSetzen/autonomieSetzen mit 0A000 ab, ohne Serveraufruf. Schutz: im Tutorial wirkt kein Regler."
+    ]
+   ]
+  }
+ }
+}

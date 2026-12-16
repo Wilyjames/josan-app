@@ -1,0 +1,2509 @@
+{
+ "lot": 1,
+ "ablaeufe": [
+  {
+   "id": "D5.ketten.ersatzVorbereiten",
+   "titel_de": "Ersatz vorbereiten (Abwesenheit, sechs Schritte)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Einsatzleitung waehlt im Wochenplan eine Zelle mit gemeldeter Abwesenheit und einen Ersatz; ersatzKontext baut den Kontext.",
+    "beleg": "src/lib/ketten/kontext.js:45"
+   },
+   "erkennung": {
+    "heute": "src/lib/ketten/kontext.js:45 (nur bei Klick); Netz-Draht S03 glocke:ma_absage schlaegt nur vor",
+    "fehlt_de": "Keine automatische Erkennung einer neuen Abwesenheit (Antrag genehmigt / Krankmeldung), die das Dossier selbst oeffnet; anzuschliessen an Glocke antrag_neu (art krank) bzw. ma_absage mit kettenRepository.vorbereiten."
+   },
+   "signal": {
+    "name": "kette:abwesenheit",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:34"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.plan_ersetzen",
+     "titel_de": "Ersatz in die Zelle schreiben (abgerechnet als)",
+     "beleg": "src/lib/ketten/repository.js:342",
+     "schreibt": "Wochenplan via planungRepository.writeWeekZusammengefuehrt (Felder abgerechnet/abMaId)",
+     "profil": "einsatzleiter",
+     "auch": [
+      "master",
+      "chefin",
+      "teamleiter"
+     ],
+     "rechtZeile": "src/lib/roles.js:1096",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Kernschritt: nur der eigene Ja-Klick des Profils mit Recht; die Katalogstufe wird fuer Kern ignoriert (handDeckt false).",
+      "2": "Kernschritt: nur der eigene Ja-Klick des Profils mit Recht; die Katalogstufe wird fuer Kern ignoriert (handDeckt false).",
+      "3": "Kernschritt: nur der eigene Ja-Klick des Profils mit Recht; die Katalogstufe wird fuer Kern ignoriert (handDeckt false).",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:860",
+      "2": "src/lib/ketten/repository.js:860",
+      "3": "src/lib/ketten/repository.js:860",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": "S5.freigabe_pflicht"
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.bestaetigung_anfordern",
+     "titel_de": "Bestaetigung beim Ersatz anfordern",
+     "beleg": "src/lib/ketten/repository.js:391",
+     "schreibt": "Notification schicht_bestaetigung an ma:<maId>",
+     "profil": "einsatzleiter",
+     "auch": [
+      "alle Profile (meldungen)"
+     ],
+     "rechtZeile": "src/lib/roles.js:1748",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Schritt wartet auf eigenes Ja; Vorschau nennt den Grund (Katalogzeile unter Stufe 3).",
+      "2": "Wie Stufe 1: wartet auf eigenes Ja (handDeckt erst ab 3).",
+      "3": "Vom gemeinsamen Ja des Knopfs 'Ersatz bestaetigen und Kette starten' gedeckt (Freigabe gesetzt); Ausfuehren bleibt ein Klick.",
+      "4": "Regler ohne Wirkung: Stufe 4 verhaelt sich wie 3 - kein Code fuehrt den Ketten-Schritt ohne Klick aus (schrittAusfuehren nur aus der App).",
+      "5": "Regler ohne Wirkung: Stufe 5 wie 3, kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/kette.js:328",
+      "2": "src/lib/ketten/kette.js:328",
+      "3": "src/lib/ketten/kette.js:328",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "zwilling_autonomie_setzen",
+      "ebene": "schritt",
+      "beleg": "src/lib/ketten/eineHand.js:120"
+     },
+     "schutz": "S9.bestaetigung_nicht_uebernommen"
+    },
+    {
+     "nr": 3,
+     "geste": "ketten.informationen",
+     "titel_de": "Material, Fahrgemeinschaft und LN-Management informieren",
+     "beleg": "src/lib/ketten/repository.js:419",
+     "schreibt": "Notifications ersatz_information an dispo:material/fahrgemeinschaft/lnb (unumkehrbar)",
+     "profil": "einsatzleiter",
+     "auch": [
+      "alle Profile (meldungen)"
+     ],
+     "rechtZeile": "src/lib/roles.js:1748",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Schritt wartet auf eigenes Ja; Vorschau nennt den Grund (Katalogzeile unter Stufe 3).",
+      "2": "Wie Stufe 1: wartet auf eigenes Ja (handDeckt erst ab 3).",
+      "3": "Vom gemeinsamen Ja des Knopfs 'Ersatz bestaetigen und Kette starten' gedeckt (Freigabe gesetzt); Ausfuehren bleibt ein Klick.",
+      "4": "Regler ohne Wirkung: Stufe 4 verhaelt sich wie 3 - kein Code fuehrt den Ketten-Schritt ohne Klick aus (schrittAusfuehren nur aus der App).",
+      "5": "Regler ohne Wirkung: Stufe 5 wie 3, kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/kette.js:328",
+      "2": "src/lib/ketten/kette.js:328",
+      "3": "src/lib/ketten/kette.js:328",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "zwilling_autonomie_setzen",
+      "ebene": "schritt",
+      "beleg": "src/lib/ketten/eineHand.js:120"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 4,
+     "geste": "ketten.dokumente_pruefen",
+     "titel_de": "Dokumente der Schicht nachfuehren (neue Version bei gesperrtem Inhalt)",
+     "beleg": "src/lib/ketten/repository.js:443",
+     "schreibt": "dokumentAblage.nachfuehren (state:dokumente, neue Version)",
+     "profil": "einsatzleiter",
+     "auch": [
+      "master",
+      "chefin",
+      "teamleiter",
+      "lnb",
+      "verwaltung"
+     ],
+     "rechtZeile": "src/lib/roles.js:1338",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Schritt wartet auf eigenes Ja; Vorschau nennt den Grund (Katalogzeile unter Stufe 3).",
+      "2": "Wie Stufe 1: wartet auf eigenes Ja (handDeckt erst ab 3).",
+      "3": "Vom gemeinsamen Ja des Knopfs 'Ersatz bestaetigen und Kette starten' gedeckt (Freigabe gesetzt); Ausfuehren bleibt ein Klick.",
+      "4": "Regler ohne Wirkung: Stufe 4 verhaelt sich wie 3 - kein Code fuehrt den Ketten-Schritt ohne Klick aus (schrittAusfuehren nur aus der App).",
+      "5": "Regler ohne Wirkung: Stufe 5 wie 3, kein Lernen."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/kette.js:328",
+      "2": "src/lib/ketten/kette.js:328",
+      "3": "src/lib/ketten/kette.js:328",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "zwilling_autonomie_setzen",
+      "ebene": "schritt",
+      "beleg": "src/lib/ketten/eineHand.js:120"
+     },
+     "schutz": "S10.unterschriften_nicht_uebernommen"
+    },
+    {
+     "nr": 5,
+     "geste": "ketten.unterkunft_fahrt",
+     "titel_de": "Unterkunft und Fahrgemeinschaft fuer den Ersatz pruefen (zwei Aufgaben)",
+     "beleg": "src/lib/ketten/repository.js:581",
+     "schreibt": "Todos fuer unterkunft und fahrgemeinschaft",
+     "profil": "einsatzleiter",
+     "auch": [
+      "unterkunft",
+      "fahrgemeinschaft"
+     ],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:581",
+      "2": "src/lib/ketten/repository.js:581",
+      "3": "src/lib/ketten/repository.js:581",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 6,
+     "geste": "ketten.kundeninformation",
+     "titel_de": "Kunden ueber den Personalwechsel informieren (Aufgabe beim Teamleiter)",
+     "beleg": "src/lib/ketten/repository.js:599",
+     "schreibt": "Todo an teamleiter; Versand selbst bleibt dokumentAblage.versenden des Menschen",
+     "profil": "einsatzleiter",
+     "auch": [
+      "teamleiter"
+     ],
+     "rechtZeile": "src/lib/roles.js:1594",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:599",
+      "2": "src/lib/ketten/repository.js:599",
+      "3": "src/lib/ketten/repository.js:599",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": "S2.garde_1_katalog"
+    }
+   ],
+   "endSignal": {
+    "name": "ende:abwesenheit_ersatz (nur Katalog-Form; die Kette selbst meldet kein Ende-Signal)",
+    "beleg": "src/lib/zwilling/katalog.js:257"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "fahrgemeinschaft_ausfall",
+     "anschluss_de": "F03: wenn der Ausfall Fahrer ist, nach dossierAbschluss fertig den Folge-Ablauf vorschlagen (heute nur Katalog-Draht, kein Code in der Kette)."
+    },
+    {
+     "nach": "unterkunft_einzug",
+     "anschluss_de": "F04: Ersatz braucht ein Bett - an Bedingung unterkunft_geprueft anschliessen."
+    },
+    {
+     "nach": "D5.ketten.ersatzAbgelehnt",
+     "anschluss_de": "Bei Sichtbarkeit im_plan_abgelehnt automatisch naechsten Kandidaten vorschlagen (heute nur beim Oeffnen des Dossiers)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "eigen",
+    "beleg": "src/lib/ketten/eineHand.js:131"
+   },
+   "katalog_alt": [
+    "abwesenheit_ersatz"
+   ]
+  },
+  {
+   "id": "D5.ketten.ersatzAbgelehnt",
+   "titel_de": "Ersatz hat abgelehnt - naechster Ersatz",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Dossier zeigt im_plan_abgelehnt; Einsatzleitung waehlt den naechsten Kandidaten.",
+    "beleg": "src/lib/ketten/ersatzAbgelehnt.js:72"
+   },
+   "erkennung": {
+    "heute": "src/lib/ketten/ersatzAbgelehnt.js:72 (beim Lesen des Dossiers, Schalter ketten:ersatz_abgelehnt_1130)",
+    "fehlt_de": "Kein Trigger auf die Ablehnung (bestaetigungRepository.antwort abgelehnt) - Erkennung nur, wenn jemand das Dossier oeffnet."
+   },
+   "signal": {
+    "name": "ersatz_abgelehnt (Zustand, kein Glocken-Signal)",
+    "beleg": "src/lib/ketten/ersatzAbgelehnt.js:83"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.ersatzAbgelehntWeiter",
+     "titel_de": "Schritte 2 und 1 zurueckziehen, neuen Ersatz vorbereiten",
+     "beleg": "src/lib/ketten/ersatzAbgelehnt.js:96",
+     "schreibt": "state:ketten, Wochenplan (Zelle zurueck), Notification zurueckgezogen",
+     "profil": "einsatzleiter",
+     "auch": [
+      "master",
+      "chefin",
+      "teamleiter"
+     ],
+     "rechtZeile": "src/lib/roles.js:1721",
+     "schirm": null,
+     "stufen": {
+      "1": "Nur auf Klick; beide Schritte brauchen danach ein neues Ja.",
+      "2": "Nur auf Klick; beide Schritte brauchen danach ein neues Ja.",
+      "3": "Nur auf Klick; beide Schritte brauchen danach ein neues Ja.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/ersatzAbgelehnt.js:112",
+      "2": "src/lib/ketten/ersatzAbgelehnt.js:112",
+      "3": "src/lib/ketten/ersatzAbgelehnt.js:112",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/ersatzAbgelehnt.js:98"
+     },
+     "schutz": "S5.freigabe_pflicht"
+    }
+   ],
+   "endSignal": {
+    "name": "kette_eroeffnet/kette_kontext_geaendert (Verlauf)",
+    "beleg": "src/lib/ketten/repository.js:726"
+   },
+   "weiter": [
+    "D5.ketten.ersatzVorbereiten"
+   ],
+   "weiter_soll": [
+    {
+     "nach": "D5.ketten.ersatzVorbereiten",
+     "anschluss_de": "Auf Stufe 3+ den naechsten Kandidaten vorschlagen und mit einem Ja neu starten."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.ketten.baustellenende",
+   "titel_de": "Baustellenende vorbereiten (fuenf Aufgaben + Lektionen)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Abschluss vorbereiten aus der Akte (Kontext baustelleKey).",
+    "beleg": "src/lib/ketten/baustellenende.js:50"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Server-Fakt ereignis:plan:baustelle_abgeschlossen (S31) existiert nur als Netz-Vorschlag; die Kette oeffnet sich nicht selbst."
+   },
+   "signal": {
+    "name": "kette:baustellenende",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:60"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.ln_abschliessen",
+     "titel_de": "Leistungsnachweise abschliessen (lnb, Kern)",
+     "beleg": "src/lib/ketten/baustellenende.js:56",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.material_zuruecknehmen",
+     "titel_de": "Material zuruecknehmen (material)",
+     "beleg": "src/lib/ketten/baustellenende.js:57",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "ketten.unterkunft_beenden",
+     "titel_de": "Unterkunft beenden (unterkunft)",
+     "beleg": "src/lib/ketten/baustellenende.js:58",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 4,
+     "geste": "ketten.unterlagen_nachfordern",
+     "titel_de": "Unterlagen nachfordern (verwaltung)",
+     "beleg": "src/lib/ketten/baustellenende.js:59",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 5,
+     "geste": "ketten.abschluss_vorbereiten",
+     "titel_de": "Abschluss vorbereiten (teamleiter)",
+     "beleg": "src/lib/ketten/baustellenende.js:60",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 6,
+     "geste": "ketten.lektion_beachten",
+     "titel_de": "Lektion beachten (nur wenn Kontext lektionSchritte traegt)",
+     "beleg": "src/lib/ketten/repository.js:1224",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins (dossierAbschluss nur gelesen)",
+    "beleg": "src/lib/ketten/repository.js:1179"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "unterkunft_auszug",
+     "anschluss_de": "F06 nach Ende vorschlagen."
+    },
+    {
+     "nach": "prozess_verbesserung",
+     "anschluss_de": "F07 wenn Lehre festgehalten."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "baustellenende"
+   ]
+  },
+  {
+   "id": "D5.ketten.neuerAuftrag",
+   "titel_de": "Neue Baustelle aus Auftrag (sechs Aufgaben)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Baustelle aus dem Auftrag anlegen (Akte, nach Machbarkeit).",
+    "beleg": "src/lib/ketten/neuerAuftrag.js:143"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Glocke machbarkeit_angenommen startet nur als Netz-Vorschlag S20 das Modell neue_baustelle; keine automatische Kettenoeffnung bei angenommener Variante."
+   },
+   "signal": {
+    "name": "kette:neuer_auftrag",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:51"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.baustelle_anlegen",
+     "titel_de": "Baustelle im Wochenplan anlegen (einsatzleiter, Kern)",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:150",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.machbarkeit_entscheiden",
+     "titel_de": "Machbarkeit pruefen und entscheiden (projektmanager)",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:152",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "ketten.posten_eroeffnen",
+     "titel_de": "Offene Posten je Funktion eroeffnen",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:154",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 4,
+     "geste": "ketten.material_planen",
+     "titel_de": "Material planen (material)",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:156",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 5,
+     "geste": "ketten.unterkunft_pruefen",
+     "titel_de": "Unterkunft pruefen (unterkunft)",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:158",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 6,
+     "geste": "ketten.einweisung_vorbereiten",
+     "titel_de": "Einweisung vorbereiten",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:160",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins (dossierAbschluss nur gelesen)",
+    "beleg": "src/lib/ketten/repository.js:1179"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "sicherungsplan",
+     "anschluss_de": "U01 als Unteraufgabe aus Schritt 2 des Modells."
+    },
+    {
+     "nach": "mietmaterial",
+     "anschluss_de": "F21 wenn Mietmaterial noetig."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "neue_baustelle"
+   ]
+  },
+  {
+   "id": "D5.ketten.aufnahme",
+   "titel_de": "Aufnahme einer neuen Person (fuenf Aufgaben)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Nimm <Person> auf (Kontext maId/name).",
+    "beleg": "src/lib/ketten/aufnahme.js:122"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Neuer Mitarbeiter in den Stammdaten oeffnet die Kette nicht selbst; Server-Fakt kette:aufnahme (T2) meldet nur den Start an das Netz."
+   },
+   "signal": {
+    "name": "kette:aufnahme",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:351"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.stammdaten_anlegen",
+     "titel_de": "Stammdaten anlegen (verwaltung, Kern)",
+     "beleg": "src/lib/ketten/aufnahme.js:126",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": "S6.person"
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.pflichtdokumente_einholen",
+     "titel_de": "Pflichtdokumente einholen",
+     "beleg": "src/lib/ketten/aufnahme.js:128",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "ketten.unterweisungen_zuweisen",
+     "titel_de": "Unterweisungen zuweisen",
+     "beleg": "src/lib/ketten/aufnahme.js:130",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 4,
+     "geste": "ketten.konto_einladen",
+     "titel_de": "App-Zugang einladen (master, unumkehrbar)",
+     "beleg": "src/lib/ketten/aufnahme.js:135",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": "S2.garde_1_katalog"
+    },
+    {
+     "nr": 5,
+     "geste": "ketten.planbar_pruefen",
+     "titel_de": "Planbarkeit pruefen (einsatzleiter)",
+     "beleg": "src/lib/ketten/aufnahme.js:138",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins (dossierAbschluss nur gelesen)",
+    "beleg": "src/lib/ketten/repository.js:1179"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "unterweisung_schulung",
+     "anschluss_de": "F05 nach Ende."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "neueinstellung"
+   ]
+  },
+  {
+   "id": "D5.ketten.auditProbe",
+   "titel_de": "Audit-Probe vorbereiten (vier Aufgaben)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Bereite die Audit-Probe fuer <Akte> vor.",
+    "beleg": "src/lib/ketten/auditProbe.js:46"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Jaehrlicher Anlass (S32 kalender:jaehrlich) nur als Frage im Katalog; Meldung hat keine Tuer (OHNE_TUER)."
+   },
+   "signal": {
+    "name": "kette:audit_probe",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:59"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.probe_ziehen",
+     "titel_de": "Audit-Probe ziehen (qm, Kern)",
+     "beleg": "src/lib/ketten/auditProbe.js:50",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.luecken_schliessen",
+     "titel_de": "Luecken schliessen (verwaltung)",
+     "beleg": "src/lib/ketten/auditProbe.js:52",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "ketten.nachweis_paket_erstellen",
+     "titel_de": "Nachweis-Paket erstellen (qm)",
+     "beleg": "src/lib/ketten/auditProbe.js:54",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 4,
+     "geste": "ketten.meldung_vorbereiten",
+     "titel_de": "Meldung vorbereiten (qm, ohne Tuer)",
+     "beleg": "src/lib/ketten/auditProbe.js:56",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "teamleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": "S2.garde_1_katalog"
+    }
+   ],
+   "endSignal": {
+    "name": "keins (dossierAbschluss nur gelesen)",
+    "beleg": "src/lib/ketten/repository.js:1179"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "audit_probe"
+   ]
+  },
+  {
+   "id": "D5.ketten.erneuerungNachweis",
+   "titel_de": "Nachweis erneuern",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Frist der Quelle nachweisLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
+    "beleg": "src/lib/ketten/erneuerung.js:143"
+   },
+   "erkennung": {
+    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
+   },
+   "signal": {
+    "name": "kette:erneuerung_nachweis",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:47"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.nachweis_erneuern",
+     "titel_de": "nachweis_erneuern (Kern)",
+     "beleg": "src/lib/ketten/erneuerung.js:62",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.nachweis_einsaetze_sichern",
+     "titel_de": "nachweis_einsaetze_sichern (einsatzleiter)",
+     "beleg": "src/lib/ketten/erneuerung.js:57",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins (dossierAbschluss nur gelesen)",
+    "beleg": "src/lib/ketten/repository.js:1179"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.ketten.ersatzSchichten",
+     "anschluss_de": "Bei betroffenen Schichten zusammen vorschlagen (heute nur zweiter Vorschlag, kein Start)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "nachweis_ablauf"
+   ]
+  },
+  {
+   "id": "D5.ketten.erneuerungTuev",
+   "titel_de": "TUEV erneuern",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Frist der Quelle fahrzeugTuevLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
+    "beleg": "src/lib/ketten/erneuerung.js:143"
+   },
+   "erkennung": {
+    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
+   },
+   "signal": {
+    "name": "kette:erneuerung_tuev",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:76"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.tuev_erneuern",
+     "titel_de": "tuev_erneuern (Kern)",
+     "beleg": "src/lib/ketten/erneuerung.js:64",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.tuev_einsaetze_sichern",
+     "titel_de": "tuev_einsaetze_sichern (einsatzleiter)",
+     "beleg": "src/lib/ketten/erneuerung.js:57",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins (dossierAbschluss nur gelesen)",
+    "beleg": "src/lib/ketten/repository.js:1179"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.ketten.ersatzSchichten",
+     "anschluss_de": "Bei betroffenen Schichten zusammen vorschlagen (heute nur zweiter Vorschlag, kein Start)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.ketten.erneuerungFuehrerschein",
+   "titel_de": "Fuehrerschein erneuern",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Frist der Quelle fuehrerscheinLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
+    "beleg": "src/lib/ketten/erneuerung.js:143"
+   },
+   "erkennung": {
+    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
+   },
+   "signal": {
+    "name": "kette:erneuerung_fuehrerschein",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:81"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.fuehrerschein_erneuern",
+     "titel_de": "fuehrerschein_erneuern (Kern)",
+     "beleg": "src/lib/ketten/erneuerung.js:66",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.fuehrerschein_einsaetze_sichern",
+     "titel_de": "fuehrerschein_einsaetze_sichern (einsatzleiter)",
+     "beleg": "src/lib/ketten/erneuerung.js:57",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins (dossierAbschluss nur gelesen)",
+    "beleg": "src/lib/ketten/repository.js:1179"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.ketten.ersatzSchichten",
+     "anschluss_de": "Bei betroffenen Schichten zusammen vorschlagen (heute nur zweiter Vorschlag, kein Start)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "fuehrerschein_kontrolle"
+   ]
+  },
+  {
+   "id": "D5.ketten.erneuerungMaterial",
+   "titel_de": "Materialrueckgabe ueberfaellig",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Frist der Quelle materialRueckgabeUeberfaellig im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
+    "beleg": "src/lib/ketten/erneuerung.js:143"
+   },
+   "erkennung": {
+    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
+   },
+   "signal": {
+    "name": "kette:erneuerung_material",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:104"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.materialrueckgabe_erneuern",
+     "titel_de": "materialrueckgabe_erneuern (Kern)",
+     "beleg": "src/lib/ketten/erneuerung.js:68",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.materialrueckgabe_einsaetze_sichern",
+     "titel_de": "materialrueckgabe_einsaetze_sichern (einsatzleiter)",
+     "beleg": "src/lib/ketten/erneuerung.js:57",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins (dossierAbschluss nur gelesen)",
+    "beleg": "src/lib/ketten/repository.js:1179"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.ketten.ersatzSchichten",
+     "anschluss_de": "Bei betroffenen Schichten zusammen vorschlagen (heute nur zweiter Vorschlag, kein Start)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.ketten.ersatzSchichten",
+   "titel_de": "Ersatz fuer betroffene Schichten",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Frist der Quelle betroffen (Schichten einer Frist) im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
+    "beleg": "src/lib/ketten/erneuerung.js:143"
+   },
+   "erkennung": {
+    "heute": "src/lib/ketten/erneuerung.js:143 (rein, beim Anzeigen; kein Cron)",
+    "fehlt_de": "Kein Cron/Trigger, der die Frist erkennt und das Dossier oeffnet; Oeffnen nur durch kettenRepository.vorbereiten eines Menschen. Anschluss: Server-Frist (z.B. tuev_faellig, fuehrerschein:laeuft_ab) an vorbereiten koppeln."
+   },
+   "signal": {
+    "name": "kette:ersatz_schichten",
+    "beleg": "src/lib/ketten/erneuerung.js:168"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "ketten.ersatz_schichten_suchen",
+     "titel_de": "ersatz_schichten_suchen (Kern)",
+     "beleg": "src/lib/ketten/erneuerung.js:73",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "ketten.ersatz_nachweis_pruefen",
+     "titel_de": "ersatz_nachweis_pruefen (einsatzleiter)",
+     "beleg": "src/lib/ketten/erneuerung.js:75",
+     "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": "src/lib/roles.js:1567",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "stufen": {
+      "1": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "2": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "3": "Zugewiesener Schritt: Aufgabe beim Traeger, eigenes Ja immer noetig; Katalogstufe ignoriert.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/ketten/repository.js:504",
+      "2": "src/lib/ketten/repository.js:504",
+      "3": "src/lib/ketten/repository.js:504",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/ketten/eineHand.js:138"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins (dossierAbschluss nur gelesen)",
+    "beleg": "src/lib/ketten/repository.js:1179"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.ketten.ersatzSchichten",
+     "anschluss_de": "Bei betroffenen Schichten zusammen vorschlagen (heute nur zweiter Vorschlag, kein Start)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.erfahrung.lehreFesthalten",
+   "titel_de": "Lehre festhalten, schliessen, wieder oeffnen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Geste 'Lehre festhalten' in der Karte Erfahrung (LN-Vorbereitung, Unterkunft, Material).",
+    "beleg": "src/lib/erfahrung/repository.js:133"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Keine Erkennung einer wiederkehrenden Rueckgabe (statistik aussage ab 3 Faellen) als Vorschlag einer Lehre; Stufe 5 'lernt selbst' koennte hier anschliessen (Vorschlag aus statistik.js:336, Ja durch Mensch)."
+   },
+   "signal": {
+    "name": "lehre_festgehalten (Verlauf)",
+    "beleg": "src/lib/erfahrung/repository.js:168"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "erfahrung.lehreSchreiben",
+     "titel_de": "Lehre festhalten",
+     "beleg": "src/lib/erfahrung/repository.js:133",
+     "schreibt": "KV state:lehren + Verlauf",
+     "profil": "teamleiter",
+     "auch": [
+      "master",
+      "chefin"
+     ],
+     "rechtZeile": "src/lib/roles.js:1740",
+     "schirm": null,
+     "stufen": {
+      "1": "Nur menschlich; Lehre zeigt sich spaeter nur an (lehrenFuer), wird nie automatisch angewandt.",
+      "2": "Nur menschlich; Lehre zeigt sich spaeter nur an (lehrenFuer), wird nie automatisch angewandt.",
+      "3": "Nur menschlich; Lehre zeigt sich spaeter nur an (lehrenFuer), wird nie automatisch angewandt.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/erfahrung/repository.js:167",
+      "2": "src/lib/erfahrung/repository.js:167",
+      "3": "src/lib/erfahrung/repository.js:167",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/erfahrung/lehren.js:74"
+     },
+     "schutz": "S7.lehre_nie_person"
+    },
+    {
+     "nr": 2,
+     "geste": "erfahrung.lehreSchliessen",
+     "titel_de": "Lehre schliessen (Grund Pflicht, Glocke an Autor-Profil)",
+     "beleg": "src/lib/erfahrung/repository.js:182",
+     "schreibt": "state:lehren, Verlauf, Notification dispo:<rolle>",
+     "profil": "teamleiter",
+     "auch": [
+      "master",
+      "chefin"
+     ],
+     "rechtZeile": "src/lib/roles.js:1740",
+     "schirm": null,
+     "stufen": {
+      "1": "Nur menschlich mit Grund.",
+      "2": "Nur menschlich mit Grund.",
+      "3": "Nur menschlich mit Grund.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/erfahrung/repository.js:199",
+      "2": "src/lib/erfahrung/repository.js:199",
+      "3": "src/lib/erfahrung/repository.js:199",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/erfahrung/repository.js:244"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "erfahrung.lehreWiederoeffnen",
+     "titel_de": "Lehre wieder oeffnen",
+     "beleg": "src/lib/erfahrung/repository.js:212",
+     "schreibt": "state:lehren, Verlauf, Notification",
+     "profil": "teamleiter",
+     "auch": [
+      "master",
+      "chefin"
+     ],
+     "rechtZeile": "src/lib/roles.js:1740",
+     "schirm": null,
+     "stufen": {
+      "1": "Nur menschlich mit Grund.",
+      "2": "Nur menschlich mit Grund.",
+      "3": "Nur menschlich mit Grund.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/erfahrung/repository.js:229",
+      "2": "src/lib/erfahrung/repository.js:229",
+      "3": "src/lib/erfahrung/repository.js:229",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/erfahrung/repository.js:244"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "lehre_geschlossen / lehre_wiedergeoeffnet (Glocke)",
+    "beleg": "src/lib/erfahrung/repository.js:94"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.ketten.baustellenende",
+     "anschluss_de": "Lehre als lektion_beachten-Schritt in die Kette (heute nur unter Schalter smart.erfahrung_verbunden durch die Akte)."
+    },
+    {
+     "nach": "prozess_verbesserung",
+     "anschluss_de": "F07."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zwilling.machbarkeitPruefen",
+   "titel_de": "Machbarkeit eines Auftrags pruefen (Simulation)",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Knopf 'Machbarkeit pruefen' im Projekt.",
+    "beleg": "src/lib/zwilling/machbarkeit.js:328"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Neues Auftrags-/Projekt-Ereignis loest die Pruefung nicht selbst aus."
+   },
+   "signal": {
+    "name": "glocke:machbarkeit_angenommen (erst nach menschlicher Annahme der Variante)",
+    "beleg": "src/lib/zwilling/drahtVorschlaege.js:50"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "zwilling.machbarkeit",
+     "titel_de": "Tabelle, Optionen A/B/C und Wirtschaft rechnen",
+     "beleg": "src/lib/zwilling/machbarkeit.js:328",
+     "schreibt": "nichts (schreibt:false)",
+     "profil": "projektmanager",
+     "auch": [],
+     "rechtZeile": "src/lib/zwilling/anker.js:40",
+     "schirm": "src/lib/zwilling/anker.js:16",
+     "stufen": {
+      "1": "Reine Simulation auf Klick, keine Stufe.",
+      "2": "Reine Simulation auf Klick, keine Stufe.",
+      "3": "Reine Simulation auf Klick, keine Stufe.",
+      "4": "Regler ohne Wirkung: kein Code fuehrt diesen Schritt auf Stufe 4 selbst aus; er bleibt beim menschlichen Ja/Klick.",
+      "5": "Regler ohne Wirkung: Stufe 5 (lernt selbst) hat keinen Code; Verhalten wie Stufe 1-3."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/zwilling/machbarkeit.js:546",
+      "2": "src/lib/zwilling/machbarkeit.js:546",
+      "3": "src/lib/zwilling/machbarkeit.js:546",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/lib/zwilling/machbarkeit.js:377"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.ketten.neuerAuftrag",
+     "anschluss_de": "Nach Annahme der Variante Kette neuer_auftrag vorschlagen (S20/S21)."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zwilling.lnRuecklaufRechnung",
+   "titel_de": "LN-Ruecklauf bestaetigt -> Einsatz zur Rechnung",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Server-Fakt glocke:ln_ruecklauf_bestaetigt (Netz-Ereignisgruppe), nur bei Schalter AN.",
+    "beleg": "src/lib/zwilling/drahtLnOffenbach1208.js:81"
+   },
+   "erkennung": {
+    "heute": "Draht im Katalog src/lib/zwilling/drahtLnOffenbach1208.js:81; Fakt-Erzeugung in Migration/Edge (anderer Lot)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "glocke:ln_ruecklauf_bestaetigt",
+    "beleg": "src/lib/zwilling/drahtLnOffenbach1208.js:81"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "netz.vorschlag",
+     "titel_de": "Ablauf einsatz_zur_rechnung vorschlagen/melden",
+     "beleg": "src/lib/zwilling/drahtLnOffenbach1208.js:81",
+     "schreibt": "Netz-Vorschlag (tagesbericht_netz_vorschlaege, anderer Lot)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "src/lib/zwilling/drahtLnOffenbach1208.js:81",
+     "schirm": null,
+     "stufen": {
+      "1": "Vorschlag nach Ja der Leitung zum Draht (Ausfuehrung in netzLauf/Edge, nicht in Lot 01).",
+      "2": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code; Stufe wird im Netz-Motor (anderer Lot) entschieden.",
+      "3": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code.",
+      "4": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code.",
+      "5": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/zwilling/drahtLnOffenbach1208.js:81",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "ablauf",
+      "beleg": "src/lib/zwilling/drahtLnOffenbach1208.js:81"
+     },
+     "schutz": "S2.garde_1_katalog"
+    }
+   ],
+   "endSignal": {
+    "name": "ende:einsatz_zur_rechnung",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "geerbt",
+    "beleg": "src/lib/zwilling/drahtLnOffenbach1208.js:81"
+   },
+   "katalog_alt": [
+    "einsatz_zur_rechnung"
+   ]
+  },
+  {
+   "id": "D5.zwilling.nkRelance",
+   "titel_de": "Nichtkonformitaet: Frist ueberschritten / Wirksamkeit offen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Server-Fakt regel:nk_frist_ueberschritten (Netz-Ereignisgruppe), nur bei Schalter AN.",
+    "beleg": "src/lib/zwilling/drahtNkVerw1214.js:127"
+   },
+   "erkennung": {
+    "heute": "Draht im Katalog src/lib/zwilling/drahtNkVerw1214.js:127; Fakt-Erzeugung in Migration/Edge (anderer Lot)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "regel:nk_frist_ueberschritten",
+    "beleg": "src/lib/zwilling/drahtNkVerw1214.js:127"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "netz.vorschlag",
+     "titel_de": "Ablauf nichtkonformitaet vorschlagen/melden",
+     "beleg": "src/lib/zwilling/drahtNkVerw1214.js:127",
+     "schreibt": "Netz-Vorschlag (tagesbericht_netz_vorschlaege, anderer Lot)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "src/lib/zwilling/drahtNkVerw1214.js:127",
+     "schirm": null,
+     "stufen": {
+      "1": "Vorschlag nach Ja der Leitung zum Draht (Ausfuehrung in netzLauf/Edge, nicht in Lot 01).",
+      "2": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code; Stufe wird im Netz-Motor (anderer Lot) entschieden.",
+      "3": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code.",
+      "4": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code.",
+      "5": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/zwilling/drahtNkVerw1214.js:127",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "ablauf",
+      "beleg": "src/lib/zwilling/drahtNkVerw1214.js:127"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "ende:nichtkonformitaet",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "geerbt",
+    "beleg": "src/lib/zwilling/drahtNkVerw1214.js:127"
+   },
+   "katalog_alt": [
+    "nichtkonformitaet"
+   ]
+  },
+  {
+   "id": "D5.zwilling.psaBestellung",
+   "titel_de": "PSA unter Mindestbestand -> Materialbestellung",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Server-Fakt psa:unter_mindest (Netz-Ereignisgruppe), nur bei Schalter AN.",
+    "beleg": "src/lib/zwilling/drahtResPsa1214.js:185"
+   },
+   "erkennung": {
+    "heute": "Draht im Katalog src/lib/zwilling/drahtResPsa1214.js:185; Fakt-Erzeugung in Migration/Edge (anderer Lot)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "psa:unter_mindest",
+    "beleg": "src/lib/zwilling/drahtResPsa1214.js:185"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "netz.vorschlag",
+     "titel_de": "Ablauf materialbestellung vorschlagen/melden",
+     "beleg": "src/lib/zwilling/drahtResPsa1214.js:185",
+     "schreibt": "Netz-Vorschlag (tagesbericht_netz_vorschlaege, anderer Lot)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "src/lib/zwilling/drahtResPsa1214.js:185",
+     "schirm": null,
+     "stufen": {
+      "1": "Vorschlag nach Ja der Leitung zum Draht (Ausfuehrung in netzLauf/Edge, nicht in Lot 01).",
+      "2": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code; Stufe wird im Netz-Motor (anderer Lot) entschieden.",
+      "3": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code.",
+      "4": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code.",
+      "5": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/zwilling/drahtResPsa1214.js:185",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "ablauf",
+      "beleg": "src/lib/zwilling/drahtResPsa1214.js:185"
+     },
+     "schutz": "S13.geld_1"
+    }
+   ],
+   "endSignal": {
+    "name": "ende:materialbestellung",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "geerbt",
+    "beleg": "src/lib/zwilling/drahtResPsa1214.js:185"
+   },
+   "katalog_alt": [
+    "materialbestellung"
+   ]
+  },
+  {
+   "id": "D5.zwilling.fuehrerscheinD2",
+   "titel_de": "Fuehrerschein laeuft ab (Server) -> Kontrolle",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Server-Fakt fuehrerschein:laeuft_ab (Netz-Ereignisgruppe), nur bei Schalter AN.",
+    "beleg": "src/lib/zwilling/drahtT15.js:36"
+   },
+   "erkennung": {
+    "heute": "Draht im Katalog src/lib/zwilling/drahtT15.js:36; Fakt-Erzeugung in Migration/Edge (anderer Lot)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "fuehrerschein:laeuft_ab",
+    "beleg": "src/lib/zwilling/drahtT15.js:36"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "netz.vorschlag",
+     "titel_de": "Ablauf fuehrerschein_kontrolle vorschlagen/melden",
+     "beleg": "src/lib/zwilling/drahtT15.js:36",
+     "schreibt": "Netz-Vorschlag (tagesbericht_netz_vorschlaege, anderer Lot)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "src/lib/zwilling/drahtT15.js:36",
+     "schirm": null,
+     "stufen": {
+      "1": "Vorschlag nach Ja der Leitung zum Draht (Ausfuehrung in netzLauf/Edge, nicht in Lot 01).",
+      "2": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code; Stufe wird im Netz-Motor (anderer Lot) entschieden.",
+      "3": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code.",
+      "4": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code.",
+      "5": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/zwilling/drahtT15.js:36",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "ablauf",
+      "beleg": "src/lib/zwilling/drahtT15.js:36"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "ende:fuehrerschein_kontrolle",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "geerbt",
+    "beleg": "src/lib/zwilling/drahtT15.js:36"
+   },
+   "katalog_alt": [
+    "fuehrerschein_kontrolle"
+   ]
+  },
+  {
+   "id": "D5.zwilling.planSignaleServer",
+   "titel_de": "Plan-Signale vom Server (Problem, Fahrzeug, Unterkunft, Fahrt, Material)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Server-Fakt plan:schicht_problem u.a. (Netz-Ereignisgruppe), nur bei Schalter AN.",
+    "beleg": "src/lib/zwilling/drahtT15bis.js:167"
+   },
+   "erkennung": {
+    "heute": "Draht im Katalog src/lib/zwilling/drahtT15bis.js:167; Fakt-Erzeugung in Migration/Edge (anderer Lot)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "plan:schicht_problem u.a.",
+    "beleg": "src/lib/zwilling/drahtT15bis.js:167"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "netz.vorschlag",
+     "titel_de": "Ablauf problem_baustelle/fahrzeug_nehmen/unterkunft/fahrgemeinschaft_ausfall/material_verlust vorschlagen/melden",
+     "beleg": "src/lib/zwilling/drahtT15bis.js:167",
+     "schreibt": "Netz-Vorschlag (tagesbericht_netz_vorschlaege, anderer Lot)",
+     "profil": "system",
+     "auch": [],
+     "rechtZeile": "src/lib/zwilling/drahtT15bis.js:167",
+     "schirm": null,
+     "stufen": {
+      "1": "Vorschlag nach Ja der Leitung zum Draht (Ausfuehrung in netzLauf/Edge, nicht in Lot 01).",
+      "2": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code; Stufe wird im Netz-Motor (anderer Lot) entschieden.",
+      "3": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code.",
+      "4": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code.",
+      "5": "Regler ohne Wirkung: in Lot 01 kein ausfuehrender Code."
+     },
+     "ausfuehrung": {
+      "1": "src/lib/zwilling/drahtT15bis.js:167",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "netzSteuerung",
+      "ebene": "ablauf",
+      "beleg": "src/lib/zwilling/drahtT15bis.js:167"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "ende:problem_baustelle/fahrzeug_nehmen/unterkunft/fahrgemeinschaft_ausfall/material_verlust",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "geerbt",
+    "beleg": "src/lib/zwilling/drahtT15bis.js:167"
+   },
+   "katalog_alt": [
+    "problem_baustelle",
+    "fahrzeug_nehmen",
+    "unterkunft",
+    "fahrgemeinschaft_ausfall",
+    "material_verlust"
+   ]
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "RW1",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "zwilling_autonomie (Katalogzeile via zwilling_eine_hand_lesen) Stufe 4/5 fuer Ketten-Schritte",
+   "beleg": "src/lib/ketten/eineHand.js:93",
+   "anschluss_de": "Stufe >= 4 einer Katalogzeile soll den gedeckten Schritt nach Freigabe selbst ausfuehren (schrittAusfuehren aus einem Server-/Hintergrundlauf), heute nur Freigabe im Knopf starten; Ausfuehrung bleibt Klick (repository.js:860)."
+  },
+  {
+   "id": "RW2",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "zwilling_autonomie fuer Kern- und zugewiesene Schritte",
+   "beleg": "src/lib/ketten/eineHand.js:138",
+   "anschluss_de": "handDeckt ignoriert kern/zugewiesen; entweder im Regler ausgrauen oder fuer zugewiesene Schritte die Aufgabe ab Stufe 3 automatisch anlegen."
+  },
+  {
+   "id": "RW3",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "autopilot_stufen_lesen Stufe 5",
+   "beleg": "src/lib/autopilot/autopilot.js:51",
+   "anschluss_de": "AUTOPILOT_REGEL kennt nur 2/3/4; Stufe 5 (lernt selbst) wirkt wie 4 - eigene Regel (z.B. Vorschlag aus Erfahrung/Statistik) anschliessen."
+  },
+  {
+   "id": "RW4",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "autopilot_stufen_lesen nach Aenderung im Regler",
+   "beleg": "src/lib/autopilot/autopilot.js:82",
+   "anschluss_de": "Stufen werden nur beim Wechsel AUS->AN gelesen; nach Aenderung der Stufe (Regler) bis zum Neuladen veraltet - bei Karten-Refresh (5 min) oder nach Regler-Ja neu lesen."
+  },
+  {
+   "id": "RW5",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "katalog niveauDefaut / NIVEAU_MAX",
+   "beleg": "src/lib/zwilling/katalog.js:76",
+   "anschluss_de": "Katalog-Standard reicht nur bis 3; Stufen 4/5 sind im Katalog nicht darstellbar - NIVEAU_MAX an STUFEN 1-5 angleichen."
+  },
+  {
+   "id": "RW6",
+   "art": "nie_gelesen",
+   "regler": "SAMMEL_JA_ERLAUBT (Konstante, kein Regler)",
+   "beleg": "src/lib/ketten/kette.js:127",
+   "anschluss_de": "Entscheidung §16 als Regler (Ebene ablauf) statt Konstante false; Standard = heute false."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "S1.lohn_0_abwesenheit",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/lib/ketten/abwesenheit.js:270",
+   "text_de": "Abwesenheit aendert nie Lohnrechte; Kette beruehrt keinen Lohnbereich (ketteBeruehrtLohn).",
+   "als_regler_de": "Fest, kein Regler (Lohn bleibt menschlich); nur anzeigen."
+  },
+  {
+   "id": "S2.garde_1_katalog",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/lib/zwilling/katalog.js:359",
+   "text_de": "Jeder Schritt mit Schutz paie/person/signatur/kunde/geld/unumkehrbar ist im Katalog auf Stufe 1 gedeckelt.",
+   "als_regler_de": "Schutz je Art als Deckel-Regler (Standard 1, paie 0), sichtbar im Regler."
+  },
+  {
+   "id": "S3.lohn_0_draht",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/lib/zwilling/drahtVorschlaege.js:36",
+   "text_de": "Draehte mit schutz paie (S06, F19) nur Name, Stufe 0.",
+   "als_regler_de": "Fest 0."
+  },
+  {
+   "id": "S4.blackbox_lohn",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/lib/zwilling/katalogFusion.js:71",
+   "text_de": "Lohn-Zeilen (monatsabschluss_lohn, urlaub_antrag) ohne ausfuehrende Seite.",
+   "als_regler_de": "Fest 0."
+  },
+  {
+   "id": "S5.freigabe_pflicht",
+   "art": "garde_ja",
+   "deckel": 3,
+   "beleg": "src/lib/ketten/kette.js:448",
+   "text_de": "Kein Ketten-Schritt ohne ausdrueckliches Ja einer Person; zurueckgezogener Schritt verlangt neues Ja (repository.js:1071).",
+   "als_regler_de": "Ab Stufe 4 der Katalogzeile koennte ein System-Ja gelten; Standard = heute (Mensch)."
+  },
+  {
+   "id": "S6.person",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/lib/zwilling/drahtVorschlaege.js:42",
+   "text_de": "Draehte mit schutz person (Aufnahme, Austritt, Gespraech, Arbeitsunfall) nur vorschlagen.",
+   "als_regler_de": "Deckel-Regler person, Standard 1."
+  },
+  {
+   "id": "S7.lehre_nie_person",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/lib/erfahrung/lehren.js:191",
+   "text_de": "Lehre gilt nie fuer eine Person, Aktionen schreiben nie (schreibt:false).",
+   "als_regler_de": "Fest; Lehre bleibt Anzeige."
+  },
+  {
+   "id": "S8.sammel_ja_kern",
+   "art": "garde_ja",
+   "deckel": 3,
+   "beleg": "src/lib/ketten/kette.js:327",
+   "text_de": "Zugewiesener Schritt nie vom gemeinsamen Ja gedeckt.",
+   "als_regler_de": "Fest (Recht des anderen Profils)."
+  },
+  {
+   "id": "S9.bestaetigung_nicht_uebernommen",
+   "art": "garde_person",
+   "deckel": 0,
+   "beleg": "src/lib/ketten/abwesenheit.js:220",
+   "text_de": "Bestaetigung des Abwesenden geht nie auf den Ersatz ueber.",
+   "als_regler_de": "Fest."
+  },
+  {
+   "id": "S10.unterschriften_nicht_uebernommen",
+   "art": "garde_signatur",
+   "deckel": 0,
+   "beleg": "src/lib/ketten/abwesenheit.js:256",
+   "text_de": "Signaturen werden bei geaendertem Dokument nicht uebernommen (neue Version).",
+   "als_regler_de": "Fest."
+  },
+  {
+   "id": "S11.erneuerung_nur_vorschlag",
+   "art": "garde_2",
+   "deckel": 2,
+   "beleg": "src/lib/ketten/erneuerung.js:173",
+   "text_de": "Frist-Vorschlaege oeffnen nie selbst ein Dossier (gestartet:false).",
+   "als_regler_de": "Regler je Fristkette: ab Stufe 3 Dossier vorbereiten (ohne Effekt), Standard 2."
+  },
+  {
+   "id": "S12.veraltet_nur_lesen",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/lib/ketten/veraltet.js:81",
+   "text_de": "Veraltete Ketten werden nur gelistet, kein Sammel-Nachzug.",
+   "als_regler_de": "Fest (QCM D2)."
+  },
+  {
+   "id": "S13.geld_1",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/lib/zwilling/drahtResPsa1214.js:185",
+   "text_de": "PSA-Bestellung kostet Geld: schutz geld.",
+   "als_regler_de": "Deckel-Regler geld, Standard 1."
+  }
+ ],
+ "lohn_einstiege": [
+  {
+   "beleg": "src/lib/zwilling/machbarkeit.js:78",
+   "text_de": "Import netMinutes/statusWirkung aus src/lib/lohn.js (Stunden fuer Erloes, dayStatus zaehlt).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/lib/zwilling/machbarkeit.js:568",
+   "text_de": "statusWirkung(dayStatus).zaehlt filtert Materialverlauf.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/lib/zwilling/machbarkeit.js:762",
+   "text_de": "netMinutes fuer Erloesstunden.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/lib/zwilling/machbarkeit.js:75",
+   "text_de": "Import weekEinsaetze/geplanteSchicht/emptyBlock aus src/lib/woche.js (Sperrdatei).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/lib/erfahrung/lesen.js:32",
+   "text_de": "Import zusatzNormalisieren aus src/lib/woche.js (Sperrdatei).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/lib/ketten/planErsatz.js:143",
+   "text_de": "Ersatz wird in abgerechnet/abMaId geschrieben - das Feld, das die Abrechnung (effektiveZelle) vorrangig liest.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/lib/zwilling/drahtVorschlaege.js:71",
+   "text_de": "S47 kalender:monatlich -> monatsabschluss_lohn ohne Schutz (Entscheid 30.11), Stufe 1.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/lib/zwilling/katalog.js:153",
+   "text_de": "SCHUTZ_ABLAUF/SCHUTZ_FUNKTION paie fuer monatsabschluss_lohn, urlaub_antrag, personal_lohn.",
+   "marke": "Lohn — D-LOHN"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "abwesenheit_ersatz",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.ersatzVorbereiten",
+   "beleg": "src/lib/zwilling/katalog.js:91"
+  },
+  {
+   "id": "neue_baustelle",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.neuerAuftrag",
+   "beleg": "src/lib/zwilling/katalog.js:92"
+  },
+  {
+   "id": "neueinstellung",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.aufnahme",
+   "beleg": "src/lib/zwilling/katalog.js:93"
+  },
+  {
+   "id": "baustellenende",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.baustellenende",
+   "beleg": "src/lib/zwilling/katalog.js:94"
+  },
+  {
+   "id": "audit_probe",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.auditProbe",
+   "beleg": "src/lib/zwilling/katalog.js:95"
+  },
+  {
+   "id": "nachweis_ablauf",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.erneuerungNachweis",
+   "beleg": "src/lib/zwilling/katalog.js:96"
+  },
+  {
+   "id": "fuehrerschein_kontrolle",
+   "urteil": "ersetzt",
+   "durch": "D5.ketten.erneuerungFuehrerschein",
+   "beleg": "src/lib/zwilling/katalog.js:98"
+  },
+  {
+   "id": "monatsabschluss_lohn",
+   "urteil": "veraltet",
+   "durch": null,
+   "beleg": "src/lib/zwilling/katalog.js:122"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "erfahrung.lehreSchreiben",
+   "beleg": "src/lib/erfahrung/repository.js:133",
+   "schreibt": "KV state:lehren, Verlauf",
+   "profil": "teamleiter",
+   "rechtZeile": "src/lib/roles.js:1740"
+  },
+  {
+   "id": "erfahrung.lehreSchliessen",
+   "beleg": "src/lib/erfahrung/repository.js:182",
+   "schreibt": "KV state:lehren, Verlauf, Notification",
+   "profil": "teamleiter",
+   "rechtZeile": "src/lib/roles.js:1740"
+  },
+  {
+   "id": "erfahrung.lehreWiederoeffnen",
+   "beleg": "src/lib/erfahrung/repository.js:212",
+   "schreibt": "KV state:lehren, Verlauf, Notification",
+   "profil": "teamleiter",
+   "rechtZeile": "src/lib/roles.js:1740"
+  },
+  {
+   "id": "ketten.vorbereiten",
+   "beleg": "src/lib/ketten/repository.js:648",
+   "schreibt": "KV state:ketten, Verlauf",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1721"
+  },
+  {
+   "id": "ketten.freigeben",
+   "beleg": "src/lib/ketten/repository.js:772",
+   "schreibt": "KV state:ketten, Verlauf, Glocke kette_freigabe_noetig",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1721"
+  },
+  {
+   "id": "ketten.starten",
+   "beleg": "src/lib/ketten/repository.js:835",
+   "schreibt": "KV state:ketten (Freigaben)",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1721"
+  },
+  {
+   "id": "ketten.schrittAusfuehren",
+   "beleg": "src/lib/ketten/repository.js:860",
+   "schreibt": "KV state:ketten + Tor des Schritts + RPC zwilling_eine_hand_messen",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1721"
+  },
+  {
+   "id": "ketten.schrittZurueckziehen",
+   "beleg": "src/lib/ketten/repository.js:980",
+   "schreibt": "KV state:ketten, Plan/Notification/Todo zurueck",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1721"
+  },
+  {
+   "id": "ketten.abbrechen",
+   "beleg": "src/lib/ketten/repository.js:1087",
+   "schreibt": "KV state:ketten, Verlauf",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1721"
+  },
+  {
+   "id": "ketten.plan_ersetzen",
+   "beleg": "src/lib/ketten/repository.js:342",
+   "schreibt": "Wochenplan (writeWeekZusammengefuehrt)",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1096"
+  },
+  {
+   "id": "ketten.bestaetigung_anfordern",
+   "beleg": "src/lib/ketten/repository.js:391",
+   "schreibt": "Notification an ma:<maId>",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1748"
+  },
+  {
+   "id": "ketten.informationen",
+   "beleg": "src/lib/ketten/repository.js:419",
+   "schreibt": "Notifications an dispo:*",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1748"
+  },
+  {
+   "id": "ketten.dokumente_pruefen",
+   "beleg": "src/lib/ketten/repository.js:443",
+   "schreibt": "dokumentAblage.nachfuehren",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1338"
+  },
+  {
+   "id": "ketten.aufgabe",
+   "beleg": "src/lib/ketten/repository.js:504",
+   "schreibt": "Todo (todoSpeichern, quelle auto_vorschlag)",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1567"
+  },
+  {
+   "id": "ketten.ersatzAbgelehntWeiter",
+   "beleg": "src/lib/ketten/ersatzAbgelehnt.js:96",
+   "schreibt": "state:ketten, Plan, Notification",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1721"
+  },
+  {
+   "id": "ketten.eineHandMessen",
+   "beleg": "src/lib/ketten/eineHand.js:168",
+   "schreibt": "RPC zwilling_eine_hand_messen (Historie fuer Regler)",
+   "profil": "einsatzleiter",
+   "rechtZeile": "src/lib/roles.js:1721"
+  }
+ ],
+ "zweifel": [
+  "Netz-Draehte (D5.zwilling.*): ausfuehrender Code (netzLauf, Edge netz-vorschlaege, Migrationen) liegt nicht in Lot 01; Stufen 2-5 dort pruefen - 'Regler ohne Wirkung' gilt nur fuer den in Lot 01 gelesenen Code.",
+  "Scratchpad-Kollision: ein anderer Lot-Leser hat dieselbe Hilfsdatei add.mjs benutzt; zwei Eintraege dieses Lots (lehren.js, lesen.js) wurden kurzzeitig in ein fremdes Registre geschrieben und Fremdschluessel (0..3, src/modules/diagnose/registerSpalten.js) in lot-01 - in lot-01 bereinigt; Kontrolle: kein anderes Lot-Registre enthaelt Dateien von Lot 01.",
+  "drahtLnOffenbach1208.js und drahtT15*.js sagen im Kommentar 'keine Importe', werden aber von netzVorschlaege/netzVerbindungen/planspiel und Edge netz-vorschlaege importiert (grep).",
+  "T2_STARTER fuehrt S05 (krank) und S08/B05 mit schutz paie, die Draehte S05/S08/B05 selbst seit 30.11 ohne Schutz: welcher gilt am Server?",
+  "ketteKompass.js KETTE_KOMPASS_DEFINITIONEN kennt funktion_folge-Ketten nicht: deren wartende Schritte erscheinen nicht im Kompass.",
+  "Modell fahrzeug (FUSION erneuerung_tuev) und materialbestellung (S85 offen) nicht geurteilt: Kette deckt nur TUEV, nicht Wartung/Versicherung/ADAC.",
+  "Profil 'einsatzleiter' steht stellvertretend fuer master/chefin/teamleiter/einsatzleiter (Matrix kette, roles.js:1721)."
+ ]
+}
