@@ -27,7 +27,7 @@ import { schliessenKatalogAn } from "../../zwillingRegler/schliessen.js";   // Z
 import { verteilungAn } from "../../zwillingRegler/stand.js"; import { meineAblaeufeLesen } from "../../zwillingRegler/laden.js"; import { VerteilungKarte, LEITUNG } from "../../zwillingRegler/components/VerteilungRegler.jsx"; import { reglerAn } from "../../zwillingRegler/etape7/stand.js"; import { ReglerKarte } from "../../zwillingRegler/etape7/ReglerSeite.jsx";   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 (AUS : rien lu, rien rendu)   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js"; import AutopilotNurTitel from "./AutopilotNurTitel.jsx";   // M3-DF (08.12) : sous zwilling:mein_profil_schritte_1208 (AUS : jamais monté) — import statique, déjà dans le même paquet (MeineAblaufSchritte)
 import { klartextBreit } from "../../../lib/klartextBreit.js";   // I1 (10.12) : AUS = le texte d'hier
-import { premiumUeberallAn } from "../../zwillingRegler/premium/schalter.js"; import { MeinZwillingD1Tor } from "../../zwillingRegler/premium/MeinZwillingD1.jsx"; import { useSchlangeStand, schlangeSchirmeAn } from "../../zwillingRegler/q2/useSchlange.js"; import { meinZwillingProfilLesen } from "../../zwillingRegler/q2/meinZwillingProfil.js"; import { meinZwillingAusSchlange } from "../../zwillingRegler/q2/schlangeSchirme.js";   // Z1 D1 (13.12) · Z1 Q2 ligne 144 : zwilling:q2_konzept_1213 + ein_zustand (AUS : null, les données d'hier) · t7 l. 144/188 : la file par profil (AUS : jamais appelée)
+import { premiumUeberallAn } from "../../zwillingRegler/premium/schalter.js"; import { MeinZwillingD1Tor } from "../../zwillingRegler/premium/MeinZwillingD1.jsx"; import { useSchlangeStand, schlangeSchirmeAn } from "../../zwillingRegler/q2/useSchlange.js"; import { meinZwillingProfilLesen } from "../../zwillingRegler/q2/meinZwillingProfil.js"; import { meinZwillingAusSchlange } from "../../zwillingRegler/q2/schlangeSchirme.js"; import { signaleAn, meinZwillingSignale } from "../../signale1216/anbindung.js";   // Z1 D1 (13.12) · Z1 Q2 ligne 144 : zwilling:q2_konzept_1213 + ein_zustand (AUS : null, les données d'hier) · t7 l. 144/188 : la file par profil (AUS : jamais appelée)
 
 export const MZ_TITEL = "Mein digitaler Zwilling";
 export const MZ_SATZ = "Was heute über deine Funktionen bei dir liegt.";
@@ -71,7 +71,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   const schlange = useSchlangeStand(datenRoh), daten = schlange ? meinZwillingAusSchlange(datenRoh, schlange) : datenRoh, nurTitel = daten && Array.isArray(daten.schritte_nur_titel) && daten.schritte_nur_titel.length ? <AutopilotNurTitel schritte={daten.schritte_nur_titel} /> : null, mitTitel = nurTitel ? <>{netzBlock}{nurTitel}</> : netzBlock;   // AUTO-1214 : étapes paie/geld en titre seul (serveur, zwilling:autopilot_1214 ; AUS : null, netzBlock d'hier) · Z1 Q2 ligne 144 : les étapes lues dans la file unique (geste, Aufträge, Vertretung : la lecture propre) ; AUS : datenRoh
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  const holen = useCallback(() => (lesen ? lesen() : schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen()), [lesen]);   // t7 l. 144/188 : clé AN, la file servie par profil
+  const holen = useCallback(() => { const r = lesen ? lesen() : schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen(); return signaleAn() ? Promise.resolve(r).then((x) => meinZwillingSignale(x, ich && ich.drole, true)) : r; }, [lesen, ich]);   /* SIGNALE 16.12 : « Meine Signale » = la source par profil sous concept:signale_v2_1216 (AUS : la réponse telle quelle) */   // t7 l. 144/188 : clé AN, la file servie par profil
   const laden = useCallback(async () => {
     let r;
     try { r = await holen(); } catch (e) { r = { fehler: String((e && e.message) || e) }; }
@@ -229,7 +229,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
             <ul className="tb-ablauf-schritte">
               {signale.map((g) => (
                 <li key={g.typ} className="tb-ablauf-schritt" data-signal={g.typ}>
-                  <div className="tb-mz-zeile"><strong className="tb-ablauf-titel">{tt(signalText(g.typ))}</strong><span className="tb-mz-meta">{g.funktion}</span></div>
+                  <div className="tb-mz-zeile"><strong className="tb-ablauf-titel">{tt(g.signalName || signalText(g.typ))}</strong><span className="tb-mz-meta">{g.funktion}</span></div>
                 </li>
               ))}
             </ul>
