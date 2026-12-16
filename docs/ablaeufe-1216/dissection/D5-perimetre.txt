@@ -1,3 +1,4 @@
+scripts/of3/einladung-vorlagen-gen.mjs
 src/lib/autopilot/autopilot.js
 src/lib/erfahrung/lehren.js
 src/lib/erfahrung/lesen.js
@@ -521,7 +522,6 @@ src/modules/zwillingZustand/conceptLvWaechter1214.js
 src/modules/zwillingZustand/echtzeit.js
 src/modules/zwillingZustand/kurzHash.js
 src/modules/zwillingZustand/laden.js
-src/modules/zwillingZustand/lohnPruefung.js
 src/modules/zwillingZustand/materialObjekt.js
 src/modules/zwillingZustand/n3Emittenten1213.js
 src/modules/zwillingZustand/objektSchluessel1213.js

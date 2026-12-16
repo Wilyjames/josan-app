@@ -1,4 +1,8 @@
-## LOT 1 — 33 fichiers, 8554 lignes
+# Générés (non lus ligne à ligne, ordre REPRISE 16.12) : src/modules/planspiel1215/host/planspiel.gen.js (source scripts/planspiel-1215/app-bauen.mjs ABSENTE de la branche) ; supabase/functions/_shared/einladungVorlagen.gen.js (source scripts/of3/einladung-vorlagen-gen.mjs, lue)
+# Exclu (paie) : src/modules/zwillingZustand/lohnPruefung.js
+
+## LOT 1 — 32 fichiers, 7879 lignes
+scripts/of3/einladung-vorlagen-gen.mjs
 src/lib/autopilot/autopilot.js
 src/lib/erfahrung/lehren.js
 src/lib/erfahrung/lesen.js
@@ -30,10 +34,10 @@ src/lib/zwilling/katalog.js
 src/lib/zwilling/katalogFusion.js
 src/lib/zwilling/machbarkeit.js
 src/lib/zwilling/netzBasis.js
+
+## LOT 2 — 30 fichiers, 7812 lignes
 src/lib/zwilling/netzLauf.js
 src/lib/zwilling/paar1215.js
-
-## LOT 2 — 39 fichiers, 8972 lignes
 src/lib/zwilling/reglerSimulation.js
 src/lib/zwilling/reglerSimulationSchnell.js
 src/lib/zwilling/signalEinmal.js
@@ -62,6 +66,8 @@ src/modules/diagnose/lesequelle.js
 src/modules/diagnose/logic.js
 src/modules/diagnose/nichtGelesenMagazine.js
 src/modules/diagnose/registerLaden.js
+
+## LOT 3 — 56 fichiers, 7586 lignes
 src/modules/diagnose/registerSpalten.js
 src/modules/diagnose/sammler.js
 src/modules/diagnose/sicherungHilfen.js
@@ -73,8 +79,6 @@ src/modules/erfahrung/components/ErfahrungAbschnitt.jsx
 src/modules/erfahrung/festhalten.js
 src/modules/erfahrung/hooks.js
 src/modules/erfahrung/lageQuellen.js
-
-## LOT 3 — 28 fichiers, 2947 lignes
 src/modules/erfahrung/verbundenLehren.js
 src/modules/ketten/anker.js
 src/modules/ketten/aufgabenKetteText.js
@@ -103,11 +107,6 @@ src/modules/planspiel1215/host/einstellen/steuerung.js
 src/modules/planspiel1215/host/gestenBruecke.js
 src/modules/planspiel1215/host/leser.js
 src/modules/planspiel1215/host/neuMalen.js
-
-## LOT 4 — 1 fichiers, 16937 lignes
-src/modules/planspiel1215/host/planspiel.gen.js
-
-## LOT 5 — 63 fichiers, 8968 lignes
 src/modules/planspiel1215/host/quellen.js
 src/modules/planspiel1215/host/quellenLeser.js
 src/modules/planspiel1215/host/schalter.js
@@ -125,6 +124,8 @@ src/modules/planspiel1215/lesen/geschichten.js
 src/modules/planspiel1215/lesen/hilfe/ficheSaeubern.js
 src/modules/planspiel1215/lesen/laeuft.js
 src/modules/planspiel1215/lesen/regelkreis.js
+
+## LOT 4 — 63 fichiers, 7813 lignes
 src/modules/planspiel1215/lesen/signale.js
 src/modules/planspiel1215/lesen/verantwortung.js
 src/modules/planspiel1215/lesen/wasWaere.js
@@ -171,8 +172,6 @@ src/modules/zwillingRegler/conceptReste/objekte.js
 src/modules/zwillingRegler/conceptReste/plan.js
 src/modules/zwillingRegler/conceptReste/premium.js
 src/modules/zwillingRegler/conceptReste/reglerReste.js
-
-## LOT 6 — 64 fichiers, 8983 lignes
 src/modules/zwillingRegler/conceptReste/reglerResteStil.js
 src/modules/zwillingRegler/conceptReste/reglerZiele.js
 src/modules/zwillingRegler/conceptReste/schalter.js
@@ -190,6 +189,8 @@ src/modules/zwillingRegler/eineSeiteRueckbau/schalter.js
 src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx
 src/modules/zwillingRegler/etape4/profilRegelkreis.js
 src/modules/zwillingRegler/etape5/ImpaktVorschau.jsx
+
+## LOT 5 — 55 fichiers, 7979 lignes
 src/modules/zwillingRegler/etape5/WasWaerePanel.jsx
 src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx
 src/modules/zwillingRegler/etape5/ZwillingStimme.jsx
@@ -237,8 +238,6 @@ src/modules/zwillingRegler/leitstand/laden.js
 src/modules/zwillingRegler/leitstand/lernen.js
 src/modules/zwillingRegler/leitstand/lvAbrufe.js
 src/modules/zwillingRegler/leitstand/quellenF2b.js
-
-## LOT 7 — 95 fichiers, 8982 lignes
 src/modules/zwillingRegler/leitstand/reglerMessung.js
 src/modules/zwillingRegler/leitstand/schalter.js
 src/modules/zwillingRegler/leitstand/schnell.js
@@ -247,6 +246,8 @@ src/modules/zwillingRegler/leitstand/stundenEinmal.js
 src/modules/zwillingRegler/leitstand/stundenEinmalSchalter.js
 src/modules/zwillingRegler/leitstand/szeneF2b.js
 src/modules/zwillingRegler/leitstand/uebungswelt.js
+
+## LOT 6 — 80 fichiers, 7978 lignes
 src/modules/zwillingRegler/leitstand/ziele.js
 src/modules/zwillingRegler/leitstandPremium/KetteImLeitstand.jsx
 src/modules/zwillingRegler/leitstandPremium/KetteKopf.jsx
@@ -327,6 +328,8 @@ src/modules/zwillingRegler/q2/meinZwillingProfil.js
 src/modules/zwillingRegler/q2/nachrichtAufgabe.js
 src/modules/zwillingRegler/q2/neueBaustelle.js
 src/modules/zwillingRegler/q2/neueBaustellePaar.js
+
+## LOT 7 — 97 fichiers, 7990 lignes
 src/modules/zwillingRegler/q2/notationFakten.js
 src/modules/zwillingRegler/q2/schalter.js
 src/modules/zwillingRegler/q2/schlangeSchirme.js
@@ -334,8 +337,6 @@ src/modules/zwillingRegler/q2/sollDatum.js
 src/modules/zwillingRegler/q2/useSchlange.js
 src/modules/zwillingRegler/q2/wocheNachspielen.js
 src/modules/zwillingRegler/q2/zieleDesTages.js
-
-## LOT 8 — 100 fichiers, 8942 lignes
 src/modules/zwillingRegler/q2rest/EngpassKarte.jsx
 src/modules/zwillingRegler/q2rest/EreignisStartKarte.jsx
 src/modules/zwillingRegler/q2rest/ImpaktFolgen.jsx
@@ -426,6 +427,8 @@ src/modules/zwillingRegler/reglerPremium/KettenZielBand.jsx
 src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx
 src/modules/zwillingRegler/reglerPremium/UebersichtVerlaufPremium.jsx
 src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx
+
+## LOT 8 — 75 fichiers, 7919 lignes
 src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx
 src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx
 src/modules/zwillingRegler/reglerPremium/index.jsx
@@ -436,8 +439,6 @@ src/modules/zwillingRegler/reglerPremium/schalter.js
 src/modules/zwillingRegler/reglerPremium/stil.js
 src/modules/zwillingRegler/schliessen.js
 src/modules/zwillingRegler/selbst/SelbstWahl.jsx
-
-## LOT 9 — 80 fichiers, 8906 lignes
 src/modules/zwillingRegler/selbst/selbst.js
 src/modules/zwillingRegler/stand.js
 src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx
@@ -503,6 +504,8 @@ src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js
 src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js
 src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js
 src/modules/zwillingRegler/verhalten/geldZwilling.js
+
+## LOT 9 — 52 fichiers, 7980 lignes
 src/modules/zwillingRegler/verhalten/gewohnheitChiffres1215.js
 src/modules/zwillingRegler/verhalten/kraftstoffZwilling.js
 src/modules/zwillingRegler/verhalten/leitungZwilling.js
@@ -518,8 +521,6 @@ src/modules/zwillingRegler/verhalten/projekteLvZuordnung.js
 src/modules/zwillingRegler/verhalten/projekteZwilling.js
 src/modules/zwillingRegler/verhalten/qmZwilling.js
 src/modules/zwillingRegler/verhalten/register.js
-
-## LOT 10 — 48 fichiers, 8933 lignes
 src/modules/zwillingRegler/verhalten/rueckwegZwilling.js
 src/modules/zwillingRegler/verhalten/schalter.js
 src/modules/zwillingRegler/verhalten/speicherRueckweg.js
@@ -540,7 +541,6 @@ src/modules/zwillingZustand/conceptLvWaechter1214.js
 src/modules/zwillingZustand/echtzeit.js
 src/modules/zwillingZustand/kurzHash.js
 src/modules/zwillingZustand/laden.js
-src/modules/zwillingZustand/lohnPruefung.js
 src/modules/zwillingZustand/materialObjekt.js
 src/modules/zwillingZustand/n3Emittenten1213.js
 src/modules/zwillingZustand/objektSchluessel1213.js
@@ -548,7 +548,6 @@ src/modules/zwillingZustand/planAenderung.js
 src/modules/zwillingZustand/uploadsVerbunden1214.js
 src/modules/zwillingZustand/zustand.js
 supabase/functions/_shared/einladungMs.js
-supabase/functions/_shared/einladungVorlagen.gen.js
 supabase/functions/_shared/graph.js
 supabase/functions/admin-accounts/index.ts
 supabase/functions/assistent-ki/index.ts
@@ -559,6 +558,8 @@ supabase/functions/konfig/index.ts
 supabase/functions/ks-schaetz-waechter/index.ts
 supabase/functions/ks-schaetz-waechter/kern.js
 supabase/functions/ks-schaetz-waechter/kvQuelle.js
+
+## LOT 10 — 23 fichiers, 7816 lignes
 supabase/functions/ks-schaetz-waechter/serverQuellen.js
 supabase/functions/lexoffice-tankbeleg/index.ts
 supabase/functions/lexoffice-tankbeleg/kern.js
@@ -568,8 +569,6 @@ supabase/functions/netz-vorschlaege/index.ts
 supabase/functions/notify/index.ts
 supabase/functions/push-dispatch/index.ts
 supabase/functions/tagesbericht-anhang-loeschen/index.ts
-
-## LOT 11 — 35 fichiers, 8891 lignes
 supabase/functions/tagesbericht-anhang-loeschen/kern.js
 supabase/migrations/20260717000003_event_log.sql
 supabase/migrations/20260717100002_p2_notification_triggers.sql
@@ -584,6 +583,8 @@ supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql
 supabase/migrations/20261104030600_audit_g6_warnlisten_und_pflege.sql
 supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql
 supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql
+
+## LOT 11 — 32 fichiers, 7218 lignes
 supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql
 supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql
 supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql
@@ -605,8 +606,6 @@ supabase/migrations/20261130030000_perf_timeouts.sql
 supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql
 supabase/migrations/20261130110000_l2_fristen_glocken_server.sql
 supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql
-
-## LOT 12 — 36 fichiers, 8943 lignes
 supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql
 supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql
 supabase/migrations/20261130170210_psa_ausgabe_cron.sql
@@ -618,6 +617,8 @@ supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql
 supabase/migrations/20261130235200_psa_ausgabe_storno.sql
 supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql
 supabase/migrations/20261202000400_netz_perf_lauf.sql
+
+## LOT 12 — 26 fichiers, 6551 lignes
 supabase/migrations/20261203001200_ln_mail.sql
 supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql
 supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql
@@ -643,7 +644,5 @@ supabase/migrations/20261214140000_autopilot_terrain.sql
 supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql
 supabase/migrations/20261214160100_geld_autopilot_lot2.sql
 supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql
-
-## LOT 13 — 1 fichiers, 527 lignes
 supabase/migrations/20261214190000_komm_autopilot_1214.sql
 
