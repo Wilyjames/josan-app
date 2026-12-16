@@ -1,7 +1,8 @@
 {
  "teil": "fuhrpark + fahrgemeinschaft + autopilotRessourcen + geraet",
  "quelle": "dissection du code réel (src/), sans modification ; lohnEntscheidung.js et tout fichier de paie non ouverts",
- "module": {
+ "modul": "fuhrpark (+ fahrgemeinschaft, autopilotRessourcen, geraet)",
+ "module_notizen": {
   "fuhrpark": "gestes fuhrpark.* ci-dessous (repository.js, abzugTuer.js, schadenMelden.js, composants)",
   "fahrgemeinschaft": "gestes fahrgemeinschaft.* ci-dessous",
   "autopilotRessourcen": "7 fichiers lus en entier (RessourcenAutopilot.jsx, RessourcenKarte.jsx, ausfuehren.js, haende.js, inventar.js, planer.js, schalter.js). UN seul geste : autopilotRessourcen.fgAnalyseAutomatisch, qui n'écrit rien lui-même : il appelle la main fgAnalyseHand (haende.js:12-20) = la fonction du bouton « Analyse aktualisieren » (FgVorschlaege.jsx:126-171) et trace au Verlauf (RessourcenAutopilot.jsx:19, ausfuehren.js:47). RessourcenKarte.jsx ne fait que LIRE netz_automatik_heute via automatikRepository.heute (RessourcenKarte.jsx:36-39). inventar.js, planer.js, schalter.js : données et logique pures, aucune écriture.",
@@ -1722,6 +1723,44 @@
    "fundstellen": [
     "src/modules/fuhrpark/repository.js:2016"
    ]
+  },
+  {
+   "id": "fuhrpark.liste",
+   "titel_de": "Fahrzeugliste lesen (für Kraftstoff)",
+   "definition": "src/modules/fuhrpark/repository.js:1739",
+   "schreibt": [],
+   "ecran": {
+    "datei": "src/modules/kraftstoff/repository.js:2646",
+    "komponente": "kraftstoffRepository.fahrzeuge (Stepper ④, Leitstand)",
+    "knopf_de": null
+   },
+   "ausloeser": "ereignis:lecture par le module Kraftstoff",
+   "folgende": [],
+   "profil": "system",
+   "recht": "ohneWache src/modules/fuhrpark/repository.js:1833 ; lecture kv.liste src/modules/fuhrpark/repository.js:234-237",
+   "peutAussi": [],
+   "signale": [],
+   "fundstellen": [],
+   "zweifel": "N'écrit rien : méthode de LECTURE absente de nurLesen (src/modules/fuhrpark/repository.js:1827, seul « uebersicht » y figure), donc comptée par l'extraction comme porte d'écriture."
+  },
+  {
+   "id": "fuhrpark.einstellungen",
+   "titel_de": "Verbrauch-Einstellungen lesen",
+   "definition": "src/modules/fuhrpark/repository.js:1740",
+   "schreibt": [],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/hooks.js:124",
+    "komponente": "useVerbrauchEinstellungen (KraftstoffAnfrage.jsx:360, UnterkunftBereich.jsx:66)",
+    "knopf_de": null
+   },
+   "ausloeser": "ereignis:lecture (useQuery)",
+   "folgende": [],
+   "profil": "system",
+   "recht": "ohneWache src/modules/fuhrpark/repository.js:1833 ; lecture kv.einstellungen src/modules/fuhrpark/repository.js:239-242",
+   "peutAussi": [],
+   "signale": [],
+   "fundstellen": [],
+   "zweifel": "N'écrit rien (même raison que fuhrpark.liste)."
   },
   {
    "id": "fahrgemeinschaft.anlegen",
@@ -3580,18 +3619,6 @@
    "zweifel": "Un seul geste planifié (planer.js:54-60 : fg_analyse pour demain, ≥ 2 MA, sans analyse déjà présente). Au plus 25 gestes par passage (ausfuehren.js:16)."
   }
  ],
- "ohne_schreibung": [
-  {
-   "id": "fuhrpark.liste",
-   "definition": "src/modules/fuhrpark/repository.js:1739",
-   "raison": "lecture (kv.liste src/modules/fuhrpark/repository.js:234-237), ohneWache src/modules/fuhrpark/repository.js:1833 ; appelée par kraftstoff (tuevTor, rpcEinreichen)"
-  },
-  {
-   "id": "fuhrpark.einstellungen",
-   "definition": "src/modules/fuhrpark/repository.js:1740",
-   "raison": "lecture (kv.einstellungen src/modules/fuhrpark/repository.js:239-242), ohneWache ; useVerbrauchEinstellungen hooks.js:124"
-  }
- ],
  "ablaeufe": [
   {
    "id": "fuhrpark.ablauf.flotte",
@@ -3606,43 +3633,18 @@
     {
      "geste": "fuhrpark.speichern",
      "profil": "fuhrpark",
-     "ecran": "FahrzeugFormular"
-    },
-    {
-     "geste": null,
-     "profil": "fuhrpark",
-     "ecran": "ZuordnungKarte / FahrzeugBedarf / ProtokollTab",
+     "ecran": "FahrzeugFormular",
      "teile": [
       [
-       {
-        "geste": "fuhrpark.zuordnen",
-        "profil": "fuhrpark",
-        "ecran": "ZuordnungKarte"
-       }
+       "fuhrpark.zuordnen"
       ],
       [
-       {
-        "geste": "fuhrpark.zuordnungPeriodeSpeichern",
-        "profil": "fuhrpark",
-        "ecran": "ZuordnungKarte / FahrzeugBedarf"
-       },
-       {
-        "geste": "fuhrpark.zuordnungPeriodeBearbeiten",
-        "profil": "fuhrpark",
-        "ecran": "ZuordnungKarte"
-       },
-       {
-        "geste": "fuhrpark.zuordnungPeriodeLoeschen",
-        "profil": "fuhrpark",
-        "ecran": "ZuordnungKarte"
-       }
+       "fuhrpark.zuordnungPeriodeSpeichern",
+       "fuhrpark.zuordnungPeriodeBearbeiten",
+       "fuhrpark.zuordnungPeriodeLoeschen"
       ],
       [
-       {
-        "geste": "fuhrpark.protokollAufnehmen",
-        "profil": "fuhrpark",
-        "ecran": "ProtokollTab"
-       }
+       "fuhrpark.protokollAufnehmen"
       ]
      ]
     },
@@ -3689,29 +3691,21 @@
     {
      "geste": "fuhrpark.protokollAnlegen",
      "profil": "mitarbeiter",
-     "ecran": "FahrzeugProtokollSheet (Übernahme)"
-    },
-    {
-     "geste": null,
-     "profil": "mitarbeiter",
-     "ecran": "ProfilMaquette",
+     "ecran": "FahrzeugProtokollSheet (Übernahme)",
      "teile": [
       [
-       {
-        "geste": "fuhrpark.panneMelden",
-        "profil": "mitarbeiter",
-        "ecran": "ProfilMaquette"
-       }
+       "fuhrpark.panneMelden"
       ],
       [
-       {
-        "geste": "fuhrpark.schadenMelden",
-        "profil": "mitarbeiter",
-        "ecran": "SchadenMelden",
-        "frist": "7 Tage, sinon Grund Pflicht (src/modules/fuhrpark/schadenMelden.js:31, :73)"
-       }
+       "fuhrpark.schadenMelden"
       ]
      ]
+    },
+    {
+     "geste": "fuhrpark.schadenMelden",
+     "profil": "mitarbeiter",
+     "ecran": "SchadenMelden",
+     "frist": "7 Tage, danach Grund Pflicht (src/modules/fuhrpark/schadenMelden.js:31, :73)"
     },
     {
      "geste": "fuhrpark.protokollAnlegen",
@@ -3730,35 +3724,20 @@
    "profil": "fuhrpark",
    "schritte": [
     {
-     "geste": null,
+     "geste": "fuhrpark.anfrageZuordnen",
      "profil": "fuhrpark",
-     "ecran": "ProtokollTab",
+     "ecran": "AnfrageZuordnen",
      "teile": [
       [
-       {
-        "geste": "fuhrpark.anfrageZuordnen",
-        "profil": "fuhrpark",
-        "ecran": "AnfrageZuordnen"
-       },
-       {
-        "geste": "fuhrpark.zuordnen",
-        "profil": "fuhrpark",
-        "ecran": "AnfrageZuordnen (anfrageZuordnen.js:11)"
-       },
-       {
-        "geste": "fuhrpark.fahrzeugAnfrageErledigen",
-        "profil": "fuhrpark",
-        "ecran": "AnfrageZuordnen (anfrageZuordnen.js:13)"
-       }
-      ],
-      [
-       {
-        "geste": "fuhrpark.fahrzeugAnfrageErledigen",
-        "profil": "fuhrpark",
-        "ecran": "ProtokollTab"
-       }
+       "fuhrpark.zuordnen",
+       "fuhrpark.fahrzeugAnfrageErledigen"
       ]
      ]
+    },
+    {
+     "geste": "fuhrpark.fahrzeugAnfrageErledigen",
+     "profil": "fuhrpark",
+     "ecran": "ProtokollTab (Beantworten / Ablehnen)"
     }
    ],
    "weiter": [
@@ -3778,33 +3757,26 @@
     {
      "geste": "fuhrpark.panneStatusSetzen",
      "profil": "fuhrpark",
-     "ecran": "EreignisseTab (geschätzt → an_leitung)"
-    },
-    {
-     "geste": null,
-     "profil": "fuhrpark",
-     "ecran": "EreignisseTab",
+     "ecran": "EreignisseTab (geschätzt → an_leitung)",
      "teile": [
       [
-       {
-        "geste": "fuhrpark.abzugVorschlagen",
-        "profil": "fuhrpark",
-        "ecran": "BussgeldZeileTeil"
-       },
-       {
-        "geste": "fuhrpark.abzugZurueckziehen",
-        "profil": "fuhrpark",
-        "ecran": "BussgeldZeileTeil"
-       }
+       "fuhrpark.abzugVorschlagen",
+       "fuhrpark.abzugZurueckziehen"
       ],
       [
-       {
-        "geste": "fuhrpark.ereignisLoeschen",
-        "profil": "fuhrpark",
-        "ecran": "EreignisseTab"
-       }
+       "fuhrpark.ereignisLoeschen"
       ]
      ]
+    },
+    {
+     "geste": "fuhrpark.abzugVorschlagen",
+     "profil": "fuhrpark",
+     "ecran": "BussgeldZeileTeil"
+    },
+    {
+     "geste": "fuhrpark.abzugZurueckziehen",
+     "profil": "fuhrpark",
+     "ecran": "BussgeldZeileTeil"
     }
    ],
    "weiter": [
@@ -3846,31 +3818,16 @@
    "profil": "system",
    "schritte": [
     {
-     "geste": null,
+     "geste": "fuhrpark.tuevGlockeSenden",
      "profil": "system",
      "ecran": "FuhrparkWaechter",
+     "frist": "60 / 30 / 7 Tage vor TÜV-Ablauf (src/modules/fuhrpark/components/FuhrparkWaechter.jsx:17)",
      "teile": [
       [
-       {
-        "geste": "fuhrpark.tuevGlockeSenden",
-        "profil": "system",
-        "ecran": "FuhrparkWaechter",
-        "frist": "60 / 30 / 7 Tage vor TÜV-Ablauf (FuhrparkWaechter.jsx:17)"
-       }
+       "fuhrpark.fuehrerscheinGlockeSenden"
       ],
       [
-       {
-        "geste": "fuhrpark.fuehrerscheinGlockeSenden",
-        "profil": "system",
-        "ecran": "FuehrerscheinWaechter"
-       }
-      ],
-      [
-       {
-        "geste": "fuhrpark.bedarfGlockeSenden",
-        "profil": "system",
-        "ecran": "useFahrzeugBedarfGlocke"
-       }
+       "fuhrpark.bedarfGlockeSenden"
       ]
      ]
     }
@@ -3928,6 +3885,24 @@
    "weiter": []
   },
   {
+   "id": "fuhrpark.ablauf.lesen",
+   "titre_de": "Lesetüren der Fahrzeugliste (von anderen Modulen gelesen)",
+   "profil": "system",
+   "schritte": [
+    {
+     "geste": "fuhrpark.liste",
+     "profil": "system",
+     "ecran": "Kraftstoff (kraftstoff/repository.js:2646)"
+    },
+    {
+     "geste": "fuhrpark.einstellungen",
+     "profil": "system",
+     "ecran": "useVerbrauchEinstellungen (hooks.js:124)"
+    }
+   ],
+   "weiter": []
+  },
+  {
    "id": "fuhrpark.ablauf.start",
    "titre_de": "Demo-Start",
    "profil": "system",
@@ -3963,43 +3938,28 @@
     {
      "geste": "fahrgemeinschaft.speichern",
      "profil": "fahrgemeinschaft",
-     "ecran": "FgVorschlaege"
-    },
-    {
-     "geste": null,
-     "profil": "fahrgemeinschaft",
-     "ecran": "FgVorschlaege",
+     "ecran": "FgVorschlaege (Analyse aktualisieren)",
      "teile": [
       [
-       {
-        "geste": "fahrgemeinschaft.bestaetigen",
-        "profil": "fahrgemeinschaft",
-        "ecran": "FgVorschlaege"
-       },
-       {
-        "geste": "fahrgemeinschaft.entfernen",
-        "profil": "fahrgemeinschaft",
-        "ecran": "FgVorschlaege (cascade)"
-       }
+       "fahrgemeinschaft.bestaetigen",
+       "fahrgemeinschaft.entfernen"
       ],
       [
-       {
-        "geste": "fahrgemeinschaft.ablehnen",
-        "profil": "fahrgemeinschaft",
-        "ecran": "FgVorschlaege"
-       },
-       {
-        "geste": "fahrgemeinschaft.entfernen",
-        "profil": "fahrgemeinschaft",
-        "ecran": "FgVorschlaege (cascade)"
-       },
-       {
-        "geste": "fahrgemeinschaft.ablehnungAufheben",
-        "profil": "fahrgemeinschaft",
-        "ecran": "FgVorschlaege"
-       }
+       "fahrgemeinschaft.ablehnen",
+       "fahrgemeinschaft.entfernen",
+       "fahrgemeinschaft.ablehnungAufheben"
       ]
      ]
+    },
+    {
+     "geste": "fahrgemeinschaft.bestaetigen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgVorschlaege (✓ Bestätigen)"
+    },
+    {
+     "geste": "fahrgemeinschaft.entfernen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgVorschlaege (cascade)"
     }
    ],
    "weiter": [
@@ -4013,35 +3973,18 @@
    "profil": "mitarbeiter",
    "schritte": [
     {
-     "geste": null,
+     "geste": "fahrgemeinschaft.empfangBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "MaFahrgemeinschaftPanel / ProfilMaquette / SchichtFahrgemeinschaft",
      "teile": [
       [
-       {
-        "geste": "fahrgemeinschaft.empfangBestaetigen",
-        "profil": "mitarbeiter",
-        "ecran": "MaFahrgemeinschaftPanel"
-       },
-       {
-        "geste": "fahrgemeinschaft.empfangZurueckziehen",
-        "profil": "mitarbeiter",
-        "ecran": "MaFahrgemeinschaftPanel"
-       }
+       "fahrgemeinschaft.empfangZurueckziehen"
       ],
       [
-       {
-        "geste": "fahrgemeinschaft.mitfahrtAbsagen",
-        "profil": "mitarbeiter",
-        "ecran": "MaFahrgemeinschaftPanel"
-       }
+       "fahrgemeinschaft.mitfahrtAbsagen"
       ],
       [
-       {
-        "geste": "fahrgemeinschaft.problemMelden",
-        "profil": "mitarbeiter",
-        "ecran": "MaFahrgemeinschaftPanel"
-       }
+       "fahrgemeinschaft.problemMelden"
       ]
      ]
     }
@@ -4057,42 +4000,19 @@
    "profil": "fahrgemeinschaft",
    "schritte": [
     {
-     "geste": null,
+     "geste": "fahrgemeinschaft.fahrgemeinschaften.aendern",
      "profil": "fahrgemeinschaft",
      "ecran": "FgVorschlaege (ENTSCHIEDEN AN DIESEM TAG)",
      "teile": [
       [
-       {
-        "geste": "fahrgemeinschaft.fahrgemeinschaften.aendern",
-        "profil": "fahrgemeinschaft",
-        "ecran": "FgVorschlaege"
-       }
+       "fahrgemeinschaft.fahrerWechseln"
       ],
       [
-       {
-        "geste": "fahrgemeinschaft.fahrerWechseln",
-        "profil": "fahrgemeinschaft",
-        "ecran": "FgVorschlaege"
-       }
+       "fahrgemeinschaft.bestaetigungAufheben"
       ],
       [
-       {
-        "geste": "fahrgemeinschaft.bestaetigungAufheben",
-        "profil": "fahrgemeinschaft",
-        "ecran": "FgVorschlaege"
-       }
-      ],
-      [
-       {
-        "geste": "fahrgemeinschaft.statusSetzen",
-        "profil": "fahrgemeinschaft",
-        "ecran": "FgVorschlaege"
-       },
-       {
-        "geste": "fahrgemeinschaft.melden",
-        "profil": "fahrgemeinschaft",
-        "ecran": "FgVorschlaege"
-       }
+       "fahrgemeinschaft.statusSetzen",
+       "fahrgemeinschaft.melden"
       ]
      ]
     },
@@ -4112,44 +4032,22 @@
    "profil": "einsatzleiter",
    "schritte": [
     {
-     "geste": null,
+     "geste": "fahrgemeinschaft.fahrgemeinschaft.fahrerAusgefallen",
      "profil": "einsatzleiter",
-     "ecran": "Durchführung (durchfuehrungRepository.setzen)",
+     "ecran": "Durchführung (setzen)",
      "teile": [
       [
-       {
-        "geste": "fahrgemeinschaft.fahrgemeinschaft.fahrerAusgefallen",
-        "profil": "einsatzleiter",
-        "ecran": "Durchführung"
-       }
-      ],
-      [
-       {
-        "geste": "fahrgemeinschaft.fahrgemeinschaften.fahrerAusgefallen",
-        "profil": "einsatzleiter",
-        "ecran": "Durchführung"
-       }
+       "fahrgemeinschaft.fahrgemeinschaften.fahrerAusgefallen"
       ]
      ]
     },
     {
-     "geste": null,
+     "geste": "fahrgemeinschaft.fahrgemeinschaft.fahrerZurueck",
      "profil": "einsatzleiter",
      "ecran": "Durchführung (Befund zurückgenommen)",
      "teile": [
       [
-       {
-        "geste": "fahrgemeinschaft.fahrgemeinschaft.fahrerZurueck",
-        "profil": "einsatzleiter",
-        "ecran": "Durchführung"
-       }
-      ],
-      [
-       {
-        "geste": "fahrgemeinschaft.fahrgemeinschaften.fahrerZurueck",
-        "profil": "einsatzleiter",
-        "ecran": "Durchführung"
-       }
+       "fahrgemeinschaft.fahrgemeinschaften.fahrerZurueck"
       ]
      ]
     }
@@ -4168,11 +4066,6 @@
      "geste": "fahrgemeinschaft.stornoKaskade",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (meldeStorno)"
-    },
-    {
-     "geste": "fahrgemeinschaft.melden",
-     "profil": "einsatzleiter",
-     "ecran": "PlanEdit (cascade still, repository.js:1419)"
     }
    ],
    "weiter": [
@@ -4189,11 +4082,6 @@
      "geste": "fahrgemeinschaft.aktualitaetPruefen",
      "profil": "system",
      "ecran": "FgVorschlaege (useEffect)"
-    },
-    {
-     "geste": "fahrgemeinschaft.melden",
-     "profil": "system",
-     "ecran": "FgVorschlaege (cascade still, repository.js:1457)"
     },
     {
      "geste": "fahrgemeinschaft.kraftstoffKonfliktMelden",
@@ -4213,7 +4101,7 @@
     {
      "geste": "fahrgemeinschaft.melden",
      "profil": "fahrgemeinschaft",
-     "ecran": "FgVorschlaege"
+     "ecran": "FgVorschlaege (⚠ Problem melden)"
     },
     {
      "geste": "fahrgemeinschaft.geklaert",
@@ -4396,7 +4284,7 @@
   "verwaltung": 3,
   "mitarbeiter": 8,
   "chefin": 1,
-  "system": 8,
+  "system": 10,
   "fahrgemeinschaft": 20,
   "einsatzleiter": 5
  }
