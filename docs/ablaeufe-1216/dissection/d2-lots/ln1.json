@@ -1,0 +1,141 @@
+{
+ "lot": "ln1",
+ "fichiers": {
+  "src/modules/ln/abgelehntSchliesst.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Sous la clé ln:abgelehnt_schliesst_1121 (AUS par défaut), lnAbgelehntEintragSchliessen(key) ferme en tâche de fond l'entrée Koordination 'ln-abgelehnt:<key>' : lit koordinationRepository.uebersicht() (l.42, lecture) puis todoStatus geprueft au titre de rolle 'lnb' (l.45, écriture) + nachGesteFrisch ; appelé après akzeptieren/alsErhalten (hooks.js hors lot). Pas de garde de droit propre : le contrôle est celui de la porte todoStatus."
+    ]
+   ]
+  },
+  "src/modules/ln/abrechenbarGlocke.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Cloche ln_abrechenbar (prioritaet wichtig) vers dispo:lnb, id stable ln-abrechenbar:<key>, sous la clé ln:abrechenbar_glocke_1130 : lnAbrechenbarMelden envoie via notificationsRepository.sende (l.43) quand une LN sans RE est acceptée ; lnAbrechenbarErledigt retire via zurueckziehen (l.51) quand la RE est posée/refus/reprise. Mécanisme partagé : le geste est chez l'appelant (hooks.js akzeptieren)."
+    ]
+   ]
+  },
+  "src/modules/ln/anfordernEinmal.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Garde pure anti-double-tap pour « LN anfordern » : einmalJeSchluessel(wache, schluessel, fn) ne rejoue pas fn tant qu'un envoi est en route ou pendant ANFORDERN_RUHE_MS=1000 ms ; aucune écriture, état porté par un useRef du hook."
+    ]
+   ]
+  },
+  "src/modules/ln/anforderungSchliessen.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Sous read_from ln:anforderung_schliessen='ein' (AUS par défaut), après un dépôt réussi du Mitarbeiter, ferme la plus ancienne Anforderung 'ln_anfordern' ouverte en répondant {beleg:fileId} via anforderungenRepository.antworten (import dynamique, l.32 — non vu par l'extracteur). Geste du Mitarbeiter sur lui-même, best-effort."
+    ]
+   ]
+  },
+  "src/modules/ln/anfrageErfuellt.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Règle pure lnAnfrageErfuellt(anfrage, lnState) : une demande est servie si un Nachweis de la box (<key>|<jour>) avec fichier/dateien/digital non refusé, comptant (lnRecZaehltNicht), est daté après createdAt/letzteMahnung ; clé ln:anfrage_ma_erfuellt_1121. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/anfrageErinnern.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Sous ln:erinnern_nur_offen_1121 : lnAnfrageNochOffen ne compte plus une demande servie ; lnAnfragenVorAnfordern lit state:ln (sGet) et rend une liste où la demande servie de la box passe 'erledigt' (motif eingereicht) — l'écriture se fait chez l'appelant anfordern (anfrageRepository.js:88) ; retire les cloches via lnAnfrageGlockenAus."
+    ]
+   ]
+  },
+  "src/modules/ln/anfrageGlocke.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Retraits de cloches ln-anfrage:<id>:<ma> sous ln:anfrage_ma_erfuellt_1121 : lnAnfrageGlockenAus (clôture, tâche de fond zurueckziehenAlle l.27), lnAnfrageGlockeNachUpload (le Mitarbeiter retire SA copie après dépôt, lit state:lnanfragen, zurueckziehenAlle l.58), lnAnfrageAlteEmpfaengerAus (relance vers d'autres destinataires). Mécanisme partagé appelé par anfrageRepository/hooks."
+    ]
+   ]
+  },
+  "src/modules/ln/anfrageRepository.js": {
+   "lignes": 184,
+   "tranches": [
+    [
+     1,
+     184,
+     "Repository sérialisé state:lnanfragen (porte torWache('ln', je: anfordern/erledigen → ln_anforderung), l.183) : anfordern crée ou relance (mahnungen+1) une réclamation de LN, garde 60 s et clientRequestId, sSet l.88, spure → logEreignis ln_angefordert/ln_anfrage_erinnert (l.41), cloche ln_angefordert à chaque destinataire ma:<id> (melde l.27, kritisch si relance, ziel antr/ln) ; erledigen ferme les demandes ouvertes de la box (sSet l.135, cloches retirées, Verlauf ln_anfrage_erledigt) ; fuerMitarbeiter lit les demandes du MA (id prioritaire sur le nom)."
+    ]
+   ]
+  },
+  "src/modules/ln/anmahnenBestaetigen.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Sous ln:anmahnen_bestaetigen_1122 (AUS), anmahnenFreigegeben({total, orte}) demande « Fehlende LN anmahnen? » via lib/frage avant que useLnManagement.anmahnen écrive N App-Mitteilungen aux Sakras/équipes ; AUS ou zéro lettre → true. Aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/ln/anschreibenSperre.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Clé ln:anschreiben_sperre (AUS) : anschreibenGesperrt(nurLesen) refuse « Sakra anschreiben » (message de LNView) seulement pour une session en lecture seule stricte (nurLesen===true) ; garde pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/ln/arZentrale.js": {
+   "lignes": 110,
+   "tranches": [
+    [
+     1,
+     110,
+     "Fichier pur de la LN-Zentrale : boxArt classe chaque Baustellenbox (vorbereitet/papier, zuPruefen, abgelehnt, angenommen, eingegangen, zuordnungOffen) ; LN_ZENTRALE_MENUES (Ausgabe, Eingang, Bearbeitung, Zuordnung) ; lnZentrale compte et filtre (baustelle/suche), lnZentraleStart choisit le premier sous-menu qui demande du travail, boxStandChip. Rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/ln/auditFix1208.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Clé ln:audit_fix_1208 (AUS) : archivRecht ajoute au droit du Postfach le droit étroit dokument_archivieren (via darf passé par l'écran) ; archivGeste choisit ablage.archivieren (motif, Verlauf) sous AN ou ablage.zustand('archiviert') sous AUS — mécanisme dont le geste est chez l'appelant (Postfach). Non vu par l'extracteur."
+    ]
+   ]
+  },
+  "src/modules/ln/ausgabeRueckgabe.js": {
+   "lignes": 139,
+   "tranches": [
+    [
+     1,
+     139,
+     "Lecture pure Ausgabe/Rückgabe des LN par KW : lnStand (offen/zurueck/erledigt), LN_AR_STAND, lnArWorte, lnAusgabeRueckgabe parcourt data.weeks via lnBaustellenboxen (nachweisPflichtig) et construit les listes ausgabe, rueckgabe, maAnfragen ; rueckgabeZuPruefen compte les 'zurueck' de la semaine affichée vs autres. Aucune écriture."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "techniques": [],
+ "lectures": [],
+ "ablaeufe": [],
+ "doutes": [],
+ "bugs": []
+}
