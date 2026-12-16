@@ -85,6 +85,29 @@ export function pruefen(lot) {
     if (pr.size !== 1) fautes.push(`FORME Ablauf ${a.id} : profils ${[...pr]}`);
     for (const s of a.schritte || []) for (const id of [s.geste, ...((s.teile || []).flat())]) if (!ids.has(id)) fautes.push(`FORME Ablauf ${a.id} : geste inconnu ${id}`);
   }
+  // DISSECTION-4bis (ordres Chefin 2–5) : événement, détection, domaine, suite, et par pas auto + niveaux 1–5 + chemin.
+  const AUTO = /^(automatisch|automatisierbar|Entscheidung \(Paie\)|Lohn — à disséquer après décision de la Chefin)$/;
+  const LIEU = /[\w./-]+\.(?:js|jsx|mjs|sql):\d+/;
+  for (const a of j.ablaeufe || []) {
+    if (!a.ereignis || !a.ereignis.art || !a.ereignis.quoi) fautes.push(`AUTO Ablauf ${a.id} : ereignis manquant`);
+    if (!a.erkennung || (a.erkennung.heute == null && !a.erkennung.brancher)) fautes.push(`AUTO Ablauf ${a.id} : erkennung manquante`);
+    if (!a.domaene) fautes.push(`AUTO Ablauf ${a.id} : domaene manquant`);
+    if (!a.regler || !a.regler.granularite) fautes.push(`AUTO Ablauf ${a.id} : regler manquant`);
+    if (!a.kette) fautes.push(`AUTO Ablauf ${a.id} : kette manquante`);
+    const suite = (a.weiter || []).length + (a.weiter_extern || []).length + (a.endSignal ? 1 : 0);
+    if (!suite && !(a.trous || []).length) fautes.push(`AUTO Ablauf ${a.id} : ni weiter ni endSignal, et aucun trou noté`);
+    (a.schritte || []).forEach((s, i) => {
+      const w = `AUTO Ablauf ${a.id} pas ${i + 1}`;
+      if (!AUTO.test(String(s.auto || ""))) fautes.push(`${w} : auto « ${s.auto} »`);
+      if (s.auto === "automatisch" && !LIEU.test(String(s.auto_beleg || ""))) fautes.push(`${w} : automatisch sans auto_beleg fichier:ligne`);
+      if (s.auto === "automatisierbar" && !(s.regel && s.regel.akteur && s.regel.daten && s.regel.schwelle && s.regel.sichtbar && s.regel.zurueck)) fautes.push(`${w} : automatisierbar sans regel complète`);
+      if (/^(automatisch|automatisierbar)$/.test(s.auto || "")) for (const k of ["1", "2", "3", "4", "5"]) {
+        if (!s.stufen || !String(s.stufen[k] || "").trim()) fautes.push(`${w} : stufen.${k} manquant`);
+        const x = String((s.ausfuehrung || {})[k] || "");
+        if (!(LIEU.test(x) || /Regler ohne Wirkung/.test(x))) fautes.push(`${w} : ausfuehrung.${k} ni fichier:ligne ni « Regler ohne Wirkung »`);
+      }
+    });
+  }
   const imAblauf = new Set((j.ablaeufe || []).flatMap((a) => (a.schritte || []).flatMap((s) => [s.geste, ...((s.teile || []).flat())])));
   for (const id of ids) if (!imAblauf.has(id)) fautes.push(`FORME geste hors Ablauf : ${id}`);
   return { j, fautes };

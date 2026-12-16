@@ -25,6 +25,6 @@ for (const key of ["gestes", "ablaeufe", "techniques"]) {
   j[key] = j[key] || [];
   for (const x of f[key] || []) { const i = x.id ? j[key].findIndex((y) => y.id === x.id) : -1; if (i >= 0) j[key][i] = x; else j[key].push(x); }
 }
-for (const key of ["nonEcritures", "doutes", "bugs", "manques"]) j[key] = [...(j[key] || []), ...(f[key] || [])];
+for (const key of ["nonEcritures", "doutes", "bugs", "manques", "regler_ohne_wirkung", "schutz"]) j[key] = [...(j[key] || []), ...(f[key] || [])];
 writeFileSync(p, JSON.stringify(j, null, 1) + "\n");
 console.log(`${lot} : ${Object.keys(j.fichiers).length} fichiers lus, ${j.gestes.length} gestes, ${j.ablaeufe.length} Abläufe, ${j.techniques.length} techniques, ${j.nonEcritures.length} nonEcritures`);
