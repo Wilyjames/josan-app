@@ -713,6 +713,36 @@
      2569,
      2868,
      "dokumentAblaufMelden : liste des échéances (laeuftAbListe), drossel par jour/Datenstand, lecture du Bestand des cloches, retrait des avis périmés par paquets de 50 l.2644 (seulement sur lecture sûre), cloches dispo:verwaltung et ma:<id> (Bestandsschutz maAblaufFaellig) envoyées en lot par melde l.2708 ; n'écrit pas state:verwaltung ; schonDa.delete l.2651 = Set en mémoire. einsatzFreigaben (lecture). urlaubStornieren : motif, mois clos (ou abwesenheitMonatsWache avec correction), branche orpheline (Freigabe hinfällig l.2774, cloche ma: l.2780), chemin normal : plan de storno, jours rendus par année, Freigabe hinfällig, sSet l.2840, cloche ma: urlaub-storno l.2853, Verlauf urlaub_storniert."
+    ],
+    [
+     2869,
+     3118,
+     "kostenSpeichern : monatsWache, ancienne et nouvelle date, clientRequestId, sSet l.2912, Verlauf l.2918. kostenLoeschen : corbeille l.2953 puis retrait de la Zuordnung Statistik l.2976 sous h3StatistikSicher. kostenWiederherstellen : rueckwegRolleWache, motif, sSet l.3000 + Statistik l.3006, cloche l.3016. funktionenSetzen : filtre catalogue (refus si rien ne reste), sSet l.3047, Verlauf l.3057. psaArtikelSpeichern : sSet l.3104, Verlauf l.3113."
+    ],
+    [
+     3119,
+     3401,
+     "psaArtikelLoeschen (l.3134), psaArtikelWiederherstellen (rôle, motif, l.3161, cloche l.3169), psaBestellungSpeichern (mois clos, l.3208), psaBestellungLiefern (bestand + coût psa_kleidung en un seul sSet l.3244, schonGeliefert), psaLieferungStornieren (défait les deux gestes, l.3281, cloche l.3289), psaBestellungLoeschen (corbeille + coût, l.3336), psaBestellungWiederherstellen (l.3382, cloche l.3392)."
+    ],
+    [
+     3402,
+     3667,
+     "Miroirs Supabase tUpsert l.3414 / tAktivSetzen l.3421 / tEndgueltigLoeschen l.3428 ; façade _verwaltungRepositoryRoh : dual-write dokument_typen (3442/3457/3462/3467/3474), schulungen (3520), kosten_positionen (3555/3576) ; seriellesRepository + torWache par verbe ; export DOKUMENTREGEL_ROLLEN l.3659 ; pavé sur la cloche nicht planbar jamais reprise."
+    ],
+    [
+     3668,
+     3855,
+     "nichtPlanbarGlockenRaeumen : ne retire rien sans lecture sûre, retrait en lot l.3725 classé par homme. dokumentRegelSetzen : droit (liste + surcharge), même régime = rien, écriture par l'appelant l.3774, diff des bloqués, cloches ma: l.3807, retrait l.3837, Verlauf l.3838. Début du seed démo."
+    ],
+    [
+     3856,
+     3946,
+     "seedeDemoVerwaltung : jeu de démo complet (types, pièces, Schulungen, comptes de congé, Kosten, PSA) écrit d'un coup l.3939 puis invalidation du cache ; appelé par App.jsx en mode démo."
+    ],
+    [
+     3947,
+     4121,
+     "Journal d'intentions de la cascade Austritt : intention l.4038, marques par branche, fermeture rendant les branches ouvertes. verwaltungKaskadenWiederaufnehmen rejoue la porte entière l.4099 et trace kaskade_wiederaufgenommen ; son appel dans OfflineLeiste n'est pas branché."
     ]
    ]
   }
@@ -1211,7 +1241,8 @@
    "titre_de": "Dokumenttyp Pflicht ein/aus",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
-    "src/modules/verwaltung/repository.js:670"
+    "src/modules/verwaltung/repository.js:670",
+    "src/modules/verwaltung/repository.js:3473"
    ],
    "ecrit": [
     {
@@ -1244,7 +1275,8 @@
    "titre_de": "Dokumenttyp in den Papierkorb",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:740",
-    "src/modules/verwaltung/repository.js:698"
+    "src/modules/verwaltung/repository.js:698",
+    "src/modules/verwaltung/repository.js:3457"
    ],
    "ecrit": [
     {
@@ -2388,6 +2420,537 @@
     }
    ],
    "doutes": "Appelé aussi par une porte de paie (bueroUrlaubHalbtag, non lue)."
+  },
+  {
+   "id": "verwaltung.kostenSpeichern",
+   "titre_de": "Kostenposition erfassen/ändern",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2224",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2207",
+    "src/modules/verwaltung/repository.js:2874",
+    "src/modules/verwaltung/repository.js:2912",
+    "src/modules/verwaltung/repository.js:3552",
+    "src/modules/verwaltung/repository.js:3553",
+    "src/modules/verwaltung/repository.js:3554"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.kostenPositionen"
+    },
+    {
+     "art": "supabase",
+     "cible": "kosten_positionen (miroir dualSchreiben, l.3555)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Kosten (src/modules/verwaltung/components/VerwaltungBereich.jsx:2264)",
+   "bouton": "＋ Kostenposition / Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.kostenLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; mois clos src/modules/verwaltung/repository.js:2880",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2918",
+     "quoi": "kosten_erfasst / kosten_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Aucun avis à la Statistik ni à la Chefin pour un gros montant ; la ligne Verpflegung (VB:2207) est un second chemin de saisie."
+  },
+  {
+   "id": "verwaltung.kostenLoeschen",
+   "titre_de": "Kostenposition in den Papierkorb",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2249",
+    "src/modules/verwaltung/repository.js:2938",
+    "src/modules/verwaltung/repository.js:2953",
+    "src/modules/verwaltung/repository.js:2976",
+    "src/modules/verwaltung/repository.js:3562"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (kostenPositionen → Papierkorb)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:statistik.zuordnungen (seulement si lecture sûre)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Kosten (src/modules/verwaltung/components/VerwaltungBereich.jsx:2249)",
+   "bouton": "🗑 (avec motif)",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.kostenWiederherstellen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; mois clos src/modules/verwaltung/repository.js:2946",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2960",
+     "quoi": "kosten_geloescht",
+     "devrait": false
+    }
+   ],
+   "doutes": "Deux écritures non atomiques (verwaltung puis statistik) ; le miroir kosten_positionen n'est pas désactivé (pas de tAktivSetzen)."
+  },
+  {
+   "id": "verwaltung.kostenWiederherstellen",
+   "titre_de": "Kostenposition wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2454",
+    "src/modules/verwaltung/repository.js:2987",
+    "src/modules/verwaltung/repository.js:3000",
+    "src/modules/verwaltung/repository.js:3006",
+    "src/modules/verwaltung/repository.js:3564"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (Papierkorb → kostenPositionen)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:statistik.zuordnungen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Kosten › Papierkorb (src/modules/verwaltung/components/VerwaltungBereich.jsx:2454)",
+   "bouton": "RueckwegKnopf « zurück » (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg) ; mois clos src/modules/verwaltung/repository.js:2995",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3010",
+     "quoi": "kosten_wiederhergestellt",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:3016",
+     "quoi": "kosten_wiederhergestellt → dispo:verwaltung",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.funktionenSetzen",
+   "titre_de": "Funktionen eines Mitarbeiters setzen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
+    "src/modules/verwaltung/repository.js:3027",
+    "src/modules/verwaltung/repository.js:3047",
+    "src/modules/verwaltung/repository.js:3566"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.maFunktionen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Mitarbeiter › Funktionen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1099)",
+   "bouton": "Funktionen speichern",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; refus hors catalogue src/modules/verwaltung/repository.js:3043",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3057",
+     "quoi": "funktionen_gesetzt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Change la planifiabilité (Voraussetzung) sans cloche à l'Einsatzleitung ni à l'homme ; pas de rejeu de nichtPlanbar."
+  },
+  {
+   "id": "verwaltung.psaArtikelSpeichern",
+   "titre_de": "PSA-Artikel anlegen/ändern",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2713",
+    "src/modules/verwaltung/repository.js:3069",
+    "src/modules/verwaltung/repository.js:3104",
+    "src/modules/verwaltung/repository.js:3569"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.psaArtikel"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung (src/modules/verwaltung/components/VerwaltungBereich.jsx:2713)",
+   "bouton": "Artikel speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.psaBestellungSpeichern"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; useSchreibWache src/modules/verwaltung/components/VerwaltungBereich.jsx:2695",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3113",
+     "quoi": "psa_artikel_angelegt / _geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Passage sous le seuil (mindest) : aucun avis émis, seulement le radar à l'écran."
+  },
+  {
+   "id": "verwaltung.psaArtikelLoeschen",
+   "titre_de": "PSA-Artikel in den Papierkorb",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2731",
+    "src/modules/verwaltung/repository.js:3125",
+    "src/modules/verwaltung/repository.js:3134",
+    "src/modules/verwaltung/repository.js:3570"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (psaArtikel → Papierkorb)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung (src/modules/verwaltung/components/VerwaltungBereich.jsx:2731)",
+   "bouton": "🗑 (avec motif)",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.psaArtikelWiederherstellen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3141",
+     "quoi": "psa_artikel_geloescht",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaArtikelWiederherstellen",
+   "titre_de": "PSA-Artikel wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2961",
+    "src/modules/verwaltung/repository.js:3149",
+    "src/modules/verwaltung/repository.js:3161",
+    "src/modules/verwaltung/repository.js:3571"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (Papierkorb → psaArtikel)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA › Papierkorb (src/modules/verwaltung/components/VerwaltungBereich.jsx:2961)",
+   "bouton": "RueckwegKnopf « zurück » (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3164",
+     "quoi": "psa_artikel_wiederhergestellt",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:3169",
+     "quoi": "→ dispo:verwaltung",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaBestellungSpeichern",
+   "titre_de": "PSA-Bestellung anlegen/ändern",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2736",
+    "src/modules/verwaltung/repository.js:3180",
+    "src/modules/verwaltung/repository.js:3208",
+    "src/modules/verwaltung/repository.js:3572"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.psaBestellungen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA › Bestellungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2736)",
+   "bouton": "Bestellung speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.psaBestellungLiefern",
+    "verwaltung.psaBestellungLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; mois clos src/modules/verwaltung/repository.js:3184",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3212",
+     "quoi": "psa_bestellung_angelegt / _geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "La commande ne part chez aucun fournisseur : statut « bestellt » saisi à la main."
+  },
+  {
+   "id": "verwaltung.psaBestellungLiefern",
+   "titre_de": "PSA-Bestellung als geliefert buchen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2743",
+    "src/modules/verwaltung/repository.js:3221",
+    "src/modules/verwaltung/repository.js:3244",
+    "src/modules/verwaltung/repository.js:3573",
+    "src/modules/verwaltung/repository.js:3574",
+    "src/modules/verwaltung/repository.js:3575"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (psaArtikel.bestand += menge, psaBestellungen.geliefert, kostenPositionen psa_kleidung)"
+    },
+    {
+     "art": "supabase",
+     "cible": "kosten_positionen (l.3576, si darfKostenBuchen)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA › Bestellungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2743)",
+   "bouton": "✓ Geliefert",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.psaLieferungStornieren"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; mois clos src/modules/verwaltung/repository.js:3228",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3245",
+     "quoi": "psa_bestellung_geliefert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Une seule écriture pour stock + coût (bien) ; aucun avis à la Statistik/Lohn du coût créé."
+  },
+  {
+   "id": "verwaltung.psaLieferungStornieren",
+   "titre_de": "PSA-Lieferung stornieren",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2933",
+    "src/modules/verwaltung/repository.js:3263",
+    "src/modules/verwaltung/repository.js:3281",
+    "src/modules/verwaltung/repository.js:3587"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (bestand −menge, statut offen, coût retiré)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA › Bestellungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2933)",
+   "bouton": "RueckwegKnopf « Lieferung stornieren » (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg) ; mois clos src/modules/verwaltung/repository.js:3271",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3283",
+     "quoi": "psa_lieferung_storniert",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:3289",
+     "quoi": "→ dispo:verwaltung",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le miroir kosten_positionen posé à la livraison (l.3576) n'est pas retiré."
+  },
+  {
+   "id": "verwaltung.psaBestellungLoeschen",
+   "titre_de": "PSA-Bestellung in den Papierkorb",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2760",
+    "src/modules/verwaltung/repository.js:3299",
+    "src/modules/verwaltung/repository.js:3336",
+    "src/modules/verwaltung/repository.js:3584"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (psaBestellungen → Papierkorb, coût lié retiré)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA › Bestellungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2760)",
+   "bouton": "🗑 (avec motif)",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.psaBestellungWiederherstellen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; mois clos src/modules/verwaltung/repository.js:3306",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3347",
+     "quoi": "psa_bestellung_geloescht",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaBestellungWiederherstellen",
+   "titre_de": "PSA-Bestellung wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2985",
+    "src/modules/verwaltung/repository.js:3361",
+    "src/modules/verwaltung/repository.js:3382",
+    "src/modules/verwaltung/repository.js:3585"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (Papierkorb → psaBestellungen, coût et stock reposés)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA › Papierkorb (src/modules/verwaltung/components/VerwaltungBereich.jsx:2985)",
+   "bouton": "RueckwegKnopf « zurück » (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg) ; mois clos src/modules/verwaltung/repository.js:3369",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3385",
+     "quoi": "psa_bestellung_wiederhergestellt",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:3392",
+     "quoi": "→ dispo:verwaltung",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentRegelSetzen",
+   "titre_de": "Sperrregel für die Planung ändern",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1042",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:193",
+    "src/modules/verwaltung/repository.js:3747",
+    "src/modules/verwaltung/repository.js:3774",
+    "src/modules/verwaltung/repository.js:3736"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.dokumentRegel (via setStammdaten de l'appelant)"
+    }
+   ],
+   "ecran": "Stammdaten › Sperrregel (src/modules/stammdaten/StammdatenSchirm.jsx:1042)",
+   "bouton": "Radio Sperrregel + confirmation",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1783 ; garde src/modules/verwaltung/repository.js:3752 et surcharge src/modules/verwaltung/repository.js:3765",
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:3807",
+     "quoi": "nicht_planbar → ma:<id> (wichtig) pour chaque homme nouvellement bloqué",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:3725",
+     "quoi": "retrait des cloches nicht-planbar devenues fausses (zurueckziehenAlle)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3838",
+     "quoi": "dokumentregel_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Aucune cloche à l'Einsatzleitung alors que le régime peut fermer des équipes entières déjà planifiées."
   }
  ],
  "ablaeufe": [],
@@ -2405,6 +2968,30 @@
     "src/modules/verwaltung/repository.js:57"
    ],
    "raison": "mécanisme partagé : envoi best-effort d'une cloche (ou d'un lot) par notificationsRepository.sende/sendeAlle, rend {ok,grund}"
+  },
+  {
+   "id": "verwaltung.tabellenSpiegel",
+   "appels": [
+    "src/modules/verwaltung/repository.js:3414",
+    "src/modules/verwaltung/repository.js:3421",
+    "src/modules/verwaltung/repository.js:3428"
+   ],
+   "raison": "mécanisme miroir best-effort vers les tables Supabase (upsert / aktiv / delete par source_key), appelé par les gestes sous dualSchreiben()"
+  },
+  {
+   "id": "verwaltung.demoSeed",
+   "appels": [
+    "src/modules/verwaltung/repository.js:3939"
+   ],
+   "raison": "jeu de démo écrit en bloc dans state:verwaltung, seulement en mode démo (src/legacy/App.jsx:1469)"
+  },
+  {
+   "id": "verwaltung.austrittKaskadeJournal",
+   "appels": [
+    "src/modules/verwaltung/repository.js:4038",
+    "src/modules/verwaltung/repository.js:4099"
+   ],
+   "raison": "journal d'intentions de la cascade mitarbeiterEntfernt et sa reprise (rejoue mitarbeiterEntfernt) ; la reprise n'a aucun appelant dans src/"
   }
  ],
  "nonEcritures": [
@@ -2467,7 +3054,9 @@
    "raison": "Set.delete en mémoire (schonDa), pas une écriture"
   }
  ],
- "doutes": [],
+ "doutes": [
+  "dokumentRegelSetzen n'avertit pas l'Einsatzleitung des hommes nouvellement bloqués, seulement les hommes eux-mêmes"
+ ],
  "bugs": [
   {
    "ort": "src/modules/verwaltung/urlaubEinheitSchreiben.js:80",
@@ -2506,6 +3095,14 @@
   {
    "ort": "src/modules/verwaltung/repository.js:2297",
    "raison": "melde(...) vers dispo:einsatzleiter — envoi de cloche via le helper melde, non détecté"
+  },
+  {
+   "ort": "src/modules/verwaltung/repository.js:4092",
+   "raison": "verwaltungKaskadenWiederaufnehmen : aucun appelant (OfflineLeiste non branché) — une cascade Austritt interrompue reste ouverte sans rejeu"
+  },
+  {
+   "ort": "src/modules/verwaltung/repository.js:3576",
+   "raison": "le miroir kosten_positionen n'est ni désactivé par kostenLoeschen ni par psaLieferungStornieren"
   }
  ],
  "regler_ohne_wirkung": [],
