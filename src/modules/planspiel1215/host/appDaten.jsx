@@ -10,7 +10,7 @@ import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus, LESER } from "./quellen.js";
 import { alleLesen, ficheLeser } from "./leser.js";
 import { projekteDerWoche } from "./quellenLeser.js";
-import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert } from "./gestenBruecke.js";
+import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 
@@ -69,7 +69,7 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
       get autonomie() { return (app._q && app._q.autonomie) || null; } },
     eingabeAus: (k, v) => eingabeAus(k, v, app._q || q),
     // la valeur d'aujourd'hui : relue à chaque rendu (après « Ja », la Stufe lue de nouveau s'affiche)
-    wert: (k) => { const a = autonomieWert(k, app._q && app._q.autonomie); if (a !== undefined) return a; return app.werte && Object.prototype.hasOwnProperty.call(app.werte, k) ? app.werte[k] : undefined; },
+    wert: (k) => { const a = autonomieWert(k, app._q && app._q.autonomie); if (a !== undefined) return a; const s = sollGestenAn(q.karte) ? sollGestenWert(k, app._q || q) : undefined; if (s !== undefined) return s; return app.werte && Object.prototype.hasOwnProperty.call(app.werte, k) ? app.werte[k] : undefined; },
     nachher,
   };
   // REPRISE 16.12. (Chefin) : sur la fiche d'un signal (« sig.<regel> ») ou d'une ligne du catalogue (« kat.<id> »), la ligne
@@ -78,7 +78,9 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   app.einstellenMontieren = (el, element) => {
     try { if (app._o5) { app._o5.unmount(); app._o5 = null; } } catch { app._o5 = null; }
     if (!el) return;
-    const zusatz = app.einstellenZusatz(element && element.id, { lohn: element && element.lohn });
+    let zusatz = app.einstellenZusatz(element && element.id, { lohn: element && element.lohn });
+    // PLANSPIEL A2 17.12. (clé planspiel:soll_gesten_1217, AUS : []) : bestätigen / zurück / alle sur les Bahnhöfe
+    try { const s = sollZusatz(element, app._q || q, { an: sollGestenAn(q.karte) }); if (s.length) zusatz = [...zusatz, ...s]; } catch { /* rien de plus */ }
     const el2 = zusatz.length ? { ...element, einstellungen: [...((element && element.einstellungen) || []), ...zusatz] } : element;
     try { app._o5 = createRoot(el); app._o5.render(<Einstellen element={el2} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }
   };

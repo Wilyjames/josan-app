@@ -7,6 +7,7 @@
 import { geste as gesteVon, zuordnen } from "../gesten/index.js";
 import { lesungAus, zeileVon } from "../gesten/autonomie.js";
 import { STUFEN } from "../../zwillingRegler/etape7/stand.js";
+import { abgeleitetJeBahnhof, alleListe, QUELLE_TEXT } from "../gesten/soll.js";
 
 /** Pur : (clé de la ville, valeur) → { id, eingabe } ou null (pas de geste pour cette clé). */
 export function eingabeAus(k, v, quellen = {}) {
@@ -16,6 +17,14 @@ export function eingabeAus(k, v, quellen = {}) {
     const n = Number(v);
     return { id: "soll", eingabe: { ziel: m ? `glied:${m[1]}` : "gesamt", geste: "ersetzen", wert: Number.isFinite(n) ? Math.round(n * 10) / 1000 : null, abgeleitet: null } };
   }
+  // PLANSPIEL A2 17.12. (clé planspiel:soll_gesten_1217) : bestätigen / zurück / alle — la valeur exacte vient de la règle du
+  //  Leitstand sur les lignes lues (comme « Übernehmen » du Leitstand), jamais du chiffre arrondi affiché
+  if ((m = /^soll\.bestaetigen\.glied\.([2-57])$/.exec(key))) {
+    const x = abgeleitetJeBahnhof(sollQuellen(quellen)).find((b) => b.nr === Number(m[1])) || null;
+    return { id: "soll", eingabe: { ziel: `glied:${m[1]}`, geste: "bestaetigen", wert: x ? x.wert : null, abgeleitet: x ? { wert: x.wert, quelle: x.quelle } : null } };
+  }
+  if ((m = /^soll\.zurueck\.glied\.([2-57])$/.exec(key))) return { id: "soll", eingabe: { ziel: `glied:${m[1]}`, geste: "zuruecksetzen", wert: null } };
+  if (key === "soll.alle_bestaetigen") return { id: "soll", eingabe: { ziel: "alle", geste: "bestaetigen", liste: alleListe(sollQuellen(quellen)) } };
   if (key === "selbst.global") return { id: "selbst", eingabe: { stufe: v == null ? null : Number(v) } };
   if ((m = /^selbst\.bereich\.([a-z_]+)$/.exec(key))) return { id: "selbst", eingabe: { stufe: v == null || v === "" ? null : Number(v), bereich: m[1] } };
   if ((m = /^frist\.(objektiv|schritt|relance|vorwarnung|veraltet)\.(.+)$/.exec(key))) {
@@ -133,4 +142,71 @@ export function einstellenZusatz(elementId, { lesen = null, autonomie = null, lo
     return z ? [z] : [];
   }
   return [];
+}
+
+// ---------- PLANSPIEL A2 17.12. (Chefin) : le Soll d'un Bahnhof dans la ville — bestätigen / zurück / alle ----------
+//  Clé planspiel:soll_gesten_1217 (lue dans la carte read_from déjà lue, aucune lecture de plus). AUS : [] partout, la ville d'hier.
+//  « Ersetzen » existe déjà (soll.glied.N, −/+). Ici : « Abgeleiteten Wert bestätigen » tant que le Soll n'est pas de la Leitung,
+//  « Abgeleiteten Wert nehmen » quand il l'est (comme le Leitstand), et « Alle abgeleiteten Sollwerte bestätigen ».
+//  Le setter est celui du Leitstand (gesten/soll.js → zwilling_leitstand_soll_setzen → zwilling_soll_setzen) : le serveur juge
+//  (Leitung 42501, Bahnhof non mesuré 23514). Jamais Bahnhof 1 (contrat), jamais Bahnhof 6 (Freigabe, proche de la paie).
+export const SOLL_GESTEN_SCHALTER = "planspiel:soll_gesten_1217";
+export const sollGestenAn = (karte) => { try { return !!karte && typeof karte === "object" && karte[SOLL_GESTEN_SCHALTER] === "an"; } catch { return false; } };
+
+/** Les lectures dont la règle du Leitstand a besoin, prises dans les lectures déjà faites (zwilling_soll_lesen, zwilling_kette_woche_lesen). */
+export function sollQuellen(q = {}) {
+  const d = q && q.leitstand ? q.leitstand : null;
+  const h = d && d.historie ? d.historie : null;
+  return { soll: q && q.soll && Array.isArray(q.soll.soll) ? q.soll.soll : [], historie: h && Array.isArray(h.zeilen) ? h.zeilen : [], montagHeute: h && h.montag_heute ? h.montag_heute : null };
+}
+
+const pzt = (x) => `${String(Math.round(Number(x) * 1000) / 10).replace(".", ",")} %`;
+
+/** Les valeurs « heute » des lignes A2 (texte lisible) ; undefined pour toute autre clé. */
+export function sollGestenWert(key, q = {}) {
+  const k = String(key || "");
+  let m;
+  if (!/^soll\.(bestaetigen|zurueck)\.glied\.[2-57]$/.test(k) && k !== "soll.alle_bestaetigen") return undefined;
+  const b = abgeleitetJeBahnhof(sollQuellen(q));
+  if ((m = /\.glied\.([2-57])$/.exec(k))) {
+    const x = b.find((y) => y.nr === Number(m[1]));
+    return x ? `${pzt(x.wert)} · ${QUELLE_TEXT[x.quelle] || "nicht gelesen"}${x.messbar === true ? "" : " · nicht gemessen"}` : null;
+  }
+  const n = alleListe(sollQuellen(q)).length;
+  return n ? `${n} abgeleitet, noch nicht bestätigt` : "nichts offen";
+}
+
+/**
+ * Pur : les lignes « Einstellen » A2 d'un élément de la ville (forme longue de einstellungen-*.json).
+ * Un élément porte des Bahnhöfe s'il a une ligne soll.glied.N (N = 2, 3, 4, 5, 7) ; « alle » va avec soll.glied.* et soll.gesamt.
+ */
+export function sollZusatz(element, q = {}, { an = false } = {}) {
+  if (!an || !element || !Array.isArray(element.einstellungen)) return [];
+  const keys = element.einstellungen.map((e) => String((e && (e.key ?? e.k)) || ""));
+  const nrs = [...new Set(keys.map((k) => /^soll\.glied\.([2-57])$/.exec(k)).filter(Boolean).map((m) => Number(m[1])))].sort((a, b) => a - b);
+  const mitAlle = nrs.length > 0 || keys.includes("soll.gesamt");
+  if (!mitAlle) return [];
+  const b = new Map(abgeleitetJeBahnhof(sollQuellen(q)).map((x) => [x.nr, x]));
+  const aus = [];
+  for (const nr of nrs) {
+    const x = b.get(nr);
+    if (!x) continue;
+    if (x.quelle === "leitung") {
+      aus.push({ key: `soll.zurueck.glied.${nr}`, name: `Bahnhof ${nr} · Abgeleiteten Wert nehmen`, art: "wahl", einheit: null, start: null,
+        optionen: [{ w: "zurueck", n: "Wert der Leitung ausschalten", zu: false }],
+        regeln: ["Der Wert der Leitung wird ausgeschaltet; danach gilt wieder der abgeleitete Wert.", "Das geht immer, auch wenn der Bahnhof nicht gemessen wird."], fenster: "" });
+    } else {
+      const zu = x.messbar !== true;
+      aus.push({ key: `soll.bestaetigen.glied.${nr}`, name: `Bahnhof ${nr} · Abgeleiteten Wert bestätigen`, art: "wahl", einheit: null, start: null,
+        optionen: [{ w: Math.round(x.wert * 1000) / 10, n: `${pzt(x.wert)} übernehmen`, zu }],
+        regeln: ["Der abgeleitete Wert gilt danach als Wert der Leitung (wie „Übernehmen“ im Leitstand).",
+          zu ? "Dieser Bahnhof wird noch nicht gemessen: der Server nimmt es nicht an." : "Der Server prüft, ob der Bahnhof in den letzten 5 Wochen gemessen wurde."], fenster: "" });
+    }
+  }
+  const liste = alleListe(sollQuellen(q));
+  aus.push({ key: "soll.alle_bestaetigen", name: "Alle abgeleiteten Sollwerte bestätigen", art: "wahl", einheit: null, start: null,
+    optionen: [{ w: "alle", n: liste.length ? `${liste.length} ${liste.length === 1 ? "Bahnhof" : "Bahnhöfe"} übernehmen` : "Nichts zu bestätigen", zu: !liste.length }],
+    regeln: ["Jeder gemessene Bahnhof, dessen Wert nicht von der Leitung kommt, wird einzeln übernommen — genau wie „Übernehmen“ im Leitstand.",
+      "Bahnhof 1 (Vertrag) und Bahnhof 6 (Freigabe) nie. Beim ersten Nein des Servers hört es auf."], fenster: "" });
+  return aus;
 }

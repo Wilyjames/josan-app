@@ -79,6 +79,10 @@ export function eingabeAus(key, wert, { einheit = null, grund = "" } = {}) {
   let m;
   if (k === "soll.gesamt") return { id: "soll", eingabe: { ziel: "gesamt", geste: "ersetzen", wert: zahl(wert) == null ? null : zahl(wert) / 100 } };
   if ((m = /^soll\.glied\.([2-7])$/.exec(k))) return { id: "soll", eingabe: { ziel: `glied:${m[1]}`, geste: "ersetzen", wert: zahl(wert) == null ? null : zahl(wert) / 100 } };
+  // PLANSPIEL A2 17.12. (clé planspiel:soll_gesten_1217) : lignes ajoutées par l'hôte seulement si la clé est AN
+  if ((m = /^soll\.bestaetigen\.glied\.([2-57])$/.exec(k))) return { id: "soll", eingabe: { ziel: `glied:${m[1]}`, geste: "bestaetigen", wert: zahl(wert) == null ? null : zahl(wert) / 100 } };
+  if ((m = /^soll\.zurueck\.glied\.([2-57])$/.exec(k))) return { id: "soll", eingabe: { ziel: `glied:${m[1]}`, geste: "zuruecksetzen", wert: null } };
+  if (k === "soll.alle_bestaetigen") return { id: "soll", eingabe: { ziel: "alle", geste: "bestaetigen", liste: null } };
   if (k === "selbst.global") return { id: "selbst", eingabe: { stufe: zahl(wert) } };
   if ((m = /^selbst\.bereich\.([a-z]+)$/.exec(k))) return { id: "selbst", eingabe: { stufe: zahl(wert), bereich: m[1] } };
   if ((m = /^profil\.([a-z]+)\.vertretung$/.exec(k))) return { id: "vertretung", eingabe: { profil: m[1], vertretung: wert == null || wert === "" ? "keine" : String(wert) } };
@@ -97,6 +101,8 @@ export function eingabeAus(key, wert, { einheit = null, grund = "" } = {}) {
  */
 export function zuruecknehmenEingabe(id, eingabe = {}, vorher = undefined) {
   if (id === "soll") {
+    if (eingabe.geste === "zuruecksetzen") return null;   // A2 : « Abgeleiteten Wert nehmen » se défait par « Übernehmen » ou « Ersetzen »
+    if (eingabe.ziel === "alle") return Array.isArray(eingabe.liste) && eingabe.liste.length ? { ziel: "alle", geste: "zuruecksetzen", liste: eingabe.liste } : null;
     if (eingabe.ziel && eingabe.ziel !== "gesamt") return { ziel: eingabe.ziel, geste: "zuruecksetzen" };
     return typeof vorher === "number" && vorher > 0 ? { ziel: "gesamt", geste: "ersetzen", wert: vorher / 100 } : null;   // vorher en % (comme l'écran)
   }
