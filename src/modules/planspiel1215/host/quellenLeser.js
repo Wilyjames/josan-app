@@ -81,7 +81,27 @@ export const LESER_PLUS = Object.freeze({
  * goulot choisi par le Soll (ketteMitSollEngpass, clé Q1) sont ceux du Leitstand. Les Fälle de la Lage ne servent qu'aux
  * Ausnahmen (q1Rechnen, ausnahmen) : la chaîne et le Soll n'en dépendent pas. Null si les semaines ne sont pas lues.
  */
+const KETTE_CACHE = new WeakMap();   // une seule fois par lecture et par jour (ketteAus sert le Regelkreis, la fiche et les chantiers)
 export function ketteAus(daten, heute) {
+  if (!daten || typeof daten !== "object") return null;
+  const c = KETTE_CACHE.get(daten); if (c && c.heute === heute) return c.v;
+  const v = ketteRechnenEinmal(daten, heute); KETTE_CACHE.set(daten, { heute, v }); return v;
+}
+/**
+ * HOTFIX 16.12 (Chefin : « Baustelle A / B / C » fictives) — les VRAIS projets de la semaine du Leitstand : la chaîne de ketteAus
+ * (kette.projekte = ketteSumme(jeProjekt), le nom tel que le Leitstand l'écrit, LeitstandPremium.jsx « Verlust je Projekt »).
+ * Au plus 3, les plus chargés (heures Beauftragt). null = pas lu (« nicht gemessen ») ; [] = aucun projet cette semaine.
+ */
+export function projekteDerWoche(daten, heute) {
+  const v = ketteAus(daten, heute);
+  if (!v || !v.kette || !Array.isArray(v.kette.projekte)) return null;
+  const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
+  return v.kette.projekte.filter((p) => p && p.projekt && Array.isArray(p.glieder))
+    .map((p) => ({ name: String(p.projekt), beauftragt: p.glieder[0] && p.glieder[0].gemessen ? zahl(p.glieder[0].stunden) : null,
+      glieder: p.glieder.map((g) => (g.nr === 6 ? { nr: 6, gemessen: false, wirksam: null, verlust: null, lohn: true } : { nr: g.nr, gemessen: !!g.gemessen, wirksam: g.gemessen ? zahl(g.wirksam) : null, verlust: g.gemessen ? zahl(g.verlust) : null })) }))   // Lohn (6) : jamais un chiffre
+    .sort((a, b) => (b.beauftragt || 0) - (a.beauftragt || 0)).slice(0, 3);   // garde:null-ok tri seulement (le plus chargé d'abord), jamais affiché
+}
+function ketteRechnenEinmal(daten, heute) {
   if (!daten || !Array.isArray(daten.weeks)) return null;
   try {
     // la période de DÉPART du Leitstand (LeitstandPremium.jsx : zeitraumHotfix("woche", heute)) : le lundi, sous hotfix:anzeige_1214,

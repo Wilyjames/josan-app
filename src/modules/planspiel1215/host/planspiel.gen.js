@@ -14766,7 +14766,7 @@ window.PL = (() => {
     for (const o of ORTE) { if (o.p && !o.name) o.name = pname(o.p); ORT.set(o.id, o); }
     for (let n = 1; n <= 7; n += 1) { const g = A.glied(n); ORT.set(`g${n}`, { id: `g${n}`, typ: "bahnhof", n, name: g.label, kurz: "", wer: "mensch", satz: BAHNHOF_SATZ[n] }); }
     A.bedingungen().forEach((b, i) => { ORT.set(`bed.${b.key}`, { id: `bed.${b.key}`, typ: "bedingung", key: b.key, name: b.label, kurz: "", wer: "beide", i }); const p = b.profil || BED_PROFIL[i]; if (!ORT.has(`prof.${p}`)) ORT.set(`prof.${p}`, { id: `prof.${p}`, typ: "profil", p, name: pname(p), kurz: BED_KURZ[p] || "", unten: true, i }); });
-    ["A", "B", "C"].forEach((b) => { const o = ORT.get(`bs.${b}`); o.name = `Baustelle ${b}`; o.kurz = "(erfunden)"; });
+    ["A", "B", "C"].forEach((b, i) => { const o = ORT.get(`bs.${b}`); if (window.PL_APP) { o.name = `Projekt der Woche ${i + 1}`; o.kurz = ""; } else { o.name = `Baustelle ${b}`; o.kurz = "(erfunden)"; } });   // HOTFIX 16.12 : dans l'app, jamais un chantier inventé (le vrai nom vient du Leitstand)
     for (const o of ORT.values()) if (o.typ === "profil" && !o.satz) { const st = A.stadt().profile[o.p]; o.satz = klar(`${st ? st.rolle : ""}${o.lohn ? " Lohn bleibt außen: sichtbar, aber nie gespielt und nie einstellbar." : ""}`); o.wer = "mensch"; }
     IDS = [...new Set([...Z.PLATZ.keys(), ...ORT.keys()])].filter((id) => gibt(id) && !(window.PL_APP && entwicklung(id)));
     // KORREKTUR 16.12 (audit 4 §3.1, 6.2) : dans l'app, le « lieu du chantier » parle en mots de la ville, sans phases ni clés
@@ -14882,7 +14882,8 @@ window.PL_KORREKTUR = (() => {
   // Dans l'app, la ville parle comme la maquette validée : ni « Soll », ni « Glied », ni « Regelkreis », « Engpass », « Lücke »,
   // « Totzeit », « Quelle », « Median », « Beobachter » ; et jamais un identifiant (clé, RPC, fichier) : il disparaît, et un
   // texte qui n'était qu'identifiant devient « nicht gelesen ». Appliqué à CHAQUE texte peint dans la ville (observateur plus bas).
-  const VOKAB = [[/\b[Dd]er Engpass\b/g, "die knappste Stelle"], [/\b[Dd]en Engpass\b/g, "die knappste Stelle"], [/\b[Dd]em Engpass\b/g, "der knappsten Stelle"], [/\b[Dd]es Engpasses\b/g, "der knappsten Stelle"],
+  const VOKAB = [[/\bViertel Baustellen? [ABC]\b/g, "Viertel der Baustellen"], [/\bBaustellen A · B · C\b/g, "Projekte der Woche"], [/\bBaustellen? [ABC]\b/g, "Baustelle"],   // HOTFIX 16.12 : aucun chantier inventé nommé dans l'app
+    [/\b[Dd]er Engpass\b/g, "die knappste Stelle"], [/\b[Dd]en Engpass\b/g, "die knappste Stelle"], [/\b[Dd]em Engpass\b/g, "der knappsten Stelle"], [/\b[Dd]es Engpasses\b/g, "der knappsten Stelle"],
     [/\b[Ee]in Engpass\b/g, "eine knappe Stelle"], [/\b[Ee]inen Engpass\b/g, "eine knappe Stelle"], [/\b[Ee]inem Engpass\b/g, "einer knappen Stelle"],
     [/\b([Dd])as Glied\b/g, "$1er Bahnhof"], [/\b([Jj])edes Glied\b/g, "$1eder Bahnhof"], [/\b([Ee])in Glied\b/g, "$1in Bahnhof"], [/\bBeobachtern?\b/g, "Zuschauer"],
     [/Gesamt-Soll/g, "Gesamt-Ziel"], [/\bSoll-Ist\b/g, "Ziel und Ist"], [/\bSoll(?:s|es)?\b/g, "Ziel"], [/\bGliedern\b/g, "Bahnhöfen"], [/\bGlieder\b/g, "Bahnhöfe"], [/\bGlieds\b/g, "Bahnhofs"], [/\bGlied\b/g, "Bahnhof"],
@@ -14935,7 +14936,9 @@ window.PL_KORREKTUR = (() => {
   // ce qui manque : jamais un identifiant à l'écran (O11, REPRISE) — seulement les mots lisibles, sinon « nicht gelesen »
   const quelleZeile = (r) => { const n = r && Array.isArray(r.nichtGemessen) ? r.nichtGemessen : []; if (!n.length) return ""; const w = [...new Set(n.map((x) => (typeof x === "string" ? x : x && (x.was || x.text || ""))).map((t) => wortSauber(String(t || ""))).filter((t) => t && t !== NG && /\s/.test(t)))]; return `<p class="pl-hinweis">${w.length ? `Nicht gelesen: ${esc(w.slice(0, 4).join(" · "))}${w.length > 4 ? " …" : ""}` : "Ein Teil davon: nicht gelesen."}</p>`; };
   const zeile = (e, extra) => { const ziel = e && (e.ziel || e.element); const t = esc(txt(e && (e.text || e.titel || e.name))); const x = e && (e.extra || e.satz || e.grund); return ziel ? `<button class="pl-z" data-geh="${esc(ziel)}"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : ""}</button>` : `<div class="pl-z"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : extra || ""}</div>`; };
-  const liste = (l) => (l && l.length ? `<div class="pl-liste">${l.map((e) => zeile(e)).join("")}</div>` : "");
+  // HOTFIX 16.12 : un renvoi vers un chantier inventé (bs.A/B/C) devient le vrai projet de la semaine, ou disparaît
+  const bsEcht = (e) => { const m = e && typeof e.ziel === "string" ? /^bs\.([ABC])$/.exec(e.ziel) : null; if (!m && !(e && /\bBaustellen? [ABC]\b/.test(String(e.text || "")))) return e; const P = PL.appProjekte ? PL.appProjekte() : null, pr = m && P ? P["ABC".indexOf(m[1])] : null; return pr ? { ...e, text: pr.name } : null; };
+  const liste = (l) => { const L = (l || []).map(bsEcht).filter(Boolean); return L.length ? `<div class="pl-liste">${L.map((e) => zeile(e)).join("")}</div>` : ""; };
   // Un texte de la MAQUETTE (relevé, visite, étiquette) : ses quantités ne sont pas lues dans l'app → « nicht gelesen ».
   // Restent : les numéros de structure (Bahnhof 3, Glied 3, Stufe 2, Schritt 2 von 5 d'une visite), les noms.
   const MENGE = /(?:[~≈±+−-]\s*)?\d[\d.,]*\s*(?:%|Std\.?|Stunden|h\b|Fälle|Fall|Werktage?n?|Tage?n?|Wochen?|Schichten|Schicht|Abläufe|Ablauf|Schritte|Signale|Zeilen|Einstellungen|Personen|Mitarbeiter(?:innen)?|Hebel|Ziele|offen|Uhr|€|Euro|Belege|Fahrzeuge|Baustellen|Profile|Regeln|Drähte|Mal)\b|\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?|\b\d{1,2}:\d{2}\b/g;
@@ -15010,6 +15013,13 @@ window.PL_KORREKTUR = (() => {
   }
   /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
   function blatt(id, reiter) {
+    const bs = /^bs\.([ABC])$/.exec(id);
+    if (bs) {   // HOTFIX 16.12 : un chantier = un vrai projet de la semaine (Leitstand) ; jamais « Baustelle A/B/C »
+      const P = PL.appProjekte(), pr = P ? P["ABC".indexOf(bs[1])] : null;
+      if (!pr) return { familie: "Projekt der Woche", name: P ? "Kein Projekt" : "Projekte der Woche", kurz: "", pille: null, inhalt: leer(P ? "Diese Woche ist hier kein Projekt geplant." : undefined), keine: true };
+      const zeile = (g) => [(PL.A && PL.A.glied && PL.A.glied(g.nr) ? PL.A.glied(g.nr).label : `Bahnhof ${g.nr}`), g.nr === 6 ? "Lohn · nur sichtbar" : g.gemessen && g.wirksam != null ? `${PL.zahl(g.wirksam)} Std.${g.verlust ? ` · es fehlen ${PL.zahl(g.verlust)} Std.` : ""}` : "nicht gemessen"];
+      return { familie: "Projekt der Woche", name: pr.name, kurz: "aus dem Leitstand", pille: null, inhalt: reiter === "was" ? `<div class="pl-echt">${dl(pr.glieder.map(zeile))}</div>` : leer(), keine: reiter !== "was" };
+    }
     const f = fiche(id);
     if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: leer(), keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
     const inhalt = reiter === "was" ? wasIst(f) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
@@ -15075,6 +15085,8 @@ window.PL_KORREKTUR = (() => {
   // « Was läuft? », ablaufRepository.liste) : une pastille par Ablauf actif devant le profil qui a le pas, couleur par état
   // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille
   // (« nicht gelesen » dans « Was läuft? »), jamais les dossiers inventés de l'Übungswelt.
+  // HOTFIX 16.12 (Chefin) : plus aucun chantier inventé — les vrais projets de la semaine (Leitstand), null = pas lu
+  PL.appProjekte = () => { const A = APP(); return A ? (Array.isArray(A.projekte) ? A.projekte : null) : undefined; };
   PL.appLeben = () => {
     const A = APP(); if (!A || !A.lesen) return null;
     const L = A.lesen.laeuft, st = L && L.stand, hat = (p) => !!p && PL.ORT.has(`prof.${p}`);
@@ -15292,6 +15304,11 @@ window.PL_KORREKTUR = (() => {
   const hash = (i, j, s = 0) => { let h = (Math.imul(i | 0, 374761393) + Math.imul(j | 0, 668265263) + Math.imul(s | 0, 2147483647)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return ((h >>> 0) % 100000) / 100000; };
   // KORREKTUR 16.12 (INHALT) : dans l'app, la chaîne lue du Leitstand (p1b-app.js PL.appKette) ; hors app : null (la maquette telle quelle)
   const appK = () => (PL.appKette ? PL.appKette() : null);
+  // HOTFIX 16.12 : dans l'app, un chantier n'existe que pour un vrai projet lu (false = rien à dessiner) ; hors app : undefined
+  const appBau = (o) => { if (!PL.appProjekte) return undefined; const P = PL.appProjekte(); if (P === undefined) return undefined; return !!(P && P["ABC".indexOf(o.id.slice(3))]); };
+  // HOTFIX 16.12 : dans l'app, les ponts (conditions) ne montrent jamais l'« offen » de l'Übungswelt : la file du Kompass n'est
+  // pas lue par le Planspiel → gris, « nicht gemessen »
+  const appBed = () => !!(PL.app && PL.app.an && PL.app.an());
   const MINT = "#3FE0B0", GRAU = "#8FA6BC", ROT = "#FF5A4E", GELB = "#FFB547", GOLD = "#FFD27A", GLAS = "#9FEAFF", BLAU = "#7CC0FF", STAHL = "#7FA0B8";
   const FARBE = { chefin: "#E8C468", projektmanager: "#6FB7FF", einsatzleiter: "#56C2E6", teamleiter: "#9BD46A", mitarbeiter: "#FFD27A", sakra: "#F5A66B", lnb: "#B79CFF", lohn: "#7D8590", statistiker: "#7FD0FF", verwaltung: "#FF9EB5", qm: "#C9E265", fuhrpark: "#FFB36B", fahrgemeinschaft: "#8FE0A0", unterkunft: "#D6A5E8", material: "#E3B27A", kraftstoff: "#FF8F7A", master: "#9FB4C8" };
   const rgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
@@ -15367,7 +15384,7 @@ window.PL_KORREKTUR = (() => {
       else if (o.art === "bahnhof") Object.assign(o, { aa: 40, hh: 14, farbe: MINT, n: +id.slice(1) });
       else if (o.art === "kanal") Object.assign(o, { aa: 16, hh: 118, farbe: "#BFE3F5" });
       else if (o.art === "baustelle") Object.assign(o, { aa: 44, hh: 84, farbe: "#F2A33A" });
-      else if (o.art === "bedingung") Object.assign(o, { aa: 44, hh: 26, farbe: o.offen > 0 ? GELB : MINT });
+      else if (o.art === "bedingung") Object.assign(o, { aa: 44, hh: 26, farbe: appBed() ? GRAU : o.offen > 0 ? GELB : MINT });
       else if (o.art === "aussen") Object.assign(o, { aa: 20, hh: 96, farbe: BLAU });
       else if (o.art === "boden") Object.assign(o, { aa: 78, hh: 18, farbe: STAHL });
       else Object.assign(o, { aa: 16, hh: 14, farbe: MINT });
@@ -15598,7 +15615,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
 <path d="M${cx - la} ${cy}L${cx} ${cy + lb}L${cx + la} ${cy}" fill="none" stroke="#F4F4F0" stroke-width="2.6" stroke-dasharray="6 6"/><path d="M${cx - la} ${cy}L${cx} ${cy + lb}L${cx + la} ${cy}" fill="none" stroke="#E0342A" stroke-width="2.6" stroke-dasharray="6 6" stroke-dashoffset="6"/>`;
   }
   function brueckeStr(o) {
-    const r = o.reihe, Q = (s, t) => (o.links ? pt(s, t) : pt(t, s)).map(f1), A1 = Q(19.7, r - 0.27), A2 = Q(23.3, r - 0.27), B2 = Q(23.3, r + 0.27), B1 = Q(19.7, r + 0.27), ok = !(o.offen > 0), f = ok ? MINT : GELB, S1 = Q(19.9, r - 0.3), S2 = Q(19.9, r + 0.3), S = Q(19.9, r);
+    const r = o.reihe, Q = (s, t) => (o.links ? pt(s, t) : pt(t, s)).map(f1), A1 = Q(19.7, r - 0.27), A2 = Q(23.3, r - 0.27), B2 = Q(23.3, r + 0.27), B1 = Q(19.7, r + 0.27), grau = appBed(), ok = grau || !(o.offen > 0), f = grau ? GRAU : ok ? MINT : GELB, S1 = Q(19.9, r - 0.3), S2 = Q(19.9, r + 0.3), S = Q(19.9, r);
     const arm = ok ? `<path d="M${S1[0]} ${S1[1] - 11}L${f1(S1[0] + (S2[0] - S1[0]) * 0.35)} ${f1(S1[1] - 34)}" stroke="#F4F8FB" stroke-width="2.6" stroke-linecap="round"/>` : `<path d="M${S1[0]} ${S1[1] - 10}L${S2[0]} ${S2[1] - 10}" stroke="#F4F8FB" stroke-width="3" stroke-linecap="round"/><path d="M${S1[0]} ${S1[1] - 10}L${S2[0]} ${S2[1] - 10}" stroke="${ROT}" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="butt"/>`;
     return `<path d="M${A1}L${A2}L${B2}L${B1}z" fill="#21404F" stroke="rgba(200,235,250,.4)" stroke-width="1"/><path d="M${A1[0]} ${A1[1] - 5}L${A2[0]} ${A2[1] - 5}M${B1[0]} ${B1[1] - 5}L${B2[0]} ${B2[1] - 5}" stroke="#9FC3D6" stroke-opacity=".8" stroke-width="1.2"/><path d="M${S1[0]} ${S1[1]}v-13" stroke="#DDE9F0" stroke-width="2.4" stroke-linecap="round"/>${arm}<circle cx="${S[0]}" cy="${S[1] - 20}" r="10" fill="${f}" fill-opacity=".2"/><circle cx="${S[0]}" cy="${S[1] - 20}" r="3.6" fill="${f}"/>`;
   }
@@ -15614,12 +15631,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (o.art === "mensch") s = `${ringe(o)}${block(o.x, o.y, o.aa, o.hh, { saat: 8, an: 0.7, t: o.farbe, tDeck: 0.96, kante: o.farbe, kanteB: 1.4 })}`;
     else if (o.art === "bahnhof") s = bahnhofStr(o);
     else if (o.art === "kanal") s = kanalStr(o);
-    else if (o.art === "baustelle") s = bauStr(o);
+    else if (o.art === "baustelle") s = appBau(o) === false ? "" : bauStr(o);   // HOTFIX 16.12 : dans l'app, un chantier seulement pour un vrai projet lu
     else if (o.art === "bedingung") s = brueckeStr(o);
     else if (o.art === "aussen") s = stoerStr(o);
     else if (o.art === "boden") s = hallStr(o);
     else if (o.art === "sammel") s = `<circle cx="${o.x}" cy="${o.y}" r="12" fill="#0A1B27" stroke="${MINT}" stroke-width="2"/><text x="${o.x}" y="${o.y + 4.6}" text-anchor="middle" font-size="13" class="chip-n">8</text>`;
     g.innerHTML = `${s}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`;
+    if (o.art === "baustelle" && appBau(o) === false) g.style.display = "none";
     bereitOrt.set(id, [g]);
   }
 
@@ -15637,7 +15655,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (o.art === "turm") { marke = { t: "Z" }; name = "Der Zwilling"; Z.push(["Regler · vergleicht mit dem Ziel", "z-leise"]); }
     else if (o.art === "mensch") { marke = { b: id === "prof.sakra" ? "schild" : "person" }; if (id === "prof.mitarbeiter" || weit || zw) Z.push([id === "prof.sakra" ? "meldet das Team" : i.kurz, "z-leise"]); }
     else if (o.art === "kanal") { marke = { b: "glocke" }; if (weit || zw) Z.push([i.kurz, "z-leise"]); }
+    else if (o.art === "baustelle" && PL.appProjekte && PL.appProjekte() !== undefined) { const P = PL.appProjekte(), i = "ABC".indexOf(id.slice(3)), pr = P ? P[i] : null;   // HOTFIX 16.12 : le vrai projet, ou « nicht gemessen »
+      if (!P) { if (i !== 1) return null; marke = { b: "punkt" }; name = "Projekte der Woche"; Z.push(["nicht gemessen", "z-leer"]); } else if (!pr) return null; else { marke = { t: String(i + 1) }; name = pr.name; } }
     else if (o.art === "baustelle") { const bst = id.slice(3); marke = { t: bst }; if (!weit && !zw && !zwN) { if (bst !== "B") return null; name = "Baustellen A · B · C"; } Z.push(["(erfunden)", "z-leise"]); }
+    else if (o.art === "bedingung" && appBed()) { marke = { b: "schranke" }; if (!weit && !zw && !zwN) name = ""; else Z.push(["nicht gemessen", "z-leer"]); }
     else if (o.art === "bedingung") { marke = o.offen > 0 ? { t: String(o.offen) } : { b: "schranke" }; if (!weit && !zw && !zwN) name = ""; else if ((weit && LOD !== "b") || zw) Z.push(o.offen > 0 ? [`${o.offen} offen`, "z-gelb"] : ["in Ordnung", "z-leise"]); }
     else if (o.art === "aussen") { marke = { b: "blitz" }; if (weit || zw) Z.push([i.kurz, "z-leise"]); }
     else if (o.art === "boden") { marke = { b: BILD[id] ? id : "kat" }; if (weit || zw) Z.push([PL.kurz(i.kurz, 34), "z-leise"]); }
@@ -15693,7 +15714,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     chipsMalen(); kreisBauen();
   }
   // après un réglage : les gares, la voie et les étiquettes disent le nouvel état
-  function neuZeichnen() { for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); } wegMalen(); chipsMalen(); kreisBauen(); }
+  function neuZeichnen() { for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
+    // HOTFIX 16.12 : les chantiers suivent les projets lus (un chantier par vrai projet, aucun sinon)
+    for (const id of ["bs.A", "bs.B", "bs.C"]) { const b = bereitOrt.get(id), o = ORT[id]; if (!b || !o) continue; const an = appBau(o); b[0].style.display = an === false ? "none" : ""; { const P = PL.appProjekte ? PL.appProjekte() : null, pr = P ? P["ABC".indexOf(id.slice(3))] : null; if (pr) b[0].setAttribute("aria-label", `Projekt der Woche: ${pr.name}`); } if (an !== false) b[0].innerHTML = `${bauStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; }
+    wegMalen(); chipsMalen(); kreisBauen(); }
 
   // ---------- caméra : une seule pour la ville (canvas) et les branchements (SVG) ----------
   const frei = () => { const r = host.getBoundingClientRect(); return { w: Math.max(80, r.width - einsatz.l - einsatz.r), h: Math.max(80, r.height - einsatz.o - einsatz.u), W: r.width, H: r.height }; };
