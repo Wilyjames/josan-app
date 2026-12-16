@@ -85,3 +85,15 @@ export function verantwortungWort(v, name = (p) => p) {
   if (v.stand === "nur_vertreter") return `kein Konto · übernimmt: ${name(v.vertreter.profil)}`;
   return "kein Verantwortlicher";
 }
+
+/** Le contrat des lecteurs : quellen = { katalog, traeger, regler } (formes ci-dessus) ; profil filtre « mes Schritte ». */
+export function lesenVerantwortung(quellen = {}, { profil = null, heute = null } = {}) {
+  const q = istObj(quellen) ? quellen : {};
+  const r = verantwortungLesen(q.katalog, { traeger: q.traeger || null, regler: q.regler || null });
+  const p = txt(profil) || null;
+  return {
+    stand: { heute: typeof heute === "string" ? heute : null, profil: p, ...r.zahlen, meine: p ? r.schritte.filter((x) => x.profil === p).length : null },
+    eintraege: (p ? r.schritte.filter((x) => x.profil === p) : r.schritte).map(({ kontoIds, ...x }) => x),   // aucun id ne sort vers l'écran
+    nichtGemessen: r.nichtGemessen,
+  };
+}
