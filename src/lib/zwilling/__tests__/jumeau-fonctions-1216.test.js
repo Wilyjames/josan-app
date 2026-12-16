@@ -176,3 +176,42 @@ describe("⑤ correspondance ancien pas → nouveau", () => {
     for (const z of E.zeilen.filter((x) => x.status === "repris")) for (const n of z.nach) expect(gesteIds.has(n.gesteId)).toBe(true);
   });
 });
+
+describe("⑥ lot 2 · Mein Zwilling « Meine Signale » par la porte", async () => {
+  const { mzSignaleJumeau, mzSignalText } = await import("../../../modules/tagesbericht/meinZwillingJumeau.js");
+  const { signaleFuerProfil } = await import("../../../modules/signale1216/signalPlan.js");
+  const daten = { funktionen: [{ funktion_id: "f", name: "F" }], schritte: [], auftraege: [], signale: [{ typ: "alt_typ", funktion: "F" }], vertretung: {} };
+  const typen = (p) => signaleFuerProfil(p, { "concept:signale_v2_1216": "an" }).map((s) => s.typ);
+  it("AUS, ou jumeau sans SIGNALE : la réponse, même objet ; texte d'hier", () => {
+    for (const k of [{}, AN, { "concept:signale_v2_1216": "an" }]) { karte(k); expect(mzSignaleJumeau(daten, { drole: "kraftstoff" })).toBe(daten); }
+    expect(mzSignalText({ typ: "x" }, (t) => `alt:${t}`)).toBe("alt:x");
+    const f = { fehler: "nicht gelesen" };
+    karte(AN_SIG); expect(mzSignaleJumeau(f, { drole: "kraftstoff" })).toBe(f);
+  });
+  it("AN : les signaux de chacun des profils du compte, dédoublonnés ; le reste de la réponse intact", () => {
+    karte(AN_SIG);
+    const r = mzSignaleJumeau(daten, { drole: "kraftstoff", droles: ["fuhrpark"] });
+    const erwartet = [...new Set([...typen("kraftstoff"), ...typen("fuhrpark")])];
+    expect(r.signale.map((s) => s.typ).sort()).toEqual(erwartet.sort());
+    expect(r.funktionen).toBe(daten.funktionen);
+    expect(r.signale.every((s) => s.signalName && s.funktion)).toBe(true);
+    expect(mzSignalText(r.signale[0], () => "alt")).toBe(r.signale[0].signalName);
+    expect(mzSignaleJumeau(daten, { drole: "lohn" }).signale).toEqual([]);
+  });
+  it("l'écran (rendu de base) montre les noms de la source sous la clé, et l'ancien texte sans", async () => {
+    const { createElement: h } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { default: MeinZwilling } = await import("../../../modules/tagesbericht/components/MeinZwilling.jsx");
+    const props = { start: daten, ich: { kontoId: "k", name: "", drole: "kraftstoff" }, heute: "2026-12-16", katalogLesen: async () => ({ schritte: [] }) };
+    karte({});
+    const aus = renderToStaticMarkup(h(MeinZwilling, props));
+    expect(aus).toContain('data-signal="alt_typ"');
+    karte(AN_SIG);
+    const an = renderToStaticMarkup(h(MeinZwilling, props));
+    const erster = signaleFuerProfil("kraftstoff", { "concept:signale_v2_1216": "an" })[0];
+    expect(an).toContain(`data-signal="${erster.typ}"`);
+    expect(an).toContain(erster.name);
+    expect(an).toContain('data-anker="mein-zwilling.schritte"');
+    expect(an).toContain('data-anker="mein-zwilling.vertretung"');
+  });
+});
