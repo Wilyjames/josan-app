@@ -1,0 +1,1323 @@
+{
+  "lot": 10,
+  "ablaeufe": [
+    {
+      "id": "D5.kraftstoff.tankbelegLexoffice",
+      "titel_de": "Geprüfter Tankbeleg wird als Beleg (Voucher) an Lexware Office übertragen",
+      "ereignis": {
+        "art": "db_schreiben",
+        "text_de": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
+        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:222"
+      },
+      "erkennung": {
+        "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:105",
+        "fehlt_de": "Kein Zwilling-Signal bei Erfolg/Fehler: Ergebnis landet nur in kraftstoff_lexoffice_ergebnis; keine Glocke bei Klasse schluessel (401/403) in diesem Code."
+      },
+      "signal": {
+        "name": "kraftstoff_lexoffice_holen (Warteschlange)",
+        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:222"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "kraftstoff.lexofficeAbgleich",
+          "titel_de": "Vor dem Senden prüfen, ob derselbe Beleg schon in Lexoffice liegt (schon_da / streng / vorab)",
+          "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:356",
+          "schreibt": "RPC kraftstoff_lexoffice_schon_da_melden (Status bereits_in_lexoffice)",
+          "profil": "system",
+          "auch": [
+            "Nutzer mit kraftstoff.bearbeiten/sonder.vollzugriff (Aktion pruefen, serverseitig über kraftstoff_lexoffice_streng_auftrag)"
+          ],
+          "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:87",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Server sucht selbst (Schalter kraftstoff:lexoffice_schon_da_1208 an) und markiert Treffer, kein Voucher wird erzeugt; Doch senden übergeht die Prüfung, außer streng an",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/functions/lexoffice-tankbeleg/kern.js:356",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "global",
+            "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:149"
+          },
+          "schutz": "lexoffice_streng_schon_da"
+        },
+        {
+          "nr": 2,
+          "geste": "kraftstoff.lexofficeVoucherSenden",
+          "titel_de": "Voucher anlegen und Belegdateien hochladen",
+          "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:370",
+          "schreibt": "Lexware POST /v1/vouchers + /files; RPC kraftstoff_lexoffice_ergebnis",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:112",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Sendet nach der Freigabe im Leitstand (die Freigabe ist das Ja) automatisch im nächsten Cron-Lauf; ohne Schlüssel nur Trockenlauf (Protokoll)",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": "supabase/functions/lexoffice-tankbeleg/kern.js:391",
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "global",
+            "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:47"
+          },
+          "schutz": "lexoffice_trocken"
+        }
+      ],
+      "endSignal": {
+        "name": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
+        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:249"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "D5.notify.glockeZustellen",
+          "anschluss_de": "Bei Ergebnis fehler/klasse schluessel eine Glocke an die Buchhaltung (dispo:buchhaltung) über notification_upsert erzeugen"
+        },
+        {
+          "nach": "Buchhaltung/Bilanz-Eingang (Katalogmodell tankbeleg Schritt 3–4)",
+          "anschluss_de": "Ergebnis gesendet als Endsignal des Tankbeleg-Ablaufs an die Zwilling-Kette melden"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": [
+        "tankbeleg"
+      ]
+    },
+    {
+      "id": "D5.ln.lnMailVersand",
+      "titel_de": "Freigegebene Leistungsnachweise zum Termin per E-Mail versenden, Rückläufe lesen, erinnern",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
+        "beleg": "supabase/functions/ln-mail/index.ts:420"
+      },
+      "erkennung": {
+        "heute": "faellig() supabase/functions/ln-mail/index.ts:213 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:397)",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "aktion faellig",
+        "beleg": "supabase/functions/ln-mail/index.ts:420"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "ln.mailVersenden",
+          "titel_de": "Offene freigegebene LN der Periode senden (Termin oder Nachtrag)",
+          "beleg": "supabase/functions/ln-mail/index.ts:267",
+          "schreibt": "RPC ln_mail_versand_beginnen, ln_mail_versand_ergebnis, ln_mail_verlauf_eintragen; Microsoft Graph sendMail",
+          "profil": "system",
+          "auch": [
+            "sonder.ln_mail_senden (aktion senden/erneut)"
+          ],
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:410",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Sendet zum Termin selbst (nur freigegebene LN, Goldregel kurz vor sendMail erneut geprüft); manuell senden/erneut durch Berechtigte möglich",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/functions/ln-mail/index.ts:268",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/functions/ln-mail/index.ts:417"
+          },
+          "schutz": "ln_goldregel_freigabe"
+        },
+        {
+          "nr": 2,
+          "geste": "ln.versandNachholenGlocke",
+          "titel_de": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
+          "beleg": "supabase/functions/ln-mail/index.ts:261",
+          "schreibt": "RPC ln_mail_glocke (art nachholen), ln_mail_termin_markieren verpasst",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:397",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Schlägt das Nachholen vor (Glocke), sendet nicht selbst; Mensch löst « Jetzt senden » aus",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": "supabase/functions/ln-mail/index.ts:262",
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/functions/ln-mail/kern.js:257"
+          },
+          "schutz": "ln_verpasst_nur_glocke"
+        },
+        {
+          "nr": 3,
+          "geste": "ln.unterschriftErinnern",
+          "titel_de": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
+          "beleg": "supabase/functions/ln-mail/index.ts:302",
+          "schreibt": "RPC ln_mail_glocke (art erinnerung)",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:397",
+          "schirm": null,
+          "stufen": {
+            "1": "Informiert das LN-Management per Glocke; kein automatischer Erneut-Versand",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": "supabase/functions/ln-mail/index.ts:303",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/functions/ln-mail/kern.js:261"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 4,
+          "geste": "ln.eingangAblegen",
+          "titel_de": "Rückläufe (PDF) aus den Absender-Postfächern lesen und Zuordnung vorschlagen",
+          "beleg": "supabase/functions/ln-mail/index.ts:313",
+          "schreibt": "RPC ln_mail_eingang_ablegen, ln_mail_eingang_seit",
+          "profil": "system",
+          "auch": [
+            "sonder.ln_mail_senden (aktion eingang)"
+          ],
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:410",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Legt ab und schlägt die LN-Zuordnung vor; Übernahme bleibt menschlich",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": "supabase/functions/ln-mail/index.ts:350",
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/functions/ln-mail/index.ts:417"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "ln_mail_versand.status gesendet / ln_mail_eingang",
+        "beleg": "supabase/functions/ln-mail/index.ts:163"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "LN-Postfach Übernahme des Rücklaufs",
+          "anschluss_de": "Neuer ln_mail_eingang mit eindeutiger Zuordnung (via dateiname/betreff) als Signal für einen Vorschlag « Unterschrift übernehmen » mit Stufe aus dem Regler"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.netz.vorschlaegeBerechnen",
+      "titel_de": "Netz-Vorschläge aus der Tageslage berechnen und speichern",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Tic alle 15 Minuten (tagesbericht_netz_ticken -> Edge netz-vorschlaege)",
+        "beleg": "supabase/functions/netz-vorschlaege/index.ts:42"
+      },
+      "erkennung": {
+        "heute": "tagesbericht_netz_lage + tagesbericht_netz_ereignisse_<gruppe> supabase/functions/netz-vorschlaege/index.ts:52",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "tagesbericht_netz_lage",
+        "beleg": "supabase/functions/netz-vorschlaege/index.ts:52"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "netz.vorschlaegeSchreiben",
+          "titel_de": "Vorschläge berechnen (netzLauf mit Draht-Katalog) und schreiben",
+          "beleg": "supabase/functions/netz-vorschlaege/index.ts:100",
+          "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:46",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Schreibt Vorschläge; Ausführung erst durch die GF über den bestehenden Start (laut Kopf stufe ≤ 1, Stufenlogik im Kern netzLauf, nicht in diesem Lot gelesen)",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": "supabase/functions/netz-vorschlaege/index.ts:101",
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "netzSteuerung",
+            "ebene": "global",
+            "beleg": "supabase/functions/netz-vorschlaege/index.ts:100"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "tagesbericht_netz_vorschlaege",
+        "beleg": "supabase/functions/netz-vorschlaege/index.ts:101"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Annahme eines Vorschlags",
+          "anschluss_de": "Ab Stufe 3/4 den angenommenen Vorschlag serverseitig starten statt nur zu speichern"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.notify.glockeZustellen",
+      "titel_de": "Glocke an Empfänger routen, speichern und als Push zustellen",
+      "ereignis": {
+        "art": "app_eingabe",
+        "text_de": "App ruft Edge notify mit an/titel/typ (oder Server schreibt notifications direkt); push-dispatch holt fällige Zeilen",
+        "beleg": "supabase/functions/notify/index.ts:278"
+      },
+      "erkennung": {
+        "heute": "notify behandeln supabase/functions/notify/index.ts:278; push-uhr Cron jede Minute supabase/migrations/20260925090100_push_kette_die_uhr.sql:37",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications (Zeile) -> push_faellige_beanspruchen",
+        "beleg": "supabase/functions/push-dispatch/index.ts:296"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "notify.senden",
+          "titel_de": "Adresse auflösen, Rechte und Drossel prüfen, notifications upserten",
+          "beleg": "supabase/functions/notify/index.ts:548",
+          "schreibt": "RPC notification_upsert_gruppe / notification_upsert(_geplant) -> notifications",
+          "profil": "jedes aktive Konto (Mitarbeiter eingeschränkt auf dispo/sich/Gesprächspartner)",
+          "auch": [
+            "disposition (ma:*, dispo:*, sichtbarAb)"
+          ],
+          "rechtZeile": "supabase/functions/notify/index.ts:292",
+          "schirm": null,
+          "stufen": {
+            "1": "Reine Zustellung der Meldung (Informieren)",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": "supabase/functions/notify/index.ts:548",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/functions/notify/index.ts:402"
+          },
+          "schutz": "notify_rundmitteilung_nur_dispo"
+        },
+        {
+          "nr": 2,
+          "geste": "push.dispatch",
+          "titel_de": "Fällige Avise per Web-Push an Geräte senden, sammeln, Nicht-stören beachten",
+          "beleg": "supabase/functions/push-dispatch/index.ts:403",
+          "schreibt": "RPC push_ergebnis_melden, push_abos_archivieren, push_subscriptions.abgelehnt_am, push_uhr_melden",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/functions/push-dispatch/index.ts:265",
+          "schirm": null,
+          "stufen": {
+            "1": "Stellt zu (Informieren); bündelt ab 3 Avisen, hält außerhalb der Schicht zurück",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": "supabase/functions/push-dispatch/index.ts:403",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/functions/push-dispatch/index.ts:216"
+          },
+          "schutz": "push_nicht_stoeren"
+        }
+      ],
+      "endSignal": {
+        "name": "notifications.push_ergebnis",
+        "beleg": "supabase/functions/push-dispatch/index.ts:432"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Zwilling-Ereignisquelle",
+          "anschluss_de": "notification_upsert könnte das Zwilling-Ereignis (typ) zusätzlich in event_log schreiben, damit Abläufe auf Glocken reagieren"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.plan.zuweisungBestaetigung",
+      "titel_de": "Neue/geänderte Schicht-Zuweisung: MA informieren, Bestätigung einfordern, eskalieren",
+      "ereignis": {
+        "art": "db_schreiben",
+        "text_de": "INSERT/UPDATE/DELETE auf zuweisungen (neue Zuweisung, Schichtversion++, Antwort des MA)",
+        "beleg": "supabase/migrations/20260717100002_p2_notification_triggers.sql:182"
+      },
+      "erkennung": {
+        "heute": "Trigger trg_70_benachrichtigung supabase/migrations/20260717100002_p2_notification_triggers.sql:183; Eskalation erinnerungen_verarbeiten über waechter_uhr_ticken supabase/migrations/20261031122000_w1k2_waechter_uhr.sql:146",
+        "fehlt_de": "Eskalation läuft nur, wenn waechter_uhr.aktiv=true (Standard false) — sonst bleibt die Erinnerung stehen."
+      },
+      "signal": {
+        "name": "erinnerungen (typ bestaetigung)",
+        "beleg": "supabase/migrations/20260717100002_p2_notification_triggers.sql:49"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "plan.zuweisungMelden",
+          "titel_de": "MA über neue/geänderte Schicht informieren und Erinnerung setzen",
+          "beleg": "supabase/migrations/20260717100002_p2_notification_triggers.sql:118",
+          "schreibt": "benachrichtige_mitarbeiter, erinnerungen",
+          "profil": "system (Trigger, security definer)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20260717100002_p2_notification_triggers.sql:56",
+          "schirm": null,
+          "stufen": {
+            "1": "Meldung an den MA, Frist aus deadline_bestaetigung_h",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": "supabase/migrations/20260717100002_p2_notification_triggers.sql:118",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20260717100002_p2_notification_triggers.sql:74"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "plan.antwortMelden",
+          "titel_de": "Antwort des MA an Einsatzleiter und Einsatzplaner melden, Erinnerung beenden",
+          "beleg": "supabase/migrations/20260717100002_p2_notification_triggers.sql:155",
+          "schreibt": "benachrichtige_rolle einsatzleiter/einsatzplaner, erinnerungen.aktiv=false",
+          "profil": "system (Trigger)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20260717100002_p2_notification_triggers.sql:89",
+          "schirm": null,
+          "stufen": {
+            "1": "Informiert die Disposition",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": "supabase/migrations/20260717100002_p2_notification_triggers.sql:155",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20260717100002_p2_notification_triggers.sql:145"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 3,
+          "geste": "erinnerung.eskalieren",
+          "titel_de": "Unbeantwortet: Erinnerung (Stufe 2), dann Eskalation kritisch an eskalation_rolle",
+          "beleg": "supabase/migrations/20260717100002_p2_notification_triggers.sql:292",
+          "schreibt": "benachrichtige_profil/benachrichtige_rolle, erinnerungen.stufe, log_event erinnerung.eskaliert",
+          "profil": "system",
+          "auch": [
+            "authenticated (darf erinnerungen_verarbeiten aufrufen)"
+          ],
+          "rechtZeile": "supabase/migrations/20260717100002_p2_notification_triggers.sql:336",
+          "schirm": null,
+          "stufen": {
+            "1": "Feste zweistufige Eskalation per Glocke; Intervall app_config erinnerung_stufen_intervall_h",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": "supabase/migrations/20260717100002_p2_notification_triggers.sql:313",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20260717100002_p2_notification_triggers.sql:275"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "event_log erinnerung.eskaliert",
+        "beleg": "supabase/migrations/20260717100002_p2_notification_triggers.sql:322"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Ersatzsuche (abwesenheit_ersatz)",
+          "anschluss_de": "Bei abgelehnt oder Eskalation Stufe 3 einen Ersatzvorschlag starten (Stufe aus Regler)"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": [
+        "wochenplan_bestaetigung"
+      ]
+    },
+    {
+      "id": "D5.dokumente.nachweisAblauf",
+      "titel_de": "Ablaufendes MA-Dokument: warnen, Erinnerung, bei Ablauf MA sperren und Aufgabe anlegen",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Täglicher Scan dokumente_ablauf_pruefen (J-30/J-7, Ablauf) sowie jede Schreibung in ma_dokumente",
+        "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:584"
+      },
+      "erkennung": {
+        "heute": "waechter_uhr_ticken supabase/migrations/20261031122000_w1k2_waechter_uhr.sql:131 (nur wenn aktiv) und Trigger trg_60_planbar supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:278",
+        "fehlt_de": "Eigener Cron dokumente-ablauf nur bei vorhandenem pg_cron zur Migrationszeit; Wächter-Uhr standardmäßig aus."
+      },
+      "signal": {
+        "name": "log_event dokument.ablauf_warnung",
+        "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:616"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "dokumente.ablaufWarnen",
+          "titel_de": "Warnung J-30/J-7 an Verwaltung und Einsatzleiter, Erinnerung mit Eskalation teamleiter",
+          "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:623",
+          "schreibt": "erinnerungen, benachrichtige_rolle verwaltung/einsatzleiter",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:641",
+          "schirm": null,
+          "stufen": {
+            "1": "Informiert einmal je Schwelle (idempotent)",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:623",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:110"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 2,
+          "geste": "mitarbeiter.planbarSperren",
+          "titel_de": "Abgelaufenes Voraussetzungsdokument: MA nicht planbar setzen, Glocke kritisch, Aufgabe für Verwaltung",
+          "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:236",
+          "schreibt": "mitarbeiter.planbar, todos (auto_vorschlag), log_event mitarbeiter.planbar_gesperrt",
+          "profil": "system (security definer)",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:257",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Sperrt selbst (planbar=false) und entsperrt selbst bei Erneuerung, ohne Rückfrage",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:236",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:222"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "log_event mitarbeiter.planbar_gesperrt / planbar_frei",
+        "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:248"
+      },
+      "weiter": [
+        "D5.plan.zuweisungBestaetigung (erinnerungen_verarbeiten eskaliert dokument_ablauf)"
+      ],
+      "weiter_soll": [
+        {
+          "nach": "Unterweisung/Schulung (unterweisung_schulung)",
+          "anschluss_de": "Gesperrter MA mit Schein-Ablauf -> Vorschlag Schulungstermin anlegen"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": [
+        "nachweis_ablauf"
+      ]
+    },
+    {
+      "id": "D5.personal.austrittKontoSperren",
+      "titel_de": "Ausgetretener Mitarbeiter: Konto automatisch deaktivieren",
+      "ereignis": {
+        "art": "db_schreiben",
+        "text_de": "mitarbeiter.aktiv=false oder austritt gesetzt/erreicht (Trigger sofort, Cron täglich für Datum)",
+        "beleg": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:119"
+      },
+      "erkennung": {
+        "heute": "trg_62_profil_folgt_austritt supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:119, Cron s2-profil-austritt supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:124",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "event_log sicherheit.profile_ausgetreten",
+        "beleg": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:91"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "zugaenge.profilDeaktivieren",
+          "titel_de": "profiles.aktiv=false für verknüpfte Profile (Testkonten ausgenommen)",
+          "beleg": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:84",
+          "schreibt": "profiles.aktiv, event_log",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:101",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Deaktiviert selbst ohne Rückfrage; Reaktivierung nur von Hand",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:84",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:82"
+          },
+          "schutz": "austritt_keine_auto_reaktivierung"
+        }
+      ],
+      "endSignal": {
+        "name": "event_log sicherheit.profile_ausgetreten",
+        "beleg": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:91"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Austritt-Kette (Fahrzeug, Material, Unterkunft, Tank/LN, Verwaltung)",
+          "anschluss_de": "Das Endsignal profile_ausgetreten als Start der übrigen Austrittsschritte des Katalogmodells austritt nutzen (Personal/Lohn-Schritte nur mit Marke D-LOHN)"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": [
+        "austritt"
+      ]
+    },
+    {
+      "id": "D5.unterkunft.fristenGlocken",
+      "titel_de": "Unterkunft: Glocken Miete fällig/überfällig und Vertragsablauf/Kündigungsfrist täglich serverseitig",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Täglicher Lauf 05:47 UTC über state:unterkunft_* (Fälligkeit, Vertragsfenster)",
+        "beleg": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:367"
+      },
+      "erkennung": {
+        "heute": "uk_fristen_glocken supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:290",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "notifications uk-zahlung:/uk-vertrag:",
+        "beleg": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:320"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "unterkunft.fristenGlocke",
+          "titel_de": "Glocken an dispo:unterkunft und dispo:verwaltung schreiben, nicht mehr Fälliges zurückziehen",
+          "beleg": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:320",
+          "schreibt": "notifications (insert/update, zurueckgezogen_am)",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:357",
+          "schirm": null,
+          "stufen": {
+            "1": "Informiert; Notschalter unterkunft:fristen_server=aus stoppt",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:308",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:299"
+          },
+          "schutz": "uk_keine_raeumung_bei_unlesbarer_quelle"
+        }
+      ],
+      "endSignal": {
+        "name": "notifications (Familien uk-zahlung, uk-vertrag)",
+        "beleg": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:346"
+      },
+      "weiter": [
+        "D5.notify.glockeZustellen (Push-Zustellung der Zeilen)"
+      ],
+      "weiter_soll": [
+        {
+          "nach": "Unterkunft Zahlung/Kündigung",
+          "anschluss_de": "Überfällige Miete ab Stufe 2 Mahnvorschlag, Kündigungsfrist ab Stufe 3 Kündigungsentwurf"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": [
+        "unterkunft"
+      ]
+    },
+    {
+      "id": "D5.system.aufbewahrungPurge",
+      "titel_de": "Aufbewahrung: Papierkorb nach 30 Tagen, Journal/Glocken/Sicherungen nach 6 Monaten, Tagesbericht-Anhänge aus der Löschwarteschlange",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Crons papierkorb-frist (täglich), s2-aufbewahrung (monatlich), Löschwarteschlange tagesbericht_anhang_loeschauftraege",
+        "beleg": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160"
+      },
+      "erkennung": {
+        "heute": "papierkorb_frist_leeren supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:118, s2_aufbewahrung_purgen supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:68, Edge tagesbericht-anhang-loeschen supabase/functions/tagesbericht-anhang-loeschen/index.ts:41",
+        "fehlt_de": "Edge tagesbericht-anhang-loeschen laut Kopf nicht geplant (kein Cron in diesem Code)."
+      },
+      "signal": {
+        "name": "Fristablauf",
+        "beleg": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:131"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "papierkorb.fristLeeren",
+          "titel_de": "Papierkorb älter als 30 Tage sichern und löschen",
+          "beleg": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:129",
+          "schreibt": "papierkorb (delete), papierkorb_verfallen (insert)",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:146",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Löscht selbst mit Sicherung",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:129",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:131"
+          },
+          "schutz": "papierkorb_sicherung_vor_loeschen"
+        },
+        {
+          "nr": 2,
+          "geste": "system.aufbewahrungPurgen",
+          "titel_de": "event_log-Partitionen, notifications und datierte Sicherungen älter als 6 Monate löschen",
+          "beleg": "supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:109",
+          "schreibt": "drop event_log-Partition, delete notifications, drop Sicherungstabellen, event_log",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:161",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Löscht selbst monatlich",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:109",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:76"
+          },
+          "schutz": null
+        },
+        {
+          "nr": 3,
+          "geste": "tagesbericht.anhangLoeschen",
+          "titel_de": "Dateien der Löschwarteschlange aus Storage entfernen",
+          "beleg": "supabase/functions/tagesbericht-anhang-loeschen/kern.js:111",
+          "schreibt": "storage tagesbericht-anhang (remove), tagesbericht_anhang_loeschauftraege (delete)",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:46",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Entfernt selbst (Bucket- und Pfadprüfung)",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/functions/tagesbericht-anhang-loeschen/kern.js:111",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/functions/tagesbericht-anhang-loeschen/kern.js:86"
+          },
+          "schutz": "anhang_loeschen_pfadpruefung"
+        }
+      ],
+      "endSignal": {
+        "name": "event_log sicherheit.aufbewahrung",
+        "beleg": "supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:155"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Erfahrung/Gedächtnis des Zwillings",
+          "anschluss_de": "Vor dem Partition-Drop eine Verdichtung (Erfahrung) aus event_log ziehen, sonst verliert der Zwilling Ereignisse älter als 6 Monate"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.mitarbeiter.fristenGlockenTakt",
+      "titel_de": "Täglicher Takt der MA-Fristen-Glocken (Dokument, Unterweisung, LN-Unterschrift)",
+      "ereignis": {
+        "art": "frist_cron",
+        "text_de": "Cron ma-fristen-glocken täglich 06:23 UTC",
+        "beleg": "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:41"
+      },
+      "erkennung": {
+        "heute": "ma_fristen_glocken supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:21",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "ma_fristen_glocken",
+        "beleg": "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:21"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "mitarbeiter.fristenTakt",
+          "titel_de": "Drei Glockenläufe nacheinander, je mit eigenem Fehlerblock",
+          "beleg": "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:26",
+          "schreibt": "über dok_ablauf_ma_glocken, uw_faellig_glocken, ln_unterschrift_erinnern (anderes Lot)",
+          "profil": "system",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:34",
+          "schirm": null,
+          "stufen": {
+            "1": "Informiert per Glocke (Notschalter in den gerufenen Läufen)",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 4 wird nie ausgeführt",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:26",
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:26"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "Ergebnis-jsonb je Lauf",
+        "beleg": "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:32"
+      },
+      "weiter": [],
+      "weiter_soll": [],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": [
+        "unterweisung_schulung"
+      ]
+    },
+    {
+      "id": "D5.qualitaet.stellungnahmeBewertung",
+      "titel_de": "Verursacher einer Stellungnahme: Zuverlässigkeitsnote automatisch senken",
+      "ereignis": {
+        "art": "db_schreiben",
+        "text_de": "INSERT in stellungnahme_verursacher",
+        "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:473"
+      },
+      "erkennung": {
+        "heute": "Trigger trg_50_verursacher_bewertung supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:474",
+        "fehlt_de": null
+      },
+      "signal": {
+        "name": "ma_bewertung_ereignisse (quelle stellungnahme)",
+        "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:468"
+      },
+      "schritte": [
+        {
+          "nr": 1,
+          "geste": "bewertung.verursacherDelta",
+          "titel_de": "Negatives Bewertungsereignis (app_config bewertung_delta_stellungnahme, -5) und Neuberechnung der Note",
+          "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:468",
+          "schreibt": "ma_bewertung_ereignisse, mitarbeiter.zuverlaessigkeit",
+          "profil": "stellungnahmen.write (Auslöser), Trigger als definer",
+          "auch": [],
+          "rechtZeile": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:906",
+          "schirm": null,
+          "stufen": {
+            "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
+            "2": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 2 wird nie ausgeführt",
+            "3": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 3 wird nie ausgeführt",
+            "4": "Senkt die Note sofort ohne Rückfrage (automatische Bewertung, Art. 22 DSGVO relevant)",
+            "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
+          },
+          "ausfuehrung": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:468",
+            "5": null
+          },
+          "regler": {
+            "wo": "keiner",
+            "ebene": "keine",
+            "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:466"
+          },
+          "schutz": null
+        }
+      ],
+      "endSignal": {
+        "name": "mitarbeiter.zuverlaessigkeit",
+        "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:380"
+      },
+      "weiter": [],
+      "weiter_soll": [
+        {
+          "nach": "Regler",
+          "anschluss_de": "Stufe 2 (Vorschlag an Einsatzleiter) als Standard anbieten, da automatische Bewertung"
+        }
+      ],
+      "verkettung_stufe": {
+        "art": "keine",
+        "beleg": null
+      },
+      "katalog_alt": [
+        "nichtkonformitaet"
+      ]
+    }
+  ],
+  "regler_ohne_wirkung": [
+    {
+      "id": "waechter_uhr.uebernommen",
+      "art": "gelesen_ohne_wirkung",
+      "regler": "waechter_uhr.uebernommen (Glocken-Familien ks-beleg-mahnung, uk-bedarf, uk-leerstand, uk-freigabe)",
+      "beleg": "supabase/migrations/20261031122000_w1k2_waechter_uhr.sql:64",
+      "anschluss_de": "waechter_uhr_ticken liest die Spalte nicht (Zeilen 116–177); nur der Browser schweigt. Für jede eingetragene Familie einen Serverlauf im Tick aufrufen."
+    },
+    {
+      "id": "read_from.planung=tables (ks-schaetz-waechter)",
+      "art": "server_ignoriert",
+      "regler": "read_from.planung (Standard tables)",
+      "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:40",
+      "anschluss_de": "Serverquelle weeks wirft bei tables; plan_wochen_lesen lesend anschließen, damit der Wächter im Standardmodus läuft."
+    },
+    {
+      "id": "Zwilling-Stufe in Server-Läufen",
+      "art": "nie_gelesen",
+      "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
+      "beleg": "supabase/functions/ln-mail/index.ts:417",
+      "anschluss_de": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden)."
+    }
+  ],
+  "schutz": [
+    {
+      "id": "lexoffice_trocken",
+      "art": "garde_1",
+      "deckel": 1,
+      "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:47",
+      "text_de": "Ohne Lexoffice-Schlüssel oder LEXOFFICE_MODUS=trocken kein Netzaufruf, nur Protokoll (Ergebnis trocken).",
+      "als_regler_de": "Regler « Lexoffice-Versand » 1 (trocken, heute ohne Schlüssel) … 3 (senden nach Freigabe, heute mit Schlüssel)."
+    },
+    {
+      "id": "lexoffice_streng_schon_da",
+      "art": "garde_doppelt",
+      "deckel": 3,
+      "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:668",
+      "text_de": "Streng (beide Schalter an): vor jedem Senden Suche nach gleichem Betrag ±1 Tag, Doch senden ignoriert, Lexware nicht erreichbar -> 502 und Client verweigert.",
+      "als_regler_de": "Als Grenze des Reglers: Stufe 4 nur mit aktiver Doppelprüfung (heute Schalter kraftstoff:lexoffice_streng_1208)."
+    },
+    {
+      "id": "ln_goldregel_freigabe",
+      "art": "garde_freigabe",
+      "deckel": 4,
+      "beleg": "supabase/functions/ln-mail/kern.js:125",
+      "text_de": "Nur freigegebene LN werden gesendet; ln_mail_freigabe_pruefen unmittelbar vor sendMail, sonst Abbruch.",
+      "als_regler_de": "Fest als Grenze jeder Stufe belassen (nicht abschaltbar)."
+    },
+    {
+      "id": "ln_verpasst_nur_glocke",
+      "art": "garde_2",
+      "deckel": 2,
+      "beleg": "supabase/functions/ln-mail/kern.js:257",
+      "text_de": "Termin länger als eine Periode verpasst: nichts geht selbst raus, nur Glocke « Versand nachholen? ».",
+      "als_regler_de": "Regler « Verpasste Termine nachholen » Standard 2 (heute), 4 = selbst nachsenden."
+    },
+    {
+      "id": "notify_rundmitteilung_nur_dispo",
+      "art": "garde_recht",
+      "deckel": 1,
+      "beleg": "supabase/functions/notify/index.ts:386",
+      "text_de": "ma:* nur Disposition; Mitarbeiter nur an dispo/sich/Gesprächspartner; Dispo ohne Recht bei Schalter ein keine Rundmitteilung/kritisch an andere.",
+      "als_regler_de": "Rechte-Grenze, kein Autonomieregler."
+    },
+    {
+      "id": "notify_drossel",
+      "art": "garde_menge",
+      "deckel": 1,
+      "beleg": "supabase/functions/notify/index.ts:303",
+      "text_de": "Höchstens 300 Zeilen je Absender in 10 Minuten, Nicht-Dispo zusätzlich 200 Aufrufe/600 s.",
+      "als_regler_de": "Zahl als Betriebsparameter einstellbar machen (Standard 300/200)."
+    },
+    {
+      "id": "push_nicht_stoeren",
+      "art": "garde_ruhe",
+      "deckel": 1,
+      "beleg": "supabase/functions/push-dispatch/index.ts:216",
+      "text_de": "Außerhalb der Schicht kein Push (Glocke bleibt), Ausnahmen Notfall, kritisch, eigene Schicht heute/morgen.",
+      "als_regler_de": "Persönlicher Schalter existiert (MA); als Regler pro Profil belassen."
+    },
+    {
+      "id": "uk_keine_raeumung_bei_unlesbarer_quelle",
+      "art": "garde_quelle",
+      "deckel": 1,
+      "beleg": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:303",
+      "text_de": "Unlesbare Unterkunftsquelle: weder senden noch zurückziehen.",
+      "als_regler_de": "Fest belassen."
+    },
+    {
+      "id": "papierkorb_sicherung_vor_loeschen",
+      "art": "garde_sicherung",
+      "deckel": 4,
+      "beleg": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:129",
+      "text_de": "Löschen und Sichern in einer Anweisung (papierkorb_verfallen), nie ohne Sicherung.",
+      "als_regler_de": "Frist papierkorb_frist() (30 Tage) als Regler; Sicherung fest."
+    },
+    {
+      "id": "austritt_keine_auto_reaktivierung",
+      "art": "garde_0",
+      "deckel": 0,
+      "beleg": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:80",
+      "text_de": "Deaktivierung automatisch, Reaktivierung eines Kontos nie automatisch; Testkonten ausgenommen.",
+      "als_regler_de": "Regler « Konto bei Wiedereintritt » Standard 0 (heute: von Hand), 3 = nach Ja reaktivieren."
+    },
+    {
+      "id": "anhang_loeschen_pfadpruefung",
+      "art": "garde_pfad",
+      "deckel": 4,
+      "beleg": "supabase/functions/tagesbericht-anhang-loeschen/kern.js:49",
+      "text_de": "Nur Bucket tagesbericht-anhang und exakte Pfadform werden gelöscht; Fehlschläge nach 10 Versuchen beiseite, nie gelöscht.",
+      "als_regler_de": "Fest belassen."
+    }
+  ],
+  "lohn_einstiege": [
+    {
+      "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:22",
+      "text_de": "Serverquelle des Kraftstoff-Schätzwächters importiert normSd aus src/lib/lohn.js (Stammdaten-Normalisierung).",
+      "marke": "Lohn — D-LOHN"
+    },
+    {
+      "beleg": "supabase/functions/ks-schaetz-waechter/serverQuellen.js:21",
+      "text_de": "Serverquelle importiert unpackWeek aus src/lib/woche.js (gesperrter Pfad laut Brief).",
+      "marke": "Lohn — D-LOHN"
+    }
+  ],
+  "katalog_alt": [
+    {
+      "id": "nachweis_ablauf",
+      "urteil": "ersetzt",
+      "durch": "D5.dokumente.nachweisAblauf",
+      "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:584"
+    }
+  ],
+  "schreibgesten": [
+    {
+      "id": "kraftstoff.lexofficeVoucherSenden",
+      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:249",
+      "schreibt": "RPC kraftstoff_lexoffice_ergebnis",
+      "profil": "system",
+      "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:112"
+    },
+    {
+      "id": "kraftstoff.lexofficeAbgleich",
+      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:92",
+      "schreibt": "RPC kraftstoff_lexoffice_schon_da_melden",
+      "profil": "kraftstoff.bearbeiten/sonder.vollzugriff (RPC kraftstoff_lexoffice_streng_auftrag)",
+      "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:87"
+    },
+    {
+      "id": "ln.mailVersenden",
+      "beleg": "supabase/functions/ln-mail/index.ts:153",
+      "schreibt": "RPC ln_mail_versand_beginnen / _ergebnis",
+      "profil": "sonder.ln_mail_senden oder system",
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:410"
+    },
+    {
+      "id": "ln.glocke",
+      "beleg": "supabase/functions/ln-mail/index.ts:134",
+      "schreibt": "RPC ln_mail_glocke",
+      "profil": "system",
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:397"
+    },
+    {
+      "id": "ln.testmailErgebnis",
+      "beleg": "supabase/functions/ln-mail/index.ts:435",
+      "schreibt": "RPC ln_mail_testmail_ergebnis",
+      "profil": "sonder.ln_mail_senden",
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:410"
+    },
+    {
+      "id": "ln.eingangAblegen",
+      "beleg": "supabase/functions/ln-mail/index.ts:350",
+      "schreibt": "RPC ln_mail_eingang_ablegen",
+      "profil": "system / sonder.ln_mail_senden",
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:410"
+    },
+    {
+      "id": "netz.vorschlaegeSchreiben",
+      "beleg": "supabase/functions/netz-vorschlaege/index.ts:101",
+      "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben",
+      "profil": "system",
+      "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:46"
+    },
+    {
+      "id": "notify.senden",
+      "beleg": "supabase/functions/notify/index.ts:548",
+      "schreibt": "RPC notification_upsert_gruppe -> notifications",
+      "profil": "aktives Konto",
+      "rechtZeile": "supabase/functions/notify/index.ts:292"
+    },
+    {
+      "id": "notify.zurueckziehen",
+      "beleg": "supabase/functions/notify/index.ts:355",
+      "schreibt": "notifications.zurueckgezogen_am",
+      "profil": "aktives Konto (eigene) / disposition mit Recht (alle)",
+      "rechtZeile": "supabase/functions/notify/index.ts:358"
+    },
+    {
+      "id": "push.dispatch",
+      "beleg": "supabase/functions/push-dispatch/index.ts:432",
+      "schreibt": "RPC push_ergebnis_melden, push_subscriptions",
+      "profil": "system",
+      "rechtZeile": "supabase/functions/push-dispatch/index.ts:265"
+    },
+    {
+      "id": "tagesbericht.anhangLoeschen",
+      "beleg": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:74",
+      "schreibt": "tagesbericht_anhang_loeschauftraege delete, storage remove",
+      "profil": "system",
+      "rechtZeile": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:46"
+    },
+    {
+      "id": "mitarbeiter.planbarSperren",
+      "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:236",
+      "schreibt": "mitarbeiter.planbar, todos",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:257"
+    },
+    {
+      "id": "zugaenge.profilDeaktivieren",
+      "beleg": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:84",
+      "schreibt": "profiles.aktiv",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:101"
+    },
+    {
+      "id": "unterkunft.fristenGlocke",
+      "beleg": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:320",
+      "schreibt": "notifications",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:357"
+    },
+    {
+      "id": "papierkorb.fristLeeren",
+      "beleg": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:130",
+      "schreibt": "papierkorb, papierkorb_verfallen",
+      "profil": "system",
+      "rechtZeile": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:146"
+    },
+    {
+      "id": "bewertung.verursacherDelta",
+      "beleg": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:468",
+      "schreibt": "ma_bewertung_ereignisse",
+      "profil": "stellungnahmen.write",
+      "rechtZeile": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:906"
+    }
+  ],
+  "zweifel": [
+    "event_log ist als Outbox angelegt (processed_at, 20260717000003_event_log.sql:32), aber in diesem Lot verarbeitet niemand die Ereignisse — ob ein Verbraucher in anderen Lots existiert, ist offen.",
+    "s2_profile_austritt_abgleichen und s2_aufbewahrung_purgen schreiben event_log-Spalten (domaene, aktion, akteur_name, grund, demo, quelle_key), die die Ursprungsmigration nicht anlegt; vermutlich spätere Erweiterung, hier nicht geprüft.",
+    "netz-vorschlaege: Die Stufe (laut Kopf ≤ 1) und netzSteuerung 0–3 werden im Kern netzLauf.js berechnet, der nicht in diesem Lot liegt; Regler-Zuordnung netzSteuerung daher unbelegt im gelesenen Code.",
+    "Die Jobs erinnerungen-verarbeiten und dokumente-ablauf wurden laut 20260925090100_push_kette_die_uhr.sql:18 nie geplant; sie laufen nur über waechter_uhr_ticken, wenn waechter_uhr.aktiv=true (Standard false). Ob der Schalter in Prod an ist, ist aus dem Code nicht ersichtlich.",
+    "Katalogmodelle tankbeleg, austritt, unterkunft, wochenplan_bestaetigung, unterweisung_schulung, nichtkonformitaet werden nur teilweise getragen (einzelne Schritte); kein Urteil ersetzt/identisch gefällt.",
+    "tagesbericht-anhang-loeschen vergleicht den Bearer nicht in konstanter Zeit (index.ts:46), anders als die übrigen Funktionen."
+  ]
+}
