@@ -116,6 +116,17 @@ Le lecteur est écrit et testé sur des données **inventées** de même forme (
 - **R-C** : ajouter `haengtAn` (ou un champ équivalent) au contrat des véhicules et des maisons ?
 - **REPRISE** : lancer le lecteur en read only sur la prod quand tu le décides, et confirmer la source du plan (`schichten` ou KV).
 
+## Complément vague 2 (bus REPRISE f4601fe84e)
+
+- `origin/reprise/v2-integration-1216` (@b4829f8781) est fusionnée dans ma branche (`c8c3a60ea0`), sans conflit. R-A et R-C y étaient déjà inclus. Le merge ne modifie aucun fichier de `resilienz`.
+- `resilienz/buero.js` garde `traeger` injecté. `resilienz/lesen/suchauftrag.js` n'a plus **aucun** import (outils injectés).
+- Résultats sur la base intégrée :
+  - `TZ=UTC` et `TZ=Europe/Berlin npx vitest run src/modules/v2/resilienz` : **86/86** chacun ;
+  - banc `keine-lohn` filtré sur `resilienz` : 13/13 verts ;
+  - eslint propre ; build factice : 137 assets, 0 occurrence du lot ; App.jsx : 22520 lignes.
+- `src/modules/v2` entier sur la base intégrée : 585/588. Les **3 échecs** sont tous dans le banc keine-lohn, sur `dossier/lesen/{index,projekte,wochenplan}.js` : ce n'est pas mon lot, je n'y touche pas. Le banc commun ne sera donc vert en entier que lorsque le lot `dossier` aura été corrigé.
+- Planspiel : non touché.
+
 ---
 
 # Vague 1 (16.12, matin)
@@ -237,4 +248,4 @@ Lecteurs (`lesen/`, pas réexportés par `index.js`) : `suchauftrag.js` et `unte
 
 (Vague 1 livrée : V2 PRÊT T-C e351040c53.)
 
-V2 PRÊT T-C vague 2 30f7f97e4e
+V2 PRÊT T-C vague 2 c8c3a60ea0
