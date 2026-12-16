@@ -13,7 +13,8 @@
   // Dans l'app, la ville parle comme la maquette validée : ni « Soll », ni « Glied », ni « Regelkreis », « Engpass », « Lücke »,
   // « Totzeit », « Quelle », « Median », « Beobachter » ; et jamais un identifiant (clé, RPC, fichier) : il disparaît, et un
   // texte qui n'était qu'identifiant devient « nicht gelesen ». Appliqué à CHAQUE texte peint dans la ville (observateur plus bas).
-  const VOKAB = [[/\b[Dd]er Engpass\b/g, "die knappste Stelle"], [/\b[Dd]en Engpass\b/g, "die knappste Stelle"], [/\b[Dd]em Engpass\b/g, "der knappsten Stelle"], [/\b[Dd]es Engpasses\b/g, "der knappsten Stelle"],
+  const VOKAB = [[/\bViertel Baustellen? [ABC]\b/g, "Viertel der Baustellen"], [/\bBaustellen A · B · C\b/g, "Projekte der Woche"], [/\bBaustellen? [ABC]\b/g, "Baustelle"],   // HOTFIX 16.12 : aucun chantier inventé nommé dans l'app
+    [/\b[Dd]er Engpass\b/g, "die knappste Stelle"], [/\b[Dd]en Engpass\b/g, "die knappste Stelle"], [/\b[Dd]em Engpass\b/g, "der knappsten Stelle"], [/\b[Dd]es Engpasses\b/g, "der knappsten Stelle"],
     [/\b[Ee]in Engpass\b/g, "eine knappe Stelle"], [/\b[Ee]inen Engpass\b/g, "eine knappe Stelle"], [/\b[Ee]inem Engpass\b/g, "einer knappen Stelle"],
     [/\b([Dd])as Glied\b/g, "$1er Bahnhof"], [/\b([Jj])edes Glied\b/g, "$1eder Bahnhof"], [/\b([Ee])in Glied\b/g, "$1in Bahnhof"], [/\bBeobachtern?\b/g, "Zuschauer"],
     [/Gesamt-Soll/g, "Gesamt-Ziel"], [/\bSoll-Ist\b/g, "Ziel und Ist"], [/\bSoll(?:s|es)?\b/g, "Ziel"], [/\bGliedern\b/g, "Bahnhöfen"], [/\bGlieder\b/g, "Bahnhöfe"], [/\bGlieds\b/g, "Bahnhofs"], [/\bGlied\b/g, "Bahnhof"],
@@ -66,7 +67,9 @@
   // ce qui manque : jamais un identifiant à l'écran (O11, REPRISE) — seulement les mots lisibles, sinon « nicht gelesen »
   const quelleZeile = (r) => { const n = r && Array.isArray(r.nichtGemessen) ? r.nichtGemessen : []; if (!n.length) return ""; const w = [...new Set(n.map((x) => (typeof x === "string" ? x : x && (x.was || x.text || ""))).map((t) => wortSauber(String(t || ""))).filter((t) => t && t !== NG && /\s/.test(t)))]; return `<p class="pl-hinweis">${w.length ? `Nicht gelesen: ${esc(w.slice(0, 4).join(" · "))}${w.length > 4 ? " …" : ""}` : "Ein Teil davon: nicht gelesen."}</p>`; };
   const zeile = (e, extra) => { const ziel = e && (e.ziel || e.element); const t = esc(txt(e && (e.text || e.titel || e.name))); const x = e && (e.extra || e.satz || e.grund); return ziel ? `<button class="pl-z" data-geh="${esc(ziel)}"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : ""}</button>` : `<div class="pl-z"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : extra || ""}</div>`; };
-  const liste = (l) => (l && l.length ? `<div class="pl-liste">${l.map((e) => zeile(e)).join("")}</div>` : "");
+  // HOTFIX 16.12 : un renvoi vers un chantier inventé (bs.A/B/C) devient le vrai projet de la semaine, ou disparaît
+  const bsEcht = (e) => { const m = e && typeof e.ziel === "string" ? /^bs\.([ABC])$/.exec(e.ziel) : null; if (!m && !(e && /\bBaustellen? [ABC]\b/.test(String(e.text || "")))) return e; const P = PL.appProjekte ? PL.appProjekte() : null, pr = m && P ? P["ABC".indexOf(m[1])] : null; return pr ? { ...e, text: pr.name } : null; };
+  const liste = (l) => { const L = (l || []).map(bsEcht).filter(Boolean); return L.length ? `<div class="pl-liste">${L.map((e) => zeile(e)).join("")}</div>` : ""; };
   // Un texte de la MAQUETTE (relevé, visite, étiquette) : ses quantités ne sont pas lues dans l'app → « nicht gelesen ».
   // Restent : les numéros de structure (Bahnhof 3, Glied 3, Stufe 2, Schritt 2 von 5 d'une visite), les noms.
   const MENGE = /(?:[~≈±+−-]\s*)?\d[\d.,]*\s*(?:%|Std\.?|Stunden|h\b|Fälle|Fall|Werktage?n?|Tage?n?|Wochen?|Schichten|Schicht|Abläufe|Ablauf|Schritte|Signale|Zeilen|Einstellungen|Personen|Mitarbeiter(?:innen)?|Hebel|Ziele|offen|Uhr|€|Euro|Belege|Fahrzeuge|Baustellen|Profile|Regeln|Drähte|Mal)\b|\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?|\b\d{1,2}:\d{2}\b/g;
