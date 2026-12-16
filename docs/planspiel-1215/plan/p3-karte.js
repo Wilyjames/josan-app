@@ -440,7 +440,9 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   const ganz = (ms) => { const f = frei(); fliegen({ x: W / 2, y: H / 2, k: Math.min(f.w / W, f.h / H) * 0.985 }, ms); rahmenArt = "ganz"; };
   const istGanz = () => !!rahmenArt;
   // l'ouverture : sur un écran étroit on règle la ville sur la hauteur (le centre : Zwilling, île, gare 4), sinon on montre tout
-  function anfang(ms) { const f = frei(), k = f.w / f.h < (W / H) * 0.72 ? (f.h / H) * 0.985 : Math.min(f.w / W, f.h / H) * 0.985; if (ms == null) { cam = grenzen({ x: W / 2, y: H / 2, k }); ziel = null; setzen(); } else fliegen({ x: W / 2, y: H / 2, k }, ms); rahmenArt = "anfang"; }
+  // HOTFIX 16.12 (Chefin, « l'image ne prend que très peu de place ») : dans l'app, sur un cadre large et bas, la ville remplit
+  // 92 % de la largeur (le haut et le bas de l'île, vides, sortent du cadre ; on y glisse) au lieu de tenir entière en hauteur
+  function anfang(ms) { const f = frei(), ganzK = Math.min(f.w / W, f.h / H) * 0.985, inApp = !!(svg && svg.closest(".pl-in-app")), k = f.w / f.h < (W / H) * 0.72 ? (f.h / H) * 0.985 : inApp ? Math.max(ganzK, (f.w / W) * 0.92) : ganzK; if (ms == null) { cam = grenzen({ x: W / 2, y: H / 2, k }); ziel = null; setzen(); } else fliegen({ x: W / 2, y: H / 2, k }, ms); rahmenArt = "anfang"; }
   const rahmen = (ms) => { if (rahmenArt === "ganz") ganz(ms); else if (rahmenArt === "anfang") anfang(ms == null ? 620 : ms); };
   function sichtbar(B, k) { const f = frei(), hw = f.w / 2 / cam.k, hh = f.h / 2 / cam.k; return cam.k >= Math.min(k, 0.62) * 0.9 && B.every((p) => p.x - p.w / 2 > cam.x - hw && p.x + p.w / 2 < cam.x + hw && p.y - p.h / 2 > cam.y - hh && p.y + p.h / 2 < cam.y + hh); }
   function zeigen(ids, o) {

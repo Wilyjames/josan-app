@@ -181,7 +181,8 @@ function regelkreisTeil(q, ctx, out) {
     const eng = zahl(kette.engpass);
     const kw = txt(q.ketteKw), inKw = kw ? ` (${kw})` : "";
     // KORREKTUR 16.12 (audit 1 B2) : le goulot du Leitstand — sous la clé Q1, celui qui est le plus loin sous son Soll (engpassLuecke)
-    const nachSoll = "engpassLuecke" in kette;
+    // la source unique (hotfix:eine_quelle_1216) nomme sa règle : « unter_soll » ou « verlust »
+    const nachSoll = kette.engpassRegel ? kette.engpassRegel === "unter_soll" : "engpassLuecke" in kette;
     out.eintraege.push({ id: "rk.engpass", nr: eng, bereich: "regelkreis", titel: "Engpass", wert: eng == null ? NICHT_GEMESSEN : gliedName(eng), gemessen: eng != null, quelle: "leitstandRechnen (Leitstand)",
       text: eng == null ? `Engpass: ${NICHT_GEMESSEN}.` : nachSoll ? `„${gliedName(eng)}“ liegt${inKw} am weitesten unter seinem Ziel.` : `„${gliedName(eng)}“ bremst die Kette${inKw} am stärksten.` });
     if (eng == null) out.nichtGemessen.push({ id: "rk.engpass", text: `Engpass: ${NICHT_GEMESSEN}`, grund: "kein Engpass gemessen" });
@@ -189,7 +190,7 @@ function regelkreisTeil(q, ctx, out) {
       // KORREKTUR 16.12 (audit 1 B2) : l'Ist du Leitstand (gliedAnzeige, kette.js) — la part PROUVÉE (g.ist) quand des heures sont
       // encore offen, sinon g.wirksam ; jamais g.stunden (qui contient l'offen). L'offen et « geschätzt » sont dits à part.
       const n = Number(g.nr), offen = zahl(g.offen) > 0 ? zahl(g.offen) : 0;
-      const ist = g.gemessen === true ? (offen ? zahl(g.ist) : zahl(g.wirksam) != null ? zahl(g.wirksam) : zahl(g.stunden)) : null;
+      const ist = g.gemessen === true && "istQuelle" in g ? zahl(g.istQuelle) : g.gemessen === true ? (offen ? zahl(g.ist) : zahl(g.wirksam) != null ? zahl(g.wirksam) : zahl(g.stunden)) : null;
       const geschaetzt = ist != null && g.geschaetzt === true;
       const nach = [offen ? `${stdText(offen)} noch offen` : "", geschaetzt ? "geschätzt" : ""].filter(Boolean).join(" · ");
       out.eintraege.push({ id: `rk.ist.glied.${n}`, bereich: "regelkreis", titel: `Ist · ${gliedName(n)}`, wert: stdText(ist), gemessen: ist != null, nr: n, istStd: ist, verlust: zahl(g.verlust), quelle: "leitstandRechnen (Leitstand)",

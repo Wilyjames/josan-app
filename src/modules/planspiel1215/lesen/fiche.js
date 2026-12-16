@@ -200,7 +200,7 @@ function bahnhofKreis(Q, n, nicht) {
   if (!Q.sollListe) nicht.push(`g${n}:ziel`);
   const g = Q.ketteListe ? Q.ketteListe.find((x) => x.nr === n) : null;
   // KORREKTUR 16.12 (INHALT) : l'Ist du Leitstand (gliedAnzeige, leitstand/kette.js) — g.ist quand des heures sont offen, sinon g.wirksam
-  const istWert = g && g.gemessen === true ? (g.offen > 0 || typeof g.wirksam !== "number" ? g.ist : g.wirksam) : null;   // une chaîne sans wirksam (ketteBerechnen) : g.ist
+  const istWert = g && g.gemessen === true && "istQuelle" in g ? g.istQuelle : g && g.gemessen === true ? (g.offen > 0 || typeof g.wirksam !== "number" ? g.ist : g.wirksam) : null;   // une chaîne sans wirksam (ketteBerechnen) : g.ist
   const gemessen = typeof istWert === "number" && Number.isFinite(istWert) ? std(istWert) : NICHT_GEMESSEN;
   if (gemessen === NICHT_GEMESSEN) nicht.push(`g${n}:gemessen`);
   return { ziel, gemessen, abstand: gemessen === NICHT_GEMESSEN ? NICHT_GEMESSEN : null, werHandelt: b.halter.map((p) => nameProfil(Q, p) || NICHT_GELESEN).join(", "), schutz: null };
