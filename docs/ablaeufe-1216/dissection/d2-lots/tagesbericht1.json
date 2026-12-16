@@ -1,0 +1,1715 @@
+{
+ "lot": "tagesbericht1",
+ "fichiers": {
+  "src/modules/tagesbericht/ablauf.js": {
+   "lignes": 478,
+   "tranches": [
+    [
+     1,
+     300,
+     "Logique pure des chaînes G2 (aucune écriture) : SCHRITT_FELDER/ABLAUF_FELDER fermés, ABLAUF_REFUS (nicht_traeger_heute, vorgaenger_offen…), ablaufPruefen (1–8 étapes, nr ordonnés, frist 0–30, ancre aufgabe_id UUID, profil/teile seulement sous netz:profil_empfang_1206 / netz:profil_teile_1206), ablaufNutzlast, schritteAusFormular (round-trip de l'ancre), ablaufKopie = copie FIGÉE gelée, folgeKontextFehler (refus « rekursion » si ausloeser.refTabelle = ketten), ids déterministes kette:<dossier>:folge_<n>[:teil_<k>], teileOffen."
+    ],
+    [
+     300,
+     478,
+     "istWerktag/werktagePlus (lun–ven hors fériés RP), empfaengerAus (42501 → nicht_traeger_heute ; 0 porteur → nicht_besetzt ; >1 → mehrdeutig garde client), folgeAufgabeEntwurf (tâche fermée P5, prioritaet wichtig, status zugewiesen, deadline = werktagePlus(fristWirkt(...)) : la Frist réglée par zwilling:fristen_wirken_1213 est LUE ici, l. 361), meineFolgeAufgaben / imProfilErledigt, profilEmpfaengerAus (profil vide → porteur Leitung, sinon rôle chefin), folgeLage (erledigt/offen/storniert/wartet/spaeter + nachziehen), weitergabePruefen (katalogDarf Z1), weitergebenText ; import fristenWirken en bas (l. 478)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/ablaufKette.js": {
+   "lignes": 194,
+   "tranches": [
+    [
+     1,
+     194,
+     "Le code générique funktion_folge pour le moteur src/lib/ketten : folgeDefinition (sous tagesbericht:modul ET tagesbericht:ablauf), folgeAufgabenKette, folgeVorgaengerLesen (lit todoRepository.uebersicht l. 73 — lecture), empfaengerLesen/profilEmpfangLesen/dossierModellLesen (RPC lues via ablaufRepository), folgeAusfuehren = l'EXÉCUTANT d'une étape appelé par src/lib/ketten/repository.js:920 : relit les todos (l. 138), ne réécrit jamais une tâche posée, sinon todoRepository.todoSpeichern (l. 155) chez le porteur du jour ou le profil ; teileAusfuehren pose une tâche par partie (l. 181) après avoir lu tous les destinataires. Aucune cloche propre : celle de koordination ne part que pour besitzerRolle."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/ablaufRepository.js": {
+   "lignes": 323,
+   "tranches": [
+    [
+     1,
+     300,
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine."
+    ],
+    [
+     300,
+     323,
+     "Fin de meine() : sous netz:profil_empfang_1206, ajoute imProfilErledigt des 7 derniers jours (berlinTagPlus(heute,-7)) relus par ketten.holen, sans nom ; export istFehler. Lecture seule dans cette tranche."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/ablaufSicht.js": {
+   "lignes": 100,
+   "tranches": [
+    [
+     1,
+     100,
+     "Clé client tagesbericht:ablauf_sicht_1207 : sitzungsIch (tous les profils du compte), meldeRolle, anlassText (sans UUID ni jeton pt_, 120 signes), WO_FUNKTION / WO_PROFIL (nom d'écran en TEXTE, paie exclue), beschreibungZusatz « · Anlass · Wo? » ajouté à la tâche de chaîne, todoAblaufZeigen. Aucune écriture, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/anhang.js": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     78,
+     "Règles pures des pièces jointes (bucket tagesbericht-anhang) : 10 Mo, 10 par jour, extensions pdf/jpg/png/heic/docx/xlsx avec MIME concordant, URL signée 120 s, anhangPruefen dit le refus AVANT l'envoi, groesseText. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/AblaufVerwaltung.jsx": {
+   "lignes": 379,
+   "tranches": [
+    [
+     1,
+     190,
+     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand."
+    ],
+    [
+     190,
+     379,
+     "Liste des modèles (bouton Starten désactivé sans Anlass, Bearbeiten, Archivieren), formulaire 1–8 étapes (JosanWahl Funktion, Profil Cockpit sous clé, parties parallèles 2–4, « Verknüpfung lösen »), Laufende Abläufe : état vivant, « An ‹Funktion› weitergeben » (leitungWeitergeben l.317) pour une étape « wartet », « Weitergaben eintragen » (nachziehen l.328), « Ablauf abbrechen » avec Grund (l.336) ; NetzCockpit en tête si netz:cockpit_1202, l'écran d'hier sous « Expertenansicht ». Aucun signal émis par l'écran : seulement la Meldung locale."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/anhangRepository.js": {
+   "lignes": 142,
+   "tranches": [
+    [
+     1,
+     142,
+     "Porte des pièces jointes : démo en mémoire (URL d'objet, Art. 17 = effacement) ; lesen l.101 (RPC tagesbericht_anhaenge_lesen, soi ou leitung) ; hochladen en trois pas : anmelden l.119 (le serveur juge soi/jour/limites et rend le chemin), upload au bucket privé tagesbericht-anhang l.124 (upsert false), bestaetigen l.127 ; oeffnen = URL signée 120 s (createSignedUrl, lecture) ; archivieren l.140 = effacement (file vidée par la function tagesbericht-anhang-loeschen). Aucun signal ni cloche."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/auditFix1208.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Clé client netz:audit_fix_1208 (auditFix1208An) pour les confirmations neuves du lot M3 du 08.12 ; aucune écriture, aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/auftrag.js": {
+   "lignes": 161,
+   "tranches": [
+    [
+     1,
+     161,
+     "Règles pures G1 Auftrag : QUITTUNG_STUNDEN = 4 (après 4 h sans quittance les remplaçants voient l'Auftrag), id tba-…, auftragFehler (Frist obligatoire ≤ 366 j), auftragTodo = todo koordination existant (besitzerRolle = Abteilung, quelle zugewiesen, refTabelle tagesbericht_auftraege), uebernahmePatch (in_arbeit), auftragZustand (erledigt/zurueckgezogen/ueberfaellig/uebernommen/ohne_quittung/offen), auftragUebersicht par fonction jamais par personne. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/auftragDemo.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Démo des Aufträge : lecture vide, chaque écriture (anlegen, abteilungSetzen, uebernehmen) refusée 42501 « in der Demo nicht verfügbar » ; rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/auftragDienst.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     97,
+     "Le geste Auftrag en deux temps : fenêtre de lecture −60/+7 jours ; koord() lit koordinationRepository.uebersicht (l.37) et écrit par todoSpeichern (l.38) ; auftragSenden = RPC tagesbericht_auftrag_anlegen (repository.js:339) puis le todo du même id sauf s'il existe ; auftragQuittieren = RPC tagesbericht_auftrag_uebernehmen (repository.js:366) puis patch in_arbeit sur le todo relu ; abteilungSetzen (repository.js:333). schritt « aufgabe » = second temps à rejouer."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/bueroBreite.jsx": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Hotfix d'affichage sous zwilling:mein_fokus_1208 : attribut data-breit et feuille BREIT_CSS (largeur pleine des écrans du module). Purement visuel, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/cockpitAlle.js": {
+   "lignes": 113,
+   "tranches": [
+    [
+     1,
+     113,
+     "Cockpit en LECTURE pour les profils Büro hors Leitung (clé netz:cockpit_alle_1204 + tagesbericht:netz) : cockpitTeilSicht met en mots netz_cockpit_teil (statut auto/fragt/ruht selon status.echt/automatisch — reflet du niveau du Netz, sans le régler), trois nombres, Läuft gerade, propositions « warten auf die Geschäftsführung » ; dépôt : une RPC netz_cockpit_teil l.108 (lecture, filtre serveur)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/AnhaengeBlock.jsx": {
+   "lignes": 177,
+   "tranches": [
+    [
+     1,
+     177,
+     "Zone Anhänge du jour (montée par TagEditor sous tagesbericht:anhang) : lecture l.36, envoi multiple avec progression anmelden/senden/bestätigen (hochladen l.58, refus dits avant l'envoi, bouton éteint tant que le jour n'est pas enregistré), Öffnen par URL signée ouverte dans un onglet préparé (l.76), Entfernen après frage() « endgültig gelöscht » (archivieren l.92). nurLesen = vue Leitung sans écriture. Aucun signal émis."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/AuftraegeBlock.jsx": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     99,
+     "Bloc « Aufträge » du jour dans MeinTagesbericht (clé tagesbericht:auftrag) : auftraegeLaden, ne garde que les Aufträge où `als` est posé (règle ⑥ serveur, Vertretung jamais avec la raison), « Übernehmen » seulement le jour même et sans empfang (auftragQuittieren l.43), « Erneut versuchen » si le second temps (todo) a manqué. Aucun signal propre."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/AuftraegeLeitung.jsx": {
+   "lignes": 243,
+   "tranches": [
+    [
+     1,
+     243,
+     "Onglet Aufträge de la Leitung : formulaire Funktion / Abteilung (abteilungSetzen l.98, relecture avant envoi) / Titel / Beschreibung (Diktat sous clé) / Frist date+heure obligatoire ; « Heute bei » par traegerAm (titulaire/Vertretung/nicht besetzt) ; auftragSenden l.114 avec id frappé à l'ouverture (double tap = un seul) ; tuile par fonction offen/ohne Quittung/überfällig/übernommen et liste 60 jours. Aucun signal d'écran au-delà de la Meldung."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/AutopilotKarte.jsx": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Carte « Das Netz arbeitet selbst » en tête du Cockpit, montée seulement si le serveur rend `autopilot` (zwilling:autopilot_1214) : chiffres automatisch / warten / einspruch et délai d'Einspruch en heures (stunden) — c'est l'AFFICHAGE du niveau 2 « Einspruch » du Netz ; sous hotfix:rest_1215 monte AutopilotTeile. Aucune écriture, aucun réglage."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/AutopilotNurTitel.jsx": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Mein Zwilling : étapes paie/geld servies au profil en TITRE SEUL (schritte_nur_titel, serveur 20261214120300 sous zwilling:autopilot_1214) — « Lohn und Geld laufen nicht automatisch » ; aucun geste, aucune Frist, aucune donnée de paie. Confirme la garde paie/geld du jumeau."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/AutopilotTeile1215.jsx": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Sous hotfix:rest_1215 : lit le protocole du jour (steuerungRepository.verlauf(1), l.19, lecture netz_zwilling_verlauf) et sépare Erinnerungen / Vorgänge (dont ouverts) / abgeschlossen sous le gros chiffre de l'autopilote. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/DatenschutzHinweis.jsx": {
+   "lignes": 153,
+   "tranches": [
+    [
+     1,
+     153,
+     "Information Art. 13 DSGVO (clé tagesbericht:datenschutz) : carte due tant que le couple (fassung, text) n'est pas confirmé ; « Verstanden » → bestaetigen(gezeigt, HINWEIS_TEXT_FASSUNG) via useHinweis (hooks.js, écriture hors de ce fichier) ; DatenschutzTor n'affiche la carte que si les six Angaben de la GF sont complètes ; liens Datenschutzhinweis / Meine Daten. Aucun appel d'écriture direct ici."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/DialogFaden.jsx": {
+   "lignes": 163,
+   "tranches": [
+    [
+     1,
+     163,
+     "Fil du dialogue (clé tagesbericht:dialog) : messages (Rückmeldung, Antwort, Stellungnahme, Braucht GF), correction dans les 15 min (korrigierbar_bis serveur, une seule minuterie), Zurücknehmen ; écrire par onSenden/onKorrigieren/onZuruecknehmen (callbacks de DialogTagRahmen → useDialogAktion, hooks.js) ; l'Admin lit seulement ; aucun weiterleiten hors du Tagesbericht."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/DialogGesten.jsx": {
+   "lignes": 133,
+   "tranches": [
+    [
+     1,
+     133,
+     "Gestes du dialogue côté personne : BrauchtGf (punktSetzen avec texte ≤ 280 et Dringend, punktZurueckziehen) et Weitergeben (weitergabeAnbieten à un collègue choisi par JosanWahl, note ; weitergabeZurueckziehen tant que « angeboten ») — tout passe par `aktion(name, args)` (useDialogAktion, hooks.js) : aucune écriture dans ce fichier. « Braucht GF » est l'événement qui appelle la GF."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/DialogTagRahmen.jsx": {
+   "lignes": 188,
+   "tranches": [
+    [
+     1,
+     188,
+     "Onglet Tag avec dialogue : useDialog + useDialogAktion ; lit les collègues (dialogRepository.kollegen l.133, lecture) ; marque le fil lu automatiquement à l'ouverture s'il y a du neuf (ausfuehren('gelesen') l.144) ; par ThemaKarte : fil, BrauchtGf (−30…+14 j), Weitergeben (aujourd'hui…+14) ; Leitung : « Erledigt ohne Antwort » (punktErledigen) ; offres reçues Annehmen/Ablehnen (weitergabeEntscheiden). Écritures déléguées à hooks.js."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/DigZwLage.jsx": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "En-tête « Lage » premium (zwilling:digzw_premium_1213) des onglets Team : UebersichtLage lit useVertretungsplan, useFristenWoche et projette par vertretungQuelle.js (planProjizieren, ungedecktJeFunktion — fichier non ouvert, interdit) ; StammLage. « nicht gemessen » au lieu de 0. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/DiktatKnopf.jsx": {
+   "lignes": 343,
+   "tranches": [
+    [
+     1,
+     300,
+     "Micro du Tagesbericht : diktat local sur l'appareil (accord par appareil en stockage local, zustimmungSetzen) ou, sous tagesbericht:diktat_online, en ligne par le navigateur avec accord distinct ; teamZustimmung (décision de la Geschäftsleitung) supprime le dialogue ; texte final inséré au curseur comme une frappe (feldEinsetzen, événement input) ; DiktatZustimmungLeiste / DiktatOnlineZustimmungLeiste pour retirer l'accord. Aucun son gardé ni envoyé, aucune écriture métier."
+    ],
+    [
+     300,
+     343,
+     "Rendu : dialogue d'accord (local ou « Einverstanden » en ligne), bouton micro / « Diktat beenden » (rouge pulsé en ligne), texte provisoire, région role=status pour l'état et les erreurs. Aucune écriture serveur."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/EntlastungKarte.jsx": {
+   "lignes": 130,
+   "tranches": [
+    [
+     1,
+     130,
+     "Carte « Entlastung Einsatzleitung » du Cockpit (zwilling:qv2_entlastung_1203) : au clic seulement, lit netz_messung(30) (messungRepo.lesen l.70) et l'Einstufung (einstufungRepo.lesen l.75, sous zwilling:lernen_komplett_1204), simule en mémoire les étapes de l'Einsatzleitung transférables, « Simulieren und entscheiden » ouvre un brouillon du lot R (entwurfOeffnen) : n'écrit rien."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/ErfassungsStand.jsx": {
+   "lignes": 239,
+   "tranches": [
+    [
+     1,
+     239,
+     "Vue « Tagesbericht · Stand » (QM et Leitung, clés tagesbericht:modul + erinnerung) : qui est en retard (offen jusqu'à hier), « Erinnern » → aperçu → « Über Team senden » par useErinnern (hooks.js, écriture hors fichier) ; grisé si déjà rappelé aujourd'hui ou soi-même ; FIX5 « Erneut versuchen » vermerke le canal. Le rappel manuel double le cron serveur tagesbericht-auto-erinnerung (20261128430000_tagesbericht_auto_erinnerung.sql:308-310)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/EskalationKetteTeil.jsx": {
+   "lignes": 298,
+   "tranches": [
+    [
+     1,
+     170,
+     "Partie « Eskalationskette » (zwilling:eskalation_1204, Leitung) : lit les chaînes (ketteRepository.lesen, zwillingEskalation.js) au montage, simule hors du fil (zwillingRechnen, alt/neu) les paliers en jours ouvrés après la Frist ; « Übernehmen » = repo.anwenden (netz_eskalation_anwenden, versionné, garde-fous au serveur) avec Grund 3–300 et seulement après simulation du MÊME réglage ; « Zurücksetzen » = repo.zurueck. Écritures dans zwillingEskalation.js (hors lot). Ce réglage AGIT : la chaîne est lue par le moteur (20261204200400_netz_schritt_ende.sql:632)."
+    ],
+    [
+     171,
+     298,
+     "Rendu : choix Ablauf / Schritt (ou ganzer Ablauf), « Gilt jetzt », paliers protégés (KETTE_SCHUTZ_ERLAUBT : « Hier nicht erlaubt »), case « Standard », Simulieren/Verwerfen, différences et charge par fonction, versions avec Zurücksetzen ; styles en jetons."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx": {
+   "lignes": 265,
+   "tranches": [
+    [
+     1,
+     265,
+     "Carte « Eskalation: Kette und verantwortliche Funktion » (zwilling:eskalation_verantwortung_1204) : à l'ouverture lit le verlauf 28 jours (verlaufRepo.verlauf l.59, lecture) et la liste blanche serveur ; simule hors du fil ; « Übernehmen » = verantwortungRepository.anwenden (netz_verantwortung_anwenden, versionné ; refusé si le moteur manque, motorFehlt) ; Zurücksetzen ; bascule vers EskalationKetteTeil. Écritures dans zwillingEskalationVerantwortung.js (hors lot) ; la fonction responsable est lue par netz_verantwortung_ziel (20261204201320_netz_verantwortung.sql:181)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/FokusPremium.jsx": {
+   "lignes": 152,
+   "tranches": [
+    [
+     1,
+     152,
+     "Présentation premium (zwilling:fokus_premium_1213) de « Was bei dir liegt » : groupes d'urgence Überfällig/Heute/Woche/Später/Ohne Frist (fokusStufen), une carte par étape avec le POURQUOI (profil, Vertretung, fonction), points Schritt n von m ; les gestes viennent de MeinZwillingFokus (`aktion`). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/Fristen.jsx": {
+   "lignes": 269,
+   "tranches": [
+    [
+     1,
+     269,
+     "Écrans des Fristen (tagesbericht:fristen) : FristMarke / FristenListe (« Erledigt » / « Rückgängig » par useFristErledigen → RPC tagesbericht_frist_erledigen), FristEditor GF (règle fermée monatlich/letzter Werktag/wöchentlich/quartalsweise/jährlich, Vorschau 3 dates, Speichern/Entfernen par useFristSchreiben), FristNachholen (fristUmziehen, report idempotent), FristenWoche par fonction (ungedeckt). Toutes les écritures passent par fristenHooks/fristenRepository (hors lot) ; la Frist échue n'est signalée qu'à l'écran."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/FunktionReglerKarte.jsx": {
+   "lignes": 226,
+   "tranches": [
+    [
+     1,
+     226,
+     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/GeplantBlock.jsx": {
+   "lignes": 114,
+   "tranches": [
+    [
+     1,
+     114,
+     "« Seit deinem letzten Bericht » (tagesbericht:schnell) : reprend les Punkts du Geplant du dernier rapport (≤ 14 jours), Erledigt / Noch offen / Entfällt ; « Alles wie geplant » après frage() ; l'ajout passe par onUebernehmen (TagEditor, schnell.anhaengen, jamais d'écrasement) ; Kompakt : Punkts du jour sans tâche (JosanWahl « Erledigt bei … »). Aucune écriture directe : le brouillon est enregistré par TagEditor."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/HeuteKarte.jsx": {
+   "lignes": 140,
+   "tranches": [
+    [
+     1,
+     140,
+     "Carte « Heute » du Team-Cockpit (tagesbericht:design) : qui a rempli son Bericht du jour (teamTagErfasst) ou pas, compteur « n von m abgegeben », clic → lecture (onOeffnen) ; « geöffnet » = état de session, aucune trace serveur de la lecture par la GF. Lecture seule, aucune cloche pour ceux qui manquent (le cron d'Erinnerung le fait ailleurs)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/HinweisAngaben.jsx": {
+   "lignes": 215,
+   "tranches": [
+    [
+     1,
+     215,
+     "Angaben Art. 13 de la GF (tagesbericht:datenschutz_angaben, onglet Stamm) : six champs, angabenPruefen avant l'envoi, « Speichern » = h.schreiben (useHinweisAngaben, hooks.js) avec la version lue, PT409 → « Neu laden », saisie gardée si une version plus neuve arrive ; chaque changement d'un texte complet = nouvelle Fassung que tous reconfirment. Écriture hors fichier ; aucune cloche aux employés quand la Fassung change (seule la carte réapparaît)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/JahrAnsicht.jsx": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     91,
+     "Année en carte de chaleur : douze mois, teinte tb-heat-0..4 selon la quote (jahresUebersicht ou periodenKennzahlen depuis la première affectation), heures et quote, clic → onglet Monat. Lecture du bericht déjà chargé, aucune écriture ni signal."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/JosanAbendKarte.jsx": {
+   "lignes": 122,
+   "tranches": [
+    [
+     1,
+     122,
+     "Carte du soir de Josan (tagesbericht:josan) : repliée, rien n'est lu ; ouverte, lit le livre des ordres sur l'appareil (auftraegeLesen(geraeteSpeicher())) et propose « Heute erledigt » / « Noch offen » ; « In den Tagesbericht » appelle onNehmen (TagEditor ajoute et enregistre par sa voie) ; « aucune porte d'écriture », jamais statut/heure/paie. Josan = niveau 2 « vorschlagen » de fait, sans réglage."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/KachelReihe.jsx": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "Rangée de tuiles du Cockpit Team (pure) : chaque tuile est un bouton filtre (aria-pressed), variantes « haupt »/« neben » sous tagesbericht:design avec barre de progression. Aucune lecture ni écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/KetteFusionKarte.jsx": {
+   "lignes": 117,
+   "tranches": [
+    [
+     1,
+     117,
+     "Carte « Ablauf und Kette: eine Zeile » (zwilling:kette_fusion_1204, Leitung) : au clic, fusionne le catalogue en mémoire et lit le magasin des chaînes (kettenRepository.liste l.48, lecture) ; montre double départ, double cloche, étapes où seule la chaîne sonne, ce que la chaîne a fait et que l'Ablauf attend ; lignes paie en « blackbox ». N'écrit rien — mais révèle les doublons de déclenchement entre Ketten et Abläufe."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/KommAutopilotKarte.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Carte « Kommunikation » de l'autopilote (AUTO-KOMM 14.12) : lit kommHeuteLesen (nombre fait automatiquement aujourd'hui, et ce qui attend un humain : ses offres de Weitergabe encore dans le délai) ; clés AUS : rien. Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/KwLeiste.jsx": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     64,
+     "Bande de la semaine (KW) : sept TagKnopf (MonatKalender), KwFortschritt, navigation clavier ← → Pos1 Ende, Entrée → onglet Tag ; légende des marqueurs sous tagesbericht:design. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/KwSeite.jsx": {
+   "lignes": 63,
+   "tranches": [
+    [
+     1,
+     63,
+     "Colonne droite de la KW (tagesbericht:design) : « Noch offen » = prochain jour ouvré encore ouvert (miniZustand/tagZustand) avec bouton qui l'ouvre ; « So wirkt der Vorrat » (trois phrases fixes). Aucune lecture ni écriture : un signal visuel seulement, aucune cloche."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/LernKarte.jsx": {
+   "lignes": 202,
+   "tranches": [
+    [
+     1,
+     202,
+     "Carte « Das Netz lernt » (zwilling:lernen_1203, Leitung) : à partir de netz_messung(30) déjà lue, propose délais (médiane), brouillons d'escalade et étapes qui pourraient passer de l'Einsatzleitung à Sicherung/Fuhrpark ; chaque bouton TEND un brouillon au lot R (entwurfOeffnen) — « Simulieren ist nicht verfügbar » si le lot R est éteint. Sous zwilling:lernen_komplett_1204 : Engpässe, pagination, Einstufung lue une fois (einstufungRepo.lesen l.141, lecture), Lohn/Geld marqués. Aucune écriture : c'est le niveau 5 « Lernt selbst » réduit à des propositions."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/LernVorschlaege.jsx": {
+   "lignes": 172,
+   "tranches": [
+    [
+     1,
+     172,
+     "Onglet « Vorschläge für feste Aufgaben » (tagesbericht:lernen, leitung) : textes qui reviennent 3 jours sur 28 par fonction (lernen.js, jamais par personne, ni montant ni nom) ; « Als Thema/Aufgabe übernehmen » (l.annehmen → tagesbericht_lernen_annehmen) et « Ablehnen » avec motif 3–300 (l.ablehnen), GF seule (darf_entscheiden serveur) ; écriture par useLernen (hooks.js, hors lot). « Zéro cloche » : la GF doit venir voir."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinTagesbericht.jsx": {
+   "lignes": 541,
+   "tranches": [
+    [
+     1,
+     280,
+     "Écran « Mein Tagesbericht » : onglets Jahr/Monat/KW/Tag, vue gardée en localStorage (ansichtSchreiben l.150, préférence), annonce à la bande du Ressort, lecture useBericht ; drapeaux de clés (datenschutz, schnell, vorrat, ablauf, uebergabe, rueckgabe, vorschlagFuerKonto) ; textes « Wer liest meinen Bericht? » ; aucune écriture métier directe (TagEditor écrit)."
+    ],
+    [
+     280,
+     541,
+     "Lecture von−1 (ou −14 sous schnell), montage de TagEditor ou DialogTagRahmen, MeineVertretung (clé vertretung), AuftraegeBlock (clé auftrag), ZieleDesTages (zwilling:q2_konzept_1213), brouillons non envoyés de l'appareil (entwuerfeListe, nettoyage dans un effet), MeineAblaufSchritte sous tagesbericht:ablauf (l.447/512), MeineZiele, MeinZielgespraech, UebergabeNotiz ; charpente design deux colonnes. Écran porteur des Abläufe de la personne, sans écriture propre."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZielgespraech.jsx": {
+   "lignes": 152,
+   "tranches": [
+    [
+     1,
+     152,
+     "« Mein Zielgespräch » (tagesbericht:zielgespraech) : préparer en privé (markiert, Meine Punkte) puis « Für das Gespräch freigeben » ; après clôture par la GF, « Protokoll bestätigen » ou Stellungnahme dans les 14 jours (sans réponse : « nicht bestätigt », sans suite) ; écritures par useZielgespraechSchreiben (zielgespraechHooks.js, hors lot). Aucune cloche à l'échéance des 14 jours."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZwilling.jsx": {
+   "lignes": 266,
+   "tranches": [
+    [
+     1,
+     130,
+     "« Mein digitaler Zwilling » (zwilling:mein_zwilling_1205, vue mein_zwilling, src/legacy/App.jsx:6129) : UNE lecture filtrée au serveur (tagesberichtRepository.meinZwillingLesen l.74, ou la file par profil sous zwilling:q2) ; catalogue des étapes (meineAblaeufeLesen) et cartes de réglage (VerteilungKarte Leitung, ReglerKarte zwilling:regler_1213) ; melden → gesten.weitergeben (l.113, relais de chaîne) ; quittieren → tagesberichtRepository.auftragUebernehmen (l.122) : RPC seule, SANS le patch du todo que fait auftragDienst.auftragQuittieren."
+    ],
+    [
+     130,
+     266,
+     "Rendu selon les clés (Fokus 08.12, D1 premium, premium 05.12, sinon d'hier) : en-tête des fonctions du jour, cartes Meine Schritte (Erledigt melden / weitergeben), Meine Aufträge (Übernehmen ; « nur durch Träger »), Meine Signale (lecture : signalText depuis VORRAT_STANDARD), Meine Vertretung (ich vertrete / mich vertreten, rang) ; « nicht gelesen » avec Erneut laden sous netz:audit_fix_1208. AutopilotNurTitel pour paie/geld."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZwillingFokus.jsx": {
+   "lignes": 375,
+   "tranches": [
+    [
+     1,
+     190,
+     "Fokus (zwilling:mein_fokus_1208) : feuille CSS tb-mzf, tuiles Offen/Überfällig/Heute/Woche qui comptent ce qui est listé ; lit les étapes du moteur (meineNetzSchritte, netz_schritt_ende_meine) et les ferme par netzErledigt → schrittErledigt (netz_schritt_erledigt, zwillingSchrittEnde.js hors lot ; refus 55000 « das Netz führt gerade nichts aus », 42501, 22023) ; fokusEintraege fusionne Schritte, Netz, Aufträge, catalogue."
+    ],
+    [
+     190,
+     375,
+     "Gestes par carte : katalog « Erledigt » si zwilling:schliessen_katalog_1213 sinon « Zur Kenntnis », Auftrag « Übernehmen », étape « Erledigt » et menu « … weitergeben » ; blocs Vertretung/Signale ; état vide qui distingue « nicht gelesen » de « Alles erledigt » (N1) ; premium FokusStufen ; katalogAllein sous zwilling:alt_rueckbau_1213. Écritures déléguées (melden, quittieren, schrittErledigt)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZwillingPremium.jsx": {
+   "lignes": 237,
+   "tranches": [
+    [
+     1,
+     237,
+     "Rendu premium (ui:mein_zwilling_premium_1205) de Mein Zwilling : mêmes données et mêmes gestes (melden, quittieren passés par MeinZwilling), carte calme si rien, domaines non vides en cartes, accent sur ce qui demande une action, Vertretung compacte ; « Ruhig: … » pour les vides. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx": {
+   "lignes": 144,
+   "tranches": [
+    [
+     1,
+     144,
+     "« Meine Ablauf-Schritte » (tagesbericht:ablauf) : lit gesten.meine (profils du compte sous ablauf_sicht), « Erledigt melden » / « … und an ‹Funktion› weitergeben » → gesten.weitergeben (l.73) ; messages : relais non inscrit au dossier (« trägt die Geschäftsführung nach »), parties encore ouvertes ; « Vom Profil erledigt » 7 jours sans nom ; Anlass et « Wo? » en texte ; monte NetzSchrittErledigt, NetzCockpitLesen ou NetzQvLesen selon les clés. Pas de cloche propre."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeineDaten.jsx": {
+   "lignes": 301,
+   "tranches": [
+    [
+     1,
+     300,
+     "« Meine Daten im Tagesbericht » (Art. 15/20/17) : sommaire useAuskunft(null) (Hinweis lu, Standardzeit, couleur, Funktionen, Erinnerungen sans qui a rappelé, quittances d'Auftrag tba-…), année dépliée avec Änderungsvermerke ; export JSON tel quel (dateiHerunterladen / dateiAusgeben, appareil) ; « Verlauf schwärzen » après frage(gefahr) → useSchwaerzen (tagesbericht_text_schwaerzen, profil null = soi, hooks.js hors lot). Aucune cloche."
+    ],
+    [
+     300,
+     301,
+     "Fermeture du composant (section tb-meine-daten) : rendu seulement, aucune écriture dans ces deux lignes."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeineDatenStufen.jsx": {
+   "lignes": 211,
+   "tranches": [
+    [
+     1,
+     211,
+     "Sections d'étape de l'Auskunft (A+3) rendues si le serveur les donne : dialog (Rückmeldungen, Braucht GF, Weitergaben, fils lus), ziele (Entwicklungsziele, notes de Messpunkt), vertretung (Abwesenheitsfenster, Kann nicht vertreten, Rang) ; « Schwärzen » de SES textes après frage → useStufenSchwaerzen (tagesbericht_stufen_schwaerzen, hooks.js hors lot). Jamais de nom, seulement « von dir / von der Geschäftsführung »."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeineSchritteV2.jsx": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Sous hotfix:meine_schritte_v2_1215 : « Deine Schritte nach Profil » selon la répartition v2 (meineSchritteSicht), étapes sans profil fixe (Lohn, vier Augen) comptées à part. Affichage seul, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeineVertretung.jsx": {
+   "lignes": 301,
+   "tranches": [
+    [
+     1,
+     300,
+     "« Meine Vertretung » (tagesbericht:vertretung) : projette useVertretung par vertretungQuelle.meineProjizieren (fichier importé, non ouvert — interdit) ; « Funktion zu vertreten » avec tâches et Übergabe, « Kann nicht vertreten » / « Doch vertreten » (useKannNicht, de heute à +90), « Vertretung (nicht dran) », Demnächst, Meine Abwesenheiten (remplaçants et rang, noms par dispoKontenLesen), « Ich bin abwesend » sans motif (useFensterSchreiben ; rétroactif > 7 j confirmé par frage). Écritures dans hooks.js (hors lot) ; « Kann nicht vertreten » est l'événement qui passe au rang suivant, sans cloche visible ici."
+    ],
+    [
+     300,
+     301,
+     "Fin du conteneur MeineVertretung (rendu de MeineVertretungAnsicht) : aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeineZiele.jsx": {
+   "lignes": 104,
+   "tranches": [
+    [
+     1,
+     104,
+     "« Meine Ziele » sous tagesbericht:ziele : trimestre du jour (quartalVon), Funktionsziele (même carte que la GF ; MesspunktForm seulement si haupt ce jour et ziel aktiv → messpunkt) et Entwicklungsziele (Stand offen/in Arbeit/erledigt/zurückgestellt + Notiz, Meilensteine cochés) via useZieleSchreiben (hooks.js, hors lot). Aucun verdict, aucune cloche vers la GF quand un Stand change."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MiniWoche.jsx": {
+   "lignes": 96,
+   "tranches": [
+    [
+     1,
+     96,
+     "« Diese Woche » (clé design) : les sept jours de la KW depuis le bericht déjà lu (wocheAnsicht, kalenderZustand.js), marqueur + statut réel + heures, somme « x von n Arbeitstagen erfasst ». Aucune lecture, aucune écriture : clic = ouvrir le jour ou la KW."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MonatKalender.jsx": {
+   "lignes": 238,
+   "tranches": [
+    [
+     1,
+     238,
+     "Calendrier du mois (grille ARIA, flèches/Pos1/Ende, tabindex mobile) : TagKnopf (état tagZustand, marqueur legende.js sous clé design) et KwFortschritt (x / n Tage, heures ; wocheAnsicht sous clé design). Composant pur : aucune lecture serveur, aucune écriture, seulement onTagOeffnen / onKwOeffnen."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MonatsMatrix.jsx": {
+   "lignes": 258,
+   "tranches": [
+    [
+     1,
+     258,
+     "Matrice personne × mois du cockpit (tage : Erfasst/Soll/Offen/Quote ; stunden : Gesamt/Ø/Einsatztage) + variante design3c (tableau unique, liste au téléphone, Offen ≥ 5 en warn, aucune couleur de performance par personne). Composant pur alimenté par teamKennzahlen : clic = onMonatOeffnen, aucune écriture ni signal."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "tagesbericht.ablaufVorlageSpeichern",
+   "titre_de": "Ablaufvorlage speichern oder archivieren",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:82",
+   "appels": [
+    "src/modules/tagesbericht/ablaufRepository.js:82"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:151",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:155"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_ablauf_schreiben → table tagesbericht_ablaeufe (version + 1)"
+    }
+   ],
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:146",
+   "bouton": "« Speichern » / « Archivieren » / « Wieder aktiv »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.ablaufStarten"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125270000_tagesbericht_ablauf.sql:212 (tagesbericht_ablauf_konto() = 'leitung', sonder.vollzugriff ; sinon 42501)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:121",
+     "quoi": "Meldung « Ablauf gespeichert. » à l'écran seulement",
+     "devrait": false
+    }
+   ],
+   "doutes": "PT409 (version) rendu comme refus ; l'archivage passe par la même RPC avec archiviert=true.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic « Speichern » sur le formulaire de modèle (tagesbericht_ablaeufe insert/update)",
+    "erkannt": null,
+    "brancher": "un trigger after insert/update sur tagesbericht_ablaeufe qui pose un signal Netz « neuer Ablauf » (le Cockpit compte déjà « n neue Abläufe » sous netz:schutz_liste, AblaufVerwaltung.jsx:25)"
+   },
+   "signal_aus": "aucun (Meldung locale AblaufVerwaltung.jsx:121)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/netzVorschlaege.js:332 (propositions du Netz)",
+      "supabase/migrations/20261125270000_tagesbericht_ablauf.sql:171 (modèles existants)"
+     ],
+     "schwelle": "une même suite de tâches de fonctions observée ≥ 3 fois sans modèle → brouillon de modèle proposé ; jamais d'étape vers une fonction de paie (P5)",
+     "sichtbar": "brouillon dans Ablaufvorlagen avec « vom Netz vorgeschlagen »",
+     "zurueck": "Archivieren (archiviert=true, même RPC)",
+     "brancher": "générateur de modèles côté Netz (aujourd'hui seuls des départs sont proposés)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung crée le modèle à la main ; aucun signal",
+     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:151"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le modèle n'est réglé par aucun niveau (granularité : aucune)"
+   }
+  },
+  {
+   "id": "tagesbericht.ablaufStarten",
+   "titre_de": "Ablauf mit Anlass starten",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:127",
+   "appels": [
+    "src/modules/tagesbericht/ablaufKette.js:155",
+    "src/modules/tagesbericht/ablaufKette.js:181"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/ablaufRepository.js:137",
+    "src/modules/tagesbericht/ablaufRepository.js:140",
+    "src/modules/tagesbericht/ablaufRepository.js:142",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:156",
+    "src/modules/tagesbericht/netzVorschlaege.js:332"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ketten (dossier funktion_folge, copie figée, oui de l'étape 1)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:koordination.todos (tâche kette:<dossier>:folge_1)"
+    }
+   ],
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:204",
+   "bouton": "« Starten » (Anlass obligatoire)",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.folgeSchrittAusfuehren"
+   ],
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1721 (kette : master, chefin, einsatzleiter, teamleiter) ; écran Leitung seulement (AblaufVerwaltung leitung=true, TagesberichteTeam.jsx:469)",
+   "peutAussi": [
+    "master",
+    "einsatzleiter",
+    "teamleiter"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/lib/ketten/repository.js:175",
+     "quoi": "logEreignis domaene kette (vorbereiten/starten/ausführen)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/koordination/repository.js:420",
+     "quoi": "« Aufgabe zugewiesen » seulement si l'étape va à un PROFIL (besitzerRolle) ; une étape à porteur (besitzerId) ne sonne pas",
+     "devrait": true
+    }
+   ],
+   "doutes": "Même modèle + même Anlass = même dossier (anlassSchluessel). L'étape 1 seule est couverte par le bouton (SAMMEL_JA_ERLAUBT = false).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic « Starten » (ou « Annehmen » d'un départ proposé, netzVorschlaege.js:332)",
+    "erkannt": "supabase/migrations/20261214120100_autopilot_netz.sql:396 (netz_vorschlaege_folgen crée l'action starten:vorschlag sous autopilot_an('netz'))",
+    "brancher": "planifier netz_vorschlaege_folgen par pg_cron (20261202000900_netz_vorschlaege_folgen.sql:25 : le cron est « geste de M3, jamais ici » — non versionné)"
+   },
+   "signal_aus": "Verlauf kette (src/lib/ketten/repository.js:175) ; cloche « Aufgabe zugewiesen » pour une étape à profil (src/modules/koordination/repository.js:420)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "supabase/migrations/20261214120100_autopilot_netz.sql:390 (netz_vorschlaege_periode_laeuft)",
+      "supabase/migrations/20261214120100_autopilot_netz.sql:266 (niveau du domaine Abläufe)"
+     ],
+     "schwelle": "proposition de départ ouverte, période non déjà couverte, niveau Abläufe ≥ 4, schutz ni paie ni neu",
+     "sichtbar": "dossier dans « Laufende Abläufe » + compteur « heute selbst » (netz_automatik_heute :423)",
+     "zurueck": "« Ablauf abbrechen » avec Grund (ablaufRepository.js:254)",
+     "brancher": "cron netz_vorschlaege_folgen versionné"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la proposition de départ apparaît (NetzVorschlaege), la Leitung clique",
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+    },
+    "2": {
+     "tut": "proposition avec délai d'Einspruch (einspruch_stunden)",
+     "pfad": "supabase/migrations/20261214120100_autopilot_netz.sql:268"
+    },
+    "3": {
+     "tut": "le moteur démarre après le Ja (« Annehmen »)",
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+    },
+    "4": {
+     "tut": "le moteur démarre seul (starten:vorschlag)",
+     "pfad": "supabase/migrations/20261214120100_autopilot_netz.sql:396"
+    },
+    "5": {
+     "tut": "apprentissage",
+     "pfad": "Regler ohne Wirkung (nicht gelesen) — stand.js:100"
+    },
+    "ref": "netz",
+    "regler": "selbststaendigkeit_bereich « ablaeufe » (autopilot_tx('netz')) + netz_motor_stufen par Ablauf/étape/signal ; granularité : Ablauf"
+   }
+  },
+  {
+   "id": "tagesbericht.folgeSchrittAusfuehren",
+   "titre_de": "Schritt-Aufgabe beim Träger der Funktion anlegen (Motor)",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufKette.js:134",
+   "appels": [
+    "src/modules/tagesbericht/ablaufKette.js:155",
+    "src/modules/tagesbericht/ablaufKette.js:181"
+   ],
+   "autres_lieux": [
+    "src/lib/ketten/repository.js:920"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:koordination.todos (kette:<dossier>:folge_<n>[:teil_<k>])"
+    }
+   ],
+   "ecran": "aucun (moteur src/lib/ketten/repository.js:920, appelé par starten / leitungWeitergeben / nachziehen)",
+   "bouton": "aucun",
+   "declencheur": "geste:tagesbericht.ablaufStarten | geste:tagesbericht.ablaufDossierLeitung",
+   "suivants": [
+    "tagesbericht.ablaufSchrittWeitergeben"
+   ],
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1567 (koordination : ALLE_PROFILE) pour la tâche ; le oui de l'étape : src/lib/roles.js:1721 (kette)",
+   "peutAussi": [
+    "master",
+    "einsatzleiter",
+    "teamleiter"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/koordination/repository.js:420",
+     "quoi": "« Aufgabe zugewiesen » au profil seulement",
+     "devrait": true
+    }
+   ],
+   "doutes": "Destinataire non couvert (nicht_besetzt) ou ambigu → refus, rien écrit ; aucune cloche n'avertit la Leitung de ce refus.",
+   "ereignis": {
+    "art": "signal",
+    "was": "oui d'une étape funktion_folge dans state:ketten (schrittAusfuehren)",
+    "erkannt": "src/lib/ketten/repository.js:920",
+    "brancher": ""
+   },
+   "signal_aus": "tâche dans state:koordination ; cloche au profil (src/modules/koordination/repository.js:420) ; rien pour une tâche à porteur",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/lib/ketten/repository.js:920 (AUSFUEHRER funktion_folge → folgeAusfuehren)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "pose la tâche dès le oui",
+     "pfad": "src/modules/tagesbericht/ablaufKette.js:155"
+    },
+    "2": {
+     "tut": "idem (aucune lecture de niveau)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "idem",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "idem",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "idem",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "ref": "netz",
+    "regler": "aucun propre : le niveau est celui du geste qui donne le oui (starten / weitergeben) ; granularité : pas"
+   }
+  },
+  {
+   "id": "tagesbericht.ablaufSchrittWeitergeben",
+   "titre_de": "Erledigt melden und an ‹Funktion› weitergeben",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:151",
+   "appels": [
+    "src/modules/tagesbericht/ablaufRepository.js:208",
+    "src/modules/tagesbericht/ablaufRepository.js:91"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/ablaufRepository.js:193",
+    "src/modules/tagesbericht/ablaufRepository.js:197",
+    "src/modules/tagesbericht/ablaufRepository.js:201",
+    "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73",
+    "src/modules/tagesbericht/components/MeinZwilling.jsx:113"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:koordination.todos (tâche suivante posée, la sienne erledigt)"
+    },
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_ablauf_weitergabe_eintragen → state:ketten (relais inscrit)"
+    }
+   ],
+   "ecran": "MeineAblaufSchritte src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73 ; MeinZwilling src/modules/tagesbericht/components/MeinZwilling.jsx:113",
+   "bouton": "« Erledigt melden » / « Erledigt melden und an ‹Funktion› weitergeben »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.ablaufSchrittWeitergeben"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1567 (koordination : ALLE_PROFILE) ; serveur supabase/migrations/20261125270000_tagesbericht_ablauf.sql:445 (porteur du jour seulement)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:136",
+     "quoi": "logEreignis koordination (statut erledigt, tâche posée)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/koordination/repository.js:420",
+     "quoi": "cloche au profil de l'étape suivante seulement ; le porteur nommé n'est pas sonné",
+     "devrait": true
+    }
+   ],
+   "doutes": "Si weitergabeEintragen échoue, la tâche est posée mais le dossier n'est pas inscrit (EINGETRAGEN_NICHT) : rattrapage par « Weitergaben eintragen » de la Leitung, aucune cloche ne le lui dit.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic du porteur ; état détectable : tâche kette:…:folge_n status erledigt dans state:koordination",
+    "erkannt": null,
+    "brancher": "trigger sur app_state state:koordination (statut erledigt d'une tâche refTabelle=ketten) qui appelle le relais serveur — aujourd'hui seul le clic relaie"
+   },
+   "signal_aus": "tâche suivante dans state:koordination + Verlauf koordination (src/modules/koordination/repository.js:136)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/ablauf.js:416 (folgeLage)",
+      "src/modules/tagesbericht/ablauf.js:460 (weitergabePruefen)"
+     ],
+     "schwelle": "tâche de l'étape n erledigt et étape n+1 « wartet » → relais automatique au porteur du jour (empfaengerAus = 1 porteur)",
+     "sichtbar": "état « offen » de l'étape suivante dans Laufende Abläufe et Meine Ablauf-Schritte",
+     "zurueck": "statut de la tâche remis ouvert (koordination) ; la tâche suivante stornieren",
+     "brancher": "relais serveur déclenché par le statut erledigt (SAMMEL_JA_ERLAUBT reste false pour les oui groupés)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "le porteur clique ; rien ne relaie seul",
+     "pfad": "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73"
+    },
+    "2": {
+     "tut": "proposition « weitergeben » dans le Cockpit",
+     "pfad": "src/modules/tagesbericht/components/NetzCockpit.jsx:249"
+    },
+    "3": {
+     "tut": "la Leitung relaie après Ja (leitungWeitergeben)",
+     "pfad": "src/modules/tagesbericht/components/NetzCockpit.jsx:249"
+    },
+    "4": {
+     "tut": "le moteur relaie seul",
+     "pfad": "supabase/migrations/20261214120100_autopilot_netz.sql:266 (niveau calculé ; exécution par netz_motor_ticken non planifiée, 20261201001100_netz_motor_lauf.sql:10)"
+    },
+    "5": {
+     "tut": "apprentissage",
+     "pfad": "Regler ohne Wirkung (nicht gelesen) — stand.js:100"
+    },
+    "ref": "netz",
+    "regler": "selbststaendigkeit_bereich « ablaeufe » via le moteur du Netz (action weitergeben) ; granularité : pas (netz_motor_stufen art schritt)"
+   }
+  },
+  {
+   "id": "tagesbericht.ablaufDossierLeitung",
+   "titre_de": "Wartenden Schritt weitergeben, Weitergaben eintragen oder Ablauf abbrechen",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:218",
+   "appels": [
+    "src/modules/tagesbericht/ablaufKette.js:155",
+    "src/modules/tagesbericht/ablaufKette.js:181"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/ablaufRepository.js:223",
+    "src/modules/tagesbericht/ablaufRepository.js:225",
+    "src/modules/tagesbericht/ablaufRepository.js:244",
+    "src/modules/tagesbericht/ablaufRepository.js:246",
+    "src/modules/tagesbericht/ablaufRepository.js:257",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:317",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:328",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:336"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ketten (freigeben, schrittAusfuehren, abbrechen)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:koordination.todos (tâche de l'étape, via folgeAusfuehren)"
+    }
+   ],
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:315",
+   "bouton": "« An ‹Funktion› weitergeben » / « Weitergaben eintragen » / « Ablauf abbrechen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.folgeSchrittAusfuehren"
+   ],
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1721 (kette : master, chefin, einsatzleiter, teamleiter) ; écran Leitung (TagesberichteTeam.jsx:469)",
+   "peutAussi": [
+    "master",
+    "einsatzleiter",
+    "teamleiter"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/lib/ketten/repository.js:175",
+     "quoi": "logEreignis kette (freigeben / abbrechen)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "aucun",
+     "quoi": "abbrechen ne prévient pas les porteurs des tâches ouvertes de la chaîne",
+     "devrait": true
+    }
+   ],
+   "doutes": "abbrechen n'écrit que state:ketten (kettenRepository, autre lot) ; les tâches ouvertes restent dans koordination. nachziehen n'écrit une tâche que si elle manque.",
+   "ereignis": {
+    "art": "frist",
+    "was": "étape « wartet auf Weitergabe » (folgeLage) ou relais posé non inscrit (nachziehen)",
+    "erkannt": "src/modules/tagesbericht/ablauf.js:416 (folgeLage, à l'affichage seulement)",
+    "brancher": "lecture planifiée des dossiers funktion_folge (cron) qui pose l'action weitergeben / nachziehen au moteur"
+   },
+   "signal_aus": "Verlauf kette (src/lib/ketten/repository.js:175)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/ablauf.js:416 (folgeLage : wartet / nachziehen)"
+     ],
+     "schwelle": "étape « wartet » depuis > frist_werktage, porteur du jour unique → weitergeben ; nachziehen dès qu'une tâche existe sans relais inscrit ; abbrechen jamais seul",
+     "sichtbar": "état de l'étape dans Laufende Abläufe + Verlauf kette",
+     "zurueck": "la tâche posée se storniert ; un dossier interrompu ne se rouvre pas (refus kette_abgebrochen)",
+     "brancher": "action weitergeben/nachziehen dans netz_motor_aktionen planifiée"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung voit « Wartet auf Weitergabe » et clique",
+     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:317"
+    },
+    "2": {
+     "tut": "proposition dans le Cockpit",
+     "pfad": "src/modules/tagesbericht/components/NetzCockpit.jsx:249"
+    },
+    "3": {
+     "tut": "exécution après Ja dans le Cockpit",
+     "pfad": "src/modules/tagesbericht/components/NetzCockpit.jsx:249"
+    },
+    "4": {
+     "tut": "le moteur relaie seul",
+     "pfad": "supabase/migrations/20261214120100_autopilot_netz.sql:266 (niveau seulement ; pas de passage planifié)"
+    },
+    "5": {
+     "tut": "apprentissage",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "ref": "netz",
+    "regler": "selbststaendigkeit_bereich « ablaeufe » ; granularité : pas"
+   }
+  },
+  {
+   "id": "tagesbericht.qeAnlegen",
+   "titre_de": "Q-E-Fiche anlegen",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:103",
+   "appels": [
+    "src/modules/tagesbericht/ablaufRepository.js:104"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/QeAnlegen.jsx:28"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_qe_saisie_1202 (Aufgaben, Fristen, Abläufe Q-E, une fois)"
+    }
+   ],
+   "ecran": "QeAnlegen dans AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:174",
+   "bouton": "« Q-E anlegen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.ablaufStarten"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261202000100_netz_qe_saisie.sql:149 (tagesbericht_ablauf_konto() = 'leitung')",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/tagesbericht/components/QeAnlegen.jsx:28",
+     "quoi": "résultat ergänzt/offen à l'écran",
+     "devrait": false
+    }
+   ],
+   "doutes": "Geste unique d'amorçage ; rejouer ne double rien (le serveur complète).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic « Q-E anlegen » (clé netz:qe_saisie_1202)",
+    "erkannt": null,
+    "brancher": "aucun : amorçage ponctuel"
+   },
+   "signal_aus": "aucun",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "cron",
+     "liest": [
+      "supabase/migrations/20261202000100_netz_qe_saisie.sql:70"
+     ],
+     "schwelle": "clé netz:qe_saisie_1202 AN et fiche Q-E absente",
+     "sichtbar": "Aufgaben/Fristen Q-E dans le Stamm",
+     "zurueck": "archiver les Aufgaben et le modèle créés",
+     "brancher": "appel unique au déploiement (migration ou cron one-shot)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung clique",
+     "pfad": "src/modules/tagesbericht/components/QeAnlegen.jsx:28"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   }
+  },
+  {
+   "id": "tagesbericht.anhangHochladen",
+   "titre_de": "Datei an den Tagesbericht anhängen",
+   "fichier_ligne": "src/modules/tagesbericht/anhangRepository.js:105",
+   "appels": [
+    "src/modules/tagesbericht/anhangRepository.js:119",
+    "src/modules/tagesbericht/anhangRepository.js:124",
+    "src/modules/tagesbericht/anhangRepository.js:127",
+    "src/modules/tagesbericht/components/AnhaengeBlock.jsx:58"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_anhang_anmelden / tagesbericht_anhang_bestaetigen → table tagesbericht_anhaenge"
+    },
+    {
+     "art": "upload",
+     "cible": "storage tagesbericht-anhang (bucket privé)"
+    }
+   ],
+   "ecran": "AnhaengeBlock src/modules/tagesbericht/components/AnhaengeBlock.jsx:108 (TagEditor, Mein › Tag)",
+   "bouton": "« Datei anhängen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261127120000_tagesbericht_anhang.sql:115 (tagesbericht_konto leitung|buero, soi seulement) ; :259 (bestätigen : nur die eigenen)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/tagesbericht/components/AnhaengeBlock.jsx:157",
+     "quoi": "progression et refus à l'écran",
+     "devrait": false
+    }
+   ],
+   "doutes": "Comptes bureau seulement (tagesbericht_konto) ; la Leitung lit en nurLesen.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "fichier choisi (tagesbericht_anhaenge insert, objet storage)",
+    "erkannt": null,
+    "brancher": "trigger after insert tagesbericht_anhaenge → signal au Netz (pièce du jour reçue) si un Ablauf attend une pièce"
+   },
+   "signal_aus": "aucun",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/anhangRepository.js:101 (pièces du jour)"
+     ],
+     "schwelle": "document du même compte et du même jour déjà déposé dans un autre module (photo, PDF) → proposé comme pièce jointe, ≤ 10 par jour",
+     "sichtbar": "pièce marquée « vom Zwilling angehängt » dans la zone Anhänge",
+     "zurueck": "« Entfernen » (tagesbericht_anhang_archivieren)",
+     "brancher": "lecteur des dépôts du jour + appel des trois pas"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la personne envoie le fichier",
+     "pfad": "src/modules/tagesbericht/components/AnhaengeBlock.jsx:58"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   }
+  },
+  {
+   "id": "tagesbericht.anhangEntfernen",
+   "titre_de": "Anhang endgültig entfernen",
+   "fichier_ligne": "src/modules/tagesbericht/anhangRepository.js:138",
+   "appels": [
+    "src/modules/tagesbericht/anhangRepository.js:140",
+    "src/modules/tagesbericht/components/AnhaengeBlock.jsx:92"
+   ],
+   "autres_lieux": [],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_anhang_archivieren → ligne effacée, chemin en file de suppression (function tagesbericht-anhang-loeschen)"
+    }
+   ],
+   "ecran": "AnhaengeBlock src/modules/tagesbericht/components/AnhaengeBlock.jsx:144",
+   "bouton": "« Entfernen » (frage : endgültig gelöscht)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261127120000_tagesbericht_anhang.sql:332 (nur die eigenen Anhänge)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [],
+   "doutes": "Irréversible (Art. 17) ; le vidage de la file par la function n'a pas de cron trouvé dans les migrations.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic Entfernen (tagesbericht_anhaenge delete)",
+    "erkannt": null,
+    "brancher": "aucun signal nécessaire ; la file de suppression devrait être vidée par un cron versionné"
+   },
+   "signal_aus": "aucun",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "cron",
+     "liest": [
+      "supabase/migrations/20261127120000_tagesbericht_anhang.sql:289 (tagesbericht_anhaenge_lesen)"
+     ],
+     "schwelle": "pièce au-delà du délai de conservation fixé (Art. 17)",
+     "sichtbar": "liste Anhänge du jour plus courte + Verlauf de suppression",
+     "zurueck": "aucun (effacement) — donc jamais au-dessus du niveau 2",
+     "brancher": "délai de conservation réglable + cron"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la personne efface après confirmation",
+     "pfad": "src/modules/tagesbericht/components/AnhaengeBlock.jsx:92"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   }
+  },
+  {
+   "id": "tagesbericht.auftragSenden",
+   "titre_de": "Auftrag an Funktion senden",
+   "fichier_ligne": "src/modules/tagesbericht/auftragDienst.js:64",
+   "appels": [
+    "src/modules/tagesbericht/auftragDienst.js:38"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/auftragDienst.js:65",
+    "src/modules/tagesbericht/auftragDienst.js:72",
+    "src/modules/tagesbericht/auftragDienst.js:96",
+    "src/modules/tagesbericht/components/AuftraegeLeitung.jsx:98",
+    "src/modules/tagesbericht/components/AuftraegeLeitung.jsx:114"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_auftrag_anlegen → tagesbericht_auftraege (et tagesbericht_auftrag_abteilung_setzen pour l'Abteilung)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:koordination.todos (todo tba-…, besitzerRolle = Abteilung)"
+    }
+   ],
+   "ecran": "AuftraegeLeitung src/modules/tagesbericht/components/AuftraegeLeitung.jsx:192",
+   "bouton": "« Auftrag senden » (et « Abteilung speichern »)",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.auftragQuittieren"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:339 (nur die Geschäftsführung ; porte e18_01 scharf :343) ; Abteilung :304",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/koordination/repository.js:420",
+     "quoi": "« Aufgabe zugewiesen » à l'Abteilung (besitzerRolle + quelle zugewiesen)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:136",
+     "quoi": "logEreignis koordination",
+     "devrait": false
+    }
+   ],
+   "doutes": "Si le second temps (todo) manque, l'Auftrag existe au serveur sans tâche ; « Erneut versuchen » rejoue avec le même id.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic « Auftrag senden » (tagesbericht_auftraege insert)",
+    "erkannt": null,
+    "brancher": "un Auftrag récurrent pourrait naître d'une Frist du Stamm (fristenRepository) arrivée à échéance"
+   },
+   "signal_aus": "cloche « Aufgabe zugewiesen » à l'Abteilung (src/modules/koordination/repository.js:420)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/fristenRepository.js:148 (Fristen du Stamm)",
+      "src/modules/tagesbericht/auftrag.js:56 (auftragFehler)"
+     ],
+     "schwelle": "Frist d'un thème de fonction à J-n sans tâche ouverte → Auftrag à la fonction, Frist = celle du thème",
+     "sichtbar": "Auftrag dans la liste 60 jours + cloche à l'Abteilung",
+     "zurueck": "Zurückziehen dans Meine Aufgaben (statut storniert)",
+     "brancher": "lecteur des Fristen échues qui appelle auftragSenden"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung écrit l'Auftrag",
+     "pfad": "src/modules/tagesbericht/components/AuftraegeLeitung.jsx:114"
+    },
+    "ref": "keiner",
+    "regler": "aucun (le domaine « planung » n'est lu par aucun code Auftrag)"
+   }
+  },
+  {
+   "id": "tagesbericht.auftragQuittieren",
+   "titre_de": "Auftrag übernehmen (Quittung)",
+   "fichier_ligne": "src/modules/tagesbericht/auftragDienst.js:79",
+   "appels": [
+    "src/modules/tagesbericht/auftragDienst.js:38"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/auftragDienst.js:80",
+    "src/modules/tagesbericht/auftragDienst.js:88",
+    "src/modules/tagesbericht/components/AuftraegeBlock.jsx:43"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_auftrag_uebernehmen → empfang (quittance)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:koordination.todos (besitzerId, in_arbeit)"
+    }
+   ],
+   "ecran": "AuftraegeBlock src/modules/tagesbericht/components/AuftraegeBlock.jsx:84 (MeinTagesbericht, onglet Tag)",
+   "bouton": "« Übernehmen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:458 (nur wer die Funktion heute hält oder vertritt) ; src/lib/roles.js:1567 (koordination)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/koordination/repository.js:136",
+     "quoi": "logEreignis koordination (in_arbeit)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "aucun",
+     "quoi": "après QUITTUNG_STUNDEN (4 h) sans quittance, la Vertretung voit l'Auftrag (règle de lecture 20261125260000:235) mais n'est pas sonnée",
+     "devrait": true
+    }
+   ],
+   "doutes": "PT409 « Schon übernommen » si un autre a quittancé.",
+   "ereignis": {
+    "art": "frist",
+    "was": "Auftrag sans quittance depuis 4 h (tagesbericht_auftraege.empfang null)",
+    "erkannt": "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:235 (tagesbericht_auftrag_sicht, à la lecture seulement)",
+    "brancher": "cron qui, à 4 h sans quittance, sonne la Vertretung et la Leitung"
+   },
+   "signal_aus": "Verlauf koordination ; état « Übernommen » dans la tuile de la Leitung",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:209 (tagesbericht_auftrag_traeger)",
+      "src/modules/tagesbericht/auftrag.js:21 (QUITTUNG_STUNDEN)"
+     ],
+     "schwelle": "un seul porteur du jour (titulaire, sinon Vertretung) → quittance au nom de la fonction dès l'envoi ; sinon après 4 h à la Vertretung",
+     "sichtbar": "« Übernommen » dans la tuile + tâche dans Meine Aufgaben du porteur",
+     "zurueck": "réattribution du todo (zugewiesen) par la Leitung",
+     "brancher": "RPC de quittance par le service (aujourd'hui seulement auth.uid())"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "le porteur clique « Übernehmen »",
+     "pfad": "src/modules/tagesbericht/components/AuftraegeBlock.jsx:43"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   }
+  },
+  {
+   "id": "tagesbericht.meinZwillingAuftragUebernehmen",
+   "titre_de": "Auftrag in Mein Zwilling übernehmen",
+   "fichier_ligne": "src/modules/tagesbericht/components/MeinZwilling.jsx:120",
+   "appels": [
+    "src/modules/tagesbericht/components/MeinZwilling.jsx:122"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/repository.js:366"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_auftrag_uebernehmen → empfang (quittance)"
+    }
+   ],
+   "ecran": "MeinZwilling src/modules/tagesbericht/components/MeinZwilling.jsx:219 (et MeinZwillingFokus :241, MeinZwillingPremium :208)",
+   "bouton": "« Übernehmen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:458 (nur wer die Funktion heute hält oder vertritt)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/tagesbericht/components/MeinZwilling.jsx:124",
+     "quoi": "« Auftrag übernommen. » à l'écran",
+     "devrait": false
+    }
+   ],
+   "doutes": "Contrairement à auftragDienst.auftragQuittieren (auftragDienst.js:79-91), ce chemin ne patche PAS le todo (besitzerId, in_arbeit) : la tâche reste « offen » sans porteur dans Meine Aufgaben.",
+   "ereignis": {
+    "art": "frist",
+    "was": "Auftrag sans empfang adressé à une fonction du jour (tagesbericht_auftraege)",
+    "erkannt": "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:235 (sicht à la lecture)",
+    "brancher": "même branchement que tagesbericht.auftragQuittieren (quittance de service à 4 h)"
+   },
+   "signal_aus": "aucun (empfang posé ; la tuile de la Leitung le montre à la prochaine lecture)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:209 (tagesbericht_auftrag_traeger)"
+     ],
+     "schwelle": "porteur unique du jour → quittance au nom de la fonction ; sinon Vertretung après 4 h",
+     "sichtbar": "« Übernommen » dans Mein Zwilling et dans la tuile de la Leitung",
+     "zurueck": "réattribution du todo par la Leitung",
+     "brancher": "aligner ce chemin sur auftragQuittieren (patch du todo) puis quittance de service"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "le porteur clique « Übernehmen »",
+     "pfad": "src/modules/tagesbericht/components/MeinZwilling.jsx:122"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   }
+  }
+ ],
+ "techniques": [
+  {
+   "id": "tagesbericht.tech.diktatZustimmung",
+   "appels": [],
+   "raison": "Accord au diktat par appareil (zustimmungSetzen / onlineZustimmungSetzen en stockage local, DiktatKnopf.jsx:177, :272, :277) : préférence d'appareil, aucune valeur métier."
+  },
+  {
+   "id": "tagesbericht.tech.ansichtMerken",
+   "appels": [],
+   "raison": "Vue choisie gardée en localStorage (MeinTagesbericht.jsx:150) et nettoyage des brouillons périmés de l'appareil (MeinTagesbericht.jsx:364) : préférence et brouillon local, sans valeur métier."
+  }
+ ],
+ "lectures": [
+  {
+   "appels": [
+    "src/modules/tagesbericht/ablaufKette.js:73",
+    "src/modules/tagesbericht/ablaufKette.js:138"
+   ],
+   "raison": "todoRepository.uebersicht : lecture des tâches (étape d'avant faite ? tâche déjà posée ?)"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/ablaufRepository.js:78"
+   ],
+   "raison": "RPC tagesbericht_ablaeufe_lesen : lecture des modèles"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/ablaufRepository.js:86"
+   ],
+   "raison": "RPC tagesbericht_ablauf_empfaenger : lecture du porteur du jour"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/ablaufRepository.js:97"
+   ],
+   "raison": "RPC netz_profil_empfang : nombre de membres actifs d'un profil (lecture)"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/ablaufRepository.js:101"
+   ],
+   "raison": "RPC netz_dossier_profil_lesen : lecture du modèle à jour d'un dossier"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/anhangRepository.js:101",
+    "src/modules/tagesbericht/components/AnhaengeBlock.jsx:36"
+   ],
+   "raison": "anhangRepository.lesen / RPC tagesbericht_anhaenge_lesen : lecture des pièces du jour"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/AnhaengeBlock.jsx:76"
+   ],
+   "raison": "anhangRepository.oeffnen : URL signée courte (createSignedUrl), lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/auftragDienst.js:37"
+   ],
+   "raison": "koordinationRepository.uebersicht : lecture des todos"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/cockpitAlle.js:108"
+   ],
+   "raison": "RPC netz_cockpit_teil : lecture filtrée au serveur du cockpit d'un profil"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19"
+   ],
+   "raison": "steuerungRepository.verlauf(1) : lecture du protocole du jour"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/DialogTagRahmen.jsx:133"
+   ],
+   "raison": "dialogRepository.kollegen : lecture des collègues proposables"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/EntlastungKarte.jsx:70",
+    "src/modules/tagesbericht/components/EntlastungKarte.jsx:75"
+   ],
+   "raison": "messungRepo.lesen / einstufungRepo.lesen : lectures pour la simulation en mémoire"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:59"
+   ],
+   "raison": "verlaufRepo.verlauf(28) : lecture du protocole pour la simulation"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/FunktionReglerKarte.jsx:97"
+   ],
+   "raison": "steuerungRepo.verlauf(28) : lecture du protocole pour Durchspielen"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/KetteFusionKarte.jsx:48"
+   ],
+   "raison": "kettenRepository.liste : lecture du magasin des chaînes"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/LernKarte.jsx:141"
+   ],
+   "raison": "einstufungRepo.lesen : lecture de l'Einstufung (netz_schutz_einstufung)"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/MeinZwilling.jsx:74"
+   ],
+   "raison": "tagesberichtRepository.meinZwillingLesen : lecture filtrée au serveur"
+  }
+ ],
+ "ablaeufe": [],
+ "doutes": [
+  "netz_motor_ticken et netz_vorschlaege_folgen sont écrits pour pg_cron mais leur planification n'est pas versionnée (20261201001100_netz_motor_lauf.sql:10, 20261202000900_netz_vorschlaege_folgen.sql:25) : le niveau 4 du Netz ne s'exécute que si M3 a posé le cron à la main.",
+  "Les Aufträge non quittancés deviennent visibles à la Vertretung après 4 h seulement à la lecture (tagesbericht_auftrag_sicht) : aucun cron ni cloche ne le signale.",
+  "Les gestes du dialogue (schreiben, punktSetzen, weitergabeAnbieten, gelesen, punktErledigen, weitergabeEntscheiden) et Erinnern / Datenschutz-Bestätigung sont exécutés par hooks.js / dialogRepository.js (lot voisin) : ce lot n'en voit que les écrans.",
+  "« Ich bin abwesend » (MeineVertretung.jsx:283) et « Kann nicht vertreten » (MeineVertretung.jsx:291) déclenchent le passage au remplaçant suivant (règle D1 côté serveur) ; ce lot ne voit pas si une cloche part vers ce remplaçant : à vérifier dans le lot de hooks.js / vertretung.",
+  "MeineZiele.jsx:38/:47/:91 : le Stand, un Meilenstein et un Messpunkt s'écrivent via hooks.js (hors lot, sans ligne d'extracteur ici) ; aucun signal vers la GF n'est visible : un Messpunkt sous le seuil d'un Funktionsziel ne déclenche rien côté tagesbericht (à vérifier dans le lot ziele)."
+ ],
+ "bugs": [
+  "src/modules/koordination/repository.js:420 — une tâche de chaîne adressée à une PERSONNE (besitzerId, porteur de la fonction) ne déclenche aucune cloche « Aufgabe zugewiesen » : le porteur suivant n'est pas prévenu (seules les tâches à besitzerRolle sonnent).",
+  "src/modules/tagesbericht/components/MeinZwilling.jsx:122 — « Übernehmen » d'un Auftrag par Mein Zwilling n'appelle que la RPC de quittance : le todo koordination n'est pas mis à in_arbeit / besitzerId (le chemin AuftraegeBlock → auftragDienst.js:88 le fait) ; deux états divergents pour le même geste."
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "wo": "src/modules/tagesbericht/components/FunktionReglerKarte.jsx:113 (netz_funktion_last_anwenden) ; lecteur prévu supabase/migrations/20261204200900_netz_funktion_last.sql:115",
+   "fall": "nicht gelesen",
+   "betrifft": [
+    "Höchstlast je Funktion (Netz-Cockpit)",
+    "tagesbericht.folgeSchrittAusfuehren"
+   ],
+   "brancher": "lire netz_funktion_last_wert(funktion) dans le moteur (netz_motor_stufe / démarrage d'étape) et reporter l'étape au jour suivant quand la fonction a atteint max_pro_tag"
+  }
+ ],
+ "schutz": [
+  {
+   "was": "Une tâche née d'une chaîne ne démarre jamais une autre chaîne (refus rekursion)",
+   "beleg": "src/modules/tagesbericht/ablauf.js:254"
+  },
+  {
+   "was": "Le porteur suivant est lu AVANT toute écriture ; non couvert / ambigu → rien n'est écrit",
+   "beleg": "src/modules/tagesbericht/ablaufRepository.js:172"
+  },
+  {
+   "was": "SAMMEL_JA_ERLAUBT = false : le bouton Starten ne couvre que l'étape 1",
+   "beleg": "src/modules/tagesbericht/ablaufRepository.js:15"
+  },
+  {
+   "was": "P5 : la tâche de chaîne est une liste FERMÉE de champs, jamais un lien vers la paie",
+   "beleg": "src/modules/tagesbericht/ablauf.js:42"
+  },
+  {
+   "was": "Le relais au dossier n'est inscrit que par le porteur du jour (42501 sinon)",
+   "beleg": "supabase/migrations/20261125270000_tagesbericht_ablauf.sql:445"
+  },
+  {
+   "was": "Niveau du moteur : paie ≤ 1, « neu » ≤ 1, argent ≤ 1 (netz:geld_stufe1_1204), irréversible/client ≤ 2 sous l'autopilote",
+   "beleg": "supabase/migrations/20261214120100_autopilot_netz.sql:253-270"
+  },
+  {
+   "was": "Aufträge refusés tant que la porte e18_01 n'est pas scharf",
+   "beleg": "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:343"
+  },
+  {
+   "was": "Pièces jointes : ≤ 10 Mo, ≤ 10 par jour, types fermés, upsert interdit",
+   "beleg": "src/modules/tagesbericht/anhang.js:9"
+  },
+  {
+   "was": "Réglage d'Eskalation / Verantwortung / Höchstlast : seulement après simulation du même réglage, Grund 3–300, versionné, Zurücksetzen",
+   "beleg": "src/modules/tagesbericht/components/EskalationKetteTeil.jsx:136"
+  }
+ ],
+ "stufen_befunde": [
+  "Netz niveau 4 : netz_motor_stufe relève le niveau au réglage du domaine Abläufe sous autopilot_tx('netz') (supabase/migrations/20261214120100_autopilot_netz.sql:266-272), plafonné à 2 pour unumkehrbar/kunde et jamais pour paie/neu ; mais l'exécution dépend de netz_motor_ticken / netz_vorschlaege_folgen dont le pg_cron n'est pas versionné (20261201001100_netz_motor_lauf.sql:10, 20261202000900_netz_vorschlaege_folgen.sql:25).",
+  "Netz : une ligne de catalogue rattachée (zwilling_eine_hand_netz) ramène le niveau à 1 si son darf est faux (20261214120100_autopilot_netz.sql:274-277) — la ligne zwilling_katalog prime sur le domaine.",
+  "La Frist d'une étape de chaîne lit le réglage zwilling:fristen_wirken_1213 (src/modules/tagesbericht/ablauf.js:361) : un réglage qui agit vraiment.",
+  "Höchstlast par fonction (netz_funktion_last) : écrite par la Leitung mais lue par personne (netz_funktion_last_wert « pour un lecteur futur », 20261204200900_netz_funktion_last.sql:115 ; l'écran le dit, FunktionReglerKarte via funktionRegler.js:57).",
+  "La chaîne d'Eskalation réglée est lue par le moteur à la fin d'étape (20261204200400_netz_schritt_ende.sql:632) : réglage avec effet, si le moteur tourne.",
+  "Niveau 5 « Lernt selbst » : les cartes LernKarte (src/modules/tagesbericht/components/LernKarte.jsx:77) et LernVorschlaege ne font que PROPOSER (brouillon au lot R ou décision GF) ; aucun seuil appris n'est appliqué seul — conforme à stand.js:100 « Noch nicht verfügbar »."
+ ]
+}
