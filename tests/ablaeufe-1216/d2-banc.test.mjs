@@ -71,3 +71,32 @@ test("lecture intégrale prouvée sur tout le périmètre D2 (hors tests, paie e
   const out = execFileSync("node", ["scripts/lecture/registre-pruefen.mjs", "docs/ablaeufe-1216/dissection/registre-lecture.json", ...fichiersLecture()], { encoding: "utf8" });
   assert.match(out, /LECTURE INTÉGRALE PROUVÉE/);
 });
+
+// DISSECTION-2bis (16.12) — le jumeau autonome : chaque geste a son événement, sa classe et ses niveaux ; chaque Ablauf a sa suite.
+test("autonomie : chaque geste porte ereignis, signal_aus, auto.klasse et stufen.1", () => {
+  const KL = /^(automatisch|automatisierbar|Lohn — à disséquer après décision de la Chefin)$/;
+  for (const g of D2.gestes) {
+    assert.ok(g.ereignis && g.ereignis.art && g.ereignis.was, `${g.id} : ereignis`);
+    assert.ok(g.signal_aus, `${g.id} : signal_aus`);
+    assert.match((g.auto && g.auto.klasse) || "", KL, `${g.id} : auto.klasse`);
+    if (g.auto.klasse === "automatisch") assert.match(g.auto.beleg || "", /:\d+/, `${g.id} : automatisch sans beleg`);
+    assert.ok(g.stufen && g.stufen.ref && g.stufen["1"] && g.stufen["1"].pfad, `${g.id} : stufen.1`);
+  }
+});
+
+test("autonomie : chaque Ablauf a un endSignal, une stufe_kette, et une suite ou un trou noté", () => {
+  for (const a of D2.ablaeufe) {
+    assert.ok(a.endSignal && a.endSignal.was, `${a.id} : endSignal`);
+    assert.ok(a.stufe_kette && a.stufe_kette.regler, `${a.id} : stufe_kette`);
+    const suite = (a.weiter || []).length || (a.endSignal && a.endSignal.beleg);
+    assert.ok(suite || (a.trous || []).length, `${a.id} : ni suite ni trou noté`);
+  }
+});
+
+test("registre : aucune tranche de plus de 300 lignes, aucun fichier de paie", () => {
+  const R = JSON.parse(readFileSync(new URL("../../docs/ablaeufe-1216/dissection/registre-lecture.json", import.meta.url), "utf8")).fichiers;
+  for (const [f, e] of Object.entries(R)) {
+    assert.ok(!/(^|\/)lohn|lohnsaetze|src\/modules\/lohn\/|AbwesenheitenView\.jsx|src\/lib\/woche\.js|vertretungQuelle\.js/.test(f), `fichier de paie lu : ${f}`);
+    for (const [d, fin] of e.tranches) assert.ok(fin - d + 1 <= 300, `${f} : tranche ${d}-${fin}`);
+  }
+});
