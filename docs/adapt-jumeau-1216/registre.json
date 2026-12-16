@@ -71,7 +71,7 @@
     [
      323,
      422,
-     "Fin du sélecteur de stand (2811 sous AUS, 1204 sous AN). Lectures pures exportées : katalogAktuell, katalogGemeinsamAktuell, katalogQuelle, katalog1204Gebaut, katalogEintrag(id), katalogSchritte(id), niveauMax/niveauDefaut (garde-fou ⇒ 1), katalogKette(id) → { ketten, motiv } (lue par ablaufNetz.ausfuehrendeKette), katalogVerknuepfungen (liens ergaenzt), katalogPruefen (id_doppelt, modell_ohne_zeile, funktion_unbekannt contre MODELLE.funktionen, ohne_frist, frist_ungueltig, aktion_unbekannt, schutz_ueber_1, ende_kein_schluessel, kette_ohne_zeile). Aucun profil n'y existe : la porte est par funktion_id ; le nouveau format (profil, kennung, gesteId, pas de frist) n'y passe pas sans adaptation."
+     "Fin du sélecteur de stand (2811 sous AUS, 1204 sous AN). Lectures pures exportées : katalogAktuell, katalogGemeinsamAktuell, katalogQuelle, katalog1204Gebaut, katalogEintrag(id), katalogSchritte(id), niveauMax/niveauDefaut (garde-fou ⇒ 1), katalogKette(id) → { ketten, motiv } (lue par ablaufNetz.ausfuehrendeKette), katalogVerknuepfungen (liens ergaenzt), katalogPruefen (id_doppelt, modell_ohne_zeile, funktion_unbekannt contre MODELLE.funktionen, ohne_frist, frist_ungueltig, aktion_unbekannt, schutz_ueber_1, ende_kein_schluessel, kette_ohne_zeile). Aucun profil n'y existe : la porte est par funktion_id ; le nouveau format (profil, kennung, gesteId, pas de frist) n'y passe pas sans adaptation. — ADAPT : lot 3 : katalogSchritte rend jumeauKatalogSchritte(id) pour un id inconnu de l ancien catalogue (AUS : [] comme hier) ; import ajouté sur la ligne de DRAHT_VORSCHLAEGE, aucune ligne décalée"
     ]
    ]
   },
@@ -726,7 +726,7 @@
    ]
   },
   "src/lib/zwilling/katalogTor.js": {
-   "lignes": 108,
+   "lignes": 137,
    "tranches": [
     [
      1,
@@ -735,8 +735,8 @@
     ],
     [
      35,
-     108,
-     "katalogFuer rend V2 (même objet) AUS, V2_1216 AN ; katalogTabelle normalise les deux formats (teile v2-1207, un profil + auch v2-1216, jedes/lohn non distribués, nicht_anwendbar), cache WeakMap, ueberFunktion à la forme d hier pour v2 ; kontoProfile drole+droles ; signaleFuer null AUS ; renvoi en commentaire vers entsprechung1216.gen.json (pas d import, aucun asset de plus)"
+     137,
+     "katalogFuer rend V2 (même objet) AUS, V2_1216 AN ; katalogTabelle normalise les deux formats (teile v2-1207, un profil + auch v2-1216, jedes/lohn non distribués, nicht_anwendbar), cache WeakMap, ueberFunktion à la forme d hier pour v2 ; kontoProfile drole+droles ; signaleFuer null AUS ; renvoi en commentaire vers entsprechung1216.gen.json (pas d import, aucun asset de plus) — ADAPT : lot 3 : jumeauKatalogSchritte — étapes d un Ablauf du nouveau catalogue (pas de paie de nicht_anwendbar fusionnés, garde-fou paie, aktion vorbereiten, endSignal), [] AUS ou id inconnu"
     ]
    ]
   },

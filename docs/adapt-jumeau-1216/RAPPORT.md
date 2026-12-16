@@ -42,6 +42,17 @@ LECTURE INTÉGRALE PROUVÉE
 - `MeinZwilling.jsx` : 6 lignes changées, aucune ajoutée (le catalogue ABL cite des numéros de ligne de cet écran : `rassembler.mjs --check` reste vert).
 - Banc ⑥ (3 tests) : AUS même objet, AN deux profils, Lohn vide, rendu de l'écran avec et sans la clé (mêmes ancres).
 
+## Lot 3 — Regler, « Das Netz lernt », Entlastung (lecteurs de `katalog.js`)
+- `katalogSchritte(id)` (le lecteur unique de `katalog.js` pour `zwillingLernen*`, `entlastung`, `ablaufNetz`, le Regler) : pour un id
+  que l'ancien catalogue ne connaît pas, il demande à la porte `jumeauKatalogSchritte(id)`. Clé AUS : [] (la réponse d'hier pour un id inconnu).
+  Clé AN : les étapes de l'Ablauf du nouveau catalogue dans la forme unique (profil, endSignal, Frist si citée), pas de paie compris
+  (garde-fou « paie », aktion « vorbereiten », niveau plafonné à 1 : jamais d'automatisme sur la paie).
+- **Sans perte** : un id de l'ancien catalogue rend exactement les mêmes étapes clé AN et AUS (garde-fous, chaînes, ENDE_FAKT) — banc ⑦ sur
+  tous les ids anciens. Les dossiers que le serveur sert encore avec les anciens ids gardent donc leur Regler d'hier.
+- `katalog.js` : 2 lignes changées, aucune ajoutée. Bancs voisins (11 fichiers, 174 tests : katalog, zwillingLernen, entlastung,
+  schrittSteuerung) verts dans les deux fuseaux.
+- Laissé tel quel (le serveur le reflète, à changer côté serveur d'abord) : la borne `nr ≤ 8` de `traegerUrteil` et de `reglerSimulation`.
+
 ## Choix tranchés
 1. La clé du jumeau seule bascule le catalogue. Les signaux SIGNALE demandent en plus `concept:signale_v2_1216` (clé de SIGNALE) : on ne double pas leur interrupteur.
 2. Un pas `jedes` (droit de tout le bureau) ne va à aucun Mein Zwilling. `auch` (« peut aussi ») n'est pas distribué : seul le profil du Schritt le reçoit.
@@ -50,7 +61,7 @@ LECTURE INTÉGRALE PROUVÉE
 5. Le Planspiel garde sa porte propre (`concept:ablaeufe_v2_1216`, zone PLANSPIEL-KORREKTUR), sans y toucher.
 
 ## Bancs
-- `src/lib/zwilling/__tests__/jumeau-fonctions-1216.test.js` (16 tests) passe en TZ=UTC et en Europe/Berlin ; avec les bancs voisins (hotfix v2, Mein Zwilling ×4, catalogue ABL, SIGNALE) : 134/134 dans les deux fuseaux. Il couvre :
+- `src/lib/zwilling/__tests__/jumeau-fonctions-1216.test.js` (19 tests) passe en TZ=UTC et en Europe/Berlin ; avec les bancs voisins (hotfix v2, Mein Zwilling ×4, catalogue ABL, SIGNALE) : 134/134 dans les deux fuseaux. Il couvre :
   - AUS à l'octet, contre l'algorithme d'hier réécrit à part ;
   - chaque ligne de l'inventaire ;
   - AN, profil par profil ;
@@ -70,4 +81,4 @@ LECTURE INTÉGRALE PROUVÉE
 - Les gardes manquantes (`Leitstand.jsx:260`, `zwillingVerteilungNetz.js:34`) sont détaillées dans `registre-parts/*-inventaire.md`.
 
 ## Suite (familles)
-Lot 3 Regler (`katalog.js` par la correspondance) ; lot 4 Netz ; lot 5 Was wäre ; lot 6 App MA ; lot serveur (migrations écrites, coordonnées avec SIGNALE et FIX-SERVEUR).
+Lot 4 Netz ; lot 5 Was wäre ; lot 6 App MA ; lot serveur (migrations écrites, coordonnées avec SIGNALE et FIX-SERVEUR).
