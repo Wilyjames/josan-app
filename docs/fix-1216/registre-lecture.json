@@ -359,6 +359,116 @@
      "lesen via Management-API read_only, sortie tableau ou JSON, jeton jamais imprimé"
     ]
    ]
+  },
+  "supabase/migrations/20261216100100_notifications_muster_index_purge.sql": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     29,
+     "en-tête : constat mesuré (collation en_US, Seq Scan sur LIKE de préfixe), purge 6 mois existante, clé AUS, aucun DELETE lancé, rollback"
+    ],
+    [
+     30,
+     41,
+     "index notifications_quelle_muster_idx (quelle_id text_pattern_ops) partiel quelle_id not null ; clé notifications_purge_gelesen_an, service_role seul"
+    ],
+    [
+     42,
+     82,
+     "notifications_gelesen_purgen : AUS → {an:false} sans lecture ; AN : lues > N jours (N≥30), sans Quittung, paquets ≤ p_max, trace event_log ; droits retirés à tous (cron seul)"
+    ],
+    [
+     83,
+     91,
+     "cron.schedule notifications-gelesen-purge 03:29 si pg_cron, sinon notice"
+    ]
+   ]
+  },
+  "supabase/rollback/20261216100100_notifications_muster_index_purge_inverse.sql": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "unschedule de la tâche si pg_cron, drop des deux fonctions et de l'index ; aucune donnée touchée"
+    ]
+   ]
+  },
+  "src/modules/notifications/__tests__/notif-purge-1216-pglite.test.js": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     35,
+     "monde PGlite ; 9 cloches inventées : 6 lues vieilles, 1 non lue, 1 jeune, 1 avec Quittung"
+    ],
+    [
+     36,
+     56,
+     "① définition de l'index et plan possible ; ② AUS rend {an:false} sans effacer"
+    ],
+    [
+     57,
+     93,
+     "③ AN : compte 6 sans effacer, paquets 4 puis 2, reste exact, 2 traces Verlauf, N<30 refusé ; ④ 42501 pour authenticated, inverse"
+    ]
+   ]
+  },
+  "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql": {
+   "lignes": 234,
+   "tranches": [
+    [
+     1,
+     22,
+     "en-tête T38/R16 : la rétention S2 (6 mois) scelle la chaîne audit_kette"
+    ],
+    [
+     23,
+     58,
+     "contrainte art purge ; audit_kette_siegel_inhalt (sha256 de l'event_log restant), purge_kopf"
+    ],
+    [
+     59,
+     126,
+     "reprise_inhalt sur le sceau commun ; audit_kette_pruefen (droit verlauf.select, 42501)"
+    ],
+    [
+     127,
+     234,
+     "s2_aufbewahrung_purgen : partitions event_log > 6 mois détachées, DELETE de TOUTES les notifications > 6 mois, sauvegardes datées supprimées, sceau, trace event_log — la purge existe donc déjà (audit : « sans purge » faux)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261214130000_autopilot_planung.sql": {
+   "lignes": 224,
+   "tranches": [
+    [
+     1,
+     45,
+     "en-tête AUTO-PLAN, autopilot_planung_an, table autopilot_planung_spur append-only"
+    ],
+    [
+     46,
+     90,
+     "autopilot_planung_heute : garde dispo actif 42501, carte « heute automatisch »"
+    ],
+    [
+     91,
+     150,
+     "planungsfall_offen_erinnern : garde clé, nuit, lecture state:planungsfaelle, boucle des fälle"
+    ],
+    [
+     151,
+     190,
+     "insert notifications on conflict (empfaenger_id, quelle_id) where is distinct from — puis UPDATE par fall avec left(quelle_id, length(v_basis)) = v_basis : non indexable → un Seq Scan par fall (mesuré : +6 scans à :13)"
+    ],
+    [
+     191,
+     224,
+     "retrait final quelle_id like 'planungsfall-offen:%' (indexable avec text_pattern_ops) + not exists left() ; trace spur ; grants"
+    ]
+   ]
   }
  }
 }

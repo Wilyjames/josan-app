@@ -61,3 +61,46 @@ $ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/registre-lecture.json 
 périmètre : 16 fichiers, 3012 lignes ; registre : 16 fichiers
 LECTURE INTÉGRALE PROUVÉE
 ```
+
+## LOT 2 — A5 : notifications, l'index des préfixes et la purge des lues (clé `notifications:purge_gelesen_1216`, AUS)
+**SIGNALE** : la session n'existe plus. Vérifié sur origin (toutes les branches, toutes les migrations absentes de la
+base) : **aucune** branche ne pose d'index ni de purge sur `notifications` ; `docs/ablaeufe-1216/AUDIT.md`
+(`reprise/ablaeufe-audit-1216`) n'en parle pas. Pas de doublon.
+
+**Constats revérifiés** :
+- « 528 M lignes lues en scan complet » : **VRAI** (prod 16.12 : 52 203 seq scans, 529 174 622 lignes, 18 558 lignes vivantes).
+- Cause précisée : la base est en **collation en_US.UTF-8** ; un `quelle_id like 'préfixe:%'` ne peut pas prendre un
+  btree ordinaire. EXPLAIN (sans ANALYZE, transaction read only) de `select n.* … where n.quelle_id like 'material-bestand:%'
+  and n.zurueckgezogen_am is null` → **Seq Scan**. Ce motif (retrait de cloches, dédoublonnage des tâches planifiées)
+  revient ≈ 70 fois dans les migrations. Les scans suivent les minutes des tâches (mesuré, échantillon de 25 s :
+  +2 à :11 `komm-autopilot`, +6 à :13 `planungsfall-offen-erinnern`, +9 à :15 tâches `*/15`, +1 à :17…).
+- « sans purge » : **FAUX**. `s2_aufbewahrung_purgen` (tâche mensuelle `s2-aufbewahrung`, décision de la propriétaire
+  du 03.11.2026) efface déjà toutes les notifications de plus de 6 mois ; la table date du 02.10, d'où 0 ligne > 180 jours.
+- L'index proposé par l'audit `(typ, quelle_id)` / `(typ, created_at)` n'aurait pas servi ces requêtes (préfixe LIKE en
+  en_US) : **choix** d'un index `text_pattern_ops` sur `quelle_id`.
+
+Correction (migration `20261216100100_notifications_muster_index_purge.sql`, inverse fourni) :
+1. index `notifications_quelle_muster_idx (quelle_id text_pattern_ops) where quelle_id is not null` (≈ 1 Mo). **Choix :
+   sans clé** — un index ne change aucun résultat ; retour = `drop index` (dans l'inverse).
+2. `notifications_gelesen_purgen(p_anwenden, p_tage = 90, p_max = 5000)` + tâche `notifications-gelesen-purge` (03:29) :
+   clé AUS → rend `{an:false}` sans rien lire. AN : lues depuis > 90 jours, jamais une notification avec Quittung
+   (preuve de confirmation, gardée jusqu'aux 6 mois), par paquets, trace au Verlauf. **Aucun DELETE lancé par moi.**
+
+Reste (non corrigé, nommé) : ≈ 14 requêtes en `left(n.quelle_id, length(x)) = x` (par ex. `planungsfall_offen_erinnern`,
+un UPDATE par Planungsfall ouvert) restent des Seq Scans : il faudrait réécrire chaque fonction en `like x || '%'`
+(préfixe échappé) — plusieurs fonctions de cloches, hors du « S » de l'audit ; à décider par REPRISE.
+
+**Gain chiffré** : avant = Seq Scan de ≈ 18,7 k lignes par requête LIKE (≈ 1 300 de coût), ≈ 966 scans/jour en moyenne
+sur 54 jours. Après : index (quelques lignes lues). Nombre réel de scans évités après pose : **nicht gemessen** (index
+non posé) ; à remesurer par `seq_scan` de `pg_stat_user_tables` avant/après sur 24 h. Purge : 0 ligne concernée
+aujourd'hui ; seules ≈ 14 % des notifications sont lues (2 676 / 18 680) : la purge des lues pèsera peu, la règle des
+6 mois reste la vraie limite (≈ 66 000 lignes à l'équilibre au rythme de 11 000 / 30 jours).
+
+Bancs : `notif-purge-1216-pglite.test.js` 6/6 (UTC, Europe/Berlin) ; `notifications/**` 85 fichiers / 733 verts.
+
+## Lecture intégrale prouvée (lot 2)
+```
+$ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/registre-lecture.json $(cat docs/fix-1216/perimetre-lot2.txt)
+périmètre : 5 fichiers, 655 lignes ; registre : 21 fichiers
+LECTURE INTÉGRALE PROUVÉE
+```
