@@ -16,6 +16,7 @@ import { messungAn } from "../messung/schalter.js"; import { messungProfil } fro
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
 import { wahrheitAn, nurAbschlussStatus } from "../kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // ligne 12
+import { ketteHistorieAn, historieNachtragen } from "../../../lib/hotfixKetteHistorie1216.js";   // FIX-CHIFFRES 16.12 B1 (AUS : rien)
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");
@@ -244,6 +245,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
 /** La semaine close d'avant, écrite une fois dans l'historique si elle n'y est pas encore (le premier compte qui ouvre). */
 export async function vorwocheSichern(daten, heute, { porten = leitstandPorten() } = {}) {
   if (!daten || !Array.isArray(daten.weeks) || !daten.historie) return null;
+  if (ketteHistorieAn()) return historieNachtragenLeitstand(daten, heute, porten);   // FIX-CHIFFRES 16.12 B1 (hotfix:kette_historie_1216) ; AUS : la ligne suivante, l'écriture d'hier
   const vor = plus(montagVon(heute), -7);
   if ((daten.historie.zeilen || []).some((z) => z && z.montag === vor)) return null;
   const { dayDate, isoDay } = await import("../../../lib/dates.js");
@@ -252,6 +254,21 @@ export async function vorwocheSichern(daten, heute, { porten = leitstandPorten()
   const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(vor, 6), stand: daten.stand, wahr: daten.wahr || null });
   if (!v.gemessen.has(1)) return null;
   return porten.historieSchreiben(vor, wochenZeile(vor, v.kette).glieder);
+}
+
+/** FIX-CHIFFRES 16.12 B1 : les semaines closes de moins de 21 jours, recalculées (même calcul que la ligne d'hier) et
+ *  écrites ou réécrites avec trace (zwilling_kette_woche_korrigieren). Clé AUS : jamais appelée. */
+async function historieNachtragenLeitstand(daten, heute, porten) {
+  const { dayDate, isoDay } = await import("../../../lib/dates.js");
+  const rechnen = (montag) => {
+    const w = daten.weeks.filter((x) => { const m = x && x.monday ? dayDate(x.monday, 0) : null; return m && isoDay(m) === montag; });
+    if (!w.length) return null;
+    const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(montag, 6), stand: daten.stand, wahr: daten.wahr || null });
+    return v.gemessen.has(1) ? wochenZeile(montag, v.kette) : null;
+  };
+  const P = { historieSchreiben: porten.historieSchreiben,
+    historieKorrigieren: porten.historieKorrigieren || ((montag, glieder, grund) => tor("zwilling_kette_woche_korrigieren", { p_montag: montag, p_glieder: glieder, p_grund: grund })) };
+  return historieNachtragen(daten, heute, { rechnen, porten: P });
 }
 
 /** Q11 (13.12.2026) — UNE lecture en vol par (jour, profil). La Lage monte le Leitstand ET ProfilZieleVoll : chacun
