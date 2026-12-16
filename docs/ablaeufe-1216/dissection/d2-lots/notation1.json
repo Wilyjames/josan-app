@@ -1,0 +1,95 @@
+{
+ "lot": "notation1",
+ "fichiers": {
+  "src/modules/notation/antwortIdentitaet.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Garde R33 E3 eigeneAntwortFehler/eigeneAntwortPruefen : si la session est drole « mitarbeiter », compare le nom de la session (verlaufAkteur) aux Stammdaten (sGet STAMMDATEN_KEY importé de lib/lohnsaetze.js, non ouvert — paie) via gleicherName ; refuse de répondre pour un autre Mitarbeiter ; sans profil/nom/Stammdaten le doute ne refuse pas. Aucune écriture, aucun signal, aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/notation/index.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Façade du module : réexporte StellungnahmeBanner, MaStellungnahme (StellungnahmeBereich chargé à la demande depuis App.jsx), useNotation/useMeineStellungnahmen, notationRepository, seedeDemoNotation, NOTATION_KEY et les fonctions pures de logic.js (VORSCHLAG_QUELLEN, schuldStand, darfNoteKorrigieren…). Aucune écriture, aucun niveau d'autonomie lu."
+    ]
+   ]
+  },
+  "src/modules/notation/hooks.js": {
+   "lignes": 110,
+   "tranches": [
+    [
+     1,
+     110,
+     "useNotation : useQuery [notation,uebersicht] → notationRepository.uebersicht (lecture) puis enveloppe aktion() de chaque porte d'écriture (regelnSpeichern, regelnZuruecksetzen, bewertungHinzufuegen, bewertungEinmalig, puenktlichkeitBuchen, puenktlichkeitStornieren, ereignisEntscheiden, stellungnahmeSpeichern/Antworten/Status, schuldEntscheiden, stellungnahmeLoeschen, bewertungLoeschen) avec relecture attendue sous le Schalter notation:relecture_attendue ; useMeineStellungnahmen : lecture étroite meineStellungnahmen pour le téléphone et antworten → stellungnahmeAntworten. Aucune cloche ni niveau lu ici : les gestes sont dans repository.js."
+    ]
+   ]
+  },
+  "src/modules/notation/repository.js": {
+   "lignes": 1256,
+   "tranches": [
+    [
+     1,
+     300,
+     "Backend kv sur state:notation ; notenMonateFrei (verrou mois clos via abschlussRepository.istGeschlossen l.79) ; identifiants de cloche MELDUNG_BITTE/ISSUE/ANTWORT ; bitteUmStellungnahme envoie la cloche stellungnahme_offen à ma:<id> (l.122) ; zieheMeldungenZurueck retire bitte+issue (l.142) ; spure = logEreignis domaene notation (l.165) ; regelnSpeichern écrit regeln (l.236) + Verlauf bewertungsregeln_geaendert, regelnZuruecksetzen motif obligatoire (l.254) ; bewertungHinzufuegen idempotent par id/clientRequestId écrit bewertungEreignisse (l.294). Aucune garde de rôle dans ces méthodes kv (la porte torWache est plus bas)."
+    ],
+    [
+     301,
+     600,
+     "Fin de bewertungHinzufuegen (Verlauf bewertung_hinzugefuegt) ; bewertungEinmalig idempotent quelle+refId (détections automatiques) ; bewertungZuruecknehmen (cascade, verrou mois clos, sSet l.348, Verlauf) ; puenktlichkeitStornieren retire points ET propositions du check-in (sSet l.408) et retire les cloches notenvorschlag (l.427) ; puenktlichkeitBuchen (décision n°20) écrit une PROPOSITION notenVorschlaege (l.480) + Verlauf + cloche notenvorschlag_offen à dispo:einsatzleiter (l.501) — le pointage est l'événement détecté ; faktVorschlagen (Q2 6.V4, sources tankbeleg_fehlt/dokument_verspaetung, sSet l.533, sans cloche) ; ereignisEntscheiden : verrou mois, reprise de l'ancien point, pose par bewertungHinzufuegen, écriture statut (l.600). Aucun niveau d'autonomie lu."
+    ],
+    [
+     601,
+     900,
+     "Fin de ereignisEntscheiden (Verlauf notenvorschlag_entschieden, retrait cloche notenvorschlag l.609) ; stellungnahmeSpeichern : idempotent par clientRequestId, garde schuldfrage/antworten des seuls nommés, retire les malus des dé-nommés sous verrou de mois (sSet l.663), cloche bitteUmStellungnahme à chaque nouveau nommé, retrait des cloches des retirés, Verlauf stellungnahme_erstellt/geaendert ; stellungnahmeAntworten (S65) : réponse rangée dans antworten[maId], statut → erledigt quand plus personne n attendu (unbeantwortetVon), sSet l.787, retrait cloche bitte l.804, cloche stellungnahme_beantwortet à dispo:<erstelltVon|einsatzleiter> l.809 ; meineStellungnahmen lecture étroite ; stellungnahmeStatus offen/erledigt (sSet + retrait cloches l.886)."
+    ],
+    [
+     901,
+     1200,
+     "schuldEntscheiden : garde nommé + motif (schuldEntscheidungFehler), idempotence du second tap, malus verursacherEreignis si verschuldet, verrou mois, sSet l.950, Verlauf schuldfrage_entschieden, retrait bitte + cloche stellungnahme_entschieden à ma:<id> (l.990) ou, au retour à offen, retrait de l issue (l.1008) et nouvelle bitte ; bewertungLoeschen (rôle darfNoteKorrigieren, motif, mois clos l.1047, sSet l.1050) ; stellungnahmeLoeschen (motif, verrou, sSet l.1092, retrait de toutes les cloches l.1100) ; maSperre refuse le compte mitarbeiter ; façade sérialisée seriellesRepository avec torWache(\"notation\") sauf cascades bewertungZuruecknehmen/Einmalig/puenktlichkeitBuchen/Stornieren (l.1177-1179). Seed démo commence. Aucun niveau d autonomie lu."
+    ],
+    [
+     1201,
+     1256,
+     "seedeDemoNotation : écrit un magasin démo (deltas objectifs, une Stellungnahme avec une Schuldfrage tranchée) par sSet l.1235 sans garde (mode démo) ; interrupteurs notation:bitte_zur_karte (cible de la cloche bitte) et notation:bewertet_schliesst (champ bewertet de la lecture étroite), Standard AUS."
+    ]
+   ]
+  },
+  "src/modules/notation/logic.js": {
+   "lignes": 602,
+   "tranches": [
+    [
+     1,
+     300,
+     "Fonctions pures : sources BEWERTUNG_QUELLE, AUTO_QUELLEN (sans puenktlichkeit depuis la décision n°20), VORSCHLAG_QUELLEN [puenktlichkeit], vorschlagEntscheidungFehler (motif obligatoire pour angenommen = seuil humain d aujourd hui), offeneVorschlaege, barème NOTATION_REGELN_STANDARD (deltas, ponctualité bonus/tolérance 5/léger 15, paliers gut 80 mittel 60, sources activables), regelnFehler, deltaFuer, OBJEKTIV_AKTIONEN, noteSumme bornée 0–100, antwortQuote (refus motivé = réponse), noteSichtbar, puenktlichkeitDelta, stellungnahmeFehler. Aucune écriture, aucun niveau d autonomie lu."
+    ],
+    [
+     301,
+     600,
+     "stellungnahmeAntwortFehler, unbeantwortetVon (qui reste attendu), offeneStellungnahmen / stellungnahmenFuerBaustelle / hatOffeneStellungnahme (bandeau planif), verursacherEreignis (malus seulement après verschuldet), SCHULD_STATUS + schuldEntscheidungFehler (motif obligatoire pour verschuldet), schuldStand/offeneSchuldfragen (file de travail de la Disposition), maStellungnahmeHinweise/hinweiseFuerPersonen (« NIVEAU 1 » : le signalement suit l homme à la planification), notationFuerMa, ohneBewertung, NOTATION_KORREKTUR_ROLLEN master/chefin/teamleiter/einsatzleiter et darfNoteKorrigieren via rechtOderStandard(\"sonder.note_korrigieren\") l.549, bewertungKorrekturFehler, bewertungMonat (mois Berlin), regelZahl. Pur, aucune écriture."
+    ],
+    [
+     601,
+     602,
+     "Fin de objektivAnzeige : sous le Schalter notation:objektiv_mit_punkten, ajoute les points objectifs posés à la main au taux live, borné par clamp 0–100 ; lecture pure."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "techniques": [],
+ "lectures": [],
+ "ablaeufe": [],
+ "doutes": [],
+ "bugs": [],
+ "regler_ohne_wirkung": [],
+ "schutz": [],
+ "stufen_befunde": [],
+ "gestes_hors_extracteur": []
+}
