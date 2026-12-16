@@ -1,0 +1,32 @@
+// V2 · L6 · pureté : aucun import supabase (même transitif), aucun réseau, aucun stockage ; aucun écran n'importe le lot (clé AUS = app identique).
+import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { reinheit } from "../../kern/__tests__/reinheit.js";
+
+const V2 = resolve(__dirname, "../..");
+const SRC = resolve(__dirname, "../../../..");
+
+function alleDateien(dir, out = []) {
+  for (const n of readdirSync(dir)) {
+    const p = join(dir, n);
+    if (statSync(p).isDirectory()) { if (n !== "node_modules") alleDateien(p, out); } else if (/\.(js|jsx|mjs)$/.test(n)) out.push(p);
+  }
+  return out;
+}
+
+describe("gedaechtnis · pureté", () => {
+  it("index.js et ses imports restent dans v2, sans supabase ni réseau ni stockage", () => {
+    const r = reinheit(resolve(__dirname, "../index.js"), { erlaubtUnter: V2 });
+    expect(r.verboten).toEqual([]);
+    expect(r.dateien.length).toBeGreaterThan(5);
+  });
+  it("aucun fichier hors de src/modules/v2 n'importe le lot ; le lot ne lit pas la paie", () => {
+    const fremd = alleDateien(SRC).filter((f) => !f.startsWith(V2) && /v2\/gedaechtnis/.test(readFileSync(f, "utf8")));
+    expect(fremd).toEqual([]);
+    for (const f of alleDateien(resolve(__dirname, ".."))) {
+      if (f.includes("__tests__")) continue;
+      expect(readFileSync(f, "utf8")).not.toMatch(/from\s+["'][^"']*(lohn|AbwesenheitenView)/i);
+    }
+  });
+});
