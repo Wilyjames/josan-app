@@ -60,6 +60,7 @@ Branche : `reprise/ablaeufe-katalog-1217`, partie de D2 3e0fdcfe03, avec D4 ea14
 | B2 | Finir D-LOHN dans `docs/ablaeufe-1216/dissection/lohn/` : fusion `zusammenfuehren.mjs` ; contrôle ligne contre contenu des lots 01, 03, 05 et 06 ; enchaînement avec D5 ; banc ; trancher `vorschuss` avec preuve | banc vert |
 | B3 | **Catalogue unique** D1 + D2 + D3 + D4 + D5 + LOHN : un seul fichier, doublons fusionnés, chaque Ablauf avec son événement, ses pas, son signal de fin et sa suite. Ce fichier contient aussi la table « ancien id → nouveau ou périmé » et la liste exacte des anciens Abläufe à **effacer complètement** | banc de cohérence vert |
 | B4 | **Spécification VERNETZUNG**, en lots codables. Elle couvre :<br>① un seul point de lecture du niveau, par Ablauf, par pas et par chaîne, qui remplace les 4 endroits actuels ;<br>② l'héritage le long d'une chaîne ;<br>③ chaque Schutz devient un Regler, avec la valeur d'aujourd'hui par défaut (paie 0, garde-fou 1) ;<br>④ pour chaque « Regler ohne Wirkung », le branchement qui le fait agir ;<br>⑤ pour chaque trou, l'événement qui lance la suite ;<br>⑥ un banc par niveau (1–5) qui prouve l'effet réel ;<br>⑦ l'effacement des anciens Abläufe périmés | document + liste de lots chiffrée |
+| B4b | **Relire D1 en entier** : la preuve D1 ne tient plus sur le code actuel (82 fichiers absents, 11 261 lignes : abwesenheit, bestaetigung, durchfuehrung, ma-* ; App.jsx 3050–3131 et 6746–14248). Compléter D1, réinjecter dans KATALOG.json et VERNETZUNG | après V2, avant les lots V6/V8 qui touchent ces domaines |
 | B5+ | Mise en œuvre VERNETZUNG, lot par lot selon B4, chaque lot sous clé AUS avec son banc ; d'abord hors paie, puis paie (seulement le branchement des déclencheurs, calculs intouchés) | chaque lot VERT → K5 |
 
 ## SESSION C — RATTRAPAGE (ce qui a été perdu ou oublié)
@@ -91,3 +92,16 @@ Branche : une par lot, `reprise/c<n>-<nom>-1217`, partie de la pose à jour.
 ## Suivi
 
 Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait » ajoutée ligne par ligne, SHA vérifié).
+
+## Fait (mis à jour 17.12, 01:20 Berlin)
+
+| Lot | SHA (vérifié ls-remote) | Note |
+|---|---|---|
+| K1 | pose-1216-e 03b1782844 | Planspiel 05e4f300d8 puis d10f0d354b fusionnés ; ablaeufeV2_1216.gen.json régénéré ; build 140, 0 hôte |
+| K2 staging | — | 110000, 110100, 110200, 300000 (+ cron), 400000–400200 appliqués ; 13 clés AN sur staging |
+| K4 | recup-historique-1217 b2c1fb1b57 | FIX-VITESSE, FIX-COHÉRENCE, T-A, T-B extraits |
+| A1 | d10f0d354b | VERT : Planspiel 32/32, sécurité 8/8, O11, UTC + Berlin |
+| B1 | 4591c1f11b | D2 fini ; correction : fall_dossier N'EST PAS périmé |
+| B2 | 845810acf7 | D-LOHN fini ; vorschuss et monatsabschluss_lohn NE SONT PAS périmés |
+| B3 | af80c068cc | KATALOG.json : 700 Abläufe, 763 trous, 14 anciens périmés (liste d'effacement) |
+| B4 | 817e659728 | VERNETZUNG.md : 53 lots, clés AUS …_1217 ; 3 décisions paie → Chefin |
