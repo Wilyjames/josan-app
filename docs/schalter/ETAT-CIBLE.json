@@ -3543,6 +3543,16 @@
    "fiche": "docs/schalter/hotfix-chiffres-regler-1215.md",
    "migration": "20261215121500_chiffres_regler_autopilot_einmal.sql",
    "bemerkung": "15.12 (REPRISE, audit des chiffres « regler ») : garde lue par 20261215121500_chiffres_regler_autopilot_einmal.sql (hotfix_chiffres_regler_1215_an) et par le client (src/lib/hotfixChiffresRegler1215.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Clé absente en prod le 15.12 (lecture seule) ; une bascule par REPRISE = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "concept:signale_v2_1216",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/concept-signale-v2-1216.md",
+   "migration": "20261216300000_signale_v2.sql",
+   "bemerkung": "16.12 (SIGNALE) : garde lue par 20261216300000_signale_v2.sql (signale_v2_an : déclencheur trg_01_signale_v2, digest, tâches fondues) et par le client (src/modules/signale1216/signalPlan.js, anbindung.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Migration écrite, non appliquée ; une bascule par REPRISE = une ligne changée ici."
   }
 ]
 }
