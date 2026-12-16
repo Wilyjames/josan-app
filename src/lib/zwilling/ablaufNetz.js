@@ -26,10 +26,30 @@
 // ============================================================
 import { werktagePlus, istWerktag, folgeLage } from "../../modules/tagesbericht/ablauf.js";
 
-import { NETZ_QUELLEN, KNOTEN, KANTE, VERKNUEPFUNG_ARTEN, netzBauen } from "./netzBasis.js";
-import { katalogKette } from "./katalog.js";   // M9 (01.12) : étape 3, la chaîne exécutante d'un Ablauf (lecture seule)
+import { NETZ_QUELLEN, KNOTEN, KANTE, VERKNUEPFUNG_ARTEN, netzBauen as netzBauenKern } from "./netzBasis.js";   // ADAPT-JUMEAU-2 lot 4 : le noyau reste sans import ; la porte du jumeau est ici
+import { katalogKette } from "./katalog.js"; import { istProfilTraeger, jumeauNetzErgaenzen, jumeauAn } from "./katalogTor.js";   // M9 (01.12) : étape 3, la chaîne exécutante d'un Ablauf (lecture seule)
 
-export { NETZ_QUELLEN, KNOTEN, KANTE, VERKNUEPFUNG_ARTEN, netzBauen };
+export { NETZ_QUELLEN, KNOTEN, KANTE, VERKNUEPFUNG_ARTEN };
+
+/**
+ * ADAPT-JUMEAU-2 lot 4 — le réseau que lit le jumeau (Was wäre, Funktion einstellen, Verteilung, contrôle, simulation).
+ * Clé concept:jumeau_ablaeufe_1216 AUS (défaut) : le noyau tel quel, à l'octet. AN : le noyau sur les sources complétées par
+ * la porte (katalogTor.jumeauNetzErgaenzen : Abläufe du nouveau catalogue, porteur = profil ; signaux SIGNALE sous leur clé),
+ * et chaque pas porté par un profil garde `profil` et `frist_gemessen` (sans Frist : « nicht gemessen », jamais 0 affiché).
+ * `an` (option, pour le banc) : porte `(clé) => bool` ou carte `{ clé: "an" }` ; absent → la carte read_from.
+ */
+export function netzBauen(quellen = {}, { an = undefined, ...opt } = {}) {
+  const tor = an === undefined ? [] : [an];
+  if (!jumeauAn(...tor)) return netzBauenKern(quellen, opt);
+  const q = jumeauNetzErgaenzen(quellen, ...tor);
+  const n = netzBauenKern(q, opt);
+  if (q === quellen || !n.ablaeufe) return n;
+  const extra = new Map(liste(q.ablaeufe).filter((a) => liste(a.schritte).some((s) => istProfilTraeger(s.funktion_id))).map((a) => [a.id, a]));
+  return Object.freeze({ ...n, ablaeufe: n.ablaeufe.map((a) => (extra.has(a.id) ? { ...a, schritte: a.schritte.map((s, i) => {
+    const o = liste(extra.get(a.id).schritte)[i] || {};
+    return istProfilTraeger(s.funktion_id) ? { ...s, profil: text(o.profil), frist_gemessen: o.frist_gemessen !== false } : s;
+  }) } : a)) });
+}
 
 const text = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
@@ -91,13 +111,13 @@ export function netzPruefen(netz) {
 
   if (netz.funktionen && netz.ablaeufe) {
     for (const a of netz.ablaeufe) if (!a.archiviert) for (const s of a.schritte)
-      if (!aktivFn(s.funktion_id)) out.push(befund("schritt_funktion_fehlt", { ablauf: a.id, nr: s.nr, funktion: s.funktion_id }));
+      if (!aktivFn(s.funktion_id) && !istProfilTraeger(s.funktion_id)) out.push(befund("schritt_funktion_fehlt", { ablauf: a.id, nr: s.nr, funktion: s.funktion_id }));
   }
   if (netz.funktionen && netz.signalRegeln) {
     for (const r of netz.signalRegeln) {
-      if (!r.funktion_id || !aktivFn(r.funktion_id)) { out.push(befund("signal_funktion_fehlt", { signal: r.typ, funktion: r.funktion_id })); continue; }
-      if (!r.aufgabe) { out.push(befund("signal_ohne_aufgabe", { signal: r.typ, funktion: r.funktion_id })); continue; }
-      if (netz.aufgaben && !netz.aufgaben.some((a) => !a.archiviert && a.funktion_id === r.funktion_id && a.titel === r.aufgabe))
+      if (!r.funktion_id || (!aktivFn(r.funktion_id) && !istProfilTraeger(r.funktion_id))) { out.push(befund("signal_funktion_fehlt", { signal: r.typ, funktion: r.funktion_id })); continue; }
+      if (!r.aufgabe && !istProfilTraeger(r.funktion_id)) { out.push(befund("signal_ohne_aufgabe", { signal: r.typ, funktion: r.funktion_id })); continue; }
+      if (netz.aufgaben && !istProfilTraeger(r.funktion_id) && !netz.aufgaben.some((a) => !a.archiviert && a.funktion_id === r.funktion_id && a.titel === r.aufgabe))
         out.push(befund("signal_aufgabe_fehlt", { signal: r.typ, funktion: r.funktion_id, aufgabe: r.aufgabe }));
     }
   }
