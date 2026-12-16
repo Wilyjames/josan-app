@@ -51,3 +51,16 @@ ellipse dans `.ps1215`, aucune erreur de page.
 
 Sonde (5 questions × 1440/390) : aucun fond clair hors boutons principaux, aucun texte sombre sur la nuit, aucun nom de
 fichier / clé / « undefined » / « NaN » à l'écran.
+
+## Fin (16.12.)
+Lots livrés : 1 `cf61f13275`, 2 `ab868d3045`, 3 `61df8c9dca`, 4 `0d90cde67f` (en prod via reprise/pose-1216-a). Tout le style tient
+dans `FINITION_CSS` (host/PlanspielTor.jsx) + l'attribut `data-reiter` ; `planspiel.gen.js`, `lesen/**`, `spaet.js`, `appDaten.jsx`,
+`quellen*`, App.jsx, paie : non touchés.
+
+Bancs `src/modules/planspiel1215` :
+- UTC, lots 1–3 : 369 passed / 1 skipped, EXIT 0 ; `planspiel-1215.test.jsx` 13/13 en UTC et Berlin après le lot 4 ;
+- `planspiel-1215-sicherheit.test.js` sur `0d90cde67f` (lots 1–4, sans fusion), Berlin : 8/8 ;
+- après fusion de reprise/pose-1216-a (ABL lot 1, `lesen/**`) : 1 rouge en UTC ET Berlin — « chefin : aucun motif interdit »
+  (`sakra-vor-ort @ prof.sakra:was`, `uebungswelt @ as.Z23:was`). Contenu, hors du design : à ABL / PLANSPIEL-INHALT.
+
+Build (adresses factices) : 139 assets (MAX_ASSETS 140).
