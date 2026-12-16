@@ -193,6 +193,15 @@
     if (f === "wenn") return ["Was wäre, wenn?", "Aus der App", wennListe()];
     return null;   // « Einstellen » : les réglages (valeurs lues seulement, cf. p2-motor), via les gestes existants
   }
+  // KORREKTUR 16.12 (INHALT) : la couleur des gares, la voie et l'anneau du goulot = la chaîne du Leitstand lue (O3), jamais
+  // l'Übungswelt. Gare non mesurée (ou Regelkreis non lu) → grise ; pas de goulot mesuré → pas d'anneau rouge.
+  PL.appKette = () => {
+    const A = APP(); if (!A) return null;
+    const e = (A.lesen && A.lesen.regelkreis && A.lesen.regelkreis.eintraege) || [], eng = e.find((x) => x.id === "rk.engpass");
+    const glieder = [1, 2, 3, 4, 5, 6, 7].map((n) => { const x = e.find((y) => y.id === `rk.ist.glied.${n}`), ist = x && x.gemessen && typeof x.istStd === "number" ? x.istStd : null;
+      return { nr: n, gemessen: ist != null, ist, verlust: x && typeof x.verlust === "number" ? x.verlust : 0 }; });
+    return { engpass: eng && eng.gemessen && Number.isFinite(eng.nr) ? eng.nr : null, glieder };
+  };
   PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();

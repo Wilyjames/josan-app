@@ -182,7 +182,7 @@ function regelkreisTeil(q, ctx, out) {
     const kw = txt(q.ketteKw), inKw = kw ? ` (${kw})` : "";
     // KORREKTUR 16.12 (audit 1 B2) : le goulot du Leitstand — sous la clé Q1, celui qui est le plus loin sous son Soll (engpassLuecke)
     const nachSoll = "engpassLuecke" in kette;
-    out.eintraege.push({ id: "rk.engpass", bereich: "regelkreis", titel: "Engpass", wert: eng == null ? NICHT_GEMESSEN : gliedName(eng), gemessen: eng != null, quelle: "leitstandRechnen (Leitstand)",
+    out.eintraege.push({ id: "rk.engpass", nr: eng, bereich: "regelkreis", titel: "Engpass", wert: eng == null ? NICHT_GEMESSEN : gliedName(eng), gemessen: eng != null, quelle: "leitstandRechnen (Leitstand)",
       text: eng == null ? `Engpass: ${NICHT_GEMESSEN}.` : nachSoll ? `„${gliedName(eng)}“ liegt${inKw} am weitesten unter seinem Ziel.` : `„${gliedName(eng)}“ bremst die Kette${inKw} am stärksten.` });
     if (eng == null) out.nichtGemessen.push({ id: "rk.engpass", text: `Engpass: ${NICHT_GEMESSEN}`, grund: "kein Engpass gemessen" });
     for (const g of liste(kette.glieder)) {
@@ -192,7 +192,7 @@ function regelkreisTeil(q, ctx, out) {
       const ist = g.gemessen === true ? (offen ? zahl(g.ist) : zahl(g.wirksam) != null ? zahl(g.wirksam) : zahl(g.stunden)) : null;
       const geschaetzt = ist != null && g.geschaetzt === true;
       const nach = [offen ? `${stdText(offen)} noch offen` : "", geschaetzt ? "geschätzt" : ""].filter(Boolean).join(" · ");
-      out.eintraege.push({ id: `rk.ist.glied.${n}`, bereich: "regelkreis", titel: `Ist · ${gliedName(n)}`, wert: stdText(ist), gemessen: ist != null, quelle: "leitstandRechnen (Leitstand)",
+      out.eintraege.push({ id: `rk.ist.glied.${n}`, bereich: "regelkreis", titel: `Ist · ${gliedName(n)}`, wert: stdText(ist), gemessen: ist != null, nr: n, istStd: ist, verlust: zahl(g.verlust), quelle: "leitstandRechnen (Leitstand)",
         offen: ist != null && offen ? stdText(offen) : null, geschaetzt, kw: kw || null,
         text: ist == null ? `„${gliedName(n)}“: ${NICHT_GEMESSEN}.` : `„${gliedName(n)}“${inKw}: ${stdText(ist)}${offen ? " erfasst" : ""}${nach ? ` · ${nach}` : ""}.` });
       if (ist == null) out.nichtGemessen.push({ id: `rk.ist.glied.${n}`, text: `Ist „${gliedName(n)}“: ${NICHT_GEMESSEN}`, grund: "Glied ohne Messung" });
