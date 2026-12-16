@@ -785,6 +785,61 @@
      "gedaechtnisSpeicher : serverLesen (josan_gedaechtnis_lesen), ÉCRIT rpc josan_gedaechtnis_schreiben l.141, base locale l.149, copie locale l.150 ; erbeUebernehmen l.175/177 ; setItem l.199 (vider l'historique → p_leeren). Stockage d'historique/favoris/veilles de l'assistant (technique)."
     ]
    ]
+  },
+  "src/modules/smart/dossierRepository.js": {
+   "lignes": 299,
+   "tranches": [
+    [
+     1,
+     98,
+     "Magasin state:dossiers ; droit jugé avant d'écrire (istProfil, sinon zugriffVerweigert l.63) ; melde → notificationsRepository.sende l.72 (best-effort) ; spure → Verlauf domaine dossier ; besitzerMelden l.92 cloche dossier_entschieden au responsable du fait."
+    ],
+    [
+     99,
+     146,
+     "anlegen l.108 : ÉCRITURE sSet l.114 (constat seul) ou l.117 + Verlauf dossier_angelegt ; abgleichen l.125 : constat automatique de la file, ÉCRITURE sSet l.132, Verlauf par événement (fakt_geaendert, loesung_festgestellt, fakt_wieder_da, aufschub_abgelaufen, entschieden) au nom de Josan."
+    ],
+    [
+     147,
+     199,
+     "aufschieben : grund exigé, ÉCRITURE sSet l.164 puis porte koordinationRepository.entscheidungVertagen l.166, retour arrière sSet(alt) l.168 si refus ; entscheiden : entscheidungSchliessen l.186 si erledigen, ÉCRITURE sSet l.190, cloche au responsable si non fermé l.195."
+    ],
+    [
+     200,
+     257,
+     "loesungBestaetigen : ÉCRITURE sSet l.208 + cloche « Dossier erledigt » l.212 ; wiederOeffnen : grund exigé, entscheidungZuruecknehmen l.231 ou entscheidungAufschubZuruecknehmen l.233, cloche « Dossier wieder geöffnet » à celui qui avait clos l.245, ÉCRITURE sSet l.252."
+    ],
+    [
+     258,
+     299,
+     "weitergeben : cloche dossier_weitergegeben l.267 d'abord, ÉCRITURE sSet l.273 ; ketteVermerken : ÉCRITURE sSet l.289 sauf rejeu ; seriellesRepository gardé par torWache('dossier') l.297 (abgleichen still) ; import zeilenTuer l.299."
+    ]
+   ]
+  },
+  "src/modules/smart/components/DossierSchirm.jsx": {
+   "lignes": 576,
+   "tranches": [
+    [
+     1,
+     181,
+     "Page du dossier : sections repliables (clé = leer), Ungelesen, Zustand (stand, Lösung festgestellt, aufgeschoben bis, erledigt) ; mots des gestes et questions de confirmation."
+    ],
+    [
+     182,
+     300,
+     "Gesten : un clic ouvre la question, seul « Ja » l.253 écrit via onGeste(offen, args+version) l.209 → App.jsx:4930 dossierGeste → smartDossiers.entscheiden/aufschieben/loesungBestaetigen/wiederOeffnen/weitergeben/ketteVermerken ; motif/date/destinataire exigés ; Entscheidungen listées."
+    ],
+    [
+     301,
+     551,
+     "DossierSchirm : non lu / clos, garde de lien (smart:dossier_link_sicht), tête du fait, Ursprung, Folgen, Kette, Beteiligte, Abschluss (« se ferme sur un fait »), Aufschub, Verlauf, VerbundenKnopf. Aucune écriture hors des gestes."
+    ],
+    [
+     552,
+     576,
+     "dossierLinkGesperrt (clé smart:dossier_link_sicht, dossierSichtbar) et DossierGesperrt. Garde d'affichage."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -2029,6 +2084,342 @@
     }
    ],
    "doutes": "Motif exigé à la porte (l.119)."
+  },
+  {
+   "id": "smart.dossierAnlegen",
+   "titre_de": "Dossier zu einem Fakt anlegen",
+   "appels": [
+    "src/legacy/App.jsx:4902",
+    "src/modules/smart/hooks.js:85",
+    "src/modules/smart/dossierRepository.js:114",
+    "src/modules/smart/dossierRepository.js:117"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dossiers"
+    }
+   ],
+   "ecran": "Lage / bande Josan › « Dossier öffnen » (effet App.jsx:4891)",
+   "bouton": "Dossier öffnen",
+   "declencheur": "clic",
+   "suivants": [
+    "smart.dossierEntscheiden",
+    "smart.dossierAufschieben",
+    "smart.dossierWeitergeben"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1695 (dossier : tous sauf qm) ; garde src/modules/smart/dossierRepository.js:297",
+   "peutAussi": [
+    "teamleiter",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/smart/dossierRepository.js:118",
+     "quoi": "dossier_angelegt",
+     "devrait": false
+    }
+   ],
+   "doutes": "L'écriture part de l'effet qui suit la navigation vers un fait (idempotent)."
+  },
+  {
+   "id": "smart.dossierAbgleichen",
+   "titre_de": "Dossiers mit der Warteschlange abgleichen",
+   "appels": [
+    "src/legacy/App.jsx:4915",
+    "src/modules/smart/hooks.js:86",
+    "src/modules/smart/dossierRepository.js:132"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dossiers (constats)"
+    }
+   ],
+   "ecran": "Coque (effet App.jsx:4908)",
+   "bouton": null,
+   "declencheur": "événement:la file change (menueWelt)",
+   "suivants": [
+    "smart.dossierLoesungBestaetigen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/smart/dossierRepository.js:297 (torWache dossier, still : sauté sans droit)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/smart/dossierRepository.js:139",
+     "quoi": "dossier_loesung_festgestellt (et 4 autres constats)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/smart/dossierRepository.js:141",
+     "quoi": "aucune cloche quand un report expire ou qu'une solution est constatée",
+     "devrait": true
+    }
+   ],
+   "doutes": "Seuls les dossiers du profil se persistent (nurProfil)."
+  },
+  {
+   "id": "smart.dossierAufschieben",
+   "titre_de": "Dossier aufschieben",
+   "appels": [
+    "src/modules/smart/components/DossierSchirm.jsx:253",
+    "src/modules/smart/components/DossierSchirm.jsx:209",
+    "src/legacy/App.jsx:4934",
+    "src/modules/smart/hooks.js:87",
+    "src/modules/smart/dossierRepository.js:164",
+    "src/modules/smart/dossierRepository.js:166",
+    "src/modules/smart/dossierRepository.js:168"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dossiers"
+    },
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.entscheidungVertagen (state:koordination)"
+    }
+   ],
+   "ecran": "DossierSchirm › Aufschieben",
+   "bouton": "Ja, aufschieben",
+   "declencheur": "clic",
+   "suivants": [
+    "smart.dossierAbgleichen",
+    "smart.dossierWiederOeffnen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/smart/dossierRepository.js:297 (torWache dossier) ; src/lib/roles.js:1695",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/smart/dossierRepository.js:169",
+     "quoi": "dossier_aufgeschoben",
+     "devrait": false
+    }
+   ],
+   "doutes": "Retour arrière sSet(alt) si la porte Koordination refuse."
+  },
+  {
+   "id": "smart.dossierEntscheiden",
+   "titre_de": "Im Dossier entscheiden",
+   "appels": [
+    "src/legacy/App.jsx:4933",
+    "src/modules/smart/hooks.js:88",
+    "src/modules/smart/dossierRepository.js:186",
+    "src/modules/smart/dossierRepository.js:190",
+    "src/modules/smart/dossierRepository.js:72"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dossiers"
+    },
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.entscheidungSchliessen"
+    }
+   ],
+   "ecran": "DossierSchirm › Entscheiden",
+   "bouton": "Ja, Entscheidung festhalten",
+   "declencheur": "clic",
+   "suivants": [
+    "smart.dossierWiederOeffnen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/smart/dossierRepository.js:297 ; src/lib/roles.js:1695",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/smart/dossierRepository.js:195",
+     "quoi": "dossier_entschieden au besitzer (décision sans clôture)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/smart/dossierRepository.js:191",
+     "quoi": "dossier_entschieden",
+     "devrait": false
+    }
+   ],
+   "doutes": "Clôture : le responsable est prévenu par la Koordination."
+  },
+  {
+   "id": "smart.dossierLoesungBestaetigen",
+   "titre_de": "Lösung des Dossiers bestätigen",
+   "appels": [
+    "src/legacy/App.jsx:4935",
+    "src/modules/smart/hooks.js:89",
+    "src/modules/smart/dossierRepository.js:208"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dossiers (erledigt, art loesung)"
+    }
+   ],
+   "ecran": "DossierSchirm › Lösung bestätigen",
+   "bouton": "Ja, Lösung bestätigen",
+   "declencheur": "clic",
+   "suivants": [
+    "smart.dossierWiederOeffnen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/smart/dossierRepository.js:297 ; src/lib/roles.js:1695",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/smart/dossierRepository.js:212",
+     "quoi": "dossier_entschieden « Dossier erledigt »",
+     "devrait": false
+    }
+   ],
+   "doutes": "La solution est constatée seule (abgleichen) ; seule la confirmation est humaine."
+  },
+  {
+   "id": "smart.dossierWiederOeffnen",
+   "titre_de": "Dossier wieder öffnen",
+   "appels": [
+    "src/legacy/App.jsx:4936",
+    "src/modules/smart/hooks.js:90",
+    "src/modules/smart/dossierRepository.js:231",
+    "src/modules/smart/dossierRepository.js:233",
+    "src/modules/smart/dossierRepository.js:252"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dossiers"
+    },
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.entscheidungZuruecknehmen / entscheidungAufschubZuruecknehmen"
+    }
+   ],
+   "ecran": "DossierSchirm › Wieder öffnen",
+   "bouton": "Ja, wieder öffnen",
+   "declencheur": "clic",
+   "suivants": [
+    "smart.dossierEntscheiden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/smart/dossierRepository.js:297 ; src/lib/roles.js:1695",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/smart/dossierRepository.js:245",
+     "quoi": "dossier_weitergegeben « Dossier wieder geöffnet » à celui qui avait clos",
+     "devrait": false
+    }
+   ],
+   "doutes": "Retour arrière des gestes entscheiden/aufschieben."
+  },
+  {
+   "id": "smart.dossierWeitergeben",
+   "titre_de": "Dossier weitergeben",
+   "appels": [
+    "src/legacy/App.jsx:4937",
+    "src/modules/smart/hooks.js:91",
+    "src/modules/smart/dossierRepository.js:267",
+    "src/modules/smart/dossierRepository.js:273"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dossiers (relais)"
+    },
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sende"
+    }
+   ],
+   "ecran": "DossierSchirm › Weitergeben",
+   "bouton": "Ja, weitergeben",
+   "declencheur": "clic",
+   "suivants": [
+    "smart.dossierEntscheiden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/smart/dossierRepository.js:297 ; src/lib/roles.js:1695",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/smart/dossierRepository.js:267",
+     "quoi": "dossier_weitergegeben dossier-relais:<id>:v<n>",
+     "devrait": false
+    }
+   ],
+   "doutes": "La cloche part d'abord ; sans elle rien n'est noté."
+  },
+  {
+   "id": "smart.dossierKetteVermerken",
+   "titre_de": "Kette aus dem Dossier öffnen",
+   "appels": [
+    "src/legacy/App.jsx:4939",
+    "src/modules/smart/hooks.js:92",
+    "src/modules/smart/dossierRepository.js:289"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dossiers (kette notée)"
+    }
+   ],
+   "ecran": "DossierSchirm › Kette öffnen",
+   "bouton": "Ja, zur Kette",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/smart/dossierRepository.js:297 ; src/lib/roles.js:1695",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/smart/dossierRepository.js:290",
+     "quoi": "dossier_kette_geoeffnet",
+     "devrait": false
+    }
+   ],
+   "doutes": "Puis navigation vers l'écran du fait (App.jsx:4942)."
   }
  ],
  "ablaeufe": [
@@ -3103,6 +3494,12 @@
     "src/modules/smart/hooks.js:30"
    ],
    "raison": "vorschlagen : écriture définie mais sans appelant dans l'app (seulement le jeu de démo src/lib/demo/smart.demodata.js:185) ; aucun bouton ne propose un mot"
+  },
+  {
+   "appels": [
+    "src/modules/smart/dossierRepository.js:159"
+   ],
+   "raison": "commentaire qui cite sSet(DOSSIER_KEY)"
   }
  ],
  "doutes": [],
@@ -3184,6 +3581,10 @@
   {
    "ort": "src/modules/audit/parcours.js:239",
    "raison": "register.massnahmeHinzufuegen — dépôt injecté en paramètre"
+  },
+  {
+   "ort": "src/modules/smart/components/DossierSchirm.jsx:209",
+   "raison": "onGeste(offen, …) → dossierGeste (App.jsx:4930) : chemin d'écriture par callback, invisible au grep"
   }
  ],
  "regler_ohne_wirkung": [

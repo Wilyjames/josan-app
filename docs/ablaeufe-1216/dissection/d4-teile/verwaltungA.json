@@ -2465,7 +2465,2067 @@
    "doutes": ""
   }
  ],
- "ablaeufe": [],
+ "ablaeufe": [
+  {
+   "id": "D4.verwaltung.dokumentAblauf",
+   "titre_de": "Ablauf eines Nachweises: Melden, Anfordern, Erneuern, Kontrollieren",
+   "ereignis": {
+    "art": "frist",
+    "quoi": "maDokumente.ablaufAm franchit un palier de warnungTage (J-30/J-7/abgelaufen)",
+    "ou": "src/modules/verwaltung/logic.js:125"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3066 (effet à l'ouverture de la Verwaltung) ; src/legacy/App.jsx:1425 (au démarrage) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:239 (useNachweisEreignisse → nachweis_ablauf)",
+    "brancher": "un cron serveur sur maDokumente.ablauf_am (aujourd'hui la passe n'existe que si une session Dispo qui écrit meldungen s'ouvre)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "dokument_ablauf",
+     "ou": "src/modules/verwaltung/ablaufPrioritaet.js:43",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "dokument-angefordert",
+     "ou": "src/modules/verwaltung/anforderungGlocke.js:38",
+     "soll": false
+    },
+    {
+     "art": "event",
+     "typ": "nachweis_ablauf (zwilling_ereignis_melden)",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:239",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "dokument_freigegeben",
+     "ou": "src/modules/verwaltung/freigabeMelden.js:30",
+     "soll": false
+    }
+   ],
+   "endSignal": "maDokumente.pruefung.status = geprueft (vw.dokumentPruefen src/modules/verwaltung/components/VerwaltungBereich.jsx:1212) → maPlanbar rend la personne planbar (src/modules/verwaltung/logic.js:288)",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 (seul lecteur du domaine verw)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine verw) pour chaque pas ; seul le pas « anfordern » lit le niveau ; la suite chez le MA (dépôt) n'a pas de niveau",
+   "schutz": [
+    {
+     "ou": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+     "plafond": "agit seul seulement à ≥ 4",
+     "quoi": "demande automatique de pièce"
+    }
+   ],
+   "trous": [
+    "Pas de cron : sans session Dispo qui écrit meldungen, aucune cloche d'échéance ne part — brancher un job serveur sur ablauf_am.",
+    "La demande automatique ne tourne que dans un navigateur ouvert sur l'écran Dokumente (useEffect) — la déplacer côté serveur (autopilot_darf('verw',4)).",
+    "Le dépôt du MA (Profil) n'appelle pas nachweisUebernehmen : la reprise reste manuelle — brancher la reprise sur l'événement de dépôt.",
+    "dokumentPruefen n'a aucun niveau : brancher autopilotDarf('verw',3/4) sur les pièces sans écart."
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Mitarbeiter › Profil : dépôt du Nachweis (qualis) — hors lot",
+    "Einsatzleitung › Wochenplan : la personne redevient planbar (maPlanbar) — hors lot",
+    "Paie : porte maPlanbarFuerEinsaetze (src/modules/verwaltung/logic.js:353) lue par la libération du salaire — Lohn — à disséquer après décision de la Chefin"
+   ],
+   "alt": [
+    "nachweis_ablauf",
+    "fuehrerschein_kontrolle"
+   ],
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "verwaltung.dokumentAblaufMelden",
+     "profil": "verwaltung",
+     "ecran": "Dokumente & Scheine (src/modules/verwaltung/components/VerwaltungBereich.jsx:3066)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068 (effet au chargement de la Verwaltung) ; src/legacy/App.jsx:1428 (ablaufAmBootMelden au démarrage d'une session qui écrit meldungen)",
+     "stufen": {
+      "1": "cloche dokument_ablauf au bureau et au porteur à chaque palier",
+      "2": "même cloche + Vorschau des Schichten touchées",
+      "3": "même cloche ; la demande au porteur est préparée",
+      "4": "cloche envoyée seule (c'est déjà le cas), dédoublonnée par id de palier",
+      "5": "apprendre les paliers utiles par type (délai réel de renouvellement)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/ablaufPrioritaet.js:43",
+      "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:414",
+      "3": "Regler ohne Wirkung — nicht gelesen : le Ja n'existe pas pour une cloche ; brancher la préparation de dokumentAnfordern au palier J-30",
+      "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     },
+     "frist": "paliers warnungTage (défaut J-30, J-7, abgelaufen) — src/modules/verwaltung/logic.js:125"
+    },
+    {
+     "geste": "verwaltung.dokumentAnfordern",
+     "profil": "verwaltung",
+     "ecran": "Radars / Unterlagenkasten (src/modules/verwaltung/components/VerwaltungBereich.jsx:174)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "laeuftAbListe/nichtPlanbar (src/modules/verwaltung/logic.js:543, :461) et Vorschau dossiers (src/modules/verwaltung/components/VerwaltungBereich.jsx:233)",
+      "schwelle": "palier franchi (warnStufe) ou motif de blocage avec typId, porteur connu, pas de demande identique déjà posée",
+      "sichtbar": "cloche dokument-angefordert chez le MA, ligne de Verlauf « automatisch », bouton Anfordern reste visible",
+      "zurueck": "fehlt : aucune porte de retrait de la demande ; seule la pièce enregistrée la solde (src/modules/verwaltung/anforderungGlocke.js:50, clé AUS)"
+     },
+     "stufen": {
+      "1": "signaler la pièce manquante/échue (radar)",
+      "2": "proposer « Dokument anfordern » sur la ligne du radar",
+      "3": "le bouton prépare la demande, envoi après « Anforderung senden »",
+      "4": "demande envoyée seule dès autopilotDarf('verw',4), une fois par (personne, type) et par session",
+      "5": "apprendre quels types sont renouvelés sans relance"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:296",
+      "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
+      "3": "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
+      "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.nachweisUebernehmen",
+     "profil": "verwaltung",
+     "ecran": "Unterlagenkasten › Eingereichte Nachweise (src/modules/verwaltung/components/VerwaltungBereich.jsx:1355)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "qualis du MA sans ausDokument (src/modules/verwaltung/BefaehigungFelder.jsx:35)",
+      "schwelle": "Nachweis déposé par le MA avec type reconnu par son nom",
+      "sichtbar": "la pièce entre « noch nicht kontrolliert » au dossier, liste Eingereichte Nachweise",
+      "zurueck": "fehlt : pas de geste d'annulation de la reprise (seul dokumentLoeschen)"
+     },
+     "stufen": {
+      "1": "signaler le Nachweis déposé",
+      "2": "proposer « übernehmen »",
+      "3": "reprendre après Ja",
+      "4": "reprendre seul tout Nachweis déposé (reste à contrôler)",
+      "5": "apprendre le type d'après le nom déposé"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/BefaehigungFelder.jsx:45",
+      "2": "src/modules/verwaltung/BefaehigungFelder.jsx:50",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentPruefen",
+     "profil": "verwaltung",
+     "ecran": "Unterlagenkasten › Kontrolle (src/modules/verwaltung/components/VerwaltungBereich.jsx:1386)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "dokumentPruefung (src/modules/verwaltung/logic.js:159), dates et type de la pièce",
+      "schwelle": "pièce neuve/renouvelée avec fichier, dates cohérentes (dokumentFehler logic.js:673) ; « unklar/ungültig » reste humain (motif)",
+      "sichtbar": "pastille geprüft + Verlauf, cloche dokument_freigegeben à Einsatzleitung et Lohn (clé)",
+      "zurueck": "le contrôle se re-signe (unklar/ungültig) : nouvel appel dokumentPruefen, pas de retour dédié"
+     },
+     "stufen": {
+      "1": "signaler les pièces « noch nicht kontrolliert »",
+      "2": "proposer « ✓ geprüft »",
+      "3": "marquer geprüft après Ja",
+      "4": "marquer geprüft seul les pièces sans écart (date, type, fichier), délai d'opposition 24 h",
+      "5": "apprendre des contrôles passés quels types passent sans écart"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1387",
+      "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1397",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.dokumentRegister",
+   "titre_de": "Dokumenttypen-Register und Plansperre pflegen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "écran Register / Plansperre je Funktion ; montage de l'onglet Dokumente",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:244"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:244",
+    "brancher": "rien à détecter pour la pflege manuelle ; détecter un Nachweis déposé sans type pour proposer le type"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dokumenttyp_* (porte repository, lot B)",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "Pflicht/Plansperre changée → avis Einsatzleitung",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
+     "soll": true
+    }
+   ],
+   "endSignal": null,
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre (pflege manuelle) ; la règle changée agit sur maPlanbar sans signal",
+   "schutz": [],
+   "trous": [
+    "Changer Pflicht ou une case de Plansperre bloque des personnes sans prévenir l'Einsatzleitung — émettre une cloche dispo:einsatzleiter avec la liste neuGesperrt.",
+    "Aucun niveau n'est lu sur ces gestes (Regler ohne Wirkung)."
+   ],
+   "weiter": [
+    "D4.verwaltung.dokumentAblauf"
+   ],
+   "weiter_extern": [
+    "Wochenplan : maPlanbar/darfEingeplantWerden lit la règle — hors lot"
+   ],
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "verwaltung.standardTypenSicherstellen",
+     "profil": "verwaltung",
+     "ecran": "Dokumente (montage src/modules/verwaltung/components/VerwaltungBereich.jsx:244)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:246 (effet de montage, pflegeErlaubt)",
+     "stufen": {
+      "1": "rien à signaler (idempotent)",
+      "2": "—",
+      "3": "—",
+      "4": "pose seule les types standard",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : geste de montage qui tourne quel que soit le niveau (non lu)",
+      "2": "Regler ohne Wirkung — nicht gelesen : idem",
+      "3": "Regler ohne Wirkung — nicht gelesen : idem",
+      "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypenDublettenZusammenfuehren",
+     "profil": "verwaltung",
+     "ecran": "Dokumente (montage src/modules/verwaltung/components/VerwaltungBereich.jsx:244)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:247 (après standardTypenSicherstellen)",
+     "stufen": {
+      "1": "signaler les doublons fusionnés (montageMelden)",
+      "2": "proposer la fusion",
+      "3": "fusionner après Ja",
+      "4": "fusionne seul au montage",
+      "5": "apprendre les synonymes de types"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:248",
+      "2": "Regler ohne Wirkung — nicht gelesen : la fusion tourne sans proposition quel que soit le niveau",
+      "3": "Regler ohne Wirkung — nicht gelesen : idem",
+      "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypSpeichern",
+     "profil": "verwaltung",
+     "ecran": "Register (src/modules/verwaltung/components/VerwaltungBereich.jsx:746)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "qualis déposées et dokumentTypen (src/modules/verwaltung/logic.js:681)",
+      "schwelle": "nom de Nachweis sans type existant (dokumentTypFehler)",
+      "sichtbar": "nouvelle ligne au registre + Verlauf",
+      "zurueck": "corbeille dokumentTypLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:740)"
+     },
+     "stufen": {
+      "1": "signaler un type sans paliers ni fonction",
+      "2": "proposer un type pour un Nachweis déposé inconnu",
+      "3": "créer après Ja",
+      "4": "créer seul le type d'un Nachweis déposé (nachweisTypId), sans Pflicht",
+      "5": "apprendre les fonctions conditionnées"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypPflichtUmschalten",
+     "profil": "verwaltung",
+     "ecran": "Register › Pflicht (src/modules/verwaltung/components/VerwaltungBereich.jsx:891)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "dokumentTypen.pflicht, nichtPlanbar avant/après (src/modules/verwaltung/logic.js:461)",
+      "schwelle": "décision de règle de la maison, jamais sans Ja",
+      "sichtbar": "pastille ⚠ Pflicht, Verlauf",
+      "zurueck": "re-bascule (src/modules/verwaltung/components/VerwaltungBereich.jsx:710)"
+     },
+     "stufen": {
+      "1": "signaler l'effet (personnes bloquées) avant bascule",
+      "2": "proposer la bascule",
+      "3": "basculer après Ja",
+      "4": "jamais seul : change la planbarkeit de tous (plafond 3 proposé)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.plansperreZelleSetzen",
+     "profil": "verwaltung",
+     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:95)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:70)",
+      "schwelle": "neuGesperrt.length > 0 → question obligatoire",
+      "sichtbar": "« Sperre verschärfen? » + toast",
+      "zurueck": "remettre la case (même écran)"
+     },
+     "stufen": {
+      "1": "dire combien de personnes deviennent bloquées",
+      "2": "proposer la case",
+      "3": "poser après « Sperre setzen »",
+      "4": "jamais seul (règle de planification)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:125",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypLoeschen",
+     "profil": "verwaltung",
+     "ecran": "Register (src/modules/verwaltung/components/VerwaltungBereich.jsx:900)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "porteurs actifs du type (src/modules/verwaltung/components/VerwaltungBereich.jsx:723)",
+      "schwelle": "0 porteur et type non Pflicht",
+      "sichtbar": "corbeille Dokumenttypen",
+      "zurueck": "dokumentTypWiederherstellen (src/modules/verwaltung/components/VerwaltungBereich.jsx:936)"
+     },
+     "stufen": {
+      "1": "signaler un type sans porteur",
+      "2": "proposer la corbeille",
+      "3": "corbeille après Ja + motif",
+      "4": "jamais seul (motif obligatoire)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "Papierkorb Dokumenttypen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "dokumentTypenPapierkorb",
+      "schwelle": "motif humain obligatoire",
+      "sichtbar": "Verlauf",
+      "zurueck": "dokumentTypLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:740)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "proposer le retour",
+      "3": "retour après motif",
+      "4": "jamais seul (motif)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypEndgueltigLoeschen",
+     "profil": "verwaltung",
+     "ecran": "Papierkorb Dokumenttypen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "dokumentTypenPapierkorb (deletedAt)",
+      "schwelle": "irréversible : toujours humain",
+      "sichtbar": "Verlauf",
+      "zurueck": "fehlt (purge définitive)"
+     },
+     "stufen": {
+      "1": "signaler l'âge en corbeille",
+      "2": "proposer la purge",
+      "3": "purge après motif",
+      "4": "jamais seul (irréversible)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.personalakteDokument",
+   "titre_de": "Dokumente der Personalakte erfassen, entfernen, wiederherstellen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Unterlagenkasten d'un MA (pièce reçue hors app, retrait, purge)",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1323"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "la réception d'une pièce hors app n'est pas détectable ; brancher le dépôt MA (qualis) et la PflichtenDeckung comme déclencheurs"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "retrait dokument-angefordert (clé)",
+     "ou": "src/modules/verwaltung/anforderungGlocke.js:53",
+     "soll": false
+    }
+   ],
+   "endSignal": "maDokumente écrit (vw.dokumentSpeichern src/modules/verwaltung/components/VerwaltungBereich.jsx:1145) → passe d'échéance et contrôle (D4.verwaltung.dokumentAblauf)",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine verw), non lu",
+   "schutz": [],
+   "trous": [
+    "Aucun niveau lu sur ces gestes.",
+    "La saisie n'enchaîne pas le contrôle : brancher dokumentPruefen proposé juste après dokumentSpeichern."
+   ],
+   "weiter": [
+    "D4.verwaltung.dokumentAblauf"
+   ],
+   "weiter_extern": [],
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "verwaltung.personalakteTrennen",
+     "profil": "verwaltung",
+     "ecran": "Dokumente (montage src/modules/verwaltung/components/VerwaltungBereich.jsx:252)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:252 (montage, pflegeErlaubt)",
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "—",
+      "4": "sépare seul (idempotent)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : tourne quel que soit le niveau",
+      "2": "Regler ohne Wirkung — nicht gelesen : idem",
+      "3": "Regler ohne Wirkung — nicht gelesen : idem",
+      "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentSpeichern",
+     "profil": "verwaltung",
+     "ecran": "Unterlagenkasten (src/modules/verwaltung/components/VerwaltungBereich.jsx:1323)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "PflichtenDeckung (nachweisVerlangt) et Nachweis déposé",
+      "schwelle": "fichier et dates présents",
+      "sichtbar": "pièce « noch nicht kontrolliert »",
+      "zurueck": "dokumentLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1174)"
+     },
+     "stufen": {
+      "1": "signaler pièce attendue (PflichtenDeckung)",
+      "2": "ouvrir le formulaire sur le type attendu",
+      "3": "enregistrer après Speichern",
+      "4": "jamais seul : saisie de dates par un humain (sauf reprise de Nachweis)",
+      "5": "lire les dates sur le fichier"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1301",
+      "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1306",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentLoeschen",
+     "profil": "verwaltung",
+     "ecran": "Unterlagenkasten (src/modules/verwaltung/components/VerwaltungBereich.jsx:1376)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "maDokumente du MA, même type",
+      "schwelle": "exemplaire remplacé par un plus récent geprüft",
+      "sichtbar": "archivés visibles",
+      "zurueck": "dokumentWiederherstellen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1442)"
+     },
+     "stufen": {
+      "1": "signaler les doublons d'un type",
+      "2": "proposer le retrait de l'exemplaire remplacé",
+      "3": "retrait après motif",
+      "4": "jamais seul (motif)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "Archivierte Dokumente",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "archivés (deletedAt)",
+      "schwelle": "motif humain",
+      "sichtbar": "Verlauf + avis Verwaltung",
+      "zurueck": "dokumentLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1174)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "proposer le retour",
+      "3": "retour après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentEndgueltigLoeschen",
+     "profil": "verwaltung",
+     "ecran": "Archivierte Dokumente",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "archivés",
+      "schwelle": "irréversible",
+      "sichtbar": "Verlauf sans contenu, avis au MA",
+      "zurueck": "fehlt (purge)"
+     },
+     "stufen": {
+      "1": "signaler une demande Art. 17",
+      "2": "proposer la purge",
+      "3": "purge après motif",
+      "4": "jamais seul (irréversible)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.funktionenZuordnen",
+   "titre_de": "Funktionen eines Mitarbeiters einordnen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "StammdatenSchirm › Mitarbeiter nach Funktion einordnen ; preuve nouvelle (Schein, Schicht, Dispo)",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1270"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/components/FunktionsListe.jsx:123 (propositions calculées à l'affichage)",
+    "brancher": "détecter une proposition nouvelle (Schein contrôlé) hors écran"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "funktionen_bestaetigt",
+     "ou": "src/modules/verwaltung/funktionenRepository.js:162",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "funktionen_bestaetigt / funktionen_zurueckgenommen",
+     "ou": "src/modules/verwaltung/funktionenRepository.js:151",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "retrait de fonction → Einsatzleitung",
+     "ou": "src/modules/verwaltung/funktionenRepository.js:213",
+     "soll": true
+    }
+   ],
+   "endSignal": "app:stammdaten.mitarbeiter[].funktionen + state:verwaltung.maFunktionen (src/modules/verwaltung/funktionenRepository.js:129, :145) → funktionenVon lu par la planification",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine verw), non lu",
+   "schutz": [],
+   "trous": [
+    "Deux portes écrivent les fonctions (champ libre VB:1099 vs FunktionsListe) : fusionner sur funktionenBestaetigen.",
+    "Retirer une fonction ne prévient pas l'Einsatzleitung des Schichten déjà posées."
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Wochenplan : funktionenVon/maPlanbar lisent la Zuordnung — hors lot"
+   ],
+   "alt": [
+    "einstufung_funktionen"
+   ],
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "verwaltung.funktionenBestaetigen",
+     "profil": "verwaltung",
+     "ecran": "StammdatenSchirm › FunktionsListe (src/modules/stammdaten/StammdatenSchirm.jsx:1270)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "funktionslisteBauen (Schein, Schichten, Dispo) — src/lib/funktionsliste.js via src/modules/verwaltung/components/FunktionsListe.jsx:123",
+      "schwelle": "proposition source « schein » valide et geprüft",
+      "sichtbar": "cloche funktionen_bestaetigt au MA + Verlauf",
+      "zurueck": "funktionenZuruecknehmen (src/modules/verwaltung/funktionenRepository.js:178)"
+     },
+     "stufen": {
+      "1": "compter les « nicht eingeordnet »",
+      "2": "proposer la fonction avec sa preuve (Schein/Schicht/Dispo)",
+      "3": "écrire après « Übernehmen »",
+      "4": "écrire seul une proposition source Schein valide et contrôlé, délai d'opposition 48 h",
+      "5": "apprendre quelles sources confirment"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/FunktionsListe.jsx:245",
+      "2": "src/modules/verwaltung/components/FunktionsListe.jsx:368",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.funktionenSetzen",
+     "profil": "verwaltung",
+     "ecran": "Unterlagenkasten › Funktionen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1227)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "texte libre",
+      "schwelle": "codes du catalogue seulement (normCodes)",
+      "sichtbar": "toast seulement",
+      "zurueck": "réécrire le champ"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "écrire après Speichern",
+      "4": "jamais seul (doublon de funktionenBestaetigen)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.funktionenZuruecknehmen",
+     "profil": "verwaltung",
+     "ecran": "FunktionsListe › Rückweg (src/modules/verwaltung/components/FunktionsListe.jsx:436)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "fonctions confirmées sans Schein valide",
+      "schwelle": "motif obligatoire",
+      "sichtbar": "cloche réémise/retirée + Verlauf",
+      "zurueck": "funktionenBestaetigen (src/modules/verwaltung/funktionenRepository.js:103)"
+     },
+     "stufen": {
+      "1": "signaler une fonction sans preuve",
+      "2": "proposer le retrait",
+      "3": "retrait après motif",
+      "4": "jamais seul (sort le MA de ses Schichten)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.schulung",
+   "titre_de": "Schulung anlegen, bezahlen, entfernen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "formation décidée (écran Schulungen)",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1561"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "relier l'échéance d'un Schein de formation (laeuftAbListe) à une proposition de Schulung"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "avis Schulung au MA",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1529",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "conflit Schulung/Schicht → Einsatzleitung",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1529",
+     "soll": true
+    }
+   ],
+   "endSignal": "state:verwaltung.schulungen écrit → schulungsSperren bloque la planification (src/modules/verwaltung/logic.js:741) et les Kosten vont au Statistiker",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine verw), non lu",
+   "schutz": [],
+   "trous": [
+    "Le conflit avec une Schicht déjà planifiée n'est dit qu'à l'écran de la Verwaltung — émettre une cloche à l'Einsatzleitung.",
+    "Aucun niveau lu."
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Wochenplan : inSchulung bloque la cellule — hors lot",
+    "Statistik : schulungenKosten (Gewinn je Baustelle) — hors lot",
+    "Paie : les jours UP de formation (belegteTageAusFakten) — Lohn — à disséquer après décision de la Chefin"
+   ],
+   "alt": [
+    "unterweisung_schulung"
+   ],
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "verwaltung.schulungSpeichern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Schulungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1561)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "laeuftAbListe (src/modules/verwaltung/logic.js:543) et kommendeSchulungen (logic.js:821)",
+      "schwelle": "Schein de formation à J-60 sans Schulung prévue",
+      "sichtbar": "avis au MA + conflits Schichten dits",
+      "zurueck": "schulungLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1553)"
+     },
+     "stufen": {
+      "1": "signaler une Schulung due (Schein qui expire)",
+      "2": "proposer une Schulung pour les MA concernés",
+      "3": "poser après Speichern",
+      "4": "jamais seul (coût, période qui bloque la planification)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.schulungBezahlt",
+     "profil": "verwaltung",
+     "ecran": "Schulungen › Bezahlt",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "schulungen.bezahlt, kosten",
+      "schwelle": "Schulung passée (bis < heute) et facture saisie",
+      "sichtbar": "pastille ✓ bezahlt",
+      "zurueck": "fehlt : pas de retour « offen »"
+     },
+     "stufen": {
+      "1": "signaler les Schulungen passées non payées",
+      "2": "proposer « bezahlt »",
+      "3": "marquer après clic",
+      "4": "marquer seul quand la Kostenposition liée existe",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1681",
+      "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1683",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.schulungLoeschen",
+     "profil": "verwaltung",
+     "ecran": "Schulungen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "schulungen",
+      "schwelle": "motif obligatoire",
+      "sichtbar": "corbeille + avis tombé dit",
+      "zurueck": "schulungWiederherstellen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1721)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "retrait après motif",
+      "4": "jamais seul (motif)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.schulungWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "Schulungen › Papierkorb",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "schulungenPapierkorb",
+      "schwelle": "motif",
+      "sichtbar": "Verlauf + conflits dits",
+      "zurueck": "schulungLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1553)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "retour après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.urlaubKonto",
+   "titre_de": "Urlaubskonto führen: Jahreswechsel, Korrektur, Vorlage",
+   "ereignis": {
+    "art": "frist",
+    "quoi": "changement d'année civile (urlaubKonto.jahr < année courante)",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1860"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (à l'ouverture d'une fiche) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:97 (bandeau)",
+    "brancher": "un job serveur au 01.01 qui passe tous les comptes (aujourd'hui fiche par fiche ou bouton)"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "urlaub_jahreswechsel",
+     "ou": "src/modules/verwaltung/jahreswechsel.js:90",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:verwaltung.urlaubKonto[maId].jahr = année courante (urlaubJahrUebernehmen)",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine verw), non lu ; le report alimente D4.verwaltung.uebertragVerfall",
+   "schutz": [
+    {
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1860",
+     "plafond": "pas d'écriture sans les faits lus",
+     "quoi": "Jahreswechsel attend Anträge, Bürotage, Stammdaten (clé JAHRESWECHSEL)"
+    }
+   ],
+   "trous": [
+    "Le Jahreswechsel n'a pas de déclencheur serveur : un compte jamais ouvert reste sur l'an passé.",
+    "Aucun niveau lu."
+   ],
+   "weiter": [
+    "D4.verwaltung.uebertragVerfall"
+   ],
+   "weiter_extern": [
+    "Antraege : la décision d'un Urlaubsantrag débite le compte (urlaubVerbuchen) — hors lot",
+    "Paie : le compte Urlaub est lu par la Lohnbuchhaltung — Lohn — à disséquer après décision de la Chefin"
+   ],
+   "alt": [
+    "urlaub_antrag"
+   ],
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "verwaltung.urlaubJahrUebernehmen",
+     "profil": "verwaltung",
+     "ecran": "Urlaub › Dossier (src/modules/verwaltung/components/VerwaltungBereich.jsx:1869) / bandeau Jahreswechsel",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (effet à l'ouverture d'une fiche, une fois par fiche et par année) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61 (lot, clic)",
+     "stufen": {
+      "1": "bandeau « Urlaubskonten stehen noch im Vorjahr »",
+      "2": "aperçu compte par compte",
+      "3": "« Jahreswechsel für alle buchen » après Ja",
+      "4": "passage seul à l'ouverture de chaque fiche (déjà) ; pour tous au 01.01 (manque)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:117",
+      "2": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:99",
+      "3": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
+      "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     },
+     "frist": "01.01 (compte resté sur une année antérieure)"
+    },
+    {
+     "geste": "verwaltung.urlaubSpeichern",
+     "profil": "verwaltung",
+     "ecran": "Urlaub › tableau (src/modules/verwaltung/components/VerwaltungBereich.jsx:2041)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "gebuchteUrlaubstage (src/modules/verwaltung/logic.js:1196) vs genommen",
+      "schwelle": "écart registre ≠ saisie",
+      "sichtbar": "chip « laut Register » orange",
+      "zurueck": "réécrire le compte (même porte)"
+     },
+     "stufen": {
+      "1": "signaler l'écart registre/genommen (laut Register)",
+      "2": "proposer la valeur du registre",
+      "3": "écrire après Speichern",
+      "4": "jamais seul (correction manuelle, base = procès-verbal)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2097",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.urlaubVorlageSetzen",
+     "profil": "verwaltung",
+     "ecran": "Urlaub › Vorlage (src/modules/verwaltung/components/VerwaltungBereich.jsx:1918)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "urlaubVorlage",
+      "schwelle": "absence de Vorlage",
+      "sichtbar": "lien Vorlage chez le MA",
+      "zurueck": "urlaubVorlageEntfernen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1932)"
+     },
+     "stufen": {
+      "1": "signaler l'absence de Vorlage",
+      "2": "—",
+      "3": "téléverser après choix du fichier",
+      "4": "jamais seul (fichier humain)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1933",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.urlaubVorlageEntfernen",
+     "profil": "verwaltung",
+     "ecran": "Urlaub › Vorlage",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "urlaubVorlage",
+      "schwelle": "motif",
+      "sichtbar": "Verlauf",
+      "zurueck": "urlaubVorlageSetzen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1788)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "retrait après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.uebertragVerfall",
+   "titre_de": "Verfall des Urlaubsübertrags am 01.04",
+   "ereignis": {
+    "art": "frist",
+    "quoi": "01.04 de l'année (report non consommé)",
+    "ou": "src/modules/verwaltung/logic.js:1332"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:35 (à l'ouverture de la coquille Dispo)",
+    "brancher": "cron serveur au 01.04 (la sentinelle attend une session qui a le droit)"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "urlaub_uebertrag_verfallen",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "avis au MA du report perdu",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
+     "soll": true
+    }
+   ],
+   "endSignal": "state:verwaltung.uebertragVerfallGebucht[jahr] posé",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre côté serveur ; déclenché par l'ouverture d'une session",
+   "schutz": [],
+   "trous": [
+    "Le MA n'est pas prévenu de la perte de son report — émettre une cloche ma:<id>.",
+    "Pas de cron au 01.04."
+   ],
+   "weiter": [],
+   "weiter_extern": [],
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "verwaltung.uebertragVerfallBuchen",
+     "profil": "verwaltung",
+     "ecran": "Coquille Dispo (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:30) / Urlaub (effet VB:1815)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 (sentinelle, clé LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:1830 (effet de l'écran Urlaub)",
+     "stufen": {
+      "1": "bandeau « Verfall gebucht »",
+      "2": "—",
+      "3": "—",
+      "4": "booke seul la marque et la trace (déjà)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2145",
+      "2": "Regler ohne Wirkung — nicht gelesen : le Verfall se booke sans proposition quel que soit le niveau",
+      "3": "Regler ohne Wirkung — nicht gelesen : idem",
+      "4": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     },
+     "frist": "01.04 (uebertragVerfaelltAm, src/modules/verwaltung/logic.js:1332)"
+    },
+    {
+     "geste": "verwaltung.uebertragVerfallAufheben",
+     "profil": "verwaltung",
+     "ecran": "Urlaub › bandeau Verfall",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "uebertragVerfallGebucht[jahr]",
+      "schwelle": "marque posée sur la mauvaise année",
+      "sichtbar": "Verlauf",
+      "zurueck": "uebertragVerfallBuchen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1830)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "démentir après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.kosten",
+   "titre_de": "Kostenpositionen und Verpflegung erfassen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "facture / dépense reçue hors app",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2263"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune entrée de facture dans l'app : brancher un dépôt de Beleg qui ouvre la position"
+   },
+   "signal_aus": [],
+   "endSignal": "state:verwaltung.kostenPositionen écrit → Statistik (Gewinn je Baustelle)",
+   "regler": {
+    "wo": [
+     "src/modules/kraftstoff/geldAutopilot1214.js:22 (autopilotDarf('geld') — Kraftstoff seulement)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine geld), non lu dans ce lot",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze)",
+     "plafond": "geld 3 hors clé",
+     "quoi": "plafond d'autonomie du catalogue jumeau pour l'argent"
+    }
+   ],
+   "trous": [
+    "Le domaine geld n'est lu que par Kraftstoff : aucun niveau sur les Kosten de la Verwaltung."
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Statistik : kostenPositionen et Zuordnungen — hors lot"
+   ],
+   "domaene": "geld",
+   "schritte": [
+    {
+     "geste": "verwaltung.kostenSpeichern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Kosten (src/modules/verwaltung/components/VerwaltungBereich.jsx:2259)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "kostenPositionen, Belege",
+      "schwelle": "Beleg joint sans position",
+      "sichtbar": "position + total Statistik",
+      "zurueck": "kostenLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2249)"
+     },
+     "stufen": {
+      "1": "signaler une facture sans position",
+      "2": "proposer la position pré-remplie",
+      "3": "écrire après Speichern",
+      "4": "jamais seul au-delà du plafond geld 3 hors clé",
+      "5": "apprendre la répartition par fournisseur"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.verpflegungSpeichern",
+     "profil": "verwaltung",
+     "ecran": "Kosten › VERPFLEGUNG JE BAUSTELLE",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "vpfSumme par Baustelle (src/modules/verwaltung/components/VerwaltungBereich.jsx:2184)",
+      "schwelle": "Baustelle active sans Verpflegung du jour",
+      "sichtbar": "chip montant",
+      "zurueck": "kostenLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2249)"
+     },
+     "stufen": {
+      "1": "signaler une Baustelle sans Verpflegung saisie",
+      "2": "proposer le montant habituel",
+      "3": "écrire après ＋",
+      "4": "jamais seul (montant)",
+      "5": "apprendre le montant par Baustelle"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.kostenLoeschen",
+     "profil": "verwaltung",
+     "ecran": "Kosten",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "kostenPositionen",
+      "schwelle": "motif",
+      "sichtbar": "corbeille",
+      "zurueck": "kostenWiederherstellen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2454)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "retrait après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.kostenWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "Kosten › Papierkorb",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "kostenPapierkorb",
+      "schwelle": "motif",
+      "sichtbar": "Verlauf",
+      "zurueck": "kostenLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2249)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "retour après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.medizinisch",
+   "titre_de": "Medizinische Unterlagen verwalten (Art. 9 DSGVO)",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "pièce médicale reçue / consultation",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2566"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune détection voulue (Art. 9) — rester manuel"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "accès médical",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2499",
+     "soll": false
+    }
+   ],
+   "endSignal": "maDokumente (catégorie medizinisch) → planbar_medizinisch côté serveur",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre (manuel voulu)",
+   "schutz": [
+    {
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104",
+     "plafond": "humain seul",
+     "quoi": "liestGesundheit(rolle) — Art. 9 hors autopilote"
+    }
+   ],
+   "trous": [
+    "Le 🗑 médical reste visible sans droit (VB:2634)."
+   ],
+   "weiter": [
+    "D4.verwaltung.dokumentAblauf"
+   ],
+   "weiter_extern": [],
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "verwaltung.medDokumentSpeichern",
+     "profil": "verwaltung",
+     "ecran": "Medizinische Unterlagen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2562)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "pièce reçue",
+      "schwelle": "MA et type choisis par un humain",
+      "sichtbar": "carte médicale",
+      "zurueck": "medDokumentLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2649)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "écrire après Speichern",
+      "4": "jamais seul (Art. 9)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.medizinischOeffnen",
+     "profil": "verwaltung",
+     "ecran": "Medizinische Unterlagen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "medizinischZugriffe",
+      "schwelle": "accès humain seulement",
+      "sichtbar": "Zugriffsprotokoll",
+      "zurueck": "fehlt (un accès ne se défait pas)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "ouvrir après clic (journalisé)",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.medDokumentLoeschen",
+     "profil": "verwaltung",
+     "ecran": "Medizinische Unterlagen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "maDokumente médicales",
+      "schwelle": "motif",
+      "sichtbar": "cloche au MA",
+      "zurueck": "dokumentWiederherstellen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1442)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "retrait après mot LÖSCHEN + motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.psaBestand",
+   "titre_de": "PSA-Bestand und Bestellungen",
+   "ereignis": {
+    "art": "db",
+    "quoi": "state:verwaltung.psaArtikel.bestand < mindest",
+    "ou": "src/modules/verwaltung/logic.js:1463"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2699 (calcul à l'affichage seulement)",
+    "brancher": "émettre un signal quand bestand passe sous mindest (après Ausgabe ou Lieferung)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "PSA unter Mindestbestand",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2772",
+     "soll": true
+    }
+   ],
+   "endSignal": "psaBestellungen.status = geliefert (Bestand + Kosten) — vw.psaBestellungLiefern",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine res), non lu",
+   "schutz": [],
+   "trous": [
+    "Le radar Unterbestand n'émet rien et ne propose aucune commande — brancher une proposition de Bestellung."
+   ],
+   "weiter": [
+    "D4.verwaltung.psaAusgabe"
+   ],
+   "weiter_extern": [
+    "Statistik : Kosten psa_kleidung — hors lot"
+   ],
+   "alt": [
+    "materialbestellung"
+   ],
+   "domaene": "res",
+   "schritte": [
+    {
+     "geste": "verwaltung.psaArtikelSpeichern",
+     "profil": "verwaltung",
+     "ecran": "PSA & Kleidung › PSA-BESTAND (src/modules/verwaltung/components/VerwaltungBereich.jsx:2787)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "psaArtikel",
+      "schwelle": "saisie d'inventaire",
+      "sichtbar": "tableau",
+      "zurueck": "psaArtikelLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2731)"
+     },
+     "stufen": {
+      "1": "signaler l'article sous Mindestbestand",
+      "2": "—",
+      "3": "écrire après Speichern",
+      "4": "jamais seul (inventaire)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2772",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.psaBestellungSpeichern",
+     "profil": "verwaltung",
+     "ecran": "PSA & Kleidung › BESTELLUNGEN (src/modules/verwaltung/components/VerwaltungBereich.jsx:2844)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "psaUnterMindest (src/modules/verwaltung/logic.js:1463)",
+      "schwelle": "bestand < mindest et aucune commande offen/bestellt de l'article",
+      "sichtbar": "ligne « offen » + cloche Verwaltung",
+      "zurueck": "psaBestellungLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2760)"
+     },
+     "stufen": {
+      "1": "signaler unter Mindestbestand",
+      "2": "proposer une commande (Menge = Mindest − Bestand)",
+      "3": "créer après Speichern",
+      "4": "créer seule la commande « offen » sous Mindestbestand (sans envoi fournisseur)",
+      "5": "apprendre la consommation"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2772",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.psaBestellungLiefern",
+     "profil": "verwaltung",
+     "ecran": "BESTELLUNGEN",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "psaBestellungen",
+      "schwelle": "réception constatée par un humain",
+      "sichtbar": "Bestand + Kosten psa_kleidung",
+      "zurueck": "psaLieferungStornieren (src/modules/verwaltung/components/VerwaltungBereich.jsx:2933)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "proposer « geliefert »",
+      "3": "booker après « Buchen »",
+      "4": "jamais seul (réception physique)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.psaLieferungStornieren",
+     "profil": "verwaltung",
+     "ecran": "BESTELLUNGEN",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "commande geliefert",
+      "schwelle": "motif",
+      "sichtbar": "Verlauf",
+      "zurueck": "psaBestellungLiefern (src/modules/verwaltung/components/VerwaltungBereich.jsx:2743)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "retour après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.psaBestellungLoeschen",
+     "profil": "verwaltung",
+     "ecran": "BESTELLUNGEN",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "psaBestellungen",
+      "schwelle": "motif",
+      "sichtbar": "corbeille",
+      "zurueck": "psaBestellungWiederherstellen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2985)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "corbeille après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.psaBestellungWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "PSA › Papierkorb",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "psaBestellungenPapierkorb",
+      "schwelle": "motif",
+      "sichtbar": "Verlauf",
+      "zurueck": "psaBestellungLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2760)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "retour après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.psaArtikelLoeschen",
+     "profil": "verwaltung",
+     "ecran": "PSA-BESTAND",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "psaArtikel",
+      "schwelle": "motif",
+      "sichtbar": "corbeille",
+      "zurueck": "psaArtikelWiederherstellen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2961)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "corbeille après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.psaArtikelWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "PSA › Papierkorb",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "psaArtikelPapierkorb",
+      "schwelle": "motif",
+      "sichtbar": "Verlauf",
+      "zurueck": "psaArtikelLoeschen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2731)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "retour après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.psaAusgabe",
+   "titre_de": "PSA-Ausgabe an Mitarbeiter mit Unterschrift",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "remise physique d'une PSA à un MA",
+    "ou": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:89"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "relier l'embauche (Aufnahme) à la remise PSA due"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "rappel de signature J+7 (cron)",
+     "ou": "supabase/migrations/20261130170210_psa_ausgabe_cron.sql:21",
+     "soll": false
+    }
+   ],
+   "endSignal": "psa_ausgaben signée par le MA (psa_ausgabe_unterschreiben, Profil — hors lot)",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "la suite (signature) appartient au MA, sans niveau",
+   "schutz": [],
+   "trous": [
+    "Aucun niveau lu ; la signature et son rappel sont hors lot."
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Mitarbeiter › Profil › Meine Unterschriften : psa_ausgabe_unterschreiben — hors lot"
+   ],
+   "alt": [
+    "materialbestellung"
+   ],
+   "domaene": "res",
+   "schritte": [
+    {
+     "geste": "verwaltung.psaAusgabeAnlegen",
+     "profil": "verwaltung",
+     "ecran": "PSA & Kleidung › PSA-AUSGABE (src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:85)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "psa_ausgaben, psaArtikel",
+      "schwelle": "remise physique constatée",
+      "sichtbar": "ligne « Unterschrift fehlt », rappel J+7",
+      "zurueck": "psaAusgabeStornieren (src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:75)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "proposer la remise des articles dus (nouvel MA)",
+      "3": "enregistrer après Speichern",
+      "4": "jamais seul (remise physique)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.psaAusgabeStornieren",
+     "profil": "verwaltung",
+     "ecran": "PSA-AUSGABE",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "remise non signée",
+      "schwelle": "motif 3–200",
+      "sichtbar": "ligne stornée + motif",
+      "zurueck": "fehlt (un storno ne se défait pas)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "—",
+      "3": "storno après motif",
+      "4": "jamais seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1",
+      "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    },
+    {
+     "geste": "verwaltung.psaBestandZurueckbuchen",
+     "profil": "verwaltung",
+     "ecran": "PSA-AUSGABE (ligne stornée)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "zurueckOffen (psaAusgabeBestand.js) — src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:132",
+      "schwelle": "remise stornée avec artikelRef et stock non rendu",
+      "sichtbar": "hinweis « Bestand NICHT zurückgebucht »",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler un stock non rendu",
+      "2": "proposer « Bestand zurückbuchen »",
+      "3": "rendre après clic",
+      "4": "rendre seul après un storno dont le retour a échoué",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:95",
+      "2": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.austrittDokumente",
+   "titre_de": "Austritt: Dokumente und Urlaubsfreigaben nachträglich archivieren",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "mitarbeiterEntfernt avec registre state:verwaltung illisible",
+    "ou": "src/modules/verwaltung/repository.js:1099"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/repository.js:1099 (austrittDokumenteMelden)",
+    "brancher": "une file de reprise persistante (aujourd'hui une boîte modale qui se perd)"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dokument_archiviert",
+     "ou": "src/modules/verwaltung/austrittDokumente.js:59",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "reprise d'archivage en attente",
+     "ou": "src/modules/verwaltung/austrittDokumente.js:78",
+     "soll": true
+    }
+   ],
+   "endSignal": "maDokumente du partant archivés (src/modules/verwaltung/austrittDokumente.js:55)",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "hérite du départ (StammdatenSchirm), sans niveau",
+   "schutz": [],
+   "trous": [
+    "« Später » ne laisse aucune trace : la reprise est perdue — poser une cloche persistante ou une file serveur."
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "StammdatenSchirm : Austritt (mitarbeiterEntfernt) — hors lot"
+   ],
+   "alt": [
+    "austritt"
+   ],
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "verwaltung.austrittDokumenteNachholen",
+     "profil": "verwaltung",
+     "ecran": "Boîte « Dokumente nicht archiviert » (src/modules/verwaltung/austrittDokumente.js:77)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung relu sûrement (h3RegisterGeprueft, src/modules/verwaltung/austrittDokumente.js:46)",
+      "schwelle": "registre lisible et pièces actives / Freigaben offen du partant",
+      "sichtbar": "Verlauf dokument_archiviert / einsatz_freigabe_entfallen",
+      "zurueck": "dokumentWiederherstellen par pièce (src/modules/verwaltung/components/VerwaltungBereich.jsx:1442)"
+     },
+     "stufen": {
+      "1": "boîte « Dokumente nicht archiviert »",
+      "2": "« Erneut versuchen » proposé",
+      "3": "rejouer après Ja",
+      "4": "rejouer seul dès que le registre se relit (aujourd'hui « Später » = plus rien)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/austrittDokumente.js:77",
+      "2": "src/modules/verwaltung/austrittDokumente.js:78",
+      "3": "src/modules/verwaltung/austrittDokumente.js:79",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.sicherheitsrisiko",
+   "titre_de": "Sicherheitsrisiko direkt an die Geschäftsführung melden",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Störung « Sicherheitsrisiko » sur une Schicht",
+    "ou": "src/modules/zwillingRegler/conceptReste/reglerReste.js:80"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "détecter un incident de sécurité (rapport, Arbeitsunfall) et proposer l'alarme"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "Sicherheitsrisiko kritisch → dispo:chefin",
+     "ou": "src/modules/verwaltung/autopilot/sicherheit.js:28",
+     "soll": false
+    },
+    {
+     "art": "rpc",
+     "typ": "verw_sicherheitsrisiko_melden",
+     "ou": "src/modules/verwaltung/autopilot/sicherheit.js:20",
+     "soll": false
+    }
+   ],
+   "endSignal": "zwilling_fakten ereignis:sicherheitsrisiko:* offen (migration 20261214180000:56) → panneau SicherheitsAlarm du GfCockpit",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/schalter.js:36 (autopilotVerwAn)",
+     "supabase/migrations/20261214180000_autopilot_verwaltung_sicherheitsrisiko.sql:31 (autopilot_darf('verw', 1))"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "la suite (GF) n'a aucun niveau ; le fait reste ouvert",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261214180000_autopilot_verwaltung_sicherheitsrisiko.sql:31",
+     "plafond": "niveau ≥ 1 = toujours (hors niveaux)",
+     "quoi": "l'alarme §12 ne dépend que des clés"
+    }
+   ],
+   "trous": [
+    "Aucun geste de clôture du fait Sicherheitsrisiko : il reste « offen » — brancher une fermeture chez la GF."
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "GfCockpit › SicherheitsAlarm (chefin) — hors lot (src/modules/koordination/components/GfCockpit.jsx:507)"
+   ],
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "verwaltung.sicherheitsrisikoMelden",
+     "profil": "einsatzleiter",
+     "ecran": "Bande du Zwilling › Störung melden (src/modules/zwillingRegler/conceptReste/BandReste.jsx:166)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "zwilling_fakten / Störungen d'une Schicht (src/modules/zwillingRegler/conceptReste/reglerReste.js:77)",
+      "schwelle": "Störung de type sicherheitsrisiko signalée",
+      "sichtbar": "fait rouge + cloche kritisch à chefin, panneau GfCockpit",
+      "zurueck": "fehlt : aucun geste ne ferme le fait dans ce lot"
+     },
+     "stufen": {
+      "1": "panneau GF « Sicherheitsrisiko » (déjà, hors niveaux)",
+      "2": "proposer la Störung sur la Schicht",
+      "3": "envoyer après « jetzt melden? »",
+      "4": "hors niveaux : l'alarme §12 part toujours (autopilot_darf('verw',1))",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/autopilot/SicherheitsAlarm.jsx:24",
+      "2": "Regler ohne Wirkung — nicht gelesen : aucune détection propose la Störung : brancher un fait (incident) qui la propose",
+      "3": "src/modules/verwaltung/autopilot/sicherheit.js:28",
+      "4": "src/modules/verwaltung/autopilot/sicherheit.js:28",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.verwaltung.kundenStamm",
+   "titre_de": "Kundenstammdaten für den Leistungsnachweis regeln",
+   "ereignis": {
+    "art": "db",
+    "quoi": "nouveau client dans le plan (sd.kunden) sans fiche kundenStammdaten",
+    "ou": "src/modules/verwaltung/components/KundenStammdaten.jsx:74"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/components/KundenStammdaten.jsx:101 (à l'affichage)",
+    "brancher": "signal à la création d'un client dans le plan"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "client sans LNW-Typ",
+     "ou": "src/modules/verwaltung/components/KundenStammdaten.jsx:205",
+     "soll": true
+    }
+   ],
+   "endSignal": "app:stammdaten.kundenStammdaten (setStammdaten, src/modules/verwaltung/components/KundenStammdaten.jsx:118) → le LN se compose",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre ; le LN qui suit (domaine ln) est hors lot",
+   "schutz": [],
+   "trous": [
+    "Aucun signal hors écran pour un client non réglé.",
+    "Aucun niveau (domaine ln) n'est lu ici."
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Leistungsnachweis : composition selon le LNW-Typ — hors lot"
+   ],
+   "alt": [
+    "ln_anforderung"
+   ],
+   "domaene": "ln",
+   "schritte": [
+    {
+     "geste": "verwaltung.kundenStammSetzen",
+     "profil": "teamleiter",
+     "ecran": "StammdatenSchirm › KUNDEN (src/modules/stammdaten/StammdatenSchirm.jsx:1034)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "kundeEntscheidung / lnwTypFuerKunde (src/modules/verwaltung/components/KundenStammdaten.jsx:101, :220)",
+      "schwelle": "client du plan sans LNW-Typ réglé et type déduit du nom",
+      "sichtbar": "bannière « Ohne LNW-Typ », pastille « · » du type déduit",
+      "zurueck": "réécrire la fiche (même écran)"
+     },
+     "stufen": {
+      "1": "bannière « Ohne LNW-Typ: n »",
+      "2": "pastille du type déduit du nom",
+      "3": "poser le type déduit après Ja",
+      "4": "jamais seul (« un client non réglé n'est jamais supposé »)",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/components/KundenStammdaten.jsx:205",
+      "2": "src/modules/verwaltung/components/KundenStammdaten.jsx:229",
+      "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('ln', 3) avant ce geste et brancher le chemin du niveau 3",
+      "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('ln', 4) avant ce geste et brancher le chemin du niveau 4",
+      "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+     }
+    }
+   ]
+  }
+ ],
  "techniques": [
   {
    "id": "verwaltung.ablaufDrosselLocal",
@@ -2498,7 +4558,13 @@
    "raison": "Set.delete sur une marque en mémoire (uebernahmeGemacht / verfallAufgehoben), aucune écriture."
   }
  ],
- "doutes": [],
+ "doutes": [
+  "Profil des gestes Urlaubskonto : verwaltung retenu (le plus spécifique de urlaubkonto = master, chefin, verwaltung, lohn), lohn en peutAussi.",
+  "Les niveaux 1–3 citent le chemin qui fait aujourd'hui ce comportement (cloche, radar, bouton avec frage) même si le Regler ne le lit pas ; ce qui n'existe pas est « Regler ohne Wirkung ».",
+  "sicherheitsrisikoMelden : aucun profil nommé par le droit serveur (tout compte du bureau) ; einsatzleiter retenu (bande des Schichten).",
+  "kundenStammSetzen : fichier du lot verwaltung mais droit sonder.betriebsregeln (teamleiter) — Ablauf séparé au profil teamleiter.",
+  "Les écritures de verwaltungRepository (lot B) ne sont citées que par leurs appelants (hooks.js, VerwaltungBereich) ; leurs Verlauf/cloches internes sont nommés sans ligne."
+ ],
  "bugs": [
   {
    "ort": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2634",
@@ -2547,6 +4613,1512 @@
    "raison": "anfordern() automatique non vu par le grep"
   }
  ],
- "regler_ohne_wirkung": [],
- "schutz": []
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.verwaltung.dokumentAblauf",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "le Ja n'existe pas pour une cloche ; brancher la préparation de dokumentAnfordern au palier J-30"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentAblauf",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentAblauf",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentAblauf",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentAblauf",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentAblauf",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentAblauf",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentAblauf",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentAblauf",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "geste de montage qui tourne quel que soit le niveau (non lu)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "idem"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "idem"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "la fusion tourne sans proposition quel que soit le niveau"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "idem"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 6,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 6,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 6,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 6,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 6,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 7,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 7,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 7,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 7,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 7,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 8,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 8,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 8,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 8,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentRegister",
+   "schritt": 8,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "tourne quel que soit le niveau"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "idem"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "idem"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 5,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.personalakteDokument",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.funktionenZuordnen",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.uebertragVerfall",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "le Verfall se booke sans proposition quel que soit le niveau"
+  },
+  {
+   "ablauf": "D4.verwaltung.uebertragVerfall",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "idem"
+  },
+  {
+   "ablauf": "D4.verwaltung.uebertragVerfall",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.uebertragVerfall",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.uebertragVerfall",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.uebertragVerfall",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.uebertragVerfall",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.uebertragVerfall",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('geld', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.medizinisch",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 5,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 6,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 6,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 6,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 6,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 6,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 7,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 7,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 7,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 7,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 7,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 8,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 8,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 8,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 8,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 8,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 1) avant ce geste et brancher le chemin du niveau 1"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 2) avant ce geste et brancher le chemin du niveau 2"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('res', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.austrittDokumente",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.austrittDokumente",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.sicherheitsrisiko",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "aucune détection propose la Störung : brancher un fait (incident) qui la propose"
+  },
+  {
+   "ablauf": "D4.verwaltung.sicherheitsrisiko",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  },
+  {
+   "ablauf": "D4.verwaltung.kundenStamm",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('ln', 3) avant ce geste et brancher le chemin du niveau 3"
+  },
+  {
+   "ablauf": "D4.verwaltung.kundenStamm",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('ln', 4) avant ce geste et brancher le chemin du niveau 4"
+  },
+  {
+   "ablauf": "D4.verwaltung.kundenStamm",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "plafond": "verw ≥ 4 pour agir seul",
+   "quoi": "seule automatisation lue par niveau dans le lot"
+  },
+  {
+   "ou": "supabase/migrations/20261214180000_autopilot_verwaltung_sicherheitsrisiko.sql:31",
+   "plafond": "hors niveaux (≥ 1)",
+   "quoi": "alarme Sicherheitsrisiko : clés seulement"
+  },
+  {
+   "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze)",
+   "plafond": "lohn 1, geld 3 hors clé, sinon 4",
+   "quoi": "plafond du catalogue jumeau (Kosten = geld)"
+  },
+  {
+   "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104",
+   "plafond": "humain seul",
+   "quoi": "médical Art. 9 réservé à liestGesundheit"
+  }
+ ]
 }

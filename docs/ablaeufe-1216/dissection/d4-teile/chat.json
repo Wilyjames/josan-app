@@ -1072,8 +1072,2668 @@
    ]
   }
  },
- "gestes": [],
- "ablaeufe": [],
+ "gestes": [
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/repository.js:1003",
+     "quoi": "chat_nachricht « Neue Nachricht: <Baustelle|Abteilung|Auteur> » (chatNachrichtNotifs) aux rôles Dispo/Abteilung ou au collègue ma:<id>",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/chat/repository.js:431",
+     "quoi": "chat/nachricht_gesendet (sans le texte)",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [],
+   "suivants": [
+    "chat.dispoSenden",
+    "chat.abteilungAntworten",
+    "chat.fadenAutoReaktivieren",
+    "chat.alsGelesen"
+   ],
+   "bouton": "➤ Senden",
+   "doutes": "Un seul geste pour les trois fils (s_/b_ chantier, d_ privé, a_ Abteilung) : la porte senden choisit le destinataire de la cloche (repository.js:1054-1133). Fil privé : cloche au collègue seulement, jamais au bureau.",
+   "id": "chat.maSenden",
+   "titre_de": "Nachricht im Faden senden (Baustelle, privat, Abteilung)",
+   "appels": [
+    "src/modules/chat/components/MaChatSchichten.jsx:492",
+    "src/modules/chat/components/MaChatSchichten.jsx:512",
+    "src/modules/chat/components/MaChatSchichten.jsx:526",
+    "src/modules/chat/components/MaChatSchichten.jsx:834",
+    "src/modules/chat/hooks.js:46",
+    "src/modules/chat/repository.js:417",
+    "src/modules/chat/repository.js:420",
+    "src/modules/chat/repository.js:757",
+    "src/modules/chat/repository.js:1050"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:<konvId> (messages, borne 300 + archiv)"
+    },
+    {
+     "art": "table",
+     "cible": "nachrichten (insert, mode tables, sende_schluessel unique)"
+    },
+    {
+     "art": "storage",
+     "cible": "saveFile (pièce jointe, files.js)"
+    }
+   ],
+   "ecran": "MaChatSchichten › ChatFil (src/modules/chat/components/MaChatSchichten.jsx:383)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/repository.js:1003",
+     "quoi": "chat_nachricht (texte « 🎤 Sprachnachricht (m:ss) »)",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [],
+   "suivants": [
+    "chat.maSenden"
+   ],
+   "bouton": "➤ Sprachnachricht senden",
+   "doutes": "",
+   "id": "chat.spracheSenden",
+   "titre_de": "Sprachnachricht senden",
+   "appels": [
+    "src/modules/chat/components/MaChatSchichten.jsx:584",
+    "src/modules/chat/components/MaChatSchichten.jsx:590",
+    "src/modules/chat/sprache/repository.js:11",
+    "src/modules/chat/sprache/repository.js:33",
+    "src/modules/chat/components/ChatSprache.jsx:100"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "ma_chat_sprache_ablegen (son base64, ma_chat_sprachnachrichten)"
+    },
+    {
+     "art": "kv",
+     "cible": "chat:konv:<konvId> (bulle avec sprache {id,dauerMs,welle})"
+    }
+   ],
+   "ecran": "MaChatSchichten › ChatFil › 🎤 (src/modules/chat/components/MaChatSchichten.jsx:822)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930 ; quota 54000 au serveur (MaChatSchichten.jsx:587)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/repository.js:1003",
+     "quoi": "chat_nachricht « 📊 Umfrage: … »",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [],
+   "suivants": [
+    "chat.umfrageAbstimmen"
+   ],
+   "bouton": "Umfrage senden",
+   "doutes": "",
+   "id": "chat.umfrageAnlegen",
+   "titre_de": "Umfrage im Faden anlegen",
+   "appels": [
+    "src/modules/chat/components/MaChatSchichten.jsx:566",
+    "src/modules/chat/components/MaChatSchichten.jsx:567",
+    "src/modules/chat/useUmfragen.js:50",
+    "src/modules/chat/umfragen.js:83",
+    "src/modules/chat/umfragen.js:90",
+    "src/modules/chat/components/ChatUmfrage.jsx:62"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "ma_chat_umfrage_anlegen"
+    },
+    {
+     "art": "kv",
+     "cible": "chat:konv:<konvId> (bulle umfrageId)"
+    }
+   ],
+   "ecran": "MaChatSchichten › ChatFil › 📎 › 📊 Umfrage (src/modules/chat/components/MaChatSchichten.jsx:830)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930 ; porte du fil au serveur (umfragen.js:4-5)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/useUmfragen.js:44",
+     "quoi": "aucune cloche à l'auteur quand on vote",
+     "devrait": true
+    }
+   ],
+   "peutAussi": [],
+   "suivants": [
+    "chat.umfrageSchliessen"
+   ],
+   "bouton": "Antwortoption",
+   "doutes": "",
+   "id": "chat.umfrageAbstimmen",
+   "titre_de": "In Umfrage abstimmen",
+   "appels": [
+    "src/modules/chat/components/ChatUmfrage.jsx:30",
+    "src/modules/chat/useUmfragen.js:44",
+    "src/modules/chat/umfragen.js:91"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "ma_chat_umfrage_abstimmen"
+    }
+   ],
+   "ecran": "ChatFil › UmfrageKarte (src/modules/chat/components/ChatUmfrage.jsx:16)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "Umfrage beenden",
+   "doutes": "",
+   "id": "chat.umfrageSchliessen",
+   "titre_de": "Umfrage beenden",
+   "appels": [
+    "src/modules/chat/components/ChatUmfrage.jsx:43",
+    "src/modules/chat/useUmfragen.js:48",
+    "src/modules/chat/umfragen.js:92"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "ma_chat_umfrage_schliessen"
+    }
+   ],
+   "ecran": "ChatFil › UmfrageKarte (src/modules/chat/components/ChatUmfrage.jsx:42)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930 ; auteur seul (um.eigene, ChatUmfrage.jsx:42)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/repository.js:1003",
+     "quoi": "chat_nachricht « 📅 Termin: … »",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [],
+   "suivants": [
+    "chat.terminZusagen"
+   ],
+   "bouton": "Senden",
+   "doutes": "",
+   "id": "chat.terminAnlegen",
+   "titre_de": "Termin im Faden anlegen",
+   "appels": [
+    "src/modules/chat/components/MaChatSchichten.jsx:603",
+    "src/modules/chat/components/MaChatSchichten.jsx:604",
+    "src/modules/chat/useTermine.js:50",
+    "src/modules/chat/termine.js:94",
+    "src/modules/chat/termine.js:101",
+    "src/modules/chat/components/ChatTermin.jsx:58"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "ma_chat_termin_anlegen"
+    },
+    {
+     "art": "kv",
+     "cible": "chat:konv:<konvId> (bulle terminId)"
+    }
+   ],
+   "ecran": "MaChatSchichten › ChatFil › 📎 › 📅 Termin (src/modules/chat/components/MaChatSchichten.jsx:831)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930 ; quota 54000 au serveur (ChatTermin.jsx:61)"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "Zusagen",
+   "doutes": "",
+   "id": "chat.terminZusagen",
+   "titre_de": "Termin zusagen / Zusage zurücknehmen",
+   "appels": [
+    "src/modules/chat/components/ChatTermin.jsx:34",
+    "src/modules/chat/useTermine.js:44",
+    "src/modules/chat/termine.js:102"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "ma_chat_termin_zusagen"
+    }
+   ],
+   "ecran": "ChatFil › TerminKarte (src/modules/chat/components/ChatTermin.jsx:15)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/useTermine.js:48",
+     "quoi": "aucune cloche aux personnes qui avaient zugesagt",
+     "devrait": true
+    }
+   ],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "Termin absagen",
+   "doutes": "",
+   "id": "chat.terminAbsagen",
+   "titre_de": "Termin absagen (Autor)",
+   "appels": [
+    "src/modules/chat/components/ChatTermin.jsx:37",
+    "src/modules/chat/useTermine.js:48",
+    "src/modules/chat/termine.js:103"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "ma_chat_termin_absagen"
+    }
+   ],
+   "ecran": "ChatFil › TerminKarte (src/modules/chat/components/ChatTermin.jsx:36)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930 ; auteur seul (termin.eigene, ChatTermin.jsx:36)"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [
+    "einsatzleiter",
+    "material",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [],
+   "bouton": "👍 ❤️ 😂 😮 😢 🙏 ✅",
+   "doutes": "",
+   "id": "chat.reaktionSetzen",
+   "titre_de": "Auf Nachricht reagieren",
+   "appels": [
+    "src/modules/chat/components/Reaktionen.jsx:22",
+    "src/modules/chat/useReaktionen.js:54",
+    "src/modules/chat/useReaktionen.js:74",
+    "src/modules/chat/reaktionen.js:62",
+    "src/modules/chat/reaktionen.js:69"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_reaktion_setzen (team_reaktionen)"
+    }
+   ],
+   "ecran": "ChatFil / DispoFaden › ReaktionenUnter (src/modules/chat/components/Reaktionen.jsx:11)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930 ; porte serveur app_state_schreibbar du fil (reaktionen.js:4-5)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/chat/repository.js:510",
+     "quoi": "chat/nachricht_bearbeitet (longueurs)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/bearbeitungGlocke.js:69",
+     "quoi": "cloches chat_nachricht relancées aux mêmes ids (clé chat:bearbeitung_glocke_1121, AUS)",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "Speichern",
+   "doutes": "",
+   "id": "chat.nachrichtBearbeiten",
+   "titre_de": "Eigene Nachricht korrigieren (30 Minuten)",
+   "appels": [
+    "src/modules/chat/components/MaChatSchichten.jsx:459",
+    "src/modules/chat/components/MaChatSchichten.jsx:462",
+    "src/modules/chat/components/MaChatSchichten.jsx:694",
+    "src/modules/chat/hooks.js:56",
+    "src/modules/chat/repository.js:509",
+    "src/modules/chat/repository.js:816",
+    "src/modules/chat/repository.js:1297"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:<konvId> (text, bearbeitetAm)"
+    },
+    {
+     "art": "table",
+     "cible": "nachrichten (update text, bearbeitet_am, bearbeitet_von)"
+    }
+   ],
+   "ecran": "ChatFil › Bulle ✎ (src/modules/chat/components/MaChatSchichten.jsx:674)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/chat/logic.js:997 (darfBearbeiten : à moi, ≤30 min, ni archivé ni nurLesen) ; src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/chat/repository.js:548",
+     "quoi": "chat/nachricht_zurueckgenommen avec motif",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/ruecknahmeGlocken.js:73",
+     "quoi": "retrait des cloches du message (clé chat:ruecknahme_glocke_1121, AUS)",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "Ja, zurückziehen",
+   "doutes": "",
+   "id": "chat.nachrichtZuruecknehmen",
+   "titre_de": "Eigene Nachricht zurückziehen (mit Grund)",
+   "appels": [
+    "src/modules/chat/components/MaChatSchichten.jsx:471",
+    "src/modules/chat/components/MaChatSchichten.jsx:484",
+    "src/modules/chat/components/MaChatSchichten.jsx:488",
+    "src/modules/chat/sprache/repository.js:45",
+    "src/modules/chat/hooks.js:62",
+    "src/modules/chat/repository.js:547",
+    "src/modules/chat/repository.js:837",
+    "src/modules/chat/repository.js:1301"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:<konvId> (bulle vidée, zurueckgezogen)"
+    },
+    {
+     "art": "table",
+     "cible": "nachrichten (update text/datei null, zurueckgezogen)"
+    },
+    {
+     "art": "rpc",
+     "cible": "ma_chat_sprache_archivieren (son d'une Sprachnachricht)"
+    }
+   ],
+   "ecran": "ChatFil › Bulle 🗑 (src/modules/chat/components/MaChatSchichten.jsx:676)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/chat/repository.js:151 (zuruecknehmenEntscheid : darfBearbeiten + motif obligatoire) ; src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/repository.js:1034",
+     "quoi": "retrait des cloches chat_nachricht du lecteur ma:<id> (raeumeFadenGlocken)",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": null,
+   "doutes": "",
+   "id": "chat.alsGelesen",
+   "titre_de": "Faden als gelesen quittieren (beim Öffnen)",
+   "appels": [
+    "src/modules/chat/components/MaChatSchichten.jsx:444",
+    "src/modules/chat/hooks.js:50",
+    "src/modules/chat/repository.js:472",
+    "src/modules/chat/repository.js:863",
+    "src/modules/chat/repository.js:1277"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:<konvId> (gelesenVon += michId, fil et fragments)"
+    },
+    {
+     "art": "table",
+     "cible": "konversation_teilnehmer.letzte_lesung_am (update)"
+    }
+   ],
+   "ecran": "ChatFil (src/modules/chat/components/MaChatSchichten.jsx:383)",
+   "declencheur": "ouverture d'écran",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930 ; jamais en nurLesen (MaChatSchichten.jsx:444)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/chat/repository.js:593",
+     "quoi": "chat/lesung_zurueckgenommen",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "↩ gelesen",
+   "doutes": "Toujours en KV (repository.js:1304) : sans effet sur le badge en mode tables (voir bugs).",
+   "id": "chat.lesungZuruecknehmen",
+   "titre_de": "Gelesen-Quittung zurücknehmen",
+   "appels": [
+    "src/modules/chat/components/MaChatSchichten.jsx:746",
+    "src/modules/chat/hooks.js:68",
+    "src/modules/chat/repository.js:592",
+    "src/modules/chat/repository.js:1304"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:<konvId> (gelesenVon −= michId)"
+    }
+   ],
+   "ecran": "ChatFil › En-tête (src/modules/chat/components/MaChatSchichten.jsx:745)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [],
+   "suivants": [
+    "chat.maSenden"
+   ],
+   "bouton": "Privat schreiben ✉",
+   "doutes": "En mode kv aucune écriture (id calculé, repository.js:610-612) ; l'écriture n'existe qu'en mode tables.",
+   "id": "chat.direktOeffnen",
+   "titre_de": "Privatfaden mit Kollegen öffnen",
+   "appels": [
+    "src/modules/chat/components/MaChatSchichten.jsx:765",
+    "src/modules/chat/components/MaChatSchichten.jsx:196",
+    "src/modules/chat/repository.js:910",
+    "src/modules/chat/repository.js:1537"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "direkt_konversation_oeffnen (mode tables : crée la konversation typ direkt)"
+    }
+   ],
+   "ecran": "ChatFil › Équipe (src/modules/chat/components/MaChatSchichten.jsx:752)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930 ; refusé en nurLesen MaChatSchichten.jsx:186 ; contrôle collègue au serveur (repository.js:907)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/chat/repository.js:1351",
+     "quoi": "chat/faden_wieder_geoeffnet grund « neue Nachricht »",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [
+    "verwaltung"
+   ],
+   "suivants": [],
+   "bouton": null,
+   "doutes": "",
+   "id": "chat.fadenAutoReaktivieren",
+   "titre_de": "Archivierten Abteilungsfaden bei neuer Nachricht wieder öffnen",
+   "appels": [
+    "src/modules/chat/repository.js:1065",
+    "src/modules/chat/repository.js:1224",
+    "src/modules/chat/repository.js:1350"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:a_<abt>_<nom> (retire archiviertAm/Von/Grund)"
+    }
+   ],
+   "ecran": "aucun (porte senden/dispoSenden, src/modules/chat/repository.js:1050)",
+   "declencheur": "geste:chat.maSenden",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/chat/repository.js:1345 (automatisch : la garde abteilungGesteVerboten ne s'applique pas) ; src/lib/roles.js:1556 (domaine nachrichten, standard ALLE_PROFILE ; porte torWache('nachrichten') src/modules/chat/repository.js:1608) ; serveur : chat:konv:<id> réservé aux participants supabase/migrations/20261029180600_r35_ma_nur_eigene_zeilen.sql:655 ; refus nurLesen/archiviert src/modules/chat/repository.js:930"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "Speichern / Status entfernen",
+   "doutes": "",
+   "id": "chat.statusSetzen",
+   "titre_de": "Eigenen Status setzen / entfernen",
+   "appels": [
+    "src/modules/chat/components/ChatStatus.jsx:50",
+    "src/modules/chat/components/ChatStatus.jsx:94",
+    "src/modules/chat/components/ChatStatus.jsx:98",
+    "src/modules/chat/status.js:68",
+    "src/modules/chat/status.js:75"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "ma_chat_status_setzen (ma_chat_status)"
+    }
+   ],
+   "ecran": "MaChatSchichten › MeinStatus (src/modules/chat/components/ChatStatus.jsx:23)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "serveur : poser = soi seul (src/modules/chat/status.js:4-5, migration 20261108220000) ; écran caché en nurLesen src/modules/chat/components/ChatStatus.jsx:40"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "Ich bin da",
+   "doutes": "Écriture faite hors du lot (module antraege) ; ici seulement l'entrée d'écran du chat.",
+   "id": "chat.teamHeldCheckin",
+   "titre_de": "„Ich bin da“ aus dem Team-Held melden",
+   "appels": [
+    "src/modules/chat/components/MaTeamHeld.jsx:75",
+    "src/modules/chat/components/MaTeamHeld.jsx:91",
+    "src/modules/maHeute/checkin.js:25",
+    "src/modules/maHeute/checkin.js:29"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "sa.checkinBuchen (Check-in de la Schicht, antraege)"
+    },
+    {
+     "art": "repository",
+     "cible": "statusMelden('vorort') (antraege/checkinStatus.js)"
+    }
+   ],
+   "ecran": "MaChatSchichten › MaTeamHeld (src/modules/chat/components/MaTeamHeld.jsx:53)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/maHeute/checkin.js:15 (rien en nurLesen, seulement le jour de la Schicht) ; héros absent en nurLesen src/modules/chat/components/MaTeamHeld.jsx:109"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "Bestätigen / Ablehnen / Checkliste abschließen / Gelesen & verstanden",
+   "doutes": "",
+   "id": "chat.anforderungAntworten",
+   "titre_de": "Anforderung im Chat beantworten (Bestätigen, Checkliste, Gelesen)",
+   "appels": [
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:78",
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:99",
+    "src/modules/chat/maKanaele/MaTodoKarten.jsx:103"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "anforderungenRepository.antworten (RPC team_anforderung_antworten)"
+    }
+   ],
+   "ecran": "ChatFil › MaTodoKarten (src/modules/chat/maKanaele/MaTodoKarten.jsx:45)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "serveur team_anforderung_antworten : le MA répond à SA Anforderung (src/modules/chat/maKanaele/todoKarten.js:7-8) ; rien en nurLesen src/modules/chat/maKanaele/MaTodoKarten.jsx:76"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": null,
+   "doutes": "",
+   "id": "chat.eingangMelden",
+   "titre_de": "Empfangsbestätigung eines Antrags (Eingang melden)",
+   "appels": [
+    "src/modules/chat/teamRechte.js:55",
+    "src/legacy/App.jsx:19728"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_eingang_melden"
+    }
+   ],
+   "ecran": "App › Antrag-Modal (src/legacy/App.jsx:19728)",
+   "declencheur": "geste:antraege.antragEinreichen (hors lot)",
+   "profil": "mitarbeiter",
+   "droit": "serveur team_eingang_melden (migration 20261108202100, src/modules/chat/teamRechte.js:6) ; pas en viewAs src/legacy/App.jsx:19728"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:8",
+     "quoi": "aucune diffusion voulue (en-tête l.8-11) : les membres ne sont prévenus que par la relecture 30 s",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [],
+   "bouton": "Senden",
+   "doutes": "",
+   "id": "chat.alleSenden",
+   "titre_de": "Nachricht an „Alle Mitarbeiter“ senden",
+   "appels": [
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:96",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:199",
+    "src/modules/chat/alleKanal.js:65",
+    "src/modules/chat/teamRechte.js:43",
+    "src/modules/chat/teamRechte.js:61",
+    "src/modules/chat/teamRechte.js:63"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_alle_senden / team_alle_zitat_senden (team_alle_nachrichten)"
+    }
+   ],
+   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:39)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre)"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [
+    "chat.alleSenden"
+   ],
+   "bouton": "Glückwunsch senden / Glückwunsch schreiben",
+   "doutes": "Sous chat:glueckwunsch_selbst_1119 (l.124) le clic préremplit seulement la saisie (gebSchreiben) : l'envoi passe alors par chat.alleSenden avec l'id geb-….",
+   "id": "chat.alleGratulieren",
+   "titre_de": "Geburtstagsglückwunsch in „Alle“ senden",
+   "appels": [
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:123",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:124",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:127",
+    "src/modules/chat/components/GeburtstagKarte.jsx:25",
+    "src/modules/chat/teamRechte.js:61"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_alle_senden (id geb-<ma>-<jour>-<moi>)"
+    }
+   ],
+   "ecran": "AlleMitarbeiterKanal › GeburtstagKarte (src/modules/chat/components/GeburtstagKarte.jsx:11)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre)"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": null,
+   "doutes": "",
+   "id": "chat.alleGelesen",
+   "titre_de": "„Alle“-Nachrichten als gelesen markieren",
+   "appels": [
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:65",
+    "src/modules/chat/teamRechte.js:66"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_alle_gelesen_setzen (team_alle_gelesen)"
+    }
+   ],
+   "ecran": "AlleMitarbeiterKanal (src/modules/chat/components/AlleMitarbeiterKanal.jsx:62)",
+   "declencheur": "ouverture d'écran",
+   "profil": "mitarbeiter",
+   "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre) ; jamais en nurLesen (l.65)"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "zurückziehen",
+   "doutes": "",
+   "id": "chat.alleZurueckziehen",
+   "titre_de": "Eigene „Alle“-Nachricht zurückziehen",
+   "appels": [
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136",
+    "src/modules/chat/components/AlleMitarbeiterKanal.jsx:155",
+    "src/modules/chat/teamRechte.js:67"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_alle_zurueckziehen"
+    }
+   ],
+   "ecran": "AlleMitarbeiterKanal › Bulle (src/modules/chat/components/AlleMitarbeiterKanal.jsx:154)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "serveur team_alle_mitglied (tout compte actif disposition ou mitarbeiter, hors compte de test) supabase/migrations/20261108202200_team_t2i_alle_mitarbeiter.sql:64 ; écran darfSchreiben = membre et pas nurLesen src/modules/chat/alleKanal.js:40 — aucun droit de rôle vérifié (geste ouvert à tout membre) ; auteur seul (n.mein, l.154)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/chat/alleEntfernen.js:21",
+     "quoi": "journal serveur team.alle.entfernt (motif)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/teamRechte.js:76",
+     "quoi": "aucune cloche à l'auteur dont le message est masqué",
+     "devrait": true
+    }
+   ],
+   "peutAussi": [
+    "master"
+   ],
+   "suivants": [],
+   "bouton": null,
+   "doutes": "",
+   "id": "chat.alleEntfernen",
+   "titre_de": "Missbräuchliche „Alle“-Nachricht durch die Leitung entfernen",
+   "appels": [
+    "src/modules/chat/teamRechte.js:76",
+    "src/modules/dispoteam/komm/KommTeam.jsx:909"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_alle_entfernen (masquage marqué, jamais DELETE)"
+    }
+   ],
+   "ecran": "KommTeam › Alle (src/modules/dispoteam/komm/KommTeam.jsx:909)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "src/modules/chat/alleEntfernen.js:61 (sonder.vollzugriff, standard master/chefin src/lib/rechteKatalog.js:85) et clé chat:alle_entfernen_leitung AUS src/modules/chat/alleEntfernen.js:53"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "suivants": [],
+   "bouton": null,
+   "doutes": "",
+   "id": "chat.alleProfilSetzen",
+   "titre_de": "Name und Bild von „Alle Mitarbeiter“ ändern",
+   "appels": [
+    "src/modules/chat/alleProfil.js:27",
+    "src/modules/chat/alleProfil.js:48",
+    "src/modules/chat/alleProfil.js:51",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1257"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "alle_kanal_profil_setzen (alle_kanal_profil)"
+    },
+    {
+     "art": "kv",
+     "cible": "demo:alleprofil (démo seulement)"
+    }
+   ],
+   "ecran": "KommTeam › Alle-Profil (src/modules/dispoteam/komm/KommTeam.jsx:1257)",
+   "declencheur": "clic",
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1754 (sonder.betriebsregeln, BETRIEBSREGELN_ROLLEN master/chefin/teamleiter) ; serveur alle_kanal_profil_setzen (src/modules/chat/alleProfil.js:3-4) ; garde nurLesen alleProfil.js:42"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/repository.js:1003",
+     "quoi": "chat_nachricht à l'équipe planifiée (ma:<id>) et aux autres profils Dispo (dispoChatRollen)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/chat/repository.js:431",
+     "quoi": "chat/nachricht_gesendet avec rolle",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [
+    "material",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [
+    "chat.alsGelesen",
+    "chat.maSenden"
+   ],
+   "bouton": "➤",
+   "doutes": "",
+   "id": "chat.dispoSenden",
+   "titre_de": "Disposition schreibt in den Baustellenfaden",
+   "appels": [
+    "src/modules/chat/components/DispoChatFaeden.jsx:363",
+    "src/modules/chat/components/DispoChatFaeden.jsx:458",
+    "src/modules/chat/repository.js:1163",
+    "src/modules/chat/repository.js:1242",
+    "src/modules/chat/repository.js:1256"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:b_<semaine>_b<block>"
+    },
+    {
+     "art": "table",
+     "cible": "nachrichten (mode tables)"
+    }
+   ],
+   "ecran": "DispoChatFaeden › DispoFaden (src/modules/chat/components/DispoChatFaeden.jsx:279)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/chat/logic.js:421 (darfDispoChatSchreiben = plan ∪ material de SCHREIB_BEREICHE, src/lib/roles.js:1095) ; porte src/modules/chat/repository.js:1241 ; écran src/modules/chat/components/DispoChatFaeden.jsx:315"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/repository.js:1034",
+     "quoi": "retrait des cloches chat_nachricht du canal dispo:<rolle>",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [
+    "material",
+    "teamleiter",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "suivants": [],
+   "bouton": null,
+   "doutes": "",
+   "id": "chat.dispoAlsGelesen",
+   "titre_de": "Baustellenfaden im Büro als gelesen quittieren",
+   "appels": [
+    "src/modules/chat/components/DispoChatFaeden.jsx:353",
+    "src/modules/chat/repository.js:1277",
+    "src/modules/chat/repository.js:1278"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:<konvId> (gelesenVon += id d'accès Dispo)"
+    },
+    {
+     "art": "table",
+     "cible": "konversation_teilnehmer.letzte_lesung_am"
+    }
+   ],
+   "ecran": "DispoChatFaeden › DispoFaden (src/modules/chat/components/DispoChatFaeden.jsx:351)",
+   "declencheur": "ouverture d'écran",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/chat/logic.js:421 (darfDispoChatSchreiben = plan ∪ material de SCHREIB_BEREICHE, src/lib/roles.js:1095) ; porte src/modules/chat/repository.js:1241 ; écran src/modules/chat/components/DispoChatFaeden.jsx:315 ; jamais en nurLesen (DispoChatFaeden.jsx:352)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/repository.js:1003",
+     "quoi": "chat_nachricht au seul Mitarbeiter du fil (ma:<id>)",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [
+    "lohn",
+    "kraftstoff",
+    "material",
+    "fuhrpark",
+    "lnb",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [
+    "chat.fadenAutoReaktivieren",
+    "chat.maSenden"
+   ],
+   "bouton": "➤",
+   "doutes": "Profil « verwaltung » choisi comme porteur type ; le droit vaut pour le rôle de CHAQUE Abteilung (lohn, kraftstoff, material, fuhrpark, lnb, unterkunft, fahrgemeinschaft, einsatzleiter, chefin). Répondre à la Lohnbuchhaltung est un message, pas un geste de paie.",
+   "id": "chat.abteilungAntworten",
+   "titre_de": "Abteilung antwortet dem Mitarbeiter im Postfach",
+   "appels": [
+    "src/modules/chat/components/DispoChatFaeden.jsx:363",
+    "src/modules/chat/pultAntwort.js:97",
+    "src/modules/mitteilungen/MsgsView.jsx:78",
+    "src/modules/chat/repository.js:1207",
+    "src/modules/chat/repository.js:1210",
+    "src/modules/chat/repository.js:1226"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:a_<abt>_<nom>"
+    }
+   ],
+   "ecran": "DispoPosteingang › DispoFaden (src/modules/chat/components/DispoPosteingang.jsx:80) ; MsgsView (src/modules/mitteilungen/MsgsView.jsx:78)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/modules/chat/logic.js:724 (darfAbteilungChat : rôles de CHAT_ABTEILUNGEN l.556-567, master/chefin par sonder.chat_alle_abteilungen l.666) ; porte src/modules/chat/repository.js:1209 ; écran src/modules/chat/components/DispoChatFaeden.jsx:314"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/chat/repository.js:1336",
+     "quoi": "chat/faden_archiviert",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [
+    "lohn",
+    "kraftstoff",
+    "material",
+    "fuhrpark",
+    "lnb",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [
+    "chat.abteilungReaktivieren",
+    "chat.fadenAutoReaktivieren"
+   ],
+   "bouton": "🗃 Archivieren",
+   "doutes": "",
+   "id": "chat.abteilungArchivieren",
+   "titre_de": "Unterhaltung im Postfach archivieren",
+   "appels": [
+    "src/modules/chat/components/DispoPosteingang.jsx:117",
+    "src/modules/chat/components/DispoPosteingang.jsx:209",
+    "src/modules/chat/repository.js:1335"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:a_<abt>_<nom> (archiviertAm, archiviertVon, archivGrund)"
+    }
+   ],
+   "ecran": "DispoPosteingang (src/modules/chat/components/DispoPosteingang.jsx:49)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/modules/chat/repository.js:1331 (abteilungGesteVerboten sous chat:abteilung_gesten_eigene, AUS) ; Abteilungen du profil src/modules/chat/logic.js:663 ; pas en nurLesen DispoPosteingang.jsx:205"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/chat/repository.js:1351",
+     "quoi": "chat/faden_wieder_geoeffnet",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [
+    "lohn",
+    "kraftstoff",
+    "material",
+    "fuhrpark",
+    "lnb",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [
+    "chat.abteilungAntworten"
+   ],
+   "bouton": "↩ Wieder öffnen",
+   "doutes": "",
+   "id": "chat.abteilungReaktivieren",
+   "titre_de": "Archivierte Unterhaltung wieder öffnen",
+   "appels": [
+    "src/modules/chat/components/DispoPosteingang.jsx:124",
+    "src/modules/chat/components/DispoPosteingang.jsx:207",
+    "src/modules/chat/repository.js:1350"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:a_<abt>_<nom> (marques d'archive retirées)"
+    }
+   ],
+   "ecran": "DispoPosteingang › Archiv (src/modules/chat/components/DispoPosteingang.jsx:205)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/modules/chat/repository.js:1345 (abteilungGesteVerboten à la main) ; src/modules/chat/logic.js:663"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/chat/repository.js:1578",
+     "quoi": "chat/faeden_verschoben",
+     "devrait": false
+    },
+    {
+     "type": "chat",
+     "ou": "src/modules/chat/verschiebenAnkuendigen.js:23",
+     "quoi": "boîte frage « Chat-Verläufe nicht verschoben » + Erneut versuchen en cas de lecture incertaine",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [],
+   "bouton": null,
+   "doutes": "",
+   "id": "chat.faedenVerschieben",
+   "titre_de": "Chatfäden nach Kasten-Duplizierung verschieben",
+   "appels": [
+    "src/legacy/App.jsx:8556",
+    "src/modules/chat/repository.js:1543",
+    "src/modules/chat/repository.js:1566",
+    "src/modules/chat/repository.js:1568",
+    "src/modules/chat/repository.js:1840",
+    "src/modules/chat/verschiebenAnkuendigen.js:25"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:<nouvel id> puis chat:konv:<ancien id> = null"
+    },
+    {
+     "art": "kv",
+     "cible": "state:chatindex"
+    },
+    {
+     "art": "rpc",
+     "cible": "chat_faeden_nebendaten_verschieben (réactions, Umfragen, Termine, sons)"
+    }
+   ],
+   "ecran": "PlanEdit › Kasten duplizieren (src/legacy/App.jsx:8556)",
+   "declencheur": "geste:app.kastenDuplizieren (hors lot)",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1095 (plan, porte du Kasten dupliqué en amont) ; torWache('nachrichten') src/modules/chat/repository.js:1608"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/components/TeamGruppen.jsx:164",
+     "quoi": "aucune cloche aux membres ajoutés",
+     "devrait": true
+    }
+   ],
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [
+    "chat.gruppeSenden"
+   ],
+   "bouton": "Gruppe anlegen",
+   "doutes": "",
+   "id": "chat.gruppeAnlegen",
+   "titre_de": "Team-Gruppe anlegen",
+   "appels": [
+    "src/modules/chat/components/TeamGruppen.jsx:164",
+    "src/modules/chat/components/TeamGruppen.jsx:210",
+    "src/modules/chat/gruppen.js:95",
+    "src/modules/chat/gruppen.js:104",
+    "src/modules/chat/gruppeAnlegen.js:42",
+    "src/modules/chat/gruppeAnlegen.js:45"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_gruppe_anlegen_einmal / team_gruppe_anlegen (team_gruppen)"
+    }
+   ],
+   "ecran": "TeamGruppen › Neue Gruppe (src/modules/chat/components/TeamGruppen.jsx:145)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:40"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [],
+   "bouton": "Speichern / Gruppenbild wählen / Bild entfernen",
+   "doutes": "",
+   "id": "chat.gruppeVerwalten",
+   "titre_de": "Gruppe verwalten (umbenennen, Bild, Mitglieder, Verwalter)",
+   "appels": [
+    "src/modules/chat/components/TeamGruppen.jsx:165",
+    "src/modules/chat/components/TeamGruppen.jsx:168",
+    "src/modules/chat/components/TeamGruppen.jsx:180",
+    "src/modules/chat/components/TeamGruppen.jsx:197",
+    "src/modules/chat/gruppen.js:105",
+    "src/modules/chat/gruppen.js:106",
+    "src/modules/chat/gruppen.js:107"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_gruppe_umbenennen, team_gruppe_bild_setzen, team_gruppe_mitglieder_setzen"
+    }
+   ],
+   "ecran": "TeamGruppen › Gruppe verwalten (src/modules/chat/components/TeamGruppen.jsx:111)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:40 ; Verwalter du groupe (g.verwalter, TeamGruppen.jsx:111)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/gruppen.js:111",
+     "quoi": "aucune cloche client aux membres (la Lesebestätigung n'est visible qu'en ouvrant la bande)",
+     "devrait": true
+    }
+   ],
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master",
+    "mitarbeiter"
+   ],
+   "suivants": [
+    "chat.gruppeBestaetigen"
+   ],
+   "bouton": "Senden (Mit Lesebestätigung)",
+   "doutes": "Tout membre écrit dans ses groupes ; le profil einsatzleiter porte l'Unterweisung (seul le Verwalter peut exiger la Lesebestätigung).",
+   "id": "chat.gruppeSenden",
+   "titre_de": "In Gruppe schreiben (auch Unterweisung mit Lesebestätigung)",
+   "appels": [
+    "src/modules/chat/components/TeamGruppen.jsx:102",
+    "src/modules/chat/components/TeamGruppen.jsx:136",
+    "src/modules/chat/gruppen.js:109",
+    "src/modules/chat/gruppen.js:111"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_gruppe_senden / team_gruppe_zitat_senden / team_gruppe_dringend_senden (team_gruppen_nachrichten)"
+    }
+   ],
+   "ecran": "TeamGruppen › GruppeFenster (src/modules/chat/components/TeamGruppen.jsx:77)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:40 ; Lesebestätigung réservée au Verwalter d'une Unterweisung src/modules/chat/gruppen.js:85"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [
+    "mitarbeiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [],
+   "bouton": "zurückziehen",
+   "doutes": "",
+   "id": "chat.gruppeZurueckziehen",
+   "titre_de": "Eigene Gruppennachricht zurückziehen",
+   "appels": [
+    "src/modules/chat/components/TeamGruppen.jsx:126",
+    "src/modules/chat/gruppen.js:114"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_gruppe_zurueckziehen"
+    }
+   ],
+   "ecran": "TeamGruppen › GruppeFenster (src/modules/chat/components/TeamGruppen.jsx:125)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1556 (chat_gruppen : master, chefin, teamleiter, einsatzleiter) ; serveur schreiben.chat_gruppen + Verwalter supabase/migrations/20261108203200_team_gruppen.sql:113 ; écran darf_anlegen src/modules/chat/components/TeamGruppen.jsx:40 ; auteur seul (n.mein, TeamGruppen.jsx:125)"
+  },
+  {
+   "signaux": [],
+   "peutAussi": [],
+   "suivants": [],
+   "bouton": "Gelesen und verstanden — bestätigen",
+   "doutes": "",
+   "id": "chat.gruppeBestaetigen",
+   "titre_de": "Unterweisung lesen und bestätigen",
+   "appels": [
+    "src/modules/chat/components/TeamGruppen.jsx:122",
+    "src/modules/chat/gruppen.js:117"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "team_gruppe_bestaetigen (Nachweis de Lesebestätigung)"
+    }
+   ],
+   "ecran": "TeamGruppen › GruppeFenster (src/modules/chat/components/TeamGruppen.jsx:121)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "serveur team_gruppe_bestaetigen : soi-même, membre, pas l'auteur supabase/migrations/20261108203200_team_gruppen.sql:479 ; pas en nurLesen TeamGruppen.jsx:121"
+  },
+  {
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/chat/repository.js:1003",
+     "quoi": "chat_nachricht au profil d'en face (jamais une personne)",
+     "devrait": false
+    }
+   ],
+   "peutAussi": [
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "suivants": [],
+   "bouton": null,
+   "doutes": "Profil qm pris comme délégant type (en-tête faktFaden.js:17) ; tout profil délégant peut ouvrir un fil f_.",
+   "id": "chat.faktFadenSenden",
+   "titre_de": "Im Faden eines delegierten Fakts schreiben",
+   "appels": [
+    "src/modules/koordination/components/Entscheidungsfeld.jsx:619",
+    "src/modules/chat/repository.js:1185",
+    "src/modules/chat/repository.js:1187",
+    "src/modules/chat/repository.js:1192"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "chat:konv:f_<fait>__<profilA>__<profilB>"
+    }
+   ],
+   "ecran": "Entscheidungsfeld (src/modules/koordination/components/Entscheidungsfeld.jsx:619)",
+   "declencheur": "clic",
+   "profil": "qm",
+   "droit": "src/modules/chat/faktFaden.js:89 (darfFaktFadenSchreiben : les deux profils du fil seulement) ; porte src/modules/chat/repository.js:1186"
+  }
+ ],
+ "ablaeufe": [
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [
+    "D4.chat.dispoAntwortet",
+    "D4.chat.abteilungPostfach",
+    "D4.chat.maImFaden"
+   ],
+   "weiter_extern": [],
+   "trous": [
+    "Aucun délai de réponse : une question du chantier au bureau n'a ni Frist ni relance (cloche seule). Brancher une Frist (ex. 4 h ouvrées) lue par komm_autopilot_1214_ticken qui relance la cloche et la remonte à teamleiter.",
+    "La cloche n'est qu'au niveau « wichtig » sans escalade ; aucun Ablauf du Netz ne démarre sur chat.nachricht."
+   ],
+   "alt": [
+    "problem_baustelle"
+   ],
+   "id": "D4.chat.maSchreibt",
+   "titre_de": "Mitarbeiter schreibt im Faden (Baustelle, privat, Abteilung)",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Saisie du Mitarbeiter dans ChatFil (texte, pièce jointe, son, Umfrage, Termin)",
+    "ou": "src/modules/chat/components/MaChatSchichten.jsx:492"
+   },
+   "erkennung": {
+    "heute": "src/modules/chat/hooks.js:32 (abonnement broadcast chat:<id>, invalidation du fil) ; src/modules/chat/repository.js:1003 (cloche chat_nachricht)",
+    "brancher": "trigger serveur sur app_state chat:konv:* / nachrichten insert qui pose un événement « chat.nachricht » au Netz (aujourd'hui seule la cloche existe, aucun Ablauf ne démarre)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "chat_nachricht",
+     "ou": "src/modules/chat/repository.js:1003",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "chat/nachricht_gesendet",
+     "ou": "src/modules/chat/repository.js:431",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/repository.js:417 (message posé dans chat:konv:<id>) ; src/modules/chat/repository.js:757 (insert nachrichten)",
+   "kette": "rien ne le démarre : la suite (réponse du bureau) attend un humain ; aucun niveau komm n'est hérité",
+   "schritte": [
+    {
+     "geste": "chat.direktOeffnen",
+     "profil": "mitarbeiter",
+     "ecran": "ChatFil › Équipe",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "équipe de la Schicht src/modules/chat/logic.js:55 + registre partnerAus logic.js:935",
+      "schwelle": "un fil privé n'est ouvert que si un message privé part (jamais à vide)",
+      "sichtbar": "le fil privé apparaît dans la liste de l'homme",
+      "zurueck": "fehlt (la konversation direkt reste créée)"
+     },
+     "stufen": {
+      "1": "signaler qu'un collègue a écrit en privé",
+      "2": "proposer d'ouvrir le fil privé",
+      "3": "ouvrir après Ja",
+      "4": "ouvrir seul au premier message privé",
+      "5": "apprendre les binômes qui s'écrivent"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/MaChatSchichten.jsx:196 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    },
+    {
+     "geste": "chat.maSenden",
+     "profil": "mitarbeiter",
+     "ecran": "ChatFil",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "fil ouvert, brouillon src/modules/chat/components/MaChatSchichten.jsx:404, Anforderungen ouvertes src/modules/chat/maKanaele/MaTodoKarten.jsx:53",
+      "schwelle": "seulement des messages préparés (Vorlage « Bitte abholen », réponse type) ; jamais d'envoi sans texte de l'homme",
+      "sichtbar": "le brouillon prérempli dans la saisie",
+      "zurueck": "src/modules/chat/components/MaChatSchichten.jsx:484 (retrait 30 min avec motif)"
+     },
+     "stufen": {
+      "1": "cloche « tu as un brouillon prêt »",
+      "2": "préremplir la saisie (comme onVorlage MaTodoKarten.jsx:103)",
+      "3": "envoyer après ➤",
+      "4": "envoyer seul une réponse type avec délai d'opposition de 30 min (fenêtre de retrait)",
+      "5": "apprendre les réponses types par fil"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/MaChatSchichten.jsx:526 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     },
+     "teile": [
+      [
+       "chat.spracheSenden",
+       "chat.umfrageAnlegen",
+       "chat.terminAnlegen"
+      ]
+     ]
+    },
+    {
+     "geste": "chat.fadenAutoReaktivieren",
+     "profil": "mitarbeiter",
+     "ecran": "porte senden",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/chat/repository.js:1065 (reaktivieren automatique à chaque message dans un fil d'Abteilung)",
+     "stufen": {
+      "1": "dire au bureau que le fil classé revient",
+      "2": "proposer de rouvrir",
+      "3": "rouvrir après Ja du bureau",
+      "4": "rouvrir seul (aujourd'hui)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "4": "src/modules/chat/repository.js:1065 (reaktivieren automatique à chaque message dans un fil d'Abteilung)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
+     }
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [
+    "D4.chat.maKorrigiert"
+   ],
+   "weiter_extern": [],
+   "trous": [
+    "Termin : aucune cloche ni rappel avant le début ; un Termin abgesagt ne prévient pas ceux qui ont zugesagt (useTermine.js:48). Brancher une cloche serveur à l'absage et un rappel J-1.",
+    "Umfrage : aucune échéance ni clôture automatique ; brancher une clôture à date et une cloche du résultat à l'auteur."
+   ],
+   "alt": [],
+   "id": "D4.chat.maImFaden",
+   "titre_de": "Mitarbeiter beteiligt sich im Faden (Reaktion, Umfrage, Termin, Status)",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Un message, une Umfrage ou un Termin arrive dans le fil (relecture 30 s)",
+    "ou": "src/modules/chat/useUmfragen.js:35"
+   },
+   "erkennung": {
+    "heute": "src/modules/chat/useReaktionen.js:44 ; src/modules/chat/useUmfragen.js:35 ; src/modules/chat/useTermine.js:35 (sondage 30 s, fil ouvert seulement)",
+    "brancher": "événement serveur à la création d'une Umfrage/d'un Termin (ma_chat_umfrage_anlegen, ma_chat_termin_anlegen) pour cloche et rappel avant échéance"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "aucune (vote, Zusage, Absage)",
+     "ou": "src/modules/chat/useTermine.js:48",
+     "soll": true
+    }
+   ],
+   "endSignal": "src/modules/chat/umfragen.js:92 (Umfrage geschlossen) / src/modules/chat/termine.js:103 (Termin abgesagt)",
+   "kette": "rien ne le démarre : participation à la main",
+   "schritte": [
+    {
+     "geste": "chat.alsGelesen",
+     "profil": "mitarbeiter",
+     "ecran": "ChatFil",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/chat/components/MaChatSchichten.jsx:444 (effet : quittance à l'ouverture et à chaque message)",
+     "stufen": {
+      "1": "compter le non-lu",
+      "2": "proposer « als gelesen »",
+      "3": "quittancer après Ja",
+      "4": "quittancer seul à l'ouverture (aujourd'hui)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "4": "src/modules/chat/components/MaChatSchichten.jsx:444 (effet : quittance à l'ouverture et à chaque message)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
+     }
+    },
+    {
+     "geste": "chat.reaktionSetzen",
+     "profil": "mitarbeiter",
+     "ecran": "ReaktionenUnter",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "message lu src/modules/chat/reaktionen.js:24",
+      "schwelle": "jamais automatique sur une parole humaine (✅ seulement sur une consigne confirmée)",
+      "sichtbar": "la puce de réaction",
+      "zurueck": "src/modules/chat/reaktionen.js:43 (même emoji retire)"
+     },
+     "stufen": {
+      "1": "aucun",
+      "2": "proposer ✅ sur une consigne",
+      "3": "poser après Ja",
+      "4": "poser ✅ seul",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/useReaktionen.js:54 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     },
+     "teile": [
+      [
+       "chat.umfrageAbstimmen",
+       "chat.umfrageSchliessen"
+      ],
+      [
+       "chat.terminZusagen",
+       "chat.terminAbsagen"
+      ]
+     ]
+    },
+    {
+     "geste": "chat.statusSetzen",
+     "profil": "mitarbeiter",
+     "ecran": "MeinStatus",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Schicht du jour src/modules/chat/teamHeld.js:5, Check-in",
+      "schwelle": "statut « 🚧 Auf der Baustelle » nur heute quand le Check-in est posé",
+      "sichtbar": "la puce de statut",
+      "zurueck": "src/modules/chat/components/ChatStatus.jsx:94 (Status entfernen)"
+     },
+     "stufen": {
+      "1": "rappeler de poser un statut",
+      "2": "proposer « Auf der Baustelle »",
+      "3": "poser après Ja",
+      "4": "poser seul nur heute au Check-in",
+      "5": "apprendre les statuts usuels"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/ChatStatus.jsx:50 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [],
+   "weiter_extern": [],
+   "trous": [
+    "Fin sans suite : la correction ne prévient personne tant que les clés chat:bearbeitung_glocke_1121 / chat:ruecknahme_glocke_1121 sont AUS ; brancher leur allumage par le niveau komm.",
+    "↩ gelesen sans effet en mode tables (repository.js:1304)."
+   ],
+   "alt": [],
+   "id": "D4.chat.maKorrigiert",
+   "titre_de": "Mitarbeiter korrigiert oder zieht eigene Nachricht zurück",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "✎ / 🗑 sur sa bulle, ↩ gelesen",
+    "ou": "src/modules/chat/components/MaChatSchichten.jsx:674"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun signal serveur ; un événement « chat.korrektur » (Verlauf nachricht_bearbeitet/zurueckgenommen déjà écrit, repository.js:510 et :548) pourrait être lu par le Netz"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "chat/nachricht_bearbeitet",
+     "ou": "src/modules/chat/repository.js:510",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "chat/nachricht_zurueckgenommen",
+     "ou": "src/modules/chat/repository.js:548",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "cloches corrigées/retirées (clés AUS)",
+     "ou": "src/modules/chat/bearbeitungGlocke.js:69",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/repository.js:509 (texte corrigé) / src/modules/chat/repository.js:547 (bulle marquée retirée)",
+   "kette": "rien ne le démarre",
+   "schritte": [
+    {
+     "geste": "chat.nachrichtBearbeiten",
+     "profil": "mitarbeiter",
+     "ecran": "Bulle ✎",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "message et fenêtre src/modules/chat/logic.js:997",
+      "schwelle": "≤ 30 min, à moi, fil ni archivé ni nurLesen",
+      "sichtbar": "« bearbeitet » sur la bulle",
+      "zurueck": "fehlt (l'ancien texte n'est gardé que par sa longueur au Verlauf)"
+     },
+     "stufen": {
+      "1": "aucun",
+      "2": "proposer une correction (faute de frappe)",
+      "3": "corriger après Ja",
+      "4": "jamais seul (parole humaine)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/MaChatSchichten.jsx:462 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    },
+    {
+     "geste": "chat.nachrichtZuruecknehmen",
+     "profil": "mitarbeiter",
+     "ecran": "Bulle 🗑",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "message src/modules/chat/repository.js:151",
+      "schwelle": "motif obligatoire, ≤ 30 min",
+      "sichtbar": "« Gelöscht » sur la bulle + Verlauf",
+      "zurueck": "fehlt (texte effacé en kv ; reste en base seulement pour team_alle_entfernen)"
+     },
+     "stufen": {
+      "1": "aucun",
+      "2": "aucun",
+      "3": "retirer après Ja (frage avec motif)",
+      "4": "jamais seul",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/MaChatSchichten.jsx:484 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    },
+    {
+     "geste": "chat.lesungZuruecknehmen",
+     "profil": "mitarbeiter",
+     "ecran": "En-tête ↩ gelesen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "gelesenVon du fil src/modules/chat/repository.js:576",
+      "schwelle": "à la demande seulement",
+      "sichtbar": "badge non lu qui repart",
+      "zurueck": "src/modules/chat/components/MaChatSchichten.jsx:444 (réouverture = relu)"
+     },
+     "stufen": {
+      "1": "aucun",
+      "2": "aucun",
+      "3": "rendre non lu après Ja",
+      "4": "aucun",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/MaChatSchichten.jsx:746 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [],
+   "weiter_extern": [
+    "antraege/maHeute : Check-in et statut vorort (checkinBuchen, statusMelden)",
+    "anforderungen : la Dispo lit la réponse (team_anforderung_antworten)"
+   ],
+   "trous": [],
+   "alt": [],
+   "id": "D4.chat.maTeamHeute",
+   "titre_de": "Team-Startseite: Ich bin da, offene Punkte beantworten",
+   "ereignis": {
+    "art": "frist",
+    "quoi": "Jour de la Schicht (heutigeSchicht) et Anforderungen ouvertes « Für dich »",
+    "ou": "src/modules/chat/teamHeld.js:5"
+   },
+   "erkennung": {
+    "heute": "src/modules/chat/components/MaTeamHeld.jsx:61 (lecture fuerDich à l'ouverture)",
+    "brancher": "rappel serveur à l'heure de début de Schicht si pas de Check-in ; échéance des Anforderungen poussée en cloche"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "Anforderung erinnert (côté Dispo, hors lot)",
+     "ou": "src/modules/chat/maKanaele/MaTodoKarten.jsx:93",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/maHeute/checkin.js:25 (Check-in posé) / src/modules/chat/maKanaele/MaTodoKarten.jsx:78 (réponse envoyée)",
+   "kette": "les Anforderungen viennent d'un Ablauf Dispo hors lot (anforderungen) ; aucun niveau partagé",
+   "schritte": [
+    {
+     "geste": "chat.teamHeldCheckin",
+     "profil": "mitarbeiter",
+     "ecran": "MaTeamHeld",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Schicht du jour src/modules/chat/teamHeld.js:5, géoposition absente",
+      "schwelle": "jour de la Schicht, heure de début passée, pas encore eingecheckt",
+      "sichtbar": "« Vor Ort gemeldet »",
+      "zurueck": "fehlt (aucun retrait de Check-in ici)"
+     },
+     "stufen": {
+      "1": "rappeler « Ich bin da » à l'heure de début",
+      "2": "proposer le bouton en tête",
+      "3": "check-in après Ja",
+      "4": "jamais seul sans présence prouvée",
+      "5": "apprendre l'heure d'arrivée usuelle"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/MaTeamHeld.jsx:75 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    },
+    {
+     "geste": "chat.anforderungAntworten",
+     "profil": "mitarbeiter",
+     "ecran": "MaTodoKarten",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Anforderungen ouvertes src/modules/chat/maKanaele/todoKarten.js:55",
+      "schwelle": "échéance (faelligkeit) proche ou dépassée",
+      "sichtbar": "carte rouge « dringend » et « Die Disposition hat erinnert »",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "rappeler la carte",
+      "2": "préremplir la réponse",
+      "3": "répondre après Ja",
+      "4": "jamais seul (réponse personnelle)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/maKanaele/MaTodoKarten.jsx:78 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [],
+   "weiter_extern": [
+    "antraege : décision de l'Abteilung destinataire (EINREICHEN_ZIEL, src/modules/chat/einreichenZiel.js:19)"
+   ],
+   "trous": [],
+   "alt": [
+    "urlaub_antrag",
+    "mitarbeitergespraech"
+   ],
+   "id": "D4.chat.maEingang",
+   "titre_de": "Empfangsbestätigung eines eingereichten Antrags",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Antrag MA déposé (modal Urlaub/Krank/Gespräch/Sonstige…)",
+    "ou": "src/legacy/App.jsx:19728"
+   },
+   "erkennung": {
+    "heute": "src/legacy/App.jsx:19728 (appel direct après le dépôt)",
+    "brancher": "trigger serveur sur l'insertion de l'Antrag plutôt que l'appel client (un dépôt hors écran n'est pas confirmé)"
+   },
+   "signal_aus": [
+    {
+     "art": "rpc",
+     "typ": "team_eingang_melden",
+     "ou": "src/modules/chat/teamRechte.js:55",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/teamRechte.js:55 (Eingang posé, lu par team_eingaenge_lesen)",
+   "kette": "hérite du geste de dépôt (aucun niveau propre)",
+   "schritte": [
+    {
+     "geste": "chat.eingangMelden",
+     "profil": "mitarbeiter",
+     "ecran": "App › Antrag",
+     "auto": "automatisch",
+     "auto_beleg": "src/legacy/App.jsx:19728 (appelé seul après chaque Antrag, hors viewAs)",
+     "stufen": {
+      "1": "confirmer la réception",
+      "2": "aucun",
+      "3": "aucun",
+      "4": "confirmer seul (aujourd'hui)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "4": "src/legacy/App.jsx:19728 (appelé seul après chaque Antrag, hors viewAs)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
+     }
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [
+    "D4.chat.maImFaden"
+   ],
+   "weiter_extern": [],
+   "trous": [
+    "Pas de délai de réponse ni d'escalade : brancher une Frist bureau (komm) qui relance teamleiter."
+   ],
+   "alt": [],
+   "id": "D4.chat.dispoAntwortet",
+   "titre_de": "Disposition liest und antwortet im Baustellenfaden",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Cloche chat_nachricht « Neue Nachricht: <Baustelle> » (ziel view msgs, konvId)",
+    "ou": "src/modules/chat/repository.js:1122"
+   },
+   "erkennung": {
+    "heute": "src/modules/chat/repository.js:1003 (cloche) ; src/modules/chat/components/DispoChatFaeden.jsx:113 (fokusKonvId ouvre le fil)",
+    "brancher": "événement Netz « chat.frage_offen » quand un fil de chantier reste sans réponse du bureau au-delà d'un délai"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "chat_nachricht à l'équipe",
+     "ou": "src/modules/chat/repository.js:1003",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "retrait de la cloche du bureau",
+     "ou": "src/modules/chat/repository.js:1034",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/repository.js:1242 (message du bureau posé)",
+   "kette": "démarré par la cloche de D4.chat.maSchreibt ; aucun niveau hérité",
+   "schritte": [
+    {
+     "geste": "chat.dispoAlsGelesen",
+     "profil": "einsatzleiter",
+     "ecran": "DispoFaden",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/chat/components/DispoChatFaeden.jsx:353 (effet à l'ouverture et à chaque message)",
+     "stufen": {
+      "1": "compter le non-lu",
+      "2": "aucun",
+      "3": "aucun",
+      "4": "quittancer seul (aujourd'hui)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "4": "src/modules/chat/components/DispoChatFaeden.jsx:353 (effet à l'ouverture et à chaque message)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
+     }
+    },
+    {
+     "geste": "chat.dispoSenden",
+     "profil": "einsatzleiter",
+     "ecran": "DispoFaden",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "question du fil + plan de la semaine src/modules/chat/logic.js:352",
+      "schwelle": "question factuelle dont la réponse est dans le plan (Treffpunkt, Uhrzeit, Zufahrt)",
+      "sichtbar": "réponse signée « Josan (automatisch) » dans le fil",
+      "zurueck": "src/modules/chat/hooks.js:62 (retrait 30 min)"
+     },
+     "stufen": {
+      "1": "signaler la question sans réponse",
+      "2": "proposer une réponse tirée du plan",
+      "3": "envoyer après Ja",
+      "4": "envoyer seul avec 30 min d'opposition",
+      "5": "apprendre les questions récurrentes par chantier"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/DispoChatFaeden.jsx:363 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [
+    "D4.chat.maImFaden"
+   ],
+   "weiter_extern": [],
+   "trous": [
+    "Archivage purement manuel, sans délai ; brancher la règle « 14 jours sans réponse » sur komm_autopilot_1214_ticken.",
+    "En mode tables, l'état archivé n'existe qu'en KV (repository.js:1331)."
+   ],
+   "alt": [],
+   "id": "D4.chat.abteilungPostfach",
+   "titre_de": "Abteilung beantwortet und archiviert den Mitarbeiter-Posteingang",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Cloche chat_nachricht aux rôles de l'Abteilung (fil a_<abt>_<nom>)",
+    "ou": "src/modules/chat/repository.js:1067"
+   },
+   "erkennung": {
+    "heute": "src/modules/chat/hooks.js:110 (useAbteilungPosteingang) ; src/modules/chat/repository.js:1003",
+    "brancher": "événement serveur par fil a_ non répondu (vomBuero faux) au-delà d'un délai"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "chat_nachricht ma:<id>",
+     "ou": "src/modules/chat/repository.js:1003",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "chat/faden_archiviert",
+     "ou": "src/modules/chat/repository.js:1336",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/repository.js:1335 (fil archivé)",
+   "kette": "démarré par la cloche de D4.chat.maSchreibt ; rouverture automatique au message suivant",
+   "schritte": [
+    {
+     "geste": "chat.abteilungAntworten",
+     "profil": "verwaltung",
+     "ecran": "DispoPosteingang › DispoFaden",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "fil a_ et Einreichen-Ziel src/modules/chat/einreichenZiel.js:19",
+      "schwelle": "accusé de réception type dans l'heure si personne ne répond",
+      "sichtbar": "réponse « automatisch » dans le fil",
+      "zurueck": "src/modules/chat/hooks.js:62"
+     },
+     "stufen": {
+      "1": "signaler le courrier en attente",
+      "2": "proposer l'accusé type",
+      "3": "envoyer après Ja",
+      "4": "accuser réception seul après 1 h ouvrée",
+      "5": "apprendre les réponses types par Abteilung"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/DispoChatFaeden.jsx:363 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    },
+    {
+     "geste": "chat.abteilungArchivieren",
+     "profil": "verwaltung",
+     "ecran": "DispoPosteingang",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "dernier mot du bureau (vomBuero) src/modules/chat/repository.js:1477 et date letzteTs",
+      "schwelle": "dernier message du bureau et 14 jours sans réponse",
+      "sichtbar": "fil dans Archiv (n)",
+      "zurueck": "src/modules/chat/components/DispoPosteingang.jsx:124 (Wieder öffnen) et réouverture automatique repository.js:1065"
+     },
+     "stufen": {
+      "1": "signaler les fils clos",
+      "2": "proposer l'archivage",
+      "3": "archiver après Ja",
+      "4": "archiver seul après 14 jours",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/DispoPosteingang.jsx:117 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     },
+     "teile": [
+      [
+       "chat.abteilungReaktivieren"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [
+    "D4.chat.alleModeration"
+   ],
+   "weiter_extern": [],
+   "trous": [
+    "Anniversaire : rien ne le rappelle hors de l'ouverture du fil ; brancher une cloche du matin aux membres."
+   ],
+   "alt": [
+    "aushang"
+   ],
+   "id": "D4.chat.alleKanal",
+   "titre_de": "Kanal „Alle Mitarbeiter“: lesen, schreiben, gratulieren",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Ouverture du fil Alle / anniversaire du jour (team_alle_geburtstage_heute)",
+    "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:82"
+   },
+   "erkennung": {
+    "heute": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:78 (relecture 30 s) ; src/modules/chat/geburtstagFeier.js:87 (anniversaires du jour, lecture)",
+    "brancher": "cron serveur matinal qui pose l'événement « Geburtstag heute » (aujourd'hui seule la carte à l'ouverture)"
+   },
+   "signal_aus": [
+    {
+     "art": "rpc",
+     "typ": "team_alle_gelesen_setzen",
+     "ou": "src/modules/chat/teamRechte.js:66",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "aucune (pas de diffusion voulue)",
+     "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:8",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/teamRechte.js:61 (message posé dans team_alle_nachrichten)",
+   "kette": "rien ne le démarre",
+   "schritte": [
+    {
+     "geste": "chat.alleGelesen",
+     "profil": "mitarbeiter",
+     "ecran": "AlleMitarbeiterKanal",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:65 (quittance de tout non-lu à chaque lecture)",
+     "stufen": {
+      "1": "compter le non-lu",
+      "2": "aucun",
+      "3": "aucun",
+      "4": "quittancer seul (aujourd'hui)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "4": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:65 (quittance de tout non-lu à chaque lecture)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
+     }
+    },
+    {
+     "geste": "chat.alleSenden",
+     "profil": "mitarbeiter",
+     "ecran": "AlleMitarbeiterKanal",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "fil Alle et compteurs src/modules/chat/alleKanal.js:28",
+      "schwelle": "jamais un message au nom d'une personne",
+      "sichtbar": "message dans le fil",
+      "zurueck": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:136 (zurückziehen)"
+     },
+     "stufen": {
+      "1": "aucun",
+      "2": "proposer un texte",
+      "3": "envoyer après Ja",
+      "4": "jamais seul (au nom de la personne)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     },
+     "teile": [
+      [
+       "chat.alleGratulieren"
+      ],
+      [
+       "chat.alleZurueckziehen"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [],
+   "weiter_extern": [],
+   "trous": [
+    "Fin sans suite : l'auteur n'est pas prévenu du retrait ; brancher une cloche ma:<id> avec le motif.",
+    "Aucune détection d'abus (pas de signalement)."
+   ],
+   "alt": [],
+   "id": "D4.chat.alleModeration",
+   "titre_de": "Leitung entfernt missbräuchliche Nachricht aus „Alle“",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "La direction juge un message abusif dans KommTeam › Alle",
+    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:909"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune détection : un signalement par les membres (bouton « melden ») poserait l'événement"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "team.alle.entfernt (journal serveur)",
+     "ou": "src/modules/chat/alleEntfernen.js:21",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/teamRechte.js:76 (true = message masqué)",
+   "kette": "rien ne le démarre",
+   "schritte": [
+    {
+     "geste": "chat.alleEntfernen",
+     "profil": "chefin",
+     "ecran": "KommTeam",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "texte du message (team_alle_nachrichten)",
+      "schwelle": "jamais seul : décision de direction, clé chat:alle_entfernen_leitung AUS",
+      "sichtbar": "« Nachricht entfernt » + journal",
+      "zurueck": "fehlt (masquage sans retour client)"
+     },
+     "stufen": {
+      "1": "signaler un message suspect",
+      "2": "proposer le retrait avec motif",
+      "3": "retirer après Ja",
+      "4": "jamais seul",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/teamRechte.js:76 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [],
+   "weiter_extern": [],
+   "trous": [
+    "Réglage pur, aucune suite ; rien à automatiser au-delà du niveau 3."
+   ],
+   "alt": [],
+   "id": "D4.chat.alleProfil",
+   "titre_de": "Name und Bild des Kanals „Alle Mitarbeiter“ pflegen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Réglage du nom/photo du groupe Alle",
+    "ou": "src/modules/dispoteam/komm/KommTeam.jsx:1257"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune (réglage d'administration)"
+   },
+   "signal_aus": [
+    {
+     "art": "rpc",
+     "typ": "alle_kanal_profil_setzen",
+     "ou": "src/modules/chat/alleProfil.js:51",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/alleProfil.js:51 (profil enregistré, cache alle-profil invalidé)",
+   "kette": "rien ne le démarre",
+   "schritte": [
+    {
+     "geste": "chat.alleProfilSetzen",
+     "profil": "teamleiter",
+     "ecran": "KommTeam",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "nom et photo actuels src/modules/chat/alleProfil.js:34",
+      "schwelle": "réglage humain seulement",
+      "sichtbar": "en-tête du fil",
+      "zurueck": "src/modules/chat/alleProfil.js:41 (re-setzen avec l'ancienne valeur)"
+     },
+     "stufen": {
+      "1": "aucun",
+      "2": "aucun",
+      "3": "enregistrer après Ja",
+      "4": "aucun",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/alleProfil.js:51 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [
+    "D4.chat.gruppeBestaetigung"
+   ],
+   "weiter_extern": [],
+   "trous": [
+    "Aucune cloche ni relance des membres qui n'ont pas confirmé ; brancher un rappel à J+2 et un compte au bureau (team_unterweisung_offen_buero existe, gruppen.js:121, sans écran ici)."
+   ],
+   "alt": [
+    "unterweisung_schulung"
+   ],
+   "id": "D4.chat.gruppeUnterweisung",
+   "titre_de": "Team-Gruppe anlegen und Unterweisung mit Lesebestätigung senden",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "« + Neue Gruppe » / message de groupe",
+    "ou": "src/modules/chat/components/TeamGruppen.jsx:45"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "événement serveur à l'insertion d'une Unterweisung (team_gruppen_nachrichten bestaetigung=true) pour cloche et rappel des non-confirmés"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "aucune cloche aux membres",
+     "ou": "src/modules/chat/gruppen.js:111",
+     "soll": true
+    }
+   ],
+   "endSignal": "src/modules/chat/gruppen.js:111 (message de groupe posé)",
+   "kette": "aucun niveau ; la confirmation (D4.chat.gruppeBestaetigung) attend que le MA ouvre la bande",
+   "schritte": [
+    {
+     "geste": "chat.gruppeAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "TeamGruppen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "chantier/projet et équipe planifiée src/modules/chat/logic.js:237",
+      "schwelle": "groupe Projekt proposé à l'ouverture d'une Baustelle multi-semaines",
+      "sichtbar": "groupe dans la bande",
+      "zurueck": "fehlt (aucune suppression de groupe ; team_gruppe_verlassen seulement)"
+     },
+     "stufen": {
+      "1": "signaler qu'un projet n'a pas de groupe",
+      "2": "proposer groupe + membres",
+      "3": "créer après Ja",
+      "4": "créer seul pour un projet planifié",
+      "5": "apprendre la composition"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/TeamGruppen.jsx:164 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    },
+    {
+     "geste": "chat.gruppeVerwalten",
+     "profil": "einsatzleiter",
+     "ecran": "GruppeBearbeiten",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "équipe planifiée de la semaine src/modules/chat/logic.js:352",
+      "schwelle": "membres ajoutés/retirés selon le plan de la semaine",
+      "sichtbar": "liste des membres",
+      "zurueck": "src/modules/chat/components/TeamGruppen.jsx:202 (behalten/entfernen)"
+     },
+     "stufen": {
+      "1": "signaler l'écart groupe ↔ plan",
+      "2": "proposer l'ajustement",
+      "3": "ajuster après Ja",
+      "4": "ajuster seul chaque lundi",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/TeamGruppen.jsx:168 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    },
+    {
+     "geste": "chat.gruppeSenden",
+     "profil": "einsatzleiter",
+     "ecran": "GruppeFenster",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Unterweisungen dues (QM, hors lot)",
+      "schwelle": "Unterweisung programmée à date",
+      "sichtbar": "message avec « Lesebestätigung »",
+      "zurueck": "src/modules/chat/components/TeamGruppen.jsx:126 (zurückziehen)"
+     },
+     "stufen": {
+      "1": "rappeler l'Unterweisung due",
+      "2": "préparer le texte",
+      "3": "envoyer après Ja",
+      "4": "envoyer seul à date",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/TeamGruppen.jsx:102 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     },
+     "teile": [
+      [
+       "chat.gruppeZurueckziehen"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [],
+   "weiter_extern": [
+    "Profil › GruppenNachweise (src/modules/chat/components/TeamGruppen.jsx:216) ; QM/audit lisent les Nachweise (hors lot)"
+   ],
+   "trous": [],
+   "alt": [
+    "unterweisung_schulung"
+   ],
+   "id": "D4.chat.gruppeBestaetigung",
+   "titre_de": "Mitarbeiter bestätigt Unterweisung (Nachweis im Profil)",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Message de groupe « Lesebestätigung » ouvert (g.offen > 0)",
+    "ou": "src/modules/chat/components/TeamGruppen.jsx:52"
+   },
+   "erkennung": {
+    "heute": "src/modules/chat/components/TeamGruppen.jsx:92 (relecture 30 s, fenêtre ouverte seulement)",
+    "brancher": "cloche au MA à la publication (aujourd'hui seule la puce « n zu bestätigen »)"
+   },
+   "signal_aus": [
+    {
+     "art": "rpc",
+     "typ": "team_gruppe_bestaetigen",
+     "ou": "src/modules/chat/gruppen.js:117",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/gruppen.js:117 (Nachweis posé, lu par team_gruppen_meine_nachweise)",
+   "kette": "démarré par D4.chat.gruppeUnterweisung ; aucun niveau",
+   "schritte": [
+    {
+     "geste": "chat.gruppeBestaetigen",
+     "profil": "mitarbeiter",
+     "ecran": "GruppeFenster",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "messages offen src/modules/chat/gruppen.js:78",
+      "schwelle": "jamais seul : la confirmation est une preuve personnelle",
+      "sichtbar": "« Von dir bestätigt — im Profil als Nachweis »",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "rappeler la confirmation due",
+      "2": "mettre la carte en tête",
+      "3": "confirmer sur le geste",
+      "4": "jamais seul",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/components/TeamGruppen.jsx:122 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [],
+   "weiter_extern": [
+    "plan (Wochenplan) : le Kasten dupliqué, hors lot"
+   ],
+   "trous": [],
+   "alt": [],
+   "id": "D4.chat.faedenVerschieben",
+   "titre_de": "Chatfäden folgen der Kasten-Duplizierung",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Kasten dupliqué au milieu de la semaine (dupGespeichert ok)",
+    "ou": "src/legacy/App.jsx:8556"
+   },
+   "erkennung": {
+    "heute": "src/legacy/App.jsx:8556 (appel direct après l'écriture du plan)",
+    "brancher": "trigger serveur sur plan:week (insertion d'un block) pour décaler les fils sans dépendre de l'onglet"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "chat/faeden_verschoben",
+     "ou": "src/modules/chat/repository.js:1578",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/repository.js:1568 (index réécrit + nebendaten déplacées)",
+   "kette": "hérite du geste plan (pas de niveau propre)",
+   "schritte": [
+    {
+     "geste": "chat.faedenVerschieben",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit",
+     "auto": "automatisch",
+     "auto_beleg": "src/legacy/App.jsx:8556 (lancé seul après la duplication, sans confirmation)",
+     "stufen": {
+      "1": "dire quels fils bougent",
+      "2": "aucun",
+      "3": "aucun",
+      "4": "déplacer seul (aujourd'hui), refus annoncé par frage",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
+      "4": "src/legacy/App.jsx:8556 (lancé seul après la duplication, sans confirmation)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
+     }
+    }
+   ]
+  },
+  {
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf : aucun appel pour « komm » dans src)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, niveau du domaine)",
+     "supabase/migrations/20261214120400_autopilot_lecteur.sql:28 (autopilot_stufen_lesen)",
+     "supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 (komm_autopilot_1214_regel : aucune règle chat)"
+    ],
+    "granularite": "domaene"
+   },
+   "weiter": [],
+   "weiter_extern": [
+    "koordination : le profil d'en face décide le fait (Entscheidungsfeld)"
+   ],
+   "trous": [],
+   "alt": [
+    "fall_dossier",
+    "aufgabe_delegieren"
+   ],
+   "id": "D4.chat.faktFaden",
+   "titre_de": "Gespräch zum delegierten Fakt zwischen zwei Profilen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Délégation d'un fait depuis Entscheidungsfeld (koordination)",
+    "ou": "src/modules/koordination/components/Entscheidungsfeld.jsx:619"
+   },
+   "erkennung": {
+    "heute": "src/modules/chat/repository.js:1192 (cloche au profil d'en face)",
+    "brancher": "relance si le profil d'en face ne répond pas avant l'échéance du fait"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "chat_nachricht au profil",
+     "ou": "src/modules/chat/repository.js:1003",
+     "soll": false
+    }
+   ],
+   "endSignal": "src/modules/chat/repository.js:1187 (message posé dans le fil f_)",
+   "kette": "démarré par la délégation (koordination, hors lot)",
+   "schritte": [
+    {
+     "geste": "chat.faktFadenSenden",
+     "profil": "qm",
+     "ecran": "Entscheidungsfeld",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "fait délégué (id, règle, écran) src/modules/chat/faktFaden.js:102",
+      "schwelle": "message d'ouverture seulement (texte fixe)",
+      "sichtbar": "premier message du fil",
+      "zurueck": "src/modules/chat/hooks.js:62"
+     },
+     "stufen": {
+      "1": "signaler le fait sans échange",
+      "2": "préparer l'ouverture",
+      "3": "poster après Ja",
+      "4": "poster l'ouverture seul à la délégation",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "3": "src/modules/chat/repository.js:1187 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
+      "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
+     }
+    }
+   ]
+  }
+ ],
  "techniques": [
   {
    "id": "chat.bilderCache",
@@ -1103,9 +3763,12 @@
    "id": "chat.indexEintragen",
    "appels": [
     "src/modules/chat/repository.js:259",
-    "src/modules/chat/repository.js:1444"
+    "src/modules/chat/repository.js:1444",
+    "src/modules/chat/repository.js:1740",
+    "src/modules/chat/repository.js:1453",
+    "src/modules/chat/repository.js:1743"
    ],
-   "raison": "index state:chatindex (chemin de sauvegarde et complément du Posteingang) écrit à l'envoi et réparé au passage dans la file chat:schreiben ; mécanisme partagé, pas un geste humain"
+   "raison": "index state:chatindex (chemin de sauvegarde et complément du Posteingang) écrit à l'envoi et réparé au passage (file chat:schreiben), avec Verlauf chatindex_repariert ; mécanisme partagé"
   },
   {
    "id": "chat.passeCache",
@@ -1169,9 +3832,26 @@
     "src/modules/chat/repository.js:1783"
    ],
    "raison": "RPC chat_ungelesen_tabellen : lecture du compte de non lus (SECURITY INVOKER)"
+  },
+  {
+   "appels": [
+    "src/modules/chat/components/MaChatSchichten.jsx:172"
+   ],
+   "raison": "chatRepository.schichtKonvId : lecture (kv = id calculé ; tables = select konversationen, repository.js:900-906)"
+  },
+  {
+   "appels": [
+    "src/modules/chat/geburtstagFeier.js:87"
+   ],
+   "raison": "RPC team_alle_geburtstage_heute : lecture seule des anniversaires du jour"
   }
  ],
- "doutes": [],
+ "doutes": [
+  "Domaine des Abläufe chat : « komm » (AUTOPILOT_DOMAENEN, autopilot.js:12). Le serveur komm_autopilot_1214 ne règle que Tagesbericht/Vertretung/Weitergabe : aucun niveau komm n'est lu par le code chat, d'où « Regler ohne Wirkung » partout sauf l'exécution manuelle (niveau 3) et les pas automatisch (niveau 4).",
+  "Pas automatisch (alsGelesen, dispoAlsGelesen, alleGelesen, fadenAutoReaktivieren, eingangMelden, faedenVerschieben) : le code agit seul quel que soit le niveau ; niveaux 1–3 et 5 non respectés.",
+  "Profil des fils d'Abteilung : « verwaltung » comme porteur type, peutAussi les autres rôles de CHAT_ABTEILUNGEN.",
+  "alt : problem_baustelle (le MA pose un problème au fil du chantier/Disposition, EINREICHEN problem → disposition), unterweisung_schulung (groupes Unterweisung + Lesebestätigung), aushang (fil Alle, diffusion), urlaub_antrag/mitarbeitergespraech (Eingang melden), fall_dossier/aufgabe_delegieren (fil de fait)."
+ ],
  "bugs": [
   {
    "ou": "src/modules/chat/repository.js:1304",
@@ -1180,14 +3860,817 @@
   {
    "ou": "src/modules/chat/repository.js:1331",
    "quoi": "archivieren/reaktivieren n'écrivent que le magasin KV chat:konv:<id> ; en mode tables la conversation n'a pas d'état archivé côté table (rien ne l'écrit ici)."
+  },
+  {
+   "ou": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:8",
+   "quoi": "Le fil Alle ne prévient personne (pas de cloche) : un message à ~95 personnes n'est vu qu'à l'ouverture/relecture 30 s."
+  },
+  {
+   "ou": "src/modules/chat/useTermine.js:48",
+   "quoi": "Termin absagen ne prévient pas ceux qui ont zugesagt."
   }
  ],
  "manques": [
   {
    "ort": "src/modules/chat/repository.js:1335",
    "raison": "déjà au grep ; noter que logEreignis (Verlauf) l.431, 510, 548, 593, 1336, 1351, 1453, 1578, 1743 n'est pas une famille du grep"
+  },
+  {
+   "ort": "src/modules/chat/repository.js:431",
+   "raison": "logEreignis (Verlauf) : écriture absente des familles du grep"
+  },
+  {
+   "ort": "src/modules/chat/repository.js:510",
+   "raison": "logEreignis (Verlauf) : écriture absente des familles du grep"
+  },
+  {
+   "ort": "src/modules/chat/repository.js:548",
+   "raison": "logEreignis (Verlauf) : écriture absente des familles du grep"
+  },
+  {
+   "ort": "src/modules/chat/repository.js:593",
+   "raison": "logEreignis (Verlauf) : écriture absente des familles du grep"
+  },
+  {
+   "ort": "src/modules/chat/repository.js:1336",
+   "raison": "logEreignis (Verlauf) : écriture absente des familles du grep"
+  },
+  {
+   "ort": "src/modules/chat/repository.js:1351",
+   "raison": "logEreignis (Verlauf) : écriture absente des familles du grep"
+  },
+  {
+   "ort": "src/modules/chat/repository.js:1578",
+   "raison": "logEreignis (Verlauf) : écriture absente des familles du grep"
+  },
+  {
+   "ort": "src/modules/chat/components/MaChatSchichten.jsx:512",
+   "raison": "saveFile (pièce jointe) : écriture storage absente du grep"
+  },
+  {
+   "ort": "src/modules/chat/teamRechte.js:55",
+   "raison": "RPC team_eingang_melden via le wrapper rpc : la ligne d'appel n'est pas au grep (seul l.43)"
+  },
+  {
+   "ort": "src/modules/chat/gruppeAnlegen.js:42",
+   "raison": "RPC team_gruppe_anlegen_einmal par rpc injecté : absent du grep"
   }
  ],
- "regler_ohne_wirkung": [],
- "schutz": []
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:196 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:196 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:196 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:196 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:526 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:526 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:526 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:526 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maSchreibt",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/ChatStatus.jsx:50 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/ChatStatus.jsx:50 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/ChatStatus.jsx:50 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maImFaden",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/ChatStatus.jsx:50 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:462 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:462 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:462 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:462 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:484 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:484 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:484 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:484 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaChatSchichten.jsx:746 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaChatSchichten.jsx:746 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaChatSchichten.jsx:746 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maKorrigiert",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaChatSchichten.jsx:746 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maTeamHeute",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/MaTeamHeld.jsx:75 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maTeamHeute",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/MaTeamHeld.jsx:75 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maTeamHeute",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/MaTeamHeld.jsx:75 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maTeamHeute",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/MaTeamHeld.jsx:75 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maTeamHeute",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maTeamHeute",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maTeamHeute",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maTeamHeute",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/maKanaele/MaTodoKarten.jsx:78 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.maEingang",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maEingang",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maEingang",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.maEingang",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.dispoAntwortet",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.dispoAntwortet",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.dispoAntwortet",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.dispoAntwortet",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.dispoAntwortet",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.dispoAntwortet",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.dispoAntwortet",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.dispoAntwortet",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.abteilungPostfach",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.abteilungPostfach",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.abteilungPostfach",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.abteilungPostfach",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoChatFaeden.jsx:363 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.abteilungPostfach",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/DispoPosteingang.jsx:117 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.abteilungPostfach",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/DispoPosteingang.jsx:117 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.abteilungPostfach",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/DispoPosteingang.jsx:117 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.abteilungPostfach",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/DispoPosteingang.jsx:117 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleKanal",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.alleKanal",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.alleKanal",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.alleKanal",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.alleKanal",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleKanal",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleKanal",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleKanal",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/AlleMitarbeiterKanal.jsx:96 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleModeration",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleModeration",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleModeration",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleModeration",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/teamRechte.js:76 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleProfil",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/alleProfil.js:51 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleProfil",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/alleProfil.js:51 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleProfil",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/alleProfil.js:51 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.alleProfil",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/alleProfil.js:51 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:164 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:168 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeUnterweisung",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:102 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeBestaetigung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeBestaetigung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeBestaetigung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.gruppeBestaetigung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/components/TeamGruppen.jsx:122 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.faedenVerschieben",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.faedenVerschieben",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.faedenVerschieben",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.faedenVerschieben",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('komm') avant l'acte automatique ; à ≤2 laisser l'humain (signal), à 3 préparer et attendre le Ja"
+  },
+  {
+   "ablauf": "D4.chat.faktFaden",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/repository.js:1187 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.faktFaden",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/repository.js:1187 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.faktFaden",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/repository.js:1187 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  },
+  {
+   "ablauf": "D4.chat.faktFaden",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/repository.js:1187 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/chat/logic.js:1010",
+   "plafond": "fenêtre de 30 min",
+   "quoi": "correction et retrait d'un message seulement par l'auteur, 30 min"
+  },
+  {
+   "ou": "src/modules/chat/repository.js:930",
+   "plafond": "fil archivé / nurLesen : 0 écriture",
+   "quoi": "fassadeSenden refuse l'envoi (sauf chat:nach_abschluss)"
+  },
+  {
+   "ou": "src/modules/chat/alleEntfernen.js:61",
+   "plafond": "direction seule, clé AUS",
+   "quoi": "retrait d'un message d'autrui dans Alle"
+  },
+  {
+   "ou": "src/modules/chat/gruppen.js:85",
+   "plafond": "Verlliter d'Unterweisung seul",
+   "quoi": "Lesebestätigung exigible seulement par le Verwalter d'une Unterweisung"
+  },
+  {
+   "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:106",
+   "plafond": "lohn 1",
+   "quoi": "plafond zwilling_autonomie_grenze ; le fil a_lohn reste un message, pas un geste de paie"
+  }
+ ]
 }
