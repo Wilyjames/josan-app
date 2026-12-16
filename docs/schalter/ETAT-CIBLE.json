@@ -3543,6 +3543,16 @@
    "fiche": "docs/schalter/hotfix-chiffres-regler-1215.md",
    "migration": "20261215121500_chiffres_regler_autopilot_einmal.sql",
    "bemerkung": "15.12 (REPRISE, audit des chiffres « regler ») : garde lue par 20261215121500_chiffres_regler_autopilot_einmal.sql (hotfix_chiffres_regler_1215_an) et par le client (src/lib/hotfixChiffresRegler1215.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Clé absente en prod le 15.12 (lecture seule) ; une bascule par REPRISE = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:echo_still_1216",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-echo-still-1216.md",
+   "migration": "20261216100000_zwilling_echo_still.sql",
+   "bemerkung": "16.12 (FIX-SERVEUR, audit 3 A1) : garde lue par 20261216100000_zwilling_echo_still.sql (zwilling_echo_still_an) et par le client (src/modules/zwillingZustand/echoStill.js). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Clé absente en prod le 16.12 (lecture seule) ; une bascule par REPRISE = une ligne changée ici."
   }
 ]
 }
