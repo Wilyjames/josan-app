@@ -13,7 +13,7 @@ import { schalterAn } from "../../../data/backendFlag.js";
 import { ketteVoll, anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
 import { zeitraumFenster } from "../leitstand/ausnahmen.js";
 import { leitstandPorten, refusText } from "../leitstand/laden.js";
-import { Q5_T7_SCHALTER, monatsTempo, sollKaskade, monatsLernen } from "./tempo.js";
+import { Q5_T7_SCHALTER, monatsTempo, sollKaskade, monatsLernen } from "./tempo.js"; import { eineQuelleAn } from "../quelle/zahlenQuelle1216.js";
 
 export const q5t7An = () => { try { return schalterAn(Q5_T7_SCHALTER) === true; } catch { return false; } };
 
@@ -66,7 +66,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
     let einsaetze = [], gemessen = null;
     if (Array.isArray(daten.weeks)) {
       const f = zeitraumFenster("woche", heute);
-      const v = ketteVoll(daten.weeks.filter((w) => isoVonWoche(w) === f.montag), { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: f.bis, stand: daten.stand, vorschau: false });
+      const v = ketteVoll(daten.weeks.filter((w) => isoVonWoche(w) === f.montag), { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: f.bis, stand: daten.stand, vorschau: false, ...(eineQuelleAn() ? { wahr: daten.wahr || null, historie: daten.historie } : {}) });   /* FIX-CHIFFRES 16.12 (audit 4, 1.2) : la même mesure que le Leitstand ; AUS : comme hier */
       einsaetze = v.einsaetze || []; gemessen = v.gemessen || null;
     }
     const soll = sollJeGliederVoll(serverSoll, anteileAusHistorie(zeilen), { gemessen });

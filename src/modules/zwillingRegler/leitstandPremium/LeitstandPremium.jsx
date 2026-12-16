@@ -176,7 +176,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
         </section> : null}
 
         <section className="zpl-karte zls-aus-karte" aria-label={tt("Ausnahmen")} data-anker="zwilling.leitstand.ausnahmen">
-          <Teil auge="Ausnahmen" titel={tt("Was Stunden kostet — und eine Handlung hat")} rechts={aus.length ? <Marke ton="gefahr-leise">{aus.length} {tt("offen")}</Marke> : null} />
+          <Teil auge="Ausnahmen" titel={tt("Was Stunden kostet — und eine Handlung hat")} rechts={aus.length ? <Marke ton="gefahr-leise">{(aus.alle || aus).length} {tt("offen")}</Marke> : null} />
           {aus.length ? (
             <ul className="zls-aus">
               {aus.map((a, n) => (
@@ -195,7 +195,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
               ))}
             </ul>
           ) : <Leer ikon="leer" titel={tt("Keine Ausnahme mit Handlung offen")} text={tt("Was Stunden kostet, erscheint hier — nach Stunden geordnet, mit der Handlung dazu.")} />}
-          {!onGehZu && aus.length ? <p className="zpl-leise">{tt("Für diese Schritte gibt es kein Ziel-Fenster in deinem Menü.")}</p> : null}
+          {!onGehZu && aus.length ? <p className="zpl-leise">{tt("Für diese Schritte gibt es kein Ziel-Fenster in deinem Menü.")}</p> : null}{ausnahmenWeitere(aus) ? <p className="zpl-leise" data-fix1216="weitere">{tt(ausnahmenWeitere(aus))}</p> : null}{/* FIX-CHIFFRES 16.12 B5 : aus.alle n'existe que clé AN (hotfix:chiffres_1216) — AUS : "" , rien */}
         </section>
 
         <div className="zls-rechts">
@@ -233,4 +233,4 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   );
 }
 import { RegelSchleife } from "../q1Konzept/RegelSchleife.jsx"; import { ketteResteAn } from "../ketteReste1214/schalter.js"; import KetteResteKarte, { WirkungZeilen } from "../ketteReste1214/KetteResteKarte.jsx";   // Q1 #3 (zwilling:q1_konzept_1213) · AUTO-LN groupe 2 (14.12, concept:leitstand_kette_reste_1214)
-import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx"; import { pruefenAn, pw, heldPruefen, verlustText, gewichtText } from "../../../lib/hotfixPruefenStattVerlust1215.js"; import { chiffresLageAn, ohneUhrzeitSatz } from "../../../lib/hotfixChiffresLage1215.js"; const isoPlus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };   /* REPRISE 15.12 hotfix:chiffres_lage_1215 (L3, L5) — AUS : rien */
+import { leitstandResteAn } from "./resteSchalter.js"; import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { ketteImLeitstandAn } from "./ketteImLeitstand.js"; import { KetteImLeitstand } from "./KetteImLeitstand.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { KACHEL_CSS, kachelWorte, kachelZiel } from "../premium/kachelHf1214.jsx"; import { ketteKopfAn } from "./ketteKopf.js"; import { KetteKopf } from "./KetteKopf.jsx"; import { pruefenAn, pw, heldPruefen, verlustText, gewichtText } from "../../../lib/hotfixPruefenStattVerlust1215.js"; import { chiffresLageAn, ohneUhrzeitSatz } from "../../../lib/hotfixChiffresLage1215.js"; const isoPlus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };   /* REPRISE 15.12 hotfix:chiffres_lage_1215 (L3, L5) — AUS : rien */ import { ausnahmenWeitere } from "../../../lib/hotfixChiffres1216.js";   /* FIX-CHIFFRES 16.12 B5 */

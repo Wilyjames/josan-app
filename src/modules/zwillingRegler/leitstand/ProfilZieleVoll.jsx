@@ -109,14 +109,14 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
             <h2 id="zpv-titel">{tt(r.rolle)}</h2>
             <span className="zpv-chips">
               <span className="zpv-chip">{tt(gliedText(r))}</span>
-              {r.gewicht && r.gewicht.gewicht > 0 ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(r.gewicht.gewicht * 100)} %{r.gewicht.geschaetzt ? ` (${tt("geschätzt")})` : ""}</span> : null}
+              {r.gewicht && r.gewicht.gewicht > 0 ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {eineQuelleAn() ? anteilQ(r.gewicht.gewicht) : `${Math.round(r.gewicht.gewicht * 100)} %`}{r.gewicht.geschaetzt ? ` (${tt("geschätzt")})` : ""}</span> : null}
               {r.gewicht && r.gewicht.soll_h > 0 ? <span className="zpv-chip" data-ton="info">{tt("Soll aus dem Gesamtziel")}: {h(r.gewicht.soll_h)}</span> : null}
               {r.gewicht && r.gewicht.budget_h != null ? <span className="zpv-chip" data-ton="info" data-anker="zwilling.regelkreis.budget">{tt("Erlaubter Verlust aus dem Gesamtziel")}: {h(r.gewicht.budget_h)}</span> : null}
             </span>
           </div>
           <div className="zpv-last" data-anker="zwilling.regelkreis.last">
             {!r.gelesen ? <><strong>—</strong><span>{tt("noch nicht gemessen")}</span></>
-              : r.stunden == null && !offen ? <><strong>{h(0)}</strong><span>{tt("nichts überfällig")}</span></>
+              : r.stunden == null && !offen ? (chiffres1216An() && r.ziele.some((x) => x.stand === "nicht_gemessen") ? <><strong>—</strong><span>{tt("nicht gemessen")}</span></> : <><strong>{h(0)}</strong><span>{tt("nichts überfällig")}</span></>)   /* FIX-CHIFFRES 16.12 G5 (hotfix:chiffres_1216) ; AUS : comme hier */
               : r.stunden != null ? <><strong data-ton={r.stunden > 0 ? "gefahr" : undefined}>{r.stundenArt === "geschaetzt" ? "≈ " : ""}{h(r.stunden)}</strong><span>{tt("überfällig an deinem Glied")}{r.stundenArt === "plan" ? ` · ${tt("aus dem Plan")}` : r.stundenArt === "geschaetzt" ? ` · ${tt("geschätzt")}` : ""}</span></>
                 : <><strong>{offen}</strong><span>{tt(offen === 1 ? "Ziel mit Abweichung" : "Ziele mit Abweichung")}</span></>}
           </div>
@@ -191,10 +191,10 @@ export default function ProfilZieleVoll({ drole = "", kompass = null, onGehZu = 
     const kw = ketteVoll(diese, { lnState: daten && daten.lnState, istState: daten && daten.istState, projekte: daten ? daten.projekte : [], bis: heute || null, stand: daten && daten.stand, wahr: (daten && daten.wahr) || null, historie: daten && daten.historie });   // MESURE · ligne 53 : historie
     const soll = sollJeGliederVoll(daten && daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten && daten.historie ? daten.historie.zeilen : []), { gemessen: kw.gemessen, ...q1SollOptionen(daten, heute, v.einsaetze) });   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
     const eigene = [...profilBedingungen(kompass && kompass.gelesen ? kompass.aufgaben : [], daten, heute, kw.einsaetze), ...(q1KonzeptAn() ? [organisationBedingung(kompass && kompass.gelesen ? kompass.aufgaben : [], kw.einsaetze)] : [])].filter((b) => b.profil === drole);   // Q1 #5 : le Teamleiter
-    const gewicht = daten ? (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null) : null;
+    const eq = eineQuelleAn() && daten ? wocheQuelle(daten, kompass && kompass.gelesen ? kompass.aufgaben : [], heute, "woche") : null; const gewicht = daten ? (eq ? (eq.gewichte[drole] || null) : (profilSollAusGesamt(kw.kette, soll, eigene)[drole] || null)) : null;   /* FIX-CHIFFRES 16.12 G4 (hotfix:eine_quelle_1216) : le poids du Leitstand (même fenêtre, même Soll) ; AUS : le calcul d'hier */
     const stand = verteilungStand();
     const gibt = (regel) => !stand || katalogProfileFuerRegel(regel, stand) == null || katalogGibt(drole, regel, stand);
-    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, ...(messungAn() && daten && daten.messung ? { messung: daten.messung } : {}), einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen, engpass: q1KonzeptAn() ? engpassNachSoll(kw.kette, soll).engpass : (kw.kette && kw.kette.engpass ? kw.kette.engpass : null) });   // Q1 #47 : lu sous zwilling:q1_konzept_1213 seulement — le goulot du Soll (décision Z1)
+    return profilZieleVoll(drole, kompass, { heute, jetzt: new Date().toISOString(), fristen: daten ? daten.fristen : null, quellen: daten ? daten.quellen : {}, ...(messungAn() && daten && daten.messung ? { messung: daten.messung } : {}), einsaetze: v.einsaetze, katalogGibt: gibt, gewicht, gesamt: regelkreisLesen, engpass: eq ? (eq.engpass ? eq.engpass.nr : null) : q1KonzeptAn() ? engpassNachSoll(kw.kette, soll).engpass : (kw.kette && kw.kette.engpass ? kw.kette.engpass : null) });   // Q1 #47 : lu sous zwilling:q1_konzept_1213 seulement — le goulot du Soll (décision Z1)
   }, [an, daten, drole, kompass, heute, regelkreisLesen]);
   if (!an) return null;
   return <ProfilZieleVollAnsicht drole={drole} r={r} onGehZu={onGehZu} porten={P} onMessungNeu={neu} />;
@@ -209,4 +209,4 @@ export function profilBedingungen(aufgaben, daten, heute, kwEinsaetze) {
     : kwEinsaetze);
 }
 import { bedingungsEinsaetze } from "../stundenKette.js";
-import { wahrheitAn } from "../kettePremium/wahrheit.js";
+import { wahrheitAn } from "../kettePremium/wahrheit.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { eineQuelleAn, wocheQuelle } from "../quelle/zahlenQuelle1216.js"; import { anteil as anteilQ } from "../premium/zahlen.js";

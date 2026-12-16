@@ -18,7 +18,7 @@ import { sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette
 import { sollSetzen, refusText } from "../stundenKetteLaden.js";
 import { ketteBerechnen, standText, bedingungenOrdnen } from "./wahrheit.js"; import VertragListe, { LnFaktenListe } from "./VertragListe.jsx"; import { useMitLnFakten } from "./useLnFakten.js";   // lignes 26, 161
 import { lvZeileText } from "./lvBeobachter.js";   // MESURE · ligne 20
-import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { std } from "../premium/zahlen.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import { PremiumDrill, PremiumSeite } from "../conceptReste/PremiumReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js"; import { std } from "../premium/zahlen.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { bedingungenEinmal } from "../leitstand/stundenEinmal.js"; import { eineQuelleAn, engpassEinheitlich, ENGPASS_REGEL } from "../quelle/zahlenQuelle1216.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien · FIX-CHIFFRES 16.12 B4 · G8
 
 export const KP_TITEL = "Kette der Stunde";
 const NF = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
@@ -267,7 +267,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
   if (!daten) return huelle(<p className="zkp-unter" role="status">{tt("Kette der Stunde wird gemessen …")}</p>);
   if (!rechnung) return huelle(<p className="zkp-unter" role="alert">{tt("Der Wochenplan konnte nicht gelesen werden.")} {tt("Keine Zahl wird geschätzt, solange der Plan fehlt.")}</p>);
 
-  const { kette, zeitraum } = rechnung;
+  const { kette: k0, zeitraum } = rechnung; const eU = eineQuelleAn() ? engpassEinheitlich(k0, soll) : undefined; const kette = eU === undefined ? k0 : { ...k0, engpass: eU ? eU.nr : null };   /* FIX-CHIFFRES 16.12 G8 (hotfix:eine_quelle_1216) : LE goulot, une règle nommée ; AUS : celui d'hier */
   const bed = bedingungenOrdnen(rechnung.bed.map(bedStatus));
   const basis = kette.glieder[0].wirksam;
   const f = frische(daten.stand, jetzt);
@@ -289,7 +289,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
   const blockiert = bed.filter((b) => b.status === "blockiert" || b.status === "faelle");
   const ungemessen = bed.filter((b) => b.status === "nicht_gemessen");
   const inOrdnung = bed.filter((b) => b.status === "ok");
-  const blockH = R1(blockiert.reduce((s, b) => s + (b.stunden || 0), 0));
+  const blockH = chiffres1216An() ? bedingungenEinmal(blockiert).stunden : R1(blockiert.reduce((s, b) => s + (b.stunden || 0), 0));   /* FIX-CHIFFRES 16.12 B4 (hotfix:chiffres_1216) : une Schicht bloquée par deux conditions compte une fois ; AUS : la somme d'hier */
   const geprueft = bed.find((b) => b.geprueft != null);
   const veraltet = f.stufe === "veraltet";
 
@@ -365,7 +365,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
         <li className="zkp-zahl"><span>{tt("Beauftragt")}</span><b>{h(basis)}</b><small>{zeitraum ? `${zeitraum.kw}, ${tt("bis heute")}` : tt("im Zeitraum")}{lesbarAn() ? ` · ${tt(messungAn() ? "aus Wochenplan" : "aus Vertrag, sonst Wochenplan")}` : ""}</small></li>
         <li className="zkp-zahl"><span>{tt("Angekommen")}</span><b>{h(letzte ? letzte.wirksam : null)}</b><small>{letzte ? `${tt("bis")} „${tt(letzte.label)}“${basis ? ` · ${pz(letzte.wirksam / basis)}` : ""}${lesbarAn() && basis ? ` · ${basisText(letzte.wirksam, basis, zeitraum ? zeitraum.kw : "")}` : ""}` : tt("nichts gemessen")}</small>{lesbarAn() && letzte ? <small data-lesbar="rahmen">{rahmenText({ von: zeitraum ? zeitraum.von : null, bis: zeitraum ? zeitraum.bis : null, basis, letzte: { nr: letzte.nr, label: letzte.label } })}</small> : null}{offenH > 0 ? <small data-ton="offen">+ {h(offenH)} {tt("noch nicht erfasst")}</small> : null}</li>
         <li className="zkp-zahl" data-ton={luecke > 0 ? "gefahr" : "ok"}><span>{tt("Lücke (festgestellt)")}</span><b>{h(luecke)}</b><small>{luecke > 0 && basis ? `${pz(luecke / basis)} ${tt("der beauftragten Stunden")}${lesbarAn() ? ` · ${basisText(luecke, basis, zeitraum ? zeitraum.kw : "")}` : ""}` : tt("Kein festgestellter Verlust")}</small></li>
-        <li className="zkp-zahl" data-ton="engpass"><span>{tt("Engpass")}</span><b>{engpass ? tt(engpass.label) : tt("keiner")}</b><small>{engpass ? <><i>− {h(engpass.verlust)}</i> · {profilText(engpass.profil)}</> : tt("Kein Glied verliert Stunden")}</small></li>
+        <li className="zkp-zahl" data-ton="engpass"><span>{tt("Engpass")}</span><b>{engpass ? tt(engpass.label) : tt("keiner")}</b><small>{eU ? <><i>{eU.regel === "unter_soll" ? `${h(eU.stunden)} ${tt("unter Soll")}` : `− ${h(eU.stunden)}`}</i> · {tt(ENGPASS_REGEL[eU.regel])}</> : eU === null ? tt("Kein Glied unter seinem Soll") : engpass ? <><i>− {h(engpass.verlust)}</i> · {profilText(engpass.profil)}</> : tt("Kein Glied verliert Stunden")}</small></li>
       </ul>
 
       <div className="zkp-leib">

@@ -10,7 +10,7 @@ import { katalogProfileFuerRegel } from "../stand.js";
 import { ketteVoll, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt } from "../leitstand/kette.js";
 import { ausnahmen, zustandKacheln, ausnahmenDeckel } from "../leitstand/ausnahmen.js"; import { pruefenKachelnModell } from "../../../lib/hotfixPruefenStattVerlust1215.js";
 import { fensterFrei } from "../q6/zeitraum.js"; import { chiffresLageAn, chiffresV, chiffresKacheln, ohneUhrzeitFenster } from "./chiffresLage1215.js";   /* REPRISE 15.12 hotfix:chiffres_lage_1215 (L1, L3, L4) */   // Q6 15.6 : `w:N` en plus des trois clés d'hier (mêmes fenêtres)
-import { aeltesterFall, alterText } from "../q6/alter.js";
+import { aeltesterFall, alterText } from "../q6/alter.js"; import { chiffres1216An, ausnahmenAnzeige } from "../../../lib/hotfixChiffres1216.js";   /* FIX-CHIFFRES 16.12 */
 import { q1Rechnen } from "../q1Konzept/rechnen.js"; import { ketteMitSollEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213) ; AUS : null
 
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
@@ -27,10 +27,10 @@ export function leitstandRechnen(daten, faelle = [], heute, zeitraum = "woche") 
   const bed = bedingungenMessen(fq, wahrheitAn() && zeitraum !== "vorwoche" ? bedingungsEinsaetze(daten.weeks, heute, { lnState: daten.lnState, stand: daten.stand || null }) : v.einsaetze);
   const soll = sollJeGliederVoll(daten.soll ? daten.soll.soll : [], anteileAusHistorie(daten.historie ? daten.historie.zeilen : []), { gemessen: v.gemessen, ...(q1 ? { fristen: q1.fristen, vertrag: q1.vertrag } : {}) });
   const kq = q1 ? ketteMitSollEngpass(v.kette, soll) : v.kette;   // Q1 #47 (décision Z1) : goulot = plus grand écart au Soll ; AUS : la chaîne d'hier
-  const aus = ausnahmen(fq, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null, kette: q1 ? kq : null })
-    .map((a) => { const seit = aeltesterFall(faelle, a.regel); return { ...a, seit, alter: alterText(seit, heute) }; });
+  const c16 = chiffres1216An(); const ausAlle = ausnahmen(fq, { einsaetze: v.einsaetze, fenster, deckel: ausnahmenDeckel(v.kette), katalogProfile: (regel) => katalogProfileFuerRegel(regel), engpass: q1 ? kq.engpass : null, kette: q1 ? kq : null, ...(c16 ? { max: Infinity } : {}) })   /* FIX-CHIFFRES 16.12 B5 (hotfix:chiffres_1216) : toutes les règles comptées, 6 montrées ; AUS : 6 */
+    .map((a) => { const seit = aeltesterFall(faelle, a.regel); return { ...a, seit, alter: alterText(seit, heute) }; }); const aus = c16 ? ausnahmenAnzeige(ausAlle) : ausAlle;
   const gewichte = profilSollAusGesamt(kq, soll, q1 ? [...bed, q1.organisation] : bed, { leitung: daten.soll ? daten.soll.soll : null });   // HF1 ligne 13 : Soll des conditions
-  return { ...v, fenster, bed, soll, aus, gewichte, kacheln: chiffresKacheln(pruefenKachelnModell(zustandKacheln({ kette: kq, bed, aus }), kq, fenster), { fenster, heute, zeitraum }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}), ...(chiffresLageAn() ? { ohneUhrzeit: ohneUhrzeitFenster(w, fenster) } : {}) };
+  return { ...v, fenster, bed, soll, aus, gewichte, kacheln: chiffresKacheln(pruefenKachelnModell(zustandKacheln({ kette: kq, bed, aus: ausAlle }), kq, fenster), { fenster, heute, zeitraum }), ...(q1 ? { kette: kq, bilanz: q1.bilanz } : {}), ...(chiffresLageAn() ? { ohneUhrzeit: ohneUhrzeitFenster(w, fenster) } : {}) };
 }
 
 /** La phrase du héros : { satz, ton } — le goulot et ce qu'il coûte, ou « die Kette hält ». */

@@ -1,7 +1,7 @@
 // Z1 · HOTFIX 4 (13.12.2026) — les Lagen (fonctions PURES) de chaque onglet du « Digitaler Zwilling » (clé zwilling:digzw_premium_1213).
 // Rendues par components/DigZwLage.jsx avec le langage commun zwillingRegler/premium/Lage.jsx. Banc : __tests__/hotfix-digzw-1213.test.jsx.
 // Ce qui n'est pas lu est « nicht gemessen » (wert null), jamais 0.
-import { tonVon } from "../zwillingRegler/premium/ton.js"; import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx"; import { teamStunden, offenText } from "../../lib/hotfixZahlen1215.js"; import { uebersichtOffenText } from "../../lib/hotfixRest1215.js"; import { kalenderStunden, quoteLabel, czWert } from "../../lib/hotfixChiffresZwilling1215.js";   /* REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-01 à Z-03 ; AUS : les valeurs d'hier) · Z 15.12 hotfix:zahlen_1215 : « Stunden » sans heure saisie → nicht gemessen (AUS : hier) */
+import { tonVon } from "../zwillingRegler/premium/ton.js"; import { hfTexteAn } from "../../lib/hotfixTexte1214.js"; import { cockpitZiel } from "../zwillingRegler/premium/kachelKnopf1214.jsx"; import { teamStunden, offenText } from "../../lib/hotfixZahlen1215.js"; import { uebersichtOffenText } from "../../lib/hotfixRest1215.js"; import { kalenderStunden, quoteLabel, czWert } from "../../lib/hotfixChiffresZwilling1215.js"; import { chiffres1216An, stundenSumme } from "../../lib/hotfixChiffres1216.js";   /* REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-01 à Z-03 ; AUS : les valeurs d'hier) · Z 15.12 hotfix:zahlen_1215 : « Stunden » sans heure saisie → nicht gemessen (AUS : hier) */
 
 const zahl = (n) => (n === null || n === undefined ? null : Number(n).toLocaleString("de-DE"));
 const prozent = (q) => (q === null || q === undefined || Number.isNaN(Number(q)) ? null : `${Math.round(Number(q) * 100)} %`);
@@ -9,7 +9,7 @@ const stunden = (h) => (h === null || h === undefined ? null : `${Number(h).toLo
 const wort = (n, eins, viele) => (n === 1 ? eins : viele);
 /** Revue d'intégration 13.12 : un total SANS aucun Soll-Tag ni jour saisi (personne n'a de Tagesbericht dans la période)
  *  ne mesure rien — « nicht gemessen », jamais « 0 offene Tage · 0 h · Lückenlos / Alles erfasst ». */
-export const gesamtGemessen = (g) => (g && (Number(g.soll) > 0 || Number(g.erfasst) > 0) ? g : null);
+export const gesamtGemessen = (g) => (g && (Number(g.soll) > 0 || Number(g.erfasst) > 0 || Number(g.heuteOffen) > 0) ? g : null);   // FIX-CHIFFRES 16.12 G2 : seul aujourd'hui dû (clé hotfix:chiffres_1216) n'est pas « nichts gemessen » ; AUS : heuteOffen > 0 implique soll > 0 (inchangé)
 
 /** Le geste « aller à » : défile jusqu'à l'élément et lui donne le focus (un bouton, un champ). Rend true s'il existe. */
 export function zuAnker(selektor) {
@@ -35,7 +35,7 @@ export function uebersichtLage(d, gesten = {}) {
   const g = gesamtGemessen(d.gesamt || null);
   const offen = g ? Number(g.offen) || 0 : null;
   const ung = d.ungedeckt || null;
-  const ton = ung && ung.heute > 0 ? "rot" : (fehlen > 0 || (offen || 0) > 0) ? "orange" : (n || g) ? "ok" : "grau";
+  const ueb = g && chiffres1216An() && Number.isInteger(g.heuteOffen) ? Math.max(0, (offen || 0) - g.heuteOffen) : (offen || 0); const ton = ung && ung.heute > 0 ? "rot" : (fehlen > 0 || ueb > 0) ? "orange" : (n || g) ? "ok" : "grau";   /* FIX-CHIFFRES 16.12 G2 : la couleur sur les jours clos, comme le Kalender ; AUS : ueb = offen */
   const titel = ung && ung.heute > 0 ? `${ung.heute} ${wort(ung.heute, "Funktion ist", "Funktionen sind")} heute ungedeckt`
     : !n ? "Heute ist noch kein Bericht fällig"
     : fehlen > 0 ? `${ab} von ${n} Berichten von heute sind da`
@@ -65,7 +65,7 @@ export function uebersichtLage(d, gesten = {}) {
 export function kalenderLage({ gesamt = null, personen = 0, periode = "" }, gesten = {}) {
   const g = gesamtGemessen(gesamt);
   const offen = g ? Number(g.offen) || 0 : null;
-  const ton = !g ? "grau" : offen ? (g.quote !== null && g.quote < 0.8 ? "rot" : "orange") : "ok";
+  const ue = g && chiffres1216An() && Number.isInteger(g.heuteOffen) ? Math.max(0, offen - g.heuteOffen) : offen; const ton = !g ? "grau" : ue ? (g.quote !== null && g.quote < 0.8 ? "rot" : "orange") : "ok";   /* FIX-CHIFFRES 16.12 G2 (hotfix:chiffres_1216) : la couleur sur les jours clos, « heute offen » à part ; AUS : ue = offen */
   return {
     anker: "digzw.lage.kalender", ueber: `Kalender · ${periode}`,
     titel: !g ? "Noch keine Berichte im Zeitraum" : g.quote === null || g.quote === undefined ? `${zahl(g.erfasst)} Tage erfasst` : `${prozent(g.quote)} der Soll-Tage erfasst`,
@@ -75,7 +75,7 @@ export function kalenderLage({ gesamt = null, personen = 0, periode = "" }, gest
       { key: "erfasst", label: "erfasste Tage", wert: g ? zahl(g.erfasst) : null, ton: g ? "info" : null },
       { key: "offen", label: "offene Tage", wert: zahl(offen), ton: tonVon(offen) },
       { key: "ohneZeit", label: "ohne Zeit", wert: g ? zahl(g.ohneZeit) : null, ton: g ? tonVon(g.ohneZeit) : null },
-      { key: "stunden", label: "Stunden", wert: g ? kalenderStunden(g, () => teamStunden(g, stunden)) : null },
+      { key: "stunden", label: "Stunden", wert: g ? (chiffres1216An() ? stundenSumme({ summe: g.stunden, mit: g.tageMitZeit, ohne: g.ohneZeit }).wert != null ? stundenSumme({ summe: g.stunden, mit: g.tageMitZeit, ohne: g.ohneZeit }).text : null : kalenderStunden(g, () => teamStunden(g, stunden))) : null },   /* FIX-CHIFFRES 16.12 G3 : une seule fonction avec le Team-Cockpit ; AUS : comme hier */
     ],
     haupt: offen && gesten.stand ? { label: "Offene Berichte ansehen", onClick: gesten.stand, anker: "digzw.haupt" }
       : gesten.heute ? { label: "Zu heute", onClick: gesten.heute, anker: "digzw.haupt" } : null,

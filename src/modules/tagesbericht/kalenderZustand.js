@@ -7,7 +7,7 @@
 import { berlinTagPlus } from "../../lib/dates.js";
 import { STATUS_OHNE_BERICHT } from "./konstanten.js";
 import * as L from "./logic.js";
-import { kwVon, monatsGitter, periodenKennzahlen, tagErfasst, tagStunden } from "./logic.js";
+import { kwVon, monatsGitter, periodenKennzahlen, tagErfasst, tagStunden } from "./logic.js"; import { chiffres1216An } from "../../lib/hotfixChiffres1216.js";   /* FIX-CHIFFRES 16.12 */
 
 /** Les suffixes d'état que la feuille connaît (contrat §4). */
 const ZUSTAENDE = ["erfasst", "offen", "heute", "we", "feiertag", "urlaub", "krank", "frei", "leer"];
@@ -61,7 +61,7 @@ export function wochenZahlen(bericht, woche, heute) {
   if (typeof L.kwUebersicht === "function") { const u = L.kwUebersicht(bericht, montag, heute); k = u ? (u.kennzahlen || u) : null; }
   if (!k) k = periodenKennzahlen(bericht?.tage || [], montag, sonntag, { heute, zuordnungen: bericht?.zuordnungen || [] });
   const arbeitstage = woche.filter((d) => !d.wochenende && !d.feiertag).length;
-  return { erfasst: Number(k?.erfasst) || 0, stunden: Number(k?.stunden) || 0, arbeitstage, montag };
+  return { erfasst: Number(k?.erfasst) || 0, stunden: chiffres1216An() && !(Number(k?.tageMitZeit) > 0) ? null : Number(k?.stunden) || 0, arbeitstage, montag };   /* FIX-CHIFFRES 16.12 G3 (hotfix:chiffres_1216) : aucune heure saisie → null (« — »), jamais « 0 Std. » ; AUS : comme hier */
 }
 
 /** Les sept jours de la semaine de `datum`, tels que monatsGitter les rend

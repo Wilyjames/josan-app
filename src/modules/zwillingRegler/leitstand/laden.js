@@ -15,7 +15,7 @@ import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
 import { messungAn } from "../messung/schalter.js"; import { messungProfil } from "./reglerMessung.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
-import { wahrheitAn, nurAbschlussStatus } from "../kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // ligne 12
+import { wahrheitAn, nurAbschlussStatus } from "../kettePremium/wahrheit.js"; import { bedingungVorlauf } from "./fristenWirken.js"; import { ketteHistorieAn, historieNachtragen } from "../../../lib/hotfixKetteHistorie1216.js";   // ligne 12 · FIX-CHIFFRES 16.12 B1 (AUS : rien)
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");
@@ -243,7 +243,7 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
 
 /** La semaine close d'avant, écrite une fois dans l'historique si elle n'y est pas encore (le premier compte qui ouvre). */
 export async function vorwocheSichern(daten, heute, { porten = leitstandPorten() } = {}) {
-  if (!daten || !Array.isArray(daten.weeks) || !daten.historie) return null;
+  if (!daten || !Array.isArray(daten.weeks) || !daten.historie) return null; if (ketteHistorieAn()) { const { dayDate: dd, isoDay: id } = await import("../../../lib/dates.js"); return historieNachtragen(daten, heute, { rechnen: (mo) => { const w = daten.weeks.filter((x) => { const m = x && x.monday ? dd(x.monday, 0) : null; return m && id(m) === mo; }); if (!w.length) return null; const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: plus(mo, 6), stand: daten.stand, wahr: daten.wahr || null }); return v.gemessen.has(1) ? wochenZeile(mo, v.kette) : null; }, porten: { historieSchreiben: porten.historieSchreiben, historieKorrigieren: porten.historieKorrigieren || ((m, g, gr) => tor("zwilling_kette_woche_korrigieren", { p_montag: m, p_glieder: g, p_grund: gr })) } }); }   /* FIX-CHIFFRES 16.12 B1 (hotfix:kette_historie_1216) : les semaines closes < 21 jours recalculées, écrites ou réécrites avec trace ; AUS : la suite, l'écriture d'hier */
   const vor = plus(montagVon(heute), -7);
   if ((daten.historie.zeilen || []).some((z) => z && z.montag === vor)) return null;
   const { dayDate, isoDay } = await import("../../../lib/dates.js");

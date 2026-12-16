@@ -8,7 +8,7 @@
 import { tt } from "../../../i18n.js";
 import { formatFuer, heuteIso } from "../../../lib/dates.js";
 import * as L from "../logic.js";
-import { periodenKennzahlen, stundenText } from "../logic.js";
+import { periodenKennzahlen, stundenText } from "../logic.js"; import { chiffres1216An, stundenSumme } from "../../../lib/hotfixChiffres1216.js";
 
 const zwei = (n) => String(n).padStart(2, "0");
 const letzterTag = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
@@ -61,7 +61,7 @@ export default function JahrAnsicht({ bericht, jahr: jahrProp, heute, onMonatOef
           const name = tt(fmt.format(new Date(Date.UTC(jahr, monat - 1, 1))));
           const stufe = heatStufe(k);
           const quote = Number(k.soll) > 0 ? `${Math.round((Number(k.quote) || 0) * 100)} %` : "—";
-          const stunden = stundenText(Number(k.stunden) || 0);
+          const stunden = chiffres1216An() ? stundenSumme({ summe: k.stunden, mit: k.tageMitZeit, ohne: k.ohneZeit }).text : stundenText(Number(k.stunden) || 0);   /* FIX-CHIFFRES 16.12 G3 (hotfix:chiffres_1216) : sans heure « — », jamais « 0 Std. » ; AUS : comme hier */
           const aktuell = heute && heute.slice(0, 7) === `${jahr}-${zwei(monat)}`;
           return (
             <li key={monat}>

@@ -66,7 +66,7 @@
 // ============================================================
 import { feiertageLand } from "../../lib/feiertageLand.js";
 import { istLeer } from "./textFormat.js";
-import { berlinTag, berlinTagPlus, isoWeek, isoJahr } from "../../lib/dates.js"; import { zahlenAn, heuteOffenZahl } from "../../lib/hotfixZahlen1215.js";   /* Z 15.12 hotfix:zahlen_1215 : jours du jour séparés des jours dus (R53) */
+import { berlinTag, berlinTagPlus, isoWeek, isoJahr } from "../../lib/dates.js"; import { zahlenAn, heuteOffenZahl } from "../../lib/hotfixZahlen1215.js"; import { chiffres1216An, nichtSollStatus } from "../../lib/hotfixChiffres1216.js";   /* Z 15.12 hotfix:zahlen_1215 : jours du jour séparés des jours dus (R53) */
 import {
   FEIERTAG_LAND, STANDARDZEIT, STATUS_KEYS, STATUS_OHNE_BERICHT, STATUS_ERFASST_OHNE_TEXT,
   ZEIT_VON_MIN, ZEIT_BIS_MAX, ZEIT_RASTER_MIN,
@@ -250,9 +250,9 @@ export function inZuordnung(datum, zuordnungen) {
 export function sollTage(von, bis, { heute = null, ab = null, zuordnungen = null, tage = null } = {}) {
   const h = heute == null ? "" : tagIso(heute);
   const a = ab == null ? "" : tagIso(ab);
-  const frei = new Set((Array.isArray(tage) ? tage : []).filter((t) => t && t.status === "feiertag").map((t) => tagIso(t.datum)));
+  const c16 = chiffres1216An(); const frei = new Set((Array.isArray(tage) ? tage : []).filter((t) => t && (c16 ? nichtSollStatus(t.status) : t.status === "feiertag")).map((t) => tagIso(t.datum))); const heuteDa = c16 && h && (Array.isArray(tage) ? tage : []).some((t) => t && tagIso(t.datum) === h && tagErfasst(t));   /* FIX-CHIFFRES 16.12 G1 (hotfix:chiffres_1216) : Urlaub, Krank, Frei ne sont pas dus ; G2 : le jour même n'est dû que s'il est déjà saisi ; AUS : la règle d'hier */
   return tageZwischen(von, bis).filter((d) => wochentag(d) < 5 && !istFeiertag(d)
-    && (!h || d <= h) && (!a || d >= a) && !frei.has(d)
+    && (!h || (c16 ? d < h || (d === h && heuteDa) : d <= h)) && (!a || d >= a) && !frei.has(d)
     && (!Array.isArray(zuordnungen) || inZuordnung(d, zuordnungen)));
 }
 
@@ -287,12 +287,12 @@ export function periodenKennzahlen(tage, von, bis, { heute = null, ab = null, zu
     proTag.set(d, t);
     imZeitraum.push(t);
   }
-  const soll = sollTage(a, b, { heute, ab, zuordnungen, tage: imZeitraum });
+  const soll = sollTage(a, b, { heute, ab, zuordnungen, tage: imZeitraum }); const c16 = chiffres1216An(), hh = heute == null ? "" : tagIso(heute), heuteFaellig = c16 && hh && hh >= a && hh <= b && sollTage(hh, hh, { heute: plus(hh, 1), ab, zuordnungen, tage: imZeitraum }).length === 1 && !tagErfasst(proTag.get(hh)) ? 1 : 0;   /* FIX-CHIFFRES 16.12 G2 : « heute offen » à part */
   const sollSet = new Set(soll);
   k.soll = soll.length;
   for (const d of soll) { if (!tagErfasst(proTag.get(d))) k.offeneTage.push(d); }
   for (const [d, t] of proTag) {
-    const erfasst = tagErfasst(t);
+    const erfasst = tagErfasst(t) && !(c16 && nichtSollStatus(t.status));   /* FIX-CHIFFRES 16.12 G1 : une absence n'est ni due ni « erfasst » (AUS : comme hier) */
     if (erfasst) {
       if (sollSet.has(d)) k.erfasst += 1;
       else if (wochentag(d) >= 5) k.wochenende += 1;
@@ -307,7 +307,7 @@ export function periodenKennzahlen(tage, von, bis, { heute = null, ab = null, zu
     k.ziel += zaehle(t, "zielbezug", "n_ziel");
     if (t.nachgetragen === true) k.nachgetragen += 1;
   }
-  return abschliessen(k);
+  if (heuteFaellig) { k.offeneTage.push(hh); } const r = abschliessen(k); if (c16) { r.offen += heuteFaellig; r.heuteOffen = heuteFaellig; } return r;   /* FIX-CHIFFRES 16.12 G2 : taux et Soll sur les jours clos ; offen = überfällig + heute (offenText les sépare) ; AUS : abschliessen(k) */
 }
 
 /** Les Kennzahlen d'un mois (monat 1–12) d'un Bericht. */
@@ -344,7 +344,7 @@ export function teamKennzahlen(team, von, bis, heute) {
     ...periodenKennzahlen(p.tage, von, bis, { heute, zuordnungen: p.funktionen || [] }),
   }));
   const gesamt = summe(personen);
-  if (zahlenAn()) gesamt.heuteOffen = heuteOffenZahl(gesamt.offeneTage, heute); gesamt.offeneTage = [];   // une liste de jours n'a pas de sens sur plusieurs personnes
+  if (chiffres1216An()) { gesamt.heuteOffen = personen.reduce((x, p) => x + (p.heuteOffen || 0), 0); gesamt.offen += gesamt.heuteOffen; } else if (zahlenAn()) gesamt.heuteOffen = heuteOffenZahl(gesamt.offeneTage, heute); gesamt.offeneTage = [];   // une liste de jours n'a pas de sens sur plusieurs personnes
   return { personen, gesamt, total: gesamt };
 }
 

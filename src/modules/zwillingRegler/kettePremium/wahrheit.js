@@ -31,7 +31,7 @@ import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedi
 import { messungAn } from "../messung/schalter.js";   // MESURE · lignes 32, 30
 import { aktiveProjekte, bilanzStunden } from "../leitstand/lvAbrufe.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";
-import { lvBeobachten } from "./lvBeobachter.js";   // MESURE · ligne 20
+import { lvBeobachten } from "./lvBeobachter.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js";   // MESURE · ligne 20 · FIX-CHIFFRES 16.12 B4
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
 export const PREMIUM_SCHALTER = "zwilling:kette_premium_1213";
@@ -388,16 +388,16 @@ export function bedingungenWahr(faelle, zukunft) {
     const zahl = eigene.reduce((s, f) => s + (Number(f.anzahl) || 1), 0);
     if (!zahl) return { ...basis, status: "ok", grund: null };
     let stunden = 0;
-    const gezaehlt = new Set();
+    const gezaehlt = new Set(); const c16 = chiffres1216An(), je = {};
     const an = wahrheitAn();   // HF1 lignes C #35 #37 #41 : le lecteur commun (betroffen, personne, Kraftstoff) ; AUS : la règle d'hier
     if (plan && bedingungInStunden(b, an)) for (const f of eigene) {
       for (const x of plan) {
         const trifft = an ? faktTrifft(f, x, true) : (f.sid && x.sid === String(f.sid))
           || (!f.sid && f.baustelle && f.tag && x.baustelle === txt(f.baustelle) && x.iso === String(f.tag).slice(0, 10) && (!f.person || txt(x.e.name) === txt(f.person)));
-        if (trifft && !gezaehlt.has(x.e.id)) { gezaehlt.add(x.e.id); stunden += x.stunden; }
+        if (trifft && !gezaehlt.has(x.e.id)) { gezaehlt.add(x.e.id); stunden += x.stunden; if (c16) je[String(x.e.id)] = x.stunden; }
       }
     }
-    return stunden > 0 ? { ...basis, status: "blockiert", faelle: zahl, stunden: R1(stunden), grund: null }
+    return stunden > 0 ? { ...basis, status: "blockiert", faelle: zahl, stunden: R1(stunden), grund: null, ...(c16 ? { schichten: je } : {}) }   /* FIX-CHIFFRES 16.12 B4 (hotfix:chiffres_1216) : les Schichten bloquées, pour l'union entre conditions ; AUS : rien */
       : { ...basis, status: "faelle", faelle: zahl, grund: null };
   });
 }
