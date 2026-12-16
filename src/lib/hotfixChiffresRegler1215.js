@@ -15,7 +15,7 @@
 //  Pur : aucun React, aucun DOM, aucune horloge, jamais d'exception.
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
-import { heuteAusgefuehrt } from "./lesbarZahlen1215.js";
+import { heuteAusgefuehrt } from "./lesbarZahlen1215.js"; import { automatikAlleAn, heuteAlleTeil } from "./hotfixAutomatikAlle1216.js";   // FIX-CHIFFRES 16.12 G14
 
 export const CHIFFRES_REGLER_SCHALTER = "hotfix:chiffres_regler_1215";
 
@@ -81,7 +81,7 @@ export function katalogSatzKlar(v, a) {
     const kat = `${nf(k)} ${k === 1 ? "Aktion" : "Aktionen"} im Katalog`;
     if (a === undefined) return kat;
     const n = heuteAusgefuehrt(a);
-    return n == null ? `${kat}, heute: nicht gelesen` : `${kat}, heute ${nf(n)} durch das Netz der Abläufe ausgeführt (laut Protokoll)`;
+    if (automatikAlleAn() && a && typeof a === "object" && "alle" in a) { const t = heuteAlleTeil(n, a.alle); return t ? `${kat}, ${t}` : `${kat}, heute: nicht gelesen`; }   /* FIX-CHIFFRES 16.12 G14 (hotfix:automatik_alle_1216) : tous les autopilotes, par Bereich ; AUS : la suite */ return n == null ? `${kat}, heute: nicht gelesen` : `${kat}, heute ${nf(n)} durch das Netz der Abläufe ausgeführt (laut Protokoll)`;
   } catch { return ""; }
 }
 
