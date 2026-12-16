@@ -1,0 +1,93 @@
+# PLAN DE TRAVAIL — à partir du 17.12.2026
+
+Base : `docs/plan-1217/INVENTAIRE.md`. Ce plan s'applique tel quel. Toute modification y est écrite et poussée avant d'agir.
+
+## Règles d'organisation (ordre de la Chefin)
+
+- **3 sessions au plus en même temps** : A, B et C ci-dessous. Je suis la coordination : je n'écris pas de fonctionnalité, je fusionne, je pose et j'allume.
+- **Aucune session ne lance de sous-agent** (outil Agent interdit) ni d'autre session.
+- Une session travaille **lot par lot**. Après chaque lot :
+  1. commit, puis push ;
+  2. `git ls-remote` doit égaler le SHA local ;
+  3. message à la coordination : « <SESSION> LOT n PRÊT <sha> ».
+- Je ne ferme une session qu'après avoir vérifié son SHA sur GitHub et que `unpushed_work=false`.
+- Quand une session a fini sa liste, elle reçoit la suivante de ce plan. Elle ne s'en invente pas.
+- Les règles dures de toujours s'appliquent :
+  - paie : seule la session B la lit (exception de la Chefin), personne ne la modifie ;
+  - App.jsx et AssistentFrage.jsx : aucune ligne ajoutée ;
+  - toute nouveauté sous une clé AUS, identique à l'octet ;
+  - tests en UTC et à Berlin ;
+  - fichiers générés uniquement par script ;
+  - build ≤ 140 assets ;
+  - pas de `git add -A`, pas de stash, pas de force-push, pas de PR ;
+  - aucun nom réel, aucun secret.
+
+---
+
+## COORDINATION (moi) — dans cet ordre
+
+| # | Tâche | Condition |
+|---|---|---|
+| K1 | Fusionner Planspiel **05e4f300d8 (VERT)** dans la pose `reprise/pose-1216-e`, régénérer par script, build (≤ 140, 0 hôte prod), puis **staging, puis prod** | tout de suite |
+| K2 | Appliquer les migrations (staging, puis prod) et allumer les clés, une étape à la fois, en vérifiant chacune : kette_historie (clé puis 110000) → chiffres → eine_quelle → automatik_alle (110100) → frist_eine (110200) → heute_fenster, fenster_soll, ma_mindestens, prognose_klar → freigabe_vorab → SIGNALE (300000, clé, `signale_v2_cron_anwenden()`) → ADAPT (400000/400100/400200, clés ablaeufe_v2 et jumeau_ablaeufe) | après K1 |
+| K3 | Reposer les Soll des maillons devenus mesurables (règle de l'app, garde serveur) | après 110000 |
+| K4 | Extraire de l'historique des fenêtres fermées les fichiers écrits par FIX-VITESSE, FIX-COHÉRENCE, V2 T-A et V2 T-B, et les pousser bruts sur `reprise/recup-historique-1217` (dossier par fenêtre, ordre chronologique). C'est la matière que C rejouera. | en parallèle de K1–K3 |
+| K5 | À chaque « LOT PRÊT » vert : fusion dans la pose, build, staging, prod, et mise à jour de ce plan (colonne « Fait ») | en continu |
+
+Pas touchés sans la Chefin (§8 de l'inventaire) : purge des notifications, `file:*`, Lexoffice, ArbZG, Treffpunkt, Notation.
+
+---
+
+## SESSION A — PLANSPIEL (finir et mettre en prod)
+
+Branche : `reprise/planspiel-korrektur-1216` (départ f9a1588ada).
+
+| Lot | Contenu | Fini quand |
+|---|---|---|
+| A1 | Bancs complets sur f718fbcc24 : Planspiel UTC+Berlin, sécurité 8/8 dans les deux fuseaux, O11 « tournée » rejoué seul | « VERT <sha> » → K5 |
+| A2 | Soll dans la ville : bestätigen / ersetzen / zurück et « Alle abgeleiteten Sollwerte bestätigen », par le vrai setter `zwilling_soll_setzen` (garde serveur), banc PGlite | VERT |
+| A3 | Autopilot par domaine (`autopilot_stufen_lesen` et son setter) et Netz 0–3 réglables depuis la ville, banc | VERT |
+| A4 | Banc de fidélité PGlite « N faits → N animations, 0 sans fait » | VERT |
+| A5 | Seulement après B4 : la ville lit les envois de signaux et la file du Kompass (miroir en lecture seule, clé AUS), ponts réels | VERT |
+
+## SESSION B — CATALOGUE DES ABLÄUFE puis VERNETZUNG (relier tout, 5 niveaux qui marchent)
+
+Branche : `reprise/ablaeufe-katalog-1217`, partie de D2 3e0fdcfe03, avec D4 ea146178c4 et D5/D-LOHN 9408934cd1 fusionnés. Seule session qui lit la paie, sans la modifier.
+
+| Lot | Contenu | Fini quand |
+|---|---|---|
+| B1 | Finir D2 : banc rouge `fristUmziehen` → `fristenPflegen`, `d2-alt-zuordnung.json`, `stufen_befunde` dans la référence, D2.md régénéré | banc D2 10/10 |
+| B2 | Finir D-LOHN dans `docs/ablaeufe-1216/dissection/lohn/` : fusion `zusammenfuehren.mjs` ; contrôle ligne contre contenu des lots 01, 03, 05 et 06 ; enchaînement avec D5 ; banc ; trancher `vorschuss` avec preuve | banc vert |
+| B3 | **Catalogue unique** D1 + D2 + D3 + D4 + D5 + LOHN : un seul fichier, doublons fusionnés, chaque Ablauf avec son événement, ses pas, son signal de fin et sa suite. Ce fichier contient aussi la table « ancien id → nouveau ou périmé » et la liste exacte des anciens Abläufe à **effacer complètement** | banc de cohérence vert |
+| B4 | **Spécification VERNETZUNG**, en lots codables. Elle couvre :<br>① un seul point de lecture du niveau, par Ablauf, par pas et par chaîne, qui remplace les 4 endroits actuels ;<br>② l'héritage le long d'une chaîne ;<br>③ chaque Schutz devient un Regler, avec la valeur d'aujourd'hui par défaut (paie 0, garde-fou 1) ;<br>④ pour chaque « Regler ohne Wirkung », le branchement qui le fait agir ;<br>⑤ pour chaque trou, l'événement qui lance la suite ;<br>⑥ un banc par niveau (1–5) qui prouve l'effet réel ;<br>⑦ l'effacement des anciens Abläufe périmés | document + liste de lots chiffrée |
+| B5+ | Mise en œuvre VERNETZUNG, lot par lot selon B4, chaque lot sous clé AUS avec son banc ; d'abord hors paie, puis paie (seulement le branchement des déclencheurs, calculs intouchés) | chaque lot VERT → K5 |
+
+## SESSION C — RATTRAPAGE (ce qui a été perdu ou oublié)
+
+Branche : une par lot, `reprise/c<n>-<nom>-1217`, partie de la pose à jour.
+
+| Lot | Contenu | Fini quand |
+|---|---|---|
+| C1 | Remettre dans le dépôt les 4 migrations déjà en prod `20261214120800–121100` (branche `reprise/l-1215`, sans les réappliquer), avec inverses et bancs ; listes de tests et manifest-abweichungen à jour | bancs verts |
+| C2 | TEL-PREMIUM : `--tp-linie-stark` (T1 604bcad792) et `.mx-sh-h small` (T2 40bd708c1d) | captures + bancs |
+| C3 | FIX-VITESSE : rejouer depuis `reprise/recup-historique-1217/fix-vitesse` (K4), sinon refaire. Points 3, 7, 8, 6 ; migration dokumente_work_mem écrite seulement ; build ≤ 140 avec marge | mesures avant/après |
+| C4 | FIX-COHÉRENCE lot 1 « mots vrais » (clé hotfix:wahre_worte_1216) : rejouer depuis K4, sinon refaire ; puis glossaire et « du » | bancs |
+| C5 | Migration `20261116100000_projektierung_kv_rechte` : périmée ou à appliquer, avec preuve | note + décision technique |
+| C6 | FIX-SERVEUR : ① fusion de pose-1216-a ; ② précalcul par tic de autonomie_stufe et de la matrix | mesures |
+| C7 | FIX-PROFILS : renuméroter la migration, finir le lot 1, puis lots 2–6 | bancs |
+| C8 | FIX-CHIFFRES lot 11 (TempoKarte C3–C12) ; ADAPT-JUMEAU-2 : 34 filtres `[1-8]`, 8 ids trop longs | bancs |
+| C9 | V2 : rejouer les vagues 2 de T-A et T-B depuis K4, puis intégrer V2 (socle, T-A–T-D, R-A–R-D, integration) sous clés AUS ; corriger les 4 rouges « keine Lohn » | bancs UTC+Berlin, build ≤ 140 |
+| C10 | AUDIT 1–4 : finir les preuves de lecture intégrale et verser les rapports | preuves |
+
+---
+
+## Ordre de démarrage
+
+1. Maintenant : K1, puis K2 et K3 (moi). K4 tourne en parallèle.
+2. Sessions **A** (A1) et **B** (B1) tout de suite, puis **C** (C1). Trois en tout.
+3. Quand une session finit sa colonne, elle continue sur la ligne suivante de **sa** colonne.
+4. Quand A a fini A4, elle attend B4 pour A5, ou prend la suite de la colonne C si C est en retard.
+
+## Suivi
+
+Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait » ajoutée ligne par ligne, SHA vérifié).
