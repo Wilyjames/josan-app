@@ -99,7 +99,7 @@ export function projekteDerWoche(daten, heute) {
   return v.kette.projekte.filter((p) => p && p.projekt && Array.isArray(p.glieder))
     .map((p) => ({ name: String(p.projekt), beauftragt: p.glieder[0] && p.glieder[0].gemessen ? zahl(p.glieder[0].stunden) : null,
       glieder: p.glieder.map((g) => (g.nr === 6 ? { nr: 6, gemessen: false, wirksam: null, verlust: null, lohn: true } : { nr: g.nr, gemessen: !!g.gemessen, wirksam: g.gemessen ? zahl(g.wirksam) : null, verlust: g.gemessen ? zahl(g.verlust) : null })) }))   // Lohn (6) : jamais un chiffre
-    .sort((a, b) => (b.beauftragt || 0) - (a.beauftragt || 0)).slice(0, 3);
+    .sort((a, b) => (b.beauftragt || 0) - (a.beauftragt || 0)).slice(0, 3);   // garde:null-ok tri seulement (le plus chargé d'abord), jamais affiché
 }
 function ketteRechnenEinmal(daten, heute) {
   if (!daten || !Array.isArray(daten.weeks)) return null;
