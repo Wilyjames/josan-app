@@ -121,3 +121,7 @@ ABFRAGEN.lese_sensibel = `select rolle::text rolle, string_agg(permission, ',' o
 ABFRAGEN.dispo_abwesend = `select count(*) filter (where archiviert_am is null)::int fenster_aktiv,
     count(*) filter (where archiviert_am is null and von <= current_date and (bis is null or bis >= current_date))::int heute,
     count(*) filter (where archiviert_am is null and bis is null)::int ohne_ende from public.tagesbericht_fenster`;
+ABFRAGEN.schalter_zwilling = `select k schluessel, coalesce(rf.value ->> k, '∅') stand
+    from unnest(array['zwilling:regler_1213','zwilling:ablauf_kontrolle_1213','zwilling:katalog_ueberall_1213','zwilling:eine_verteilung_1213',
+      'netz:eskalation_katalog_1213','ui:mein_zwilling_premium_1205','zwilling:fokus_premium_1213','zwilling:schliessen_katalog_1213']) k
+    left join public.app_config rf on rf.key = 'read_from' order by 1`;
