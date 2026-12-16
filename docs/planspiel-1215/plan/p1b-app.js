@@ -223,9 +223,25 @@
     const L = A.lesen.laeuft, st = L && L.stand, hat = (p) => !!p && PL.ORT.has(`prof.${p}`);
     const erstes = (s) => (s && Array.isArray(s.profile) ? s.profile.find((p) => p !== "lohn" && hat(p)) || null : null);
     const zuege = (L && Array.isArray(L.laeuft) ? L.laeuft : []).filter((d) => d && !d.lohn && d.jetzt && erstes(d.jetzt)).slice(0, 24)
-      .map((d) => ({ id: `prof.${erstes(d.jetzt)}`, name: sauber(String(d.name || "Ablauf")), von: erstes(d.jetzt), nach: erstes(d.naechster), zustand: d.zustand === "ueberfaellig" ? "eng" : d.zustand === "wartet" ? "zb" : "ok",
+      .map((d) => ({ key: String(d.key || ""), nr: d.jetzt.nr, seit: d.seit || null, id: `prof.${erstes(d.jetzt)}`, name: sauber(String(d.name || "Ablauf")), von: erstes(d.jetzt), nach: erstes(d.naechster), zustand: d.zustand === "ueberfaellig" ? "eng" : d.zustand === "wartet" ? "zb" : "ok",
         text: d.zustand === "ueberfaellig" ? "überfällig" : d.zustand === "wartet" ? "wartet" : "läuft", ort: `prof.${erstes(d.jetzt)}` }));
     return { gelesen: !!(st && st.gelesen && st.gelesen.liste), zuege, autopilot: st && typeof st.autopilot === "boolean" ? st.autopilot : null };
+  };
+  // FIDÉLITÉ 16.12 : la ville ne bouge que sur un FAIT observé entre deux lectures (un dossier passe au pas suivant, démarre ou
+  // se termine), avec son heure ; jamais en boucle. L'heure : celle du dernier pas fait (tâche lue), sinon l'heure à laquelle
+  // la relecture l'a vu, dite « erkannt ».
+  let ZUVOR = null;
+  const uhr = (iso) => { try { const d = new Date(iso); return Number.isFinite(d.getTime()) ? new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }).format(d) : null; } catch { return null; } };
+  PL.appFakten = () => {
+    const L = PL.appLeben ? PL.appLeben() : null; if (!L || !L.gelesen) return [];
+    const jetzt = new Map(L.zuege.map((z) => [z.key, z])), F = [];
+    if (ZUVOR) {
+      for (const [k, z] of jetzt) { const v = ZUVOR.get(k), zeit = z.seit ? `um ${uhr(z.seit)}` : `erkannt um ${uhr(new Date().toISOString())}`;
+        if (!v) F.push({ art: "start", von: null, nach: z.von, z, text: `${z.name} · Schritt ${z.nr} · ${zeit}` });
+        else if (v.nr !== z.nr || v.von !== z.von) F.push({ art: "weiter", von: v.von, nach: z.von, z, text: `${z.name} · Schritt ${z.nr} · ${zeit}` }); }
+      for (const [k, v] of ZUVOR) if (!jetzt.has(k)) F.push({ art: "ende", von: v.von, nach: null, z: v, text: `${v.name} · nicht mehr unterwegs · erkannt um ${uhr(new Date().toISOString())}` });
+    }
+    ZUVOR = jetzt; return F;
   };
   PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
