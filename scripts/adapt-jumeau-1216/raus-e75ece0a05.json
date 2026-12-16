@@ -1,0 +1,257 @@
+{
+ "_quelle": "git show e75ece0a05:scripts/ablaeufe-1216/spec.mjs (RAUS, GRUENDE) — extrait par scripts/adapt-jumeau-1216 le 16.12, jamais modifié à la main",
+ "gruende": {
+  "LEX": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel).",
+  "ZAHL": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien).",
+  "RE": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN).",
+  "STB": "Steuerberater, Finanzamt, Bilanz : hors de l'app.",
+  "KUNDE": "Contact client (appel, courrier) : aucun canal client dans l'app.",
+  "ORT": "Geste sur place (Unfallort, Sicherung) : l'app ne le voit pas et ne le rend pas possible.",
+  "PAPIER": "Courrier papier (Anhörungsbogen) : aucun objet dans l'app.",
+  "EXTERN": "Portail externe sans lien (Vergabeportale, dépôt de l'offre).",
+  "PHANTOM": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C).",
+  "DUP": "Doublon : le même geste est déjà un pas d'un autre Ablauf.",
+  "APP": "Améliorer l'app et les tableurs : travail hors de l'app."
+ },
+ "raus": {
+  "abwesenheit_ersatz#3": [
+   "KUNDE"
+  ],
+  "arbeitsunfall#2": [
+   "ORT"
+  ],
+  "auslagen#2": [
+   "PHANTOM",
+   "pas d'objet Auslage rattaché à un Einsatz"
+  ],
+  "auslagen#4": [
+   "LEX"
+  ],
+  "auslagen#5": [
+   "ZAHL"
+  ],
+  "baustellenende#3": [
+   "RE"
+  ],
+  "eingangsrechnung#1": [
+   "LEX"
+  ],
+  "eingangsrechnung#2": [
+   "PHANTOM",
+   "pas d'objet Eingangsrechnung"
+  ],
+  "eingangsrechnung#3": [
+   "ZAHL"
+  ],
+  "einsatz_zur_rechnung#4": [
+   "RE"
+  ],
+  "einsatz_zur_rechnung#5": [
+   "RE"
+  ],
+  "einsatz_zur_rechnung#7": [
+   "LEX"
+  ],
+  "einsatz_zur_rechnung#8": [
+   "STB"
+  ],
+  "fahrgemeinschaft_ausfall#3": [
+   "PHANTOM",
+   "pas d'objet Tankfreigabe permanente Fahrer↔Fahrzeug"
+  ],
+  "fahrzeug#5": [
+   "LEX"
+  ],
+  "fahrzeug#6": [
+   "ZAHL"
+  ],
+  "fahrzeug_nehmen#4": [
+   "PHANTOM",
+   "pas d'objet Tankkarte ; la Freigabe se fait par Anfrage"
+  ],
+  "fahrzeug_schaden#6": [
+   "LEX"
+  ],
+  "fahrzeug_schaden#7": [
+   "ZAHL"
+  ],
+  "jahresabschluss#3": [
+   "STB"
+  ],
+  "jahresabschluss#4": [
+   "STB"
+  ],
+  "jahresabschluss#5": [
+   "STB"
+  ],
+  "jahresabschluss#6": [
+   "STB"
+  ],
+  "material_qr#3": [
+   "DUP",
+   "= materialbestellung#1 (Lagerbestand prüfen)"
+  ],
+  "material_verlust#5": [
+   "DUP",
+   "= materialbestellung (le Zwilling la démarre)"
+  ],
+  "materialbestellung#4": [
+   "LEX"
+  ],
+  "materialbestellung#5": [
+   "PHANTOM",
+   "pas d'objet Eingangsrechnung"
+  ],
+  "materialbestellung#6": [
+   "ZAHL"
+  ],
+  "mietmaterial#5": [
+   "LEX"
+  ],
+  "monatsabschluss_lohn#6": [
+   "ZAHL"
+  ],
+  "monatsabschluss_lohn#7": [
+   "STB"
+  ],
+  "nachtrag#6": [
+   "RE"
+  ],
+  "nachtrag#7": [
+   "LEX"
+  ],
+  "problem_baustelle#2": [
+   "ORT"
+  ],
+  "prozess_verbesserung#1": [
+   "APP"
+  ],
+  "prozess_verbesserung#2": [
+   "APP"
+  ],
+  "prozess_verbesserung#3": [
+   "APP"
+  ],
+  "rechnung_verfolgung#1": [
+   "ZAHL"
+  ],
+  "rechnung_verfolgung#2": [
+   "KUNDE"
+  ],
+  "rechnung_verfolgung#3": [
+   "DUP",
+   "= ln_anforderung#2 (LN anmahnen)"
+  ],
+  "rechnung_verfolgung#4": [
+   "ZAHL"
+  ],
+  "storno_ausgangsrechnung#1": [
+   "RE"
+  ],
+  "storno_ausgangsrechnung#2": [
+   "RE"
+  ],
+  "storno_ausgangsrechnung#3": [
+   "DUP",
+   "= ln_anforderung#4 (Abweichungen LN / Einsatztabelle)"
+  ],
+  "storno_ausgangsrechnung#4": [
+   "RE"
+  ],
+  "storno_ausgangsrechnung#5": [
+   "LEX"
+  ],
+  "storno_ausgangsrechnung#6": [
+   "STB"
+  ],
+  "strafzettel#4": [
+   "PAPIER"
+  ],
+  "strafzettel#6": [
+   "ZAHL"
+  ],
+  "tank_beleg_fehlt#5": [
+   "ZAHL"
+  ],
+  "tank_kontrolle#3": [
+   "DUP",
+   "= unterkunft#2 (Tankgeld oder Unterkunft)"
+  ],
+  "tank_kontrolle#4": [
+   "PHANTOM",
+   "seulement un écran générique, aucun geste"
+  ],
+  "tankbeleg#3": [
+   "LEX"
+  ],
+  "tankbeleg#4": [
+   "ZAHL"
+  ],
+  "unterkunft#5": [
+   "DUP",
+   "= unterkunft_einzug#1"
+  ],
+  "unterkunft#6": [
+   "DUP",
+   "= unterkunft_einzug#2"
+  ],
+  "unterkunft#7": [
+   "LEX"
+  ],
+  "unterkunft#8": [
+   "ZAHL"
+  ],
+  "unterkunft_auszug#4": [
+   "LEX"
+  ],
+  "ust_bwa#1": [
+   "DUP",
+   "= tankbeleg#2 (Tankbeleg für Lexoffice vorlegen)"
+  ],
+  "ust_bwa#2": [
+   "STB"
+  ],
+  "ust_bwa#3": [
+   "LEX"
+  ],
+  "ust_bwa#4": [
+   "STB"
+  ],
+  "vorschuss#2": [
+   "ZAHL"
+  ],
+  "ausschreibung_angebot#1": [
+   "EXTERN"
+  ],
+  "ausschreibung_angebot#6": [
+   "EXTERN"
+  ],
+  "steuer_finanzamt#1": [
+   "STB"
+  ],
+  "steuer_finanzamt#2": [
+   "STB"
+  ],
+  "steuer_finanzamt#3": [
+   "STB"
+  ],
+  "steuer_finanzamt#4": [
+   "STB"
+  ],
+  "steuer_finanzamt#5": [
+   "ZAHL"
+  ],
+  "altfall_klaerung#1": [
+   "PHANTOM",
+   "pas de liste Altfälle ; remplacé par fall_dossier (smart/dossierRepository.js)"
+  ],
+  "altfall_klaerung#2": [
+   "PHANTOM",
+   "remplacé par fall_dossier#2"
+  ],
+  "altfall_klaerung#3": [
+   "PHANTOM",
+   "remplacé par fall_dossier#3"
+  ]
+ }
+}
