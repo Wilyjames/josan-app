@@ -16,9 +16,11 @@ function alleDateien(dir, out = []) {
 }
 
 describe("gedaechtnis · pureté", () => {
-  it("index.js et ses imports restent dans v2, sans supabase ni réseau ni stockage", () => {
-    const r = reinheit(resolve(__dirname, "../index.js"), { erlaubtUnter: V2 });
+  it("index.js et ses imports : sans supabase ni réseau ni stockage ; hors v2, seulement le planer pur importé par T-A", () => {
+    const r = reinheit(resolve(__dirname, "../index.js"));
     expect(r.verboten).toEqual([]);
+    const ausserhalb = r.dateien.filter((f) => !f.startsWith(V2)).map((f) => f.slice(SRC.length + 1)).sort();
+    expect(ausserhalb).toEqual(["modules/autopilotRessourcen/inventar.js", "modules/autopilotRessourcen/planer.js"]);
     expect(r.dateien.length).toBeGreaterThan(5);
   });
   it("aucun fichier hors de src/modules/v2 n'importe le lot ; le lot ne lit pas la paie", () => {

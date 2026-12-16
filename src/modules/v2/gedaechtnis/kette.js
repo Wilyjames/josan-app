@@ -25,14 +25,14 @@ export function registerAussage(e = {}) {
 
 /**
  * Le dossier de mémoire d'une décision : décision ↔ actes ↔ résultat.
- * { entscheidung, operationen, beobachtungen, effekt, register (ligne du registre économique), schleife (état de la boucle) }
+ * { dossier (T-A), beobachtungen, ziel, effekt, register (ligne du registre économique), schleife (état de la boucle) }
  */
-export function gedaechtnisDossier({ entscheidung, operationen = [], beobachtungen = [], effekt = null, register = null, schleife = null } = {}) {
-  const beweis = beweisLesen({ entscheidung, operationen, beobachtungen, effekt, wirtschaft: register });
+export function gedaechtnisDossier({ dossier, beobachtungen = [], ziel = [], effekt = null, register = null, schleife = null } = {}) {
+  const beweis = beweisLesen({ dossier, beobachtungen, ziel, effekt, wirtschaft: register });
   const reg = register ? registerAussage(register) : null;
-  const hebel = schleife ? hebelBewerten(schleife, operationen) : null;
+  const hebel = schleife ? hebelBewerten(schleife, (dossier && dossier.operationen) || []) : null;
   const hinweise = [];
   if (reg && reg.aussage === "als umgesetzt gemeldet" && !beweis.stufen.ausfuehrung_belegt.erreicht) hinweise.push("Im Register als umgesetzt gemeldet, aber kein Modul hat die Ausführung bestätigt");
   if (hebel && hebel.stand === "wirkt" && !hebel.ausgefuehrt) hinweise.push("Der Abstand sinkt ohne belegte Ausführung — keine Wirkung dieses Hebels belegt");
-  return { id: beweis.id, dossierId: beweis.dossierId, beweis, register: reg, hebel, hinweise };
+  return { id: beweis.id, phase: beweis.phase, beweis, register: reg, hebel, hinweise };
 }

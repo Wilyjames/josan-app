@@ -6,10 +6,11 @@
 //  comme une CHRONOLOGIE ; aucune attribution causale sans méthode d'estimation documentée (niveau « effet estimé »).
 //  Réutilise (sans l'importer : regelschleife.js lit localStorage) l'état de la boucle q1Konzept/regelschleife.js:52
 //  `schleifeSchritt` / :85 `schleifeStarten` — `stand`, `gestartet`, `start_luecke`, `luecke`.
-//  PUR : importe seulement ./vertrag.local.js et v2/kern.
+//  Décisions et opérations : la forme de T-A (v2/dossier/entscheidung.js), via ./vertrag.local.js.
+//  PUR : importe ./vertrag.local.js (→ v2/dossier) et v2/kern.
 // ============================================================
 import { stundenText } from "../kern/zeit.js";
-import { normEntscheidung, normOperation, normBeobachtung, istBelegt } from "./vertrag.local.js";
+import { normBeobachtung, istBelegt, belegtZeit, gehoertZu, istVersuch, zielSchichten } from "./vertrag.local.js";
 
 export const STUFEN = Object.freeze([
   { code: "vorschlag_offen", text: "Vorschlag angesehen" },
@@ -21,11 +22,12 @@ export const STUFEN = Object.freeze([
 ]);
 const RANG = Object.fromEntries(STUFEN.map((s, i) => [s.code, i]));
 
-/** Une opération par identité de requête : une retransmission ne compte pas deux fois (concept §16.3, R18). */
-export function einmalJeAnfrage(ops = []) {
+/** Une opération par clé de requête (`schluessel` de T-A) : une retransmission ne compte pas deux fois (§16.3, R18). */
+export function einmalJeSchluessel(ops = []) {
   const m = new Map();
-  for (const o of (Array.isArray(ops) ? ops : []).map(normOperation)) {
-    const k = o.anfrageId || o.id;
+  for (const o of Array.isArray(ops) ? ops : []) {
+    if (!o) continue;
+    const k = String(o.schluessel || o.id || "");
     const alt = m.get(k);
     if (!alt || (istBelegt(o) && !istBelegt(alt))) m.set(k, o);
   }
@@ -34,43 +36,43 @@ export function einmalJeAnfrage(ops = []) {
 
 /**
  * Les preuves d'UNE décision.
- * Entrées : entscheidung (vertrag.local), operationen, beobachtungen (réponses sur des Schichten, après coup),
- *           effekt (facultatif : { minuten, methode, zeitraum, grenzen } — sinon « nicht gemessen »),
+ * Entrées : dossier (T-A dossierOeffnen…, avec ses operationen), beobachtungen (réponses sur des Schichten, après coup),
+ *           ziel (Schichten visées en plus des `ziel` des opérations), effekt (facultatif : { minuten, methode, zeitraum, grenzen }),
  *           wirtschaft (facultatif : une ligne de statistik/entscheidungen.js avec `erreicht` mesuré).
- * → { stufe, stufen: { [code]: … }, zugeschriebenMinuten: number|null, text, gruende }
+ * → { id, stufe, stufen: { [code]: … }, zugeschriebenMinuten: number|null, gruende, text }
  */
-export function beweisLesen({ entscheidung, operationen = [], beobachtungen = [], effekt = null, wirtschaft = null } = {}) {
-  const e = normEntscheidung(entscheidung || {});
-  const ops = einmalJeAnfrage(operationen).filter((o) => !o.entscheidungId || o.entscheidungId === e.id);
+export function beweisLesen({ dossier, beobachtungen = [], ziel = [], effekt = null, wirtschaft = null } = {}) {
+  const d = dossier && typeof dossier === "object" ? dossier : { id: "", operationen: [] };
+  const ops = einmalJeSchluessel((d.operationen || []).filter((o) => gehoertZu(d, o)));
+  const versuche = ops.filter(istVersuch);
   const belegt = ops.filter(istBelegt);
-  const ersteAusfuehrung = belegt.map((o) => o.belegtAm).sort()[0] || null;
-  const ziel = new Set(e.ziel.schichten);
-  const obs = (Array.isArray(beobachtungen) ? beobachtungen : []).map(normBeobachtung).filter((b) => b.minuten != null && b.am && (!e.am || b.am >= e.am));
+  const ersteAusfuehrung = belegt.length ? Math.min(...belegt.map(belegtZeit)) : null;
+  const stichtag = d.ausgang && Number.isInteger(d.ausgang.stichtag) ? d.ausgang.stichtag : null;
+  const zielSet = new Set(zielSchichten(d, ziel));
+  const obs = (Array.isArray(beobachtungen) ? beobachtungen : []).map(normBeobachtung).filter((x) => x.minuten != null && x.zeit != null && (stichtag == null || x.zeit >= stichtag));
   // une réponse n'est « ciblée » que sur une Schicht visée ET après une exécution attestée ; tout le reste est concomitant
-  const gezielt = ersteAusfuehrung ? obs.filter((b) => ziel.has(b.schicht) && b.am >= ersteAusfuehrung) : [];
-  const nebenbei = obs.filter((b) => !gezielt.includes(b));
-  const summe = (l) => l.reduce((s, b) => s + b.minuten, 0);
+  const gezielt = ersteAusfuehrung != null ? obs.filter((x) => zielSet.has(x.schicht) && x.zeit >= ersteAusfuehrung) : [];
+  const nebenbei = obs.filter((x) => !gezielt.includes(x));
+  const summe = (l) => l.reduce((t, x) => t + x.minuten, 0);
   const gruende = [];
   const stufen = {
-    vorschlag_offen: { erreicht: !!e.id },
-    ausfuehrung_belegt: { erreicht: belegt.length > 0, anzahl: belegt.length, versuche: ops.length },
-    antwort_beobachtet: { erreicht: gezielt.length > 0, minuten: summe(gezielt), schichten: [...new Set(gezielt.map((b) => b.schicht))] },
-    nebenbei_veraendert: { erreicht: nebenbei.length > 0, minuten: summe(nebenbei), schichten: [...new Set(nebenbei.map((b) => b.schicht))] },
+    vorschlag_offen: { erreicht: !!d.id },
+    ausfuehrung_belegt: { erreicht: belegt.length > 0, anzahl: belegt.length, versuche: versuche.length },
+    antwort_beobachtet: { erreicht: gezielt.length > 0, minuten: summe(gezielt), schichten: [...new Set(gezielt.map((x) => x.schicht))] },
+    nebenbei_veraendert: { erreicht: nebenbei.length > 0, minuten: summe(nebenbei), schichten: [...new Set(nebenbei.map((x) => x.schicht))] },
     effekt_geschaetzt: { erreicht: false, minuten: null },
     wirtschaftlich: { erreicht: false, betrag: null },
   };
-  if (!belegt.length) gruende.push({ code: "keine_ausfuehrung", text: ops.length ? "Gesendet, aber kein Modul hat die Ausführung bestätigt" : "Kein Schritt ausgeführt — nur angesehen oder gestartet" });
-  // effet estimé : seulement avec une exécution attestée ET une méthode documentée
+  if (!belegt.length) gruende.push({ code: "keine_ausfuehrung", text: versuche.length ? "Gesendet, aber kein Modul hat die Ausführung bestätigt" : "Kein Schritt ausgeführt — nur angesehen oder gestartet" });
   if (belegt.length && effekt && Number.isFinite(effekt.minuten) && String(effekt.methode || "").trim() && String(effekt.zeitraum || "").trim()) {
     stufen.effekt_geschaetzt = { erreicht: true, minuten: effekt.minuten, methode: String(effekt.methode), zeitraum: String(effekt.zeitraum), grenzen: String(effekt.grenzen || "") };
   } else if (effekt) gruende.push({ code: "effekt_ohne_methode", text: belegt.length ? "Schätzung ohne Methode oder Zeitraum — nicht übernommen" : "Schätzung ohne belegte Ausführung — nicht übernommen" });
-  // résultat économique : la mesure du registre (statistik/entscheidungen.js:312 wirkungMessen) avec un chiffre mesuré
   if (belegt.length && wirtschaft && wirtschaft.erreicht != null && Number.isFinite(Number(wirtschaft.erreicht))) {
     stufen.wirtschaftlich = { erreicht: true, betrag: Number(wirtschaft.erreicht), urteil: (wirtschaft.wirkung && wirtschaft.wirkung.urteil) || wirtschaft.status || null };
   } else if (wirtschaft && wirtschaft.erreicht != null && !belegt.length) gruende.push({ code: "wirtschaft_ohne_ausfuehrung", text: "Ergebnis erfasst, aber keine belegte Ausführung dieser Entscheidung" });
-  const stufe = STUFEN.map((s) => s.code).filter((c) => stufen[c].erreicht).sort((a, b) => RANG[b] - RANG[a])[0] || null;
+  const stufe = STUFEN.map((x) => x.code).filter((c) => stufen[c].erreicht).sort((x, y) => RANG[y] - RANG[x])[0] || null;
   const zugeschriebenMinuten = stufen.effekt_geschaetzt.erreicht ? stufen.effekt_geschaetzt.minuten : null;   // JAMAIS les réponses observées
-  return { id: e.id, dossierId: e.dossierId, stufe, stufen, zugeschriebenMinuten, gruende, text: beweisText(stufen, zugeschriebenMinuten) };
+  return { id: d.id || "", phase: d.phase || null, stufe, stufen, zugeschriebenMinuten, gruende, text: beweisText(stufen, zugeschriebenMinuten) };
 }
 
 function beweisText(st, zug) {
@@ -90,7 +92,7 @@ function beweisText(st, zug) {
  */
 export function hebelBewerten(schleife, operationen = []) {
   const s = schleife && typeof schleife === "object" ? schleife : {};
-  const belegt = einmalJeAnfrage(operationen).filter(istBelegt);
+  const belegt = einmalJeSchluessel(operationen).filter(istBelegt);
   const vor = Number.isFinite(s.start_luecke) ? s.start_luecke : null;
   const jetzt = Number.isFinite(s.luecke) ? s.luecke : null;
   const rueckgang = vor != null && jetzt != null ? Math.round((vor - jetzt) * 10) / 10 : null;
@@ -106,24 +108,25 @@ export function hebelBewerten(schleife, operationen = []) {
 }
 
 /**
- * §14.7 · relances : TENTATIVES ≠ DOSSIERS. `operationen` (relances, une par requête), `dossiers` [{ id, antwortAm?, geschlossenAm?, beleg? }].
- * Une relance supplémentaire sur le même dossier augmente les tentatives et laisse les dossiers inchangés ; un dossier
- * n'est clos qu'avec une preuve (beleg) — jamais par le nombre de relances.
- * → { versuche, belegt, dossiers (avec ≥ 1 relance), dossiersGesamt, mitAntwort, geschlossen, jeDossier: [{ id, versuche, belegt, letzte, antwort, geschlossen }], text }
+ * §14.7 · relances : TENTATIVES ≠ DOSSIERS. `dossiers` : dossiers de T-A (avec leurs operationen de relance).
+ * Une relance = une opération envoyée (status ≠ « geplant ») ; une seconde relance sur le même dossier augmente les
+ * tentatives et laisse les dossiers inchangés ; la même requête (même `schluessel`) compte une fois. Un dossier n'est
+ * « clos » qu'en phase « abgeschlossen » (T-A : après « ergebnis_geprueft ») — jamais par le nombre de relances.
+ * « mit Antwort » : `pruefung.beobachtet` mesuré (T-A pruefungSetzen ; « nicht gemessen » sinon).
+ * → { versuche, belegt, dossiers (avec ≥ 1 relance), dossiersGesamt, mitAntwort, geschlossen, jeDossier, text }
  */
-export function nachfassZaehlen(operationen = [], dossiers = []) {
-  const ops = einmalJeAnfrage(operationen);
-  const ds = new Map((Array.isArray(dossiers) ? dossiers : []).map((d) => [String(d.id), d]));
-  for (const o of ops) if (o.dossierId && !ds.has(o.dossierId)) ds.set(o.dossierId, { id: o.dossierId });
-  const jeDossier = [...ds.values()].map((d) => {
-    const mine = ops.filter((o) => o.dossierId === String(d.id));
-    const bel = mine.filter(istBelegt);
-    return { id: String(d.id), versuche: mine.length, belegt: bel.length, letzte: bel.map((o) => o.belegtAm).sort().pop() || null,
-      antwort: !!d.antwortAm, geschlossen: !!(d.geschlossenAm && d.beleg) };
+export function nachfassZaehlen(dossiers = []) {
+  const jeDossier = (Array.isArray(dossiers) ? dossiers : []).filter((d) => d && d.id).map((d) => {
+    const ops = einmalJeSchluessel((d.operationen || []).filter((o) => gehoertZu(d, o))).filter(istVersuch);
+    const bel = ops.filter(istBelegt);
+    const beob = d.pruefung && d.pruefung.beobachtet;
+    return { id: d.id, versuche: ops.length, belegt: bel.length, letzte: bel.length ? Math.max(...bel.map(belegtZeit)) : null,
+      antwort: beob != null && beob !== "nicht gemessen", geschlossen: d.phase === "abgeschlossen" };
   });
   const r = {
-    versuche: ops.length, belegt: ops.filter(istBelegt).length, dossiers: jeDossier.filter((d) => d.versuche > 0).length, dossiersGesamt: jeDossier.length,
-    mitAntwort: jeDossier.filter((d) => d.antwort).length, geschlossen: jeDossier.filter((d) => d.geschlossen).length, jeDossier,
+    versuche: jeDossier.reduce((t, x) => t + x.versuche, 0), belegt: jeDossier.reduce((t, x) => t + x.belegt, 0),
+    dossiers: jeDossier.filter((x) => x.versuche > 0).length, dossiersGesamt: jeDossier.length,
+    mitAntwort: jeDossier.filter((x) => x.antwort).length, geschlossen: jeDossier.filter((x) => x.geschlossen).length, jeDossier,
   };
   r.text = `${r.belegt} ${r.belegt === 1 ? "Erinnerung" : "Erinnerungen"} belegt · ${r.dossiers} ${r.dossiers === 1 ? "Fall" : "Fälle"} · ${r.mitAntwort} mit Antwort · ${r.geschlossen} mit Beleg geschlossen`;
   return r;
