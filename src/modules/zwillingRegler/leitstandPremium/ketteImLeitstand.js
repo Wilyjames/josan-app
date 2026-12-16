@@ -9,7 +9,7 @@
 //  zwilling:q3_konzept_1213). Rien n'est écrit. Fiche : docs/schalter/concept-kette-im-leitstand-1214.md
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
-import { ketteBerechnen } from "../kettePremium/wahrheit.js";
+import { ketteBerechnen } from "../kettePremium/wahrheit.js"; import { fensterSollAn, zeitraumText } from "../../../lib/hotfixFensterSoll1216.js";   // FIX-CHIFFRES 16.12 G10
 
 export const KETTE_IM_LEITSTAND_SCHALTER = "concept:kette_im_leitstand_1214";
 export const ketteImLeitstandAn = () => { try { return schalterAn(KETTE_IM_LEITSTAND_SCHALTER) === true; } catch { return false; } };
@@ -26,7 +26,7 @@ export function ketteImLeitstandRechnen(daten, heute, nr) {
   const flach = istObjekt(daten.wahr) ? { ...daten, ...daten.wahr } : daten;
   const k = ketteBerechnen(flach, [], heute);
   const g = k && k.kette && Array.isArray(k.kette.glieder) ? k.kette.glieder.find((x) => x.nr === nr) : null;
-  return { lnFakten: nr === 5 && g && g.lnFakten ? g.lnFakten : null, lvBeobachter: nr === 7 && g && g.lvBeobachter ? g.lvBeobachter : null };
+  return { lnFakten: nr === 5 && g && g.lnFakten ? (fensterSollAn() && zeitraumText(k.zeitraum) ? { ...g.lnFakten, zeitraum: zeitraumText(k.zeitraum) } : g.lnFakten) : null, lvBeobachter: nr === 7 && g && g.lvBeobachter ? g.lvBeobachter : null };   // G10 (hotfix:fenster_soll_1216) : la période de la Kette jointe ; AUS : comme hier
 }
 
 /**

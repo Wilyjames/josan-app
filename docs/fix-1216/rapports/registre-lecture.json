@@ -51,7 +51,7 @@
     [
      1,
      45,
-     "En-tête de la chaîne complète (moteur 3 : enveloppe LV au prorata au maillon 1, statut Freigabe au 6, Abrufe au 7) ; num() rend null pour vide (pas 0) ; LN_BELEGT ; réexport aktiveProjekte/bilanzStunden."
+     "En-tête de la chaîne complète (moteur 3 : enveloppe LV au prorata au maillon 1, statut Freigabe au 6, Abrufe au 7) ; num() rend null pour vide (pas 0) ; LN_BELEGT ; réexport aktiveProjekte/bilanzStunden. Lot 7 : L44 importe fensterSollAn/fensterTage/sollImFenster et bedingungVorlauf (fristenWirken), en fin de ligne."
     ],
     [
      46,
@@ -81,7 +81,7 @@
     [
      393,
      455,
-     "profilSollAusGesamt : Soll/Ist par profil depuis son dernier maillon, blockiert des conditions, budget q1, Soll de condition par semaine soustrait d'heures sur 28 jours (G9) ; GEWICHT = (verlust + blockiert porté) / somme, arrondi 3 décimales — définition du poids (G4) ; messbareGlieder."
+     "profilSollAusGesamt : Soll/Ist par profil depuis son dernier maillon, blockiert des conditions, budget q1, Soll de condition par semaine soustrait d'heures sur 28 jours (G9) ; GEWICHT = (verlust + blockiert porté) / somme, arrondi 3 décimales — définition du poids (G4) ; messbareGlieder. Lot 7 G9 : L443 sous hotfix:fenster_soll_1216 le Soll « je Woche » d'une condition est ramené à la fenêtre (Vorlauf+1 jours) : Soll×Tage/7 ; garde blockiert_soll_tage et blockiert_soll_woche_h pour le texte ; AUS : bs.wert."
     ],
     [
      456,
@@ -96,7 +96,7 @@
     [
      1,
      57,
-     "En-tête HF1 (vérité de la Kette der Stunde : constat lu explicitement, trois états ja/offen/nein, Lücke télescopique), clés fix:stundenkette_wahrheit_1213 et zwilling:kette_premium_1213 lues par backendFlag.schalterAn (faux avant chargement de la carte), STATUS_TEXT. Ligne 34 complétée : import de chiffres1216An (FIX-CHIFFRES B4)."
+     "En-tête HF1 (vérité de la Kette der Stunde : constat lu explicitement, trois états ja/offen/nein, Lücke télescopique), clés fix:stundenkette_wahrheit_1213 et zwilling:kette_premium_1213 lues par backendFlag.schalterAn (faux avant chargement de la carte), STATUS_TEXT. Ligne 34 complétée : import de chiffres1216An (FIX-CHIFFRES B4). Lot 6 : L34 importe aussi heuteFensterAn / fensterGrenzen (hotfixHeuteFenster1216), en fin de ligne d'import."
     ],
     [
      58,
@@ -121,7 +121,7 @@
     [
      314,
      354,
-     "zeitraum : du lundi de la semaine précédente à AUJOURD'HUI inclus (bis: h — G6) et futur heute+1..heute+Vorlauf (G11) ; kwSpanne, standText Berlin."
+     "zeitraum : du lundi de la semaine précédente à AUJOURD'HUI inclus (bis: h — G6) et futur heute+1..heute+Vorlauf (G11) ; kwSpanne, standText Berlin. Lot 6 G6/G11 : L337-340 zeitraum() sous hotfix:heute_fenster_1216 — bis = hier (hb), zukunft.von = aujourd'hui, la fin du Vorlauf inchangée ; kw et text sur hb ; AUS hb = h, zVon = h+1."
     ],
     [
      355,
@@ -131,7 +131,7 @@
     [
      411,
      454,
-     "ketteBerechnen : AUS = moteur 1 (wochenMessen) ; AN = moteur 2 + bilan + vertrag/huelle + lnFakten + lnStufen + lvBeobachter ; rend kette, bed, zeitraum."
+     "ketteBerechnen : AUS = moteur 1 (wochenMessen) ; AN = moteur 2 + bilan + vertrag/huelle + lnFakten + lnStufen + lvBeobachter ; rend kette, bed, zeitraum. Lot 6 G6 : L424 ketteWahrMessen bis = z.bis sous la clé (sinon heute) ; L426 bilanzEinrechnen idem — la Kette et le maillon 7 s'arrêtent au même jour clos."
     ]
    ]
   },
@@ -626,7 +626,7 @@
     [
      201,
      236,
-     "Colonne droite : poids des profils (anteil(gewicht), gewichtBasis, Soll/Verlust/blockiert en Std.) — gewichte calculés par modell avec bed sur 4 semaines À VENIR contre une chaîne de la KW (semaines mélangées) ; Bedingungen offen (Std. blockiert ou Fälle, par condition, sans dédup globale) / ruhig (system = ungemessen) ; KetteResteKarte, PremiumSeite ; imports en bas (FIX-CHIFFRES B5 ausnahmenWeitere, isoPlus)."
+     "Colonne droite : poids des profils (anteil(gewicht), gewichtBasis, Soll/Verlust/blockiert en Std.) — gewichte calculés par modell avec bed sur 4 semaines À VENIR contre une chaîne de la KW (semaines mélangées) ; Bedingungen offen (Std. blockiert ou Fälle, par condition, sans dédup globale) / ruhig (system = ungemessen) ; KetteResteKarte, PremiumSeite ; imports en bas (FIX-CHIFFRES B5 ausnahmenWeitere, isoPlus). Lot 7 G9 : L210 le texte « (erlaubt …) » dit la fenêtre quand blockiert_soll_tage existe (erlaubtText), sinon l'ancien texte. Lot 7 : L236 import erlaubtText ajouté après le commentaire bloc /* … */ (pas après un //), aucune ligne ajoutée."
     ]
    ]
   },
@@ -1257,6 +1257,106 @@
      713,
      799,
      "Test 15 (tables et helpers en direct 42501, EXECUTE/security definer/search_path, RLS sans policy classe betrieb, role_permissions inchangees, texte de migration sans delete/drop ni paie/absences RH, errcodes 22023/42501/PT409) et test 16 aller-retour via l'inverse (corps d'avant mot pour mot, donnees gardees) puis re-aller"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstandPremium/ketteImLeitstand.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     22,
+     "En-tête AUTO-RES 14.12 (concept:kette_im_leitstand_1214) : lnFakten, lvBeobachter, Schicht↔LV rendus dans le Leitstand ; imports schalterAn, ketteBerechnen et (lot 7) fensterSollAn/zeitraumText ; clé et helpers istObjekt, R1."
+    ],
+    [
+     23,
+     30,
+     "ketteImLeitstandRechnen : aplatit daten.wahr, appelle ketteBerechnen(flach, [], heute) — la fenêtre de la Kette, pas celle du curseur (G10) ; L29 sous hotfix:fenster_soll_1216 joint zeitraum « Zeitraum: KW … » aux lnFakten, AUS l'objet d'hier."
+    ],
+    [
+     31,
+     48,
+     "baustellenMitVerlust : chantiers qui perdent au maillon nr (passé le maillon mesuré précédent, pas celui-ci), somme des heures par Baustelle, tri décroissant puis nom en allemand ; ignore nr hors 2–6 ou non mesuré."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/kettePremium/VertragListe.jsx": {
+   "lignes": 66,
+   "tranches": [
+    [
+     1,
+     22,
+     "En-tête HF1 ligne 26 (Soll du contrat par projet et fonction) ; imports tt, hfTexteAn, lw/stundenKlar/fnKlar, ZeilenKnopf/projektZiel ; h() formate « Std. » ou « — » ; CSS kvl (px préexistants, non touchés)."
+    ],
+    [
+     23,
+     48,
+     "VertragListe : maillon 1 seulement, 8 projets max, Soll (ou « beauftragt ») et geplant par projet et par fonction, « Funktionen ohne Soll », note d'estimation au prorata, « Über dem Soll geplant » quand mehr > 0."
+    ],
+    [
+     49,
+     66,
+     "LnFaktenListe : maillon 5, arten avec heures et Fälle, « Ohne Meldung der Assistenten » ; L56 (lot 7 G10) affiche f.zeitraum en petit sous le titre quand la clé l'a joint ; note « Zuständig: LN-Management »."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/fristenWirken.js": {
+   "lignes": 180,
+   "tranches": [
+    [
+     1,
+     60,
+     "Fristen qui agissent (zwilling:fristen_wirken_1213) : cache 10 min, lecture zwilling_fristen_wirksam, 403 mémorisé, vue Mitarbeiter jamais lue ; fristGefunden priorité profil > projet (liste de clés) > firma, aktiv ≠ false."
+    ],
+    [
+     61,
+     110,
+     "fristWirkt : valeur réglée si clé AN, même unité, > 0, sinon hier (un 0 réglé est ignoré, cf. risque Frist §9) ; fristOrt sous zwilling:fristen_portee_1213 ; FRISTEN_KATALOG (schritt, abfahrt 72 h, objektiv …) ; import q1KonzeptAn."
+    ],
+    [
+     111,
+     180,
+     "F2B_FRISTEN et Q1_FRISTEN sous leurs clés ; fristenKatalog ; q1FristWirkt et q1Portee seulement sous Q1 ; BEDINGUNG_FRISTEN et bedingungVorlauf() : Frist vorwarnung/bedingung_vorlauf en tage, 28 par défaut, bornée 1–90 — la fenêtre lue par G9 (Vorlauf + 1 jours)."
+    ]
+   ]
+  },
+  "src/lib/hotfixHeuteFenster1216.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Fichier écrit dans cette session et relu en entier : clé hotfix:heute_fenster_1216, fensterGrenzen(heute) → { bis: hier, zukunftVon: aujourd'hui }, null si jour invalide."
+    ]
+   ]
+  },
+  "src/lib/hotfixFensterSoll1216.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Fichier écrit dans cette session et relu en entier : clé hotfix:fenster_soll_1216, fensterTage (Vorlauf+1), sollImFenster (Soll×Tage/7, null jamais 0), erlaubtText, zeitraumText."
+    ]
+   ]
+  },
+  "src/__tests__/fix-chiffres-1216/heute-fenster-1216.test.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Fichier écrit dans cette session et relu en entier : banc G6/G11 : zeitraum AUS = hier, AN bis = hier et à venir dès aujourd'hui, lundi = semaine passée entière, jour invalide → null."
+    ]
+   ]
+  },
+  "src/__tests__/fix-chiffres-1216/fenster-soll-1216.test.js": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     75,
+     "Fichier écrit dans cette session et relu en entier : banc G9/G10 : poids 48/58 AUS, 0 AN (66,3 Std. admises en 29 jours), fonctions pures, période jointe aux lnFakten sous la clé (ketteBerechnen simulé)."
     ]
    ]
   }

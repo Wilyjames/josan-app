@@ -41,7 +41,7 @@ const werktag = (iso) => { const w = new Date(`${iso}T12:00:00Z`).getUTCDay(); r
 
 /** Les projets actifs (ni supprimés, ni archivés). */
 export { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js";   // MESURE · ligne 32 : sortis (aucun cycle d'import)
-import { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js";
+import { aktiveProjekte, bilanzStunden } from "./lvAbrufe.js"; import { fensterSollAn, fensterTage, sollImFenster } from "../../../lib/hotfixFensterSoll1216.js"; import { bedingungVorlauf } from "./fristenWirken.js";   // FIX-CHIFFRES 16.12 G9
 
 // ------------------------------------------------------------
 //  ① LE SOLL DU PROJET : l'enveloppe commandée, sinon rien (l'appelant garde le plan).
@@ -440,7 +440,7 @@ export function profilSollAusGesamt(kette, soll = {}, bedingungen = [], { leitun
     const bs = b && b.profil ? bedSoll[b.key] : null;
     if (!bs || bs.einheit !== "stunden" || !(bs.wert > 0) || !out[b.profil]) continue;
     const o = out[b.profil];
-    o.blockiert_soll_h = R1((o.blockiert_soll_quelle === "leitung" ? o.blockiert_soll_h || 0 : 0) + bs.wert);
+    const fT = fensterSollAn() ? fensterTage(bedingungVorlauf()) : null; const fW = fT ? sollImFenster(bs.wert, fT) : null; if (fW != null) { o.blockiert_soll_tage = fT; o.blockiert_soll_woche_h = R1((o.blockiert_soll_quelle === "leitung" ? o.blockiert_soll_woche_h || 0 : 0) + bs.wert); } o.blockiert_soll_h = R1((o.blockiert_soll_quelle === "leitung" ? o.blockiert_soll_h || 0 : 0) + (fW != null ? fW : bs.wert));   /* FIX-CHIFFRES 16.12 G9 (hotfix:fenster_soll_1216) : Soll je Woche × Tage der Fenster / 7 ; AUS : bs.wert */
     o.blockiert_soll_quelle = "leitung";
   }
   // ligne 13 : une condition ne pèse que ce qu'elle bloque AU-DELÀ du Soll admis par la Leitung (sans Soll réglé : tout, comme hier)
