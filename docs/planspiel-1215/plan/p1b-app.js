@@ -202,6 +202,19 @@
       return { nr: n, gemessen: ist != null, ist, verlust: x && typeof x.verlust === "number" ? x.verlust : 0 }; });
     return { engpass: eng && eng.gemessen && Number.isFinite(eng.nr) ? eng.nr : null, glieder };
   };
+  // HOTFIX 16.12 (Chefin : « pourquoi est-elle figée ? ») : la vie de la ville = ce que l'app a lu. Les dossiers EN ROUTE (lecteur
+  // « Was läuft? », ablaufRepository.liste) : une pastille par Ablauf actif devant le profil qui a le pas, couleur par état
+  // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille
+  // (« nicht gelesen » dans « Was läuft? »), jamais les dossiers inventés de l'Übungswelt.
+  PL.appLeben = () => {
+    const A = APP(); if (!A || !A.lesen) return null;
+    const L = A.lesen.laeuft, st = L && L.stand, hat = (p) => !!p && PL.ORT.has(`prof.${p}`);
+    const erstes = (s) => (s && Array.isArray(s.profile) ? s.profile.find((p) => p !== "lohn" && hat(p)) || null : null);
+    const zuege = (L && Array.isArray(L.laeuft) ? L.laeuft : []).filter((d) => d && !d.lohn && d.jetzt && erstes(d.jetzt)).slice(0, 24)
+      .map((d) => ({ id: `prof.${erstes(d.jetzt)}`, name: sauber(String(d.name || "Ablauf")), von: erstes(d.jetzt), nach: erstes(d.naechster), zustand: d.zustand === "ueberfaellig" ? "eng" : d.zustand === "wartet" ? "zb" : "ok",
+        text: d.zustand === "ueberfaellig" ? "überfällig" : d.zustand === "wartet" ? "wartet" : "läuft", ort: `prof.${erstes(d.jetzt)}` }));
+    return { gelesen: !!(st && st.gelesen && st.gelesen.liste), zuege, autopilot: st && typeof st.autopilot === "boolean" ? st.autopilot : null };
+  };
   PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();
