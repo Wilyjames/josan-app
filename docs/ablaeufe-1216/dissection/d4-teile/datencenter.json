@@ -837,17 +837,2389 @@
    ]
   }
  },
- "gestes": [],
- "ablaeufe": [],
- "techniques": [],
- "nonEcritures": [],
+ "gestes": [
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [],
+   "suivants": [
+    "datencenter.suiviWiederherstellen",
+    "datencenter.suiviEntfernen"
+   ],
+   "bouton": "Stand (Auswahl)",
+   "id": "datencenter.standSetzen",
+   "titre_de": "Bearbeitungsstand eines Dokuments setzen",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterView.jsx:719",
+    "src/modules/datencenter/components/DatencenterView.jsx:399",
+    "src/modules/datencenter/components/DatencenterView.jsx:402",
+    "src/modules/datencenter/hooks.js:285",
+    "src/modules/datencenter/repository.js:284",
+    "src/modules/datencenter/repository.js:286"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dateienRepository.statusSetzen → state:dateien_status (statut neu/in_bearbeitung/bearbeitet/archiviert)"
+    }
+   ],
+   "ecran": "DatencenterView › Dokumente, colonne Stand (src/modules/datencenter/components/DatencenterView.jsx:719)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte dateienRepository.statusSetzen (darfDateien) appelée depuis src/modules/datencenter/repository.js:286 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien)",
+   "doutes": "Le select est désactivé au Papierkorb et sans droit (l.720). Le refus de la porte rend null et l'écran le dit (l.403-409). Verlauf écrit par la porte du domaine dateien (hors lot)."
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [],
+   "suivants": [
+    "datencenter.unterlageAnfordern"
+   ],
+   "bouton": "Speichern",
+   "id": "datencenter.pruefungSpeichern",
+   "titre_de": "Dokument prüfen: Stand und Notiz speichern",
+   "appels": [
+    "src/modules/datencenter/components/DokumentPruefDialog.jsx:173",
+    "src/modules/datencenter/components/DokumentPruefDialog.jsx:52",
+    "src/modules/datencenter/components/DokumentPruefDialog.jsx:73",
+    "src/modules/datencenter/components/DatencenterView.jsx:773",
+    "src/modules/datencenter/components/DatencenterView.jsx:825"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dateienRepository.statusSetzen → state:dateien_status (statut + notiz)"
+    }
+   ],
+   "ecran": "DatencenterView › Dokumente › 🔍 Prüfen › DokumentPruefDialog (src/modules/datencenter/components/DokumentPruefDialog.jsx:114)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte dateienRepository.statusSetzen via src/modules/datencenter/hooks.js:285 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien)",
+   "doutes": "La boîte reste ouverte sur un refus (l.74). La note part même inchangée ; la porte décide de ne pas tracer un no-op."
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/datencenter/repository.js:348",
+     "quoi": "unterlage_angefordert (wichtig, ziel tab profil)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/repository.js:351",
+     "quoi": "dateien/unterlage_angefordert",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "datencenter.pruefungSpeichern"
+   ],
+   "bouton": "📨 Dokument anfordern",
+   "id": "datencenter.unterlageAnfordern",
+   "titre_de": "Dokument beim Mitarbeiter anfordern",
+   "appels": [
+    "src/modules/datencenter/components/DokumentPruefDialog.jsx:170",
+    "src/modules/datencenter/components/DokumentPruefDialog.jsx:87",
+    "src/modules/datencenter/components/DokumentPruefDialog.jsx:100",
+    "src/modules/datencenter/components/DatencenterView.jsx:826",
+    "src/modules/datencenter/hooks.js:289",
+    "src/modules/datencenter/repository.js:315",
+    "src/modules/datencenter/repository.js:348",
+    "src/modules/datencenter/planAusfuehrung.js:65",
+    "src/modules/datencenter/planAusfuehrung.js:72"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sende (cloche unterlage_angefordert, id unterlage-angefordert:<dokId>, an ma:<id>)"
+    }
+   ],
+   "ecran": "DokumentPruefDialog (src/modules/datencenter/components/DokumentPruefDialog.jsx:170) ; plan « Pflicht nicht gedeckt » (src/modules/datencenter/components/DatencenterSituationen.jsx:196)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte darfDatencenter src/modules/datencenter/repository.js:321 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien)",
+   "doutes": "Le bouton n'existe que si la pièce a un porteur (herkunft.view stamm). Une porte voisine (verwaltungRepository.dokumentAnfordern, cloche dokument-angefordert:<ma>:<type>) fait la même demande depuis la Verwaltung : deux cloches différentes possibles pour un même papier."
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "↩ Wieder in Arbeit",
+   "id": "datencenter.suiviWiederherstellen",
+   "titre_de": "Bearbeitungsstand wieder auf Neu setzen",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterView.jsx:780",
+    "src/modules/datencenter/components/DatencenterView.jsx:335",
+    "src/modules/datencenter/components/DatencenterView.jsx:342"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dateienRepository.wiederherstellen → state:dateien_status (statut neu)"
+    }
+   ],
+   "ecran": "DatencenterView › Dokumente, ligne archiviert/geloescht (src/modules/datencenter/components/DatencenterView.jsx:778)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte dateienRepository.wiederherstellen(…, drole) src/modules/datencenter/components/DatencenterView.jsx:342 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien)"
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "✕ Stand entfernen",
+   "id": "datencenter.suiviEntfernen",
+   "titre_de": "Bearbeitungsstand ganz entfernen",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterView.jsx:787",
+    "src/modules/datencenter/components/DatencenterView.jsx:363",
+    "src/modules/datencenter/components/DatencenterView.jsx:379"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dateienRepository.statusEntfernen → retrait de l'entrée de state:dateien_status (terminal)"
+    }
+   ],
+   "ecran": "DatencenterView › Dokumente, ligne à Stand manuel (src/modules/datencenter/components/DatencenterView.jsx:785)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte dateienRepository.statusEntfernen({drole}) src/modules/datencenter/components/DatencenterView.jsx:379 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien)",
+   "doutes": "Motif obligatoire (l.374), irréversible ; Verlauf écrit par la porte dateien (hors lot)."
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/repository.js:84",
+     "quoi": "datencenter/dokument_in_papierkorb",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "datencenter.dokumentWiederherstellen"
+   ],
+   "bouton": "🗑",
+   "id": "datencenter.dokumentEntfernen",
+   "titre_de": "Dokument aus dem Datencenter entfernen (Papierkorb)",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterView.jsx:777",
+    "src/modules/datencenter/components/DatencenterView.jsx:300",
+    "src/modules/datencenter/components/DatencenterView.jsx:312",
+    "src/modules/datencenter/components/DatencenterView.jsx:419",
+    "src/modules/datencenter/components/DatencenterView.jsx:421",
+    "src/modules/datencenter/hooks.js:293",
+    "src/modules/datencenter/repository.js:135",
+    "src/modules/datencenter/repository.js:149",
+    "src/modules/datencenter/repository.js:114"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:datencenter.dokumente[id].geloescht = true (couche document seule)"
+    }
+   ],
+   "ecran": "DatencenterView › Dokumente (src/modules/datencenter/components/DatencenterView.jsx:777)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte darfDatencenter src/modules/datencenter/repository.js:137 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien)"
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/repository.js:81",
+     "quoi": "datencenter/dokument_wiederhergestellt",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "↩ Wiederherstellen",
+   "id": "datencenter.dokumentWiederherstellen",
+   "titre_de": "Dokument aus dem Papierkorb wiederherstellen",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterView.jsx:766",
+    "src/modules/datencenter/components/DatencenterView.jsx:315",
+    "src/modules/datencenter/components/DatencenterView.jsx:316"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:datencenter.dokumente[id].geloescht = false"
+    }
+   ],
+   "ecran": "DatencenterView › Papierkorb (src/modules/datencenter/components/DatencenterView.jsx:766)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte darfDatencenter src/modules/datencenter/repository.js:137 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien)"
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/repository.js:82",
+     "quoi": "datencenter/dokument_geaendert ou dokument_zugeordnet",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Speichern",
+   "id": "datencenter.dokumentBearbeiten",
+   "titre_de": "Dokument umbenennen oder umklassieren (nur im Datencenter)",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterView.jsx:775",
+    "src/modules/datencenter/components/DatencenterView.jsx:930",
+    "src/modules/datencenter/components/DatencenterView.jsx:434",
+    "src/modules/datencenter/components/DatencenterView.jsx:441"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:datencenter.dokumente[id].{name,kategorie} + herkunftFelder"
+    }
+   ],
+   "ecran": "DatencenterView › modale « Dokument bearbeiten » (src/modules/datencenter/components/DatencenterView.jsx:911)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte darfDatencenter src/modules/datencenter/repository.js:137 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien)",
+   "doutes": "Rien n'est écrit sans changement (bearbeitungGeaendert, logic.js:984) ; seuls les champs changés partent (bearbeitungPatch)."
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "verwaltung"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/registerRepository.js:191",
+     "quoi": "dateien/dokumentregister_saat (compte du passage)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "datencenter.vorschlaegeAuto"
+   ],
+   "bouton": null,
+   "id": "datencenter.registerNachfuehren",
+   "titre_de": "Dokumentregister nach Kraftstoff-Schreibvorgang nachführen",
+   "appels": [
+    "src/modules/datencenter/registerNachfuehrung.js:99",
+    "src/modules/datencenter/registerNachfuehrung.js:64",
+    "src/modules/datencenter/registerNachfuehrung.js:73",
+    "src/modules/datencenter/registerSaat.js:130",
+    "src/modules/datencenter/registerSaat.js:195",
+    "src/modules/datencenter/registerSaat.js:202",
+    "src/modules/datencenter/registerRepository.js:303",
+    "src/modules/datencenter/registerRepository.js:326",
+    "src/modules/datencenter/registerRepository.js:509",
+    "src/modules/datencenter/registerRepository.js:531",
+    "src/main.jsx:190"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentregister (fiches tb/anf)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:dokumentregister_zeiger (Zeiger initiaux)"
+    }
+   ],
+   "ecran": "aucun écran : écouteur posé au démarrage (src/main.jsx:190)",
+   "declencheur": "événement:sSet(state:fuelreq) dans ce navigateur (domaenen.js:35, nachfuehren true)",
+   "profil": "kraftstoff",
+   "droit": "src/modules/datencenter/domaenen.js:40 (autorité kraftstoff) ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:551 ; src/lib/roles.js:1339 (dateien.standard contient kraftstoff) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:417",
+   "doutes": "Tourne dans le navigateur de QUI a écrit state:fuelreq (Mitarbeiter compris : torWache se tait devant « mitarbeiter », torwache.js:77) ; si le serveur refuse la clé pour ce profil, l'inscription échoue en silence (rapport en mémoire seulement). von=null au démarrage : Verlauf sans acteur."
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "verwaltung"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/datencenter/registerRepository.js:138",
+     "quoi": "dokumentregister_vorschlag → dispo:verwaltung",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/vorschlagLauf.js:81",
+     "quoi": "dateien/dokumentregister_vorschlaege",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/registerRepository.js:380",
+     "quoi": "dokumentregister_zeiger_gesetzt",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "datencenter.vorschlagBestaetigen",
+    "datencenter.vorschlagVerwerfen"
+   ],
+   "bouton": null,
+   "id": "datencenter.vorschlaegeAuto",
+   "titre_de": "Zuordnungsvorschläge nach neuer Registerfiche erzeugen",
+   "appels": [
+    "src/modules/datencenter/registerNachfuehrung.js:80",
+    "src/modules/datencenter/registerNachfuehrung.js:83",
+    "src/modules/datencenter/vorschlagLauf.js:55",
+    "src/modules/datencenter/vorschlagLauf.js:73",
+    "src/modules/datencenter/registerRepository.js:354",
+    "src/modules/datencenter/registerRepository.js:377"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentregister_zeiger (Zeiger herkunft vorschlag, bestaetigt false)"
+    }
+   ],
+   "ecran": "aucun écran (suite de la Nachführung)",
+   "declencheur": "geste:datencenter.registerNachfuehren (dokumente.neu > 0)",
+   "profil": "kraftstoff",
+   "droit": "porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; src/lib/roles.js:1339 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "doutes": "weeksLesen rend [] (src/main.jsx:190) : sans plan, les indices Kasten/Einsatz manquent, seules les propositions par personne restent possibles."
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/datencenter/registerRepository.js:138",
+     "quoi": "dokumentregister_vorschlag",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/vorschlagLauf.js:81",
+     "quoi": "dokumentregister_vorschlaege",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "datencenter.vorschlagBestaetigen",
+    "datencenter.vorschlagVerwerfen"
+   ],
+   "bouton": "✦ Vorschläge suchen",
+   "id": "datencenter.vorschlaegeSuchen",
+   "titre_de": "Zuordnungsvorschläge von Hand suchen",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:134",
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:95",
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:98",
+    "src/modules/datencenter/vorschlagLauf.js:73",
+    "src/modules/datencenter/registerRepository.js:377"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentregister_zeiger (propositions)"
+    }
+   ],
+   "ecran": "DatencenterView › Zu klären › Zuordnungen zu bestätigen (src/modules/datencenter/components/DatencenterSituationen.jsx:134)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/registerRepository.js:487",
+     "quoi": "dokumentregister_zeiger_bestaetigt",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/datencenter/registerRepository.js:150",
+     "quoi": "retrait de la question dokumentregister_vorschlag:<id>",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "✓ Bestätigen",
+   "id": "datencenter.vorschlagBestaetigen",
+   "titre_de": "Zuordnungsvorschlag bestätigen",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:157",
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:67",
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:69",
+    "src/modules/datencenter/planAusfuehrung.js:46",
+    "src/modules/datencenter/planAusfuehrung.js:49",
+    "src/modules/datencenter/registerRepository.js:477",
+    "src/modules/datencenter/registerRepository.js:484"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentregister_zeiger[id].bestaetigt = true"
+    }
+   ],
+   "ecran": "DatencenterView › Zu klären (src/modules/datencenter/components/DatencenterSituationen.jsx:157)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/registerRepository.js:407",
+     "quoi": "dokumentregister_zeiger_geschlossen",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/datencenter/registerRepository.js:413",
+     "quoi": "retrait de la question",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "✕ Verwerfen",
+   "id": "datencenter.vorschlagVerwerfen",
+   "titre_de": "Zuordnungsvorschlag verwerfen (mit Grund)",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:159",
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:73",
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:83",
+    "src/modules/datencenter/registerRepository.js:499",
+    "src/modules/datencenter/registerRepository.js:501"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentregister_zeiger[id] clos (geschlossenAm, grund)"
+    }
+   ],
+   "ecran": "DatencenterView › Zu klären (src/modules/datencenter/components/DatencenterSituationen.jsx:159)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/registerRepository.js:381",
+     "quoi": "dokumentregister_zeiger_gesetzt",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "datencenter.zeigerSchliessen"
+   ],
+   "bouton": "✓ Schritt ausführen",
+   "id": "datencenter.zielZuordnen",
+   "titre_de": "Dokument einem Ziel zuordnen (Zeiger setzen)",
+   "appels": [
+    "src/modules/datencenter/components/ZielWahl.jsx:46",
+    "src/modules/datencenter/components/DatencenterZuordnen.jsx:19",
+    "src/modules/datencenter/components/DatencenterZuordnen.jsx:26",
+    "src/modules/datencenter/components/DatencenterPlan.jsx:36",
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:217",
+    "src/modules/datencenter/components/DokumentFiche.jsx:60",
+    "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:99",
+    "src/modules/datencenter/planSchritt.js:45",
+    "src/modules/datencenter/planSchritt.js:67",
+    "src/modules/datencenter/planAusfuehrung.js:62",
+    "src/modules/datencenter/registerRepository.js:354",
+    "src/modules/datencenter/registerRepository.js:377"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentregister_zeiger (Zeiger herkunft hand, bestaetigt true)"
+    }
+   ],
+   "ecran": "Zu klären › Ziel zuordnen › Plan (src/modules/datencenter/components/DatencenterZuordnen.jsx:32) ; fiche (DokumentFiche.jsx:60)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
+   "doutes": "Trois clics : Ziel+Bedeutung, Plan ansehen, puis « Ja, diesen Schritt » (planSchritt.js:52). Un mois clos est seulement signalé (zielWahl.js:54)."
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/registerRepository.js:407",
+     "quoi": "dokumentregister_zeiger_geschlossen",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/datencenter/registerRepository.js:169",
+     "quoi": "retrait de dokumentregister_zeiger:geoeffnet:<id>",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/datencenter/registerRepository.js:171",
+     "quoi": "dokumentregister_zeiger:geschlossen (si le lien était confirmé) → dispo:verwaltung",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "datencenter.zeigerWiederOeffnen"
+   ],
+   "bouton": "✓ Schritt ausführen",
+   "id": "datencenter.zeigerSchliessen",
+   "titre_de": "Zuordnung schließen (Planschritt, mit Grund)",
+   "appels": [
+    "src/modules/datencenter/planAusfuehrung.js:52",
+    "src/modules/datencenter/planAusfuehrung.js:58",
+    "src/modules/datencenter/planSchritt.js:51",
+    "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:96",
+    "src/modules/datencenter/registerRepository.js:398",
+    "src/modules/datencenter/registerRepository.js:404"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentregister_zeiger[id] clos avec motif"
+    }
+   ],
+   "ecran": "Zu klären › Auffälligkeiten › Plan ansehen (src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:96)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/registerRepository.js:441",
+     "quoi": "dokumentregister_zeiger_wieder_geoeffnet",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/datencenter/registerRepository.js:448",
+     "quoi": "dokumentregister_zeiger:geoeffnet (lien confirmé)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/datencenter/registerRepository.js:467",
+     "quoi": "question dokumentregister_vorschlag reposée (proposition)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "↺ Wieder öffnen",
+   "id": "datencenter.zeigerWiederOeffnen",
+   "titre_de": "Geschlossene Zuordnung wieder öffnen",
+   "appels": [
+    "src/modules/datencenter/components/DokumentFiche.jsx:82",
+    "src/modules/datencenter/components/DatencenterView.jsx:167",
+    "src/modules/datencenter/components/DatencenterView.jsx:170",
+    "src/modules/datencenter/components/DatencenterView.jsx:175",
+    "src/modules/datencenter/planSchritt.js:87",
+    "src/modules/datencenter/planSchritt.js:99",
+    "src/modules/datencenter/registerRepository.js:431",
+    "src/modules/datencenter/registerRepository.js:438"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentregister_zeiger[id] rouvert (geschlossenAm null)"
+    }
+   ],
+   "ecran": "Aperçu › fiche › Geschlossene Zuordnungen (src/modules/datencenter/components/DokumentFiche.jsx:82)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1339 (dateien.standard : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; garde d'écran darfDateien src/modules/datencenter/components/DatencenterView.jsx:97 ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:556 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:411 (clés du Datencenter → dateien) ; state:dokumentregister_zeiger supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418"
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/zurueckRepository.js:64",
+     "quoi": "dateien/datencenter_zurueckgestellt (mode geteilt seulement)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "datencenter.auffaelligkeitZurueckholen"
+   ],
+   "bouton": "Zurückstellen",
+   "id": "datencenter.auffaelligkeitZurueckstellen",
+   "titre_de": "Auffälligkeit der Veille zurückstellen",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:101",
+    "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:52",
+    "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:66",
+    "src/modules/datencenter/zurueckRepository.js:57",
+    "src/modules/datencenter/zurueckRepository.js:62",
+    "src/modules/datencenter/zurueckRepository.js:73"
+   ],
+   "ecrit": [
+    {
+     "art": "table",
+     "cible": "datencenter_zurueckstellungen upsert (anomalie_id, bis, fakt, zustand aktiv)"
+    },
+    {
+     "art": "storage",
+     "cible": "localStorage josan.datencenter.zurueckgestellt.<profil> (repli si la table manque)"
+    }
+   ],
+   "ecran": "Zu klären › Auffälligkeiten der Veille (src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:101)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261106150000_datencenter_zurueckstellungen.sql:66 (authorize('schreiben.dateien')) ; src/lib/roles.js:1339 ; garde d'écran darfSchreiben src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:95"
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/zurueckRepository.js:86",
+     "quoi": "dateien/datencenter_zurueckgeholt",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Zurückholen",
+   "id": "datencenter.auffaelligkeitZurueckholen",
+   "titre_de": "Zurückgestellte Auffälligkeit zurückholen",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:113",
+    "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:73",
+    "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:74",
+    "src/modules/datencenter/zurueckRepository.js:78",
+    "src/modules/datencenter/zurueckRepository.js:83",
+    "src/modules/datencenter/zurueckRepository.js:95"
+   ],
+   "ecrit": [
+    {
+     "art": "table",
+     "cible": "datencenter_zurueckstellungen update zustand = gehoben"
+    },
+    {
+     "art": "storage",
+     "cible": "localStorage (repli)"
+    }
+   ],
+   "ecran": "Zu klären › Auffälligkeiten, liste geparkt (src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:113)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261106150000_datencenter_zurueckstellungen.sql:71 (authorize('schreiben.dateien')) ; src/lib/roles.js:1339"
+  },
+  {
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "lnb",
+    "kraftstoff",
+    "fuhrpark",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/katalogRepository.js:84",
+     "quoi": "dateien/dokumentkatalog_beobachtet",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:57",
+     "quoi": "aucune trace de l'export du paquet lui-même",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "Nachweis-Paket vorbereiten",
+   "id": "datencenter.nachweisPaketVorbereiten",
+   "titre_de": "Nachweis-Paket aus dem Datencenter vorbereiten",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:93",
+    "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:46",
+    "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:51",
+    "src/modules/datencenter/nachweisPaketVorbereiten.js:113",
+    "src/modules/datencenter/nachweisPaketVorbereiten.js:124",
+    "src/modules/datencenter/katalogRepository.js:75",
+    "src/modules/datencenter/katalogRepository.js:81"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dokumentkatalog (constat de la version du catalogue, si elle change)"
+    },
+    {
+     "art": "fetch",
+     "cible": "téléchargement local du manifeste JSON + PDF (nachweisPaketHerunterladen)"
+    }
+   ],
+   "ecran": "DatencenterView › DatencenterNachweisPaket (src/modules/datencenter/components/DatencenterView.jsx:831)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "porte torWache(\"dateien\") src/modules/datencenter/katalogRepository.js:96 ; src/lib/roles.js:1339 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:416 ; AUCUNE garde sur le bouton (DatencenterNachweisPaket.jsx:93) : tout profil qui ouvre le Datencenter prépare le paquet, seul le constat du catalogue est refusé (attrapé l.125)"
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D4.datencenter.registerNachfuehrung",
+   "titre_de": "Dokumentregister folgt den Kraftstoff-Belegen",
+   "ereignis": {
+    "art": "db",
+    "quoi": "app_state state:fuelreq écrit (sSet) dans ce navigateur : dépôt/retrait/ajout de Tankbeleg ou d'Anfrage",
+    "ou": "src/modules/datencenter/registerNachfuehrung.js:99"
+   },
+   "erkennung": {
+    "heute": "src/modules/datencenter/registerNachfuehrung.js:99 (aufSchreiben, écritures LOCALES seulement ; posé par src/main.jsx:190)",
+    "brancher": "un déclencheur serveur (trigger app_state state:fuelreq ou cron) pour inscrire aussi ce que les autres navigateurs écrivent, et allumer les autres domaines de domaenen.js"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dokumentregister_saat",
+     "ou": "src/modules/datencenter/registerRepository.js:191",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "dokumentregister_vorschlag",
+     "ou": "src/modules/datencenter/registerRepository.js:138",
+     "soll": false
+    }
+   ],
+   "endSignal": "cloche dokumentregister_vorschlag à dispo:verwaltung (src/modules/datencenter/registerRepository.js:138) qui lance la file « Zuordnungen zu bestätigen »",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/modules/datencenter/domaenen.js:41 (nachfuehren: true, constante de code)",
+     "src/lib/dokument/vorschlaege.js:40 (VORSCHLAEGE_AKTIV = true, constante)",
+     "autopilotDarf(\"verw\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne lit de niveau : la suite (vorschlagKlaeren) est démarrée par la cloche, au niveau humain fixe ; aucun curseur ne porte la chaîne",
+   "schutz": [
+    {
+     "ou": "src/modules/datencenter/domaenen.js:75",
+     "plafond": "paie 0 (lohn nachfuehren:false)",
+     "quoi": "la paie n'entre jamais au registre par la Nachführung"
+    },
+    {
+     "ou": "src/modules/datencenter/registerRepository.js:551",
+     "plafond": "droit dateien",
+     "quoi": "torWache sur les fiches"
+    }
+   ],
+   "trous": [
+    "Seul le domaine tankbelege est allumé (domaenen.js:40-41) : Personalakte, Fuhrpark, Anträge, Aushang, Berichte n'entrent au registre que par le semis manuel — brancher un domaine à la fois après décision ② de la propriétaire.",
+    "weeksLesen: () => [] et von: null (src/main.jsx:190) : propositions sans plan et Verlauf sans acteur — passer le plan courant et l'acteur de session.",
+    "Écritures d'un autre navigateur non suivies (registerNachfuehrung.js:18-21) — brancher un déclencheur serveur."
+   ],
+   "alt": [
+    "tankbeleg"
+   ],
+   "weiter": [
+    "D4.datencenter.vorschlagKlaeren"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "datencenter.registerNachfuehren",
+     "profil": "kraftstoff",
+     "ecran": "aucun écran (src/main.jsx:190)",
+     "frist": "1,5 s de silence après la dernière écriture (warteMs, registerNachfuehrung.js:61)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/datencenter/registerNachfuehrung.js:99 (aufSchreiben → plane → registerSaen dry:false, registerNachfuehrung.js:73)",
+     "stufen": {
+      "1": "dire seulement « une pièce neuve attend son inscription » (Verlauf/cloche)",
+      "2": "semis à blanc (registerSaat.js:183) et rapport proposé à la Verwaltung",
+      "3": "inscrire après le Ja de la Verwaltung",
+      "4": "inscrire seul après 1,5 s de silence, toujours aujourd'hui, sans délai d'opposition (retour : ficheZuruecknehmen)",
+      "5": "apprendre quels domaines allumer quand fichePflege est vide (domaenen.js:95)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen) — aucun lecteur de niveau, l'inscription part toujours",
+      "2": "Regler ohne Wirkung (nicht gelesen) — le semis à blanc registerSaat.js:183 n'a aucun appelant d'app",
+      "3": "Regler ohne Wirkung (nicht gelesen) — aucune question posée",
+      "4": "src/modules/datencenter/registerNachfuehrung.js:99 → registerSaat.js:195 (toujours, quel que soit le niveau)",
+      "5": "Regler ohne Wirkung (nicht gelesen) — rien n'apprend"
+     }
+    },
+    {
+     "geste": "datencenter.vorschlaegeAuto",
+     "profil": "kraftstoff",
+     "ecran": "aucun écran",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/datencenter/registerNachfuehrung.js:80 (dokumente.neu > 0 → vorschlaegeErzeugen, l.83)",
+     "stufen": {
+      "1": "signaler la pièce sans Zeiger (liste « Im Register, ohne Zuordnung »)",
+      "2": "poser une proposition non confirmée + cloche (ce que fait le code)",
+      "3": "poser la proposition après Ja",
+      "4": "poser et confirmer seule si les indices concordent",
+      "5": "apprendre des propositions confirmées/écartées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/components/DatencenterSituationen.jsx:204 (liste ohne Zeiger, lecture)",
+      "2": "src/modules/datencenter/registerNachfuehrung.js:83 → vorschlagLauf.js:73 → registerRepository.js:138 (toujours, sans lire de niveau)",
+      "3": "Regler ohne Wirkung (nicht gelesen) — aucun Ja demandé pour poser une proposition",
+      "4": "Regler ohne Wirkung (nicht gelesen) — une proposition n'est jamais confirmée seule (registerRepository.js:362)",
+      "5": "Regler ohne Wirkung (nicht gelesen) — les rejets ne nourrissent pas vorschlaegeFuer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.datencenter.vorschlagKlaeren",
+   "titre_de": "Zuordnungsvorschlag klären (bestätigen oder verwerfen)",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche dokumentregister_vorschlag (Zeiger proposé non confirmé)",
+    "ou": "src/modules/datencenter/registerRepository.js:138"
+   },
+   "erkennung": {
+    "heute": "src/modules/datencenter/components/DatencenterSituationen.jsx:143 (file « Zuordnungen zu bestätigen », situationenAus blicke.js:217)",
+    "brancher": "rien à brancher pour détecter ; il manque un acteur qui tranche seul au niveau ≥4"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dokumentregister_zeiger_bestaetigt",
+     "ou": "src/modules/datencenter/registerRepository.js:487",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "dokumentregister_zeiger_geschlossen",
+     "ou": "src/modules/datencenter/registerRepository.js:407",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "retrait dokumentregister_vorschlag",
+     "ou": "src/modules/datencenter/registerRepository.js:150",
+     "soll": false
+    }
+   ],
+   "endSignal": "retrait de la question (src/modules/datencenter/registerRepository.js:150) ; un Zeiger confirmé compte dans la couverture (dossiers/situationen)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "autopilotDarf(\"verw\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "propre : rien ne la démarre en niveau, elle attend la Verwaltung ; la suite (couverture, Nachweis-Paket) lit le Zeiger sans niveau",
+   "schutz": [
+    {
+     "ou": "src/modules/datencenter/registerRepository.js:500",
+     "plafond": "motif obligatoire",
+     "quoi": "écarter exige un grund"
+    },
+    {
+     "ou": "src/modules/datencenter/registerRepository.js:362",
+     "plafond": "garde-fou : proposition jamais confirmée d'office",
+     "quoi": "herkunft vorschlag → bestaetigt false"
+    }
+   ],
+   "trous": [
+    "Aucun délai : une proposition peut attendre indéfiniment (pas de rappel ni d'escalade) — brancher une relance après N jours."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "Dossiers et couverture (blicke.js:131, deckungLage.js:157) lisent le Zeiger confirmé"
+   ],
+   "schritte": [
+    {
+     "geste": "datencenter.vorschlagBestaetigen",
+     "profil": "verwaltung",
+     "ecran": "DatencenterSituationen (src/modules/datencenter/components/DatencenterSituationen.jsx:157)",
+     "teile": [
+      [
+       "datencenter.vorschlagBestaetigen"
+      ],
+      [
+       "datencenter.vorschlagVerwerfen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Zeiger proposé et ses indizien (src/modules/datencenter/vorschlagLauf.js:73-74 ; lib/dokument/vorschlaege.js)",
+      "schwelle": "confirmer seul si au moins deux indices indépendants concordent (personne lue dans le texte ET vacation du plan) et qu'aucun autre Zeiger ouvert ne vise la même pièce ; sinon laisser la question",
+      "sichtbar": "Verlauf dokumentregister_zeiger_bestaetigt (registerRepository.js:487), retrait de la cloche, marque « automatisch » comme akteur",
+      "zurueck": "zeigerSchliessen avec motif (src/modules/datencenter/registerRepository.js:398), puis zeigerWiederOeffnen (l.431)"
+     },
+     "stufen": {
+      "1": "la cloche dokumentregister_vorschlag à dispo:verwaltung",
+      "2": "la file « Zuordnungen zu bestätigen » avec indices et « Plan ansehen »",
+      "3": "« Bestätigen » / plan à une étape après le Ja",
+      "4": "confirmer seul selon le seuil, délai d'opposition 24 h (la question reste visible)",
+      "5": "ajuster le seuil d'après les confirmations et rejets passés (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/registerRepository.js:138",
+      "2": "src/modules/datencenter/components/DatencenterSituationen.jsx:143 (file) et :162 (planFuerVorschlag)",
+      "3": "src/modules/datencenter/components/DatencenterSituationen.jsx:69 ; plan : planAusfuehrung.js:49",
+      "4": "Regler ohne Wirkung (nicht gelesen) — aucun acteur ne confirme seul",
+      "5": "Regler ohne Wirkung (nicht gelesen) — aucun apprentissage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.datencenter.vorschlaegeSuchen",
+   "titre_de": "Zuordnungsvorschläge von Hand suchen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "clic « Vorschläge suchen » (pièces du registre sans Zeiger)",
+    "ou": "src/modules/datencenter/components/DatencenterSituationen.jsx:134"
+   },
+   "erkennung": {
+    "heute": "src/modules/datencenter/components/DatencenterSituationen.jsx:204 (liste « Im Register, ohne Zuordnung », situationenAus blicke.js:223)",
+    "brancher": "un passage planifié (cron) de vorschlaegeErzeugen sur tout le registre, pas seulement après une Nachführung tankbelege"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "dokumentregister_vorschlag",
+     "ou": "src/modules/datencenter/registerRepository.js:138",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "dokumentregister_vorschlaege",
+     "ou": "src/modules/datencenter/vorschlagLauf.js:81",
+     "soll": false
+    }
+   ],
+   "endSignal": "cloche dokumentregister_vorschlag (src/modules/datencenter/registerRepository.js:138)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/lib/dokument/vorschlaege.js:40 (VORSCHLAEGE_AKTIV, constante)",
+     "autopilotDarf(\"verw\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "la suite vorschlagKlaeren part de la cloche, sans niveau",
+   "schutz": [
+    {
+     "ou": "src/modules/datencenter/vorschlagLauf.js:56",
+     "plafond": "interrupteur de code",
+     "quoi": "VORSCHLAEGE_AKTIV coupe le passage"
+    }
+   ],
+   "trous": [],
+   "alt": [],
+   "weiter": [
+    "D4.datencenter.vorschlagKlaeren"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "datencenter.vorschlaegeSuchen",
+     "profil": "verwaltung",
+     "ecran": "DatencenterSituationen (src/modules/datencenter/components/DatencenterSituationen.jsx:134)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "cron",
+      "daten": "registre et Zeiger (src/modules/datencenter/vorschlagLauf.js:57-64), plan (einsaetzeAusWochen l.34)",
+      "schwelle": "toute fiche persistante sans Zeiger ouvert",
+      "sichtbar": "cloche dokumentregister_vorschlag + Verlauf dokumentregister_vorschlaege (vorschlagLauf.js:81)",
+      "zurueck": "vorschlagVerwerfen avec motif (src/modules/datencenter/registerRepository.js:499)"
+     },
+     "stufen": {
+      "1": "liste des pièces sans Zuordnung",
+      "2": "poser les propositions (non confirmées)",
+      "3": "lancer la recherche après Ja",
+      "4": "passage quotidien seul",
+      "5": "cibler d'abord les types de pièces les plus souvent confirmés"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/components/DatencenterSituationen.jsx:204",
+      "2": "src/modules/datencenter/vorschlagLauf.js:73 (toute proposition est posée non confirmée)",
+      "3": "src/modules/datencenter/components/DatencenterSituationen.jsx:98 (clic)",
+      "4": "Regler ohne Wirkung (nicht gelesen) — seulement après une Nachführung tankbelege (registerNachfuehrung.js:83), pas de passage planifié",
+      "5": "Regler ohne Wirkung (nicht gelesen) — aucun apprentissage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.datencenter.zielZuordnen",
+   "titre_de": "Dokument einem Ziel zuordnen",
+   "ereignis": {
+    "art": "db",
+    "quoi": "fiche du registre sans Zeiger ouvert (state:dokumentregister)",
+    "ou": "src/modules/datencenter/blicke.js:223"
+   },
+   "erkennung": {
+    "heute": "src/modules/datencenter/blicke.js:223 (situationenAus.ohneZeiger) et veille ohne_zeiger (src/modules/datencenter/veilleQuelle.js:56)",
+    "brancher": "rien de plus à détecter ; l'action reste humaine"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dokumentregister_zeiger_gesetzt",
+     "ou": "src/modules/datencenter/registerRepository.js:381",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "aucune cloche pour un rattachement humain",
+     "ou": "src/modules/datencenter/registerRepository.js:389",
+     "soll": true
+    }
+   ],
+   "endSignal": "Verlauf dokumentregister_zeiger_gesetzt (src/modules/datencenter/registerRepository.js:381) ; la pièce sort de « ohne Zuordnung »",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "autopilotDarf(\"verw\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne démarre une suite ; la couverture relit le Zeiger",
+   "schutz": [
+    {
+     "ou": "src/modules/datencenter/planAusfuehrung.js:45",
+     "plafond": "garde-fou 3 (un Ja par étape)",
+     "quoi": "aucune étape sans confirmation"
+    },
+    {
+     "ou": "src/modules/datencenter/planSchritt.js:49",
+     "plafond": "garde-fou",
+     "quoi": "pièce supprimée : aucune Zuordnung"
+    }
+   ],
+   "trous": [
+    "Pas de suite déclenchée (la couverture lit, personne n'est prévenu) — brancher une cloche au porteur ou au service si le Zeiger couvre une exigence ouverte."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "datencenter.zielZuordnen",
+     "profil": "verwaltung",
+     "ecran": "DatencenterZuordnen (src/modules/datencenter/components/DatencenterZuordnen.jsx:32)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "zielKandidaten (src/modules/datencenter/zielWahl.js:37) et indices de vorschlaegeFuer",
+      "schwelle": "une seule cible candidate pour la personne/le Kasten lus sur la pièce",
+      "sichtbar": "Verlauf dokumentregister_zeiger_gesetzt (registerRepository.js:381)",
+      "zurueck": "zeigerSchliessen avec motif (src/modules/datencenter/registerRepository.js:398)"
+     },
+     "stufen": {
+      "1": "montrer la pièce sans Zuordnung",
+      "2": "proposer cible et sens (plan)",
+      "3": "poser le Zeiger après le Ja de l'étape",
+      "4": "poser seul si une seule cible, délai d'opposition 24 h",
+      "5": "apprendre les sens (rolle) usuels par catégorie"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/components/DatencenterSituationen.jsx:204",
+      "2": "src/modules/datencenter/zielWahl.js:61 (zuordnungsPlan, après choix humain)",
+      "3": "src/modules/datencenter/planSchritt.js:67 → planAusfuehrung.js:62",
+      "4": "Regler ohne Wirkung (nicht gelesen) — aucun acteur",
+      "5": "Regler ohne Wirkung (nicht gelesen) — aucun apprentissage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.datencenter.auffaelligkeitBehandeln",
+   "titre_de": "Auffälligkeit der Dokument-Veille behandeln",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "anomalie de la veille (zeiger_ohne_ziel, ohne_zeiger, conflits) sur la lecture du centre",
+    "ou": "src/modules/datencenter/veilleQuelle.js:56"
+   },
+   "erkennung": {
+    "heute": "src/modules/datencenter/veilleQuelle.js:61 (useDokumentAuffaelligkeiten → règle dokument_auffaelligkeit src/lib/entscheidungen.js:855, lue par src/modules/koordination/components/GfCockpit.jsx:181)",
+    "brancher": "calcul serveur de la veille pour que la file existe sans ouvrir un cockpit"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dokumentregister_zeiger_geschlossen",
+     "ou": "src/modules/datencenter/registerRepository.js:407",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "datencenter_zurueckgestellt",
+     "ou": "src/modules/datencenter/zurueckRepository.js:64",
+     "soll": false
+    }
+   ],
+   "endSignal": "l'anomalie disparaît de la veille au recalcul (neuBerechnen, planAusfuehrung.js:77) ou revient à sa date (zurueckstellung.js:84)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "autopilotDarf(\"verw\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter",
+     "src/modules/datencenter/zurueckstellung.js:49 (datencenter:fakt_ohne_ids, forme de l'empreinte seulement)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne lit de niveau ; un report revient seul à sa date (wiedervorlage) mais sans signal",
+   "schutz": [
+    {
+     "ou": "src/modules/datencenter/planAusfuehrung.js:54",
+     "plafond": "motif obligatoire",
+     "quoi": "clore exige un grund"
+    },
+    {
+     "ou": "src/modules/datencenter/planAusfuehrung.js:44",
+     "plafond": "portes fermées (ERLAUBTE_TORE)",
+     "quoi": "un plan ne passe que par des portes listées"
+    }
+   ],
+   "trous": [
+    "Le retour d'un report à sa date ne sonne pas (zurueckstellung.js:84 ne fait que réafficher) — brancher une cloche au retour.",
+    "planErledigt (repère local, interrupteur AUS) n'est pas partagé : un collègue rejoue l'étape."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "file de décision dokument_auffaelligkeit (src/lib/entscheidungen.js:855)"
+   ],
+   "schritte": [
+    {
+     "geste": "datencenter.zeigerSchliessen",
+     "profil": "verwaltung",
+     "ecran": "DatencenterAuffaelligkeiten (src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:96)",
+     "teile": [
+      [
+       "datencenter.zeigerSchliessen"
+      ],
+      [
+       "datencenter.zielZuordnen"
+      ],
+      [
+       "datencenter.auffaelligkeitZurueckstellen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "anomalie de la veille (src/modules/datencenter/veilleQuelle.js:56) et son plan planFuerAuffaelligkeit (DatencenterAuffaelligkeiten.jsx:51)",
+      "schwelle": "Zeiger vers un objet inexistant dans un index lu EN ENTIER (personnes, véhicules) depuis plus de 7 jours",
+      "sichtbar": "Verlauf dokumentregister_zeiger_geschlossen avec motif automatique + cloche dokumentregister_zeiger si le lien était confirmé",
+      "zurueck": "zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:431)"
+     },
+     "stufen": {
+      "1": "la ligne dans « Auffälligkeiten der Veille » et la file dokument_auffaelligkeit",
+      "2": "le plan proposé (Plan ansehen)",
+      "3": "étape exécutée après « Ja, diesen Schritt »",
+      "4": "clore seul selon le seuil, délai d'opposition 7 jours",
+      "5": "apprendre quelles anomalies sont toujours reportées"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:91",
+      "2": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:51",
+      "3": "src/modules/datencenter/planSchritt.js:67 → planAusfuehrung.js:58",
+      "4": "Regler ohne Wirkung (nicht gelesen) — aucun acteur",
+      "5": "Regler ohne Wirkung (nicht gelesen) — aucun apprentissage"
+     }
+    },
+    {
+     "geste": "datencenter.auffaelligkeitZurueckholen",
+     "profil": "verwaltung",
+     "ecran": "DatencenterAuffaelligkeiten (src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:113)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "report {bis, fakt} (src/modules/datencenter/zurueckRepository.js:46)",
+      "schwelle": "date bis atteinte ou empreinte du fait changée (wiedervorlage)",
+      "sichtbar": "l'anomalie réapparaît ; la ligne reste « aktiv » dans la table",
+      "zurueck": "zurueckstellen à nouveau (src/modules/datencenter/zurueckRepository.js:57)"
+     },
+     "stufen": {
+      "1": "dire que le report expire",
+      "2": "proposer de lever le report",
+      "3": "lever après Ja (Zurückholen)",
+      "4": "réafficher seul à la date (ce que fait le code) et passer la ligne à gehoben",
+      "5": "ajuster la durée de report par type"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen) — aucun signal à l'échéance",
+      "2": "Regler ohne Wirkung (nicht gelesen) — aucune proposition",
+      "3": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:74 → zurueckRepository.js:83",
+      "4": "src/modules/datencenter/zurueckstellung.js:84 (ausgeblendet → réapparition seule, sans écriture)",
+      "5": "Regler ohne Wirkung (nicht gelesen) — aucun apprentissage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.datencenter.zeigerWiederOeffnen",
+   "titre_de": "Zuordnung wieder öffnen (Rückweg)",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "lien clos par erreur, vu dans la fiche (Geschlossene Zuordnungen)",
+    "ou": "src/modules/datencenter/components/DokumentFiche.jsx:82"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune détection d'une clôture erronée ; seule une contestation du poseur (cloche dokumentregister_zeiger:geschlossen) pourrait la signaler — brancher une réponse « wieder öffnen » sur cette cloche"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "dokumentregister_zeiger:geoeffnet",
+     "ou": "src/modules/datencenter/registerRepository.js:448",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "dokumentregister_vorschlag (question reposée)",
+     "ou": "src/modules/datencenter/registerRepository.js:467",
+     "soll": false
+    }
+   ],
+   "endSignal": "cloche geoeffnet au poseur (src/modules/datencenter/registerRepository.js:448) ou question reposée (l.467) → D4.datencenter.vorschlagKlaeren",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "autopilotDarf(\"verw\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "la question reposée relance vorschlagKlaeren, sans niveau",
+   "schutz": [
+    {
+     "ou": "src/modules/datencenter/registerRepository.js:436",
+     "plafond": "motif obligatoire",
+     "quoi": "rouvrir exige un grund"
+    }
+   ],
+   "trous": [],
+   "alt": [],
+   "weiter": [
+    "D4.datencenter.vorschlagKlaeren"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "datencenter.zeigerWiederOeffnen",
+     "profil": "verwaltung",
+     "ecran": "DokumentFiche (src/modules/datencenter/components/DokumentFiche.jsx:82)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Zeiger clos et son motif (src/modules/datencenter/registerRepository.js:431-436)",
+      "schwelle": "clôture automatique contestée par le poseur dans les 7 jours",
+      "sichtbar": "Verlauf dokumentregister_zeiger_wieder_geoeffnet + cloche geoeffnet",
+      "zurueck": "zeigerSchliessen (src/modules/datencenter/registerRepository.js:398)"
+     },
+     "stufen": {
+      "1": "montrer les liens clos",
+      "2": "proposer la réouverture des clôtures automatiques contestées",
+      "3": "rouvrir après Ja + motif",
+      "4": "rouvrir seul une clôture automatique contestée",
+      "5": "apprendre quelles clôtures sont contestées"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/components/DokumentFiche.jsx:73",
+      "2": "Regler ohne Wirkung (nicht gelesen) — aucune proposition",
+      "3": "src/modules/datencenter/planSchritt.js:99",
+      "4": "Regler ohne Wirkung (nicht gelesen) — aucun acteur",
+      "5": "Regler ohne Wirkung (nicht gelesen) — aucun apprentissage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.datencenter.pflichtDeckung",
+   "titre_de": "Pflichtdokument vor dem Einsatz anfordern und nachverfolgen",
+   "ereignis": {
+    "art": "frist",
+    "quoi": "vacation prévue dans les 30 jours (VORSCHAU_HORIZONT_STANDARD) pour une personne dont la pièce obligatoire manque, est échue, refusée ou en conflit",
+    "ou": "src/modules/datencenter/deckungLage.js:157"
+   },
+   "erkennung": {
+    "heute": "src/modules/datencenter/deckungLage.js:311 (pflichtVorEinsatzFuerSchale, lu par src/modules/koordination/components/GfCockpit.jsx:346 → règle pflicht_vor_einsatz src/lib/entscheidungen.js:611) ; regard « Pflicht nicht gedeckt » src/modules/datencenter/lesungHook.js:80",
+    "brancher": "un cron serveur quotidien qui calcule la lage sans écran ouvert"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "unterlage_angefordert",
+     "ou": "src/modules/datencenter/repository.js:348",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "unterlage_angefordert",
+     "ou": "src/modules/datencenter/repository.js:351",
+     "soll": false
+    }
+   ],
+   "endSignal": "cloche unterlage_angefordert chez le Mitarbeiter (src/modules/datencenter/repository.js:348) : il dépose la pièce dans sa Personalakte",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "autopilotDarf(\"verw\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter",
+     "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 (autopilotDarf(\"verw\",4), porte voisine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine verw) mais par une AUTRE porte : au niveau 4 la Verwaltung demande seule (dokumentAnfordernAuto.js:74), le Datencenter non",
+   "schutz": [
+    {
+     "ou": "src/modules/datencenter/repository.js:320",
+     "plafond": "garde-fou",
+     "quoi": "sans porteur, aucune cloche"
+    },
+    {
+     "ou": "src/modules/datencenter/repository.js:344",
+     "plafond": "idempotence",
+     "quoi": "même demande = même cloche, pas de second Verlauf"
+    }
+   ],
+   "trous": [
+    "Deux portes pour la même demande (Datencenter unterlage-angefordert:<dokId>, Verwaltung dokument-angefordert:<ma>:<type>) : le Mitarbeiter peut recevoir deux cloches — unifier sur une porte.",
+    "Aucune relance si le Mitarbeiter ne dépose rien avant la vacation — brancher une échéance = première vacation (pflichtVorEinsatzAusLage frist, deckungLage.js:284)."
+   ],
+   "alt": [
+    "nachweis_ablauf"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Mitarbeiter : dépôt de la nouvelle pièce dans sa Personalakte (onglet profil, module verwaltung/ma) ; puis contrôle par la Verwaltung"
+   ],
+   "schritte": [
+    {
+     "geste": "datencenter.unterlageAnfordern",
+     "profil": "verwaltung",
+     "ecran": "DokumentPruefDialog (src/modules/datencenter/components/DokumentPruefDialog.jsx:170)",
+     "frist": "avant la première vacation touchée (deckungLage.js:284)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "cas pflicht_vor_einsatz (src/modules/datencenter/deckungLage.js:270) et pièce du porteur (logic.js:194 traegerVon)",
+      "schwelle": "pièce échue ou manquante et vacation dans ≤ 30 jours, porteur connu, aucune demande identique posée",
+      "sichtbar": "cloche wichtig au Mitarbeiter + Verlauf unterlage_angefordert (repository.js:351) + Stand in_bearbeitung",
+      "zurueck": "fehlt : aucune porte ne retire la cloche unterlage_angefordert (pas de zurueckziehen dans repository.js)"
+     },
+     "stufen": {
+      "1": "le cas dans la file pflicht_vor_einsatz",
+      "2": "le plan « Pflicht nicht gedeckt » avec l'étape unterlageAnfordern",
+      "3": "demande envoyée après Ja",
+      "4": "demande seule dès l'entrée dans la fenêtre, une fois par pièce",
+      "5": "avancer la demande selon le délai réel de dépôt observé"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/entscheidungen.js:611",
+      "2": "src/modules/datencenter/components/DatencenterSituationen.jsx:196",
+      "3": "src/modules/datencenter/components/DokumentPruefDialog.jsx:100 ; plan : planAusfuehrung.js:72",
+      "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74 (porte VOISINE verwaltungRepository.dokumentAnfordern ; la porte du Datencenter n'est jamais appelée seule)",
+      "5": "Regler ohne Wirkung (nicht gelesen) — aucun apprentissage"
+     }
+    },
+    {
+     "geste": "datencenter.pruefungSpeichern",
+     "profil": "verwaltung",
+     "ecran": "DokumentPruefDialog (src/modules/datencenter/components/DokumentPruefDialog.jsx:173)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "demande partie (repository.js:357) et statut actuel (state:dateien_status, logic.js:174)",
+      "schwelle": "demande envoyée et Stand encore « neu »",
+      "sichtbar": "Stand in_bearbeitung + note « angefordert am … » dans la colonne Stand",
+      "zurueck": "standSetzen ou suiviEntfernen (src/modules/datencenter/components/DatencenterView.jsx:379)"
+     },
+     "stufen": {
+      "1": "Stand affiché",
+      "2": "proposer Stand + note après la demande",
+      "3": "enregistrer après Ja",
+      "4": "poser in_bearbeitung + note seul après la demande",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/components/DokumentPruefDialog.jsx:136",
+      "2": "src/modules/datencenter/components/DokumentPruefDialog.jsx:105 (la note prend le motif de la demande, non enregistrée)",
+      "3": "src/modules/datencenter/components/DokumentPruefDialog.jsx:73",
+      "4": "Regler ohne Wirkung (nicht gelesen) — la demande ne pose pas le Stand",
+      "5": "Regler ohne Wirkung (nicht gelesen) — rien"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.datencenter.dokumentBearbeitung",
+   "titre_de": "Eingegangenes Dokument bearbeiten (Stand führen)",
+   "ereignis": {
+    "art": "db",
+    "quoi": "pièce nouvelle dans une des 16 sources (state:ln, state:fuelreq, …), startStatus neu",
+    "ou": "src/modules/datencenter/logic.js:280"
+   },
+   "erkennung": {
+    "heute": "src/modules/datencenter/hooks.js:113 (aufSchreiben) et hooks.js:119 (temps réel) → quelleGeaendert ; badge datencenterBadge logic.js:933",
+    "brancher": "une cloche au service propriétaire de la catégorie (KATEGORIEN.rollen, logic.js:38) à l'arrivée d'une pièce neue"
+   },
+   "signal_aus": [
+    {
+     "art": "kv",
+     "typ": "state:dateien_status",
+     "ou": "src/modules/datencenter/repository.js:286",
+     "soll": false
+    }
+   ],
+   "endSignal": "Stand bearbeitet/archiviert dans state:dateien_status (src/modules/datencenter/repository.js:286) ; la pièce sort du badge",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "autopilotDarf(\"verw\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne suit le Stand ; aucune suite déclenchée",
+   "schutz": [
+    {
+     "ou": "src/modules/datencenter/components/DatencenterView.jsx:720",
+     "plafond": "garde d'écran",
+     "quoi": "select désactivé au Papierkorb et sans droit"
+    },
+    {
+     "ou": "src/modules/datencenter/logic.js:135",
+     "plafond": "paie/santé voilées",
+     "quoi": "VERTRAULICH : au, ma_dokument, lohn hors du domaine propre"
+    }
+   ],
+   "trous": [
+    "Le Stand ne déclenche rien (bearbeitet ne ferme aucune tâche, archiviert ne range rien) — brancher la fermeture de la tâche/décision liée.",
+    "Aucun signal à l'arrivée d'une pièce (seul un badge) — brancher une cloche au service de la catégorie."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "datencenter.standSetzen",
+     "profil": "verwaltung",
+     "ecran": "DatencenterView › Stand (src/modules/datencenter/components/DatencenterView.jsx:719)",
+     "teile": [
+      [
+       "datencenter.standSetzen"
+      ],
+      [
+       "datencenter.pruefungSpeichern"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "startStatus déduit de la source (src/modules/datencenter/logic.js:320, 379, 500) et overlay state:dateien_status",
+      "schwelle": "la source dit déjà « geprüft/akzeptiert/genehmigt » → bearbeitet ; remplacée → archiviert",
+      "sichtbar": "colonne Stand + Verlauf de la porte dateien",
+      "zurueck": "suiviEntfernen (src/modules/datencenter/components/DatencenterView.jsx:379) ou suiviWiederherstellen (l.342)"
+     },
+     "stufen": {
+      "1": "badge et KPI Neu/In Bearbeitung",
+      "2": "Stand déduit de la source (startStatus) affiché",
+      "3": "Stand posé après choix",
+      "4": "poser seul le Stand quand la source a tranché",
+      "5": "apprendre les délais de traitement par catégorie"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/logic.js:933",
+      "2": "src/modules/datencenter/logic.js:174 (bearbStatusVon : startStatus, sans écriture)",
+      "3": "src/modules/datencenter/components/DatencenterView.jsx:402",
+      "4": "Regler ohne Wirkung (nicht gelesen) — le Stand déduit n'est jamais écrit",
+      "5": "Regler ohne Wirkung (nicht gelesen) — aucun apprentissage"
+     }
+    },
+    {
+     "geste": "datencenter.suiviWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "DatencenterView (src/modules/datencenter/components/DatencenterView.jsx:780)",
+     "teile": [
+      [
+       "datencenter.suiviWiederherstellen"
+      ],
+      [
+       "datencenter.suiviEntfernen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Stand archiviert/geloescht et source rouverte (state:dateien_status)",
+      "schwelle": "la source de la pièce redevient ouverte (ex. LN abgelehnt) alors que le Stand est archiviert",
+      "sichtbar": "Stand neu + Verlauf dateien",
+      "zurueck": "standSetzen (src/modules/datencenter/components/DatencenterView.jsx:399)"
+     },
+     "stufen": {
+      "1": "bouton « Wieder in Arbeit » visible",
+      "2": "proposer le retour en travail",
+      "3": "remettre à neu après Ja",
+      "4": "remettre seul",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/components/DatencenterView.jsx:778",
+      "2": "Regler ohne Wirkung (nicht gelesen) — aucune proposition",
+      "3": "src/modules/datencenter/components/DatencenterView.jsx:342",
+      "4": "Regler ohne Wirkung (nicht gelesen) — aucun acteur",
+      "5": "Regler ohne Wirkung (nicht gelesen) — rien"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.datencenter.dokumentSchicht",
+   "titre_de": "Dokument im Datencenter umbenennen, umklassieren oder in den Papierkorb legen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "pièce mal nommée, mal classée ou à retirer de la vue du centre",
+    "ou": "src/modules/datencenter/components/DatencenterView.jsx:775"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "la veille (doublons DokumentPruefung.jsx:64) pourrait proposer le retrait d'un doublon certain"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dokument_geaendert / dokument_in_papierkorb / dokument_wiederhergestellt",
+     "ou": "src/modules/datencenter/repository.js:84",
+     "soll": false
+    }
+   ],
+   "endSignal": "Verlauf datencenter (src/modules/datencenter/repository.js:84) ; la couche state:datencenter est relue par tous les écrans",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "autopilotDarf(\"verw\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne suit",
+   "schutz": [
+    {
+     "ou": "src/modules/datencenter/repository.js:137",
+     "plafond": "droit dateien",
+     "quoi": "refus silencieux du profil nommé hors matrice"
+    },
+    {
+     "ou": "src/modules/datencenter/logic.js:929",
+     "plafond": "voile",
+     "quoi": "un reclassement ne montre ni ne cache une pièce (quellKategorie)"
+    }
+   ],
+   "trous": [
+    "Le Papierkorb du centre ne se vide jamais et ne prévient personne — rien à brancher sans décision (la pièce d'origine reste)."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "datencenter.dokumentBearbeiten",
+     "profil": "verwaltung",
+     "ecran": "DatencenterView › Dokument bearbeiten (src/modules/datencenter/components/DatencenterView.jsx:911)",
+     "teile": [
+      [
+       "datencenter.dokumentBearbeiten"
+      ],
+      [
+       "datencenter.dokumentEntfernen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "doublons certains (DokumentPruefung.jsx:64, dubletten niveau ①) et noms automatiques (logic.js:963)",
+      "schwelle": "même dateiId deux fois : retirer la copie la plus récente de la vue",
+      "sichtbar": "Verlauf dokument_in_papierkorb + ligne au Papierkorb",
+      "zurueck": "dokumentWiederherstellen (src/modules/datencenter/components/DatencenterView.jsx:315)"
+     },
+     "stufen": {
+      "1": "panneau PRÜFUNG (Dubletten)",
+      "2": "proposer le retrait du doublon",
+      "3": "retirer après Ja",
+      "4": "retirer seul le doublon certain",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/components/DokumentPruefung.jsx:166",
+      "2": "Regler ohne Wirkung (nicht gelesen) — aucune proposition",
+      "3": "src/modules/datencenter/components/DatencenterView.jsx:312",
+      "4": "Regler ohne Wirkung (nicht gelesen) — « Nichts wird automatisch gelöscht » (DokumentPruefung.jsx:238)",
+      "5": "Regler ohne Wirkung (nicht gelesen) — rien"
+     }
+    },
+    {
+     "geste": "datencenter.dokumentWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "DatencenterView › Papierkorb (src/modules/datencenter/components/DatencenterView.jsx:766)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "couche state:datencenter (geloescht)",
+      "schwelle": "aucune règle sûre : ne restaurer que sur demande",
+      "sichtbar": "Verlauf dokument_wiederhergestellt",
+      "zurueck": "dokumentEntfernen (src/modules/datencenter/components/DatencenterView.jsx:300)"
+     },
+     "stufen": {
+      "1": "compte du Papierkorb",
+      "2": "aucune proposition",
+      "3": "restaurer après clic",
+      "4": "jamais seul",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/datencenter/components/DatencenterView.jsx:482",
+      "2": "Regler ohne Wirkung (nicht gelesen) — rien",
+      "3": "src/modules/datencenter/components/DatencenterView.jsx:316",
+      "4": "Regler ohne Wirkung (nicht gelesen) — volontairement absent",
+      "5": "Regler ohne Wirkung (nicht gelesen) — rien"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.datencenter.nachweisPaket",
+   "titre_de": "Nachweis-Paket für einen Kasten und Zeitraum vorbereiten",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "demande de preuves pour un Kasten/une Baustelle et une période (audit, client)",
+    "ou": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:93"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "une échéance d'audit (Audit-Probe) ou une demande client devrait lancer la préparation"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dokumentkatalog_beobachtet",
+     "ou": "src/modules/datencenter/katalogRepository.js:84",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "nachweis_paket_erstellt (absent)",
+     "ou": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:57",
+     "soll": true
+    }
+   ],
+   "endSignal": "fichiers manifeste JSON + PDF téléchargés sur l'appareil (src/modules/datencenter/components/DatencenterNachweisPaket.jsx:57) ; rien n'est rangé dans l'app",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "autopilotDarf(\"verw\", …) src/lib/autopilot/autopilot.js:57 — jamais appelé dans src/modules/datencenter"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne démarre la suite : le paquet sort de l'app",
+   "schutz": [
+    {
+     "ou": "src/modules/datencenter/katalogRepository.js:96",
+     "plafond": "droit dateien",
+     "quoi": "constat du catalogue"
+    },
+    {
+     "ou": "src/modules/datencenter/nachweisPaketVorbereiten.js:83",
+     "plafond": "voile",
+     "quoi": "couverture jugée sur ce que le profil voit (sichtbareKategorien)"
+    }
+   ],
+   "trous": [
+    "Le paquet n'est ni rangé ni tracé (aucun Verlauf de l'export) — brancher un dépôt dans l'Audit-Mappe et une trace.",
+    "Aucun déclencheur : pas d'échéance d'audit qui lance la préparation."
+   ],
+   "alt": [
+    "audit_probe"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Audit-Mappe / QM (src/modules/audit/mappePaket.js utilise le même moteur)"
+   ],
+   "schritte": [
+    {
+     "geste": "datencenter.nachweisPaketVorbereiten",
+     "profil": "verwaltung",
+     "ecran": "DatencenterNachweisPaket (src/modules/datencenter/components/DatencenterNachweisPaket.jsx:93)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "cron",
+      "daten": "kastenDeckungLesen (src/modules/datencenter/nachweisPaketVorbereiten.js:66), catalogue (katalogAusHaus l.121)",
+      "schwelle": "fin de semaine d'un Kasten dont la couverture est « gedeckt » ou date d'audit connue",
+      "sichtbar": "manifeste avec lacunes, Verlauf du constat de catalogue",
+      "zurueck": "fehlt : un paquet téléchargé ne se reprend pas (constat sans retour, katalogRepository.js:18)"
+     },
+     "stufen": {
+      "1": "dire qu'un Kasten clos n'a pas de paquet",
+      "2": "proposer Kasten + période",
+      "3": "préparer après clic",
+      "4": "préparer seul et ranger le paquet",
+      "5": "apprendre les périodes demandées par client"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen) — aucun signal",
+      "2": "Regler ohne Wirkung (nicht gelesen) — aucune proposition",
+      "3": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:51",
+      "4": "Regler ohne Wirkung (nicht gelesen) — aucun acteur, aucun rangement",
+      "5": "Regler ohne Wirkung (nicht gelesen) — rien"
+     }
+    }
+   ]
+  }
+ ],
+ "techniques": [
+  {
+   "id": "datencenter.anzeigeSortieren",
+   "titre_de": "Sortierung und Kategorienreihenfolge speichern",
+   "appels": [
+    "src/modules/datencenter/hooks.js:264",
+    "src/modules/datencenter/hooks.js:267",
+    "src/modules/datencenter/repository.js:102",
+    "src/modules/datencenter/components/DatencenterView.jsx:447",
+    "src/modules/datencenter/components/DatencenterView.jsx:570",
+    "src/modules/datencenter/components/DatencenterView.jsx:574"
+   ],
+   "raison": "préférence d'affichage (state:datencenter sortFeld/sortRichtung/kategorien), appliquée en session, persistée seulement si darfSchreiben(\"dateien\") ; aucun Verlauf voulu (repository.js:55-57)"
+  },
+  {
+   "id": "datencenter.planErledigtMerken",
+   "titre_de": "Erledigte Planschritte lokal merken",
+   "appels": [
+    "src/modules/datencenter/planErledigt.js:49",
+    "src/modules/datencenter/planErledigt.js:50",
+    "src/modules/datencenter/planErledigt.js:69",
+    "src/modules/datencenter/planErledigt.js:78",
+    "src/modules/datencenter/components/DatencenterSituationen.jsx:91"
+   ],
+   "raison": "repère d'écran localStorage par profil, interrupteur datencenter:plan_erledigt_bleibt (AUS) ; pas une preuve"
+  },
+  {
+   "id": "datencenter.zurueckLokal",
+   "titre_de": "Report einer Auffälligkeit lokal ablegen (Rückfall)",
+   "appels": [
+    "src/modules/datencenter/zurueckstellung.js:112",
+    "src/modules/datencenter/zurueckstellung.js:113"
+   ],
+   "raison": "repli localStorage quand la table datencenter_zurueckstellungen manque ; non partagé, non tracé"
+  },
+  {
+   "id": "datencenter.registerAblegen",
+   "titre_de": "Registerfiche ablegen (geteilte Porte)",
+   "appels": [
+    "src/modules/datencenter/registerRepository.js:247"
+   ],
+   "raison": "porte partagée du registre ; son seul appelant d'app est hors lot (src/modules/projektierung/ablage.js:264)"
+  },
+  {
+   "id": "datencenter.registerGlocken",
+   "titre_de": "Glocken des Registers (Frage stellen/zurückziehen)",
+   "appels": [
+    "src/modules/datencenter/registerRepository.js:138",
+    "src/modules/datencenter/registerRepository.js:150",
+    "src/modules/datencenter/registerRepository.js:169",
+    "src/modules/datencenter/registerRepository.js:171"
+   ],
+   "raison": "mécanisme partagé de cloches appelé par les gestes zeigerSetzen/Schliessen/WiederOeffnen/vorschlagBestaetigen"
+  },
+  {
+   "id": "datencenter.textIndex",
+   "titre_de": "Text der Dateien lesen (Geräte-Index)",
+   "appels": [
+    "src/modules/datencenter/components/DatencenterView.jsx:197",
+    "src/modules/datencenter/components/DatencenterView.jsx:208",
+    "src/modules/datencenter/textExtraktion.js:150"
+   ],
+   "raison": "index de texte en mémoire de l'appareil (OCR/pdf.js), perdu au rechargement ; aucune écriture persistante"
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/datencenter/components/DatencenterView.jsx:115"
+   ],
+   "raison": "abonnement aufSchreiben (écoute d'une écriture du protocole de suppression), pas une écriture"
+  },
+  {
+   "appels": [
+    "src/modules/datencenter/hooks.js:113"
+   ],
+   "raison": "abonnement aufSchreiben qui relit les sources ; aucune écriture"
+  },
+  {
+   "appels": [
+    "src/modules/datencenter/hooks.js:134",
+    "src/modules/datencenter/hooks.js:159"
+   ],
+   "raison": "lectures (einstellungen, bearbStatusList)"
+  },
+  {
+   "appels": [
+    "src/modules/datencenter/repository.js:219"
+   ],
+   "raison": "lecture dateienRepository.archivList"
+  },
+  {
+   "appels": [
+    "src/modules/datencenter/registerSaat.js:140",
+    "src/modules/datencenter/registerSaat.js:141"
+   ],
+   "raison": "lectures einstellungen et bearbStatusList pour le semis"
+  },
+  {
+   "appels": [
+    "src/modules/datencenter/nachweisPaketVorbereiten.js:73"
+   ],
+   "raison": "lecture lnPostfachRepository.stand()"
+  },
+  {
+   "appels": [
+    "src/modules/datencenter/registerNachfuehrung.js:65",
+    "src/modules/datencenter/registerNachfuehrung.js:92"
+   ],
+   "raison": "Map/Set.delete en mémoire (planification du passage)"
+  },
+  {
+   "appels": [
+    "src/modules/datencenter/registerRepository.js:283"
+   ],
+   "raison": "définition sans appel : ficheZuruecknehmen n'a aucun appelant dans src (porte de retour sans écran)"
+  }
+ ],
  "doutes": [
-  "kennzahlenSchirm et cockpitMetier sont en lecture seule (aucun geste) : rien à disséquer en Ablauf, seulement des écrans de lecture derrière deux interrupteurs AUS."
+  "kennzahlenSchirm et cockpitMetier sont en lecture seule (aucun geste) : rien à disséquer en Ablauf, seulement des écrans de lecture derrière deux interrupteurs AUS.",
+  "Profil des gestes du Datencenter : verwaltung (destinataire des cloches du registre, registerRepository.js:133), les huit autres profils du domaine dateien en peutAussi. La Nachführung est rangée kraftstoff (autorité du domaine tankbelege, domaenen.js:40).",
+  "Domaine autopilot : verw pour tout le lot ; aucun fichier du lot ne lit autopilotStufe/autopilotDarf — toutes les marches 4/5 du lot sont « Regler ohne Wirkung », sauf la demande de pièce qui a un équivalent niveau 4 par une porte voisine (verwaltung/autopilot/dokumentAnfordernAuto.js:74).",
+  "Les niveaux 1–3 cités sont les chemins humains d'aujourd'hui (liste, plan, clic après « Ja, diesen Schritt ») : ils existent sans lire aucun réglage.",
+  "Nachweis-Paket : bouton sans garde de profil ; QM (hors dateien) prépare le paquet mais son constat de catalogue est refusé et avalé (nachweisPaketVorbereiten.js:125).",
+  "cockpitMetier et kennzahlenSchirm : lecture seule, aucun geste ni Ablauf."
  ],
  "bugs": [
-  "src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx:63 : matrixRoh toujours null → la matrice des responsabilités affiche toujours « nicht benannt » partout ; aucun lecteur de la matrice réelle n'est branché."
+  "src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx:63 : matrixRoh toujours null → la matrice des responsabilités affiche toujours « nicht benannt » partout ; aucun lecteur de la matrice réelle n'est branché.",
+  "src/main.jsx:190 : registerNachfuehrerStarten({ weeksLesen: () => [], von: null }) — les propositions automatiques n'ont jamais de plan et le Verlauf du semis n'a jamais d'acteur.",
+  "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:93 : aucune garde darfDateien ; l'échec du constat du catalogue est avalé (nachweisPaketVorbereiten.js:125) sans être dit à l'écran.",
+  "src/modules/datencenter/repository.js:315 : unterlageAnfordern n'a aucune porte de retour (aucun zurueckziehen de la cloche unterlage-angefordert:<dokId>), alors que la porte voisine de la Verwaltung en a une autre id : doublon de cloche possible.",
+  "src/modules/datencenter/zurueckRepository.js:83 : la ligne « aktiv » d'un report échu n'est jamais passée à gehoben automatiquement ; seule la vue la masque/réaffiche (zurueckstellung.js:84)."
  ],
- "manques": [],
- "regler_ohne_wirkung": [],
- "schutz": []
+ "manques": [
+  {
+   "ort": "src/modules/datencenter/planSchritt.js:99",
+   "raison": "repo.zeigerWiederOeffnen (alias de registerRepository) — écriture du registre non vue par le grep"
+  },
+  {
+   "ort": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:66",
+   "raison": "tuer.zurueckstellen (import * as zurueckTuer) — écriture table non vue"
+  },
+  {
+   "ort": "src/modules/datencenter/components/DatencenterAuffaelligkeiten.jsx:74",
+   "raison": "tuer.zurueckholen — écriture table non vue"
+  },
+  {
+   "ort": "src/modules/datencenter/components/DatencenterView.jsx:402",
+   "raison": "dz.bearbStatusSetzen (crochet) — écriture state:dateien_status non vue"
+  },
+  {
+   "ort": "src/modules/datencenter/components/DatencenterView.jsx:421",
+   "raison": "dz.dokumentSetzen (crochet) — écriture state:datencenter non vue"
+  },
+  {
+   "ort": "src/modules/datencenter/components/DokumentPruefDialog.jsx:73",
+   "raison": "onStand (rappel) — écriture state:dateien_status non vue"
+  },
+  {
+   "ort": "src/modules/datencenter/components/DokumentPruefDialog.jsx:100",
+   "raison": "onAnfordern (rappel) — cloche non vue"
+  },
+  {
+   "ort": "src/modules/datencenter/registerNachfuehrung.js:73",
+   "raison": "registerSaen dry:false — écriture du registre non vue"
+  },
+  {
+   "ort": "src/modules/datencenter/components/DatencenterSituationen.jsx:98",
+   "raison": "vorschlaegeErzeugen — écriture des Zeiger non vue"
+  },
+  {
+   "ort": "src/modules/datencenter/repository.js:84",
+   "raison": "logEreignis (Verlauf) des gestes de la couche document — signal non grepé"
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.datencenter.registerNachfuehrung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") dans registerNachfuehrung.lauf (l.64) : ≤2 semis à blanc + rapport, 3 attendre un Ja, ≥4 écrire"
+  },
+  {
+   "ablauf": "D4.datencenter.registerNachfuehrung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") dans registerNachfuehrung.lauf (l.64) : ≤2 semis à blanc + rapport, 3 attendre un Ja, ≥4 écrire"
+  },
+  {
+   "ablauf": "D4.datencenter.registerNachfuehrung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") dans registerNachfuehrung.lauf (l.64) : ≤2 semis à blanc + rapport, 3 attendre un Ja, ≥4 écrire"
+  },
+  {
+   "ablauf": "D4.datencenter.registerNachfuehrung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher registerSaen({dry:true}) au niveau 2 et montrer le rapport (saatZeile) dans « Zu klären »"
+  },
+  {
+   "ablauf": "D4.datencenter.registerNachfuehrung",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "au niveau 4, confirmer seul une proposition dont les indices concordent (vorschlagBestaetigen) avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.datencenter.registerNachfuehrung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "au niveau 4, confirmer seul une proposition dont les indices concordent (vorschlagBestaetigen) avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.datencenter.registerNachfuehrung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "au niveau 4, confirmer seul une proposition dont les indices concordent (vorschlagBestaetigen) avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.datencenter.vorschlagKlaeren",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "dans vorschlagLauf, si autopilotDarf(\"verw\", 4) et seuil atteint, appeler vorschlagBestaetigen avec akteur « automatisch »"
+  },
+  {
+   "ablauf": "D4.datencenter.vorschlagKlaeren",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "mesurer le taux de rejet par type d'indice depuis le Verlauf"
+  },
+  {
+   "ablauf": "D4.datencenter.vorschlaegeSuchen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "planifier vorschlaegeErzeugen (cron serveur ou au chargement de l'app) si autopilotDarf(\"verw\", 4)"
+  },
+  {
+   "ablauf": "D4.datencenter.vorschlaegeSuchen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "pondérer vorschlaegeFuer par l'historique"
+  },
+  {
+   "ablauf": "D4.datencenter.zielZuordnen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "poser seul via zeigerSetzen(herkunft automatisch) si autopilotDarf(\"verw\",4) et cible unique"
+  },
+  {
+   "ablauf": "D4.datencenter.zielZuordnen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "statistique rolle × kategorie depuis le registre"
+  },
+  {
+   "ablauf": "D4.datencenter.auffaelligkeitBehandeln",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "acteur planifié qui joue planFuerAuffaelligkeit seul si autopilotDarf(\"verw\",4)"
+  },
+  {
+   "ablauf": "D4.datencenter.auffaelligkeitBehandeln",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "compter les reports par art d'anomalie"
+  },
+  {
+   "ablauf": "D4.datencenter.auffaelligkeitBehandeln",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "cloche au retour d'un report (wiedervorlage().zurueck)"
+  },
+  {
+   "ablauf": "D4.datencenter.auffaelligkeitBehandeln",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "proposer « Zurückholen » quand le fait a changé"
+  },
+  {
+   "ablauf": "D4.datencenter.auffaelligkeitBehandeln",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "durée de report apprise"
+  },
+  {
+   "ablauf": "D4.datencenter.zeigerWiederOeffnen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lier la réouverture aux clôtures automatiques (motif « automatisch ») et lire autopilotStufe(\"verw\")"
+  },
+  {
+   "ablauf": "D4.datencenter.zeigerWiederOeffnen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lier la réouverture aux clôtures automatiques (motif « automatisch ») et lire autopilotStufe(\"verw\")"
+  },
+  {
+   "ablauf": "D4.datencenter.zeigerWiederOeffnen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lier la réouverture aux clôtures automatiques (motif « automatisch ») et lire autopilotStufe(\"verw\")"
+  },
+  {
+   "ablauf": "D4.datencenter.pflichtDeckung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "mesurer le délai demande→dépôt depuis le Verlauf"
+  },
+  {
+   "ablauf": "D4.datencenter.pflichtDeckung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "dans unterlageAnfordern, poser statusSetzen(in_bearbeitung, notiz) si autopilotDarf(\"verw\",4)"
+  },
+  {
+   "ablauf": "D4.datencenter.pflichtDeckung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "rien à apprendre ; supprimer le niveau 5 pour ce pas"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentBearbeitung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "écrire le startStatus dans state:dateien_status quand la source tranche, si autopilotDarf(\"verw\",4)"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentBearbeitung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "délais par catégorie"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentBearbeitung",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "détecter la réouverture de la source et lire le niveau"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentBearbeitung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "détecter la réouverture de la source et lire le niveau"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentBearbeitung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "détecter la réouverture de la source et lire le niveau"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentSchicht",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "retrait automatique des doublons certains (niveau ①) si autopilotDarf(\"verw\",4)"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentSchicht",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "retrait automatique des doublons certains (niveau ①) si autopilotDarf(\"verw\",4)"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentSchicht",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "retrait automatique des doublons certains (niveau ①) si autopilotDarf(\"verw\",4)"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentSchicht",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "aucun branchement proposé (restauration humaine)"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentSchicht",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucun branchement proposé (restauration humaine)"
+  },
+  {
+   "ablauf": "D4.datencenter.dokumentSchicht",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucun branchement proposé (restauration humaine)"
+  },
+  {
+   "ablauf": "D4.datencenter.nachweisPaket",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher un déclencheur (fin de Kasten / date d'audit) et ranger le manifeste dans l'Audit-Mappe"
+  },
+  {
+   "ablauf": "D4.datencenter.nachweisPaket",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher un déclencheur (fin de Kasten / date d'audit) et ranger le manifeste dans l'Audit-Mappe"
+  },
+  {
+   "ablauf": "D4.datencenter.nachweisPaket",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher un déclencheur (fin de Kasten / date d'audit) et ranger le manifeste dans l'Audit-Mappe"
+  },
+  {
+   "ablauf": "D4.datencenter.nachweisPaket",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher un déclencheur (fin de Kasten / date d'audit) et ranger le manifeste dans l'Audit-Mappe"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/datencenter/repository.js:367",
+   "plafond": "droit dateien",
+   "quoi": "torWache sur state:datencenter"
+  },
+  {
+   "ou": "src/modules/datencenter/registerRepository.js:551",
+   "plafond": "droit dateien",
+   "quoi": "torWache sur state:dokumentregister"
+  },
+  {
+   "ou": "src/modules/datencenter/registerRepository.js:556",
+   "plafond": "droit dateien",
+   "quoi": "torWache sur state:dokumentregister_zeiger"
+  },
+  {
+   "ou": "src/modules/datencenter/katalogRepository.js:96",
+   "plafond": "droit dateien",
+   "quoi": "torWache sur state:dokumentkatalog"
+  },
+  {
+   "ou": "src/modules/datencenter/planAusfuehrung.js:45",
+   "plafond": "garde-fou 3 (un Ja par étape)",
+   "quoi": "aucune étape de plan sans confirmation"
+  },
+  {
+   "ou": "src/modules/datencenter/logic.js:135",
+   "plafond": "paie 0 / santé",
+   "quoi": "VERTRAULICH (au, ma_dokument, lohn) voilées hors domaine"
+  },
+  {
+   "ou": "src/modules/datencenter/logic.js:116",
+   "plafond": "paie",
+   "quoi": "ohneLohn : la paie par personne seulement pour siehtLohnJePerson"
+  },
+  {
+   "ou": "src/modules/datencenter/domaenen.js:75",
+   "plafond": "paie 0",
+   "quoi": "le domaine lohn n'est pas nachgeführt"
+  }
+ ]
 }

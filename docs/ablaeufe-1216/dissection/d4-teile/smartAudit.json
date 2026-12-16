@@ -625,6 +625,166 @@
      "radarLageLesen (rpc audit_probe_lage, lecture), radarZusammenfassung (score = points couverts / examinés), useRadarLage. Lecture."
     ]
    ]
+  },
+  "src/modules/smart/warumErstes.js": {
+   "lignes": 82,
+   "tranches": [
+    [
+     1,
+     59,
+     "Clé zwilling:warum_erstes_1213 ; satzAlsEintrag rattache une phrase de la bande au fait serveur de même id (sans faits protégés GESCHUETZT), satzWarum construit la chaîne par warumLebendig ou dit « Kein datiertes Ereignis » ; erstesDerDimension = plus ancienne tâche d'une dimension. Pur."
+    ],
+    [
+     60,
+     82,
+     "herkunftZeitleiste : maillons datés d'une provenance (sources lues, heure de lecture, plus ancienne tâche), du plus récent au plus ancien, le plus ancien passé marqué erstes. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/components/WarumErstes.jsx": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     77,
+     "BandWarumKette (abonné à zustand, useConceptPlan) et HerkunftZeitleiste : rendus de la chaîne « Warum? » et de « Seit wann » ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/morgenAbend.js": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     70,
+     "Sous smart.morgen_abend : morgenAusKompass range le Kompass déjà jugé par les lectures du matin du poste (MORGEN_JE_PROFIL), « zuerst » = première lecture avec tâche, sinon tâche la plus haute ; non lu → gelesen false. Pur."
+    ],
+    [
+     71,
+     99,
+     "lageMorgenAbend : à partir de 16 h, abendBericht + abendSaetze sur l'Auftragsbuch de la Lage et le Kompass ; AUS → null. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/tagesvers.js": {
+   "lignes": 102,
+   "tranches": [
+    [
+     1,
+     84,
+     "Liste fixe de versets (Lutherbibel 1912) et de mots du soir ; module non branché (décision de la coordination 03.11)."
+    ],
+    [
+     85,
+     102,
+     "tagesNummer (jour local), versDesTages et feierabendWort par rotation. Pur, sans réseau, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/components/JosanTiroir.jsx": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     99,
+     "Tiroir de Josan sur l'écran courant : contexte de l'écran, phrases de la bande (JosanSatz avec gestes onGehZu/onSpaeter/onDossier fournis par l'hôte), ZwillingStimme (zwilling:modul_band_1213), champ de question rendu par l'hôte ; « ne calcule rien et n'écrit rien »."
+    ]
+   ]
+  },
+  "src/modules/smart/components/DossierListe.jsx": {
+   "lignes": 106,
+   "tranches": [
+    [
+     1,
+     106,
+     "Liste des dossiers en trois piles (offen, aufgeschoben, erledigt) dans l'ordre de dossierListe ; « nicht gelesen » si non lu ; pile vide guide vers la Lage. Navigation seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/components/WoerterbuchSchirm.jsx": {
+   "lignes": 107,
+   "tranches": [
+    [
+     1,
+     107,
+     "Écran du Wörterbuch (vue assistent, App.jsx:6007, istAdmin) : propositions avec « Annehmen » (onAnnehmen l.64) et « Ablehnen » avec motif obligatoire (onAblehnen l.75) ; mots acceptés avec recherche ; aucun bouton « Vorschlagen » : aucun écran ne propose un mot."
+    ]
+   ]
+  },
+  "src/modules/smart/woerterbuchRepository.js": {
+   "lignes": 139,
+   "tranches": [
+    [
+     1,
+     67,
+     "Magasin state:woerterbuch ; droit jugé avant d'écrire : istAdmin (roles.js:832, sonder.vollzugriff master/chefin) sinon zugriffVerweigert ; melde → notificationsRepository.sende l.64 (best-effort)."
+    ],
+    [
+     68,
+     95,
+     "liste (absente = vide) ; vorschlagen l.82 : ÉCRITURE sSet l.88 + Verlauf woerterbuch_vorgeschlagen — appelée seulement par le jeu de démo (src/lib/demo/smart.demodata.js:185), aucun écran."
+    ],
+    [
+     96,
+     139,
+     "annehmen : ÉCRITURE sSet l.104, Verlauf, cloche woerterbuch_entschieden à dispo l.108 ; ablehnen : motif exigé, ÉCRITURE sSet l.125, Verlauf, cloche l.130 ; seriellesRepository."
+    ]
+   ]
+  },
+  "src/modules/smart/anker.js": {
+   "lignes": 129,
+   "tranches": [
+    [
+     1,
+     129,
+     "Registre des ancres SMART (bande, Lage, bilan, tiroir, Verbunden, dossier, liste des dossiers) et SMART_ANKER_LISTE. Constantes, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/speicher.js": {
+   "lignes": 134,
+   "tranches": [
+    [
+     1,
+     60,
+     "geraeteSpeicher : localStorage, enveloppé par kontoSpeicher (smart.auftragsbuch_server) et/ou gedaechtnisSpeicher (josan.gedaechtnis) ; rpc générique l.41 (supabase.rpc) passé aux enveloppes ; melden émet l'événement josan:smart-konto."
+    ],
+    [
+     61,
+     134,
+     "Reprise de lecture au retour réseau/onglet (netzBereit, gedNachholen), rechargement espacé de 60 s, kontoPruefen recharge si le compte de la session change (poste partagé). Mécanisme de synchronisation de stockage, pas d'écriture métier propre."
+    ]
+   ]
+  },
+  "src/modules/smart/auftragRepository.js": {
+   "lignes": 205,
+   "tranches": [
+    [
+     1,
+     97,
+     "Clés smart.auftragsbuch_server et perf:smart_ruhe_lesen_1119 ; listes qui voyagent (auftraege, aufschuebe) ; listenVereinen = union (un ordre soldé ne se rouvre pas, plafonds AUFTRAEGE_MAX/AUFSCHUB_MAX). Pur."
+    ],
+    [
+     98,
+     205,
+     "kontoSpeicher : abgleichen lit smart_konto_lesen, ÉCRIT rpc smart_konto_schreiben l.134 (stand, relecture sur PT409/40001) et la copie locale l.142 ; erbeUebernehmen reprend une fois la vieille liste (l.169, l.171) ; setItem l.193 écrit local puis synchronise. Stockage du livre des ordres et des reports (technique)."
+    ]
+   ]
+  },
+  "src/modules/smart/gedaechtnisRepository.js": {
+   "lignes": 209,
+   "tranches": [
+    [
+     1,
+     105,
+     "Clé josan.gedaechtnis ; listes verlauf/favoriten/wachen ; fuerServer ne monte que la question ; gedaechtnisVereinen = fusion à trois avec base, 90 jours, une veille annoncée le reste. Pur."
+    ],
+    [
+     106,
+     209,
+     "gedaechtnisSpeicher : serverLesen (josan_gedaechtnis_lesen), ÉCRIT rpc josan_gedaechtnis_schreiben l.141, base locale l.149, copie locale l.150 ; erbeUebernehmen l.175/177 ; setItem l.199 (vider l'historique → p_leeren). Stockage d'historique/favoris/veilles de l'assistant (technique)."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1788,6 +1948,87 @@
    ],
    "signaux": [],
    "doutes": "Écriture automatique à chaque calcul de probe ; refus silencieux pour un profil hors des six."
+  },
+  {
+   "id": "smart.woerterbuchAnnehmen",
+   "titre_de": "Wörterbuch-Vorschlag annehmen",
+   "appels": [
+    "src/modules/smart/components/WoerterbuchSchirm.jsx:64",
+    "src/legacy/App.jsx:6009",
+    "src/modules/smart/hooks.js:31",
+    "src/modules/smart/woerterbuchRepository.js:104",
+    "src/modules/smart/woerterbuchRepository.js:64"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:woerterbuch (stand angenommen)"
+    }
+   ],
+   "ecran": "WoerterbuchSchirm › Assistent (src/legacy/App.jsx:6007)",
+   "bouton": "Annehmen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "master",
+   "droit": "src/lib/roles.js:832 (istAdmin = sonder.vollzugriff, standard master/chefin) ; garde src/modules/smart/woerterbuchRepository.js:56",
+   "peutAussi": [
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/smart/woerterbuchRepository.js:108",
+     "quoi": "woerterbuch_entschieden wb-angenommen:<id> an dispo",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/smart/woerterbuchRepository.js:105",
+     "quoi": "woerterbuch_angenommen",
+     "devrait": false
+    }
+   ],
+   "doutes": "istAdmin vaut aussi pour chefin par standard ; master retenu (« Administration »)."
+  },
+  {
+   "id": "smart.woerterbuchAblehnen",
+   "titre_de": "Wörterbuch-Vorschlag ablehnen",
+   "appels": [
+    "src/modules/smart/components/WoerterbuchSchirm.jsx:75",
+    "src/legacy/App.jsx:6010",
+    "src/modules/smart/hooks.js:32",
+    "src/modules/smart/woerterbuchRepository.js:125"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:woerterbuch (stand abgelehnt, grund)"
+    }
+   ],
+   "ecran": "WoerterbuchSchirm › Assistent (src/legacy/App.jsx:6007)",
+   "bouton": "Ablehnen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "master",
+   "droit": "src/lib/roles.js:832 (istAdmin) ; garde src/modules/smart/woerterbuchRepository.js:117",
+   "peutAussi": [
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/smart/woerterbuchRepository.js:130",
+     "quoi": "woerterbuch_entschieden wb-abgelehnt:<id>",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/smart/woerterbuchRepository.js:126",
+     "quoi": "woerterbuch_abgelehnt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Motif exigé à la porte (l.119)."
   }
  ],
  "ablaeufe": [
@@ -2823,6 +3064,30 @@
     "src/modules/smart/zieleStil.js:47"
    ],
    "raison": "feuille de style posée dans <head> (cibles 44 px), affichage seulement"
+  },
+  {
+   "id": "tech.smart.kontoSpeicher",
+   "appels": [
+    "src/modules/smart/speicher.js:41",
+    "src/modules/smart/auftragRepository.js:134",
+    "src/modules/smart/auftragRepository.js:142",
+    "src/modules/smart/auftragRepository.js:169",
+    "src/modules/smart/auftragRepository.js:171",
+    "src/modules/smart/auftragRepository.js:193"
+   ],
+   "raison": "synchronisation du livre des ordres et des « Später » de l'appareil vers le compte (rpc smart_konto_schreiben, clé smart.auftragsbuch_server) — stockage partagé, l'écriture métier est celle de lib/assistent/auftraege.js et lib/smart/aufschub.js"
+  },
+  {
+   "id": "tech.smart.gedaechtnisSpeicher",
+   "appels": [
+    "src/modules/smart/gedaechtnisRepository.js:141",
+    "src/modules/smart/gedaechtnisRepository.js:149",
+    "src/modules/smart/gedaechtnisRepository.js:150",
+    "src/modules/smart/gedaechtnisRepository.js:175",
+    "src/modules/smart/gedaechtnisRepository.js:177",
+    "src/modules/smart/gedaechtnisRepository.js:199"
+   ],
+   "raison": "synchronisation de l'historique, des favoris et des veilles de l'assistant vers le compte (rpc josan_gedaechtnis_schreiben, clé josan.gedaechtnis) — préférence/mémoire personnelle"
   }
  ],
  "nonEcritures": [
@@ -2831,6 +3096,13 @@
     "src/modules/smart/hooks.js:45"
    ],
    "raison": "bilanzRepository.wochen() : lecture (queryFn)"
+  },
+  {
+   "appels": [
+    "src/modules/smart/woerterbuchRepository.js:88",
+    "src/modules/smart/hooks.js:30"
+   ],
+   "raison": "vorschlagen : écriture définie mais sans appelant dans l'app (seulement le jeu de démo src/lib/demo/smart.demodata.js:185) ; aucun bouton ne propose un mot"
   }
  ],
  "doutes": [],
@@ -2838,6 +3110,10 @@
   {
    "ort": "src/modules/audit/components/AuditParcours.jsx:702",
    "quoi": "La Prüfmappe du parcours affirme que Umfang et Lücken ne sont pas remis au Datencenter, alors que l'écran classique (AuditMappe.jsx:279, mappePaket.js) les remet depuis P80/G21 : le parcours n'offre pas ce bouton et dit une chose fausse."
+  },
+  {
+   "ort": "src/modules/smart/components/WoerterbuchSchirm.jsx:49",
+   "quoi": "L'écran dit « Vorschlagen … liegt bei der Administration » mais aucun écran n'appelle vorschlagen (hooks.js:30 sans appelant) : le Wörterbuch ne peut recevoir aucune proposition depuis l'app."
   }
  ],
  "manques": [

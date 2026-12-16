@@ -1602,7 +1602,1099 @@
    ]
   }
  ],
- "ablaeufe": [],
+ "ablaeufe": [
+  {
+   "id": "D4.notifications.glockeMaQuittieren",
+   "titre_de": "Glocke lesen und quittieren (Mitarbeiter)",
+   "ereignis": {
+    "art": "db",
+    "quoi": "notifications insert (glocke_senden) pour ma:<id>",
+    "ou": "src/modules/notifications/repository.js:1553"
+   },
+   "erkennung": {
+    "heute": "src/modules/notifications/hooks.js:99 (rattrapage au montage / online) ; aucune détection d'avis non lu par le jumeau",
+    "brancher": "sentinelle : avis kritisch non quitté après N h → signal komm (aujourd'hui alter.js n'escalade qu'à l'affichage)"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "notification_bestaetigt",
+     "ou": "src/modules/notifications/repository.js:739",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "notification_abgelehnt",
+     "ou": "src/modules/notifications/repository.js:761",
+     "soll": false
+    }
+   ],
+   "endSignal": "notifications.bestaetigt_am / abgelehnt_am posés (src/modules/notifications/repository.js:1412, :1421)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
+     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/notifications/repository.js:2219"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre : l'émetteur n'est pas relancé par la quittung (pas de weiter)",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54",
+     "plafond": "MA : retire seulement ses propres avis",
+     "quoi": "glocke_zurueckziehen"
+    },
+    {
+     "ou": "src/modules/notifications/repository.js:2224",
+     "plafond": "garde client meldungen",
+     "quoi": "torWache(\"meldungen\"), muette pour le MA"
+    }
+   ],
+   "trous": [
+    "La quittung (bestätigt/abgelehnt) ne relance aucun Ablauf de l'émetteur : brancher un signal komm « avis abgelehnt » vers l'Ablauf émetteur.",
+    "Escalade E3 d'un avis kritisch après 7 jours : affichage seul (alter.js), aucun autre destinataire."
+   ],
+   "schritte": [
+    {
+     "geste": "notifications.alsGelesenMarkieren",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:19833",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/repository.js:1325 (lesestand)",
+      "schwelle": "avis de type Hinweis ouvert ou affiché > 10 s",
+      "sichtbar": "point non lu retiré, Verlauf",
+      "zurueck": "src/modules/notifications/repository.js:644 (markUngelesen)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : marquer lu",
+      "2": "proposer « marquer lu » en un tap",
+      "3": "exécuter « marquer lu » après Ja",
+      "4": "exécuter seul « marquer lu » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:19833",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.alleGelesen",
+     "profil": "mitarbeiter",
+     "ecran": "src/modules/notifications/components/NotificationCenter.jsx:405",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/repository.js:1357",
+      "schwelle": "seulement les Hinweise sans action ni kritisch",
+      "sichtbar": "Verlauf notifications_alle_gelesen",
+      "zurueck": "src/modules/notifications/repository.js:1491 (letzteLesemarkierungZuruecknehmen)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : tout marquer lu",
+      "2": "proposer « tout marquer lu » en un tap",
+      "3": "exécuter « tout marquer lu » après Ja",
+      "4": "exécuter seul « tout marquer lu » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:19833",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.zurKenntnisBestaetigen",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:19833",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/repository.js:1409",
+      "schwelle": "avis « zur Kenntnis » (ack) lu et non kritisch",
+      "sichtbar": "Verlauf notification_bestaetigt",
+      "zurueck": "src/modules/notifications/repository.js:1487 (quittungZuruecknehmen)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : bestätigen",
+      "2": "proposer « bestätigen » en un tap",
+      "3": "exécuter « bestätigen » après Ja",
+      "4": "exécuter seul « bestätigen » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:19833",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.ablehnen",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:19833",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/modules/notifications/repository.js:1418",
+      "schwelle": "jamais seul : refus = décision du MA ; le jumeau propose seulement un motif type",
+      "sichtbar": "Verlauf notification_abgelehnt",
+      "zurueck": "src/modules/notifications/repository.js:1487 (quittungZuruecknehmen)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : ablehnen",
+      "2": "proposer « ablehnen » en un tap",
+      "3": "exécuter « ablehnen » après Ja",
+      "4": "exécuter seul « ablehnen » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:19833",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.erinnern",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:19833",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/repository.js:1438 (deadline)",
+      "schwelle": "avis à action non traité à la fermeture de la cloche → +3 h",
+      "sichtbar": "nouvelle deadline, Verlauf notification_erinnerung",
+      "zurueck": "fehlt (aucune porte pour remettre l'ancienne deadline)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : rappeler plus tard",
+      "2": "proposer « rappeler plus tard » en un tap",
+      "3": "exécuter « rappeler plus tard » après Ja",
+      "4": "exécuter seul « rappeler plus tard » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:19833",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.notifications.schichtAvisEntscheiden",
+   "titre_de": "Schichtavis in der Glocke entscheiden",
+   "ereignis": {
+    "art": "db",
+    "quoi": "avis de Schicht (notifications insert) à confirmer",
+    "ou": "src/modules/notifications/repository.js:1553"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "le jumeau lit les avis de Schicht non confirmés (glocke_meldungen, src/modules/notifications/repository.js:1155) et signale à l'approche du début"
+   },
+   "endSignal": "avis de la Schicht retirés (src/modules/notifications/repository.js:2326)",
+   "weiter_extern": [
+    "bestaetigung (Schicht bestätigt / abgesagt, src/modules/bestaetigung/repository.js:407)"
+   ],
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
+     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/notifications/repository.js:2219"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine plan côté bestaetigung) ; la cloche hérite de rien",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54",
+     "plafond": "MA : retire seulement ses propres avis",
+     "quoi": "glocke_zurueckziehen"
+    },
+    {
+     "ou": "src/modules/notifications/repository.js:2224",
+     "plafond": "garde client meldungen",
+     "quoi": "torWache(\"meldungen\"), muette pour le MA"
+    }
+   ],
+   "trous": [
+    "Confirmation de la Schicht → paie en aval (A12, schichtGruppe.js) : Lohn — à disséquer après décision de la Chefin."
+   ],
+   "schritte": [
+    {
+     "geste": "notifications.schichtAusGlockeEntscheiden",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:19833",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/schichtGruppe.js:41",
+      "schwelle": "Schicht identique à une Schicht déjà confirmée la semaine précédente, sans conflit",
+      "sichtbar": "avis confirmé + cloche Dispo",
+      "zurueck": "fehlt (aucune porte d'annulation de la confirmation dans le lot)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : confirmer la Schicht",
+      "2": "proposer « confirmer la Schicht » en un tap",
+      "3": "exécuter « confirmer la Schicht » après Ja",
+      "4": "exécuter seul « confirmer la Schicht » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:19833",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.schichtGlockenErledigen",
+     "profil": "mitarbeiter",
+     "ecran": "aucun",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/bestaetigung/repository.js:407",
+     "stufen": {
+      "1": "signaler seulement",
+      "2": "proposer",
+      "3": "faire après Ja",
+      "4": "retirer les avis de la Schicht seul (comportement actuel)",
+      "5": "aucun apprentissage prévu"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "2": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "3": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "4": "src/modules/bestaetigung/repository.js:407",
+      "5": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.notifications.quittungKorrigieren",
+   "titre_de": "Quittung oder Lesemarkierung korrigieren",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "menu de correction de la cloche",
+    "ou": "src/modules/notifications/components/NotificationBell.jsx:241"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "détecter un « tout lu » suivi d'une réouverture immédiate (faux tap) depuis le Verlauf notifications_alle_gelesen"
+   },
+   "endSignal": "Verlauf de correction (src/modules/notifications/repository.js:1474)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
+     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/notifications/repository.js:2219"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54",
+     "plafond": "MA : retire seulement ses propres avis",
+     "quoi": "glocke_zurueckziehen"
+    },
+    {
+     "ou": "src/modules/notifications/repository.js:2224",
+     "plafond": "garde client meldungen",
+     "quoi": "torWache(\"meldungen\"), muette pour le MA"
+    }
+   ],
+   "trous": [
+    "Une quittung retirée ne prévient pas l'émetteur qui l'a peut-être déjà exploitée : brancher un signal komm vers l'émetteur."
+   ],
+   "schritte": [
+    {
+     "geste": "notifications.alsUngelesenMarkieren",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:19833",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/repository.js:1481",
+      "schwelle": "avis à action dont la deadline approche et lu sans geste",
+      "sichtbar": "point non lu + Verlauf notification_ungelesen",
+      "zurueck": "src/modules/notifications/repository.js:1353 (markGelesen)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : remettre non lu",
+      "2": "proposer « remettre non lu » en un tap",
+      "3": "exécuter « remettre non lu » après Ja",
+      "4": "exécuter seul « remettre non lu » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:19833",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.quittungZuruecknehmen",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:19833",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/modules/notifications/repository.js:1485",
+      "schwelle": "jamais seul (décision de la personne) ; proposé si la quittung date de < 1 min",
+      "sichtbar": "Verlauf statusKorrigieren",
+      "zurueck": "src/modules/notifications/repository.js:1409 (bestaetigen)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : retirer la quittung",
+      "2": "proposer « retirer la quittung » en un tap",
+      "3": "exécuter « retirer la quittung » après Ja",
+      "4": "exécuter seul « retirer la quittung » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:19833",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.lesemarkierungZuruecknehmen",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:19833",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/repository.js:1491",
+      "schwelle": "« tout lu » suivi d'une réouverture dans les 30 s",
+      "sichtbar": "Verlauf notifications_lesemarkierung_zurueckgenommen",
+      "zurueck": "src/modules/notifications/repository.js:1357 (markAlleGelesen)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : annuler le dernier « tout lu »",
+      "2": "proposer « annuler le dernier « tout lu » » en un tap",
+      "3": "exécuter « annuler le dernier « tout lu » » après Ja",
+      "4": "exécuter seul « annuler le dernier « tout lu » » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:19833",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.ablehnungGrundKorrigieren",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:19833",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/modules/notifications/repository.js:1528",
+      "schwelle": "jamais seul : texte de la personne",
+      "sichtbar": "Verlauf notification_ablehnung_grund_korrigiert",
+      "zurueck": "fehlt (l'ancien motif n'est gardé que dans le Verlauf)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : corriger le motif",
+      "2": "proposer « corriger le motif » en un tap",
+      "3": "exécuter « corriger le motif » après Ja",
+      "4": "exécuter seul « corriger le motif » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:19833",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.notifications.glockeDispoBearbeiten",
+   "titre_de": "Glocke der Disposition bearbeiten und aufräumen",
+   "ereignis": {
+    "art": "db",
+    "quoi": "notifications insert pour un profil Dispo (meldung MA, avis d'un autre module)",
+    "ou": "src/modules/notifications/repository.js:1553"
+   },
+   "erkennung": {
+    "heute": "src/modules/notifications/waechterUhr.js:113 (sentinelles côté navigateur ; uebernommen serveur vide)",
+    "brancher": "pg_cron waechter_uhr qui reprend les sentinelles hors navigateur, puis autopilotDarf(\"komm\")"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "réponse relais",
+     "ou": "src/modules/notifications/components/NotificationBell.jsx:224",
+     "soll": false
+    }
+   ],
+   "endSignal": "avis retirés (glocke_zurueckziehen, src/modules/notifications/aufraeumen.js:255)",
+   "weiter_extern": [
+    "smart : relaisBeantworten ferme la ligne de la Lage (src/modules/notifications/components/NotificationBell.jsx:226)"
+   ],
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
+     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/notifications/repository.js:2219"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine komm, non lu)",
+   "schutz": [
+    {
+     "ou": "src/modules/notifications/aufraeumen.js:193",
+     "plafond": "profil Dispo + darfSchreiben(meldungen)",
+     "quoi": "aufraeumenFehler"
+    },
+    {
+     "ou": "src/modules/notifications/repository.js:2224",
+     "plafond": "garde client meldungen",
+     "quoi": "torWache"
+    }
+   ],
+   "trous": [
+    "« Erledigte aufräumen » est manuel (bouton NotificationCenter.jsx:453) alors que le fait clos est déjà calculé (aufraeumen.js:214) : brancher un passage automatique sous autopilotDarf(\"komm\", 4).",
+    "Sentinelles seulement navigateur ouvert (waechterUhr.js, uebernommen vide)."
+   ],
+   "schritte": [
+    {
+     "geste": "notifications.alsGelesenMarkieren",
+     "profil": "einsatzleiter",
+     "ecran": "src/legacy/App.jsx:5580",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/repository.js:1325",
+      "schwelle": "Hinweis ouvert",
+      "sichtbar": "point non lu retiré",
+      "zurueck": "src/modules/notifications/repository.js:1481 (markUngelesen)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : marquer lu",
+      "2": "proposer « marquer lu » en un tap",
+      "3": "exécuter « marquer lu » après Ja",
+      "4": "exécuter seul « marquer lu » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:5580",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.zurKenntnisBestaetigen",
+     "profil": "einsatzleiter",
+     "ecran": "src/legacy/App.jsx:5580",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/repository.js:1409",
+      "schwelle": "avis ack non kritisch",
+      "sichtbar": "Verlauf notification_bestaetigt",
+      "zurueck": "src/modules/notifications/repository.js:1485 (quittungZuruecknehmen)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : bestätigen",
+      "2": "proposer « bestätigen » en un tap",
+      "3": "exécuter « bestätigen » après Ja",
+      "4": "exécuter seul « bestätigen » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:5580",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.ablehnen",
+     "profil": "einsatzleiter",
+     "ecran": "src/legacy/App.jsx:5580",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/modules/notifications/repository.js:1418",
+      "schwelle": "jamais seul ; motif proposé",
+      "sichtbar": "Verlauf notification_abgelehnt",
+      "zurueck": "src/modules/notifications/repository.js:1485"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : ablehnen",
+      "2": "proposer « ablehnen » en un tap",
+      "3": "exécuter « ablehnen » après Ja",
+      "4": "exécuter seul « ablehnen » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:5580",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.erinnern",
+     "profil": "einsatzleiter",
+     "ecran": "src/legacy/App.jsx:5580",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/repository.js:1438",
+      "schwelle": "avis à action non traité en fin de service → lendemain 7 h",
+      "sichtbar": "deadline + Verlauf notification_erinnerung",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : rappeler plus tard",
+      "2": "proposer « rappeler plus tard » en un tap",
+      "3": "exécuter « rappeler plus tard » après Ja",
+      "4": "exécuter seul « rappeler plus tard » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:5580",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.relaisBeantworten",
+     "profil": "einsatzleiter",
+     "ecran": "src/legacy/App.jsx:5580",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/modules/notifications/components/NotificationBell.jsx:221 (relaisAntworten)",
+      "schwelle": "réponse type seulement si la question a une réponse connue dans les données",
+      "sichtbar": "réponse dans la cloche de l'émetteur",
+      "zurueck": "fehlt (la question est retirée l.225)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : répondre à la question relais",
+      "2": "proposer « répondre à la question relais » en un tap",
+      "3": "exécuter « répondre à la question relais » après Ja",
+      "4": "exécuter seul « répondre à la question relais » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:5580",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.erledigteAufraeumen",
+     "profil": "einsatzleiter",
+     "ecran": "src/modules/notifications/components/NotificationCenter.jsx:453",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/aufraeumen.js:81 (offeneFakten)",
+      "schwelle": "fait clos vérifiable (PRUEFBARE) et avis lu",
+      "sichtbar": "compte retiré (toast) + Verlauf",
+      "zurueck": "fehlt (aucune restauration d'un avis retiré)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : retirer les avis dont le fait est clos",
+      "2": "proposer « retirer les avis dont le fait est clos » en un tap",
+      "3": "exécuter « retirer les avis dont le fait est clos » après Ja",
+      "4": "exécuter seul « retirer les avis dont le fait est clos » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:5580",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.notifications.meldungAnDispo",
+   "titre_de": "Meldung eines Mitarbeiters an die Disposition",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Absage / Notfall / Problem dans le plan MA",
+    "ou": "src/modules/maDesign2/plan/planGesten.js:51"
+   },
+   "erkennung": {
+    "heute": "src/modules/notifications/maMeldung.js:190",
+    "brancher": "le jumeau peut aussi détecter un check-in manquant et proposer la Meldung pré-remplie"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "absage/notfall/problem",
+     "ou": "src/modules/notifications/maMeldung.js:206",
+     "soll": false
+    }
+   ],
+   "endSignal": "cloche posée chez la Dispo (glocke_senden, src/modules/notifications/repository.js:1553)",
+   "weiter": [
+    "D4.notifications.glockeDispoBearbeiten"
+   ],
+   "weiter_extern": [
+    "plan : Ersatz einplanen (abwesenheit_ersatz)"
+   ],
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
+     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/notifications/repository.js:2219"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "la cloche Dispo démarre (rien ne règle son niveau)",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261208026100_glocke_umleitung_konto_inaktiv.sql:94",
+     "plafond": "ma:* seulement vers la disposition",
+     "quoi": "glocke_senden"
+    }
+   ],
+   "trous": [
+    "maMeldung.js:206/171/161 : si l'envoi échoue la Meldung reste seulement dans les msgs ; la file locale la rejoue mais sans signal à la personne.",
+    "absageGlockeZurueck derrière la clé AUS glocke:absage_zurueckziehen_1124 : la cloche d'Absage reste après la réponse."
+   ],
+   "alt": [
+    "abwesenheit_ersatz",
+    "problem_baustelle"
+   ],
+   "schritte": [
+    {
+     "geste": "notifications.maMeldungSenden",
+     "profil": "mitarbeiter",
+     "ecran": "src/modules/maDesign2/plan/planGesten.js:51",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/maMeldung.js:190",
+      "schwelle": "proposer seulement (jamais d'Absage ou de Notfall au nom du MA)",
+      "sichtbar": "Meldung pré-remplie à confirmer",
+      "zurueck": "src/modules/notifications/absageZurueck1124.js:53 (retrait)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : envoyer la Meldung",
+      "2": "proposer « envoyer la Meldung » en un tap",
+      "3": "exécuter « envoyer la Meldung » après Ja",
+      "4": "exécuter seul « envoyer la Meldung » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/ma/MaPlan.jsx:313",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.absageGlockeZurueckziehen",
+     "profil": "mitarbeiter",
+     "ecran": "src/modules/maTeamB1/DispoFaden.jsx:81",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/maTeamB1/DispoFaden.jsx:81",
+     "stufen": {
+      "1": "signaler seulement",
+      "2": "proposer",
+      "3": "faire après Ja",
+      "4": "retirer la cloche d'Absage seul (comportement actuel)",
+      "5": "aucun apprentissage prévu"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "2": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "3": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "4": "src/modules/maTeamB1/DispoFaden.jsx:81",
+      "5": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.notifications.pushEinrichten",
+   "titre_de": "Push auf dem Gerät einrichten",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "bouton Aktivieren / invitation push",
+    "ou": "src/modules/notifications/components/PushOptIn.jsx:42"
+   },
+   "erkennung": {
+    "heute": "src/modules/notifications/components/PushEinladung.jsx:65 (einladungEntscheid)",
+    "brancher": "signal komm « aucun appareil push » depuis pushAbdeckung.js"
+   },
+   "endSignal": "push_geraet_eintragen (src/modules/notifications/repository.js:1642)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
+     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/notifications/repository.js:2219"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20260925090000_push_kette_zustellung.sql:265",
+     "plafond": "propre appareil (auth.uid)",
+     "quoi": "push_geraet_eintragen"
+    }
+   ],
+   "trous": [
+    "Aucune suite : un appareil inscrit ne déclenche ni test ni signal à la Dispo ; brancher un pushProbe automatique après inscription."
+   ],
+   "schritte": [
+    {
+     "geste": "notifications.pushAktivieren",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:21854",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/modules/notifications/push.js:243",
+      "schwelle": "jamais seul : l'autorisation du navigateur exige le geste de la personne",
+      "sichtbar": "invitation (einladungRhythmus)",
+      "zurueck": "src/modules/notifications/push.js:272"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : activer le push",
+      "2": "proposer « activer le push » en un tap",
+      "3": "exécuter « activer le push » après Ja",
+      "4": "exécuter seul « activer le push » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/notifications/components/PushEinladung.jsx:168",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.pushTestSenden",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:21854",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/push.js:292",
+      "schwelle": "juste après une inscription réussie",
+      "sichtbar": "push de test sur l'appareil",
+      "zurueck": "sans objet (aucune donnée métier)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : envoyer un test",
+      "2": "proposer « envoyer un test » en un tap",
+      "3": "exécuter « envoyer un test » après Ja",
+      "4": "exécuter seul « envoyer un test » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/notifications/components/PushOptIn.jsx:64",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.nichtStoerenSetzen",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:21854",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/modules/notifications/nichtStoeren.js:17",
+      "schwelle": "hors Schicht planifiée (proposé seulement)",
+      "sichtbar": "toast nichtStoerenToast",
+      "zurueck": "src/modules/notifications/nichtStoeren.js:27 (bascule inverse)"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : basculer Nicht stören",
+      "2": "proposer « basculer Nicht stören » en un tap",
+      "3": "exécuter « basculer Nicht stören » après Ja",
+      "4": "exécuter seul « basculer Nicht stören » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/notifications/components/PushOptIn.jsx:137",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    },
+    {
+     "geste": "notifications.pushDeaktivieren",
+     "profil": "mitarbeiter",
+     "ecran": "src/legacy/App.jsx:21854",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/notifications/push.js:153",
+      "schwelle": "abonnement expiré (410) ou clé changée (schluesselPasst)",
+      "sichtbar": "état push dans PushOptIn",
+      "zurueck": "src/modules/notifications/push.js:243"
+     },
+     "stufen": {
+      "1": "signaler dans la cloche : désinscrire l'appareil",
+      "2": "proposer « désinscrire l'appareil » en un tap",
+      "3": "exécuter « désinscrire l'appareil » après Ja",
+      "4": "exécuter seul « désinscrire l'appareil » dans la borne de la règle, avec 24 h d'opposition (retour possible)",
+      "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/notifications/components/PushOptIn.jsx:53",
+      "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
+      "5": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.notifications.sitzungZustellung",
+   "titre_de": "Zustellung bei An- und Abmeldung sichern",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "connexion / déconnexion / retour online",
+    "ou": "src/AuthGate.jsx:692"
+   },
+   "erkennung": {
+    "heute": "src/AuthGate.jsx:692 ; src/modules/notifications/hooks.js:101 (événement online)"
+   },
+   "endSignal": "file locale vide (src/modules/notifications/repository.js:51)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:12 (domaine komm, aucun lecteur pour la cloche)",
+     "src/modules/zwillingRegler/ueberall.js:150 (katalogGlockeAnbringen : reroute les destinataires, ne règle pas l'autonomie)",
+     "src/modules/notifications/repository.js:2219"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre au-delà de la session",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54",
+     "plafond": "MA : retire seulement ses propres avis",
+     "quoi": "glocke_zurueckziehen"
+    },
+    {
+     "ou": "src/modules/notifications/repository.js:2224",
+     "plafond": "garde client meldungen",
+     "quoi": "torWache(\"meldungen\"), muette pour le MA"
+    }
+   ],
+   "trous": [
+    "Rejeu hors torWache (rpc direct repository.js:51) ; sans navigateur ouvert, la file locale attend."
+   ],
+   "schritte": [
+    {
+     "geste": "notifications.pushAbgleich",
+     "profil": "mitarbeiter",
+     "ecran": "aucun",
+     "auto": "automatisch",
+     "auto_beleg": "src/AuthGate.jsx:692",
+     "stufen": {
+      "1": "signaler seulement",
+      "2": "proposer",
+      "3": "faire après Ja",
+      "4": "réinscrire l'appareil seul (comportement actuel)",
+      "5": "aucun apprentissage prévu"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "2": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "3": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "4": "src/AuthGate.jsx:692",
+      "5": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau"
+     }
+    },
+    {
+     "geste": "notifications.glockenNachholen",
+     "profil": "mitarbeiter",
+     "ecran": "aucun",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/notifications/hooks.js:102",
+     "stufen": {
+      "1": "signaler seulement",
+      "2": "proposer",
+      "3": "faire après Ja",
+      "4": "rejouer la file seul (comportement actuel)",
+      "5": "aucun apprentissage prévu"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "2": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "3": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "4": "src/modules/notifications/hooks.js:102",
+      "5": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau"
+     }
+    },
+    {
+     "geste": "notifications.pushAbmelden",
+     "profil": "mitarbeiter",
+     "ecran": "aucun",
+     "auto": "automatisch",
+     "auto_beleg": "src/AuthGate.jsx:853",
+     "stufen": {
+      "1": "signaler seulement",
+      "2": "proposer",
+      "3": "faire après Ja",
+      "4": "désinscrire l'appareil seul (comportement actuel)",
+      "5": "aucun apprentissage prévu"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "2": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "3": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "4": "src/AuthGate.jsx:853",
+      "5": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.notifications.austrittGlocken",
+   "titre_de": "Glocken beim Austritt eines Mitarbeiters entfernen",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "suppression d'un MA en Verwaltung",
+    "ou": "src/modules/verwaltung/repository.js:1254"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/repository.js:1254"
+   },
+   "endSignal": "cloches ma:<id> retirées (src/modules/notifications/repository.js:2106)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:12 (domaine verw, non lu ici)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "hérite de l'Ablauf de suppression en Verwaltung",
+   "trous": [
+    "En backend kv, mitarbeiterEntfernt ne voit que la copie kv (meldungenVomTyp) : les lignes en table d'un autre profil peuvent rester."
+   ],
+   "schritte": [
+    {
+     "geste": "notifications.mitarbeiterEntferntGlocken",
+     "profil": "verwaltung",
+     "ecran": "aucun",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/repository.js:1254",
+     "stufen": {
+      "1": "signaler seulement",
+      "2": "proposer",
+      "3": "faire après Ja",
+      "4": "retirer les cloches du MA seul (comportement actuel)",
+      "5": "aucun apprentissage prévu"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "2": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "3": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "4": "src/modules/verwaltung/repository.js:1254",
+      "5": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.notifications.demoSeed",
+   "titre_de": "Demo-Glocke befüllen",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "chargement de la démo",
+    "ou": "src/legacy/App.jsx:1481"
+   },
+   "erkennung": {
+    "heute": "src/legacy/App.jsx:1481"
+   },
+   "endSignal": "state:notifv2 rempli (src/modules/notifications/repository.js:206)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/legacy/App.jsx:1481 (mode démo seulement)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "trous": [
+    "Écrase state:notifv2 et vide state:notifstatus sans garde de backend (repository.js:206-207) : sans objet hors démo, mais à garder hors prod."
+   ],
+   "schritte": [
+    {
+     "geste": "notifications.demoNotificationsSeeden",
+     "profil": "chefin",
+     "ecran": "aucun",
+     "auto": "automatisch",
+     "auto_beleg": "src/legacy/App.jsx:1481",
+     "stufen": {
+      "1": "signaler seulement",
+      "2": "proposer",
+      "3": "faire après Ja",
+      "4": "semer la démo seul (comportement actuel)",
+      "5": "aucun apprentissage prévu"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "2": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "3": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau",
+      "4": "src/legacy/App.jsx:1481",
+      "5": "Regler ohne Wirkung (nicht gelesen) : le code agit seul quel que soit le niveau"
+     }
+    }
+   ]
+  }
+ ],
  "techniques": [
   {
    "id": "tech.einladungRhythmus",
@@ -1787,7 +2879,10 @@
    "pourquoi": "rpc de lecture (glocke_meldungen, glocke_unveraendert_lesen, push_kette_bereit)."
   }
  ],
- "doutes": [],
+ "doutes": [
+  "Aucun lecteur de autopilotDarf/autopilotStufe pour komm (git grep : seuls autopilotPlanung, autopilotRessourcen, kraftstoff) : tous les niveaux 2-5 de la cloche sont Regler ohne Wirkung.",
+  "Paie : aufraeumen.js:357 (../lohn/klaerung.js), ereignisse.js:21 et repository.js:32 (lib/lohn.js) — hors dissection, non lus."
+ ],
  "bugs": [],
  "manques": [
   {
@@ -1807,6 +2902,812 @@
    "raison": "porte.zurueckziehenAlle(ids) — retrait des cloches d'une Absage supprimée (RPC glocke_zurueckziehen) non vu par le grep."
   }
  ],
- "regler_ohne_wirkung": [],
- "schutz": []
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeMaQuittieren",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.schichtAvisEntscheiden",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.schichtAvisEntscheiden",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.schichtAvisEntscheiden",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.schichtAvisEntscheiden",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.schichtAvisEntscheiden",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer les avis de la Schicht de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.schichtAvisEntscheiden",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer les avis de la Schicht de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.schichtAvisEntscheiden",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer les avis de la Schicht de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.schichtAvisEntscheiden",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer les avis de la Schicht de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.quittungKorrigieren",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 6,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 6,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 6,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.glockeDispoBearbeiten",
+   "schritt": 6,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.meldungAnDispo",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.meldungAnDispo",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.meldungAnDispo",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.meldungAnDispo",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.meldungAnDispo",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer la cloche d'Absage de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.meldungAnDispo",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer la cloche d'Absage de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.meldungAnDispo",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer la cloche d'Absage de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.meldungAnDispo",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer la cloche d'Absage de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.pushEinrichten",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"komm\", k) (src/lib/autopilot/autopilot.js:51-61) avant le geste et l'exécuter selon AUTOPILOT_REGEL (l.37)"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre réinscrire l'appareil de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre réinscrire l'appareil de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre réinscrire l'appareil de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre réinscrire l'appareil de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre rejouer la file de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre rejouer la file de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre rejouer la file de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre rejouer la file de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre désinscrire l'appareil de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre désinscrire l'appareil de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre désinscrire l'appareil de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.sitzungZustellung",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre désinscrire l'appareil de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.austrittGlocken",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer les cloches du MA de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.austrittGlocken",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer les cloches du MA de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.austrittGlocken",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer les cloches du MA de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.austrittGlocken",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre retirer les cloches du MA de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.demoSeed",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre semer la démo de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.demoSeed",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre semer la démo de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.demoSeed",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre semer la démo de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  },
+  {
+   "ablauf": "D4.notifications.demoSeed",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "faire dépendre semer la démo de autopilotDarf(\"komm\") ou le déclarer hors régulation"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/notifications/repository.js:2224",
+   "plafond": "garde client meldungen (ALLE_PROFILE)",
+   "quoi": "mitWache torWache"
+  },
+  {
+   "ou": "src/modules/notifications/aufraeumen.js:193",
+   "plafond": "profil Dispo obligatoire",
+   "quoi": "aufraeumenFehler"
+  },
+  {
+   "ou": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54",
+   "plafond": "MA : propres avis seulement",
+   "quoi": "glocke_zurueckziehen"
+  },
+  {
+   "ou": "supabase/migrations/20261208026100_glocke_umleitung_konto_inaktiv.sql:94",
+   "plafond": "ma:* vers la disposition seulement",
+   "quoi": "glocke_senden"
+  }
+ ]
 }
