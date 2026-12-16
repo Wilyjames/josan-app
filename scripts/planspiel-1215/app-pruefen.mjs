@@ -18,6 +18,7 @@
 //  --nur-aus       : seulement la partie A (AUS contre la base).
 //  --ohne-geschichten / --nur-geschichten : les histoires (≈ 16 min dans l'app) dans une tournée à part, côte à côte.
 //  --groesse 1440|390 : une seule taille (deux tournées peuvent alors tourner côte à côte) ; l'Einsatzleitung va avec 1440.
+//  --tel-premium : la clé hotfix:telefon_premium_1215 allumée (attribut data-tel-premium posé) ; sans elle, éteinte.
 //  Sortie 1 s'il y a du rouge, 2 si le banc n'a pas pu tourner.
 //
 //  Mesures (chacune en 1440 × 900 ET en 390 × 760, sauf mention) :
@@ -80,11 +81,11 @@ export function richter() {
 }
 /** Les arguments de la ligne de commande. */
 export function argumente(argv = []) {
-  const a = { app: null, basis: null, aus: null, schnell: false, soll: null, nurAus: false, groesse: null, geschichten: "mit" };
+  const a = { app: null, basis: null, aus: null, schnell: false, soll: null, nurAus: false, groesse: null, geschichten: "mit", telPremium: false };
   for (let i = 0; i < argv.length; i += 1) {
     const x = argv[i];
     if (x === "--basis") a.basis = argv[++i] || null; else if (x === "--aus") a.aus = argv[++i] || null; else if (x === "--soll") a.soll = argv[++i] || null;
-    else if (x === "--schnell") a.schnell = true; else if (x === "--nur-aus") a.nurAus = true; else if (x === "--groesse") a.groesse = argv[++i] || null; else if (x === "--ohne-geschichten") a.geschichten = "ohne"; else if (x === "--nur-geschichten") a.geschichten = "nur"; else if (!x.startsWith("--") && !a.app) a.app = x;
+    else if (x === "--schnell") a.schnell = true; else if (x === "--nur-aus") a.nurAus = true; else if (x === "--groesse") a.groesse = argv[++i] || null; else if (x === "--ohne-geschichten") a.geschichten = "ohne"; else if (x === "--nur-geschichten") a.geschichten = "nur"; else if (x === "--tel-premium") a.telPremium = true; else if (!x.startsWith("--") && !a.app) a.app = x;
   }
   return a;
 }
@@ -355,8 +356,13 @@ async function laufen(opt) {
     await page.goto(`${url}/?dev=dispo`, { timeout: 180000 });
     const knopf = page.getByRole("button", { name: new RegExp("^" + PROFIL_KNOPF[profil]) }).first();
     await knopf.waitFor({ timeout: 180000 });
-    const karte = { ...KARTE_GRUND, [SCHALTER]: an ? "an" : "aus" };
+    // --tel-premium : la couche « téléphone premium » (hotfix:telefon_premium_1215) allumée, l'attribut posé tout de suite
+    const karte = { ...KARTE_GRUND, [SCHALTER]: an ? "an" : "aus", ...(opt.telPremium ? { "hotfix:telefon_premium_1215": "an" } : {}) };
     await page.evaluate(async (k) => { const m = await import("/src/data/backendFlag.js"); m._readFromFuerBank(k); }, karte);
+    if (opt.telPremium) {
+      const gesetzt = await page.evaluate(async () => { try { const t = await import("/src/modules/telPremium/schalter.js"); t.telPremiumAnwenden(); } catch { /* base sans la couche */ } return document.documentElement.getAttribute("data-tel-premium"); });
+      if (gesetzt !== "an" && url === basis) throw new Error("--tel-premium : data-tel-premium n'est pas posé");
+    }
     await knopf.click();
     const nav = page.getByRole("button", { name: /^Mein digitaler Zwilling/ }).first(); await nav.waitFor({ timeout: 120000 }); await nav.click();
     await page.waitForSelector('[data-anker="mein-zwilling"], .tb-mz', { timeout: 120000 }).catch(() => {});

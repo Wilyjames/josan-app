@@ -53,10 +53,11 @@ describe("② les fonctions pures du banc", () => {
     expect(unterschiede(["a"], ["a"])).toEqual([]);
   });
   it("argumente, fehlerOrt, richter", () => {
-    expect(argumente(["/app", "--basis", "/b", "--schnell", "--aus", "/o"])).toEqual({ app: "/app", basis: "/b", aus: "/o", schnell: true, soll: null, nurAus: false, groesse: null, geschichten: "mit" });
+    expect(argumente(["/app", "--basis", "/b", "--schnell", "--aus", "/o"])).toEqual({ app: "/app", basis: "/b", aus: "/o", schnell: true, soll: null, nurAus: false, groesse: null, geschichten: "mit", telPremium: false });
     expect([argumente(["--ohne-geschichten"]).geschichten, argumente(["--nur-geschichten"]).geschichten]).toEqual(["ohne", "nur"]);
     expect(argumente(["/app", "--groesse", "390"]).groesse).toBe("390");
     expect(argumente(["--nur-aus", "/app"]).nurAus).toBe(true);
+    expect(argumente(["/app", "--tel-premium"]).telPremium).toBe(true);
     expect([fremd("/src/x.js"), fremd("ws://127.0.0.1:5173/"), fremd("http://localhost/a"), fremd("https://beispiel.invalid/rest/v1"), fremd("ws://beispiel.invalid/")]).toEqual([false, false, false, true, true]);
     expect(fehlerOrt("Boom", { url: "http://127.0.0.1:5173/src/x.jsx?t=1", lineNumber: 41 })).toBe("Boom (src/x.jsx:42)");
     expect(fehlerOrt("Boom", null)).toBe("Boom");
