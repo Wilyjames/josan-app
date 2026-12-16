@@ -1,0 +1,1498 @@
+{
+ "_was": "Registre de la couche wechsel (Wechselwirkungen zwischen den Vierteln) : ww.<n> → moteur réel → écran. Généré depuis schicht-wechsel.js.",
+ "elemente": {
+  "ww.1": {
+   "datei": "src/modules/zwillingZustand/zustand.js",
+   "funktion": "faktAlsEintrag · Regel kette_schritt_wartet",
+   "schirm": "Lage › Kompass",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "jedes Büro-Profil",
+   "modul": "Wechselwirkung I060"
+  },
+  "ww.2": {
+   "datei": "src/lib/ketten/repository.js",
+   "funktion": "KETTEN_DEFINITIONEN · abwesenheit ⟷ abwesenheit_ersatz",
+   "schirm": "Wochenplan › Ersatz vorbereiten",
+   "route": "/plan",
+   "komponente": "src/modules/ketten/components/ErsatzKetteHost.jsx",
+   "rollen": "Einsatzleitung",
+   "modul": "Wechselwirkung I073 · I050"
+  },
+  "ww.3": {
+   "datei": "src/lib/ketten/repository.js",
+   "funktion": "KETTEN_DEFINITIONEN · neuer_auftrag ⟷ neue_baustelle",
+   "schirm": "Projekte › Akte",
+   "route": "/projekte",
+   "komponente": "src/modules/projekte/components/AkteAnsicht.jsx",
+   "rollen": "Projektmanager, Leitung",
+   "modul": "Wechselwirkung I073 · I052"
+  },
+  "ww.4": {
+   "datei": "src/lib/ketten/repository.js",
+   "funktion": "KETTEN_DEFINITIONEN · baustellenende",
+   "schirm": "Projekte › Akte",
+   "route": "/projekte",
+   "komponente": "src/modules/projekte/components/AkteAnsicht.jsx",
+   "rollen": "Projektmanager, Leitung",
+   "modul": "Wechselwirkung I073 · I053"
+  },
+  "ww.5": {
+   "datei": "src/lib/ketten/repository.js",
+   "funktion": "KETTEN_DEFINITIONEN · aufnahme ⟷ neueinstellung",
+   "schirm": "Verwaltung › Dokumente & Scheine",
+   "route": "/dokumente",
+   "komponente": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "rollen": "Verwaltung",
+   "modul": "Wechselwirkung I073 · I054"
+  },
+  "ww.6": {
+   "datei": "src/lib/ketten/repository.js",
+   "funktion": "KETTEN_DEFINITIONEN · audit_probe",
+   "schirm": "Projekte › Akte",
+   "route": "/projekte",
+   "komponente": "src/modules/projekte/components/AkteAnsicht.jsx",
+   "rollen": "Projektmanager, Leitung",
+   "modul": "Wechselwirkung I073 · I055"
+  },
+  "ww.7": {
+   "datei": "src/lib/ketten/erneuerung.js",
+   "funktion": "erneuerung_nachweis ⟷ nachweis_ablauf",
+   "schirm": "Lage › Ketten · Vorschläge",
+   "route": "/lage",
+   "komponente": "src/modules/ketten/components/ErneuerungVorschlaege.jsx",
+   "rollen": "Einsatzleitung, Verwaltung, Fuhrpark, Material",
+   "modul": "Wechselwirkung I073 · I056"
+  },
+  "ww.8": {
+   "datei": "src/lib/ketten/erneuerung.js",
+   "funktion": "erneuerung_tuev ⟷ fahrzeug",
+   "schirm": "Lage › Ketten · Vorschläge",
+   "route": "/lage",
+   "komponente": "src/modules/ketten/components/ErneuerungVorschlaege.jsx",
+   "rollen": "Einsatzleitung, Verwaltung, Fuhrpark, Material",
+   "modul": "Wechselwirkung I073 · I057"
+  },
+  "ww.9": {
+   "datei": "src/lib/ketten/erneuerung.js",
+   "funktion": "erneuerung_fuehrerschein ⟷ fuehrerschein_kontrolle",
+   "schirm": "Lage › Ketten · Vorschläge",
+   "route": "/lage",
+   "komponente": "src/modules/ketten/components/ErneuerungVorschlaege.jsx",
+   "rollen": "Einsatzleitung, Verwaltung, Fuhrpark, Material",
+   "modul": "Wechselwirkung I073 · I058"
+  },
+  "ww.10": {
+   "datei": "src/lib/ketten/erneuerung.js",
+   "funktion": "erneuerung_material ⟷ material_qr / material_verlust",
+   "schirm": "Lage › Ketten · Vorschläge",
+   "route": "/lage",
+   "komponente": "src/modules/ketten/components/ErneuerungVorschlaege.jsx",
+   "rollen": "Einsatzleitung, Verwaltung, Fuhrpark, Material",
+   "modul": "Wechselwirkung I073 · I059"
+  },
+  "ww.11": {
+   "datei": "src/lib/zwilling/ablaufNetz.js",
+   "funktion": "Netz-Motor · Vorschläge (netz-vorschlaege)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I077"
+  },
+  "ww.12": {
+   "datei": "src/modules/tagesbericht/zwillingEskalation.js",
+   "funktion": "Eskalationskette (zwilling:*_1204)",
+   "schirm": "Digitaler Zwilling › Eskalation & Verantwortung",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I075 · I107"
+  },
+  "ww.13": {
+   "datei": "src/modules/zwillingRegler/q2rest/engpassFuehrt.js",
+   "funktion": "fuehrendesGlied",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I013 · Z9"
+  },
+  "ww.14": {
+   "datei": "src/lib/impakt.js",
+   "funktion": "schichtAenderungsImpakt",
+   "schirm": "Wochenplan",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Einsatzleitung, Leitung",
+   "modul": "Wechselwirkung I160 · P12"
+  },
+  "ww.15": {
+   "datei": "src/lib/ketten/abwesenheit.js",
+   "funktion": "Kette abwesenheit · plan_ersetzen …",
+   "schirm": "Abwesenheiten",
+   "route": "/abwesenheiten",
+   "komponente": null,
+   "rollen": "Einsatzleitung, Geschäftsführung",
+   "modul": "Wechselwirkung I163"
+  },
+  "ww.16": {
+   "datei": "src/modules/zwillingRegler/q2/chatProblem.js",
+   "funktion": "problemGemeldetQuelle",
+   "schirm": "Lage",
+   "route": "/lage",
+   "komponente": null,
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I166 · Z3"
+  },
+  "ww.17": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "BEDINGUNGEN · einweisung",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I170"
+  },
+  "ww.18": {
+   "datei": "src/modules/bautagebuch",
+   "funktion": "im Konzept (K Kap. 6), Weg zum Projekt noch nicht programmiert",
+   "schirm": "Projekte › Akte",
+   "route": "/projekte",
+   "komponente": "src/modules/projekte/components/AkteAnsicht.jsx",
+   "rollen": "Projektmanager, Leitung",
+   "modul": "Wechselwirkung I171"
+  },
+  "ww.19": {
+   "datei": "src/modules/koordination",
+   "funktion": "im Konzept (K Kap. 6)",
+   "schirm": "Koordination",
+   "route": "/koord",
+   "komponente": null,
+   "rollen": "Teamleiter",
+   "modul": "Wechselwirkung I172"
+  },
+  "ww.20": {
+   "datei": "src/modules/zwillingZustand/conceptLvWaechter1214.js",
+   "funktion": "conceptLvWaechterAn · lv_alarm",
+   "schirm": "Projekte › Akte",
+   "route": "/projekte",
+   "komponente": "src/modules/projekte/components/AkteAnsicht.jsx",
+   "rollen": "Projektmanager, Leitung",
+   "modul": "Wechselwirkung I174 · L14"
+  },
+  "ww.21": {
+   "datei": "src/lib/lv/lnAbrufTabelle.js",
+   "funktion": "LN-Abruf-Tabelle",
+   "schirm": "Projekte › Akte",
+   "route": "/projekte",
+   "komponente": "src/modules/projekte/components/AkteAnsicht.jsx",
+   "rollen": "Projektmanager, Leitung",
+   "modul": "Wechselwirkung I174"
+  },
+  "ww.22": {
+   "datei": "src/modules/projektierung",
+   "funktion": "SiPla lesen · besetzungVorschlag",
+   "schirm": "Wochenplan",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Einsatzleitung, Leitung",
+   "modul": "Wechselwirkung I175"
+  },
+  "ww.23": {
+   "datei": "src/modules/kraftstoff/plausibilitaet.js",
+   "funktion": "Plausibilität · lexofficeVorschau (nie automatisch)",
+   "schirm": "Kraftstoff › Belege",
+   "route": "/fuel",
+   "komponente": null,
+   "rollen": "Kraftstoff",
+   "modul": "Wechselwirkung I176 · I119"
+  },
+  "ww.24": {
+   "datei": "src/modules/zwillingRegler/q3/mitziehen.js",
+   "funktion": "mitziehen (fuhrparkMit)",
+   "schirm": "Fuhrpark › Ereignisse",
+   "route": "/fzereignis",
+   "komponente": null,
+   "rollen": "Fuhrpark",
+   "modul": "Wechselwirkung I177"
+  },
+  "ww.25": {
+   "datei": "src/modules/zwillingRegler/q3/mitziehen.js",
+   "funktion": "mitziehen · Material",
+   "schirm": "Material",
+   "route": "/material",
+   "komponente": null,
+   "rollen": "Materialwirtschaft",
+   "modul": "Wechselwirkung I178"
+  },
+  "ww.26": {
+   "datei": "src/modules/zwillingRegler/q3/mitziehen.js",
+   "funktion": "mitziehen · Unterkunft",
+   "schirm": "Unterkunft",
+   "route": "/unterkunft",
+   "komponente": null,
+   "rollen": "Unterkunft",
+   "modul": "Wechselwirkung I179"
+  },
+  "ww.27": {
+   "datei": "src/lib/ketten/aufnahme.js",
+   "funktion": "Kette aufnahme",
+   "schirm": "Verwaltung › Dokumente & Scheine",
+   "route": "/dokumente",
+   "komponente": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "rollen": "Verwaltung",
+   "modul": "Wechselwirkung I180"
+  },
+  "ww.28": {
+   "datei": "src/modules/datencenter",
+   "funktion": "Zuordnung an das Objekt",
+   "schirm": "Datencenter",
+   "route": "/datencenter",
+   "komponente": null,
+   "rollen": "Verwaltung, Administrator",
+   "modul": "Wechselwirkung I181"
+  },
+  "ww.29": {
+   "datei": "src/modules/audit",
+   "funktion": "im Konzept (K Kap. 6), Messung der Wirksamkeit noch nicht programmiert",
+   "schirm": "QM › Abweichungen",
+   "route": "/abweichungen",
+   "komponente": null,
+   "rollen": "Qualitätsmanagement",
+   "modul": "Wechselwirkung I182"
+  },
+  "ww.30": {
+   "datei": "src/lib/erfahrung/lesen.js",
+   "funktion": "erfahrungsQuellenLesen (von Machbarkeit und Ketten nicht gelesen)",
+   "schirm": "Projekte › Akte",
+   "route": "/projekte",
+   "komponente": "src/modules/projekte/components/AkteAnsicht.jsx",
+   "rollen": "Projektmanager, Leitung",
+   "modul": "Wechselwirkung I143"
+  },
+  "ww.31": {
+   "datei": "src/lib/planungsAssistent.js",
+   "funktion": "im Konzept (K Kap. 7)",
+   "schirm": "Wochenplan",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Einsatzleitung, Leitung",
+   "modul": "Wechselwirkung I145"
+  },
+  "ww.32": {
+   "datei": "src/modules/ln/postfachRadar.js",
+   "funktion": "Postfach-Radar · LN-Prüfscore",
+   "schirm": "LN › Postfach",
+   "route": "/ln",
+   "komponente": null,
+   "rollen": "LN-Management",
+   "modul": "Wechselwirkung I148 · E140"
+  },
+  "ww.33": {
+   "datei": "src/modules/zwillingZustand/assistenten.js",
+   "funktion": "assistentAbgleichen (Nachführen noch nicht programmiert)",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I150"
+  },
+  "ww.34": {
+   "datei": "src/modules/autopilotPlanung/AutopilotPlanKarte.jsx",
+   "funktion": "autopilot_planung_heute",
+   "schirm": "Wochenplan",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Einsatzleitung, Leitung",
+   "modul": "Wechselwirkung P14 · E218"
+  },
+  "ww.35": {
+   "datei": "src/lib/assistent/dauerauftraege.js",
+   "funktion": "DAUER_STAENDE · wartet auf Ja",
+   "schirm": "Josan-Assistent",
+   "route": "/assistent",
+   "komponente": null,
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I117"
+  },
+  "ww.36": {
+   "datei": "src/modules/ln",
+   "funktion": "im Inventar genannt (S §F), im Code nicht gefunden",
+   "schirm": "LN › Postfach",
+   "route": "/ln",
+   "komponente": null,
+   "rollen": "LN-Management",
+   "modul": "Wechselwirkung I118"
+  },
+  "ww.37": {
+   "datei": "src/lib/assistent/staffelstab.js",
+   "funktion": "relaisId · RELAIS_TYP",
+   "schirm": "Lage",
+   "route": "/lage",
+   "komponente": null,
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I103"
+  },
+  "ww.38": {
+   "datei": "src/lib/zustaendigkeit.js",
+   "funktion": "PROZESSE · ROLLEN",
+   "schirm": "Josan-Assistent",
+   "route": "/assistent",
+   "komponente": null,
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I104"
+  },
+  "ww.39": {
+   "datei": "src/lib/entscheidungen.js",
+   "funktion": "Entscheidungs-File (getrennt von den drei anderen)",
+   "schirm": "Lage › Kompass",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "jedes Büro-Profil",
+   "modul": "Wechselwirkung I102"
+  },
+  "ww.40": {
+   "datei": "src/modules/smart/bandSieben.js",
+   "funktion": "Band (getrennt)",
+   "schirm": "Lage",
+   "route": "/lage",
+   "komponente": null,
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I102"
+  },
+  "ww.41": {
+   "datei": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "funktion": "tagesbericht_mein_zwilling_lesen",
+   "schirm": "Mein digitaler Zwilling",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/tagesbericht/components/MeinZwilling.jsx",
+   "rollen": "jedes Büro-Profil",
+   "modul": "Wechselwirkung I102 · E164"
+  },
+  "ww.42": {
+   "datei": "src/lib/zwilling/ablaufNetz.js",
+   "funktion": "Träger am Tag (tagesbericht_traeger_am)",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx → AblaufVerwaltung.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I102"
+  },
+  "ww.43": {
+   "datei": "src/modules/zwillingRegler/leitstand/kette.js",
+   "funktion": "sollBewertung · q2/hauptursache.js#hauptursache (ReglerF2b « enger möglich »)",
+   "schirm": "Zwilling-Steuerung › Ziele",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I020"
+  },
+  "ww.44": {
+   "datei": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "funktion": "Soll · Rang 1 Leitung",
+   "schirm": "Zwilling-Steuerung › Ziele",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I030"
+  },
+  "ww.45": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "Soll-Herkunft · Vertrag",
+   "schirm": "Zwilling-Steuerung › Ziele",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I031"
+  },
+  "ww.46": {
+   "datei": "src/modules/zwillingRegler/stundenKette.js",
+   "funktion": "Soll-Herkunft · aus Fristen",
+   "schirm": "Zwilling-Steuerung › Ziele",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I032"
+  },
+  "ww.47": {
+   "datei": "src/modules/zwillingZustand/ausfall.js",
+   "funktion": "ausfaelleAusAbgleich",
+   "schirm": "Wochenplan › Ersatz vorbereiten",
+   "route": "/plan",
+   "komponente": "src/modules/ketten/components/ErsatzKetteHost.jsx",
+   "rollen": "Einsatzleitung",
+   "modul": "Wechselwirkung I010"
+  },
+  "ww.48": {
+   "datei": "src/modules/zwillingZustand/n3Emittenten1213.js",
+   "funktion": "Ereignis „Nachweis läuft ab“",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I009"
+  },
+  "ww.49": {
+   "datei": "src/modules/zwillingRegler/messung",
+   "funktion": "im Konzept (K Kap. 14)",
+   "schirm": "Zwilling-Steuerung › Ziele",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I115 · E263"
+  },
+  "ww.50": {
+   "datei": "src/lib/zwilling/ablaufNetz.js",
+   "funktion": "Ablauf der Schicht",
+   "schirm": "Wochenplan",
+   "route": "/plan",
+   "komponente": "src/legacy/App.jsx (Wochenplan)",
+   "rollen": "Einsatzleitung, Leitung",
+   "modul": "Wechselwirkung I130"
+  },
+  "ww.51": {
+   "datei": "src/lib/impakt.js",
+   "funktion": "abwesenheitsImpakt",
+   "schirm": "Abwesenheiten",
+   "route": "/abwesenheiten",
+   "komponente": null,
+   "rollen": "Einsatzleitung, Geschäftsführung",
+   "modul": "Wechselwirkung I167"
+  },
+  "ww.52": {
+   "datei": "src/modules/fahrgemeinschaft",
+   "funktion": "Gruppe neu bilden",
+   "schirm": "Fahrgemeinschaft",
+   "route": "/fahrgemeinschaft",
+   "komponente": null,
+   "rollen": "Fahrgemeinschaft",
+   "modul": "Wechselwirkung I169"
+  },
+  "ww.53": {
+   "datei": "src/modules/ln/zeitbefundLn1214.js",
+   "funktion": "LN-Vorbereitung",
+   "schirm": "LN › Postfach",
+   "route": "/ln",
+   "komponente": null,
+   "rollen": "LN-Management",
+   "modul": "Wechselwirkung I173"
+  },
+  "ww.54": {
+   "datei": "src/lib/erfahrung/lehren.js",
+   "funktion": "Lehren",
+   "schirm": "Projekte › Akte",
+   "route": "/projekte",
+   "komponente": "src/modules/projekte/components/AkteAnsicht.jsx",
+   "rollen": "Projektmanager, Leitung",
+   "modul": "Wechselwirkung I183 · I053"
+  },
+  "ww.55": {
+   "datei": "src/modules/zwillingRegler/q1Konzept/FristDurchspielen.jsx",
+   "funktion": "Frist durchspielen",
+   "schirm": "Zwilling-Steuerung › Ziele",
+   "route": "/zwilling_regler",
+   "komponente": "src/modules/zwillingRegler/etape7/ReglerSeite.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I036 · I122"
+  },
+  "ww.56": {
+   "datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+   "funktion": "Verteilregel 9",
+   "schirm": "Lage",
+   "route": "/lage",
+   "komponente": null,
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I099"
+  },
+  "ww.57": {
+   "datei": "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+   "funktion": "Verteilregel 10",
+   "schirm": "Lage",
+   "route": "/lage",
+   "komponente": null,
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I100"
+  },
+  "ww.1002": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0002 · q1Konzept.js:179",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0002"
+  },
+  "ww.1003": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0003 · stundenKette.js:169",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0003"
+  },
+  "ww.1006": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0006 · q1Konzept.js:154",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0006"
+  },
+  "ww.1008": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0008 · stundenKette.js:135",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0008"
+  },
+  "ww.1014": {
+   "datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+   "funktion": "I-0014 · K ch. 2",
+   "schirm": "Lage › Leitstand › Regelkreis schließt die Lücke",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0014"
+  },
+  "ww.1021": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0021 · wahrheit.js:169",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0021"
+  },
+  "ww.1049": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0049 · q1Konzept.js:42/99",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0049"
+  },
+  "ww.1053": {
+   "datei": "src/modules/zwillingRegler/vertretungVorschlag.js",
+   "funktion": "I-0053 · K §16 05:43 ; P §9",
+   "schirm": "Mein digitaler Zwilling › Verteilung › Vertretung",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0053"
+  },
+  "ww.1061": {
+   "datei": "src/lib/zwilling/signalRegister.js",
+   "funktion": "I-0061 · fristenWirken.js:131 ; stundenKette.js:277",
+   "schirm": "Digitaler Zwilling › Signale",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Signale.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0061"
+  },
+  "ww.1066": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0066 · K ch. 13",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0066"
+  },
+  "ww.1067": {
+   "datei": "src/lib/roles.js",
+   "funktion": "I-0067 · K ch. 13",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I-0067"
+  },
+  "ww.1068": {
+   "datei": "src/lib/roles.js",
+   "funktion": "I-0068 · K ch. 13",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I-0068"
+  },
+  "ww.1070": {
+   "datei": "src/lib/roles.js",
+   "funktion": "I-0070 · K ch. 13 ; Regel 8",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I-0070"
+  },
+  "ww.1072": {
+   "datei": "src/lib/roles.js",
+   "funktion": "I-0072 · reglerReste.js",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I-0072"
+  },
+  "ww.1073": {
+   "datei": "src/lib/roles.js",
+   "funktion": "I-0073 · reglerReste.js",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I-0073"
+  },
+  "ww.1077": {
+   "datei": "src/modules/tagesbericht/traegerAm.js",
+   "funktion": "I-0077 · n3Emittenten1213.js",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Vertretungsplan.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0077"
+  },
+  "ww.1078": {
+   "datei": "src/modules/tagesbericht/traegerAm.js",
+   "funktion": "I-0078 · n3Emittenten1213.js",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null,
+   "modul": "Wechselwirkung I-0078"
+  },
+  "ww.1079": {
+   "datei": "src/lib/zwilling/katalogModelle-1204.gen.json",
+   "funktion": "I-0079 · VerwaltungBereich.jsx:70",
+   "schirm": "Digitaler Zwilling › Entscheidungen & Abläufe",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0079"
+  },
+  "ww.1081": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0081 · migr. 20261213640400",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0081"
+  },
+  "ww.1082": {
+   "datei": "src/lib/zwilling/signalRegister.js",
+   "funktion": "I-0082 · fristenWirken.js:177",
+   "schirm": "Digitaler Zwilling › Signale",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Signale.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0082"
+  },
+  "ww.1089": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0089 · beobachter.js",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0089"
+  },
+  "ww.1091": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0091 · lvBeobachter.js",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0091"
+  },
+  "ww.1093": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0093 · lvBeobachter.js:18 ; beobachter.js:18",
+   "schirm": "Lage › Leitstand › Verlust je Glied",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0093"
+  },
+  "ww.1099": {
+   "datei": "docs/ZWILLING-1213/KATALOG-1213.json",
+   "funktion": "I-0099 · regelschleife.js",
+   "schirm": "Mein digitaler Zwilling › Verteilung nach Katalog",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0099"
+  },
+  "ww.1116": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0116 · q1Konzept.js:42",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0116"
+  },
+  "ww.1117": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0117 · wirkung.js",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0117"
+  },
+  "ww.1118": {
+   "datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+   "funktion": "I-0118 · stundenEinmal.js",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0118"
+  },
+  "ww.1128": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0128 · bandHandeln.js",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0128"
+  },
+  "ww.1140": {
+   "datei": "src/lib/zwilling/signalRegister.js",
+   "funktion": "I-0140 · abwesenheit.js",
+   "schirm": "Digitaler Zwilling › Signale",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Signale.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0140"
+  },
+  "ww.1145": {
+   "datei": "src/lib/ketten/erneuerung.js",
+   "funktion": "I-0145 · erneuerung.js",
+   "schirm": "Lage › Ketten · Vorschläge bei Fristablauf",
+   "route": "/lage",
+   "komponente": "src/modules/ketten/components/ErneuerungVorschlaege.jsx",
+   "rollen": "Einsatzleitung, Verwaltung, Fuhrpark, Material",
+   "modul": "Wechselwirkung I-0145"
+  },
+  "ww.1146": {
+   "datei": "src/lib/zwilling/signalRegister.js",
+   "funktion": "I-0146 · erneuerung.js",
+   "schirm": "Digitaler Zwilling › Signale",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Signale.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0146"
+  },
+  "ww.1147": {
+   "datei": "src/lib/zwilling/signalRegister.js",
+   "funktion": "I-0147 · neuerAuftrag.js",
+   "schirm": "Digitaler Zwilling › Signale",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Signale.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0147"
+  },
+  "ww.1149": {
+   "datei": "src/modules/zwillingRegler/leitstand/ausnahmen.js",
+   "funktion": "I-0149 · aufnahme.js",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0149"
+  },
+  "ww.1160": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0160 · verdrahtungKern.js:185",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null,
+   "modul": "Wechselwirkung I-0160"
+  },
+  "ww.1172": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "I-0172 · drahtVorschlaege.js:345",
+   "schirm": "Digitaler Zwilling › Stamm › Aufgaben",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0172"
+  },
+  "ww.1179": {
+   "datei": "src/modules/verwaltung/autopilot/sicherheit.js",
+   "funktion": "I-0179 · netzVorschlaege.js",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "rollen": "Geschäftsführung",
+   "modul": "Wechselwirkung I-0179"
+  },
+  "ww.1193": {
+   "datei": "src/modules/verwaltung/autopilot/sicherheit.js",
+   "funktion": "I-0193 · 20261201001000",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "rollen": "Geschäftsführung",
+   "modul": "Wechselwirkung I-0193"
+  },
+  "ww.1205": {
+   "datei": "src/modules/verwaltung/autopilot/sicherheit.js",
+   "funktion": "I-0205 · 20261128900300 ⑥⑦",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "rollen": "Geschäftsführung",
+   "modul": "Wechselwirkung I-0205"
+  },
+  "ww.1207": {
+   "datei": "src/modules/verwaltung/autopilot/sicherheit.js",
+   "funktion": "I-0207 · 20261201002000",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "rollen": "Geschäftsführung",
+   "modul": "Wechselwirkung I-0207"
+  },
+  "ww.1221": {
+   "datei": "src/modules/zwillingRegler/q1Konzept/regelschleife.js",
+   "funktion": "I-0221 · 20261213730600",
+   "schirm": "Lage › Leitstand › Regelkreis schließt die Lücke",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0221"
+  },
+  "ww.1222": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0222 · listen.json#rattachement ; P §5",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0222"
+  },
+  "ww.1227": {
+   "datei": "src/lib/roles.js",
+   "funktion": "I-0227 · mig 20261213030000:~225",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I-0227"
+  },
+  "ww.1228": {
+   "datei": "src/modules/verwaltung/autopilot/sicherheit.js",
+   "funktion": "I-0228 · zwilling_zeile_profile:157",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "rollen": "Geschäftsführung",
+   "modul": "Wechselwirkung I-0228"
+  },
+  "ww.1229": {
+   "datei": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx",
+   "funktion": "I-0229 · betroffene_person",
+   "schirm": "Mitarbeiter-App › Heute (Tab „heute“, src/legacy/App.jsx)",
+   "route": null,
+   "komponente": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx",
+   "rollen": "Mitarbeiter",
+   "modul": "Wechselwirkung I-0229"
+  },
+  "ww.1233": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0233 · mig 20261213170000",
+   "schirm": "Lage › Leitstand › Bedingungen",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0233"
+  },
+  "ww.1238": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0238 · laden.js",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0238"
+  },
+  "ww.1241": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0241 · K ch. 10",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null,
+   "modul": "Wechselwirkung I-0241"
+  },
+  "ww.1252": {
+   "datei": "src/modules/verwaltung/autopilot/sicherheit.js",
+   "funktion": "I-0252 · K ch. 10, 11",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "rollen": "Geschäftsführung",
+   "modul": "Wechselwirkung I-0252"
+  },
+  "ww.1253": {
+   "datei": "src/lib/zwilling/netzBasis.js",
+   "funktion": "I-0253 · K ch. 11",
+   "schirm": "Digitaler Zwilling › Stamm › Aufgaben",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/TagesberichteTeam.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0253"
+  },
+  "ww.1256": {
+   "datei": "src/lib/roles.js",
+   "funktion": "I-0256 · zwilling_verteilung ; Regel 11",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I-0256"
+  },
+  "ww.1278": {
+   "datei": "src/modules/zwillingRegler/vertretungVorschlag.js",
+   "funktion": "I-0278 · q6/Einstellen.jsx",
+   "schirm": "Mein digitaler Zwilling › Verteilung › Vertretung",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0278"
+  },
+  "ww.1284": {
+   "datei": "src/modules/verwaltung/autopilot/sicherheit.js",
+   "funktion": "I-0284 · K ch. 14",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "rollen": "Geschäftsführung",
+   "modul": "Wechselwirkung I-0284"
+  },
+  "ww.1296": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0296 · S §F",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0296"
+  },
+  "ww.1298": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0298 · zustand.js ; RPC zwilling_fakten_melden",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0298"
+  },
+  "ww.1299": {
+   "datei": "src/modules/zwillingRegler/vertretungVorschlag.js",
+   "funktion": "I-0299 · entscheidungen.js:1410",
+   "schirm": "Mein digitaler Zwilling › Verteilung › Vertretung",
+   "route": "/mein_zwilling",
+   "komponente": "src/modules/zwillingRegler/components/VerteilungRegler.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0299"
+  },
+  "ww.1300": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0300 · inv. 6 B1",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0300"
+  },
+  "ww.1301": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0301 · inv. 6 B3",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0301"
+  },
+  "ww.1302": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0302 · inv. 6 B3",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0302"
+  },
+  "ww.1303": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0303 · inv. 6 B3",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0303"
+  },
+  "ww.1304": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0304 · inv. 6 B3",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0304"
+  },
+  "ww.1305": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0305 · inv. 6 B3",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0305"
+  },
+  "ww.1306": {
+   "datei": "src/lib/zwilling/signalRegister.js",
+   "funktion": "I-0306 · inv. 6 B3",
+   "schirm": "Digitaler Zwilling › Signale",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Signale.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0306"
+  },
+  "ww.1307": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0307 · inv. 6 B3",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0307"
+  },
+  "ww.1308": {
+   "datei": "src/lib/zwilling/signalRegister.js",
+   "funktion": "I-0308 · inv. 6 B3",
+   "schirm": "Digitaler Zwilling › Signale",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Signale.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0308"
+  },
+  "ww.1309": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0309 · inv. 6 B3",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0309"
+  },
+  "ww.1310": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0310 · inv. 6 B3",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0310"
+  },
+  "ww.1311": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0311 · inv. 6 B3",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0311"
+  },
+  "ww.1312": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0312 · inv. 6 B3",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0312"
+  },
+  "ww.1313": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0313 · inv. 6 B3",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0313"
+  },
+  "ww.1314": {
+   "datei": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "funktion": "I-0314 · inv. 6 B3",
+   "schirm": "Lage › Störung melden",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/conceptReste/StoerungMelden.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0314"
+  },
+  "ww.1317": {
+   "datei": "src/lib/planung/wochenVorschlag.js",
+   "funktion": "I-0317 · q3/abdeckung.js",
+   "schirm": "Wochenplan",
+   "route": "/plan",
+   "komponente": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
+   "rollen": null,
+   "modul": "Wechselwirkung I-0317"
+  },
+  "ww.1318": {
+   "datei": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js",
+   "funktion": "I-0318 · q3/nachziehen.js ; fuhrparkMit.js",
+   "schirm": "Modul-Band › fzliste",
+   "route": "/fzliste",
+   "komponente": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+   "rollen": "nach den Rechten der App",
+   "modul": "Wechselwirkung I-0318"
+  },
+  "ww.1319": {
+   "datei": "src/modules/fahrgemeinschaft/logic.js",
+   "funktion": "I-0319 · inv. 6 B4",
+   "schirm": "Fahrgemeinschaft",
+   "route": "/fahrgemeinschaft",
+   "komponente": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "rollen": null,
+   "modul": "Wechselwirkung I-0319"
+  },
+  "ww.1331": {
+   "datei": "src/lib/assistent/wissen/stellen.js",
+   "funktion": "I-0331 · gruppe-zwilling-kette.js",
+   "schirm": "Josan-Assistent",
+   "route": "/assistent",
+   "komponente": null,
+   "rollen": null,
+   "modul": "Wechselwirkung I-0331"
+  },
+  "ww.1339": {
+   "datei": "src/lib/roles.js",
+   "funktion": "I-0339 · zwilling_ablauf_kontrolle",
+   "schirm": "Lage › Mein Regelkreis",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/etape4/ProfilRegelkreis.jsx",
+   "rollen": "jedes Profil",
+   "modul": "Wechselwirkung I-0339"
+  },
+  "ww.1342": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0342 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0342"
+  },
+  "ww.1343": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0343 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0343"
+  },
+  "ww.1346": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0346 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null,
+   "modul": "Wechselwirkung I-0346"
+  },
+  "ww.1348": {
+   "datei": "src/modules/verwaltung/autopilot/sicherheit.js",
+   "funktion": "I-0348 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx",
+   "rollen": "Geschäftsführung",
+   "modul": "Wechselwirkung I-0348"
+  },
+  "ww.1349": {
+   "datei": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx",
+   "funktion": "I-0349 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Mitarbeiter-App › Heute (Tab „heute“, src/legacy/App.jsx)",
+   "route": null,
+   "komponente": "src/modules/zwillingRegler/raccord7/MaZwilling.jsx",
+   "rollen": "Mitarbeiter",
+   "modul": "Wechselwirkung I-0349"
+  },
+  "ww.1352": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0352 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0352"
+  },
+  "ww.1353": {
+   "datei": "src/lib/zwilling/signalRegister.js",
+   "funktion": "I-0353 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Digitaler Zwilling › Signale",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Signale.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0353"
+  },
+  "ww.1354": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0354 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0354"
+  },
+  "ww.1355": {
+   "datei": "src/modules/tagesbericht/traegerAm.js",
+   "funktion": "I-0355 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Vertretungsplan.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0355"
+  },
+  "ww.1356": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0356 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0356"
+  },
+  "ww.1361": {
+   "datei": "src/lib/ketten/aufnahme.js",
+   "funktion": "I-0361 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Verwaltung › Dokumente & Scheine · „Aufnahme starten“",
+   "route": "/dokumente",
+   "komponente": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+   "rollen": "Verwaltung",
+   "modul": "Wechselwirkung I-0361"
+  },
+  "ww.1364": {
+   "datei": "src/modules/zwillingRegler/verhalten/materialZwilling.js",
+   "funktion": "I-0364 · K ch. 6 ; inv. 5 I160–I183",
+   "schirm": "Modul-Band › material",
+   "route": "/material",
+   "komponente": "src/modules/material/components/MaterialModulKopf.jsx",
+   "rollen": "nach den Rechten der App",
+   "modul": "Wechselwirkung I-0364"
+  },
+  "ww.1565": {
+   "datei": "src/modules/tagesbericht/traegerAm.js",
+   "funktion": "I-0565 · netzKern.gen.json#register",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Vertretungsplan.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0565"
+  },
+  "ww.1604": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0604 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0604"
+  },
+  "ww.1607": {
+   "datei": "src/modules/tagesbericht/traegerAm.js",
+   "funktion": "I-0607 · katalogModelle-1204.gen.json",
+   "schirm": "Digitaler Zwilling › Stamm › Funktionen",
+   "route": "/tagesberichte_team",
+   "komponente": "src/modules/tagesbericht/components/Vertretungsplan.jsx",
+   "rollen": "Leitung",
+   "modul": "Wechselwirkung I-0607"
+  },
+  "ww.1612": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0612 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0612"
+  },
+  "ww.1616": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0616 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0616"
+  },
+  "ww.1618": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0618 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0618"
+  },
+  "ww.1620": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0620 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0620"
+  },
+  "ww.1634": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0634 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0634"
+  },
+  "ww.1648": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0648 · P §5 ; listen.json#rattachement",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null,
+   "modul": "Wechselwirkung I-0648"
+  },
+  "ww.1650": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0650 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0650"
+  },
+  "ww.1660": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0660 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0660"
+  },
+  "ww.1662": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0662 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0662"
+  },
+  "ww.1664": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0664 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0664"
+  },
+  "ww.1670": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0670 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0670"
+  },
+  "ww.1672": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0672 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0672"
+  },
+  "ww.1674": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0674 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0674"
+  },
+  "ww.1678": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0678 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0678"
+  },
+  "ww.1680": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0680 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0680"
+  },
+  "ww.1700": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0700 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0700"
+  },
+  "ww.1704": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0704 · P §5 ; listen.json#rattachement",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null,
+   "modul": "Wechselwirkung I-0704"
+  },
+  "ww.1706": {
+   "datei": "src/modules/zwillingRegler/kettePremium/wahrheit.js",
+   "funktion": "I-0706 · P §5 ; listen.json#rattachement",
+   "schirm": "Lage › Leitstand",
+   "route": "/lage",
+   "komponente": "src/modules/zwillingRegler/leitstand/Leitstand.jsx",
+   "rollen": "Geschäftsführung, Administrator",
+   "modul": "Wechselwirkung I-0706"
+  },
+  "ww.58": {
+   "datei": "src/lib/entscheidungen.js · src/lib/zwilling/ablaufNetz.js",
+   "funktion": "im Konzept: ein einziger Verteilmotor (noch nicht programmiert)",
+   "schirm": null,
+   "route": null,
+   "komponente": null,
+   "rollen": null
+  }
+ }
+}

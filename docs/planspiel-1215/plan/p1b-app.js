@@ -1,0 +1,180 @@
+// ============================================================
+//  PLANSPIEL 1215 — LE RENDU « DANS L'APP » (window.PL_APP présent). Hors app : rien (la maquette reste telle quelle).
+//  Règle de sécurité (REPRISE, 15.12., « la Chefin ne doit plus jamais voir un chiffre faux ») : dans l'app, la ville ne
+//  montre QUE ce que les lecteurs de l'app ont lu (window.PL_APP.lesen : O1 Abläufe, O2 Signale, O3 Regelkreis,
+//  O4 Was wäre wenn, O8 Was läuft ; window.PL_APP.fiche(id) : O7). Tout chiffre ou attribution qui ne vient d'aucun
+//  lecteur s'affiche « nicht gelesen ». Le dessin (la forme validée) ne change pas.
+// ============================================================
+(() => {
+  const PL = window.PL;
+  const APP = () => window.PL_APP || null;
+  const NG = "nicht gelesen";
+  // ---------- les mots de la ville (O11, REPRISE 16.12.) ----------
+  // Dans l'app, la ville parle comme la maquette validée : ni « Soll », ni « Glied », ni « Regelkreis », « Engpass », « Lücke »,
+  // « Totzeit », « Quelle », « Median », « Beobachter » ; et jamais un identifiant (clé, RPC, fichier) : il disparaît, et un
+  // texte qui n'était qu'identifiant devient « nicht gelesen ». Appliqué à CHAQUE texte peint dans la ville (observateur plus bas).
+  const VOKAB = [[/\b[Dd]er Engpass\b/g, "die knappste Stelle"], [/\b[Dd]en Engpass\b/g, "die knappste Stelle"], [/\b[Dd]em Engpass\b/g, "der knappsten Stelle"], [/\b[Dd]es Engpasses\b/g, "der knappsten Stelle"],
+    [/\b[Ee]in Engpass\b/g, "eine knappe Stelle"], [/\b[Ee]inen Engpass\b/g, "eine knappe Stelle"], [/\b[Ee]inem Engpass\b/g, "einer knappen Stelle"],
+    [/\b([Dd])as Glied\b/g, "$1er Bahnhof"], [/\b([Jj])edes Glied\b/g, "$1eder Bahnhof"], [/\b([Ee])in Glied\b/g, "$1in Bahnhof"], [/\bBeobachtern?\b/g, "Zuschauer"],
+    [/Gesamt-Soll/g, "Gesamt-Ziel"], [/\bSoll-Ist\b/g, "Ziel und Ist"], [/\bSoll(?:s|es)?\b/g, "Ziel"], [/\bGliedern\b/g, "Bahnhöfen"], [/\bGlieder\b/g, "Bahnhöfe"], [/\bGlieds\b/g, "Bahnhofs"], [/\bGlied\b/g, "Bahnhof"],
+    [/\bRegelkreise[sn]?\b/g, "Kreisläufe"], [/\bRegelkreis(?:es)?\b/g, "Kreislauf"], [/\bEngpässe\b/g, "knappsten Stellen"], [/\bEngpass(?:es)?\b/g, "knappste Stelle"], [/\bLücken\b/g, "offene Stellen"], [/\bLücke\b/g, "offene Stelle"],
+    [/\bTotzeit(?:en)?\b/g, "Wartezeit"], [/\bQuellen\b/g, "Herkünfte"], [/\bQuelle\b/g, "Herkunft"], [/\bMedian\b/g, "Mittelwert"], [/\bBeobachter\b/g, "Zuschauer"]];
+  const CODE_RE = /\b[a-z]{3,}(?:\.[a-z0-9_]+)+(?::[\w#.*]+)?|\b[a-z]+[A-Z][A-Za-z0-9]*\b|[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b|\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\b[\w./-]+\.(?:jsx?|mjs|sql|json)\b/g;
+  const wortSauber = (t) => {
+    if (typeof t !== "string" || !t.trim()) return t;
+    let s = VOKAB.reduce((x, [re, w]) => x.replace(re, w), t);
+    if (CODE_RE.test(s)) { CODE_RE.lastIndex = 0; s = s.replace(CODE_RE, "").replace(/\(\s*\)/g, "").replace(/(\s*[·,;→›]\s*)+(?=[·,;→›]|$)/g, "").replace(/^\s*[·,;→›]\s*/, "").replace(/\s{2,}/g, " "); s = s.trim(); if (!/[A-Za-zÄÖÜäöüß]{2}/.test(s)) s = NG; }
+    CODE_RE.lastIndex = 0; return s;
+  };
+  function textSauber(el) {
+    if (!el) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement && n.parentElement.closest("style,script") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const l = []; while (w.nextNode()) l.push(w.currentNode);
+    l.forEach((n) => { const t = wortSauber(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; });
+  }
+  // l'observateur : tout ce qui est peint dans la ville de l'app (fiches, questions, visites, étiquettes, O5) passe par wortSauber
+  if (window.PL_APP && window.PL_WURZEL && typeof MutationObserver === "function") {
+    const W = window.PL_WURZEL;
+    const eins = (n) => { if (n.nodeType === 3) { const p = n.parentElement; if (p && p.closest("style,script")) return; const t = wortSauber(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } else if (n.nodeType === 1) textSauber(n); };
+    // seulement les nœuds touchés (ajoutés, ou texte changé) : pas de parcours de toute la ville à chaque survol
+    new MutationObserver((liste) => { for (const m of liste) { if (m.type === "characterData") eins(m.target); else m.addedNodes.forEach(eins); } }).observe(W, { subtree: true, childList: true, characterData: true });
+    textSauber(W);
+  }
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const txt = (x) => (x == null || x === "" ? NG : typeof x === "object" ? (x.text != null ? String(x.text) : NG) : String(x));
+  const kn = (t, data, k) => `<button class="pl-kn ${k || ""}" ${Object.entries(data).map(([a, v]) => `data-${a}="${esc(v)}"`).join(" ")}>${esc(t)}</button>`;
+  const dl = (z) => (z.length ? `<dl class="pl-dl">${z.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(txt(b))}</dd>`).join("")}</dl>` : "");
+  const leer = (t) => `<p class="pl-hinweis">${esc(t || "In der App: nicht gelesen.")}</p>`;
+  // ce qui manque : jamais un identifiant à l'écran (O11, REPRISE) — seulement les mots lisibles, sinon « nicht gelesen »
+  const quelleZeile = (r) => { const n = r && Array.isArray(r.nichtGemessen) ? r.nichtGemessen : []; if (!n.length) return ""; const w = [...new Set(n.map((x) => (typeof x === "string" ? x : x && (x.was || x.text || ""))).map((t) => wortSauber(String(t || ""))).filter((t) => t && t !== NG && /\s/.test(t)))]; return `<p class="pl-hinweis">${w.length ? `Nicht gelesen: ${esc(w.slice(0, 4).join(" · "))}${w.length > 4 ? " …" : ""}` : "Ein Teil davon: nicht gelesen."}</p>`; };
+  const zeile = (e, extra) => { const ziel = e && (e.ziel || e.element); const t = esc(txt(e && (e.text || e.titel || e.name))); const x = e && (e.extra || e.satz || e.grund); return ziel ? `<button class="pl-z" data-geh="${esc(ziel)}"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : ""}</button>` : `<div class="pl-z"><span>${t}</span>${x ? `<em>${esc(x)}</em>` : extra || ""}</div>`; };
+  const liste = (l) => (l && l.length ? `<div class="pl-liste">${l.map((e) => zeile(e)).join("")}</div>` : "");
+  // Un texte de la MAQUETTE (relevé, visite, étiquette) : ses quantités ne sont pas lues dans l'app → « nicht gelesen ».
+  // Restent : les numéros de structure (Bahnhof 3, Glied 3, Stufe 2, Schritt 2 von 5 d'une visite), les noms.
+  const MENGE = /(?:[~≈±+−-]\s*)?\d[\d.,]*\s*(?:%|Std\.?|Stunden|h\b|Fälle|Fall|Werktage?n?|Tage?n?|Wochen?|Schichten|Schicht|Abläufe|Ablauf|Schritte|Signale|Zeilen|Einstellungen|Personen|Mitarbeiter(?:innen)?|Hebel|Ziele|offen|Uhr|€|Euro|Belege|Fahrzeuge|Baustellen|Profile|Regeln|Drähte|Mal)\b|\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?|\b\d{1,2}:\d{2}\b/g;
+  // les mots de la maquette que l'app dit autrement (audit befund-profile, décision Lohn du 15.12.)
+  const WORTE = [[/nie gespielt und nie einstellbar/g, "hier nie gespielt und hier nicht eingestellt"], [/\bnie einstellbar\b/g, "hier nicht eingestellt"], [/rechnet ab · bleibt außen/g, "rechnet ab"],
+    [/\bSakra vor Ort\b/g, "SAKRA der Schicht"], [/gilt nie als erreicht/g, "wird in der App gemessen"], [/holt den Auftrag, zieht Bilanz/g, "Projekte und ihr Ziel"]];
+  const worte = (s) => (typeof s === "string" ? WORTE.reduce((t, [re, w]) => t.replace(re, w), s) : s);
+  // une phrase de l'Übungswelt (chiffres inventés) n'a rien à faire dans l'app
+  const ohneUebung = (s) => (typeof s === "string" ? s.replace(/([.!?])\s+/g, "$1\n").split("\n").filter((x) => !/Übungswelt|\(erfunden\)/.test(x)).join(" ") : s);
+  // les valeurs de la maquette qui diffèrent de la prod (audit) : la phrase qui en porte une est retirée ; tout retiré → NG
+  // un motif est une chaîne, ou { m, nicht } : « nicht » = ce qui ne doit PAS précéder (l'ancien lookbehind de tête, sorti par app-bauen :
+  //  pas de lookbehind dans le code livré, Safari iOS < 16.4 ne le compile pas — banc src/__tests__/hf-ios)
+  const VB = [...(window.PL_VERBOTEN || []), "Übungswelt", "\\(erfunden\\)"].map((x) => { const m = typeof x === "string" ? x : x && x.m; const nicht = (x && x.nicht) || []; try { return { re: new RegExp(m, "g"), nicht }; } catch { return null; } }).filter(Boolean);
+  const trifft = ({ re, nicht }, t) => { re.lastIndex = 0; let m; while ((m = re.exec(t))) { const vor = t.slice(0, m.index); if (!nicht.some((n) => vor.endsWith(n))) return true; if (!m[0]) re.lastIndex += 1; } return false; };
+  const verboten = (t) => VB.some((v) => trifft(v, String(t)));
+  const ohneVerboten = (s) => { if (typeof s !== "string" || !verboten(s)) return s; const r = s.replace(/([.!?:;])\s+/g, "$1\n").split(/\n+| · /).filter((x) => !verboten(x)).join(" ").trim(); return r && !verboten(r) ? r : NG; };
+  const ohneZahl = (s) => (typeof s === "string" ? ohneVerboten(worte(s)).replace(MENGE, NG) : s);
+  /** Un panneau rendu par la MAQUETTE (Einstellen, visites) : chaque nœud de texte sans quantité non lue ; `.pl-echt` = lu dans l'app. */
+  function textOhneZahl(el) {
+    if (!el || !APP()) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement && n.parentElement.closest(".pl-echt") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const l = []; while (w.nextNode()) l.push(w.currentNode);
+    l.forEach((n) => { const t = ohneZahl(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; });
+  }
+  const stOhneZahl = (st) => (st && typeof st === "object" ? { ...st, text: ohneZahl(st.text), titel: ohneZahl(st.titel), ...(st.ent ? { ent: { ...st.ent, satz: ohneZahl(st.ent.satz) } } : {}) } : st);
+  // les étiquettes de la carte : Bahnhof → l'Ist lu (O3) et le Ziel lu (Steuerung) ; ailleurs, aucune ligne chiffrée
+  function chip(id, o, I) {
+    const A = APP(); if (!A) return;
+    const m = /^g(\d)$/.exec(id);
+    if (m) {
+      const n = +m[1], rk = A.lesen && A.lesen.regelkreis, ist = rk && (rk.eintraege || []).find((e) => e.id === `rk.ist.glied.${n}`), w = A.werte || {};
+      const ziel = Object.prototype.hasOwnProperty.call(w, `soll.glied.${n}`) ? `Ziel ${String(w[`soll.glied.${n}`]).replace(".", ",")} %` : null;
+      I.zeilen = [[`Ist ${ist ? ist.wert : NG}`, ""], ...(ziel ? [[ziel, ""]] : [])];
+      if (n === 6) I.zeilen = [["Lohn · nur sichtbar", ""]];
+      return;
+    }
+    I.zeilen = (I.zeilen || []).filter((z) => !/\d/.test(String(z && z[0]))).map((z) => [ohneVerboten(worte(String(z[0]))), z[1]]).filter((z) => z[0] !== NG);
+    if (I.name) I.name = worte(I.name);
+    if (I.marke && I.marke.t && /\d/.test(I.marke.t) && !(o && o.art === "bahnhof")) I.marke = { b: "punkt" };
+  }
+
+  // ---------- la fiche (O7) ----------
+  // la fiche lue (O7), passée au crible : sans phrase d'Übungswelt, avec les mots de l'app
+  const sauber = (x) => (typeof x === "string" ? ohneVerboten(worte(ohneUebung(x))) : Array.isArray(x) ? x.map(sauber) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "ziel" || k === "id" || k === "element" || k === "ort" ? v : sauber(v)])) : x);
+  function fiche(id) { const A = APP(); if (!A || typeof A.fiche !== "function") return null; try { const f = A.fiche(id); return f ? sauber(f) : null; } catch { return null; } }
+  function wasIst(f) {
+    const w = (f.reiter && f.reiter.was) || {}, T = [];
+    T.push(`<p class="pl-satz">${esc(w.satz || NG)}</p>`);
+    if (w.schutz) T.push(`<p class="pl-schutz">${esc(w.schutz)}</p>`);
+    if (w.kreis) T.push(`<div class="pl-kreis app">${dl([["Ziel", w.kreis.ziel], ["Gemessen", w.kreis.gemessen], ...(w.kreis.abstand ? [["Abstand", w.kreis.abstand]] : []), ["Wer handelt", w.kreis.werHandelt]])}${w.kreis.schutz ? `<p class="pl-schutz">${esc(w.kreis.schutz)}</p>` : ""}</div>`);
+    if (w.heim && w.heim.ziel) T.push(`<p class="pl-ortim">Sein Haus steht im Viertel ${kn(w.heim.text || w.heim.ziel, { geh: w.heim.ziel }, "klein")}</p>`);
+    // les « fakten » du relevé de la maquette : un chiffre n'y est pas lu dans l'app → « nicht gelesen »
+    T.push(dl([["Stand", w.stand], ...((w.fakten || []).map(([a, b]) => [a, /\d/.test(String(b)) ? NG : b]))]));
+    // « Für die Technik » (fenêtres, clés, fichiers) : jamais dans l'app (O11 : aucun identifiant à l'écran)
+    T.push(quelleZeile(f));
+    return T.join("");
+  }
+  function passiert(f) {
+    const p = (f.reiter && f.reiter.passiert) || {}, T = [];
+    (p.abschnitte || []).forEach((a) => { T.push(`<h4 class="pl-h4">${esc(a.titel || "")}</h4>${liste(a.eintraege || [])}${a.hinweis ? leer(a.hinweis) : ""}`); });
+    (p.verbunden || []).forEach((g) => { T.push(`<h4 class="pl-h4">${esc(g.titel || "Verbunden")}</h4>${liste(g.eintraege || [])}`); });
+    if (!T.length) T.push(leer(p.hinweis || "Für dieses Element ist nichts weiter hinterlegt."));
+    T.push(quelleZeile(f));
+    return T.join("");
+  }
+  // « Was wäre, wenn? » : les entrées d'O4 (leviers de l'app, Probe des gestes) ; rien d'autre
+  function wennListe() {
+    const A = APP(), r = A && A.lesen && A.lesen.wasWaere;
+    if (!r) return leer();
+    const T = (r.eintraege || []).map((e) => `<div class="pl-sp-k"><b>${esc(e.titel || "")}</b>${e.satz ? `<p>${esc(e.satz)}</p>` : ""}${(e.zeilen || []).length ? `<div class="pl-liste">${e.zeilen.map((z) => `<div class="pl-z"><span>${esc(z.text || "")}</span>${z.vorher != null || z.nachher != null ? `<em>${esc(txt(z.vorher))} → ${esc(txt(z.nachher))}</em>` : ""}</div>`).join("")}</div>` : ""}${e.grau ? `<p class="pl-schutz">${esc(e.grau === true ? "Bleibt grau." : e.grau)}</p>` : ""}</div>`);
+    return (T.length ? T.join("") : leer("Für dein Profil: nichts gelesen.")) + quelleZeile(r);
+  }
+  /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
+  function blatt(id, reiter) {
+    const f = fiche(id);
+    if (!f) return { familie: "", name: (PL.info && PL.info(id) && PL.info(id).name) || id, kurz: "", pille: null, inhalt: leer(), keine: true };
+    const inhalt = reiter === "was" ? wasIst(f) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
+    return { familie: f.familie || "", name: f.name || id, kurz: f.kurz || "", pille: f.pille || null, lohn: !!f.lohn, inhalt };
+  }
+
+  // ---------- les questions (O8, O1, O2, O3) ----------
+  function laeuft() {
+    const A = APP(), r = A && A.lesen && A.lesen.laeuft;
+    if (!r) return ["Was läuft?", "Aus der App", leer()];
+    const E = r.eintraege || [], L = E.filter((e) => e.art === "laeuft"), S = r.stand || {};
+    const kopf = dl([["Läuft gerade", S.laeuft ?? S.laufend ?? (L.length || null)], ...(S.vorgaenge != null ? [["Vorgänge insgesamt", S.vorgaenge]] : [])]);
+    const zeilen = L.map((e) => `<div class="pl-z"><span>${esc(e.name || "Ablauf")}</span><em>${esc(e.fertig != null && e.gesamt != null ? `${e.fertig} von ${e.gesamt} Schritten` : NG)}</em></div>`).join("");
+    const zu = E.filter((e) => e.art === "zusehen").slice(0, 30).map((e) => `<div class="pl-z${/^Lohn/.test(e.titel || "") ? " lohn" : ""}"><span>${esc(e.name || "")} · ${esc(e.titel || "")}</span><em>${esc(e.text || e.stand || "")}</em></div>`).join("");
+    const G = A.lesen && A.lesen.geschichten, gm = G ? (G.eintraege || []).filter((g) => g.fuerMich).slice(0, 12) : [];
+    const gesch = G ? `<h4 class="pl-h4">Geschichten, die zu dir führen</h4>${gm.length ? liste(gm.map((g) => ({ text: g.titel, extra: g.ausloeser && g.ausloeser.text }))) : leer("Keine Geschichte führt heute zu dir, oder es wurde nicht gelesen.")}` : "";
+    return ["Was läuft?", "Aus der App", `${gesch}${kopf}${zeilen ? `<h4 class="pl-h4">Läuft gerade</h4><div class="pl-liste">${zeilen}</div>` : leer("Gerade läuft nichts, oder es wurde nicht gelesen.")}${zu ? `<h4 class="pl-h4">Zusehen</h4><div class="pl-liste">${zu}</div>` : ""}${quelleZeile(r)}`];
+  }
+  function platz() {
+    const A = APP(), r = A && A.lesen && A.lesen.laeuft, a = A && A.lesen && A.lesen.ablaeufe;
+    const P = r && (r.eintraege || []).find((e) => e.art === "platz");
+    const T = [];
+    if (P) T.push(dl([["Profil", P.name], ["Kette der Stunde", (P.glieder || []).map((g) => (typeof g === "object" ? g.label || g.name || `Bahnhof ${g.nr}` : `Bahnhof ${g}`)).join(", ") || "keins"], ["Bedingungen", (P.bedingungen || []).map((b) => (typeof b === "object" ? b.label || b.key : b)).join(", ") || "keine"], ["Schritte", Array.isArray(P.schritte) ? P.schritte.length : P.schritte], ["Abläufe", Array.isArray(P.ablaeufe) ? P.ablaeufe.length : P.ablaeufe]]));
+    else T.push(leer());
+    const dran = A && A.meineSchritte;
+    // tes pas réels, lus au serveur comme « Mein Zwilling » (PL_APP.meineSchritte) : même bloc que la maquette ; un clic ramène à Mein Zwilling
+    const datum = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
+    T.push(`<section class="pl-dran echt pl-echt"><h4>Deine offenen Schritte · aus der App<em>${Array.isArray(dran) ? dran.length : "?"}</em></h4>${!Array.isArray(dran) ? `<p class="pl-hinweis">Nicht gelesen.</p>` : !dran.length ? `<p class="pl-hinweis">Im Moment wartet kein Schritt auf dich.</p>`
+      : `<div class="pl-liste">${dran.slice(0, 8).map((z) => `<button class="pl-dz" data-mz="1"><i class="zug"></i><span><b>${esc(z.titel || z.name || "Schritt")}</b><span>${esc(z.name || "")}${z.nr ? ` · Schritt ${esc(z.nr)} von ${esc(z.anzahl)}` : ""}${z.frist ? ` · Frist ${esc(datum(z.frist))}` : ""}</span></span></button>`).join("")}${dran.length > 8 ? `<p class="pl-hinweis">Weitere in Mein Zwilling.</p>` : ""}</div>`}</section>`);
+    if (a) T.push(quelleZeile(a));
+    return ["Mein Platz", "Aus der App", T.join("")];
+  }
+  function ueberblick() {
+    const A = APP(), L = (A && A.lesen) || {}, T = [];
+    const s = L.signale, k = L.regelkreis;
+    const sig = s ? (s.eintraege || []).filter((e) => e.art === "signal") : [], gelesen = sig.some((e) => Array.isArray(e.an));
+    const meine = sig.filter((e) => e.fuerMich);
+    T.push(`<h4 class="pl-h4">Signale an dich</h4>${!s || !gelesen ? leer("Wer welches Signal bekommt: nicht gelesen.") : meine.length ? liste(meine.map((e) => ({ text: e.name || e.id, extra: e.geschuetzt ? "Lohn · nur sichtbar" : "" }))) : leer("Heute geht kein Signal an dich.")}`);
+    const BER = [["regelkreis", "Der Regelkreis"], ["selbst", "Wie selbstständig"], ["fristen", "Fristen"], ["eskalation", "Eskalation"], ["draehte", "Drähte"], ["regeln", "Regeln"]];
+    if (k) BER.forEach(([b, t]) => { const l = (k.eintraege || []).filter((e) => e.bereich === b); if (l.length) T.push(`<h4 class="pl-h4">${esc(t)}</h4>${liste(l.slice(0, 30).map((e) => ({ text: e.titel || e.id, extra: typeof e.wert === "string" || typeof e.wert === "number" ? String(e.wert) : "" })))}`); });
+    else T.push(`<h4 class="pl-h4">Der Regelkreis</h4>${leer()}`);
+    T.push(quelleZeile(s) + quelleZeile(k));
+    return ["Überblick", "Aus der App", T.join("")];
+  }
+  function frage(f) {
+    if (!APP()) return null;
+    if (f === "laeuft") return laeuft();
+    if (f === "platz") return platz();
+    if (f === "ueberblick") return ueberblick();
+    if (f === "wenn") return ["Was wäre, wenn?", "Aus der App", wennListe()];
+    return null;   // « Einstellen » : les réglages (valeurs lues seulement, cf. p2-motor), via les gestes existants
+  }
+  PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
+  PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
+})();
