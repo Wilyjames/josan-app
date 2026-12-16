@@ -22,6 +22,7 @@ import { raccord7An } from "./schalter.js";
 import { maStand, naechsteSchicht } from "./stimme.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import MaZwillingPremium from "../premium/MaZwillingPremium.jsx";   // Z1 D1 (13.12)
 import { maEinfachAn } from "../../maHeute/components/DeinStand.jsx";
+import { useMaJumeau, MaJumeauTeile } from "./MaJumeauTeil.jsx";   // ADAPT-JUMEAU-2 lot 6 (concept:jumeau_ablaeufe_1216 ; AUS : rien)
 
 const CSS = `
 .mzw{display:flex;flex-direction:column;gap:10px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--linie-weich,var(--linie));border-radius:16px;background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 7%,var(--flaeche)),var(--flaeche) 60%);color:var(--tinte);min-width:0;max-width:100%;box-sizing:border-box}
@@ -97,6 +98,7 @@ function Teil({ titel, liste, leer, anker }) {
 /** Le tiroir, en lecture : sa Schicht, ses tâches, ce qui le vise. */
 export function MaTiroir({ s, naechste, onZu }) {
   const kopf = useRef(null);
+  const jumeau = useMaJumeau();
   useEffect(() => { if (kopf.current && kopf.current.focus) kopf.current.focus(); }, []);
   return (
     <>
@@ -120,6 +122,7 @@ export function MaTiroir({ s, naechste, onZu }) {
             {s.nichtLesbar.length ? <p className="mzw-fuss">{tt("Nicht lesbar")}: {s.nichtLesbar.map((t) => tt(t)).join(", ")}</p> : null}
           </>
         )}
+        <MaJumeauTeile k={jumeau} />
         <p className="mzw-fuss">{tt("Handeln kannst du wie immer in den Reitern unten. Beträge stehen hier nie.")}</p>
       </aside>
     </>
