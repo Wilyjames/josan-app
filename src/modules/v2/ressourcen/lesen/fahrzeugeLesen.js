@@ -7,8 +7,9 @@
 //  réservation du véhicule à l'heure, la marque « réserve » et les chantiers où une réserve est admise, la location.
 //  Les Zuordnungen sont à la journée : elles occupent le véhicule du jour `von` 00:00 au lendemain de `bis` 00:00.
 // ============================================================
-import { tagSegment, berlinTag } from "../vertrag.local.js";
-import { quelleLesen } from "./werkzeuge.js";
+import { tagSegment, tagVon } from "../kernBruecke.js";
+import { quelleLesen } from "./quelle.js";
+import { werkzeugeNehmen } from "./werkzeuge.js";
 
 const text = (s) => String(s == null ? "" : s).trim();
 const OFFEN = 9e12;   // pas de fin connue
@@ -51,7 +52,7 @@ export function fahrerAusApp({ personIds = [], fuehrerscheine = null, bis = null
 
 /** Lecture complète : `laden` = { fahrzeuge, zuordnungen, fuehrerscheine } (fonctions async de l'appelant). */
 export async function fahrzeugeLesen({ laden = {}, werkzeuge = null, pruefBis = null } = {}) {
-  const w = werkzeuge || {};
+  const w = werkzeugeNehmen(werkzeuge);
   const [f, z, fs] = await Promise.all([quelleLesen(laden.fahrzeuge), quelleLesen(laden.zuordnungen), quelleLesen(laden.fuehrerscheine)]);
   const roh = f.stand === "gelesen" ? fahrzeugeAusApp({ fahrzeuge: f.daten, zuordnungen: z.daten || [], pruefBis }, w) : null;
   return {
@@ -59,6 +60,6 @@ export async function fahrzeugeLesen({ laden = {}, werkzeuge = null, pruefBis = 
     belegt: roh ? roh.belegt : [],
     fuehrerscheine: fs.daten,
     quellen: { fahrzeuge: f.stand, zuordnungen: z.stand, fuehrerscheine: fs.stand },
-    gelesenAm: berlinTag(Math.floor(Date.now() / 60000)),
+    gelesenAm: tagVon(Math.floor(Date.now() / 60000)),
   };
 }

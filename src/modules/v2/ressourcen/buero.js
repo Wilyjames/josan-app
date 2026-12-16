@@ -15,7 +15,7 @@
 //  durée ne se déduit pas d'un nombre de règles).
 //  PUR.
 // ============================================================
-import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, tagSegment, datumDe } from "./vertrag.local.js";
+import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, tagSegment, istIsoTag, datumDe } from "./kernBruecke.js";
 
 export const DOMAENE_BUERO = "buero";
 
@@ -43,7 +43,7 @@ const text = (s) => String(s == null ? "" : s).trim();
 export function bueroPruefen({ funktionId, datum, plan = null, engagementId = null, quellen = {} } = {}) {
   const fid = text(funktionId), tag = text(datum).slice(0, 10);
   const eid = engagementId || `buero:${fid}`;
-  const segment = tagSegment(tag);
+  const segment = istIsoTag(tag) ? tagSegment(tag) : { von: 0, bis: 1 };   // date illisible : id fixe, verdict « zu_bestaetigen » plus bas
   const q = { ...quellen, vertretungsplan: plan && typeof plan === "object" ? GELESEN : NICHT_GELESEN };
   const gruende = [], fehlend = [];
   let zustand;
@@ -54,7 +54,10 @@ export function bueroPruefen({ funktionId, datum, plan = null, engagementId = nu
   const abwesend = (plan && Array.isArray(plan.fenster) ? plan.fenster : [])
     .filter((f) => f && f.von <= tag && (!f.bis || f.bis >= tag)).map((f) => f.profil_id);
   const traeger = zelle && Array.isArray(zelle.traeger) ? zelle.traeger : [];
-  if (!plan) {
+  if (!istIsoTag(tag)) {
+    zustand = ZUSTAND.ZU_BESTAETIGEN;
+    gruende.push({ code: "BUERO_DATUM", text: "Daten fehlen: Datum unlesbar.", quelle: "bedarf" });
+  } else if (!plan) {
     zustand = ZUSTAND.ZU_BESTAETIGEN;
     gruende.push({ code: "BUERO_NICHT_GELESEN", text: BUERO_TEXT.NICHT_GELESEN, quelle: "vertretungsplan" });
   } else if (!zelle) {
@@ -79,6 +82,6 @@ export function bueroPruefen({ funktionId, datum, plan = null, engagementId = nu
     gruende.push({ code: "BUERO_VERTRETER", text: `${BUERO_TEXT.VERTRETER}: ${vertreter.length || "keine"}`, quelle: "vertretungsplan" });
     gruende.push({ code: "BUERO_KAPAZITAET", text: BUERO_TEXT.KAPAZITAET, quelle: "vertretungsplan" });
   }
-  return verdikt({ engagementId: eid, segment, domaene: DOMAENE_BUERO, zustand, gruende, fehlend, quellen: q, pflicht: ["vertretungsplan"],
+  return verdikt({ engagementId: eid, segment, domaene: DOMAENE_BUERO, zustand, gruende, fehlend, quellen: q,
     extra: { funktionId: fid, datum: tag, traeger: traeger.map((t) => ({ profilId: t.profil_id, rang: t.rang })), vertreter, abwesend } });
 }

@@ -1,13 +1,19 @@
 // V2 · R-C — les lecteurs (lecture seule) avec les VRAIES règles de l'app, chargées à la demande. Données fictives.
 import { describe, it, expect } from "vitest";
-import { werkzeugeLaden, quelleLesen } from "../lesen/werkzeuge.js";
+import { quelleLesen } from "../lesen/quelle.js";
+// les vraies règles de l'app : importées par le BANC seulement (le lot ne les importe pas, voir lesen/werkzeuge.js)
+import { fahrzeugNutzungssperre, fuehrerscheinStatus } from "../../../fuhrpark/logic.js";
+import { sitzplaetze } from "../../../fahrgemeinschaft/logic.js";
+import { artikelStand, materialVerlauf } from "../../../material/logic.js";
+import { planProjizieren } from "../../../tagesbericht/vertretungQuelle.js";
+const werkzeugeLaden = async () => ({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf });
 import { fahrzeugeAusApp, fahrerAusApp, fahrzeugeLesen } from "../lesen/fahrzeugeLesen.js";
 import { materialAusApp } from "../lesen/materialLesen.js";
 import { bettenLesen } from "../lesen/bettenLesen.js";
 import { bueroLesen } from "../lesen/bueroLesen.js";
 import { fahrzeugePruefen } from "../fahrzeug.js";
 import { materialPruefen } from "../material.js";
-import { berlinMinuten } from "../vertrag.local.js";
+import { berlinMinuten } from "../kernBruecke.js";
 
 const NACHT = { von: berlinMinuten("2026-12-14", "22:00"), bis: berlinMinuten("2026-12-15", "06:00") };
 
@@ -46,7 +52,9 @@ describe("lecteurs R-C", () => {
     const b = await bettenLesen({});
     expect(b.unterkuenfte).toBe(null);
     expect(b.quellen.unterkuenfte).toBe("nicht gelesen");
-    expect((await bueroLesen({ laden: async () => { throw new Error("42501"); } })).plan).toBe(null);
+    expect((await bueroLesen({ laden: async () => { throw new Error("42501"); }, werkzeuge: { planProjizieren } })).plan).toBe(null);
+    expect((await bueroLesen({ laden: async () => ({ von: "2026-12-14", bis: "2026-12-14" }) })).plan).toBe(null);   // sans outil : non lu
+    expect((await bueroLesen({ laden: async () => ({ von: "2026-12-14", bis: "2026-12-14", funktionen: [], tage: [] }), werkzeuge: { planProjizieren } })).quellen.vertretungsplan).toBe("gelesen");
     const f = await fahrzeugeLesen({ laden: {} });
     expect(f.fahrzeuge).toBe(null);
   });

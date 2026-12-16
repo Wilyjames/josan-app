@@ -18,7 +18,7 @@
 //  Le couplage est COMMUN : un véhicule ne sert qu'un engagement par instant, les engagements protégés d'abord.
 //  PUR.
 // ============================================================
-import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, deckt, ueberlappt } from "./vertrag.local.js";
+import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, deckt, ueberlappt } from "./kernBruecke.js";
 import { zuteilen, gruppen } from "./zuteilung.js";
 
 export const DOMAENE_FAHRZEUG = "fahrzeug";
@@ -145,7 +145,7 @@ export function fahrzeugePruefen({ bedarfe = [], fahrzeuge = null, belegt = [], 
       zustand = ZUSTAND.NICHT_MOEGLICH;
     }
     verdikte.push(verdikt({ engagementId: b.engagementId, segment: b.segment, domaene: DOMAENE_FAHRZEUG, zustand, gruende, fehlend,
-      quellen: q, pflicht: ["fahrzeuge"], extra: { fahrzeugId: z ? z.f.id : null, betroffenePersonen: Math.max(1, Number(b.personen) || 1) } }));
+      quellen: q, extra: { fahrzeugId: z ? z.f.id : null, betroffenePersonen: Math.max(1, Number(b.personen) || 1) } }));
   }
   return { verdikte, zuteilungen };
 }

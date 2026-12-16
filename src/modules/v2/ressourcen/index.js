@@ -8,7 +8,7 @@ import { fahrzeugePruefen } from "./fahrzeug.js";
 import { bettenPruefen } from "./betten.js";
 import { materialPruefen } from "./material.js";
 import { bueroPruefen } from "./buero.js";
-import { schlechtester } from "./vertrag.local.js";
+import { schlechtester } from "./kernBruecke.js";
 
 export const V2_RESSOURCEN_SCHALTER = "concept:v2_ressourcen_1216";
 

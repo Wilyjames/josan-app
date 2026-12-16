@@ -19,9 +19,11 @@
 //  PUR (unterkunft/logic.js est pur : vérifié, aucun import de supabase).
 // ============================================================
 import { bettenListe, selbeKopf, deckt as belegungDeckt } from "../../unterkunft/logic.js";
-import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, nachtSegment, naechteZwischen, plusTage, datumDe } from "./vertrag.local.js";
+import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, nachtSegment, aufenthaltNaechte, plusTage, datumDe } from "./kernBruecke.js";
 
 export const DOMAENE_BETT = "bett";
+/** Besoin sans aucune nuit : le kern exige un segment pour l'id ; celui-ci est fixe (l'id reste stable). */
+const OHNE_NACHT = Object.freeze({ von: 0, bis: 1 });
 
 export const BETT_TEXT = Object.freeze({
   ALLE: "Für jede Nacht und jede Person ein Bett nachgewiesen",
@@ -46,7 +48,7 @@ const benannt = (b) => !!(text(b && b.maId) || text(b && b.name));
 /** Les nuits d'un besoin : `naechte` explicites, sinon [anreise, abreise). Aucune nuit n'est déduite des horaires. */
 export function bedarfNaechte(bedarf) {
   if (Array.isArray(bedarf && bedarf.naechte) && bedarf.naechte.length) return [...new Set(bedarf.naechte.map((x) => text(x).slice(0, 10)))].sort();
-  return naechteZwischen(bedarf && bedarf.anreise, bedarf && bedarf.abreise);
+  return aufenthaltNaechte(bedarf && bedarf.anreise, bedarf && bedarf.abreise);
 }
 
 function personenVon(bedarf) {
@@ -178,8 +180,8 @@ export function bettenPruefen({ bedarfe = [], unterkuenfte = null, werkzeuge = {
     }
     alleZuteilungen.push(...r.zuteilungen);
     verdikte.push(verdikt({
-      engagementId: b.engagementId, segment: r.naechte.length ? { von: nachtSegment(r.naechte[0]).von, bis: nachtSegment(r.naechte[r.naechte.length - 1]).bis } : null,
-      domaene: DOMAENE_BETT, zustand, gruende, fehlend, quellen: q, pflicht: ["unterkuenfte"],
+      engagementId: b.engagementId, segment: r.naechte.length ? { von: nachtSegment(r.naechte[0]).von, bis: nachtSegment(r.naechte[r.naechte.length - 1]).bis } : OHNE_NACHT,
+      domaene: DOMAENE_BETT, zustand, gruende, fehlend, quellen: q,
       extra: { personenNaechte: { soll, nachgewiesen, kapazitaet, fehlt, offen: soll - nachgewiesen }, naechte: r.proNacht, suche },
     }));
   }

@@ -1,13 +1,13 @@
 // V2 · R-C — bancs des ressources (L2). Données ENTIÈREMENT fictives (sites A, B, C ; personnes P-…). Aucun nom réel.
 // À lancer sous TZ=UTC ET TZ=Europe/Berlin : les résultats doivent être identiques (le temps est en minutes epoch,
-// les jours et nuits sont calculés en Europe/Berlin par vertrag.local.js, jamais par le fuseau de la machine).
+// les jours et nuits sont calculés en Europe/Berlin par le kern (via kernBruecke.js), jamais par le fuseau de la machine).
 import { describe, it, expect } from "vitest";
 import { fahrzeugePruefen } from "../fahrzeug.js";
 import { bettenPruefen } from "../betten.js";
 import { materialPruefen, postenGruppieren } from "../material.js";
 import { bueroPruefen } from "../buero.js";
 import { ressourcenPruefen, V2_RESSOURCEN_SCHALTER, v2RessourcenAn } from "../index.js";
-import { berlinMinuten, berlinTag, nachtSegment, tagSegment, verdikt, ZUSTAND, naechteZwischen } from "../vertrag.local.js";
+import { berlinMinuten, tagVon as berlinTag, nachtSegment, tagSegment, verdikt, ZUSTAND, aufenthaltNaechte as naechteZwischen } from "../kernBruecke.js";
 import { suchLinks, suchFiche } from "../../../unterkunft/entscheidung.js";
 import { planProjizieren } from "../../../tagesbericht/vertretungQuelle.js";
 
@@ -17,7 +17,7 @@ const fz = (id, eig = {}, verfuegbar = [{ von: 0, bis: 9e12 }]) => ({ typ: "fahr
 const fahrer = (id) => [{ personId: id, fuehrerschein: "gueltig" }];
 const Q = { fuehrerscheine: "gelesen" };
 
-describe("vertrag.local — le temps en Europe/Berlin, quel que soit TZ", () => {
+describe("kern via kernBruecke — le temps en Europe/Berlin, quel que soit TZ", () => {
   it("22:00 Berlin en hiver = 21:00 UTC ; la durée d'une nuit de poste vaut 8 Std.", () => {
     expect(new Date(NACHT.von * 60000).toISOString()).toBe("2026-12-14T21:00:00.000Z");
     expect(NACHT.bis - NACHT.von).toBe(480);
@@ -30,15 +30,16 @@ describe("vertrag.local — le temps en Europe/Berlin, quel que soit TZ", () => 
     expect(o.bis - o.von).toBe(25 * 60);
     expect(new Date(berlinMinuten("2026-07-01", "22:00") * 60000).toISOString()).toBe("2026-07-01T20:00:00.000Z");
   });
-  it("une nuit civile ne chevauche jamais la suivante ; [arrivée, départ) exclut le départ", () => {
+  it("Nacht(D) du kern = [D 18:00, D+1 06:00) ; [arrivée, départ) exclut le départ", () => {
     const a = nachtSegment("2026-12-15"), b = nachtSegment("2026-12-16");
-    expect(a.bis).toBe(b.von);
+    expect(a.bis - a.von).toBe(12 * 60);
+    expect(a.bis).toBeLessThan(b.von);
     expect(naechteZwischen("2026-12-15", "2026-12-16")).toEqual(["2026-12-15"]);
   });
-  it("règle 1 : « bereit » interdit si une source obligatoire n'est pas lue ; id stable", () => {
+  it("règle 1 (kern) : « bereit » interdit si une source n'est pas lue ; id stable", () => {
     const v = verdikt({ engagementId: "E", segment: NACHT, domaene: "x", zustand: ZUSTAND.BEREIT, quellen: { a: "nicht gelesen" } });
     expect(v.zustand).toBe("zu_bestaetigen");
-    expect(v.gruende.some((g) => g.code === "DATEN_FEHLEN")).toBe(true);
+    expect(v.gruende.some((g) => g.code === "QUELLE_NICHT_GELESEN")).toBe(true);
     expect(v.kopie).toBe(true);
     expect(verdikt({ engagementId: "E", segment: NACHT, domaene: "x", zustand: "bereit" }).id).toBe(v.id);
   });
@@ -80,7 +81,7 @@ describe("Fahrzeuge — intervalle complet, panne, réserve, places, conducteur"
     const v = fahrzeugePruefen({ bedarfe: [{ engagementId: "A", baustelle: "A", segment: NACHT, personen: 2, fahrer: fahrer("P1") }], fahrzeuge: null, quellen: Q }).verdikte[0];
     expect(v.zustand).toBe("zu_bestaetigen");
     expect(v.quellen.fahrzeuge).toBe("nicht gelesen");
-    expect(v.gruende.some((g) => g.code === "DATEN_FEHLEN")).toBe(true);
+    expect(v.gruende.some((g) => g.code === "QUELLE_NICHT_GELESEN")).toBe(true);
   });
 });
 

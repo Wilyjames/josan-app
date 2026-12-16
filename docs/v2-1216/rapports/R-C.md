@@ -22,28 +22,28 @@ Branche `reprise/v2-r-c-1216`, depuis `reprise/v2-socle-1216` (691b4d58fe). Clé
 | Stock par article, lieu et intervalle (7.8, R48, R49) | `artikelStand` (`material/logic.js:1010`) : `bestand`, `defekt`, `draussen`, `jeBaustelle`, `imLager`. Sorties prévues : `materialVerlauf` (`material/logic.js:312`). Le hotfix `materialGruppieren` et `einmalJeZeile` (`lib/zwilling/paar1215.js:338`) regroupe par article **par nuit et par demande**. Noms rattachés : `hotfixLagerZuordnen1215.js`. | Lieux : « Lager » (`imLager`) et chaque Baustelle (`jeBaustelle`). Le temps est découpé aux bornes de toutes les demandes et réservations. Les demandes se servent sur chaque morceau dans l'ordre (protégés d'abord) : le stock est compté **une fois**, tous chantiers réunis. Une ligne retransmise (même `zeilenId`) compte une fois. Si le manque ne vient que d'un doublon, le verdict est zu_bestaetigen. Si les pièces manquantes sont sur une autre Baustelle, le verdict est zu_bestaetigen (retour, contrôle et transport ne sont pas lisibles, R49). |
 | Transferts déjà dans l'app | Les Bewegungen (ausgabe, rückgabe, verlust, schaden) sont déjà soldées par `artikelStand`. Aucun transfert Baustelle→Baustelle daté n'existe. | Rien de plus que ce qu'`artikelStand` solde. Le transfert inter-chantiers est une donnée manquante (§5). |
 | Bureau : titulaire, suppléant, à la date (5.1, 7.3, 11.2) | Le serveur juge déjà la journée : Vertretungsplan, `tagesbericht_vertretungsplan` (`tagesbericht/repository.js:526`), projeté par `planProjizieren` (`tagesbericht/vertretungQuelle.js:138`), cellules `gehalten/vertreten/ungedeckt/konflikt`, `raenge`, `fenster`. `profilVerteilungV2.json` donne profil ↔ étape, pas les personnes. | Pas de second calcul : la cellule du jour devient un Verdikt. `gehalten`/`vertreten` → bereit, `ungedeckt` → nicht_moeglich, `konflikt` → zu_bestaetigen. Sans cellule (au-delà des 62 jours, jour non ouvré) → zu_bestaetigen, « Daten fehlen ». Capacité du relais : « nicht gemessen ». Aucun motif d'absence (le serveur n'en rend pas). |
-| Moteur pur (CONTRAT §1) | `paar1215.js`, `unterkunft/entscheidung.js`, `fuhrpark/logic.js`, `fahrgemeinschaft/logic.js` et `material/logic.js` importent **transitivement** `src/supabase.js`, et pour quatre d'entre eux des fichiers de `src/modules/lohn/**` (vérifié par un parcours des imports). | Les moteurs n'importent que `unterkunft/logic.js` (pur, vérifié) et `lib/schalterKarte.js`. Les règles des autres modules leur arrivent **par le lecteur** (`lesen/werkzeuge.js`, `import()` dynamique au moment de l'appel). Le couplage `zuteilen` est copié de `paar1215.js` (`v2/ressourcen/zuteilung.js`) pour cette raison seule. Il est à remonter dans `kern` si R-A le veut. |
+| Moteur pur (CONTRAT §1) | `paar1215.js`, `unterkunft/entscheidung.js`, `fuhrpark/logic.js`, `fahrgemeinschaft/logic.js` et `material/logic.js` importent **transitivement** `src/supabase.js`, et pour quatre d'entre eux des fichiers de `src/modules/lohn/**` (vérifié par un parcours des imports). | Les moteurs n'importent que `unterkunft/logic.js` (pur, vérifié) et `lib/schalterKarte.js`. Les règles des autres modules arrivent **injectées par l'appelant** (liste nommée dans `lesen/werkzeuge.js`, aucun import, même dynamique). C'est le cas aussi de `planProjizieren` : `tagesbericht/vertretungQuelle.js` atteint `src/lib/lohnEinstellungenWirkung.js` et `src/lib/lohnKontoProfile.js` (banc de pureté). Le couplage `zuteilen` est copié de `paar1215.js` (`v2/ressourcen/zuteilung.js`) pour cette raison seule. Il est à remonter dans `kern` si R-A le veut. |
 | Coûts (P1 465 €, lit 55 €, location 90 €) | Aucun prix de location. Le prix des lits passe par les décisions Unterkunft (`preisProNachtAus`, `unterkunft/erfahrung.js`), pas par les Belegungen. | **Aucun montant** dans les verdicts R-C. Le coût, c'est le lot T-B. |
 
 ## 2. Ce qui est fait
 
 Code (tout sous `src/modules/v2/ressourcen/`) :
 
-- `vertrag.local.js` : copie locale du contrat (§4 ci-dessous). Temps en minutes epoch `[von, bis)`. Jours et nuits calculés en Europe/Berlin par `Intl`, jamais par le fuseau de la machine. Fonction `verdikt()` avec la règle 1 (pas de « bereit » si une source obligatoire n'est pas lue → « Daten fehlen: … »). Id stable `hash(engagementId|segment|domaine)`, `kopie: true`.
+- `kernBruecke.js` : le pont vers le kern de R-A (§4). Il n'ajoute aucune règle : il donne des noms courts aux fonctions du kern (`nacht`, `aufenthaltNaechte`, `enthaelt`, `tagSegment`…). Le Verdikt vient de `kern.verdikt` (id FNV-64 stable, règle 1 avec le motif `QUELLE_NICHT_GELESEN`, contrôle `pruefeVerdikt`, `kopie: true`).
 - `zuteilung.js` : couplage par chemins augmentants (copie justifiée de `paar1215.zuteilen`) et groupes de conflits.
 - `fahrzeug.js` : `fahrzeugePruefen({ bedarfe, fahrzeuge, belegt, quellen })` → `{ verdikte, zuteilungen }` ; `fahrzeugEignung`, `fahrerStand`.
 - `betten.js` : `bettenPruefen({ bedarfe, unterkuenfte, werkzeuge: { suchLinks, suchFiche }, quellen })` → verdicts avec `personenNaechte { soll, nachgewiesen, kapazitaet, fehlt, offen }`, le détail `naechte[]` et `suche[]`.
 - `material.js` : `materialPruefen({ bedarfe, artikel, reservierungen, quellen })` ; `postenGruppieren`.
 - `buero.js` : `bueroPruefen({ funktionId, datum, plan })`.
 - `index.js` : `V2_RESSOURCEN_SCHALTER`, `v2RessourcenAn()` et `ressourcenPruefen()`. Ce dernier réunit les quatre domaines et donne le plus mauvais état par engagement.
-- `lesen/` : `werkzeuge.js` (outils de l'app chargés à la demande ; `quelleLesen` : un échec ou une réponse vide donne « nicht gelesen », jamais un faux vide), `fahrzeugeLesen.js`, `bettenLesen.js`, `materialLesen.js` et `bueroLesen.js`. Les lecteurs prennent des fonctions de lecture fournies par l'appelant et **n'écrivent rien**.
+- `lesen/` : `quelle.js` (`quelleLesen` : un échec ou une réponse vide donne « nicht gelesen », jamais un faux vide), `werkzeuge.js` (la liste nommée des outils de l'app que l'appelant injecte ; un outil absent donne « nicht gemessen » ou « unbekannt »), `fahrzeugeLesen.js`, `bettenLesen.js`, `materialLesen.js` et `bueroLesen.js`. Les lecteurs prennent des fonctions de lecture fournies par l'appelant et **n'écrivent rien**.
 
 Chaque cas produit un Verdikt au format du contrat (`id, zustand, gruende[{code,text,quelle}], fehlend[], quellen, kopie: true`), plus `engagementId`, `domaene` et un détail propre au domaine. Les textes sont en allemand, sans « h ».
 
 Choix tranchés :
 
 1. **Lits.** Un lit manquant n'est **jamais** « nicht_moeglich » : le verdict est zu_bestaetigen, avec la tâche de recherche (consigne). Une place libre sans Belegung nominative vaut capacité, pas preuve.
-2. **Nuit civile.** Le segment d'une nuit locale D va de D 12:00 à D+1 12:00 (Berlin) : les nuits sont contiguës, sans recouvrement, et une nuit correspond à une date. **Choix à aligner avec R-A.**
+2. **Nuit.** C'est celle du kern : Nacht(D) = [D 18:00, D+1 06:00) Berlin. Un besoin de lit sans aucune nuit reçoit le segment fixe [0, 1) pour que son id reste stable (le kern exige un segment).
 3. **Véhicules.** Deux engagements dont les intervalles se touchent par une chaîne (A chevauche B, B chevauche C) sont traités dans le même groupe, même si A et C ne se chevauchent pas : un véhicule y sert une fois. C'est prudent (cela peut sous-affecter, jamais doubler). Limite à lever avec R-B ou T-C si besoin.
 4. **Doublon de matériel.** Sans manque, le doublon est dit et le verdict reste « bereit ». Avec un manque qui ne vient que du doublon, le verdict passe à zu_bestaetigen.
 5. **Bureau.** La cellule du serveur fait foi : on ne recalcule pas.
@@ -64,15 +64,25 @@ Résultats (lancés sur cette branche) :
 
 | Fuseau | Résultat |
 |---|---|
-| `TZ=UTC npx vitest run src/modules/v2/ressourcen` | 39/39 verts |
-| `TZ=Europe/Berlin …` | 39/39 verts |
-| `TZ=America/Los_Angeles …` (contrôle supplémentaire) | 39/39 verts |
+| `TZ=UTC npx vitest run src/modules/v2/ressourcen` | 53/53 verts (39 bancs, 14 de pureté) |
+| `TZ=Europe/Berlin …` | 53/53 verts |
+| `TZ=America/Los_Angeles …` (contrôle supplémentaire) | 53/53 verts |
+| `TZ=UTC` et `TZ=Europe/Berlin npx vitest run src/modules/v2` (avec le kern et L0 de R-A) | 110/110 verts |
 
-`npx eslint src/modules/v2` : propre. Gardes voisines (TZ=Europe/Berlin) : `zwillingRegler/messung`, `s01-quellen-register`, `design.c2-schoenheit`, `hf-texte-1214`, `r355-css-kommentare-build`, `l7-grenzen-1213`, `hotfix-regler-1213` → 19 fichiers, 191 tests verts ; `messung-schalter-manifest.mjs --pruefen` → à jour. La suite complète (`vitest run`) dépasse 25 min dans ce conteneur et a été coupée sans résumé : à faire tourner par REPRISE sur l'intégration. Pureté : un parcours des imports (statiques et dynamiques) montre qu'**aucun moteur** n'atteint `supabase.js` ni `src/modules/lohn/**`. Seul `lesen/werkzeuge.js` les atteint, et seulement par `import()` dynamique au moment de l'appel.
+`npx eslint src/modules/v2` : propre. Gardes voisines (TZ=Europe/Berlin) : `zwillingRegler/messung`, `s01-quellen-register`, `design.c2-schoenheit`, `hf-texte-1214`, `r355-css-kommentare-build`, `l7-grenzen-1213`, `hotfix-regler-1213` → 19 fichiers, 191 tests verts ; `messung-schalter-manifest.mjs --pruefen` → à jour. La suite complète (`vitest run`) dépasse 25 min dans ce conteneur et a été coupée sans résumé : à faire tourner par REPRISE sur l'intégration. **Banc de pureté** `__tests__/r-c-reinheit.test.js`, construit sur l'aide `kern/__tests__/reinheit.js` de R-A. Il suit tous les imports, statiques et dynamiques, de **chaque** fichier du lot, moteurs ET lecteurs. Résultat : rien n'atteint supabase, le réseau, le stockage, un paquet externe, `lohn*`, `lohnsaetze`, `src/lib/lohn*`, `src/modules/lohn/**`, `AbwesenheitenView` ni `woche.js` (constat de R-B). Les règles de l'app ne sont importées que par les **bancs** (`r-c-lesen.test.js`), jamais par le lot.
 
 ## 4. Socle (kern)
 
-`src/modules/v2/kern` (R-A) n'était pas publié au moment du lot : la branche `reprise/v2-r-a-1216` était absente du dépôt distant. J'ai donc codé avec `vertrag.local.js`, aux noms du contrat (`ZUSTAND`, `verdikt`, `Segment`, `Zuteilung`). Pour s'aligner : remplacer les imports `./vertrag.local.js` par `../kern/vertrag.js` et comparer quatre points : le hash de l'id, la forme de `quellen`, le segment de la nuit et le nom des helpers de temps (`berlinMinuten`, `tagSegment`, `nachtSegment`). Les bancs le diront.
+**Alignement fait.** J'ai fusionné `reprise/v2-r-a-1216` @3b64b3d020 dans cette branche et supprimé `vertrag.local.js`. Les moteurs passent par `kernBruecke.js`, qui n'utilise que le kern. Ce que l'alignement a changé :
+
+- l'id du verdict : FNV-64 du kern, et non plus FNV-32 ;
+- le motif d'une source non lue : `QUELLE_NICHT_GELESEN` du kern, et non plus `DATEN_FEHLEN` ;
+- toutes les sources de `quellen` sont désormais obligatoires (règle du kern), alors qu'avant certaines étaient seulement indicatives ;
+- la nuit : [18:00, 06:00) ;
+- `fehlend.anzahl` est un entier : un manque de matériel fractionnaire est arrondi au-dessus ;
+- `kern.verdikt` refuse un « bereit » qui a encore des manques ; aucun moteur R-C ne le produit.
+
+Le couplage `zuteilung.js` (copie de `paar1215.zuteilen`) reste dans le lot : le kern n'en a pas.
 
 ## 5. Clé, règles dures, ce qui manque
 

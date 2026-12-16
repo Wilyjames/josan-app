@@ -17,7 +17,7 @@
 //  pas lisibles dans l'app → « zu_bestaetigen » si elle seule comblerait le manque (R49).
 //  PUR.
 // ============================================================
-import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, ueberlappt, segGueltig } from "./vertrag.local.js";
+import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, ueberlappt, istSegment as segGueltig } from "./kernBruecke.js";
 
 export const DOMAENE_MATERIAL = "material";
 export const LAGER = "Lager";
@@ -145,7 +145,7 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
       const doppelt = p.zeilen > 1;
       if (doppelt) gruende.push({ code: "MAT_DOPPELT", text: `${p.name}: ${MAT_TEXT.DOPPELT} (${p.einzeln.join(" + ")} = ${p.menge})`, quelle: "bedarf" });
       if (fehlt > 0) {
-        fehlend.push({ typ: "artikel", artikelId: p.artikelId, segment: { ...b.segment }, anzahl: fehlt });
+        fehlend.push({ typ: "artikel", artikelId: p.artikelId, segment: { ...b.segment }, anzahl: Math.ceil(fehlt) });
         gruende.push({ code: "MAT_FEHLT", text: `${p.name}: ${p.menge} gebraucht, ${R2(p.menge - fehlt)} frei — ${fehlt} ${fehlt === 1 ? "fehlt" : "fehlen"}`, quelle: "artikel" });
         // le manque vient-il seulement des lignes en double ? (une seule ligne, la plus grande, tiendrait-elle ?)
         const nurDoppelt = doppelt && Math.max(...p.einzeln) <= R2(p.menge - fehlt);
@@ -160,7 +160,7 @@ export function materialPruefen({ bedarfe = [], artikel = null, reservierungen =
     }
     if (gelesen && zustand === ZUSTAND.BEREIT) gruende.unshift({ code: "MAT_REICHT", text: MAT_TEXT.REICHT, quelle: "artikel" });
     verdikte.push(verdikt({ engagementId: b.engagementId, segment: b.segment, domaene: DOMAENE_MATERIAL, zustand, gruende, fehlend,
-      quellen: q, pflicht: ["artikel"], extra: { positionen } }));
+      quellen: q, extra: { positionen } }));
   }
   return { verdikte, zuteilungen };
 }

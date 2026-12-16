@@ -4,8 +4,9 @@
 //  (le plan, jour par jour, jours annulés exclus) et deviennent des réservations datées (le jour local entier).
 //  Aucun recalcul du stock ici : les règles restent dans le module Material.
 // ============================================================
-import { tagSegment } from "../vertrag.local.js";
-import { quelleLesen } from "./werkzeuge.js";
+import { tagSegment } from "../kernBruecke.js";
+import { quelleLesen } from "./quelle.js";
+import { werkzeugeNehmen } from "./werkzeuge.js";
 
 const text = (s) => String(s == null ? "" : s).trim();
 const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
@@ -28,7 +29,7 @@ export function materialAusApp({ inventar = [], bewegungen = [], weeks = [], ohn
 
 /** `laden` = { inventar, bewegungen, weeks } (fonctions async de l'appelant). */
 export async function materialLesen({ laden = {}, werkzeuge = null, ohneBaustelle = null } = {}) {
-  const w = werkzeuge || {};
+  const w = werkzeugeNehmen(werkzeuge);
   const [i, b, wk] = await Promise.all([quelleLesen(laden.inventar), quelleLesen(laden.bewegungen), quelleLesen(laden.weeks)]);
   const ok = i.stand === "gelesen" && b.stand === "gelesen";
   const r = ok ? materialAusApp({ inventar: i.daten, bewegungen: b.daten, weeks: wk.daten || [], ohneBaustelle }, w) : null;

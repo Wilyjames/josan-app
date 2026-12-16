@@ -1,41 +1,28 @@
 // ============================================================
-//  V2 · R-C — LES OUTILS DE L'APP, CHARGÉS À LA DEMANDE (lecture seule).
-//  Les règles des métiers vivent dans leurs modules (fuhrpark/logic.js, fahrgemeinschaft/logic.js, material/logic.js,
-//  unterkunft/entscheidung.js) ; ces modules tirent, transitivement, src/supabase.js et des fichiers de src/modules/lohn/**.
-//  Les moteurs V2 doivent rester purs et ne pas approcher la paie : AUCUN import statique de ces modules dans
-//  src/modules/v2/ressourcen. Le lecteur les reçoit (`werkzeuge`) de l'écran qui les a déjà chargés, ou les charge
-//  ici par `import()` dynamique, au moment de l'appel seulement. Aucune fonction d'écriture n'est prise.
+//  V2 · R-C — LES OUTILS DE L'APP QUE LES LECTEURS ATTENDENT (injectés, jamais importés).
+//  Les règles des métiers vivent dans leurs modules : fuhrpark/logic.js, fahrgemeinschaft/logic.js, material/logic.js,
+//  unterkunft/entscheidung.js. Ces modules atteignent, en suivant leurs imports, src/supabase.js et des fichiers de
+//  src/modules/lohn/** (vérifié). Le lot R-C ne doit atteindre ni l'un ni l'autre (CONTRAT §1 et §3, banc de pureté
+//  `__tests__/r-c-reinheit.test.js`) : AUCUN import, même dynamique. L'appelant (l'écran, quand la maquette sera validée)
+//  passe les fonctions qu'il a déjà chargées, sous ces noms. Un outil absent : la donnée correspondante reste
+//  « nicht gemessen » (places, Sperre TÜV) ou « unbekannt » (permis), jamais un faux oui. Aucune fonction d'écriture.
 // ============================================================
 
-/** → { fahrzeugNutzungssperre, mitarbeiterFuerFahrzeugAm, fuehrerscheinStatus, sitzplaetze, artikelStand,
- *      materialVerlauf, suchLinks, suchFiche } */
-export async function werkzeugeLaden() {
-  const [fp, fg, mat, uk] = await Promise.all([
-    import("../../../fuhrpark/logic.js"),
-    import("../../../fahrgemeinschaft/logic.js"),
-    import("../../../material/logic.js"),
-    import("../../../unterkunft/entscheidung.js"),
-  ]);
-  return {
-    fahrzeugNutzungssperre: fp.fahrzeugNutzungssperre,
-    mitarbeiterFuerFahrzeugAm: fp.mitarbeiterFuerFahrzeugAm,
-    fuehrerscheinStatus: fp.fuehrerscheinStatus,
-    sitzplaetze: fg.sitzplaetze,
-    artikelStand: mat.artikelStand,
-    materialVerlauf: mat.materialVerlauf,
-    suchLinks: uk.suchLinks,
-    suchFiche: uk.suchFiche,
-  };
-}
+/** Le nom de chaque outil et le module de l'app qui le porte. */
+export const WERKZEUGE = Object.freeze({
+  fahrzeugNutzungssperre: "src/modules/fuhrpark/logic.js",
+  fuehrerscheinStatus: "src/modules/fuhrpark/logic.js",
+  sitzplaetze: "src/modules/fahrgemeinschaft/logic.js",
+  artikelStand: "src/modules/material/logic.js",
+  materialVerlauf: "src/modules/material/logic.js",
+  suchLinks: "src/modules/unterkunft/entscheidung.js",
+  suchFiche: "src/modules/unterkunft/entscheidung.js",
+  planProjizieren: "src/modules/tagesbericht/vertretungQuelle.js",
+});
 
-/** Une source lue par une fonction fournie par l'appelant : { daten, stand: "gelesen"|"nicht gelesen", fehler? }.
- *  Un échec ou une réponse vide (`undefined`/`null`) n'est jamais un « vide » : « nicht gelesen ». */
-export async function quelleLesen(laden) {
-  if (typeof laden !== "function") return { daten: null, stand: "nicht gelesen", fehler: "kein Leser" };
-  try {
-    const daten = await laden();
-    return daten == null ? { daten: null, stand: "nicht gelesen", fehler: "keine Antwort" } : { daten, stand: "gelesen" };
-  } catch (e) {
-    return { daten: null, stand: "nicht gelesen", fehler: String((e && e.message) || e) };
-  }
+/** Les outils réellement fournis (fonctions seulement, noms connus seulement). */
+export function werkzeugeNehmen(w) {
+  const out = {};
+  for (const k of Object.keys(WERKZEUGE)) if (w && typeof w[k] === "function") out[k] = w[k];
+  return out;
 }

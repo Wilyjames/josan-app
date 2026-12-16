@@ -10,7 +10,9 @@ Les moteurs PURS de faisabilité des ressources, sur copie, sans aucune écritur
 - `src/modules/v2/ressourcen/betten.js` — lits nuit par nuit dans les seules maisons déjà enregistrées ; manque → « zu_bestaetigen » + tâche de recherche (`suchLinks`, `suchFiche`) ; aucune API Booking/Airbnb ; `externeSuche` reste éteinte ; Josan ne réserve jamais ;
 - `src/modules/v2/ressourcen/material.js` — stock par article, lieu et intervalle, compté une fois ;
 - `src/modules/v2/ressourcen/buero.js` — titulaire et suppléant d'une fonction à une date (Vertretungsplan) ;
-- `src/modules/v2/ressourcen/lesen/*` — lecteurs en lecture seule.
+- `src/modules/v2/ressourcen/lesen/*` — lecteurs en lecture seule ; les règles de l'app (Fuhrpark, Material, Unterkunft, Vertretung) leur sont injectées par l'appelant, jamais importées (banc de pureté).
+
+Socle : `src/modules/v2/kern` (R-A), via `kernBruecke.js`.
 
 ## AUS
 
