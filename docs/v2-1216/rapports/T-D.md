@@ -219,3 +219,5 @@ LECTURE INTÉGRALE PROUVÉE
 - `wirkungDatum.js:74` : même avec le hotfix, une corrélation négative n'est pas signalée. Seule la méthode alignée liste « gegenläufig ».
 - `l0/regeln.js:187` : une semaine reçue deux fois est exclue. `wochen.js` la garde en résolvant par révision.
 - `sql-mondes.mjs:168-182` : la porte SQL exécute n'importe quelle requête. La garde de lecture seule n'existe que dans `gedaechtnis-lesen.mjs` (`nurLesend`).
+
+V2 PRÊT T-D vague 2 47b71ad025
