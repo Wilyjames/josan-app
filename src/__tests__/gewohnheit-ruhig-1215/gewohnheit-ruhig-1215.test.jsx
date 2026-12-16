@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
 
 vi.setConfig({ testTimeout: 180000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -198,7 +199,7 @@ describe("⑤ les règles du dépôt", () => {
     for (const [f, n] of Object.entries(EPINGLE)) if (fs.existsSync(path.join(WURZEL, f))) expect(lies(f).split("\n").length - (f.endsWith("NetzCockpit.jsx") ? 0 : 1), f).toBe(n);   // NetzCockpit : 717 compté comme ses propres bancs (split)
     for (const f of ["src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/styles.js", "src/lib/lohn.js", "src/lib/lohnsaetze.js",
       `${VZ}/planZwilling.js`, `${VZ}/ZwillingBefund.jsx`, `${VZ}/EinsatzRuhig1215.jsx`, "src/lib/hotfixEinsatzRuhig1215.js"]) {
-      if (fs.existsSync(path.join(WURZEL, f))) expect(lies(f) === basis(f), f).toBe(true);
+      if (fs.existsSync(path.join(WURZEL, f))) expect(ohneWochenplan1215(f, lies(f)) === basis(f), f).toBe(true);
     }
     expect(lies(`${VZ}/AppZwilling.jsx`).split("\n").length).toBe(basis(`${VZ}/AppZwilling.jsx`).split("\n").length);
   });

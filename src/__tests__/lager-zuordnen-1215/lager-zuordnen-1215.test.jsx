@@ -20,6 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
 
 vi.setConfig({ testTimeout: 180000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -304,7 +305,8 @@ describe("⑥ règles", () => {
   it("fichiers épinglés et lignes complétées", () => {
     expect(zeilen("src/legacy/App.jsx")).toBe(22520);
     expect(zeilen(`${MAT}/components/LagerAbgleich.jsx`)).toBe(236);
-    const diff = execFileSync("git", ["diff", "--numstat", BASIS_SHA, "--", "src/legacy/App.jsx", "src/modules/assistent/components/AssistentFrage.jsx", "src/styles.js", "src/modules/lohn", "src/lib/lohn.js", "src/lib/lohnsaetze.js"], { cwd: WURZEL }).toString();
+    expect(ohneWochenplan1215("src/legacy/App.jsx", lies("src/legacy/App.jsx"))).toBe(execFileSync("git", ["show", `${BASIS_SHA}:src/legacy/App.jsx`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
+    const diff = execFileSync("git", ["diff", "--numstat", BASIS_SHA, "--", "src/modules/assistent/components/AssistentFrage.jsx", "src/styles.js", "src/modules/lohn", "src/lib/lohn.js", "src/lib/lohnsaetze.js"], { cwd: WURZEL }).toString();
     expect(diff.trim()).toBe("");
   });
   it("interface : pas de <select>, pas de date/time, pas de px sauf 1px, pas de #000 ; « du »", () => {

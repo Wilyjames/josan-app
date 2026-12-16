@@ -1,0 +1,93 @@
+/* ============================================================
+   TEL-PREMIUM 1215 · T1 — LES JETONS --tp-* (téléphone premium, crème et or).
+   Posés seulement sous html[data-tel-premium] (clé hotfix:telefon_premium_1215 AN) et au téléphone (≤ 40rem) :
+   sans la clé, ces variables n'existent pas et rien ne change.
+   Contraste (calculé, banc t1-basis) : texte et or du TEXTE ≥ 4.5:1 sur chaque surface, clair et sombre.
+   L'or décoratif (--tp-gold) ne porte JAMAIS de texte en clair : filets, pastilles, traits.
+   ============================================================ */
+@media (max-width: 40rem) {
+  html[data-tel-premium] {
+    /* — Texte : échelle (titre, sous-titre, texte, note) — */
+    --tp-fs-titel: 1.25rem;
+    --tp-fs-untertitel: 1.0625rem;
+    --tp-fs-text: 0.9375rem;
+    --tp-fs-notiz: 0.8125rem;
+    --tp-fs-zahl: 1.5rem;
+    /* interlignes */
+    --tp-lh-titel: 1.25;
+    --tp-lh-text: 1.5;
+    --tp-lh-notiz: 1.4;
+    /* graisses : fin du gras — 600 au plus, et seulement pour titres et chiffres */
+    --tp-fw-text: 400;
+    --tp-fw-mittel: 500;
+    --tp-fw-titel: 600;
+    --tp-ls-notiz: 0.01em;
+
+    /* — Espacements : échelle régulière (multiples de 0.25rem) — */
+    --tp-s1: 0.25rem;
+    --tp-s2: 0.5rem;
+    --tp-s3: 0.75rem;
+    --tp-s4: 1rem;
+    --tp-s5: 1.25rem;
+    --tp-s6: 1.5rem;
+    --tp-s8: 2rem;
+    --tp-rand: 1rem; /* marge latérale de l'écran */
+
+    /* — Rayons — */
+    --tp-r-klein: 0.5rem;
+    --tp-r: 0.75rem;
+    --tp-r-gross: 1rem;
+    --tp-r-pille: 62.5rem;
+
+    /* — Cibles, barres — */
+    --tp-ziel: 2.75rem;          /* cible tactile minimale */
+    --tp-kopf-hoehe: 3rem;       /* bandeau du haut compact */
+    --tp-fuss-hoehe: 3.5rem;     /* barre du bas compacte (hors zone sûre) */
+    --tp-sticky-abstand: calc(var(--tp-kopf-hoehe) + var(--tp-s2)); /* scroll-margin-top des titres */
+    /* place à réserver au-dessus de la barre du bas (.mx-tabbar, .mobbar) : sa hauteur sous la couche (≤ --tp-fuss-hoehe,
+       mesurée au banc t1-chromium) + la zone sûre de l'appareil. Pour poser ce qui flotte (pastille) ou le pied de page. */
+    --tp-fuss-raum: calc(var(--tp-fuss-hoehe) + env(safe-area-inset-bottom, 0rem));
+
+    /* — Surfaces : crème clair — */
+    --tp-grund: #F6F4EE;         /* fond d'écran */
+    --tp-flaeche: #FFFDF8;       /* cartes, feuilles */
+    --tp-flaeche-2: #FBF7EE;     /* tuiles, champs */
+    --tp-gold-weich: #F8EFD8;    /* fond doré pâle (pastilles, actif) */
+    --tp-linie: #E6E1D6;
+    --tp-linie-leise: #EEEAE1;
+    --tp-tinte: #1C2027;         /* texte principal : 16:1 */
+    --tp-tinte-2: #45505F;       /* texte secondaire */
+    --tp-leise: #5F6672;         /* notes : 5.26:1 sur --tp-grund */
+    --tp-gold: #C9A44C;          /* or DÉCORATIF (jamais du texte) */
+    --tp-gold-text: #7A5A12;     /* or du TEXTE : 5.79:1 sur --tp-grund, 5.56:1 sur --tp-gold-weich */
+    --tp-auf-gold: #FFFDF8;      /* texte sur bouton principal (fond --tp-gold-text) */
+    --tp-gruen: #2A6B45;
+    --tp-rot: #8E2A2A;
+    --tp-schatten: 0 0.0625rem 0.125rem rgba(28, 32, 39, 0.06), 0 0.25rem 0.75rem rgba(28, 32, 39, 0.06);
+    --tp-schatten-hoch: 0 0.5rem 1.5rem rgba(28, 32, 39, 0.14);
+    --tp-fokus-farbe: #7A5A12;
+    --tp-fokus: 0.125rem solid var(--tp-fokus-farbe);
+    --tp-fokus-abstand: 0.125rem;
+  }
+
+  /* — Surfaces : crème sombre (thème sombre de l'app : html[data-theme=dark]) — */
+  html[data-tel-premium][data-theme="dark"] {
+    --tp-grund: #171A20;
+    --tp-flaeche: #1F232B;
+    --tp-flaeche-2: #252A33;
+    --tp-gold-weich: #2A2620;
+    --tp-linie: #2E3440;
+    --tp-linie-leise: #282D37;
+    --tp-tinte: #F1ECE2;         /* 13.4:1 sur --tp-flaeche */
+    --tp-tinte-2: #D3CDC1;
+    --tp-leise: #B3AC9E;         /* 6.98:1 sur --tp-flaeche */
+    --tp-gold: #C9A44C;
+    --tp-gold-text: #E0C27A;     /* 9.12:1 sur --tp-flaeche, 8.71:1 sur --tp-gold-weich */
+    --tp-auf-gold: #171A20;      /* texte sur bouton principal (fond --tp-gold-text) */
+    --tp-gruen: #7CC79A;
+    --tp-rot: #F2B8B8;
+    --tp-schatten: 0 0.0625rem 0.125rem rgba(8, 10, 14, 0.3), 0 0.25rem 0.75rem rgba(8, 10, 14, 0.25);
+    --tp-schatten-hoch: 0 0.5rem 1.5rem rgba(8, 10, 14, 0.45);
+    --tp-fokus-farbe: #E0C27A;
+  }
+}
