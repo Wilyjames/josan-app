@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { koennenTeilen, mitVerstaerkung, termineTesten, FRAGE_TEILEN, kopie } from "../fragen.js";
-import { ZUSTAND } from "../vertrag.local.js";
+import { ZUSTAND } from "../motor.js";
 import { NACHT, GELESEN, seg, person, bedarf } from "./_welt.js";
 
 const welt = (segB = NACHT) => ({ bedarfe: [bedarf("A", [["R"], ["SI"]], NACHT, { geschuetzt: true }), bedarf("B", [["R"], ["SI"]], segB, { geschuetzt: true })],

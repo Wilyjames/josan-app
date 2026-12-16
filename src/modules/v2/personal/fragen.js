@@ -7,8 +7,8 @@
 //   ③ `termineTesten` — un nouveau chantier, date imposée ou négociable : une colonne par date.
 //  Rien n'est écrit, rien n'est envoyé : `kopie: true`, `schreibt: false`, l'entrée n'est jamais modifiée.
 // ============================================================
-import { personalPruefen } from "./motor.js";
-import { ZUSTAND, std } from "./vertrag.local.js";
+import { personalPruefen, ZUSTAND } from "./motor.js";
+import { stundenText as std } from "../kern/index.js";
 
 export const FRAGE_TEILEN = "Können sich diese zwei Baustellen diesen Mitarbeiter teilen, ohne dass eine Schicht unbesetzt bleibt?";
 

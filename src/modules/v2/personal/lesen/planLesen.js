@@ -1,7 +1,6 @@
 // ============================================================
 //  V2 · R-B · lecteur du PLAN (lecture seule) → Bedarf[] et Zuteilung[] au format du CONTRAT §2.
-//  Pur : il reçoit des Schichten déjà lues (`quellen.js` les tire de `weekEinsaetze`/`geplanteSchicht`, le
-//  lecteur canonique du Wochenplan) ; il n'écrit rien.
+//  Pur : il reçoit des Schichten déjà lues (`wocheLesen.js`) ; il n'écrit rien. Le temps vient du kern (R-A).
 //
 //  UN ENGAGEMENT = UN KASTEN UN JOUR : `weekTag|bi|tag`, la clé `schichtSchluessel` que Wochenplan et Projektierung
 //  utilisent déjà. Deux Kästen parallèles de la même Spur restent deux engagements (règle de
@@ -12,7 +11,13 @@
 //  Les personnes : `maId` si présent, sinon « name:<clé> » (homonymes : jamais fusionnés sur un nom seul quand un
 //  identifiant existe).
 // ============================================================
-import { schichtSegment } from "./zeit.js";
+import { schichtSegment, tagSegment } from "../../kern/index.js";
+
+/** La Schicht en instants de Berlin (kern) ; heure illisible : la journée de Berlin, signalée. */
+function segmentVon(datum, von, bis) {
+  try { return { ...schichtSegment(datum, von, bis), zeitGelesen: true }; } catch { /* heure illisible */ }
+  try { return { ...tagSegment(datum), zeitGelesen: false }; } catch { return null; }
+}
 
 const code = (f) => { const m = /^\s*(\d{3})\b/.exec(String(f || "")); return m ? m[1] : String(f || "").trim(); };
 export const personSchluessel = (maId, name) => (maId ? String(maId) : `name:${String(name || "").trim().toLowerCase().replace(/\s+/g, " ")}`);
@@ -25,8 +30,8 @@ export const personSchluessel = (maId, name) => (maId ? String(maId) : `name:${S
 export function planLesen(schichten) {
   const bedarfe = [], zuteilungen = [], hinweise = [];
   for (const s of Array.isArray(schichten) ? schichten : []) {
-    if (!s || !s.engagementId || !s.datum) continue;
-    const seg = schichtSegment(s.datum, s.von, s.bis);
+    if (!s || !s.engagementId || !s.datum || s.storniert) continue;
+    const seg = segmentVon(s.datum, s.von, s.bis);
     if (!seg) continue;
     const segment = { von: seg.von, bis: seg.bis };
     if (!seg.zeitGelesen) hinweise.push({ code: "UHRZEIT_FEHLT", engagementId: s.engagementId, quelle: "Wochenplan", text: "Uhrzeit fehlt: der ganze Tag wurde angenommen." });
@@ -41,7 +46,7 @@ export function planLesen(schichten) {
       posten = [...z].map(([funktion, anzahl]) => ({ funktion, anzahl, pflicht: true }));
       if (posten.length) hinweise.push({ code: "BEDARF_AUS_PLAN", engagementId: s.engagementId, quelle: "Wochenplan", text: "Bedarf aus dem Plan abgeleitet (keine Sollbesetzung hinterlegt)." });
     }
-    bedarfe.push({ engagementId: s.engagementId, baustelle: s.baustelle || "", segment, posten, geschuetzt: s.geschuetzt !== false });
+    bedarfe.push({ engagementId: s.engagementId, baustelle: s.baustelle || "—", segment, posten, geschuetzt: s.geschuetzt !== false });
     for (const p of personen) {
       const rid = personSchluessel(p.maId, p.name);
       zuteilungen.push({ ressourceId: rid, engagementId: s.engagementId, segment: { ...segment }, rolle: code(p.funktion) });

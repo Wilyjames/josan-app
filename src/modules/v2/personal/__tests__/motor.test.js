@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { personalPruefen, GRUND } from "../motor.js";
-import { ZUSTAND, verdiktId } from "../vertrag.local.js";
+import { personalPruefen, GRUND, ZUSTAND } from "../motor.js";
+import { stabileId, pruefeVerdikt } from "../../kern/index.js";
 import { IMMER, NACHT, GELESEN, seg, person, bedarf } from "./_welt.js";
 
 const lauf = (x) => personalPruefen({ quellen: GELESEN, ...x });
@@ -66,6 +66,21 @@ describe("R-B · équipe indivisible", () => {
     expect(r.summe.teamsVollstaendig).toBe(1);
     expect(r.summe.minutenBereit).toBe(16 * 60);
     expect(r.summe.minutenBetroffen).toBe(8 * 60);
+  });
+});
+
+describe("R-B · kern : teilbar et dossier personnel", () => {
+  it("`teilbar: true` : le SI manquant n'empêche pas le R ; 8 Std. prêtes, 8 Std. exposées", () => {
+    const r = lauf({ bedarfe: [bedarf("A", [["R"], ["SI"]], NACHT, { teilbar: true })], ressourcen: [person("RA", ["R"])] });
+    expect(r.summe.teamsVollstaendig).toBe(1);
+    expect(r.summe.minutenBereit).toBe(480);
+    expect(r.summe.minutenBetroffen).toBe(480);
+    expect(v(r, "A").gruende.find((g) => g.code === "FEHLT").text).toBe("1 × SI fehlt (8 Std. betroffen).");
+  });
+  it("dossier personnel (`maPlanbar` refusé) : exclusion « laut Personalakte », sans motif", () => {
+    const p = person("X", []); p.eigenschaften.funktionen = { SI: { gueltig: [], gesperrt: IMMER } };
+    const r = lauf({ bedarfe: [bedarf("A", [["SI"]])], ressourcen: [p] });
+    expect(v(r, "A").detail.teams[0].posten[0].kandidaten[0].text).toBe("laut Personalakte für SI nicht einsetzbar");
   });
 });
 
@@ -153,7 +168,7 @@ describe("R-B · sources, doublons, heures distinctes", () => {
   it("règle 1 : une source obligatoire non lue interdit « bereit »", () => {
     const r = personalPruefen({ bedarfe: [bedarf("A", [["SI"]])], ressourcen: [person("X", ["SI"])], quellen: { ...GELESEN, Qualifikationen: "nicht gelesen" } });
     expect(v(r, "A").zustand).toBe(ZUSTAND.ZU_BESTAETIGEN);
-    expect(v(r, "A").gruende.find((g) => g.code === "DATEN_FEHLEN").text).toBe("Daten fehlen: Qualifikationen nicht gelesen.");
+    expect(v(r, "A").gruende.find((g) => g.code === "DATEN_FEHLEN").text).toBe("Daten fehlen: Qualifikationen nicht gelesen");
     expect(v(r, "A").quellen.Qualifikationen).toBe("nicht gelesen");
     expect(r.summe.minutenBereit).toBe(0);
   });
@@ -208,7 +223,8 @@ describe("R-B · sources, doublons, heures distinctes", () => {
     expect(JSON.stringify(e)).toBe(avant);
     expect(r.kopie).toBe(true); expect(r.schreibt).toBe(false);
     expect(r.verdikte[0].kopie).toBe(true);
-    expect(r.verdikte[0].id).toBe(verdiktId("A", NACHT, "personal"));
+    expect(r.verdikte[0].id).toBe(stabileId("A", NACHT, "personal"));
+    for (const x of r.verdikte) expect(pruefeVerdikt(x).ok).toBe(true);
     expect(personalPruefen(e).verdikte[0].id).toBe(r.verdikte[0].id);
     expect(r.verdikte[0].gruende.some((g) => g.code === "NUR_PERSONAL")).toBe(true);
   });

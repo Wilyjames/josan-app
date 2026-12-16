@@ -15,11 +15,12 @@
 //  ou non déclarée), la même règle des trois états (une source non lue n'autorise jamais « bereit »), la règle des
 //  11 Std. de la maison (`ARBZG_MINUTEN.ruhe`, passée par le lecteur).
 //
-//  ENTRÉE (formes du CONTRAT §2, voir vertrag.local.js) :
+//  ENTRÉE (formes du CONTRAT §2, kern/vertrag.js de R-A) :
 //   bedarfe     : Bedarf[] — + `geschuetzt` (engagement ferme à protéger), `team` par poste (absent : l'engagement
-//                 entier est UNE équipe indivisible).
+//                 entier est UNE équipe indivisible) ; `teilbar: true` (kern) : chaque poste compte seul.
 //   ressourcen  : Ressource[] typ "person" ; eigenschaften :
-//                   funktionen  { [funktion]: { gueltig: Segment[], offen?: Segment[], abgelaufen?: Segment[] } }
+//                   funktionen  { [funktion]: { gueltig: Segment[], offen?: Segment[], abgelaufen?: Segment[],
+//                                 gesperrt?: Segment[] (dossier personnel `maPlanbar` : non einsetzbar) } }
 //                               | null (registre non lu → candidat « zu bestätigen ») ;
 //                   sperren     Segment[]  (absence/Schulung : l'EXISTENCE seule, jamais le motif) ;
 //                   nein        Segment[]  (Verfügbarkeit « nein ») ;
@@ -35,9 +36,16 @@
 //   quellen     : { [nom]: "gelesen"|"nicht gelesen" } ; pflichtQuellen : noms obligatoires (défaut : toutes).
 //   regeln      : { ruheMinuten = 660 } ; grenzeKnoten : borne de la recherche (défaut 200 000).
 // ============================================================
-import {
-  ZUSTAND, NICHT_GELESEN, segmentGueltig, ueberlappt, abstand, vereinigung, dauer, abgedeckt, verdiktId, std,
-} from "./vertrag.local.js";
+import { istSegment, ueberlappt, enthaelt, minutenEinmal, stundenText, verdikt, datenFehlen, ZUSTAENDE } from "../kern/index.js";
+
+/** Les trois états du contrat (kern/vertrag.js `ZUSTAENDE`), nommés. */
+export const ZUSTAND = Object.freeze({ BEREIT: ZUSTAENDE[0], ZU_BESTAETIGEN: ZUSTAENDE[1], NICHT_MOEGLICH: ZUSTAENDE[2] });
+const NICHT_GELESEN = "nicht gelesen";
+const segmentGueltig = istSegment;
+const std = stundenText;
+const abgedeckt = (seg, liste) => enthaelt(liste, seg);
+/** Les minutes entre deux segments disjoints (0 s'ils se touchent ou se chevauchent). */
+const abstand = (a, b) => Math.max(0, a.von <= b.von ? b.von - a.bis : a.von - b.bis);
 
 export const DOMAENE = "personal";
 export const RUHE_STANDARD = 660;   // = ARBZG_MINUTEN.ruhe (lib/arbzg.js) ; le lecteur passe la constante de la maison
@@ -47,6 +55,7 @@ export const GRENZE_KNOTEN = 200000;
 export const GRUND = Object.freeze({
   FUNKTION_FEHLT: "FUNKTION_FEHLT",
   SCHEIN_ABGELAUFEN: "SCHEIN_ABGELAUFEN",
+  DOSSIER_GESPERRT: "DOSSIER_GESPERRT",
   SCHEIN_NICHT_GELESEN: "SCHEIN_NICHT_GELESEN",
   NACHWEIS_OFFEN: "NACHWEIS_OFFEN",
   GESPERRT: "GESPERRT",
@@ -63,6 +72,7 @@ export const GRUND = Object.freeze({
 const GRUND_TEXT = {
   FUNKTION_FEHLT: (f) => `hat keinen Nachweis für ${f}`,
   SCHEIN_ABGELAUFEN: (f) => `Nachweis für ${f} ist zur Schicht nicht mehr gültig`,
+  DOSSIER_GESPERRT: (f) => `laut Personalakte für ${f} nicht einsetzbar`,
   SCHEIN_NICHT_GELESEN: () => "Qualifikationen nicht gelesen",
   NACHWEIS_OFFEN: (f) => `Nachweis für ${f} noch nicht geprüft`,
   GESPERRT: () => "in diesem Zeitraum nicht einsetzbar",
@@ -161,6 +171,7 @@ function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
   else {
     const q = e.funktionen[slot.funktion];
     if (!q) nein.push(GRUND.FUNKTION_FEHLT);
+    else if (segs(q.gesperrt).some((x) => ueberlappt(x, seg))) nein.push(GRUND.DOSSIER_GESPERRT);
     else if (abgedeckt(seg, segs(q.gueltig))) { /* gültig */ }
     else if (abgedeckt(seg, [...segs(q.gueltig), ...segs(q.offen)])) vorbehalt.push(GRUND.NACHWEIS_OFFEN);
     else if (segs(q.abgelaufen).some((s) => ueberlappt(s, seg)) || segs(q.gueltig).some((s) => ueberlappt(s, seg))) nein.push(GRUND.SCHEIN_ABGELAUFEN);
@@ -278,10 +289,12 @@ export function personalPruefen({
       const f = String((p && p.funktion) || "").trim();
       const anz = Math.trunc(Number(p && p.anzahl));
       if (!f || !Number.isFinite(anz) || anz <= 0) continue;
-      const teamKey = `${b.engagementId}#${p.team == null ? "" : p.team}`;
-      if (!teams.has(teamKey)) teams.set(teamKey, { key: teamKey, engagementId: b.engagementId, team: p.team == null ? "" : String(p.team), geschuetzt: !!b.geschuetzt, slots: [] });
       for (let i = 0; i < anz; i++) {
         const nr = zaehler.get(f) || 0; zaehler.set(f, nr + 1);
+        // `teilbar` (kern) : chaque poste est sa propre équipe ; sinon l'équipe nommée, ou l'engagement entier.
+        const team = b.teilbar === true ? `${f}#${nr}` : p.team == null ? "" : String(p.team);
+        const teamKey = `${b.engagementId}#${team}`;
+        if (!teams.has(teamKey)) teams.set(teamKey, { key: teamKey, engagementId: b.engagementId, team, geschuetzt: !!b.geschuetzt, slots: [] });
         const s = { key: `${b.engagementId}|${f}#${nr}`, engagementId: b.engagementId, baustelle: b.baustelle || "", segment: b.segment, funktion: f, teamKey, pflicht: p.pflicht !== false };
         slots.push(s); teams.get(teamKey).slots.push(s);
       }
@@ -372,7 +385,9 @@ export function personalPruefen({
         const teamStd = std(dauerMin * t.slots.length);
         if (vollstaendig) {
           unmoeglich = true;
-          gruende.push({ code: "TEAM_UNVOLLSTAENDIG", text: `Team nicht vollständig: ${teil} fehlt. Ohne diese Funktion kann das ganze Team nicht arbeiten (${teamStd} betroffen).`, quelle: "Personal" });
+          gruende.push(t.slots.length > 1
+            ? { code: "TEAM_UNVOLLSTAENDIG", text: `Team nicht vollständig: ${teil} fehlt. Ohne diese Funktion kann das ganze Team nicht arbeiten (${teamStd} betroffen).`, quelle: "Personal" }
+            : { code: "FEHLT", text: `${teil} fehlt (${teamStd} betroffen).`, quelle: "Personal" });
         } else {
           vorbehalt = true;
           gruende.push({ code: "SUCHE_ABGEBROCHEN", text: `Keine vollständige Besetzung gefunden (${teil} offen, ${teamStd} betroffen). Die Suche wurde abgebrochen; eine andere Lösung ist möglich.`, quelle: "Personal" });
@@ -420,14 +435,15 @@ export function personalPruefen({
     if (!meineSlots.length) { vorbehalt = true; gruende.push({ code: "KEIN_POSTEN", text: "Für dieses Engagement ist keine Funktion angegeben.", quelle: "Bedarf" }); }
     if (fehlendeQuellen.length) {
       vorbehalt = true;
-      gruende.push({ code: "DATEN_FEHLEN", text: `Daten fehlen: ${fehlendeQuellen.join(", ")} nicht gelesen.`, quelle: fehlendeQuellen.join(", ") });
+      gruende.push(datenFehlen(fehlendeQuellen.map((q) => `${q} nicht gelesen`), fehlendeQuellen.join(", ")));
     }
     gruende.push({ code: "NUR_PERSONAL", text: "Nur Personal geprüft: Fahrzeug, Unterkunft und Material sind in diesem Verdikt nicht enthalten.", quelle: "Personal" });
     const zustand = unmoeglich ? ZUSTAND.NICHT_MOEGLICH : vorbehalt ? ZUSTAND.ZU_BESTAETIGEN : ZUSTAND.BEREIT;
+    // Le verdict est construit par le kern (id stable, règle 1, validation) ; le détail du lot s'y ajoute.
+    const kernV = verdikt({ engagementId: b.engagementId, segment: b.segment, domaene: DOMAENE, zustand, gruende, fehlend, quellen: quellenStand });
     verdikte.push({
-      id: verdiktId(b.engagementId, b.segment, DOMAENE),
-      engagementId: b.engagementId, baustelle: b.baustelle || "", segment: { ...b.segment }, geschuetzt: !!b.geschuetzt,
-      zustand, gruende, fehlend, quellen: quellenStand, kopie: true,
+      ...kernV,
+      engagementId: b.engagementId, baustelle: b.baustelle || "", segment: { von: b.segment.von, bis: b.segment.bis }, geschuetzt: !!b.geschuetzt,
       detail: { teams: teamDetail },
     });
   }
@@ -450,5 +466,5 @@ export function personalPruefen({
   };
 }
 
-/** Utilitaire des lecteurs et des bancs : l'union des segments, exposée sous le nom du contrat. */
-export { vereinigung, dauer };
+/** Minutes distinctes d'une liste de segments (union, kern). */
+export { minutenEinmal };

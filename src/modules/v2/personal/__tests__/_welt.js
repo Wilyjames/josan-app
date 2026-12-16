@@ -1,5 +1,5 @@
 // Monde fictif des bancs R-B : sites A, B, C ; personnes à lettres (aucun nom réel). Temps en heure de Berlin.
-import { schichtSegment } from "../lesen/zeit.js";
+import { schichtSegment } from "../../kern/index.js";
 
 export const IMMER = [{ von: -1e9, bis: 1e9 }];
 export const seg = (iso, von, bis) => { const s = schichtSegment(iso, von, bis); return { von: s.von, bis: s.bis }; };
