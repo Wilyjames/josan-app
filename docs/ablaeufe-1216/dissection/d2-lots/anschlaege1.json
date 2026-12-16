@@ -1,0 +1,110 @@
+{
+ "lot": "anschlaege1",
+ "fichiers": {
+  "src/modules/anschlaege/anforderungAusAushang.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Clé anschlaege:anforderung_aus_aushang_1130 (AN seul allume) : aushangAnforderungAn lit schalterAn ; aushangAnforderungBezug(id) rend la source { konv: brett, nachricht: id, typ: aushang_lesebestaetigung } si l'id respecte la forme serveur ^[A-Za-z0-9._:-]{1,80}$ (20261108270500). Aucune écriture ici : prépare le formulaire « Neue Anforderung » ouvert depuis un Aushang par la Dispo (darfVerwalten)."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/anforderungSchliessen.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Geste de fond : après la signature d'un Aushang au Brett (alsGelesen), sous la clé anschlaege:anforderung_schliessen_1130, lit anforderungenRepository.fuerDich() (l.31, lecture) et répond { ja: true } (l.44 antworten, appel dynamique non vu par l'extracteur) à chaque Anforderung ouverte typ aushang_lesebestaetigung dont details.bezug.nachricht = cet Aushang. Best-effort, jamais d'exception. Arrête la relance serveur team-anforderung-auto-erinnern (événement = signature)."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/autorAnzeige.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Pur : autorAnzeige(von, rolle) rend le nom d'auteur, ou le libellé du profil (DROLE_LABEL) si von est une adresse e-mail, sinon « Disposition ». Aucune écriture, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/brettKanal.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Contexte React BrettKanalKontext + BrettAlsKanal : sous Team MA, MaAnschlaege se rend en ligne de canal « Schwarzes Brett · nur lesen » ; textes BRETT_KANAL_TEXT (knopf « Gelesen & verstanden »). Aucune écriture : la signature passe par la même porte alsGelesen."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/glockeHintergrund.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "glockeImHintergrund(etikett, lauf) lance la cloche (pose/retrait) sans l'attendre, refus en console seulement : un échec de cloche n'est jamais signalé à l'écran (signal perdu silencieusement)."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/index.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Surface publique du module : réexporte AushangWarnung, useAnschlaege, anschlaegeRepository, seedeDemoAnschlaege, clés KV (state:anschlaege, state:anschlag_lesungen), fonctions pures (offeneLesebestaetigungen, dispoLeser…). SchwarzesBrett/MaAnschlaege chargés à la demande par App.jsx."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/hooks.js": {
+   "lignes": 288,
+   "tranches": [
+    [
+     1,
+     79,
+     "anschlagGlockenIds (ids déterministes anschlag/anschlag_erinnerung/anschlag_geaendert:<id>:<adresse>), glockenZurueckziehen → notificationsRepository.zurueckziehenAlle (l.64), erinnerungNotifs (cloche « Lesebestätigung fehlt », prioritaet wichtig, id par annonce × destinataire) et geaendertNotif."
+    ],
+    [
+     80,
+     208,
+     "useAnschlaege : lectures list/lesungen (l.85-86, TanStack), Broadcast ANSCHLAEGE_TOPIC ; erstellen → repository.erstellen (l.154) puis cloches sendeAlle (l.169) aux adresses visées (anschlagEmpfaenger) en tâche de fond ; loeschen → repository.loeschen (l.189) puis retrait de toutes les cloches ; alsGelesen → repository.alsGelesen (l.199) avec la version vue, puis (hors Dispo) retrait des cloches de SA propre adresse et aushangAnforderungSchliessen. Chez la Dispo, la cloche de rôle reste (hypothèse notée)."
+    ],
+    [
+     209,
+     288,
+     "aendern → repository.aendern (l.219), retrait des cloches chez qui l'avis ne vise plus, cloche « Anschlag geändert » (sendeAlle l.234) à ceux qu'il vise ; lesungZuruecknehmen (l.250) retire la signature valide (y compris ancienne clé frueher) ; erinnern : cloches « Lesebestätigung fehlt » (sendeAlle l.272) aux offeneLeser — rappel uniquement au clic, aucun planificateur ; compteurs dispoGelesen/maGelesen/offeneLeser purs."
+    ]
+   ]
+  },
+  "src/modules/anschlaege/repository.js": {
+   "lignes": 600,
+   "tranches": [
+    [
+     1,
+     300,
+     "Stores KV state:anschlaege / state:anschlag_lesungen, MAX 200. rollenSperre (darfSchreiben('anschlaege') sur vonRolle connu). erstellen : idempotence par clientRequestId puis par contenu identique dans la minute, refus du vide ({leer}), sSet (l.133), Verlauf anschlag_erstellt (l.154), rétention qui évince et supprime les quittances orphelines avec Verlauf verdraengt (l.173-174). aendern : motif Pflicht, garde l'id et les signatures, inhaltGeaendertAm si titre/texte changent (rend les signatures caduques), sSet (l.264) + Verlauf anschlag_geaendert (l.273) avec entwerteteUnterschriften. Début lesungZuruecknehmen (motif Pflicht)."
+    ],
+    [
+     301,
+     600,
+     "lesungZuruecknehmen : sSet (l.307) + Verlauf lesung_zurueckgenommen (l.308). loeschen : idempotence par anneau rufe, motif Pflicht, sSet (l.361), pièce jointe passée « archiviert » au Datencenter (dateienRepository.statusSetzen l.397), Verlauf geloescht (l.402), signatures gardées. alsGelesen : signature versionnée (signaturWert), re-signature si texte changé, sSet (l.434), sans Verlauf (Q8). migriereVomLegacy : attend le profil (aufAkteur, rappel l.465), refuse le Mitarbeiter, écrit les deux stores (l.485-486) + Verlauf legacy_migriert (l.497). seriellesRepository + torWache('anschlaege') avec alsGelesen/lesungZuruecknehmen sous « lesequittung ». seedeDemoAnschlaege : sSeriell (l.581) + sSet (l.596) de deux annonces démo."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "techniques": [],
+ "lectures": [],
+ "ablaeufe": [],
+ "doutes": [],
+ "bugs": [],
+ "regler_ohne_wirkung": [],
+ "schutz": [],
+ "stufen_befunde": [],
+ "gestes_hors_extracteur": []
+}
