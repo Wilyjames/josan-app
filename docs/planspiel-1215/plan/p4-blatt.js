@@ -18,7 +18,7 @@
   const liste = (ids, max) => { const l = ids.slice(0, max || 40); return `<div class="pl-liste">${l.map((x) => zeile(x)).join("")}</div>${ids.length > l.length ? `<p class="pl-hinweis">und ${ids.length - l.length} weitere: über „Alles finden“.</p>` : ""}`; };
   const dl = (paare) => `<dl class="pl-dl">${paare.filter((p) => p && p[1] != null && p[1] !== "").map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
   // « Für die Technik » : les noms exacts des clés, des tables et des fichiers — à part, fermé, jamais nécessaire pour comprendre
-  const technik = (paare) => fach("technik", "Für die Technik", paare.length, `<div class="pl-tech"><p class="pl-hinweis">Die genauen Namen im Code. Zum Verstehen brauchst du sie nicht.</p>${dl(paare)}</div>`);
+  const technik = (paare) => window.PL_APP ? "" : fach("technik", "Für die Technik", paare.length, `<div class="pl-tech"><p class="pl-hinweis">Die genauen Namen im Code. Zum Verstehen brauchst du sie nicht.</p>${dl(paare)}</div>`);
   const katZeile = (z) => `<div class="pl-kz"><b>${esc(PL.klar(z.e))}</b><span>${esc(PL.klar(z.b))}</span></div>`;
   const katListe = (l, max) => `${l.slice(0, max || 6).map(katZeile).join("")}${l.length > (max || 6) ? `<p class="pl-hinweis">${l.length - (max || 6)} weitere.</p>` : ""}`;
 
@@ -77,7 +77,7 @@
     else if (id === "rk.stoerung") { const ev = A.stadt().konzept.ereignisse; T.push(fach("ev", "Die 8 Ereignisse, die der Zwilling kennt", ev.length, `<div class="pl-liste">${ev.map((e) => `<button class="pl-z" data-spiel="ev:${esc(e.id)}"><span>${esc(e.t)}</span><em>${e.an.length} Profile zugleich</em></button>`).join("")}</div>`, true), bewohnerFaecher(id, ["Ereignisse"])); }
     else if (id === "netz") T.push(netzInhalt());
     else if (id === "kat") { const kz = A.katalog(); T.push(dl([["Meldungen", kz.nachArt.meldung], ["Entscheidungen", kz.nachArt.entscheidung], ["Aktionen", kz.nachArt.aktion]]), fach("kd", "Nach Bereich", null, dl(Object.entries(kz.nachDomaene).map(([d, n]) => [(M.BEREICHE[d] || d), `${n} Zeilen`])), true), bewohnerFaecher(id)); }
-    else if (id === "ort.umsetzung") T.push(schalterInhalt(), bewohnerFaecher(id));
+    else if (id === "ort.umsetzung") T.push(...(window.PL_APP ? [] : [schalterInhalt()]), bewohnerFaecher(id));   // KORREKTUR 16.12 : dans l'app, aucune liste de clés
     else if (id === "zw.tuerme") { const s = A.stadt().konzept;
       T.push(fach("blick", "Drei Fenster in der App", 3, dl(s.sichten.map((x) => [x.t, PL.klar(x.s)])), true), fach("tempo", "Vier Geschwindigkeiten", 4, dl(s.geschwindigkeiten.map((x) => [`${x.t} · je ${x.takt}`, x.hebel]))), fach("rang", "Woher ein Ziel kommt (Rangfolge)", s.sollRang.length, `<ol class="pl-ol">${s.sollRang.map((x) => `<li>${esc(x === "Gesamt-Soll" ? "Gesamt-Ziel" : x)}</li>`).join("")}</ol>`), bewohnerFaecher(id));
     } else if (o && o.typ === "organ") { const as = PL.bewohner(id).get("Assistenten") || [], nach = { verbunden: [], teilweise: [], allein: [] }; as.forEach((x) => { const h = PL.fakt(PL.roh(x), "heute") || "allein"; (nach[/teil/.test(h) ? "teilweise" : /verbunden/.test(h) ? "verbunden" : "allein"]).push(x); });

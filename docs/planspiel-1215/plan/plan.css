@@ -152,6 +152,8 @@
 .pl-svg .bz-schatten{stroke:#040B11;stroke-opacity:.72;stroke-width:6.5;stroke-linecap:round}
 .pl-svg .bz-linie{stroke-width:2.5;stroke-linecap:round;stroke-dasharray:9 7;animation:pl-fluss 1.1s linear infinite}
 .pl-svg .bz.leise .bz-linie{stroke-width:1.5;stroke-opacity:.62;stroke-dasharray:2 7;animation:none}
+/* KORREKTUR 16.12 (audit 3 D1) : ville immobile (aucun geste depuis 12 s, onglet caché, ville quittée) → plus aucune animation */
+.pl-svg.still .puls,.pl-svg.still .dreh,.pl-svg.still .bake,.pl-svg.still .welle,.pl-svg.still .bz-linie{animation-play-state:paused}
 .pl-svg .bz.leise .bz-pfeil{fill-opacity:.62}
 @keyframes pl-fluss{to{stroke-dashoffset:-16}}
 .pl-svg .bz-schild rect{fill:rgba(8,18,27,.96);stroke-width:1.2}

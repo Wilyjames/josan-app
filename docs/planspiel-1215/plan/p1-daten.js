@@ -160,6 +160,10 @@ window.PL = (() => {
   function geste(fn, id) { for (const s of schichten()) if (s[fn]) { try { const r = s[fn](id, CTX); if (r && (!Array.isArray(r) || r.length)) return r; } catch (e) { /* une couche ne casse jamais la page */ } } return null; }
   function bezug(id) { if (BEZ.has(id)) return BEZ.get(id); const S = new Set(); for (const s of schichten()) if (s.bezug) { try { (s.bezug(id, CTX) || []).forEach((x) => { if (x && x !== id) S.add(x); }); } catch (e) { /* */ } } const l = [...S].filter((x) => gibt(x)); BEZ.set(id, l); return l; }
   const gibt = (id) => ORT.has(id) || !!roh(id);
+  // KORREKTUR 16.12 (audit 4 §3.1 et 6.2) : l'histoire du chantier (phases, corrections, audits, étapes de construction, inventaire
+  // des clés, « Anschlüsse » de l'étude) n'est pas une chose de la ville : dans l'app, ces éléments n'existent pas
+  const ENTWICKLUNG_GRUPPEN = new Set(["Phasen", "Korrekturen", "Audit", "Umsetzungsschritte", "Umsetzung", "Schalter", "Anschlüsse"]);
+  const entwicklung = (id) => { if (ORT.has(id)) return false; const r = roh(id); return !!(r && ENTWICKLUNG_GRUPPEN.has(r.gruppe)); };
   const fakt = (r, name) => { const f = r && (r.fakten || []).find((x) => x[0] === name); return f ? String(f[1]) : null; };
   const ZUSTAND_WORT = { ok: "läuft", zb: "braucht Aufmerksamkeit", eng: "hier hakt es", nm: "nicht gemessen", blau: "Störung" };
   // un fait « pour la technique » : il nomme une clé, une table, un fichier ou une fonction du code — il reste lisible, mais à part
@@ -177,6 +181,7 @@ window.PL = (() => {
   function info(id) {
     if (INFO.has(id)) return INFO.get(id);
     const o = ORT.get(id), r = roh(id); if (!o && !r) return null;
+    if (window.PL_APP && !o && r && ENTWICKLUNG_GRUPPEN.has(r.gruppe)) return null;   // KORREKTUR 16.12 : l'histoire du chantier, hors de l'app
     const lohn = !!((r && r.lohn) || (o && o.lohn) || id === "prof.lohn");
     const fa = ((r && r.fakten) || []).filter((f) => !/^Inventar|^Im Code$|^Tür$|^Drähte hinein \(Inventar\)/.test(f[0]));
     const i = { id, ort: !!o, typ: o ? o.typ : null, name: (o && o.name) || nameVon(id, r), kurz: (o && o.kurz) || "", satz: (o && o.satz) || klar((r && r.satz) || ""), gruppe: (r && r.gruppe) || (o && o.gruppe) || "Weitere",
@@ -310,7 +315,9 @@ window.PL = (() => {
     A.bedingungen().forEach((b, i) => { ORT.set(`bed.${b.key}`, { id: `bed.${b.key}`, typ: "bedingung", key: b.key, name: b.label, kurz: "", wer: "beide", i }); const p = b.profil || BED_PROFIL[i]; if (!ORT.has(`prof.${p}`)) ORT.set(`prof.${p}`, { id: `prof.${p}`, typ: "profil", p, name: pname(p), kurz: BED_KURZ[p] || "", unten: true, i }); });
     ["A", "B", "C"].forEach((b) => { const o = ORT.get(`bs.${b}`); o.name = `Baustelle ${b}`; o.kurz = "(erfunden)"; });
     for (const o of ORT.values()) if (o.typ === "profil" && !o.satz) { const st = A.stadt().profile[o.p]; o.satz = klar(`${st ? st.rolle : ""}${o.lohn ? " Lohn bleibt außen: sichtbar, aber nie gespielt und nie einstellbar." : ""}`); o.wer = "mensch"; }
-    IDS = [...new Set([...Z.PLATZ.keys(), ...ORT.keys()])].filter((id) => gibt(id));
+    IDS = [...new Set([...Z.PLATZ.keys(), ...ORT.keys()])].filter((id) => gibt(id) && !(window.PL_APP && entwicklung(id)));
+    // KORREKTUR 16.12 (audit 4 §3.1, 6.2) : dans l'app, le « lieu du chantier » parle en mots de la ville, sans phases ni clés
+    if (window.PL_APP) { const u = ORT.get("ort.umsetzung"); if (u) Object.assign(u, { name: "Werkstatt", kurz: "was noch gebaut wird", satz: "Hier wird gebaut, was der Zwilling noch lernen soll. Was fertig ist, steht in seinem Viertel." }); }
     IDS.forEach((id) => { const m = /^ver\.([a-z_]+)\.([a-z_]+)$/.exec(id); if (m) VERTRETUNG[m[1]] = m[2]; });
     wortBauen(); BEW = null; HEIM.clear();
     BEREIT = true; return true;

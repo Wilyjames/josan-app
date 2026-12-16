@@ -20,14 +20,32 @@
     [/\bRegelkreise[sn]?\b/g, "Kreisläufe"], [/\bRegelkreis(?:es)?\b/g, "Kreislauf"], [/\bEngpässe\b/g, "knappsten Stellen"], [/\bEngpass(?:es)?\b/g, "knappste Stelle"], [/\bLücken\b/g, "offene Stellen"], [/\bLücke\b/g, "offene Stelle"],
     [/\bTotzeit(?:en)?\b/g, "Wartezeit"], [/\bQuellen\b/g, "Herkünfte"], [/\bQuelle\b/g, "Herkunft"], [/\bMedian\b/g, "Mittelwert"], [/\bBeobachter\b/g, "Zuschauer"]];
   const CODE_RE = /\b[a-z]{3,}(?:\.[a-z0-9_]+)+(?::[\w#.*]+)?|\b[a-z]+[A-Z][A-Za-z0-9]*\b|[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b|\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\b[\w./-]+\.(?:jsx?|mjs|sql|json)\b/g;
+  // KORREKTUR 16.12 (audit 4 §3.1) : les notes du chantier — chapitres de l'étude, numéros d'inventaire et de registre, « RPC »,
+  // « Konzept », « programmiert », ancres de code (« x#y ») — ne se lisent jamais : retirées, ou dites avec les mots de la ville.
+  const ENTWICKLUNG = [[/die Datei ist da und getestet, aber auf keinem Bildschirm eingebaut/g, "sie ist fertig, aber noch auf keinem Bildschirm zu sehen"], [/\b\w+ (?:json|jsx?|sql)#\S+(?: [a-zäöü]\w*)?/gi, ""], [/\s*\((?:im |siehe )?Kap\. ?\d+(?:\s*[–-]\s*\d+)?[^)]*\)/g, ""], [/\bKap\. ?\d+(?:\s*[–-]\s*\d+)?(?:\s*\+\s*Auftrag)?/g, ""],
+    [/\s*\(?\b(?:[EIZ]|PH)-(?:[A-Z]{2,4}-)?\d{2,4}\b\)?/g, ""], [/\bRPC\s*/g, ""], [/\s*\(?\b[a-z][a-z0-9]{1,12}:„[^“]*“\)?/g, ""], [/\s*\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{10,40}\b/g, ""], [/^\s*[a-z]{1,8}\d?\.[A-Za-z0-9_.]+\s*$/g, ""], [/\s*\(?Korrektur(?:en)? \d+(?:\s+(?:offen|teilweise|in Arbeit|in der Produktion))?\)?/g, ""],
+    [/\S*#\S*/g, ""], [/\s*\(Manifest\)/g, ""], [/\bNachbar-Crons\b/g, "Zeitpläne nebenan"], [/\bMigrationen\b/g, "Änderungen der Datenbank"],
+    [/Noch nicht gebaut \(im Konzept vorgesehen\)/g, "Noch nicht in der App"], [/\bnoch nicht gebaut\b/g, "noch nicht da"], [/\b([Nn])och nicht programmiert\b/g, "$1och nicht in der App"], [/\bnicht programmiert\b/g, "noch nicht in der App"],
+    [/\bprogrammiert\b/g, "in der App"], [/\bist Konzept\b/g, "ist geplant"], [/\b[Ii]m Konzept vorgesehen\b/g, "geplant"], [/\b([Ii])m Konzept\b/g, "$1n der Planung"],
+    [/\bKonzept · /g, "Geplant · "], [/\bKonzepts?\b/g, "Plan"], [/\bUmsetzungsschritte?\b/g, "Bauschritt"]];
+  // une ligne de fiche dont l'ÉTIQUETTE est une chose du code (« Im Code », « Konzept sagt », « Datei », « Schalter »…) : retirée avec sa valeur
+  const DEV_LABEL = /^(Im Code|Konzept sagt|Plan sagt|Datei|Dateien|Funktion|Funktion im Code|Schalter|Schlüssel|Register|Stand im Register|Inventar.*|Migration(en)?|Manifest|Für die Technik:?|Technik|Namen? im Code|Zeile|Modul|Tür|Draht|Drähte hinein.*)$/;
+  function devZeilen(el) {
+    if (!el || !el.querySelectorAll) return;
+    el.querySelectorAll(".pl-tech, [data-fach=\"technik\"]").forEach((x) => (x.closest(".pl-fach") || x).remove());   // « Für die Technik » : jamais dans l'app
+    el.querySelectorAll("dt").forEach((dt) => { if (DEV_LABEL.test((dt.textContent || "").trim())) { const dd = dt.nextElementSibling; if (dd && dd.tagName === "DD") dd.remove(); dt.remove(); } });
+  }
   const wortSauber = (t) => {
     if (typeof t !== "string" || !t.trim()) return t;
-    let s = VOKAB.reduce((x, [re, w]) => x.replace(re, w), t);
+    const v = VOKAB.reduce((x, [re, w]) => x.replace(re, w), t);
+    let s = ENTWICKLUNG.reduce((x, [re, w]) => x.replace(re, w), v);
+    if (s !== v) { const vor = /^\s*/.exec(v)[0], nach = /\s*$/.exec(v)[0]; s = s.replace(/\(\s*\)/g, "").replace(/\s{2,}/g, " ").replace(/\s+([.,;:])/g, "$1").replace(/^[\s·,;:→›]+|[\s·,;→›]+$/g, ""); s = /[A-Za-zÄÖÜäöüß]{2}/.test(s) ? vor + s + nach : v.trim() ? NG : v; }
     if (CODE_RE.test(s)) { CODE_RE.lastIndex = 0; s = s.replace(CODE_RE, "").replace(/\(\s*\)/g, "").replace(/(\s*[·,;→›]\s*)+(?=[·,;→›]|$)/g, "").replace(/^\s*[·,;→›]\s*/, "").replace(/\s{2,}/g, " "); s = s.trim(); if (!/[A-Za-zÄÖÜäöüß]{2}/.test(s)) s = NG; }
     CODE_RE.lastIndex = 0; return s;
   };
   function textSauber(el) {
     if (!el) return;
+    devZeilen(el);
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement && n.parentElement.closest("style,script") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
     const l = []; while (w.nextNode()) l.push(w.currentNode);
     l.forEach((n) => { const t = wortSauber(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; });
@@ -35,7 +53,7 @@
   // l'observateur : tout ce qui est peint dans la ville de l'app (fiches, questions, visites, étiquettes, O5) passe par wortSauber
   if (window.PL_APP && window.PL_WURZEL && typeof MutationObserver === "function") {
     const W = window.PL_WURZEL;
-    const eins = (n) => { if (n.nodeType === 3) { const p = n.parentElement; if (p && p.closest("style,script")) return; const t = wortSauber(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } else if (n.nodeType === 1) textSauber(n); };
+    const eins = (n) => { if (n.nodeType === 3) { const p = n.parentElement; if (p && p.closest("style,script")) return; const t = wortSauber(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } else if (n.nodeType === 1) textSauber(n); };   // textSauber retire aussi les lignes de fiche à étiquette technique (devZeilen)
     // seulement les nœuds touchés (ajoutés, ou texte changé) : pas de parcours de toute la ville à chaque survol
     new MutationObserver((liste) => { for (const m of liste) { if (m.type === "characterData") eins(m.target); else m.addedNodes.forEach(eins); } }).observe(W, { subtree: true, childList: true, characterData: true });
     textSauber(W);
@@ -81,7 +99,7 @@
     if (m) {
       const n = +m[1], rk = A.lesen && A.lesen.regelkreis, ist = rk && (rk.eintraege || []).find((e) => e.id === `rk.ist.glied.${n}`), w = A.werte || {};
       const ziel = Object.prototype.hasOwnProperty.call(w, `soll.glied.${n}`) ? `Ziel ${String(w[`soll.glied.${n}`]).replace(".", ",")} %` : null;
-      I.zeilen = [[`Ist ${ist ? ist.wert : NG}`, ""], ...(ziel ? [[ziel, ""]] : [])];
+      I.zeilen = [[`Ist ${ist ? ist.wert : NG}`, ""], ...(ist && ist.offen ? [[`+ ${ist.offen} offen`, ""]] : []), ...(ziel ? [[ziel, ""]] : [])];   // KORREKTUR 16.12 (audit 1 B2) : l'Ist prouvé du Leitstand, l'offen à part
       if (n === 6) I.zeilen = [["Lohn · nur sichtbar", ""]];
       return;
     }
@@ -124,7 +142,7 @@
   /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
   function blatt(id, reiter) {
     const f = fiche(id);
-    if (!f) return { familie: "", name: (PL.info && PL.info(id) && PL.info(id).name) || id, kurz: "", pille: null, inhalt: leer(), keine: true };
+    if (!f) { const A = APP(), laedt = !!(A && typeof A.ficheLaedt === "function" && A.ficheLaedt()); return { familie: "", name: (PL.info && PL.info(id) && PL.info(id).name) || id, kurz: "", pille: null, inhalt: leer(laedt ? "Die Beschreibung wird geladen …" : undefined), keine: true }; }   // KORREKTUR 16.12 : la fiche arrive à la demande
     const inhalt = reiter === "was" ? wasIst(f) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
     return { familie: f.familie || "", name: f.name || id, kurz: f.kurz || "", pille: f.pille || null, lohn: !!f.lohn, inhalt };
   }

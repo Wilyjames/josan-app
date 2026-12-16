@@ -172,20 +172,29 @@ function regelkreisTeil(q, ctx, out) {
   // Σ, Ist, Engpass : tels que la Kette les donne (ketteSumme), jamais recalculés
   if (!kette) {
     out.nichtGemessen.push({ id: "rk.sigma", text: `Lücke der Kette: ${NICHT_GEMESSEN}`, grund: "ketteSumme nicht geliefert" });
-    out.eintraege.push({ id: "rk.sigma", bereich: "regelkreis", titel: "Σ · Lücke der Kette", wert: NICHT_GEMESSEN, gemessen: false, quelle: "stundenKette.js#ketteSumme", text: `Lücke der Kette: ${NICHT_GEMESSEN}.` });
+    out.eintraege.push({ id: "rk.sigma", bereich: "regelkreis", titel: "Σ · Lücke der Kette", wert: NICHT_GEMESSEN, gemessen: false, quelle: "leitstandRechnen (Leitstand)", text: `Lücke der Kette: ${NICHT_GEMESSEN}.` });
   } else {
     const lu = zahl(kette.luecke);
-    out.eintraege.push({ id: "rk.sigma", bereich: "regelkreis", titel: "Σ · Lücke der Kette", wert: stdText(lu), gemessen: lu != null, quelle: "stundenKette.js#ketteSumme",
+    out.eintraege.push({ id: "rk.sigma", bereich: "regelkreis", titel: "Σ · Lücke der Kette", wert: stdText(lu), gemessen: lu != null, quelle: "leitstandRechnen (Leitstand)",
       text: lu == null ? `Lücke der Kette: ${NICHT_GEMESSEN}.` : `Bis zum letzten gemessenen Bahnhof fehlen ${stdText(lu)}.` });
     if (lu == null) out.nichtGemessen.push({ id: "rk.sigma", text: `Lücke der Kette: ${NICHT_GEMESSEN}`, grund: "Kette ohne gemessenes Ende" });
     const eng = zahl(kette.engpass);
-    out.eintraege.push({ id: "rk.engpass", bereich: "regelkreis", titel: "Engpass", wert: eng == null ? NICHT_GEMESSEN : gliedName(eng), gemessen: eng != null, quelle: "stundenKette.js#ketteSumme",
-      text: eng == null ? `Engpass: ${NICHT_GEMESSEN}.` : `„${gliedName(eng)}“ bremst die Kette am stärksten.` });
+    const kw = txt(q.ketteKw), inKw = kw ? ` (${kw})` : "";
+    // KORREKTUR 16.12 (audit 1 B2) : le goulot du Leitstand — sous la clé Q1, celui qui est le plus loin sous son Soll (engpassLuecke)
+    const nachSoll = "engpassLuecke" in kette;
+    out.eintraege.push({ id: "rk.engpass", bereich: "regelkreis", titel: "Engpass", wert: eng == null ? NICHT_GEMESSEN : gliedName(eng), gemessen: eng != null, quelle: "leitstandRechnen (Leitstand)",
+      text: eng == null ? `Engpass: ${NICHT_GEMESSEN}.` : nachSoll ? `„${gliedName(eng)}“ liegt${inKw} am weitesten unter seinem Ziel.` : `„${gliedName(eng)}“ bremst die Kette${inKw} am stärksten.` });
     if (eng == null) out.nichtGemessen.push({ id: "rk.engpass", text: `Engpass: ${NICHT_GEMESSEN}`, grund: "kein Engpass gemessen" });
     for (const g of liste(kette.glieder)) {
-      const n = Number(g.nr); const ist = g.gemessen === true ? zahl(g.stunden) : null;
-      out.eintraege.push({ id: `rk.ist.glied.${n}`, bereich: "regelkreis", titel: `Ist · ${gliedName(n)}`, wert: stdText(ist), gemessen: ist != null, quelle: "stundenKette.js#ketteSumme",
-        text: ist == null ? `„${gliedName(n)}“: ${NICHT_GEMESSEN}.` : `„${gliedName(n)}“: ${stdText(ist)}.` });
+      // KORREKTUR 16.12 (audit 1 B2) : l'Ist du Leitstand (gliedAnzeige, kette.js) — la part PROUVÉE (g.ist) quand des heures sont
+      // encore offen, sinon g.wirksam ; jamais g.stunden (qui contient l'offen). L'offen et « geschätzt » sont dits à part.
+      const n = Number(g.nr), offen = zahl(g.offen) > 0 ? zahl(g.offen) : 0;
+      const ist = g.gemessen === true ? (offen ? zahl(g.ist) : zahl(g.wirksam) != null ? zahl(g.wirksam) : zahl(g.stunden)) : null;
+      const geschaetzt = ist != null && g.geschaetzt === true;
+      const nach = [offen ? `${stdText(offen)} noch offen` : "", geschaetzt ? "geschätzt" : ""].filter(Boolean).join(" · ");
+      out.eintraege.push({ id: `rk.ist.glied.${n}`, bereich: "regelkreis", titel: `Ist · ${gliedName(n)}`, wert: stdText(ist), gemessen: ist != null, quelle: "leitstandRechnen (Leitstand)",
+        offen: ist != null && offen ? stdText(offen) : null, geschaetzt, kw: kw || null,
+        text: ist == null ? `„${gliedName(n)}“: ${NICHT_GEMESSEN}.` : `„${gliedName(n)}“${inKw}: ${stdText(ist)}${offen ? " erfasst" : ""}${nach ? ` · ${nach}` : ""}.` });
       if (ist == null) out.nichtGemessen.push({ id: `rk.ist.glied.${n}`, text: `Ist „${gliedName(n)}“: ${NICHT_GEMESSEN}`, grund: "Glied ohne Messung" });
     }
   }
@@ -227,9 +236,12 @@ function selbstTeil(q, ctx, out) {
     }
     out.eintraege.push({ id: "selbst.lohn", bereich: "selbst", titel: "Selbstständigkeit · Lohn", wert: "Stufe 1", gemessen: true, quelle, darfEinstellen: false, gesperrt: true,
       text: "Lohn: immer Stufe 1. Der Zwilling zeigt den Lohn grau und handelt dort nie." });
-    const satz = selbstSatz(s.jetzt);
+    // KORREKTUR 16.12 (audit 1 B3) : la phrase et les nombres de l'écran Regler (vorschauSatz, sans double compte de « nach deinem Ja »),
+    // donnés par l'hôte ; sans eux, la copie locale sur l'aperçu déjà dédoublé
+    const jetzt = typeof q.selbstJetzt === "function" ? q.selbstJetzt(s.jetzt) : s.jetzt;
+    const satz = (() => { try { return typeof q.selbstSatz === "function" ? q.selbstSatz(s.jetzt) || null : selbstSatz(jetzt); } catch { return null; } })();
     out.eintraege.push({ id: "selbst.vorschau", bereich: "selbst", titel: "Was von allein läuft", wert: satz || NICHT_GEMESSEN, gemessen: !!satz, quelle, darfEinstellen: false,
-      zahlen: istObj(s.jetzt) ? { allein: zahl(s.jetzt.allein), nachJa: zahl(s.jetzt.nach_ja), bleiben: zahl(s.jetzt.bleiben), aktionen: zahl(s.jetzt.aktionen) } : null,
+      zahlen: istObj(jetzt) ? { allein: zahl(jetzt.allein), nachJa: zahl(jetzt.nach_ja), bleiben: zahl(jetzt.bleiben), aktionen: zahl(jetzt.aktionen) } : null,
       text: satz ? `${satz}.` : `Vorschau: ${NICHT_GEMESSEN}.` });
     if (!satz) out.nichtGemessen.push({ id: "selbst.vorschau", text: `Vorschau der Selbstständigkeit: ${NICHT_GEMESSEN}`, grund: "jetzt fehlt in der Antwort" });
   }

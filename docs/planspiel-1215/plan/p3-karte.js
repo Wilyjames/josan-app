@@ -374,7 +374,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   }
   const Z_ART = { ok: "z-ok", jetzt: "z-jetzt", kommt: "z-kommt", rot: "z-rot", gold: "z-gold", blau: "z-blau", probe: "z-probe" };
   function chipMalen(id) {
-    const c = CHIP.get(id), o = ORT[id]; if (!c) return; const I = chipInhalt(id); if (I && PL.app && PL.app.an()) PL.app.chip(id, o, I); /* dans l'app : seulement ce que les lecteurs ont lu */ c.g.textContent = ""; c.stiel.style.display = I ? "" : "none"; c.g.style.display = I ? "" : "none"; entzerrNoetig = true; if (!I) { c.w = 0; c.wv = 0; return; }
+    const c = CHIP.get(id), o = ORT[id]; if (!c) return; const I = chipInhalt(id); if (I && PL.app && PL.app.an()) PL.app.chip(id, o, I); /* dans l'app : seulement ce que les lecteurs ont lu */ c.g.textContent = ""; c.stiel.style.display = I ? "" : "none"; c.g.style.display = I ? "" : "none"; entzerrNoetig = true; wecken(); if (!I) { c.w = 0; c.wv = 0; return; }
     const gn = 14.5, gz = 12.2, lg = o.lage, mass = (name, zeilen) => { const w = name ? Math.ceil(Math.max(44 + breite(name, gn), ...zeilen.map((z) => 44 + breite(z[0], gz)))) : 34, h = 30 + zeilen.length * 15.5; return { w, h, x0: lg === "l" ? -w : lg === "r" ? 0 : -w / 2, y0: lg === "o" ? -h : lg === "u" ? 0 : -h / 2 }; };
     const voll = mass(I.name, I.zeilen); Object.assign(c, { wv: voll.w, hv: voll.h, x0v: voll.x0, y0v: voll.y0, namev: !!I.name });
     if (KNAPP.has(id)) { I.name = ""; I.zeilen = []; }
@@ -428,13 +428,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     welt.setAttribute("transform", `translate(${txx.toFixed(2)} ${tyy.toFixed(2)}) scale(${cam.k.toFixed(4)})`);
     const lod = cam.k < (svg.closest(".pl-in-app") ? 0.25 : 0.3) /* O12 : la scène de l'app est plus basse que la page validée, les noms restent jusqu'à 0,25 */ ? "0" : cam.k < 0.62 ? "a" : cam.k < 1.05 ? "b" : cam.k < 1.9 ? "c" : "d", neu = LOD !== lod; if (neu) { LOD = lod; svg.dataset.lod = lod; chipsMalen(); ruf("lod", lod); }
     const s = Math.max(1, Math.min(cam.k < 0.3 ? 4.4 : 2.4, 0.8 / cam.k)); if (neu || Math.abs(s - SKAL) > 0.004) { SKAL = s; chipsStellen(); entzerren(); bezuegeStellen(); }
-    schmutz = true; ruf("kamera", cam);
+    schmutz = true; ruf("kamera", cam); wecken();
   }
   function grenzen(c) { const f = frei(), k = Math.max(kMin(), Math.min(4.2, c.k)), hw = f.w / 2 / k, hh = f.h / 2 / k; const x = W <= hw * 2 ? W / 2 : Math.max(hw - 60, Math.min(W - hw + 60, c.x)), y = H <= hh * 2 ? H / 2 : Math.max(hh - 60, Math.min(H - hh + 60, c.y)); return { x, y, k }; }
   // « rahmenArt » : la caméra montre la ville entière ("ganz"), ou le cadrage d'ouverture ("anfang") ; dès qu'on bouge, zoome ou vole vers un lieu : null.
   // Tant qu'il est posé, la ville se recadre toute seule quand la place libre change (une fiche s'ouvre, le lecteur apparaît, la fenêtre change).
   let rahmenArt = "anfang";
-  function fliegen(c, ms) { rahmenArt = null; const z = grenzen(Object.assign({}, cam, c)); if (PL.ruhig() || ms === 0) { cam = z; ziel = null; setzen(); return; } ziel = { von: Object.assign({}, cam), nach: z, t: 0, dauer: (ms || 620) / 1000 }; }
+  function fliegen(c, ms) { rahmenArt = null; wecken(); const z = grenzen(Object.assign({}, cam, c)); if (PL.ruhig() || ms === 0) { cam = z; ziel = null; setzen(); return; } ziel = { von: Object.assign({}, cam), nach: z, t: 0, dauer: (ms || 620) / 1000 }; }
   const ganz = (ms) => { const f = frei(); fliegen({ x: W / 2, y: H / 2, k: Math.min(f.w / W, f.h / H) * 0.985 }, ms); rahmenArt = "ganz"; };
   const istGanz = () => !!rahmenArt;
   // l'ouverture : sur un écran étroit on règle la ville sur la hauteur (le centre : Zwilling, île, gare 4), sinon on montre tout
@@ -535,20 +535,21 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
 
   // ---------- les signes en mouvement (la grammaire) ----------
   let FX = [];
+  const fxDazu = (f) => { FX.push(f); wecken(); };
   const fxLeeren = () => { FX = []; gFx.textContent = ""; };
   function lauf(d, bau, o) { const p = el("path", { d, class: `fx-spur ${(o && o.cls) || ""}`, fill: "none" }, gFx), L = p.getTotalLength(), g = el("g", { class: "fx-ding" }, gFx); bau(g); const dauer = (o && o.dauer) || 1.5; let t = -((o && o.spaeter) || 0);
     const stell = (q) => { const c = p.getPointAtLength(L * q); g.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); };
     if (PL.ruhig()) { stell(1); return; } stell(0); g.style.opacity = 0;
-    FX.push((dt) => { t += dt; if (t < 0) return true; const q = Math.min(1, t / dauer), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; g.style.opacity = 1; stell(e); if (q >= 1) { if (o && o.bleibt) return false; g.style.opacity = Math.max(0, 1 - (t - dauer) * 1.6); if (t > dauer + 0.7) { g.remove(); p.remove(); return false; } } return true; }); }
+    fxDazu((dt) => { t += dt; if (t < 0) return true; const q = Math.min(1, t / dauer), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; g.style.opacity = 1; stell(e); if (q >= 1) { if (o && o.bleibt) return false; g.style.opacity = Math.max(0, 1 - (t - dauer) * 1.6); if (t > dauer + 0.7) { g.remove(); p.remove(); return false; } } return true; }); }
   function fxSignal(von, nach, o) { const p = wo(von), q = wo(nach || "zw.tuerme"); if (!p || !q || (p.x === q.x && p.y === q.y)) return; lauf(bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 4 }), (g) => { el("circle", { r: 15, class: "fx-hof" }, g); el("circle", { r: 6, class: "fx-signal" }, g); }, Object.assign({ cls: "sp-signal" }, o)); }
   function fxKarte(nach, o) { const p = wo((o && o.von) || "org.vorschlag"), q = wo(nach); if (!p || !q) return; lauf(bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 - 8 }, 60), (g) => { el("rect", { x: -15, y: -10, width: 30, height: 20, rx: 4, class: "fx-karte" }, g); el("path", { d: "M-9 -3h18M-9 3h11", class: "fx-karte-l" }, g); }, Object.assign({ cls: "sp-karte", dauer: 1.6 }, o)); }
-  function fxHand(id, o) { const p = wo(id); if (!p) return; const hx = p.x + p.w / 2 - 2, hy = p.y - p.h / 2 + 4, g = el("g", { class: `fx-hand${o && o.gestrichelt ? " gestrichelt" : ""}`, transform: `translate(${hx} ${hy})` }, gFx); el("circle", { r: 19 }, g); bild(g, "hand", 0, 0, 24); if (PL.ruhig()) return; let t = 0; g.style.opacity = 0; FX.push((dt) => { t += dt; g.style.opacity = Math.min(1, t * 3); g.setAttribute("transform", `translate(${hx} ${hy - Math.sin(Math.min(1, t) * Math.PI) * 8})`); return t < 60; }); }
-  function fxBlitz(id) { const p = wo(id); if (!p) return; const x = p.x - 6, y = p.y - p.h / 2 - 4, g = el("g", { class: "fx-blitz" }, gFx); el("path", { d: `M${x - 34} ${y - 78}L${x - 6} ${y - 40}L${x - 22} ${y - 36}L${x + 8} ${y + 4}` }, g); el("circle", { cx: x + 8, cy: y + 4, r: 9, class: "fx-blitz-p" }, g); if (PL.ruhig()) return; let t = 0; FX.push((dt) => { t += dt; g.style.opacity = t < 0.5 ? (Math.sin(t * 40) > 0 ? 1 : 0.35) : 0.95; return t < 60; }); }
+  function fxHand(id, o) { const p = wo(id); if (!p) return; const hx = p.x + p.w / 2 - 2, hy = p.y - p.h / 2 + 4, g = el("g", { class: `fx-hand${o && o.gestrichelt ? " gestrichelt" : ""}`, transform: `translate(${hx} ${hy})` }, gFx); el("circle", { r: 19 }, g); bild(g, "hand", 0, 0, 24); if (PL.ruhig()) return; let t = 0; g.style.opacity = 0; fxDazu((dt) => { t += dt; g.style.opacity = Math.min(1, t * 3); g.setAttribute("transform", `translate(${hx} ${hy - Math.sin(Math.min(1, t) * Math.PI) * 8})`); return t < 60; }); }
+  function fxBlitz(id) { const p = wo(id); if (!p) return; const x = p.x - 6, y = p.y - p.h / 2 - 4, g = el("g", { class: "fx-blitz" }, gFx); el("path", { d: `M${x - 34} ${y - 78}L${x - 6} ${y - 40}L${x - 22} ${y - 36}L${x + 8} ${y + 4}` }, g); el("circle", { cx: x + 8, cy: y + 4, r: 9, class: "fx-blitz-p" }, g); if (PL.ruhig()) return; let t = 0; fxDazu((dt) => { t += dt; g.style.opacity = t < 0.5 ? (Math.sin(t * 40) > 0 ? 1 : 0.35) : 0.95; return t < 60; }); }
   const zugBau = (g) => { g.innerHTML = `<ellipse cx="2" cy="4" rx="20" ry="9" fill="#02080D" fill-opacity=".5"/>${quader(0, 0, 0.58, 0.22, 8.5, { saat: 4, an: 1, l: "#F1F6F9", r: "#B9CBD7", t: GOLD, licht: "#0A1B27", licht2: "#0A1B27" })}`; };
   function fxZug(von, nach, o) { const p = wo(von), q = wo(nach); if (!q) return; const weg = gleisWeg(von || "org.haende", nach) || (p && p !== q ? gleisWeg("org.haende", nach) : null);
     if (!weg) { if (!p || (p.x === q.x && p.y === q.y)) { const g = el("g", { class: "fx-ding", transform: `translate(${q.x + q.w / 2 + 6} ${q.y + q.h / 2 - 6})` }, gFx); zugBau(g); return; } lauf(bogen({ x: p.x, y: p.y + p.h / 2 - 8 }, { x: q.x, y: q.y + q.h / 2 - 8 }, 46), zugBau, Object.assign({ cls: "sp-zug", dauer: 1.7, bleibt: true }, o)); return; }
     lauf(weg, zugBau, Object.assign({ cls: "sp-gleis", dauer: 2.3, bleibt: true }, o)); }
-  function fxAlarm(von, nach) { const p = wo(von), q = wo(nach); if (!p || !q) return; const n = el("path", { d: bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }, 120), class: "fx-alarm", fill: "none" }, gFx); if (PL.ruhig()) return; let t = 0; FX.push((dt) => { t += dt; n.setAttribute("stroke-dashoffset", (-t * 60).toFixed(1)); return t < 60; }); }
+  function fxAlarm(von, nach) { const p = wo(von), q = wo(nach); if (!p || !q) return; const n = el("path", { d: bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }, 120), class: "fx-alarm", fill: "none" }, gFx); if (PL.ruhig()) return; let t = 0; fxDazu((dt) => { t += dt; n.setAttribute("stroke-dashoffset", (-t * 60).toFixed(1)); return t < 60; }); }
   function fxFrist(id, text) { const p = wo(id); if (!p) return; const s = String(text), w = breite(s, 13) + 20, g = el("g", { class: "fx-frist" }, gFx); el("rect", { x: p.x + p.w / 2 - 6, y: p.y + p.h / 2 - 4, width: w, height: 22, rx: 11 }, g); tx(g, p.x + p.w / 2 + 4, p.y + p.h / 2 + 11.5, s, "t-zst", 13); }
 
   // ---------- l'horloge du dessin : seules les choses qui roulent bougent ----------
@@ -558,15 +559,28 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const d = `${bogen({ x: e.x, y: e.y - 16 }, { x: si.x, y: si.y - si.hh }, 150)} L${si.x} ${si.y} A${RING.rx} ${RING.ry} 0 1 1 ${st.x} ${st.y} ${w ? w.replace(/^M[^L]*L/, "L") : ""} ${bogen({ x: p.x, y: p.y - p.hh }, { x: e.x, y: e.y - 16 }, 40).replace(/^M/, "L")}`;
     gKreis.textContent = ""; kreisP = el("path", { d, fill: "none", stroke: "none" }, gKreis); kreisL = kreisP.getTotalLength(); kreisG = el("g", { class: "kreis-licht" }, gKreis); el("circle", { r: 17, class: "fx-hof" }, kreisG); el("circle", { r: 5.5, class: "kreis-p" }, kreisG);
   }
+  // KORREKTUR 16.12 (audit 3 D1) : l'horloge ne tourne que s'il y a quelque chose à bouger. Elle s'arrête d'elle-même quand
+  // la ville est quittée (hôte détaché ou caché), quand l'onglet est caché, et quand plus rien ne bouge : une caméra posée,
+  // aucun effet en cours, et le décor (lumières des voies, tour du Kreislauf, pulsations) n'anime que STILL_NACH secondes
+  // après le dernier geste — jamais avec prefers-reduced-motion. Tout geste, tout vol, tout effet la réveille (wecken).
+  const STILL_NACH = 12;
+  let laeuft = false, wach = 0, dekorDt = 0;
+  function wecken() { wach = 0; if (laeuft || !host) return; laeuft = true; letzt = 0; requestAnimationFrame(takt); }
+  function still(an) { if (svg && svg.classList.contains("still") !== an) svg.classList.toggle("still", an); }
   function takt(t) {
-    requestAnimationFrame(takt); const dt = Math.min(0.1, (t - letzt) / 1000 || 0); letzt = t; if (entzerrNoetig) entzerren(); if (!host || host.offsetParent === null || document.hidden) return;
+    const dt = Math.min(0.1, (t - letzt) / 1000 || 0); letzt = t;
+    if (!host || !host.isConnected || host.offsetParent === null || document.hidden) { laeuft = false; still(true); return; }
+    if (entzerrNoetig) entzerren();
     if (ziel) { ziel.t += dt; const q = Math.min(1, ziel.t / ziel.dauer), e = 1 - Math.pow(1 - q, 3), lk = Math.log(ziel.von.k) + (Math.log(ziel.nach.k) - Math.log(ziel.von.k)) * e; cam = { x: ziel.von.x + (ziel.nach.x - ziel.von.x) * e, y: ziel.von.y + (ziel.nach.y - ziel.von.y) * e, k: Math.exp(lk) }; if (q >= 1) { cam = ziel.nach; ziel = null; } setzen(); }
     if (schmutz) { leinwand(false); schmutz = false; } else if (scharfNoetig) { ruhe += dt; if (ruhe > 0.18) leinwand(true); }
     FX = FX.filter((f) => { try { return f(dt) !== false; } catch (er) { return false; } });
     ruf("takt", dt);
-    if (PL.ruhig() || pausiert) return; zeit += dt;
-    for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
-    if (kreisP) { const q = (zeit / 22) % 1, c = kreisP.getPointAtLength(kreisL * q); kreisG.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); }
+    const dekor = !PL.ruhig() && !pausiert && wach < STILL_NACH; still(!dekor);
+    if (dekor) { wach += dt; zeit += dt; dekorDt += dt; }
+    if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
+      for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
+      if (kreisP) { const q = (zeit / 22) % 1, c = kreisP.getPointAtLength(kreisL * q); kreisG.setAttribute("transform", `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`); } }
+    if (dekor || ziel || schmutz || scharfNoetig || entzerrNoetig || FX.length) requestAnimationFrame(takt); else laeuft = false;
   }
 
   function bauen(wirt) {
@@ -576,14 +590,17 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const defs = el("defs", null, svg); defs.innerHTML = '<filter id="k-glut" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="k-strahl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#BFF1FF" stop-opacity=".34"/><stop offset="1" stop-color="#BFF1FF" stop-opacity="0"/></linearGradient><linearGradient id="k-glasL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF1FF"/><stop offset="1" stop-color="#2E7C9E"/></linearGradient><linearGradient id="k-glasR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FC6E6"/><stop offset="1" stop-color="#1B526E"/></linearGradient>';
     welt = el("g", { class: "welt" }, svg); gLinie = el("g", { class: "linien" }, welt); gWeg = el("g", { class: "weg" }, welt); gLicht = el("g", { class: "lichter" }, welt); gKreis = el("g", { class: "kreis-ebene" }, welt); gHaus = el("g", { class: "haeuser" }, welt); gOrt = el("g", { class: "orte" }, welt); gZuege = el("g", { class: "zuege" }, welt); gBezug = el("g", { class: "bezuege" }, welt); gChip = el("g", { class: "chips" }, welt); gFx = el("g", { class: "fx" }, welt);
     planen(); wegeAnlegen(); viertelBauen(); cacheBauen(); malen(); gesten(); anfang();
-    new ResizeObserver(() => { if (rahmenArt) rahmen(0); else { cam = grenzen(cam); setzen(); } }).observe(host); requestAnimationFrame(takt);
+    new ResizeObserver(() => { if (rahmenArt) rahmen(0); else { cam = grenzen(cam); setzen(); } wecken(); }).observe(host);
+    ["pointerdown", "pointermove", "wheel", "keydown", "focusin"].forEach((n) => host.addEventListener(n, wecken, { passive: true }));
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) wecken(); });
+    wecken();
   }
 
   PL.karte = { W, H, BAND, POS, ORT, BILD, FARBE, bauen, malen, neuZeichnen, an, pos, wo, ortVon, fliegen, ganz, istGanz, anfang, rahmen, zeigen, zoom: (f) => fliegen({ k: cam.k * f }, 220), kamera: () => cam, zuSchirm, zuWelt,
     einsatz: (e) => { const f0 = frei(), x0 = einsatz.l + f0.w / 2, y0 = einsatz.o + f0.h / 2; einsatz = Object.assign({ l: 0, r: 0, o: 0, u: 0 }, e); const fn = frei(), x1 = einsatz.l + fn.w / 2, y1 = einsatz.o + fn.h / 2; if (x0 === x1 && y0 === y1) return;
       const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); },
     fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, gewaehlt: () => gewaehlt,
-    fxLeeren, fxSignal, fxKarte, fxHand, fxBlitz, fxZug, fxAlarm, fxFrist, gleisWeg, lauf, zugBau, ebeneFx: () => gFx, pause: (p) => { pausiert = !!p; },
+    fxLeeren, fxSignal, fxKarte, fxHand, fxBlitz, fxZug, fxAlarm, fxFrist, gleisWeg, lauf, zugBau, ebeneFx: () => gFx, pause: (p) => { pausiert = !!p; wecken(); }, wecken,
     haus: (id) => HAUS.get(id) || null, hausName, zeileVon, viertel: (ort) => VIERTEL.get(ort) || { n: 0, fehlt: 0 }, haeuser: () => ZELLEN, frei: () => FREI, freiJe: () => FREI_Z,
     hausZeile: (n) => ZHAUS.get(n) || null,
     hausZeigen: (id) => { const z = typeof id === "object" ? id : HAUS.get(id); if (!z) return false; fliegen({ x: z.x, y: z.y - z.h / 2, k: Math.max(cam.k, 2.2) }); return true; },

@@ -115,7 +115,7 @@ const dateien = { "daten.json": JSON.parse(r("daten.json")), "element-motor.json
 const js = (o) => `JSON.parse(${JSON.stringify(JSON.stringify(o))})`;
 
 const kopf = `// ============================================================
-//  GÉNÉRÉ — ne pas modifier à la main. Source : docs/planspiel-1215 (branche reprise/planspiel-maquette-1215),
+//  GÉNÉRÉ — ne pas modifier à la main. Source : docs/planspiel-1215 (rapatriée de reprise/planspiel-maquette-1215 le 16.12),
 //  script : scripts/planspiel-1215/app-bauen.mjs. Le Planspiel du Zwilling (V23 validée), clé concept:planspiel_1215.
 //  À l'import : rien ne s'exécute (deux constantes et une fonction). planspielStarten() n'est appelée que clé AN.
 // ============================================================
@@ -136,7 +136,19 @@ const appSkript = (t) => appSchrift(t).replace(/"planspiel-motor-1215c"/g, '"app
 //  Chaque ligne reçoit sa marque « // garde:null-ok <raison> » ; verifier : la marque doit rester un COMMENTAIRE (contrôlé par l'hôte).
 const NULL_OK = (f) => /motor-echt/.test(f) ? "moteur de l'app recopié tel quel : calcul, pas un affichage" : /^stadt\//.test(f) ? "géométrie ou compteur du dessin, pas un affichage" : "compteur ou géométrie du plan, pas un affichage (relu 15.12)";
 const nullOk = (t, f) => t.split("\n").map((z) => (/(\|\||\?\?)\s*0(?![.\dxX])/.test(z) && !/garde:null-ok/.test(z) ? `${z} // garde:null-ok ${NULL_OK(f)}` : z)).join("\n");
-for (const f of skripte) out += `  // ---- ${f}\n  {\n${nullOk(appSkript(r(f)), f).replace(/var\(--tinte\b/g, "var(--pl-tinte")}\n  }\n`;
+// KORREKTUR 16.12 (audit 4 §6.1 et §3.1, audit 3 C3) : dans l'app, les réglages « prog:false » (57 : le relevé les dit non programmés,
+//  l'app ne les connaît pas) n'existent pas, et aucun réglage n'embarque ses champs de chantier (code : fichiers, RPC, clés ;
+//  inv : numéros d'inventaire E-…) — rien de cela ne s'affiche, et le morceau de la ville s'allège d'autant.
+const STELL_WEG = ["code", "inv"];
+// et les réglages de l'histoire du chantier (corrections, étapes de construction, inventaire des clés, « Anschlüsse » de l'étude)
+const STELL_GRUPPEN_WEG = new Set(["Korrekturen", "Umsetzung", "Schalter", "Anschlüsse"]);
+function stellFuerApp(t) {
+  const m = /window\.ZS_STELL = (\[[\s\S]*\]);/.exec(t); if (!m) throw new Error("schicht-stell : ZS_STELL introuvable");
+  const l = JSON.parse(m[1]).filter((e) => e.prog !== false && !STELL_GRUPPEN_WEG.has(e.g)).map((e) => { const x = { ...e }; for (const k of STELL_WEG) delete x[k]; return x; });
+  return t.slice(0, m.index) + `window.ZS_STELL = ${JSON.stringify(l)};` + t.slice(m.index + m[0].length);
+}
+const quelleFuerApp = (f) => (f === "stadt/schicht-stell.js" ? stellFuerApp(r(f)) : r(f));
+for (const f of skripte) out += `  // ---- ${f}\n  {\n${nullOk(appSkript(quelleFuerApp(f)), f).replace(/var\(--tinte\b/g, "var(--pl-tinte")}\n  }\n`;
 out += `}\n`;
 // H4 ② : les clés interdites (audit/cles-interdites-1215.json, copie de VERBOTENE_SCHLUESSEL) ne sont jamais nommées dans l'app
 for (const k of JSON.parse(r("audit/cles-interdites-1215.json")).schluessel) out = out.split(k).join("gesperrter Schalter");
