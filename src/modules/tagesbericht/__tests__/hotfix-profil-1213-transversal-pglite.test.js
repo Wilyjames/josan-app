@@ -87,6 +87,7 @@ const CLIENT_DROLES = [
   "src/modules/projekte/nachtragAutor.js", "src/modules/tagesbericht/ablaufSicht.js",
   "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx", "src/modules/tagesbericht/schalter.js",
   "src/modules/verwaltung/akteNoetig.js", "src/modules/zwillingRegler/ueberall.js",
+  "src/modules/zwillingRegler/freigabe1216.js",   // exception ÉTROITE (FIX-SERVEUR 16.12, B1, clé zwilling:freigabe_vorab_1216) : PRÉDIT seulement si le serveur ouvrira une porte du jumeau (zwilling_konto_profile = un profil du bureau parmi drole + droles, la règle du serveur), pour éviter un 42501 — aucune distribution
 ];
 function clientDateien(dir = path.join(CWD, "src"), out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
