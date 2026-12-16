@@ -64,7 +64,7 @@ const REIHE = { marginBottom: "1rem" };
 
 // O12 · finition (docs/planspiel-1215/finition/RAPPORT.md) : quelques règles posées APRÈS la feuille générée et plus
 // précises qu'elle (.ps1215-tor devant), pour qu'une nouvelle génération de planspiel.gen.js ne les efface pas.
-//  · l'or en TEXTE sur fond clair : --akzent-tx (l'or des fonds, --akzent, ne fait que 2,4 : 1 sur blanc) ;
+//  · (16.12 : le cadre est nuit) les étiquettes en cyan de l'Entwurf (--akzent-tx), l'or (--ps-gold) pour la Stunde, « wartet » en orange ;
 //  · « Der Weg der Stunde » sur la nuit : 4,1 → 4,9 : 1 ;
 //  · 390 : le titre entier, la carte d'accueil sur deux boutons côte à côte, les onglets de la fiche visibles, la fiche plus haute.
 //  · la couche « téléphone premium » (html[data-tel-premium]) ne touche pas le Planspiel : sa marge de défilement sur [id] est remise à 0.
@@ -73,10 +73,10 @@ const REIHE = { marginBottom: "1rem" };
 //    l'Entwurf (plan/plan.css V23) : en-tête, fiche, onglets, barre des questions, cartes et boutons redeviennent ceux de la maquette,
 //    en clair comme en sombre. Hors de .ps1215 (onglets .seg2, reste de l'app) : rien ne change.
 const NACHT = `--ps-nacht:#08121B;--ps-nacht2:#0B1722;--ps-glas:rgba(9,19,28,.95);--ps-kn:#13283A;--ps-kn2:#1A3549;--ps-rand:#1D3549;--ps-rand2:#2A4A61;
---ps-hell:#E9FBFF;--ps-hell-tx:#06141D;--ps-gold:#FFD27A;--ps-schatten:0 1rem 2.5rem rgba(2,6,10,.55);--ps-schatten2:0 1.5rem 4rem rgba(2,6,10,.6);
+--ps-hell:#E9FBFF;--ps-cyan:#9FEAFF;--ps-hell-tx:#06141D;--ps-gold:#FFD27A;--ps-schatten:0 1rem 2.5rem rgba(2,6,10,.55);--ps-schatten2:0 1.5rem 4rem rgba(2,6,10,.6);
 --grund:var(--ps-nacht);--flaeche:var(--ps-glas);--flaeche-hoch:var(--ps-kn);--linie:var(--ps-rand);
 --tinte:#F2F7FA;--tx-body:#B9CEDC;--tx-muted:#8FA6B8;
---akzent:var(--ps-gold);--akzent-tx:var(--ps-gold);--akzent-tinte:var(--ps-hell-tx);--akzent-weich:rgba(255,210,122,.12);--akzent-weich-2:var(--ps-gold);--akzent-fl:rgba(255,210,122,.14);
+--akzent:var(--ps-gold);--akzent-tx:var(--ps-cyan);--akzent-tinte:var(--ps-hell-tx);--akzent-weich:rgba(255,210,122,.12);--akzent-weich-2:var(--ps-gold);--akzent-fl:rgba(255,210,122,.14);
 --st-ok:#3DDC97;--st-ok-fl:rgba(61,220,151,.14);--st-warn:#FFB547;--st-warn-fl:rgba(255,181,71,.14);
 --st-gefahr:#FF6B5E;--st-gefahr-fl:rgba(255,107,94,.14);--st-info:#7CC0FF;--st-info-fl:rgba(124,192,255,.14);color-scheme:dark`;
 const P = ".ps1215-tor .ps1215 .pl-in-app";
@@ -96,9 +96,11 @@ ${P} .pl-kn:hover{background:var(--ps-kn2);border-color:#3A6280}
 ${P} .pl-kn.haupt,${P} .pl-start .pl-kn.haupt{background:var(--ps-hell);border-color:var(--ps-hell);color:var(--ps-hell-tx);box-shadow:0 .375rem 1rem rgba(233,251,255,.12)}
 ${P} .pl-kn.haupt svg{color:var(--ps-hell-tx)}
 ${P} .pl-start .pl-kn:not(.haupt){background:var(--ps-kn);border-color:#25435A;color:#E8F0F6;box-shadow:none}
-${P} .pl-start .pl-kn:not(.haupt) svg{color:var(--ps-gold)}
 ${P} .pl-start,${P} .pl-zeichen{background:var(--ps-glas);border-color:var(--ps-rand2);box-shadow:var(--ps-schatten);backdrop-filter:blur(.5rem);-webkit-backdrop-filter:blur(.5rem)}
-${P} .pl-start{background:linear-gradient(160deg,rgba(255,210,122,.08) 0%,var(--ps-glas) 46%)}
+${P} .pl-start{background:var(--ps-glas)}
+${P} .pl-start::before{content:none}
+${P} .pl-start-k i{color:var(--ps-cyan);box-shadow:inset 0 0 0 1px rgba(159,234,255,.35)}
+${P} .pl-start .pl-kn:not(.haupt) svg{color:var(--tx-body)}
 ${P} .pl-start .pl-zu{background:var(--ps-kn);border-color:#25435A;color:var(--tx-body)}
 ${P} .pl-start-k i{background:var(--ps-kn)}
 ${P} .pl-fragen{background:rgba(9,19,28,.94);border-color:var(--ps-rand);box-shadow:var(--ps-schatten);backdrop-filter:blur(.5rem);-webkit-backdrop-filter:blur(.5rem)}
@@ -110,18 +112,21 @@ ${P} .pl-fragen button.an svg{color:var(--ps-hell-tx)}
 ${P} .pl-seite{background:rgba(9,19,28,.97);border-color:var(--ps-rand);box-shadow:var(--ps-schatten2);backdrop-filter:blur(.75rem);-webkit-backdrop-filter:blur(.75rem)}
 ${P} .pl-blatt-f{background:var(--ps-nacht2);border-top-color:var(--ps-rand)}
 ${P} .pl-reiter{border-bottom-color:var(--ps-rand)}
-${P} .pl-reiter button.an{color:var(--tinte);border-bottom-color:var(--ps-gold)}
+${P} .pl-reiter button.an{color:var(--tinte);border-bottom-color:var(--ps-cyan)}
+${P} .pl-reiter em{background:rgba(159,234,255,.12);color:var(--ps-cyan)}
 ${P} .pl-blatt .pl-dz,${P} .pl-frage .pl-dz{background:#101F2B;border-color:#1C3345}
 ${P} .pl-blatt .pl-dz:hover,${P} .pl-frage .pl-dz:hover{background:var(--ps-kn);border-color:#3A6280}
 .ps1215-tor .ps1215 .pl.pl-in-app.pl-voll{background:var(--ps-nacht)}
 @media (min-width:30.0625rem){${P} .pl-start{width:min(22rem,calc(100% - 1.5rem))}${P} .pl-start div{flex-wrap:nowrap}${P} .pl-start .pl-kn{padding:0 .875rem;white-space:nowrap}}
 @media (max-width:30rem){.ps1215-tor .ps1215{padding:.375rem;border-radius:1rem}
 ${P} .pl-titel b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
-${P} .pl-start{bottom:4.5rem;max-height:calc(100% - 6rem)}}`;
+${P} .pl-start{bottom:4.5rem;max-height:calc(100% - 6rem)}
+${P} .pl-fragen button{font-size:var(--fs-xs);gap:.125rem}}`;
 export const FINITION_CSS = NACHT_CSS + `
 .ps1215-platz{display:block;min-width:0}
 .ps1215-tor .ps1215 [id]{scroll-margin-top:0}
-.ps1215-tor .ps1215 .pl-in-app .pl-dran h4 em,.ps1215-tor .ps1215 .pl-in-app .pl-pille.wartet{color:var(--akzent-tx)}
+.ps1215-tor .ps1215 .pl-in-app .pl-dran h4 em{color:var(--ps-gold)}
+.ps1215-tor .ps1215 .pl-in-app .pl-pille.wartet{color:var(--st-warn)}
 .ps1215-tor .ps1215 .pl-svg .t-boden{fill-opacity:.62}
 @media (max-width:30rem){.ps1215-tor .ps1215 .pl-in-app .pl-titel b{font-size:var(--fs-2xl)}
 .ps1215-tor .ps1215 .pl-in-app .pl-start{padding-right:1.25rem}
