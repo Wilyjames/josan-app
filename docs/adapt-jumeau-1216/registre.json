@@ -296,7 +296,7 @@
     [
      201,
      266,
-     "Fin du rendu de base : Meine Aufträge (data-geste uebernehmen, nur_traeger, empfang.von_mir), Meine Signale (signalText(typ) de VORRAT_STANDARD — pas signalPlan.js 1216), Meine Vertretung (ich_vertrete : funktion, datum, titular ; mich_vertreten : name, rang, heute) puis mitTitel (NetzSchrittErledigt + AutopilotNurTitel). Le rendu de base ignore aussi katProps (catalogue) : seul Fokus montre les étapes du catalogue. Champs d'étape lus : aufgabe_id, name, nr, anzahl, titel, funktion, frist, naechster{name,funktion_id} (forme du serveur)."
+     "Fin du rendu de base : Meine Aufträge (data-geste uebernehmen, nur_traeger, empfang.von_mir), Meine Signale (signalText(typ) de VORRAT_STANDARD — pas signalPlan.js 1216), Meine Vertretung (ich_vertrete : funktion, datum, titular ; mich_vertreten : name, rang, heute) puis mitTitel (NetzSchrittErledigt + AutopilotNurTitel). Le rendu de base ignore aussi katProps (catalogue) : seul Fokus montre les étapes du catalogue. Champs d'étape lus : aufgabe_id, name, nr, anzahl, titel, funktion, frist, naechster{name,funktion_id} (forme du serveur). — ADAPT : lot 2 : daten passe par mzSignaleJumeau (même objet AUS), les 4 textes de signal par mzSignalText (signalName AN, texte d hier AUS) ; import posé sur la ligne 29 pour ne décaler aucune ligne citée par le catalogue ABL"
     ]
    ]
   },
@@ -742,6 +742,21 @@
      41,
      138,
      "construction des pas anciens (Schritte + nicht_anwendbar), index des gestes du tableau A (fichier par défaut du module), appariement nom de fonction ou ±8 lignes, repli titre même profil, écriture de entsprechung1216.gen.json, --check compare à l octet"
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/meinZwillingJumeau.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     20,
+     "en-tête lot 2 (clés jumeau + signale_v2), imports porte/anbindung SIGNALE/verlaufAkteur ; weitereProfile lit droles de la session si le drole correspond"
+    ],
+    [
+     21,
+     40,
+     "mzSignaleJumeau : AUS ou réponse en erreur = même objet ; AN : meinZwillingSignale par profil du compte, dédoublonné par typ, reste de la réponse intact ; mzSignalText : signalName sinon texte d hier"
     ]
    ]
   }

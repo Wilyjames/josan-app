@@ -24,6 +24,7 @@ src/modules/tagesbericht/components/MeineSchritteV2.jsx
 src/modules/tagesbericht/components/NetzLeitstand.jsx
 src/modules/tagesbericht/entlastung.js
 src/modules/tagesbericht/funktionRegler.js
+src/modules/tagesbericht/meinZwillingJumeau.js
 src/modules/tagesbericht/meineSchritteV2.js
 src/modules/tagesbericht/netzLeitstand.js
 src/modules/tagesbericht/netzVorschlaege.js

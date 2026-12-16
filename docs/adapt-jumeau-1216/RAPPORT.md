@@ -5,10 +5,10 @@ Les sources ABL et SIGNALE sont lues en place, jamais recopiées. Clé : **`conc
 (fiche `docs/schalter/concept-jumeau-ablaeufe-1216.md`). Rien n'a été écrit en staging ni en prod. Aucune donnée de paie lue, aucun fichier de paie ouvert.
 
 ## Périmètre de lecture
-Les 49 fichiers de `docs/adapt-jumeau-1216/perimetre.txt` (15 316 lignes) :
+Les 50 fichiers de `docs/adapt-jumeau-1216/perimetre.txt` (15 353 lignes) :
 - tous les fichiers qui importent l'ancien catalogue (`profilVerteilungV2.json`, `katalogModelle*.gen.json` via `lib/zwilling/katalog.js`, `ablauf.js`, `ablaufKette.js`, `ablaufRepository.js`, `ablaufSicht.js`, `meineSchritteV2.js`) ;
 - les écrans du jumeau : les 4 rendus de Mein Zwilling, la Lage, le Leitstand, Vorausblick, Autonomie, l'App MA (`raccord7/MaZwilling.jsx`, `zwillingMa/ZwillingMaAnsicht.jsx`), ainsi que `reglerSimulation.js` ;
-- les deux fichiers neufs de ce lot (`katalogTor.js`, `entsprechung.mjs`).
+- les fichiers neufs (`katalogTor.js`, `entsprechung.mjs`, `meinZwillingJumeau.js`).
 
 Exclus :
 - paie (`lohn*`, `src/modules/lohn/**`, `AbwesenheitenView.jsx`) : non ouverte. Un import mène à `antraege/repository.js` (Vorschuss) : il est noté, sans être ouvert ;
@@ -35,6 +35,13 @@ LECTURE INTÉGRALE PROUVÉE
   Les 34 « offen » sont des gestes qui ne sont pas encore dans une dissection livrée (D2, D4, D5 : session ABL). Ils se résoudront en relançant le script sur le catalogue complet.
 - **Générés par script** : `schalterManifest.json`, `fichenIndex.json`, la fiche `docs/schalter/` de la clé.
 
+## Lot 2 — Mein Zwilling « Meine Signale »
+- `src/modules/tagesbericht/meinZwillingJumeau.js` : les deux clés AN (jumeau + `concept:signale_v2_1216`), « Meine Signale » = les signaux que la
+  source SIGNALE (`signale1216/anbindung.js · meinZwillingSignale`, appelée telle quelle) adresse à CHACUN des profils du compte, dédoublonnés ;
+  nom allemand de la source (`signalName`) dans les 4 rendus (base, Premium, Fokus, D1). AUS : la réponse du serveur, le même objet.
+- `MeinZwilling.jsx` : 6 lignes changées, aucune ajoutée (le catalogue ABL cite des numéros de ligne de cet écran : `rassembler.mjs --check` reste vert).
+- Banc ⑥ (3 tests) : AUS même objet, AN deux profils, Lohn vide, rendu de l'écran avec et sans la clé (mêmes ancres).
+
 ## Choix tranchés
 1. La clé du jumeau seule bascule le catalogue. Les signaux SIGNALE demandent en plus `concept:signale_v2_1216` (clé de SIGNALE) : on ne double pas leur interrupteur.
 2. Un pas `jedes` (droit de tout le bureau) ne va à aucun Mein Zwilling. `auch` (« peut aussi ») n'est pas distribué : seul le profil du Schritt le reçoit.
@@ -43,7 +50,7 @@ LECTURE INTÉGRALE PROUVÉE
 5. Le Planspiel garde sa porte propre (`concept:ablaeufe_v2_1216`, zone PLANSPIEL-KORREKTUR), sans y toucher.
 
 ## Bancs
-- `src/lib/zwilling/__tests__/jumeau-fonctions-1216.test.js` (13 tests) passe en TZ=UTC et en Europe/Berlin. Il couvre :
+- `src/lib/zwilling/__tests__/jumeau-fonctions-1216.test.js` (16 tests) passe en TZ=UTC et en Europe/Berlin ; avec les bancs voisins (hotfix v2, Mein Zwilling ×4, catalogue ABL, SIGNALE) : 134/134 dans les deux fuseaux. Il couvre :
   - AUS à l'octet, contre l'algorithme d'hier réécrit à part ;
   - chaque ligne de l'inventaire ;
   - AN, profil par profil ;
@@ -63,4 +70,4 @@ LECTURE INTÉGRALE PROUVÉE
 - Les gardes manquantes (`Leitstand.jsx:260`, `zwillingVerteilungNetz.js:34`) sont détaillées dans `registre-parts/*-inventaire.md`.
 
 ## Suite (familles)
-Lot 2 Mein Zwilling « Meine Signale » ; lot 3 Regler (`katalog.js` par la correspondance) ; lot 4 Netz ; lot 5 Was wäre ; lot 6 App MA ; lot serveur (migrations écrites, coordonnées avec SIGNALE et FIX-SERVEUR).
+Lot 3 Regler (`katalog.js` par la correspondance) ; lot 4 Netz ; lot 5 Was wäre ; lot 6 App MA ; lot serveur (migrations écrites, coordonnées avec SIGNALE et FIX-SERVEUR).
