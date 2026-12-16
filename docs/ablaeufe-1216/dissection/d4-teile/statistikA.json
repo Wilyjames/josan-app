@@ -1678,9 +1678,7 @@
     "Aucun signal pour une facture dont la période attend : brancher une cloche (niveau 1).",
     "La porte ne tient pas la donnée : si l'écran tombe entre la porte et setFin, le Verlauf dit « übernommen » sans écriture."
    ],
-   "alt": [
-    "einsatz_zur_rechnung"
-   ],
+   "alt": [],
    "weiter": [
     "D4.statistik.wirtschaftsAlarme"
    ],
@@ -2317,9 +2315,7 @@
     "Aucune cloche quand la décision avance, est refusée ou mesurée : le statistiker et la chefin ne l'apprennent qu'en rouvrant le Cockpit — brancher une cloche (niveau 1).",
     "La Wirkung est tapée à la main : brancher la mesure sur la Rentabilität de la Baustelle avant/après la Frist."
    ],
-   "alt": [
-    "fall_dossier"
-   ],
+   "alt": [],
    "weiter": [],
    "weiter_extern": [
     "Rentabilität / Cockpit relus à l'ouverture (aucun signal)"

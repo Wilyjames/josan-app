@@ -697,7 +697,911 @@
    ]
   }
  },
- "gestes": [],
+ "gestes": [
+  {
+   "id": "notifications.alsGelesenMarkieren",
+   "titre_de": "Benachrichtigung als gelesen markieren",
+   "appels": [
+    "src/modules/notifications/hooks.js:196",
+    "src/modules/notifications/components/NotificationBell.jsx:147",
+    "src/modules/notifications/repository.js:516",
+    "src/modules/notifications/repository.js:683",
+    "src/modules/notifications/repository.js:696",
+    "src/modules/notifications/repository.js:1325",
+    "src/modules/notifications/repository.js:1353"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notifstatus (g)"
+    },
+    {
+     "art": "rpc",
+     "cible": "glocke_lesestand / notifications.gelesen_am"
+    }
+   ],
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "declencheur": "clic (ouvrir l'avis)",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "bouton": "Avis antippen"
+  },
+  {
+   "id": "notifications.alleGelesen",
+   "titre_de": "Alle Benachrichtigungen als gelesen markieren",
+   "appels": [
+    "src/modules/notifications/hooks.js:198",
+    "src/modules/notifications/components/NotificationBell.jsx:322",
+    "src/modules/notifications/repository.js:540",
+    "src/modules/notifications/repository.js:545",
+    "src/modules/notifications/repository.js:1345",
+    "src/modules/notifications/repository.js:1404"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notifstatus"
+    },
+    {
+     "art": "supabase",
+     "cible": "notifications.gelesen_am"
+    },
+    {
+     "art": "verlauf",
+     "cible": "notifications_alle_gelesen"
+    }
+   ],
+   "ecran": "NotificationCenter src/modules/notifications/components/NotificationCenter.jsx:405",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "bouton": "Alle als gelesen markieren"
+  },
+  {
+   "id": "notifications.zurKenntnisBestaetigen",
+   "titre_de": "Benachrichtigung bestätigen",
+   "appels": [
+    "src/modules/notifications/hooks.js:200",
+    "src/modules/notifications/components/NotificationBell.jsx:195",
+    "src/modules/notifications/repository.js:738",
+    "src/modules/notifications/repository.js:739",
+    "src/modules/notifications/repository.js:1301",
+    "src/modules/notifications/repository.js:1412",
+    "src/modules/notifications/repository.js:1414"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notifstatus (b)"
+    },
+    {
+     "art": "supabase",
+     "cible": "notifications.bestaetigt_am"
+    },
+    {
+     "art": "verlauf",
+     "cible": "notification_bestaetigt"
+    }
+   ],
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "bouton": "✓ Bestätigen"
+  },
+  {
+   "id": "notifications.ablehnen",
+   "titre_de": "Benachrichtigung ablehnen (mit Grund)",
+   "appels": [
+    "src/modules/notifications/hooks.js:204",
+    "src/modules/notifications/components/NotificationBell.jsx:201",
+    "src/modules/notifications/repository.js:746",
+    "src/modules/notifications/repository.js:757",
+    "src/modules/notifications/repository.js:499",
+    "src/modules/notifications/repository.js:504",
+    "src/modules/notifications/repository.js:761",
+    "src/modules/notifications/repository.js:1421",
+    "src/modules/notifications/repository.js:1433"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notifstatus (a, ag)"
+    },
+    {
+     "art": "supabase",
+     "cible": "notifications.abgelehnt_am / ablehnung_grund"
+    },
+    {
+     "art": "verlauf",
+     "cible": "notification_abgelehnt"
+    }
+   ],
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "bouton": "✕ Ablehnen"
+  },
+  {
+   "id": "notifications.schichtAusGlockeEntscheiden",
+   "titre_de": "Schicht aus der Glocke bestätigen oder absagen",
+   "appels": [
+    "src/modules/notifications/components/NotificationBell.jsx:192",
+    "src/modules/notifications/schichtGruppe.js:41",
+    "src/modules/notifications/schichtGruppe.js:44"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "onEntscheidung de l'hôte MA (bestaetigung) — une fois par Schicht de l'avis"
+    }
+   ],
+   "ecran": "Glocke MA src/legacy/App.jsx:19833",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
+   "bouton": "Bestätigen / Ablehnen (Schichtavis)",
+   "doutes": "L'écriture réelle est dans l'hôte (App.jsx, onEntscheidung → bestaetigung) ; la paie est en aval (A12) et n'est pas lue."
+  },
+  {
+   "id": "notifications.schichtGlockenErledigen",
+   "titre_de": "Glocken einer bestätigten Schicht erledigen",
+   "appels": [
+    "src/modules/bestaetigung/repository.js:407",
+    "src/modules/notifications/repository.js:2326",
+    "src/modules/notifications/repository.js:2632",
+    "src/modules/notifications/repository.js:2633",
+    "src/modules/notifications/repository.js:2641"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "glocke_zurueckziehen (via zurueckziehenAlle)"
+    },
+    {
+     "art": "navigateur",
+     "cible": "localStorage solde n°199 hors ligne"
+    }
+   ],
+   "ecran": "aucun (arrière-plan après confirmation)",
+   "declencheur": "auto (après bestaetigung)",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/repository.js:407 (appel interne après une confirmation acceptée) ; serveur supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
+  },
+  {
+   "id": "notifications.erinnern",
+   "titre_de": "Benachrichtigung später erinnern (Snooze)",
+   "appels": [
+    "src/modules/notifications/hooks.js:205",
+    "src/modules/notifications/components/NotificationBell.jsx:202",
+    "src/modules/notifications/repository.js:813",
+    "src/modules/notifications/repository.js:818",
+    "src/modules/notifications/repository.js:826",
+    "src/modules/notifications/repository.js:833",
+    "src/modules/notifications/repository.js:1451",
+    "src/modules/notifications/repository.js:1454"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notifv2 deadline + state:notifstatus"
+    },
+    {
+     "art": "supabase",
+     "cible": "notifications.deadline"
+    },
+    {
+     "art": "verlauf",
+     "cible": "notification_erinnerung"
+    }
+   ],
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "bouton": "⏰ Später",
+   "doutes": "erinnern déplace la deadline par id seul (commentaire NotificationBell.jsx:182) : la porte ne vérifie pas le destinataire côté client."
+  },
+  {
+   "id": "notifications.alsUngelesenMarkieren",
+   "titre_de": "Als ungelesen markieren (mit Grund)",
+   "appels": [
+    "src/modules/notifications/hooks.js:215",
+    "src/modules/notifications/components/NotificationBell.jsx:241",
+    "src/modules/notifications/repository.js:644",
+    "src/modules/notifications/repository.js:1483"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notifstatus"
+    },
+    {
+     "art": "supabase",
+     "cible": "notifications.gelesen_am = null"
+    },
+    {
+     "art": "verlauf",
+     "cible": "notification_ungelesen"
+    }
+   ],
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "declencheur": "clic (menu de correction)",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "notifications.quittungZuruecknehmen",
+   "titre_de": "Quittung zurücknehmen",
+   "appels": [
+    "src/modules/notifications/hooks.js:218",
+    "src/modules/notifications/components/NotificationBell.jsx:246",
+    "src/modules/notifications/repository.js:658",
+    "src/modules/notifications/repository.js:1487"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notifstatus (b, a, ag = null)"
+    },
+    {
+     "art": "supabase",
+     "cible": "notifications.bestaetigt_am/abgelehnt_am = null"
+    },
+    {
+     "art": "verlauf",
+     "cible": "statusKorrigieren"
+    }
+   ],
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "declencheur": "clic (menu de correction)",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "notifications.lesemarkierungZuruecknehmen",
+   "titre_de": "Letzte Lesemarkierung zurücknehmen",
+   "appels": [
+    "src/modules/notifications/hooks.js:221",
+    "src/modules/notifications/components/NotificationBell.jsx:258",
+    "src/modules/notifications/repository.js:591",
+    "src/modules/notifications/repository.js:595",
+    "src/modules/notifications/repository.js:597",
+    "src/modules/notifications/repository.js:1515",
+    "src/modules/notifications/repository.js:1519"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notifstatus"
+    },
+    {
+     "art": "verlauf",
+     "cible": "notifications_lesemarkierung_zurueckgenommen"
+    }
+   ],
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "notifications.ablehnungGrundKorrigieren",
+   "titre_de": "Grund der Ablehnung korrigieren",
+   "appels": [
+    "src/modules/notifications/hooks.js:226",
+    "src/modules/notifications/components/NotificationBell.jsx:245",
+    "src/modules/notifications/repository.js:779",
+    "src/modules/notifications/repository.js:780",
+    "src/modules/notifications/repository.js:1537"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notifstatus (ag)"
+    },
+    {
+     "art": "supabase",
+     "cible": "notifications.ablehnung_grund"
+    },
+    {
+     "art": "verlauf",
+     "cible": "notification_ablehnung_grund_korrigiert"
+    }
+   ],
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "notifications.relaisBeantworten",
+   "titre_de": "Staffelstab-Frage aus der Glocke beantworten",
+   "appels": [
+    "src/modules/notifications/components/NotificationBell.jsx:224",
+    "src/modules/notifications/components/NotificationBell.jsx:225",
+    "src/modules/notifications/components/NotificationBell.jsx:226"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "glocke_senden (réponse)"
+    },
+    {
+     "art": "rpc",
+     "cible": "glocke_zurueckziehen (question)"
+    },
+    {
+     "art": "repository",
+     "cible": "relaisBeantworten (smart, AUS : aucun appel)"
+    }
+   ],
+   "ecran": "Glocke Dispo src/legacy/App.jsx:5580",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1748 (meldungen : ALLE_PROFILE) ; porte client src/modules/notifications/repository.js:2224 (torWache(\"meldungen\"))",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "bouton": "✎ Antworten"
+  },
+  {
+   "id": "notifications.erledigteAufraeumen",
+   "titre_de": "Erledigte Benachrichtigungen aufräumen",
+   "appels": [
+    "src/modules/notifications/components/NotificationCenter.jsx:453",
+    "src/modules/notifications/aufraeumen.js:235",
+    "src/modules/notifications/aufraeumen.js:255"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "glocke_zurueckziehen des avis dont le fait est clos"
+    }
+   ],
+   "ecran": "NotificationCenter src/modules/notifications/components/NotificationCenter.jsx:453",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/notifications/aufraeumen.js:193 (profil Dispo + darfSchreiben(\"meldungen\")) ; src/lib/roles.js:1748",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "doutes": "aufraeumen.js:357 importe ../lohn/klaerung.js (paie, non lu)."
+  },
+  {
+   "id": "notifications.pushAktivieren",
+   "titre_de": "Push auf diesem Gerät aktivieren",
+   "appels": [
+    "src/modules/notifications/components/PushOptIn.jsx:42",
+    "src/modules/notifications/components/PushEinladung.jsx:168",
+    "src/modules/notifications/push.js:245",
+    "src/modules/notifications/push.js:261",
+    "src/modules/notifications/push.js:264",
+    "src/modules/notifications/repository.js:1642",
+    "src/modules/notifications/repository.js:1652"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "push_geraet_eintragen"
+    },
+    {
+     "art": "verlauf",
+     "cible": "push_geraet_eingetragen"
+    }
+   ],
+   "ecran": "PushOptIn (Konto src/legacy/App.jsx:18037 / MA src/legacy/App.jsx:21854) ; PushEinladung src/modules/smart/components/LageMitarbeiter.jsx:256",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20260925090000_push_kette_zustellung.sql:265 (push_geraet_eintragen, auth.uid)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "bouton": "Aktivieren"
+  },
+  {
+   "id": "notifications.pushDeaktivieren",
+   "titre_de": "Push auf diesem Gerät deaktivieren",
+   "appels": [
+    "src/modules/notifications/components/PushOptIn.jsx:53",
+    "src/modules/notifications/push.js:274",
+    "src/modules/notifications/push.js:283",
+    "src/modules/notifications/repository.js:319",
+    "src/modules/notifications/repository.js:1659",
+    "src/modules/notifications/repository.js:1661"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "push_geraet_austragen"
+    },
+    {
+     "art": "verlauf",
+     "cible": "push_geraet_ausgetragen"
+    }
+   ],
+   "ecran": "PushOptIn src/legacy/App.jsx:21854",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20260925090000_push_kette_zustellung.sql:339 (push_geraet_austragen)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "bouton": "Deaktivieren"
+  },
+  {
+   "id": "notifications.pushTestSenden",
+   "titre_de": "Test-Push senden",
+   "appels": [
+    "src/modules/notifications/components/PushOptIn.jsx:64",
+    "src/modules/notifications/push.js:293",
+    "src/modules/notifications/push.js:298",
+    "src/modules/notifications/repository.js:1687"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "push_probe_anfordern"
+    }
+   ],
+   "ecran": "PushOptIn src/legacy/App.jsx:21854",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261022224000_sim5_push_probe_geht_sofort.sql:34 (push_probe_anfordern)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "bouton": "Test senden"
+  },
+  {
+   "id": "notifications.nichtStoerenSetzen",
+   "titre_de": "Nicht stören ein- oder ausschalten",
+   "appels": [
+    "src/modules/notifications/components/PushOptIn.jsx:137",
+    "src/modules/notifications/nichtStoeren.js:31"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "nicht_stoeren_setzen"
+    }
+   ],
+   "ecran": "PushOptIn src/legacy/App.jsx:21854",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261108208000_ma_nicht_stoeren.sql:64 (nicht_stoeren_setzen, propre ligne)",
+   "bouton": "Nicht stören"
+  },
+  {
+   "id": "notifications.pushAbgleich",
+   "titre_de": "Push-Gerät bei der Anmeldung abgleichen",
+   "appels": [
+    "src/AuthGate.jsx:692",
+    "src/modules/notifications/push.js:205",
+    "src/modules/notifications/push.js:208"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "push_geraet_eintragen (via pushGeraetAbgleichen)"
+    }
+   ],
+   "ecran": "aucun (connexion)",
+   "declencheur": "auto (connexion)",
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20260925090000_push_kette_zustellung.sql:265",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "notifications.pushAbmelden",
+   "titre_de": "Push-Gerät bei der Abmeldung austragen",
+   "appels": [
+    "src/AuthGate.jsx:853",
+    "src/modules/notifications/push.js:228"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "push_geraet_austragen"
+    }
+   ],
+   "ecran": "aucun (déconnexion)",
+   "declencheur": "auto (déconnexion)",
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20260925090000_push_kette_zustellung.sql:339",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ]
+  },
+  {
+   "id": "notifications.glockenNachholen",
+   "titre_de": "Gestaute Glocken nachsenden",
+   "appels": [
+    "src/modules/notifications/hooks.js:102",
+    "src/modules/notifications/repository.js:51",
+    "src/modules/notifications/repository.js:2648"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "glocke_senden + glocke_zurueckziehen (file locale rejouée)"
+    },
+    {
+     "art": "navigateur",
+     "cible": "localStorage solde n°199 vidé"
+    }
+   ],
+   "ecran": "aucun (montage + événement online)",
+   "declencheur": "auto (online)",
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261208026100_glocke_umleitung_konto_inaktiv.sql:22 (glocke_senden) ; supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "doutes": "Rejoue par rpc direct, sans repasser par torWache (repository.js:51)."
+  },
+  {
+   "id": "notifications.maMeldungSenden",
+   "titre_de": "Meldung an die Dispo senden (Absage, Notfall, Problem)",
+   "appels": [
+    "src/modules/maDesign2/plan/planGesten.js:51",
+    "src/modules/maDesign2/plan/planGesten.js:72",
+    "src/modules/ma/MaPlan.jsx:313",
+    "src/modules/notifications/maMeldung.js:206",
+    "src/modules/notifications/maMeldung.js:171",
+    "src/modules/notifications/maMeldung.js:161"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "glocke_senden vers la Dispo (sende / sendeAlle)"
+    }
+   ],
+   "ecran": "Plan MA src/modules/maDesign2/plan/planGesten.js:51 ; MaPlan src/modules/ma/MaPlan.jsx:313",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261208026100_glocke_umleitung_konto_inaktiv.sql:94 (ma:* seulement vers la disposition)",
+   "signaux": [
+    {
+     "art": "glocke",
+     "typ": "absage/notfall/problem",
+     "ou": "src/modules/notifications/maMeldung.js:206"
+    }
+   ]
+  },
+  {
+   "id": "notifications.absageGlockeZurueckziehen",
+   "titre_de": "Absage-Glocke zurückziehen",
+   "appels": [
+    "src/modules/maTeamB1/DispoFaden.jsx:81",
+    "src/modules/notifications/absageZurueck1124.js:53"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "glocke_zurueckziehen (zurueckziehenAlle)"
+    }
+   ],
+   "ecran": "DispoFaden src/modules/maTeamB1/DispoFaden.jsx:81",
+   "declencheur": "auto (après réponse de la Dispo)",
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54",
+   "doutes": "Derrière la clé glocke:absage_zurueckziehen_1124 (AUS par défaut)."
+  },
+  {
+   "id": "notifications.mitarbeiterEntferntGlocken",
+   "titre_de": "Glocken eines ausgetretenen Mitarbeiters entfernen",
+   "appels": [
+    "src/modules/verwaltung/repository.js:1254",
+    "src/modules/notifications/repository.js:2106"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "glocke_zurueckziehen de toutes les cloches ma:<id>"
+    }
+   ],
+   "ecran": "aucun (après suppression du MA en Verwaltung)",
+   "declencheur": "auto (suppression du MA)",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1748 ; porte src/modules/notifications/repository.js:2224",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ]
+  },
+  {
+   "id": "notifications.demoNotificationsSeeden",
+   "titre_de": "Demo-Benachrichtigungen einspielen",
+   "appels": [
+    "src/legacy/App.jsx:1481",
+    "src/legacy/App.jsx:3019",
+    "src/modules/notifications/repository.js:206",
+    "src/modules/notifications/repository.js:207"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:notifv2 (écrasé) + state:notifstatus = {}"
+    }
+   ],
+   "ecran": "chargement de la démo (App.jsx:1481)",
+   "declencheur": "auto (démo)",
+   "profil": "chefin",
+   "droit": "src/legacy/App.jsx:1481 (seulement en mode démo)",
+   "peutAussi": [
+    "master"
+   ]
+  }
+ ],
  "ablaeufe": [],
  "techniques": [
   {
