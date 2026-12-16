@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import { maOffen, NICHT_GELESEN, MA_OFFEN_SATZ } from "../../../lib/lesbarErledigt1215.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpErst, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpLeer, ZpAbschnitt, ZpFuss } from "./Teile.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { maZiel } from "./kachelKnopf1214.jsx";
 
+import { useMaJumeau, MaJumeauTeile } from "../raccord7/MaJumeauTeil.jsx";   // ADAPT-JUMEAU-2 lot 6 (concept:jumeau_ablaeufe_1216 ; AUS : rien)
 const TON = { rot: "gefahr", orange: "warn", blau: "info", gruen: "ok", grau: "offen" };
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const tagDe = (iso) => {
@@ -39,6 +40,7 @@ function SchichtHeld({ naechste }) {
 
 export function MaTiroirPremium({ s, naechste, onZu }) {
   const kopf = useRef(null);
+  const jumeau = useMaJumeau();
   useEffect(() => { if (kopf.current && kopf.current.focus) kopf.current.focus(); }, []);
   const schichtIds = new Set(s ? s.schicht.map((f) => f.id) : []);
   const aufgaben = s ? s.aufgaben.filter((f) => !schichtIds.has(f.id)) : [];
@@ -68,6 +70,7 @@ export function MaTiroirPremium({ s, naechste, onZu }) {
             ) : null}
           </>
         )}
+        <MaJumeauTeile k={jumeau} premium />
         <ZpFuss>{tt("Nur zum Lesen. Handeln kannst du wie immer in den Reitern unten. Beträge stehen hier nie.")}</ZpFuss>
       </aside>
     </>

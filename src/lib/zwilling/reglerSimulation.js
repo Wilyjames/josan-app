@@ -458,6 +458,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const ein = einstellungVon(verlauf, einstellungRoh);
   const w = ein.werte;
   const hist = historie(verlauf);
+  const nrGrenze = (ab) => { const m = verlauf && verlauf.nr_max; const n = m && typeof m === "object" ? Number(m[ab]) : NaN; return Number.isInteger(n) && n > 8 ? n : 8; };   // ADAPT-JUMEAU-2 lot 5 : la borne du relais — verlauf.nr_max (katalogTor.jumeauVerlauf, clé concept:jumeau_ablaeufe_1216 AN) ; absent : 8, comme hier
   const kal = kalender(verlauf && verlauf.feiertage);
   const von = String((verlauf && verlauf.von) || tagPlus(stichtag, -28));
   const startMs = berlinMitternacht(von);
@@ -573,7 +574,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       if (!st || !st.offen) return;
       st.offen = false; st.geschlossenAm = T; st.geschlossenVon = "motor";
       const folge = schritt(st.ablauf, st.nr + 1);
-      if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < 8 && folge) {   // M9 (01.12) gleichlauf motor-3 B : « or r.herkunft = 'motor' » comme 001600 ⓒ (hier : née après le départ seulement)
+      if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < nrGrenze(st.ablauf) && folge) {   // M9 (01.12) gleichlauf motor-3 B : « or r.herkunft = 'motor' » comme 001600 ⓒ (hier : née après le départ seulement)
         const r = anlegen(`weitergeben:${st.id}`, "weitergeben", { ablauf: st.ablauf, nr: st.nr + 1, anlass: st.anlass, signal: st.signal,
           vorgangKey: null, vorschlagId: st.vorschlagId, von: st.key }, T);
         if (r) a.relais = true;
@@ -603,7 +604,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       if (!st || !st.offen) erg = "hinfaellig";
       else {
         st.offen = false; st.geschlossenAm = T; st.geschlossenVon = "motor";
-        if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < 8) {   // M9 (01.12) gleichlauf motor-3 B : « or v.herkunft = 'motor' » comme 001600 ausfuehren (hier : née après le départ seulement)
+        if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < nrGrenze(st.ablauf)) {   // M9 (01.12) gleichlauf motor-3 B : « or v.herkunft = 'motor' » comme 001600 ausfuehren (hier : née après le départ seulement)
           const r = anlegen(`weitergeben:${st.id}`, "weitergeben", { ablauf: st.ablauf, nr: st.nr + 1, anlass: st.anlass, signal: st.signal,
             vorgangKey: null, vorschlagId: st.vorschlagId, von: st.key }, T);
           if (r && wer !== "motor") r.vonMensch = true;   // M9 (01.12) netz-steuerung-4 (8a) : né d'un « ja » humain, hors passage — aucun passage du moteur ne le compte dans vorgeschlagen (hier : compté)

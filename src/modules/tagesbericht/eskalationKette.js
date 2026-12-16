@@ -14,7 +14,7 @@
 //  RIEN N'EST ÉCRIT, RIEN N'EST APPELÉ. CE FICHIER EST PUR : ni React, ni I/O, ni horloge. Ids et nombres, aucun nom de
 //  personne, aucune donnée de paie.
 // ============================================================
-import { PALIER_NAMEN, werteVon, tagPlus } from "../../lib/zwilling/reglerSimulation.js";
+import { PALIER_NAMEN, werteVon, tagPlus } from "../../lib/zwilling/reglerSimulation.js"; import { nrMax } from "../../lib/zwilling/katalogTor.js";   // ADAPT-JUMEAU-2 lot 5
 import { verlaufAusschnitt, verlaufBasis, rejeuErgebnis, vergleichZeilen, REJEU_TEXT } from "./rejeuReglage.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -94,7 +94,7 @@ function schutzVon(antwort, ablaufId, nr) {
 }
 const schritteVon = (verlauf, ablaufId) => {
   const a = liste(verlauf && verlauf.ablaeufe).find((x) => x.id === ablaufId);
-  return a ? liste(a.schritte).map((s) => s.nr).filter((n) => Number.isInteger(n) && n >= 1 && n <= 8).sort((x, y) => x - y) : null;
+  return a ? liste(a.schritte).map((s) => s.nr).filter((n) => Number.isInteger(n) && n >= 1 && n <= nrMax(ablaufId)).sort((x, y) => x - y) : null;
 };
 
 /**
@@ -109,7 +109,7 @@ export function ketteAenderung(entwurf, verlauf, antwort) {
   const ablaufId = txt(e.ablaufId);
   const nr = e.nr == null ? 0 : e.nr;
   const schritte = schritteVon(verlauf, ablaufId);
-  if (!schritte || !Number.isInteger(nr) || nr < 0 || nr > 8 || (nr > 0 && !schritte.includes(nr))) return { fehler: KETTE_TEXT.unbekannt };
+  if (!schritte || !Number.isInteger(nr) || nr < 0 || nr > nrMax(ablaufId) || (nr > 0 && !schritte.includes(nr))) return { fehler: KETTE_TEXT.unbekannt };
   const wert = e.wert === null ? null : ketteNormal(e.wert, verlauf.einstellungen && verlauf.einstellungen.werte);
   if (e.wert !== null) { const f = ketteFehler(wert); if (f) return { fehler: f }; }
   const schutz = nr > 0 ? schutzVon(antwort, ablaufId, nr) : (schritte.map((n) => schutzVon(antwort, ablaufId, n)).find((x) => x !== null) ?? (schritte.length ? null : "unbekannt"));

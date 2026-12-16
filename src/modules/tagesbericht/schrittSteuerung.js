@@ -21,7 +21,7 @@ import { tagesberichtNetzAn } from "./schalter.js";
 import { fehlerAus } from "./repository.js";
 import { rejoue, werteVon, elementSchutz, stufeVon, AKTIONEN, tagPlus } from "../../lib/zwilling/reglerSimulation.js";
 import { verlaufAusschnitt, verlaufBasis } from "./rejeuReglage.js";
-import { KATALOG } from "../../lib/zwilling/katalog.js";
+import { KATALOG } from "../../lib/zwilling/katalog.js"; import { nrMax } from "../../lib/zwilling/katalogTor.js";   // ADAPT-JUMEAU-2 lot 5
 
 /** La LISTE FERMÉE des conditions de fin (décision du 04.12) : les 21 du catalogue, chacune à son pas — { "ablauf#nr": quelle }.
  *  Le serveur en garde la copie (netz_schritt_steuerung_ende_katalog, 20261204201000 ; banc : égalité clé par clé). */
@@ -160,7 +160,7 @@ export function schrittAenderung(e, { verlauf = null, modelle = [] } = {}) {
   if (!s) return { fehler: SCHRITT_TEXT.unbekannt };
   if (e.art === "ordnung") {
     const w = Number.isInteger(e.wert) ? e.wert : null;
-    if (w === null || w < 1 || w > 8 || nr < 1 || nr > 8) return { fehler: SCHRITT_TEXT.ungueltig };
+    if (w === null || w < 1 || w > nrMax(m.id) || nr < 1 || nr > nrMax(m.id)) return { fehler: SCHRITT_TEXT.ungueltig };
     if (w === nr) return { fehler: SCHRITT_TEXT.gleich, gleich: true };
     if (!schrittVon(m, w)) return { fehler: SCHRITT_TEXT.unbekannt };
     return { art: "ordnung", ablaufId: m.id, nr, wert: w, server: { art: "ordnung", ablauf_id: m.id, nr, wert: w } };

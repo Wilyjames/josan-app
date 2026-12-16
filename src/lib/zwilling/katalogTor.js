@@ -15,7 +15,7 @@
 import V2 from "../../modules/tagesbericht/profilVerteilungV2.json";
 import V2_1216 from "../../modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json";
 import { schalterAn } from "../schalterKarte.js";
-import { SIGNALE_V2_SCHALTER, signaleFuerProfil, planspielPlan } from "../../modules/signale1216/signalPlan.js";
+import { SIGNALE_V2_SCHALTER, SIGNALE, signaleFuerProfil, planspielPlan } from "../../modules/signale1216/signalPlan.js";
 
 export const JUMEAU_SCHALTER = "concept:jumeau_ablaeufe_1216";
 /** Les profils qui ne reçoivent rien dans un Mein Zwilling : `jedes` (chacun pour soi) et `lohn` (titre seul). */
@@ -145,4 +145,80 @@ export function signalPlanFuer(karte) {
     if (karte && typeof karte === "object" && karte[SIGNALE_V2_SCHALTER] === "an") return { signalPlan: planspielPlan() };
   } catch { /* plan illisible : le plan d'hier */ }
   return {};
+}
+
+// ---- Das Netz (ADAPT-JUMEAU-2, lot 4) : les Abläufe du nouveau catalogue dans le réseau (netzBasis.netzBauen) --------------
+//  Additif, comme le lot 3 : AUS → les sources reçues, le MÊME objet (le réseau d'hier, à l'octet). AN → les sources, plus les
+//  Abläufe du catalogue tiré du code dans la forme serveur { id, name, version, schritte: [{ nr, funktion_id, titel, frist_werktage, profil }] },
+//  SEULEMENT si la source `ablaeufe` a été lue (null reste « nicht gelesen ») et SEULEMENT pour un id que le serveur ne sert pas
+//  (aucun id commun aujourd'hui : un ancien id garde donc ses étapes, ses fonctions, ses liens).
+//  Le porteur d'un pas est un PROFIL : `funktion_id` = « profil:<profil> » (jamais une personne, jamais une fonction inventée) ;
+//  les pas de paie (nicht_anwendbar) n'entrent pas dans le réseau (titre seul, jamais joué) ; la Frist manquante vaut 0 dans la
+//  simulation, et `frist_gemessen: false` le dit (l'écran écrit « nicht gemessen », jamais 0).
+//  AN + concept:signale_v2_1216 : les signaux SIGNALE entrent aussi — une règle par signal (porteur = 1er profil adressé) et,
+//  pour un signal adressé au pas 1 d'un Ablauf, le lien « startet » (le signal PROPOSE l'Ablauf ; P5 inchangé).
+export const PROFIL_PRAEFIX = "profil:";
+export const istProfilTraeger = (id) => typeof id === "string" && id.startsWith(PROFIL_PRAEFIX);
+let NETZ_NEU = null;
+function netzNeu() {
+  if (NETZ_NEU) return NETZ_NEU;
+  NETZ_NEU = Object.freeze(liste(V2_1216 && V2_1216.ablaeufe).map((a) => Object.freeze({ id: txt(a.id), name: txt(a.name) || txt(a.id), version: 1, quelle: "v2-1216",
+    schritte: Object.freeze(liste(a.schritte).filter((s) => s && txt(s.profil) && txt(s.profil) !== "lohn").map((s) => Object.freeze({ nr: zahl(s.nr),
+      funktion_id: PROFIL_PRAEFIX + txt(s.profil), titel: txt(s.titel), frist_werktage: Number.isFinite(s.frist_werktage) ? s.frist_werktage : 0,
+      frist_gemessen: Number.isFinite(s.frist_werktage), profil: txt(s.profil) }))) })).filter((a) => a.schritte.length));
+  return NETZ_NEU;
+}
+function netzSignale() {
+  const regeln = []; const startet = [];
+  for (const s of SIGNALE) {
+    const [aid, nr] = txt(s.ablauf).split("#");
+    if (!NEU_NACH_ID.has(aid)) continue;
+    const erster = liste(s.an).find((p) => p !== "lohn");
+    regeln.push({ typ: s.typ, funktion_id: erster ? PROFIL_PRAEFIX + erster : null, aufgabe: null, quelle: "signale_v2_1216" });
+    if (zahl(nr) === 1) startet.push({ art: "startet", von: s.typ, nach: aid, notiz: "signale_v2_1216" });
+  }
+  return { regeln, startet };
+}
+/** Les sources du réseau sous la clé du jumeau. AUS : `quellen`, le même objet. Ne lève jamais. */
+export function jumeauNetzErgaenzen(quellen, an = schalterAn) {
+  try {
+    if (!jumeauAn(an) || !quellen || typeof quellen !== "object" || !Array.isArray(quellen.ablaeufe)) return quellen;
+    const da = new Set(quellen.ablaeufe.map((a) => txt(a && a.id)));
+    const out = { ...quellen, ablaeufe: [...quellen.ablaeufe, ...netzNeu().filter((a) => !da.has(a.id))] };
+    if (jumeauSignaleAn(an)) {
+      const { regeln, startet } = netzSignale();
+      if (Array.isArray(quellen.signalRegeln)) { const t = new Set(quellen.signalRegeln.map((r) => txt(r && r.typ))); out.signalRegeln = [...quellen.signalRegeln, ...regeln.filter((r) => !t.has(r.typ))]; }
+      if (Array.isArray(quellen.verknuepfungen)) out.verknuepfungen = [...quellen.verknuepfungen, ...startet.filter((v) => !da.has(v.nach))];
+    }
+    return out;
+  } catch { return quellen; }
+}
+/** Les Abläufe du nouveau catalogue, forme serveur (pour les lecteurs qui reçoivent `modelle` sans passer par netzBauen). */
+export function jumeauModelle(modelle, an = schalterAn) {
+  if (!Array.isArray(modelle)) return modelle;
+  const q = jumeauNetzErgaenzen({ ablaeufe: modelle }, an);
+  return q.ablaeufe;
+}
+
+// ---- Was wäre / Regler (lot 5) : la borne du relais et du juge ---------------------------------------------------------------
+//  Hier : nr ≤ 8 partout (client et serveur). Un ancien id garde 8 (sans perte) ; sous la clé, un id du nouveau catalogue
+//  va jusqu'à NR_MAX_NEU (le plus long Ablauf tiré du code a 30 pas). La borne serveur suit : migration 20261216400000.
+export const NR_MAX_ALT = 8;
+export const NR_MAX_NEU = 40;
+/** `an` : porte, carte, ou booléen déjà lu (pour une boucle chaude). */
+export function nrMax(ablaufId, an = schalterAn) {
+  try {
+    const ein = typeof an === "boolean" ? an : jumeauAn(an);
+    return ein && NEU_NACH_ID.has(txt(ablaufId)) ? NR_MAX_NEU : NR_MAX_ALT;
+  } catch { return NR_MAX_ALT; }
+}
+/** Le Verlauf du moteur (netz_zwilling_verlauf) pour le jumeau : AUS → le même objet ; AN → `nr_max` (ablauf → NR_MAX_NEU) pour
+ *  chaque Ablauf du catalogue tiré du code présent dans `ablaeufe` (reglerSimulation lit cette borne, sans import). */
+export function jumeauVerlauf(verlauf, an = schalterAn) {
+  try {
+    if (!jumeauAn(an) || !verlauf || typeof verlauf !== "object" || !Array.isArray(verlauf.ablaeufe)) return verlauf;
+    const ids = verlauf.ablaeufe.map((a) => txt(a && a.id)).filter((id) => NEU_NACH_ID.has(id));
+    if (!ids.length) return verlauf;
+    return { ...verlauf, nr_max: { ...(verlauf.nr_max && typeof verlauf.nr_max === "object" ? verlauf.nr_max : {}), ...Object.fromEntries(ids.map((id) => [id, NR_MAX_NEU])) } };
+  } catch { return verlauf; }
 }

@@ -23,7 +23,7 @@ import { t15bisSchalter, t15bisDraht } from "../../lib/zwilling/drahtT15bis.js";
 import { lnOffenbachSchalter, lnOffenbachDraht } from "../../lib/zwilling/drahtLnOffenbach1208.js"; import { nkVerwSchalter, nkVerwDraht } from "../../lib/zwilling/drahtNkVerw1214.js"; import { resPsaSchalter, resPsaDraht } from "../../lib/zwilling/drahtResPsa1214.js"; /* AUTO-RES (14.12) : le texte de S112 sous zwilling:autopilot_1214 + autopilot:res_1214 (hier : —) */   // M3-LN (08.12) : les textes de R39 + S109 sous ln:offenbach_signal_1208 (hier : —)   // M40-P8 (06.12) lot T15-bis : les textes de S104–S108 sous netz:signale_server_plan_1204 (hier : —)
 import { regelVon } from "../../lib/entscheidungen.js";
 import { AUFGABEN_KETTE_TEXT } from "../ketten/aufgabenKetteText.js";   // M40-P8 (06.12) netz-libelles-alt ③ : le titre d'une chaîne (déjà importé par zwillingKetteFusion.js)   // M40-P8 (06.12) netz-libelles-alt ② : le texte d'une règle (le titre de la décision que l'app montre déjà) ; déjà importé par vorrat.js, aucun cycle
-import { zwillingSchrittEndeAn, mitSchrittEnde } from "./zwillingSchrittEnde.js";   // M10 (04.12) lot T1 (hier : sans)
+import { zwillingSchrittEndeAn, mitSchrittEnde } from "./zwillingSchrittEnde.js"; import { jumeauAn, jumeauVerlauf } from "../../lib/zwilling/katalogTor.js";   // ADAPT-JUMEAU-2 lot 5   // M10 (04.12) lot T1 (hier : sans)
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
 export const NETZ_GELESEN_NICHT = "Vorschläge des Netzes konnten nicht geladen werden.";
@@ -437,7 +437,8 @@ export const steuerungRepository = Object.freeze({
   verlauf(tage = 28) {
     const r0 = aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_zwilling_verlauf", { p_tage: tage }));
     const r = zwillingSchrittEndeAn() ? r0.then((v) => mitSchrittEnde(v, () => aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_schritt_ende_lesen", {})))) : r0;   // M10 (04.12) lot T1 : clé zwilling:schritt_ende_1204 AN — les conditions de fin jointes au verlauf ; AUS : la même promesse (hier : const r = aufruf(…))
-    return gleichlaufSignalWegAn() ? r.then(mitGleichlaufSignalWeg) : r;   // M10 (04.12) lot G3 : clé zwilling:gleichlauf_signal_weg_1204 AN — le verlauf marqué pour le jumeau ; AUS : la même promesse qu'hier (hier : return aufruf(…))
+    const r1 = gleichlaufSignalWegAn() ? r.then(mitGleichlaufSignalWeg) : r;
+    return jumeauAn() ? r1.then((v) => jumeauVerlauf(v)) : r1;   // ADAPT-JUMEAU-2 lot 5 : clé concept:jumeau_ablaeufe_1216 AN — la borne nr des Abläufe du catalogue (verlauf.nr_max) ; AUS : la même promesse   // M10 (04.12) lot G3 : clé zwilling:gleichlauf_signal_weg_1204 AN — le verlauf marqué pour le jumeau ; AUS : la même promesse qu'hier (hier : return aufruf(…))
   },
   /** L'historique des versions. → { version, liste } */
   versionen() { return aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_steuerung_versionen", {})); },
