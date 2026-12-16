@@ -121,12 +121,22 @@
    ]
   },
   "src/modules/planspiel1215/host/quellenLeser.js": {
-   "lignes": 145,
+   "lignes": 155,
    "tranches": [
     [
      1,
-     145,
-     "Construit les quellen de chaque lecteur pur. Importe l'ANCIEN catalogue profilVerteilungV2.json (V2) ET ablaeufeV2_1216.gen.json (V2_1216), WO_PROFIL (ablaufSicht.js), KATALOG_KETTEN (katalog.js), signalPlan (planspielPlan, signaleV2An). LESER_PLUS : leitstand, eskalation (netz_eskalation_lesen), draehte (tagesbericht_draehte_lesen), netzVerlauf(28), verteilung (zwilling_katalog_stand), ereignisStarts, katalog (zwilling_katalog_lesen), verteilungLesung (netz_profil_verteilung_lesen). quellenFuer : KAT = V2_1216 si concept:ablaeufe_v2_1216 sinon V2, passé à ablaeufe, signale, fiche (modelleFuerFiche sous netz:profil_verteilung_1207 + empfang_1206, teile_1206), laeuft, geschichten. BUG : ligne 119 lit V2_1216.signale qui n'existe pas dans le fichier (clés : _quelle, version, format, dissectionen, codes, ablaeufe, nicht_anwendbar, automatisch, hinweise) → signalPlan undefined quand v2-1216 est AN sans concept:signale_v2_1216. geschichten reçoit ketten: KATALOG_KETTEN ; fiche reçoit woProfil: WO_PROFIL."
+     62,
+     "relu après pose-1216-b (PLANSPIEL-KORREKTUR) : en-tête, la kette passe désormais par leitstandRechnen (modèle du Leitstand, audit 1 B2) ; imports V2 profilVerteilungV2.json et V2_1216 (porte propre au Planspiel, concept:ablaeufe_v2_1216), KATALOG_KETTEN, WO_PROFIL, signalPlan SIGNALE"
+    ],
+    [
+     63,
+     114,
+     "LESER_PLUS (RPC leitstand, eskalation, draehte, netzVerlauf, verteilung, ereignisStarts, katalog, verteilungLesung) ; ketteAus via leitstandRechnen + zeitraumHotfix + kwText ; selbstJetzt (hotfix:chiffres_regler_1215) ; modelleFuerFiche sous netz:profil_verteilung_1207 + netz:profil_empfang_1206"
+    ],
+    [
+     115,
+     155,
+     "quellenFuer : KAT = V2_1216 si concept:ablaeufe_v2_1216 sinon V2 ; signalPlan = planspielPlan() sous concept:signale_v2_1216, sinon encore V2_1216.signale (clé inexistante : plan vide) ; regelkreis reçoit ketteKw et selbstJetzt ; fiche, laeuft, geschichten lisent KAT — porte du Planspiel, distincte de katalogTor (non touchée par ADAPT)"
     ]
    ]
   },
