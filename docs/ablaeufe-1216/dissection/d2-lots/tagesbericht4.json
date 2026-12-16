@@ -365,6 +365,116 @@
      "Termin du Zielgespräch (clé tagesbericht:zielgespraech_termin) : fil à deux « dispo:dm:a:b » par umfrageFaden, titre neutre « Gespräch », id « tm- », heure de Berlin, bornes (passé refusé, un an au plus, lieu ≤ 60) ; terminVorschlagen appelle la RPC existante dispo_chat_termin_anlegen (l.92) — le Termin est un message du fil, visible de la personne ; pas en démo."
     ]
    ]
+  },
+  "src/modules/tagesbericht/zwillingEntwurf.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Contrat du brouillon proposé (lots L « Lernen », QV-2 « Entlastung », R « rejeu ») : entwurfNeu fabrique un brouillon gelé (frist 0–365, traeger, stufe 0–3, eskalation, signal_schwelle ; quelle lernen/entlastung/hand ; beleg chiffré), entwurfOeffnen le tend au lot R par un canal en mémoire de page — personne n'écoute = false. Le jumeau PROPOSE, jamais n'applique : seule « Übernehmen » de la Leitung écrit. C'est le pont niveau 2 (Vorschlag) du Netz ; aucun stockage, aucun appel."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingEskalation.js": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     58,
+     "Paliers d'escalade réels (lot G2, clé zwilling:eskalation_1204 sous tagesbericht:netz) : dépôt de 3 RPC de 20261204100050 — lesen (l.48), anwenden (l.51, brouillon { art, ablauf_id, nr, wert, quelle }, motif, version, résumé du rejeu ; 55000 « sans simulation » distingué) et zurueck (l.56). Appelé par EskalationKetteTeil.jsx:141 / :155 (carte R / L, Leitung) ; lu aussi par planspiel1215 (quellenLeser.js:65, lecture)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingEskalationVerantwortung.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Fonction responsable par Ablauf (lot T17, clé zwilling:eskalation_verantwortung_1204, seulement avec la clé G2) : dépôt lesen (l.49), anwenden (l.52 : { ablauf_id, funktion_id | null }, motif, version, rejeu) et zurueck (l.57) ; trois 55000 distingués (sans simulation, moteur sans ses lignes, clé AUS). Appelé par EskalationVerantwortungKarte.jsx:131 / :142. Le moteur lit le réglage au palier Leitung (netz_verantwortung_empfaenger)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingFunktionRegler.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "« Funktion einstellen » (lot T7, clé zwilling:funktion_regler_1204) : garde de montage (carte « Was wäre », droit Steuerung, Leitung) ; dépôt de la « Höchstlast pro Tag » d'une fonction : lesen (l.51), anwenden (l.54) et zurueck (l.59), appelés par FunktionReglerKarte.jsx:113 / :125. « LE JUMEAU N'ÉCRIT RIEN » ; la valeur n'est lue que par le jumeau (supabase/migrations/20261204200900_netz_funktion_last.sql:12-13 : « ELLE NE FREINE PAS LE MOTEUR »)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingGleichlaufSignalWeg.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Clé client zwilling:gleichlauf_signal_weg_1204 : marque le verlauf (copie) pour que le jumeau reproduise la fermeture « signal weg » d'une proposition déjà démarrée, comme le moteur (netz_motor_ticken ⓓ). Aucune écriture, aucun appel : alignement jumeau = moteur."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingKetteFusion.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Carte « Ablauf und Kette: eine Zeile » (clé client zwilling:kette_fusion_1204) : nom lisible d'une chaîne (AUFGABEN_KETTE_TEXT ou repli), garde de montage (Steuerung, tagesbericht:netz, ketteFusionAn, Leitung via wasWaereDarf). Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingLernen.js": {
+   "lignes": 255,
+   "tranches": [
+    [
+     1,
+     131,
+     "Lot L « Das Netz lernt » (clé zwilling:lernen_1203, Leitung via wasWaereDarf) : le jumeau PROPOSE, n'applique jamais ; seuils LERN_MIN_FAELLE 5, LERN_ANTEIL_MAX 80 %, ≤ 50 étapes mesurées ; ketteAusMessung (chaîne réelle Erinnerung 1 → Vertretung → Leitung depuis le retard médian, plafond 60 ; Lohn/Geld : Erinnerung seule) ; schrittSchutz (catalogue, fonction Lohn, mots paie/geld/plan prudents) ; fristVorschlaege (délai = médiane mesurée, étape Lohn/Geld marquée « nur Vorschlag »), chaque proposition devient un brouillon entwurfNeu quelle « lernen »."
+    ],
+    [
+     132,
+     255,
+     "eskalationVorschlaege (étapes < 80 % dans le délai → paliers ou chaîne réelle sous zwilling:eskalation_1204), verschiebbareSchritte (étape de l'Einsatzleitung sans garde-fou → Sicherung / Fuhrpark par mot ou voisin, INDICE), lernSicht, textes. L'événement « étape souvent hors délai / goulot » est détecté ici, au rendu de la carte (netz_messung déjà lue), jamais en tâche de fond ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingLernenKomplett.js": {
+   "lignes": 498,
+   "tranches": [
+    [
+     1,
+     250,
+     "Lot T10 « apprendre complet » (clé zwilling:lernen_komplett_1204) : listes fermées (Abläufe extra protégés, fonctions Lohn/Geld, Abteilung de chaque fonction, décision 30.11 Einsatzleitung → Fuhrpark), normText et liste de mots du serveur (paie > plan > person > signatur > kunde > geld > irreversibel), lohnwort / wortUrteil (plus strict que le serveur : dans le doute « zweifel »), ablaufPaie (un Ablauf paie n'est jamais touché), einstufungIndex (netz_schutz_einstufung, « frei » seulement), traegerUrteil (juge du déplacement, aligné serveur), début de ketteFrei. Pur."
+    ],
+    [
+     251,
+     498,
+     "ketteFrei (escalade au-delà de l'Erinnerung seulement sur étape « frei », ni Lohn ni Geld), eskalationKomplett, ueberlastet, wandernKomplett (toutes fonctions surchargées), engpassVorschlaege (par goulot : Frist si médiane > délai, sinon autre porteur, sinon Vertretung de la fonction — brouillon entwurfNeu), lernSichtKomplett, entlastungKomplett (candidats de l'Entlastung jugés par le même juge), textes. Toujours des brouillons tendus au lot R : aucune écriture, aucun niveau ne les applique seuls."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingQv2.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Clé client zwilling:qv2_entlastung_1203 : QV-2 « Mein Teil des Netzes » (Cockpit en lecture pour un profil Büro hors Leitung, filtre serveur netz_leitstand) et garde de la carte « Entlastung Einsatzleitung » (Leitung, brouillon par étape vers le lot R). « Rien d'automatique, rien d'écrit » (l.10)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingSchrittEnde.js": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     87,
+     "« Le fil est coupé » (clé client zwilling:schritt_ende_1204) : le serveur ferme les étapes démarrées par le Netz sur leur condition de fin (catalogue de 21 ou réglage), sur « melden », ou sur « Erledigt » ; la dernière étape émet ende:<ablauf> (l.7). mitSchrittEnde marque le verlauf du jumeau ; endbedingungZeile (texte) ; schrittErledigt (l.71, RPC netz_schritt_erledigt p_vorgang : porteur ou Leitung) ; meineNetzSchritte (l.83, lecture netz_schritt_ende_meine)."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1423,6 +1533,463 @@
     "ref": "keiner",
     "regler": "aucun — le Zielgespräch ne lit aucun niveau (granularité : aucune) ; le domaine « kommunikation » existe mais n'est pas lu ici"
    }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/EskalationKetteTeil.jsx:141"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.eskalationUebernehmen",
+   "titre_de": "Eskalationskette eines Schritts übernehmen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingEskalation.js:50",
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalation.js:51"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_eskalation_anwenden → chaîne de paliers (erinnerung, leitung, vertretung, gf ; nach_werktagen) d'une étape, versionnée"
+    }
+   ],
+   "ecran": "EskalationKetteTeil (carte « Einstellung testen » / « Das Netz lernt ») src/modules/tagesbericht/components/EskalationKetteTeil.jsx:44",
+   "bouton": "« Simulieren » puis « Übernehmen »",
+   "suivants": [
+    "tagesbericht.eskalationZuruecksetzen"
+   ],
+   "droit": "supabase/migrations/20261204100050_netz_eskalation.sql:111 (netz_eskalation_leitung : tagesbericht_ablauf_konto() = 'leitung' :122, sinon 42501)",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204100050_netz_eskalation.sql:289",
+     "quoi": "version de la chaîne d'escalade",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/tagesbericht/zwillingEskalation.js:51",
+     "quoi": "les porteurs touchés par une nouvelle chaîne (vertretung, gf) ne sont pas avertis",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le brouillon vient souvent du lot L (Lernen, zwillingEntwurf.js quelle « lernen ») : proposition chiffrée, application humaine.",
+   "ereignis": {
+    "art": "signal",
+    "was": "brouillon d'escalade proposé par l'apprentissage (médiane des relances, zwillingLernen) tendu par entwurfOeffnen",
+    "erkannt": "src/modules/tagesbericht/zwillingEntwurf.js:52 (entwurfOeffnen)",
+    "brancher": ""
+   },
+   "signal_aus": "version neuve ; le moteur lit la chaîne au tic (supabase/migrations/20261204201910_netz_eskalation_ablauf.sql:36 netz_eskalation_ketten)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/zwillingEntwurf.js:35 (brouillon + beleg)",
+      "supabase/migrations/20261204201910_netz_eskalation_ablauf.sql:36 (chaînes en vigueur, plafond netz_eskalation_deckel)"
+     ],
+     "schwelle": "brouillon « lernen » avec ≥ LERN_MIN_FAELLE cas et rejeu sans hausse des cloches → appliqué seul, jamais vers une étape protégée (vertretung/gf retirés hors « frei », supabase/migrations/20261204201910_netz_eskalation_ablauf.sql:75)",
+     "sichtbar": "version « vom Zwilling » + cloche Leitung",
+     "zurueck": "Zurücksetzen (netz_eskalation_zurueck)",
+     "brancher": "appel anwenden côté serveur sous autopilot_tx('netz')"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung reprend le brouillon à la main",
+     "pfad": "src/modules/tagesbericht/components/EskalationKetteTeil.jsx:141"
+    },
+    "ref": "keiner",
+    "regler": "aucun — le geste règle le Netz ; lui-même n'est gouverné par aucun niveau"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/EskalationKetteTeil.jsx:155"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.eskalationZuruecksetzen",
+   "titre_de": "Eskalationskette auf frühere Version zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingEskalation.js:55",
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalation.js:56"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_eskalation_zurueck → version neuve, chaîne d'avant"
+    }
+   ],
+   "ecran": "EskalationKetteTeil, Versionen src/modules/tagesbericht/components/EskalationKetteTeil.jsx:155",
+   "bouton": "« Zurücksetzen »",
+   "suivants": [],
+   "droit": "supabase/migrations/20261204100050_netz_eskalation.sql:111 (netz_eskalation_leitung)",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204100050_netz_eskalation.sql:382",
+     "quoi": "version « zurück »",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur une version qui gilt",
+    "erkannt": null,
+    "brancher": "hausse mesurée des cloches d'escalade après la version → retour proposé"
+   },
+   "signal_aus": "version neuve ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204100050_netz_eskalation.sql:382"
+     ],
+     "schwelle": "cloches d'escalade en hausse > 30 % sur 2 semaines après la version → retour proposé",
+     "sichtbar": "version « zurück » + cloche Leitung",
+     "zurueck": "reprendre la version",
+     "brancher": "mesure par version"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "retour manuel",
+     "pfad": "src/modules/tagesbericht/components/EskalationKetteTeil.jsx:155"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:131"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.verantwortungUebernehmen",
+   "titre_de": "Verantwortliche Funktion je Ablauf übernehmen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:51",
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:52"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_verantwortung_anwenden → fonction responsable d'un Ablauf (palier Leitung), versionnée"
+    }
+   ],
+   "ecran": "EskalationVerantwortungKarte (Cockpit) src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:34",
+   "bouton": "« Simulieren » puis « Übernehmen »",
+   "suivants": [
+    "tagesbericht.verantwortungZuruecksetzen"
+   ],
+   "droit": "supabase/migrations/20261204201320_netz_verantwortung.sql:144 (tagesbericht_ablauf_konto() = 'leitung', sinon 42501)",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204201320_netz_verantwortung.sql:311",
+     "quoi": "version de la fonction responsable",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:52",
+     "quoi": "la fonction désignée n'apprend pas qu'elle reçoit désormais les escalades de cet Ablauf",
+     "devrait": true
+    }
+   ],
+   "doutes": "Refus 55000 tant que les lignes du moteur manquent (netz_verantwortung_motor() = false, supabase/migrations/20261204201320_netz_verantwortung.sql:28).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "Ablauf dont les escalades palier 3 tombent à la Leitung faute de fonction responsable",
+    "erkannt": null,
+    "brancher": "compter par Ablauf les cloches palier Leitung (netz_motor_aktionen) et proposer la fonction de l'étape la plus fréquente"
+   },
+   "signal_aus": "version neuve ; le moteur l'applique au palier 3 (supabase/migrations/20261204201950_netz_verantwortung_motor.sql:452)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204201950_netz_verantwortung_motor.sql:452 (netz_verantwortung_empfaenger)",
+      "supabase/migrations/20261204201320_netz_verantwortung.sql:18 (liste blanche netz_verantwortung_erlaubt)"
+     ],
+     "schwelle": "Ablauf avec ≥ 3 escalades Leitung en 4 semaines et une seule fonction porteuse de ses étapes, dans la liste blanche → cette fonction proposée puis appliquée",
+     "sichtbar": "version + cloche à la fonction désignée et à la Leitung",
+     "zurueck": "Zurücksetzen (netz_verantwortung_zurueck)",
+     "brancher": "générateur côté serveur"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung désigne à la main",
+     "pfad": "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:131"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:142"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.verantwortungZuruecksetzen",
+   "titre_de": "Verantwortliche Funktion auf frühere Version zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:56",
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:57"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_verantwortung_zurueck → version neuve, fonction d'avant"
+    }
+   ],
+   "ecran": "EskalationVerantwortungKarte, Versionen src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:142",
+   "bouton": "« Zurücksetzen »",
+   "suivants": [],
+   "droit": "supabase/migrations/20261204201320_netz_verantwortung.sql:144",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204201320_netz_verantwortung.sql:391",
+     "quoi": "version « zurück »",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur une version",
+    "erkannt": null,
+    "brancher": "escalades non traitées par la fonction désignée → retour proposé"
+   },
+   "signal_aus": "version neuve ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204201320_netz_verantwortung.sql:391"
+     ],
+     "schwelle": "escalades palier 3 restées ouvertes > 3 jours ouvrés chez la fonction désignée → retour proposé",
+     "sichtbar": "version « zurück » + cloche Leitung",
+     "zurueck": "reprendre la version",
+     "brancher": "mesure par version"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "retour manuel",
+     "pfad": "src/modules/tagesbericht/components/EskalationVerantwortungKarte.jsx:142"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/FunktionReglerKarte.jsx:113"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.funktionLastUebernehmen",
+   "titre_de": "Höchstlast pro Tag einer Funktion übernehmen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingFunktionRegler.js:53",
+   "appels": [
+    "src/modules/tagesbericht/zwillingFunktionRegler.js:54"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_funktion_last_anwenden → Höchstlast pro Tag d'une fonction, versionnée"
+    }
+   ],
+   "ecran": "FunktionReglerKarte (dans « Was wäre, wenn? ») src/modules/tagesbericht/components/FunktionReglerKarte.jsx:64",
+   "bouton": "« Simulieren » puis « Übernehmen »",
+   "suivants": [
+    "tagesbericht.funktionLastZuruecksetzen"
+   ],
+   "droit": "supabase/migrations/20261204200900_netz_funktion_last.sql:94 (netz_funktion_last_leitung : Leitung, :105, sinon 42501)",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200900_netz_funktion_last.sql:129",
+     "quoi": "version de la Höchstlast",
+     "devrait": false
+    }
+   ],
+   "doutes": "La valeur ne freine pas le moteur (supabase/migrations/20261204200900_netz_funktion_last.sql:12-13) : réglage visible, effet seulement dans le jumeau (file d'attente de la simulation).",
+   "ereignis": {
+    "art": "db",
+    "was": "fonction dont les étapes ouvertes du jour dépassent la Höchstlast (indicateur « offen heute / Höchstlast »)",
+    "erkannt": null,
+    "brancher": "lire netz_funktion_last_wert dans le moteur au démarrage d'étape"
+   },
+   "signal_aus": "version neuve ; aucun effet sur le moteur",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204200900_netz_funktion_last.sql:115 (netz_funktion_last_wert)",
+      "src/modules/tagesbericht/wasWaereKomplett.js:398 (platzGeber)"
+     ],
+     "schwelle": "étapes ouvertes du jour > Höchstlast → étape suivante reportée au jour ouvré suivant, jamais une étape protégée ni de paie",
+     "sichtbar": "« verschoben wegen Höchstlast » dans Mein Zwilling + cloche Leitung",
+     "zurueck": "Zurücksetzen (netz_funktion_last_zurueck)",
+     "brancher": "netz_motor_* : lire netz_funktion_last_wert avant d'ouvrir une étape"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung règle la valeur ; aucun effet réel",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung) — supabase/migrations/20261204200900_netz_funktion_last.sql:12-13"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage d'une valeur par fonction, que le moteur ne lit pas"
+   }
+  },
+  {
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/FunktionReglerKarte.jsx:125"
+   ],
+   "declencheur": "clic",
+   "peutAussi": [
+    "master"
+   ],
+   "profil": "chefin",
+   "id": "tagesbericht.funktionLastZuruecksetzen",
+   "titre_de": "Höchstlast einer Funktion zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingFunktionRegler.js:58",
+   "appels": [
+    "src/modules/tagesbericht/zwillingFunktionRegler.js:59"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_funktion_last_zurueck → version neuve"
+    }
+   ],
+   "ecran": "FunktionReglerKarte, Versionen src/modules/tagesbericht/components/FunktionReglerKarte.jsx:125",
+   "bouton": "« Zurücksetzen »",
+   "suivants": [],
+   "droit": "supabase/migrations/20261204200900_netz_funktion_last.sql:94 (netz_funktion_last_leitung)",
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200900_netz_funktion_last.sql:203",
+     "quoi": "version « zurück »",
+     "devrait": false
+    }
+   ],
+   "doutes": "Même absence d'effet sur le moteur que l'Übernehmen.",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur une version",
+    "erkannt": null,
+    "brancher": "aucun tant que le moteur ne lit pas la valeur"
+   },
+   "signal_aus": "version neuve ; aucun effet",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "supabase/migrations/20261204200900_netz_funktion_last.sql:203"
+     ],
+     "schwelle": "report d'étapes devenu > 2 jours pour la fonction → retour proposé",
+     "sichtbar": "version « zurück »",
+     "zurueck": "reprendre la version",
+     "brancher": "après branchement du moteur"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "retour manuel ; aucun effet réel",
+     "pfad": "Regler ohne Wirkung (gelesen ohne Wirkung) — supabase/migrations/20261204200900_netz_funktion_last.sql:12-13"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage de la Leitung, aucun niveau ne le gouverne (granularité : aucune)"
+   }
+  },
+  {
+   "id": "tagesbericht.netzSchrittErledigt",
+   "titre_de": "Vom Netz gestarteten Schritt als erledigt melden",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingSchrittEnde.js:67",
+   "appels": [
+    "src/modules/tagesbericht/zwillingSchrittEnde.js:71"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/NetzSchrittErledigt.jsx:55"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_schritt_erledigt → netz_motor_vorgaenge (stand erledigt) + netz_motor_aktionen (trace) ; ende:<ablauf> après la dernière étape"
+    }
+   ],
+   "ecran": "NetzSchrittErledigt (Meine Ablauf-Schritte › Vom Netz gestartete Schritte) src/modules/tagesbericht/components/NetzSchrittErledigt.jsx:67",
+   "bouton": "« Erledigt »",
+   "declencheur": "clic | événement:condition de fin (moteur)",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261208034000_zwilling_mein_fokus.sql:156 (porteur de l'étape, membre du profil, porteur du jour de la fonction, ou Leitung ; sinon 42501)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298",
+     "quoi": "netz_motor_aktionen ; ende:<ablauf> à la dernière étape (zwillingSchrittEnde.js:7)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le clic double la fermeture automatique sur condition de fin ; il reste le recours quand aucune condition n'est cataloguée (endbedingungZeile « keine », l.50).",
+   "ereignis": {
+    "art": "db",
+    "was": "condition de fin de l'étape remplie (glocke weg, bedingung de Kette) ou clic « Erledigt »",
+    "erkannt": "supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298 (netz_motor_ticken teste les conditions de fin)"
+   },
+   "signal_aus": "netz_motor_vorgaenge fermé + netz_motor_aktionen ; ende:<ablauf> après la dernière étape",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298 (netz_motor_ticken ferme seul sur condition de fin ; planification du tic non versionnée, supabase/migrations/20261201001100_netz_motor_lauf.sql:10)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "l'étape apparaît dans « Vom Netz gestartete Schritte » ; le porteur clique « Erledigt »",
+     "pfad": "src/modules/tagesbericht/zwillingSchrittEnde.js:71"
+    },
+    "4": {
+     "tut": "le moteur ferme seul sur condition de fin",
+     "pfad": "supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298"
+    },
+    "ref": "netz",
+    "regler": "selbststaendigkeit_bereich « ablaeufe » (domaine) + Automatik par action du pas (SchrittSteuerung, granularité pas)"
+   }
   }
  ],
  "techniques": [
@@ -1503,6 +2070,30 @@
     "src/modules/tagesbericht/zielgespraechHooks.js:42"
    ],
    "raison": "tagesbericht_zielgespraeche_uebersicht / zielgespraechRepository.uebersicht : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalation.js:48"
+   ],
+   "raison": "netz_eskalation_lesen : lecture des chaînes"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingEskalationVerantwortung.js:49"
+   ],
+   "raison": "netz_verantwortung_lesen : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingFunktionRegler.js:51"
+   ],
+   "raison": "netz_funktion_last_lesen : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingSchrittEnde.js:83"
+   ],
+   "raison": "netz_schritt_ende_meine : lecture de mes étapes ouvertes nées du moteur"
   }
  ],
  "ablaeufe": [
@@ -1668,6 +2259,146 @@
    "trous": [
     "Frist de 14 jours sans rappel ni signal de fin : brancher une règle komm « zielgespraech_erinnern » (J+7, J+12) et une cloche GF à J+15 « nicht bestätigt » (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:595)."
    ]
+  },
+  {
+   "id": "D2.tagesbericht.netzEskalationEinstellen",
+   "titre_de": "Netz einstellen: Eskalation, verantwortliche Funktion, Höchstlast",
+   "schritte": [
+    {
+     "geste": "tagesbericht.eskalationUebernehmen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Abläufe › Cockpit",
+     "teile": [
+      [
+       "tagesbericht.eskalationUebernehmen",
+       "tagesbericht.eskalationZuruecksetzen"
+      ],
+      [
+       "tagesbericht.verantwortungUebernehmen",
+       "tagesbericht.verantwortungZuruecksetzen"
+      ],
+      [
+       "tagesbericht.funktionLastUebernehmen",
+       "tagesbericht.funktionLastZuruecksetzen"
+      ]
+     ]
+    },
+    {
+     "geste": "tagesbericht.eskalationZuruecksetzen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.verantwortungUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.verantwortungZuruecksetzen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.funktionLastUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.funktionLastZuruecksetzen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "brouillon proposé par le jumeau (Lernen / Entlastung) tendu par entwurfOeffnen, ou réglage à la main",
+    "erkannt": "src/modules/tagesbericht/zwillingEntwurf.js:52",
+    "brancher": ""
+   },
+   "endSignal": {
+    "was": "réglage versionné que le moteur lit au tic suivant (chaînes : netz_eskalation_ketten ; responsable : netz_verantwortung_empfaenger) — la Höchstlast n'est lue que par le jumeau",
+    "beleg": "supabase/migrations/20261204201950_netz_verantwortung_motor.sql:452",
+    "soll": "faire lire netz_funktion_last_wert par le moteur"
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufFuehren"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufFuehren",
+     "wie": "automatisch au tic du moteur (netz_eskalation_ketten supabase/migrations/20261204201910_netz_eskalation_ablauf.sql:36 ; supabase/migrations/20261204201950_netz_verantwortung_motor.sql:452) — planification du tic non versionnée (voir lot tagesbericht2)",
+     "brancher": "versionner le cron du moteur"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "aucun curseur ne gouverne ces réglages ; ils bornent eux-mêmes ce que le Netz fait aux niveaux du domaine « ablaeufe »",
+    "granularitaet": "pas",
+    "erbt": "la chaîne d'escalade est par étape (ablauf#nr), la fonction responsable par Ablauf, la Höchstlast par fonction"
+   },
+   "trous": [
+    "Höchstlast réglée sans effet sur le moteur (supabase/migrations/20261204200900_netz_funktion_last.sql:12-13).",
+    "Aucune cloche aux fonctions dont l'escalade ou la responsabilité change."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.netzLernen",
+   "titre_de": "Das Netz lernt: Vorschläge aus der Messung als Entwurf öffnen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.eskalationUebernehmen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Abläufe › Cockpit › Das Netz lernt",
+     "teile": [
+      [
+       "tagesbericht.eskalationUebernehmen"
+      ],
+      [
+       "tagesbericht.schrittSteuerungUebernehmen"
+      ],
+      [
+       "tagesbericht.netzSteuerungUebernehmen"
+      ]
+     ]
+    },
+    {
+     "geste": "tagesbericht.schrittSteuerungUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.netzSteuerungUebernehmen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "mesure netz_messung(30) : étape à ≥ 5 cas dont la médiane dépasse le délai, < 80 % dans le délai, ou fonction en goulot",
+    "erkannt": "src/modules/tagesbericht/zwillingLernen.js:115 (fristVorschlaege) / :135 (eskalationVorschlaege) / zwillingLernenKomplett.js:358 (engpassVorschlaege) — au rendu de la carte seulement",
+    "brancher": "calculer ces propositions côté serveur chaque nuit et poser une ligne Mein Zwilling à la Leitung"
+   },
+   "endSignal": {
+    "was": "brouillon tendu au lot R (entwurfOeffnen) puis version de la Steuerung après « Übernehmen »",
+    "beleg": "src/modules/tagesbericht/zwillingEntwurf.js:52",
+    "soll": ""
+   },
+   "weiter": [
+    "D2.tagesbericht.netzEskalationEinstellen",
+    "D2.tagesbericht.netzSteuern"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.netzEskalationEinstellen",
+     "wie": "automatisch src/modules/tagesbericht/zwillingEntwurf.js:52 (le brouillon « eskalation » ouvre la carte de rejeu, EskalationKetteTeil)",
+     "brancher": ""
+    },
+    {
+     "ablauf": "D2.tagesbericht.netzSteuern",
+     "wie": "automatisch src/modules/tagesbericht/zwillingEntwurf.js:52 (brouillons frist / traeger / stufe vers la Steuerung)",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "aucun : la carte ne lit aucun niveau ; l'application reste l'Übernehmen de la Leitung",
+    "granularitaet": "pas",
+    "erbt": "le brouillon porte un pas (ablauf#nr) ; le réglage appliqué vaut pour ce pas (Schutz : paie jamais touchée, geld Erinnerung seule, zwillingLernenKomplett.js:16-19)"
+   },
+   "trous": [
+    "Les propositions ne naissent qu'à l'ouverture de la carte : brancher un calcul serveur planifié + signal à la Leitung (niveau 1) et application bornée à niveau 4 du domaine « ablaeufe » (aujourd'hui aucun chemin)."
+   ]
   }
  ],
  "doutes": [],
@@ -1718,6 +2449,16 @@
     "D2.tagesbericht.ablaufFuehren"
    ],
    "brancher": "fournir la Höchstlast réglée (netz_funktion_last_wert) à kapazitaet dans la carte, et au moteur pour reporter l'étape (voir lot tagesbericht1, FunktionReglerKarte)"
+  },
+  {
+   "wo": "src/modules/tagesbericht/zwillingFunktionRegler.js:54 (netz_funktion_last_anwenden)",
+   "fall": "gelesen ohne Wirkung",
+   "betrifft": [
+    "tagesbericht.funktionLastUebernehmen",
+    "tagesbericht.funktionLastZuruecksetzen",
+    "D2.tagesbericht.netzEskalationEinstellen"
+   ],
+   "brancher": "lecture netz_funktion_last_wert (supabase/migrations/20261204200900_netz_funktion_last.sql:115) par le moteur du Netz avant d'ouvrir une étape ; aujourd'hui seul le jumeau la lit (supabase/migrations/20261204200900_netz_funktion_last.sql:12-13)"
   }
  ],
  "schutz": [
@@ -1772,6 +2513,26 @@
   {
    "was": "C4 : la cloche TÜV à la Leitung ne se tait qu'au palier 30 jours, jamais à 60, 7 ni expiré ; beleg_fehlt jamais tu",
    "beleg": "src/modules/tagesbericht/vorratRuhe.js:45"
+  },
+  {
+   "was": "Escalade vers vertretung / gf retirée pour toute étape d'un Ablauf non « frei » (juge netz_reglage_schutz)",
+   "beleg": "supabase/migrations/20261204201910_netz_eskalation_ablauf.sql:75"
+  },
+  {
+   "was": "Le brouillon du jumeau n'est jamais appliqué seul : seule « Übernehmen » de la Leitung écrit",
+   "beleg": "src/modules/tagesbericht/zwillingEntwurf.js:3-7"
+  },
+  {
+   "was": "Un Ablauf classé paie n'est jamais touché par une proposition du jumeau (ni délai, ni escalade, ni déplacement)",
+   "beleg": "src/modules/tagesbericht/zwillingLernenKomplett.js:189"
+  },
+  {
+   "was": "Aucune étape déplacée depuis ou vers une fonction Lohn/Geld ; déplacement seulement si l'Einstufung dit « frei » pour l'Ablauf ET l'étape",
+   "beleg": "src/modules/tagesbericht/zwillingLernenKomplett.js:223-225"
+  },
+  {
+   "was": "Étape Lohn/Geld : escalade limitée au 1er palier (Erinnerung)",
+   "beleg": "src/modules/tagesbericht/zwillingLernen.js:145"
   }
  ],
  "stufen_befunde": [
@@ -1784,7 +2545,10 @@
   "Le tic komm-autopilot-1214 (pg_cron '11,41 * * * *', supabase/migrations/20261214190000_komm_autopilot_1214.sql:523) appelle enfin tagesbericht_uebergabe_glocken(true), qu'aucun cron n'appelait (supabase/migrations/20261214190000_komm_autopilot_1214.sql:18) : la cloche « Funktion heute zu vertreten » et « ungedeckt » à la Leitung partent seules à niveau ≥ 2.",
   "Le repos des cloches C4 (vorratRuhe.js:39-49) est un réglage de signal par clé, appliqué dans le navigateur seulement : il ne lit aucun niveau d'autonomie (domaine keiner) et ne touche pas les familles menées par le serveur (vorratRuhe.js:17).",
   "Le jumeau sait déjà calculer, pour une absence, les étapes bloquées faute de titulaire et de Vertretung (wasWaereKomplett.js:84-129, 449-535), mais seulement dans la carte « Was wäre, wenn? » au clic : aucun niveau ne le fait tourner seul. Branchement : appel quotidien côté serveur sur les fenêtres d'absence posées, cloche Leitung à niveau 1, proposition de Vertretung à 2.",
-  "Le Zielgespräch (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql) ne lit aucun niveau : ses cloches partent au geste (468, 507, 555, 586, 629), et rien ne tourne sur échéance. Il relève du bereich « kommunikation » sans y être branché."
+  "Le Zielgespräch (supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql) ne lit aucun niveau : ses cloches partent au geste (468, 507, 555, 586, 629), et rien ne tourne sur échéance. Il relève du bereich « kommunikation » sans y être branché.",
+  "Le niveau 2 « Vorschlagen » du Netz a un vrai chemin pour les réglages : entwurfNeu / entwurfOeffnen (zwillingEntwurf.js:35-57) tend un brouillon chiffré (frist, traeger, stufe, eskalation, signal_schwelle) à la carte de rejeu ; le niveau 3 (« nach Ja ») est l'Übernehmen de la Leitung ; aucun niveau 4 n'applique un réglage seul.",
+  "netzSchrittErledigt : la fermeture sur condition de fin est réellement automatique côté serveur (supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298), ce qui donne un vrai niveau 4 « agit seul » au domaine netz pour la fin d'étape ; le niveau 1 est le clic « Erledigt » (zwillingSchrittEnde.js:71).",
+  "Le jumeau détecte les écarts mesurés (zwillingLernen.js:115-153, zwillingLernenKomplett.js:358-423) mais seulement au rendu de la carte Leitung : la référence netz « 2 = Vorschlag » n'a pas de déclencheur autonome."
  ],
  "gestes_hors_extracteur": []
 }

@@ -80,6 +80,51 @@
      "Fin de objektivAnzeige : sous le Schalter notation:objektiv_mit_punkten, ajoute les points objectifs posés à la main au taux live, borné par clamp 0–100 ; lecture pure."
     ]
    ]
+  },
+  "src/modules/notation/components/MaStellungnahme.jsx": {
+   "lignes": 116,
+   "tranches": [
+    [
+     1,
+     116,
+     "Écran téléphone du Mitarbeiter : useMeineStellungnahmen (lecture étroite, sans notes ni Schuldfrage), cartes par affaire (beantwortet / bewertet sous Schalter notation:bewertet_schliesst / erledigt / Antwort steht aus), champ réponse et bouton « Antwort speichern » qui appelle st.antworten → stellungnahmeAntworten avec sprache = LANG et wer = me.id ; le champ ne se vide qu après succès (S179-1). Aucune écriture directe, aucun niveau lu ; la réponse déclenche côté porte la cloche stellungnahme_beantwortet vers la Disposition."
+    ]
+   ]
+  },
+  "src/modules/notation/components/StellungnahmeBanner.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Bandeau de rappel à la planification (Kasten PlanEdit) : useNotation, stellungnahmenFuerBaustelle + schuldStand, distingue « Verschulden festgestellt » de « Schuldfrage offen » par nom de Mitarbeiter ; lecture pure, aucun signal émis (c est le signal visuel du niveau 1 de logic.js maStellungnahmeHinweise), aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/notation/components/StellungnahmeBereich.jsx": {
+   "lignes": 1044,
+   "tranches": [
+    [
+     1,
+     300,
+     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu."
+    ],
+    [
+     301,
+     600,
+     "Fin du reset (toast d échec + resynchro) ; SchuldZeile : chips Schuldstatus/réponse, bouton ⚖ Schuldfrage entscheiden (verschuldet exige Begründung, kein_verschulden libre), ↺ Entscheidung zurücknehmen via frage() motif obligatoire → onEntscheiden(\"offen\"), saisie de la réponse par la Disposition (Antwort erfassen + Eingegangen am) ; NotenPosten : reprise d un point (darfNoteKorrigieren, motif, frage) → onLoeschen ; stellungnahmeLoeschenMitFrage (mot LÖSCHEN + motif) ; VorschlagZeile : Annehmen (motif obligatoire) / Ablehnen d une proposition de note. Le seuil humain actuel = un motif tapé."
+    ],
+    [
+     601,
+     900,
+     "NotationSkelett ; StellungnahmeBereich : garde darf = darfSchreiben(\"notation\", drole, schreibRechteAktuell()) l.624 ; listes offen/erledigt/offeneSchuldfragen/wartenAufEntscheid ; useSinnMelden(\"notation\", notationKonstate, …) l.658 envoie au jumeau les nombres de propositions/affaires ouvertes (Schalter zwilling:alle_sinne_1213) ; calcul live de la Bestätigungs-Quote (useBestaetigung, lecture) ; handlers save/erledigen/entscheiden/antworten/ereignisEntscheiden/punktZuruecknehmen/objektivBuchen (clientRequestId par homme+motif) ; rendu des affaires ouvertes et de celles closes par réponse mais Schuldfrage ouverte ; bascule q2An() ? NotationFakten : NotationZwilling l.881 puis section des propositions VorschlagZeile."
+    ],
+    [
+     901,
+     1044,
+     "NOTEN-ÜBERSICHT : texte d aide sous Schalter notation:hilfe_objektiv, ligne par Mitarbeiter (note objektiv via objektivAnzeige, quote, gesamt, postes), NotenPosten, boutons objektivAktionen (LN verspätet / Tankbeleg fehlt / Dokument spät) → objektivBuchen → bewertungHinzufuegen ; sélecteur du premier point pour les Mitarbeiter sans note (ersterPunktBuchen l.1044) ; section ERLEDIGT en lecture seule (details). Aucun niveau d autonomie lu, aucune cloche émise par l écran."
+    ]
+   ]
   }
  },
  "gestes": [],
