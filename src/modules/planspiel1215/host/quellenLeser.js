@@ -59,6 +59,7 @@ import { KATALOG_KETTEN } from "../../../lib/zwilling/katalog.js";
 import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
 import { AUFGABEN_KETTE_TEXT } from "../../ketten/aufgabenKetteText.js";
 import { drahtQuelleText } from "../../tagesbericht/netzVorschlaege.js";
+import { eineQuelleAn, wocheQuelle } from "../../zwillingRegler/quelle/zahlenQuelle1216.js";   // FIX-CHIFFRES 16.12 : la source unique, sous hotfix:eine_quelle_1216
 import { signalPlanFuer } from "../../../lib/zwilling/katalogTor.js";   // SIGNALE 16.12 : la source unique des signaux, seulement sous concept:signale_v2_1216
 
 /** Les lectures (asynchrones) que les lecteurs O2–O4 ajoutent à celles de quellen.js. */
@@ -85,7 +86,17 @@ export function ketteAus(daten, heute) {
   try {
     // la période de DÉPART du Leitstand (LeitstandPremium.jsx : zeitraumHotfix("woche", heute)) : le lundi, sous hotfix:anzeige_1214,
     // la dernière semaine close — sinon « woche »
-    const r = leitstandRechnen(daten, [], heute, zeitraumHotfix("woche", heute));
+    const zr = zeitraumHotfix("woche", heute);
+    // hotfix:eine_quelle_1216 AN : LA source des chiffres (zahlenQuelle1216.wocheQuelle) — Ist prouvé (gliedZahl) et goulot
+    // (engpassEinheitlich, règle nommée) ; rien n'est recalculé ici. AUS : leitstandRechnen comme le Leitstand, à l'octet d'hier.
+    if (eineQuelleAn()) {
+      const w = wocheQuelle(daten, [], heute, zr);
+      if (!w || !w.modell) return null;
+      const r = w.modell, e = w.engpass;
+      const glieder = r.kette.glieder.map((g, i) => ({ ...g, istQuelle: w.glieder[i] ? w.glieder[i].ist : null }));
+      return { ...r, kette: { ...r.kette, glieder, engpass: e ? e.nr : null, engpassRegel: e ? e.regel : null }, kw: kwText(r.fenster ? r.fenster.montag : null) || null };
+    }
+    const r = leitstandRechnen(daten, [], heute, zr);
     return r ? { ...r, kw: kwText(r.fenster ? r.fenster.montag : null) || null } : null;
   } catch { return null; }
 }

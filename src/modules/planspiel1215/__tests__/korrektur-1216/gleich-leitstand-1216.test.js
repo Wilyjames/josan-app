@@ -125,3 +125,20 @@ describe("④ « was von allein läuft » = la phrase de l'écran Regler", () =>
     expect(e.wert).toBe(regler);
   });
 });
+
+describe("⑥ hotfix:eine_quelle_1216 AN : Planspiel = la source unique (zahlenQuelle1216.wocheQuelle)", () => {
+  for (const [titel, extra] of [["clé Q1 AN", Q1], ["clé Q1 éteinte", {}]]) {
+    it(`${titel} : chaque Ist et le goulot sont ceux de wocheQuelle`, async () => {
+      const karte = { ...BASIS, ...extra, "hotfix:eine_quelle_1216": "an" };
+      const { eintrag, zahlText } = await beide(karte);
+      const { wocheQuelle } = await import("../../../zwillingRegler/quelle/zahlenQuelle1216.js");
+      const { zeitraumHotfix } = await import("../../../../lib/hotfixAnzeige1214.js");
+      const w = wocheQuelle(daten(), [], W.HEUTE, zeitraumHotfix("woche", W.HEUTE));
+      expect(w && w.glieder.length).toBe(7);
+      for (const g of w.glieder) expect(eintrag(`rk.ist.glied.${g.nr}`).wert).toBe(g.ist == null ? "nicht gemessen" : std(zahlText)(g.ist));
+      const e = eintrag("rk.engpass");
+      if (w.engpass) { expect(e.nr).toBe(w.engpass.nr); expect(e.text).toContain(`„${w.engpass.label}“`); expect(e.text).toContain(w.engpass.regel === "unter_soll" ? "unter seinem Ziel" : "am stärksten"); }
+      else expect(e.wert).toBe("nicht gemessen");
+    });
+  }
+});
