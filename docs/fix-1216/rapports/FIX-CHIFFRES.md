@@ -78,6 +78,15 @@ Prod lue en LECTURE SEULE le 16.12.2026 à 11:05 (Berlin) — lecteur de l'audit
 | G14 | heute automatisch ausgeführt (15.12) | « heute 3 durch das Netz der Abläufe » | « heute 47 automatisch ausgeführt (Netz 3 · Terrain 44 · Geld 0 · Kommunikation 0 · Planung 0) » | Terrain 15.12 : **44** (14.12 : 13 ; 16.12 à 11:05 : 27) ; Geld 14.12 : **13** (`woche_archiviert`, automatique), 0 le 15 et le 16 ; Kommunikation et Planung : 0 sur 14–16.12. APRÈS le 14.12 : « heute 26 + Netz … (Terrain 13 · Geld 13 · …) » |
 | G4 | Gewicht im Gesamtziel | « 40 % » (recalcul local, arrondi entier) | le poids du Leitstand, 1 décimale (« 25,3 % ») | nicht gelesen : calcul client (plan + file) |
 | A4 1.4 | Frist d'une étape | deux valeurs possibles | une seule | `zwilling_frist` (schritt, firma) : 0 ligne ; `netz_reglage_versionen` frist : 0 → aucune divergence aujourd'hui (latent) |
+| G6 | Kette « bis heute », Engpass | les Schichten d'aujourd'hui non confirmées = perte « Bestätigt » | la Kette s'arrête à hier, comme la Lage | nicht gelesen : calcul client sur le plan en mémoire (pas d'agrégat SQL fidèle) ; le banc fixe la fenêtre |
+| G11 | « Was blockiert » | Lage 16.12.–13.01., Kette 17.12.–13.01. | une fenêtre : 16.12.–13.01. | idem (client) |
+| G9 | blockiert (erlaubt) | Soll je Woche contre 29 jours | Soll × 29/7, dit | prod : `zwilling_soll` vide → latent (0 Soll de condition) |
+| G10 | « Noch nicht nachgewiesen » | sans période | « Zeitraum: KW … » | texte seul |
+| G15/G16 | Mein Zwilling MA / Fokus | « 0 bei dir », chiffres nets | « mind. N » quand une lecture manque | état d'une lecture du navigateur : pas de valeur prod |
+| G19 | Abwesenheit, 4 KW | KW suivante d'abord, lu–ve, doublons possibles | KW en cours d'abord, lu–di, une fois par personne et par jour | prod (lecture seule, 14.12–10.01, tous statuts) : 140 jours-personne, 140 distincts (aucun doublon aujourd'hui), dont 36 le week-end, 6 personnes |
+| G20 | Abdeckung | « 40 Std. von 40 Std. » | « … (Planzeiten inkl. Pause, …) » | texte seul |
+| G21 | Kraftstoff-Prognose | hypothèses muettes | « teilweise gemessen » + hypothèses | état d'une lecture : pas de valeur prod |
+| G8 (lot 10) | Leitstand premium, goulot | Q1 : aucun goulot sans Soll dépassé ; sans Q1 : la plus grande perte, Soll ignoré | la règle de la source | banc d'égalité (avec et sans Soll de la Leitung) |
 
 ## 4. LA SOURCE UNIQUE (pour PLANSPIEL-KORREKTUR, B2/B3)
 
@@ -114,7 +123,12 @@ poids = part de la Lücke sur la fenêtre du Leitstand, `anteil()` ; semaine clo
 3. `hotfix:eine_quelle_1216` (lot 4) : client seul.
 4. `hotfix:automatik_alle_1216` (lot 3) : appliquer `20261216110100`, puis allumer.
 5. `hotfix:frist_eine_1216` (lot 5) : appliquer `20261216110200`, puis allumer.
-Fiches : `docs/schalter/hotfix-{kette-historie,chiffres,eine-quelle,automatik-alle,frist-eine}-1216.md` ; manifestes
+6. `hotfix:heute_fenster_1216` (lot 6, G6/G11) : client seul.
+7. `hotfix:fenster_soll_1216` (lot 7, G9/G10) : client seul.
+8. `hotfix:ma_mindestens_1216` (lot 8, G15/G16) : client seul.
+9. `hotfix:prognose_klar_1216` (lot 9, G19 absences, G20, G21) : client seul.
+10. Lot 10 (G8 dans le Leitstand premium) : sous `hotfix:eine_quelle_1216`, déjà posée au 3 ; client seul.
+Fiches : `docs/schalter/hotfix-{kette-historie,chiffres,eine-quelle,automatik-alle,frist-eine,heute-fenster,fenster-soll,ma-mindestens,prognose-klar}-1216.md` ; manifestes
 (`schalterManifest.json`, `fichenIndex.json`) régénérés par script.
 
 ## 6. Choix (tranchés sans question)
@@ -154,15 +168,21 @@ Fiches : `docs/schalter/hotfix-{kette-historie,chiffres,eine-quelle,automatik-al
 Registre : `docs/fix-1216/rapports/registre-lecture.json`. Commande et sortie :
 
 ```
-$ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/rapports/registre-lecture.json <51 fichiers : tout fichier touché (git diff contre la base) + 4 migrations en cause>
-périmètre : 51 fichiers, 9643 lignes ; registre : 51 fichiers
+$ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/rapports/registre-lecture.json <70 fichiers : tout fichier touché (git diff contre la base) + les fichiers en cause>
+périmètre : 70 fichiers, 11253 lignes ; registre : 70 fichiers
 LECTURE INTÉGRALE PROUVÉE
 ```
 
 ## 9. Non fait, signalé
 
 - B2, B3 (Planspiel) : H1 / PLANSPIEL-KORREKTUR, avec la source du § 4.
-- G6, G9–G11, G15–G22 et les C : hors de l'ordre de la mission.
+- Suite demandée par @parent (16.12, après la pose) : G6, G9, G10, G11, G15, G16, G19 (absences), G20, G21 et le goulot
+  du Leitstand premium sont faits (lots 6 à 10, § 5). Restent :
+  - G17, G18 : Planspiel (`src/modules/planspiel1215/**`) — PLANSPIEL-INHALT, je n'y touche pas ;
+  - G22 et le côté Bedarfsprognose de G19 : NON faits, règle de paie — `statistik/components/StatistikBereich.jsx` importe
+    `lohnkosten.js` et `lohnPforte.js`, `lib/bedarfsprognose.js` importe `lib/lohn.js` ; je ne les ai ni lus ni touchés ;
+  - G20, côté Tagesbericht « Stunden » (von–bis, pause comprise) : non écrit, la même fonction sert le Kalender (G3) ;
+  - les C (cosmétiques).
 - Les écrans morts en prod (`premium/LeitstandPremium.jsx`, `leitstand/Leitstand.jsx` vue classique) ne sont pas branchés sur
   la source : leur clé AUS n'est jamais servie (audit 4, 1.9).
 - Moteur 1 (`wocheMessen`) et `etape7/KettenZiele.jsx` : du code mort à retirer (audit 4, 1.1) ; non retiré ici (consolidation).
@@ -174,13 +194,26 @@ LECTURE INTÉGRALE PROUVÉE
     avec heures sans `schichten`.
   - `stundenKette.js:230/243` : sur plusieurs semaines, maillon 4 additionné seulement où la Durchführung est lue.
   - `leitstandPremium/modell.js:32` : chaîne de la KW, conditions des 4 semaines à venir ; le goulot de LeitstandPremium
-    n'emploie pas encore `engpassEinheitlich` (G8 ne vise que KettePremium) ; `TempoKarte.jsx:146` « Am meisten verliert ».
+    emploie maintenant `engpassEinheitlich` sous `hotfix:eine_quelle_1216` (lot 10) ; `TempoKarte.jsx:146` « Am meisten verliert ».
   - `FaktenPrognose.jsx:33` / `prognose.js:19-23` : `aus[0]` trié par goulot, recherche dans la liste tronquée.
-  - `zahlenQuelle1216.js:99` : libellé de plage quand `bis` est vide (semaine suivante) — le texte seul, pas les chiffres.
+  - `zahlenQuelle1216.js` : libellé de plage (semaine suivante, lundi) — corrigé au lot 10.
   - `KettePremium.jsx:330` : `SOLL_QUELLEN.find(...).label` sans repli.
   - Frist (`20261216110200`) : Cockpit à 0 → `zwilling_frist_wert` ignore un modèle à 0 (null) ; recopie vers le modèle
-    limitée aux entiers 1–30 Werktage, portée firma ; `new.nr` NULL non gardé ; l'écriture du modèle contourne
+    limitée aux entiers 1–30 Werktage, portée firma ; « `new.nr` NULL non gardé » : FAUX constat (`feld`, `ablauf_id`, `nr`
+    sont `not null` dans `netz_reglage_versionen`, 20261203100000) — aucune migration écrite ; l'écriture du modèle contourne
     `netz_reglage_schreiben` (même verrou, même `max(version)+1`). Rejouer la migration après le retour
     (`disable trigger`) réactive-t-il le trigger ? non vérifié : poser le retour en dernier, et ne pas rejouer 100200 après.
   - Automatik : jour de Berlin par `now()` alors que le Netz suit `tagesbericht_heute()` ; filtre Geld en liste noire.
 
+
+## 10. Où j'en suis (PAUSE demandée par @parent, 16.12)
+
+- Lots 1 à 9 livrés et annoncés. Lot 10 commité ici : le goulot du Leitstand premium suit `engpassEinheitlich` sous
+  `hotfix:eine_quelle_1216` (client seul, aucune migration ; la règle est dans le module feuille
+  `quelle/engpassRegel1216.js`, ce qui évite un cycle d'import) ; le libellé de semaine de `wocheQuelle` est corrigé.
+  Bancs zwillingRegler + fix-chiffres : UTC et Berlin verts, sauf f5b App.jsx (préexistant).
+- Bords de la Frist : pas de migration. « nr NULL » est un FAUX constat (colonnes `not null`). « 0 Werktage » : comportement
+  d'avant conservé (un modèle à 0 n'est pas lu comme Frist par `zwilling_frist_wert`). Recopie limitée à 1–30 Werktage,
+  portée firma : documentée, pas changée.
+- Reste à faire à la reprise : les C (cosmétiques) ; G20 côté Tagesbericht « Stunden » ; `TempoKarte.jsx:146`
+  (« Am meisten verliert ») à brancher sur la même règle du goulot ; les relevés de lecture du § 9.

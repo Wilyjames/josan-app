@@ -16,6 +16,7 @@ l'historique, l'ajustement des pertes, le Soll, le goulot du Soll, les poids). L
 | # | Écran | AVANT | APRÈS |
 |---|---|---|---|
 | G8 | Kette der Stunde (Regler › Ziele, Kette) | goulot = plus grande perte | LE goulot : le plus loin sous son Soll (Std.), sinon la plus grande perte ; la règle est écrite sous le chiffre |
+| G8 (lot 10) | Leitstand premium (en-tête « liegt am weitesten unter seinem Soll » / « verliert die meisten Stunden », maillon marqué) | Q1 : sous le Soll seulement, sinon aucun ; sans Q1 : la plus grande perte, Soll ignoré | la même règle que la source (`engpassEinheitlich`) : `leitstandPremium/modell.js` |
 | G7 | Regler › Glieder | « letzte Woche » = la dernière semaine où CHAQUE maillon était mesuré (semaines mélangées) | une seule semaine close, la même pour tous, avec sa KW ; un maillon non mesuré cette semaine : « nicht gemessen · KW n » |
 | G4 | Mein Regelkreis › « Gewicht im Gesamtziel » | recalculé (autre fenêtre, sans Soll), arrondi entier (40 %) | le poids du Leitstand (même fenêtre, même Soll), 1 décimale (25,3 %) |
 | 1.2 | Lage › « Übung mit der Vorwoche », « Die langsamen Takte » | ketteVoll sans `wahr` | la même mesure que le Leitstand |

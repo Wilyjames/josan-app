@@ -18,16 +18,12 @@
 //
 //  Pur : ni React, ni réseau, ni horloge implicite. AUS : aucun écran ne vient ici (l'app d'aujourd'hui, à l'octet).
 // ============================================================
-import { schalterAn } from "../../../lib/schalterKarte.js";
 import { GLIEDER } from "../stundenKette.js";
 import { leitstandRechnen } from "../leitstandPremium/modell.js";
-import { engpassNachSoll } from "../q1Konzept/q1Konzept.js";
 import { anteil } from "../premium/zahlen.js";
 
-export const EINE_QUELLE_SCHALTER = "hotfix:eine_quelle_1216";
-export function eineQuelleAn() {
-  try { return schalterAn(EINE_QUELLE_SCHALTER) === true; } catch { return false; }
-}
+export { EINE_QUELLE_SCHALTER, eineQuelleAn, ENGPASS_REGEL, engpassEinheitlich } from "./engpassRegel1216.js";
+import { engpassEinheitlich } from "./engpassRegel1216.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const num = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
@@ -37,31 +33,7 @@ const kwVon = (iso) => {
   return 1 + Math.round(((t - j1) / 86400000 - 3 + ((j1.getUTCDay() + 6) % 7)) / 7);
 };
 const dm = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
-
-export const ENGPASS_REGEL = Object.freeze({
-  unter_soll: "am weitesten unter seinem Soll (Std.)",
-  verlust: "verliert die meisten Stunden (kein Soll messbar)",
-});
-
-/**
- * LE goulot (une seule définition pour Leitstand, Lage, Regler, Planspiel).
- * @returns { nr, label, profil, regel: "unter_soll"|"verlust", stunden, satz } | null
- */
-export function engpassEinheitlich(kette, soll = {}) {
-  if (!kette || !Array.isArray(kette.glieder)) return null;
-  const s = engpassNachSoll(kette, soll || {});
-  let nr = s.engpass, regel = "unter_soll", stunden = s.luecke_h;
-  if (nr == null) {
-    const hatSoll = kette.glieder.some((g) => g && g.nr > 1 && g.gemessen && !g.geschaetzt && soll && soll[g.nr] && num(soll[g.nr].wert) > 0);
-    if (hatSoll) return null;   // un Soll existe et tout le tient : aucun goulot
-    let best = null;
-    for (const g of kette.glieder) if (g && g.nr > 1 && g.gemessen && !g.geschaetzt && num(g.verlust) > 0 && (!best || g.verlust > best.verlust)) best = g;
-    if (!best) return null;
-    nr = best.nr; regel = "verlust"; stunden = R1(best.verlust);
-  }
-  const g = GLIEDER[nr - 1];
-  return { nr, label: g.label, profil: g.profil, regel, stunden, satz: `„${g.label}“ ${ENGPASS_REGEL[regel]}` };
-}
+const plusTage = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 /** Un maillon tel que tous les écrans le disent : Ist prouvé, offen, perte, part de Beauftragt. */
 export function gliedZahl(g, basis) {
@@ -93,10 +65,10 @@ export function wocheQuelle(daten, faelle = [], heute, zeitraum = "woche") {
   const k = r.kette;
   const basis = k.glieder[0] && k.glieder[0].gemessen ? num(k.glieder[0].wirksam) : null;
   const f = r.fenster;
-  const ende = f.bis || null;
+  const ende = f.bis && f.bis >= f.montag ? f.bis : f.vorschau ? plusTage(f.montag, 6) : f.montag;   // la semaine suivante : jusqu'au dimanche ; le lundi sans jour clos : le lundi seul (jamais une plage inversée)
   return {
     zeitraum, fenster: f, kw: kwVon(f.montag),
-    text: `KW ${kwVon(f.montag)} · ${dm(f.montag)}–${ende ? dm(ende) : dm(f.montag)}${f.vorschau ? " · Vorschau" : ""}`,
+    text: `KW ${kwVon(f.montag)} · ${dm(f.montag)}${ende !== f.montag ? `–${dm(ende)}` : ""}${f.vorschau ? " · Vorschau" : ""}`,
     basis, luecke: k.luecke != null ? R1(k.luecke) : null,
     glieder: k.glieder.map((g) => gliedZahl(g, basis)),
     engpass: engpassEinheitlich(k, r.soll),

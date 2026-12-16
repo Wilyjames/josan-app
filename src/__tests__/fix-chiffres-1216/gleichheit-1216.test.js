@@ -46,6 +46,13 @@ beforeAll(async () => { M = await lade(); });
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("① Leitstand = Lage = source unique (Planspiel)", () => {
+  it("sans Soll de la Leitung : le Leitstand nomme le même goulot que la source", () => {
+    const ohne = () => ({ ...weltDaten(), soll: { soll: [] } });
+    const L = M.modell.leitstandRechnen(ohne(), [], HEUTE, "vorwoche");
+    const Q = M.quelle.wocheQuelle(ohne(), [], HEUTE, "vorwoche");
+    expect(Q.engpass ? Q.engpass.nr : null).toBe(L.kette.engpass);
+    if (Q.engpass && Q.engpass.regel === "verlust") expect("engpassLuecke" in L.kette).toBe(false);   // les Startwerte donnent un Soll : ici « unter_soll »
+  });
   it("même semaine, mêmes chiffres, maillon par maillon", () => {
     const L = M.modell.leitstandRechnen(d(), [], HEUTE, "vorwoche");
     const Q = M.quelle.wocheQuelle(d(), [], HEUTE, "vorwoche");
@@ -119,5 +126,13 @@ describe("④ ⑤ goulot et poids", () => {
       expect(a.wert).toBe(Q.modell.gewichte[p].gewicht);
       expect(a.text).toMatch(/^\d{1,3}(,\d)? %$/);
     }
+  });
+});
+
+describe("libellé de la semaine (source unique)", () => {
+  it("semaine suivante : lundi–dimanche, « Vorschau » ; Vorwoche : lundi–dimanche", () => {
+    const n = M.quelle.wocheQuelle(d(), [], HEUTE, "naechste");
+    expect(n.text).toBe("KW 52 · 21.12.–27.12. · Vorschau");
+    expect(M.quelle.wocheQuelle(d(), [], HEUTE, "vorwoche").text).toBe("KW 50 · 07.12.–13.12.");
   });
 });

@@ -631,12 +631,12 @@
     [
      1,
      17,
-     "En-tête du modèle pur ; imports bedingungenMessen/bedingungsEinsaetze, wahrheitAn, zahlenAn, ketteVoll/sollJeGliederVoll/profilSollAusGesamt, ausnahmen/zustandKacheln/ausnahmenDeckel, chiffresV/chiffresKacheln, aeltesterFall, chiffres1216An/ausnahmenAnzeige (FIX-CHIFFRES 16.12), q1Rechnen, ketteMitSollEngpass ; isoVonWoche."
+     "En-tête du modèle pur ; imports bedingungenMessen/bedingungsEinsaetze, wahrheitAn, zahlenAn, ketteVoll/sollJeGliederVoll/profilSollAusGesamt, ausnahmen/zustandKacheln/ausnahmenDeckel, chiffresV/chiffresKacheln, aeltesterFall, chiffres1216An/ausnahmenAnzeige (FIX-CHIFFRES 16.12), q1Rechnen, ketteMitSollEngpass ; isoVonWoche. Lot 10 : L14 importe aussi eineQuelleAn/engpassEinheitlich (zahlenQuelle1216 ; cycle d'import sans effet, appel à l'exécution seulement)."
     ],
     [
      18,
      34,
-     "leitstandRechnen : fenster = fensterFrei ; ketteVoll sur la semaine du fenster, enveloppée par chiffresV ; q1Rechnen ; bed sur bedingungsEinsaetze (4 semaines à venir) sauf Vorwoche ; soll ; kq = goulot du Soll sous Q1 ; L30 FIX-CHIFFRES B5 : max Infinity (toutes les règles comptées) puis ausnahmenAnzeige ; L31 âge via faelle d'origine (pas fq). L32 : gewichte = profilSollAusGesamt(kq de la KW, soll, bed des 4 semaines à venir) — semaines mélangées dans le poids d'un profil ; kacheln sur ausAlle."
+     "leitstandRechnen : fenster = fensterFrei ; ketteVoll sur la semaine du fenster, enveloppée par chiffresV ; q1Rechnen ; bed sur bedingungsEinsaetze (4 semaines à venir) sauf Vorwoche ; soll ; kq = goulot du Soll sous Q1 ; L30 FIX-CHIFFRES B5 : max Infinity (toutes les règles comptées) puis ausnahmenAnzeige ; L31 âge via faelle d'origine (pas fq). L32 : gewichte = profilSollAusGesamt(kq de la KW, soll, bed des 4 semaines à venir) — semaines mélangées dans le poids d'un profil ; kacheln sur ausAlle. Lot 10 G8 : L29 sous hotfix:eine_quelle_1216 le goulot du Leitstand = engpassEinheitlich (sous le Soll, sinon plus grande perte, engpassLuecke retiré quand la règle est « verlust ») ; AUS kq d'hier."
     ],
     [
      35,
@@ -831,27 +831,27 @@
    ]
   },
   "src/modules/zwillingRegler/quelle/zahlenQuelle1216.js": {
-   "lignes": 124,
+   "lignes": 96,
    "tranches": [
     [
      1,
-     45,
-     "En-tête FIX-CHIFFRES 16.12 (clé hotfix:eine_quelle_1216) : source unique = leitstandRechnen ; définitions Ist prouvé, goulot sous Soll sinon perte max, poids = part de la Lücke sur la même fenêtre ; eineQuelleAn ; R1, num, kwVon (semaine ISO), dm ; ENGPASS_REGEL unter_soll / verlust."
+     27,
+     "En-tête de la source unique (choix : la mesure du Leitstand ; Ist prouvé, goulot sous le Soll sinon plus grande perte, poids, semaine close) ; imports GLIEDER, leitstandRechnen, anteil ; réexport de la clé et de la règle du goulot depuis engpassRegel1216.js (lot 10 : module feuille, plus de cycle d'import)."
     ],
     [
-     46,
-     81,
-     "engpassEinheitlich : engpassNachSoll, sinon si un Soll mesurable existe → null, sinon maillon mesuré non estimé à perte max (règle verlust) ; gliedZahl : Ist prouvé (ist ou wirksam − offen), offen, verlust, anteil ; gewichtAnzeige (anteil 1 décimale)."
+     28,
+     52,
+     "Helpers R1, num, kwVon (ISO), dm, plusTage ; gliedZahl : Ist prouvé (wirksam − offen), offen, verlust, part de la base ; gewichtAnzeige : poids > 0 affiché par anteil(), sinon null."
     ],
     [
-     82,
-     106,
-     "wocheQuelle : leitstandRechnen puis basis, luecke, glieder via gliedZahl, engpass (recalculé sur r.kette déjà Q1), gewichte/soll/modell ; L99 bug de texte : pour « naechste » (bis null) la plage affiche montag–montag (« 21.12.–21.12. · Vorschau ») et, sous hotfixAnzeige un lundi, bis = dimanche précédent (plage inversée)."
+     53,
+     77,
+     "wocheQuelle : leitstandRechnen puis basis, Lücke, glieder, engpass (engpassEinheitlich), poids, Soll ; libellé corrigé (lot 10) : semaine suivante jusqu'au dimanche, lundi sans jour clos = le lundi seul, jamais une plage inversée."
     ],
     [
-     107,
-     124,
-     "letzteWocheAnteile (G7) : regroupe l'historique par montag, garde la dernière semaine où le maillon 1 est > 0, parts de chaque maillon de CETTE semaine (null reste null, plafonné à 1), texte KW."
+     78,
+     96,
+     "letzteWocheAnteile (G7) : regroupe l'historique par lundi, garde la dernière semaine où le maillon 1 est mesuré, parts de cette seule semaine (null reste null), avec sa KW."
     ]
    ]
   },
@@ -1196,12 +1196,12 @@
    ]
   },
   "src/__tests__/fix-chiffres-1216/gleichheit-1216.test.js": {
-   "lignes": 123,
+   "lignes": 138,
    "tranches": [
     [
      1,
-     123,
-     "Banc d'égalité hotfix:eine_quelle_1216 + kette_historie_1216 : stub localStorage, carte de clés, KW 50 rejouée le 14.12 ; ① leitstandRechnen = wocheQuelle (Ist prouvé, offen, Lücke, goulot, poids) ; ② vorwocheSichern écrit null pour maillon offen/non mesuré, jamais 0, Glieder et Tempo lisent la même semaine ; ④ engpassEinheitlich (verlust / unter_soll / null si tenu) ; ⑤ gewichtAnzeige 1 décimale. Aucune base, aucun fichier de paie."
+     138,
+     "Banc d'égalité écrit et relu : ① Leitstand = source (Ist prouvé, offen, Lücke, goulot, poids) pour KW 50, et (lot 10) sans Soll de la Leitung le même goulot des deux côtés ; ② historie sans faux 0 ; ③ Glieder une semaine ; ④ goulot KettePremium ; ⑤ poids du profil. Plus le libellé de semaine : « KW 52 · 21.12.–27.12. · Vorschau », Vorwoche « KW 50 · 07.12.–13.12. »."
     ]
    ]
   },
@@ -1532,6 +1532,16 @@
      1,
      73,
      "Banc G19/G20/G21 écrit et relu : semaine en cours d'abord et 7 jours sûrs sans doublon sous la clé, phrase d'Abdeckung avec la pause, tuile Kraftstoff « teilweise gemessen » ; AUS à l'identique."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/quelle/engpassRegel1216.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Module feuille écrit et relu (lot 10) : clé hotfix:eine_quelle_1216 (eineQuelleAn), ENGPASS_REGEL, engpassEinheitlich — engpassNachSoll, sinon null si un Soll mesurable est tenu, sinon la plus grande perte mesurée non estimée ; aucun import du Leitstand."
     ]
    ]
   }
