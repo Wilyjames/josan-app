@@ -8,9 +8,9 @@ Lecture des colonnes : **Concept** = ce que demande le chapitre · **App** = ce 
 
 ## 0. Constat général, à connaître avant tout
 
-1. **Les six limites du concept (ch. 03.3) ont DÉJÀ chacune un correctif sous clé, livré AUS**, posé le 15.12 après la revue externe :
+1. **Les six limites du concept (ch. 03.3) ont DÉJÀ chacune un correctif sous clé, posé le 15.12 après la revue externe.** Livrés AUS dans le code, ils sont **AN en prod** (carte de prod du 16.12 à 00:37Z, relevée par REPRISE) : `machbarkeit_paar_1215`, `neue_baustelle_paar_1215`, `stunden_einmal_1215`, `wirkung_datum_1215`, ainsi que `pruefen_statt_verlust_1215`. Seul `hotfix:entlasten_1215` est aus, et le reste (allègement annulé par la Chefin). **L'état de prod est donc « correctif actif »** ; les bancs AUS ne servent qu'à prouver le défaut d'origine.
 
-   | Limite | Correctif existant (AUS) | Fiche |
+   | Limite | Correctif existant (AN en prod, AUS par défaut dans le code) | Fiche |
    |---|---|---|
    | 1 · agent compté deux fois | `hotfix:machbarkeit_paar_1215` — `src/lib/zwilling/paar1215.js`, appelé par `einsatzsteuerung/wochePruefen.js:140,144` | `docs/schalter/hotfix-machbarkeit-paar-1215.md` |
    | 2 · jours dispersés | `hotfix:neue_baustelle_paar_1215` — `zwillingRegler/q2/neueBaustellePaar.js:15`, appelé à `q2/neueBaustelle.js:64` | `hotfix-neue-baustelle-paar-1215.md` |
@@ -19,7 +19,7 @@ Lecture des colonnes : **Concept** = ce que demande le chapitre · **App** = ce 
    | 5 · semaines manquantes | `hotfix:wirkung_datum_1215` — `zwillingRegler/q6/wirkungDatum.js:21`, branché à `q6/wirkung.js:34`, `leitstand/kette.js:323` | `hotfix-wirkung-datum-1215.md` |
    | 6 · double stock | `hotfix:machbarkeit_paar_1215` (`materialGruppieren`) — `lib/zwilling/machbarkeit.js:571` | idem 1 |
 
-   Conséquence : **la V2 ne réécrit pas ces correctifs**. L0 (R-A) reproduit les six essais en tests, montre la ligne d'origine (clé AUS) et fournit, dans `v2/l0`, la règle commune au format du contrat (segments, nuits, stock par lieu×intervalle, jointure par semaine) qui donne le verdict exigé par le concept. Les lots V2 (R-B, R-C) consomment `kern` + `l0` ; les hotfix 1215 restent les correctifs des écrans actuels.
+   Conséquence : **la V2 ne réécrit pas ces correctifs**. L0 (R-A) reproduit les six essais en tests, montre la ligne d'origine (clé AUS : défaut d'origine seulement ; en prod la clé est AN) et fournit, dans `v2/l0`, la règle commune au format du contrat (segments, nuits, stock par lieu×intervalle, jointure par semaine) qui donne le verdict exigé par le concept. Les lots V2 (R-B, R-C) consomment `kern` + `l0` ; les hotfix 1215 restent les correctifs des écrans actuels.
 2. **Le temps.** Il n'existe aucun type « segment [von, bis) en minutes epoch » commun. Chaque module a sa lecture (`lib/arbzg.js:122` `nachtMinutenImDienst`, `lib/schichtSpuren.js:30`, `lib/hotfixRundUmDieUhr1215.js:24`, `lib/hotfixRuheWochengrenze1215.js` pour Berlin). → `src/modules/v2/kern/zeit.js` (R-A) est la seule horloge V2 ; il calcule Berlin par `Intl` (résultat identique en TZ=UTC et Europe/Berlin).
 3. **Les prix existants** (règle CONTRAT §0 « coûts ») :
    - Lit : `kostenEuro` / `naechte` d'une décision `state:unterkunft_entscheidungen` → `preisProNachtAus` (`unterkunft/erfahrung.js:38`).
@@ -50,12 +50,12 @@ Lecture des colonnes : **Concept** = ce que demande le chapitre · **App** = ce 
 ### Ch. 03 · Le socle et ses limites (12 capacités, 5 raisons, 6 essais)
 | Concept | App | On fait |
 |---|---|---|
-| A · mêmes ressources dans plusieurs réponses locales | `wochePruefen.js:101` appelle `machbarkeit()` par poste (`:127-142`) ; candidats par bloc `machbarkeit.js:511` | Essai a (L0). Correctif existant AUS : `wocheGemeinsam` (`paar1215.js`). V2 : R-B. |
-| B · stock de journées libres ≠ équipe simultanée | `q2/neueBaustelle.js:25-46` `freieTage` ; `:65` `deckbar = Math.min(schichten, frei)` | Essai b (L0). Correctif AUS `teamFenster`. |
+| A · mêmes ressources dans plusieurs réponses locales | `wochePruefen.js:101` appelle `machbarkeit()` par poste (`:127-142`) ; candidats par bloc `machbarkeit.js:511` | Essai a (L0). Correctif existant, AN en prod : `wocheGemeinsam` (`paar1215.js`). V2 : R-B. |
+| B · stock de journées libres ≠ équipe simultanée | `q2/neueBaustelle.js:25-46` `freieTage` ; `:65` `deckbar = Math.min(schichten, frei)` | Essai b (L0). Correctif `teamFenster`, AN en prod. |
 | C · une réservation qui chevauche valide le séjour | `machbarkeit.js:612-615` (filtre chevauchement), `:616` `gebucht = passend.find(...)`, `:620` statut `GEDECKT` | Essai c (L0). V2 lits par nuit : R-C. |
 | D · score d'action ≠ gain mesuré | `q1Konzept/wirkung.js:41` `katalogWirkung` | T-B (gain marginal par rejeu, pas de score). |
 | E · début d'action ≠ résultat | `q1Konzept/regelschleife.js:21` `besterHebel`, `statistik/entscheidungen.js` | T-D (mémoire). |
-| Six essais | voir §0 et §2 ci-dessous | **R-A L0** : six bancs, AUS = défaut prouvé, V2 = verdict exigé. |
+| Six essais | voir §0 et §2 ci-dessous | **R-A L0** : six bancs ; clé AUS = défaut d'origine prouvé (pas l'état de prod, qui a le correctif actif) ; V2 = verdict exigé. |
 | Deux essais historiques R04 (repos dimanche–lundi), R07 (62 nuits / 90) | R04 : `hotfix:ruhe_wochengrenze_1215` (`lib/hotfixRuheWochengrenze1215.js`) ; R07 : `machbarkeit.js:208-211` `auftragNaechte` (borne `gekuerzt`) | Non rejoués par R-A (repos = R-B ; nuits = R-C). Noté pour REPRISE. |
 
 ### Ch. 04 · Ce qui est intégré
@@ -82,7 +82,7 @@ Lecture des colonnes : **Concept** = ce que demande le chapitre · **App** = ce 
 | 7 maillons, unités d'origine jamais additionnées | `leitstand/kette.js` `GLIEDER`, `kettePremium/wahrheit.js:69` | L0 `einheit` : une valeur porte son unité ; addition refusée entre unités différentes (`v2/l0/messung.js`). |
 | Mesurée / estimée / prévue / simulée / inconnue | `wahrheit.js` (états de mesure), `istSchaetzung` (`kette.js:304`) | L0 `messwert({ art })` avec art ∈ gemessen, geschaetzt, prognose, simuliert, nicht_gemessen. |
 | Qualité de lecture (fraîche, périmée, contradictoire, non autorisée) | Pas d'état commun | L0 `quelle(name, zustand)` : gelesen, teilweise, nicht gelesen, veraltet, widerspruch, nicht erlaubt. Le kern n'expose au Verdikt que `gelesen`/`nicht gelesen` (CONTRAT §2) ; « teilweise / veraltet / widerspruch » comptent comme `nicht gelesen` pour la règle 1. |
-| Exposition unique (union des segments) | `stundenKette.js:291-311` (déduplication par condition), `ausnahmen.js:101-106` (somme des conditions) ; correctif AUS `stundenEinmal.js` | Essai d (L0) ; `kern/zeit.js` `vereinigung`, `v2/l0/stunden.js` `stundenEinmal`. |
+| Exposition unique (union des segments) | `stundenKette.js:291-311` (déduplication par condition), `ausnahmen.js:101-106` (somme des conditions) ; correctif `stundenEinmal.js` (AN en prod) | Essai d (L0) ; `kern/zeit.js` `vereinigung`, `v2/l0/stunden.js` `stundenEinmal`. |
 | Gain marginal, gain combiné | Aucun | T-B (rejeu avant/après). |
 | Dénominateur nul : « sans objet » vs « inconnu » | Pas commun | L0 `anteil(z, n)` → `{ zustand: "ohne_bezug" | "nicht_gemessen" | "gemessen" }`. |
 
@@ -90,7 +90,7 @@ Lecture des colonnes : **Concept** = ce que demande le chapitre · **App** = ce 
 | Concept | App | On fait |
 |---|---|---|
 | Intervalles [début, fin) | Minutes locales par jour (`arbzg.js:122`), pas d'instants | `kern/zeit.js` : `segment(von, bis)` en minutes epoch, [von, bis). |
-| Affectation commune toutes fonctions, retour arrière | `machbarkeit.js:387-511` par bloc ; `paar1215.js` couplage glouton (AUS) | R-B (`v2/personal`). |
+| Affectation commune toutes fonctions, retour arrière | `machbarkeit.js:387-511` par bloc ; `paar1215.js` couplage glouton (AN en prod) | R-B (`v2/personal`). |
 | Logement nuit par nuit, nuitées-personnes | `unterkunft/logic.js:192` `hausKonflikte` ; `verhalten/unterkunftZwilling.js:26` | R-C (`v2/ressourcen`), `kern/zeit.js` `nacht(D)`, `naechteZwischen`. |
 | Stock par article, lieu, intervalle | `material/logic.js:312` `materialVerlauf`, `machbarkeit.js:566-598` | R-C ; L0 fournit `bestandEinmal` (stock compté une fois). |
 | Mobilité (conducteur, places) | `verhalten/fahrgemeinschaftZwilling.js:25` | R-C. |
@@ -128,7 +128,7 @@ Lecture des colonnes : **Concept** = ce que demande le chapitre · **App** = ce 
 | Concept | App | On fait |
 |---|---|---|
 | 17 événements sources, un dossier par incident | `q2rest/impaktFolgen.js:34`, assistants, `zwilling_fakten` | T-A (dossier, liens aller-retour). |
-| Heures sur l'union quand deux incidents touchent une vacation | `stundenEinmal.js` (AUS) | `kern/zeit.js` `vereinigung` ; règle 4 du verdict. |
+| Heures sur l'union quand deux incidents touchent une vacation | `stundenEinmal.js` (AN en prod) | `kern/zeit.js` `vereinigung` ; règle 4 du verdict. |
 | Notifications dédupliquées | Rappels Autopilot `komm` | Hors V2 (L7 limité aux gestes existants). |
 
 ### Ch. 13 · Le temps et la qualité des données
@@ -151,7 +151,7 @@ Lecture des colonnes : **Concept** = ce que demande le chapitre · **App** = ce 
 ### Ch. 15 · Apprentissage et Josan-Assistent
 | Concept | App | On fait |
 |---|---|---|
-| Alignement Q6 par semaine | `kette.js:311-323` `anteileAusHistorie` (sans lundi), `q6/wirkung.js:26` `reihe` (filtre indépendant) + `:18,:43` `slice(-n)` ; correctif AUS `wirkungDatum.js` | Essai e (L0) ; `v2/l0/wochen.js` `wochenPaare` (jointure par lundi ISO + année). |
+| Alignement Q6 par semaine | `kette.js:311-323` `anteileAusHistorie` (sans lundi), `q6/wirkung.js:26` `reihe` (filtre indépendant) + `:18,:43` `slice(-n)` ; correctif `wirkungDatum.js` (AN en prod) | Essai e (L0) ; `v2/l0/wochen.js` `wochenPaare` (jointure par lundi ISO + année). |
 | Fiche de leçon, effet ≠ cause | `leitstand/lernen.js` | T-D. |
 | Assistent | `AssistentFrage.jsx` | **Aucune ligne ajoutée** (CONTRAT §3). Hors V2. |
 
@@ -190,7 +190,7 @@ Lecture des colonnes : **Concept** = ce que demande le chapitre · **App** = ce 
 |---|---|---|
 | S01–S60, T01–T16, N01–N31 (révision e81c9f001b) | **Tous les fichiers cités existent dans la base** (vérifié un par un) ; les lignes ont bougé (hotfix 1215 greffés sur les mêmes lignes). | Les agents citent les lignes de la base `691b4d58fe`, jamais celles du concept. |
 
-## 2. Les six essais : où la limite naît (base 691b4d58fe, clés AUS)
+## 2. Les six essais : où la limite naît (base 691b4d58fe, clés forcées AUS dans le banc — en prod elles sont AN, correctif actif)
 
 | Essai | Origine dans le code | Banc L0 |
 |---|---|---|
