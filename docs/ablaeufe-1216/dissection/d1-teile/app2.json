@@ -1,0 +1,2875 @@
+{
+ "teil": "app2",
+ "gestes": [
+  {
+   "id": "app.woerterbuchAnnehmen",
+   "titre_de": "Wörterbuch-Eintrag annehmen",
+   "appels": [
+    "src/legacy/App.jsx:6009"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "woerterbuchRepository.annehmen (state:woerterbuch)"
+    }
+   ],
+   "ecran": "Assistent › WoerterbuchSchirm — src/legacy/App.jsx:6007",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:832 (istAdmin → sonder.vollzugriff [master,chefin]) ; serveur supabase/migrations/20261007050000_woerterbuch_der_maison_nur_administrator.sql",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": null,
+     "quoi": "le proposant n'apprend pas que son mot est accepté",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le commentaire (l.6002-6005) dit « seul l'Administrator » ; le code passe par istAdmin qui inclut chefin. Libellé du bouton dans WoerterbuchSchirm (hors part)."
+  },
+  {
+   "id": "app.woerterbuchAblehnen",
+   "titre_de": "Wörterbuch-Eintrag ablehnen (mit Grund)",
+   "appels": [
+    "src/legacy/App.jsx:6010"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "woerterbuchRepository.ablehnen (state:woerterbuch)"
+    }
+   ],
+   "ecran": "Assistent › WoerterbuchSchirm — src/legacy/App.jsx:6007",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:832 (istAdmin → sonder.vollzugriff) ; supabase/migrations/20261007050000_woerterbuch_der_maison_nur_administrator.sql",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": null,
+     "quoi": "le proposant n'apprend pas le refus ni son motif",
+     "devrait": true
+    }
+   ]
+  },
+  {
+   "id": "app.josanTuerHandeln",
+   "titre_de": "Josan (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen",
+   "appels": [
+    "src/legacy/App.jsx:6171",
+    "src/legacy/App.jsx:6174",
+    "src/legacy/App.jsx:6176"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    },
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sende"
+    }
+   ],
+   "ecran": "JosanTiroir › AssistentFrage — src/legacy/App.jsx:6156",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [
+    "assistent.planSchreiben",
+    "assistent.planZuruecknehmen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/legacy/App.jsx:4505 (planTuerDarf) + src/lib/roles.js:1096 (plan)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:6171",
+     "quoi": "cloche au Mitarbeiter via la porte « sende » (mitArbzgTor)",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:6174",
+     "quoi": "cloche après écriture du plan par Josan",
+     "devrait": false
+    }
+   ],
+   "doutes": "Les gestes concrets vivent dans modules/assistent/handelnTueren.js (planSchreibenTuer/planZuruecknehmenTuer) — hors part ; ids de suivants devinés."
+  },
+  {
+   "id": "app.josanFragePlanTuer",
+   "titre_de": "Frage an Josan im Wochenplan — Josan benachrichtigt",
+   "appels": [
+    "src/legacy/App.jsx:11217"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sende"
+    }
+   ],
+   "ecran": "PlanEdit › DispoFalte « Frage an Josan » (AssistentFrageSpaet) — src/legacy/App.jsx:11214",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:11217",
+     "quoi": "cloche envoyée par une porte de l'assistant",
+     "devrait": false
+    }
+   ],
+   "doutes": "La garde de droit n'est pas posée sur cette porte : la vue plan est visible par tous les profils Dispo (STATS_BASE roles.js:197). Profil déduit de l'écran."
+  },
+  {
+   "id": "app.wocheAbrechnen",
+   "titre_de": "Woche als abgerechnet markieren / zurücksetzen",
+   "appels": [
+    "src/legacy/App.jsx:6418"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:abschluss (setAbschluss src/legacy/App.jsx:1977)"
+    }
+   ],
+   "ecran": "Cockpit — src/legacy/App.jsx:6223 (WOCHEN-ABSCHLUSS)",
+   "bouton": "als abgerechnet markieren",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/legacy/App.jsx:6407 (rechtOderStandard sonder.woche_abrechnen [master,chefin])",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": null,
+     "quoi": "la remise à « nicht abgerechnet » porte un motif obligatoire mais n'écrit aucune ligne de Verlauf",
+     "devrait": true
+    }
+   ],
+   "doutes": "Un seul bouton bascule ; libellé inverse « abgerechnet zurücksetzen » (motif Pflicht)."
+  },
+  {
+   "id": "app.istZeitBestaetigen",
+   "titre_de": "Ist-Zeiten bestätigen",
+   "appels": [
+    "src/legacy/App.jsx:6441"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ist (setIst src/legacy/App.jsx:2050)"
+    }
+   ],
+   "ecran": "Cockpit — src/legacy/App.jsx:6223 (Ist-Zeiten bestätigen)",
+   "bouton": "bestätigen ✓",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/legacy/App.jsx:6422 (rechtOderStandard sonder.ist_bestaetigen [master,chefin,einsatzleiter])",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:6441",
+     "quoi": "istEntscheidGlockeNach → cloche au Mitarbeiter (Ist bestätigt)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Les Ist confirmées entrent dans le Lohn (paie hors dissection) ; garde abschlussRepository.istGeschlossen au clic."
+  },
+  {
+   "id": "app.istZeitAblehnen",
+   "titre_de": "Ist-Zeiten ablehnen (mit Grund)",
+   "appels": [
+    "src/legacy/App.jsx:6451"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ist (setIst)"
+    }
+   ],
+   "ecran": "Cockpit — src/legacy/App.jsx:6223 (Ist-Zeiten bestätigen)",
+   "bouton": "ablehnen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/legacy/App.jsx:6422 (sonder.ist_bestaetigen)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:6451",
+     "quoi": "istEntscheidGlockeNach → cloche au Mitarbeiter (Ist abgelehnt, motif)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.wocheAnlegen",
+   "titre_de": "Woche anlegen",
+   "appels": [
+    "src/legacy/App.jsx:7770",
+    "src/legacy/App.jsx:11154"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (Toolbar / leere Woche)",
+   "bouton": "Woche anlegen",
+   "declencheur": "clic",
+   "suivants": [
+    "app.kastenAnlegen",
+    "app.kastenAmTagAnlegen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "addWeek est défini src/legacy/App.jsx:2598 (part app1). Bouton « + Woche » dans la toolbar (l.11159)."
+  },
+  {
+   "id": "app.wocheKopieren",
+   "titre_de": "Woche kopieren (+7 Tage)",
+   "appels": [
+    "src/legacy/App.jsx:11144"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (Toolbar)",
+   "bouton": "Woche kopieren → +7 Tage",
+   "declencheur": "clic",
+   "suivants": [
+    "einsatzsteuerung.planSenden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "copyWeek défini src/legacy/App.jsx:2666 (part app1) ; la porte tuerFuerName part avec."
+  },
+  {
+   "id": "app.kastenAnlegen",
+   "titre_de": "Baustellenkasten anlegen",
+   "appels": [
+    "src/legacy/App.jsx:8143",
+    "src/legacy/App.jsx:8136"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (Toolbar)",
+   "bouton": "Baustelle",
+   "declencheur": "clic",
+   "suivants": [
+    "app.baustellenNameSetzen",
+    "app.baustellenAdresseSetzen",
+    "app.tagAktivieren"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8136",
+     "quoi": "plan.kasten_angelegt",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.kastenAmTagAnlegen",
+   "titre_de": "Neue Baustelle am gewählten Tag anlegen",
+   "appels": [
+    "src/legacy/App.jsx:8350",
+    "src/legacy/App.jsx:8136"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484 (Zeile « ＋ Neue Baustelle »)",
+   "bouton": "Baustelle",
+   "declencheur": "clic",
+   "suivants": [
+    "app.baustellenNameSetzen",
+    "app.schichtFeldSetzen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8136",
+     "quoi": "plan.kasten_angelegt (mit Tag)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.baustellenNameSetzen",
+   "titre_de": "Baustellen-Namen setzen (Adresse zieht mit)",
+   "appels": [
+    "src/legacy/App.jsx:8753",
+    "src/legacy/App.jsx:8772"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    },
+    {
+     "art": "kv",
+     "cible": "app:stammdaten baustellenAdr (setStammdaten/mutiereStammdaten)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Baustellen-Name)",
+   "bouton": "Baustellen-Name",
+   "declencheur": "saisie",
+   "suivants": [
+    "app.baustellenAdresseSetzen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8772",
+     "quoi": "Name gesetzt (namensWaechter) + stammdaten.baustellen_adresse_verschoben/kopiert",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8883",
+     "quoi": "meldeAenderung (l.8731) → « neu bestätigen » aux confirmés de chaque jour",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le déplacement d'adresse exige en plus darfBaustellenAdresseBearbeiten (src/modules/stammdaten/baustellenAdressen.js:23)."
+  },
+  {
+   "id": "app.baustellenAdresseSetzen",
+   "titre_de": "Baustellen-Adresse setzen",
+   "appels": [
+    "src/legacy/App.jsx:8775",
+    "src/legacy/App.jsx:8779"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    },
+    {
+     "art": "repository",
+     "cible": "distanzRepository.adresseGeaendert (state:distanzmatrix)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Baustellen-Adresse)",
+   "bouton": "Baustellen-Adresse / Ort",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Aucune ligne de Verlauf pour le changement d'adresse ; les trajets périmés sont seulement toastés."
+  },
+  {
+   "id": "app.rechnungsNrSetzen",
+   "titre_de": "Rechnungs-Nr. am Kasten setzen",
+   "appels": [
+    "src/legacy/App.jsx:10001"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+   "bouton": "Rechnungs-Nr. (optional)",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.kastenHinweisSetzen",
+   "titre_de": "Besondere Anforderungen am Kasten eintragen",
+   "appels": [
+    "src/legacy/App.jsx:9995"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:hinweise (setHinweise src/legacy/App.jsx:1952)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+   "bouton": "Besondere Anforderungen",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.kastenEigentumSetzen",
+   "titre_de": "Eigentum der Maßnahme setzen (Josan / Fremdfirma)",
+   "appels": [
+    "src/legacy/App.jsx:9274",
+    "src/legacy/App.jsx:9279"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (BaustelleEigentum l.9908)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9279",
+     "quoi": "plan.plan_eigentum_geaendert",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.tagAktivieren",
+   "titre_de": "Tag aktivieren / deaktivieren",
+   "appels": [
+    "src/legacy/App.jsx:8833",
+    "src/legacy/App.jsx:8815"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Tag-Chips) / WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484 (＋)",
+   "bouton": "Tag deaktivieren",
+   "declencheur": "clic",
+   "suivants": [
+    "app.schichtFeldSetzen",
+    "app.personenZeileHinzufuegen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8815",
+     "quoi": "plan.tag_deaktiviert",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8883",
+     "quoi": "meldeEntfernt (l.8814) « Aus Schicht entfernt » / melde schichtAenderungNotif (l.8831) à la réactivation",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le bouton jour (daychip) n'a pas de libellé fixe (abréviation du jour) ; « Tag deaktivieren » est l'okLabel de la question."
+  },
+  {
+   "id": "app.schichtenAnlegen",
+   "titre_de": "Früh-/Spät-/Nacht-Schichten anlegen (rund um die Uhr)",
+   "appels": [
+    "src/legacy/App.jsx:8329",
+    "src/legacy/App.jsx:8333"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484 / PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Schichten)",
+   "bouton": "＋ Schicht",
+   "declencheur": "clic",
+   "suivants": [
+    "app.schichtFeldSetzen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8333",
+     "quoi": "plan.schichten_angelegt",
+     "devrait": false
+    }
+   ],
+   "doutes": "La feuille de choix (OK) est rendue après l.11999 (part app3)."
+  },
+  {
+   "id": "app.sollbesetzungSpeichern",
+   "titre_de": "Sollbesetzung der Baustelle festlegen",
+   "appels": [
+    "src/legacy/App.jsx:8343",
+    "src/legacy/App.jsx:8344"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (Soll-Bogen l.11960)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "app.duplizierenRueckgaengig"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8344",
+     "quoi": "plan.sollbesetzung_gesetzt",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.tagesMarkeSetzen",
+   "titre_de": "Tagesmarke setzen (Kein Material nötig / Ohne Fahrzeug)",
+   "appels": [
+    "src/legacy/App.jsx:8349"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+   "bouton": "Kein Material nötig",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Deuxième case « Ohne Fahrzeug ». Aucune trace au Verlauf."
+  },
+  {
+   "id": "app.zeileVerschieben",
+   "titre_de": "Zeile nach oben / unten verschieben",
+   "appels": [
+    "src/legacy/App.jsx:9443",
+    "src/legacy/App.jsx:9445"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484",
+   "bouton": "↑",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9445",
+     "quoi": "plan.zeile_verschoben",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.schichtFeldSetzen",
+   "titre_de": "Schicht-Angaben eintragen (Uhrzeit, Kunde, A-Nr., Projekt-Nr., Treffpunkt, Ansprechpartner, Kritisch, LN/RE/LO)",
+   "appels": [
+    "src/legacy/App.jsx:9327",
+    "src/legacy/App.jsx:9153",
+    "src/legacy/App.jsx:9122"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (k2-day)",
+   "bouton": "Uhrzeit",
+   "declencheur": "saisie",
+   "suivants": [
+    "app.kundeMerken",
+    "app.personenZeileHinzufuegen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9122",
+     "quoi": "planung.schicht_geaendert (vorher/nachher, Wirkung)",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:9099",
+     "quoi": "melde → uhrzeitAenderungNotif / schichtAenderungNotif aux confirmés (au blur, zeitSitzt)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Treffpunkt : en plus treffpunktDarf (src/lib/treffpunktRecht.js:29) — interrupteur EIN = master/chefin/unterkunft/kraftstoff, croisé avec nurLesen → de fait chefin/master. Mêmes setDay pour Kritisch/LN/RE/LO (l.11071-11075)."
+  },
+  {
+   "id": "app.kundeMerken",
+   "titre_de": "Neuen Kunden in die Stammdaten übernehmen",
+   "appels": [
+    "src/legacy/App.jsx:7154"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten kunden (setStammdaten / mutiereStammdaten)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Kunde, NamensWahl l.10242)",
+   "bouton": "Kunde",
+   "declencheur": "geste:app.schichtFeldSetzen",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Aucune garde Stammdaten propre : écrit dans les Stammdaten avec le seul droit du plan."
+  },
+  {
+   "id": "app.schichtStatusSetzen",
+   "titre_de": "Schicht-Status setzen (Erfolgreich, Problem, Storniert, Ausfall …) mit Grund",
+   "appels": [
+    "src/legacy/App.jsx:9327",
+    "src/legacy/App.jsx:9357",
+    "src/legacy/App.jsx:9364",
+    "src/legacy/App.jsx:9034",
+    "src/legacy/App.jsx:9387"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    },
+    {
+     "art": "repository",
+     "cible": "fahrgemeinschaftenRepository.stornoKaskade"
+    },
+    {
+     "art": "repository",
+     "cible": "sonstigeAntraegeRepository.schichtStorniert"
+    },
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.zurueckziehenAlle"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Status-Auswahl l.11068)",
+   "bouton": "— Status —",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9364",
+     "quoi": "planung.schicht_status_geaendert (schichtStatusSpur, motif)",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8976",
+     "quoi": "melde stornoNotifikationen → « Baustelle storniert » aux Mitarbeiter planifiés",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:9007",
+     "quoi": "retrait des « bitte bestätigen » périmés (MA + boîtes Dispo)",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:9056",
+     "quoi": "retrait de l'annonce de storno quand la Schicht a de nouveau lieu",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:9402",
+     "quoi": "melde schichtProblemNotif → Dispo/Teamleitung (statut Problem)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.personenZeileHinzufuegen",
+   "titre_de": "Mitarbeiter-Zeile hinzufügen",
+   "appels": [
+    "src/legacy/App.jsx:9494"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+   "bouton": "+ Mitarbeiter",
+   "declencheur": "clic",
+   "suivants": [
+    "app.schichtZelleSetzen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.schichtZelleSetzen",
+   "titre_de": "Mitarbeiter / Funktion in die Schicht eintragen (gemeldet / abgerechnet als)",
+   "appels": [
+    "src/legacy/App.jsx:9788",
+    "src/legacy/App.jsx:8052",
+    "src/legacy/App.jsx:9749",
+    "src/legacy/App.jsx:9773",
+    "src/legacy/App.jsx:9763"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Team-Tabelle)",
+   "bouton": "Gemeldet als",
+   "declencheur": "saisie",
+   "suivants": [
+    "einsatzsteuerung.planSenden",
+    "app.kontingentFreigeben",
+    "app.arbzgAusnahmeSetzen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9773",
+     "quoi": "plan.schicht_zugewiesen",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9749",
+     "quoi": "plan.schicht_entfernt",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9763",
+     "quoi": "empfaengerSpur (changement de destinataire)",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8883",
+     "quoi": "meldeEntfernt (l.9740→9533) « Aus Schicht entfernt » au partant confirmé",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:9760",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "devrait": false
+    }
+   ],
+   "doutes": "Porte unique setP : mois clos, doublon, zellenEntscheidung, ArbZG, Kontingent, schutzTor (confirmés). Aussi colonne « Abgerechnet als » et Funktion (JosanWahl l.10788)."
+  },
+  {
+   "id": "app.kontingentFreigeben",
+   "titre_de": "Vertrags-Kontingent für diese Woche freigeben",
+   "appels": [
+    "src/legacy/App.jsx:9712"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "kontingentFreigabeVormerken (src/lib/planung/vertragsKontingent.js:184 → serveur si clé durchgehend)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+   "bouton": null,
+   "declencheur": "geste:app.schichtZelleSetzen",
+   "suivants": [
+    "app.schichtZelleSetzen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "kontingentZelle(...).freigabeMoeglich (src/legacy/App.jsx:9712) ; serveur supabase/migrations/20261120130000_hf_vertrag_kontingent_einsatzleitung.sql",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9712",
+     "quoi": "kontingentFreigabeEreignis (si clé durchgehend AUS)",
+     "devrait": false
+    }
+   ],
+   "doutes": "okLabel = KONTINGENT_TEXT.freigabeOk (texte hors part)."
+  },
+  {
+   "id": "app.arbzgAusnahmeSetzen",
+   "titre_de": "ArbZG-Ausnahme setzen (Rechtsgrundlage + Grund)",
+   "appels": [
+    "src/legacy/App.jsx:9712"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "arbzgAusnahmeVormerken (src/lib/arbzgSchreiben.js:121 → porte T37 / public.arbzg_ausnahmen)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+   "bouton": "Speichern",
+   "declencheur": "geste:app.schichtZelleSetzen",
+   "suivants": [
+    "app.schichtZelleSetzen"
+   ],
+   "profil": "chefin",
+   "droit": "src/modules/assistent/arbzgZelle.js:96 (hatRecht ARBZG_AUSNAHME_RECHT = sonder.arbzg_ausnahme, appelé src/legacy/App.jsx:9712)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Droit exact non lu dans roles.js (sonder.arbzg_ausnahme) ; profil déduit du commentaire FAUTE-A2-plan-01."
+  },
+  {
+   "id": "app.mitAutoSetzen",
+   "titre_de": "Spalte « mit Auto » setzen",
+   "appels": [
+    "src/legacy/App.jsx:9788",
+    "src/legacy/App.jsx:8053"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Team-Tabelle, Spalte 🚗)",
+   "bouton": "Auto",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "kraftstoff",
+   "droit": "src/legacy/App.jsx:7566 (rechtOderStandard sonder.plan_mit_auto [kraftstoff,master,chefin,einsatzleiter])",
+   "peutAussi": [
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.zelleLeeren",
+   "titre_de": "Mitarbeiter aus der Zelle entfernen",
+   "appels": [
+    "src/legacy/App.jsx:9843",
+    "src/legacy/App.jsx:9839"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Team-Tabelle)",
+   "bouton": "×",
+   "declencheur": "clic",
+   "suivants": [
+    "einsatzsteuerung.planSenden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9839",
+     "quoi": "plan.schicht_entfernt (quelle zelle_geleert)",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8883",
+     "quoi": "meldeEntfernt (l.9834) « Aus Schicht entfernt » au confirmé",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.personenZeileLoeschen",
+   "titre_de": "Personenzeile löschen (mit Grund)",
+   "appels": [
+    "src/legacy/App.jsx:9471",
+    "src/legacy/App.jsx:9472",
+    "src/legacy/App.jsx:9482",
+    "src/legacy/App.jsx:9483",
+    "src/legacy/App.jsx:9488"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:ist / state:anwesen / state:psaq (zeileEinsatzSpeicherNachziehen)"
+    },
+    {
+     "art": "repository",
+     "cible": "bestaetigungRepository.zeileEntfernt (state:conf2)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:durchfuehrung"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+   "bouton": "Zeile löschen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9472",
+     "quoi": "plan.personenzeile_geloescht (motif)",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8883",
+     "quoi": "meldeEntfernt + meldeAenderung (l.9470)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.lnwBuchstabeSetzen",
+   "titre_de": "LNW-Buchstabe einer Person setzen",
+   "appels": [
+    "src/legacy/App.jsx:9294",
+    "src/legacy/App.jsx:9295"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "SchichtDetail (zDetail) — ouvert depuis PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+   "bouton": null,
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9295",
+     "quoi": "plan.schicht_lnw_buchstabe_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le panneau SchichtDetail est rendu hors de la plage (app3 ou module)."
+  },
+  {
+   "id": "app.schichtZusatzSetzen",
+   "titre_de": "Schicht-Details (Kontakte, Hinweise, Einweisung) speichern",
+   "appels": [
+    "src/legacy/App.jsx:9184",
+    "src/legacy/App.jsx:9189"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "SchichtDetail (bouton « Schicht-Details » l.10342)",
+   "bouton": "Schicht-Details",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9189",
+     "quoi": "plan.schicht_zusatz_geaendert (comptes, sans texte)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.schichtZusatzKopieren",
+   "titre_de": "Hinweis auf andere Tage kopieren",
+   "appels": [
+    "src/legacy/App.jsx:9203",
+    "src/legacy/App.jsx:9205"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "SchichtDetail (onKopieren)",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9205",
+     "quoi": "plan.schicht_zusatz_kopiert",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.schichtNachweisSetzen",
+   "titre_de": "Nachweis der Schicht (Vorlage, Material-Positionen) setzen",
+   "appels": [
+    "src/legacy/App.jsx:9245",
+    "src/legacy/App.jsx:9246"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "SchichtDetail (panneau documentaire)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:9246",
+     "quoi": "plan.schicht_nachweis_geaendert",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.materialPositionHinzufuegen",
+   "titre_de": "Material-Position hinzufügen",
+   "appels": [
+    "src/legacy/App.jsx:9853",
+    "src/legacy/App.jsx:8111"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Material)",
+   "bouton": "+ Material",
+   "declencheur": "clic",
+   "suivants": [
+    "app.materialPositionSetzen"
+   ],
+   "profil": "material",
+   "droit": "src/lib/roles.js:1097 (material — standard MATERIAL_SCHREIBT l.930 ; garde kannMaterial src/legacy/App.jsx:7569)",
+   "peutAussi": [
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.materialPositionSetzen",
+   "titre_de": "Material-Position bearbeiten (Name, Menge, Einheit, Box, Status, Standort)",
+   "appels": [
+    "src/legacy/App.jsx:9861",
+    "src/legacy/App.jsx:8111"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Material)",
+   "bouton": "Material",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "material",
+   "droit": "src/lib/roles.js:1097 (material — standard MATERIAL_SCHREIBT l.930 ; garde kannMaterial src/legacy/App.jsx:7569)",
+   "peutAussi": [
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8883",
+     "quoi": "meldeMaterial (l.9858→9066) « Material geplant » au profil Materialwirtschaft (dédup 1×/Schicht)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Aucune ligne de Verlauf pour les écritures matériel."
+  },
+  {
+   "id": "app.materialPositionLoeschen",
+   "titre_de": "Material-Position löschen",
+   "appels": [
+    "src/legacy/App.jsx:9884"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Material)",
+   "bouton": "Ja, löschen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "material",
+   "droit": "src/lib/roles.js:1097 (material — standard MATERIAL_SCHREIBT l.930 ; garde kannMaterial src/legacy/App.jsx:7569)",
+   "peutAussi": [
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.tagDuplizieren",
+   "titre_de": "Tag duplizieren (Folgetage / nächster Montag)",
+   "appels": [
+    "src/legacy/App.jsx:8244",
+    "src/legacy/App.jsx:8260",
+    "src/legacy/App.jsx:8287",
+    "src/legacy/App.jsx:8293"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 / WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484",
+   "bouton": "Tag duplizieren",
+   "declencheur": "clic",
+   "suivants": [
+    "app.duplizierenRueckgaengig",
+    "einsatzsteuerung.planSenden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8260",
+     "quoi": "plan.tag_dupliziert",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8293",
+     "quoi": "plan.tag_dupliziert (semaine suivante)",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8258",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8883",
+     "quoi": "meldeEntfernt des personnes écrasées (l.8253)",
+     "devrait": false
+    }
+   ],
+   "doutes": "La feuille (dupBogen) se valide hors plage (app3). Raccourci Ctrl+D (l.6506)."
+  },
+  {
+   "id": "app.aenderungUebertragen",
+   "titre_de": "Änderungen eines Tages auf andere Tage übertragen",
+   "appels": [
+    "src/legacy/App.jsx:8201",
+    "src/legacy/App.jsx:8224"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+   "bouton": "Übertragen",
+   "declencheur": "clic",
+   "suivants": [
+    "app.duplizierenRueckgaengig"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8224",
+     "quoi": "plan.aenderung_uebertragen",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8222",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8883",
+     "quoi": "meldeEntfernt (l.8218)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Validation de la feuille uebBogen hors plage (app3)."
+  },
+  {
+   "id": "app.duplizierenRueckgaengig",
+   "titre_de": "Duplizieren / Übertragen / Löschen / Soll rückgängig machen",
+   "appels": [
+    "src/legacy/App.jsx:8314",
+    "src/legacy/App.jsx:8316",
+    "src/legacy/App.jsx:8317"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (bandeau 10 s)",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8316",
+     "quoi": "plan.*_zurueck",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8317",
+     "quoi": "meldeWieder : retrait de « NICHT mehr eingeplant » et nouvelle « bitte bestätigen » (cas del)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le bandeau « Rückgängig » est rendu hors plage ; libellé non lu."
+  },
+  {
+   "id": "app.kastenDuplizieren",
+   "titre_de": "Baustellenkasten duplizieren",
+   "appels": [
+    "src/legacy/App.jsx:8538",
+    "src/legacy/App.jsx:8547",
+    "src/legacy/App.jsx:8556",
+    "src/legacy/App.jsx:8568",
+    "src/legacy/App.jsx:8605",
+    "src/legacy/App.jsx:8615",
+    "src/legacy/App.jsx:8616"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    },
+    {
+     "art": "repository",
+     "cible": "duplikatAnlegen (lib/duplikationFrisch.js:147)"
+    },
+    {
+     "art": "repository",
+     "cible": "chatRepository.bloeckeVerschieben"
+    },
+    {
+     "art": "repository",
+     "cible": "bestaetigungRepository.bloeckeVerschieben (state:conf2)"
+    },
+    {
+     "art": "kv",
+     "cible": "duplikationSchreiben (state:hinweise, state:ln, state:durchfuehrung, state:ist, state:anwesen, state:psaq …)"
+    },
+    {
+     "art": "repository",
+     "cible": "duplikatNeuZuordnen (lib/duplikatNeuZuordnen.js:38)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (en-tête)",
+   "bouton": "Duplizieren",
+   "declencheur": "clic",
+   "suivants": [
+    "app.baustellenNameSetzen",
+    "einsatzsteuerung.planSenden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8547",
+     "quoi": "plan.kasten_dupliziert",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8538",
+     "quoi": "plan.kasten_neu_zugeordnet (branche Neu zuordnen)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le bouton n'a pas de texte (icône, title « Duplizieren ») ; « Duplizieren » est aussi l'okLabel de la question."
+  },
+  {
+   "id": "app.schichtLoeschen",
+   "titre_de": "Schicht (Tag) löschen",
+   "appels": [
+    "src/legacy/App.jsx:8421",
+    "src/legacy/App.jsx:8401"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484 (× sur la carte)",
+   "bouton": "×",
+   "declencheur": "clic",
+   "suivants": [
+    "app.duplizierenRueckgaengig",
+    "app.baustelleLoeschen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8401",
+     "quoi": "plan.schicht_geloescht",
+     "devrait": false
+    },
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8883",
+     "quoi": "meldeEntfernt (l.8392) à chaque confirmé du jour",
+     "devrait": false
+    }
+   ],
+   "doutes": "delSchicht (l.8422) ouvre loeschFrage ; la boîte qui rappelle delSchichtAusfuehren est rendue hors plage. Dernière Schicht → cascade delB."
+  },
+  {
+   "id": "app.baustellenZeileLoeschen",
+   "titre_de": "Zeile (Baustelle dieser Woche) löschen",
+   "appels": [
+    "src/legacy/App.jsx:8699",
+    "src/legacy/App.jsx:8701",
+    "src/legacy/App.jsx:8713",
+    "src/legacy/App.jsx:8714",
+    "src/legacy/App.jsx:8716"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    },
+    {
+     "art": "repository",
+     "cible": "baustelleSidecarsLoeschen (lib/baustelleCascade.js:1109, Papierkorb)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:hinweise, state:ln (rechargés puis réécrits par setHinweise/setLnState)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 / WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484",
+   "bouton": "🗑 Zeile",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8716",
+     "quoi": "baustelleGeloeschtNotif à chaque Mitarbeiter effectif",
+     "devrait": false
+    }
+   ],
+   "doutes": "Même fonction delB que la suppression complète, portée nurZeile ; okLabel « OK, Zeile löschen » + mot LÖSCHEN."
+  },
+  {
+   "id": "app.baustelleLoeschen",
+   "titre_de": "Baustelle überall löschen (Kaskade)",
+   "appels": [
+    "src/legacy/App.jsx:8699",
+    "src/legacy/App.jsx:8701",
+    "src/legacy/App.jsx:8713",
+    "src/legacy/App.jsx:8714",
+    "src/legacy/App.jsx:8716"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    },
+    {
+     "art": "repository",
+     "cible": "baustelleSidecarsLoeschen (~50 magasins, Papierkorb)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:hinweise, state:ln (rechargés puis réécrits)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 / WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484",
+   "bouton": "🗑 Baustelle",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8716",
+     "quoi": "baustelleGeloeschtNotif à chaque Mitarbeiter effectif",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le Verlauf est écrit dans baustelleSidecarsLoeschen (hors part). setHinweise/setLnState l.8713-8714 réécrivent la valeur relue (écriture redondante ?)."
+  },
+  {
+   "id": "app.teamVomVortag",
+   "titre_de": "Team vom Vortag übernehmen",
+   "appels": [
+    "src/legacy/App.jsx:7949"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+   "bouton": "Team vom Vortag",
+   "declencheur": "clic",
+   "suivants": [
+    "einsatzsteuerung.planSenden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:7959",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": null,
+     "quoi": "aucune ligne de Verlauf pour la reprise (setP non utilisé)",
+     "devrait": true
+    }
+   ]
+  },
+  {
+   "id": "app.kandidatEinplanen",
+   "titre_de": "Kandidat aus dem Assistenten einplanen (1-Klick)",
+   "appels": [
+    "src/legacy/App.jsx:7979",
+    "src/legacy/App.jsx:7981",
+    "src/legacy/App.jsx:7998"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "AssistentPanel (Kasten) — src/legacy/App.jsx:10489",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [
+    "einsatzsteuerung.planSenden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:7998",
+     "quoi": "einsatzsteuerung.vorschlag_angenommen (barème figé)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Libellé du bouton dans AssistentPanel (hors part)."
+  },
+  {
+   "id": "app.vorschlagUebernehmen",
+   "titre_de": "Vorschlag des Assistenten übernehmen",
+   "appels": [
+    "src/legacy/App.jsx:8034",
+    "src/legacy/App.jsx:8035",
+    "src/legacy/App.jsx:8040"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "AssistentPanel (Kasten) — src/legacy/App.jsx:10489",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8040",
+     "quoi": "vorschlagUebernommen (lib/planungsVorschlaege.js:521)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.planungsassistentUebernehmen",
+   "titre_de": "Planungsassistent: Zeile übernehmen",
+   "appels": [
+    "src/legacy/App.jsx:11325"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanungsPanel — src/legacy/App.jsx:11322",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [
+    "einsatzsteuerung.planSenden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Passe par setP (mêmes signaux que app.schichtZelleSetzen)."
+  },
+  {
+   "id": "app.planungsassistentZuruecknehmen",
+   "titre_de": "Planungsassistent: gesetzte Zeile zurücknehmen",
+   "appels": [
+    "src/legacy/App.jsx:11330"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanungsPanel — src/legacy/App.jsx:11322",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.planungsassistentKastenAnlegen",
+   "titre_de": "Planungsassistent: Kasten aus dem Entwurf anlegen",
+   "appels": [
+    "src/legacy/App.jsx:11338"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanungsPanel — src/legacy/App.jsx:11322",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [
+    "app.planungsassistentUebernehmen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:8136",
+     "quoi": "plan.kasten_angelegt",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.planungsassistentRelais",
+   "titre_de": "Planungsassistent: Reparatur an den Verantwortlichen weitergeben",
+   "appels": [
+    "src/legacy/App.jsx:11351"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sende"
+    }
+   ],
+   "ecran": "PlanungsPanel › Einstellungen — src/legacy/App.jsx:11345",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:11351",
+     "quoi": "relais vers le profil responsable de la réparation",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.baremStrategieWaehlen",
+   "titre_de": "Reihenfolge der Vorschläge (Barème) wählen",
+   "appels": [
+    "src/legacy/App.jsx:7709"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "baremRepository.wechseln (state:bareme)"
+    }
+   ],
+   "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (Reihenfolge der Vorschläge l.11355)",
+   "bouton": "Reihenfolge der Vorschläge",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Historique de barème = trace ; pas de logEreignis."
+  },
+  {
+   "id": "app.baremFeinjustierungSpeichern",
+   "titre_de": "Barème fein justieren und speichern",
+   "appels": [
+    "src/legacy/App.jsx:11396"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "baremRepository.wechseln (state:bareme, benutzerdefiniert)"
+    }
+   ],
+   "ecran": "BaremEditor — src/legacy/App.jsx:11390",
+   "bouton": "Feinjustierung",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.adressenErfassen",
+   "titre_de": "Startadressen und Baustellen-Adressen gesammelt erfassen",
+   "appels": [
+    "src/legacy/App.jsx:11310",
+    "src/legacy/App.jsx:11312"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (mutiereStammdaten startadressenMutation)"
+    },
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "AdressenErfassen — src/legacy/App.jsx:11299",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Écrit les Startadressen des Mitarbeiter (Stammdaten) avec le seul droit du plan. Ouvert par GeoLauf/PlanungsPanel."
+  },
+  {
+   "id": "app.optimierungAblehnen",
+   "titre_de": "Optimierungs-Vorschlag ablehnen (mit Motiv)",
+   "appels": [
+    "src/legacy/App.jsx:11578"
+   ],
+   "ecrit": [],
+   "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (Optimierbar)",
+   "bouton": "Ablehnen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:11578",
+     "quoi": "einsatzsteuerung.optimierung_abgelehnt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Seule écriture = le Verlauf ; la mémoire du refus est un état d'écran."
+  },
+  {
+   "id": "app.fallBeantworten",
+   "titre_de": "Unterkunft-Fall beantworten",
+   "appels": [
+    "src/legacy/App.jsx:11705"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "faelleRepository.antworten (state:steuerfaelle)"
+    }
+   ],
+   "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (Unterkunft-Fälle)",
+   "bouton": "Antworten",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": null,
+     "quoi": "la Verwaltung/Unterkunft visée par zielBereich n'est pas prévenue de la réponse",
+     "devrait": true
+    }
+   ]
+  },
+  {
+   "id": "app.unterkunftNoetigMarkieren",
+   "titre_de": "Unterkunft nötig ankreuzen (EL-Marke)",
+   "appels": [
+    "src/legacy/App.jsx:10850"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "unterkunftElMarkeRepository (elMarkeSchalten src/modules/unterkunft/elPrime.js:180)"
+    },
+    {
+     "art": "repository",
+     "cible": "unterkunftEntscheidungRepository (dossier A15)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Spalte 🏠)",
+   "bouton": "🏠",
+   "declencheur": "clic",
+   "suivants": [
+    "unterkunft.dossierBearbeiten"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/modules/unterkunft/elPrime.js:180",
+     "quoi": "décocher un homme logé clôt le dossier et prévient le Unterkunft-Manager",
+     "devrait": false
+    }
+   ],
+   "doutes": "Id du suivant deviné (module unterkunft)."
+  },
+  {
+   "id": "app.unterkunftSucheBeauftragen",
+   "titre_de": "Unterkunft suchen lassen",
+   "appels": [
+    "src/legacy/App.jsx:10906"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "unterkunftEntscheidungRepository (bedarfMelden src/modules/unterkunft/planBedarf.js:133)"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Spalte 🏠)",
+   "bouton": "🔍",
+   "declencheur": "clic",
+   "suivants": [
+    "unterkunft.dossierBearbeiten"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/modules/unterkunft/planBedarf.js:133",
+     "quoi": "dossier SUCHEN chez le manager, cloches du module",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.zwillingUebernehmen",
+   "titre_de": "Zwilling (Simulation) übernehmen",
+   "appels": [
+    "src/legacy/App.jsx:11908",
+    "src/legacy/App.jsx:11918"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan)"
+    }
+   ],
+   "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (bandeau Zwilling)",
+   "bouton": "Übernehmen",
+   "declencheur": "clic",
+   "suivants": [
+    "app.zwillingFertig",
+    "einsatzsteuerung.planSenden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:11918",
+     "quoi": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49) : NE sonne PAS — l'avis « Neue Schicht zugewiesen » part seulement par « Plan an alle senden »",
+     "devrait": false
+    }
+   ],
+   "doutes": "Chaque action passe par setP (Verlauf de app.schichtZelleSetzen)."
+  },
+  {
+   "id": "app.zwillingFertig",
+   "titre_de": "Zwilling fertig — nur Geänderte benachrichtigen",
+   "appels": [
+    "src/legacy/App.jsx:8909"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sende"
+    }
+   ],
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 / WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484",
+   "bouton": "✓ Zwilling fertig",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/legacy/App.jsx:8909",
+     "quoi": "schichtAenderungNotif « neu bestätigen » aux seuls changés dont le plan est envoyé",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.abwesenheitAbgleichen",
+   "titre_de": "Abwesenheiten gegen bestätigte Zuweisungen abgleichen",
+   "appels": [
+    "src/legacy/App.jsx:7641"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "rueckRepository.abwesenheitAbgleichen (state:conf2, planungsfälle, table planungs_faelle)"
+    }
+   ],
+   "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
+   "bouton": null,
+   "declencheur": "chargement",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan — standard DISPO_PLAN_SCHREIBT l.922 ; garde nurLesen=!darfSchreiben(\"plan\") src/legacy/App.jsx:7565)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "notification",
+     "ou": "src/modules/bestaetigung/repository.js:1071",
+     "quoi": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/bestaetigung/repository.js:1053",
+     "quoi": "abwesenheit_abgeglichen (System)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Déclenché à l'ouverture du Wochenplan par un profil qui écrit le plan (nurLesen exclu)."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D1.app.wochenplanAufbauen",
+   "titre_de": "Wochenplan aufbauen und besetzen",
+   "schritte": [
+    {
+     "geste": "app.wocheAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    },
+    {
+     "geste": "app.kastenAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
+     "teile": [
+      [
+       "app.kastenAnlegen"
+      ],
+      [
+       "app.kastenAmTagAnlegen"
+      ],
+      [
+       "app.planungsassistentKastenAnlegen"
+      ]
+     ]
+    },
+    {
+     "geste": "app.baustellenNameSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.baustellenAdresseSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.tagAktivieren",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.schichtFeldSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.kundeMerken",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.personenZeileHinzufuegen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.schichtZelleSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "einsatzsteuerung.planSenden",
+     "profil": "einsatzleiter",
+     "ecran": "PlanSendenZeile — src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:73"
+    }
+   ],
+   "weiter": [
+    "D1.app.materialPlanen",
+    "D1.app.mitAutoPlanen",
+    "D1.app.arbzgAusnahme"
+   ]
+  },
+  {
+   "id": "D1.app.kastenAusstatten",
+   "titre_de": "Baustellenkasten ausstatten",
+   "schritte": [
+    {
+     "geste": "app.kastenHinweisSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "teile": [
+      [
+       "app.kastenHinweisSetzen"
+      ],
+      [
+       "app.rechnungsNrSetzen"
+      ],
+      [
+       "app.kastenEigentumSetzen"
+      ],
+      [
+       "app.tagesMarkeSetzen"
+      ],
+      [
+       "app.zeileVerschieben"
+      ]
+     ]
+    },
+    {
+     "geste": "app.schichtenAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.sollbesetzungSpeichern",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    },
+    {
+     "geste": "app.schichtZusatzSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "SchichtDetail",
+     "teile": [
+      [
+       "app.schichtZusatzSetzen",
+       "app.schichtZusatzKopieren"
+      ],
+      [
+       "app.schichtNachweisSetzen"
+      ],
+      [
+       "app.lnwBuchstabeSetzen"
+      ]
+     ]
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.planMitAssistent",
+   "titre_de": "Mit dem Assistenten planen",
+   "schritte": [
+    {
+     "geste": "app.baremStrategieWaehlen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
+     "teile": [
+      [
+       "app.baremStrategieWaehlen"
+      ],
+      [
+       "app.baremFeinjustierungSpeichern"
+      ]
+     ]
+    },
+    {
+     "geste": "app.adressenErfassen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    },
+    {
+     "geste": "app.teamVomVortag",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "teile": [
+      [
+       "app.teamVomVortag"
+      ],
+      [
+       "app.kandidatEinplanen"
+      ],
+      [
+       "app.vorschlagUebernehmen"
+      ],
+      [
+       "app.planungsassistentUebernehmen",
+       "app.planungsassistentZuruecknehmen"
+      ]
+     ]
+    },
+    {
+     "geste": "app.planungsassistentRelais",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    },
+    {
+     "geste": "einsatzsteuerung.planSenden",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.kontingentFreigabe",
+   "titre_de": "Vertrags-Kontingent beim Eintragen freigeben",
+   "schritte": [
+    {
+     "geste": "app.schichtZelleSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.kontingentFreigeben",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.schichtZelleSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    }
+   ],
+   "weiter": [
+    "D1.app.arbzgAusnahme"
+   ]
+  },
+  {
+   "id": "D1.app.arbzgAusnahme",
+   "titre_de": "ArbZG-Ausnahme setzen und Schicht eintragen",
+   "schritte": [
+    {
+     "geste": "app.arbzgAusnahmeSetzen",
+     "profil": "chefin",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.schichtZelleSetzen",
+     "profil": "chefin",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.materialPlanen",
+   "titre_de": "Material im Wochenplan planen",
+   "schritte": [
+    {
+     "geste": "app.materialPositionHinzufuegen",
+     "profil": "material",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.materialPositionSetzen",
+     "profil": "material",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.materialPositionLoeschen",
+     "profil": "material",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.mitAutoPlanen",
+   "titre_de": "Spalte « mit Auto » pflegen",
+   "schritte": [
+    {
+     "geste": "app.mitAutoSetzen",
+     "profil": "kraftstoff",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.tagDuplizieren",
+   "titre_de": "Tag duplizieren",
+   "schritte": [
+    {
+     "geste": "app.tagDuplizieren",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.duplizierenRueckgaengig",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
+     "frist": "10 s (src/legacy/App.jsx:8301, setDupZurueck bis=Date.now()+10000)"
+    },
+    {
+     "geste": "einsatzsteuerung.planSenden",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.aenderungUebertragen",
+   "titre_de": "Änderungen auf andere Tage übertragen",
+   "schritte": [
+    {
+     "geste": "app.schichtFeldSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.aenderungUebertragen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.duplizierenRueckgaengig",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
+     "frist": "10 s (src/legacy/App.jsx:8231)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.kastenDuplizieren",
+   "titre_de": "Baustellenkasten duplizieren",
+   "schritte": [
+    {
+     "geste": "app.kastenDuplizieren",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.baustellenNameSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.schichtStornieren",
+   "titre_de": "Schicht-Status setzen / stornieren",
+   "schritte": [
+    {
+     "geste": "app.schichtStatusSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.personEntfernen",
+   "titre_de": "Mitarbeiter aus Schicht entfernen",
+   "schritte": [
+    {
+     "geste": "app.zelleLeeren",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "teile": [
+      [
+       "app.zelleLeeren"
+      ],
+      [
+       "app.personenZeileLoeschen"
+      ]
+     ]
+    },
+    {
+     "geste": "einsatzsteuerung.planSenden",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.schichtLoeschen",
+   "titre_de": "Schicht löschen",
+   "schritte": [
+    {
+     "geste": "app.schichtLoeschen",
+     "profil": "einsatzleiter",
+     "ecran": "WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484"
+    },
+    {
+     "geste": "app.duplizierenRueckgaengig",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
+     "frist": "RUECKGAENGIG_MS (bandeau)"
+    }
+   ],
+   "weiter": [
+    "D1.app.baustelleLoeschen"
+   ]
+  },
+  {
+   "id": "D1.app.baustelleLoeschen",
+   "titre_de": "Baustelle / Zeile löschen",
+   "schritte": [
+    {
+     "geste": "app.baustellenZeileLoeschen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "teile": [
+      [
+       "app.baustellenZeileLoeschen"
+      ],
+      [
+       "app.baustelleLoeschen"
+      ]
+     ]
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.zwilling",
+   "titre_de": "Zwilling durchspielen und übernehmen",
+   "schritte": [
+    {
+     "geste": "app.zwillingUebernehmen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
+     "frist": "gueltigBis = +7 Tage (src/legacy/App.jsx:11559)"
+    },
+    {
+     "geste": "app.zwillingFertig",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "einsatzsteuerung.planSenden",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.optimierung",
+   "titre_de": "Optimierungs-Vorschläge prüfen",
+   "schritte": [
+    {
+     "geste": "app.optimierungAblehnen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
+     "teile": [
+      [
+       "app.optimierungAblehnen"
+      ],
+      [
+       "app.zwillingUebernehmen"
+      ]
+     ]
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.unterkunftBedarf",
+   "titre_de": "Unterkunftsbedarf aus dem Plan melden",
+   "schritte": [
+    {
+     "geste": "app.unterkunftNoetigMarkieren",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.unterkunftSucheBeauftragen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885"
+    },
+    {
+     "geste": "app.fallBeantworten",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    }
+   ],
+   "weiter": [
+    "D1.unterkunft.bedarfBearbeiten"
+   ]
+  },
+  {
+   "id": "D1.app.abwesenheitAbgleich",
+   "titre_de": "Abwesenheiten beim Öffnen des Plans abgleichen",
+   "schritte": [
+    {
+     "geste": "app.abwesenheitAbgleichen",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    }
+   ],
+   "weiter": [
+    "D1.app.personEntfernen"
+   ]
+  },
+  {
+   "id": "D1.app.istZeitEntscheiden",
+   "titre_de": "Gemeldete Ist-Zeiten entscheiden",
+   "schritte": [
+    {
+     "geste": "app.istZeitBestaetigen",
+     "profil": "einsatzleiter",
+     "ecran": "Cockpit — src/legacy/App.jsx:6223",
+     "teile": [
+      [
+       "app.istZeitBestaetigen"
+      ],
+      [
+       "app.istZeitAblehnen"
+      ]
+     ]
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.wocheAbrechnen",
+   "titre_de": "Woche abrechnen",
+   "schritte": [
+    {
+     "geste": "app.wocheAbrechnen",
+     "profil": "chefin",
+     "ecran": "Cockpit — src/legacy/App.jsx:6223"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.woerterbuch",
+   "titre_de": "Wörterbuch-Vorschläge entscheiden",
+   "schritte": [
+    {
+     "geste": "app.woerterbuchAnnehmen",
+     "profil": "chefin",
+     "ecran": "Assistent › WoerterbuchSchirm",
+     "teile": [
+      [
+       "app.woerterbuchAnnehmen"
+      ],
+      [
+       "app.woerterbuchAblehnen"
+      ]
+     ]
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.josanHandeln",
+   "titre_de": "Josan im Plan handeln lassen",
+   "schritte": [
+    {
+     "geste": "app.josanTuerHandeln",
+     "profil": "einsatzleiter",
+     "ecran": "JosanTiroir",
+     "teile": [
+      [
+       "app.josanTuerHandeln"
+      ],
+      [
+       "app.josanFragePlanTuer"
+      ]
+     ]
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.wocheKopieren",
+   "titre_de": "Woche kopieren",
+   "schritte": [
+    {
+     "geste": "app.wocheKopieren",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    },
+    {
+     "geste": "einsatzsteuerung.planSenden",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934"
+    }
+   ],
+   "weiter": []
+  }
+ ],
+ "techniques": [
+  {
+   "id": "app.wochenplanAnsichtMerken",
+   "appels": [
+    "src/legacy/App.jsx:6488",
+    "src/legacy/App.jsx:6497"
+   ],
+   "raison": "préférence d'affichage (vue Tag/Woche, densité) en localStorage"
+  },
+  {
+   "id": "app.planPraesenz",
+   "appels": [
+    "src/legacy/App.jsx:7063",
+    "src/legacy/App.jsx:7065"
+   ],
+   "raison": "présence « wer plant gerade » (plan:praesenz, battement 30 s / TTL 90 s) — indicateur, pas un fait métier"
+  },
+  {
+   "id": "app.josanVorschlagSpaeter",
+   "appels": [
+    "src/legacy/App.jsx:6140",
+    "src/legacy/App.jsx:6160"
+   ],
+   "raison": "report personnel d'une phrase Josan (smartSpaeter, lib/smart/aufschub.js)"
+  },
+  {
+   "id": "app.zwillingBlaseArmieren",
+   "appels": [
+    "src/legacy/App.jsx:8930",
+    "src/legacy/App.jsx:8899"
+   ],
+   "raison": "bulle Zwilling en localStorage (zwillingBlase.js) — brouillon local de simulation"
+  },
+  {
+   "id": "app.kastenOrtMelden",
+   "appels": [
+    "src/legacy/App.jsx:7654"
+   ],
+   "raison": "adresse URL du Kasten ouvert (navigation)"
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/legacy/App.jsx:8725",
+    "src/legacy/App.jsx:9645",
+    "src/legacy/App.jsx:9743",
+    "src/legacy/App.jsx:9759",
+    "src/legacy/App.jsx:9786"
+   ],
+   "raison": "Set.delete sur registres en mémoire (verrou de suppression, dédup des notifications)"
+  },
+  {
+   "appels": [
+    "src/legacy/App.jsx:11295"
+   ],
+   "raison": "commentaire (mention de updateWeek)"
+  }
+ ],
+ "ecrans": [
+  {
+   "ecran": "Cockpit",
+   "ou": "src/legacy/App.jsx:6223",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter"
+   ]
+  },
+  {
+   "ecran": "WochenboardGrid (Mosaik)",
+   "ou": "src/legacy/App.jsx:6484",
+   "profils_vue": [
+    "tous les profils Dispo ayant « plan » (STATS_BASE src/lib/roles.js:197)"
+   ]
+  },
+  {
+   "ecran": "PlanEdit (Wochenplan / Einsatztabelle)",
+   "ou": "src/legacy/App.jsx:6934",
+   "profils_vue": [
+    "tous les profils Dispo ayant « plan » (STATS_BASE) — écriture master/chefin/einsatzleiter, Material: material, mit Auto: kraftstoff"
+   ]
+  },
+  {
+   "ecran": "PlanEdit › renderKasten (Baustellenkasten)",
+   "ou": "src/legacy/App.jsx:9885",
+   "profils_vue": [
+    "idem PlanEdit"
+   ]
+  },
+  {
+   "ecran": "JosanTiroir (Assistent)",
+   "ou": "src/legacy/App.jsx:6151",
+   "profils_vue": [
+    "profils ayant « assistent » (STATS_BASE)"
+   ]
+  },
+  {
+   "ecran": "Assistent › WoerterbuchSchirm",
+   "ou": "src/legacy/App.jsx:6007",
+   "profils_vue": [
+    "istAdmin : master, chefin"
+   ]
+  }
+ ],
+ "doutes": [
+  "Le plan est SILENCIEUX : setP, Team vom Vortag, Tag duplizieren, Übertragen, Zwilling übernehmen appellent zuweisungStill (no-op) — la cloche « Neue Schicht zugewiesen » ne part que par « Plan an alle senden » (PlanSendenZeile, part einsatz) ; id deviné einsatzsteuerung.planSenden.",
+  "Plusieurs dialogues de validation (uebBogen, dupBogen, loeschFrage, Rückgängig, SchichtDetail) sont rendus après la ligne 11999 (part app3) ou dans des modules : libellés exacts de leurs boutons non vus ici.",
+  "Treffpunkt : readOnly={!treffpunktDarf} puis nurLesen — interrupteur EIN = seuls master/chefin peuvent écrire (unterkunft/kraftstoff n'ont pas le plan).",
+  "kundeMerken et adressenErfassen écrivent les Stammdaten (Kunden, Startadressen) avec le seul droit du plan, sans garde stammdaten.",
+  "Wörterbuch : le commentaire dit « seul l'Administrator », le code (istAdmin) ouvre aussi à chefin ; profil choisi chefin selon la règle.",
+  "sonder.arbzg_ausnahme : droit non relu dans roles.js ; profil chefin déduit du commentaire (la GF pose l'exception).",
+  "delB recharge state:hinweise/state:ln et les réécrit via setHinweise/setLnState (l.8713-8714) — écriture redondante probable.",
+  "Paie : aucun geste de la plage n'écrit state:lohn ; setIst (Ist-Zeiten) nourrit le Lohn mais est gardé ici (state:ist)."
+ ]
+}
