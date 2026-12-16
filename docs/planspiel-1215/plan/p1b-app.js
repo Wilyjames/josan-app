@@ -175,5 +175,6 @@
     if (f === "wenn") return ["Was wäre, wenn?", "Aus der App", wennListe()];
     return null;   // « Einstellen » : les réglages (valeurs lues seulement, cf. p2-motor), via les gestes existants
   }
+  PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();

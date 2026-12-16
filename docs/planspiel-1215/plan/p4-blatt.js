@@ -265,6 +265,7 @@ ${wer.length ? `<h4 class="pl-h4">Wer es bekommt</h4><div class="pl-liste">${wer
 <div class="pl-liste">${knopf("Haus dieser Zeile zeigen", { haus: `kat:${ZEILE}` }, "pl-z breit")}${st && !lohn && z.art === "aktion" ? knopf("Selbstständigkeit einstellen", { geh: "org.haende", reiter: "stellen" }, "pl-z breit") : ""}</div>
 <p class="pl-hinweis">Eine von ${PL.kat().length} Zeilen des Katalogs: die eine Verteiltabelle der App.</p>
 ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)], ["Modul", z.m], ["Zeile", z.id]])}</div>`;
+    if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
   }
   function malen() { zeichnen(); PL.ruf("stand"); }
   function zeichnen() {
@@ -282,6 +283,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
 <nav class="pl-reiter" role="tablist">${REITER_LISTE.map(([k, t]) => `<button role="tab" aria-selected="${REITER === k}" class="${REITER === k ? "an" : ""}" data-reiter="${k}">${esc(t)}${k === "stellen" && nSt && !AB ? `<em>${nSt}</em>` : ""}</button>`).join("")}</nav>
 <div class="pl-blatt-i" tabindex="0">${inhalt}</div>
 <footer class="pl-blatt-f">${i.lohn || AB ? "" : `${knopf("Warum?", { spiel: `warum:${ID}` }, "leise")}${knopf("Verlauf", { spiel: `verlauf:${ID}` }, "leise")}${i.oeffnen ? `<span class="pl-app" title="In der App">${ic("ort.fenster", 15)} ${esc(PL.kurz(PL.klar(i.oeffnen.label), 40))}</span>` : ""}`}</footer>`;
+    if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
     if (gleich) { const neu = wurzel.querySelector(".pl-blatt-i"); if (neu) neu.scrollTop = st; }
     if (O5) window.PL_APP.einstellenMontieren(wurzel.querySelector(".pl-o5"), { id: ID, name: i.name, einstellungen: stListe(ID) });
     else if (window.PL_APP && typeof window.PL_APP.einstellenMontieren === "function") window.PL_APP.einstellenMontieren(null);

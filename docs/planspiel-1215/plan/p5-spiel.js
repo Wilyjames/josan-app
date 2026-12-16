@@ -321,6 +321,7 @@
 ${alle.length ? `<div class="pl-sp-chips">${alle.map((x) => `<button class="pl-chip" data-geh="${esc(x)}">${esc(PL.kurz(nm(x), 34))}</button>`).join("")}</div>` : ""}
 ${folge.length ? `<div class="pl-sp-chips">${folge.map((f) => `<button class="pl-chip weiter" ${f.spiel ? `data-spiel="${esc(f.spiel)}"` : `data-geh="${esc(f.geh)}" data-reiter="${esc(f.reiter || "")}"`}>${esc(PL.kurz(f.name, 44))} →</button>`).join("")}</div>` : ""}</div>
 <div class="pl-sp-f"><button class="pl-kn" data-sp="zurueck" ${naechster(i, -1) < 0 ? "disabled" : ""}>Zurück</button><button class="pl-kn leise" data-sp="auto" aria-pressed="${auto}">${auto ? "Anhalten" : "Von allein abspielen"}</button><button class="pl-kn haupt" data-sp="${letzter ? "zu" : "weiter"}">${letzter ? "Fertig" : "Weiter"}</button></div>`;
+    if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
   }
   function start(kennung, von, o) {
     const g = bauen(kennung); if (!g || !g.schritte || !g.schritte.length) { PL.ruf("sagen", "Dafür gibt es hier nichts abzuspielen.", "nein"); return false; }

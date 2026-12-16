@@ -231,6 +231,7 @@
       const [titel, unter, inhalt] = (PL.app && PL.app.an() && PL.app.frage(FRAGE)) || (FRAGE === "ueberblick" ? ueberblick() : FRAGE === "laeuft" ? laeuftF() : FRAGE === "platz" ? platzF() : FRAGE === "wenn" ? wennF() : stellenF());
       frageEl.dataset.f = FRAGE; frageEl.innerHTML = `<header class="pl-blatt-k"><div class="pl-blatt-t"><span class="pl-fam">${esc(unter)}</span><h2>${esc(titel)}</h2></div><button class="pl-zu" data-fzu="1" aria-label="Schließen">×</button></header><div class="pl-blatt-i" tabindex="0">${inhalt}</div>`;
       if (gleich) frageEl.querySelector(".pl-blatt-i").scrollTop = st;
+      if (PL.sauber) PL.sauber(frageEl);   // dans l'app : les mots de la ville, avant toute lecture
       if (PL.app && PL.app.an() && !PL.app.frage(FRAGE)) PL.app.textOhneZahl(frageEl);   // un panneau de la maquette, dans l'app : sans quantité non lue
     }
     function frage(f, bleib) {
