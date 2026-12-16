@@ -475,6 +475,61 @@
      "« Le fil est coupé » (clé client zwilling:schritt_ende_1204) : le serveur ferme les étapes démarrées par le Netz sur leur condition de fin (catalogue de 21 ou réglage), sur « melden », ou sur « Erledigt » ; la dernière étape émet ende:<ablauf> (l.7). mitSchrittEnde marque le verlauf du jumeau ; endbedingungZeile (texte) ; schrittErledigt (l.71, RPC netz_schritt_erledigt p_vorgang : porteur ou Leitung) ; meineNetzSchritte (l.83, lecture netz_schritt_ende_meine)."
     ]
    ]
+  },
+  "src/modules/tagesbericht/zwillingSignalKanal.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "Dépôt de « Kanal und Ruhezeiten » (clé client ET serveur netz:signal_kanal_1204, Leitung) : lesen (l.50 : kanaele, versions, digest bereit, grenzen), anwenden (l.53, brouillon { signal, kanal, ruhe, ruhe_von, ruhe_bis }, motif, version, rejeu ; trois 55000 : clé, sans simulation, Sammelmeldung pas prête), zurueck (l.58). Écran SignalKanalKarte (lot tagesbericht2). Le moteur lit le canal à l'exécution (supabase/migrations/20261204200800_netz_signal_kanal.sql:691)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingSignalRegler.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "Dépôt de « Schwellen in Tagen und Priorität » (clé zwilling:signal_regler_1204, dans la partie Schwelle de la carte « Einstellung testen ») : lesen (l.48 catalogue + état + versions), lage (l.50, faits du rejeu : entiers seulement), anwenden (l.53, { signal, tage, prioritaet, quelle }), zurueck (l.58). Écran SignalReglerTeil (lot tagesbericht2). Les gardiens serveur TÜV / Führerschein lisent le réglage (supabase/migrations/20261204201960_fuhrpark_signal_regler_waechter.sql:57)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingSignalSchwelle.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Dépôt de « Schwelle eines Signals » (clé zwilling:signal_schwelle_1204, choix « Schwelle eines Signals » de la carte R) : lesen (l.49 : schwellen, versions, max_stunden), anwenden (l.52, { signal, wert, quelle } — le brouillon peut venir de zwillingEntwurf art signal_schwelle), zurueck (l.57). Écran SignalSchwelleTeil (lot tagesbericht2). Le moteur lit la Schwelle avant un départ automatique (supabase/migrations/20261204100000_netz_signal_schwelle.sql:298)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingVerteilung.js": {
+   "lignes": 187,
+   "tranches": [
+    [
+     1,
+     92,
+     "« Verteilung übernehmen » (clé client zwilling:verteilung_1204 + serveur netz:verteilung_1204) : garde verteilungHier (Leitung, Steuerung, et caché si katalogErsetzt) — git grep : verteilungHier n'est monté nulle part (la carte a été retirée, R214) ; textes (Lohn reste Lohn, « frei » confirmé = Stufe 3 automatique chez le nouveau porteur, sinon neu ≤ 1), motifs de refus du serveur, éléments à plat, anwendbar."
+    ],
+    [
+     93,
+     187,
+     "Libellés lisibles (jamais l'id brut), zaehlen, verteilungSimulation pure (étapes par fonction avant/après, Einsatzleitung, frei/neu, bleibt, résumé chiffré exigé par le serveur), katalogErsetzt (sous zwilling:alt_rueckbau_1213 et catalogue AN, la carte se cache : le catalogue du Regler distribue). Aucune écriture : l'écriture est verteilungDienst.js (orpheline)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingVerteilungNetz.js": {
+   "lignes": 135,
+   "tranches": [
+    [
+     1,
+     135,
+     "Wirkung de la Verteilung dans le réseau, pure : liens validés D1 (draht-entscheidungen-20261128.json), liens Q-E, départs à la main QE7–QE9 ; kaskaden (charge, étapes bloquées), simuliereFenster (absence bornée de l'Einsatzleitung 07–18.12), ausfallWirkung ; verteilungNetzMessen / verteilungNetzWirkung avant/après. Calculé au clic « Durchspielen », rien n'est écrit."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1990,6 +2045,204 @@
     "ref": "netz",
     "regler": "selbststaendigkeit_bereich « ablaeufe » (domaine) + Automatik par action du pas (SchrittSteuerung, granularité pas)"
    }
+  },
+  {
+   "id": "tagesbericht.signalKanalUebernehmen",
+   "titre_de": "Kanal und Ruhezeiten eines Signals übernehmen oder zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingSignalKanal.js:52",
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalKanal.js:53",
+    "src/modules/tagesbericht/zwillingSignalKanal.js:58"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/SignalKanalKarte.jsx:117",
+    "src/modules/tagesbericht/components/SignalKanalKarte.jsx:128"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_signal_kanal_anwenden / netz_signal_kanal_zurueck → netz_signal_kanaele (versionné)"
+    }
+   ],
+   "ecran": "SignalKanalKarte (Cockpit, Leitung) src/modules/tagesbericht/components/SignalKanalKarte.jsx:111",
+   "bouton": "« Simulieren » puis « Übernehmen » / « Zurücksetzen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204200800_netz_signal_kanal.sql:180 (netz_signal_kanal_leitung : tagesbericht_ablauf_konto() = 'leitung', sinon 42501 ; 55000 clé AUS)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200800_netz_signal_kanal.sql:496",
+     "quoi": "version du canal",
+     "devrait": false
+    }
+   ],
+   "doutes": "Digest refusé tant que le passage de distribution ne tourne pas (signalKanal.js:193).",
+   "ereignis": {
+    "art": "db",
+    "was": "un type de signal fait atteindre le plafond 3 cloches/personne/jour (netz_motor_aktionen, empfaenger_n) ou sonne la nuit",
+    "erkannt": null,
+    "brancher": "compter par signal les cloches du moteur coupées par le plafond et proposer « digest » / heures calmes"
+   },
+   "signal_aus": "version neuve ; le moteur applique le canal à la cloche suivante (supabase/migrations/20261204200800_netz_signal_kanal.sql:691)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/signalKanal.js:209 (kanalVergleich, 4 semaines)",
+      "supabase/migrations/20261204200800_netz_signal_kanal.sql:691 (netz_signal_kanal_von dans le moteur)"
+     ],
+     "schwelle": "signal du moteur qui touche le plafond ≥ 3 jours sur 7 → digest proposé ; jamais pour une escalade palier ≥ 3 ni pour Lohn/Geld (signalKanal.js:136, 59)",
+     "sichtbar": "version + ligne Mein Zwilling Leitung",
+     "zurueck": "Zurücksetzen (netz_signal_kanal_zurueck)",
+     "brancher": "mesure côté serveur + appel anwenden sous autopilot_tx('netz')"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung règle à la main",
+     "pfad": "src/modules/tagesbericht/components/SignalKanalKarte.jsx:117"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage du signal par la Leitung (granularité : type de signal) ; lui-même n'est gouverné par aucun niveau"
+   }
+  },
+  {
+   "id": "tagesbericht.signalReglerUebernehmen",
+   "titre_de": "Schwellen in Tagen und Priorität eines Signals übernehmen oder zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingSignalRegler.js:52",
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalRegler.js:53",
+    "src/modules/tagesbericht/zwillingSignalRegler.js:58"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/SignalReglerTeil.jsx:91",
+    "src/modules/tagesbericht/components/SignalReglerTeil.jsx:103"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_signal_regler_anwenden / _zurueck → netz_signal_regler (paliers en jours, priorité, versionné)"
+    }
+   ],
+   "ecran": "SignalReglerTeil (carte « Einstellung testen ») src/modules/tagesbericht/components/SignalReglerTeil.jsx:85",
+   "bouton": "« Simulieren » puis « Übernehmen » / « Zurücksetzen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204200700_netz_signal_regler.sql:135 (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) ; anwenden :326",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204200700_netz_signal_regler.sql:318",
+     "quoi": "version du réglage",
+     "devrait": false
+    }
+   ],
+   "doutes": "Effet réel côté serveur (gardiens TÜV/Führerschein, supabase/migrations/20261204201960_fuhrpark_signal_regler_waechter.sql:57) mais pas dans le Fuhrpark du navigateur (signalRegler.js:48) ; Beleg (Kraftstoff) gesperrt.",
+   "ereignis": {
+    "art": "db",
+    "was": "échéances réelles (netz_signal_regler_lage) : trop d'objets déjà expirés au premier palier ou cloches trop tôt",
+    "erkannt": null,
+    "brancher": "mesurer par signal la part d'échéances dépassées et proposer un palier plus tôt"
+   },
+   "signal_aus": "version neuve ; les gardiens serveur sonnent selon les nouveaux paliers",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/signalRegler.js:147 (reglerVergleich)",
+      "supabase/migrations/20261204201960_fuhrpark_signal_regler_waechter.sql:57 (gardien TÜV)"
+     ],
+     "schwelle": "> 10 % des objets atteignent l'échéance sans avoir sonné au palier 1 → palier 1 avancé de 7 jours (borné min/max du catalogue)",
+     "sichtbar": "version + cloche Leitung",
+     "zurueck": "Zurücksetzen",
+     "brancher": "mesure côté serveur"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung règle à la main",
+     "pfad": "src/modules/tagesbericht/components/SignalReglerTeil.jsx:91"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage du signal par la Leitung (granularité : type de signal) ; lui-même n'est gouverné par aucun niveau"
+   }
+  },
+  {
+   "id": "tagesbericht.signalSchwelleUebernehmen",
+   "titre_de": "Schwelle (Wartezeit) eines Signals übernehmen oder zurücksetzen",
+   "fichier_ligne": "src/modules/tagesbericht/zwillingSignalSchwelle.js:51",
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalSchwelle.js:52",
+    "src/modules/tagesbericht/zwillingSignalSchwelle.js:57"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/SignalSchwelleTeil.jsx:89",
+    "src/modules/tagesbericht/components/SignalSchwelleTeil.jsx:103"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_signal_schwelle_anwenden / _zurueck → netz_signal_schwellen (heures, versionné)"
+    }
+   ],
+   "ecran": "SignalSchwelleTeil (carte « Einstellung testen ») src/modules/tagesbericht/components/SignalSchwelleTeil.jsx:83",
+   "bouton": "« Simulieren » puis « Übernehmen » / « Zurücksetzen »",
+   "declencheur": "clic | signal:brouillon signal_schwelle (zwillingEntwurf)",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261204100000_netz_signal_schwelle.sql:116 (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) ; anwenden :147",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261204100000_netz_signal_schwelle.sql:139",
+     "quoi": "version de la Schwelle",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "db",
+    "was": "propositions « starten » d'un signal fermées par signal_weg peu après un départ automatique (faux départs)",
+    "erkannt": null,
+    "brancher": "compter les signal_weg après départ (netz_motor_aktionen) et tendre un brouillon signal_schwelle (zwillingEntwurf.js:17)"
+   },
+   "signal_aus": "version neuve ; le moteur attend N heures avant le départ automatique (supabase/migrations/20261204100000_netz_signal_schwelle.sql:298)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "Regler",
+     "liest": [
+      "src/modules/tagesbericht/signalSchwelle.js:101 (schwelleVergleich)",
+      "supabase/migrations/20261204100000_netz_signal_schwelle.sql:298"
+     ],
+     "schwelle": "≥ 3 faux départs (signal parti < 24 h après le départ) en 4 semaines → Schwelle = médiane de durée du signal, ≤ 168 h ; jamais un niveau monté",
+     "sichtbar": "version + cloche Leitung",
+     "zurueck": "Zurücksetzen",
+     "brancher": "brouillon serveur + application sous autopilot_tx('netz')"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung règle à la main",
+     "pfad": "src/modules/tagesbericht/components/SignalSchwelleTeil.jsx:89"
+    },
+    "ref": "keiner",
+    "regler": "aucun — réglage du signal par la Leitung (granularité : type de signal) ; lui-même n'est gouverné par aucun niveau"
+   }
   }
  ],
  "techniques": [
@@ -2094,6 +2347,25 @@
     "src/modules/tagesbericht/zwillingSchrittEnde.js:83"
    ],
    "raison": "netz_schritt_ende_meine : lecture de mes étapes ouvertes nées du moteur"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalKanal.js:50"
+   ],
+   "raison": "netz_signal_kanal_lesen : lecture"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalRegler.js:48",
+    "src/modules/tagesbericht/zwillingSignalRegler.js:50"
+   ],
+   "raison": "netz_signal_regler_lesen / netz_signal_regler_lage : lectures (catalogue, faits du rejeu)"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/zwillingSignalSchwelle.js:49"
+   ],
+   "raison": "netz_signal_schwellen_lesen : lecture"
   }
  ],
  "ablaeufe": [
@@ -2399,11 +2671,143 @@
    "trous": [
     "Les propositions ne naissent qu'à l'ouverture de la carte : brancher un calcul serveur planifié + signal à la Leitung (niveau 1) et application bornée à niveau 4 du domaine « ablaeufe » (aujourd'hui aucun chemin)."
    ]
+  },
+  {
+   "id": "D2.tagesbericht.signalWegEinstellen",
+   "titre_de": "Signalweg einstellen: Kanal, Schwellen in Tagen, Wartezeit",
+   "schritte": [
+    {
+     "geste": "tagesbericht.signalKanalUebernehmen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Abläufe › Cockpit / Einstellung testen",
+     "teile": [
+      [
+       "tagesbericht.signalKanalUebernehmen"
+      ],
+      [
+       "tagesbericht.signalReglerUebernehmen"
+      ],
+      [
+       "tagesbericht.signalSchwelleUebernehmen"
+      ]
+     ]
+    },
+    {
+     "geste": "tagesbericht.signalReglerUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.signalSchwelleUebernehmen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "la Leitung ajuste comment un signal sonne (canal, paliers, attente) après un rejeu de 4 semaines"
+   },
+   "endSignal": {
+    "was": "réglage versionné lu par le moteur (canal supabase/migrations/20261204200800_netz_signal_kanal.sql:691, Schwelle supabase/migrations/20261204100000_netz_signal_schwelle.sql:298) et par les gardiens TÜV/Führerschein (supabase/migrations/20261204201960_fuhrpark_signal_regler_waechter.sql:57)",
+    "beleg": "supabase/migrations/20261204200800_netz_signal_kanal.sql:691",
+    "soll": ""
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufFuehren"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufFuehren",
+     "wie": "automatisch au geste suivant du moteur (supabase/migrations/20261204200800_netz_signal_kanal.sql:691 ; supabase/migrations/20261204100000_netz_signal_schwelle.sql:298)",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "aucun curseur : ces réglages bornent les cloches et les départs automatiques du Netz",
+    "granularitaet": "pas",
+    "erbt": "par type de signal ; la Schwelle ne joue que pour un départ automatique (niveau ≥ 2, signalSchwelle.js:150)"
+   },
+   "trous": [
+    "Fuhrpark du navigateur : réglage des paliers lu sans effet (signalRegler.js:48).",
+    "Aucune mesure ne propose seule un réglage de signal : brancher le comptage des cloches plafonnées et des faux départs."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.netzStufenEinstellen",
+   "titre_de": "Stufen des Netzes einstellen: Schritt steuern, Alles auf Stufe 3 außer Lohn und Geld",
+   "schritte": [
+    {
+     "geste": "tagesbericht.stufe3VorschlagUebernehmen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Abläufe › Steuerung des Netzes",
+     "teile": [
+      [
+       "tagesbericht.stufe3VorschlagUebernehmen",
+       "tagesbericht.stufe3VorschlagZuruecksetzen"
+      ],
+      [
+       "tagesbericht.schrittSteuerungUebernehmen",
+       "tagesbericht.schrittSteuerungZuruecksetzen"
+      ]
+     ]
+    },
+    {
+     "geste": "tagesbericht.stufe3VorschlagZuruecksetzen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.schrittSteuerungUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.schrittSteuerungZuruecksetzen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "lignes de netz_motor_stufen sous Stufe 3 hors Lohn/Geld/Kunde/neu, ou étape dont l'ordre / la fin / l'Automatik ne convient plus",
+    "erkannt": "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:130 (netz_stufe3_vorschlag, calculé à la lecture)",
+    "brancher": "ligne Mein Zwilling Leitung quand la liste n'est pas vide"
+   },
+   "endSignal": {
+    "was": "nouvelle version des niveaux du Netz (netz_motor_stufen / Steuerung du pas), lue par le moteur au tic suivant",
+    "beleg": "supabase/migrations/20261204200320_netz_stufe3_vorschlag.sql:166",
+    "soll": ""
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufFuehren",
+    "D2.tagesbericht.netzSteuern"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufFuehren",
+     "wie": "automatisch au tic du moteur du Netz (niveaux lus par netz_motor_stufe ; planification du tic non versionnée, voir lot tagesbericht2)",
+     "brancher": "versionner le cron du moteur"
+    },
+    {
+     "ablauf": "D2.tagesbericht.netzSteuern",
+     "wie": "rien : même écran, suite à la main",
+     "brancher": ""
+    }
+   ],
+   "stufe_kette": {
+    "regler": "échelle 0–3 du Netz par ligne (ablauf / schritt / signal × aktion), plafonnée par la Schutzkategorie",
+    "granularitaet": "pas",
+    "erbt": "le pas hérite du niveau de l'Ablauf sauf réglage propre (schrittSteuerung.js:179-194) ; Stufe 3 pour tout sauf Lohn/Geld/Kunde/neu (stufe3Vorschlag.js:75-79)"
+   },
+   "trous": [
+    "Aucune cloche aux porteurs dont les étapes passent à Stufe 3 (le Netz agira seul chez eux) : brancher notification_upsert dans netz_stufe3_vorschlag_uebernehmen."
+   ]
   }
  ],
- "doutes": [],
+ "doutes": [
+  "Plusieurs écritures de réglage (Kanal, Regler, Schwelle, Stufe 3, Schritt) ont leur bouton dans le lot tagesbericht2 et leur RPC ici : mêmes ids que ausloeser_fremd de tagesbericht2, fusionnés à l'assemblage.",
+  "verteilungDienst.js / zwillingVerteilung.js : la carte « Verteilung übernehmen » n'est plus montée (verteilungHier sans appelant) ; écritures orphelines gardées en gestes pour la trace.",
+  "Profil mitarbeiter retenu pour Übergabe / Rückgabe / Zielgespräch côté personne : geste d'un compte bureau sur lui-même (règle de la consigne).",
+  "Les gestes GF du Zielgespräch (planen, verschieben, Protokoll, Termin) sont enchaînés dans l'Ablauf D2.tagesbericht.zielgespraech du lot tagesbericht2 ; ce lot y renvoie par weiter depuis D2.tagesbericht.zielgespraechPerson. netzSchrittErledigt est dans D2.tagesbericht.netzSchrittErledigen (tagesbericht2)."
+ ],
  "bugs": [
-  "src/modules/tagesbericht/verteilungDienst.js:43 — écriture netz_verteilung_uebernehmen sans aucun appelant dans l'app (carte retirée R214) : code mort qui écrit encore s'il est rebranché."
+  "src/modules/tagesbericht/verteilungDienst.js:43 — écriture netz_verteilung_uebernehmen sans aucun appelant dans l'app (carte retirée R214) : code mort qui écrit encore s'il est rebranché.",
+  "src/modules/tagesbericht/zwillingVerteilung.js:29 — verteilungHier n'est monté par aucun écran (git grep) : la garde et la simulation vivent sans carte."
  ],
  "regler_ohne_wirkung": [
   {
