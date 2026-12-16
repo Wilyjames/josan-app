@@ -1,0 +1,3649 @@
+{
+  "modul": "unterkunft",
+  "quelle": "dissection d3, lecture du code (2026-12-16)",
+  "gestes": [
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftMitVertragAnlegen",
+      "titel_de": "Neue Unterkunft anlegen (mit Vertrag aus der Fiche)",
+      "definition": "src/modules/unterkunft/anlegenMitVertrag.js:122",
+      "schreibt": [
+        {
+          "art": "geste",
+          "ziel": "unterkunft.unterkunft.anlegen",
+          "fundstelle": "src/modules/unterkunft/anlegenMitVertrag.js:123"
+        },
+        {
+          "art": "geste",
+          "ziel": "unterkunft.vertragZurFiche",
+          "fundstelle": "src/modules/unterkunft/anlegenMitVertrag.js:125"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:256",
+        "komponente": "UnterkunftHaeuser",
+        "knopf_de": "Anlegen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.unterkunft.anlegen (anlegenMitVertrag.js:123)",
+        "unterkunft.vertragZurFiche (anlegenMitVertrag.js:125, seulement si la fiche décrit un bail : vertragAusFiche l.30-34)",
+        "unterkunft.unterkunft.aendern (bouton « ✏️ Ändern » UnterkunftHaeuser.jsx:667-670)",
+        "unterkunft.unterkunftZuordnen (bouton « + einquartieren » UnterkunftHaeuser.jsx:671-673)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:177"
+        },
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1547"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:176",
+        "src/modules/unterkunft/repository.js:177",
+        "src/modules/unterkunft/repository.js:1546",
+        "src/modules/unterkunft/repository.js:1547"
+      ],
+      "zweifel": "Composite : la maison est écrite même si le bail est refusé (anlegenMitVertrag.js:126-127 rend vertragFehler, l'écran le dit UnterkunftHaeuser.jsx:257)."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunft.anlegen",
+      "titel_de": "Unterkunft anlegen",
+      "definition": "src/modules/unterkunft/repository.js:147",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (unterkuenfte[] + neue Maison)",
+          "fundstelle": "src/modules/unterkunft/repository.js:176"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/anlegenMitVertrag.js:123",
+        "komponente": "UnterkunftHaeuser (via unterkunftMitVertragAnlegen)",
+        "knopf_de": "Anlegen"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1157",
+          "komponente": "UnterkunftEntscheidung (alsUnterkunftAnlegen)",
+          "knopf_de": "🏠 Als Unterkunft anlegen"
+        },
+        {
+          "datei": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:166",
+          "komponente": "SaatPanel (saen, ?saat=1)",
+          "knopf_de": null
+        }
+      ],
+      "ausloeser": "geste:unterkunft.unterkunftMitVertragAnlegen",
+      "folgende": [
+        "unterkunft.vertragZurFiche (anlegenMitVertrag.js:125)",
+        "unterkunft.entscheidungFesthalten (UnterkunftEntscheidung.jsx:1157 : la maison créée devient l'offre retenue, puis « Entscheidung festhalten » l.939)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:177"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:176",
+        "src/modules/unterkunft/repository.js:177"
+      ],
+      "zweifel": "L'entrée (AST) attribuait aussi 1330/1331/1546/1547 et des cloches : homonymie des méthodes `anlegen` des autres dépôts. Lu : seules 176-177 appartiennent à ce geste ; aucune cloche (repository.js:147-181)."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunft.aendern",
+      "titel_de": "Unterkunft ändern",
+      "definition": "src/modules/unterkunft/repository.js:183",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (unterkuenfte[id])",
+          "fundstelle": "src/modules/unterkunft/repository.js:190"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:358",
+        "komponente": "UnterkunftHaeuser",
+        "knopf_de": "Speichern"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:698",
+          "komponente": "UnterkunftHaeuser",
+          "knopf_de": "🌍 km berechnen"
+        },
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:713",
+          "komponente": "UnterkunftHaeuser",
+          "knopf_de": "Status (Auswahl)"
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.vertragZurFiche (UnterkunftHaeuser.jsx:360, juste après l'écriture : la fiche corrigée qui décrit un bail le pose une fois)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:191"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_kapazitaet_unzureichend (uk-kap:<drole>:<haus>)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:190",
+        "src/modules/unterkunft/repository.js:191",
+        "src/modules/unterkunft/repository.js:1251"
+      ],
+      "zweifel": "Retrait seulement (repository.js:199-202 → zieheKapazitaetZurueck l.1248-1253) ; l'entrée attribuait aussi 1360/1561/1769 par homonymie avec les autres `aendern`."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunft.loeschen",
+      "titel_de": "Unterkunft löschen",
+      "definition": "src/modules/unterkunft/repository.js:228",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zuordnungen (Zuordnungen der Maison, cascade)",
+          "fundstelle": "src/modules/unterkunft/repository.js:276"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_entscheidungen (entscheidungen[].unterkunftEntfernt, via entscheidungSchreiben l.305)",
+          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (unterkuenfte − id)",
+          "fundstelle": "src/modules/unterkunft/repository.js:313"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:749",
+        "komponente": "UnterkunftHaeuser",
+        "knopf_de": "🗑 Löschen"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:247",
+          "komponente": "SaatPanel (purgieren, ?saat=1)",
+          "knopf_de": null
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:492 (state:unterkunft_zuordnungen → unterkunft) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:488 (state:unterkunft_entscheidungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17 mois clos)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:315"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "uk-kap:<drole>:<haus>",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_belegung_ohne_konto (uk-belegt-namenlos)",
+          "an": [
+            "unterkunft",
+            "verwaltung",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1090"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_haus_doppelt (uk-haus-doppelt)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1152"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:276",
+        "src/modules/unterkunft/repository.js:313",
+        "src/modules/unterkunft/repository.js:315",
+        "src/modules/unterkunft/repository.js:2062",
+        "src/modules/unterkunft/repository.js:1251",
+        "src/modules/unterkunft/repository.js:1090",
+        "src/modules/unterkunft/repository.js:1152"
+      ],
+      "zweifel": "Un seul geste écrit trois clés sous la file sérielle de state:unterkunft (repository.js:960) : la cascade Zuordnungen (l.276) et Entscheidungen (l.305) n'est pas sérialisée sur SA clé."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftZuordnen",
+      "titel_de": "Unterkunft zuordnen (einquartieren)",
+      "definition": "src/lib/befehle.metier.js:165",
+      "schreibt": [
+        {
+          "art": "befehl",
+          "ziel": "unterkunftZuordnen → unterkunftRepository.belegen",
+          "fundstelle": "src/lib/befehle.metier.js:175-176"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282",
+        "komponente": "UnterkunftHaeuser",
+        "knopf_de": "Einquartieren"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/ukBedarf.js:281",
+          "komponente": "UnterkunftBedarf (sammelZuweisen, bouton l.126)",
+          "knopf_de": "Zuweisen"
+        },
+        {
+          "datei": "src/modules/unterkunft/sucheUnterbringung.js:56",
+          "komponente": "HausZuordnen (UnterkunftSucheAufgaben.jsx:79)",
+          "knopf_de": "🏠 Haus zuordnen / trotzdem zuordnen"
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.belegen (befehle.metier.js:176)"
+      ],
+      "recht": "src/lib/befehle.metier.js:168 (rechte.fehler(\"unterkunft\", drole)) + src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "signale": [],
+      "fundstellen": [
+        "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282",
+        "src/modules/unterkunft/repository.js:422",
+        "src/modules/unterkunft/repository.js:423",
+        "src/modules/unterkunft/repository.js:427",
+        "src/modules/unterkunft/repository.js:1133",
+        "src/modules/unterkunft/repository.js:1028"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.belegen",
+      "titel_de": "Einquartieren (Belegung anlegen)",
+      "definition": "src/modules/unterkunft/repository.js:343",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (unterkuenfte[id].belegungen[] + neue)",
+          "fundstelle": "src/modules/unterkunft/repository.js:422"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282",
+        "komponente": "UnterkunftHaeuser (via befehl unterkunftZuordnen)",
+        "knopf_de": "Einquartieren"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:174",
+          "komponente": "SaatPanel (saen)",
+          "knopf_de": null
+        }
+      ],
+      "ausloeser": "geste:unterkunft.unterkunftZuordnen",
+      "folgende": [
+        "unterkunft.belegungAendern (champs von/bis UnterkunftHaeuser.jsx:580-587)",
+        "unterkunft.freigeben (« ↩ auszieht heute » l.594)",
+        "unterkunft.aufenthaltEntfernen (séjour à venir, l.607)",
+        "unterkunft.nachfassBestaetigen (relance 168 h, logic.js:358)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:423"
+        },
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:427"
+        },
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1133"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_bett_doppelt (uk-bett-doppelt, l.433)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_haus_doppelt (meldeHausDoppelt l.1138)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_zugewiesen (uk-belegt:<maId>, l.468)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_belegung_ohne_konto (meldeBelegungOhneKonto l.1102, UNTERKUNFT_BELEGUNG_EMPFAENGER l.2539)",
+          "an": [
+            "unterkunft",
+            "verwaltung",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:422",
+        "src/modules/unterkunft/repository.js:423",
+        "src/modules/unterkunft/repository.js:427",
+        "src/modules/unterkunft/repository.js:1133",
+        "src/modules/unterkunft/repository.js:1028"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.belegungAendern",
+      "titel_de": "Periode anpassen (Belegung ändern)",
+      "definition": "src/modules/unterkunft/repository.js:510",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (belegungen[id] von/bis/bett)",
+          "fundstelle": "src/modules/unterkunft/repository.js:536"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:335",
+        "komponente": "UnterkunftHaeuser (periodeSetzen, onBlur von/bis l.581/586)",
+        "knopf_de": null
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.freigeben (l.594)",
+        "unterkunft.belegungWiederOeffnen (vider « bis » est refusé, repository.js:516 : seul « ↺ Auszug zurücknehmen »)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:537"
+        },
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:550"
+        },
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1133"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_zugewiesen « Unterkunft geändert » (meldeBelegungMa l.1033, appel l.542)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_bett_doppelt (l.555)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_haus_doppelt (l.578 → 1138)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_haus_doppelt (raeumeHausDoppelt l.583)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1152"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_bett_doppelt (raeumeBettDoppelt l.585)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/bettGlocke.js:24"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:536",
+        "src/modules/unterkunft/repository.js:537",
+        "src/modules/unterkunft/repository.js:550",
+        "src/modules/unterkunft/repository.js:1133",
+        "src/modules/unterkunft/repository.js:1028",
+        "src/modules/unterkunft/repository.js:1152",
+        "src/modules/unterkunft/bettGlocke.js:24"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.tagSetzen",
+      "titel_de": "Tag im Plan setzen (🏠-Spalte)",
+      "definition": "src/modules/unterkunft/repository.js:597",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (belegungen de toutes les maisons pour un homme et un jour)",
+          "fundstelle": "src/modules/unterkunft/repository.js:654"
+        }
+      ],
+      "ecran": {
+        "datei": null,
+        "komponente": null,
+        "knopf_de": null
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:658"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_belegung_ohne_konto (l.655)",
+          "an": [
+            "unterkunft",
+            "verwaltung",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1090"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_belegung_ohne_konto (l.656 → 1102)",
+          "an": [
+            "unterkunft",
+            "verwaltung",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_zugewiesen (meldeBelegungMa l.657)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:654",
+        "src/modules/unterkunft/repository.js:658",
+        "src/modules/unterkunft/repository.js:1090",
+        "src/modules/unterkunft/repository.js:1028"
+      ],
+      "zweifel": "Aucun appelant dans src hors bancs (grep : seul src/audit-kosten/k10-belegung-geaendert-ma-stumm.test.js:30). Les commentaires (planBedarf.js:37) le disent appelé par la cellule 🏠 d'App.jsx, que je ne trouve plus. Geste orphelin."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.freigeben",
+      "titel_de": "Auszieht heute (Belegung beenden)",
+      "definition": "src/modules/unterkunft/repository.js:740",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (belegungen[id].bis)",
+          "fundstelle": "src/modules/unterkunft/repository.js:771"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:591",
+        "komponente": "UnterkunftHaeuser",
+        "knopf_de": "↩ auszieht heute"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.belegungWiederOeffnen (bouton « ↺ Auszug zurücknehmen » qui remplace celui-ci, UnterkunftHaeuser.jsx:609-618)",
+        "unterkunft.protokollAnlegen (Auszug, KautionSchluessel.jsx:103)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:772"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_beendet « Aufenthalt beendet » (uk-belegt:<maId>, l.781)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_haus_doppelt (raeumeHausDoppelt l.791)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1152"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_bett_doppelt (l.793)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/bettGlocke.js:24"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:771",
+        "src/modules/unterkunft/repository.js:772",
+        "src/modules/unterkunft/repository.js:1028",
+        "src/modules/unterkunft/repository.js:1152",
+        "src/modules/unterkunft/bettGlocke.js:24"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.belegungWiederOeffnen",
+      "titel_de": "Auszug zurücknehmen",
+      "definition": "src/modules/unterkunft/repository.js:806",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (belegungen[id].bis = \"\")",
+          "fundstelle": "src/modules/unterkunft/repository.js:816"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:615",
+        "komponente": "UnterkunftHaeuser",
+        "knopf_de": "↺ Auszug zurücknehmen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.freigeben (« ↩ auszieht heute » réapparaît, l.588-594)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:817"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_zugewiesen « Aufenthalt läuft weiter » (l.828)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:816",
+        "src/modules/unterkunft/repository.js:817",
+        "src/modules/unterkunft/repository.js:1028"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.aufenthaltEntfernen",
+      "titel_de": "Aufenthalt entfernen (künftiger Aufenthalt)",
+      "definition": "src/modules/unterkunft/aufenthaltEntfernen.js:28",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (belegungen − id)",
+          "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:38"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:604",
+        "komponente": "UnterkunftHaeuser",
+        "knopf_de": "✕ Aufenthalt entfernen"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45) (aufenthaltEntfernen.js:57 : même clé, torWache(\"unterkunft\"))",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:39"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_zugewiesen « Aufenthalt entfernt » (uk-belegt:<maId>)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:44"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_belegung_ohne_konto + unterkunft_haus_doppelt",
+          "an": [
+            "unterkunft",
+            "verwaltung",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/aufenthaltEntfernen.js:50"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_bett_doppelt (l.51)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/bettGlocke.js:24"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/aufenthaltEntfernen.js:38",
+        "src/modules/unterkunft/aufenthaltEntfernen.js:39",
+        "src/modules/unterkunft/aufenthaltEntfernen.js:44",
+        "src/modules/unterkunft/aufenthaltEntfernen.js:50",
+        "src/modules/unterkunft/bettGlocke.js:24"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.nachfassBestaetigen",
+      "titel_de": "Noch aktuell (Belegung nachfassen)",
+      "definition": "src/modules/unterkunft/repository.js:863",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (belegungen[id].nachgefasstAm)",
+          "fundstelle": "src/modules/unterkunft/repository.js:873"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:283",
+        "komponente": "UnterkunftUebersicht",
+        "knopf_de": "⏰ Noch aktuell"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.uebersichtMelden (la relance ne revient qu'à la prochaine échéance, UnterkunftUebersicht.jsx:509-512)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45) + src/modules/unterkunft/repository.js:865 (seconde garde darfSchreiben(\"unterkunft\", rolle))",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:877"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_nachfass (uk-nachfass:<drole>, UNTERKUNFT_NACHFASS_EMPFAENGER l.1199)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1240"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:873",
+        "src/modules/unterkunft/repository.js:877",
+        "src/modules/unterkunft/repository.js:1240"
+      ]
+    },
+    {
+      "id": "unterkunft.mitarbeiterEntfernt",
+      "titel_de": "Bett frei — Mitarbeiter entfernt (Austritt)",
+      "definition": "src/modules/unterkunft/repository.js:910",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (belegungen du MA bornées ou retirées)",
+          "fundstelle": "src/modules/unterkunft/repository.js:939"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/stammdaten/StammdatenSchirm.jsx:528",
+        "komponente": "StammdatenSchirm (verwaltungRepository.mitarbeiterEntfernt « Austritt »)",
+        "knopf_de": null
+      },
+      "ausloeser": "geste:verwaltung.mitarbeiterEntfernt",
+      "folgende": [],
+      "profil": "verwaltung",
+      "recht": "repository.js:963 (ohneWache: [\"mitarbeiterEntfernt\"] : aucune garde unterkunft) ; appelé par src/modules/verwaltung/repository.js:1219 (et l.1098 en {nurPruefen}) sous la garde du domaine verwaltung : src/lib/roles.js:1746 (verwaltung = master, chefin, verwaltung) ; serveur : supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:941"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_belegung_beendet (uk-austritt:<maId>, l.948)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_austritt_monat_zu (ukAustrittGesperrtMelden l.72-74, appel l.955)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_haus_doppelt (l.955)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1152"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_bett_doppelt (l.955)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/bettGlocke.js:24"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:939",
+        "src/modules/unterkunft/repository.js:941",
+        "src/modules/unterkunft/repository.js:1028",
+        "src/modules/unterkunft/repository.js:1152",
+        "src/modules/unterkunft/bettGlocke.js:24"
+      ],
+      "zweifel": "Cascade d'Austritt : profil = celui du geste appelant (verwaltung) ; l'écran exact du bouton d'Austritt est dans StammdatenSchirm (l.456 contrôle, l.528 écriture), non disséqué ici."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.zahlungErfassen",
+      "titel_de": "Zahlung erfassen (ohne Fälligkeit, Hauskarte)",
+      "definition": "src/modules/unterkunft/repository.js:666",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (unterkuenfte[id].zahlungen[])",
+          "fundstelle": "src/modules/unterkunft/repository.js:703"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:402",
+        "komponente": "UnterkunftHaeuser (zahlungSpeichern)",
+        "knopf_de": "Erfassen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.zahlungLoeschen (« × » UnterkunftHaeuser.jsx:650-661)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:704"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:703",
+        "src/modules/unterkunft/repository.js:704"
+      ],
+      "zweifel": "Le même bouton « Erfassen » écrit par unterkunft.erfassen quand une échéance tient le mois (UnterkunftHaeuser.jsx:401), sinon par ce geste legacy (l.402)."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.zahlungLoeschen",
+      "titel_de": "Zahlung löschen (Hauskarte)",
+      "definition": "src/modules/unterkunft/repository.js:718",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (unterkuenfte[id].zahlungen − id)",
+          "fundstelle": "src/modules/unterkunft/repository.js:726"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:658",
+        "komponente": "UnterkunftHaeuser",
+        "knopf_de": "×"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:727"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:726",
+        "src/modules/unterkunft/repository.js:727"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftZuordnung.anlegen",
+      "titel_de": "Zuordnung anlegen",
+      "definition": "src/modules/unterkunft/repository.js:1289",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zuordnungen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1330"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:68",
+        "komponente": "UnterkunftZuordnungen",
+        "knopf_de": "Anlegen"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1226",
+          "komponente": "UnterkunftEntscheidung (zuordnungAnlegen)",
+          "knopf_de": "Zuordnung anlegen"
+        },
+        {
+          "datei": "src/lib/demoWeltRest.js:138",
+          "komponente": "Demo",
+          "knopf_de": null
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.unterkunftZuordnung.aendern (champs chiffrés UnterkunftZuordnungen.jsx:85-96)",
+        "unterkunft.unterkunftZuordnung.beenden (« ⏹ beenden » l.278)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:492 (state:unterkunft_zuordnungen → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1331"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_kapazitaet_unzureichend (pruefeKapazitaet l.1270-1275)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "uk-kap (pruefeKapazitaet l.1263/1265)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_zuordnung_geaendert « Unterkunft zugeordnet » (l.1336, UNTERKUNFT_ZUORDNUNG_EMPFAENGER l.2516)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1330",
+        "src/modules/unterkunft/repository.js:1331",
+        "src/modules/unterkunft/repository.js:1028",
+        "src/modules/unterkunft/repository.js:1251"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftZuordnung.aendern",
+      "titel_de": "Zuordnung anpassen",
+      "definition": "src/modules/unterkunft/repository.js:1343",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zuordnungen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1360"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:93",
+        "komponente": "UnterkunftZuordnungen (zahlSetzen, champs geplant/tatsächlich)",
+        "knopf_de": null
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.unterkunftZuordnung.beenden (l.278)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:492 (state:unterkunft_zuordnungen → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1361"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_kapazitaet_unzureichend (pruefeKapazitaet l.1366)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "uk-kap",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1360",
+        "src/modules/unterkunft/repository.js:1361",
+        "src/modules/unterkunft/repository.js:1028",
+        "src/modules/unterkunft/repository.js:1251"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftZuordnung.beenden",
+      "titel_de": "Zuordnung beenden",
+      "definition": "src/modules/unterkunft/repository.js:1372",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zuordnungen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1395"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:124",
+        "komponente": "UnterkunftZuordnungen",
+        "knopf_de": "⏹ beenden"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.unterkunftZuordnung.wiederOeffnen (« ↺ wieder öffnen » l.314)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:492 (state:unterkunft_zuordnungen → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1396"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_kapazitaet_unzureichend (l.1404)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "uk-kap",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+        },
+        {
+          "art": "raeumen",
+          "typ": "uk-zuordnung-angelegt / uk-zuordnung-offen (ukZieheZurueck l.1429, sous glocke:erledigt_raeumt)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1030"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_zuordnung_beendet (l.1430)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1395",
+        "src/modules/unterkunft/repository.js:1396",
+        "src/modules/unterkunft/repository.js:1028",
+        "src/modules/unterkunft/repository.js:1030",
+        "src/modules/unterkunft/repository.js:1251"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftZuordnung.wiederOeffnen",
+      "titel_de": "Zuordnung wieder öffnen",
+      "definition": "src/modules/unterkunft/repository.js:1460",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zuordnungen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1479"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:139",
+        "komponente": "UnterkunftZuordnungen",
+        "knopf_de": "↺ wieder öffnen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.unterkunftZuordnung.beenden (l.278)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:492 (state:unterkunft_zuordnungen → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1480"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_kapazitaet_unzureichend (l.1488)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "uk-kap",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_zuordnung_wieder_geoeffnet (l.1490)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1479",
+        "src/modules/unterkunft/repository.js:1480",
+        "src/modules/unterkunft/repository.js:1028",
+        "src/modules/unterkunft/repository.js:1251"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.vertragZurFiche",
+      "titel_de": "Als Vertrag übernehmen",
+      "definition": "src/modules/unterkunft/anlegenMitVertrag.js:43",
+      "schreibt": [
+        {
+          "art": "geste",
+          "ziel": "unterkunft.unterkunftVertrag.anlegen",
+          "fundstelle": "src/modules/unterkunft/anlegenMitVertrag.js:50"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:116",
+        "komponente": "UnterkunftVertraege (uebernehmen)",
+        "knopf_de": "Als Vertrag übernehmen"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:360",
+          "komponente": "UnterkunftHaeuser (après Ändern)",
+          "knopf_de": "Speichern"
+        },
+        {
+          "datei": "src/modules/unterkunft/anlegenMitVertrag.js:125",
+          "komponente": "UnterkunftHaeuser (unterkunftMitVertragAnlegen)",
+          "knopf_de": "Anlegen"
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.unterkunftVertrag.anlegen (anlegenMitVertrag.js:50, clef uk-anlage:<id>)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1547"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1546",
+        "src/modules/unterkunft/repository.js:1547"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftVertrag.anlegen",
+      "titel_de": "Vertrag anlegen",
+      "definition": "src/modules/unterkunft/repository.js:1512",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_vertraege",
+          "fundstelle": "src/modules/unterkunft/repository.js:1546"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:68",
+        "komponente": "UnterkunftVertraege",
+        "knopf_de": "Anlegen"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/anlegenMitVertrag.js:50",
+          "komponente": "vertragZurFiche",
+          "knopf_de": "Als Vertrag übernehmen"
+        },
+        {
+          "datei": "src/lib/demoWeltRest.js:143",
+          "komponente": "Demo",
+          "knopf_de": null
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.planErzeugen (« 📅 Zahlungsplan bis heute » UnterkunftVertraege.jsx:373-375)",
+        "unterkunft.kautionBuchen (KautionSchluessel sous le contrat, UnterkunftVertraege.jsx:310)",
+        "unterkunft.unterkunftVertrag.beenden (l.376)",
+        "unterkunft.stornieren (l.379)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1547"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1546",
+        "src/modules/unterkunft/repository.js:1547"
+      ],
+      "zweifel": "L'entrée attribuait 176/1330 et des cloches par homonymie ; lu : aucune cloche dans anlegen (repository.js:1512-1551)."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftVertrag.aendern",
+      "titel_de": "Vertrag ändern",
+      "definition": "src/modules/unterkunft/repository.js:1553",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_vertraege",
+          "fundstelle": "src/modules/unterkunft/repository.js:1561"
+        },
+        {
+          "art": "geste",
+          "ziel": "unterkunft.planAbgleichen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1562"
+        }
+      ],
+      "ecran": {
+        "datei": null,
+        "komponente": null,
+        "knopf_de": null
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.planAbgleichen (repository.js:1562)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:491 (state:unterkunft_zahlungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17_unterkunft_monat_garde : mois clos refusé, sous interrupteur)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1563"
+        },
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1770"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1561",
+        "src/modules/unterkunft/repository.js:1563",
+        "src/modules/unterkunft/repository.js:1769",
+        "src/modules/unterkunft/repository.js:1770"
+      ],
+      "zweifel": "Aucun appelant à l'écran (grep : seuls les bancs src/audit-kosten/*.test.js). Le crayon du contrat n'existe pas dans UnterkunftVertraege.jsx."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftVertrag.beenden",
+      "titel_de": "Vertrag beenden",
+      "definition": "src/modules/unterkunft/repository.js:1621",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_vertraege",
+          "fundstelle": "src/modules/unterkunft/repository.js:1666"
+        },
+        {
+          "art": "geste",
+          "ziel": "unterkunft.planAbgleichen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1669"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:90",
+        "komponente": "UnterkunftVertraege",
+        "knopf_de": "⏹ Vertrag beenden"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.planAbgleichen (l.1669)",
+        "unterkunft.unterkunftVertrag.wiederOeffnen (« ↺ Vertrag wieder öffnen » l.386)",
+        "unterkunft.kautionBuchen (zurück/einbehalten, KautionSchluessel.jsx:94)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:491 (state:unterkunft_zahlungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17_unterkunft_monat_garde : mois clos refusé, sous interrupteur)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1667"
+        },
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1770"
+        },
+        {
+          "art": "raeumen",
+          "typ": "uk-vertrag-offen (ukZieheZurueck l.1674)",
+          "an": [
+            "unterkunft",
+            "verwaltung"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1030"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_vertrag_beendet (l.1675)",
+          "an": [
+            "unterkunft",
+            "verwaltung"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1666",
+        "src/modules/unterkunft/repository.js:1667",
+        "src/modules/unterkunft/repository.js:1769",
+        "src/modules/unterkunft/repository.js:1770",
+        "src/modules/unterkunft/repository.js:1028",
+        "src/modules/unterkunft/repository.js:1030"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.stornieren",
+      "titel_de": "Vertrag stornieren",
+      "definition": "src/modules/unterkunft/repository.js:1684",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_vertraege",
+          "fundstelle": "src/modules/unterkunft/repository.js:1695"
+        },
+        {
+          "art": "geste",
+          "ziel": "unterkunft.planAbgleichen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1698"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:106",
+        "komponente": "UnterkunftVertraege",
+        "knopf_de": "✖ Vertrag stornieren"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.planAbgleichen (l.1698)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:491 (state:unterkunft_zahlungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17_unterkunft_monat_garde : mois clos refusé, sous interrupteur)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1696"
+        },
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1770"
+        },
+        {
+          "art": "raeumen",
+          "typ": "uk-vertrag-offen (l.1700)",
+          "an": [
+            "unterkunft",
+            "verwaltung"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1030"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_vertrag_storniert (l.1701)",
+          "an": [
+            "unterkunft",
+            "verwaltung"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1695",
+        "src/modules/unterkunft/repository.js:1696",
+        "src/modules/unterkunft/repository.js:1769",
+        "src/modules/unterkunft/repository.js:1770",
+        "src/modules/unterkunft/repository.js:1028",
+        "src/modules/unterkunft/repository.js:1030"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftVertrag.wiederOeffnen",
+      "titel_de": "Vertrag wieder öffnen",
+      "definition": "src/modules/unterkunft/repository.js:1589",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_vertraege",
+          "fundstelle": "src/modules/unterkunft/repository.js:1603"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:249",
+        "komponente": "UnterkunftVertraege",
+        "knopf_de": "↺ Vertrag wieder öffnen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.unterkunftVertrag.beenden (l.376)",
+        "unterkunft.planErzeugen (l.373)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1604"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_vertrag_wieder_geoeffnet (l.1613, glockeIdWennAn)",
+          "an": [
+            "unterkunft",
+            "verwaltung"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1603",
+        "src/modules/unterkunft/repository.js:1604",
+        "src/modules/unterkunft/repository.js:1028"
+      ],
+      "zweifel": "L'entrée listait aussi 1479/1480 (homonymie avec Zuordnung.wiederOeffnen) : écarté."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.planErzeugen",
+      "titel_de": "Zahlungsplan bis heute",
+      "definition": "src/modules/unterkunft/repository.js:1778",
+      "schreibt": [
+        {
+          "art": "geste",
+          "ziel": "unterkunft.planAbgleichen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1782"
+        },
+        {
+          "art": "geste",
+          "ziel": "unterkunft.planen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1797"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zahlungen (UNE écriture du plan)",
+          "fundstelle": "src/modules/unterkunft/planSammel.js:64"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:122",
+        "komponente": "UnterkunftVertraege",
+        "knopf_de": "📅 Zahlungsplan bis heute"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/lib/demoWeltRest.js:150",
+          "komponente": "Demo",
+          "knopf_de": null
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.erfassen (« 💶 erfassen » l.352)",
+        "unterkunft.klaerung (l.354-355)",
+        "unterkunft.unterkunftZahlung.loeschen (l.365)",
+        "unterkunft.uebersichtMelden (Miete fällig/überfällig, UnterkunftUebersicht.jsx:415-430)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:491 (state:unterkunft_zahlungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17_unterkunft_monat_garde : mois clos refusé, sous interrupteur)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1770"
+        },
+        {
+          "art": "verlauf",
+          "typ": "zahlung_geplant (deps.spur)",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/planSammel.js:66"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1769",
+        "src/modules/unterkunft/repository.js:1770",
+        "src/modules/unterkunft/repository.js:1741",
+        "src/modules/unterkunft/repository.js:1742"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.planen",
+      "titel_de": "Fälligkeit planen",
+      "definition": "src/modules/unterkunft/repository.js:1726",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zahlungen (hors plan ; dans un plan : liste en mémoire, l.1741)",
+          "fundstelle": "src/modules/unterkunft/repository.js:1741"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:122",
+        "komponente": "UnterkunftVertraege (via planErzeugen)",
+        "knopf_de": "📅 Zahlungsplan bis heute"
+      },
+      "ausloeser": "geste:unterkunft.planErzeugen",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:491 (state:unterkunft_zahlungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17_unterkunft_monat_garde : mois clos refusé, sous interrupteur)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1742"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1741",
+        "src/modules/unterkunft/repository.js:1742"
+      ],
+      "zweifel": "Appelé uniquement par planErzeugen sur l'objet brut (_zahlungenNeu.planen, repository.js:1797) dans planKontext : la branche sSet l.1741 et la trace l.1742 ne s'exécutent alors pas (écriture unique planSammel.js:64). Aucun appel direct de la porte sérialisée."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.planAbgleichen",
+      "titel_de": "Zahlungsplan abgleichen",
+      "definition": "src/modules/unterkunft/repository.js:1753",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zahlungen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1769"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:90",
+        "komponente": "UnterkunftVertraege (via Vertrag beenden / stornieren / Zahlungsplan)",
+        "knopf_de": "⏹ Vertrag beenden"
+      },
+      "ausloeser": "geste:unterkunft.unterkunftVertrag.beenden",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:491 (state:unterkunft_zahlungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17_unterkunft_monat_garde : mois clos refusé, sous interrupteur)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1770"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1769",
+        "src/modules/unterkunft/repository.js:1770"
+      ],
+      "zweifel": "Cascade de quatre gestes (Vertrag.aendern l.1562, beenden l.1669, stornieren l.1698, planErzeugen l.1782), toujours sur l'objet brut : écrit state:unterkunft_zahlungen depuis la file d'une autre clé (vertraege)."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.erfassen",
+      "titel_de": "Zahlung erfassen (Fälligkeit)",
+      "definition": "src/modules/unterkunft/repository.js:1809",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zahlungen (betragIst += betrag)",
+          "fundstelle": "src/modules/unterkunft/repository.js:1866"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:165",
+        "komponente": "UnterkunftVertraege",
+        "knopf_de": "💶 erfassen"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:171",
+          "komponente": "UnterkunftVertraege (Überzahlung bestätigt)",
+          "knopf_de": "Trotzdem erfassen"
+        },
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:392",
+          "komponente": "UnterkunftHaeuser (zahlungSpeichern)",
+          "knopf_de": "Erfassen"
+        },
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:398",
+          "komponente": "UnterkunftHaeuser",
+          "knopf_de": "Trotzdem erfassen"
+        },
+        {
+          "datei": "src/lib/demoWeltRest.js:157",
+          "komponente": "Demo",
+          "knopf_de": null
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.korrigieren (« ✎ Betrag korrigieren » l.360)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:491 (state:unterkunft_zahlungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17_unterkunft_monat_garde : mois clos refusé, sous interrupteur)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1867"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1866",
+        "src/modules/unterkunft/repository.js:1867"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.klaerung",
+      "titel_de": "In Klärung setzen / geklärt",
+      "definition": "src/modules/unterkunft/repository.js:1876",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zahlungen (status In Klärung)",
+          "fundstelle": "src/modules/unterkunft/repository.js:1881"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:185",
+        "komponente": "UnterkunftVertraege",
+        "knopf_de": "❓ klären / ✓ geklärt"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.klaerung (« ✓ geklärt » par le décideur chefin, zahlungKlaerung.js:30, 53)",
+        "unterkunft.korrigieren (l.360)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:491 (state:unterkunft_zahlungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17_unterkunft_monat_garde : mois clos refusé, sous interrupteur)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1882"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_zahlung_klaerung (zahlungKlaerung.js:47-56, sous unterkunft:zahlung_klaerung_1130)",
+          "an": [
+            "chefin"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "uk-zahlung-klaerung:<id> (« geklärt »)",
+          "an": [
+            "chefin"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1886"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1881",
+        "src/modules/unterkunft/repository.js:1882",
+        "src/modules/unterkunft/repository.js:1028",
+        "src/modules/unterkunft/repository.js:1886"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.korrigieren",
+      "titel_de": "Betrag korrigieren",
+      "definition": "src/modules/unterkunft/repository.js:1906",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zahlungen (déplacement vers le mois cible)",
+          "fundstelle": "src/modules/unterkunft/repository.js:1939"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zahlungen",
+          "fundstelle": "src/modules/unterkunft/repository.js:1942"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:226",
+        "komponente": "UnterkunftVertraege",
+        "knopf_de": "✎ Betrag korrigieren"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:491 (state:unterkunft_zahlungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17_unterkunft_monat_garde : mois clos refusé, sous interrupteur)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1943"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1939",
+        "src/modules/unterkunft/repository.js:1942",
+        "src/modules/unterkunft/repository.js:1943"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftZahlung.loeschen",
+      "titel_de": "Fälligkeit löschen",
+      "definition": "src/modules/unterkunft/repository.js:1959",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_zahlungen (− id)",
+          "fundstelle": "src/modules/unterkunft/repository.js:1965"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:238",
+        "komponente": "UnterkunftVertraege",
+        "knopf_de": "🗑 löschen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.planErzeugen (l.373 : le mois supprimé peut renaître)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:491 (state:unterkunft_zahlungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17_unterkunft_monat_garde : mois clos refusé, sous interrupteur)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:1966"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:1965",
+        "src/modules/unterkunft/repository.js:1966"
+      ],
+      "zweifel": "L'entrée lui prêtait toute la cascade de unterkunft.loeschen (276/313/315/2062, cloches) par homonymie : lu repository.js:1959-1973, seules 1965-1966."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.kautionBuchen",
+      "titel_de": "Kaution buchen",
+      "definition": "src/modules/unterkunft/kautionSchluessel.js:176",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_vertraege (vertraege[id].kautionBuchungen[])",
+          "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:77"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:40",
+        "komponente": "KautionSchluessel (dans UnterkunftVertraege.jsx:310)",
+        "knopf_de": "Buchen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "écran de paie (non lu) — proposition « Lohnabzug vorschlagen » (kautionSchluessel.js:111-115)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft) + src/modules/unterkunft/kautionSchluessel.js:72 (seconde garde darfSchreiben par rechte.drole) ; sous interrupteur unterkunft:kaution_schluessel (l.30, UnterkunftVertraege.jsx:310)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:109"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_kaution « Lohnabzug vorgeschlagen » (seulement einbehalten + lohnabzug, l.111-115)",
+          "an": [
+            "lohn"
+          ],
+          "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:83"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/kautionSchluessel.js:77",
+        "src/modules/unterkunft/kautionSchluessel.js:83",
+        "src/modules/unterkunft/kautionSchluessel.js:109"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.schluesselAusgeben",
+      "titel_de": "Schlüssel ausgeben",
+      "definition": "src/modules/unterkunft/kautionSchluessel.js:177",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_vertraege (vertraege[id].schluessel[])",
+          "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:77"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:42",
+        "komponente": "KautionSchluessel",
+        "knopf_de": "Ausgeben"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.schluesselZurueck (« ↩ zurück » KautionSchluessel.jsx:69)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft) + kautionSchluessel.js:72",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:133"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/kautionSchluessel.js:77",
+        "src/modules/unterkunft/kautionSchluessel.js:133"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.schluesselZurueck",
+      "titel_de": "Schlüssel zurück",
+      "definition": "src/modules/unterkunft/kautionSchluessel.js:178",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_vertraege (schluessel[id].zurueckAm)",
+          "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:77"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:69",
+        "komponente": "KautionSchluessel",
+        "knopf_de": "↩ zurück"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft) + kautionSchluessel.js:72",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:149"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/kautionSchluessel.js:77",
+        "src/modules/unterkunft/kautionSchluessel.js:149"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.protokollAnlegen",
+      "titel_de": "Protokoll speichern (Einzug / Auszug)",
+      "definition": "src/modules/unterkunft/kautionSchluessel.js:179",
+      "schreibt": [
+        {
+          "art": "datei",
+          "ziel": "Fotos du protocole (saveFile, id ukprot-…)",
+          "fundstelle": "src/modules/unterkunft/components/KautionSchluessel.jsx:45"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_vertraege (vertraege[id].protokolle[])",
+          "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:77"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:46",
+        "komponente": "KautionSchluessel (protokollSenden)",
+        "knopf_de": "Speichern"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:490 (state:unterkunft_vertraege → unterkunft) + kautionSchluessel.js:72",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/kautionSchluessel.js:165"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/components/KautionSchluessel.jsx:45",
+        "src/modules/unterkunft/kautionSchluessel.js:77",
+        "src/modules/unterkunft/kautionSchluessel.js:165"
+      ],
+      "zweifel": "Les photos sont écrites (saveFile, hors porte sérialisée) AVANT le contrôle de droit de protokollAnlegen : un refus laisse des fichiers orphelins."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.kandidatHinzufuegen",
+      "titel_de": "Kandidat eintragen",
+      "definition": "src/modules/unterkunft/repository.js:2099",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_entscheidungen (kandidaten[], via entscheidungSchreiben l.2136)",
+          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1237",
+        "komponente": "UnterkunftEntscheidung",
+        "knopf_de": "Kandidat eintragen"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:179",
+          "komponente": "UnterkunftWaechter (pruefungAbgleichen)",
+          "knopf_de": null
+        },
+        {
+          "datei": "src/lib/demo/unterkunftPruefung.demodata.js:177",
+          "komponente": "Demo",
+          "knopf_de": null
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.entscheidungFesthalten (« Entscheidung festhalten » l.939)",
+        "unterkunft.kandidatEntfernen (l.920)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:488 (state:unterkunft_entscheidungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17 mois clos)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2137"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2062",
+        "src/modules/unterkunft/repository.js:2137"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.kandidatEntfernen",
+      "titel_de": "Kandidat entfernen",
+      "definition": "src/modules/unterkunft/repository.js:2146",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_entscheidungen (kandidaten[id].entfernt)",
+          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1247",
+        "komponente": "UnterkunftEntscheidung",
+        "knopf_de": "Kandidat entfernen"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:188",
+          "komponente": "UnterkunftWaechter (pruefungAbgleichen)",
+          "knopf_de": null
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:488 (state:unterkunft_entscheidungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17 mois clos)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2158"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2062",
+        "src/modules/unterkunft/repository.js:2158"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.entscheidungFesthalten",
+      "titel_de": "Entscheidung festhalten",
+      "definition": "src/modules/unterkunft/repository.js:2221",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_entscheidungen (entscheidungen[], l.2317)",
+          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1182",
+        "komponente": "UnterkunftEntscheidung (festhalten)",
+        "knopf_de": "Entscheidung festhalten"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/planBedarf.js:139",
+          "komponente": "PlanEdit (App.jsx:10906 via bedarfMelden)",
+          "knopf_de": "🔍 (Unterkunft suchen lassen)"
+        },
+        {
+          "datei": "src/lib/demo/unterkunftPruefung.demodata.js:155",
+          "komponente": "Demo",
+          "knopf_de": null
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.schrittSetzen (« Nächster Schritt » l.943)",
+        "unterkunft.unterkunftZuordnung.anlegen (« Zuordnung anlegen » l.960)",
+        "unterkunft.entscheidungZuruecknehmen (« Zurücknehmen » l.969)",
+        "unterkunft.freigabeMelden (dossier freigegeben → cloche au MA, UnterkunftWaechter.jsx:282-297)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:488 (state:unterkunft_entscheidungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17 mois clos)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2318"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_entscheidung (uk-entscheidung:<id>:<drole>, meldeAlle l.2324, UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER l.2050)",
+          "an": [
+            "unterkunft",
+            "verwaltung",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1026"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2062",
+        "src/modules/unterkunft/repository.js:2318",
+        "src/modules/unterkunft/repository.js:1026"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.schrittSetzen",
+      "titel_de": "Nächster Schritt / Schritt zurück",
+      "definition": "src/modules/unterkunft/repository.js:2197",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_entscheidungen (schritt, schritte[])",
+          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1257",
+        "komponente": "UnterkunftEntscheidung (schritt)",
+        "knopf_de": "Nächster Schritt: … / Schritt zurück: …"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.rueckblickSetzen (après « beendet », repository.js:2176 ; bouton l.899)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:488 (state:unterkunft_entscheidungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17 mois clos)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2213"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2062",
+        "src/modules/unterkunft/repository.js:2213"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.rueckblickSetzen",
+      "titel_de": "Rückblick speichern",
+      "definition": "src/modules/unterkunft/repository.js:2170",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_entscheidungen (rueckblick)",
+          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1269",
+        "komponente": "UnterkunftEntscheidung",
+        "knopf_de": "Rückblick speichern"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:488 (state:unterkunft_entscheidungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17 mois clos)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2185"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2062",
+        "src/modules/unterkunft/repository.js:2185"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.entscheidungZuruecknehmen",
+      "titel_de": "Entscheidung zurücknehmen",
+      "definition": "src/modules/unterkunft/repository.js:2336",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_entscheidungen (zurueckgenommen)",
+          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1281",
+        "komponente": "UnterkunftEntscheidung",
+        "knopf_de": "Zurücknehmen"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/elPrime.js:215",
+          "komponente": "PlanEdit (elMarkeSchalten, App.jsx:10850)",
+          "knopf_de": "Abwählen und Dossier schließen"
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.entscheidungFesthalten (« Erst zurücknehmen, dann neu entscheiden », repository.js:2238)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:488 (state:unterkunft_entscheidungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17 mois clos)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2355"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_entscheidung « zurückgenommen » (meldeAlle l.2359)",
+          "an": [
+            "unterkunft",
+            "verwaltung",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1026"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2062",
+        "src/modules/unterkunft/repository.js:2355",
+        "src/modules/unterkunft/repository.js:1026"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftElMarke.setzen",
+      "titel_de": "Unterkunft nötig (EL-Marke setzen / entfernen)",
+      "definition": "src/modules/unterkunft/elMarke.js:77",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft:elmarke",
+          "fundstelle": "src/modules/unterkunft/elMarke.js:99"
+        }
+      ],
+      "ecran": {
+        "datei": "src/legacy/App.jsx:10850",
+        "komponente": "PlanEdit (case 🏠 du Wochenplan)",
+        "knopf_de": "Unterkunft nötig — die Einsatzleitung entscheidet"
+      },
+      "ausloeser": "geste:unterkunft.elMarkeSchalten",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:189 (state:unterkunft:elmarke → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/elMarke.js:100"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/elMarke.js:99",
+        "src/modules/unterkunft/elMarke.js:100"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.elMarkeSchalten",
+      "titel_de": "Unterkunft nötig (Kästchen im Wochenplan)",
+      "definition": "src/modules/unterkunft/elPrime.js:180",
+      "schreibt": [
+        {
+          "art": "geste",
+          "ziel": "unterkunft.unterkunftElMarke.setzen",
+          "fundstelle": "src/modules/unterkunft/elPrime.js:192"
+        },
+        {
+          "art": "geste",
+          "ziel": "unterkunft.entscheidungFesthalten",
+          "fundstelle": "src/modules/unterkunft/elPrime.js:194 → planBedarf.js:139"
+        },
+        {
+          "art": "geste",
+          "ziel": "unterkunft.unterkunftElMarke.setzen",
+          "fundstelle": "src/modules/unterkunft/elPrime.js:212"
+        },
+        {
+          "art": "geste",
+          "ziel": "unterkunft.entscheidungZuruecknehmen",
+          "fundstelle": "src/modules/unterkunft/elPrime.js:215"
+        }
+      ],
+      "ecran": {
+        "datei": "src/legacy/App.jsx:10850",
+        "komponente": "PlanEdit",
+        "knopf_de": "Unterkunft nötig — die Einsatzleitung entscheidet"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.entscheidungFesthalten (cocher pose le dossier A15, elPrime.js:193-194)",
+        "unterkunft.entscheidungZuruecknehmen (décocher, elPrime.js:214-216)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:189 (state:unterkunft:elmarke → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:488 (state:unterkunft_entscheidungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17 mois clos)",
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "unterkunft_abgewaehlt (uk-abwahl:<id>, UK_ABWAHL_LESER elPrime.js:50, appel l.218)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/elPrime.js:152"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/elPrime.js:152",
+        "src/modules/unterkunft/elMarke.js:99",
+        "src/modules/unterkunft/elMarke.js:100",
+        "src/modules/unterkunft/repository.js:2062",
+        "src/modules/unterkunft/repository.js:2318",
+        "src/modules/unterkunft/repository.js:2355",
+        "src/modules/unterkunft/repository.js:1026"
+      ],
+      "zweifel": "Le clic vient de l'Einsatzleitung dans le Wochenplan (elMarke.js:2-8) ; profil mis à « unterkunft » par la règle du domaine, l'acteur métier réel est l'einsatzleiter (dans peutAussi)."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.sucheBeauftragen",
+      "titel_de": "Unterkunft suchen lassen",
+      "definition": "src/modules/unterkunft/planBedarf.js:133",
+      "schreibt": [
+        {
+          "art": "geste",
+          "ziel": "unterkunft.entscheidungFesthalten",
+          "fundstelle": "src/modules/unterkunft/planBedarf.js:139"
+        },
+        {
+          "art": "geste",
+          "ziel": "unterkunft.entscheidungFesthalten",
+          "fundstelle": "src/modules/unterkunft/planBedarf.js:243"
+        }
+      ],
+      "ecran": {
+        "datei": "src/legacy/App.jsx:10906",
+        "komponente": "PlanEdit (Kasten « Unterkunft fehlt »)",
+        "knopf_de": "🔍 (Unterkunft suchen lassen)"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.entscheidungFesthalten (planBedarf.js:139 ; sous unterkunft:plan_kreis_1208 l.243)"
+      ],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:488 (state:unterkunft_entscheidungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17 mois clos)",
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "unterkunft_entscheidung (via entscheidungFesthalten)",
+          "an": [
+            "unterkunft",
+            "verwaltung",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1026"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2062",
+        "src/modules/unterkunft/repository.js:2318",
+        "src/modules/unterkunft/repository.js:1026"
+      ],
+      "zweifel": "Même remarque que elMarkeSchalten : bouton du Wochenplan, acteur réel einsatzleiter/plan."
+    },
+    {
+      "id": "unterkunft.problemMelden",
+      "titel_de": "Problem in der Unterkunft melden",
+      "definition": "src/modules/unterkunft/repository.js:2573",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_probleme (probleme[] + cas « offen », sous unterkunft:meldung_status, ukFallAnlegen l.2692)",
+          "fundstelle": "src/modules/unterkunft/repository.js:2700"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/ma-profil/ProfilMaquette.jsx:414",
+        "komponente": "ProfilMaquette (Meine Unterkunft)",
+        "knopf_de": "Melden"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/legacy/App.jsx:20125",
+          "komponente": "MaUnterkunftPanel",
+          "knopf_de": "⚠ Problem melden"
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.problemUebernehmen (UkProbleme.jsx:63)",
+        "unterkunft.problemErledigen (UkProbleme.jsx:64)"
+      ],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/roles.js:780-783 (maAnsichtSchreibrecht : refus en vue empruntée, repository.js:2580-2581) ; torWache absente (fonction libre, et src/lib/torwache.js:77 se tait pour « mitarbeiter ») ; serveur : supabase/migrations/20261113432590_m1_unterkunft_probleme_fall.sql:121 (state:unterkunft_probleme → unterkunft) + supabase/migrations/20261113432590_m1_unterkunft_probleme_fall.sql:113-116 (app_state_ma_schreibregel : le MA n'ajoute que SES cas, status offen) + src/lib/roles.js:1748 (SCHREIB_BEREICHE.meldungen = tous les profils : les cloches)",
+      "peutAussi": [],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2584"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_problem (uk-problem:<id>:<drole> ; sans dossier : anti-doublon ukProblemGlockeSchonDa l.2564)",
+          "an": [
+            "unterkunft",
+            "verwaltung",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2584",
+        "src/modules/unterkunft/repository.js:2700",
+        "src/modules/unterkunft/repository.js:1028"
+      ],
+      "zweifel": "Sans l'interrupteur unterkunft:meldung_status (problemFall.js:8-10), rien n'est écrit sur state:unterkunft_probleme : seule la trace et les cloches partent."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.problemUebernehmen",
+      "titel_de": "Problem übernehmen (in Bearbeitung)",
+      "definition": "src/modules/unterkunft/repository.js:2654",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_probleme (status in_bearbeitung)",
+          "fundstelle": "src/modules/unterkunft/repository.js:2663"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UkProbleme.jsx:40",
+        "komponente": "UkProbleme",
+        "knopf_de": "▶ Übernehmen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "unterkunft.problemErledigen (UkProbleme.jsx:64)"
+      ],
+      "recht": "src/modules/unterkunft/repository.js:2655 (darfSchreiben(\"unterkunft\", drole)) + src/lib/roles.js:1310 + supabase/migrations/20261113432590_m1_unterkunft_probleme_fall.sql:121 (state:unterkunft_probleme → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2664"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_problem_status (uk-problem-status:<id>:in_bearbeitung, l.2666)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2663",
+        "src/modules/unterkunft/repository.js:2664",
+        "src/modules/unterkunft/repository.js:1028"
+      ],
+      "zweifel": "Fonction libre hors porte sérialisée (pas de torWache, pas de file) : lecture-écriture non sérialisée de state:unterkunft_probleme."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.problemErledigen",
+      "titel_de": "Problem erledigt (mit Antwort)",
+      "definition": "src/modules/unterkunft/repository.js:2673",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_probleme (status erledigt, antwort)",
+          "fundstelle": "src/modules/unterkunft/repository.js:2682"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UkProbleme.jsx:30",
+        "komponente": "UkProbleme",
+        "knopf_de": "✓ Erledigt"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/modules/unterkunft/repository.js:2674 (darfSchreiben(\"unterkunft\", drole)) + src/lib/roles.js:1310 + supabase/migrations/20261113432590_m1_unterkunft_probleme_fall.sql:121 (state:unterkunft_probleme → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2683"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_problem_erledigt (uk-problem-antwort:<id>, l.2685)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "unterkunft_problem (zurueckziehenAlle, UNTERKUNFT_PROBLEM_EMPFAENGER l.2502)",
+          "an": [
+            "unterkunft",
+            "verwaltung",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/repository.js:2687"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2682",
+        "src/modules/unterkunft/repository.js:2683",
+        "src/modules/unterkunft/repository.js:2687",
+        "src/modules/unterkunft/repository.js:1028"
+      ],
+      "zweifel": "Hors porte sérialisée, comme Übernehmen."
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.unterkunftRegeln.setzen",
+      "titel_de": "Regeln speichern",
+      "definition": "src/modules/unterkunft/repository.js:1993",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_regeln",
+          "fundstelle": "src/modules/unterkunft/repository.js:2008"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:256",
+        "komponente": "UnterkunftVertraege (regelnSpeichern)",
+        "knopf_de": "Speichern"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:489 (state:unterkunft_regeln → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2009"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2008",
+        "src/modules/unterkunft/repository.js:2009"
+      ]
+    },
+    {
+      "profil": "unterkunft",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung"
+      ],
+      "id": "unterkunft.parameterSetzen",
+      "titel_de": "Parameter speichern / Von JOSAN bestätigen",
+      "definition": "src/modules/unterkunft/repository.js:2404",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft_entscheidung_regeln",
+          "fundstelle": "src/modules/unterkunft/repository.js:2474"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx:59",
+        "komponente": "UnterkunftParameterEditor (dans UnterkunftEntscheidung.jsx:1395)",
+        "knopf_de": "Parameter speichern"
+      },
+      "ecrans_weitere": [
+        {
+          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1059",
+          "komponente": "UnterkunftEntscheidung (bestaetigen)",
+          "knopf_de": "Von JOSAN bestätigen"
+        }
+      ],
+      "ausloeser": "klick",
+      "folgende": [],
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:487 (state:unterkunft_entscheidung_regeln → unterkunft)",
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "logEreignis",
+          "an": [],
+          "fundstelle": "src/modules/unterkunft/repository.js:2475"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2474",
+        "src/modules/unterkunft/repository.js:2475"
+      ]
+    },
+    {
+      "id": "unterkunft.pruefungAbgleichen",
+      "titel_de": "Unterkunft prüfen (automatische Prüfung)",
+      "definition": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:116",
+      "schreibt": [
+        {
+          "art": "geste",
+          "ziel": "unterkunft.kandidatHinzufuegen",
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:179"
+        },
+        {
+          "art": "geste",
+          "ziel": "unterkunft.kandidatEntfernen",
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:188"
+        }
+      ],
+      "ecran": {
+        "datei": "src/legacy/App.jsx:5571",
+        "komponente": "UnterkunftWaechter",
+        "knopf_de": null
+      },
+      "ausloeser": "zeitplan:UnterkunftWaechter.jsx:116 (useEffect à chaque nouvelle lecture, monté App.jsx:5571)",
+      "folgende": [
+        "unterkunft.entscheidungFesthalten (le candidat apparaît dans l'onglet Entscheidung)"
+      ],
+      "profil": "system",
+      "recht": "src/lib/waechterGate.js:27-29 (monté seulement si darfSchreiben(\"unterkunft\")) + UnterkunftWaechter.jsx:170 (torWache(\"unterkunft\").still) + src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:488 (state:unterkunft_entscheidungen → unterkunft) + supabase/migrations/20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql:109-112 (trigger trg_17 mois clos)",
+      "peutAussi": [],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "unterkunft_pruefung_kandidat (uk-pruefung:…)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:209"
+        },
+        {
+          "art": "raeumen",
+          "typ": "uk-pruefung:",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:214"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:209",
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:214",
+        "src/modules/unterkunft/repository.js:2062",
+        "src/modules/unterkunft/repository.js:2137",
+        "src/modules/unterkunft/repository.js:2158"
+      ]
+    },
+    {
+      "id": "unterkunft.leerstandBedarfMelden",
+      "titel_de": "Leerstand / Unterkunft-Bedarf melden",
+      "definition": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:232",
+      "schreibt": [],
+      "ecran": {
+        "datei": "src/legacy/App.jsx:5571",
+        "komponente": "UnterkunftWaechter",
+        "knopf_de": null
+      },
+      "ausloeser": "zeitplan:UnterkunftWaechter.jsx:232 (useEffect ; se tait si le serveur mène : serverFuehrt l.242/252)",
+      "folgende": [
+        "unterkunft.unterkunftZuordnen (Bedarf → « Zuweisen », UnterkunftBedarf.jsx:126)"
+      ],
+      "profil": "system",
+      "recht": "src/lib/waechterGate.js:27-29 + src/lib/roles.js:1748 (SCHREIB_BEREICHE.meldungen = tous les profils : les cloches)",
+      "peutAussi": [],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "unterkunft_leerstand (UK_LEERSTAND_LESER glocken.js:39)",
+          "an": [
+            "unterkunft",
+            "verwaltung"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:246"
+        },
+        {
+          "art": "raeumen",
+          "typ": "uk-leerstand",
+          "an": [
+            "unterkunft",
+            "verwaltung"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:247"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_bedarf (UK_BEDARF_LESER glocken.js:38)",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:258"
+        },
+        {
+          "art": "raeumen",
+          "typ": "uk-bedarf",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:259"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:246",
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:247",
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:258",
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:259"
+      ]
+    },
+    {
+      "id": "unterkunft.freigabeMelden",
+      "titel_de": "Unterkunft freigegeben (Hinweis an den Mitarbeiter)",
+      "definition": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:282",
+      "schreibt": [],
+      "ecran": {
+        "datei": "src/legacy/App.jsx:5571",
+        "komponente": "UnterkunftWaechter",
+        "knopf_de": null
+      },
+      "ausloeser": "zeitplan:UnterkunftWaechter.jsx:282 (useEffect sur les Entscheidungen)",
+      "folgende": [],
+      "profil": "system",
+      "recht": "src/lib/waechterGate.js:27-29 + src/lib/roles.js:1748 (SCHREIB_BEREICHE.meldungen = tous les profils : les cloches)",
+      "peutAussi": [],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "freigabe (planFreigabe.js:244, an ma:<maId>)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:292"
+        },
+        {
+          "art": "raeumen",
+          "typ": "UK_FREIGABE_PRAEFIX",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftWaechter.jsx:293"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:292",
+        "src/modules/unterkunft/components/UnterkunftWaechter.jsx:293"
+      ]
+    },
+    {
+      "id": "unterkunft.uebersichtMelden",
+      "titel_de": "Miete fällig / Vertrag läuft ab / Kapazität / Noch aktuell?",
+      "definition": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:407",
+      "schreibt": [],
+      "ecran": {
+        "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:513",
+        "komponente": "UnterkunftUebersicht",
+        "knopf_de": null
+      },
+      "ausloeser": "zeitplan:UnterkunftUebersicht.jsx:513 (UEBERSICHT_TOR, à chaque rendu de l'Übersicht chargée)",
+      "folgende": [
+        "unterkunft.nachfassBestaetigen (« ⏰ Noch aktuell » l.808)",
+        "unterkunft.erfassen (Miete fällig)"
+      ],
+      "profil": "system",
+      "recht": "src/lib/roles.js:1748 (SCHREIB_BEREICHE.meldungen = tous les profils : les cloches) (l'écran ne s'ouvre qu'aux profils DISPO_ALLOW, roles.js:289/339 ; aucune garde d'écriture propre)",
+      "peutAussi": [],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "unterkunft_zahlung_faellig/ueberfaellig (l.421-430, UNTERKUNFT_ZAHLUNG_EMPFAENGER repository.js:2508) + unterkunft_vertrag_ablauf/kuendigungsfrist (l.432-457, VERTRAG_EMPFAENGER l.2517)",
+          "an": [
+            "unterkunft",
+            "verwaltung"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:514"
+        },
+        {
+          "art": "glocke",
+          "typ": "unterkunft_nachfass (nachfassGlocken repository.js:1213, NACHFASS_EMPFAENGER l.1199)",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:515"
+        },
+        {
+          "art": "raeumen",
+          "typ": "uk-zahlung:",
+          "an": [
+            "unterkunft",
+            "verwaltung"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:519"
+        },
+        {
+          "art": "raeumen",
+          "typ": "uk-vertrag:",
+          "an": [
+            "unterkunft",
+            "verwaltung"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:521"
+        },
+        {
+          "art": "raeumen",
+          "typ": "uk-kap:",
+          "an": [
+            "unterkunft",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:525"
+        },
+        {
+          "art": "raeumen",
+          "typ": "uk-nachfass:",
+          "an": [
+            "unterkunft"
+          ],
+          "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:529"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:514",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:515",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:519",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:521",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:525",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:529"
+      ],
+      "zweifel": "Sentinelle d'écran : elle sonne et balaie pour quiconque ouvre l'Übersicht (y compris un profil sans droit d'écriture unterkunft)."
+    },
+    {
+      "id": "unterkunft.demoSeeden",
+      "titel_de": "Demo-Unterkünfte anlegen",
+      "definition": "src/modules/unterkunft/repository.js:972",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:unterkunft (deux maisons de démonstration)",
+          "fundstelle": "src/modules/unterkunft/repository.js:975"
+        }
+      ],
+      "ecran": {
+        "datei": "src/legacy/App.jsx:1477",
+        "komponente": "App (démarrage en démo)",
+        "knopf_de": null
+      },
+      "ausloeser": "start",
+      "folgende": [],
+      "profil": "system",
+      "recht": "aucune garde : sSet direct (repository.js:975), hors porte sérialisée ; serveur supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45)",
+      "peutAussi": [],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:975"
+      ],
+      "zweifel": "Aussi appelé App.jsx:3013. Le contenu de démo nomme des personnes fictives (non reproduites ici)."
+    }
+  ],
+  "ablaeufe": [
+    {
+      "id": "unterkunft.ablauf.haus",
+      "titre_de": "Unterkunft anlegen, ändern, löschen",
+      "profil": "unterkunft",
+      "schritte": [
+        {
+          "geste": "unterkunft.unterkunftMitVertragAnlegen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftHaeuser",
+          "teile": [
+            [
+              "unterkunft.unterkunft.anlegen"
+            ],
+            [
+              "unterkunft.vertragZurFiche",
+              "unterkunft.unterkunftVertrag.anlegen"
+            ]
+          ]
+        },
+        {
+          "geste": "unterkunft.unterkunft.aendern",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftHaeuser",
+          "teile": [
+            [
+              "unterkunft.vertragZurFiche"
+            ]
+          ]
+        },
+        {
+          "geste": "unterkunft.unterkunft.loeschen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftHaeuser"
+        }
+      ],
+      "weiter": [
+        "unterkunft.ablauf.vertragZahlung",
+        "unterkunft.ablauf.zuordnung",
+        "unterkunft.ablauf.belegung"
+      ]
+    },
+    {
+      "id": "unterkunft.ablauf.vertragZahlung",
+      "titre_de": "Vertrag → Zahlungsplan → Zahlung → Klärung → Ende",
+      "profil": "unterkunft",
+      "schritte": [
+        {
+          "geste": "unterkunft.vertragZurFiche",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftVertraege"
+        },
+        {
+          "geste": "unterkunft.unterkunftVertrag.anlegen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftVertraege"
+        },
+        {
+          "geste": "unterkunft.planErzeugen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftVertraege",
+          "teile": [
+            [
+              "unterkunft.planAbgleichen"
+            ],
+            [
+              "unterkunft.planen"
+            ]
+          ]
+        },
+        {
+          "geste": "unterkunft.erfassen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftVertraege / UnterkunftHaeuser",
+          "teile": [
+            [
+              "unterkunft.erfassen"
+            ],
+            [
+              "unterkunft.zahlungErfassen",
+              "unterkunft.zahlungLoeschen"
+            ]
+          ]
+        },
+        {
+          "geste": "unterkunft.klaerung",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftVertraege"
+        },
+        {
+          "geste": "unterkunft.korrigieren",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftVertraege"
+        },
+        {
+          "geste": "unterkunft.unterkunftZahlung.loeschen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftVertraege"
+        },
+        {
+          "geste": "unterkunft.unterkunftVertrag.aendern",
+          "profil": "unterkunft",
+          "ecran": "(aucun écran)",
+          "teile": [
+            [
+              "unterkunft.planAbgleichen"
+            ]
+          ]
+        },
+        {
+          "geste": "unterkunft.unterkunftVertrag.beenden",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftVertraege",
+          "teile": [
+            [
+              "unterkunft.unterkunftVertrag.beenden",
+              "unterkunft.planAbgleichen",
+              "unterkunft.unterkunftVertrag.wiederOeffnen"
+            ],
+            [
+              "unterkunft.stornieren",
+              "unterkunft.planAbgleichen"
+            ]
+          ]
+        }
+      ],
+      "weiter": [
+        "unterkunft.ablauf.kautionSchluessel",
+        "unterkunft.ablauf.waechter"
+      ]
+    },
+    {
+      "id": "unterkunft.ablauf.kautionSchluessel",
+      "titre_de": "Kaution, Schlüssel, Protokoll",
+      "profil": "unterkunft",
+      "schritte": [
+        {
+          "geste": "unterkunft.kautionBuchen",
+          "profil": "unterkunft",
+          "ecran": "KautionSchluessel"
+        },
+        {
+          "geste": "unterkunft.schluesselAusgeben",
+          "profil": "unterkunft",
+          "ecran": "KautionSchluessel"
+        },
+        {
+          "geste": "unterkunft.protokollAnlegen",
+          "profil": "unterkunft",
+          "ecran": "KautionSchluessel"
+        },
+        {
+          "geste": "unterkunft.schluesselZurueck",
+          "profil": "unterkunft",
+          "ecran": "KautionSchluessel"
+        },
+        {
+          "geste": "unterkunft.kautionBuchen",
+          "profil": "unterkunft",
+          "ecran": "KautionSchluessel"
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "unterkunft.ablauf.zuordnung",
+      "titre_de": "Zuordnung Baustelle ↔ Unterkunft",
+      "profil": "unterkunft",
+      "schritte": [
+        {
+          "geste": "unterkunft.unterkunftZuordnung.anlegen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftZuordnungen"
+        },
+        {
+          "geste": "unterkunft.unterkunftZuordnung.aendern",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftZuordnungen"
+        },
+        {
+          "geste": "unterkunft.unterkunftZuordnung.beenden",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftZuordnungen"
+        },
+        {
+          "geste": "unterkunft.unterkunftZuordnung.wiederOeffnen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftZuordnungen"
+        }
+      ],
+      "weiter": [
+        "unterkunft.ablauf.waechter"
+      ]
+    },
+    {
+      "id": "unterkunft.ablauf.belegung",
+      "titre_de": "Einquartieren → Periode → Noch aktuell → Auszug",
+      "profil": "unterkunft",
+      "schritte": [
+        {
+          "geste": "unterkunft.unterkunftZuordnen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftHaeuser / UnterkunftBedarf / HausZuordnen"
+        },
+        {
+          "geste": "unterkunft.belegen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftHaeuser"
+        },
+        {
+          "geste": "unterkunft.belegungAendern",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftHaeuser",
+          "teile": [
+            [
+              "unterkunft.belegungAendern"
+            ],
+            [
+              "unterkunft.tagSetzen"
+            ]
+          ]
+        },
+        {
+          "geste": "unterkunft.nachfassBestaetigen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftUebersicht",
+          "frist": "168 h depuis la dernière relance (NACHFASS_STUNDEN, src/modules/unterkunft/logic.js:358 ; repository.js:879)"
+        },
+        {
+          "geste": "unterkunft.freigeben",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftHaeuser",
+          "teile": [
+            [
+              "unterkunft.freigeben",
+              "unterkunft.belegungWiederOeffnen"
+            ],
+            [
+              "unterkunft.aufenthaltEntfernen"
+            ]
+          ]
+        }
+      ],
+      "weiter": [
+        "unterkunft.ablauf.kautionSchluessel",
+        "unterkunft.ablauf.problemMa"
+      ]
+    },
+    {
+      "id": "unterkunft.ablauf.wochenplanBedarf",
+      "titre_de": "Unterkunft nötig / suchen lassen (Wochenplan)",
+      "profil": "unterkunft",
+      "schritte": [
+        {
+          "geste": "unterkunft.elMarkeSchalten",
+          "profil": "unterkunft",
+          "ecran": "PlanEdit",
+          "teile": [
+            [
+              "unterkunft.unterkunftElMarke.setzen",
+              "unterkunft.entscheidungFesthalten"
+            ],
+            [
+              "unterkunft.unterkunftElMarke.setzen",
+              "unterkunft.entscheidungZuruecknehmen"
+            ]
+          ]
+        },
+        {
+          "geste": "unterkunft.sucheBeauftragen",
+          "profil": "unterkunft",
+          "ecran": "PlanEdit"
+        }
+      ],
+      "weiter": [
+        "unterkunft.ablauf.entscheidung"
+      ]
+    },
+    {
+      "id": "unterkunft.ablauf.entscheidung",
+      "titre_de": "Kandidat → Entscheidung → Schritte → Zuordnung → Rückblick",
+      "profil": "unterkunft",
+      "schritte": [
+        {
+          "geste": "unterkunft.kandidatHinzufuegen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftEntscheidung",
+          "teile": [
+            [
+              "unterkunft.kandidatHinzufuegen"
+            ],
+            [
+              "unterkunft.kandidatEntfernen"
+            ]
+          ]
+        },
+        {
+          "geste": "unterkunft.entscheidungFesthalten",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftEntscheidung",
+          "teile": [
+            [
+              "unterkunft.unterkunft.anlegen",
+              "unterkunft.entscheidungFesthalten"
+            ]
+          ]
+        },
+        {
+          "geste": "unterkunft.schrittSetzen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftEntscheidung"
+        },
+        {
+          "geste": "unterkunft.unterkunftZuordnung.anlegen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftEntscheidung"
+        },
+        {
+          "geste": "unterkunft.rueckblickSetzen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftEntscheidung",
+          "teile": [
+            [
+              "unterkunft.rueckblickSetzen"
+            ],
+            [
+              "unterkunft.entscheidungZuruecknehmen"
+            ]
+          ]
+        }
+      ],
+      "weiter": [
+        "unterkunft.ablauf.belegung",
+        "unterkunft.ablauf.waechter"
+      ]
+    },
+    {
+      "id": "unterkunft.ablauf.problemMa",
+      "titre_de": "Problem melden (Mitarbeiter)",
+      "profil": "mitarbeiter",
+      "schritte": [
+        {
+          "geste": "unterkunft.problemMelden",
+          "profil": "mitarbeiter",
+          "ecran": "ProfilMaquette / MaUnterkunftPanel"
+        }
+      ],
+      "weiter": [
+        "unterkunft.ablauf.problemBuero"
+      ]
+    },
+    {
+      "id": "unterkunft.ablauf.problemBuero",
+      "titre_de": "Problem übernehmen → erledigt",
+      "profil": "unterkunft",
+      "schritte": [
+        {
+          "geste": "unterkunft.problemUebernehmen",
+          "profil": "unterkunft",
+          "ecran": "UkProbleme"
+        },
+        {
+          "geste": "unterkunft.problemErledigen",
+          "profil": "unterkunft",
+          "ecran": "UkProbleme"
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "unterkunft.ablauf.austritt",
+      "titre_de": "Austritt eines Mitarbeiters (Kaskade)",
+      "profil": "verwaltung",
+      "schritte": [
+        {
+          "geste": "unterkunft.mitarbeiterEntfernt",
+          "profil": "verwaltung",
+          "ecran": "StammdatenSchirm"
+        }
+      ],
+      "weiter": [
+        "unterkunft.ablauf.belegung"
+      ]
+    },
+    {
+      "id": "unterkunft.ablauf.waechter",
+      "titre_de": "Wächter und Sentinelle der Unterkunft",
+      "profil": "system",
+      "schritte": [
+        {
+          "geste": "unterkunft.pruefungAbgleichen",
+          "profil": "system",
+          "ecran": "UnterkunftWaechter",
+          "teile": [
+            [
+              "unterkunft.kandidatHinzufuegen"
+            ],
+            [
+              "unterkunft.kandidatEntfernen"
+            ]
+          ]
+        },
+        {
+          "geste": "unterkunft.leerstandBedarfMelden",
+          "profil": "system",
+          "ecran": "UnterkunftWaechter"
+        },
+        {
+          "geste": "unterkunft.freigabeMelden",
+          "profil": "system",
+          "ecran": "UnterkunftWaechter"
+        },
+        {
+          "geste": "unterkunft.uebersichtMelden",
+          "profil": "system",
+          "ecran": "UnterkunftUebersicht",
+          "frist": "relance « Noch aktuell? » après 168 h (logic.js:358, nachfassGlocken repository.js:1213-1233)"
+        }
+      ],
+      "weiter": [
+        "unterkunft.ablauf.entscheidung",
+        "unterkunft.ablauf.belegung",
+        "unterkunft.ablauf.vertragZahlung"
+      ]
+    },
+    {
+      "id": "unterkunft.ablauf.demo",
+      "titre_de": "Demo-Start",
+      "profil": "system",
+      "schritte": [
+        {
+          "geste": "unterkunft.demoSeeden",
+          "profil": "system",
+          "ecran": "App"
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "unterkunft.ablauf.einstellungen",
+      "titre_de": "Einstellungen (Regeln, Entscheidungs-Parameter)",
+      "profil": "unterkunft",
+      "schritte": [
+        {
+          "geste": "unterkunft.unterkunftRegeln.setzen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftVertraege"
+        },
+        {
+          "geste": "unterkunft.parameterSetzen",
+          "profil": "unterkunft",
+          "ecran": "UnterkunftParameterEditor / UnterkunftEntscheidung"
+        }
+      ],
+      "weiter": []
+    }
+  ],
+  "techniques": [
+    {
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:132"
+      ],
+      "raison": "Écoute du bus aufSchreiben : Set local UK_GESCHRIEBEN des clés écrites, pour l'invalidation ciblée du cache React Query (invalidiere l.134-139). Aucune écriture métier."
+    },
+    {
+      "fundstellen": [
+        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:213",
+        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:223"
+      ],
+      "raison": "Set local de sélection (gewaehlt) : cocher/décocher une personne, puis vider ce qui a été attribué. État d'écran, aucune écriture."
+    },
+    {
+      "fundstellen": [
+        "src/modules/unterkunft/repository.js:2086"
+      ],
+      "raison": "unterkunft.beides (gestes_repo) : LECTURE des deux listes Entscheidungen + Kandidaten (repository.js:2086-2090), aucune écriture ; appelée par UnterkunftBereich.jsx:86/113, UnterkunftEntscheidung.jsx:1020, UnterkunftWaechter.jsx:88/281."
+    }
+  ],
+  "zweifel": [
+    "Entrée AST sur-inclusive par HOMONYMIE de méthodes : unterkunft.anlegen/aendern, Zuordnung.anlegen/aendern, Vertrag.anlegen/aendern, Zahlung.loeschen et unterkunft.loeschen se prêtaient mutuellement leurs sSet/logEreignis et cloches (176/1330/1546, 190/1360/1561/1769, 276/313/1965…). Corrigé à la lecture : chaque geste ne garde que ses lignes.",
+    "Trois gestes sans appelant à l'écran : unterkunft.tagSetzen (repository.js:597), unterkunft.unterkunftVertrag.aendern (l.1553) et la porte sérialisée unterkunft.planen (appelée seulement sur l'objet brut, l.1797). Seuls des bancs les appellent.",
+    "Profil « unterkunft » imposé par la règle du domaine alors que deux gestes viennent du Wochenplan de l'Einsatzleitung (elMarkeSchalten App.jsx:10850, sucheBeauftragen App.jsx:10906) : l'acteur réel est l'einsatzleiter.",
+    "Écritures hors porte sérialisée : unterkunftProblemUebernehmen/Erledigen (repository.js:2663/2682, sans torWache ni file), ukFallAnlegen (l.2700), seedeDemoUnterkunft (l.975), saveFile des photos de protocole (KautionSchluessel.jsx:45, avant le contrôle de droit) ; et écritures croisées sous la file d'une autre clé : loeschen (276, 2062 sous la file state:unterkunft), Vertrag.beenden/stornieren/aendern → planAbgleichen (1769 sous la file vertraege), mitarbeiterEntfernt ohneWache (l.963).",
+    "Les sentinelles (UnterkunftUebersicht.jsx:513, UnterkunftWaechter.jsx) émettent et balaient des cloches côté client à chaque rendu ; l'Übersicht n'a aucune garde d'écriture (le Wächter, lui, est monté seulement pour un profil qui écrit unterkunft, waechterGate.js:27-29). Classées profil « system » faute d'un geste humain.",
+    "La cloche « Lohnabzug vorgeschlagen » (kautionSchluessel.js:111-115, an dispo:lohn) mène à un écran de paie (non lu) : la suite de l'Ablauf Kaution n'est pas suivie.",
+    "unterkunft.beides figure dans gestes_repo mais n'écrit rien (lecture, repository.js:2086) : classé en technique."
+  ],
+  "decompte": {
+    "unterkunft": 48,
+    "verwaltung": 1,
+    "mitarbeiter": 1,
+    "system": 5
+  }
+}
