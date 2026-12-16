@@ -144,6 +144,9 @@ Fiches : `docs/schalter/hotfix-{kette-historie,chiffres,eine-quelle,automatik-al
   (`netz_reglage_versionen` / type `tagesbericht_ablaeufe` absents). Corrigé : variables `record` au lieu des types de table,
   pose des triggers et retour conditionnés à l'existence des tables. `vertretung-pglite` fige la liste des migrations : les
   trois noms du 16.12 ajoutés en fin de la ligne 197 (ligne complétée). 17/17 verts.
+- Renumérotation (collision avec FIX-SERVEUR, déjà en prod) : 20261216100000/100100/100200 → 20261216110000/110100/110200,
+  références suivies. Fusion de `reprise/pose-1216-b` (fichenIndex régénéré par script ; liste figée de `vertretung` complétée
+  des deux migrations FIX-SERVEUR). Après fusion, UTC et Berlin : 235 fichiers, 2542 verts, 1 échec préexistant (f5b App.jsx).
 - Clé AUS : chaque appelant garde sa branche d'hier (les bancs existants, écrits pour l'écran d'hier, passent inchangés).
 
 ## 8. LECTURE INTÉGRALE PROUVÉE
