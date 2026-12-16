@@ -30,6 +30,7 @@ une nouvelle génération. Hors de `.ps1215` (onglets `.seg2`, reste de l'app) :
 | 10 | 390 : titre coupé (« Dein Betrieb als St… ») | Titre entier sur deux lignes au besoin |
 | 11 | 390 : « So geht's » caché sous la barre des questions (boutons coupés) | Carte posée au-dessus de la barre (4.5rem) |
 | 12 | 390 : libellés de la barre trop gros | `--fs-xs`, comme l'Entwurf |
+| 13 | 1440, fiche ouverte : la barre des questions passait sur « Zeichen » | « Zeichen » remonte au-dessus de la barre tant que la fiche est ouverte |
 
 Mesures (Chromium, scène du banc, profil chefin) : 1440 et 390, clair et sombre — aucun défilement horizontal, aucun texte en
 ellipse dans `.ps1215`, aucune erreur de page.
@@ -42,4 +43,7 @@ ellipse dans `.ps1215`, aucune erreur de page.
 - L'en-tête de l'app (« Mein Zwilling · Planspiel / Dein Betrieb als Stadt », Vollbild) remplace celui de l'Entwurf (« Der Zwilling
   als Stadt », « Ich bin ») : voulu (profil de la connexion, O11).
 - Contenus des étiquettes (« Ist nicht gelesen », chiffres) : domaine PLANSPIEL-INHALT.
-- Fiche ouverte en 1440 : la barre des questions se décale à gauche et frôle « Zeichen » (comportement de la maquette).
+- « Was läuft? » en 390 : le libellé répété à droite de chaque ligne (« Ausfall … | Ausfall … ») : contenu, PLANSPIEL-INHALT.
+
+Sonde (5 questions × 1440/390) : aucun fond clair hors boutons principaux, aucun texte sombre sur la nuit, aucun nom de
+fichier / clé / « undefined » / « NaN » à l'écran.

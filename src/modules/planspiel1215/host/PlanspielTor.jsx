@@ -117,6 +117,7 @@ ${P} .pl-reiter em{background:rgba(159,234,255,.12);color:var(--ps-cyan)}
 ${P} .pl-blatt .pl-dz,${P} .pl-frage .pl-dz{background:#101F2B;border-color:#1C3345}
 ${P} .pl-blatt .pl-dz:hover,${P} .pl-frage .pl-dz:hover{background:var(--ps-kn);border-color:#3A6280}
 .ps1215-tor .ps1215 .pl.pl-in-app.pl-voll{background:var(--ps-nacht)}
+@media (min-width:47.5rem){.ps1215-tor .ps1215 .pl-in-app:has(.pl-seite:not([hidden])) .pl-zeichen{bottom:4.75rem}}
 @media (min-width:30.0625rem){${P} .pl-start{width:min(22rem,calc(100% - 1.5rem))}${P} .pl-start div{flex-wrap:nowrap}${P} .pl-start .pl-kn{padding:0 .875rem;white-space:nowrap}}
 @media (max-width:30rem){.ps1215-tor .ps1215{padding:.375rem;border-radius:1rem}
 ${P} .pl-titel b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
