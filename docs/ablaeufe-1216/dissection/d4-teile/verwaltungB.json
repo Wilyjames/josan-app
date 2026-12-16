@@ -693,6 +693,26 @@
      1520,
      1788,
      "Suite du semis : v2→v3 Prüfungsscheine par fonction, générique dé-Pflicht, v3→v4 fusions SA/SA W et ARB/ARB W (pièces suivies ou corbeille), exemplaires dérivés du générique (lit app:stammdaten) ; sSet l.1665 + Verlauf. dokumentTypenDublettenZusammenfuehren (une fois, h3, sSet l.1745 seulement s'il y a fusion). medizinischOeffnen : type médical seul, h3AkteFuerGeste, journal DSGVO sSet personalakte.medizinischZugriffe l.1770, Verlauf medizinisch_geoeffnet sans nom ni type l.1782."
+    ],
+    [
+     1789,
+     2008,
+     "schulungSpeichern : schulungFehler, mois clos (von, bis, mois traversés AV-17), clientRequestId idempotent, sSet l.1877, Verlauf schulung_angelegt/_bezahlt/_geaendert l.1892, avis au MA (schulungAngekuendigtMitOrt, éclaté par langue, melde) + ménage des sœurs + lecture des conflits du plan l.1911. schulungLoeschen (motif, mois clos, corbeille l.1945, Verlauf, avis « abgesagt » et retrait de l'annonce l.1958). schulungWiederherstellen (rôle+motif, sSet l.1980, cloche dispo:verwaltung l.1989, avis « wieder angesetzt » l.1996). Début de urlaubSpeichern."
+    ],
+    [
+     2009,
+     2288,
+     "urlaubSpeichern : part du compte existant, passage d'année (jahresUebergang, P1 P37), écriture en DIFFÉRENCE saisie−basis, jeton d'opération (urlaub:op_id_einmal), zielErreicht anti double-clic, sSet l.2119, Verlauf urlaubkonto_korrigiert + urlaub_jahreswechsel. urlaubJahrUebernehmen (bascule d'année sans formulaire, sSet l.2154). urlaubVerbuchen (congé approuvé : idempotent par antragId et par jour, nature non anrechenbar inscrite à 0 l.2203, fériés exclus, demi-journée 0,5, coupe au 31.12 → genommenJahre, unité figée, sSet l.2239, Verlauf urlaub_verbucht). einsatzFreigabeAnfordern : sSet urlaubFreigaben offen l.2276."
+    ],
+    [
+     2289,
+     2568,
+     "einsatzFreigabeAnfordern : Verlauf + cloche dispo:einsatzleiter einsatz-freigabe:<antrag> l.2297. einsatzFreigabeEntscheiden : garde darfEinsatzFreigabe si drole donné, mois clos, sSet l.2345, Verlauf, cloches dispo:verwaltung l.2355 et ma:<id> l.2361, ménage freigabeGlockenRaeumen. einsatzFreigabeZurueckziehen (rôle, motif, mois clos, retour à offen l.2421, cloches ma:/verwaltung l.2432/2438 et nouvelle saisine EL l.2443). urlaubVorlageSetzen (l.2460), urlaubVorlageEntfernen (rôle+motif, l.2495 + dateiEntfernen l.2496). uebertragVerfallBuchen (marque annuelle l.2515, Verlauf « automatisch »). uebertragVerfallAufheben (rôle, motif, mois clos AD-3, l.2547, cloche l.2552)."
+    ],
+    [
+     2569,
+     2868,
+     "dokumentAblaufMelden : liste des échéances (laeuftAbListe), drossel par jour/Datenstand, lecture du Bestand des cloches, retrait des avis périmés par paquets de 50 l.2644 (seulement sur lecture sûre), cloches dispo:verwaltung et ma:<id> (Bestandsschutz maAblaufFaellig) envoyées en lot par melde l.2708 ; n'écrit pas state:verwaltung ; schonDa.delete l.2651 = Set en mémoire. einsatzFreigaben (lecture). urlaubStornieren : motif, mois clos (ou abwesenheitMonatsWache avec correction), branche orpheline (Freigabe hinfällig l.2774, cloche ma: l.2780), chemin normal : plan de storno, jours rendus par année, Freigabe hinfällig, sSet l.2840, cloche ma: urlaub-storno l.2853, Verlauf urlaub_storniert."
     ]
    ]
   }
@@ -1721,6 +1741,653 @@
     }
    ],
    "doutes": "Cascade best-effort ; journal de cascade (austrittAbsicht/Zweig/Schliessen) rejouable par la relance (l.4038-4099). Départ = entrée de la paie (mois de sortie) : non suivie ici."
+  },
+  {
+   "id": "verwaltung.schulungSpeichern",
+   "titre_de": "Schulung eintragen oder ändern (inkl. als bezahlt markieren)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1522",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1683",
+    "src/modules/verwaltung/repository.js:1790",
+    "src/modules/verwaltung/repository.js:1877",
+    "src/modules/verwaltung/repository.js:3517",
+    "src/modules/verwaltung/repository.js:3518",
+    "src/modules/verwaltung/repository.js:3519"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.schulungen"
+    },
+    {
+     "art": "table",
+     "cible": "schulungen (miroir dual)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Schulungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1522)",
+   "bouton": "Speichern / Als bezahlt markieren",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.schulungLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; garde useSchreibWache('verwaltung','schulungSpeichern') src/modules/verwaltung/components/VerwaltungBereich.jsx:1479 ; mois clos src/modules/verwaltung/repository.js:1796",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:1892",
+     "quoi": "schulung_angelegt / schulung_bezahlt / schulung_geaendert",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1911",
+     "quoi": "schulung-angekuendigt:<id>[:<ma>] → ma:<id> ou ma:* (avec lieu, langue du MA) + conflits de Schichten rendus à l'écran",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/schulungPose.js:279",
+     "quoi": "retrait des avis sœurs périmés",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1911",
+     "quoi": "aucune cloche à l'Einsatzleitung quand la Schulung tombe sur des Schichten déjà posées (seul l'écran de la Verwaltung le dit)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le conflit avec le plan est NOMMÉ à la Verwaltung, jamais transmis à l'EL : la Schicht reste posée. Coût de Schulung → Kosten/Statistik et heures de paie (stundenProTag) : la suite paie n'est pas suivie ici."
+  },
+  {
+   "id": "verwaltung.schulungLoeschen",
+   "titre_de": "Schulung absagen (Papierkorb)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1553",
+    "src/modules/verwaltung/repository.js:1945",
+    "src/modules/verwaltung/schulungPose.js:300"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (schulungen → schulungenPapierkorb)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Schulungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1553)",
+   "bouton": "🗑 (motif)",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.schulungWiederherstellen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; garde src/modules/verwaltung/components/VerwaltungBereich.jsx:1479 ; mois clos src/modules/verwaltung/repository.js:1942",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:1954",
+     "quoi": "schulung_geloescht",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1958",
+     "quoi": "schulung-abgesagt:<id> → MA (motif, lieu), et retrait de l'annonce",
+     "devrait": false
+    }
+   ],
+   "doutes": "L'annulation rouvre des jours : aucune cloche à l'EL que l'homme redevient planifiable."
+  },
+  {
+   "id": "verwaltung.schulungWiederherstellen",
+   "titre_de": "Schulung wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1721",
+    "src/modules/verwaltung/repository.js:1980",
+    "src/modules/verwaltung/schulungPose.js:326"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (Papierkorb → schulungen)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Schulungen › Papierkorb (src/modules/verwaltung/components/VerwaltungBereich.jsx:1721)",
+   "bouton": "RueckwegKnopf « zurück » (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg) ; mois clos src/modules/verwaltung/repository.js:1975",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1989",
+     "quoi": "schulung_wiederhergestellt → dispo:verwaltung",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1996",
+     "quoi": "schulung-wieder:<id> → MA ; retrait de « abgesagt »",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.urlaubSpeichern",
+   "titre_de": "Urlaubskonto korrigieren (Anspruch, Genommen, Übertrag)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1896",
+    "src/modules/verwaltung/urlaubSaisieFest.js:51",
+    "src/modules/verwaltung/repository.js:2000",
+    "src/modules/verwaltung/repository.js:2119",
+    "src/modules/verwaltung/repository.js:3529"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.urlaubKonto[maId]"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Urlaub-Verwaltung (src/modules/verwaltung/components/VerwaltungBereich.jsx:1896)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 (urlaubkonto : master, chefin, verwaltung, lohn) ; garde useSchreibWache src/modules/verwaltung/components/VerwaltungBereich.jsx:1742",
+   "peutAussi": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2120",
+     "quoi": "urlaubkonto_korrigiert (+ urlaub_jahreswechsel)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2119",
+     "quoi": "aucune cloche au MA dont le solde de congé change à la main",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le compte de congé alimente la paie (urlaubkonto partagé avec lohn) : suite paie non disséquée."
+  },
+  {
+   "id": "verwaltung.urlaubJahrUebernehmen",
+   "titre_de": "Urlaubskonto ins neue Jahr übernehmen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
+    "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
+    "src/modules/verwaltung/repository.js:2154"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.urlaubKonto[maId] (jahr, genommenJahre replié)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Urlaub (ouverture de la fiche, src/modules/verwaltung/components/VerwaltungBereich.jsx:1866) ; UrlaubJahreswechselKnopf (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61)",
+   "bouton": "Jahreswechsel (bouton, sous urlaub:jahreswechsel_18h) ou aucun",
+   "declencheur": "ouverture d'écran | clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 (urlaubkonto)",
+   "peutAussi": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2155",
+     "quoi": "urlaub_jahreswechsel",
+     "devrait": false
+    }
+   ],
+   "doutes": "N'écrit qu'une fois (rien sans poche sous AUS)."
+  },
+  {
+   "id": "verwaltung.urlaubVerbuchen",
+   "titre_de": "Genehmigten Urlaub vom Urlaubskonto abbuchen",
+   "appels": [
+    "src/modules/abwesenheit/wirkung.js:91",
+    "src/modules/abwesenheit/wirkung.js:218",
+    "src/modules/verwaltung/repository.js:2203",
+    "src/modules/verwaltung/repository.js:2239"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.urlaubKonto[maId] (genommen, gebuchteAntraege, genommenJahre)"
+    }
+   ],
+   "ecran": "aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:81)",
+   "bouton": null,
+   "declencheur": "geste:approbation d'un Antrag Urlaub (hors lot, abwesenheit/antraege)",
+   "suivants": [
+    "verwaltung.einsatzFreigabeAnfordern"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 (urlaubkonto) ; la porte n'a pas de garde de rôle propre (h3RegisterGeprueft seul, src/modules/verwaltung/repository.js:2193)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2243",
+     "quoi": "urlaub_verbucht / urlaub_nicht_angerechnet",
+     "devrait": false
+    }
+   ],
+   "doutes": "Exécuté dans la session de celui qui approuve (souvent Teamleiter/Chefin), pas forcément la Verwaltung."
+  },
+  {
+   "id": "verwaltung.einsatzFreigabeAnfordern",
+   "titre_de": "Einsatz-Freigabe bei der Einsatzleitung anfordern",
+   "appels": [
+    "src/modules/abwesenheit/wirkung.js:105",
+    "src/modules/verwaltung/repository.js:2276"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.urlaubFreigaben[antragId] status offen"
+    }
+   ],
+   "ecran": "aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:105)",
+   "bouton": null,
+   "declencheur": "geste:verwaltung.urlaubVerbuchen (Schichten déjà posées sur la période)",
+   "suivants": [
+    "verwaltung.einsatzFreigabeEntscheiden"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; aucune garde de rôle dans la porte (src/modules/verwaltung/repository.js:2263)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2297",
+     "quoi": "einsatz-freigabe:<antrag> → dispo:einsatzleiter (wichtig)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2287",
+     "quoi": "einsatz_freigabe_angefordert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Aucune échéance : une demande jamais tranchée reste « offen » sans relance."
+  },
+  {
+   "id": "verwaltung.einsatzFreigabeEntscheiden",
+   "titre_de": "Einsatz-Freigabe erteilen oder ablehnen",
+   "appels": [
+    "src/modules/abwesenheit/components/AbwesenheitenView.jsx:140",
+    "src/modules/verwaltung/repository.js:2345"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.urlaubFreigaben[antragId] freigegeben|abgelehnt"
+    }
+   ],
+   "ecran": "AbwesenheitenView › Einsatz-Freigaben (src/modules/abwesenheit/components/AbwesenheitenView.jsx:140 — écran non lu, exclu)",
+   "bouton": "Freigeben / Ablehnen",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.einsatzFreigabeZurueckziehen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/verwaltung/repository.js:263 (darfEinsatzFreigabe : domaine einsatz_freigabe sinon einsatzleiter/master/chefin) ; garde l.2336",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2355",
+     "quoi": "einsatz-freigabe:<antrag> verdict → dispo:verwaltung",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2361",
+     "quoi": "einsatzfreigabe-ma:<antrag> → ma:<id>",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2346",
+     "quoi": "einsatz_freigabe_freigegeben/abgelehnt",
+     "devrait": false
+    }
+   ],
+   "doutes": "« freigegeben » : les Schichten sont couvertes par deckung.js (hors lot) — aucune écriture au plan ici. drole absent = pas de garde."
+  },
+  {
+   "id": "verwaltung.einsatzFreigabeZurueckziehen",
+   "titre_de": "Einsatz-Freigabe-Entscheidung zurücknehmen",
+   "appels": [
+    "src/modules/abwesenheit/components/AbwesenheitenView.jsx:169",
+    "src/modules/verwaltung/repository.js:2421"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.urlaubFreigaben[antragId] → offen"
+    }
+   ],
+   "ecran": "AbwesenheitenView › entschieden (src/modules/abwesenheit/components/AbwesenheitenView.jsx:169 — non lu)",
+   "bouton": "Zurücknehmen (motif)",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.einsatzFreigabeEntscheiden"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/verwaltung/repository.js:2400 (darfEinsatzFreigabe) ; mois clos l.2413",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2432",
+     "quoi": "einsatzfreigabe-zurueck → ma:<id>",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2438",
+     "quoi": "einsatzfreigabe-zurueck-vw → dispo:verwaltung",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2443",
+     "quoi": "nouvelle saisine einsatz-freigabe → dispo:einsatzleiter",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.urlaubVorlageSetzen",
+   "titre_de": "Urlaubsantrag-Vorlage hochladen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1788",
+    "src/modules/verwaltung/repository.js:2460"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.urlaubVorlage"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Urlaub › Vorlage (src/modules/verwaltung/components/VerwaltungBereich.jsx:1788)",
+   "bouton": "Vorlage hochladen",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.urlaubVorlageEntfernen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; garde useSchreibWache('verwaltung','urlaubVorlageSetzen') src/modules/verwaltung/components/VerwaltungBereich.jsx:1742",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2461",
+     "quoi": "urlaubvorlage_hochgeladen",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.urlaubVorlageEntfernen",
+   "titre_de": "Urlaubsantrag-Vorlage entfernen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1932",
+    "src/modules/verwaltung/repository.js:2495",
+    "src/modules/verwaltung/repository.js:2496"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.urlaubVorlage=null"
+    },
+    {
+     "art": "storage",
+     "cible": "file:<fileId> + state:fileindex (dateiEntfernen)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Urlaub › Vorlage (src/modules/verwaltung/components/VerwaltungBereich.jsx:1932)",
+   "bouton": "RueckwegKnopf « entfernen » (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2497",
+     "quoi": "urlaubvorlage_entfernt",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.uebertragVerfallBuchen",
+   "titre_de": "Verfall des Resturlaubs (01.04) dokumentieren",
+   "appels": [
+    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
+    "src/modules/verwaltung/repository.js:2515"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.uebertragVerfallGebucht[jahr]"
+    }
+   ],
+   "ecran": "Sentinelle UebertragVerfallWaechter montée dans l'App (src/legacy/App.jsx:5568) ; onglet Urlaub (src/modules/verwaltung/components/VerwaltungBereich.jsx:1830)",
+   "bouton": null,
+   "declencheur": "planifié:UebertragVerfallWaechter (date ≥ 01.04, src/modules/verwaltung/uebertragVerfall.js:7)",
+   "suivants": [
+    "verwaltung.uebertragVerfallAufheben"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 (verwaltung) ; aucune garde de rôle dans la porte (src/modules/verwaltung/repository.js:2510)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2516",
+     "quoi": "urlaub_uebertrag_verfallen (akteur System)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2515",
+     "quoi": "aucune cloche aux MA dont le report tombe, ni à la Verwaltung",
+     "devrait": true
+    }
+   ],
+   "doutes": "La sentinelle est sous la clé LU UEBERTRAG_VERFALL_WAECHTER ; la déchéance elle-même est dérivée à la lecture, la marque ne fait que la documenter."
+  },
+  {
+   "id": "verwaltung.uebertragVerfallAufheben",
+   "titre_de": "Verfall des Übertrags aufheben",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2165",
+    "src/modules/verwaltung/repository.js:2547"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.uebertragVerfallGebucht (marque retirée)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Urlaub (src/modules/verwaltung/components/VerwaltungBereich.jsx:2165)",
+   "bouton": "RueckwegKnopf (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg) ; mois clos l.2543",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2552",
+     "quoi": "urlaub_uebertrag_verfall_aufgehoben → dispo:verwaltung",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentAblaufMelden",
+   "titre_de": "Ablauf-Warnungen für Dokumente senden (J-60/J-30/J-7/abgelaufen)",
+   "appels": [
+    "src/legacy/App.jsx:3718",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
+    "src/modules/verwaltung/repository.js:2644",
+    "src/modules/verwaltung/repository.js:2708"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notificationsRepository (dok-ablauf:* → dispo:verwaltung, dok-ablauf-ma:* → ma:<id> ; retrait des périmés)"
+    }
+   ],
+   "ecran": "boot de l'App (ablaufAmBootMelden, src/legacy/App.jsx:3717) ; VerwaltungBereich (src/modules/verwaltung/components/VerwaltungBereich.jsx:3068)",
+   "bouton": null,
+   "declencheur": "ouverture d'écran (boot de l'app et ouverture de la Verwaltung, drossel une passe par jour/Datenstand)",
+   "suivants": [
+    "verwaltung.dokumentAnfordern",
+    "verwaltung.dokumentSpeichern"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; la porte ne vérifie aucun rôle (src/modules/verwaltung/repository.js:2610) — elle tourne dans toute session qui boote l'app",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2708",
+     "quoi": "dokument_ablauf dok-ablauf:<dok>:<date>:<palier> → dispo:verwaltung ; dok-ablauf-ma:* → ma:<id>",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2644",
+     "quoi": "retrait des avis dont le document a changé de date",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2708",
+     "quoi": "aucune cloche à l'Einsatzleitung quand un document « abgelaufen » rend un homme nicht planbar",
+     "devrait": true
+    }
+   ],
+   "doutes": "Pas de cron serveur : sans ouverture de l'app par personne, aucune alerte d'échéance ne part."
+  },
+  {
+   "id": "verwaltung.urlaubStornieren",
+   "titre_de": "Urlaub stornieren — Tage zurückbuchen",
+   "appels": [
+    "src/modules/abwesenheit/wirkung.js:192",
+    "src/modules/verwaltung/repository.js:2774",
+    "src/modules/verwaltung/repository.js:2840"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.urlaubKonto[maId] (genommen rendu) + urlaubFreigaben (hinfaellig)"
+    }
+   ],
+   "ecran": "aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187)",
+   "bouton": null,
+   "declencheur": "geste:storno d'un Antrag Urlaub (hors lot)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 (urlaubkonto) ; mois clos src/modules/verwaltung/repository.js:2751",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2853",
+     "quoi": "urlaub-storno:<antrag> → ma:<id>",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2780",
+     "quoi": "urlaub-storno (branche orpheline)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:2863",
+     "quoi": "urlaub_storniert",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:2840",
+     "quoi": "aucune cloche à l'EL que la Freigabe devient hinfällig et que l'homme revient dans ses Schichten",
+     "devrait": true
+    }
+   ],
+   "doutes": "Appelé aussi par une porte de paie (bueroUrlaubHalbtag, non lue)."
   }
  ],
  "ablaeufe": [],
@@ -1792,6 +2459,12 @@
     "src/modules/verwaltung/repository.js:148"
    ],
    "raison": "commentaire qui nomme antraegeRepository.mitarbeiterEntfernt (porte inexistante)"
+  },
+  {
+   "appels": [
+    "src/modules/verwaltung/repository.js:2651"
+   ],
+   "raison": "Set.delete en mémoire (schonDa), pas une écriture"
   }
  ],
  "doutes": [],
@@ -1825,6 +2498,14 @@
   {
    "ort": "src/modules/verwaltung/repository.js:1373",
    "raison": "melde(glocke) — écriture de notification via le helper melde, non détectée (seul l.57 l'est)"
+  },
+  {
+   "ort": "src/modules/verwaltung/repository.js:2496",
+   "raison": "dateiEntfernen(fileId) — destruction du binaire de la Vorlage non détectée"
+  },
+  {
+   "ort": "src/modules/verwaltung/repository.js:2297",
+   "raison": "melde(...) vers dispo:einsatzleiter — envoi de cloche via le helper melde, non détecté"
   }
  ],
  "regler_ohne_wirkung": [],

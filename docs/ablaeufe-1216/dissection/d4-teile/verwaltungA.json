@@ -62,7 +62,7 @@
    ]
   },
   "src/modules/verwaltung/anforderungGlocke.js": {
-   "lignes": 103,
+   "lignes": 102,
    "tranches": [
     [
      1,
@@ -73,6 +73,11 @@
      57,
      103,
      "anforderungErledigen.unterlage : sous datencenter:unterlage_glocke_erledigt_1121 (AUS), retire les cloches unterlage-angefordert:md:<id> du Datencenter que la pièce règle (renouvellement de l'entrée, ou pièce neuve même MA/type) ; retrait en tâche de fond via zurueckziehenAlle l.100."
+    ],
+    [
+     57,
+     102,
+     "anforderungErledigen.unterlage : sous datencenter:unterlage_glocke_erledigt_1121 (AUS), retire les cloches unterlage-angefordert:md:<id> du Datencenter que la pièce règle (renouvellement de l entrée, ou pièce neuve même MA/type) ; retrait en tâche de fond via zurueckziehenAlle l.100."
     ]
    ]
   },
@@ -530,6 +535,191 @@
      "OHNE_SPIEGEL posé par la porte de lecture ; verwaltungLesefehlerVerdeckt ; maPlanbarBeiLesefehler rend planbar:false « Prüfung nicht möglich » pour toutes les fonctions. Drapeaux mémoire seulement, aucune écriture."
     ]
    ]
+  },
+  "src/modules/verwaltung/components/VerwaltungBereich.jsx": {
+   "lignes": 3113,
+   "tranches": [
+    [
+     1,
+     159,
+     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture."
+    ],
+    [
+     160,
+     359,
+     "AnfordernKnopf : garde useSchreibWache('verwaltung','dokumentAnfordern') l.176, frage puis vw.dokumentAnfordern l.198 ; DokumenteTab : Vorschau ablaufVorschau, useNachweisEreignisse + useDokumentAnfordernAuto l.239 ; montage : standardTypenSicherstellen l.246 puis DublettenZusammenfuehren l.247 et personalakteTrennen l.252 (pflegeErlaubt) ; radar « Wer ist nicht planbar » avec un bouton Anfordern par motif l.353."
+    ],
+    [
+     360,
+     543,
+     "Radar « Läuft demnächst ab » (Anfordern l.388), section Vorschau (dossiers, Schichten touchées, actions onVorschauAktion de l'hôte l.489), matrice, registre + PlansperreJeFunktion l.510, Unterlagenkasten MaDokumente l.536. Pas d'écriture propre hors boutons."
+    ],
+    [
+     544,
+     645,
+     "MaDokUebersicht : matrice MA × type (exemplaire encore valable le plus tardif, statut recalculé chaque jour), ligne « angefragt gesperrt » ; seul geste : setMaId. Lecture."
+    ],
+    [
+     646,
+     759,
+     "DokumentTypen : garde dokumentTypSpeichern l.674 ; speichern l.680 (verrou ref) ; pflichtUmschalten l.710 ; loeschen l.740 refuse avant le motif si le type est porté, sinon frage Grund ; bouton ＋ Typ l.750 ; texte du régime en vigueur (auch_fehlend / nur_abgelaufen)."
+    ],
+    [
+     760,
+     954,
+     "Formulaire de type (catégorie verrouillée si médical masqué, paliers warnungTage, Pflicht, fonctions conditionnées) ; Speichern l.838 ; registre avec bascule Pflicht l.894, ✎ et 🗑 l.898-900 ; corbeille : Wiederherstellen l.936, Endgültig löschen l.945 (RueckwegKnopf)."
+    ],
+    [
+     955,
+     1105,
+     "MaDokumente : garde dokumentSpeichern l.961, fonctions (funktionenVon + Sipo⇒425 dérivé), archivés, funktionsLage, aufnahme (maPlanbar), sources PflichtenDeckung (médical masqué = non évalué) ; speichernFn : refus hors catalogue, vw.funktionenSetzen l.1099 (Zuordnung seule)."
+    ],
+    [
+     1106,
+     1153,
+     "speichernDok : type obligatoire, verrou ref, clientRequestId qui meurt avec le formulaire, vw.dokumentSpeichern l.1145, hors ligne dit ⚠."
+    ],
+    [
+     1154,
+     1218,
+     "loeschen : frage Grund pflicht puis vw.dokumentLoeschen l.1174 ; pruefen : motif obligatoire pour unklar/ungueltig, vw.dokumentPruefen l.1212 avec le nom du signataire et du MA (cloche AV-22)."
+    ],
+    [
+     1219,
+     1353,
+     "Rendu du dossier : Funktionen ✎/Speichern l.1230-1237, état par fonction, chaîne Aufnahme (AufgabenKetteBlock, n'écrit rien), PflichtenDeckung (ouvre le formulaire sur le type), ＋ Dokument hinzufügen l.1320, formulaire et Speichern l.1349."
+    ],
+    [
+     1354,
+     1473,
+     "EingereichteNachweise l.1355 ; pièces avec ✎/🗑, contrôle ✓/?/✕ l.1397-1399, Anfordern l.1403 ; archivés : Wiederherstellen l.1442, Endgültig löschen l.1461."
+    ],
+    [
+     1474,
+     1532,
+     "SchulungenTab : garde schulungSpeichern l.1479, montants (euroSicht), clé d'envoi ; speichern → vw.schulungSpeichern l.1522, avis au MA tombé dit, conflits avec Schichten dits après le succès."
+    ],
+    [
+     1533,
+     1559,
+     "Schulung loeschen : frage Grund pflicht, vw.schulungLoeschen l.1553, avis tombé dit."
+    ],
+    [
+     1560,
+     1690,
+     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685."
+    ],
+    [
+     1691,
+     1735,
+     "Corbeille des Schulungen : RueckwegKnopf l.1721 → schulungWiederherstellen, avis et conflits dits après le succès."
+    ],
+    [
+     1736,
+     1792,
+     "UrlaubTab : gardes urlaubVorlageSetzen et urlaubkonto/urlaubSpeichern l.1742 ; lit state:antraege, state:buero, app:stammdaten (faits) ; belegtParMa ; vorlageWaehlen : saveFile l.1787 puis vw.urlaubVorlageSetzen l.1788."
+    ],
+    [
+     1793,
+     1834,
+     "Effet Verfall : à partir du 01.04, part non consommée du report, vw.uebertragVerfallBuchen l.1830 (akteur System), sauf année démentie dans la session."
+    ],
+    [
+     1835,
+     1906,
+     "uebernehmen() : passage d'année au premier regard d'une fiche, urlaubJahrUebernehmen l.1866 (repository direct sous JAHRESWECHSEL) ; l.1862 Set.delete en mémoire ; start() prépare le brouillon avec basis ; speichern → vw.urlaubSpeichern l.1896 (différence, opId, avertissement U2)."
+    ],
+    [
+     1907,
+     2035,
+     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici)."
+    ],
+    [
+     2036,
+     2133,
+     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture."
+    ],
+    [
+     2134,
+     2174,
+     "Bandeau « Verfall gebucht » : RueckwegKnopf l.2149 → vw.uebertragVerfallAufheben l.2165 ; l.2166 Set.delete mémoire au refus."
+    ],
+    [
+     2175,
+     2229,
+     "KostenTab : garde kostenSpeichern l.2180, Beleg facultatif saveFile l.2181, Baustellen archivées (kosten_archiviert) ; vpfSpeichern → kostenSpeichern verpflegung l.2207 (0 € refusé, jour obligatoire) ; speichern → kostenSpeichern l.2224."
+    ],
+    [
+     2230,
+     2372,
+     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369."
+    ],
+    [
+     2373,
+     2469,
+     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454."
+    ],
+    [
+     2470,
+     2558,
+     "MedizinischTab : garde dokumentSpeichern l.2475 ; oeffnen → vw.medizinischOeffnen l.2499 (accès journalisé) ; onFile saveFile l.2516 ; speichern → dokumentSpeichern l.2553 (MA et type obligatoires)."
+    ],
+    [
+     2559,
+     2687,
+     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule."
+    ],
+    [
+     2688,
+     2770,
+     "PsaKleidungTab : gardes psaArtikelSpeichern/psaBestellungSpeichern l.2695-2696 ; artSpeichern l.2713, artLoeschen l.2731, bestSpeichern l.2736, bestLiefern l.2743 (frage, schonGeliefert sous AV-20), bestLoeschen l.2760."
+    ],
+    [
+     2771,
+     2842,
+     "Radar « PSA unter Mindestbestand » (lecture seule, aucune cloche ni commande) ; stock : ＋ l.2791, formulaire, Speichern l.2811, ✎/🗑 l.2833."
+    ],
+    [
+     2843,
+     2942,
+     "Bestellungen : ＋ l.2855, sommes offen/geliefert, formulaire, Speichern l.2892 ; 📦 geliefert l.2916, ✎ l.2917, Lieferung zurücknehmen l.2933, 🗑 l.2935."
+    ],
+    [
+     2943,
+     2996,
+     "Corbeilles PSA : psaArtikelWiederherstellen l.2961, psaBestellungWiederherstellen l.2985 (RueckwegKnopf)."
+    ],
+    [
+     2997,
+     3113,
+     "VerwaltungBereich (hôte) : rolle depuis l'acteur, darfRueckweg = sonder.verwaltung_rueckweg l.3045 ; personne ouverte (adresse) ; effet d'échéance l.3066-3070 → ablaufPasseSpielen(dokumentAblaufMelden) l.3068 ; squelette ; routage des onglets (médical seulement si liestGesundheit l.3104), PersonalSuche, PersonalZwilling."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/hooks.js": {
+   "lignes": 165,
+   "tranches": [
+    [
+     1,
+     34,
+     "useVerwaltung : requête ['verwaltung','uebersicht'] (avec échéance sous personal:lese_reprise_1122), lesefehlerMelden(q.isError) ; seconde requête urlaubFreigaben avec état de lecture."
+    ],
+    [
+     35,
+     75,
+     "Objet vw : laedt/lesefehler/fehler, toutes les listes et corbeilles, urlaubFreigaben et stand, marques uebertragVerfallGebucht, urlaubVorlage ; aktion() rafraîchit le cache après chaque appel, même refusé."
+    ],
+    [
+     76,
+     121,
+     "Passe-plats d'écriture vers verwaltungRepository : dokumentTyp* (l.76-79, 93), dokument* (94-111), urlaubVorlage* (112-115), uebertragVerfall* (116-117), standardTypen/Dubletten (118-119), medizinischOeffnen (120), personalakteTrennen (121)."
+    ],
+    [
+     122,
+     165,
+     "dokumentAblaufMelden (126), schulung* (127-129), urlaubSpeichern (132), urlaubJahrUebernehmen (140), kosten* (141-143), funktionenSetzen (144), psa* (145-152) ; état de relecture reposé hors memo (l.161-164). Aucune écriture propre."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -891,6 +1081,1293 @@
    ],
    "signaux": [],
    "doutes": "Geste de reprise manuelle quand le retour de stock du storno a échoué ; aucun rappel si personne ne clique."
+  },
+  {
+   "id": "verwaltung.dokumentAblaufMelden",
+   "titre_de": "Ablauf-Glocken der Dokumente melden (J-30/J-7)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
+    "src/modules/verwaltung/hooks.js:126",
+    "src/legacy/App.jsx:1428",
+    "src/modules/verwaltung/ablaufBestand.js:140"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentAblaufMelden → notifications dokument_ablauf (bureau + porteur), en lots sendeAlle"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine (chargement, src/modules/verwaltung/components/VerwaltungBereich.jsx:3066) ; démarrage App (src/legacy/App.jsx:1425)",
+   "bouton": null,
+   "declencheur": "ouverture d'écran (effet VB:3066) et démarrage de session (App.jsx:1425, ablaufBootErlaubt)",
+   "suivants": [
+    "verwaltung.dokumentAnfordern",
+    "verwaltung.dokumentAnfordernAuto"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/ablaufBestand.js:111 (darfSchreiben('meldungen') — roles.js:1748 meldungen ALLE_PROFILE) ; garde serveur glocke_senden",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/ablaufPrioritaet.js:43",
+     "quoi": "dokument_ablauf (dok-ablauf:<id>:<palier>, J-7 → hoch sous verwaltung:ablauf_j7_hoch)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Passe idempotente par jour (drossel). Pas de cron serveur : sans session Dispo qui écrit meldungen, aucune cloche ne part."
+  },
+  {
+   "id": "verwaltung.dokumentAnfordern",
+   "titre_de": "Dokument beim Mitarbeiter anfordern",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
+    "src/modules/verwaltung/hooks.js:111",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:388",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1403"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentAnfordern → cloche dokument-angefordert:<maId>:<typId> chez le MA + Verlauf"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › radars « Wer ist nicht planbar » / « Läuft demnächst ab » / Unterlagenkasten (src/modules/verwaltung/components/VerwaltungBereich.jsx:174)",
+   "bouton": "📨 Dokument anfordern",
+   "declencheur": "clic (frage « Anforderung senden »)",
+   "suivants": [
+    "verwaltung.nachweisUebernehmen",
+    "verwaltung.dokumentSpeichern"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:176 (useSchreibWache('verwaltung','dokumentAnfordern')) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/anforderungGlocke.js:38",
+     "quoi": "dokument-angefordert:<maId>:<typId> (id que la porte écrit)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Idempotent : une demande identique rend « unveraendert »."
+  },
+  {
+   "id": "verwaltung.dokumentAnfordernAuto",
+   "titre_de": "Dokument automatisch anfordern (Autopilot verw ≥ 4)",
+   "appels": [
+    "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63",
+    "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:239"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "vw.dokumentAnfordern (même porte, akteur « automatisch »)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Vorschau (src/modules/verwaltung/components/VerwaltungBereich.jsx:239)",
+   "bouton": null,
+   "declencheur": "événement:Vorschau nachweis_ablauf calculée à l'ouverture de l'écran, si autopilotDarf('verw',4)",
+   "suivants": [
+    "verwaltung.nachweisUebernehmen",
+    "verwaltung.dokumentSpeichern"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 (autopilotDarf('verw', 4)) ; garde src/modules/verwaltung/components/VerwaltungBereich.jsx:239 (useSchreibWache('verwaltung','dokumentAnfordern'))",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63",
+     "quoi": "même cloche dokument-angefordert que le geste humain",
+     "devrait": false
+    }
+   ],
+   "doutes": "Ne tourne que dans un navigateur ouvert sur l'écran Dokumente d'un profil verwaltung ; une fois par (personne, type) et par session."
+  },
+  {
+   "id": "verwaltung.nachweisUebernehmen",
+   "titre_de": "Eingereichten Nachweis des Mitarbeiters übernehmen",
+   "appels": [
+    "src/modules/verwaltung/BefaehigungFelder.jsx:40",
+    "src/modules/verwaltung/BefaehigungFelder.jsx:50",
+    "src/modules/verwaltung/nachweisUebernahme.js:27",
+    "src/modules/verwaltung/nachweisUebernahme.js:30"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentTypSpeichern (type Nachweis si absent) + dokumentSpeichern (pièce Q_DOK) → state:verwaltung"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Unterlagenkasten › Eingereichte Nachweise (src/modules/verwaltung/components/VerwaltungBereich.jsx:1355)",
+   "bouton": "übernehmen",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.dokumentPruefen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/BefaehigungFelder.jsx:50 (masqué si gesperrt = wacheFehler de src/modules/verwaltung/components/VerwaltungBereich.jsx:961) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "La pièce entre « noch nicht kontrolliert » : le contrôle reste un geste humain."
+  },
+  {
+   "id": "verwaltung.standardTypenSicherstellen",
+   "titre_de": "Standard-Dokumenttypen sicherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
+    "src/modules/verwaltung/hooks.js:118"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.standardTypenSicherstellen → state:verwaltung.dokumentTypen (+ marqueur)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine (montage, src/modules/verwaltung/components/VerwaltungBereich.jsx:244)",
+   "bouton": null,
+   "declencheur": "ouverture d'écran (pflegeErlaubt)",
+   "suivants": [
+    "verwaltung.dokumentTypenDublettenZusammenfuehren"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:245 (pflegeErlaubt(rolle) — oeffnenPflege.js) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Écriture de montage : se rejoue à chaque ouverture, idempotente par marqueur."
+  },
+  {
+   "id": "verwaltung.dokumentTypenDublettenZusammenfuehren",
+   "titre_de": "Doppelte Dokumenttypen zusammenführen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
+    "src/modules/verwaltung/hooks.js:119"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren → state:verwaltung"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine (montage, src/modules/verwaltung/components/VerwaltungBereich.jsx:244)",
+   "bouton": null,
+   "declencheur": "geste:verwaltung.standardTypenSicherstellen",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:245 ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.personalakteTrennen",
+   "titre_de": "Sensible Daten in die Personalakte trennen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
+    "src/modules/verwaltung/hooks.js:121"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.personalakteTrennen → state:verwaltung → Personalakte (PERSONALAKTE_KEY)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine (montage, src/modules/verwaltung/components/VerwaltungBereich.jsx:252)",
+   "bouton": null,
+   "declencheur": "ouverture d'écran (pflegeErlaubt)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:252 (pflegeErlaubt) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Idempotent ; joué par chaque ouverture d'un profil qui tient verwaltung."
+  },
+  {
+   "id": "verwaltung.dokumentTypSpeichern",
+   "titre_de": "Dokumenttyp anlegen / bearbeiten",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
+    "src/modules/verwaltung/hooks.js:76",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:838"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentTypSpeichern → state:verwaltung.dokumentTypen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › DOKUMENTTYPEN — REGISTER (src/modules/verwaltung/components/VerwaltungBereich.jsx:746)",
+   "bouton": "＋ Typ / Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.dokumentTypPflichtUmschalten",
+    "verwaltung.plansperreZelleSetzen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:674 (useSchreibWache('verwaltung','dokumentTypSpeichern')) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentTypPflichtUmschalten",
+   "titre_de": "Dokumenttyp als Pflicht setzen / aufheben",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
+    "src/modules/verwaltung/hooks.js:93",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:894"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentTypPflichtUmschalten → state:verwaltung.dokumentTypen.pflicht"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Register › colonne Pflicht",
+   "bouton": "⚠ Pflicht / ·",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:891 (bouton remplacé par une pastille si wacheFehler) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
+     "quoi": "aucun avis à l'Einsatzleitung alors que la règle ferme toutes les fonctions",
+     "devrait": true
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentTypLoeschen",
+   "titre_de": "Dokumenttyp in den Papierkorb",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:740",
+    "src/modules/verwaltung/hooks.js:77",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:900"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentTypLoeschen → state:verwaltung (corbeille dokumentTypenPapierkorb)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Register",
+   "bouton": "🗑",
+   "declencheur": "clic (frage motif obligatoire ; refus si le type est encore porté)",
+   "suivants": [
+    "verwaltung.dokumentTypWiederherstellen",
+    "verwaltung.dokumentTypEndgueltigLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:897 (masqué si wacheFehler) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentTypWiederherstellen",
+   "titre_de": "Dokumenttyp wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:936",
+    "src/modules/verwaltung/hooks.js:78"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentTypWiederherstellen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Papierkorb Dokumenttypen",
+   "bouton": "↩ Wiederherstellen",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg, VERWALTUNG_RUECKWEG_ROLLEN repository.js:277)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentTypEndgueltigLoeschen",
+   "titre_de": "Dokumenttyp endgültig löschen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:945",
+    "src/modules/verwaltung/hooks.js:79"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentTypEndgueltigLoeschen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Papierkorb Dokumenttypen",
+   "bouton": "🗑 Endgültig löschen",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.funktionenSetzen",
+   "titre_de": "Funktionen im Unterlagenkasten (Freitext) speichern",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
+    "src/modules/verwaltung/hooks.js:144",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1237"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.funktionenSetzen → state:verwaltung.maFunktionen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Unterlagenkasten › Funktionen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1227)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:961 (useSchreibWache('verwaltung','dokumentSpeichern')) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
+     "quoi": "aucune cloche au MA (contrairement à funktionenBestaetigen) et app:stammdaten non mise à jour",
+     "devrait": true
+    }
+   ],
+   "doutes": "Deux écritures concurrentes de la même donnée : ce champ n'écrit que la Zuordnung, la FunktionsListe écrit la fiche puis la Zuordnung."
+  },
+  {
+   "id": "verwaltung.dokumentSpeichern",
+   "titre_de": "Dokument im Unterlagenkasten erfassen / bearbeiten",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1145",
+    "src/modules/verwaltung/hooks.js:94",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1349"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentSpeichern → state:verwaltung.maDokumente (clientRequestId)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Unterlagenkasten (src/modules/verwaltung/components/VerwaltungBereich.jsx:1323)",
+   "bouton": "＋ Dokument hinzufügen / Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.dokumentPruefen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:961 ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/anforderungGlocke.js:53",
+     "quoi": "retrait de la réclamation dokument-angefordert (clé verwaltung:anforderung_erledigt_1121)",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentPruefen",
+   "titre_de": "Dokument kontrollieren (geprüft / unklar / ungültig)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1212",
+    "src/modules/verwaltung/hooks.js:108",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1397",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1398",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1399"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentPruefen → maDokumente.pruefung"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Unterlagenkasten › Kontrolle (src/modules/verwaltung/components/VerwaltungBereich.jsx:1386)",
+   "bouton": "✓ geprüft / ? unklar / ✕ ungültig",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:961 ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/freigabeMelden.js:30",
+     "quoi": "dokument_freigegeben à dispo:einsatzleiter et dispo:lohn (clé verwaltung:pflicht_freigabe_glocke)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Un document non contrôlé bloque plan et libération de salaire (texte l.1197)."
+  },
+  {
+   "id": "verwaltung.dokumentLoeschen",
+   "titre_de": "Dokument entfernen (archivieren)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1174",
+    "src/modules/verwaltung/hooks.js:100",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1376"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentLoeschen → maDokumente.deletedAt"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Unterlagenkasten",
+   "bouton": "🗑",
+   "declencheur": "clic (frage Grund pflicht)",
+   "suivants": [
+    "verwaltung.dokumentWiederherstellen",
+    "verwaltung.dokumentEndgueltigLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:961 ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentWiederherstellen",
+   "titre_de": "Archiviertes Dokument wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1442",
+    "src/modules/verwaltung/hooks.js:107"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentWiederherstellen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Archivierte Dokumente",
+   "bouton": "↩ Wiederherstellen",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentEndgueltigLoeschen",
+   "titre_de": "Dokument endgültig löschen (Art. 17 DSGVO)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1461",
+    "src/modules/verwaltung/hooks.js:102"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentEndgueltigLoeschen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente & Scheine › Archivierte Dokumente",
+   "bouton": "🗑 Endgültig löschen",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.schulungSpeichern",
+   "titre_de": "Schulung anlegen / bearbeiten",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1522",
+    "src/modules/verwaltung/hooks.js:127",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1635"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.schulungSpeichern → state:verwaltung.schulungen (+ avis au MA, conflits de Schichten)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Schulungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1561)",
+   "bouton": "＋ Schulung / Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.schulungBezahlt",
+    "verwaltung.schulungLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1479 (useSchreibWache('verwaltung','schulungSpeichern')) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1529",
+     "quoi": "avis Schulung au MA (avisWeg : tombé = dit à l'écran)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Les conflits avec des Schichten déjà planifiées sont seulement dits (warn), aucun signal à l'Einsatzleitung."
+  },
+  {
+   "id": "verwaltung.schulungBezahlt",
+   "titre_de": "Schulung als bezahlt markieren",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1683"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.schulungSpeichern (bezahlt)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Schulungen › colonne Bezahlt",
+   "bouton": "⏳ offen — bezahlt?",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1681 (bouton absent si wacheFehler) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.schulungLoeschen",
+   "titre_de": "Schulung in den Papierkorb",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1553",
+    "src/modules/verwaltung/hooks.js:128",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1685"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.schulungLoeschen → schulungenPapierkorb"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Schulungen",
+   "bouton": "🗑",
+   "declencheur": "clic (frage Grund pflicht)",
+   "suivants": [
+    "verwaltung.schulungWiederherstellen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1685 (masqué si wacheFehler) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.schulungWiederherstellen",
+   "titre_de": "Schulung wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1721",
+    "src/modules/verwaltung/hooks.js:129"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.schulungWiederherstellen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Schulungen › Papierkorb",
+   "bouton": "↩ Wiederherstellen",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.urlaubVorlageSetzen",
+   "titre_de": "Urlaubsantrag-Vorlage hochladen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1787",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1788",
+    "src/modules/verwaltung/hooks.js:112",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1934"
+   ],
+   "ecrit": [
+    {
+     "art": "storage",
+     "cible": "saveFile urlaubvorlage-<ts>"
+    },
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.urlaubVorlageSetzen → state:verwaltung.urlaubVorlage"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Urlaub-Verwaltung (src/modules/verwaltung/components/VerwaltungBereich.jsx:1918)",
+   "bouton": "📤 Vorlage hochladen",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.urlaubVorlageEntfernen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1742 (useSchreibWache('verwaltung','urlaubVorlageSetzen')) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.urlaubVorlageEntfernen",
+   "titre_de": "Urlaubsantrag-Vorlage entfernen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1932",
+    "src/modules/verwaltung/hooks.js:115"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.urlaubVorlageEntfernen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Urlaub-Verwaltung",
+   "bouton": "🗑 Vorlage entfernen",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.urlaubJahrUebernehmen",
+   "titre_de": "Jahreswechsel eines Urlaubskontos buchen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
+    "src/modules/verwaltung/hooks.js:140",
+    "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2011"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.urlaubJahrUebernehmen → state:verwaltung.urlaubKonto[maId] (+ Verlauf urlaub_jahreswechsel)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Urlaub-Verwaltung › Dossier / bandeau Jahreswechsel (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:70)",
+   "bouton": "↻ erneut übernehmen / ↻ Jahreswechsel für alle buchen",
+   "declencheur": "ouverture de la fiche (effet VB:1869) ; clic",
+   "suivants": [
+    "verwaltung.urlaubSpeichern"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1742 (useSchreibWache('urlaubkonto','urlaubSpeichern')) ; src/lib/roles.js:1746 (urlaubkonto : master, chefin, verwaltung, lohn)",
+   "peutAussi": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Sous LU_SCHALTER.JAHRESWECHSEL le passage attend les faits (Anträge, Bürotage, Stammdaten)."
+  },
+  {
+   "id": "verwaltung.urlaubSpeichern",
+   "titre_de": "Urlaubskonto bearbeiten",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1896",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1897",
+    "src/modules/verwaltung/hooks.js:132",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2101"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.urlaubSpeichern → state:verwaltung.urlaubKonto[maId] (différence vs basis)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Urlaub-Verwaltung › tableau (src/modules/verwaltung/components/VerwaltungBereich.jsx:2041)",
+   "bouton": "✎ bearbeiten / ✓ Speichern",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1742 (urlaubkonto) ; src/lib/roles.js:1746",
+   "peutAussi": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.uebertragVerfallBuchen",
+   "titre_de": "Verfall des Vorjahres-Übertrags buchen (01.04)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1830",
+    "src/modules/verwaltung/hooks.js:116",
+    "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.uebertragVerfallBuchen → state:verwaltung.uebertragVerfallGebucht[jahr] + Verlauf urlaub_uebertrag_verfallen"
+    }
+   ],
+   "ecran": "Coquille Dispo (UebertragVerfallWaechter, src/legacy/App.jsx:5568) ; Urlaub-Verwaltung (effet VB:1815)",
+   "bouton": null,
+   "declencheur": "planifié:à partir du 01.04 (uebertragVerfaelltAm), à l'ouverture de la coquille ou de l'écran Urlaub",
+   "suivants": [
+    "verwaltung.uebertragVerfallAufheben"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1742 ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository) (porte still sans droit)",
+   "peutAussi": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Pas de cron : la marque attend une session qui écrit verwaltung."
+  },
+  {
+   "id": "verwaltung.uebertragVerfallAufheben",
+   "titre_de": "Verfall des Übertrags aufheben",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2165",
+    "src/modules/verwaltung/hooks.js:117"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.uebertragVerfallAufheben"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Urlaub-Verwaltung (bandeau Verfall)",
+   "bouton": "↩ Verfall aufheben",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.kostenSpeichern",
+   "titre_de": "Kostenposition erfassen / bearbeiten",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2224",
+    "src/modules/verwaltung/hooks.js:141",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2181",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2369"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.kostenSpeichern → state:verwaltung.kostenPositionen"
+    },
+    {
+     "art": "storage",
+     "cible": "saveFile file-<ts> (Beleg facultatif)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Kosten (src/modules/verwaltung/components/VerwaltungBereich.jsx:2259)",
+   "bouton": "＋ Kostenposition / Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.kostenLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2180 (useSchreibWache('verwaltung','kostenSpeichern')) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.verpflegungSpeichern",
+   "titre_de": "Verpflegung je Baustelle buchen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2207",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2309"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.kostenSpeichern (kategorie verpflegung, direkt)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Kosten › VERPFLEGUNG JE BAUSTELLE",
+   "bouton": "＋",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2309 (masqué si wacheFehler) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.kostenLoeschen",
+   "titre_de": "Kostenposition in den Papierkorb",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2249",
+    "src/modules/verwaltung/hooks.js:142",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2402"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.kostenLoeschen → kostenPapierkorb (+ Zuordnung Statistik)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Kosten",
+   "bouton": "🗑",
+   "declencheur": "clic (frage Grund pflicht)",
+   "suivants": [
+    "verwaltung.kostenWiederherstellen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2402 ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.kostenWiederherstellen",
+   "titre_de": "Kostenposition wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2454",
+    "src/modules/verwaltung/hooks.js:143"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.kostenWiederherstellen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Kosten › Papierkorb",
+   "bouton": "↩ Wiederherstellen",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.medDokumentSpeichern",
+   "titre_de": "Medizinisches Dokument hochladen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2553",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2516",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2598"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentSpeichern (type médical)"
+    },
+    {
+     "art": "storage",
+     "cible": "saveFile file-<ts>"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Medizinische Unterlagen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2562)",
+   "bouton": "＋ Hochladen / Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.medizinischOeffnen",
+    "verwaltung.medDokumentLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104 (liestGesundheit(rolle)) ; src/modules/verwaltung/components/VerwaltungBereich.jsx:2475 (useSchreibWache('verwaltung','dokumentSpeichern')) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.medizinischOeffnen",
+   "titre_de": "Medizinisches Dokument öffnen (protokolliert)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2499",
+    "src/modules/verwaltung/hooks.js:120",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2631"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.medizinischOeffnen → medizinischZugriffe (journal d'accès Art. 9)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Medizinische Unterlagen",
+   "bouton": "🔓 Öffnen (protokolliert)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104 (liestGesundheit) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2499",
+     "quoi": "accès médical journalisé (Zugriffsprotokoll)",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.medDokumentLoeschen",
+   "titre_de": "Medizinisches Dokument löschen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2649",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2634"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.dokumentLoeschen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Medizinische Unterlagen",
+   "bouton": "🗑",
+   "declencheur": "clic (frage mot LÖSCHEN + Grund)",
+   "suivants": [
+    "verwaltung.dokumentWiederherstellen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3104 (liestGesundheit) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository) — bouton NON masqué sous wacheFehler (src/modules/verwaltung/components/VerwaltungBereich.jsx:2634)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaArtikelSpeichern",
+   "titre_de": "PSA-Artikel anlegen / bearbeiten",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2713",
+    "src/modules/verwaltung/hooks.js:145",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2811"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.psaArtikelSpeichern → state:verwaltung.psaArtikel"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › PSA-BESTAND (src/modules/verwaltung/components/VerwaltungBereich.jsx:2787)",
+   "bouton": "＋ PSA-Artikel / Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.psaBestellungSpeichern",
+    "verwaltung.psaArtikelLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2695 (useSchreibWache('verwaltung','psaArtikelSpeichern')) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaArtikelLoeschen",
+   "titre_de": "PSA-Artikel in den Papierkorb",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2731",
+    "src/modules/verwaltung/hooks.js:146",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2833"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.psaArtikelLoeschen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › PSA-BESTAND",
+   "bouton": "🗑",
+   "declencheur": "clic (frage Grund pflicht)",
+   "suivants": [
+    "verwaltung.psaArtikelWiederherstellen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2695 ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaArtikelWiederherstellen",
+   "titre_de": "PSA-Artikel wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2961",
+    "src/modules/verwaltung/hooks.js:147"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.psaArtikelWiederherstellen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › Papierkorb",
+   "bouton": "↩ Wiederherstellen",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaBestellungSpeichern",
+   "titre_de": "PSA-Bestellung anlegen / bearbeiten",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2736",
+    "src/modules/verwaltung/hooks.js:148",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2892"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.psaBestellungSpeichern → state:verwaltung.psaBestellungen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › BESTELLUNGEN (src/modules/verwaltung/components/VerwaltungBereich.jsx:2844)",
+   "bouton": "＋ Bestellung / Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.psaBestellungLiefern",
+    "verwaltung.psaBestellungLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2696 (useSchreibWache('verwaltung','psaBestellungSpeichern')) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaBestellungLiefern",
+   "titre_de": "PSA-Bestellung als geliefert buchen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2743",
+    "src/modules/verwaltung/hooks.js:149",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.psaBestellungLiefern → Bestand + Kostenposition psa_kleidung"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › BESTELLUNGEN",
+   "bouton": "📦 geliefert",
+   "declencheur": "clic (frage « Buchen »)",
+   "suivants": [
+    "verwaltung.psaLieferungStornieren"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2916 (masqué si wacheBestellung) ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaLieferungStornieren",
+   "titre_de": "PSA-Lieferung zurücknehmen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2933",
+    "src/modules/verwaltung/hooks.js:152"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.psaLieferungStornieren"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › BESTELLUNGEN",
+   "bouton": "↩ Lieferung zurücknehmen",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaBestellungLoeschen",
+   "titre_de": "PSA-Bestellung in den Papierkorb",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2760",
+    "src/modules/verwaltung/hooks.js:150",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2935"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.psaBestellungLoeschen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › BESTELLUNGEN",
+   "bouton": "🗑",
+   "declencheur": "clic (frage Grund pflicht)",
+   "suivants": [
+    "verwaltung.psaBestellungWiederherstellen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2696 ; src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung ; porte torWache du repository)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.psaBestellungWiederherstellen",
+   "titre_de": "PSA-Bestellung wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2985",
+    "src/modules/verwaltung/hooks.js:151"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.psaBestellungWiederherstellen"
+    }
+   ],
+   "ecran": "VerwaltungBereich › PSA & Kleidung › Papierkorb",
+   "bouton": "↩ Wiederherstellen",
+   "declencheur": "clic (RueckwegKnopf, motif)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3045 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "doutes": ""
   }
  ],
  "ablaeufe": [],
@@ -917,14 +2394,62 @@
     "src/modules/verwaltung/kontoOhneAkte1214.js:51"
    ],
    "raison": "admin-accounts action « list » : lecture de la liste des comptes pour la mesure Konto ohne Personalakte, aucune écriture."
+  },
+  {
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1862",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2166"
+   ],
+   "raison": "Set.delete sur une marque en mémoire (uebernahmeGemacht / verfallAufgehoben), aucune écriture."
   }
  ],
  "doutes": [],
- "bugs": [],
+ "bugs": [
+  {
+   "ort": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2634",
+   "quoi": "Le 🗑 d'une pièce médicale n'est pas masqué sous wacheFehler (tous les autres boutons de la Personalakte le sont) : le profil sans droit voit le bouton et reçoit le refus après la question."
+  },
+  {
+   "ort": "src/modules/verwaltung/components/KundenStammdaten.jsx:180",
+   "quoi": "Le motif du refus nomme le droit « Verwaltung » alors que la garde est sonder.betriebsregeln (master, chefin, teamleiter)."
+  },
+  {
+   "ort": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1099",
+   "quoi": "Deux portes écrivent les fonctions d'un MA : le champ libre n'écrit que state:verwaltung.maFunktionen (sans cloche ni fiche), la FunktionsListe écrit app:stammdaten puis la Zuordnung — la fiche diverge après un geste au champ libre."
+  }
+ ],
  "manques": [
   {
    "ort": "src/modules/verwaltung/BefaehigungFelder.jsx:40",
    "raison": "nachweisUebernehmen(q) écrit dokumentTypSpeichern + dokumentSpeichern (nachweisUebernahme.js:27,30) — appel non vu par le grep (nom de fonction sans verbe connu)."
+  },
+  {
+   "ort": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2181",
+   "raison": "saveFile du Beleg (fichier) non vu par le grep"
+  },
+  {
+   "ort": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2516",
+   "raison": "saveFile d'une pièce médicale non vu par le grep"
+  },
+  {
+   "ort": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1787",
+   "raison": "saveFile de la Vorlage Urlaub non vu par le grep"
+  },
+  {
+   "ort": "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
+   "raison": "vw.dokumentAnfordern (pas de verbe connu) non vu par le grep"
+  },
+  {
+   "ort": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1212",
+   "raison": "vw.dokumentPruefen non vu par le grep"
+  },
+  {
+   "ort": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
+   "raison": "vw.dokumentAblaufMelden non vu par le grep"
+  },
+  {
+   "ort": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63",
+   "raison": "anfordern() automatique non vu par le grep"
   }
  ],
  "regler_ohne_wirkung": [],
