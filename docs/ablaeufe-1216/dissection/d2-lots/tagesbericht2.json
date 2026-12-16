@@ -520,6 +520,106 @@
      "Rendu classique : cartes des Funktionsziele avec Gesten, liste des Entwicklungsziele (nom, titre, période, Stand tenu par la personne), puis les deux formulaires ; aucun tri ni comparaison entre personnes ; aucune écriture directe."
     ]
    ]
+  },
+  "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx": {
+   "lignes": 284,
+   "tranches": [
+    [
+     1,
+     284,
+     "Zielgespräche de la Leitung (clé zielgespraech) : vue d'ensemble par personne (dates, statut, ordre des noms) ; Planen :50 (op planen, darf_planen), GespraechKarte : Verschieben :201 / Absagen :202 (GF qui a ouvert, eigen_gf), Termin (ZielgespraechTermin), préparation visible seulement si freigegeben, ProtokollEditor (Rückblick ≤20, Unterstützung ≤10 avec wer/bis, Entwicklungsziele ≤3 nés à la confirmation, Vereinbarungen) : « Entwurf speichern » :172 et « Gespräch abschließen » :176 (protokoll puis abschliessen) ; frist_bis = gefuehrt+14 affichée. Toutes les écritures via useZielgespraechSchreiben (zielgespraechRepository.js:171, lot tagesbericht4). Aucune ligne extraite ici."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/digzwBefund.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "useCockpitBefund : relit (même cache) Vertretungsplan et FristenWoche pour dire si les tuiles ungedeckt / fristen ont quelque chose (null = non lu, montrée) ; importe vertretungQuelle.js (interdit, non ouvert). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/digzwLage.js": {
+   "lignes": 310,
+   "tranches": [
+    [
+     1,
+     300,
+     "Fonctions PURES des Lagen du « Digitaler Zwilling » premium : Übersicht (abgegeben, ungelesen, quote, ungedeckt → bouton « Vertretung regeln »), Kalender, Berichte, Offene Berichte (bouton « erinnern » = zuAnker vers le bouton existant d'ErfassungsStand, aucun envoi ici), Aufträge, Vertretung, Ziele (« Funktionsziel anlegen » focus), Lernen (propositions par fonction), Stamm, Abläufe/Netz (warten, probleme). zuAnker ne fait que défiler/focaliser. Non lu = « nicht gemessen », jamais 0."
+    ],
+    [
+     301,
+     310,
+     "Fin d'ablaufLage (Vorlagen / laufende, bouton « Neuer Ablauf » = focus). Aucune écriture dans le fichier."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/digzwStil.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Feuille CSS DIGZW_CSS du panneau premium (moniteur 21:9) : colonnes collantes ≥1800 px, bandeau Übersicht, Stamm en 3 parts ≥2200 px ; aucun code exécutable autre qu'une chaîne."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/diktat.js": {
+   "lignes": 136,
+   "tranches": [
+    [
+     1,
+     136,
+     "Dictée sur l'appareil seulement (processLocally vérifié avant start, jamais de repli en ligne), langue de-DE fixe ; accord par appareil localStorage « tagesbericht:diktat » (zustimmungSetzen :81, abonnés prévenus) ; aucun son gardé, texte livré à onText seulement. Écriture = préférence locale (technique)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/diktatOnline.js": {
+   "lignes": 127,
+   "tranches": [
+    [
+     1,
+     127,
+     "Dictée en ligne du navigateur (décision GF 27.11, clé diktat_online) : chemin local préféré (diktatWeg au clic), accord distinct localStorage « tagesbericht:diktat_online » (:66) ou teamZustimmung (clé = accord pour l'équipe) ; onlineDiktieren sans processLocally ; textEinsetzen pur (au curseur). Aucune requête propre, aucune écriture serveur."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/demo.js": {
+   "lignes": 1765,
+   "tranches": [
+    [
+     1,
+     300,
+     "Magasin de démo EN MÉMOIRE (mode démo de la maison) : mêmes formes/refus que les RPC (basis, stand, datenschutz, vertretung D1, vorschlag F2) ; identifiants inventés, comptes de démo fictifs (@demo.invalid) ; anfang() construit fonctions, tâches, affectations, 60 jours d'états variés, rappels, fenêtres futures. Rien n'est écrit au serveur ni sur l'appareil."
+    ],
+    [
+     301,
+     600,
+     "Règles lues sur l'état : themenAm (+ Weitergaben sous clé), berichtLesen, tagSchreibenAuf (ordre des refus de tagesbericht_tag_schreiben, version dépassée → 40001 en démo, korrekturen sans texte, nachgetragen > 7 jours), teamLesen, stammJson, opAnwenden (funktion/thema/zuordnung/person/einstellung ; signal refusé jusqu'à Stufe C ; une Zuordnung ne change jamais de personne)."
+    ],
+    [
+     601,
+     900,
+     "Stand/Erinnerung (62 jours, pas à soi, une fois par jour), kanalAuf ; Datenschutz : hinweisAuf/bestaetigenAuf, Angaben (leitung, version, Fassung+1), auskunftAuf (jamais von_profil), schwaerzenAuf (soi ou leitung, version) ; Vertretung D1 : zuVertretenAuf, plan, fensterSchreibenAuf (autrui = leitung, PT409, rétroactif marqué)."
+    ],
+    [
+     901,
+     1200,
+     "Suite fenêtre (korrekturen avec durch selbst/leitung), kannNichtAuf (archiver = retirer), Vorschlag F2 (verlauf inventé, herkunft, abwahl) ; demoSpeicherErstellen expose les méthodes (nurLeitung, nurStand, nurVertretung…) ; pannes simulées 42501/40001/offline ; section B Dialog : dialogAnfang (fils, punkte, weitergaben de démo), nachrichtJson."
+    ],
+    [
+     1201,
+     1500,
+     "Dialog démo : lesen, schreiben (rueckmeldung leitung, antwort/stellungnahme soi ; erledigt ferme le point), korrigieren (15 min), zuruecknehmen, gelesen, punktSetzen (≤1 ouvert par fil, ≤10), punktZurueckziehen, punktErledigen (leitung), punkteOffen, weitergabeAnbieten/Entscheiden/Zurueckziehen (mêmes refus que le serveur) ; les cloches ne sont PAS simulées. Section E Ziele : zieleAnfang (objectifs/bezüge inventés)."
+    ],
+    [
+     1501,
+     1765,
+     "Ziele démo : zieleLesen, zieleSchreiben (ops ziel/schritt/stand/abschluss/janein ; leitung sauf stand = la personne), messpunktSchreiben (leitung OU titulaire haupt de la fonction, comme le serveur), zielbezugSchreiben, zieleJauge (seuil 2 personnes, cases klein tues), hindernisAuszuege. Aucun appel extrait : tout reste en mémoire (pas de geste)."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1583,6 +1683,15 @@
    "id": "tagesbericht.tech.schriftWahl",
    "appels": [],
    "raison": "Schrift/Größe du lecteur écrites en localStorage par appareil (SchriftWahl.jsx:47, :52 → schrift.js:65) : préférence d'affichage."
+  },
+  {
+   "id": "tagesbericht.tech.diktatZustimmung",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/diktat.js:83",
+    "src/modules/tagesbericht/diktatOnline.js:68"
+   ],
+   "raison": "accord de dictée par appareil en localStorage (préférence locale, retirable) ; aucune donnée métier, aucun son gardé"
   }
  ],
  "lectures": [
@@ -1617,8 +1726,591 @@
    "raison": "steuerungRepository.verlauf(28) : lecture pour la simulation"
   }
  ],
- "ablaeufe": [],
- "doutes": [],
+ "ablaeufe": [
+  {
+   "id": "D2.tagesbericht.tagesberichtSchreiben",
+   "titre_de": "Tagesbericht schreiben (mit Vorschlag, Zielbezug, Wochenvorrat, Punkt für die GF)",
+   "schritte": [
+    {
+     "geste": "tagesbericht.tagSpeichern",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Tagesbericht › Tag",
+     "frist": "Tag selbst (Erinnerung 14/15 Uhr, Folgetag 6:30/7:30)",
+     "teile": [
+      [
+       "tagesbericht.vorschlagHerkunftSetzen",
+       "tagesbericht.vorschlagAbschalten"
+      ],
+      [
+       "tagesbericht.zielbezugSetzen"
+      ],
+      [
+       "tagesbericht.vorratAlsAufgabe"
+      ]
+     ]
+    },
+    {
+     "geste": "tagesbericht.vorschlagHerkunftSetzen",
+     "profil": "mitarbeiter"
+    },
+    {
+     "geste": "tagesbericht.vorschlagAbschalten",
+     "profil": "mitarbeiter"
+    },
+    {
+     "geste": "tagesbericht.zielbezugSetzen",
+     "profil": "mitarbeiter"
+    },
+    {
+     "geste": "tagesbericht.vorratAlsAufgabe",
+     "profil": "mitarbeiter"
+    },
+    {
+     "geste": "tagesbericht.gfPunktSetzen",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Tagesbericht › Tag › Braucht GF"
+    },
+    {
+     "geste": "tagesbericht.gfPunktZurueckziehen",
+     "profil": "mitarbeiter"
+    }
+   ],
+   "ereignis": {
+    "art": "frist",
+    "was": "jour ouvré dû sans rapport saisi",
+    "erkannt": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:308 (cron rappel 14/15 h et 6:30/7:30 lun–ven)"
+   },
+   "endSignal": {
+    "was": "jour saisi (tagErfasst) ; la cloche de rappel est retirée par le trigger nachziehen",
+    "beleg": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:251"
+   },
+   "weiter": [
+    "D2.tagesbericht.dialogGF"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.dialogGF",
+     "wie": "automatisch : cloche « Braucht GF » à la GF quand un point est posé",
+     "beleg": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:831"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "aucun curseur de niveau pour le rapport lui-même ; clés tagesbericht:vorschlag / ziele / vorrat (on/off)",
+    "granularitaet": "aucune",
+    "erbt": "rien n'hérite : chaque reprise reste un geste de la personne (règle 1 du VorschlagPanel, VorschlagPanel.jsx:12)"
+   },
+   "trous": [
+    "Un rapport abgegeben sans point « Braucht GF » ne prévient pas la GF (lecture seule dans TagesberichteTeam) : brancher une cloche optionnelle « neue Berichte » ou une file « ungelesen » côté serveur.",
+    "vorratAlsAufgabe écrit dans koordination : aucune suite dans ce lot."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.dialogGF",
+   "titre_de": "Rückmeldung der Geschäftsführung und Punkte schließen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.rueckmeldungSchreiben",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Person › Tag"
+    },
+    {
+     "geste": "tagesbericht.gfPunktErledigen",
+     "profil": "chefin",
+     "ecran": "Offene Punkte"
+    },
+    {
+     "geste": "tagesbericht.leitungSchwaerzen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche « Braucht GF » ou rapport abgegeben",
+    "erkannt": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:831"
+   },
+   "endSignal": {
+    "was": "Rückmeldung visible et cloche à la personne ; point erledigt",
+    "beleg": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:620"
+   },
+   "weiter": [
+    "D2.tagesbericht.dialogAntworten"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.dialogAntworten",
+     "wie": "automatisch : cloche Rückmeldung à la personne",
+     "beleg": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:620"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "aucun",
+    "granularitaet": "aucune",
+    "erbt": "la réponse reste humaine des deux côtés"
+   },
+   "trous": [
+    "Point « Braucht GF » resté ouvert plusieurs jours : aucune relance (gf_punkte_offen :908 en lecture seule) — brancher une cloche à J+2 pour les points dringend."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.dialogAntworten",
+   "titre_de": "Auf eine Rückmeldung antworten oder Stellung nehmen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.rueckmeldungAntworten",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Tagesbericht › Tag › Dialog"
+    },
+    {
+     "geste": "tagesbericht.rueckmeldungKorrigieren",
+     "profil": "mitarbeiter"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche Rückmeldung reçue",
+    "erkannt": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:620"
+   },
+   "endSignal": {
+    "was": "Antwort visible et cloche à la GF",
+    "beleg": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:642"
+   },
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "aucun",
+    "granularitaet": "aucune",
+    "erbt": "—"
+   },
+   "trous": []
+  },
+  {
+   "id": "D2.tagesbericht.weitergabe",
+   "titre_de": "Aufgabe für einen Tag weitergeben, entscheiden oder zurückziehen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.weitergabeAnbieten",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Tagesbericht › Aufgabe › Weitergeben"
+    },
+    {
+     "geste": "tagesbericht.weitergabeZurueckziehen",
+     "profil": "mitarbeiter"
+    },
+    {
+     "geste": "tagesbericht.weitergabeEntscheiden",
+     "profil": "mitarbeiter",
+     "frist": "Standard 72 Std., sonst automatisch"
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "la personne ne peut pas tenir une tâche ce jour-là"
+   },
+   "endSignal": {
+    "was": "offre angenommen/abgelehnt (à la main ou par le tic komm) et cloche à l'offrant",
+    "beleg": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:1040"
+   },
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "komm_autopilot_1214_regel('komm:weitergabe_*')",
+    "granularitaet": "pas",
+    "erbt": "décision seule après la Frist (supabase/migrations/20261214190000_komm_autopilot_1214.sql:250)"
+   },
+   "trous": []
+  },
+  {
+   "id": "D2.tagesbericht.vertretungRegeln",
+   "titre_de": "Abwesenheit eintragen und Vertretung sicherstellen (Leitung)",
+   "schritte": [
+    {
+     "geste": "tagesbericht.vertretungHeuteEintragen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Vertretung"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "fonction ungedeckt ou annonce d'absence hors app",
+    "erkannt": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:146 (cloche ungedeckt à la Leitung)"
+   },
+   "endSignal": {
+    "was": "fenêtre posée ; le porteur Vertretung reçoit « Funktion X heute zu vertreten » au tic suivant",
+    "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:146"
+   },
+   "weiter": [
+    "D2.tagesbericht.uebergabe"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.uebergabe",
+     "wie": "automatisch : cloche « Übergabe offen » au titulaire et cloche de Vertretung au porteur, par le tic komm (11,41 * * * *)",
+     "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:456"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "komm_autopilot_1214_regel('komm:vertretung_glocke')",
+    "granularitaet": "pas",
+    "erbt": "les cloches suivent seules ; la pose de la fenêtre reste humaine"
+   },
+   "trous": []
+  },
+  {
+   "id": "D2.tagesbericht.uebergabe",
+   "titre_de": "Übergabe-Notiz schreiben, quittieren, Rückgabe schreiben",
+   "schritte": [
+    {
+     "geste": "tagesbericht.uebergabeNotizSchreiben",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Tagesbericht › Übergabe"
+    },
+    {
+     "geste": "tagesbericht.uebergabeQuittieren",
+     "profil": "mitarbeiter"
+    },
+    {
+     "geste": "tagesbericht.rueckgabeSchreiben",
+     "profil": "mitarbeiter"
+    }
+   ],
+   "ereignis": {
+    "art": "frist",
+    "was": "fenêtre d'absence à venir pour une fonction tenue",
+    "erkannt": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:456"
+   },
+   "endSignal": {
+    "was": "Rückgabe-Notiz lisible du titulaire à son retour",
+    "beleg": null,
+    "soll": "cloche au titulaire « Rückgabe liegt vor » à l'écriture de la Rückgabe"
+   },
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "komm_autopilot_1214_regel (cloche A4/A5)",
+    "granularitaet": "pas",
+    "erbt": "seules les cloches sont automatiques ; textes et accusé humains (komm_autopilot_1214.sql:38)"
+   },
+   "trous": [
+    "Rückgabe écrite : aucune cloche au titulaire — il ne la voit qu'en ouvrant « Mein Tagesbericht »."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.netzSteuern",
+   "titre_de": "Netz steuern: Steuerung, Reglage, Schritte, Schutz, Signale einstellen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.netzSteuerungUebernehmen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Abläufe › Steuerung des Netzes",
+     "teile": [
+      [
+       "tagesbericht.netzReglageUebernehmen",
+       "tagesbericht.netzReglageZuruecksetzen"
+      ],
+      [
+       "tagesbericht.schrittSteuerungUebernehmen",
+       "tagesbericht.schrittSteuerungZuruecksetzen"
+      ],
+      [
+       "tagesbericht.netzSchutzEinstufen"
+      ],
+      [
+       "tagesbericht.signalKanalUebernehmen",
+       "tagesbericht.signalReglerUebernehmen",
+       "tagesbericht.signalSchwelleUebernehmen"
+      ],
+      [
+       "tagesbericht.stufe3VorschlagUebernehmen",
+       "tagesbericht.stufe3VorschlagZuruecksetzen"
+      ],
+      [
+       "tagesbericht.profilVerteilungUebernehmen"
+      ],
+      [
+       "tagesbericht.netzVerbindungEntscheiden"
+      ]
+     ]
+    },
+    {
+     "geste": "tagesbericht.netzSteuerungZuruecksetzen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.netzReglageUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.netzReglageZuruecksetzen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.schrittSteuerungUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.schrittSteuerungZuruecksetzen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.netzSchutzEinstufen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.netzVerbindungEntscheiden",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.signalKanalUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.signalReglerUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.signalSchwelleUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.stufe3VorschlagUebernehmen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.stufe3VorschlagZuruecksetzen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.profilVerteilungUebernehmen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "la Leitung ajuste le réseau (rejeu NetzRegelTest, proposition Stufe 3, élément non classé)"
+   },
+   "endSignal": {
+    "was": "réglages versionnés lus par le moteur du Netz au tic suivant",
+    "beleg": "supabase/migrations/20261204201950_netz_verantwortung_motor.sql:612"
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufFuehren"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufFuehren",
+     "wie": "rien d'immédiat : effet au prochain tic netz_motor_ticken (planification pg_cron non versionnée)",
+     "brancher": "versionner le cron netz_motor_ticken (20261201001100_netz_motor_lauf.sql:10)"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "netz_steuerung / netz_reglage / schritt_steuerung (Stufen par Ablauf et par pas), bornés par netz_schutz_einstufung",
+    "granularitaet": "pas",
+    "erbt": "le pas hérite du réglage de l'Ablauf sauf réglage propre (SchrittSteuerung), plafonné par la Schutzkategorie"
+   },
+   "trous": [
+    "Le tic du moteur n'a pas de cron versionné : un réglage peut rester sans effet (supabase/migrations/20261201001100_netz_motor_lauf.sql:10).",
+    "SignalReglerTeil : un Fuhrpark-Regler est lu sans effet dans le navigateur (voir regler_ohne_wirkung)."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.netzVorschlagEntscheiden",
+   "titre_de": "Netz-Vorschlag annehmen oder verwerfen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.netzVorschlagAnnehmen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Abläufe › Vorschläge"
+    },
+    {
+     "geste": "tagesbericht.netzVorschlagVerwerfen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "proposition insérée par tagesbericht_netz_ticken",
+    "erkannt": "supabase/migrations/20261128900300_netz_vorschlaege.sql:203"
+   },
+   "endSignal": {
+    "was": "proposition acceptée → Ablauf démarré (autopilot sous clé)",
+    "beleg": "supabase/migrations/20261214120100_autopilot_netz.sql:266"
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufSchritt"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufSchritt",
+     "wie": "automatisch : « Ja » démarre l'Ablauf (tagesbericht.ablaufStarten), première étape chez le porteur",
+     "beleg": "supabase/migrations/20261214120100_autopilot_netz.sql:266"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "autopilot netz (clé zwilling:autopilot_1214) + netz_steuerung",
+    "granularitaet": "Ablauf",
+    "erbt": "l'Ablauf démarré prend le niveau du domaine Abläufe (voir D2.tagesbericht.ablaufEinrichten)"
+   },
+   "trous": []
+  },
+  {
+   "id": "D2.tagesbericht.netzSchrittErledigen",
+   "titre_de": "Netz-Schritt als erledigt melden",
+   "schritte": [
+    {
+     "geste": "tagesbericht.netzSchrittErledigt",
+     "profil": "mitarbeiter",
+     "ecran": "Mein Zwilling › Mein Fokus"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "étape du Netz assignée à la personne (cloche netz:motor)"
+   },
+   "endSignal": {
+    "was": "étape close, la suivante part au porteur suivant",
+    "beleg": "supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298"
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufSchritt"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufSchritt",
+     "wie": "automatisch : la greffe de fin de pas ouvre l'étape suivante",
+     "beleg": "supabase/migrations/20261204201990_netz_schritt_ende_greffe.sql:298"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "schritt_steuerung (par pas)",
+    "granularitaet": "pas",
+    "erbt": "chaque pas garde son propre réglage"
+   },
+   "trous": []
+  },
+  {
+   "id": "D2.tagesbericht.stammPflegen",
+   "titre_de": "Funktionen, Aufgaben, Zuordnungen und Signale pflegen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.stammSpeichern",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Einstellungen"
+    },
+    {
+     "geste": "tagesbericht.signalZuordnungSpeichern",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "changement d'organisation (nouvelle fonction, arrivée/départ, remplaçant)"
+   },
+   "endSignal": {
+    "was": "référentiel versionné ; tâches du jour recalculées (themen_am)",
+    "beleg": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:447"
+   },
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "aucun",
+    "granularitaet": "aucune",
+    "erbt": "—"
+   },
+   "trous": [
+    "Une fonction sans titulaire n'alerte personne avant le jour même (stammLage le dit à l'affichage, digzwLage.js:257) : brancher une cloche Leitung à la clôture d'une affectation haupt sans successeur."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.zieleFuehren",
+   "titre_de": "Funktionsziele anlegen, fortschreiben und abschließen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.zielAnlegen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Ziele"
+    },
+    {
+     "geste": "tagesbericht.zielFortschreiben",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.zielAbschliessen",
+     "profil": "chefin",
+     "frist": "Quartalsende"
+    }
+   ],
+   "ereignis": {
+    "art": "frist",
+    "was": "début de trimestre ; fin de période (faellig)",
+    "erkannt": null,
+    "brancher": "cloche Leitung au 1er jour ouvré du trimestre et au lendemain de bis"
+   },
+   "endSignal": {
+    "was": "objectif clos avec Ergebnis",
+    "beleg": null,
+    "soll": "cloche de clôture + proposition de reconduction"
+   },
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "aucun",
+    "granularitaet": "aucune",
+    "erbt": "—"
+   },
+   "trous": [
+    "Aucun signal quand un objectif devient faellig (pastille à l'affichage seulement, ZielKarte.jsx:75).",
+    "Objectif créé : les personnes ne sont pas prévenues ; elles le voient seulement dans ZielBezugWahl."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.zielgespraech",
+   "titre_de": "Zielgespräch planen, Termin vorschlagen, Protokoll abschließen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.zielgespraechPlanen",
+     "profil": "chefin",
+     "ecran": "Tagesberichte · Team › Ziele › Zielgespräche"
+    },
+    {
+     "geste": "tagesbericht.zielgespraechTerminSenden",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.zielgespraechVerschieben",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.zielgespraechProtokollAbschliessen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "frist",
+    "was": "dernier entretien > 1 an ou aucun",
+    "erkannt": null,
+    "brancher": "lecture tagesbericht_zielgespraeche_uebersicht + cloche GF"
+   },
+   "endSignal": {
+    "was": "statut gefuehrt, la personne a 14 jours pour confirmer",
+    "beleg": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:570"
+   },
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "aucun",
+    "granularitaet": "aucune",
+    "erbt": "—"
+   },
+   "trous": [
+    "La confirmation par la personne (« Meine Ziele », hors lot) n'est pas déclenchée par une cloche visible dans ce lot : vérifier dans le lot qui porte la vue personne ; sans cloche, la Frist de 14 jours passe en silence."
+   ]
+  }
+ ],
+ "doutes": [
+  "demo.js:418 et :708 rendent 40001 pour une version dépassée (tag, Angaben, Ziele) alors que les migrations récentes et la démo Vertretung (:781) utilisent PT409 (PostgREST rejoue 40001) — à vérifier côté serveur tagesbericht_tag_schreiben ; sans effet hors démo.",
+  "Messpunkt : le serveur (20261125240000_tagesbericht_ziele.sql:641) permet aussi au titulaire haupt de la fonction ; l'écran ne l'offre qu'à la Leitung (ZieleTeam) — droit sans écran pour le Mitarbeiter.",
+  "30 gestes dont l'écriture extraite vit dans tagesbericht3/4 (repository.js, hooks.js, netzVorschlaege.js, zwilling*.js, uebergabe*.js, zielgespraechRepository.js) ou dans koordination sont rangés dans la racine `ausloeser_fremd` (champs d'autonomie complets, schreibt_in_lot) : le contrôleur exige des appels du lot ; à fusionner avec les gestes de ces lots à l'assemblage (mêmes ids si possible)."
+ ],
  "bugs": [],
  "regler_ohne_wirkung": [
   {
@@ -3406,7 +4098,7 @@
     "tagesbericht.zielAbschliessen"
    ],
    "profil": "chefin",
-   "droit": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:625 (messpunkt) et :352 (ops), konto Leitung",
+   "droit": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:641 (messpunkt : Leitung OU titulaire haupt de la fonction, 42501 :646) et :352 (ops, Leitung)",
    "peutAussi": [
     "master"
    ],
@@ -3513,6 +4205,205 @@
     "regler": "aucun"
    },
    "note_ausloeser": "Écriture extraite dans tagesbericht3 (repository.js)."
+  },
+  {
+   "id": "tagesbericht.zielgespraechPlanen",
+   "titre_de": "Zielgespräch mit einer Person planen",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:50",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/zielgespraechRepository.js:171"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht4"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_zielgespraech_schreiben (op planen) → tagesbericht_zielgespraeche"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Ziele › Zielgespräche › Person öffnen src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:235",
+   "bouton": "« Zielgespräch planen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.zielgespraechTerminSenden",
+    "tagesbericht.zielgespraechProtokollAbschliessen"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:441 (konto leitung ET tagesbericht_dialog_gf, 42501)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "texte",
+     "ou": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:31",
+     "quoi": "« Gespeichert » ; la personne voit l'entretien prévu dans « Meine Ziele »",
+     "devrait": true
+    }
+   ],
+   "ereignis": {
+    "art": "zeit",
+    "was": "dernier entretien d'une personne date de plus d'un an (letztes) ou aucun",
+    "erkannt": null,
+    "brancher": "lecture tagesbericht_zielgespraeche_uebersicht : letztes > 12 mois et pas de naechstes → cloche GF"
+   },
+   "signal_aus": "entretien « geplant » visible des deux côtés",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "zwilling",
+     "liest": [
+      "tagesbericht_zielgespraeche_uebersicht (letztes, naechstes)"
+     ],
+     "schwelle": "proposer une date dans les 4 semaines quand letztes > 11 mois ; la GF ouvre (règle serveur : seule la GF planifie)",
+     "sichtbar": "date pré-remplie + cloche « Zielgespräch fällig »",
+     "zurueck": "Absagen",
+     "brancher": "cloche + pré-remplissage de Planen"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la GF planifie à la main",
+     "pfad": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:49"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Écriture extraite dans tagesbericht4 (zielgespraechRepository.js)."
+  },
+  {
+   "id": "tagesbericht.zielgespraechVerschieben",
+   "titre_de": "Zielgespräch verschieben oder absagen",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:201",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:202",
+    "src/modules/tagesbericht/zielgespraechRepository.js:171"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht4"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_zielgespraech_schreiben (op verschieben / absagen)"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Zielgespräche › Gesprächskarte src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:198",
+   "bouton": "« Verschieben » / « Absagen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:482 (GF qui l'a ouvert seulement, 42501)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "texte",
+     "ou": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:205",
+     "quoi": "« Gespeichert »",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "personne",
+    "was": "empêchement de la GF ou de la personne",
+    "erkannt": null,
+    "brancher": "jour d'entretien couvert par une fenêtre d'absence (tagesbericht_abwesend_am) → cloche GF « verschieben? »"
+   },
+   "signal_aus": "nouvelle date / statut abgesagt",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "tagesbericht_abwesend_am(personne, datum)"
+     ],
+     "schwelle": "absence le jour J → proposer le prochain jour ouvré libre ; jamais déplacer seul",
+     "sichtbar": "cloche GF avec date proposée",
+     "zurueck": "verschieben à nouveau",
+     "brancher": "tic komm_autopilot"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la GF décide",
+     "pfad": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:201"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Écriture extraite dans tagesbericht4."
+  },
+  {
+   "id": "tagesbericht.zielgespraechProtokollAbschliessen",
+   "titre_de": "Protokoll des Zielgesprächs speichern und Gespräch abschließen",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:173",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:83",
+    "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:176",
+    "src/modules/tagesbericht/zielgespraechRepository.js:171"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht4"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_zielgespraech_schreiben (op protokoll puis abschliessen → status gefuehrt, frist_bis +14)"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Zielgespräche › Protokoll src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:86",
+   "bouton": "« Entwurf speichern » / « Gespräch abschließen »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:482 (GF qui l'a ouvert) ; abschliessen :570 (pas dans le futur, protocole non vide)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "texte",
+     "ou": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:217",
+     "quoi": "« Antwort der Person bis … » ; la personne voit le protocole et confirme",
+     "devrait": true
+    }
+   ],
+   "ereignis": {
+    "art": "zeit",
+    "was": "jour de l'entretien atteint",
+    "erkannt": null,
+    "brancher": "entretien geplant avec datum ≤ heute et non gefuehrt à J+2 → cloche GF « Protokoll offen »"
+   },
+   "signal_aus": "statut gefuehrt, la personne a 14 jours pour répondre",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "zwilling",
+     "liest": [
+      "préparation freigegeben",
+      "objectifs visibles de la personne (zieleDerPerson)"
+     ],
+     "schwelle": "pré-remplir Rückblick (un par objectif marqué) ; contenu et clôture par la GF",
+     "sichtbar": "lignes « vorgeschlagen » dans le Protokoll",
+     "zurueck": "Entfernen avant clôture",
+     "brancher": "pré-remplissage ProtokollEditor + cloche J+2"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la GF rédige et clôt",
+     "pfad": "src/modules/tagesbericht/components/ZielgespraecheTeam.jsx:177"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Écriture extraite dans tagesbericht4."
   }
  ]
 }

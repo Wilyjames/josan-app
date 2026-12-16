@@ -19,7 +19,7 @@ const G = new Map(), T = new Map(), A = new Set();
 const AUTO = { regler_ohne_wirkung: [], schutz: [], stufen_befunde: [] };
 const uniq = (a) => [...new Set(a)];
 for (const l of lots) {
-  for (const g of [...(l.gestes || []), ...(l.gestes_hors_extracteur || []), ...(l.gestes_sans_ligne_extracteur || [])]) {   // D2bis : les gestes hors extracteur rejoignent les gestes
+  for (const g of [...(l.gestes || []), ...(l.gestes_hors_extracteur || []), ...(l.gestes_sans_ligne_extracteur || []), ...(l.ausloeser_fremd || [])]) {   // D2bis : les gestes hors extracteur rejoignent les gestes
     const alt = G.get(g.id);
     if (alt) {
       doutes.push(`id ${g.id} rendu par ${alt.lot} et ${l.lot} — fusionné`);
