@@ -755,7 +755,6 @@
    "src/modules/tagesbericht/uebergabeQuittung.js",
    "src/modules/tagesbericht/verteilungDienst.js",
    "src/modules/tagesbericht/verteilungStil.jsx",
-   "src/modules/tagesbericht/vertretungQuelle.js",
    "src/modules/tagesbericht/vorrat.js",
    "src/modules/tagesbericht/vorratDemo.js",
    "src/modules/tagesbericht/vorratRuhe.js",

@@ -1,0 +1,77 @@
+{
+ "_zweck": "DISSECTION-2bis (16.12) — la référence COMMUNE des niveaux d'autonomie 1–5 (STUFEN, src/modules/zwillingRegler/etape7/stand.js:95-101) pour le périmètre D2. Un geste cite une entrée par `stufen.ref` et ne détaille que ses écarts. Chaque niveau dit ce que le jumeau fait (`tut`) et le chemin de code qui l'EXÉCUTE (`pfad`), ou « Regler ohne Wirkung » avec le cas et le branchement. Source : code lu (lignes citées), jamais un texte.",
+ "stufen": {
+  "1": "Informieren — Der Zwilling meldet (stand.js:96)",
+  "2": "Vorschlagen — Der Zwilling schlägt Optionen vor (stand.js:97)",
+  "3": "Nach Ja ausführen — Der Zwilling führt nach deinem Ja aus (stand.js:98)",
+  "4": "Selbst in Grenzen — Der Zwilling führt selbst aus, mit Einspruch (stand.js:99)",
+  "5": "Lernt selbst — Noch nicht verfügbar (stand.js:100)"
+ },
+ "regler": {
+  "selbststaendigkeit_bereich": {
+   "wo": "zwilling_selbststaendigkeit_setzen(p_stufe, p_domaene, p_grund) — supabase/migrations/20261214120200_autopilot_autonomie.sql:32 (table versionnée zwilling_selbststaendigkeit :40)",
+   "granularitaet": "domaine (bereich : global, ablaeufe, geld, kommunikation, konformitaet, leistung, planung, ressourcen, terrain, zentral, projekte)",
+   "lu_par": "autopilot_stufe(domaine) supabase/migrations/20261214120200_autopilot_autonomie.sql:182 ; client autopilot_stufen_lesen supabase/migrations/20261214120400_autopilot_lecteur.sql:28 → src/lib/autopilot/autopilot.js:42-60 (autopilotStufe / autopilotDarf)",
+   "regel": "≤ 2 propose · 3 prépare et attend un Ja · ≥ 4 agit seul (autopilot.js:33, AUTOPILOT_REGEL :37)"
+  },
+  "zeile": {
+   "wo": "zwilling_autonomie_setzen(p_id, p_stufe) — supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (Geschäftsführung seule, 42501) ; client src/modules/zwillingRegler/etape7/stand.js:63",
+   "granularitaet": "ligne du catalogue serveur zwilling_katalog (≈ un pas / un geste rattaché par zwilling_anker)",
+   "lu_par": "zwilling_autonomie_stufe supabase/migrations/20261214120200_autopilot_autonomie.sql:129 → zwilling_autonomie_darf supabase/migrations/20261213090000_zwilling_regler.sql:493 (service_role) → zwilling_eine_hand_netz supabase/migrations/20261213120000_zwilling_alle_sinne.sql:141-148 (Netz : « selbstständig erst ab Stufe 4 »)"
+  },
+  "netz_funktion": {
+   "wo": "netz_steuerung_anwenden(p_werte, p_stufen, …) — supabase/migrations/20261205100800_netz_steuerung_anwenden_zu.sql:28 ; écran src/modules/tagesbericht/components/NetzSteuerung.jsx ; geste src/modules/planspiel1215/gesten/netzSteuerung.js:59-75",
+   "granularitaet": "fonction du Netz (échelle 0–3 par Funktion, p_stufen) — détail rendu par les lots tagesbericht",
+   "lu_par": "moteur du Netz (netz_motor_*), sous autopilot_an('netz') supabase/migrations/20261214120100_autopilot_netz.sql:63-115"
+  }
+ },
+ "domaenen": {
+  "ln": {
+   "regler": "selbststaendigkeit_bereich « leistung » (autopilot_bereich('ln') = 'leistung', supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
+   "schalter": "zwilling:autopilot_1214 + autopilot:ln_1214 (src/lib/autopilot/autopilot.js:25-29)",
+   "befund_start": "Aucun appel autopilotDarf(\"ln\") côté client ni autopilot_darf('ln') / autopilot_tx('ln') côté serveur trouvé au départ (git grep, 16.12) : le niveau « leistung » est lu (autopilot_stufen_lesen) mais rien ne l'applique. À confirmer ou corriger par les lots ln (zeitbefundLn1214.js, zeitbefundLnRegel1214.js, managementRepository.js:1141 « AUTO-GELD … ohneGlocke »).",
+   "1": { "tut": "Cloche au profil lnb quand une LN attend (cloches existantes du module ln)", "pfad": "à remplir par les lots ln (cloche citée)" },
+   "2": { "tut": "Proposition : brouillon de geste prêt dans Mein Zwilling", "pfad": "Regler ohne Wirkung (niveau lu, aucun lecteur) — à confirmer" },
+   "3": { "tut": "Préparer le geste et l'exécuter après un Ja", "pfad": "Regler ohne Wirkung — à confirmer" },
+   "4": { "tut": "Exécuter seul dans les bornes, avec Einspruch", "pfad": "Regler ohne Wirkung — à confirmer" },
+   "5": { "tut": "Apprendre les seuils des corrections mesurées", "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)" }
+  },
+  "projekte": {
+   "regler": "selbststaendigkeit_bereich « projekte » — départ 2 « Projekte laufen nicht automatisch » (supabase/migrations/20261214120200_autopilot_autonomie.sql:61-62) ; les lignes du catalogue des modules projekte, projektierung, dokumentation, bautagebuch et les ancres ^(nachtrag|lv_|abruf|projekt|baustellen_register|neue_baustelle) y tombent (zwilling_autopilot_projekte :66-73)",
+   "befund_start": "Le niveau d'une ligne Projekte est lu par zwilling_autonomie_stufe / zwilling_autonomie_darf ; le seul exécuteur trouvé est le Netz (zwilling_eine_hand_netz, niveau 4 requis). Aucun exécuteur propre aux gestes projekte/projektierung trouvé au départ — à confirmer par les lots.",
+   "1": { "tut": "Signal (cloche / Mein Zwilling) au profil projektmanager", "pfad": "à remplir par les lots (cloche citée)" },
+   "2": { "tut": "Proposition dans Mein Zwilling", "pfad": "à remplir / Regler ohne Wirkung" },
+   "3": { "tut": "Exécution après Ja", "pfad": "à remplir / Regler ohne Wirkung" },
+   "4": { "tut": "Exécution seule en bornes, Einspruch", "pfad": "zwilling_eine_hand_netz supabase/migrations/20261213120000_zwilling_alle_sinne.sql:141-148 pour un modèle d'Ablauf rattaché ; sinon Regler ohne Wirkung" },
+   "5": { "tut": "Apprentissage", "pfad": "Regler ohne Wirkung (stand.js:100)" }
+  },
+  "netz": {
+   "regler": "selbststaendigkeit_bereich « ablaeufe » (autopilot_bereich('netz')) + clé maîtresse seule (src/lib/autopilot/autopilot.js:27) + échelle 0–3 par Funktion (netz_funktion)",
+   "befund_start": "Le Netz (moteur des Abläufe, cloches, Mein Zwilling) lit autopilot_an('netz') / autopilot_tx('netz') : supabase/migrations/20261214120100_autopilot_netz.sql:63, 83, 115, 266, 298, 326, 453 ; 20261214120300_autopilot_mein_zwilling.sql:42 ; 20261214120500_autopilot_glocken.sql:48. Détail par les lots tagesbericht (NetzSteuerung, NetzCockpit, AutopilotKarte, MeinZwilling).",
+   "1": { "tut": "Cloche / ligne Mein Zwilling", "pfad": "à remplir par les lots tagesbericht" },
+   "2": { "tut": "Vorschlag (NetzVorschlaege)", "pfad": "à remplir par les lots tagesbericht" },
+   "3": { "tut": "Ja dans la carte Stufe 3 (Stufe3VorschlagKarte)", "pfad": "à remplir par les lots tagesbericht" },
+   "4": { "tut": "Moteur du Netz agit seul (autopilot_tx('netz'))", "pfad": "supabase/migrations/20261214120100_autopilot_netz.sql:266 (à préciser)" },
+   "5": { "tut": "Apprentissage", "pfad": "Regler ohne Wirkung (stand.js:100) — sauf ligne à seuil zwilling_stufe5 (supabase/migrations/20261213775000_zwilling_stufe5.sql:295)" }
+  },
+  "terrain": {
+   "regler": "selbststaendigkeit_bereich « terrain » ; règles autopilot_terrain_1214_regel supabase/migrations/20261214140000_autopilot_terrain.sql:81-95",
+   "befund_start": "Concerne les Anforderungen (Disposition → Mitarbeiter) ; ln_anfordern est renvoyé à « AUTO-LN » (20261214140000_autopilot_terrain.sql:17) — aucun AUTO-LN serveur trouvé au départ."
+  },
+  "keiner": {
+   "regler": "aucun",
+   "befund_start": "Le geste ne lit aucun niveau : 1 = ce que le code fait aujourd'hui (signal éventuel cité), 2–5 = « Regler ohne Wirkung » (cas : réglage du domaine existant mais non lu par ce geste) avec le branchement à poser."
+  }
+ },
+ "schutz": [
+  { "was": "Plafond d'une ligne (clé maîtresse AN) : module lohn → 1 ; ancres de paie/absence → 2 ; ligne à seuil zwilling_stufe5 → 5 ; sinon 4", "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107-116" },
+  { "was": "Plafond d'une ligne (clé AUS) : lohn 1, ancres de paie 2, domaine geld 3, sinon 4", "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:117-124 (et 20261213090000_zwilling_regler.sql:228-237)" },
+  { "was": "Réglage refusé au-dessus du plafond (23514)", "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:160" },
+  { "was": "Niveau 5 refusé (0A000) hors ligne à seuil", "beleg": "supabase/migrations/20261213090000_zwilling_regler.sql:475 ; stand.js:100" },
+  { "was": "Domaine lohn/paie inexistant pour l'autopilote : toujours faux", "beleg": "src/lib/autopilot/autopilot.js:24-26 ; supabase/migrations/20261214120400_autopilot_lecteur.sql:9" },
+  { "was": "Bereich projekte démarre à 2 (Projekte ne laufen pas seuls)", "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:62" },
+  { "was": "Lignes eig/herkunft inhaberin et lignes non-aktion gardent leur niveau d'hier (1 ou 2)", "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:75-80, 99" },
+  { "was": "Seule la Geschäftsführung règle (42501)", "beleg": "supabase/migrations/20261213090000_zwilling_regler.sql:467-469" }
+ ],
+ "schutz_als_regler": "Vœu de la Chefin : chaque plafond ci-dessus devient un réglage (défaut = valeur d'aujourd'hui), montable jusqu'à 5, paie comprise. Branchement : une table zwilling_grenze_regler(bereich|modul|anker, grenze) lue par zwilling_autonomie_grenze au lieu des constantes 1/2/3/4, réglée par la Geschäftsführung avec trace zwilling_regler_verlauf."
+}

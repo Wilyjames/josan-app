@@ -14,12 +14,14 @@ export const PERIMETRE = ["tagesbericht", "projektierung", "projekte", "ln", "an
 
 export const MOTIF = /\bsSet\(|\bsEntfernen\(|\bdualSchreiben\(|\bsSeriell\(|\.rpc\(|\brpc\("|\.(?:insert|upsert)\(|\.update\((?!\))|\.delete\(\)|\.upload\(|functions\.invoke\(|\bupdateWeek\(|\bwriteWeek\w*\(|\blogEreignis\(|\b\w+(?:Repository|Repo)\.\w+\(/g;
 
+export const EXCLUS_PAIE = ["src/modules/dokumentation/buecher/lohn.js", "src/modules/tagesbericht/vertretungQuelle.js"];   // 16.12 (Chefin) : vertretungQuelle.js rejoint la paie exclue, non ouvert
+
 const estTest = (f) => /\.test\.|__tests__\/|\.spec\./.test(f);
 const estCode = (f) => /\.(?:js|jsx|mjs|ts|tsx)$/.test(f);
 
 export function fichiers(racine = process.cwd()) {
   const out = execFileSync("git", ["ls-files", ...PERIMETRE], { cwd: racine, encoding: "utf8" });
-  return out.split("\n").filter((f) => f && estCode(f) && !estTest(f)).sort();
+  return out.split("\n").filter((f) => f && estCode(f) && !estTest(f) && !EXCLUS_PAIE.includes(f)).sort();   // la paie exclue n'est jamais ouverte
 }
 
 /** [{ ref: "fichier:ligne", appels: ["sSet(", …] }] — les lignes de commentaire pur sont écartées. */
@@ -46,7 +48,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 }
 
 /** Périmètre de lecture : tout fichier de code non-test, la paie exclue (non ouverte). */
-export const EXCLUS_PAIE = ["src/modules/dokumentation/buecher/lohn.js"];
 export function fichiersLecture(racine = process.cwd()) {
   const out = execFileSync("git", ["ls-files", ...PERIMETRE], { cwd: racine, encoding: "utf8" });
   return out.split("\n").filter((f) => f && /\.(?:jsx?|mjs|cjs|ts|tsx|sql)$/.test(f) && !estTest(f) && !EXCLUS_PAIE.includes(f)).sort();

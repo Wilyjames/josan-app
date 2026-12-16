@@ -58,6 +58,34 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     if (!/:\d+/.test(g.droit || "")) fautes.push(`FORME ${g.id} : droit sans fichier:ligne`);
     if (!/:\d+$/.test(g.fichier_ligne || "")) fautes.push(`FORME ${g.id} : fichier_ligne`);
   }
+  // ④ autonomie (DISSECTION-2bis, d2-consigne-autonomie.md) : événement, classe, niveaux 1–5, suite
+  const KLASSEN = /^(automatisch|automatisierbar|Lohn — à disséquer après décision de la Chefin)$/;
+  const REFS = new Set(Object.keys(JSON.parse(readFileSync(path.join(HIER, "d2-stufen-referenz.json"), "utf8")).domaenen));
+  for (const g of j.gestes || []) {
+    const e = g.ereignis || {};
+    if (!e.art || !e.was) fautes.push(`AUTO ${g.id} : ereignis (art, was) manquant`);
+    else if (!e.erkannt && !e.brancher) fautes.push(`AUTO ${g.id} : ereignis ni erkannt ni brancher`);
+    if (!g.signal_aus) fautes.push(`AUTO ${g.id} : signal_aus manquant`);
+    const a = g.auto || {};
+    if (!KLASSEN.test(a.klasse || "")) fautes.push(`AUTO ${g.id} : auto.klasse « ${a.klasse} »`);
+    if (a.klasse === "automatisch" && !/:\d+/.test(a.beleg || "")) fautes.push(`AUTO ${g.id} : automatisch sans beleg fichier:ligne`);
+    if (a.klasse === "automatisierbar") { const r = a.regel || {}; for (const k of ["akteur", "liest", "schwelle", "sichtbar", "zurueck"]) if (!r[k] || (Array.isArray(r[k]) && !r[k].length)) fautes.push(`AUTO ${g.id} : regel.${k} manquant`); }
+    const s = g.stufen || {};
+    if (!REFS.has(s.ref)) fautes.push(`AUTO ${g.id} : stufen.ref « ${s.ref} »`);
+    if (!s.regler) fautes.push(`AUTO ${g.id} : stufen.regler manquant`);
+    if (!s["1"] || !s["1"].tut || !s["1"].pfad) fautes.push(`AUTO ${g.id} : stufen.1 (tut, pfad) manquant`);
+    for (const n of ["2", "3", "4", "5"]) if (s[n] && (!s[n].tut || !s[n].pfad)) fautes.push(`AUTO ${g.id} : stufen.${n} incomplet`);
+  }
+  for (const a of j.ablaeufe || []) {
+    const e = a.ereignis || {};
+    if (!e.art || !e.was) fautes.push(`AUTO Ablauf ${a.id} : ereignis manquant`);
+    if (!a.endSignal || !a.endSignal.was) fautes.push(`AUTO Ablauf ${a.id} : endSignal manquant`);
+    if (!a.stufe_kette || !a.stufe_kette.regler || !a.stufe_kette.erbt) fautes.push(`AUTO Ablauf ${a.id} : stufe_kette manquant`);
+    const suite = (a.weiter || []).length || (a.endSignal && a.endSignal.beleg);
+    if (!suite && !(a.trous || []).length) fautes.push(`AUTO Ablauf ${a.id} : ni weiter ni endSignal prouvé, et aucun trou noté`);
+    for (const w of a.weiter || []) if (!(a.weiter_ausloesung || []).some((x) => x.ablauf === w)) fautes.push(`AUTO Ablauf ${a.id} : weiter ${w} sans weiter_ausloesung`);
+  }
+  for (const k of ["regler_ohne_wirkung", "schutz", "stufen_befunde"]) if (!Array.isArray(j[k])) fautes.push(`AUTO racine : ${k} manquant (liste, vide permise)`);
   for (const t of j.techniques || []) { if (!t.id || ids.has(t.id)) fautes.push(`FORME technique id ${t.id}`); if (!t.raison) fautes.push(`FORME technique ${t.id} sans raison`); }
   for (const t of j.lectures || []) if (!t.raison) fautes.push(`FORME lecture sans raison`);
   for (const a of j.ablaeufe || []) {
