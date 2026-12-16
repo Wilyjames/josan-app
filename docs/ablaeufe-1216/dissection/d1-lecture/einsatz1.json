@@ -280,6 +280,36 @@
      "Fin du rejugement : refusNeuBewerten peut ÉMETTRE onWahl l.167 (pose du nom quand la ligne change de fonction). anwenden(geste) via wahlSchritt : SETZEN → onWahl l.183, LEEREN → onLeeren l.186 sinon onWahl vide l.187 (écritures de la cellule gemeldet chez l'hôte, citées D1 l.62/167/183/187). Clavier (flèches, Enter, Escape, Tab), refusText « ⛔ … kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » ou motif de la porte, marque violette « fremd » (fonction non zugeordnet), combobox ARIA, liste de suggestions (clic = waehlen), blur qui rend la vérité du magasin sauf refus/question ouverte. Risque : l'effet l.158-169 dépend de z/ctx/onWahl et peut émettre une écriture sans geste de l'utilisateur dès que kontext change (voulu par AUD-D04-G2-001, mais déclencheur non manuel)."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/components/NichtGesendetMarke.jsx": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Marque « nicht gesendet » (LAUF 4, ma-erreichbarkeit) commune à la grille de semaine et à la table du Kasten : icône seule (HF8, Kasten de taille uniforme) avec mots en aria-label/title — 📵 « nicht zustellbar (ohne Akte) » pour une cellule sans fiche, 📨 « nicht gesendet » (ajouté après le dernier « Plan senden ») ou « Änderung nicht gesendet » (Schicht/équipe modifiée après l'envoi). Aucune écriture, aucun profil, aucun signal ; pas de défaut vu."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanUnterkunftHinweis.jsx": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Puce d'avertissement de la ligne « Plan senden » (concept manque n°312, clé concept:plan_unterkunft_1214, AUS = null avant tout hook) : lit unterkunftRepository.liste() et unterkunftRegelnRepository.lesen() sous les clés de cache du module Unterkunft, calcule ohneUnterkunft (personnes loin du chantier sans logement) et affiche « ⚠ N Personen weit weg ohne Unterkunft · Senden ist trotzdem möglich. » ou « ? Unterkunft nicht geprüft » si la lecture échoue. Lecture seule, aucune écriture, aucun profil ; n'empêche pas l'envoi (voulu). Pas de défaut vu ; qR en erreur retombe silencieusement sur REGELN_STANDARD."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanPraesenz.jsx": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     78,
+     "Pastilles « Wer plant gerade » (W2) : à partir de praesenzLesen(tag) déjà mesuré (moi exclu), filtre par Kasten, montre jusqu'à max pastilles nom + heure (« bearbeitet diesen Kasten » / « plant gerade <Kasten> » sans filtre, fix S125-4) et « +N ». null = rien affiché. Aucune écriture (le battement de présence est écrit ailleurs), aucun profil, aucun signal ; pas de défaut vu."
+    ]
+   ]
   }
  },
  "manques": [

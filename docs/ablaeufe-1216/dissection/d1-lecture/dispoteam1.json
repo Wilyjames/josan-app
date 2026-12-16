@@ -295,6 +295,66 @@
      "Ligne 170 (2420 caractères, lue entièrement en deux morceaux) : leisteOeffnen/leisteSchliessen/leisteTippen (une seule barre de réactions ouverte), zurueckgenommenIds, file d'attente locale par fil WARTESCHLANGE + useAusstehend (mémoire de l'onglet), feldHoehe (hauteur du textarea ajustée seulement si elle change). Puis useLangDruck (appui long 500 ms ou clic droit) et horloge à la minute partagée (minStellen/minAbo/useMinute, minuterie arrêtée sans abonné, D1 cite l. 193 en non-écriture). Aucune écriture persistante, aucun profil, aucun signal."
     ]
    ]
+  },
+  "src/modules/dispoteam/komm/AnfragenTeam.jsx": {
+   "lignes": 86,
+   "tranches": [
+    [
+     1,
+     86,
+     "Rubrique « Anfragen » intégrée à Team : AnfragenListe (titre, compteur « dringend », recherche « Mitarbeiter oder Baustelle », puces par art, bandeau d'erreur par source avec « Erneut versuchen » → q.auffrischen, bandes dispoBaender, lignes cliquables), AnfrageDetail (carte de la demande : Wartet/Woche/Baustelle ; bouton principal hauptGeste → onGeste, « Archivieren » → onArchivieren si l'action archivieren existe et pas nurLesen, « Nachricht an <Mitarbeiter> » → onSchreiben), AnfragenRubrik (useAnfragen(quelle), mêmes sources et droits que warteschlange.js). Aucune écriture dans le fichier : les gestes sont exécutés par KommTeam (D1 cite l. 49). Garde : nurLesen masque « Archivieren ». Fragilité : ARTEN[z.art].einzeln (l. 41, 58, 61) plante si une source rend un art inconnu."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/BlasenMenue.jsx": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Menu contextuel d'une bulle du fil Team : placement borné au conteneur .msgs (au-dessus/au-dessous de la bulle, hauteur max = fil, ResizeObserver + scroll), fermeture par Échap (événement marqué) ou toucher hors du menu en épargnant ⌄ et 🙂 de la même bulle. Purement interface : aucune écriture, aucun profil, aucun signal ; les entrées (children) viennent de KommTeam."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/DispoGruppeProfil.jsx": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     77,
+     "Fenêtre « Gruppe verwalten » du groupe Dispo (Ganzes Team) : champs Name (80), Beschreibung (500), « Gruppenbild wählen » avec recadrage BildZuschnitt et contrôle bildGueltig (« Bitte ein Foto (PNG, JPEG oder WebP) wählen. »), « Bild entfernen », « Abbrechen » / « Speichern » → onSpeichern({name, beschreibung, bild, bildSetzen}) l. 40, branché par KommTeam sur dispoGruppeRepository.profilSetzen → RPC dispo_gruppe_profil_setzen (gruppe.js:240). Droit : ouverte seulement si le serveur rend darf_verwalten (migration 20261109100000, Betriebsregeln). Cité dans D1 (l. 21/40)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/KommAnhang.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Carte de pièce jointe du fil Team devenue bouton « Anhang öffnen » : useDateiAnsicht (getFile, refus du magasin annoncé par toast) puis DateiVorschau. Lecture seule, aucune écriture, aucun profil (droits fichier de getFile)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/KommAudio.jsx": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "KommAudioAufnahme (enveloppe d'AudioAufnahme exposant la phase en data-kaudio ; l'envoi est la prop onAufnahme de KommTeam) et KommAudioBlase : même bulle que AudioBlase mais le binaire data:audio est converti en URL blob: (abspielUrl/urlFreigeben) pour respecter le CSP media-src 'self' blob: de la prod. Aucune écriture persistante, aucun profil. Remarque : l'URL blob est libérée au nettoyage de l'effet ; si le fichier arrive après démontage (aktiv=false), url reste \"\" et rien ne fuit."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/komm/KommMenue.jsx": {
+   "lignes": 86,
+   "tranches": [
+    [
+     1,
+     86,
+     "Menus de la palette Team : Menue (positionnement menuPlatz, écran transparent qui ferme, Échap, entrées {k,i,l,tun,gefahr}), Markiert (surlignage), UmfrageNeu (« Umfrage erstellen » : question ≤200, 2-10 options, « Mehrere Antworten erlauben », « Senden » → onUmfrageNeu l. 51, cité), RechtsPanel (panneau de droite : sondage, « Nachrichten durchsuchen » avec saut au message, « Gruppeninfo/Kontaktinfo » avec « Suchen » et « Name & Bild » → onVerwalten si fourni). Aucune écriture directe : les actions sont des props de KommTeam ; garde : « Name & Bild » absent sans onVerwalten (Verwalter, pas en lecture seule)."
+    ]
+   ]
   }
  },
  "manques": [

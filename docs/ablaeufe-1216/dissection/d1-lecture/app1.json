@@ -128,6 +128,11 @@
      2471,
      2550,
      "Logique de lecture pure, aucune écriture : befund (l.2487, useMemo befundKarte sur anwesen/ist/durchfuehrung/antraege/conf2 et le sidecar zeitbefunde — null transmis tel quel tant que non lu), saetzeCent (l.2510, table datée des taux par saetzeCentAm sur les stammdaten), début de lohnAbrechnungUngesehen (l.2541) : semaines à décompte du sidecar (wochenMitAbrechnung), null si sidecar non lu ou si une semaine nommée manque au plan, [] si rien. Commentaires I1 update 16 / clause 222 (le Grundlohn seul est posé, zéro n'est pas un taux). Concerne la paie/statistique en lecture ; pas de profil ni de cloche."
+    ],
+    [
+     2551,
+     2630,
+     "Fin de lohnAbrechnungUngesehen (zeitbefundAus sur les semaines décomptées → entscheidungsQuelleAbrechnung) et lohnIstAbweichung (l.2564, semaines portant une Ist confirmée « ok », istAbweichungFuerLohn avec tolérance stammdaten.istToleranz, défaut 15) — lecture pure. Garde n°131 et addWeek (l.2598) : lundi normalisé, refus « ungueltig » ou « jahr » hors 2000-2099, sous plan:woche_jahr_garde=ein question frage « Woche mehr als 12 Monate entfernt » (bouton « Ja, Woche anlegen ») puis rappel récursif ; nouvelle semaine ajoutée dans setData et persistAll(nd,{tags:[tag],stammdaten:!d?.stammdaten}) (l.2614, plan:index vereinigen + plan:week:<tag> + app:stammdaten si vide), toast d'échec, rend ok/existiert — cité D1 app.wocheAnlegen. leerStarten (l.2622) : semaine courante + stammdatenLesen puis persistAll(nd) COMPLET (writeIndex sans vereinigen) et toast « Woche angelegt — die Planung kann direkt in der App beginnen. » — cité D1. Écritures lancées dans le updater de setData (addWeek). Risque : leerStarten réécrit plan:index entier avec une seule semaine ; si l'index n'a pas pu être lu au boot (l.1502, « Keine Verbindung zum Server »), le bouton « Direkt in der App starten » (l.3090) peut écraser l'index existant."
     ]
    ]
   }
@@ -136,6 +141,8 @@
  "bugs": [
   "src/legacy/App.jsx:1714 — relecture temps réel : une lecture readWeek tombée (catch → undefined, l.1700) est traitée comme une semaine supprimée et retire la semaine de data.weeks ; la garde planRtLesungAnwendbar n'agit que si planung:rt_lesefehler_behalten_1206 est « an », AUS par défaut = la semaine disparaît de l'écran jusqu'au tick suivant.",
   "src/legacy/App.jsx:2087 — setAnwesen calcule einzelneAenderung(anwesen,v) sur l'état React de la fermeture (pas frisch.current comme setIst l.2050) : deux saisies rapides peuvent être vues comme un changement multiple et partir par spiegelSchreiben state:anwesen brut, sans la porte Zeitbefund (droit, mois clos, Verlauf).",
-  "src/legacy/App.jsx:2173 — mutiereAnwesen, branche sSeriell : en cas d'échec, setAnwesenS(sGet(...)||{}) sans la garde frischGelesen (ajoutée aux l.2155/2159 par l'audit-fix 08.12) — une relecture tombée efface toute la présence affichée."
+  "src/legacy/App.jsx:2173 — mutiereAnwesen, branche sSeriell : en cas d'échec, setAnwesenS(sGet(...)||{}) sans la garde frischGelesen (ajoutée aux l.2155/2159 par l'audit-fix 08.12) — une relecture tombée efface toute la présence affichée.",
+  "src/legacy/App.jsx:2627 — leerStarten appelle persistAll(nd) sans `nur` : planungRepository.writeIndex([semaine courante]) sans vereinigen remplace plan:index entier. Offert par « Direkt in der App starten » (l.3090) quand aucune semaine n'est chargée — y compris si listWeeks a échoué au boot (l.1502) : risque d'écraser l'index du plan réel avec une seule semaine.",
+  "src/legacy/App.jsx:2614 — addWeek lance persistAll (écriture réseau) et setWi à l'intérieur du updater de setData ; un updater rejoué (StrictMode, rendu concurrent) double l'écriture et le toast d'échec."
  ]
 }

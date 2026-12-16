@@ -1,0 +1,210 @@
+{
+  "lot": "dispoteam2",
+  "fichiers": {
+    "src/modules/dispoteam/komm/KommTeam.jsx": {
+      "lignes": 1270,
+      "tranches": [
+        [1, 150, "En-tête KOMM-DESIGN puis imports (repositories dispoNachrichten, dispoGruppe, koordination, chat, gruppenServer, kommServer, teamServer, push, anforderungen ; chargements paresseux DispoFaden, GruppeBearbeiten, DispoGruppeProfil, DispoAnforderungen, SchwarzesBrett). Helpers abteilungName, neueId, wer. Début de Gespraech (conversation) : brouillon ENTWURF en Map mémoire (non persistant), états de saisie (typ, dringend, Lesebestätigung, zitat, due/zeit, fuerMich, antworten de Frage, bearb), effets de mise en page (ResizeObserver, bouton Josan, barre « ungelesen » figée). Aucune écriture serveur ici."],
+        [151, 300, "Suite de Gespraech : senden() appelle onBearbeiten ou onSenden (callbacks du parent ; écriture réelle plus bas), anhaengen garde les pièces en groupe (GRUPPE_ANHANG_SERVER), rendu chead (Josan, Suchen, Menü), menus Anhängen (Dokument, Kamera, Galerie, « Anforderung an Mitarbeiter ») et ⋮ (Gruppeninfo, Name & Gruppenbild ändern, Umfrage erstellen, Chat schließen), épinglé, fil, barre de saisie (types, Dringend, Mit Lesebestätigung, Fällig/Uhrzeit/Für mich, réponses de Frage, Baustelle), boutons Senden / Änderung speichern / micro, emojis, input file. Reich (texte riche) et début de Blase (bulle : sender, label, zitat, KommAnhang, audio, event, todo « Erledigt », réponses, « Gelesen und verstanden — bestätigen », « Als erledigt markieren », sondage). Écritures toutes déléguées par callbacks."],
+        [301, 430, "Fin de Blase : options de sondage, « Umfrage beenden », « Zusagen », réactions, BlasenMenue (Anheften/Lösen, Antworten, Bearbeiten, Als Aufgabe übernehmen sous q2An, Zurücknehmen avec motif, « Für alle löschen » avec confirmation bestaetigt, « Für alle entfernen » direction, Kopieren, Weiterleiten, Info, MarkierenEintrag). blaseDaten (message brut vers bulle), profilName, bestaetigt (frage maison), NeuMitarbeiter (recherche MA du « Neuer Chat »), KopfKnopf, useResthoehe (mesure de hauteur, mobil), constantes OHNE_FADEN et clés localStorage MARKE_KEY/WAND_KEY/FADEN_WAND_KEY. Aucune écriture directe."],
+        [431, 550, "Lecteurs/écrivains localStorage (fadenWandLesen, wandLesen, markeLesen, markeSchreiben l.434 komm.team.ungelesen-markiert), antrSchalterEin/Wert, brettPropsEigen (darfSchreiben anschlaege). Début du composant KommTeam : alle_sehen/Anträge eigene, annuaire des couleurs, états panel/cur/ansicht, markeSetzen (l.458), kopfZu, push : pushAktivieren subscribeToPush (l.471) et pushDeaktivieren unsubscribeFromPush (l.481), groupes Team (gruppenServer.meine), alleProfil relu toutes les 60 s, cloche Dispo useNotifications, Postfach, fils de chantier (useQueries chatRepository.nachrichten), focus cloche fokusKonvId (setState au rendu), todos, Anforderungen lues, fonds de chat localStorage (l.527/528), Schwarzes Brett, Sakra, Eingänge, compteurs du rail (zahl), dispoKontenLesen, teamNamen. Écritures citées dans D1 (434, 436, 458, 471, 481, 508, 527, 528). Profil : tous les profils Dispo de Team ; garde nurLesen."],
+        [551, 660, "Noms complets (profilNameVon, dgNamen, jeAdresse), listes de personnes (teamListe, teamGruppen), online, photos (useTeamFotos), Ganzes Team relu (gruppeLaden, lecture), épinglés (kommServer.angeheftetLesen), Termine (b4TermineLesen), Alle Mitarbeiter (alleZitate, teamServer.alleLesen via alleLesenBehalten), anniversaires (geburtstageHeute, ichSchluessel), réactions Alle, groupes Team, fils MA (maFaedenListe), cible anfrAuf (setState au rendu), archive/merker/stumm lus, zeilen (chatZeilen), kollege, postMa, maOffen, zeile courante, ouverture d'un groupe marquée lue kommServer.gruppeGelesen (l.652, citée), gOeffnen (citations + lecture). Seule écriture : l.652."],
+        [661, 770, "Umfragen du fil (umfrageFaden, umfragenLesen), Termine du fil à deux (termineLesen, clé zielgespraech_termin), noms complets teamNamen, construction des entrées par fil : Ganzes Team (gruppe + Termine + Umfragen, verrou si non lisible), Alle (alleAnzeige, verrou non-membre / nur lesen / compte test alleTk), groupe Team, Archiv Showroom (lecture seule), DM (ehemalig = lecture seule). Bearbeiten : nachrichtBearbeiten.lesen, ansichtE, onBearbeiten appelle nachrichtBearbeiten.setzen (l.768, rpc team_nachricht_bearbeiten, citée). Profil : auteur, 15 min."],
+        [771, 870, "Fin onBearbeiten (relecture). pin (épinglé). Lectures posées automatiquement : DM dispoNachrichtenRepository.gelesen (l.793), Ganzes Team dispoGruppeRepository.vermerken (l.800), Alle teamServer.alleGelesen (l.804), cloches du fil glocke.markGelesen (l.807) — toutes citées. Helper mit (busy, toast). Anniversaire : gebSchreiben (remplit la saisie, rien n'est envoyé sous glueckwunsch_selbst), gratulieren kommServer.alleSenden via alleSendenSchritt (l.822/823). onSenden : Ganzes Team dispoGruppeRepository.senden (l.840), Alle kommServer.alleSenden (l.849/850), groupe gruppenServer.senden (l.855), DM : construction de l'eingabe (aufgabeFuer pour une Aufgabe). Toutes citées."],
+        [871, 970, "Envoi DM : pièce prepFile/saveFile (l.873) puis dispoNachrichtenRepository.senden (l.875). l.880 : onAudio (kommAudioSender), onRuecknahme zuruecknehmen, onAlsAufgabe koordinationRepository.todoSpeichern + aufgabeVermerken + nachGesteFrisch. onReagieren (dispoGruppe, alleReagieren, DM). gAnlegen gruppenServer.anlegen + bildSetzen (l.890/891). onLoeschen (zurueckziehen x3). onEntfernen teamServer.alleEntfernen (l.909, garde darfAlleEntfernen = sonder.vollzugriff, interrupteur chat:alle_entfernen_leitung). Info (gruppenServer.nachrichtInfo). Kopieren (presse-papiers). weiterSenden (l.936-941 : dispoGruppe, Alle, groupe, DM). Stumm (dispoGruppe.stumm, dmStumm.setzen), Gruppe verlassen, Anheften (garde locale rechtOderStandard schreiben.chat_anheften master/chefin/teamleiter), Umfrage abstimmen/schließen/anlegen, terminZusagen, antworten, erledigt (alleErledigt, gruppeErledigt, bestaetigen, aufgabeErledigt + todoStatus). Toutes les lignes d'écriture sont citées dans D1."],
+        [971, 1070, "oeffnen (Brett, Sakra, Eingänge, fils bs: dans Team ou sur l'écran prod, levée de la marque locale), écouteur OEFFNEN_EREIGNIS, history.pushState au téléphone (non persistant). gelesenKann/gelesenSetzen « Als gelesen markieren » : alleGelesen (l.986), vermerken (l.989), gruppeGelesen (l.991), setMsgs maGelesen (l.996), chatRepository.alsGelesen (l.999) + invalidations de cache, DM gelesen (l.1007). alleGelesenSetzen (ma: en une écriture, l.1018). archivieren chatArchiv.setzen (l.1023), merken chatMerker.setzen (l.1028), merkerPunkte, kopfMehr, profilVon (lien vers profil), zeilenPunkte (dont « Als ungelesen markieren » = localStorage), linksPunkte (Neue Gruppe, Archiviert, Alle als gelesen markieren, Einstellungen). Écritures citées."],
+        [1071, 1160, "springen, panelWahl, onAnforderung (panneau outboxNeu avec bezug), kopfSetzen (kopfZuMerken : localStorage komm.team.kopf au téléphone seulement, écriture réelle kommAnsicht.js:55 citée), défilement du rail, molette, Échap. anfGeste, anfArchivieren chatRepository.archivieren (l.1120, citée), mitteilungOeffnen markGelesen (l.1125, citée). zeileKnopf (ligne de liste). Panneaux de gauche : AufgabenPanel, AnforderungenPanel avec onErinnern anforderungenRepository.erinnern (l.1145, citée), DispoAnforderungen, MitteilungenPanel, AnfragenRubrik, PostfachPanel, AntraegePanel (antrSicht), EinstellungenPanel, ProfilPanel (setDispoProfiles transmis), Archiviert, NeueGruppe, début de « Neuer Chat »."],
+        [1161, 1270, "Fin de « Neuer Chat » (collègues Dispo, Mitarbeiter), liste Chats (bandeau push « Auf diesem Gerät aktivieren », recherche, puces Alle/Ungelesen/Gruppen/Aufgaben/Favoriten, online, côtés Disposition/Mitarbeiter/Baustellen). gruppeVerwalten (Verwalter, darfVerwalten serveur). Rail (Chats, Meldungen, Postfach, Aufgaben, Anträge, Anforderung, Anfragen, Einstellungen, Profil). Colonne centrale : AnfrageDetail, fil Postfach (DispoFaden, alle_sehen en lecture), PostfachAktionen, fil Baustelle, Sakra (MaTeamUnterSchirm), Schwarzes Brett, MaFaden, Gespraech. Portail unique : NachrichtenInfo, WeiterleitenDialog (weiterZiele), GruppeBearbeiten, DispoGruppeProfil profilSetzen (l.1254) et alleProfilRepository.setzen (l.1257), toutes deux citées. RechtsPanel, Menue."]
+      ]
+    },
+    "src/modules/dispoteam/komm/KommVollbild.jsx": {
+      "lignes": 159,
+      "tranches": [
+        [1, 159, "VollbildLeiste et useKommVollbild : plein écran automatique de Team (attribut data-komm-voll sur html, jamais mémorisé depuis le hotfix 11.11), sortie « Zurück » / « Vollbild », Échap (capture puis bulle), remise à zéro des défilements horizontaux (cadresZuruecksetzen, dispatch resize), pastille de la cloche lue dans le DOM (zaehlen, MutationObserver). Aucune écriture persistante ; uniquement attributs DOM et événements. Tous profils de Team."]
+      ]
+    },
+    "src/modules/dispoteam/komm/MaFaden.jsx": {
+      "lignes": 92,
+      "tranches": [
+        [1, 92, "Fil Dispo vers Mitarbeiter dans Team (ancien MsgsView). Lecture à l'ouverture : quittungAuto puis setMsgs(maGelesenAuf) (l.29, state msgs, citée). Envoi « Senden » : setMsgs(maAnhaengen(m)) (l.40, citée) puis cloche au Mitarbeiter mitteilungNotif + notificationsRepository.sendeAlle (l.43, citée, best-effort). Garde : thèmes du profil (erlaubteThemen/ROLE_TOPICS) et nurLesen ; sans thème le verrou « Dein Profil schreibt Mitarbeitern zu keinem Thema ». Réponse citée (msgZitat), choix du thème. Doute : l'effet de lecture l.29 ne dépend pas de themen ni de setMsgs."]
+      ]
+    },
+    "src/modules/dispoteam/komm/MarkierenEintrag.jsx": {
+      "lignes": 24,
+      "tranches": [
+        [1, 24, "Entrée de menu de bulle « Markieren » / « Markierung entfernen » : lit l'état connu (markiertBekannt) puis markiertUmschalten (l.20, rpc team_nachricht_markieren / entmarkieren, citée). Rien sous nurLesen ni pour Termin/Umfrage. Toast « Markiert » / « Markierung entfernt »."]
+      ]
+    },
+    "src/modules/dispoteam/komm/NachrichtenInfo.jsx": {
+      "lignes": 51,
+      "tranches": [
+        [1, 51, "Page « Nachrichteninfo » (portail) : bulle, sections « Gesehen von », « Zugestellt an » (absente en groupe Team), « Noch nicht gesehen / zugestellt », Échap ferme. Pur affichage, aucune écriture, données fournies par KommTeam (gruppeInfo ou gruppenServer.nachrichtInfo). Réservé à l'auteur du message."]
+      ]
+    },
+    "src/modules/dispoteam/komm/NeueGruppe.jsx": {
+      "lignes": 61,
+      "tranches": [
+        [1, 61, "Formulaire « Neue Gruppe » : candidats (kandidatenLaden), nom (GRUPPE_NAME_MAX), photo recadrée (BildZuschnitt, bildGueltig), cases à cocher, bouton « Erstellen » qui appelle onAnlegen (l.29, citée ; écriture réelle gruppenServer.anlegen + bildSetzen dans KommTeam l.890/891). Erreur 42501 affichée « Keine Berechtigung ». Désactivé sous nurLesen ; menu masqué si darf_anlegen=false (serveur)."]
+      ]
+    },
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx": {
+      "lignes": 101,
+      "tranches": [
+        [1, 101, "« Aktionen » d'un Mitarbeiter (Postfach / fil MA) : Schnellaktionen (Nachricht schreiben, Anrufen, écrans go selon ansichten), Check-in-Protokoll, correction à quatre yeux « Zur Prüfung senden » postfachAktionen.korrigieren (l.43), « Verwerfen » entscheiden (l.81), « Übernehmen » korrekturUebernehmen + cloche (l.82), « Archivieren » schulungArchivieren (l.90), « Zuweisen » schulungZuweisen (l.47). Toutes citées. Gardes : nurLesen côté client, sinon le serveur (rôle Prüfer). Doute : korrSenden l.42-43 calcule neuAm sur zeileVon(korr.ref) qui peut être indéfini si le protocole a été relu entre-temps."]
+      ]
+    },
+    "src/modules/dispoteam/komm/SakraZeilenQuelle.jsx": {
+      "lignes": 15,
+      "tranches": [
+        [1, 15, "Composant sans rendu qui lit le Sakra-Kanal (useSakraKanal avec sakraMichBuero) et remonte nachrichten/ungelesen/michId à KommTeam (onStand), remis à null au démontage. Lecture seule ; monté seulement si sakraImTeam (domaine sakra)."]
+      ]
+    },
+    "src/modules/dispoteam/komm/WeiterleitenDialog.jsx": {
+      "lignes": 40,
+      "tranches": [
+        [1, 40, "Fenêtre « Weiterleiten an … » : recherche, jusqu'à WEITER_MAX (5) fils cochés, bouton « Senden » qui appelle onSenden (l.16, citée ; écritures réelles weiterSenden KommTeam l.936-941) puis ferme. Aucun message d'erreur propre si onSenden lève ; setLaeuft après fermeture."]
+      ]
+    },
+    "src/modules/dispoteam/komm/abspielQuelle.js": {
+      "lignes": 21,
+      "tranches": [
+        [1, 21, "abspielUrl : décode une data-URL audio en blob et rend une URL blob: (CSP media-src), repli data-URL ; urlFreigeben révoque l'URL blob. Pur, aucune écriture persistante."]
+      ]
+    },
+    "src/modules/dispoteam/komm/alleSehen.js": {
+      "lignes": 59,
+      "tranches": [
+        [1, 59, "Règles pures de la clé komm:alle_sehen : ANTR_OFFEN (tausch entier, urlaub en dates seules via URLAUB_FELDER), antraegeHeuteSichtbar, antraegeFuerAlle (copies filtrées), postAbteilungenLesen, postAbteilungEigene (répondre seulement dans ses Abteilungen), postNurAnsichtGrund (« Nur Ansicht — antworten kann … »). Aucune écriture."]
+      ]
+    },
+    "src/modules/dispoteam/komm/anfragenTeam.js": {
+      "lignes": 20,
+      "tranches": [
+        [1, 20, "ART_FARBE (jetons de couleur par sorte d'Anfrage) et hauptGeste (faden / ma / antr / go / keins avec libellés « Antworten », « Lesen », « Entscheiden », « Öffnen »). Pur, aucune écriture."]
+      ]
+    },
+    "src/modules/dispoteam/komm/avatarProportion.js": {
+      "lignes": 30,
+      "tranches": [
+        [1, 30, "Clé ui:chat_avatar_proportion_1119 : chatAvatarProportionAn (lecture schalterAn, AUS par défaut), chatAvatarProportionSetzen (forçage de banc, mémoire module), chatAvatarProportionAttribute (data-av-proportion sur la racine). Aucune écriture persistante."]
+      ]
+    },
+    "src/modules/dispoteam/komm/b4Termine.js": {
+      "lignes": 23,
+      "tranches": [
+        [1, 23, "b4DmFaden (fil dispo:dm:<a>:<b> sous tagesbericht:dialog et seulement pour un fil dm:) et b4TermineLesen (Termine du groupe plus ceux du fil à deux). Lecture seule. Incohérence : KommTeam lit aussi les Termine du fil à deux par tFaden (l.666), la lecture via dmFaden est donc doublée et son résultat n'est rendu que dans la branche Ganzes Team où dmFaden vaut null."]
+      ]
+    },
+    "src/modules/dispoteam/komm/chatArchiv.js": {
+      "lignes": 47,
+      "tranches": [
+        [1, 47, "Archive personnelle des chats : archivierbar (même regex que le serveur), rpc générique (l.17), démo sSet demo:team-chat-archiv (l.26), serveur team_chat_archiv_lesen / team_chat_archiv_setzen (l.32). lesen rend null si la migration manque. Écritures citées dans D1."]
+      ]
+    },
+    "src/modules/dispoteam/komm/chatMerker.js": {
+      "lignes": 64,
+      "tranches": [
+        [1, 64, "Chats épinglés (3 au plus) et Favoriten pour moi : merkerAus, angeheftetZahl, lokalSetzen (mémoire du tab en démo/monde komm, l.46), rpc team_chat_merker_lesen / team_chat_merker_setzen (l.62). Erreurs 22023. Écritures citées."]
+      ]
+    },
+    "src/modules/dispoteam/komm/checkinKorrekturGlocke.js": {
+      "lignes": 65,
+      "tranches": [
+        [1, 65, "Clé zeit:checkin_korrektur_glocke_1121 : checkinKorrekturMeldung (cloche ma:<id> typ checkin_korrigiert, sans heure ni nom), checkinKorrekturGlocke envoie notificationsRepository.sende en tâche de fond (l.55, citée) seulement sur décision neuve « uebernommen », korrekturUebernehmen appelle entscheiden(…, uebernommen) (l.62, citée). Signal : cloche au Mitarbeiter."]
+      ]
+    },
+    "src/modules/dispoteam/komm/dmStumm.js": {
+      "lignes": 36,
+      "tranches": [
+        [1, 36, "Sourdine des conversations privées : rpc (l.11), démo sSet demo:dispo-dm-stumm (l.17), serveur dispo_dm_stumm_lesen / dispo_dm_stumm_setzen (l.21) ; la cloche est retenue côté serveur (trigger). Écritures citées."]
+      ]
+    },
+    "src/modules/dispoteam/komm/josanKopf.js": {
+      "lignes": 21,
+      "tranches": [
+        [1, 21, "JOSAN_KNOPF et josanVomKopf : clique le bouton flottant Josan existant depuis l'en-tête du fil (même tiroir). Aucune écriture."]
+      ]
+    },
+    "src/modules/dispoteam/komm/kommAnsicht.js": {
+      "lignes": 355,
+      "tranches": [
+        [1, 180, "Vue pure de Team : palettes AVC/NAMEC/GRP, TY/ORDER/DUES/QUICK, kopfZahlen, KOPF_KEY avec kopfZuLesen et kopfZuSchreiben (l.55, localStorage komm.team.kopf, citée), kopfZuStart/kopfZuMerken (bureau : rien gardé), EMO, tagWort/uhr/zeileZeit (heure locale de l'appareil), farbIndex, verzeichnisSetzen (annuaire en mémoire module), initialen, textTeile (texte riche sans HTML), vorschau, FIX, anforderungBezug, dringendUngelesen, début de chatZeilen (ligne Alle)."],
+        [181, 354, "Suite de chatZeilen : lignes Schwarzes Brett, Sakra, Ganzes Team, DM, groupes Team (couleurs par rang), chantiers, fils MA, tri, Archiv Showroom, côtés Disposition/Mitarbeiter/Baustellen, filtres. mitMeinemArchiv, mitMeinenMerkern, sakraZeile, SEITEN, blasen (pastilles du jour), faelligAus (jour de Berlin), imports tardifs bsNachStunden et dates, mitgliederZeile (homonymes), alleUntertitel, commentaire WALLS. Aucune écriture."],
+        [355, 355, "Ligne longue lue par morceaux : WALLS, nachZeitSicher, ERINNERT_KEINE/erinnertSatz, erinnerungAb (Freitag passé = Freitag suivant), alleLesenBehalten (une panne ne vide pas Alle), zitatWegMarkieren, gruppeDringendOk (Verwalter seulement). Pur. Doute : erinnerungAb compare Date.parse(jour de Berlin + heure) interprété dans le fuseau de l'appareil."]
+      ]
+    },
+    "src/modules/dispoteam/komm/kommAudio.js": {
+      "lignes": 31,
+      "tranches": [
+        [1, 31, "kommAudioSender : Sprachnachricht pour Ganzes Team et DM seulement ; une même prise = un seul téléversement (WeakMap) via audioSpeichern (stockage, écriture citée à audioSpeichern.js:69), puis repo.gruppe.senden (l.21) ou repo.dm.senden (l.25), citées. null pour Alle et groupes Team."]
+      ]
+    },
+    "src/modules/dispoteam/komm/kommIcons.js": {
+      "lignes": 6,
+      "tranches": [
+        [1, 6, "Données SVG de la maquette : IC (67 icônes pleines, ligne 3 de 11001 signes lue par morceaux avec cut : clip, aufg, antr, outbox, req, fuel, euro, swap, med, sun, talk, inbox, shield, chats … eye) et RIC (icônes du rail chats, bell, aufg, antr, outbox, post, gear) puis RIC.anfr ajouté. Aucune logique, aucune écriture."]
+      ]
+    },
+    "src/modules/dispoteam/komm/kommMenue.js": {
+      "lignes": 29,
+      "tranches": [
+        [1, 29, "Logique des menus du fil sans React : menuPlatz (placement borné), suchText/suchTreffer (recherche dans les bulles), umfrageGueltig (1–200 signes, 2–10 options distinctes ≤ 80). Pur."]
+      ]
+    },
+    "src/modules/dispoteam/komm/kommNachStunden.js": {
+      "lignes": 51,
+      "tranches": [
+        [1, 51, "AUTO-KOMM : clés autopilot:komm_1214 et zwilling:autopilot_1214, fadenStunden (heures planifiées d'un fil de chantier via weekEinsaetze), bsStundenFn, bsNachStunden (tri nachEffektSortieren). Pur, aucune écriture."]
+      ]
+    },
+    "src/modules/dispoteam/komm/kommRubriken.js": {
+      "lignes": 261,
+      "tranches": [
+        [1, 140, "Rubriques en lecture : dienstIkone, glockeAbsender, mitteilungZeile (tags, pvIc, typ tagesbericht_), mitteilungenDesFadens, filtres, abteilungKuerzel/ABT_FARBE, postZeile, ANTRAG_TYP, statuts antragStatus/antragOffen/antragZuEntscheiden, antragPasst, datumKurz, masque B17 komm:abwesenheit_maske (urlaub dit « Abwesenheit » à qui ne décide pas), antragZeile. Pur."],
+        [141, 260, "nachRang, eigeneAbteilungen, antragRegeln (phrase des décideurs), fristTag (jour local de l'appareil), AUFG_AST, aufgabeZeile, profilRechteSatz, statusAusServer, anforderungUnterzeile, antraegeNachDienst, antragFuerMich (droits injectés ou antragEntscheidetWirklich), antragFokus (attributs DOM data-fokus, focus ; non persistant). Pur. Incohérence : fristTag compte le jour de l'appareil, faelligAus (kommAnsicht) celui de Berlin."],
+        [261, 261, "Ligne longue lue par morceaux : maFuer (id puis nom), eigenAbsenden (vide le champ après succès), ANTR_SCHALTER komm:antraege_ansicht, antraegeSichtbar, ANTR_EIGENE, antraegeNurEigene, antraegeEigene (maId sinon namensSchluessel). Pur."]
+      ]
+    },
+    "src/modules/dispoteam/komm/kommTeile.jsx": {
+      "lignes": 87,
+      "tranches": [
+        [1, 87, "Pièces partagées : Ic, Ro, Av, PersonAv, AbtAv, FadenKopfAv (portail par MutationObserver), TeamFadenKopf, Ruecknahme (motif obligatoire, bouton « Zurücknehmen »), LeitungEntfernen (« Für alle entfernen », motif optionnel ≤ 500), VerweisKnopf (verweisOeffnen), Tick. Les écritures passent par onOk (KommTeam l.880/909). Aucune écriture propre."]
+      ]
+    },
+    "src/modules/dispoteam/komm/langDruck.js": {
+      "lignes": 23,
+      "tranches": [
+        [1, 23, "langDruck : gestionnaires pointer pour l'appui long (450 ms, glissé > 10 px annule) ouvrant le menu de bulle, clic suivant avalé, menu contextuel bloqué. Pur, état en WeakMap, aucune écriture."]
+      ]
+    },
+    "src/modules/dispoteam/komm/maFaeden.js": {
+      "lignes": 94,
+      "tranches": [
+        [1, 94, "Fils Dispo ↔ Mitarbeiter (pur) : maZeilenId/maIdAus, erlaubteThemen ([] = aucun), maFaden, istAutomatisch (ABSAGE, décisions, auto/system/planTag, abw:, topic antrag, LN 📄, sans von), maFaedenListe (compteur sans automatiques), msgsZielInChats, maNachricht (forme MsgsView, rd:true), maGelesen, maSuche, maAnhaengen et maGelesenAuf (fonctions appliquées à la liste fraîche par setMsgs). Aucune écriture directe."]
+      ]
+    },
+    "src/modules/dispoteam/komm/markiert.js": {
+      "lignes": 128,
+      "tranches": [
+        [1, 128, "Messages marqués : rpc (l.18, perd error.code), markiertServer.lesen (team_markierte_lesen), markieren (l.50, team_nachricht_markieren), entmarkieren (l.57, team_nachricht_entmarkieren), monde komm en mémoire, markiertZeile, markiertQuelle (alle, gruppe, dispo_gruppe, dm), markiertNachricht, état connu oublié au changement de compte (onAuthStateChange), markiertBekannt, setzen (l.115), markiertUmschalten, markiertEntfernen. Garde nurAnsicht. Écritures citées."]
+      ]
+    },
+    "src/modules/dispoteam/komm/nachrichtBearbeiten.js": {
+      "lignes": 85,
+      "tranches": [
+        [1, 85, "Modifier un message (Ganzes Team, Alle, groupes Team) : FRIST_MS 15 min, TEXT_ARTEN, MAX_ZEICHEN, bearbeitbar (auteur, texte, délai), textGueltig, karteAus, nachrichtBearbeiten.setzen (mémoire LOKAL en démo, sinon rpc team_nachricht_bearbeiten l.63, citée ; rpc l.23 citée), lesen (team_bearbeitet_lesen), lokalerText, bearbeitenFehler (22023, 42501, PGRST202/42883). Profil : l'auteur, le serveur tranche."]
+      ]
+    }
+  },
+  "manques": [],
+  "bugs": [
+    "src/modules/dispoteam/komm/KommTeam.jsx:937 — weiterSenden passe alleKanalText(t) (null au-delà de 2000 signes) et l.938 gruppenText(t) (« » au-delà de la borne) sans contrôle : le transfert d'un texte long échoue au serveur et n'est compté que comme « Nicht an alle Chats weitergeleitet (n/m) », sans raison.",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1249 — weiterZiele n'exclut « Alle Mitarbeiter » pour le compte de test (alleTk) que sous fixGros3An ; sous AUS le compte de test peut cocher Alle, le serveur refuse (42501) et l'échec est muet (contrairement à la saisie, verrouillée l.718).",
+    "src/modules/dispoteam/komm/b4Termine.js:21 — sous tagesbericht:dialog, les Termine du fil à deux sont lus deux fois (b4TermineLesen via dmFaden et KommTeam.jsx:666 via tFaden) ; le résultat fusionné dans `termine` n'est rendu que dans la branche Ganzes Team, où dmFaden est toujours null : lecture RPC inutile.",
+    "src/modules/dispoteam/komm/kommRubriken.js:167 — fristTag compte le jour sur l'heure de l'appareil alors que faelligAus (kommAnsicht.js:316) fixe l'échéance sur le jour de Berlin : un poste hors fuseau de Berlin peut afficher « Heute »/« Morgen » décalés ; idem erinnerungAb (kommAnsicht.js:355) qui compare l'heure de Berlin en fuseau local.",
+    "src/modules/dispoteam/komm/markiert.js:19 — le rpc ne recopie pas error.code (les autres modules du dossier le font) ; MarkierenEintrag.jsx:21 affiche alors le message brut du serveur à l'utilisateur.",
+    "src/modules/dispoteam/komm/KommTeam.jsx:1254 — après profilSetzen, gruppeLaden est appelé avec (meinIch, dispoProfiles) alors que les autres relectures (l.771, 841, 882…) l'appellent sans argument : chemins de relecture incohérents pour le même groupe.",
+    "src/modules/dispoteam/komm/WeiterleitenDialog.jsx:16 — si onSenden lève, aucune erreur n'est montrée et la fenêtre reste ouverte sans message ; en cas de succès setLaeuft est appelé après onZu (composant démonté).",
+    "src/modules/dispoteam/komm/PostfachAktionen.jsx:43 — korrSenden appelle neuAm(zeileVon(korr.ref), …) sans vérifier que la ligne existe encore (protocole relu après un autre geste) : erreur technique possible au lieu d'un message clair (doute)."
+  ]
+}
