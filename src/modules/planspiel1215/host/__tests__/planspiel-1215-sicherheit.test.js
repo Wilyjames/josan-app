@@ -18,7 +18,9 @@ const WURZEL = path.resolve(HIER, "../../../../..");
 const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
 // une entrée « aufgehoben » (avec sa raison) ne compte plus : décision écrite de REPRISE
 const VERBOTEN = JSON.parse(fs.readFileSync(path.join(HIER, "fixtures/verboten-1215.json"), "utf8")).eintraege.filter((e) => !e.aufgehoben);
-const IMMER = [{ id: "uebungswelt", muster: "Übungswelt" }, { id: "erfunden", muster: "\\(erfunden\\)" }, { id: "baustelle-erfunden", muster: "Baustelle [ABC] \\(erfunden\\)" }];
+const IMMER = [{ id: "uebungswelt", muster: "Übungswelt" }, { id: "erfunden", muster: "\\(erfunden\\)" }, { id: "baustelle-erfunden", muster: "Baustelle [ABC] \\(erfunden\\)" },
+  // HOTFIX 16.12 (Chefin) : plus aucun chantier inventé dans l'app, même sans « (erfunden) »
+  { id: "baustelle-abc", muster: "Baustellen? [ABC]\\b|Baustellen A · B · C" }];
 let server, browser, basis;
 beforeAll(async () => {
   server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
