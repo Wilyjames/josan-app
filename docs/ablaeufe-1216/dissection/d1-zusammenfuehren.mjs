@@ -25,6 +25,83 @@ for (const t of teile) {
   for (const x of t.ecrans || []) ecrans.push({ ...x, teil: t.teil });
   for (const x of t.doutes || []) doutes.push(`[${t.teil}] ${x}`);
 }
+// ------------------------------------------------------------
+//  ABGLEICH — relecture de la coordinatrice, appliquée à l'assemblage
+//  (les parts restent telles que les agents les ont rendues).
+// ------------------------------------------------------------
+// ① lignes citées à tort (numéros hors fichier ou sur un commentaire) → la
+//    ligne réelle de l'appel, relue dans le code.
+const ORT = {
+  "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:245": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:63",
+  "src/modules/bestaetigung/hooks.js:131": "src/modules/bestaetigung/hooks.js:108",
+  "src/modules/bestaetigung/hooks.js:168": "src/modules/bestaetigung/hooks.js:139",
+  "src/modules/abwesenheit/wirkung.js:260": "src/modules/abwesenheit/wirkung.js:261",
+  "src/modules/maTeamB1/useTeamMaChats.js:216": "src/modules/maTeamB1/useTeamMaChats.js:85",
+  "src/modules/maB3/TankNachtraeglich.jsx:232": "src/modules/maB3/TankNachtraeglich.jsx:115",
+  "src/modules/maB3/TankNachtraeglich.jsx:239": "src/modules/maB3/TankNachtraeglich.jsx:122",
+  "src/modules/maB3/TankNachtraeglich.jsx:245": "src/modules/maB3/TankNachtraeglich.jsx:128",
+  "src/modules/maTeamB1/useTeamFuerDich.js:104": "src/modules/maTeamB1/useTeamFuerDich.js:31",
+  "src/modules/maTeamB1/useTeamFuerDich.js:146": "src/modules/maTeamB1/useTeamFuerDich.js:31",
+  "src/modules/maTeamB1/useTeamFuerDich.js:113": "src/modules/maTeamB1/useTeamFuerDich.js:40",
+  "src/modules/maTeamB1/useTeamFuerDich.js:152": "src/modules/maTeamB1/useTeamFuerDich.js:40",
+  "src/modules/maTeamB1/useTeamFuerDich.js:114": "src/modules/maTeamB1/useTeamFuerDich.js:41",
+  "src/modules/maTeamB1/useTeamFuerDich.js:156": "src/modules/maTeamB1/useTeamFuerDich.js:41",
+  "src/modules/maTeamB1/useTeamFuerDich.js:115": "src/modules/maTeamB1/useTeamFuerDich.js:42",
+  "src/modules/maTeamB1/useTeamFuerDich.js:159": "src/modules/maTeamB1/useTeamFuerDich.js:42",
+  "src/modules/maTeamB2/useMaGruppe.js:188": "src/modules/maTeamB2/useMaGruppe.js:24",
+  "src/modules/maTeamB2/useMaGruppe.js:221": "src/modules/maTeamB2/useMaGruppe.js:57",
+  "src/modules/maTeamB2/useMaGruppe.js:203": "src/modules/maTeamB2/useMaGruppe.js:39",
+  "src/modules/maTeamB1/teamEntwurf.js:61": "src/modules/maTeamB1/teamEntwurf.js:20",
+  "src/modules/maTeamB1/teamPush.js:150": "src/modules/maTeamB1/teamPush.js:31",
+};
+const ort = (a) => ORT[a] || a;
+for (const g of gestes) { g.appels = [...new Set((g.appels || []).map(ort))]; for (const s of g.signaux || []) if (s.ou) s.ou = ort(s.ou); }
+for (const t of [...techniques, ...nonEcritures]) t.appels = [...new Set((t.appels || []).map(ort))];
+// ② droits cités sans chemin complet ou sans ligne.
+const DROIT = {
+  "app.kontoInfoSpeichern": "supabase/migrations/20261111111500_lot_l_dispoprofile_fremde_eintraege_fest.sql:7 (app_state_eigen_schreiben : chacun son entrée de state:dispoprofiles) — ouvert à tout profil Dispo",
+  "koordination.aufgabeEskalationMelden": "src/modules/notifications/waechterTor.js:44 (waechterTor : sentinelle, aucun droit métier explicite)",
+};
+for (const g of gestes) {
+  if (DROIT[g.id]) g.droit = DROIT[g.id];
+  g.droit = String(g.droit || "").replace(/(^|[\s(;,])App\.jsx:/g, "$1src/legacy/App.jsx:");
+}
+// ③ ids devinés par une part pour un geste d'une autre part du même D1.
+const GESTE = { "einsatzsteuerung.planSenden": "einsatzsteuerung.planAnAlleSenden", "einsatz.planSenden": "einsatzsteuerung.planAnAlleSenden" };
+const gIds = new Set(gestes.map((g) => g.id));
+for (const g of gestes) g.suivants = [...new Set((g.suivants || []).map((s) => GESTE[s] || s))];
+// ④ Abläufe suivants devinés → l'Ablauf réel de D1 ; sinon « weiter_extern »
+//    (gestes tenus hors du périmètre D1 : ABL les relie aux dissections D2-D5).
+const ABLAUF = {
+  "D1.einsatz.planBearbeiten": "D1.app.wochenplanAufbauen", "D1.einsatz.planSenden": "D1.einsatzsteuerung.wochePlanenUndSenden",
+  "D1.bestdurch.schichtBestaetigen": "D1.bestaetigung.maAntwortet", "D1.ma.planBestaetigen": "D1.ma.wocheBestaetigen",
+  "D1.ma.lnHochladen": "D1.ma.leistungsnachweis", "D1.einsatz.schichtUmplanen": "D1.app.wochenplanAufbauen",
+  "D1.einsatz.ersatz": "D1.app.ersatzKette", "D1.einsatz.planung": "D1.app.wochenplanAufbauen",
+  "D1.app.dispoAntwort": "D1.dispoteam.mitarbeiterFaden", "D1.einsatz.maNachrichtBeantworten": "D1.dispoteam.mitarbeiterFaden",
+};
+// L'Ablauf « LN eskalieren » ne citait qu'un geste deviné : le pas réel est
+// la tâche que la Koordination traite (koordination.aufgabeStatusSetzen).
+for (const a of ablaeufe) if (a.id === "D1.app.lnEskalation") {
+  a.titre_de = "Abgelehnten LN als Aufgabe in der Koordination erledigen";
+  a.schritte = [{ geste: "koordination.aufgabeStatusSetzen", profil: "teamleiter", ecran: "TeamleiterBereich › Aufgaben" }];
+}
+const aIds = new Set(ablaeufe.map((a) => a.id));
+for (const a of ablaeufe) {
+  const extern = [];
+  a.schritte = (a.schritte || []).map((s) => ({ ...s, geste: GESTE[s.geste] || s.geste })).filter((s) => {
+    if (gIds.has(s.geste)) return true;
+    extern.push({ geste: s.geste, profil: s.profil, ecran: s.ecran, raison: "geste hors périmètre D1 (id deviné)" }); return false;
+  });
+  if (extern.length) a.schritte_extern = extern;
+  const w = [], we = [...(a.weiter_extern || [])];
+  for (const x of a.weiter || []) { const y = ABLAUF[x] || x; if (aIds.has(y)) w.push(y); else we.push(y); }
+  a.weiter = [...new Set(w)]; if (we.length) a.weiter_extern = [...new Set(we)];
+}
+doutes.push("[coordinatrice] Les parts koordination et abwma ont contrôlé leurs fichiers de pure logique (logic.js, sichten.js, regeln, deckung…) par grep d'écriture et non ligne à ligne : aucune écriture n'y a été trouvée, mais la lecture intégrale reste à faire si ABL l'exige.");
+doutes.push("[coordinatrice] Doublons d'écran assumés : les écritures du Plan MA existent sous ma.* (MaPlan.jsx, ancien écran) et maDesign2.* (Plan palette, écran rendu sous MQ2) — même écriture, deux écrans ; le check-in existe sous maHeute.* et maTeamB1.*.");
+doutes.push("[coordinatrice] Les setters persistants de App.jsx (setConf, setMsgs, updateWeek, setStammdaten…) sont rangés en techniques « app.mechanik.* » par la part app1 ; les gestes métier qui les appellent (dans les autres parts) citent les mêmes lignes.");
+doutes.push("[coordinatrice] weiter_extern et schritte_extern nomment des Abläufe/gestes hors périmètre D1 avec des ids DEVINÉS (kraftstoff.*, ln.*, fuhrpark.*, zeitbefund.*, antraege.*…) : ABL les relie aux dissections D2-D5.");
+
 const zaehlen = (arr, f) => arr.reduce((o, x) => { const k = f(x); o[k] = (o[k] || 0) + 1; return o; }, {});
 const D1 = {
   meta: {
