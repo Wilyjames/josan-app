@@ -1,0 +1,89 @@
+{
+ "fichiers": {
+  "src/modules/lohn/azkFolgemonat.js": {
+   "lignes": 106,
+   "tranches": [
+    [
+     1,
+     59,
+     "Kopfkommentar (Folgemonat-Regel ab Stichtag, Brutto nie < 0) und reine Funktion azkFolgemonat: rechnet Abbau nur aus Saldo, Auszahlung des Vormonats-Aufbaus, Ausgleich negativer Saldo auf 0, bezahlbaren Rest; schreibt nichts (kein Magazin, kein Netz), kein Profil, kein Ereignis."
+    ],
+    [
+     60,
+     87,
+     "azkEinbehaltGedeckelt deckelt den Einbehalt in Hundertstel-Stunden am Brutto ohne Einbehalt (Schleife geldLinie), azkFolgemonatGeld liefert die Geldzeilen (Aufbau einbehalten, Abbau bezahlt, Vormonat ausgezahlt) mit Begruendungstexten; reine Rechnung."
+    ],
+    [
+     88,
+     106,
+     "azkSchlussauszahlung: beim Austritt wird der bezahlbare Saldo als Abbau ausgezahlt; mutiert das uebergebene azk-Objekt (abbau, abbauBezahlt, neu, bezahlbar=0) und gibt {stunden} zurueck. Rein, kein Schreiben in DB, wird vom Monatslauf aufgerufen."
+    ]
+   ]
+  },
+  "src/modules/lohn/azkJournalTag.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "azkKorrekturTag: Tag einer AZK-Korrektur aus dem Zeitstempel, unter Schalter lohn:azk_journal_berlintag_1117 (lohnEntscheidAn) Berliner Tag statt UTC-Praefix; nur Anzeige, schreibt nichts. Der Schalter ist ein Lohn-Entscheid (app_config), kein Autonomie-Regler."
+    ]
+   ]
+  },
+  "src/modules/lohn/azkMonatsentscheidRegel.js": {
+   "lignes": 165,
+   "tranches": [
+    [
+     1,
+     63,
+     "Kopf und Konstanten des AZK-Monatsentscheids (Lohnmanager entscheidet je MA und Wirkungsmonat Aufbau-Auszahlung/Abbau); Magazin state:azkeinstellungen append-only mit Recht lohn laut Kommentar; azkVorschlagText waehlt den Vorschlagstext ueber azkImKontoGilt (lnOptimierung). Kein Schreiben in dieser Datei."
+    ],
+    [
+     64,
+     120,
+     "monatVerschieben, istEntscheid, entscheidWertPruefen/entscheidPruefen (Validierung 0..999 h, Wahlwoerter), azkMonatsentscheidAm (juengste Zeile je Feld, zurueckgenommene ignoriert), ohneEntscheideDesMonats; reine Lesefunktionen, keine Autonomiestufe."
+    ],
+    [
+     121,
+     165,
+     "aufbauAuszahlungStunden, abbauStunden, azkEntscheidAnwenden (mutiert azk.abbau vor azkFolgemonat, Vorschlag 0 wenn imKonto), entscheidAbschliessen (gedeckelte Zahlen in die Info). Ohne Entscheid gilt automatisch die Regel: das ist heute die einzige 'Autonomie' (Vorschlag = Ausfuehrung im Monatslauf)."
+    ]
+   ]
+  },
+  "src/modules/lohn/azkVormonatGrund.js": {
+   "lignes": 120,
+   "tranches": [
+    [
+     1,
+     60,
+     "Pflichtgrund fuer von Hand gesetzten AZK-Vormonat: azkVormonatAendert, azkVormonatIstGeldquelle (azkBrauchtGuthaben oder Schalter lohn:azk_vormonat_grund_folgemonat via schalterAn plus lnAbgleichGilt azkFolgemonatAb), azkVormonatGrundNoetig. Reine Logik, schreibt nichts."
+    ],
+    [
+     61,
+     120,
+     "azkVormonatGrundFragen oeffnet den Dialog frage() mit Pflichtfeld Grund (Abbruch = kein Schreiben), azkVormonatVerlaufGrund baut den Verlaufstext, azkVormonateOhneGrund listet alte Hand-Vormonate aus state:nachweis ohne Grund (nur Hinweis, aendert nichts). Menschliche Bestaetigung ist hier zwingend: Schutz fuer Geldquelle."
+    ]
+   ]
+  },
+  "src/modules/lohn/bestaetigtRichter.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "Schalter lohn:bestaetigt_ein_richter (schalterAn aus schalterKarte, Standard AUS) entscheidet, ob die Lohnberechnung die normalisierten Bestaetigungskarten wie die TOR-Pforte liest; Modul-Seiteneffekt registriert die Quelle in lib/woche.js; zweiRichterAbweichung meldet Einsaetze, die die Pforte bestaetigt, der Lohn aber nicht zaehlt. Nur Lesen, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/lohn/bruttoHinweis.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Konstanter Hinweistext 'Berechnetes Brutto: interne Grundlage' und bruttoHinweisAn() ueber Schalter lohn:brutto_hinweis (backendFlag.schalterAn, Standard AUS); reine Anzeige-Steuerung fuer Schirm, PDF und Excel, keine Rechnung, kein Schreiben."
+    ]
+   ]
+  }
+ }
+}

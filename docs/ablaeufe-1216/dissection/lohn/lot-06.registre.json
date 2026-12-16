@@ -1,0 +1,19 @@
+{
+ "fichiers": {
+  "supabase/migrations/20260924100000_jeder_sieht_seine_eigene_lohnabrechnung.sql": {
+   "lignes": 115,
+   "tranches": [
+    [
+     1,
+     69,
+     "Kopfkommentar: Mitarbeiter sah wegen app_state_lesbar/lohn.select keine eigene Lohnabrechnung aus state:lohn; Entscheidung: keine Oeffnung der Sammelclé, sondern parameterlose security-definer-Funktion. Kein Ereignis, kein Signal, kein Stufenbezug."
+    ],
+    [
+     70,
+     115,
+     "Funktion meine_lohnabrechnungen(): liest nur, ausgehend von eigene_mitarbeiter_id() -> mitarbeiter.source_key, filtert state:lohn (JSON) auf maId und gibt 5 Felder zurueck; Fehler -> leere Menge (when others). Schreibt nichts. Ausfuehrung nur authenticated (revoke public/anon). Profil: jeder angemeldete Mitarbeiter fuer sich selbst. Lese-Weg des Ablaufs Lohnabrechnung-Ablage, kein Regler."
+    ]
+   ]
+  }
+ }
+}
