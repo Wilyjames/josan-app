@@ -7,6 +7,7 @@ import path from "node:path";
 import process from "node:process";
 import crypto from "node:crypto";
 import { createElement } from "react";
+import { mitFesterZeit } from "./_feste-zeit.js";
 import { renderToStaticMarkup } from "react-dom/server";
 import AblaufVerwaltung from "../components/AblaufVerwaltung.jsx";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
@@ -28,7 +29,7 @@ const START = { modelle: M, funktionen: F, laufend: LAUFEND, vorschlaege: VORSCH
 const STARTC = { ...START, cockpit: { vorschlaege: VORSCHLAEGE, leitung: LEITUNG, echt: ECHT, versionen: VERSIONEN, messung: MESS } };
 const ssr = (karte, el) => {
   schalterLeserSetzen(() => karte);
-  try { return renderToStaticMarkup(el); } finally { schalterLeserSetzen(null); }
+  try { return mitFesterZeit(() => renderToStaticMarkup(el)); } finally { schalterLeserSetzen(null); }
 };
 const leitung = (karte, start) => ssr(karte, createElement(AblaufVerwaltung, { ich: { name: "Leitung", drole: "chefin" }, repo: {}, gesten: {}, stamm: {}, start, jetzt: JETZT }));
 
