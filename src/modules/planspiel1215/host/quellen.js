@@ -5,6 +5,8 @@
 //   · soll        : sollLesen()                     (zwillingRegler/stundenKetteLaden.js · zwilling_soll_lesen)
 //   · regler      : reglerPorten().lesen()          (zwillingRegler/etape7/stand.js · zwilling_regler_lesen)
 //   · selbst      : selbstPorten().lesen()          (zwillingRegler/selbst/selbst.js · zwilling_selbststaendigkeit_lesen)
+//   · autonomie   : reglerPorten().autonomieLesen() (zwillingRegler/etape7/stand.js · zwilling_autonomie_lesen) — Leitung
+//                   seulement (GF, Administrator) : jamais appelé sinon (REPRISE 16.12., Stufe d'une ligne du catalogue)
 //   · meinZwilling: meinZwillingProfilLesen / meinZwillingLesen (la même lecture que « Mein Zwilling »)
 //   · dossiers    : ablaufGesten.liste()            (tagesbericht/ablaufRepository.js · state:ketten + koordination) — O1
 //   · modelle     : ablaufRepository.lesen()        (tagesbericht_ablaeufe_lesen, Leitung seulement : jamais appelé sinon) — O1
@@ -31,6 +33,7 @@ export const LESER = Object.freeze({
   soll: () => sollLesen(),
   regler: () => reglerPorten().lesen(),
   selbst: () => selbstPorten().lesen(),
+  autonomie: ({ profil } = {}) => (PLANSPIEL_LEITUNG.includes(profil) ? reglerPorten().autonomieLesen() : null),
   meinZwilling: () => (schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen()),
   dossiers: () => ablaufGesten.liste(),
   modelle: ({ profil } = {}) => (PLANSPIEL_LEITUNG.includes(profil) ? ablaufRepository.lesen() : null),
@@ -61,6 +64,7 @@ export function rechteAus(quellen = {}, profil = null) {
     sollRegeln: !!(q.soll && q.soll.darf_regeln === true),
     reglerRegeln: !!(q.regler && q.regler.darf_regeln === true),
     selbstDarf: !!(q.selbst && q.selbst.darf === true),
+    autonomieDarf: !!(q.autonomie && q.autonomie.darf_autonomie === true),   // zwilling_autonomie_lesen : Geschäftsführung seule
     netzLeitung: PLANSPIEL_LEITUNG.includes(profil),
   };
 }
