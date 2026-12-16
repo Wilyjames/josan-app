@@ -142,7 +142,7 @@
   /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
   function blatt(id, reiter) {
     const f = fiche(id);
-    if (!f) { const A = APP(), laedt = !!(A && typeof A.ficheLaedt === "function" && A.ficheLaedt()); return { familie: "", name: (PL.info && PL.info(id) && PL.info(id).name) || id, kurz: "", pille: null, inhalt: leer(laedt ? "Die Beschreibung wird geladen …" : undefined), keine: true }; }   // KORREKTUR 16.12 : la fiche arrive à la demande
+    if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: leer(), keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
     const inhalt = reiter === "was" ? wasIst(f) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
     return { familie: f.familie || "", name: f.name || id, kurz: f.kurz || "", pille: f.pille || null, lohn: !!f.lohn, inhalt };
   }

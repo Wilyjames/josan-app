@@ -96,9 +96,9 @@ Build `VITE_SUPABASE_URL=https://example.invalid VITE_SUPABASE_ANON_KEY=x`, 139 
 | morceau | avant (o gz) | après (o gz) |
 |---|---|---|
 | `planspiel.gen` (la ville) | 617 099 | 590 237 |
-| `fiche` (O7, 1,3 Mo bruts) | 148 284 **à l'ouverture** | 148 101 **à la demande** (première fiche ouverte) |
+| `fiche` (O7, 1,3 Mo bruts) | 148 284 à l'ouverture | 148 101 à l'ouverture (le « à la demande » du lot 1 est retiré au lot 3, voir § 7) |
 | `spaet` (lectures) | 50 611 | 50 928 |
-| **chargé à l'ouverture de l'onglet** | **815 994** | **641 165** (−21 %) |
+| **chargé à l'ouverture de l'onglet** | **815 994** | **789 266** (−3 %) |
 
 Non fait (effort L de l'audit) : sortir les données de la ville en flux / par quartier et réduire le niveau de détail au téléphone
 (tas de 186 Mo) — demande de restructurer la ville validée.
@@ -139,3 +139,14 @@ O11 avec `--basis` (DOM AUS ligne à ligne contre la prod f1677c774b).
 - `fiche.js:86-90` : une ligne de catalogue sans colonne `b` fait jeter `kanalVon` (la fiche tombe en « nicht gelesen »).
 - `PL_DATEI` / `fiche.gen.json` gardent les textes de la maquette : ils sont filtrés à l'écran, pas à la source (régénérer
   `fiche.gen.json` demande la maquette dans un navigateur).
+
+## 7. Lot 3 (16.12, après fusion de `reprise/pose-1216-b` @d62ee87597)
+- **Cause du rouge `planspiel-1215-sicherheit`** (« Sakra vor Ort » sur `prof.sakra`, « Z23 · Übungswelt » sur `as.Z23`) : le lot 1
+  chargeait la fiche O7 à la demande ; tant qu'elle n'était pas là, la fiche de repli (`p1b-app.js · blatt`) prenait le NOM de la
+  maquette. Un parcours synchrone (le banc, ou un clic rapide après l'ouverture) le voyait.
+- Correction : la fiche est de nouveau attendue à l'ouverture de l'onglet (comme f1677c774b) ; et le nom de repli passe au crible
+  (`sauber` : mots de l'app, phrases de l'Übungswelt retirées → « nicht gelesen »). Le gain de poids à l'ouverture retombe à
+  −27 Ko gz (la ville seule).
+- `planspiel-1215-sicherheit.test.js` : **8/8 en TZ=UTC et 8/8 en TZ=Europe/Berlin** (7 profils + Mitarbeiter sans Planspiel) ;
+  les autres fichiers vitest du Planspiel verts dans les deux fuseaux.
+- « Übungswelt » reste dans les données de la maquette : c'est la marque par laquelle l'écran retire toute phrase inventée.
