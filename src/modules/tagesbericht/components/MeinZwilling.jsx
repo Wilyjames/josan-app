@@ -26,7 +26,7 @@ import { viaText } from "../meinZwillingTag.js"; import MeineSchritteV2 from "./
 import { schliessenKatalogAn } from "../../zwillingRegler/schliessen.js";   // Z1 (13.12) : zwilling:schliessen_katalog_1213
 import { verteilungAn } from "../../zwillingRegler/stand.js"; import { meineAblaeufeLesen } from "../../zwillingRegler/laden.js"; import { VerteilungKarte, LEITUNG } from "../../zwillingRegler/components/VerteilungRegler.jsx"; import { reglerAn } from "../../zwillingRegler/etape7/stand.js"; import { ReglerKarte } from "../../zwillingRegler/etape7/ReglerSeite.jsx";   // Z1 (13.12) : clé zwilling:katalog_verteilung_1213 (AUS : rien lu, rien rendu)   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js"; import AutopilotNurTitel from "./AutopilotNurTitel.jsx";   // M3-DF (08.12) : sous zwilling:mein_profil_schritte_1208 (AUS : jamais monté) — import statique, déjà dans le même paquet (MeineAblaufSchritte)
-import { klartextBreit } from "../../../lib/klartextBreit.js";   // I1 (10.12) : AUS = le texte d'hier
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { reglerKarteSichtbar } from "../../../lib/fixProfileSicht1216.js";   // I1 (10.12) : AUS = le texte d'hier · FIX-PROFILS 16.12 G1 (fix:profile_sicht_1216 ; AUS : toujours vrai)
 import { premiumUeberallAn } from "../../zwillingRegler/premium/schalter.js"; import { MeinZwillingD1Tor } from "../../zwillingRegler/premium/MeinZwillingD1.jsx"; import { useSchlangeStand, schlangeSchirmeAn } from "../../zwillingRegler/q2/useSchlange.js"; import { meinZwillingProfilLesen } from "../../zwillingRegler/q2/meinZwillingProfil.js"; import { meinZwillingAusSchlange } from "../../zwillingRegler/q2/schlangeSchirme.js";   // Z1 D1 (13.12) · Z1 Q2 ligne 144 : zwilling:q2_konzept_1213 + ein_zustand (AUS : null, les données d'hier) · t7 l. 144/188 : la file par profil (AUS : jamais appelée)
 
 export const MZ_TITEL = "Mein digitaler Zwilling";
@@ -103,7 +103,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
       <>
         {katAn && katalog === "fehler" ? <p className="tb-fehler" role="alert" data-anker="zwilling.katalog.nicht-gelesen">{tt("Schritte aus dem Katalog: nicht gelesen.")}</p> : null}
         {katAn && !eingebettet && LEITUNG.includes(ich && ich.drole) ? <VerteilungKarte {...(verteilungLesen ? { lesen: verteilungLesen } : {})} /> : null}
-        {rgAn && !eingebettet ? <ReglerKarte {...(reglerPorten ? { porten: reglerPorten } : {})} /> : null}
+        {rgAn && !eingebettet && reglerKarteSichtbar() ? <ReglerKarte {...(reglerPorten ? { porten: reglerPorten } : {})} /> : null}
       </>
     ),
   } : {};

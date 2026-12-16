@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { kontrolleAn } from "../kontrolle.js";
+import { kontrolleAn } from "../kontrolle.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
@@ -118,7 +118,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
     const rechne = async () => {
       try {
         const f = await fabriken(); const q0 = quelleRef.current; if (!q0) return; let qv = null; const q = () => (qv = q0());   // Z1 fusion : `qv` garde la lecture pour N3
-        { const r = vorausblickRechnen(q(), f); if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
+        { const r = vorausblickSicht(vorausblickRechnen(q(), f)); if (lebt) setD(r); if (q2An()) vorausblickMelden(r); }   // Q2 ligne 83 (t2) : le résultat déposé pour la bande
         if (piAn) {   // N3 point 4 : la photographie du jour (au mieux) puis la comparaison — un échec ne touche jamais le Vorausblick
           try { const { prognoseIstNachziehen } = await import("../../q2rest/prognoseIstLaden.js"); const v = await prognoseIstNachziehen({ q: qv, f, d: vorausblickRechnen(qv, f), ...(prognoseIstPorte || {}) }); if (lebt) setVg(v || { fehler: true }); }
           catch { if (lebt) setVg({ fehler: true }); }
