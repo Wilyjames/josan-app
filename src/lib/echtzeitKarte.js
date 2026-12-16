@@ -293,6 +293,8 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
 export const ECHTZEIT_OHNE_LESER = [
   "app:demoglobal",
   "app:fix_tranche3_1208",
+  "app:planspiel-1215:motor",
+  "app:planspiel-1215:seite",
   "app:ui",
   "chat:alle_entfernen_leitung",
   "chat:glueckwunsch_selbst_1119",
