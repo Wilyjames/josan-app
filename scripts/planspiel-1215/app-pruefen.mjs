@@ -53,6 +53,19 @@ export const VERBOTEN = "\\b(Glied(?:er|ern|s)?|Totzeit|Lücke|Regelkreis|Engpas
 export const CODE = "[a-zäöü][a-zäöü0-9]*(?:_[a-zäöü0-9]+)+|\\b[A-Z]{2,}(?:_[A-Z0-9]+)+\\b|\\b[a-z]{3,}:[a-z][a-z_0-9#.*]+|\\.(?:jsx?|mjs|sql)\\b";
 
 // ---------------------------------------------------------------- pur (bancs vitest : __tests__/pruefung/)
+// KORREKTUR 16.12 (audit 4 §3.1, §6.1, §6.2) : ce que la ville de l'app ne montre VOLONTAIREMENT plus — l'histoire du chantier
+//  (éléments des groupes Phasen, Korrekturen, Audit, Umsetzungsschritte, Umsetzung, Schalter, Anschlüsse : p1-daten.js
+//  ENTWICKLUNG_GRUPPEN) et les réglages « prog:false » ou de ces groupes (app-bauen.mjs stellFuerApp). Lus dans les sources.
+export const ENTWICKLUNG_ID = /^(phase\.|korr\.|audit\.|schritt\.|basis\.|grenze\.|schalter\.|anschl\.|boulevard$)/;
+export const ENTWICKLUNG_STELL_GRUPPEN = Object.freeze(["Korrekturen", "Umsetzung", "Schalter", "Anschlüsse"]);
+export function entwicklungStellen(quelle = path.resolve(HIER, "../../docs/planspiel-1215/stadt/schicht-stell.js")) {
+  try { return JSON.parse(/window\.ZS_STELL = (\[[\s\S]*\]);/.exec(fs.readFileSync(quelle, "utf8"))[1]).filter((e) => e.prog === false || ENTWICKLUNG_STELL_GRUPPEN.includes(e.g)).map((e) => e.k); } catch { return []; }
+}
+/** La référence de la maquette sans ce que l'app retire volontairement. */
+export function sollFuerApp(soll) {
+  if (!soll) return soll; const weg = new Set(entwicklungStellen());
+  return { ...soll, elemente: (soll.elemente || []).filter((id) => !ENTWICKLUNG_ID.test(String(id))), stellen: (soll.stellen || []).filter((k) => !weg.has(String(k).split("@")[0])) };
+}
 /** Couverture : ce que la maquette a (soll) contre ce que l'app montre (ist). Listes d'identifiants. */
 export function abdeckung(soll = {}, ist = {}) {
   const aus = {};
@@ -340,7 +353,7 @@ async function laufen(opt) {
   let bServer = null, bBasis = null;
   if (opt.basis) { const bReq = createRequire(path.join(path.resolve(opt.basis), "package.json")); const v = await import(bReq.resolve("vite")); bServer = await v.createServer({ root: path.resolve(opt.basis), configFile: path.join(path.resolve(opt.basis), "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false, watch: { ignored: ["**/*"] } } }); await bServer.listen(); bBasis = "http://127.0.0.1:" + bServer.httpServer.address().port; }
   const browser = await chromium.launch();
-  const SOLL = fs.existsSync(SOLL_DATEI) ? JSON.parse(fs.readFileSync(SOLL_DATEI, "utf8")) : null;
+  const SOLL = fs.existsSync(SOLL_DATEI) ? sollFuerApp(JSON.parse(fs.readFileSync(SOLL_DATEI, "utf8"))) : null;
   const R = { app: path.resolve(opt.app), sha: null, basisSha: null, zeiten: {}, laeufe: {} };
   try { R.sha = execFileSync("git", ["-C", R.app, "rev-parse", "HEAD"], { encoding: "utf8" }).trim(); } catch { /* pas un dépôt */ }
   if (opt.basis) { try { R.basisSha = execFileSync("git", ["-C", path.resolve(opt.basis), "rev-parse", "HEAD"], { encoding: "utf8" }).trim(); } catch { /* pas un dépôt */ } }
@@ -435,7 +448,7 @@ async function laufen(opt) {
 }
 
 // ---------------------------------------------------------------- le verdict et le rapport
-let SOLL_STELLEN = null; try { SOLL_STELLEN = JSON.parse(fs.readFileSync(SOLL_DATEI, "utf8")).stellen; } catch { SOLL_STELLEN = null; }
+let SOLL_STELLEN = null; try { SOLL_STELLEN = sollFuerApp(JSON.parse(fs.readFileSync(SOLL_DATEI, "utf8"))).stellen; } catch { SOLL_STELLEN = null; }
 export function urteilen(R, { schnell = false, nurAus = false, groesse = null, geschichten: geschichtenModus = "mit" } = {}) {
   const GROESSEN = groesse ? GR.filter((x) => x[0] === String(groesse)) : GR;
   const J = richter(), p = J.pruef, k = (l, n = 4) => (l || []).slice(0, n).map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ¦ ");

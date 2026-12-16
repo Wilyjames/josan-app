@@ -94,7 +94,13 @@ describe.skipIf(!MIT_MODUL)("③ couverture lue dans les sources de l'app", () =
     const fehlt = (l) => l.filter((x) => !gen.includes(x));
     expect(fehlt(SOLL.orte)).toEqual([]);
     expect(fehlt(SOLL.zeilen)).toEqual([]);
-    expect(fehlt(SOLL.stellen.filter((k) => !k.includes("@")))).toEqual([]);
+    // KORREKTUR 16.12 (audit 4 §6.1) : les 57 réglages « prog:false » du relevé (l'app ne les connaît pas) sont retirés de la ville
+    //  de l'app par app-bauen.mjs (stellFuerApp) — attendus ABSENTS ; tous les autres restent présents.
+    const quelle = path.join(APP, "docs/planspiel-1215/stadt/schicht-stell.js");
+    const nichtGebaut = fs.existsSync(quelle) ? JSON.parse(/window\.ZS_STELL = (\[[\s\S]*\]);/.exec(fs.readFileSync(quelle, "utf8"))[1]).filter((e) => e.prog === false || ["Korrekturen", "Umsetzung", "Schalter", "Anschlüsse"].includes(e.g)).map((e) => e.k) : [];
+    if (fs.existsSync(quelle)) expect(nichtGebaut.length).toBeGreaterThanOrEqual(57);   // + les réglages de l'histoire du chantier (même liste qu'app-bauen.mjs)
+    expect(fehlt(SOLL.stellen.filter((k) => !k.includes("@") && !nichtGebaut.includes(k)))).toEqual([]);
+    expect(nichtGebaut.filter((k) => gen.includes(`{"k":${JSON.stringify(k)},`))).toEqual([]);
   });
   it("la clé AN/AUS et la porte autour de « Mein Zwilling »", () => {
     expect(fs.readFileSync(path.join(APP, "src/modules/planspiel1215/host/schalter.js"), "utf8")).toContain(`"${SCHALTER}"`);

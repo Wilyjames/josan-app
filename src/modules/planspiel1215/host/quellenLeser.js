@@ -4,7 +4,8 @@
 //  en-tête documente. Deux lecteurs peuvent nommer pareil des formes différentes (schalter, fristen) : d'où une table par
 //  lecteur ci-dessous. Rien n'est écrit, aucune fonction serveur neuve, aucune clé interdite.
 //   · leitstand   : leitstandLesen(heute, { profil })  (zwillingRegler/leitstand/laden.js — la lecture du Leitstand)
-//   · kette       : ketteVoll(semaine en cours, …)     (leitstand/kette.js — le même chemin que leitstandPremium/modell.js)
+//   · kette       : leitstandRechnen(daten, [], heute, "woche").kette (leitstandPremium/modell.js — LE modèle du Leitstand :
+//                   KORREKTUR 16.12, audit 1 B2 : même Ist prouvé, même offen, même goulot Soll, même « geschätzt », même KW)
 //   · sollOptionen: q1SollOptionen(daten, heute)       (q1Konzept/rechnen.js)
 //   · eskalation  : ketteRepository.lesen()            (tagesbericht/zwillingEskalation.js · netz_eskalation_lesen)
 //   · draehte     : verbindungenRepository.lesen()     (tagesbericht/netzVorschlaege.js · tagesbericht_draehte_lesen)
@@ -14,9 +15,12 @@
 //   · karte       : readFromKarte()                    (lib/schalterKarte.js)
 // ============================================================
 import { leitstandLesen } from "../../zwillingRegler/leitstand/laden.js";
-import { ketteVoll, sollJeGliederVoll, anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
+import { sollJeGliederVoll, anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
+import { leitstandRechnen } from "../../zwillingRegler/leitstandPremium/modell.js";
+import { kwText } from "../../../lib/hotfixLesbar1215.js";
+import { zeitraumHotfix } from "../../../lib/hotfixAnzeige1214.js";
+import { chiffresReglerAn, vorschauOhneDoppel } from "../../../lib/hotfixChiffresRegler1215.js";
 import { q1SollOptionen } from "../../zwillingRegler/q1Konzept/rechnen.js";
-import { fensterFrei } from "../../zwillingRegler/q6/zeitraum.js";
 import { BEDINGUNGEN } from "../../zwillingRegler/stundenKette.js";
 import { SELBST_BEREICHE, vorschauSatz } from "../../zwillingRegler/selbst/selbst.js";
 import { fristenKatalog, fristGefunden } from "../../zwillingRegler/leitstand/fristenWirken.js";
@@ -33,7 +37,6 @@ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { readFromKarte } from "../../../lib/schalterKarte.js";
 import V2 from "../../tagesbericht/profilVerteilungV2.json";
 import V2_1216 from "../lesen/ablaeufeV2_1216.gen.json";   // ABL-AUDIT 16.12 : le catalogue retravaillé, seulement sous concept:ablaeufe_v2_1216
-import { dayDate, isoDay } from "../../../lib/dates.js";
 import { katalogLesen } from "../../zwillingRegler/laden.js";
 import { profilVerteilungRepository } from "../../tagesbericht/profilVerteilung.js";
 import { GLIEDER } from "../../zwillingRegler/stundenKette.js";
@@ -70,17 +73,24 @@ export const LESER_PLUS = Object.freeze({
   verteilungLesung: () => profilVerteilungRepository.lesen(),      // O1 : netz_profil_verteilung_lesen (v3 éventuelle)
 });
 
-const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
-
-/** La chaîne de la semaine en cours, comme le Leitstand (null si les semaines ne sont pas lues). */
+/**
+ * La chaîne de la semaine en cours, PAR LE MODÈLE DU LEITSTAND (KORREKTUR 16.12, audit 1 B2) : leitstandRechnen, la fonction
+ * que l'écran du Leitstand appelle (Leitstand.jsx → LeitstandPremiumAnsicht), sur la même lecture (leitstandLesen) et la même
+ * fenêtre de départ (zeitraumHotfix : « woche », le lundi « vorwoche » sous hotfix:anzeige_1214). Aucune copie du calcul : l'Ist prouvé (g.ist si des heures sont offen), l'offen, « geschätzt » et le
+ * goulot choisi par le Soll (ketteMitSollEngpass, clé Q1) sont ceux du Leitstand. Les Fälle de la Lage ne servent qu'aux
+ * Ausnahmen (q1Rechnen, ausnahmen) : la chaîne et le Soll n'en dépendent pas. Null si les semaines ne sont pas lues.
+ */
 export function ketteAus(daten, heute) {
   if (!daten || !Array.isArray(daten.weeks)) return null;
   try {
-    const f = fensterFrei("woche", heute);
-    const w = daten.weeks.filter((x) => isoVonWoche(x) === f.montag);
-    return ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: f.bis, stand: daten.stand, vorschau: f.vorschau, wahr: daten.wahr || null, historie: daten.historie });
+    // la période de DÉPART du Leitstand (LeitstandPremium.jsx : zeitraumHotfix("woche", heute)) : le lundi, sous hotfix:anzeige_1214,
+    // la dernière semaine close — sinon « woche »
+    const r = leitstandRechnen(daten, [], heute, zeitraumHotfix("woche", heute));
+    return r ? { ...r, kw: kwText(r.fenster ? r.fenster.montag : null) || null } : null;
   } catch { return null; }
 }
+/** L'aperçu de la Selbstständigkeit comme l'écran Regler le compte (hotfix:chiffres_regler_1215 : sans double compte ; AUS : tel quel). */
+const selbstJetzt = (v) => { try { return chiffresReglerAn() ? vorschauOhneDoppel(v) : v; } catch { return v; } };
 
 const REGELN = Object.freeze({ ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, C2_REGELN, N3_REGELN, Q2_REGELN, ZB_LN_REGELN });
 const arr = (x) => (Array.isArray(x) ? x : null);
@@ -117,7 +127,7 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], p
       meinZwilling: q.meinZwilling ? { profil, antwort: q.meinZwilling } : null, verteilungLesung: q.verteilungLesung || null },
     signale: { schalter: karte, verteilungStand: q.verteilung || null, katalogZeile, regelVon, zielFuer, ansichtenVon, rechtOderStandard, profilLabel: DROLE_LABEL, profilVerteilung: KAT, ereignisStarts: q.ereignisStarts || null,
       ...(signaleV2An(karte) ? { signalPlan: planspielPlan() } : v2An ? { signalPlan: V2_1216.signale } : {}) },
-    regelkreis: { schalter: karte, soll: q.soll || (d && d.soll) || null, ketteWoche: d && d.historie ? arr(d.historie.zeilen) : null, kette: v ? v.kette : null, bedingungen: BEDINGUNGEN,
+    regelkreis: { schalter: karte, soll: q.soll || (d && d.soll) || null, ketteWoche: d && d.historie ? arr(d.historie.zeilen) : null, kette: v ? v.kette : null, ketteKw: v ? v.kw : null, bedingungen: BEDINGUNGEN, selbstJetzt, selbstSatz: vorschauSatz,
       selbst: q.selbst || null, selbstBereiche: SELBST_BEREICHE, fristenKatalog: (() => { try { return fristenKatalog(); } catch { return null; } })(), fristen: d ? arr(d.fristen) : null,
       eskalation: eskal, draehte, regeln: REGELN },
     // REPRISE 15.12 (H4 ④) : le lecteur O4 ne tire plus ces modules (ils tirent supabase) ; l'hôte, qui a le droit de lire, les lui donne

@@ -1,0 +1,503 @@
+{
+ "_quelle": "Prüfung des Codes der App (Produktion 68cdb3a561, 15.12.2026): wer was vom Mitarbeiter bekommt und was an ihn geht. Jede Zeile nennt ihre Stelle im Code. Ersetzt die Verteilung über die Spalte „v“ des Katalogs, die falsch war.",
+ "vom": [
+  {
+   "e": "Schicht bestätigen / ablehnen (Grund Pflicht) / ganze Woche bestätigen",
+   "an": [
+    "einsatzleiter",
+    "master"
+   ],
+   "kanal": "Glocke + Push an die Konten des Profils; Ziel: Ansicht Plan",
+   "folge": "Ablauf wochenplan_bestaetigung: S01 kalender:woechentlich startet (drahtVorschlaege.js:31), R33 bestaetigung_offen meldet Schritt 1 (:197); die Antwort meldet sich beim Zwilling an (bestaetigung/repository.js:47)",
+   "quelle": "src/modules/bestaetigung/repository.js:167-232 (antwort), :244 (wocheBestaetigen); src/modules/maDesign2/plan/planGesten.js:82 (ablehnen)"
+  },
+  {
+   "e": "„Kann nicht“ (Absage einer Schicht) / Problem auf der Baustelle melden",
+   "an": [
+    "einsatzleiter"
+   ],
+   "kanal": "Glocke + Push; zusätzlich Chat-Zeile im Dispo-Faden",
+   "folge": "S03 glocke:ma_absage → abwesenheit_ersatz (drahtVorschlaege.js:33); S23 glocke:ma_problem → problem_baustelle (:53). Autopilot Terrain A3: ungelesen nach 2 Std. → Vertretung der Einsatzleitung, GF nur mit GF-Schalter (20",
+   "quelle": "src/modules/maDesign2/plan/planGesten.js:34-54 (kannNicht); src/modules/notifications/maMeldung.js:42-52"
+  },
+  {
+   "e": "Notfall: meinen Standort senden",
+   "an": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "sakra"
+   ],
+   "kanal": "Glocke + Push (kommt auch bei „Nicht stören“ sofort, nichtStoeren.js:14-15)",
+   "folge": "S24 glocke:ma_notfall → problem_baustelle, „sofort (kritisch)“ (drahtVorschlaege.js:54). Kritisch: der Katalog ersetzt die Code-Adressen nicht, er ergänzt nur (ueberall.js:1-204)",
+   "quelle": "src/modules/maDesign2/plan/planGesten.js:57-77 (standortSenden); src/modules/notifications/maMeldung.js:42-46, :67-68"
+  },
+  {
+   "e": "Krankmeldung senden (+ AU nachreichen)",
+   "an": [
+    "chefin",
+    "einsatzleiter",
+    "lohn",
+    "master",
+    "teamleiter",
+    "verwaltung"
+   ],
+   "kanal": "Glocke + Push; Ziel: Ansicht Anträge",
+   "folge": "S05 glocke:antrag_neu (Art krank) → abwesenheit_ersatz (drahtVorschlaege.js:35); R37 au_eingegangen meldet abwesenheit_ersatz#1 (:201); antrag_neu und au_eingegangen sind geschützt und laufen NICHT über den Katalog (anke",
+   "quelle": "src/legacy/App.jsx:19720-19765 (submit); src/modules/ma-einreichen/MaC2Antrag.jsx:49-90; src/modules/abwesenheit/components/MaAuNachreichen.jsx:43"
+  },
+  {
+   "e": "Urlaub beantragen (auch Änderung eines genehmigten Urlaubs)",
+   "an": [
+    "chefin",
+    "lohn",
+    "master",
+    "teamleiter",
+    "verwaltung"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "S08 glocke:antrag_neu → urlaub_antrag (drahtVorschlaege.js:38); nach Genehmigung urlaub_freigabe → dispo:einsatzleiter (src/modules/abwesenheit/wirkung.js:112); B05 urlaub_storniert beendet (:211)",
+   "quelle": "src/legacy/App.jsx:19720-19765; src/modules/antraege/logic.js:379-382"
+  },
+  {
+   "e": "Vorschuss beantragen",
+   "an": [
+    "chefin",
+    "lohn",
+    "master",
+    "verwaltung"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "S09 glocke:antrag_neu (Art vorschuss) → vorschuss, Schutz geld (drahtVorschlaege.js:39)",
+   "quelle": "src/modules/antraege/repository.js:426-439"
+  },
+  {
+   "e": "Schicht-Tausch beantragen; als Kollege zusagen / absagen",
+   "an": [
+    "einsatzleiter"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "S02 regel:tausch_offen → schicht_tausch; R34 tausch_kollege meldet schicht_tausch#1 (drahtVorschlaege.js:198); B01/B02 beenden",
+   "quelle": "src/modules/antraege/repository.js:426-445 (Antrag + tausch_anfrage an den Kollegen), :485 (tausch_kollege), :494 (tausch_entscheiden)"
+  },
+  {
+   "e": "Gespräch anfragen / sonstiger Antrag",
+   "an": [
+    "chefin",
+    "teamleiter",
+    "master",
+    "einsatzleiter",
+    "verwaltung"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "S10 glocke:antrag_neu → mitarbeitergespraech, Schutz person (drahtVorschlaege.js:40)",
+   "quelle": "src/legacy/App.jsx:19720-19765; src/modules/antraege/logic.js:1118-1121"
+  },
+  {
+   "e": "Tag nachmelden / Stunden-Reklamation / Zeiten bestreiten",
+   "an": [
+    "chefin",
+    "teamleiter",
+    "master",
+    "einsatzleiter",
+    "verwaltung",
+    "lohn",
+    "sakra"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "kein eigener Ablauf im Draht gefunden — ungeprueft; die Folge-Aufgabe hängt am Schalter zeit:meldung_folge_1130 (Prod: an)",
+   "quelle": "src/legacy/App.jsx:19720-19765; src/modules/antraege/logic.js:1128; src/modules/zeitMeldung/folge.js:31-36, :59-80"
+  },
+  {
+   "e": "Ist-Zeit erfassen",
+   "an": [
+    "einsatzleiter",
+    "lohn"
+   ],
+   "kanal": "Glocke + Push; Ziel: Durchführung bzw. Lohn-Monat",
+   "folge": "ist_abweichung und lohn_klaerung sind geschützt: feste Code-Adresse, keine Katalog-Umleitung (anker.js:306); Ablauf: ungeprueft",
+   "quelle": "src/modules/ma/MaPlan.jsx:153-197 (saveIst)"
+  },
+  {
+   "e": "Präsenz melden: unterwegs / vor Ort / Feierabend (Check-in)",
+   "an": [
+    "einsatzleiter",
+    "sakra"
+   ],
+   "kanal": "kein Signal — Anzeige im Büro",
+   "folge": "Autopilot Terrain A4: fehlt der Check-in, Glocke an den Mitarbeiter nach 15 Min., an den Sakra der Schicht nach 45 Min., sonst an die Einsatzleitung; A5: Feierabend-Erinnerung nach 1 Std. (20261214140100_autopilot_terrai",
+   "quelle": "src/modules/maDesign2/plan/planGesten.js:90-100 (praesenz); src/modules/antraege/checkinStatus.js:5-14, :56"
+  },
+  {
+   "e": "Kraftstoff-Anfrage senden / korrigieren / zurückziehen / Notfall-Tankung nachträglich melden",
+   "an": [
+    "kraftstoff",
+    "master"
+   ],
+   "kanal": "Glocke + Push; Ziel: Ansicht Kraftstoff",
+   "folge": "Entscheid geht zurück an den Mitarbeiter (kraftstoff_anfrage_angenommen/abgelehnt/revision); B07 kraftstoff_anfrage_abgelehnt beendet; Start-Ablauf: ungeprueft",
+   "quelle": "src/modules/kraftstoff/hooks.js:66; src/modules/kraftstoff/repository.js:552-660 (Glocke :643-648); src/modules/kraftstoff/maNachtraeglich.js:134-152; src/modules/maB3/TankNachtraeglich.jsx:1"
+  },
+  {
+   "e": "Tankbeleg einreichen / Teilbeleg nachreichen",
+   "an": [
+    "kraftstoff"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "R12 glocke:tankbeleg_eingereicht meldet tankbeleg#2 (drahtVorschlaege.js:176)",
+   "quelle": "src/modules/kraftstoff/hooks.js:72; src/modules/kraftstoff/repository.js:704-820 (Glocke :816-820)"
+  },
+  {
+   "e": "Beleg verloren melden",
+   "an": [
+    "kraftstoff"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "S66 glocke:tankbeleg_verloren_gemeldet → tank_beleg_fehlt (drahtVorschlaege.js:93)",
+   "quelle": "src/modules/kraftstoff/maNachtraeglich.js:157-172"
+  },
+  {
+   "e": "Leistungsnachweis hochladen (aus dem Plan), korrigieren, entfernen",
+   "an": [
+    "lnb"
+   ],
+   "kanal": "Glocke + Push; Ziel: genau dieser Nachweis",
+   "folge": "R03 glocke:ln_eingereicht meldet ln_anforderung#3 (drahtVorschlaege.js:167); seit 14.12. auch aus dem Plan des Mitarbeiters (zwilling:uploads_verbunden_1214, Prod: an)",
+   "quelle": "src/modules/ma/MaPlan.jsx:87-101 (upLn, nur PDF); src/modules/zwillingZustand/uploadsVerbunden1214.js:1-40; src/modules/ln/repository.js:400-408"
+  },
+  {
+   "e": "Fahrzeug anfragen / Übernahme- und Rückgabe-Protokoll (auch per QR ohne Manager) / Panne melden",
+   "an": [
+    "fuhrpark",
+    "material"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "S58 fz_anfrage → fahrzeug_nehmen (drahtVorschlaege.js:84); S60 fz_panne → fahrzeug_schaden (:86); Protokoll mit Mangel → fahrzeug_schaden (S62)",
+   "quelle": "src/modules/fuhrpark/repository.js:1253-1256 (fz_anfrage), :1393-1405 (fz_protokoll), :1543-1545 (fz_panne)"
+  },
+  {
+   "e": "Problem in der Unterkunft melden",
+   "an": [
+    "unterkunft"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "S93 glocke:unterkunft_problem → unterkunft_problem (drahtVorschlaege.js:112); Status und Erledigung gehen an den Mitarbeiter zurück (unterkunft/repository.js:2666, :2685)",
+   "quelle": "src/modules/unterkunft/repository.js:2573-2593; Empfängerliste :2502"
+  },
+  {
+   "e": "Material: nicht erhalten / Verlust melden / per QR mitnehmen / Rückgabe mit Foto",
+   "an": [
+    "material"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "S81 material_verlust_ma → material_verlust (drahtVorschlaege.js:100); S86/S87 → material_qr; B04 beendet",
+   "quelle": "src/modules/material/repository.js:597-601 (nicht erhalten, kritisch), :3664-3665 (Verlust); src/modules/notifications/ereignisse.js:728-736, :840-846, :1082-1090"
+  },
+  {
+   "e": "Fahrgemeinschaft: Ich komme / Kann nicht mitfahren / Problem melden",
+   "an": [
+    "fahrgemeinschaft",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "kanal": "Glocke + Push",
+   "folge": "R36 fahrgemeinschaft_empfang meldet fahrgemeinschaft_ausfall#1 (drahtVorschlaege.js:200); S61 Fahrzeug-Problem → fahrzeug_schaden; S68/S69 → fahrgemeinschaft_ausfall",
+   "quelle": "src/modules/maDesign2/plan/planGesten.js:140-152; src/modules/fahrgemeinschaft/repository.js:1269, :1423, :1466-1479"
+  },
+  {
+   "e": "Arbeitsunfall melden",
+   "an": [
+    "verwaltung",
+    "einsatzleiter",
+    "qm",
+    "fuhrpark"
+   ],
+   "kanal": "Glocke + Push; die Geschäftsführung sieht den Fall als Befund „Zwilling · Arbeitsunfall“ (src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:101), nicht als",
+   "folge": "S07 glocke:arbeitsunfall → arbeitsunfall, Schutz person (drahtVorschlaege.js:37); F01 Ende arbeitsunfall → abwesenheit_ersatz, wenn arbeitsunfähig (:140); geschützt: keine Katalog-Umleitung",
+   "quelle": "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:33-64; src/modules/arbeitsunfall/logic.js:61-89"
+  },
+  {
+   "e": "Nachweis / Dokument im Profil hochladen",
+   "an": [
+    "verwaltung"
+   ],
+   "kanal": "Glocke",
+   "folge": "Gegenstück zur Anforderung dokument_angefordert (R30 → nachweis_ablauf#1); Schalter verwaltung:nachweis_eingang_glocke_1130 (Prod: an)",
+   "quelle": "src/modules/ma-profil/nachweisEingangGlocke.js:32-38"
+  },
+  {
+   "e": "Verfügbarkeit angeben / Anfrage zur Verfügbarkeit beantworten",
+   "an": [
+    "einsatzleiter"
+   ],
+   "kanal": "Glocke",
+   "folge": "Antwort auf die Anfrage des Planungsassistenten (Josan); Schalter assistent:verfuegbarkeit_antwort_glocke_1130 (Prod: an); Katalogzeile 7ae02e83fd",
+   "quelle": "src/lib/assistent/verfuegbarkeitAntwort.js:1-46; Anfrage: src/lib/assistent/faktenraum.js:623"
+  },
+  {
+   "e": "Nachricht an die Disposition / an eine Abteilung (Thema wählen)",
+   "an": [
+    "einsatzleiter",
+    "verwaltung",
+    "projektmanager",
+    "fuhrpark",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "lohn",
+    "kraftstoff",
+    "material",
+    "lnb",
+    "chefin",
+    "teamleiter",
+    "master"
+   ],
+   "kanal": "Chat (Team-Reiter); 10 Abteilungen direkt anschreibbar — nicht: statistiker, teamleiter, projektmanager",
+   "folge": "kein Ablauf; „Problem melden“ aus dem Chat: src/modules/zwillingRegler/q2/chatProblem.js:1 (Maquette-Assistent T4) — Details ungeprueft",
+   "quelle": "src/modules/maTeamB1/dispoFaden.js:7-12; src/modules/chat/logic.js:556-567; src/lib/roles.js:1007, :1028-1038"
+  },
+  {
+   "e": "Benachrichtigung lesen / bestätigen; Aushang und Unterweisung „Gelesen & verstanden“; Push und „Nicht stören“ einstellen",
+   "an": [],
+   "kanal": "Glocke",
+   "folge": "Autopilot Terrain A1/A2: Absender einer Anforderung nach 24 Std. informiert; tote Anforderung mit 24 Std. Einspruch geschlossen (20261214140000_autopilot_terrain.sql:87-92). Aushang vor der Schicht als Bedingung im Büro:",
+   "quelle": "src/legacy/App.jsx:19833 (Glocke); src/modules/notifications/logic.js:228; src/modules/notifications/nichtStoeren.js:14-30; src/modules/notifications/push.js:4-12"
+  },
+  {
+   "e": "Auslagen / Spesen einreichen",
+   "an": [],
+   "kanal": "außerhalb der App",
+   "folge": "S11 ereignis:antrag:auslagen → auslagen ist nur ein Vorschlag ohne Signal",
+   "quelle": "nicht vorhanden — src/lib/zwilling/drahtVorschlaege.js:41 („Es gibt im Code KEINE Antragsart Auslagen“) und :232 („außerhalb der App erfasst“)"
+  }
+ ],
+ "an": [
+  {
+   "e": "Was der Mitarbeiter von seinem Zwilling sieht (Prod)",
+   "von": [],
+   "kanal": "Anzeige in der App (Schalter ma:zwilling_einfach_1213, ma:mein_zwilling_sichtbar_1214, zwilling:mein_zwilling_ma_1205, zwilling:ma_erweitert_1208 — Prod: an)",
+   "inhalt": "(1) Karte „Mein digitaler Zwilling“ auf Heute: fünf Glieder Schicht, Fahrt, Unterkunft, Material, Dokumente mit Zustand (in Ordnung / offen / Warnung / Gefahr / noch nicht bekannt) und genau einer nächsten Handlung; keine Beträge, keine Büro-Wörter. (2) „Mein ",
+   "quelle": "src/modules/maHeute/components/DeinStand.jsx:193-210; src/modules/maHeute/maKette.js:40-127, :145; src/modules/zwillingMa/ZwillingMaAnsicht.jsx:142; src/modules/zwillingMa/kette.js:43-55"
+  },
+  {
+   "e": "Einsatzleitung → Mitarbeiter: Schicht zugewiesen / geändert / Uhrzeit geändert / entfernt / Baustelle storniert / nicht durchgeführt / erfas",
+   "von": [
+    "einsatzleiter"
+   ],
+   "kanal": "Glocke + Push; Erinnerung an die Bestätigung durch das Büro (bestaetigung/repository.js:761-787) und WhatsApp-Link von Hand (bestaetigung/components/Unbestaetig",
+   "inhalt": "Glocken schicht_zuweisung (wichtig, „bitte bestätigen“), schicht_aenderung, schicht_uhrzeit_geaendert, schicht_entfernt, baustelle_storniert, schicht_nicht_durchgefuehrt (kritisch), schicht_erfasst, checkin_korrigiert, bestaetigung_zurueckgenommen, abwesenheit",
+   "quelle": "src/modules/notifications/ereignisse.js:455-467, :501-512, :215; src/modules/notifications/uhrzeitGlocke.js:26; src/legacy/App.jsx:9533, :12924; src/modules/durchfuehrung/repository.js:384-390, :466-4"
+  },
+  {
+   "e": "Entscheider → Mitarbeiter: Antrag entschieden / Rückfrage / entfallen / gelöscht / wiederhergestellt; Tausch; Vorschuss; Urlaub storniert od",
+   "von": [
+    "chefin",
+    "verwaltung",
+    "lohn",
+    "einsatzleiter",
+    "teamleiter"
+   ],
+   "kanal": "Glocke + Push; nach dem Senden ein Satz „wer bearbeitet / was passiert jetzt“ (src/modules/maTeamB1/wasPassiertJetzt.js:18-30, nicht für Krankmeldung)",
+   "inhalt": "Glocken antrag_entschieden, antrag_rueckfrage, antrag_entfallen, antrag_geloescht, antrag_wiederhergestellt, tausch, tausch_umgesetzt, vorschuss, vorschuss_abgezogen, urlaub_storniert, urlaub_kuerzung, au_fehlt",
+   "quelle": "src/modules/antraege/repository.js:602, :613, :263, :1289, :1354, :482-485, :749-752, :923-926; src/modules/abwesenheit/wirkung.js:317; src/modules/verwaltung/repository.js:2780; src/modules/lohn/urla"
+  },
+  {
+   "e": "Lohn → Mitarbeiter: Lohn freigegeben / Abrechnung verfügbar / Sonderfall / Arbeitszeitkonto / Büro-Prüfung / Nachweis erzeugt / Lohnabzug Kr",
+   "von": [
+    "lohn"
+   ],
+   "kanal": "Glocke + Push",
+   "inhalt": "Glocken lohn_freigabe, lohn_abrechnung, lohn_sonderfall, azk_einstellung, azk_korrektur, buero_pruefung, buero_geprueft, nachweis_erzeugt, kraftstoff_lohnabzug, fuhrpark_lohnabzug",
+   "quelle": "src/modules/lohn/repository.js:645, :672, :1027; src/modules/lohn/sammelfreigabe.js:210; src/legacy/App.jsx:13865; src/modules/lohn/sonderfall.js:101; src/modules/lohn/azkEinstellungen.js:101; src/mod"
+  },
+  {
+   "e": "Kraftstoff → Mitarbeiter: Anfrage angenommen / abgelehnt / Revision / Geld fehlt / Freigabe korrigiert; Tankbeleg geprüft / Korrektur / abge",
+   "von": [
+    "kraftstoff"
+   ],
+   "kanal": "Glocke + Push; Chat zur Anfrage",
+   "inhalt": "Glocken kraftstoff_anfrage_angenommen/_abgelehnt/_revision, kraftstoff_fehlendes_geld, kraftstoff_freigabe_korrigiert, tankbeleg_geprueft/_korrektur/_abgelehnt/_differenz/_fehlt/_mahnung, kraftstoff_belegverlust, kraftstoff_rueckzahlung, kraftstoff_nachricht",
+   "quelle": "src/modules/kraftstoff/repository.js:1379, :1647, :1722, :1621, :1810, :1924, :1542, :2310, :812, :2561, :2441, :2486, :2621; src/modules/kraftstoff/logic.js:936"
+  },
+  {
+   "e": "LN-Management → Sakra: Leistungsnachweis angefordert (Erinnerung = kritisch) / abgelehnt / akzeptiert / in Korrektur / entkoppelt / Untersch",
+   "von": [
+    "lnb"
+   ],
+   "kanal": "Glocke + Push; Sakra-Kanal (Gruppe)",
+   "inhalt": "Glocken ln_angefordert, ln_abgelehnt, ln_akzeptiert, ln_in_korrektur, ln_entkoppelt, ln_akzeptanz_zurueck, ln_unterschrift_angefordert",
+   "quelle": "src/modules/ln/anfrageRepository.js:108-116; src/modules/ln/managementRepository.js:578-588, :409, :475; src/modules/ln/hooks.js:263-270; src/modules/ln/inKorrekturGlocke.js:59; src/modules/ln/untersc"
+  },
+  {
+   "e": "Verwaltung → Mitarbeiter: Dokument angefordert / läuft ab / gelöscht; Einsatz-Freigabe; nicht planbar; Unterlage angefordert; Funktionen bes",
+   "von": [
+    "verwaltung"
+   ],
+   "kanal": "Glocke + Push; automatisch ab Stufe 4 (Maquette-Assistent VW2, src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:1; autopilot:verw_1214 in Prod an)",
+   "inhalt": "Glocken dokument_angefordert, dokument_ablauf, dokument_geloescht, einsatz_freigabe_*, nicht_planbar, unterlage_angefordert, funktionen_bestaetigt, schulung_zugewiesen",
+   "quelle": "src/modules/verwaltung/repository.js:1363, :2690, :932, :2361, :2433, :3808; src/modules/datencenter/repository.js:324; src/modules/verwaltung/funktionenRepository.js:163; src/modules/dispoteam/komm/s"
+  },
+  {
+   "e": "Fuhrpark → Mitarbeiter: Fahrzeug zugeordnet / entzogen; Protokoll gespeichert oder widerrufen; Antwort auf die Fahrzeug-Anfrage; Stand der P",
+   "von": [
+    "fuhrpark"
+   ],
+   "kanal": "Glocke + Push",
+   "inhalt": "Glocken fahrzeug_zugeordnet, fahrzeug_entzogen, fz_protokoll, fz_anfrage, fz_panne, fz_fuehrerschein",
+   "quelle": "src/modules/fuhrpark/repository.js:180, :192, :1403-1405, :1483-1486, :1017, :1288, :1625; src/modules/fuhrpark/fuehrerscheinWaechter.js:44"
+  },
+  {
+   "e": "Material → Mitarbeiter: Material ausgegeben / Rückgabe fällig / Ausgabe storniert",
+   "von": [
+    "material"
+   ],
+   "kanal": "Glocke + Push",
+   "inhalt": "Glocken material_ausgegeben, material_rueckgabe_faellig, material_storno",
+   "quelle": "src/modules/notifications/ereignisse.js:809, :918; src/modules/material/repository.js:1816"
+  },
+  {
+   "e": "Unterkunft → Mitarbeiter: Unterkunft zugewiesen / beendet; Stand und Erledigung des gemeldeten Problems",
+   "von": [
+    "unterkunft"
+   ],
+   "kanal": "Glocke + Push",
+   "inhalt": "Glocken unterkunft_zugewiesen, unterkunft_beendet, unterkunft_problem_status, unterkunft_problem_erledigt",
+   "quelle": "src/modules/unterkunft/repository.js:469, :782, :829, :2666, :2685"
+  },
+  {
+   "e": "Fahrgemeinschaft → Mitarbeiter: Gruppe geändert / Fahrer fällt aus / Mitfahrer bestätigt",
+   "von": [
+    "fahrgemeinschaft",
+    "einsatzleiter"
+   ],
+   "kanal": "Glocke + Push",
+   "inhalt": "Glocken fahrgemeinschaft_geaendert, fahrgemeinschaft_fahrer_ausgefallen, fahrgemeinschaft_empfang",
+   "quelle": "src/modules/fahrgemeinschaft/repository.js:599, :1269, :1479, :1717, :1770; src/modules/fahrgemeinschaft/absageWeiter.js:1-24 (Rückmeldung nach der eigenen Absage)"
+  },
+  {
+   "e": "QM / Bewertung → Mitarbeiter: Stellungnahme offen / entschieden",
+   "von": [],
+   "kanal": "Glocke",
+   "inhalt": "Glocken stellungnahme_offen, stellungnahme_entschieden",
+   "quelle": "src/modules/notation/repository.js:123, :991"
+  },
+  {
+   "e": "Jedes Büro-Profil → Mitarbeiter: Mitteilung mit Lesequittung; Aushang an alle",
+   "von": [],
+   "kanal": "Chat + Glocke + Push",
+   "inhalt": "Glocke mitteilung „Neue Mitteilung · <Thema>“ (wichtig) an ma:<id>; Aushang an ma:* nur durch die Disposition (der Sender des Aushangs im Code: ungeprueft)",
+   "quelle": "src/modules/notifications/ereignisse.js:1836-1842; src/modules/maTeamB1/dispoFaden.js:13-23; supabase/functions/notify/index.ts:24-26"
+  },
+  {
+   "e": "Zwilling / Josan → Mitarbeiter: Check-in-Erinnerung, Feierabend-Erinnerung, Anfrage zur Verfügbarkeit, Heute-Reiter",
+   "von": [],
+   "kanal": "Glocke + Push; Josan",
+   "inhalt": "Autopilot Terrain A4 (15 Min.) und A5 (1 Std.); Glocke verfuegbarkeit_anfrage; Josan-Reiter „Heute“ für den Mitarbeiter (josan.ma_heute, Prod: ein)",
+   "quelle": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:1; src/lib/assistent/faktenraum.js:623; src/modules/assistent/maHeute.js:1; src/lib/assistent/heute.js:1"
+  }
+ ],
+ "sakraTeamleiter": [
+  {
+   "e": "{\"rolle\":\"Sakra vor Ort\",\"punkt\":\"Was der Sakra ist\",\"app\":\"Eine Funktion des Mitarbeiters in einer Schicht (kein Büro-P",
+   "profile": [],
+   "quelle": "src/lib/sakraMaId.js:40; src/modules/ln/kanal.js:19, :54-59"
+  },
+  {
+   "e": "{\"rolle\":\"Sakra vor Ort\",\"punkt\":\"Team melden (anwesend / abwesend)\",\"app\":\"Schreibt state:anwesen (von: sakra) und die",
+   "profile": [],
+   "quelle": "src/modules/maDesign2/plan/planGesten.js:103-113; src/modules/zeitbefund/repository.js:403-410; src/modules/abwesenheit/ausDurchfuehrung.js:39; src/modules/durchfuehrung/repository.js:352"
+  },
+  {
+   "e": "{\"rolle\":\"Sakra vor Ort\",\"punkt\":\"Leistungsnachweis hochladen, korrigieren, unterschreiben lassen\",\"app\":\"Glocke ln_eing",
+   "profile": [],
+   "quelle": "src/modules/ln/repository.js:400-408; src/modules/ln/managementRepository.js:273, :288-294, :578-598"
+  },
+  {
+   "e": "{\"rolle\":\"Sakra vor Ort\",\"punkt\":\"Sakra-Kanal\",\"app\":\"Ein Gruppenfaden (state:sakrakanal): alle LN-Träger + LN-Managemen",
+   "profile": [],
+   "quelle": "src/modules/ln/kanal.js:1-33; src/modules/maTeamB2/maSakraAnsicht.js:10, :38-40"
+  },
+  {
+   "e": "{\"rolle\":\"Sakra vor Ort\",\"punkt\":\"Empfängt Alarme seines Teams\",\"app\":\"Notfall-Standort eines Kollegen derselben Schicht",
+   "profile": [],
+   "quelle": "src/modules/notifications/maMeldung.js:67-68, :129-132; supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:1; src/modules/antraege/logic.js:1128"
+  },
+  {
+   "e": "{\"rolle\":\"Teamleiter\",\"punkt\":\"Empfängt Anträge der Mitarbeiter\",\"app\":\"Standard-Empfänger von antrag_neu für Krank, Url",
+   "profile": [],
+   "quelle": "src/modules/antraege/logic.js:325-382, :1118-1121; src/modules/notifications/glockeNoetig.js:20-25, :41"
+  },
+  {
+   "e": "{\"rolle\":\"Teamleiter\",\"punkt\":\"Eskalationen aus dem Terrain\",\"app\":\"LN mehrfach abgelehnt → ln_eskalation kritisch an di",
+   "profile": [],
+   "quelle": "src/modules/ln/managementRepository.js:591-598; src/legacy/App.jsx:14419; src/modules/notifications/ereignisse.js:232-245; src/modules/zwillingRegler/ueberall.js:1-204"
+  },
+  {
+   "e": "{\"rolle\":\"Teamleiter\",\"punkt\":\"Kein direkter Draht zum Mitarbeiter\",\"app\":\"Nicht unter den 10 Abteilungen, die ein Mitar",
+   "profile": [],
+   "quelle": "src/modules/chat/logic.js:556-567, :1015-1022; src/modules/notifications/maMeldung.js:50-52; src/lib/roles.js:922; src/modules/ln/kanal.js:28"
+  }
+ ],
+ "kanaele": [
+  {
+   "kanal": "Glocke (Benachrichtigung in der App)",
+   "quelle": "src/modules/notifications/logic.js:44-143, :228; supabase/functions/notify/index.ts:1-17; Prod: notifications = tables"
+  },
+  {
+   "kanal": "Verteilung der Glocke durch den Katalog des Zwillings",
+   "quelle": "src/modules/zwillingRegler/ueberall.js:1-204; src/modules/notifications/repository.js:2219; src/modules/zwillingRegler/anker.js:161-315; supabase/migrations/202"
+  },
+  {
+   "kanal": "Push auf das Telefon (Web Push)",
+   "quelle": "src/modules/notifications/push.js:1-31; supabase/functions/push-dispatch/index.ts:1-48; src/modules/notifications/nichtStoeren.js:1-15"
+  },
+  {
+   "kanal": "Chat Mitarbeiter ↔ Büro (Dispo-Faden mit Thema, Abteilung, Baustelle/Schicht, privat)",
+   "quelle": "src/modules/maTeamB1/dispoFaden.js:7-23; src/lib/roles.js:1007, :1028-1038; src/modules/chat/logic.js:556-572, :1015-1022; Prod: chat = kv"
+  },
+  {
+   "kanal": "Sakra-Kanal (Gruppe)",
+   "quelle": "src/modules/ln/kanal.js:1-33"
+  },
+  {
+   "kanal": "Mitteilung des Büros mit Lesequittung; Aushang an alle",
+   "quelle": "src/modules/notifications/ereignisse.js:1836-1842; supabase/functions/notify/index.ts:24-26"
+  },
+  {
+   "kanal": "Kanal je Signal: sofort / Sammelmeldung / still + Ruhezeiten (so wählt der Zwilling den Kanal)",
+   "quelle": "src/modules/tagesbericht/signalKanal.js:1-60; Schalter netz:signal_kanal_1204 (Prod: an)"
+  },
+  {
+   "kanal": "Ein Fakt = ein Signal, einmal je Person",
+   "quelle": "src/lib/zwilling/signalEinmal.js:1-42; Schalter netz:signal_einmal_1204 (Prod: an)"
+  },
+  {
+   "kanal": "Glocke nur das Nötige (Geschäftsführung, Teamleiter, Administrator) und Tages-Bündel",
+   "quelle": "src/modules/notifications/glockeNoetig.js:1-41; src/modules/notifications/tagesBuendel1213.js:1-35"
+  },
+  {
+   "kanal": "Eskalation des Netzes",
+   "quelle": "src/modules/tagesbericht/eskalationKette.js:1-28; supabase/migrations/20261213696200_n1_eskalation_katalog.sql:1-26"
+  },
+  {
+   "kanal": "Eskalation im Terrain (Autopilot Terrain)",
+   "quelle": "supabase/migrations/20261214140100_autopilot_terrain_lot2.sql:1; src/modules/maHeute/autopilotTerrain.js:83-88"
+  },
+  {
+   "kanal": "E-Mail",
+   "quelle": "supabase/SMTP-BREVO.md:1-8; supabase/functions/ln-mail/index.ts:1-19"
+  },
+  {
+   "kanal": "WhatsApp / SMS",
+   "quelle": "src/lib/format.js:321; src/lib/kontakt.js:8-9; src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:673"
+  },
+  {
+   "kanal": "Josan (Stimme)",
+   "quelle": "src/modules/assistent/components/AssistentFrage.jsx:1-110; Schalter josan.ma_heute (Prod: ein)"
+  },
+  {
+   "kanal": "Autopilot Kommunikation",
+   "quelle": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:1-45"
+  }
+ ]
+}
