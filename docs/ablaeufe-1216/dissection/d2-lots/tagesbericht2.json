@@ -1001,25 +1001,21 @@
    },
    "signal_aus": "cloche tagesbericht_weitergabe_entschieden (dialog.sql:1040)",
    "auto": {
-    "klasse": "automatisierbar",
-    "regel": {
-     "akteur": "autopilot",
-     "liest": [
-      "supabase/migrations/20261125220000_tagesbericht_dialog.sql:447 (fonctions du collègue ce jour)"
-     ],
-     "schwelle": "le collègue porte déjà la même fonction ce jour → accepter seul ; offre expirée sans décision → cloche au donneur et à la Leitung",
-     "sichtbar": "statut angenommen « automatisch » + cloche au donneur",
-     "zurueck": "le destinataire refuse ensuite (même RPC) avant le jour",
-     "brancher": "décision automatique + cloche d'expiration dans tagesbericht_dialog_glocken_aufraeumen"
-    }
+    "klasse": "automatisch",
+    "beleg": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:250 (komm_autopilot_1214_weitergaben : abwesend → abgelehnt :242, schon da → abgelehnt :247, sonst nach Frist v_h (Standard 72 Std.) → angenommen ; cloches de rappel :253 ; cron 'komm-autopilot-1214' 11,41 * * * * :523, clés autopilot:komm_1214 + zwilling:autopilot_1214)",
+    "note": "le collègue peut encore décider à la main avant l'échéance ; la règle (délai, paliers) se lit dans komm_autopilot_1214_regel() :101"
    },
    "stufen": {
     "1": {
-     "tut": "le collègue décide",
+     "tut": "le collègue décide à la main",
      "pfad": "src/modules/tagesbericht/components/DialogTagRahmen.jsx:109"
     },
+    "3": {
+     "tut": "le tic décide seul après la Frist (refus si absent ou déjà porteur, sinon acceptation) et sonne à l'offrant",
+     "pfad": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:250"
+    },
     "ref": "keiner",
-    "regler": "aucun"
+    "regler": "komm_autopilot_1214_regel('komm:weitergabe_*') supabase/migrations/20261214190000_komm_autopilot_1214.sql:101 — pas de domaine de la référence ; un interrupteur par règle (regel_an :120)"
    }
   },
   {
