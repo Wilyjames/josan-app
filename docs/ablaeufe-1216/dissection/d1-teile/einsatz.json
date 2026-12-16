@@ -1,0 +1,2282 @@
+{
+ "teil": "einsatz",
+ "gestes": [
+  {
+   "signaux": [
+    {
+     "type": "nachricht",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:896",
+     "quoi": "Mitteilung in-app « dein Plan » (from: dispo) à chaque homme servi, dans la langue de sa fiche",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:951",
+     "quoi": "cloche schicht_zuweisung « N Schichten, bitte bestätigen » (un avis par maId, zuweisungAvise planStille.js:68), en lot",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:848",
+     "quoi": "porte par défaut meldeAlle → notificationsRepository.sendeAlle",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/einsatzsteuerung/avisEinePlanWoche.js:66",
+     "quoi": "retrait des anciennes cloches « bitte bestätigen » de la même semaine (interrupteur einsatzsteuerung:avis_eine_pro_woche_1204, AUS par défaut)",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/einsatzsteuerung/entferntWieder.js:77",
+     "quoi": "retrait de la cloche « Aus Schicht entfernt » quand l'homme est de nouveau planifié (interrupteur entfernt_wieder_senden_1121, AUS)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:71",
+     "quoi": "plan.nachweis_abgelaufen_freigegeben : motif de la GF pour envoyer une Schicht après échéance d'un Nachweis (interrupteur business:nachweis_abgelaufen_sperre_1213, AUS)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": null,
+     "quoi": "aucune ligne de Verlauf « Plan gesendet (wer, wann, an wen) » côté client ; la trace n'existe que par state:wa/state:msgs",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "bestdurch.schichtBestaetigen",
+    "bestdurch.schichtAblehnen",
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.planAnAlleSenden",
+   "titre_de": "Plan an alle Eingeplanten senden",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150",
+    "src/modules/einsatzsteuerung/planSenden.js:896",
+    "src/modules/einsatzsteuerung/planSenden.js:898",
+    "src/modules/einsatzsteuerung/planSenden.js:910",
+    "src/modules/einsatzsteuerung/planSenden.js:917",
+    "src/modules/einsatzsteuerung/planSenden.js:686",
+    "src/modules/einsatzsteuerung/planSenden.js:926",
+    "src/modules/einsatzsteuerung/planSenden.js:1001",
+    "src/modules/einsatzsteuerung/planSenden.js:848",
+    "src/modules/einsatzsteuerung/planSenden.js:951"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs (Mitteilung in-app par homme, setMsgs)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:wa_ohne (liste des cellules orphelines, waOhneSchreiben)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:wa (heure d'envoi <tag>_<nom> et <tag>#<maId>, setWaState)"
+    },
+    {
+     "art": "repository",
+     "cible": "planungRepository.writeWeekZusammengefuehrt (copie d'envoi kopieStempeln)"
+    },
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sendeAlle (cloche schicht_zuweisung)"
+    },
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.zurueckziehenAlle (anciennes cloches, sous interrupteurs)"
+    }
+   ],
+   "ecran": "Wochenplan › dépliant « Plan senden » (PlanSendenZeile src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:73) ; aussi Kommunikation › WhatsApp (App.jsx:12868 sendAll, bouton App.jsx:13067)",
+   "bouton": "Plan an alle senden",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; garde PlanSendenKnopf.jsx:45 darfSchreiben(\"plan\") ; serveur : state:wa = schreiben.bestaetigung|schreiben.plan|plan.write|schreiben.verwaltung|sonder.wa_bestaetigen (supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:152), state:msgs = schreiben.nachrichten|schreiben.plan (même migration :158), state:wa_ohne = même droit que state:wa (20261113432940_lauf4_wa_ohne_schluessel.sql:16)",
+   "doutes": "Deux surfaces, un corps : le libellé devient « Nicht gesendete Schichten senden » quand la semaine est déjà partie (PlanSendenKnopf.jsx:154, sous mae:client). L'écran WhatsApp (sendAll) n'est montré que si darfConf (App.jsx:13067) — droit bestaetigung, pas plan : deux gardes différentes pour le même geste. Le suivant côté MA (confirmer/refuser) est dans la part bestdurch : ids devinés."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "aucune cloche ni Mitteilung in-app : le lien wa.me ouvre WhatsApp, l'app ne fait que dater l'envoi ; la Bestätigung s'ouvre sans avis in-app",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "bestdurch.schichtBestaetigen"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "verwaltung"
+   ],
+   "id": "einsatzsteuerung.planPerWhatsappGesendetMarkieren",
+   "titre_de": "Plan per WhatsApp gesendet (Sendezeit setzen)",
+   "appels": [
+    "src/modules/einsatzsteuerung/planSenden.js:787",
+    "src/modules/einsatzsteuerung/planSenden.js:686",
+    "src/modules/einsatzsteuerung/planSenden.js:796"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:wa_ohne (waOhneSchreiben)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:wa (<tag>_<nom> + <tag>#<maId>, setWaState)"
+    }
+   ],
+   "ecran": "Kommunikation › WhatsApp, ligne d'une personne (App.jsx:13024 gesendet → waGesendet sous mae:client)",
+   "bouton": null,
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "App.jsx:13024 (darfConf ou darfSchreiben bestaetigung|plan|verwaltung) ; serveur state:wa : supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:152",
+   "doutes": "Le bouton (lien wa.me / « gesendet ») est dans App.jsx (part app4) ; libellé non relu. Profil : la garde accepte bestaetigung|plan|verwaltung ; einsatzleiter retenu (vue wa DISPO_ALLOW : master,chefin,teamleiter,einsatzleiter,qm)."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.waOhneUmbenennen",
+   "titre_de": "Sendeliste bei Umbenennung umhängen",
+   "appels": [
+    "src/modules/einsatzsteuerung/planSenden.js:704",
+    "src/modules/einsatzsteuerung/planSenden.js:686"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:wa_ohne"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter umbenennen (App.jsx:3050 mitarbeiterUmbenennen → waOhneUmhaengen)",
+   "bouton": null,
+   "declencheur": "geste:app.mitarbeiterUmbenennen",
+   "profil": "verwaltung",
+   "droit": "hérité du geste de renommage (part app1) ; serveur state:wa_ohne = droit de state:wa (supabase/migrations/20261113432940_lauf4_wa_ohne_schluessel.sql:16)",
+   "doutes": "Effet secondaire du renommage ; profil déduit du geste hôte (Stammdaten/Verwaltung), non vérifié dans App.jsx."
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/einsatzsteuerung/repository.js:316",
+     "quoi": "distanz_gesetzt avec km avant → après et motif (Pflicht)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.distanzKorrigieren",
+   "titre_de": "Entfernung von Hand korrigieren",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx:91",
+    "src/modules/einsatzsteuerung/repository.js:315"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:distanzmatrix (distanzRepository.setzen, quelle manuell)"
+    }
+   ],
+   "ecran": "Wochenplan › Entfernungs-Matrix › Entfernung korrigieren (DistanzKorrektur src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx:44, dans GeoLauf.jsx:60)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/einsatzsteuerung/components/GeoLauf.jsx:58 (darfSchreiben(\"plan\")) ; porte src/modules/einsatzsteuerung/repository.js:453 torWache(\"plan\") ; src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/einsatzsteuerung/repository.js:360",
+     "quoi": "distanzen_gesetzt (nombre de cases réellement changées)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "einsatzsteuerung.distanzKorrigieren"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.matrixFuellen",
+   "titre_de": "Entfernungs-Matrix füllen (Geo-Lauf)",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/GeoLauf.jsx:213",
+    "src/modules/einsatzsteuerung/repository.js:359"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:distanzmatrix (distanzRepository.setzenViele, par paquets de 20)"
+    }
+   ],
+   "ecran": "Wochenplan › Entfernungs-Matrix (GeoLauf src/modules/einsatzsteuerung/components/GeoLauf.jsx:48, monté App.jsx:11288)",
+   "bouton": "Matrix füllen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "porte src/modules/einsatzsteuerung/repository.js:453 torWache(\"plan\") ; src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)",
+   "doutes": "Le bouton « Matrix füllen » n'a AUCUNE garde de droit à l'écran (GeoLauf.jsx:247) : seul torWache(\"plan\") au repository refuse, après des appels réseau Nominatim/OSRM (strecke-holen.js:76)."
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/einsatzsteuerung/repository.js:416",
+     "quoi": "distanzen_veraltet (adresse alt/neu, nombre, quelle)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "einsatzsteuerung.matrixFuellen"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.distanzenVeralten",
+   "titre_de": "Entfernungen einer geänderten Adresse verwerfen",
+   "appels": [
+    "src/modules/einsatzsteuerung/repository.js:415"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:distanzmatrix (distanzRepository.adresseGeaendert)"
+    }
+   ],
+   "ecran": "Wochenplan (adresse d'un Kasten, App.jsx:8779) et Stammdaten (StammdatenSchirm.jsx:346)",
+   "bouton": null,
+   "declencheur": "evenement:adresse modifiée (Kasten ou Startadresse)",
+   "profil": "einsatzleiter",
+   "droit": "porte src/modules/einsatzsteuerung/repository.js:453 torWache(\"plan\") ; src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)",
+   "doutes": "Appelé aussi depuis StammdatenSchirm (adresse d'un MA) : un profil Verwaltung sans droit plan s'y heurte à torWache(\"plan\"). Un km corrigé à la main (manuell) part aussi, sans avis à personne."
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/einsatzsteuerung/repository.js:116",
+     "quoi": "barem_gewechselt",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "einsatzsteuerung.vorschlagUebernehmen"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.baremSpeichern",
+   "titre_de": "Benutzerdefinierte Gewichtung speichern",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/BaremEditor.jsx:160",
+    "src/modules/einsatzsteuerung/repository.js:115"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:bareme (baremRepository.wechseln, historique empilé)"
+    }
+   ],
+   "ecran": "Wochenplan › Planungsassistent › Gewichtung (BaremEditor src/modules/einsatzsteuerung/components/BaremEditor.jsx:33, monté App.jsx:11390)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "App.jsx:11390 (!nurLesen) ; porte src/modules/einsatzsteuerung/repository.js:127 torWache(\"plan\") ; src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/einsatzsteuerung/repository.js:116",
+     "quoi": "barem_gewechselt",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "einsatzsteuerung.baremSpeichern",
+    "einsatzsteuerung.vorschlagUebernehmen"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.strategieWaehlen",
+   "titre_de": "Planungsstrategie wählen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:695",
+    "src/modules/einsatzsteuerung/repository.js:115"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:bareme (baremRepository.wechseln via App.jsx:7709 strategieWaehlen)"
+    }
+   ],
+   "ecran": "Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63)",
+   "bouton": "STRATEGIE_LABEL[k] (Ausgewogen, …)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "App.jsx:11346 (onStrategie null si nurLesen) ; porte src/modules/einsatzsteuerung/repository.js:127 torWache(\"plan\") ; src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)",
+   "doutes": "« Benutzerdefiniert » n'écrit pas : il ouvre BaremEditor (App.jsx:7704)."
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/einsatzsteuerung/repository.js:205",
+     "quoi": "fall_beantwortet",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "la réponse porte un bereich (zielBereich, ex. Unterkunft) qui doit agir pour fermer le cas, et personne n'est prévenu (choix explicite repository.js:149)",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.fallBeantworten",
+   "titre_de": "Steuerfall beantworten",
+   "appels": [
+    "src/modules/einsatzsteuerung/repository.js:203"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:steuerfaelle (faelleRepository.antworten)"
+    }
+   ],
+   "ecran": "Wochenplan › Fälle (App.jsx:11705)",
+   "bouton": "Antworten",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "App.jsx:11698 (!nurLesen) ; porte src/modules/einsatzsteuerung/repository.js:276 torWache(\"plan\") ; serveur plan.write (supabase/migrations/20261103180340_s2_m3_steuerfall_antworten_insert.sql:12) ; src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/einsatzsteuerung/repository.js:240",
+     "quoi": "fall_antwort_zurueckgenommen (motif Pflicht)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "einsatzsteuerung.fallBeantworten"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.fallAntwortZuruecknehmen",
+   "titre_de": "Antwort auf einen Steuerfall zurücknehmen",
+   "appels": [
+    "src/modules/einsatzsteuerung/repository.js:239"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:steuerfaelle (faelleRepository.antwortZuruecknehmen)"
+    }
+   ],
+   "ecran": "aucun écran (porte sans appelant dans src)",
+   "bouton": null,
+   "declencheur": "evenement:aucun appelant (porte orpheline)",
+   "profil": "einsatzleiter",
+   "droit": "porte src/modules/einsatzsteuerung/repository.js:276 torWache(\"plan\") ; src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)",
+   "doutes": "git grep : aucun appelant hors repository — geste inatteignable."
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/einsatzsteuerung/personen.js:231",
+     "quoi": "schicht_empfaenger_geaendert (empfaengerSpur appelé par l'hôte App.jsx:9763)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.zelleNameWaehlen",
+   "titre_de": "Mitarbeiter in eine Zelle eintragen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/NamensWahl.jsx:167",
+    "src/modules/einsatzsteuerung/components/NamensWahl.jsx:183",
+    "src/modules/einsatzsteuerung/components/NamensWahl.jsx:187"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Wochenplan › Zelle gemeldet/abgerechnet/Material (NamensWahl src/modules/einsatzsteuerung/components/NamensWahl.jsx:62, monté App.jsx:10824, :10834, :11018)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; porte de pose pruefe/darfEingeplantWerden + monatSperrt côté hôte",
+   "doutes": "La cloche d'affectation est volontairement muette (planStille.js zuweisungStill) : l'avis part au geste planAnAlleSenden."
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.vorschlagZuruecknehmen",
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.vorschlagUebernehmen",
+   "titre_de": "Planungsvorschlag übernehmen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:219",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:255"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Planungsassistent (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63, monté App.jsx:11322 ; onUebernehmen → App setP)",
+   "bouton": "Übernehmen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; nurLesen App.jsx:11324",
+   "doutes": "Même geste sous « Alle übernehmen » (PlanungsPanel.jsx:642), « Ersetzen » (:454), choix d'une alternative (:458, :621) et poste ouvert (:548)."
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.vorschlagUebernehmen"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.vorschlagZuruecknehmen",
+   "titre_de": "Übernommenen Vorschlag zurücknehmen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:225"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Planungsassistent (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63 ; onZuruecknehmen → App setP(…,\"\"))",
+   "bouton": "Zurücknehmen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.vorschlagUebernehmen",
+    "einsatzsteuerung.zelleNameWaehlen"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.kastenAusSatzAnlegen",
+   "titre_de": "Baustelle aus einem Satz anlegen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:270"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Planungsassistent › Entwurf (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63 ; onKastenAnlegen → App mut)",
+   "bouton": "Baustelle anlegen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:295",
+     "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.relaisSchicken",
+   "titre_de": "Reparatur an den Verantwortlichen schicken",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:295",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:296"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "auftragAusfuehren (staffelstab : notification au profil responsable)"
+    },
+    {
+     "art": "rpc",
+     "cible": "smart_relais_stellen (relaisStellen, interrupteur relais Lage)"
+    }
+   ],
+   "ecran": "Planungsassistent › Einstellungen › Prüfen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63)",
+   "bouton": "Schick das an",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "App.jsx:11349 (relais null si nurLesen) ; src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; serveur smart_relais_stellen (supabase/migrations/20261112420300_smart_relais.sql)",
+   "doutes": "Le suivant est chez un autre profil (le responsable) : id non déterminé."
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.assistentVorschlagUebernehmen",
+   "titre_de": "Vorschlag des Tagesassistenten übernehmen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:221"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Wochenplan › Assistent des Tages (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130, monté App.jsx:10489 ; onUebernehmen → vorschlagAnwenden)",
+   "bouton": "Übernehmen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; nurLesen App.jsx:10504"
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "l'infobulle promet « Benachrichtigung geht raus » (AssistentPanel.jsx:466) alors que l'affectation est muette (planStille.js:49) : l'avis ne part qu'à Plan senden",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.kandidatEinplanen",
+   "titre_de": "Kandidat direkt einplanen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:468"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Wochenplan › Assistent des Tages › Kandidaten (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130 ; onEinplanen → App einplanen)",
+   "bouton": "einplanen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)",
+   "doutes": "Texte d'aide contradictoire avec planStille."
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.planKonfliktEntscheiden",
+   "titre_de": "Gleichzeitige Änderung entscheiden",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:126"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository.planKonfliktWahlSetzen (via App.jsx:12178)"
+    }
+   ],
+   "ecran": "Wochenplan › Gleichzeitige Änderungen (PlanKonflikte src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:118, monté App.jsx:12176)",
+   "bouton": "Meine behalten",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)",
+   "doutes": "Second bouton « Die andere behalten » (PlanKonflikte.jsx:196). L'autre auteur du conflit n'est pas prévenu du choix."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.kastenEigentumSetzen",
+   "titre_de": "Eigentum der Maßnahme im Baustellenkasten festlegen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:59"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Wochenplan › Baustellenkasten (BaustelleEigentum src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:48, monté App.jsx:9908 → setKastenEigentum)",
+   "bouton": "Josan",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; nurLesen=zu App.jsx:9908",
+   "doutes": "Boutons « Josan » / « Fremdfirma » / « unbekannt » (BaustelleEigentum.jsx:82) et champ Firma (:91)."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.planAenderungRueckgaengig",
+   "titre_de": "Planänderung rückgängig machen",
+   "appels": [
+    "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:134"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Bandeau « Wirkung dieser Änderung » (PlanWirkungBand src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:200, monté par lib/planung/planWirkung.js:155)",
+   "bouton": "Rückgängig",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) (le bandeau suit un geste d'écriture du plan ; aucune garde propre)",
+   "doutes": "L'écriture passe par s.zurueck fourni par l'hôte (lib/planung/planWirkung.js:137) ; aucune garde de droit dans le bandeau."
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.importBestaetigen",
+   "titre_de": "Dispo-Import bestätigen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/ImportVorschau.jsx:355"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    },
+    {
+     "art": "kv",
+     "cible": "sauvegarde préalable EXCEL_IMPORT_BACKUP_KEY (App.jsx:2853 dispoSchreiben)"
+    }
+   ],
+   "ecran": "Import-Vorschau (ImportVorschau src/modules/einsatzsteuerung/components/ImportVorschau.jsx:106, monté App.jsx:3225)",
+   "bouton": "Import bestätigen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) (déduit : l'import écrit les semaines du plan ; garde de l'hôte App.jsx:2853 non relue)",
+   "doutes": "Profil déduit ; la garde d'ouverture de l'import est dans la part app1."
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.matrixFuellen",
+    "einsatzsteuerung.distanzenVeralten"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.adressenErfassen",
+   "titre_de": "Start- und Baustellenadressen erfassen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx:229"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "Stammdaten (mutiereStammdaten, Startadressen) via App.jsx:11310"
+    },
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Wochenplan › Adressen erfassen (AdressenErfassen src/modules/einsatzsteuerung/components/AdressenErfassen.jsx:106, monté App.jsx:11299)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "App.jsx:11299 (!nurLesen) ; src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)",
+   "doutes": "Écrit aussi des Stammdaten (Startadresse des MA) avec le seul droit plan."
+  },
+  {
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": null,
+     "quoi": "Verlauf écrit par le serveur (commentaire lib/planung/kontingentDurchgehend.js:112), pas de ligne client",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "einsatzsteuerung.kontingentFreigabeZuruecknehmen",
+    "einsatzsteuerung.zelleNameWaehlen"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.kontingentFreigeben",
+   "titre_de": "Wochenkontingent für diese Woche freigeben",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:79"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "vertrag_kontingent_freigabe_setzen (lib/planung/kontingentDurchgehend.js:117)"
+    }
+   ],
+   "ecran": "Wochenplan › pastille Kontingent › panneau (KontingentPanel src/modules/einsatzsteuerung/components/KontingentPanel.jsx:32, via KontingentMarke App.jsx:7792)",
+   "bouton": "Für diese Woche freigeben",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/rechteKatalog.js:240 (sonder.vertrag_kontingent_freigabe : master, chefin, einsatzleiter) ; garde KontingentPanel.jsx:56 hatRecht ; serveur supabase/migrations/20261119142000_hf_vertrag_kontingent_freigabe_recht.sql:39 et 20261120094200_hf_vertrag_kontingent_durchgehend.sql"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.kontingentFreigeben"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.kontingentFreigabeZuruecknehmen",
+   "titre_de": "Kontingent-Freigabe zurücknehmen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:77"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "vertrag_kontingent_freigabe_zuruecknehmen (lib/planung/kontingentDurchgehend.js:126)"
+    }
+   ],
+   "ecran": "Wochenplan › pastille Kontingent › panneau (KontingentPanel src/modules/einsatzsteuerung/components/KontingentPanel.jsx:32)",
+   "bouton": "Freigabe zurücknehmen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/rechteKatalog.js:240 (sonder.vertrag_kontingent_freigabe) ; serveur supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.schichtKontaktPflegen",
+   "titre_de": "Kontakt der Schicht hinzufügen oder entfernen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:242",
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:391",
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:367"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail (SchichtDetail src/modules/einsatzsteuerung/components/SchichtDetail.jsx:130, monté App.jsx:12253 ; onAendern → App setZusatz App.jsx:12268)",
+   "bouton": "Hinzufügen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; garde écran nurLesen=!darfSchreiben(\"plan\") App.jsx:7565 + monatSperrt App.jsx:12265",
+   "doutes": "Retrait : bouton « Entfernen » (SchichtDetail.jsx:368)."
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.schichtHinweisPflegen",
+   "titre_de": "Hinweis der Schicht hinzufügen oder entfernen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:242",
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:488",
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:436"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail (SchichtDetail src/modules/einsatzsteuerung/components/SchichtDetail.jsx:130, monté App.jsx:12253 ; onAendern → App setZusatz App.jsx:12268)",
+   "bouton": "Hinzufügen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; garde écran nurLesen=!darfSchreiben(\"plan\") App.jsx:7565 + monatSperrt App.jsx:12265",
+   "doutes": "Un Hinweis « kritisch » ne déclenche aucun avis au Mitarbeiter avant Plan senden."
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.schichtHinweisVorschlagBestaetigen",
+   "titre_de": "Vorgeschlagenen Hinweis bestätigen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:242",
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:427"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail (SchichtDetail src/modules/einsatzsteuerung/components/SchichtDetail.jsx:130, monté App.jsx:12253 ; onAendern → App setZusatz App.jsx:12268)",
+   "bouton": "Vorschlag bestätigen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; garde écran nurLesen=!darfSchreiben(\"plan\") App.jsx:7565 + monatSperrt App.jsx:12265"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.schichtHinweisKopieren",
+   "titre_de": "Hinweis auf andere Tage kopieren",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:258"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail (SchichtDetail src/modules/einsatzsteuerung/components/SchichtDetail.jsx:130 ; onKopieren → App zusatzKopieren App.jsx:12269)",
+   "bouton": "Kopieren",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.schichtEinweisungSetzen",
+   "titre_de": "Einweisung (Pflicht/Status) setzen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:242",
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:555",
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:573"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail (SchichtDetail src/modules/einsatzsteuerung/components/SchichtDetail.jsx:130, monté App.jsx:12253 ; onAendern → App setZusatz App.jsx:12268)",
+   "bouton": "Umschalten",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; garde écran nurLesen=!darfSchreiben(\"plan\") App.jsx:7565 + monatSperrt App.jsx:12265",
+   "doutes": "Les statuts se posent par les puces EINWEISUNG_LABEL (SchichtDetail.jsx:573)."
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.schichtArbeitsangabenSetzen",
+   "titre_de": "Art der Arbeit, SiPla, Unterlagen, Betra eintragen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:242",
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:594",
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:609"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail (SchichtDetail src/modules/einsatzsteuerung/components/SchichtDetail.jsx:130, monté App.jsx:12253 ; onAendern → App setZusatz App.jsx:12268)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; garde écran nurLesen=!darfSchreiben(\"plan\") App.jsx:7565 + monatSperrt App.jsx:12265"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.schichtBemerkungHinzufuegen",
+   "titre_de": "Bemerkung zur Schicht hinzufügen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:242",
+    "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:639"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail (SchichtDetail src/modules/einsatzsteuerung/components/SchichtDetail.jsx:130, monté App.jsx:12253 ; onAendern → App setZusatz App.jsx:12268)",
+   "bouton": "Hinzufügen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; garde écran nurLesen=!darfSchreiben(\"plan\") App.jsx:7565 + monatSperrt App.jsx:12265"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.materialStatusSetzen",
+   "titre_de": "Materialstatus des Tages setzen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:272",
+    "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:361"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Nachweis dieser Schicht (NachweisPanel src/modules/einsatzsteuerung/components/NachweisPanel.jsx:130 ; onNachweisAendern → App setNachweis App.jsx:12325)",
+   "bouton": "ohne Status",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos (SchichtDetail App.jsx:12265)"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.nachweisMaterialEntfernen",
+   "titre_de": "Materialzeile aus dem Nachweis entfernen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:469"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Nachweis dieser Schicht (NachweisPanel src/modules/einsatzsteuerung/components/NachweisPanel.jsx:130 ; onNachweisAendern → App setNachweis)",
+   "bouton": "✕",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos (SchichtDetail App.jsx:12265)"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.sakraSetzen",
+   "titre_de": "Sakra des Tages wählen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:277",
+    "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:554"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Nachweis dieser Schicht (NachweisPanel src/modules/einsatzsteuerung/components/NachweisPanel.jsx:130 ; onLnwAendern → SchichtDetail.jsx:677 → setZusatz)",
+   "bouton": "wählen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos (SchichtDetail App.jsx:12265)"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.lnwBuchstabeSetzen",
+   "titre_de": "LN-Buchstabe einer Person setzen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:583"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Nachweis dieser Schicht (NachweisPanel src/modules/einsatzsteuerung/components/NachweisPanel.jsx:130 ; onPersonAendern → App setPersonLnw App.jsx:12326)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos (SchichtDetail App.jsx:12265)"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.gemeldeteMengeSetzen",
+   "titre_de": "Gemeldete Materialmenge eintragen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:629"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Nachweis dieser Schicht (NachweisPanel src/modules/einsatzsteuerung/components/NachweisPanel.jsx:130 ; onLnwAendern → setZusatz)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos (SchichtDetail App.jsx:12265)"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.lnwBemerkungSetzen",
+   "titre_de": "Bemerkung für den Nachweis eintragen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:640"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Nachweis dieser Schicht (NachweisPanel src/modules/einsatzsteuerung/components/NachweisPanel.jsx:130 ; onLnwAendern → setZusatz)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos (SchichtDetail App.jsx:12265)"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.kastenKundeSetzen",
+   "titre_de": "Kunde der Baustelle wählen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:121"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Auftrag und Nachweis (KastenAuftrag src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:69, eingebettet NachweisPanel.jsx:316 ; onKundeAendern → App setDay(…,\"kunde\") App.jsx:12312)",
+   "bouton": "InfraGO",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.kastenAnrSetzen",
+   "titre_de": "A-Nummer eintragen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:170"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Auftrag und Nachweis (KastenAuftrag src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:69, eingebettet NachweisPanel.jsx:316 ; onAnrAendern → App setDay(…,\"anr\") App.jsx:12309)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.kastenVorlageSetzen",
+   "titre_de": "Vorlage des Leistungsnachweises wählen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:111",
+    "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:188"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Auftrag und Nachweis (KastenAuftrag src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:69, eingebettet NachweisPanel.jsx:316 ; onNachweisAendern → App setNachweis)",
+   "bouton": "VORLAGEN (InfraGO/FWD/FSG)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.kastenKopfnummerSetzen",
+   "titre_de": "Nummern des Auftraggebers eintragen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:215"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Auftrag und Nachweis (KastenAuftrag src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:69, eingebettet NachweisPanel.jsx:316 ; onNachweisAendern → App setNachweis)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos"
+  },
+  {
+   "signaux": [],
+   "suivants": [
+    "einsatzsteuerung.planAnAlleSenden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "einsatzsteuerung.kastenLnVorbereitetSetzen",
+   "titre_de": "LN in der App vorbereiten lassen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:217"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
+    }
+   ],
+   "ecran": "Schicht-Detail › Auftrag und Nachweis (KastenAuftrag src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:69, eingebettet NachweisPanel.jsx:316 ; case à cocher (interrupteur ln:vorbereitet_nur_auf_wunsch) → setNachweis)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; lecture seule si nurLesen ou mois clos"
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "meldungen OHNE (« l'envoi du plan est un geste à part ») : cohérent avec Plan senden",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "bestdurch.schichtBestaetigen"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "befehle.schichtAendern",
+   "titre_de": "Einsatztabelle ändern (Befehl)",
+   "appels": [
+    "src/lib/befehle.metier.js:48",
+    "src/lib/befehle.metier.js:57"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "schichtAendern → schreiben(week) fourni par l'appelant"
+    }
+   ],
+   "ecran": "aucun appelant dans src (commande définie, jamais appelée)",
+   "bouton": null,
+   "declencheur": "evenement:aucun appelant (commande orpheline)",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/befehle.metier.js:51 rechte.fehler(\"plan\") → src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922)",
+   "doutes": "git grep : aucun appel de schichtAendern( hors définition. L'écriture réelle du plan passe par App.jsx (updateWeek) sans cette commande : le droit, l'impact « neu zu bestätigen » et l'invalidation déclarés ici ne s'exécutent jamais."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/durchfuehrung/repository.js:384",
+     "quoi": "avis au Mitarbeiter (ça touche sa paie) — émis par le repository, pas par la commande (meldungen OHNE)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "master",
+    "chefin"
+   ],
+   "id": "befehle.durchfuehrungAbschliessen",
+   "titre_de": "Durchführung feststellen",
+   "appels": [
+    "src/lib/befehle.metier.js:71",
+    "src/lib/befehle.metier.js:82"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "durchfuehrungRepository.setzen"
+    }
+   ],
+   "ecran": "Durchführung (DurchfuehrungBoard src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:234)",
+   "bouton": null,
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/befehle.metier.js:74 rechte.fehler(\"durchfuehrung\") → src/lib/roles.js:1106 (durchfuehrung)",
+   "doutes": "Bouton : plusieurs (statuts durchgefuehrt / nicht_durchgefuehrt / offen, DurchfuehrungBoard.jsx:271/293/605) — libellés non relus (part bestdurch). Profil : einsatzleiter retenu entre einsatzleiter/teamleiter/lohn."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:838",
+     "quoi": "fahrgemeinschaft_bestaetigt aux passagers et au conducteur (meldeTeilnehmer)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "befehle.tankAnfrageEinreichen"
+   ],
+   "peutAussi": [
+    "einsatzleiter",
+    "fuhrpark",
+    "master",
+    "chefin"
+   ],
+   "id": "befehle.fahrgemeinschaftBestaetigen",
+   "titre_de": "Fahrgemeinschaft bestätigen",
+   "appels": [
+    "src/lib/befehle.metier.js:99",
+    "src/lib/befehle.metier.js:104"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "fahrgemeinschaftenRepository.bestaetigen"
+    }
+   ],
+   "ecran": "Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176)",
+   "bouton": "Bestätigen",
+   "declencheur": "clic",
+   "profil": "fahrgemeinschaft",
+   "droit": "src/lib/befehle.metier.js:102 rechte.fehler(\"fahrgemeinschaft\") → src/lib/roles.js:1311 (fahrgemeinschaft)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:864",
+     "quoi": "cloche fg-abgelehnt au profil (dispo:drole) — alors que la commande déclare « aucune » (befehle.metier.js:373)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "peutAussi": [
+    "einsatzleiter",
+    "fuhrpark",
+    "master",
+    "chefin"
+   ],
+   "id": "befehle.fahrgemeinschaftAblehnen",
+   "titre_de": "Fahrgemeinschafts-Vorschlag ablehnen",
+   "appels": [
+    "src/lib/befehle.metier.js:360",
+    "src/lib/befehle.metier.js:370"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "fahrgemeinschaftenRepository.ablehnen"
+    }
+   ],
+   "ecran": "Fahrgemeinschaft › Vorschläge (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191)",
+   "bouton": "Ablehnen (mit Grund)",
+   "declencheur": "clic",
+   "profil": "fahrgemeinschaft",
+   "droit": "src/lib/befehle.metier.js:363 rechte.fehler(\"fahrgemeinschaft\") → src/lib/roles.js:1311",
+   "doutes": "Déclaration meldungen OHNE(« aucune ») contredite par le repository qui sonne (fahrgemeinschaft/repository.js:864)."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/kraftstoff/repository.js:643",
+     "quoi": "kraftstoff_anfrage au profil Kraftstoff (émis par le repository)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "peutAussi": [],
+   "id": "befehle.tankAnfrageEinreichen",
+   "titre_de": "Kraftstoff-Anfrage einreichen (Befehl)",
+   "appels": [
+    "src/lib/befehle.metier.js:118",
+    "src/lib/befehle.metier.js:129"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "kraftstoffRepository.einreichen"
+    }
+   ],
+   "ecran": "aucun appelant dans src (commande définie, jamais appelée)",
+   "bouton": null,
+   "declencheur": "evenement:aucun appelant (commande orpheline)",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/befehle.metier.js:123 rechte OHNE (« le Mitarbeiter demande pour lui-même ») ; maAnsichtSchreibrecht src/lib/roles.js:780",
+   "doutes": "git grep : aucun appel de tankAnfrageEinreichen( ; la demande réelle passe directement par kraftstoffRepository.einreichen ailleurs (part abwma/ma ?)."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/material/repository.js:1051",
+     "quoi": "accusé de réception demandé au Mitarbeiter (materialAusgegebenNotif)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "peutAussi": [
+    "einsatzleiter",
+    "master",
+    "chefin"
+   ],
+   "id": "befehle.materialAusgeben",
+   "titre_de": "Material ausgeben (Befehl)",
+   "appels": [
+    "src/lib/befehle.metier.js:141",
+    "src/lib/befehle.metier.js:151"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "materialRepository.bewegungBuchen"
+    }
+   ],
+   "ecran": "aucun appelant dans src (commande définie, jamais appelée)",
+   "bouton": null,
+   "declencheur": "evenement:aucun appelant (commande orpheline)",
+   "profil": "material",
+   "droit": "src/lib/befehle.metier.js:144 rechte.fehler(\"material\") → src/lib/roles.js:1097 (MATERIAL_SCHREIBT src/lib/roles.js:930)",
+   "doutes": "git grep : aucun appel de materialAusgeben( ; l'Ausgabe réelle passe par materialRepository directement (part app/material)."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/unterkunft/repository.js:468",
+     "quoi": "uk-belegt au Mitarbeiter avec l'adresse et la période",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/unterkunft/repository.js:433",
+     "quoi": "uk-bett-doppelt au profil Unterkunft si conflit de lit",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "peutAussi": [
+    "einsatzleiter",
+    "verwaltung",
+    "master",
+    "chefin"
+   ],
+   "id": "befehle.unterkunftZuordnen",
+   "titre_de": "Unterkunft zuordnen",
+   "appels": [
+    "src/lib/befehle.metier.js:165",
+    "src/lib/befehle.metier.js:176"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "unterkunftRepository.belegen"
+    }
+   ],
+   "ecran": "Unterkunft › Häuser (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282) ; Unterkunft › Bedarf (UnterkunftBedarf.jsx:220 sammelZuweisen) ; sucheUnterbringung.js:40",
+   "bouton": "Einquartieren",
+   "declencheur": "clic",
+   "profil": "unterkunft",
+   "droit": "src/lib/befehle.metier.js:168 rechte.fehler(\"unterkunft\") → src/lib/roles.js:1310 (unterkunft)"
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/repository.js:728",
+     "quoi": "nachtrag_eingereicht à la GF",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "befehle.nachtragEntscheiden"
+   ],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "befehle.nachtragEinreichen",
+   "titre_de": "Nachtrag einreichen / weiterbewegen",
+   "appels": [
+    "src/lib/befehle.metier.js:214",
+    "src/lib/befehle.metier.js:225",
+    "src/lib/befehle.metier.js:255"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "projekteRepository.nachtragStatus (lecture projekteRepository.nachtraege l.225)"
+    }
+   ],
+   "ecran": "Projekte › Nachträge (src/modules/projekte/components/ProjekteBereich.jsx:407)",
+   "bouton": null,
+   "declencheur": "clic",
+   "profil": "projektmanager",
+   "droit": "src/lib/befehle.metier.js:222 rechte.fehler(\"nachtrag\") → src/lib/roles.js:1139 (nachtrag)",
+   "doutes": "Libellés de statut (« → eingereicht » …) non relus dans ProjekteBereich (part hors einsatz)."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/projekte/repository.js:732",
+     "quoi": "nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "peutAussi": [
+    "master"
+   ],
+   "id": "befehle.nachtragEntscheiden",
+   "titre_de": "Nachtrag genehmigen oder ablehnen",
+   "appels": [
+    "src/lib/befehle.metier.js:220",
+    "src/lib/befehle.metier.js:255"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "projekteRepository.nachtragStatus (status genehmigt|abgelehnt)"
+    }
+   ],
+   "ecran": "Projekte › Nachträge (src/modules/projekte/components/ProjekteBereich.jsx:407)",
+   "bouton": null,
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "src/lib/befehle.metier.js:221 rechte.fehler(\"nachtrag_entscheiden\") → src/lib/roles.js:1140 (nachtrag_entscheiden : master, chefin)",
+   "doutes": "Même commande que nachtragEinreichen, branche de droit distincte selon le statut : séparé en deux gestes."
+  },
+  {
+   "signaux": [],
+   "suivants": [],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "befehle.kostenZuordnen",
+   "titre_de": "Kosten einer Baustelle zuordnen",
+   "appels": [
+    "src/lib/befehle.metier.js:273",
+    "src/lib/befehle.metier.js:311"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "statistikRepository.zuordnungSetzen"
+    }
+   ],
+   "ecran": "Statistik › Kosten-Zuordnung (src/modules/statistik/components/StatistikBereich.jsx:455 et :499 « Vorschlag annehmen »)",
+   "bouton": null,
+   "declencheur": "clic",
+   "profil": "statistiker",
+   "droit": "src/lib/befehle.metier.js:276 rechte.fehler(\"kosten\") → src/lib/roles.js:1374 (kosten)",
+   "doutes": "Libellés des boutons de StatistikBereich non relus."
+  },
+  {
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "commande : « la cloche part à la proposition » ; aucun avis au proposant quand sa proposition est umgesetzt/abgelehnt",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "id": "befehle.entscheidungUmsetzen",
+   "titre_de": "Entscheidung im Zyklus bewegen",
+   "appels": [
+    "src/lib/befehle.metier.js:331",
+    "src/lib/befehle.metier.js:344"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "entscheidungRepository.statusSetzen"
+    }
+   ],
+   "ecran": "Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:592)",
+   "bouton": "Ablehnen",
+   "declencheur": "clic",
+   "profil": "teamleiter",
+   "droit": "src/lib/befehle.metier.js:334 rechte.fehler(\"entscheidung\") → src/lib/roles.js:1375 (entscheidung)",
+   "doutes": "src/diagnose/seiten-abdeckung.json:162 note « un droit sans écran atteignable » pour le Teamleiter : la vue entscheidungen est master/chefin (roles.js DISPO_ALLOW). Bouton : boîte « Ablehnen » / « Ablehnung aufheben », les autres statuts non relus."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D1.einsatzsteuerung.wochePlanenUndSenden",
+   "titre_de": "Woche planen und an alle senden",
+   "schritte": [
+    {
+     "geste": "einsatzsteuerung.importBestaetigen",
+     "profil": "einsatzleiter",
+     "ecran": "Import-Vorschau"
+    },
+    {
+     "geste": "einsatzsteuerung.kastenAusSatzAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "Planungsassistent"
+    },
+    {
+     "geste": "einsatzsteuerung.zelleNameWaehlen",
+     "profil": "einsatzleiter",
+     "ecran": "Wochenplan",
+     "teile": [
+      [
+       "einsatzsteuerung.vorschlagUebernehmen",
+       "einsatzsteuerung.vorschlagZuruecknehmen"
+      ],
+      [
+       "einsatzsteuerung.assistentVorschlagUebernehmen",
+       "einsatzsteuerung.kandidatEinplanen"
+      ],
+      [
+       "einsatzsteuerung.kontingentFreigeben",
+       "einsatzsteuerung.kontingentFreigabeZuruecknehmen"
+      ],
+      [
+       "einsatzsteuerung.planKonfliktEntscheiden"
+      ],
+      [
+       "einsatzsteuerung.planAenderungRueckgaengig"
+      ]
+     ]
+    },
+    {
+     "geste": "einsatzsteuerung.planAnAlleSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Wochenplan › Plan senden",
+     "frist": "après l'envoi, deadline de Bestätigung 24 h (BESTAETIGUNG_FRIST_H, cité planSenden.js:19-20 ; défini dans bestaetigung/rueck.js, hors part)"
+    }
+   ],
+   "weiter": [
+    "D1.bestdurch.schichtBestaetigen"
+   ]
+  },
+  {
+   "id": "D1.einsatzsteuerung.planPerWhatsapp",
+   "titre_de": "Plan per WhatsApp senden und Sendezeit setzen",
+   "schritte": [
+    {
+     "geste": "einsatzsteuerung.planPerWhatsappGesendetMarkieren",
+     "profil": "einsatzleiter",
+     "ecran": "Kommunikation › WhatsApp"
+    }
+   ],
+   "weiter": [
+    "D1.bestdurch.schichtBestaetigen"
+   ]
+  },
+  {
+   "id": "D1.einsatzsteuerung.schichtDetailPflegen",
+   "titre_de": "Schicht-Detail und Nachweis vorbereiten",
+   "schritte": [
+    {
+     "geste": "einsatzsteuerung.kastenEigentumSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Baustellenkasten"
+    },
+    {
+     "geste": "einsatzsteuerung.kastenKundeSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Schicht-Detail › Auftrag und Nachweis",
+     "teile": [
+      [
+       "einsatzsteuerung.kastenAnrSetzen",
+       "einsatzsteuerung.kastenVorlageSetzen",
+       "einsatzsteuerung.kastenKopfnummerSetzen",
+       "einsatzsteuerung.kastenLnVorbereitetSetzen"
+      ]
+     ]
+    },
+    {
+     "geste": "einsatzsteuerung.schichtKontaktPflegen",
+     "profil": "einsatzleiter",
+     "ecran": "Schicht-Detail",
+     "teile": [
+      [
+       "einsatzsteuerung.schichtHinweisPflegen",
+       "einsatzsteuerung.schichtHinweisVorschlagBestaetigen",
+       "einsatzsteuerung.schichtHinweisKopieren"
+      ],
+      [
+       "einsatzsteuerung.schichtEinweisungSetzen"
+      ],
+      [
+       "einsatzsteuerung.schichtArbeitsangabenSetzen",
+       "einsatzsteuerung.schichtBemerkungHinzufuegen"
+      ]
+     ]
+    },
+    {
+     "geste": "einsatzsteuerung.materialStatusSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Schicht-Detail › Nachweis",
+     "teile": [
+      [
+       "einsatzsteuerung.nachweisMaterialEntfernen"
+      ],
+      [
+       "einsatzsteuerung.sakraSetzen",
+       "einsatzsteuerung.lnwBuchstabeSetzen"
+      ],
+      [
+       "einsatzsteuerung.gemeldeteMengeSetzen",
+       "einsatzsteuerung.lnwBemerkungSetzen"
+      ]
+     ]
+    },
+    {
+     "geste": "einsatzsteuerung.planAnAlleSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Wochenplan › Plan senden"
+    }
+   ],
+   "weiter": [
+    "D1.bestdurch.schichtBestaetigen"
+   ]
+  },
+  {
+   "id": "D1.einsatzsteuerung.entfernungsMatrix",
+   "titre_de": "Adressen erfassen und Entfernungen pflegen",
+   "schritte": [
+    {
+     "geste": "einsatzsteuerung.adressenErfassen",
+     "profil": "einsatzleiter",
+     "ecran": "Adressen erfassen"
+    },
+    {
+     "geste": "einsatzsteuerung.distanzenVeralten",
+     "profil": "einsatzleiter",
+     "ecran": "(automatique au changement d'adresse)"
+    },
+    {
+     "geste": "einsatzsteuerung.matrixFuellen",
+     "profil": "einsatzleiter",
+     "ecran": "Entfernungs-Matrix"
+    },
+    {
+     "geste": "einsatzsteuerung.distanzKorrigieren",
+     "profil": "einsatzleiter",
+     "ecran": "Entfernung korrigieren"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.einsatzsteuerung.planungsregelnEinstellen",
+   "titre_de": "Planungsstrategie und Gewichtung einstellen",
+   "schritte": [
+    {
+     "geste": "einsatzsteuerung.strategieWaehlen",
+     "profil": "einsatzleiter",
+     "ecran": "Planungsassistent › Einstellungen"
+    },
+    {
+     "geste": "einsatzsteuerung.baremSpeichern",
+     "profil": "einsatzleiter",
+     "ecran": "BaremEditor"
+    },
+    {
+     "geste": "einsatzsteuerung.relaisSchicken",
+     "profil": "einsatzleiter",
+     "ecran": "Planungsassistent › Einstellungen › Prüfen"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.einsatzsteuerung.steuerfall",
+   "titre_de": "Steuerfall beantworten",
+   "schritte": [
+    {
+     "geste": "einsatzsteuerung.fallBeantworten",
+     "profil": "einsatzleiter",
+     "ecran": "Wochenplan › Fälle"
+    },
+    {
+     "geste": "einsatzsteuerung.fallAntwortZuruecknehmen",
+     "profil": "einsatzleiter",
+     "ecran": "aucun (porte orpheline)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.einsatzsteuerung.mitarbeiterUmbenannt",
+   "titre_de": "Sendeliste bei Umbenennung nachziehen",
+   "schritte": [
+    {
+     "geste": "einsatzsteuerung.waOhneUmbenennen",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten › Mitarbeiter"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.befehle.schichtAendern",
+   "titre_de": "Einsatztabelle per Befehl ändern (ohne Aufrufer)",
+   "schritte": [
+    {
+     "geste": "befehle.schichtAendern",
+     "profil": "einsatzleiter",
+     "ecran": "aucun"
+    }
+   ],
+   "weiter": [
+    "D1.bestdurch.schichtBestaetigen"
+   ]
+  },
+  {
+   "id": "D1.befehle.durchfuehrung",
+   "titre_de": "Durchführung feststellen",
+   "schritte": [
+    {
+     "geste": "befehle.durchfuehrungAbschliessen",
+     "profil": "einsatzleiter",
+     "ecran": "Durchführung"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.befehle.fahrgemeinschaft",
+   "titre_de": "Fahrgemeinschafts-Vorschlag entscheiden",
+   "schritte": [
+    {
+     "geste": "befehle.fahrgemeinschaftBestaetigen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "Fahrgemeinschaft › Vorschläge",
+     "teile": [
+      [
+       "befehle.fahrgemeinschaftAblehnen"
+      ]
+     ]
+    }
+   ],
+   "weiter": [
+    "D1.befehle.tankAnfrage"
+   ]
+  },
+  {
+   "id": "D1.befehle.tankAnfrage",
+   "titre_de": "Kraftstoff-Anfrage einreichen (ohne Aufrufer)",
+   "schritte": [
+    {
+     "geste": "befehle.tankAnfrageEinreichen",
+     "profil": "mitarbeiter",
+     "ecran": "aucun"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.befehle.materialAusgabe",
+   "titre_de": "Material ausgeben (ohne Aufrufer)",
+   "schritte": [
+    {
+     "geste": "befehle.materialAusgeben",
+     "profil": "material",
+     "ecran": "aucun"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.befehle.unterkunft",
+   "titre_de": "Unterkunft zuordnen",
+   "schritte": [
+    {
+     "geste": "befehle.unterkunftZuordnen",
+     "profil": "unterkunft",
+     "ecran": "Unterkunft › Häuser / Bedarf"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.befehle.nachtragEinreichen",
+   "titre_de": "Nachtrag einreichen",
+   "schritte": [
+    {
+     "geste": "befehle.nachtragEinreichen",
+     "profil": "projektmanager",
+     "ecran": "Projekte › Nachträge"
+    }
+   ],
+   "weiter": [
+    "D1.befehle.nachtragEntscheiden"
+   ]
+  },
+  {
+   "id": "D1.befehle.nachtragEntscheiden",
+   "titre_de": "Nachtrag entscheiden",
+   "schritte": [
+    {
+     "geste": "befehle.nachtragEntscheiden",
+     "profil": "chefin",
+     "ecran": "Projekte › Nachträge"
+    }
+   ],
+   "weiter": [
+    "D1.befehle.nachtragEinreichen"
+   ]
+  },
+  {
+   "id": "D1.befehle.kosten",
+   "titre_de": "Kosten zuordnen",
+   "schritte": [
+    {
+     "geste": "befehle.kostenZuordnen",
+     "profil": "statistiker",
+     "ecran": "Statistik › Kosten-Zuordnung"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.befehle.entscheidung",
+   "titre_de": "Entscheidung umsetzen",
+   "schritte": [
+    {
+     "geste": "befehle.entscheidungUmsetzen",
+     "profil": "teamleiter",
+     "ecran": "Wirtschafts-Cockpit"
+    }
+   ],
+   "weiter": []
+  }
+ ],
+ "techniques": [
+  {
+   "id": "einsatzsteuerung.saatSaeen",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:147",
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:152",
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:156",
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:166",
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:174",
+    "src/modules/einsatzsteuerung/saat.js:332",
+    "src/modules/einsatzsteuerung/repository.js:359"
+   ],
+   "raison": "démo/prüfdaten : semis de données de test (?saat=1 + sonder.werksreset, master seul, saat.js:693) — Säen / Skala säen"
+  },
+  {
+   "id": "einsatzsteuerung.saatPurgieren",
+   "appels": [
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:247",
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:291",
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:293",
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:297",
+    "src/modules/einsatzsteuerung/components/SaatPanel.jsx:313",
+    "src/modules/einsatzsteuerung/saat.js:360",
+    "src/modules/einsatzsteuerung/repository.js:265",
+    "src/modules/einsatzsteuerung/repository.js:442"
+   ],
+   "raison": "démo/prüfdaten : purge du semis (faelleRepository.entfernenWo, distanzRepository.entfernenWo : seuls appelants) (mot tapé PURGIEREN), master seul"
+  },
+  {
+   "id": "einsatzsteuerung.saatPersonalakte",
+   "appels": [
+    "src/modules/einsatzsteuerung/saat.js:627",
+    "src/modules/einsatzsteuerung/saat.js:636",
+    "src/modules/einsatzsteuerung/saat.js:645",
+    "src/modules/einsatzsteuerung/saat.js:650",
+    "src/modules/einsatzsteuerung/saat.js:658"
+   ],
+   "raison": "démo/prüfdaten : pièce Personalakte au format ancien (semis/purge), master seul"
+  },
+  {
+   "id": "einsatzsteuerung.zwillingBlaseSpeichern",
+   "appels": [
+    "src/modules/einsatzsteuerung/zwillingBlase.js:37",
+    "src/modules/einsatzsteuerung/zwillingBlase.js:38"
+   ],
+   "raison": "localStorage : bulle Zwilling (préférence/brouillon d'écran par appareil)"
+  },
+  {
+   "id": "einsatzsteuerung.heuteKarteSchreiben",
+   "appels": [
+    "src/modules/einsatzsteuerung/maHeuteKarte.js:106"
+   ],
+   "raison": "localStorage : cache de la carte « heute » du MA sur l'appareil (interrupteur ma:heute_karte)"
+  },
+  {
+   "id": "einsatzsteuerung.praesenzSchlag",
+   "appels": [
+    "src/modules/einsatzsteuerung/praesenzSchlag.js:59"
+   ],
+   "raison": "présence « qui planifie ce Kasten » (battement, repo.praesenzSetzen) — signal d'écran, pas un fait métier"
+  },
+  {
+   "id": "einsatzsteuerung.empfaengerSpur",
+   "appels": [
+    "src/modules/einsatzsteuerung/personen.js:231"
+   ],
+   "raison": "trace Verlauf du changement de destinataire, émise pour le geste de cellule de l'hôte (cité en signal de einsatzsteuerung.zelleNameWaehlen)"
+  },
+  {
+   "id": "befehle.mechanik",
+   "appels": [
+    "src/lib/befehle.js:106",
+    "src/lib/befehle.js:110",
+    "src/lib/befehle.js:113",
+    "src/lib/befehle.js:124",
+    "src/lib/befehle.js:131",
+    "src/lib/befehle.js:132"
+   ],
+   "raison": "mécanisme générique des commandes : journal du refus (ablehnungProtokollieren), Verlauf/meldungen des befehle qui en déclarent (aucune des 10 de befehle.metier.js : toutes OHNE)"
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/lib/befehle.js:75"
+   ],
+   "raison": "définition du mécanisme befehlDefinieren (registre en mémoire), pas une écriture"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/avisEinePlanWoche.js:34",
+    "src/modules/einsatzsteuerung/aviseNurOffen.js:43",
+    "src/modules/einsatzsteuerung/entferntWieder.js:38"
+   ],
+   "raison": "Map.delete d'un interrupteur forcé pour les bancs (mémoire)"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/planSenden.js:640",
+    "src/modules/einsatzsteuerung/zwillingBlase.js:58"
+   ],
+   "raison": "Set.delete d'un écouteur (désabonnement)"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/planSenden.js:921",
+    "src/modules/einsatzsteuerung/planSenden.js:959"
+   ],
+   "raison": "Map/Set.delete d'un état mémoire (envoi incomplet, verrou du double clic)"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/strecke-holen.js:76"
+   ],
+   "raison": "fetch GET au routeur OSRM public : lecture réseau, rien n'est écrit (l'écriture est GeoLauf.jsx:213)"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:83"
+   ],
+   "raison": "planungNachVertragAnfordern : demande de navigation en mémoire (lib/planung/kontingentDurchgehend.js:154)"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:222",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:229"
+   ],
+   "raison": "« Nicht vorschlagen » / « Nicht so » : état React local (App.jsx:7008 useState), rien de persistant"
+  },
+  {
+   "appels": [
+    "src/modules/einsatzsteuerung/planSendenGespeichert.js:52",
+    "src/modules/einsatzsteuerung/aviseNurOffen.js:54",
+    "src/modules/einsatzsteuerung/planSenden.js:989"
+   ],
+   "raison": "lectures (readWeek, bestaetigungRepository.list)"
+  }
+ ],
+ "ecrans": [
+  {
+   "ecran": "Wochenplan / Einsatztabelle (PlanEdit)",
+   "ou": "src/legacy/App.jsx:7565",
+   "profils_vue": "DISPO_ALLOW plan : master, chefin, teamleiter, einsatzleiter, unterkunft, fahrgemeinschaft, statistiker, kraftstoff, fuhrpark, verwaltung, lohn, material, lnb, projektmanager, qm (écriture : master, chefin, einsatzleiter)"
+  },
+  {
+   "ecran": "Plan senden (ligne et pastille)",
+   "ou": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:73",
+   "profils_vue": "écrivains du plan (darfSchreiben plan)"
+  },
+  {
+   "ecran": "Kommunikation › WhatsApp",
+   "ou": "src/legacy/App.jsx:13067",
+   "profils_vue": "DISPO_ALLOW wa : master, chefin, teamleiter, einsatzleiter, qm"
+  },
+  {
+   "ecran": "Schicht-Detail",
+   "ou": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:130",
+   "profils_vue": "vue plan ; lecture seule sans droit plan"
+  },
+  {
+   "ecran": "Nachweis dieser Schicht",
+   "ou": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:130",
+   "profils_vue": "idem Schicht-Detail"
+  },
+  {
+   "ecran": "Auftrag und Nachweis",
+   "ou": "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx:69",
+   "profils_vue": "idem Schicht-Detail"
+  },
+  {
+   "ecran": "Planungsassistent",
+   "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:63",
+   "profils_vue": "vue plan ; gestes si droit plan"
+  },
+  {
+   "ecran": "Assistent des Tages",
+   "ou": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130",
+   "profils_vue": "vue plan"
+  },
+  {
+   "ecran": "Entfernungs-Matrix (Geo-Lauf)",
+   "ou": "src/modules/einsatzsteuerung/components/GeoLauf.jsx:48",
+   "profils_vue": "vue plan (bouton Matrix füllen sans garde)"
+  },
+  {
+   "ecran": "Entfernung korrigieren",
+   "ou": "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx:44",
+   "profils_vue": "darfSchreiben plan"
+  },
+  {
+   "ecran": "BaremEditor",
+   "ou": "src/modules/einsatzsteuerung/components/BaremEditor.jsx:33",
+   "profils_vue": "!nurLesen (plan)"
+  },
+  {
+   "ecran": "Adressen erfassen",
+   "ou": "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx:106",
+   "profils_vue": "!nurLesen (plan)"
+  },
+  {
+   "ecran": "Import-Vorschau",
+   "ou": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx:106",
+   "profils_vue": "hôte App.jsx:3225 (non relu)"
+  },
+  {
+   "ecran": "Gleichzeitige Änderungen",
+   "ou": "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:118",
+   "profils_vue": "vue plan"
+  },
+  {
+   "ecran": "Baustellenkasten › Eigentum",
+   "ou": "src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:48",
+   "profils_vue": "vue plan"
+  },
+  {
+   "ecran": "Kontingent-Panel",
+   "ou": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:32",
+   "profils_vue": "vue plan ; gestes sonder.vertrag_kontingent_freigabe"
+  },
+  {
+   "ecran": "Wirkung dieser Änderung",
+   "ou": "src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx:200",
+   "profils_vue": "après un geste d'écriture du plan"
+  },
+  {
+   "ecran": "Namenswahl (Zelle)",
+   "ou": "src/modules/einsatzsteuerung/components/NamensWahl.jsx:62",
+   "profils_vue": "vue plan"
+  },
+  {
+   "ecran": "SAAT (Prüfdaten)",
+   "ou": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:46",
+   "profils_vue": "master (sonder.werksreset) + ?saat=1"
+  },
+  {
+   "ecran": "Rund-um-die-Uhr-Deckung (lecture)",
+   "ou": "src/modules/wochenplan/RundDeckung1215.jsx:34",
+   "profils_vue": "lecture seule, hôte App.jsx:6799"
+  }
+ ],
+ "doutes": [
+  "Trois des 10 commandes de befehle.metier.js n'ont AUCUN appelant (schichtAendern, tankAnfrageEinreichen, materialAusgeben) : le plan s'écrit par App.jsx sans la commande ; droits, impacts et invalidations déclarés ne s'exécutent pas.",
+  "Toutes les commandes déclarent meldungen OHNE en déléguant aux repositories ; fahrgemeinschaftAblehnen déclare « aucune » alors que le repository sonne (fahrgemeinschaft/repository.js:864).",
+  "planAnAlleSenden n'écrit aucune ligne de Verlauf côté client ; deux gardes différentes pour le même geste (Wochenplan : darfSchreiben plan ; WhatsApp : darfConf).",
+  "GeoLauf « Matrix füllen » sans garde d'écran : seul torWache(\"plan\") au repository refuse, après les appels réseau.",
+  "AssistentPanel promet « Benachrichtigung geht raus » (l.466) alors que l'affectation est muette (planStille.js) ; fallBeantworten ne prévient pas le bereich qui doit agir.",
+  "Les gestes Schicht-Detail/Nachweis/KastenAuftrag/Planungsassistent écrivent par des callbacks de l'hôte App.jsx (setZusatz, setNachweis, setDay, setP) : leurs lignes d'écriture réelles sont dans les parts app ; ici sont citées les lignes du geste.",
+  "Les ids des gestes MA suivants (bestdurch.schichtBestaetigen, bestdurch.schichtAblehnen) et app.mitarbeiterUmbenennen sont devinés selon la convention."
+ ]
+}
