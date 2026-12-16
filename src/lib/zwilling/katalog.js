@@ -47,7 +47,7 @@
 import MODELLE_GEN from "./katalogModelle.gen.json";
 import MODELLE_GEN_1204 from "./katalogModelle-1204.gen.json";
 import { schalterAn } from "../schalterKarte.js";
-import { DRAHT_VORSCHLAEGE } from "./drahtVorschlaege.js";
+import { DRAHT_VORSCHLAEGE } from "./drahtVorschlaege.js"; import { jumeauKatalogSchritte } from "./katalogTor.js";
 import { ABWESENHEIT_KETTE } from "../ketten/abwesenheit.js";
 import { BAUSTELLENENDE_KETTE } from "../ketten/baustellenende.js";
 import { NEUER_AUFTRAG_KETTE } from "../ketten/neuerAuftrag.js";
@@ -352,7 +352,7 @@ export function katalogEintrag(id) { return stand().nachId.get(text(id)) || null
 /** Toutes les étapes d'une ligne dans la forme unique : celles du modèle, puis celles de ses chaînes. [] si inconnue. */
 export function katalogSchritte(id) {
   const z = katalogEintrag(id);
-  return z ? [...z.schritte, ...z.kettenSchritte] : [];
+  return z ? [...z.schritte, ...z.kettenSchritte] : jumeauKatalogSchritte(id);   // ADAPT JUMEAU 16.12 lot 3 : id inconnu → étapes du nouveau catalogue sous concept:jumeau_ablaeufe_1216 (AUS : [], comme hier)
 }
 
 /** Le niveau maximal d'une étape : 1 dès qu'un garde-fou §7 est touché, sinon 3. */

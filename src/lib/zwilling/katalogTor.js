@@ -106,3 +106,32 @@ export function signaleFuer(profil, an = schalterAn) {
 
 // La correspondance ancien pas → nouveau : src/lib/zwilling/entsprechung1216.gen.json (node scripts/adapt-jumeau-1216/entsprechung.mjs),
 // lue par le banc « fonctions » et par les lots suivants (Regler, Netz) ; aucun écran ne la charge au lot 1 (pas d'asset de plus).
+
+// ---- Regler (lot 3) : les étapes d'un Ablauf du NOUVEAU catalogue, dans la forme unique de katalog.js (katalogSchritte) -------
+//  Additif : katalog.js n'appelle ceci que pour un id qu'il ne connaît pas (un id de l'ancien catalogue garde ses données,
+//  garde-fous compris). AUS : [] — la réponse d'hier pour un id inconnu. AN : chaque Schritt devient
+//  { seite: "modell", ablauf, nr, funktion: null, profil, auch, frist, ende: null, aktion, endSignal, schutz, kette: null, … } ;
+//  garde-fou « paie » pour un pas de paie (profil lohn ou nicht_anwendbar) → aktion « vorbereiten » (plafonné, comme hier) ;
+//  `jedes` : aucun garde-fou, porté par chacun. Jamais d'aktion automatique sur la paie.
+const NEU_NACH_ID = new Map(liste(V2_1216 && V2_1216.ablaeufe).map((a) => [txt(a.id), a]));
+const NEU_LOHN = new Set(liste(V2_1216 && V2_1216.nicht_anwendbar).map((e) => schluessel(e.ablauf_id, e.nr)));
+const NEU_LOHN_JE = new Map();   // ablaufId → les pas de paie (titre seul) que `schritte` ne contient pas
+for (const e of liste(V2_1216 && V2_1216.nicht_anwendbar)) { const k = txt(e.ablauf_id); if (!NEU_LOHN_JE.has(k)) NEU_LOHN_JE.set(k, []); NEU_LOHN_JE.get(k).push({ nr: zahl(e.nr), titel: txt(e.titel), profil: "lohn" }); }
+export function jumeauKatalogSchritte(id, an = schalterAn) {
+  try {
+    if (!jumeauAn(an)) return [];
+    const a = NEU_NACH_ID.get(txt(id));
+    if (!a) return [];
+    const da = new Set(liste(a.schritte).map((s) => zahl(s.nr)));
+    const st = [...liste(a.schritte), ...liste(NEU_LOHN_JE.get(txt(a.id))).filter((x) => !da.has(x.nr))].sort((x, y) => zahl(x.nr) - zahl(y.nr));
+    const letzte = st.length ? zahl(st[st.length - 1].nr) : 0;
+    return st.map((s) => {
+      const paie = s.profil === "lohn" || NEU_LOHN.has(schluessel(a.id, s.nr));
+      const schutz = paie ? ["paie"] : [];
+      return Object.freeze({ seite: "modell", ablauf: txt(a.id), nr: zahl(s.nr), funktion: null, profil: s.profil, auch: liste(s.auch),
+        frist: Number.isFinite(s.frist_werktage) ? s.frist_werktage : null, frist_std: Number.isFinite(s.frist_std) ? s.frist_std : null,
+        ende: null, aktion: paie ? "vorbereiten" : "weitergeben", endSignal: zahl(s.nr) === letzte ? `ende:${a.id}` : `schritt:${a.id}#${zahl(s.nr) + 1}`,
+        schutz: Object.freeze(schutz), kette: null, ketteSchritt: null, bedingung: null, zu: null, quelle: "v2-1216" });
+    });
+  } catch { return []; }
+}

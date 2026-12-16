@@ -215,3 +215,33 @@ describe("⑥ lot 2 · Mein Zwilling « Meine Signale » par la porte", async ()
     expect(an).toContain('data-anker="mein-zwilling.vertretung"');
   });
 });
+
+describe("⑦ lot 3 · Regler : katalogSchritte sert aussi le nouveau catalogue (additif)", async () => {
+  const { katalogSchritte, niveauMax, KATALOG } = await import("../katalog.js");
+  const { schrittSchutz } = await import("../../../modules/tagesbericht/zwillingLernen.js");
+  const altIds = [...new Set([...(Array.isArray(KATALOG) ? KATALOG : Object.values(KATALOG || {})).map((z) => z && (z.id || z.ablauf)).filter(Boolean), ...V2.ablaeufe.map((a) => a.id)])];
+  const lohnSchritt = (() => { for (const a of NEU.ablaeufe) for (const s of a.schritte) if (s.profil === "lohn") return [a, s]; const e = NEU.nicht_anwendbar[0]; return [NEU.ablaeufe.find((a) => a.id === e.ablauf_id), { nr: e.nr }]; })();
+  it("un id de l'ancien catalogue : mêmes étapes, clé AN comme AUS (aucune perte, garde-fous compris)", () => {
+    expect(altIds.length).toBeGreaterThan(40);
+    karte({}); const aus = altIds.map((id) => JSON.stringify(katalogSchritte(id)));
+    karte(AN); const an = altIds.map((id) => JSON.stringify(katalogSchritte(id)));
+    expect(an).toEqual(aus);
+  });
+  it("un id du nouveau catalogue : AUS [] (comme hier), AN une étape par Schritt, profil et endSignal", () => {
+    const a = NEU.ablaeufe.find((x) => x.schritte.length > 2 && !altIds.includes(x.id));
+    karte({}); expect(katalogSchritte(a.id)).toEqual([]);
+    karte(AN); const st = katalogSchritte(a.id);
+    expect(st.map((s) => s.nr)).toEqual(a.schritte.map((s) => s.nr));
+    expect(st.map((s) => s.profil)).toEqual(a.schritte.map((s) => s.profil));
+    expect(st[st.length - 1].endSignal).toBe(`ende:${a.id}`);
+  });
+  it("paie : garde-fou « paie », niveau plafonné, et « Das Netz lernt » la protège", () => {
+    karte(AN);
+    const [a, s] = lohnSchritt;
+    const e = katalogSchritte(a.id).find((x) => x.nr === s.nr);
+    expect(e.schutz).toContain("paie");
+    expect(e.aktion).toBe("vorbereiten");
+    expect(niveauMax(e)).toBe(1);
+    expect(schrittSchutz({ ablaufId: a.id, nr: s.nr })).toContain("paie");
+  });
+});
