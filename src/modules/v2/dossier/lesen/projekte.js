@@ -1,6 +1,6 @@
 // ============================================================
 //  V2 · DOSSIER · LECTEUR (T-A, 16.12.2026) · lesen/projekte.js — LECTURE SEULE : l'engagement (Schicht) → projet / Los.
-//  Réutilise la règle existante einsatzProjektLos (src/modules/projekte/einsatzProjekt.js:29-54) : le Los d'abord, puis
+//  Réutilise la règle existante einsatzProjektLos (src/modules/projekte/einsatzProjekt.js:37-54) : le Los d'abord, puis
 //  l'appartenance d'aujourd'hui ; deux Lose ou deux projets qui répondent → « mehrdeutig », on ne devine pas (E3).
 //  Ici « mehrdeutig » devient « nicht zugeordnet » avec ses candidats (concept 5.4, R11 : deux lots de même nom).
 //  Entrée : les lignes de Schicht (forme schichtenLesen : { sid, weekTag, bi, tag, baustelle } + `pnr`/`anr` de la cellule)

@@ -2,8 +2,8 @@
 //  V2 · DOSSIER (T-A, 16.12.2026) · segmente.js — LES SEGMENTS DE TEMPS COMMUNS AUX ALERTES (concept 6.3, 6.7 ; R10, R44, R45 ;
 //  essai 4 du ch. 3.3).
 //  Pourquoi un nouveau calcul : l'existant dédoublonne déjà, mais PAR SCHICHT ENTIÈRE et PAR CAUSE
-//  (zwillingRegler/stundenKette.js:300-306 « une heure bloquée deux fois ne compte qu'une fois » via e.id ;
-//  leitstand/stundenEinmal.js:55 et :75 ; leitstand/ausnahmen.js:103-109 qui plafonne à la semaine). Il ne sait pas
+//  (zwillingRegler/stundenKette.js:291-307 « une heure bloquée deux fois ne compte qu'une fois » via e.id ;
+//  leitstand/stundenEinmal.js:55 et :75 ; leitstand/ausnahmen.js:96-107 qui plafonne à la semaine). Il ne sait pas
 //  qu'un logement 22–2 Std. et un matériel 0–6 Std. se recouvrent de 2 Std. sur un même poste. Ici, au poste et à la minute.
 //  · Unité : un poste daté { id, engagementId, team, segment, teilbar }. Un signal { id, ursache, dienst, postenId | team,
 //    segment, vorfall? } menace l'intervalle `segment` de ce poste (ou de toute l'équipe nommée).
