@@ -87,3 +87,16 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - un geste sans exécuteur est plafonné à 2, et c'est dit dans le Regler ;
   - E4 confirme une fin de chaîne au lieu d'inventer une suite.
 - Banc `tests/ablaeufe-1216/vernetzung-banc.test.mjs` : **7/7**. Session : **37/37** en UTC et en Europe/Berlin.
+
+## B5 · V1 — Le lecteur unique du niveau (clé `concept:vernetzung_1217`, AUS)
+
+- **Client** : `src/lib/vernetzung/stufe.js` (`stufeFuer`), fichier pur.
+  - Ordre de lecture : pas → Katalogzeile → Ablauf → chaîne → domaine → défaut. Le résultat porte un plafond.
+  - Netz 0–3 → 0, 2, 4, 4 (3 = 4 sans Einspruch).
+  - La phrase affichée est en allemand.
+  - `domaenen.gen.js` (700 Abläufe) est généré par `scripts/vernetzung/domaenen-bauen.mjs`.
+- **Serveur** : migration ÉCRITE `20261217120000_vernetzung_stufe.sql`, avec son inverse. Elle ajoute 2 fonctions, sans table ni clé lue, fermées à anon et authenticated. Les 2 fonctions sont déclarées dans `manifest-abweichungen.json` (« ausstehend ») : `db-manifest vergleich` donne 0 écart.
+- **Constat en route** : le serveur pose lui-même le Schutz d'une ligne Netz (`netz_motor_schutz_element`), ramène la paie à 0 et un élément protégé à 1 dès l'écriture. Le lecteur suit cette réalité.
+- **Clé AUS** : aucun fichier de l'app n'importe `src/lib/vernetzung/` (prouvé par le banc), et aucune fonction serveur n'appelle `vernetzung_stufe`. L'app est donc identique.
+- **Fiche** : `docs/schalter/concept-vernetzung-1217.md`.
+- **Bancs** (client et PGlite, mêmes 17 cas, serveur = client = attendu) : **46/46** en UTC et en Europe/Berlin. t12 (ETAT-CIBLE) et s01 restent verts.

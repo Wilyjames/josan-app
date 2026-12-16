@@ -5754,6 +5754,12 @@
     "20261215121500": [
       "funktion:hotfix_chiffres_regler_1215_an()",
       "koerper:hotfix_chiffres_regler_1215_an()"
+    ],
+    "20261217120000": [
+      "funktion:vernetzung_netz_zu_stufe(p_netz integer)",
+      "koerper:vernetzung_netz_zu_stufe(p_netz integer)",
+      "funktion:vernetzung_stufe(p_ablauf text, p_schritt text, p_katalog_id text, p_domaene text, p_ausgeloest_von text, p_tiefe integer)",
+      "koerper:vernetzung_stufe(p_ablauf text, p_schritt text, p_katalog_id text, p_domaene text, p_ausgeloest_von text, p_tiefe integer)"
     ]
   },
   "jamais": {

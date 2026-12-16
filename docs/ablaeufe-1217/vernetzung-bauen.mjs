@@ -42,6 +42,10 @@ function domaene({ ablauf, pfad, geste }) {
   return "netz";
 }
 
+/** Domaine d'un Ablauf du catalogue (même règle que la répartition) — lu par scripts/vernetzung/domaenen-bauen.mjs. */
+export function ablaufDomaene(id) { const a = KAT.get(ziel(id)); return a ? (a.paie ? "lohn" : domaene({ ablauf: a.id, geste: a.schritte[0].geste })) : null; }
+export const KATALOG_IDS = () => [...KAT.keys()].sort();
+
 // ---------- les lots (VERNETZUNG.md les décrit) ----------
 export const LOTS = [
   { id: "V1", titel: "Ein Lesepunkt der Stufe (Lib + SQL-Zwilling, geschrieben)", teil: "①", schluessel: "concept:vernetzung_1217", nach: [] },
