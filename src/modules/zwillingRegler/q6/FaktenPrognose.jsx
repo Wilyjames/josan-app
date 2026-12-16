@@ -6,7 +6,7 @@
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { ZpAktion } from "../premium/Teile.jsx";
-import { std } from "../premium/zahlen.js";
+import { std } from "../premium/zahlen.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js";
 
 const profilName = (p) => tt(DROLE_LABEL[p] || p);
 
@@ -29,8 +29,8 @@ export function FaktenPrognoseKarte({ fp, option, onGehZu }) {
           {p ? (
             <>
               <b>{p.gleich ? tt("Dieselbe Ursache trifft wieder geplante Schichten.") : tt("Dieselbe Ursache trifft keine geplante Schicht.")}</b>
-              <span className="zls-fp-zahl" data-ton={p.gleich ? "gefahr" : "ok"}>{p.gleich ? `${ca(p.gleich)}${std(p.gleich.stunden)}` : "0 Std."}</span>
-              <small>{`${tt("Beauftragt")} ${std(p.basis)}`}{p.eng ? ` · ${tt("Engpass")}: ${tt(p.eng.label)} (− ${std(p.eng.verlust)})` : ` · ${tt("kein Engpass im Plan")}`}</small>
+              <span className="zls-fp-zahl" data-ton={p.gleich ? "gefahr" : "ok"}>{p.gleich ? `${ca(p.gleich)}${std(p.gleich.stunden)}` : chiffres1216An() ? `— · ${tt("nicht gemessen")}` : "0 Std."}</span>{/* FIX-CHIFFRES 16.12 G13 (hotfix:chiffres_1216) : jamais un « 0 Std. » écrit en dur ; AUS : comme hier */}
+              <small>{`${tt("Beauftragt")} ${std(p.basis)}`}{p.eng ? (chiffres1216An() ? ` · ${tt("noch offen bei")} „${tt(p.eng.label)}“: ${std(p.eng.verlust)} (${tt("kein Verlust, die Woche kommt erst")})` : ` · ${tt("Engpass")}: ${tt(p.eng.label)} (− ${std(p.eng.verlust)})`) : ` · ${tt("kein Engpass im Plan")}`}</small>
             </>
           ) : (
             <>

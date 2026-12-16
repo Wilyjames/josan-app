@@ -23,8 +23,8 @@ const OHNE_ZIEL = "Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü
 export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = null }) {
   const offen = r.ziele.filter((x) => x.stand === "abweichung").length;
   const held = !r.gelesen ? { wert: null }
-    : r.stunden == null && !offen ? { wert: "0", einheit: "h", label: tt("nichts überfällig"), ton: "ok" }
-    : r.stunden != null ? { wert: zpStunden(r.stunden), einheit: "h", ungefaehr: r.stundenArt === "geschaetzt", ton: r.stunden > 0 ? "gefahr" : "ok",
+    : r.stunden == null && !offen ? (chiffres1216An() && r.ziele.some((x) => x.stand === "nicht_gemessen") ? { wert: "—", einheit: "", label: tt("nicht gemessen"), ton: undefined } : { wert: "0", einheit: chiffres1216An() ? STD : "h", label: tt("nichts überfällig"), ton: "ok" })   /* FIX-CHIFFRES 16.12 G5 (hotfix:chiffres_1216) : un objectif non mesuré n'est pas « 0 — nichts überfällig » ; « Std. » ; AUS : comme hier */
+    : r.stunden != null ? { wert: zpStunden(r.stunden), einheit: chiffres1216An() ? STD : "h", ungefaehr: r.stundenArt === "geschaetzt", ton: r.stunden > 0 ? "gefahr" : "ok",
       label: `${tt("überfällig an deinem Glied")}${r.stundenArt === "plan" ? ` · ${tt("aus dem Plan")}` : r.stundenArt === "geschaetzt" ? ` · ${tt("geschätzt")}` : ""}` }
     : { wert: String(offen), label: tt(offen === 1 ? "Ziel mit Abweichung" : "Ziele mit Abweichung"), ton: "warn" };
   const eigen = new Set(r.glieder || []);
@@ -40,7 +40,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
         {kette ? <ZpKette glieder={kette} label={tt("Kette der Stunde — dein Glied")} legende={`${tt("Dein Glied")}: ${tt(gliedText(r))}`} /> : null}
         <ZpChips label={tt("Dein Platz im Regelkreis")}>
           {!kette ? <ZpChip ton="akzent">{tt(gliedText(r))}</ZpChip> : null}
-          {gew ? <ZpChip ton="akzent" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {Math.round(gew.gewicht * 100)} %{gew.geschaetzt ? ` (${tt("geschätzt")})` : ""}</ZpChip> : null}
+          {gew ? <ZpChip ton="akzent" data-anker="zwilling.regelkreis.gewicht">{tt("Gewicht im Gesamtziel")}: {eineQuelleAn() ? anteil(gew.gewicht) : `${Math.round(gew.gewicht * 100)} %`}{gew.geschaetzt ? ` (${tt("geschätzt")})` : ""}</ZpChip> : null}
           {gew && gew.soll_h > 0 ? <ZpChip>{tt("Soll aus dem Gesamtziel")}: {zpStunden(gew.soll_h)} {STD}</ZpChip> : null}
         </ZpChips>
         {erst ? (
@@ -80,4 +80,4 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
     </Zp>
   );
 }
-import { chiffresLageAn, ZIEL_FENSTER } from "../../../lib/hotfixChiffresLage1215.js";   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L10) — la base des heures libérées
+import { chiffresLageAn, ZIEL_FENSTER } from "../../../lib/hotfixChiffresLage1215.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { eineQuelleAn } from "../quelle/zahlenQuelle1216.js"; import { anteil } from "./zahlen.js";   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L10) — la base des heures libérées

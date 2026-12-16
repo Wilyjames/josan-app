@@ -20,7 +20,7 @@ import { ZpKette, ZpStatus, ZpErst, ZpAktion } from "../premium/Teile.jsx";
 import { anteil, signiert, NF } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
 import { gliederZiele, gliedTrend, querWirkung, gesamtZiel } from "./modellVoll.js";
-import { q1SollOptionen } from "../q1Konzept/rechnen.js";   // Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
+import { q1SollOptionen } from "../q1Konzept/rechnen.js"; import { eineQuelleAn, letzteWocheAnteile } from "../quelle/zahlenQuelle1216.js";   // FIX-CHIFFRES 16.12 G7 · Q1 batch ① (zwilling:q1_konzept_1213) ; AUS : {}
 
 // Q6 l.209 : la même mesure que dans chaque maillon (q6/wirkung.js), dite en une phrase
 const wirktSatz = (w) => (wirkungDatumAn() ? wirkungSatzDatiert(w) : `${tt(w.gemessen ? "wirkt auf (gemessen)" : "wirkt auf (angenommen)")} ${w.wirkt.map((x) => tt(GLIEDER[x.nr - 1] ? GLIEDER[x.nr - 1].label : String(x.nr))).join(" → ")}`);
@@ -49,7 +49,7 @@ export function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false
       {offen ? (
         <div className="zrv-mehr">
           <ul className="zpl-zahlen zrv-drei">
-            <li className="zpl-zahl"><span>{tt("Ist")}</span><b>{leer ? "—" : anteil(g.ist)}</b><small>{tt(leer ? "keine Messung in den letzten Wochen" : "letzte Woche, Anteil der beauftragten Stunden")}</small></li>
+            <li className="zpl-zahl"><span>{tt("Ist")}</span><b>{leer ? "—" : anteil(g.ist)}</b><small>{g.woche ? (leer ? `${tt("nicht gemessen")} · ${g.woche}` : `${g.woche} (${tt("letzte abgeschlossene Woche")}), ${tt("Anteil der beauftragten Stunden")}`) : tt(leer ? "keine Messung in den letzten Wochen" : "letzte Woche, Anteil der beauftragten Stunden")}</small></li>
             <li className="zpl-zahl"><span>{tt("Soll")}</span><b>{g.soll == null ? "—" : anteil(g.soll)}</b><small>{g.quelle ? tt(QK[g.quelle] || g.quelle) : tt("noch kein Soll")}</small></li>
             <li className="zpl-zahl"><span>{tt("Erreichbar")}</span><b>{g.erreichbar == null ? "—" : anteil(g.erreichbar)}</b><small>{tt(g.erreichbar == null ? "erst nach 4 Wochen Verlauf" : "Median der 4 besten Wochen")}</small></li>
           </ul>
@@ -129,7 +129,7 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
   const fristen = daten && Array.isArray(daten.fristen) ? daten.fristen : [];
   const anteile = useMemo(() => anteileAusHistorie(ls && ls.historie ? ls.historie.zeilen : []), [ls]);
   const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile, q1SollOptionen(ls, heute)), [ls, anteile, heute]);   // Q1 #55/195 : rangs 2 et 3 (clé AUS : {})
-  const m = useMemo(() => gliederZiele(anteile, soll), [anteile, soll]);
+  const m = useMemo(() => gliederZiele(anteile, soll, eineQuelleAn() ? letzteWocheAnteile(ls && ls.historie ? ls.historie.zeilen : []) : null), [anteile, soll, ls]);   /* FIX-CHIFFRES 16.12 G7 (hotfix:eine_quelle_1216) ; AUS : comme hier */
   const gz = useMemo(() => gesamtZiel(anteile, ls && ls.soll ? ls.soll.soll : []), [anteile, ls]);
   const [offen, setOffen] = useState(undefined);
   if (!ls) return <ReglerHuelle anker="zwilling.regler.premium.glieder"><Skelett zeilen={5} /></ReglerHuelle>;

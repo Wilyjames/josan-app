@@ -312,7 +312,7 @@ export function bilanzSchluss(projekte = [], heute = "", fn = {}) {
     const verbraucht = fn.bilanzStunden(p, von, heute < bis ? heute : bis);
     const restTage = heute < bis ? werktageZwischen(plusTage(heute, 1), bis) : 0;
     const restWochen = Math.round((restTage / 5) * 10) / 10;
-    if (verbraucht == null || !(zeitAnteil > 0)) {
+    if (verbraucht == null || !(zeitAnteil > 0) || (chiffres1216An() && bilanzWartet({ verbraucht, zeitAnteil }))) {   /* FIX-CHIFFRES 16.12 G12 (hotfix:chiffres_1216) : 0 Std. abgerufen en plein chantier = « wartet auf den ersten LN », jamais « Hält » en vert ; AUS : comme hier */
       out.push({ projekt: p.id || name, name, soll_h: soll.stunden, verbraucht_h: verbraucht, zeitAnteil: R4(zeitAnteil), prognose_h: null,
         urteil: "nicht_gemessen", rest_h: null, restWochen, plafond_h_je_woche: null, text: "Noch keine abgerufenen Stunden — die Bilanz wartet auf den ersten LN." });
       continue;
@@ -331,4 +331,4 @@ export function bilanzSchluss(projekte = [], heute = "", fn = {}) {
   }
   return out.sort((a, b) => (a.urteil === "nachtrag" ? 0 : 1) - (b.urteil === "nachtrag" ? 0 : 1));
 }
-import { chiffresLageAn } from "../../../lib/hotfixChiffresLage1215.js";   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L11) — « Std. », jamais « h » (AUS : le texte d'hier)
+import { chiffresLageAn } from "../../../lib/hotfixChiffresLage1215.js"; import { chiffres1216An, bilanzWartet } from "../../../lib/hotfixChiffres1216.js";   // REPRISE 15.12 hotfix:chiffres_lage_1215 (L11) — « Std. », jamais « h » (AUS : le texte d'hier)

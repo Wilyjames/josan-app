@@ -19,7 +19,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso, MONATE } from "../../../lib/dates.js";
 import { STATUS_OHNE_BERICHT, STATUS_ERFASST_OHNE_TEXT, STATUS } from "../konstanten.js";
-import { teamKennzahlen, sollTage, stundenText } from "../logic.js";
+import { teamKennzahlen, sollTage, stundenText } from "../logic.js"; import { chiffres1216An, stundenSumme } from "../../../lib/hotfixChiffres1216.js";
 import { useTeam } from "../hooks.js";
 import { tagesberichtDesignAn } from "../schalter.js"; import { teamLesbarZusatz } from "../../../lib/lesbarErledigt1215.js";
 import KachelReihe from "./KachelReihe.jsx";
@@ -195,7 +195,7 @@ export const KACHELN = Object.freeze([
   { key: "soll", label: "Soll bis heute", team: (d) => zahlText(d.gesamt.soll), person: (p) => zahlText(p.k.soll) },
   { key: "offen", label: "offene Tage", team: (d) => zahlText(d.gesamt.offen), person: (p) => zahlText(p.k.offen), daten: "offen", nurMitWert: true },
   { key: "einsatz", label: "Einsatztage", team: (d) => zahlText(d.gesamt.einsatz), person: (p) => zahlText(p.k.einsatz) },
-  { key: "stunden", label: "Gesamtstunden", team: (d) => std(d.gesamt.stunden), person: (p) => std(p.k.stunden) },
+  { key: "stunden", label: "Gesamtstunden", team: (d) => (chiffres1216An() ? stundenSumme({ summe: d.gesamt.stunden, mit: d.gesamt.tageMitZeit, ohne: d.gesamt.ohneZeit }).text : std(d.gesamt.stunden)), person: (p) => (chiffres1216An() ? stundenSumme({ summe: p.k.stunden, mit: p.k.tageMitZeit, ohne: p.k.ohneZeit }).text : std(p.k.stunden)) },   /* FIX-CHIFFRES 16.12 G3 : la même fonction que le Kalender ; AUS : comme hier */
   { key: "schnitt", label: "Ø Std./Tag", team: (d) => std(d.gesamt.schnitt), person: (p) => std(p.k.schnitt) },
   { key: "quote", label: "Erfassungsquote", team: (d) => quoteText(d.gesamt.quote), person: (p) => quoteText(p.k.quote) },
   { key: "ohneZeit", label: "ohne Zeit", team: (d) => zahlText(d.gesamt.ohneZeit), person: (p) => zahlText(p.k.ohneZeit), daten: "ohneZeit", nurMitWert: true },

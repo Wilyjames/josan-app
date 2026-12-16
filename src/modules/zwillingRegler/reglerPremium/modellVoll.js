@@ -14,18 +14,18 @@ const R1 = (x) => Math.round(x * 10) / 10;
  * gapPkt, stand, engpass, nieErreicht, enger }], gemessen, unter, engpass, ungemessen }.
  * `anteile` : { [nr]: [part 0..1…] } (anciennes d'abord) ; `soll` : sollJeGliederVoll().
  */
-export function gliederZiele(anteile = {}, soll = {}) {
+export function gliederZiele(anteile = {}, soll = {}, woche = null) {   // FIX-CHIFFRES 16.12 G7 (hotfix:eine_quelle_1216) : `woche` = letzteWocheAnteile(...) — tous les Ist de la MÊME semaine close ; null (AUS) : comme hier
   const glieder = GLIEDER.filter((g) => g.nr > 1).map((g) => {
     const w = (anteile && Array.isArray(anteile[g.nr]) ? anteile[g.nr] : []).filter((x) => Number.isFinite(Number(x))).map(Number);
     const s = soll ? soll[g.nr] : null;
-    const ist = w.length ? w[w.length - 1] : null;
+    const ist = woche ? (woche.anteile[g.nr] != null ? woche.anteile[g.nr] : null) : w.length ? w[w.length - 1] : null;
     const sw = s && Number.isFinite(Number(s.wert)) ? Number(s.wert) : null;
     const gapPkt = ist != null && sw != null ? R1((ist - sw) * 100) : null;
     const stand = ist == null ? "ungemessen" : gapPkt == null || gapPkt >= 0 ? "ok" : gapPkt > -5 ? "warn" : "gefahr";
     return {
       nr: g.nr, key: g.key, label: g.label, profil: g.profil, modul: g.modul,
       ist, soll: sw, quelle: s ? s.quelle : null, erreichbar: s && s.erreichbar != null ? Number(s.erreichbar) : null,
-      verlauf: w.slice(-8), gapPkt, stand, engpass: false,
+      verlauf: w.slice(-8), gapPkt, stand, engpass: false, ...(woche ? { woche: woche.text } : {}),
       nieErreicht: !!(s && s.nieErreicht), enger: !!(s && s.vorschlag != null), vorschlag: s && s.vorschlag != null ? Number(s.vorschlag) : null,
     };
   });

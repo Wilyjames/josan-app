@@ -22,7 +22,7 @@ import { schalterAn } from "../../../data/backendFlag.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { bedingungenMessen } from "../stundenKette.js";
 import { ketteVoll } from "../leitstand/kette.js";
-import { zeitraumFenster } from "../leitstand/ausnahmen.js";
+import { zeitraumFenster } from "../leitstand/ausnahmen.js"; import { eineQuelleAn } from "../quelle/zahlenQuelle1216.js";
 
 export const VORWOCHE_UEBUNG_SCHALTER = "zwilling:vorwoche_uebung_1213";
 export function vorwocheUebungAn() {
@@ -89,6 +89,6 @@ export function vorwocheMessen(daten, faelle, heute) {
   const iso = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
   const w = daten.weeks.filter((x) => iso(x) === fenster.montag);
   if (!w.length) return null;
-  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau });
+  const v = ketteVoll(w, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: fenster.bis, stand: daten.stand, vorschau: fenster.vorschau, ...(eineQuelleAn() ? { wahr: daten.wahr || null, historie: daten.historie } : {}) });   /* FIX-CHIFFRES 16.12 (audit 4, 1.2) ; AUS : comme hier */
   return { kette: v.kette, bed: bedingungenMessen(Array.isArray(faelle) ? faelle : [], v.einsaetze) };
 }
