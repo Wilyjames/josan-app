@@ -21,7 +21,7 @@
 //             Chaque droit garde sa preuve : fichier:ligne (rechtZeile).
 //   LOHN    = les fichiers dont le chemin contient « lohn » ne sont JAMAIS ouverts. Un geste d'un domaine de paie trouvé
 //             ailleurs reste un Schritt en titre seul, gris (nicht_anwendbar, grund « lohn »).
-// Fichiers générés : src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json, docs/ablaeufe-1216/CATALOGUE-CODE.md.
+// Fichier généré : docs/ablaeufe-1216/CATALOGUE-CODE.md. Le catalogue du Planspiel (ablaeufeV2_1216.gen.json) est écrit par rassembler.mjs.
 // =============================================================================
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -251,7 +251,7 @@ export function scannen() {
     else if (recht) ({ profil, auch } = naturProfil(recht, modul));
     else profil = null;
     schritte.push({
-      datei: g.datei, funktion: g.name, geste: `${g.datei}:${g.zeile}`, schreibt: g.schreibt, schirm: s.schirm, modul,
+      datei: g.datei, funktion: g.name, geste: `${g.datei}:${g.zeile}`, bis: g.bis + 1, schreibt: g.schreibt, schirm: s.schirm, modul,
       objekt: objektName(g.objekt, g.datei), objektId: `${modul}:${g.objekt || path.basename(g.datei).replace(/\.m?jsx?$/, "")}`,
       profil, auch, bereich: recht ? recht.bereich : null, rechtQuelle: quelle, rechtZeile: recht && recht.beleg ? recht.beleg : null, rechtListe: !!(recht && recht.liste),
       lohn: !!(recht && LOHN_BEREICHE.includes(recht.bereich)) || profil === "lohn",
@@ -322,7 +322,9 @@ export function catalogueMd(r) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const r = scannen();
-  const ziele = [["src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json", `${JSON.stringify(katalogJson(r), null, 1)}\n`], ["docs/ablaeufe-1216/CATALOGUE-CODE.md", `${catalogueMd(r)}\n`]];
+  // ABL 16.12 (rassemblement) : le catalogue du Planspiel est écrit par scripts/ablaeufe-1216/rassembler.mjs (dissections D1..D5 +
+  // ce scan pour ce qu'elles ne couvrent pas encore) ; ce script n'écrit plus que son propre relevé.
+  const ziele = [["docs/ablaeufe-1216/CATALOGUE-CODE.md", `${catalogueMd(r)}\n`]];
   let alt = 0;
   for (const [p, inhalt] of ziele) {
     const f = path.join(ROOT, p), ist = existsSync(f) ? readFileSync(f, "utf8") : null;

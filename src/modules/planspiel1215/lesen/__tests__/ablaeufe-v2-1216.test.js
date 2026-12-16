@@ -1,9 +1,10 @@
 // ============================================================
-//  ABL 16.12 (refait) — le catalogue des Abläufe TIRÉ DU CODE, sous concept:ablaeufe_v2_1216 (livré AUS).
+//  ABL 16.12 (rassemblement) — le catalogue des Abläufe TIRÉ DU CODE, sous concept:ablaeufe_v2_1216 (livré AUS).
 //  À tourner en TZ=UTC ET en TZ=Europe/Berlin : TZ=UTC npx vitest run <ce fichier> ; TZ=Europe/Berlin npx vitest run <ce fichier>.
-//   ① le fichier généré est exactement la sortie de scripts/ablaeufe-1216/code-scannen.mjs (le code, pas une liste) ;
-//   ② chaque geste qui écrit = exactement un Schritt ;
-//   ③ chaque Schritt = un profil qui a le droit dans le code (SCHREIB_BEREICHE, ligne citée) ;
+//   ① le fichier généré est exactement la sortie de scripts/ablaeufe-1216/rassembler.mjs (dissections D1..D5 + le scan
+//     pour la part pas encore disséquée) ;
+//   ② chaque geste = exactement un Schritt (id stable) ; chaque geste du scan est repris, tranché technique, ou gardé ;
+//   ③ chaque Schritt = un profil qui a le droit dans le code (ligne citée par la dissection, ou SCHREIB_BEREICHE pour le scan) ;
 //   ④ aucun Schritt hors app : un geste et un écran du code ; la paie en titre seul, sans geste ;
 //   ⑤ l'hôte : AUS à l'octet, AN sans aucune lecture de plus (aucune résolution par comptes) ;
 //   ⑥ chaque profil reçoit ses Schritte dans son Mein Zwilling, sans doublon.
@@ -12,7 +13,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import KAT from "../ablaeufeV2_1216.gen.json";
 import V2 from "../../../tagesbericht/profilVerteilungV2.json";
-import { scannen, katalogJson, BUERO } from "../../../../../scripts/ablaeufe-1216/code-scannen.mjs";
+import { BUERO } from "../../../../../scripts/ablaeufe-1216/code-scannen.mjs";
+import { rassembler } from "../../../../../scripts/ablaeufe-1216/rassembler.mjs";
 import { lesenAblaeufe, ablaufModelle, profilSchritte, JEDES } from "../ablaeufe.js";
 import { lesenGeschichten } from "../geschichten.js";
 import { ABLAEUFE_V2_SCHALTER, ablaeufeV2An } from "../../host/schalter.js";
@@ -26,12 +28,14 @@ const schritte = () => KAT.ablaeufe.flatMap((a) => a.schritte.map((s) => ({ ...s
 const LOHN_PFAD = /lohn/i;
 const MA_SCHIRM = (d) => /\/Ma[A-Z][^/]*\.jsx:/.test(d) || /^src\/modules\/(ma[A-Z-]|ma\/|zwillingMa\/|maTabbar)/.test(d) || /^src\/modules\/ma[-/]/.test(d);
 
-const R = scannen();
+const RA = rassembler();
+const R = RA.S;   // le scan mécanique de src/ (code-scannen.mjs)
 
 describe("① le fichier généré vient du code", () => {
-  it("est exactement ce que le scanner produit (on ne le modifie qu'en relançant code-scannen.mjs)", () => {
-    expect(JSON.stringify(KAT)).toBe(JSON.stringify(katalogJson(R)));
-    expect(KAT.version).toBe("code-1216");
+  it("est exactement ce que le rassembleur produit (on ne le modifie qu'en relançant rassembler.mjs)", () => {
+    expect(JSON.stringify(KAT)).toBe(JSON.stringify(RA.kat));
+    expect(KAT.version).toBe("dissection-1216");
+    expect(KAT.dissectionen.length).toBeGreaterThan(0);
   });
   it("la clé : « concept:ablaeufe_v2_1216 », seul « an » allume", () => {
     expect(ABLAEUFE_V2_SCHALTER).toBe("concept:ablaeufe_v2_1216");
@@ -41,25 +45,33 @@ describe("① le fichier généré vient du code", () => {
 });
 
 describe("② chaque geste qui écrit = exactement un Schritt", () => {
-  it("chaque geste du scan est un Schritt, une seule fois ; aucun Schritt sans geste", () => {
-    const imKatalog = schritte().map((s) => s.geste);
-    expect(new Set(imKatalog).size).toBe(imKatalog.length);
-    const lohn = R.schritte.filter((s) => s.lohn);
-    expect(imKatalog.length + KAT.nicht_anwendbar.length).toBe(R.schritte.length);
-    expect(new Set(imKatalog)).toEqual(new Set(R.schritte.filter((s) => !s.lohn).map((s) => s.geste)));
-    expect(KAT.nicht_anwendbar.length).toBe(lohn.length);
+  it("chaque geste est un Schritt une seule fois (id stable) ; chaque geste du scan : repris, technique, ou gardé du scan", () => {
+    const ids = schritte().map((s) => s.gesteId);
+    expect(new Set(ids).size).toBe(ids.length);
+    // les gestes des dissections : un Schritt, un titre de paie, ou une liste à part (système, sans écran, préférence d'appareil)
+    const ausDissection = RA.D.reduce((n, d) => n + d.gestes.length, 0) - RA.ecarts.doppelt.length;
+    const lohnD = new Set(RA.D.flatMap((d) => d.gestes.filter((g) => g.profil === "lohn").map((g) => g.id))).size;
+    const ausserhalb = RA.ecarts.automatisch.length + RA.ecarts.ohneSchirm.length + RA.ecarts.lokal.length;
+    expect(schritte().filter((s) => s.quelle !== "scanner").length + lohnD + ausserhalb).toBe(ausDissection);
+    // les gestes du scan : repris par une dissection, tranchés techniques, ou gardés du scan (Schritt ou titre de paie)
+    const a = RA.abgleich;
+    expect(a.repris + a.technique.length + a.manque.length + a.attente.length).toBe(R.schritte.length);
+    expect(schritte().filter((s) => s.quelle === "scanner").length + KAT.nicht_anwendbar.length - lohnD).toBe(a.manque.length + a.attente.length);
   });
-  it("le geste écrit vraiment : la fonction citée porte une écriture (insert/update/upsert/delete, RPC, sSet)", () => {
+  it("le geste écrit vraiment : le scan voit une écriture ; la ligne citée de chaque Schritt existe", () => {
     for (const s of R.schritte) {
       expect(s.schreibt.length).toBeGreaterThan(0);
       for (const n of s.schreibt) expect(zeile(`${s.datei}:${n}`)).toMatch(/sSet\(|\.insert\(|\.upsert\(|\.update\(|\.delete\(|\.rpc\(/);
     }
+    for (const s of schritte()) expect(zeile(s.geste).trim().length).toBeGreaterThan(0);
   });
   it("chaque Ablauf a au moins un Schritt ; numéros 1..n sans trou (paie comprise)", () => {
     for (const a of KAT.ablaeufe) {
       const nrs = [...a.schritte.map((s) => s.nr), ...KAT.nicht_anwendbar.filter((x) => x.ablauf_id === a.id).map((x) => x.nr)].sort((x, y) => x - y);
       expect(nrs.length).toBeGreaterThan(0);
       expect(nrs).toEqual(nrs.map((_, i) => i + 1));
+      for (const s of a.schritte) { expect(s.profil).toBe(a.profil); expect(s.teile).toBeUndefined(); }   // un Ablauf = un profil
+      for (const w of a.weiter || []) expect(KAT.ablaeufe.some((x) => x.id === w)).toBe(true);
     }
   });
 });
@@ -73,8 +85,16 @@ describe("③ chaque Schritt = un profil qui a le droit dans le code", () => {
       expect(auch).not.toContain(s.profil);
     }
   });
-  it("le profil a le droit : SCHREIB_BEREICHE (src/lib/roles.js), l'écran du Mitarbeiter, ou l'écran réservé à l'Administrator", () => {
+  it("le profil a le droit : la ligne citée par la dissection ; pour le scan SCHREIB_BEREICHE, l'écran du Mitarbeiter, ou l'Administrator", () => {
+    const PROFILE = [...BUERO, "mitarbeiter", JEDES];
     for (const s of schritte()) {
+      expect(PROFILE).toContain(s.profil);
+      for (const p of s.auch || []) expect(PROFILE).toContain(p);
+      if (s.quelle !== "scanner") {   // dissection : le droit est la ligne du code qu'elle cite (roles.js, garde, migration)
+        if (s.rechtZeile) expect(zeile(s.rechtZeile).trim().length).toBeGreaterThan(0);
+        else expect(RA.D.find((d) => d.id === s.quelle).gestes.some((g) => g.id === s.gesteId)).toBe(true);
+        continue;
+      }
       if (s.profil === "mitarbeiter") { expect(MA_SCHIRM(s.schirm)).toBe(true); continue; }
       if (s.bereich === "admin") { expect(s.profil).toBe("master"); continue; }
       if (s.rechtListe) {   // rechtOderStandard("x", …, [liste]) : la liste des profils est écrite dans le code, à la ligne citée
@@ -92,6 +112,7 @@ describe("③ chaque Schritt = un profil qui a le droit dans le code", () => {
   });
   it("la ligne du droit est citée et dit bien ce domaine", () => {
     for (const s of schritte()) {
+      if (s.quelle !== "scanner") { if (s.rechtZeile) expect(s.rechtZeile).toMatch(/^(src|supabase)\/.+:\d+$/); continue; }
       if (s.profil === "mitarbeiter" || s.bereich === "admin") continue;
       expect(s.rechtZeile).toMatch(/^src\/.+:\d+$/);
       expect(zeile(s.rechtZeile)).toContain(s.bereich.split(".")[0]);
@@ -189,7 +210,7 @@ describe("⑥ chaque profil reçoit ses Schritte dans son Mein Zwilling", () => 
     const ps = r.eintraege.filter((e) => e.art === "ablauf").flatMap((e) => e.schritte);
     expect(ps.length).toBe(schritte().length + KAT.nicht_anwendbar.length);
     expect(ps.some((s) => /\(auch: /.test(s.wer))).toBe(true);
-    expect(ps.some((s) => s.wer === "Jedes Profil, für sich")).toBe(true);
+    expect(ps.some((s) => s.wer === "Jedes Profil, für sich")).toBe(schritte().some((s) => s.profil === JEDES));
     for (const s of ps.filter((x) => !x.geschuetzt)) expect(s.geste).toMatch(/^src\/.+:\d+$/);
   });
   it("la v2 d'hier ne change pas : aucun geste, aucun « auch »", () => {
