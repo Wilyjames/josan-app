@@ -44,3 +44,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (process.argv[2] === "--json") console.log(JSON.stringify(a));
   else for (const x of a) console.log(`${x.ref}\t${x.appels.join(" ")}`);
 }
+
+/** Périmètre de lecture : tout fichier de code non-test, la paie exclue (non ouverte). */
+export const EXCLUS_PAIE = ["src/modules/dokumentation/buecher/lohn.js"];
+export function fichiersLecture(racine = process.cwd()) {
+  const out = execFileSync("git", ["ls-files", ...PERIMETRE], { cwd: racine, encoding: "utf8" });
+  return out.split("\n").filter((f) => f && /\.(?:jsx?|mjs|cjs|ts|tsx|sql)$/.test(f) && !estTest(f) && !EXCLUS_PAIE.includes(f)).sort();
+}

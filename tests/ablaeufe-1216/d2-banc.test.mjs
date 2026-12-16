@@ -64,3 +64,10 @@ test("un Ablauf ne change pas de profil (coupé sinon, relié par suite)", () =>
     assert.equal(p.size, 1, `${a.id} mélange ${[...p].join(",")}`);
   }
 });
+
+test("lecture intégrale prouvée sur tout le périmètre D2 (hors tests, paie exclue)", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { fichiersLecture } = await import("./d2-appels.mjs");
+  const out = execFileSync("node", ["scripts/lecture/registre-pruefen.mjs", "docs/ablaeufe-1216/dissection/registre-lecture.json", ...fichiersLecture()], { encoding: "utf8" });
+  assert.match(out, /LECTURE INTÉGRALE PROUVÉE/);
+});
