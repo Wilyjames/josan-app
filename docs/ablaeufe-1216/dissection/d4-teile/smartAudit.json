@@ -1,0 +1,174 @@
+{
+ "lot": "smartAudit",
+ "fichiers": {
+  "src/modules/audit/index.js": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "Porte du module audit : ré-exporte NkRegister, QmUebersicht, MaAbweichungMelden, baustelleDesTages/baustellenListe, useAbweichungenWelt, qmLage et NK_BEREICH ; aucune écriture, la logique du registre vit dans src/lib/audit/nichtkonformitaeten.js."
+    ]
+   ]
+  },
+  "src/modules/audit/hooks.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "useAbweichungenWelt : useQuery(NK_QK) sur nichtkonformitaetenRepository.liste() (lecture de state:nichtkonformitaeten) pour welt.abweichungen du Josan-Assistent ; rend null sur erreur ou non lu (S094-4), jamais une liste périmée. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/audit/rechte.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     83,
+     "Nomme les domaines de droit sans liste de profils : QM_BEREICH.nachfassen (l.75) et NK_BEREICH melden/bearbeiten/massnahme/abschluss (l.78-83) ; les listes vivent dans roles.js:1661-1684 et roles.js:1608 (nachfassen). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/audit/maMeldung.js": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     46,
+     "Lectures pures du plan pour la Meldung du Mitarbeiter : baustelleDesTages (maId avant nom, B11) via weekEinsaetze, baustellenListe (titres des blocks, triés, sans doublon). Aucune écriture, aucun magasin."
+    ]
+   ]
+  },
+  "src/modules/audit/sucheQuellen.js": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Source de recherche de la QM-Übersicht (qmSuchQuellen) : relit qmLage(welt) déjà calculé, dédoublonne les faits par id, clé « qm:<id> », oeffnen délégué à l'appelant. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/audit/nachfassRegarde.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Crochet useNachfassRegarde(art, neu) : lit nachfassenRepository.liste() puis nachfassRegardeVon(l, art) ; erreur → {} ; relu à chaque compteur neu. Lecture seule de state:nachfassen."
+    ]
+   ]
+  },
+  "src/modules/audit/nkGeste.js": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "Pur : nkListeNachGeste remplace/insère le dossier rendu dans le cache react-query ; NK_GESTE_WORT donne le mot allemand des 13 gestes du registre ; nkSchreibFehler traduit un refus serveur (42501/403 → keine_berechtigung, kollision, sinon abgelehnt). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/audit/components/nkInfoZielStil.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Chaîne CSS de la zone tactile 44 px du ⓘ du registre ; stilEinsetzen pose un <style id=nk-info-ziel-stil> une seule fois dans <head>. Écriture DOM d'affichage seulement, aucune donnée métier."
+    ]
+   ]
+  },
+  "src/modules/audit/components/NkFoto1214.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Bouton « Foto ansehen » d'une photo nkf-… de Meldung : useDateiAnsicht + DateiVorschau, rendu seulement sous clé zwilling:uploads_verbunden_1214 (uploadsVerbundenAn) et istNkFoto. Lecture du stockage, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/audit/components/NachfassMarke.jsx": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Marque « 🔔 Nachgefasst · quand · qui » d'une relance (eintrag.ts/autor) ; ré-exporte useNachfassRegarde pour App.jsx et LeitstandAnfragen. Affichage seul, la relance n'est jamais écrite dans la demande."
+    ]
+   ]
+  },
+  "src/modules/audit/components/AuditKennzahlen.jsx": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "KennzahlenListe (rendu pur des messungen de auditKennzahlen, « nicht gemessen » si stumm) et AuditKennzahlenKarte (useQuery NK_QK, qmZeitraum 90 jours, parcoursKennzahlen) montée sous clé audit:parcours_gefuehrt. Lecture seule du registre."
+    ]
+   ]
+  },
+  "src/modules/audit/components/MaNkErklaerungen.jsx": {
+   "lignes": 92,
+   "tranches": [
+    [
+     1,
+     50,
+     "Carte « Deine Erklärung ist gefragt » du Mitarbeiter : lit le registre (NK_QK), erklaerungenFuer(person {name, maId}) ; erreur de lecture → « nicht gelesen » (S093-4) au lieu du silence."
+    ],
+    [
+     51,
+     92,
+     "senden l.52-63 : ÉCRITURE nichtkonformitaetenRepository.erklaerungAbgeben (l.55) → state:nichtkonformitaeten (lib/audit/nichtkonformitaeten.js:981, garde domaine nichtkonformitaet_melden l.1136 + darfErklaerungAbgeben sur la personne de session) ; refus affiché ; invalidation NK_QK ; bouton « Erklärung senden » fermé si texte vide ou nurLesen."
+    ]
+   ]
+  },
+  "src/modules/audit/components/NkRegister.jsx": {
+   "lignes": 941,
+   "tranches": [
+    [
+     1,
+     135,
+     "En-tête, tables de mots (statut, Fehlt, Schwere, Art), filtres (offen, Wirksamkeit offen, nicht wirksam, geschlossen, alle) et composant Geste : bouton désactivé si darfSchreiben(bereich, drole, schreibRechte) faux, avec le motif en infobulle (l.115-133)."
+    ],
+    [
+     135,
+     320,
+     "NkRegister : lit le registre (NK_QK), filtre par nkSichtbarFuer ; `porte` (l.189-215) est le SEUL appelant de toutes les écritures : REGISTER[nom](args) l.198 → state:nichtkonformitaeten, clientRequestId pour massnahmeHinzufuegen/erklaerungAnfordern, cache mis à jour puis invalidation NK_QK et audit/mappe-quellen, toast nkGesteWort. Bouton « Abweichung erfassen » sous NK_BEREICH.melden (l.250-255). L.198 n'est PAS dans le grep (appel indexé REGISTER[nom])."
+    ],
+    [
+     320,
+     545,
+     "Dossier : affichage (Herkunft, Ergänzungen, Schwere, Wesentlich, Sofortmaßnahme, Wirksamkeit, Fehlt) et gestes par état : Erledigt melden / Zurückziehen (massnahme), Frage zurückziehen, Bewerten, Ursachen, Erklärung anfordern (bearbeiten), Sofortmaßnahme, Maßnahme hinzufügen (massnahme), Wirksamkeit prüfen seulement quand toutes les mesures sont déclarées faites (S093-7), Dossier schließen / Wieder öffnen (abschluss)."
+    ],
+    [
+     546,
+     839,
+     "Panneaux GestenPanel : chaque panneau appelle onPorte avec son nom de porte — bewerten l.601, sofortmassnahme l.630, ursacheFesthalten l.643, massnahmeHinzufuegen l.666 (verantwortlichId sous projekte:fix_gros3_1208, sinon nkVerantwortlichArg), erklaerungAnfordern l.710 (par maId, S094-1), erklaerungZurueckziehen l.733, korrekturMelden l.745, massnahmeZurueckziehen l.761, wirksamkeitPruefen l.774, schliessen l.804 (Ausnahme motivée si étapes R13 manquantes), wiedereroeffnen l.829."
+    ],
+    [
+     840,
+     941,
+     "ErfassenPanel : herkunft (NK_HERKUNFT), ziel baustelle/person/sache (entrées sans id écartées, S094-2), titre, description → onErfassen l.878 → porte('erfassen') ; warumVorher reprend les Warum déjà écrits (ursacheFesthalten remplace l'analyse) ; NkUrsache affiche les cinq Warum."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "ablaeufe": [],
+ "techniques": [],
+ "nonEcritures": [],
+ "doutes": [],
+ "bugs": [],
+ "manques": [
+  {
+   "ort": "src/modules/audit/components/NkRegister.jsx:198",
+   "raison": "appel indexé REGISTER[nom](…) — toutes les écritures du registre des écarts passent par cette ligne, invisible au grep (ni `.methode(` ni sSet)"
+  }
+ ],
+ "regler_ohne_wirkung": [],
+ "schutz": []
+}

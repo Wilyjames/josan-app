@@ -1,0 +1,84 @@
+{
+ "lot": "assistent",
+ "fichiers": {
+  "src/modules/assistent/anker.js": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     87,
+     "Liste figée ASSISTENT_ANKER (ancres data-anker de l'écran Josan : champ, réponse, Aufträge, Rückmeldung, Heute/Dauer, Befehl) et préfixe ASSISTENT_GESTE_ANKER ; pures constantes, aucune écriture, aucune garde de droit."
+    ]
+   ]
+  },
+  "src/modules/assistent/antwortPremium/AntwortBreit.jsx": {
+   "lignes": 124,
+   "tranches": [
+    [
+     1,
+     124,
+     "Sous la clé josan:antwort_breit_1213 (schalterAn l.24-26), réordonne la carte de réponse en tête + deux colonnes (breitOrdnen l.93) et injecte deux feuilles <style> dans document.head (l.53-61, l.75-87) ; écriture DOM d'affichage seulement, aucune donnée métier."
+    ]
+   ]
+  },
+  "src/modules/assistent/antwortPremium/AntwortPremium.jsx": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     85,
+     "Sous josan:antwort_premium_1213 (l.28), remplace la phrase de tête de la réponse par des tuiles KPI (premiumEintrag l.63) et renvoie les gestes avec l'entrée d'origine (l.78-83) ; aucune écriture, simple rendu."
+    ]
+   ]
+  },
+  "src/modules/assistent/antwortPremium/zahlen.js": {
+   "lignes": 144,
+   "tranches": [
+    [
+     1,
+     144,
+     "Parseur pur : découpe la phrase de tête en phrases/morceaux (saetzeTeilen l.25, stueckeTeilen l.44), extrait au plus 4 chiffres en tuiles avec ton gefahr/ok/neutral selon le mot (KRITISCH l.21, zahlLesen l.80) ; aucun import, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/assistent/arbzgRegelung.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Aiguillage unique des avertissements ArbZG : lit planung:arbzg_streng (arbzgRegelungAn l.25) et rend arbzgMap vide ou filtre les règles RUHE/TAG_PLAFOND du Beifahrer quand la clé est AUS (l.32-44) ; lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/assistent/arbzgZelle.js": {
+   "lignes": 100,
+   "tranches": [
+    [
+     1,
+     100,
+     "Pré-contrôle ArbZG d'une cellule du plan AVANT écriture : copie de la semaine (wocheMitZelle l.34), jugement arbzgSchreibPruefung sous josan.arbzg_tor + planung:arbzg_streng (l.63-69), exception par hatRecht(sonder.arbzg_ausnahme) l.72 et règle 4 jours GF l.75 ; arbzgAusnahmeOffen l.91 liste les exceptions à poser. Aucune écriture : la porte T37 écrit."
+    ]
+   ]
+  },
+  "src/modules/assistent/bandVorwarnen.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "bandMitVorwarnen ajoute à la bande Beifahrer les phrases de vorwarnungen dont ziel.view est l'écran regardé, sans doublon, borné à BEIFAHRER_MAX (l.33-49) ; muet si josan.vorwarnen AUS (l.34). Calcul pur, aucune écriture."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "ablaeufe": [],
+ "techniques": [],
+ "nonEcritures": [],
+ "doutes": [],
+ "bugs": [],
+ "manques": [],
+ "regler_ohne_wirkung": [],
+ "schutz": []
+}

@@ -1,0 +1,191 @@
+{
+ "lot": "verwaltungA",
+ "fichiers": {
+  "src/modules/verwaltung/BefaehigungFelder.jsx": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     28,
+     "FuehrerscheinFelder : champs du permis (numéro, classe B…CE, voiture privée) dans le formulaire d'une pièce Führerschein ; setForm local seulement, aucune écriture."
+    ],
+    [
+     29,
+     55,
+     "EingereichteNachweise : liste les qualis déposées par le MA (maId, sans ausDokument, non supprimées) ; bouton « übernehmen » l.50 → nachweisUebernehmen(q) l.40 (nachweisUebernahme.js:27/30 : verwaltungRepository.dokumentTypSpeichern + dokumentSpeichern) puis invalidation du cache ['verwaltung'] ; bouton masqué si gesperrt (wacheFehler). Écriture absente du grep (manque)."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/ablaufBestand.js": {
+   "lignes": 155,
+   "tranches": [
+    [
+     1,
+     48,
+     "ablaufBestandLesen : UNE lecture notificationsRepository.meldungenVomTyp(['dokument_ablauf']) filtrée dok-ablauf:* ; répartit les ids déjà posés entre le bureau (dispo/verwaltung) et chaque porteur via wirdGeliefert. Lecture seule."
+    ],
+    [
+     49,
+     99,
+     "Signature FNV-1a de l'échéancier + dates des pièces ; drossel par compte+jour+signature, mémoire `gemerkt` + localStorage josan_ablauf_drossel (setItem l.90, removeItem l.98 pour bancs) : confort technique, jamais une condition."
+    ],
+    [
+     100,
+     127,
+     "ablaufBootErlaubt : la passe d'échéance au démarrage n'est jouée que par une session dispo dont le profil écrit le domaine `meldungen` (roles.js darfSchreiben) ; ablaufEingabeNeu ne relance la passe écran que si la signature (compte, jour, échéancier) change, ou après 60 s si la passe a trébuché."
+    ],
+    [
+     128,
+     155,
+     "ablaufPasseSpielen : appelle melden (dokumentAblaufMelden), une passe trébuchée n'est pas « jouée » (gestolpertAm) → nouvel essai au prochain rafraîchissement ; ABLAUF_LOT_MAX = 200 cloches par paquet sendeAlle. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/ablaufPrioritaet.js": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     55,
+     "AV-23 : sous la clé verwaltung:ablauf_j7_hoch (AUS par défaut), une cloche dokument_ablauf « wichtig » dont le palier (dernier segment de l'id) est ≤ 7 jours passe « hoch » ; ablaufPrioritaetImLot modifie le lot en place (appelé repository.js:2708), ablaufPrioritaetSetzen en copie (sans appelant hors bancs). Pure transformation, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/akteNoetig.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "akteNoetig : sous perf:akte_nur_mit_recht, saute la lecture de la Personalakte quand les droits sont chargés et qu'aucun rôle de l'acteur n'a personal.akte_lesen / personal.select ; tout doute → lire. Lecture seule (appelée repository.js:531)."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/anforderungGlocke.js": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     56,
+     "anforderungErledigen : sous verwaltung:anforderung_erledigt_1121 (AUS), une pièce neuve ou redatée du type demandé retire la cloche dokument-angefordert:<maId>:<typId> via repo.zurueckziehenAlle (appelé repository.js:874 depuis dokumentSpeichern) ; ne lève jamais. Pas d'écriture propre ici : le retrait est fait par la porte des cloches."
+    ],
+    [
+     57,
+     103,
+     "anforderungErledigen.unterlage : sous datencenter:unterlage_glocke_erledigt_1121 (AUS), retire les cloches unterlage-angefordert:md:<id> du Datencenter que la pièce règle (renouvellement de l'entrée, ou pièce neuve même MA/type) ; retrait en tâche de fond via zurueckziehenAlle l.100."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/angefragteSperren.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "angefragteSperren : pour chaque fonction du catalogue, rejoue maPlanbar (logic.js) et liste les fonctions que le plan refuserait (pièce manquante / autre motif) ; angefragteSperrZeile produit le texte « gesperrt für: … » de la matrice. Pur calcul, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/antragZuordnung.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "antragGehoertZu : rattache un Antrag à un MA par identifiant (maId/mitarbeiterId), le nom (gleicherName) seulement en repli pour les anciens Anträge. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/austrittDokumente.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     44,
+     "austrittDokumenteArchivieren : rejoue SEULE la branche Dokumente/Freigaben d'un départ dans la file sSeriell('state:verwaltung') l.43 (verrou inter-onglets)."
+    ],
+    [
+     45,
+     71,
+     "austrittNachholen : lecture sûre (h3RegisterGeprueft), archive les pièces actives du partant (deletedAt, archiviertGrund mitarbeiter_entfernt) et passe ses urlaubFreigaben offen→entfallen ; sSet state:verwaltung l.55 ; Verlauf dokument_archiviert l.59 et einsatz_freigabe_entfallen l.65."
+    ],
+    [
+     72,
+     83,
+     "austrittDokumenteMelden : boîte FrageHost « Dokumente nicht archiviert » (appelée repository.js:1099 quand le registre n'a pas été lu sûrement pendant mitarbeiterEntfernt) ; « Erneut versuchen » relance l'archivage, tout échec ramène la boîte ; « Später » = rien ne repart (aucune relance planifiée)."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "verwaltung.austrittDokumenteNachholen",
+   "titre_de": "Dokumente des ausgetretenen Mitarbeiters nachträglich archivieren",
+   "appels": [
+    "src/modules/verwaltung/austrittDokumente.js:43",
+    "src/modules/verwaltung/austrittDokumente.js:55",
+    "src/modules/verwaltung/austrittDokumente.js:79"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (maDokumente.deletedAt + archiviertGrund, urlaubFreigaben offen→entfallen)"
+    }
+   ],
+   "ecran": "Boîte FrageHost « Dokumente nicht archiviert » (src/modules/verwaltung/austrittDokumente.js:77), ouverte depuis le départ StammdatenSchirm (src/modules/stammdaten/StammdatenSchirm.jsx:528 → repository.js:1099)",
+   "bouton": "Erneut versuchen",
+   "declencheur": "événement:mitarbeiterEntfernt avec registre state:verwaltung illisible (src/modules/verwaltung/repository.js:1099), puis clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 (domaine verwaltung : master, chefin, verwaltung — porte serveur de state:verwaltung) ; aucune garde locale dans la boîte (src/modules/verwaltung/austrittDokumente.js:75)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/austrittDokumente.js:59",
+     "quoi": "verwaltung/dokument_archiviert (grund Mitarbeiter entfernt)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/austrittDokumente.js:65",
+     "quoi": "verwaltung/einsatz_freigabe_entfallen",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/austrittDokumente.js:78",
+     "quoi": "aucune cloche persistante : seule une boîte modale ; « Später » ne laisse aucune trace ni rappel",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le geste est fait par l'acteur du départ (profil qui retire la fiche dans les Stammdaten) ; il n'écrit pourtant que state:verwaltung, d'où le profil verwaltung. Si l'acteur n'a pas le droit verwaltung, l'écriture est refusée côté serveur et la boîte revient en boucle."
+  }
+ ],
+ "ablaeufe": [],
+ "techniques": [
+  {
+   "id": "verwaltung.ablaufDrosselLocal",
+   "titre_de": "Drossel der Ablauf-Glockenpasse (localStorage)",
+   "appels": [
+    "src/modules/verwaltung/ablaufBestand.js:90",
+    "src/modules/verwaltung/ablaufBestand.js:98"
+   ],
+   "raison": "clé josan_ablauf_drossel : mémoire de confort de la passe d'échéance (8 dernières signatures) ; removeItem seulement pour les bancs ; jamais une condition métier."
+  }
+ ],
+ "nonEcritures": [],
+ "doutes": [],
+ "bugs": [],
+ "manques": [
+  {
+   "ort": "src/modules/verwaltung/BefaehigungFelder.jsx:40",
+   "raison": "nachweisUebernehmen(q) écrit dokumentTypSpeichern + dokumentSpeichern (nachweisUebernahme.js:27,30) — appel non vu par le grep (nom de fonction sans verbe connu)."
+  }
+ ],
+ "regler_ohne_wirkung": [],
+ "schutz": []
+}

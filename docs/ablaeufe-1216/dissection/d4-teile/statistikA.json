@@ -1,0 +1,129 @@
+{
+ "lot": "statistikA",
+ "fichiers": {
+  "src/modules/statistik/alarmGlocken.js": {
+   "lignes": 108,
+   "tranches": [
+    [
+     1,
+     66,
+     "Envoi groupé des alarmes du Cockpit : alarmGlockenSenden (l.58) compare la signature JSON au dernier lot de l'onglet et appelle repo.sendeAlle(liste) en tâche de fond (l.64), sans attendre ni retenter ; le balai alarmGlockenRaeumen (l.46) appelle repo.raeumeAuf (préfixe stat-alarm:, 6 types) seulement sous la clé statistik:alarm_glocken_raeumen_1121 et après 10 s de calme (ALARM_RUHE_MS)."
+    ],
+    [
+     67,
+     108,
+     "alarmGlockenVormerken (l.78) retient le lot sans parler au serveur et calcule le soll sûr (lu, ≤ 12 alarmes) ; alarmGlockenGeste (l.89) envoie au premier geste pointerdown/keydown dans le cockpit ; alarmLotWennGelesen (l.104) rend [] tant que décisions ou règles ne sont pas lues. Aucune écriture métier : c'est le mécanisme d'émission des cloches d'alarme (le jumeau n'a donc qu'un déclencheur humain : un geste dans l'écran)."
+    ]
+   ]
+  },
+  "src/modules/statistik/befundGlockeZiel.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Fonction pure befundGlockeZiel(rolle, baustelle) : lit ansichtenVon(rolle) (roles.js) et rend {view:'defizit', baustelle} si le profil a « defizit » au menu, sinon {view:'todos'} ; aucune écriture, sert de cible à toutes les cloches des Befunde."
+    ]
+   ]
+  },
+  "src/modules/statistik/befundRueckwege.js": {
+   "lignes": 86,
+   "tranches": [
+    [
+     1,
+     53,
+     "Table ARTEN des trois gestes inverses (zuruecknehmen, wiedereroeffnen, trennen) avec libellés allemands et appel du repository ; rueckwegeFuer(b) rend les boutons permis selon le statut (zurückgenommen exclut Zurücknehmen ; Wiedereröffnen seulement si abgeschlossen/zurückgenommen ; Trennen seulement si aufgabeId)."
+    ],
+    [
+     54,
+     86,
+     "rueckwegAusfuehren (l.57) ouvre frage() avec motif obligatoire et, après « oui », appelle a.tun(repo,{id,grund,akteur}) via ruf (l.70) → befundRepository.befundZuruecknehmen/befundWiedereroeffnen/aufgabeTrennen ; befundMonateZu (l.78) lit state:abschluss une fois (repo.list) pour savoir quels mois sont clos — lecture seule."
+    ]
+   ]
+  },
+  "src/modules/statistik/befunde.js": {
+   "lignes": 370,
+   "tranches": [
+    [
+     1,
+     109,
+     "En-tête de doctrine puis outillage : melde() met notificationsRepository.sende en file de fond (l.69, délai 4 s), zieheZurueck() retire la cloche statistik-befund:<id> sous glocke:erledigt_raeumt (l.71) ; monatsTor (l.77) refuse les mois clos sauf sous statistik.befund_nach_abschluss ; befundAbschlussEmpfaenger (l.99) ajoute le porteur sous statistik:befund_abschluss_besitzer_1130."
+    ],
+    [
+     110,
+     186,
+     "befundAnlegen (l.127) : verrou du mois, ursacheArt recalculée à la porte, befundFehler (5 obligations), anti double-clic, puis sSet(state:statistik_befunde) l.172, logEreignis befund_angelegt l.173 et cloche statistik_befund au porteur dispo:<besitzerRolle> l.178 (wichtig si cause bestätigt)."
+    ],
+    [
+     187,
+     280,
+     "befundZuruecknehmen (l.190, sSet l.201, Verlauf befund_zurueckgenommen, retrait + cloche l.205), befundAbschliessen (l.217, exige nachherWert mesurable via abschlussBild, sSet l.237, cloche aux STATISTIK_ALARM_EMPFAENGER l.245), befundWiedereroeffnen (l.256, sSet l.268, cloche l.272) — tous à motif obligatoire."
+    ],
+    [
+     281,
+     370,
+     "aufgabeVerknuepfen (l.284) crée la tâche par koordinationRepository.todoSpeichern (l.301, clientRequestId befund:<id>) puis sSet l.314, Verlauf et cloche wichtig au porteur (l.319) ; aufgabeTrennen (l.329, sSet l.342, cloche l.346) ; le repository sérialisé est gardé par torWache('kosten') l.369."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/BefundRueckwege.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Composant des trois boutons inverses d'un Befund : masqué si !darfSchreiben('kosten') (l.16), grisé si mois clos ou statut du mois non lu (l.19-26) ; le clic appelle rueckwegAusfuehren (l.28) qui écrit par befundRepository ; aucune écriture directe ici."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/DatevEinstellungen.jsx": {
+   "lignes": 74,
+   "tranches": [
+    [
+     1,
+     40,
+     "Brouillon local des réglages DATEV (Berater, Mandant, WJ-Beginn, Sachkontenlänge, SKR, comptes par catégorie) ; « Vorschlag » remplit les comptes vides par skrVorschlag sans écrire ; speichern (l.35) appelle statistikRepository.datevEinstellungenSetzen (l.37) → sSet state:statistik.einstellungen.datev + Verlauf datev_einstellungen_gesetzt (repository.js:996)."
+    ],
+    [
+     41,
+     74,
+     "Rendu du panneau <details> : champs désactivés si !darf (darf = darfSchreiben('kosten') passé par StatistikBereich.jsx:1273), liste des champs manquants (datevKopfFehlt) et boutons « Vorschlag … für leere Kategorien » / « Speichern » affichés seulement si darf ; aucun signal émis."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/KundenAuswertung.jsx": {
+   "lignes": 78,
+   "tranches": [
+    [
+     1,
+     40,
+     "Section « Rentabilität je Kunde » : state local du filtre client, agrégation par rentabilitaetJeKunde(zeilen) (logic.js) ; aucune écriture, choix du filtre en mémoire seulement."
+    ],
+    [
+     41,
+     78,
+     "Tableau par client (Erlös, Lohn masqué en LOHN_NICHT_SICHTBAR si lohnUnbekannt, Kraftstoff, Material, Unterkunft, Pauschal-Umlage, Gewinn, Marge) et liste des Baustellen du filtre ; affichage pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/statistik/components/statistikZieleStil.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Injecte la feuille statistikZiele.css dans <head> via stilEinsetzen au chargement du morceau ; aucun effet métier, aucune écriture de données."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "ablaeufe": [],
+ "techniques": [],
+ "nonEcritures": [],
+ "doutes": [],
+ "bugs": [],
+ "manques": [],
+ "regler_ohne_wirkung": [],
+ "schutz": []
+}

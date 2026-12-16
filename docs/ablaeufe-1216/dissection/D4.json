@@ -1,0 +1,126 @@
+{
+ "meta": {
+  "dissection": "D4",
+  "stand": "2026-12-16",
+  "reprise": "DISSECTION-4bis",
+  "perimetre": "src/modules/{verwaltung, statistik, notifications, chat, datencenter, dateien, antraege, smart, audit, todo, verlauf, stammdaten, arbeitsunfall, anforderungen, pflichten, papierkorb, postfachDomaenen, zeitbefund, zeitMeldung, rechte, konto, mitteilungen, assistent, rueckgaengig, suche, navigation, pwa, tutorial, tutorial-integriert, demo, schale, phasec, abschluss, gemeinsam, kennzahlenSchirm, cockpitMetier} — sans tests, paie exclue et jamais ouverte",
+  "regle_profil": "profil = le profil métier le plus spécifique de la liste standard du droit ; master et chefin en peutAussi sauf s'ils sont seuls (→ chefin).",
+  "regle_ablauf": "un Ablauf = un profil ; la suite d'un autre profil va dans weiter / weiter_extern.",
+  "regle_auto": "pas : automatisch (cité) | automatisierbar (règle : acteur, données, seuil, visible, retour) | Entscheidung (Paie) | Lohn — à disséquer après décision de la Chefin. Niveaux 1–5 = STUFEN src/modules/zwillingRegler/etape7/stand.js:95 ; chemin d'exécution réel par niveau, sinon « Regler ohne Wirkung ».",
+  "consignes": [
+   "docs/ablaeufe-1216/dissection/PROMPT-D4.md",
+   "docs/ablaeufe-1216/dissection/d4-consigne-lecteur.md",
+   "docs/ablaeufe-1216/dissection/d4-consigne-lecteur-2.md"
+  ],
+  "alt_von_lesern": {}
+ },
+ "gestes": [],
+ "ablaeufe": [],
+ "techniques": [
+  {
+   "id": "verwaltung.ablaufDrosselLocal",
+   "titre_de": "Drossel der Ablauf-Glockenpasse (localStorage)",
+   "appels": [
+    "src/modules/verwaltung/ablaufBestand.js:90",
+    "src/modules/verwaltung/ablaufBestand.js:98"
+   ],
+   "raison": "clé josan_ablauf_drossel : mémoire de confort de la passe d'échéance (8 dernières signatures) ; removeItem seulement pour les bancs ; jamais une condition métier.",
+   "lot": "verwaltungA"
+  },
+  {
+   "id": "todo.filterMerken",
+   "titre_de": "Aufgabenfilter merken",
+   "appels": [
+    "src/modules/todo/aufgabe.js:535",
+    "src/modules/todo/aufgabe.js:539"
+   ],
+   "raison": "préférence d'affichage locale (localStorage app:aufgabenfilter), aucune donnée métier",
+   "lot": "todoVerlauf"
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/verwaltung/medizinUrteil.js:165"
+   ],
+   "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur",
+   "lot": "verwaltungB"
+  },
+  {
+   "appels": [
+    "src/modules/verwaltung/medizinUrteil.js:103",
+    "src/modules/verwaltung/medizinUrteil.js:173",
+    "src/modules/verwaltung/medizinUrteil.js:187",
+    "src/modules/verwaltung/medizinUrteil.js:195",
+    "src/modules/verwaltung/medizinUrteil.js:200"
+   ],
+   "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture",
+   "lot": "verwaltungB"
+  },
+  {
+   "appels": [
+    "src/modules/gemeinsam/BildZuschnitt.jsx:74"
+   ],
+   "raison": "zeiger.delete(e.pointerId) : Map.delete en mémoire (pointeurs du pincement), aucune écriture.",
+   "lot": "stammGemeinsam"
+  }
+ ],
+ "doutes": [
+  "[datencenter] kennzahlenSchirm et cockpitMetier sont en lecture seule (aucun geste) : rien à disséquer en Ablauf, seulement des écrans de lecture derrière deux interrupteurs AUS."
+ ],
+ "bugs": [
+  "[datencenter] src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx:63 : matrixRoh toujours null → la matrice des responsabilités affiche toujours « nicht benannt » partout ; aucun lecteur de la matrice réelle n'est branché."
+ ],
+ "manques": [
+  {
+   "ort": "src/modules/verwaltung/BefaehigungFelder.jsx:40",
+   "raison": "nachweisUebernehmen(q) écrit dokumentTypSpeichern + dokumentSpeichern (nachweisUebernahme.js:27,30) — appel non vu par le grep (nom de fonction sans verbe connu).",
+   "lot": "verwaltungA"
+  }
+ ],
+ "regler_ohne_wirkung": [],
+ "schutz": [],
+ "alt_katalog": [],
+ "zaehlung": {
+  "fichiers": 707,
+  "lignes": 3989,
+  "paie_exclue": 7,
+  "inventaire_grep": 903,
+  "gestes": 0,
+  "ablaeufe": 0,
+  "pas": 0,
+  "automatisch": 0,
+  "automatisierbar": 0,
+  "paie": 0,
+  "regler_ohne_wirkung_eintraege": 0,
+  "regler_ohne_wirkung_stufen": 0,
+  "ablaeufe_ohne_weiter_ohne_endsignal": 0,
+  "trous": 0,
+  "alt_ersetzt": 0,
+  "alt_identisch": 0,
+  "alt_veraltet": 0,
+  "profile": {},
+  "fautes_par_lot": {
+   "verwaltungA": 106,
+   "verwaltungB": 180,
+   "statistikA": 57,
+   "statistikB": 45,
+   "notifications": 157,
+   "chat": 144,
+   "zeitbefund": 92,
+   "datencenter": 97,
+   "dateien": 85,
+   "antraege": 109,
+   "smartAudit": 117,
+   "assistent": 74,
+   "todoVerlauf": 65,
+   "stammGemeinsam": 92,
+   "schale": 138
+  }
+ },
+ "lecture": {
+  "registre": "docs/ablaeufe-1216/dissection/registre-lecture-d4.json",
+  "perimetre": "docs/ablaeufe-1216/dissection/perimetre-d4.txt",
+  "controle": "node scripts/lecture/registre-pruefen.mjs docs/ablaeufe-1216/dissection/registre-lecture-d4.json $(cat docs/ablaeufe-1216/dissection/perimetre-d4.txt)"
+ }
+}

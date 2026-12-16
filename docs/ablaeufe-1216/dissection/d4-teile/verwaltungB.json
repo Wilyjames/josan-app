@@ -1,0 +1,101 @@
+{
+ "lot": "verwaltungB",
+ "fichiers": {
+  "src/modules/verwaltung/medizinOriginal.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "AV-08 : WeakMap ORIGINAL qui relie un type masqué à son original ; entmaskiert(typ) rend le vrai nom avant écriture si la clé verwaltung:medizin_name_bewahren est « an » (l.19-22, lecteur schalterAn). Logique pure, aucune écriture ; consommé par le chemin dokumentTypSpeichern."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/medizinSicht.js": {
+   "lignes": 180,
+   "tranches": [
+    [
+     1,
+     63,
+     "liestGesundheit(drole) = hatRecht('personal.gesundheit_lesen', repli master/chefin/verwaltung l.42) ; typenMaskiert remplace le nom des types médicaux ou de catégorie inconnue par « Pflichtuntersuchung » et garde l'original (merkeOriginal) ; cache WeakMap. Aucune écriture."
+    ],
+    [
+     64,
+     180,
+     "dokumenteMaskiert retire notiz, fname, pruefung.notiz/wer des pièces médicales (clé de cache = dokumente+typen, correctif l.127-158) ; medizinSicht applique le masque des noms toujours, celui des pièces seulement si personal:medizin_dokument_maske est « an » (l.164). Lecture d'écran seulement, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/medizinUrteil.js": {
+   "lignes": 281,
+   "tranches": [
+    [
+     1,
+     110,
+     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures."
+    ],
+    [
+     111,
+     224,
+     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition)."
+    ],
+    [
+     225,
+     281,
+     "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/medizinmaske.js": {
+   "lignes": 128,
+   "tranches": [
+    [
+     1,
+     71,
+     "QM1 : MEDIZIN_MASKE_TEXT « Pflichtuntersuchung » ; grundKategorie retrouve la catégorie d'un motif de blocage par document puis type, null si la chaîne casse. Aucune écriture."
+    ],
+    [
+     72,
+     128,
+     "grundMaskiert/sperrGruendeMaskiert masquent le nom et retirent dokumentId pour catégorie médicale, absente ou inconnue ; MEDIZIN_MASKE_FUER = ['qm'] (l.124) : liste de lecture, pas un droit. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/meldungen.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "medizinischZugriffMeldung : texte d'écran après medizinischOeffnen (« Zugriff protokolliert (DSGVO) » + « Datei nicht gefunden » / « keine Datei hinterlegt »), ton warn si le fichier manque. Pure présentation, aucune écriture."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "ablaeufe": [],
+ "techniques": [],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/verwaltung/medizinUrteil.js:165"
+   ],
+   "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur"
+  },
+  {
+   "appels": [
+    "src/modules/verwaltung/medizinUrteil.js:103",
+    "src/modules/verwaltung/medizinUrteil.js:173",
+    "src/modules/verwaltung/medizinUrteil.js:187",
+    "src/modules/verwaltung/medizinUrteil.js:195",
+    "src/modules/verwaltung/medizinUrteil.js:200"
+   ],
+   "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture"
+  }
+ ],
+ "doutes": [],
+ "bugs": [],
+ "manques": [],
+ "regler_ohne_wirkung": [],
+ "schutz": []
+}

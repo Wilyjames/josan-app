@@ -1,0 +1,158 @@
+{
+ "lot": "datencenter",
+ "fichiers": {
+  "src/modules/cockpitMetier/CockpitMetier.jsx": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     58,
+     "Vue pure CockpitMetierAnsicht : tuiles KPI (data-kennzahl) cliquables vers onGehZu({view:k.ziel}) et liste des 8 premières tâches dues (clic → view « todos ») ; aucune écriture, navigation seule."
+    ],
+    [
+     59,
+     75,
+     "CockpitMetierInnen lit useMeineTodos et metierKennzahlen(drole, welt) ; tâches non lues → null (« nicht geladen »). Point d'entrée gardé par istMetier(drole) et l'interrupteur cockpit:metier ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/cockpitMetier/logik.js": {
+   "lignes": 100,
+   "tranches": [
+    [
+     1,
+     61,
+     "Table METIER_KENNZAHLEN : pour lohn, verwaltung, lnb, material la liste des règles de la file entscheidungen (ex. nachweis_laeuft_ab, dokument_auffaelligkeit) et leur libellé ; pur, aucune écriture."
+    ],
+    [
+     62,
+     100,
+     "metierKennzahlen rejoue entscheidungenFuer sur un monde vide pour savoir quelles règles le profil atteint, puis somme les anzahl hors vorStichtag ; source muette → null. faelligeAufgaben filtre meineTodos par aufgabenZonen().heute ; pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/cockpitMetier/schalter.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Seul lecteur de l'interrupteur read_from « cockpit:metier » via schalterAn (backendFlag) ; `an` forcé pour les bancs ; panne → false. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     55,
+     "KennzahlenAnsicht : tuiles des mesures auditKennzahlen (médiane, moyenne, pire, population) et tableau des responsabilités par processus avec les droits d'écriture du jour ; lecture seule."
+    ],
+    [
+     56,
+     73,
+     "KennzahlenInnen lit useAbweichungenWelt (registre NK) et construit la page ; point d'entrée gardé par darfKennzahlenSchirm (istAdmin) et l'interrupteur audit:kennzahlen_schirm ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/kennzahlenSchirm/logik.js": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     36,
+     "darfKennzahlenSchirm = istAdmin(drole) (sonder.vollzugriff, master+chefin) ; nkFuerKennzahlen aplatit wirksamkeit.am/wirksam pour auditKennzahlen ; pur."
+    ],
+    [
+     37,
+     77,
+     "messungZeile met une mesure en ligne (anzahl ou median) ; kennzahlenSeite appelle auditKennzahlen, zustaendigkeitLesen/Luecken et prozessRechte ; aucune écriture, matrixRoh toujours null depuis l'écran."
+    ]
+   ]
+  },
+  "src/modules/kennzahlenSchirm/schalter.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Seul lecteur de l'interrupteur audit:kennzahlen_schirm (schalterAn, défaut AUS) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/datencenter/repository.js": {
+   "lignes": 368,
+   "tranches": [
+    [
+     1,
+     92,
+     "En-tête : le centre agrège en lecture les sidecars ; darfDatencenter = darfSchreiben(\"dateien\") avec appelant muet qui passe ; spure() écrit une ligne Verlauf (logEreignis domaine datencenter, aktion dokument_in_papierkorb / wiederhergestellt / geaendert / zugeordnet / zuruecksetzung) par pièce changée de la couche document."
+    ],
+    [
+     93,
+     150,
+     "einstellungen() lit state:datencenter ; einstellungenSpeichern fusionne le patch, n'écrit rien si identique, sinon sSet(state:datencenter) l.114 + invalidate + spure si patch.dokumente. dokumentSetzen (l.135) : garde darfDatencenter, herkunftFelder(akteur), retire l'entrée vide, puis einstellungenSpeichern({dokumente}) l.149."
+    ],
+    [
+     151,
+     256,
+     "quellen() : lit en parallèle 16 sources (state:ln, fuelreq, fuhrpark, verwaltung.uebersicht, antraege, qualis, lohn, baustellenfotos, rechnungzuordnung, app:stammdaten, anschlaege, koordination, lohnExportRepository.liste, dateienRepository.archivList l.219, dokumentationen, state:dokumente) via quellenLauf ; lecture seule, rend _stand.fehlendeQuellen."
+    ],
+    [
+     257,
+     290,
+     "bearbStatusSetzen délègue à dateienRepository.statusSetzen(dokId,status,akteur,drole,notiz) l.286 (écriture state:dateien_status, garde dateien côté domaine) ; bearbStatusList = lecture."
+    ],
+    [
+     291,
+     368,
+     "unterlageAnfordern : exige un porteur (herkunft.view stamm), garde darfDatencenter, relit la cloche existante (meldungenVomTyp) pour ne pas doubler, puis notificationsRepository.sende l.348 (an ma:<id>, typ unterlage_angefordert, wichtig, ziel profil) et Verlauf dateien/unterlage_angefordert l.351. Export seriellesRepository(state:datencenter, torWache(\"dateien\"))."
+    ]
+   ]
+  },
+  "src/modules/datencenter/registerRepository.js": {
+   "lignes": 592,
+   "tranches": [
+    [
+     1,
+     98,
+     "En-tête registre des documents : deux clés state:dokumentregister (fiches) et state:dokumentregister_zeiger, une file par clé, identités calculées ; lecteurs liesFichen/liesZeiger, setzeFiche/setzeZeiger purs."
+    ],
+    [
+     99,
+     200,
+     "Cloches : vorschlagGlocke (sende l.138, an dispo:verwaltung, typ dokumentregister_vorschlag, id déterministe), vorschlagGlockeZurueck (zurueckziehen l.150), zeigerGlocke (retire le contraire l.169 puis sende l.171 typ dokumentregister_zeiger, wichtig, seulement si bestaetigt) ; saatSpur = une ligne Verlauf dokumentregister_saat par passage."
+    ],
+    [
+     200,
+     331,
+     "Fiches : ablegen (sSet REGISTER_KEY l.247 + Verlauf angelegt/ergaenzt, no-op si inchangé), ficheZuruecknehmen (motif obligatoire, refus si un Zeiger existe, sSet l.283 avec entfernen), ablegenViele (une écriture l.326 si la liste change, saatSpur)."
+    ],
+    [
+     332,
+     470,
+     "Zeiger : zeigerSetzen (refus rôle/nature/fiche absente, sSet l.377, Verlauf, cloche vorschlag si non confirmé), zeigerSchliessen (sSet l.404, Verlauf geschlossen, retire la question, cloche zeiger si confirmé), zeigerWiederOeffnen (motif obligatoire, sSet l.438, cloche geoeffnet, repose la question si non confirmé)."
+    ],
+    [
+     471,
+     592,
+     "vorschlagBestaetigen (sSet l.484, Verlauf bestaetigt, retire la question), vorschlagVerwerfen = zeigerSchliessen avec motif obligatoire ; zeigerSetzenViele (sSet l.531) ; deux seriellesRepository gardés torWache(\"dateien\") ; stand() lecture ; façade registerRepository."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "ablaeufe": [],
+ "techniques": [],
+ "nonEcritures": [],
+ "doutes": [
+  "kennzahlenSchirm et cockpitMetier sont en lecture seule (aucun geste) : rien à disséquer en Ablauf, seulement des écrans de lecture derrière deux interrupteurs AUS."
+ ],
+ "bugs": [
+  "src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx:63 : matrixRoh toujours null → la matrice des responsabilités affiche toujours « nicht benannt » partout ; aucun lecteur de la matrice réelle n'est branché."
+ ],
+ "manques": [],
+ "regler_ohne_wirkung": [],
+ "schutz": []
+}

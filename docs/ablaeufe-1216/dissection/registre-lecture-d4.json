@@ -1,0 +1,509 @@
+{
+ "fichiers": {
+  "src/modules/verwaltung/BefaehigungFelder.jsx": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     28,
+     "FuehrerscheinFelder : champs du permis (numéro, classe B…CE, voiture privée) dans le formulaire d'une pièce Führerschein ; setForm local seulement, aucune écriture."
+    ],
+    [
+     29,
+     55,
+     "EingereichteNachweise : liste les qualis déposées par le MA (maId, sans ausDokument, non supprimées) ; bouton « übernehmen » l.50 → nachweisUebernehmen(q) l.40 (nachweisUebernahme.js:27/30 : verwaltungRepository.dokumentTypSpeichern + dokumentSpeichern) puis invalidation du cache ['verwaltung'] ; bouton masqué si gesperrt (wacheFehler). Écriture absente du grep (manque)."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/ablaufBestand.js": {
+   "lignes": 155,
+   "tranches": [
+    [
+     1,
+     48,
+     "ablaufBestandLesen : UNE lecture notificationsRepository.meldungenVomTyp(['dokument_ablauf']) filtrée dok-ablauf:* ; répartit les ids déjà posés entre le bureau (dispo/verwaltung) et chaque porteur via wirdGeliefert. Lecture seule."
+    ],
+    [
+     49,
+     99,
+     "Signature FNV-1a de l'échéancier + dates des pièces ; drossel par compte+jour+signature, mémoire `gemerkt` + localStorage josan_ablauf_drossel (setItem l.90, removeItem l.98 pour bancs) : confort technique, jamais une condition."
+    ],
+    [
+     100,
+     127,
+     "ablaufBootErlaubt : la passe d'échéance au démarrage n'est jouée que par une session dispo dont le profil écrit le domaine `meldungen` (roles.js darfSchreiben) ; ablaufEingabeNeu ne relance la passe écran que si la signature (compte, jour, échéancier) change, ou après 60 s si la passe a trébuché."
+    ],
+    [
+     128,
+     155,
+     "ablaufPasseSpielen : appelle melden (dokumentAblaufMelden), une passe trébuchée n'est pas « jouée » (gestolpertAm) → nouvel essai au prochain rafraîchissement ; ABLAUF_LOT_MAX = 200 cloches par paquet sendeAlle. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/ablaufPrioritaet.js": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     55,
+     "AV-23 : sous la clé verwaltung:ablauf_j7_hoch (AUS par défaut), une cloche dokument_ablauf « wichtig » dont le palier (dernier segment de l'id) est ≤ 7 jours passe « hoch » ; ablaufPrioritaetImLot modifie le lot en place (appelé repository.js:2708), ablaufPrioritaetSetzen en copie (sans appelant hors bancs). Pure transformation, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/akteNoetig.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "akteNoetig : sous perf:akte_nur_mit_recht, saute la lecture de la Personalakte quand les droits sont chargés et qu'aucun rôle de l'acteur n'a personal.akte_lesen / personal.select ; tout doute → lire. Lecture seule (appelée repository.js:531)."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/medizinOriginal.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "AV-08 : WeakMap ORIGINAL qui relie un type masqué à son original ; entmaskiert(typ) rend le vrai nom avant écriture si la clé verwaltung:medizin_name_bewahren est « an » (l.19-22, lecteur schalterAn). Logique pure, aucune écriture ; consommé par le chemin dokumentTypSpeichern."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/medizinSicht.js": {
+   "lignes": 180,
+   "tranches": [
+    [
+     1,
+     63,
+     "liestGesundheit(drole) = hatRecht('personal.gesundheit_lesen', repli master/chefin/verwaltung l.42) ; typenMaskiert remplace le nom des types médicaux ou de catégorie inconnue par « Pflichtuntersuchung » et garde l'original (merkeOriginal) ; cache WeakMap. Aucune écriture."
+    ],
+    [
+     64,
+     180,
+     "dokumenteMaskiert retire notiz, fname, pruefung.notiz/wer des pièces médicales (clé de cache = dokumente+typen, correctif l.127-158) ; medizinSicht applique le masque des noms toujours, celui des pièces seulement si personal:medizin_dokument_maske est « an » (l.164). Lecture d'écran seulement, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/medizinUrteil.js": {
+   "lignes": 281,
+   "tranches": [
+    [
+     1,
+     110,
+     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures."
+    ],
+    [
+     111,
+     224,
+     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition)."
+    ],
+    [
+     225,
+     281,
+     "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/medizinmaske.js": {
+   "lignes": 128,
+   "tranches": [
+    [
+     1,
+     71,
+     "QM1 : MEDIZIN_MASKE_TEXT « Pflichtuntersuchung » ; grundKategorie retrouve la catégorie d'un motif de blocage par document puis type, null si la chaîne casse. Aucune écriture."
+    ],
+    [
+     72,
+     128,
+     "grundMaskiert/sperrGruendeMaskiert masquent le nom et retirent dokumentId pour catégorie médicale, absente ou inconnue ; MEDIZIN_MASKE_FUER = ['qm'] (l.124) : liste de lecture, pas un droit. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verwaltung/meldungen.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "medizinischZugriffMeldung : texte d'écran après medizinischOeffnen (« Zugriff protokolliert (DSGVO) » + « Datei nicht gefunden » / « keine Datei hinterlegt »), ton warn si le fichier manque. Pure présentation, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/absageZurueck1124.js": {
+   "lignes": 56,
+   "tranches": [
+    [
+     1,
+     56,
+     "Retrait des cloches d'une Absage supprimée par le MA : absageGlockenIds reconstruit les ids via maMeldungNotifs('absage') (l.40), absageGlockeZurueck attend le verdict de setMsgs puis appelle notificationsRepository.zurueckziehenAlle(ids) (l.53, RPC glocke_zurueckziehen). Interrupteur read_from glocke:absage_zurueckziehen_1124 (l.28-29), AUS = aucun appel. Écriture absente du grep (porte.zurueckziehenAlle)."
+    ]
+   ]
+  },
+  "src/modules/notifications/absender.js": {
+   "lignes": 216,
+   "tranches": [
+    [
+     1,
+     90,
+     "Porte E1 côté client : absender() déduit de verlaufAkteur si la session est Dispo (istProfil) ou MA (l.71-77) ; constantes dispo:/ma:/konto:/ma:*. Aucune écriture."
+    ],
+    [
+     91,
+     216,
+     "zielFehler(n, abs) (l.173-191) : refuse pour un MA le Rundruf ma:*, la forme konto:, une adresse inconnue et une cloche selbst verfasst (mitteilung/anschlag) vers un autre MA ; exception nommée ma_notfall (l.158, l.181). Pure logique, aucune écriture ; la propriété de quelle_id est vérifiée côté serveur (migration 20261031123600)."
+    ]
+   ]
+  },
+  "src/modules/notifications/alter.js": {
+   "lignes": 121,
+   "tranches": [
+    [
+     1,
+     121,
+     "E3 : seuils INFO_ARCHIV_TAGE=30 et KRITISCH_HOCH_TAGE=7 (l.50-52) ; istArchivreif ne range une info qu'une fois lue (l.73), istHochzuholen remonte une kritische sans bestaetigt_am (l.81-85) ; gruppiereMitArchiv (l.113) trie l'affichage. Vue seule, aucune écriture, aucune escalade vers un autre destinataire."
+    ]
+   ]
+  },
+  "src/modules/notifications/ankunft.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Détection pure des arrivées de cloches pour l'animation : clé id|created_at (l.20), neueAnkuenfte ignore la première lecture et les lues (l.29-41), titelMitZahl préfixe le titre d'onglet. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/anrufKontext.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "Contexte React AnrufStammdaten (null pour une session MA) donnant à la cloche les Stammdaten pour le bouton « anrufen ». Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/anrufMa.js": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "Bouton « 📞 anrufen » : anrufZiel lit la clé Symbol ANRUFEN_MA posée seulement sur une ligne lue en table (l.24, l.53) et le numéro dans stammdaten.mitarbeiter (l.55-61) ; ohneAnrufFelder retire anrufen/anrufen_ma d'un payload (l.30-36). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/aufgabeGeloeschtZiel.js": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Cible du clic d'une cloche aufgabe_geloescht : 'ueberwachung' si au menu du destinataire (ansichtenVon, l.21-22), sinon 'todos'. Lecture du menu, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/aufgabeZugewiesenId.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Fabrique l'id stable aufgabe-zugewiesen:<aufgabe>:<service> (l.6-7) pour pouvoir retirer la cloche chez l'ancien porteur. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/cockpitMetier/CockpitMetier.jsx": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     58,
+     "Vue pure CockpitMetierAnsicht : tuiles KPI (data-kennzahl) cliquables vers onGehZu({view:k.ziel}) et liste des 8 premières tâches dues (clic → view « todos ») ; aucune écriture, navigation seule."
+    ],
+    [
+     59,
+     75,
+     "CockpitMetierInnen lit useMeineTodos et metierKennzahlen(drole, welt) ; tâches non lues → null (« nicht geladen »). Point d'entrée gardé par istMetier(drole) et l'interrupteur cockpit:metier ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/cockpitMetier/logik.js": {
+   "lignes": 100,
+   "tranches": [
+    [
+     1,
+     61,
+     "Table METIER_KENNZAHLEN : pour lohn, verwaltung, lnb, material la liste des règles de la file entscheidungen (ex. nachweis_laeuft_ab, dokument_auffaelligkeit) et leur libellé ; pur, aucune écriture."
+    ],
+    [
+     62,
+     100,
+     "metierKennzahlen rejoue entscheidungenFuer sur un monde vide pour savoir quelles règles le profil atteint, puis somme les anzahl hors vorStichtag ; source muette → null. faelligeAufgaben filtre meineTodos par aufgabenZonen().heute ; pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/cockpitMetier/schalter.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Seul lecteur de l'interrupteur read_from « cockpit:metier » via schalterAn (backendFlag) ; `an` forcé pour les bancs ; panne → false. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     55,
+     "KennzahlenAnsicht : tuiles des mesures auditKennzahlen (médiane, moyenne, pire, population) et tableau des responsabilités par processus avec les droits d'écriture du jour ; lecture seule."
+    ],
+    [
+     56,
+     73,
+     "KennzahlenInnen lit useAbweichungenWelt (registre NK) et construit la page ; point d'entrée gardé par darfKennzahlenSchirm (istAdmin) et l'interrupteur audit:kennzahlen_schirm ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/kennzahlenSchirm/logik.js": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     36,
+     "darfKennzahlenSchirm = istAdmin(drole) (sonder.vollzugriff, master+chefin) ; nkFuerKennzahlen aplatit wirksamkeit.am/wirksam pour auditKennzahlen ; pur."
+    ],
+    [
+     37,
+     77,
+     "messungZeile met une mesure en ligne (anzahl ou median) ; kennzahlenSeite appelle auditKennzahlen, zustaendigkeitLesen/Luecken et prozessRechte ; aucune écriture, matrixRoh toujours null depuis l'écran."
+    ]
+   ]
+  },
+  "src/modules/kennzahlenSchirm/schalter.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Seul lecteur de l'interrupteur audit:kennzahlen_schirm (schalterAn, défaut AUS) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/assistent/anker.js": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     87,
+     "Liste figée ASSISTENT_ANKER (ancres data-anker de l'écran Josan : champ, réponse, Aufträge, Rückmeldung, Heute/Dauer, Befehl) et préfixe ASSISTENT_GESTE_ANKER ; pures constantes, aucune écriture, aucune garde de droit."
+    ]
+   ]
+  },
+  "src/modules/assistent/antwortPremium/AntwortBreit.jsx": {
+   "lignes": 124,
+   "tranches": [
+    [
+     1,
+     124,
+     "Sous la clé josan:antwort_breit_1213 (schalterAn l.24-26), réordonne la carte de réponse en tête + deux colonnes (breitOrdnen l.93) et injecte deux feuilles <style> dans document.head (l.53-61, l.75-87) ; écriture DOM d'affichage seulement, aucune donnée métier."
+    ]
+   ]
+  },
+  "src/modules/assistent/antwortPremium/AntwortPremium.jsx": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     85,
+     "Sous josan:antwort_premium_1213 (l.28), remplace la phrase de tête de la réponse par des tuiles KPI (premiumEintrag l.63) et renvoie les gestes avec l'entrée d'origine (l.78-83) ; aucune écriture, simple rendu."
+    ]
+   ]
+  },
+  "src/modules/assistent/antwortPremium/zahlen.js": {
+   "lignes": 144,
+   "tranches": [
+    [
+     1,
+     144,
+     "Parseur pur : découpe la phrase de tête en phrases/morceaux (saetzeTeilen l.25, stueckeTeilen l.44), extrait au plus 4 chiffres en tuiles avec ton gefahr/ok/neutral selon le mot (KRITISCH l.21, zahlLesen l.80) ; aucun import, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/assistent/arbzgRegelung.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Aiguillage unique des avertissements ArbZG : lit planung:arbzg_streng (arbzgRegelungAn l.25) et rend arbzgMap vide ou filtre les règles RUHE/TAG_PLAFOND du Beifahrer quand la clé est AUS (l.32-44) ; lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/assistent/arbzgZelle.js": {
+   "lignes": 100,
+   "tranches": [
+    [
+     1,
+     100,
+     "Pré-contrôle ArbZG d'une cellule du plan AVANT écriture : copie de la semaine (wocheMitZelle l.34), jugement arbzgSchreibPruefung sous josan.arbzg_tor + planung:arbzg_streng (l.63-69), exception par hatRecht(sonder.arbzg_ausnahme) l.72 et règle 4 jours GF l.75 ; arbzgAusnahmeOffen l.91 liste les exceptions à poser. Aucune écriture : la porte T37 écrit."
+    ]
+   ]
+  },
+  "src/modules/assistent/bandVorwarnen.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "bandMitVorwarnen ajoute à la bande Beifahrer les phrases de vorwarnungen dont ziel.view est l'écran regardé, sans doublon, borné à BEIFAHRER_MAX (l.33-49) ; muet si josan.vorwarnen AUS (l.34). Calcul pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/todo/aufgabe.js": {
+   "lignes": 625,
+   "tranches": [
+    [
+     1,
+     170,
+     "Catalogue REF_TABELLEN (sources d'une tâche : berichte, dokumente, ma_dokumente, kraftstoff_anfragen, team_nachrichten…) avec vue/ancre/traegtDateien ; refTabelleInfo rend null hors catalogue ; aufgabeQuelle/aufgabeAnlagen/anlagenVerbot refusent les pièces sur une tâche dont la source porte les siennes. Pure logique, aucune écriture."
+    ],
+    [
+     171,
+     342,
+     "Champs blockGrund/abhaengigVon/nachweis ; aufgabeStatusFehler = juge unique des transitions : état final → seul darfAufgabeWiederoeffnen (GF/Administrator) avec motif ; blockiert exige un motif ; erledigt exige darfAufgabeMelden, geprueft/unzureichend darfAufgabePruefen ; l'exécutant ne signe pas sa propre Endabnahme (melderDerErledigung, rôle sinon personne) sauf poseur=porteur ; dépendance ouverte bloque erledigt. Rôle résolu par verlaufAkteur().drole (l.221). Aucune écriture."
+    ],
+    [
+     343,
+     505,
+     "Rappels : erinnerungsId stable « aufgabe:<id>:erinnerung », erinnerungsFaellige (statuts ouverts, porteur, massgeblicheFrist ≤ aujourd'hui), erinnerungsAdresse valide le profil (istProfil) sinon konto:<besitzerId> sinon null + console.warn ; aufgabenErinnerungen bâtit les cloches typ aufgabe_erinnerung (warn si en retard). Filtres AUFGABE_FILTER, BEFEHLE (zuweisen, starten, blockieren, erledigen, zurueckgeben, pruefen) et WIEDEROEFFNEN_BEFEHL ; befehleFuer/befehlsNutzlast. Aucune écriture."
+    ],
+    [
+     506,
+     625,
+     "filterLesen/filterSchreiben : seule écriture du fichier, localStorage app:aufgabenfilter (l.539) = préférence d'appareil. aufgabenFiltern applique les filtres (istUeberfaellig). zuweisungsNutzlast bâtit le patch d'attribution (titre+description, quelle zugewiesen, efface besitzerId/organisationStatus si l'Abteilung change). fremdeAbteilungGesperrt sous clé todo:fremde_abteilung_sperre (AUS par défaut, l.622)."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/AusgabeRueckgabe.jsx": {
+   "lignes": 184,
+   "tranches": [
+    [
+     1,
+     69,
+     "En-tête (aucune écriture annoncée) puis Ordnungsleiste : KwSchalter, JosanWahl Baustelle (nav.setFilter = état local de navigation), puces Status/Typ ; aucune écriture persistante, seulement le filtre de useModulNavigation."
+    ],
+    [
+     70,
+     184,
+     "StandardZeile/Gruppen/Spalte : rendu des entrées Ausgabe/Rückgabe par Baustelle (ordnung.js) ; e.aktion.onClick vient du module appelant (l'écriture éventuelle est chez lui). MaAnfragen : regroupe anfragen par Baustelle et KW (anfragenNachBaustelleUndKw), état replié local ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/BildZuschnitt.jsx": {
+   "lignes": 117,
+   "tranches": [
+    [
+     1,
+     60,
+     "Fenêtre de recadrage : charge la photo par URL.createObjectURL (révoquée au démontage), état zoom/dx/dy borné par begrenzen ; molette non passive ; aucune écriture serveur."
+    ],
+    [
+     61,
+     117,
+     "Pointeurs dans une Map en mémoire (l.74 zeiger.delete = Map.delete, pas une écriture), clavier, fertig() rend le JPEG via zuschneiden et appelle onFertig une seule fois (garde gesendet) ; l'envoi réel est chez l'appelant (Team/Komm). Rendu en portail dans document.body."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/FehlerZustand.jsx": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "LeerOderFehlerSchalter : lit l'interrupteur ui:fehlerzustand (schalterAn) et le registre leseFehler ; remplace l'état vide par LeseFehlerHinweis quand la lecture est tombée ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/JosanWahl.jsx": {
+   "lignes": 258,
+   "tranches": [
+    [
+     1,
+     135,
+     "Remplaçant du <select> natif : options lues des enfants (optionenVon), mesure de la feuille (blattLage, canvas pour la largeur) ; ref appelant + ref interne ; aucune écriture."
+    ],
+    [
+     136,
+     258,
+     "waehlen() émet onChange({target:{value}}) seulement si la valeur change ; clavier (flèches, Entrée, Échap, première lettre), clic à côté ferme ; feuille en portail. Composant d'affichage : l'écriture éventuelle est dans le onChange de l'appelant."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/LeerZustand.jsx": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "État vide commun (.empty) avec geste proposé optionnel (aktion.onClick de l'appelant) ; délègue à LeerOderFehlerSchalter si quelle/fehler ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/LeereListeOderFehler.jsx": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Même logique que FehlerZustand sous la clé fehler:leere_liste_erneut_laden (lue par schalterAn, standard AUS) ; affiche LeseFehlerHinweis au lieu de l'état vide ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/LinienIcon.jsx": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     80,
+     "Table P de tracés SVG (grille 24, trait 1,8) et composant LinienIcon ; LINIEN_ICONS exporté pour les bancs ; aucune écriture ni droit."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ListenFilter.jsx": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Barre de filtre local d'une liste : lf.setQ (état mémoire de useListenFilter), Échap vide, compte n/m en aria-live ; injecte la feuille de style (stilEinsetzen) ; aucune écriture persistante."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ModulBereiche.jsx": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Cartes des Bereiche d'un module : aktivZeigen ramène la carte active au milieu (scrollLeft), pastille bereichZahl, clic → onWahl(bereichZiel(...)) = navigation ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ModulKopf.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "En-tête de module : sigle KURZ par module, titre, phrase, anneau Kennzahl, boutons aktionen (onClick de l'appelant) ; mode kompakt par attribut ; aucune écriture."
+    ]
+   ]
+  }
+ }
+}

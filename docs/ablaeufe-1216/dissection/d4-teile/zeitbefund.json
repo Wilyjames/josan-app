@@ -1,0 +1,149 @@
+{
+ "lot": "zeitbefund",
+ "fichiers": {
+  "src/modules/zeitbefund/index.js": {
+   "lignes": 74,
+   "tranches": [
+    [
+     1,
+     74,
+     "Surface publique du module : ré-exporte logic.js, adapter.js, einbindung.js (Z4), leser.js (Z3 lecteurs), repository.js (zeitbefundRepository, ALTE_LESER, spiegelNoetig) et la partie calculable de l'écran (zeiterfassung.js). N'exporte pas le .jsx (choix pour ne pas tirer React chez les lecteurs). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/durchfuehrungErwartet.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Garde n°237 : clé zeitbefund:durchfuehrung_erwartet_pflicht_1121 (« an » seul) ; durchfuehrungErwartetFehler(erwartet) rend le texte de refus si la clé est AN et que l'appelant n'a pas fourni le stand vu (erwartet). Pure lecture de la carte des clés, aucune écriture ; utilisée par repository.js:663 avant durchfuehrungSetzen."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/components/MindestGrundFeld.jsx": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Champ « Grund (unter 8 h) » du formulaire Abrechnung (GeduldigesFeld, onCommit remonté au parent) avec rappel MINDEST_OHNE_GRUND importé de lohn/mindestGrund.js (paie, non lu). Présentation seule, aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maIstAnzeige.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Constante MA_IST_NICHT_ERFASST = « noch nicht erfasst » : le mot de la carte MA quand state:ist n'a rien pour la Schicht (au lieu de « wie geplant »). Aucune logique, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/schichtFahrtNachtrag.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Interrupteur zeit:schicht_fahrt_nachtrag (AUS par défaut) lu par schalterKarte : AN = un état de trajet n'est plus une présence (adapter.js) et un Nachtrag d'Abrechnung rejoué n'en pose pas un second (repository.js). Lecture de clé seule."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zeTeamDesktop.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Interrupteur ui:ze_team_desktop : AN ajoute data-zed sur la carte ma-sakra-zeit pour la feuille zeTeamDesktop.css (mise en page desktop). Aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zfMineurs.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Interrupteur zeit:zf_mineurs (ZF-m1 chevauchement d'absences par maId, ZF-m3 pause vérifiée sur le LNW, ZF-m5 Krank repris prévient l'Einsatzleitung). Lecture de clé, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maTagesBoden.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "maTagesBoden(zeilen) : rend Map(ligne → minutes d'Aufstockung 8 h) en appelant mindestJeTag de ../lohn/logic.js (paie, non lu) ; exclut les jours encore ouverts ; un jour décompté par le Lohn-Manager (sp.abrechnung) est final. Calcul pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zf06Leser.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "istSpiegelZeilen(woche) lit ist_zeiten.source_key (select Supabase, lecture). zf06Journal(e) ÉCRIT une entrée Verlauf (logEreignis via ohneWarten, aktion zf06_spiegel_luecke, domaene zeitbefund, ref = clé de case) l.22 — écriture non vue par le grep (journalisation)."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zf06Spiegel.js": {
+   "lignes": 116,
+   "tranches": [
+    [
+     1,
+     60,
+     "Clé zeitbefund:zf06_restrisiken (AUS par défaut, forçable par banc zf06Setzen) ; découpage d'une clé de state:ist en woche/block/tag/pos, même regexp que la migration du miroir 20261027020000_kvs_ist.sql ; QUELLE « state:ist| »."
+    ],
+    [
+     61,
+     116,
+     "spiegelLuecken (pur) nomme chaque case de state:ist sans ligne dans ist_zeiten ; zf06Nachpruefen : clé AN → lit le miroir (leser injecté), journalise chaque trou via journal injecté (zf06Journal), ne refuse jamais rien. Détection d'événement réelle mais sous clé AUS."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zbMaId.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Clé lohn:zb_ma_id_1118 ; zbMaIdFuellen : sous EIN, une entrée de state:zeitbefunde sans maId reçoit le maId de la personne effective de sa cellule (sGet plan:week:<tag>, effektiveZelle de lib/woche.js non lu), sauf entrée d'un autre écrite par une session MA (fremd). l.25 forciert.delete = Map en mémoire (faux positif). Aucune écriture KV propre."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "ablaeufe": [],
+ "techniques": [
+  {
+   "id": "zeitbefund.zf06Journal",
+   "appels": [
+    "src/modules/zeitbefund/zf06Leser.js:22"
+   ],
+   "raison": "journalisation Verlauf d'un trou du miroir ist_zeiten (aktion zf06_spiegel_luecke), sous clé zeitbefund:zf06_restrisiken AUS ; ne refuse rien"
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/zeitbefund/zbMaId.js:25"
+   ],
+   "raison": "forciert.delete : Map en mémoire du banc (zbMaIdSetzen), aucune écriture persistante"
+  }
+ ],
+ "doutes": [],
+ "bugs": [],
+ "manques": [
+  {
+   "ort": "src/modules/zeitbefund/zf06Leser.js:22",
+   "raison": "logEreignis (Verlauf) non vu par le grep"
+  }
+ ],
+ "regler_ohne_wirkung": [],
+ "schutz": []
+}

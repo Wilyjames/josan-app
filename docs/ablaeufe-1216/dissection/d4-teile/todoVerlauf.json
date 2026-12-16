@@ -1,0 +1,49 @@
+{
+ "lot": "todoVerlauf",
+ "fichiers": {
+  "src/modules/todo/aufgabe.js": {
+   "lignes": 625,
+   "tranches": [
+    [
+     1,
+     170,
+     "Catalogue REF_TABELLEN (sources d'une tâche : berichte, dokumente, ma_dokumente, kraftstoff_anfragen, team_nachrichten…) avec vue/ancre/traegtDateien ; refTabelleInfo rend null hors catalogue ; aufgabeQuelle/aufgabeAnlagen/anlagenVerbot refusent les pièces sur une tâche dont la source porte les siennes. Pure logique, aucune écriture."
+    ],
+    [
+     171,
+     342,
+     "Champs blockGrund/abhaengigVon/nachweis ; aufgabeStatusFehler = juge unique des transitions : état final → seul darfAufgabeWiederoeffnen (GF/Administrator) avec motif ; blockiert exige un motif ; erledigt exige darfAufgabeMelden, geprueft/unzureichend darfAufgabePruefen ; l'exécutant ne signe pas sa propre Endabnahme (melderDerErledigung, rôle sinon personne) sauf poseur=porteur ; dépendance ouverte bloque erledigt. Rôle résolu par verlaufAkteur().drole (l.221). Aucune écriture."
+    ],
+    [
+     343,
+     505,
+     "Rappels : erinnerungsId stable « aufgabe:<id>:erinnerung », erinnerungsFaellige (statuts ouverts, porteur, massgeblicheFrist ≤ aujourd'hui), erinnerungsAdresse valide le profil (istProfil) sinon konto:<besitzerId> sinon null + console.warn ; aufgabenErinnerungen bâtit les cloches typ aufgabe_erinnerung (warn si en retard). Filtres AUFGABE_FILTER, BEFEHLE (zuweisen, starten, blockieren, erledigen, zurueckgeben, pruefen) et WIEDEROEFFNEN_BEFEHL ; befehleFuer/befehlsNutzlast. Aucune écriture."
+    ],
+    [
+     506,
+     625,
+     "filterLesen/filterSchreiben : seule écriture du fichier, localStorage app:aufgabenfilter (l.539) = préférence d'appareil. aufgabenFiltern applique les filtres (istUeberfaellig). zuweisungsNutzlast bâtit le patch d'attribution (titre+description, quelle zugewiesen, efface besitzerId/organisationStatus si l'Abteilung change). fremdeAbteilungGesperrt sous clé todo:fremde_abteilung_sperre (AUS par défaut, l.622)."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "ablaeufe": [],
+ "techniques": [
+  {
+   "id": "todo.filterMerken",
+   "titre_de": "Aufgabenfilter merken",
+   "appels": [
+    "src/modules/todo/aufgabe.js:535",
+    "src/modules/todo/aufgabe.js:539"
+   ],
+   "raison": "préférence d'affichage locale (localStorage app:aufgabenfilter), aucune donnée métier"
+  }
+ ],
+ "nonEcritures": [],
+ "doutes": [],
+ "bugs": [],
+ "manques": [],
+ "regler_ohne_wirkung": [],
+ "schutz": []
+}

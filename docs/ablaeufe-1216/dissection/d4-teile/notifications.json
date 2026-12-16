@@ -1,0 +1,249 @@
+{
+ "lot": "notifications",
+ "fichiers": {
+  "src/modules/notifications/absageZurueck1124.js": {
+   "lignes": 56,
+   "tranches": [
+    [
+     1,
+     56,
+     "Retrait des cloches d'une Absage supprimée par le MA : absageGlockenIds reconstruit les ids via maMeldungNotifs('absage') (l.40), absageGlockeZurueck attend le verdict de setMsgs puis appelle notificationsRepository.zurueckziehenAlle(ids) (l.53, RPC glocke_zurueckziehen). Interrupteur read_from glocke:absage_zurueckziehen_1124 (l.28-29), AUS = aucun appel. Écriture absente du grep (porte.zurueckziehenAlle)."
+    ]
+   ]
+  },
+  "src/modules/notifications/absender.js": {
+   "lignes": 216,
+   "tranches": [
+    [
+     1,
+     90,
+     "Porte E1 côté client : absender() déduit de verlaufAkteur si la session est Dispo (istProfil) ou MA (l.71-77) ; constantes dispo:/ma:/konto:/ma:*. Aucune écriture."
+    ],
+    [
+     91,
+     216,
+     "zielFehler(n, abs) (l.173-191) : refuse pour un MA le Rundruf ma:*, la forme konto:, une adresse inconnue et une cloche selbst verfasst (mitteilung/anschlag) vers un autre MA ; exception nommée ma_notfall (l.158, l.181). Pure logique, aucune écriture ; la propriété de quelle_id est vérifiée côté serveur (migration 20261031123600)."
+    ]
+   ]
+  },
+  "src/modules/notifications/alter.js": {
+   "lignes": 121,
+   "tranches": [
+    [
+     1,
+     121,
+     "E3 : seuils INFO_ARCHIV_TAGE=30 et KRITISCH_HOCH_TAGE=7 (l.50-52) ; istArchivreif ne range une info qu'une fois lue (l.73), istHochzuholen remonte une kritische sans bestaetigt_am (l.81-85) ; gruppiereMitArchiv (l.113) trie l'affichage. Vue seule, aucune écriture, aucune escalade vers un autre destinataire."
+    ]
+   ]
+  },
+  "src/modules/notifications/ankunft.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Détection pure des arrivées de cloches pour l'animation : clé id|created_at (l.20), neueAnkuenfte ignore la première lecture et les lues (l.29-41), titelMitZahl préfixe le titre d'onglet. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/anrufKontext.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "Contexte React AnrufStammdaten (null pour une session MA) donnant à la cloche les Stammdaten pour le bouton « anrufen ». Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/anrufMa.js": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "Bouton « 📞 anrufen » : anrufZiel lit la clé Symbol ANRUFEN_MA posée seulement sur une ligne lue en table (l.24, l.53) et le numéro dans stammdaten.mitarbeiter (l.55-61) ; ohneAnrufFelder retire anrufen/anrufen_ma d'un payload (l.30-36). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/aufgabeGeloeschtZiel.js": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Cible du clic d'une cloche aufgabe_geloescht : 'ueberwachung' si au menu du destinataire (ansichtenVon, l.21-22), sinon 'todos'. Lecture du menu, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/aufgabeZugewiesenId.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Fabrique l'id stable aufgabe-zugewiesen:<aufgabe>:<service> (l.6-7) pour pouvoir retirer la cloche chez l'ancien porteur. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/aufraeumen.js": {
+   "lignes": 376,
+   "tranches": [
+    [
+     1,
+     145,
+     "Balayage « Erledigte aufräumen » : PRUEFBARE (antrag, antrag-lohn, beleg-fehlt, schicht-zuweisung, funktionen-bestaetigt, l.32-62) ; zerlege découpe préfixe/refId ; offeneFakten lit sonstigeAntraege.uebersicht, state:antraege (abwesenheitFakten), kraftstoff.leitstand (belegFehlt) et la fiche Stammdaten (garde magasin vide l.134). Lectures seules."
+    ],
+    [
+     146,
+     264,
+     "unerreichbareIds repère les cloches dispo:<drole> sans profil ; aufraeumenFehler (l.189-200) exige un profil Dispo avec darfSchreiben('meldungen') — refus pour un MA ; aufraeumenAusfuehren : retrait unitaire notificationsRepository.zurueckziehen(m.id) l.235 par cloche réglée, puis seconde passe zurueckziehenAlle(ids) l.255 sur les adresses mortes ; compte entfernt/gescheitert/uebersprungen."
+    ],
+    [
+     265,
+     376,
+     "abwesenheitFakten lit state:antraege (Krankmeldung ouverte garde sa cloche) ; PRUEFBARE_1061 sous clé glocke:erledigt_raeumt_1123 (via erledigtRaeumt.js) : offeneFakten1061 lit Aufgaben (koordination), Tankbelege, LN-Klärungen, Lohn-Klärungen (import dynamique ../lohn/klaerung.js l.357 — lecture paie non suivie), Unterkunft, Statistik-Befunde ; familieOhneId1061 juge les vieilles cloches par famille. Aucune écriture dans cette tranche."
+    ]
+   ]
+  },
+  "src/modules/notifications/components/NotificationBell.jsx": {
+   "lignes": 332,
+   "tranches": [
+    [
+     1,
+     108,
+     "Cloche unifiée Dispo/MA : darfAufraeumen (l.40-41) = profil Dispo + darfSchreiben('meldungen') ; useNotifications fournit les portes d'écriture ; quittiert=false en vue empruntée ou Postfach étranger (l.60) ; animation d'arrivée (neueAnkuenfte), titre d'onglet et setAppBadge (l.97-105) — affichage navigateur, pas d'écriture métier."
+    ],
+    [
+     109,
+     174,
+     "Fermeture du panneau, lecture du lien profond ?notif= et replaceState (l.138-144) ; oeffne(n) marque lu (markGelesen l.147) puis navigue via onOpen ; telefonAufraeumen(list) (l.155) ferme les notifications système déjà lues ; ouverture automatique de l'avis désigné par le push (l.161-168)."
+    ],
+    [
+     175,
+     262,
+     "handleAktion : nav marque lu et navigue ; einmal() verrouille un geste par cloche ; schreibe : pour schicht_zuweisung/aenderung appelle gruppeEntscheiden → onEntscheidung de l'hôte (vraie Bestätigung) l.190-194, puis bestaetigen/ablehnen(grund)/erinnern(stunden) l.195-202 ; antworten (relais assistant) : sende(antwort) l.224 + zurueckziehen(n.id) l.225 + relaisBeantworten ; korrigieren (ungelesen/quittung/ablehnungGrund) et lesemarkierungZurueck avec motif obligatoire."
+    ],
+    [
+     263,
+     332,
+     "Rendu : bouton cloche (refresh + glockeVollFaellig), carte d'arrivée 9 s, panneau avec PostfachWahl, PushErreichbarkeit (Dispo seule), contexte AnrufStammdaten (null pour MA) et NotificationCenter ; onAufgeraeumt seulement si quittiert && darfAufraeumen(who) (l.325). Aucune écriture directe."
+    ]
+   ]
+  },
+  "src/modules/notifications/components/NotificationCenter.jsx": {
+   "lignes": 554,
+   "tranches": [
+    [
+     1,
+     135,
+     "alsMeldung projette une cloche en fait §11 ; Ruecknahme (l.71-134) : boutons « Als ungelesen markieren », « Quittung zurücknehmen » (avec frage gefahr) et « Grund der Ablehnung korrigieren », motif Pflicht, montés seulement si onKorrigieren existe (pas en vue empruntée). Les écritures passent par onKorrigieren de la cloche."
+    ],
+    [
+     136,
+     330,
+     "KontaktOeffnen (ouvre le fil, pas d'écriture), AnrufMelder (lien tel:), Anhaenge lit file:<id> au clic (getFile, lecture) ; Eintrag : ligne de cloche, actions de aktionenFuer (bestaetigen/ablehnen avec champ motif, snooze 3 h et 24 h) envoyées à onAktion ; indication E3 hochgeholt. Aucune écriture directe."
+    ],
+    [
+     331,
+     474,
+     "Gruppe (regroupement §11.1) ; NotificationCenter : filtre période, ergaenzeOffene, gruppiereMitArchiv, Bündel N3 ; bouton « Alle als gelesen markieren » (onAlleGelesen), « Alle-gelesen zurücknehmen », bouton 🧹 « Erledigte aufräumen » (l.434-469) : frage gefahr puis aufraeumenAusfuehren(list) l.453, toast du résultat, onAufgeraeumt → refresh."
+    ],
+    [
+     475,
+     554,
+     "Rendu des sections : squelette de chargement, LeseFehlerHinweis si la liste n'a pas été lue, « Als Nächstes » (naechsteAktion), Zu erledigen groupé ou non, Infos paginées par 20, Archiv repliable (E3). Affichage seul, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/components/NotifyAbweisung.jsx": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Sentinelle sans rendu : écoute l'événement window NOTIFY_ABGEWIESEN (notifyForm.js) et affiche un toast « Push nicht zugestellt » avec motif/HTTP. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/components/PushAufsHandy.jsx": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Carte QR « aufs Handy holen » sur PC sans téléphone abonné : lit pushAbdeckungLesen (RPC push_abdeckung), tagFrei/tagBelegen('qr') (localStorage, einladungRhythmus) ; bouton « Später » → handyRuheMerken (localStorage, 7 jours). Préférences d'affichage locales seulement."
+    ]
+   ]
+  },
+  "src/modules/notifications/components/PushEinladung.jsx": {
+   "lignes": 195,
+   "tranches": [
+    [
+     1,
+     108,
+     "Décisions pures de l'invite push : einladungRuht (localStorage), einladungZeigen (status inaktiv), qrHatVorrang, einladungArt/einladungEntscheid (attente serveur sur PC, iPhone sans installation), umgebungLesen, blockiertHilfe et VerweigertZeile. Aucune écriture hors lecture localStorage."
+    ],
+    [
+     109,
+     195,
+     "Composant PushEinladung : getPushStatus + pushAbdeckungLesen ; zuruecksetzen si aktiv ; einladungMerken/tagBelegen/verweigertMerken (localStorage) ; spaeterGeste écrit localStorage ruheKey l.144 (fenêtre Team) ou spaeterMerken ; bouton « Benachrichtigungen aktivieren » → subscribeToPush() l.168 (abonnement serveur push_geraet_eintragen)."
+    ]
+   ]
+  },
+  "src/modules/notifications/components/PushErreichbarkeit.jsx": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Ligne « 📵 N Mitarbeiter ohne verbundenes Handy » dans la cloche Dispo : useQuery sur erreichbarkeitLesen (RPC push_erreichbarkeit, lecture), sépare sans appareil / sans compte. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/notifications/components/PushOptIn.jsx": {
+   "lignes": 155,
+   "tranches": [
+    [
+     1,
+     107,
+     "Carte opt-in du profil : getPushStatus ; aktivieren → subscribeToPush (l.42), deaktivieren → unsubscribeFromPush (l.53), testen → pushProbeSenden (l.64, RPC push_probe_anfordern) ; messages par état (verweigert, kein_schluessel, nicht_bereit)."
+    ],
+    [
+     108,
+     155,
+     "PushAbdeckungZeile (chiffres de couverture pour config.write, lecture RPC push_abdeckung) ; NichtStoerenZeile : nichtStoerenLesen puis case à cocher → nichtStoerenSetzen(!an) l.137 (RPC nicht_stoeren_setzen), visible seulement si moeglich (compte lié à une fiche MA)."
+    ]
+   ]
+  },
+  "src/modules/notifications/components/glockeBuendel1213.jsx": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Ligne-paquet N3 (clé n3:q2_reste_1213) : en-tête repliable (titre, nombre, jour, non lus, Frist), déplié rend chaque membre par Zeile=Eintrag avec ses gestes. N'écrit rien lui-même."
+    ]
+   ]
+  },
+  "src/modules/notifications/components/glockePanelLage.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Clé glocke:panel_v2 ; panelLage calcule la position sous la cloche ; usePanelLage écrit deux variables CSS sur le panneau (style DOM), écoute resize/scroll. Aucune écriture de données."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "ablaeufe": [],
+ "techniques": [],
+ "nonEcritures": [],
+ "doutes": [],
+ "bugs": [],
+ "manques": [],
+ "regler_ohne_wirkung": [],
+ "schutz": []
+}

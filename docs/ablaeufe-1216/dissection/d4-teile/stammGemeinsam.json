@@ -1,0 +1,307 @@
+{
+ "lot": "stammGemeinsam",
+ "fichiers": {
+  "src/modules/gemeinsam/AusgabeRueckgabe.jsx": {
+   "lignes": 184,
+   "tranches": [
+    [
+     1,
+     69,
+     "En-tête (aucune écriture annoncée) puis Ordnungsleiste : KwSchalter, JosanWahl Baustelle (nav.setFilter = état local de navigation), puces Status/Typ ; aucune écriture persistante, seulement le filtre de useModulNavigation."
+    ],
+    [
+     70,
+     184,
+     "StandardZeile/Gruppen/Spalte : rendu des entrées Ausgabe/Rückgabe par Baustelle (ordnung.js) ; e.aktion.onClick vient du module appelant (l'écriture éventuelle est chez lui). MaAnfragen : regroupe anfragen par Baustelle et KW (anfragenNachBaustelleUndKw), état replié local ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/BildZuschnitt.jsx": {
+   "lignes": 117,
+   "tranches": [
+    [
+     1,
+     60,
+     "Fenêtre de recadrage : charge la photo par URL.createObjectURL (révoquée au démontage), état zoom/dx/dy borné par begrenzen ; molette non passive ; aucune écriture serveur."
+    ],
+    [
+     61,
+     117,
+     "Pointeurs dans une Map en mémoire (l.74 zeiger.delete = Map.delete, pas une écriture), clavier, fertig() rend le JPEG via zuschneiden et appelle onFertig une seule fois (garde gesendet) ; l'envoi réel est chez l'appelant (Team/Komm). Rendu en portail dans document.body."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/FehlerZustand.jsx": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "LeerOderFehlerSchalter : lit l'interrupteur ui:fehlerzustand (schalterAn) et le registre leseFehler ; remplace l'état vide par LeseFehlerHinweis quand la lecture est tombée ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/JosanWahl.jsx": {
+   "lignes": 258,
+   "tranches": [
+    [
+     1,
+     135,
+     "Remplaçant du <select> natif : options lues des enfants (optionenVon), mesure de la feuille (blattLage, canvas pour la largeur) ; ref appelant + ref interne ; aucune écriture."
+    ],
+    [
+     136,
+     258,
+     "waehlen() émet onChange({target:{value}}) seulement si la valeur change ; clavier (flèches, Entrée, Échap, première lettre), clic à côté ferme ; feuille en portail. Composant d'affichage : l'écriture éventuelle est dans le onChange de l'appelant."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/LeerZustand.jsx": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "État vide commun (.empty) avec geste proposé optionnel (aktion.onClick de l'appelant) ; délègue à LeerOderFehlerSchalter si quelle/fehler ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/LeereListeOderFehler.jsx": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Même logique que FehlerZustand sous la clé fehler:leere_liste_erneut_laden (lue par schalterAn, standard AUS) ; affiche LeseFehlerHinweis au lieu de l'état vide ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/LinienIcon.jsx": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     80,
+     "Table P de tracés SVG (grille 24, trait 1,8) et composant LinienIcon ; LINIEN_ICONS exporté pour les bancs ; aucune écriture ni droit."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ListenFilter.jsx": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Barre de filtre local d'une liste : lf.setQ (état mémoire de useListenFilter), Échap vide, compte n/m en aria-live ; injecte la feuille de style (stilEinsetzen) ; aucune écriture persistante."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ModulBereiche.jsx": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Cartes des Bereiche d'un module : aktivZeigen ramène la carte active au milieu (scrollLeft), pastille bereichZahl, clic → onWahl(bereichZiel(...)) = navigation ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ModulKopf.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "En-tête de module : sigle KURZ par module, titre, phrase, anneau Kennzahl, boutons aktionen (onClick de l'appelant) ; mode kompakt par attribut ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ModulNavigation.jsx": {
+   "lignes": 169,
+   "tranches": [
+    [
+     1,
+     98,
+     "Tête commune des modules : FilterReihe/GruppenReihe (nav.setFilter, nav.setGruppe = état mémoire de useModulNavigation), KwSchalter (nav.kwSchritt/kwHeute + rappel onKw de l'appelant) ; aucune écriture persistante ici."
+    ],
+    [
+     99,
+     169,
+     "ModulNavigation : champ de recherche (nav.setSuche), bouton Filter qui ouvre le Sheet (setSheetOffen, blattFokus en ref), Zurücksetzen, compteur zaehlerText, état vide ; ModulGruppe : carte de groupe avec compte. Pur affichage."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ModulSuche.jsx": {
+   "lignes": 153,
+   "tranches": [
+    [
+     1,
+     95,
+     "Recherche d'un module : modulSuchen/trefferFlach sur les quellen, raccourcis « / » et Strg+K en capture, oeffnen(t) appelle t.quelle.oeffnen (navigation de l'appelant) et dit l'échec (setOeffnenFehler) ; aucune écriture."
+    ],
+    [
+     96,
+     153,
+     "Rendu combobox/listbox groupé, statut aria-live, « nicht durchsucht » pour les sources muettes, « + n weitere » ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/Postfach.jsx": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     64,
+     "Coque Postfach : postfach(quellen,{heuteIso}) calcule « Zu erledigen » et « Nach Zeitraum », sources muettes nommées ; le bouton « → Öffnen » rend e.geste à onGeste de l'appelant ; aucune écriture. Zeile accepte quellenName mais Postfach ne le passe jamais (herkunft brute)."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/SecIkone.jsx": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Table emoji → nom de LinienIcon (KARTE), secIkonName/secIkone : remplace l'emoji d'un en-tête de section par l'icône au trait, laisse le texte ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ZentraleBand.jsx": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     64,
+     "Bande de Zentrale : imports (zentralen.js, enteteModell, ueberlauf, hfTexteMelden), sigles KURZ, zumAbschnitt (défilement dans Mein Konto), ramenen/zeigeAktiv : mesure après peinture (rAF+setTimeout) et à resize ; aucune écriture."
+    ],
+    [
+     65,
+     103,
+     "Composant : hfTexteMelden(view) à chaque rendu (réécriture DOM sous clé hotfix:texte_1214), bande modèle sous ui:entete_modell_1123/entete_alle_1123, glieder cliquables → go(view) (navigation, droits de go), onglets Team ; aucune écriture persistante."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ZentraleKopf.jsx": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Rend ModulKopf seulement sous ui:zentrale_kopf AN et hors entête modèle ; mode compact sous zentraleKopfKompaktAn ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/barrierefrei.js": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     46,
+     "Sous ui:barrierefrei (schalterAn) : bezug(id) relie étiquette/champ (htmlFor/id), klickZeile(fn) rend une ligne activable au clavier ; AUS → objets vides ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/bildZuschnitt.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Calcul pur du recadrage : deckend, begrenzen (zoom 1–4, déplacement borné), quelle (rectangle source), zuschneiden → JPEG 256 px sur fond blanc via canvas.toDataURL ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/blattFokus.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Ref à nettoyage du tiroir de filtres : focus initial, Tab qui tourne, Échap clique « Fertig », focus rendu au bouton Filter à la fermeture ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/dateiVorbereitung.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Préparation de fichiers un par un (dateienVorbereiten → ok/abgelehnt), texte des refus (abgelehntText), serrure synchrone einmalig() contre le double envoi ; aucune écriture (l'envoi est chez l'appelant)."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/diversLesbarStil.js": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     64,
+     "Commentaire du wagon CSS W4b-divers-2 : huit défauts de contraste/débordement mesurés, raison d'une feuille en JS (borne MAX_ASSETS du service worker)."
+    ],
+    [
+     65,
+     91,
+     "DIVERS_LESBAR_CSS (règles en jetons) et stilEinsetzen : pose un <style id=divers-lesbar-stil> dans <head> une seule fois ; écriture DOM d'affichage uniquement, aucune donnée."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/emojiGemeinsam.jsx": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Clé ui:emoji_gemeinsam_1205 : gemI(e) rend l'emoji (AUS) ou l'icône LinienIcon correspondante (AN) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/enteteModell.js": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     58,
+     "Clés ui:entete_modell_1123 / ui:entete_alle_1123 ; petit magasin en mémoire (stand gelé + Set hoerer) : modulBandMelden annonce les Bereiche d'une vue, useModulBand/useModulBandWahl via useSyncExternalStore, modulBandGlieder ; l.41 hoerer.delete = Set.delete en mémoire ; aucune écriture persistante."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/hfTexte1214.js": {
+   "lignes": 132,
+   "tranches": [
+    [
+     1,
+     89,
+     "Hotfix texte 14.12 : liste NIE et PAIE_ZONE (jamais réécrits), knotenNeu réécrit les nœuds texte (« h » → « Std. », « im Regler ») en gardant l'original dans un WeakMap/WeakRef, zurueck rend l'original, vorDruck/nachDruck autour de l'impression ; écriture DOM seulement."
+    ],
+    [
+     90,
+     132,
+     "starten/stoppen : un MutationObserver unique, attribut html[data-hf-texte-1214], écouteurs beforeprint/afterprint ; hfTexteMelden(view) appelé par ZentraleBand à chaque rendu, passage complet en sortant d'une vue de paie ; aucune donnée persistée."
+    ]
+   ]
+  }
+ },
+ "gestes": [],
+ "ablaeufe": [],
+ "techniques": [],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/gemeinsam/BildZuschnitt.jsx:74"
+   ],
+   "raison": "zeiger.delete(e.pointerId) : Map.delete en mémoire (pointeurs du pincement), aucune écriture."
+  },
+  {
+   "appels": [
+    "src/modules/gemeinsam/enteteModell.js:41"
+   ],
+   "raison": "hoerer.delete(f) : Set.delete d'un abonné en mémoire (useSyncExternalStore), aucune écriture."
+  }
+ ],
+ "doutes": [],
+ "bugs": [],
+ "manques": [],
+ "regler_ohne_wirkung": [],
+ "schutz": []
+}
