@@ -14,7 +14,7 @@
 //  Zwilling le compare au plan existant du dossier (Schichten déjà posées) — ce qui manque encore à pré-planifier.
 //  Heures seulement : aucun montant n'est lu ni dit.
 // ============================================================
-import { gehoertZuProjekt, projektIst, fnCode } from "../../projekte/logic.js";
+import { gehoertZuProjekt, projektIst, fnCode } from "../../projekte/logic.js"; import { lvHuelleBefund1215 } from "../../../lib/hotfixLvHuelleGemessen1215.js";   // hotfix:lv_huelle_gemessen_1215
 import { stundenStand, sollStundenVon, nachtragSummen } from "../../projekte/projektPremium.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js"; import { projekteBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R7
@@ -52,14 +52,14 @@ export function funktionAusserhalbLv({ weeks = [], projekt, heute = "" } = {}) {
 /** Le Befund de la liste des Projekte (tous les projets actifs). */
 export function projekteBefund({ projekte = [], nachtraege = [], weeks = [], kataloge = {}, heute = "", oeffnen = null } = {}) {
   const zeilen = [];
-  let huelle = 0, nachtrag = 0, ausserhalb = 0, ohneProg = 0;
+  let huelle = 0, nachtrag = 0, ausserhalb = 0, ohneProg = 0, mitSoll = 0, sch = 0;   // mitSoll, sch : hotfix:lv_huelle_gemessen_1215
   for (const p of (Array.isArray(projekte) ? projekte : []).filter((x) => x && !x.archiviert && !x.geloescht)) {
     const name = p.titel || p.pnr || "Projekt";
     let ist;
     try { ist = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute }); } catch { ist = null; }
     const soll = sollStundenVon(p);
     const st = ist ? stundenStand({ ist: ist.gesamtStunden, soll, zeitraum: p.zeitraum || null, heute }) : null;
-    const nt = nachtragSummen(nachtraege, p.id); if (st && st.soll != null && !st.ueber && st.prognose == null && !(p.zeitraum && p.zeitraum.bis && String(p.zeitraum.bis) < String(heute))) ohneProg++;
+    const nt = nachtragSummen(nachtraege, p.id); if (st && st.soll != null) mitSoll++; if (st && st.soll != null && !st.ueber && st.prognose == null && !(p.zeitraum && p.zeitraum.bis && String(p.zeitraum.bis) < String(heute))) ohneProg++;
     if (st && (st.ueber || st.prognoseUeber)) {
       huelle++;
       const ohneNt = !nt.nOffen;
@@ -73,7 +73,7 @@ export function projekteBefund({ projekte = [], nachtraege = [], weeks = [], kat
       });
     }
     for (const a of funktionAusserhalbLv({ weeks, projekt: p, heute })) {
-      ausserhalb++;
+      ausserhalb++; sch += +a.n || 0;
       zeilen.push({
         key: `${p.id}|f|${a.code}`, tag: kurz(a.erste), klein: "geplant", wer: name, was: p.kunde || "",
         grund: `Funktion ${a.code} geplant, steht nicht im LV (${a.n} Schicht${a.n === 1 ? "" : "en"})`,
@@ -84,7 +84,7 @@ export function projekteBefund({ projekte = [], nachtraege = [], weeks = [], kat
   }
   zeilen.sort((a, b) => a.rang - b.rang);
   const erst = zeilen[0];
-  return projekteBefund1215({
+  return lvHuelleBefund1215(projekteBefund1215({
     titel: zeilen.length ? (huelle ? `${huelle} ${huelle === 1 ? "Projekt reicht" : "Projekte reichen"} mit der LV-Hülle nicht bis zum Ende` : `${ausserhalb} geplante ${ausserhalb === 1 ? "Funktion steht" : "Funktionen stehen"} nicht im LV`) : "Alle Projekte bleiben in ihrer LV-Hülle",
     ruhig: !zeilen.length,
     ruhigText: "Alle Projekte bleiben bis zum Ende in ihrer LV-Hülle, keine geplante Funktion außerhalb des LV",
@@ -97,7 +97,7 @@ export function projekteBefund({ projekte = [], nachtraege = [], weeks = [], kat
     zeilen,
     listeLabel: "Projekte nach Dringlichkeit",
     aktion: erst && typeof oeffnen === "function" ? { text: `${erst.wer} öffnen`, anker: "zwilling.projekt-oeffnen", los: () => oeffnen(erst.projekt.id) } : null,
-  }, ohneProg);
+  }, ohneProg), { mitSoll, ohneProg, huelle, nachtrag, ausserhalb, schichten: sch });   // hotfix:lv_huelle_gemessen_1215 (AUS : l'entrée)
 }
 
 /** Projektierung : le besoin du Sicherungsplan (calculé par l'écran) contre les Schichten déjà posées au plan. */
