@@ -215,6 +215,66 @@
      "tankbelegAnlegenMitDoppelFrage : tankbelegDirektAnlegen (l.1710), en cas de DOPPELBELEG et droit darfDoppelbelegFreigeben, second appel avec motif (l.1717). postfachLnOhnePlantag (l.1736, lnPapierOhnePlantagAblegen) et postfachLnMehrfach (l.1757 lnPapierMehrfachAblegen, croix plan l.1759, setLnState l.1760)."
     ]
    ]
+  },
+  "src/modules/dateien/postfachTelefon.js": {
+   "lignes": 147,
+   "tranches": [
+    [
+     1,
+     147,
+     "Feuille CSS téléphone du Baustellen-Postfach (chaîne posée une fois dans <head>, stilEinsetzen l.131) et marqueur data-schirm-postfach sur <html> (schirmMarkieren l.143). Uniquement du DOM/style, aucune donnée métier écrite."
+    ]
+   ]
+  },
+  "src/modules/dateien/qualitaet.js": {
+   "lignes": 269,
+   "tranches": [
+    [
+     1,
+     136,
+     "dubletten() : groupes de doublons (hash certain ; fournisseur+référence ; fournisseur+montant+jour local ; nom+zuordnung+jour). Rapproche, ne supprime rien. Pur."
+    ],
+    [
+     137,
+     269,
+     "qualitaet() : défauts mesurés (illisible, page manquante, signature, OCR < 0,75, rotation ≥ 45°), « nicht geprüft » si rien de mesuré ; vollstaendigkeit() §12.2 par Baustelle, gueltigBis au jour local. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/dateien/components/DokumentAnsicht.jsx": {
+   "lignes": 1828,
+   "tranches": [
+    [
+     1,
+     326,
+     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE."
+    ],
+    [
+     327,
+     650,
+     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte."
+    ],
+    [
+     651,
+     990,
+     "Gestes : umschalten (Set en mémoire, l.657), exportieren → onExport (l.676), drucken (l.686), ansehen (lecture), unterschriftSpeichern → onUnterschreiben (l.722), Bauüberwacher : kundenDirekt.oeffnen/unterschreiben (l.748/767), zurueckAnManager (l.792), freigeben (l.824), korrekturAnfordern (Grund exigé, l.843), herunterladen (l.851), teilen (l.864), appSenden (l.899), Rückgabe (prepFile puis onRueckgabe l.917), zustandSetzen (Grund exigé pour abgelehnt, l.956), archivieren (Grund exigé, l.973), neueVersion (l.988)."
+    ],
+    [
+     991,
+     1330,
+     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326)."
+    ],
+    [
+     1331,
+     1590,
+     "Aperçu PDF peint (pages), destinataires cochés (personnes du plan), responsable de collecte, « Noch zu ergänzen », aperçu des champs/tableaux (états frei/leer/zu ergänzen), cases de signature. Affichage seul."
+    ],
+    [
+     1591,
+     1828,
+     "Zones de signature (onKundenModus l.1614, pad l.1659, « Unterschrift speichern » l.1672), lecteurs plein écran (Wortlaut 475/513), dépôt du retour signé (l.1736, darfSchreiben && !eingefroren), versions chaînées (onVersion, navigation), Verlauf du document (lecture), KundePad (saisie, aucune écriture propre)."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -839,6 +899,350 @@
    "suivants": [],
    "profil": "chefin",
    "droit": "src/lib/roles.js:832 istAdmin (sonder.vollzugriff, master/chefin) ; affichage src/modules/dateien/SpeicherView.jsx:147"
+  },
+  {
+   "peutAussi": [
+    "lnb",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "suivants": [
+    "dateien.dokRueckgabeAblegen"
+   ],
+   "id": "dateien.dokPdfAusgeben",
+   "titre_de": "Dokument als PDF erzeugen, herunterladen, drucken oder teilen",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:676",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:686",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:702",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:851",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:864"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onExport/onHerunterladen/onTeilen → dokumentAblage.exportieren (src/lib/dokument/ablage.js:1842) : PDF rangé + journal de circulation (umlauf heruntergeladen/teilen_angefragt)"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "bouton": "PDF herunterladen / PDF erzeugen / Drucken / Per WhatsApp",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1122 (bouton présent si l'hôte câble le fil) ; hôte src/modules/phasec/PhaseCSchirme.jsx:105",
+   "doutes": "Les gestes de sortie ne sont pas gardés par darfSchreiben à l'écran : le droit est celui de l'hôte et de la porte."
+  },
+  {
+   "peutAussi": [
+    "lnb",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:899",
+     "quoi": "PDF joint aux personnes cochées (porte versenden)",
+     "devrait": false
+    }
+   ],
+   "declencheur": "clic",
+   "suivants": [
+    "dateien.dokUnterschreiben"
+   ],
+   "id": "dateien.dokAppSenden",
+   "titre_de": "Dokument in der App senden",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:899"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onAppSenden → dokumentAblage.versenden (src/lib/dokument/ablage.js:1912) : cloches aux destinataires + umlauf app_gesendet"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "bouton": "In der App senden",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1594 (dokument-senden, tous sauf qm) ; src/modules/dateien/components/DokumentAnsicht.jsx:1138 darfSenden"
+  },
+  {
+   "peutAussi": [
+    "lnb",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "suivants": [
+    "dateien.dokZustandSetzen"
+   ],
+   "id": "dateien.dokRueckgabeAblegen",
+   "titre_de": "Unterschriebene Rückgabe hinterlegen",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:917"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onRueckgabe → dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1792) : fichier rangé, document « zurück erhalten »"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "bouton": "Unterschriebene Datei hinterlegen",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1734 (darfSchreiben && !eingefroren) ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236"
+  },
+  {
+   "peutAussi": [
+    "lnb",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:949",
+     "quoi": "« Das wird im Verlauf festgehalten » (Verlauf du document par la porte)",
+     "devrait": false
+    }
+   ],
+   "declencheur": "clic",
+   "suivants": [
+    "dateien.dokNeueVersion"
+   ],
+   "id": "dateien.dokZustandSetzen",
+   "titre_de": "Dokumentzustand setzen (gesendet, unterschrieben, abgelehnt)",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:956",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:1158",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:1162",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:1166"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onZustand → dokumentAblage.zustand (src/lib/dokument/ablage.js:1729) + Verlauf du document"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "bouton": "Als gesendet markieren / Als unterschrieben anerkennen / Ablehnung erfassen",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1155 (darfSchreiben) ; uebergangPruefen src/modules/dateien/components/DokumentAnsicht.jsx:936 ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236"
+  },
+  {
+   "peutAussi": [
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "suivants": [
+    "dateien.dokPdfAusgeben"
+   ],
+   "id": "dateien.dokNeueVersion",
+   "titre_de": "Neue Dokumentversion anlegen",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:988"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onNeueVersion → nouvelle version chaînée (porte de l'hôte)"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "bouton": "Neue Version anlegen",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1168 (darfSchreiben && (eingefroren || abgelehnt)) ; src/modules/phasec/PhaseCSchirme.jsx:105 (darfSchreiben(\"dateien\")) ; passé en prop darfSchreiben src/modules/dateien/components/DokumentAnsicht.jsx:236"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "suivants": [],
+   "id": "dateien.dokArchivieren",
+   "titre_de": "Dokumentfassung archivieren",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:973"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onArchivieren → dokumentAblage.archivieren (src/lib/dokument/ablage.js:1767)"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "bouton": "Archivieren",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1620 (dokument_archivieren : master, chefin) ; src/modules/dateien/components/DokumentAnsicht.jsx:1130 darfArchivieren"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "suivants": [
+    "dateien.dokFreigeben"
+   ],
+   "id": "dateien.dokKorrigieren",
+   "titre_de": "Leistungsnachweis von Hand korrigieren",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:1326"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onKorrigieren → dokumentAblage.korrigieren (src/lib/dokument/ablage.js:792)"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535) › Bearbeiten (LnwBearbeiten)",
+   "bouton": "Bearbeiten",
+   "profil": "lnb",
+   "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:587 (darfSchreiben ou sakraPruefen) ; korrekturPruefen ; src/lib/roles.js:1159 (ln)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "suivants": [
+    "dateien.dokAppSenden"
+   ],
+   "id": "dateien.dokFreigeben",
+   "titre_de": "Leistungsnachweis zur Unterschrift freigeben",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:824"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onFreigeben → dokumentAblage.freigeben (src/lib/dokument/ablage.js:1003) : décision rangée avec le PDF contrôlé"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "bouton": "Zur Unterschrift freigeben / Zur Unterschrift senden",
+   "profil": "lnb",
+   "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:633 (onFreigeben && darfSchreiben && istLnw) ; src/lib/roles.js:1159"
+  },
+  {
+   "peutAussi": [
+    "einsatzleiter",
+    "lnb"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "suivants": [
+    "dateien.dokBauueberwacherUnterschrift",
+    "dateien.dokZurueckAnManager"
+   ],
+   "id": "dateien.dokUnterschreiben",
+   "titre_de": "Dokument in der App unterschreiben",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:722",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:1672"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onUnterschreiben → dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:2154) ; dernière zone → retour automatique au LN-Manager"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535) (chez le Sakra : MaDokument)",
+   "bouton": "In der App unterschreiben / Unterschrift speichern",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:495 unterschriftPruefen (zone de sa personne, darfZoneUnterschreiben chez l'hôte) ; src/components/MaDokument.jsx:494"
+  },
+  {
+   "peutAussi": [],
+   "signaux": [],
+   "declencheur": "clic",
+   "suivants": [
+    "dateien.dokZurueckAnManager"
+   ],
+   "id": "dateien.dokBauueberwacherUnterschrift",
+   "titre_de": "Bauüberwacher unterschreiben lassen",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:748",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:767",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:1614"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "kundenDirekt.oeffnen/unterschreiben → session client + signature datée (porte de l'hôte)"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535) › Bauüberwacher-Pad",
+   "bouton": "Bauüberwacher unterschreiben lassen / Fertig",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:500 (zone client, modus) ; src/components/MaDokument.jsx:494 (sakraFaeden)"
+  },
+  {
+   "peutAussi": [
+    "einsatzleiter"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:806",
+     "quoi": "gemeldet : cloches aux profils qui tiennent les LN",
+     "devrait": false
+    }
+   ],
+   "declencheur": "clic",
+   "suivants": [],
+   "id": "dateien.dokZurueckAnManager",
+   "titre_de": "Unterschriebenen LN an den LN-Manager zurückgeben",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:792"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onZurueckAnManager → PDF signé rangé + cloche aux profils LN (gemeldet)"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "bouton": "An den LN-Manager zurück",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:611 (onZurueckAnManager && istLnw) ; refus sans signature src/modules/dateien/components/DokumentAnsicht.jsx:612"
+  },
+  {
+   "peutAussi": [
+    "einsatzleiter"
+   ],
+   "signaux": [],
+   "declencheur": "clic",
+   "suivants": [
+    "dateien.dokKorrigieren"
+   ],
+   "id": "dateien.dokKorrekturAnfordern",
+   "titre_de": "Korrektur am Leistungsnachweis anfordern",
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:843"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "onKorrekturAnfordern → dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1130) : tâche au LN-Manager"
+    }
+   ],
+   "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+   "bouton": "Angaben stimmen nicht",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/dateien/components/DokumentAnsicht.jsx:1110 (onKorrekturAnfordern && istLnw) ; src/components/MaDokument.jsx:494"
   }
  ],
  "ablaeufe": [
@@ -1651,6 +2055,495 @@
     "Aucune règle de conservation : brancher une échéance"
    ],
    "alt": []
+  },
+  {
+   "id": "D4.dateien.dokumentAusgeben",
+   "titre_de": "Dokument ausgeben, Rückgabe hinterlegen und Zustand führen",
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "dateien.dokPdfAusgeben",
+     "profil": "einsatzleiter",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "dateien.dokAppSenden"
+      ]
+     ],
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "versandSperre (DokumentAnsicht.jsx:649), freigabeStand, destinataires du plan",
+      "schwelle": "aucune case obligatoire ouverte et version libérée",
+      "sichtbar": "umlauf du document + cloche aux destinataires",
+      "zurueck": "fehlt (un envoi ne se reprend pas ; nouvelle version)"
+     },
+     "stufen": {
+      "1": "signaler un document prêt non envoyé",
+      "2": "proposer l'envoi aux Sakras du plan",
+      "3": "envoyer après Ja",
+      "4": "envoyer seul dès la libération",
+      "5": "apprendre les destinataires habituels"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.dokRueckgabeAblegen",
+     "profil": "einsatzleiter",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "fichier retour + QR du LN (lnQrLesen, DokumentAnsicht.jsx:916)",
+      "schwelle": "QR du même document et de la même version",
+      "sichtbar": "toast + document « zurück erhalten »",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler un retour reçu",
+      "2": "proposer le rattachement par QR",
+      "3": "rattacher après Ja",
+      "4": "rattacher seul si QR concordant",
+      "5": "apprendre"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.dokZustandSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "d.zustand + rueckgabe (DokumentAnsicht.jsx:481)",
+      "schwelle": "retour hinterlegt et transition permise (uebergangPruefen)",
+      "sichtbar": "Verlauf du document",
+      "zurueck": "src/modules/dateien/components/DokumentAnsicht.jsx:988 (neue Version)"
+     },
+     "stufen": {
+      "1": "signaler un retour non reconnu",
+      "2": "proposer « unterschrieben »",
+      "3": "poser après Ja",
+      "4": "poser seul si toutes les zones sont signées",
+      "5": "apprendre"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.dateien.dokumentSakra",
+    "D4.dateien.dokumentKorrektur"
+   ],
+   "weiter_extern": [
+    "Akte / Checkliste / Kontrolle (src/modules/phasec)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "document de Phase C ouvert (Akte, Checkliste, Kontrolle)",
+    "ou": "src/modules/phasec/PhaseCSchirme.jsx:879"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "naechsteAktion (lib/dokument/vertrauen.js) donne déjà l'étape suivante : l'abonner au jumeau"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "dokument_gesendet",
+     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:899",
+     "soll": false
+    }
+   ],
+   "endSignal": "zustand unterschrieben (src/modules/dateien/components/DokumentAnsicht.jsx:1162)",
+   "regler": {
+    "wo": [
+     "src/modules/dateien/components/DokumentAnsicht.jsx:366 doku:fix_gros2_1208 (affichage)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre : chaque pas est un clic",
+   "schutz": [
+    {
+     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:649",
+     "plafond": "garde-fou",
+     "quoi": "versandSperre : pas d'envoi tant qu'une case obligatoire est ouverte"
+    }
+   ],
+   "trous": [
+    "naechsteAktion calcule l'étape suivante mais personne ne la déclenche"
+   ],
+   "alt": [
+    "sicherungsplan",
+    "qualitaet_baustelle"
+   ]
+  },
+  {
+   "id": "D4.dateien.dokumentKorrektur",
+   "titre_de": "Dokument neu fassen oder archivieren",
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "dateien.dokNeueVersion",
+     "profil": "einsatzleiter",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "d.zustand abgelehnt/eingefroren",
+      "schwelle": "document refusé",
+      "sichtbar": "chaîne des versions",
+      "zurueck": "version précédente reste (DokumentAnsicht.jsx:983)"
+     },
+     "stufen": {
+      "1": "signaler un refus",
+      "2": "proposer une nouvelle version",
+      "3": "créer après Ja",
+      "4": "créer seul le brouillon (planFolger)",
+      "5": "apprendre les motifs de refus"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.dateien.dokumentAusgeben",
+    "D4.dateien.dokumentArchiv"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "document abgelehnt",
+    "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:1166"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "écouter le passage à Z_ABGELEHNT"
+   },
+   "signal_aus": [],
+   "endSignal": null,
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [],
+   "trous": [
+    "Un refus ne crée rien de lui-même"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.dateien.dokumentArchiv",
+   "titre_de": "Dokumentfassung archivieren",
+   "domaene": "verw",
+   "schritte": [
+    {
+     "geste": "dateien.dokArchivieren",
+     "profil": "chefin",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "version + plan",
+      "schwelle": "version remplacée par une plus récente",
+      "sichtbar": "toast, version précédente redevient courante",
+      "zurueck": "fehlt à l'écran (archivé, pas effacé)"
+     },
+     "stufen": {
+      "1": "signaler",
+      "2": "proposer",
+      "3": "après Ja",
+      "4": "seul pour une version doublée",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "planFolger (src/lib/dokument/planFolger.js) reprend la chaîne au changement de plan"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "fassung erronée",
+    "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:964"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun"
+   },
+   "signal_aus": [],
+   "endSignal": null,
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:969",
+     "plafond": "garde-fou",
+     "quoi": "Grund exigé"
+    }
+   ],
+   "trous": [
+    "Archivage sans suite déclenchée"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.dateien.lnDigitalManager",
+   "titre_de": "Digitalen Leistungsnachweis korrigieren und freigeben",
+   "domaene": "ln",
+   "schritte": [
+    {
+     "geste": "dateien.dokKorrigieren",
+     "profil": "lnb",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "korrekturAnfragen + plan (vertrauen.js)",
+      "schwelle": "écart signalé par le terrain sur une cellule du plan",
+      "sichtbar": "Verlauf du document",
+      "zurueck": "nouvelle version (DokumentAnsicht.jsx:988)"
+     },
+     "stufen": {
+      "1": "signaler la demande de correction",
+      "2": "proposer la valeur du plan",
+      "3": "corriger après Ja",
+      "4": "corriger seul si la valeur vient du plan",
+      "5": "apprendre les corrections"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.dokFreigeben",
+     "profil": "lnb",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "freigabePruefen (DokumentAnsicht.jsx:635)",
+      "schwelle": "aucun refus sauf freigabe_ohne_pdf_mass",
+      "sichtbar": "pastille « Bereit zur Unterschrift »",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler un LN libérable",
+      "2": "proposer la libération",
+      "3": "libérer après Ja",
+      "4": "libérer seul si les 4 contrôles passent",
+      "5": "apprendre"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.dateien.dokumentSakra"
+   ],
+   "weiter_extern": [
+    "LN-Postfach (src/modules/ln)"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "brouillon LN prêt / correction demandée",
+    "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:843"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "écouter korrekturAnfordern et l'apparition d'un brouillon"
+   },
+   "signal_aus": [],
+   "endSignal": "freigabe rangée (src/modules/dateien/components/DokumentAnsicht.jsx:824)",
+   "regler": {
+    "wo": [
+     "src/modules/dateien/components/DokumentAnsicht.jsx:1107 lnOrdreUnterschriftAn (clé ln, libellé)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [],
+   "trous": [],
+   "alt": [
+    "einsatz_zur_rechnung",
+    "ln_anforderung"
+   ]
+  },
+  {
+   "id": "D4.dateien.dokumentSakra",
+   "titre_de": "Leistungsnachweis auf der Baustelle unterschreiben und zurückgeben",
+   "domaene": "terrain",
+   "schritte": [
+    {
+     "geste": "dateien.dokUnterschreiben",
+     "profil": "mitarbeiter",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "auto": "automatisierbar",
+     "teile": [
+      [
+       "dateien.dokKorrekturAnfordern"
+      ]
+     ],
+     "regel": {
+      "akteur": "Regler",
+      "daten": "zones (unterschriftenStand)",
+      "schwelle": "jamais automatique : signature humaine",
+      "sichtbar": "cloche d'arrivée du document",
+      "zurueck": "fehlt (signature figée)"
+     },
+     "stufen": {
+      "1": "rappeler la signature attendue",
+      "2": "ouvrir le pad sur la bonne zone",
+      "3": "humain seulement",
+      "4": "interdit (signature)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.dokBauueberwacherUnterschrift",
+     "profil": "mitarbeiter",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "zone client (bauueberwacherStand)",
+      "schwelle": "jamais automatique",
+      "sichtbar": "toast « vom Bauüberwacher unterschrieben »",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "rappeler",
+      "2": "pré-remplir le nom du Kasten",
+      "3": "humain",
+      "4": "interdit",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/autopilotStufe/zwilling_autonomie_*/netz_motor_stufe) dans le lot dateien (git grep, 16.12)"
+     }
+    },
+    {
+     "geste": "dateien.dokZurueckAnManager",
+     "profil": "mitarbeiter",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/components/MaDokument.jsx:490), KontrolleVorbereiten (src/modules/projekte/components/KontrolleVorbereiten.jsx:535)",
+     "auto": "automatisch",
+     "auto_beleg": "src/lib/dokument/ablage.js:2154 (unterschreiben : retour automatique à la dernière signature)",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "dernière zone signée",
+      "schwelle": "toutes les zones digitales signées",
+      "sichtbar": "cloche aux profils LN",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "fait déjà le retour seul",
+      "2": "idem",
+      "3": "idem",
+      "4": "idem",
+      "5": "idem"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/dokument/ablage.js:2154",
+      "2": "src/lib/dokument/ablage.js:2154",
+      "3": "src/lib/dokument/ablage.js:2154",
+      "4": "src/lib/dokument/ablage.js:2154",
+      "5": "src/lib/dokument/ablage.js:2154"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.dateien.lnDigitalManager"
+   ],
+   "weiter_extern": [
+    "LN-Management « Zurückgemeldete Leistungsnachweise » (src/modules/ln)"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "document envoyé dans l'app (cloche)",
+    "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:899"
+   },
+   "erkennung": {
+    "heute": "src/lib/dokument/ablage.js:2154",
+    "brancher": ""
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "ln_zurueck",
+     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:806",
+     "soll": false
+    }
+   ],
+   "endSignal": "PDF signé rendu (src/modules/dateien/components/DokumentAnsicht.jsx:792)",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "le retour hérite de la signature (automatique), sans niveau",
+   "schutz": [
+    {
+     "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:612",
+     "plafond": "garde-fou",
+     "quoi": "sans signature rien ne repart"
+    }
+   ],
+   "trous": [],
+   "alt": [
+    "ln_anforderung"
+   ]
   }
  ],
  "techniques": [
@@ -1689,10 +2582,30 @@
     "src/modules/dateien/SpeicherView.jsx:88"
    ],
    "raison": "paie — hors dissection (freigebenLohn : setLohn sur state:lohn)."
+  },
+  {
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:657"
+   ],
+   "raison": "Set.delete en mémoire (destinataires décochés)."
+  },
+  {
+   "appels": [
+    "src/modules/dateien/components/DokumentAnsicht.jsx:1245",
+    "src/modules/dateien/components/DokumentAnsicht.jsx:1246"
+   ],
+   "raison": "zahlSchreiben = formatage d'un nombre dans un texte affiché."
+  },
+  {
+   "appels": [
+    "src/modules/dateien/components/BaustellenPostfach.jsx:1010"
+   ],
+   "raison": "fotoPapierkorb : lecture de la corbeille."
   }
  ],
  "doutes": [
-  "Profils : Postfach LN/RE → lnb (DARF_LN), Tankbeleg → kraftstoff (DARF_TANK), photos → einsatzleiter (DARF_FOTO, propriétaire déclaré au Datencenter), Datencenter-Status → verwaltung."
+  "Profils : Postfach LN/RE → lnb (DARF_LN), Tankbeleg → kraftstoff (DARF_TANK), photos → einsatzleiter (DARF_FOTO, propriétaire déclaré au Datencenter), Datencenter-Status → verwaltung.",
+  "DokumentAnsicht n'écrit rien lui-même : chaque geste est rangé avec la ligne du fil `on*` et la porte cible dans lib/dokument/ablage.js. Profil Dispo = einsatzleiter (hôte PhaseC, droit dateien), LN = lnb, terrain = mitarbeiter (MaDokument, darfSchreiben=false)."
  ],
  "bugs": [
   {
@@ -1702,6 +2615,10 @@
   {
    "ou": "src/modules/dateien/components/BaustellenPostfach.jsx:396",
    "quoi": "lnPlanMarkeSetzen et alsErhalten sont sur une même ligne sans accolades : seul lnPlanMarkeSetzen dépend de lnPruefer, alsErhalten part même pour un dépôt « zu prüfen »."
+  },
+  {
+   "ou": "src/modules/dateien/components/DokumentAnsicht.jsx:873",
+   "quoi": "setRefusText reçoit une chaîne allemande nue (« Keine Person mit Zugang zur App ausgewählt. ») ; elle passe par tt au rendu (l.1037), donc traduite — pas un bug, mais le refus n'est pas dit par toast."
   }
  ],
  "manques": [
@@ -1736,6 +2653,10 @@
   {
    "ort": "src/modules/dateien/speicherAlle.js:19",
    "raison": "entfernen(id) = dateiEntfernen"
+  },
+  {
+   "ort": "src/modules/dateien/components/DokumentAnsicht.jsx:917",
+   "raison": "écritures via callbacks de l'hôte (onRueckgabe, onZustand, onFreigeben…) : le grep ne voit pas les fils `on*` ; famille à ajouter"
   }
  ],
  "regler_ohne_wirkung": [
@@ -2256,6 +3177,321 @@
    "stufe": 5,
    "fall": "nicht gelesen",
    "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.auDateienFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokPdfAusgeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokPdfAusgeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokPdfAusgeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokPdfAusgeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokPdfAusgeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokRueckgabeAblegen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokRueckgabeAblegen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokRueckgabeAblegen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokRueckgabeAblegen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokRueckgabeAblegen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokZustandSetzen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokZustandSetzen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokZustandSetzen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokZustandSetzen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentAusgeben",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokZustandSetzen ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentKorrektur",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokNeueVersion ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentKorrektur",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokNeueVersion ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentKorrektur",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokNeueVersion ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentKorrektur",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokNeueVersion ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentKorrektur",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokNeueVersion ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentArchiv",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokArchivieren ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentArchiv",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokArchivieren ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentArchiv",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokArchivieren ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentArchiv",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokArchivieren ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentArchiv",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"verw\") avant le geste dateien.dokArchivieren ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnDigitalManager",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.dokKorrigieren ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnDigitalManager",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.dokKorrigieren ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnDigitalManager",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.dokKorrigieren ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnDigitalManager",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.dokKorrigieren ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnDigitalManager",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.dokKorrigieren ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnDigitalManager",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.dokFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnDigitalManager",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.dokFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnDigitalManager",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.dokFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnDigitalManager",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.dokFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.lnDigitalManager",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"ln\") avant le geste dateien.dokFreigeben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentSakra",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokUnterschreiben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentSakra",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokUnterschreiben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentSakra",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokUnterschreiben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentSakra",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokUnterschreiben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentSakra",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokUnterschreiben ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentSakra",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokBauueberwacherUnterschrift ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentSakra",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokBauueberwacherUnterschrift ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentSakra",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokBauueberwacherUnterschrift ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentSakra",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokBauueberwacherUnterschrift ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.dateien.dokumentSakra",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe(\"terrain\") avant le geste dateien.dokBauueberwacherUnterschrift ; ≤2 cloche/proposition, 3 préparer + Ja, ≥4 exécuter avec délai d'opposition"
   }
  ],
  "schutz": [

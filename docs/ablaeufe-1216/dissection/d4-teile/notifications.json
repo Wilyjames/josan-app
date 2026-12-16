@@ -640,6 +640,61 @@
      "rechtEntzogenNotif (konto:<id> kritisch), chatNachrichtNotifs (une cloche par destinataire, jamais à l'émetteur), mitteilungNotif, chatNotifIdsFuerKanal, schulungAngekuendigtNotif (ma:<id> ou ma:*), entscheidungGeschlossen/Vertagt/Abgelehnt/AufschubZurueck/GeoeffnetNotif (dispo:<besitzer>). Fabriques pures appelées par les modules émetteurs (hors lot)."
     ]
    ]
+  },
+  "src/modules/notifications/repository.js": {
+   "lignes": 2650,
+   "tranches": [
+    [
+     1,
+     360,
+     "En-tête : trois backends (demo mémoire, kv, tables) choisis par notificationsBackend/pushBackend. glockenNachholen (l.43-56) rejoue la file locale via rpc glocke_senden (l.51) puis la file de retraits glocke_zurueckziehen, et appelle schichtSoldeNachholen (l.47). demoSeed fabrique des avis fictifs ; seedeDemoNotifications écrase state:notifv2 (l.206) et remet state:notifstatus à {} (l.207). Backend demo : toutes les portes en mémoire, deletePushSubscription = demoPush.delete (l.319)."
+    ],
+    [
+     361,
+     699,
+     "Backend kv, partie statut : meldungUnveraendert (l.384), clés state:notifstatus / state:notifv2, spure() écrit le Verlauf domaine notifications (l.402). statusVergessen / statusVergessenAlle effacent le statut par profil sous sSeriell (l.425/437, 449/463). _setStatus (l.499/504) et _setStatusErstmals (l.683/696) écrivent dans state:notifstatus ; markGelesen l.516, markAlleGelesen l.540/545 + Verlauf l.557, letzteLesemarkierungZuruecknehmen l.591/595 + Verlauf l.597, statusKorrigieren l.622-638, markUngelesen l.644, quittungZuruecknehmen l.655-658."
+    ],
+    [
+     700,
+     1069,
+     "Backend kv, gestes métier : bestaetigen l.735 (Verlauf notification_bestaetigt l.739), ablehnen l.743 (refus si déjà bestätigt l.744, grund via _setStatus l.757, Verlauf l.761), ablehnungGrundKorrigieren l.772-785, erinnern l.788-837 (déplace la deadline dans notifv2 l.813, statut l.818/826, Verlauf l.833), zurueckziehen l.845-887 (sSet l.858, statusVergessen l.878), sende l.898-965 (avis inchangé → FRISCH.delete l.913, sSet l.917), sendeAlle l.975-1017 (l.992, l.1000), zurueckziehenAlle l.1033-1068 (sSet l.1043, Verlauf l.1061)."
+    ],
+    [
+     1070,
+     1233,
+     "Outils : kuerzen plafonne la liste kv (2000/8000), FRISCH (WeakSet des objets neufs), sb(), eigeneId, meldungenLotLesen lit par rpc glocke_meldungen (l.1155, lecture), lecture du lesestand avec repli, dédoublonnage des lectures en vol (Map.delete l.1181), adressenVon, istHinweis, zeileAlsMeldung qui convertit une ligne de table en avis."
+    ],
+    [
+     1234,
+     1544,
+     "Backend tables : list/_zeilenLesen (select notifications), _setzen update notifications par quelle_id (l.1301), _lesestand rpc glocke_lesestand (l.1325) ou update gelesen_am (l.1345). markGelesen l.1353, markAlleGelesen l.1357-1408 (Verlauf l.1404), bestaetigen l.1409-1416, ablehnen l.1418-1435, erinnern l.1438-1458 (deadline l.1451), _korrigieren l.1460-1480, markUngelesen l.1483, quittungZuruecknehmen l.1487, letzteLesemarkierungZuruecknehmen l.1491-1527 (kv l.1515/1519), ablehnungGrundKorrigieren l.1528-1544."
+    ],
+    [
+     1545,
+     1692,
+     "Backend tables, envoi et push : tabelleSenden rpc glocke_senden (l.1553, met en file sur erreur provisoire), tabelleUnveraendert rpc glocke_unveraendert_lesen (l.1580, lecture ; Map.delete l.1588), tabelleZurueckziehen rpc glocke_zurueckziehen (l.1619), pushGeraetAbgleichen rpc push_geraet_eintragen (l.1642), savePushSubscription + Verlauf push_geraet_eingetragen (l.1649-1656), deletePushSubscription rpc push_geraet_austragen (l.1659, Verlauf l.1661), istPushKetteBereit rpc push_kette_bereit (l.1678, lecture), pushProbeAnfordern (l.1687)."
+    ],
+    [
+     1693,
+     2000,
+     "Façade : nichtAvisMotif, pruefeEmpfaenger, mémoire des envois récents (zuletztGesendet, ZUSTELLUNG, fehlversuche : Map/Set.delete en mémoire l.1798, 1849, 1865, 1884), serverHatSchon, ohneKvMeldung (id stable sous glocke:erledigt_raeumt_1123). _notificationsRepositoryRoh.list fusionne les éventails pour master ; markGelesen marque aussi les frères (l.1967) ; routage des portes vers le backend actif."
+    ],
+    [
+     2001,
+     2224,
+     "Façade suite : zurueckziehen l.2028-2040 (tables puis kv, puis pushRueckzug), zurueckziehenAlle l.2050-2064, raeumeAuf l.2071-2078 (retrait des sentinelles orphelines, l.2076), mitarbeiterEntfernt l.2100-2108 (retire toutes les cloches ma:<id>, l.2106), sende l.2121-2161 (nichtAvisMotif, pruefeEmpfaenger, zielFehler E1 ; miroir Edge l.2157), sendeAlle l.2170-2218 (miroir l.2214). l.2219 : signalEinmalAnbringen + katalogGlockeAnbringen enveloppent la façade ; l.2224 : mitWache(torWache(\"meldungen\")), lectures en nurLesen."
+    ],
+    [
+     2225,
+     2440,
+     "sammelGlockenPruefen lit state:conf2 ; schichtGlockenErledigen / schichtenGlockenErledigen (l.2308-2332) retirent les avis d'une Schicht confirmée via zurueckziehenAlle (l.2326), et gardent le solde hors ligne (soldeMerken). faecherBasis / faecherGeschwister / faecherZusammenfassen (éventails par profil) ; postfachEingangNotif (l.2423) bâtit l'avis d'arrivée au Postfach."
+    ],
+    [
+     2441,
+     2650,
+     "Miroir push : istPushAdresse (konto: non routé par l'Edge notify, commentaire l.2441-2451), pushKetteEingerichtet, pushSpiegeln (FRISCH.delete l.2502), pushRueckzug functions.invoke notify zurueckziehen (l.2517), spiegleNotifTabelle invoke notify (l.2540). zuweisungIstNeuAufDerZelle s'appuie sur maByName de lib/lohn.js (paie, non lu). Solde n°199 (bestaetigung:gehalten_glocke_erledigt_1121) : soldeSchreiben localStorage (l.2632/2633), soldeMerken l.2641, schichtSoldeNachholen l.2644-2648."
+    ]
+   ]
   }
  },
  "gestes": [],
@@ -700,6 +755,34 @@
     "src/modules/notifications/warteschlange.js:202"
    ],
    "raison": "mécanisme partagé sous clé notifications:rueckzug_warteschlange_1121 (AUS) : file localStorage des retraits glocke_zurueckziehen échoués."
+  },
+  {
+   "id": "tech.glockeSenden",
+   "titre_de": "Glocke senden (kv, Tabelle, Edge-Spiegel)",
+   "appels": [
+    "src/modules/notifications/repository.js:917",
+    "src/modules/notifications/repository.js:1000",
+    "src/modules/notifications/repository.js:1553",
+    "src/modules/notifications/repository.js:2157",
+    "src/modules/notifications/repository.js:2214",
+    "src/modules/notifications/repository.js:2540",
+    "src/modules/notifications/repository.js:425",
+    "src/modules/notifications/repository.js:437",
+    "src/modules/notifications/repository.js:449",
+    "src/modules/notifications/repository.js:463"
+   ],
+   "note": "Porte d'écriture commune de toutes les cloches de l'app (appelée par les autres modules) : sSet state:notifv2, rpc glocke_senden, miroir Edge notify ; statusVergessen(Alle) efface le statut d'un avis remplacé."
+  },
+  {
+   "id": "tech.glockeZurueckziehen",
+   "titre_de": "Glocke zurückziehen",
+   "appels": [
+    "src/modules/notifications/repository.js:858",
+    "src/modules/notifications/repository.js:1043",
+    "src/modules/notifications/repository.js:1619",
+    "src/modules/notifications/repository.js:2517"
+   ],
+   "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf."
   }
  ],
  "nonEcritures": [
@@ -770,6 +853,34 @@
     "src/modules/notifications/components/NotificationBell.jsx:248"
    ],
    "raison": "Set.delete du verrou « un geste à la fois » (laufende), mémoire."
+  },
+  {
+   "appels": [
+    "src/modules/notifications/repository.js:913",
+    "src/modules/notifications/repository.js:992",
+    "src/modules/notifications/repository.js:2502"
+   ],
+   "pourquoi": "FRISCH.delete : WeakSet en mémoire, marque un objet déjà consommé ; aucune donnée persistée."
+  },
+  {
+   "appels": [
+    "src/modules/notifications/repository.js:1181",
+    "src/modules/notifications/repository.js:1588",
+    "src/modules/notifications/repository.js:1798",
+    "src/modules/notifications/repository.js:1849",
+    "src/modules/notifications/repository.js:1865",
+    "src/modules/notifications/repository.js:1884",
+    "src/modules/notifications/components/NotificationBell.jsx:175"
+   ],
+   "pourquoi": "Map/Set.delete de caches en mémoire (lectures en vol, envois récents, verrou anti double tap) ; rien n'est écrit."
+  },
+  {
+   "appels": [
+    "src/modules/notifications/repository.js:1155",
+    "src/modules/notifications/repository.js:1580",
+    "src/modules/notifications/repository.js:1678"
+   ],
+   "pourquoi": "rpc de lecture (glocke_meldungen, glocke_unveraendert_lesen, push_kette_bereit)."
   }
  ],
  "doutes": [],

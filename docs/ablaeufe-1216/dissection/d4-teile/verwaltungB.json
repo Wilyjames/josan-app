@@ -650,6 +650,51 @@
      "ersterPassage/gesteFertig : mémoire WeakMap de la première lecture de l'Akte d'un geste à deux clés (dokumentSpeichern, EndgueltigLoeschen, Pruefen) pour un rejeu après Kollision ; ersteLesung.delete l.31 = oubli en mémoire. Aucune écriture."
     ]
    ]
+  },
+  "src/modules/verwaltung/repository.js": {
+   "lignes": 4121,
+   "tranches": [
+    [
+     1,
+     229,
+     "En-tête (state:verwaltung, backend kv/tables) ; imports ; spure (Verlauf best-effort) ; melde l.55-59 (envoi de cloche best-effort, rend {ok,grund}) ; cascade du départ : nachweiseArchivieren (sSeriell + sSet state:qualis l.85/91, deletedAt+archiviertGrund), freigabenEntfallen (sSet state:verwaltung.urlaubFreigaben offen → entfallen l.127, garde H3), antraegeArchivieren (sSeriell + sSet state:antraege l.161/171). l.148 = commentaire."
+    ],
+    [
+     230,
+     479,
+     "Droits : EINSATZ_FREIGABE_ROLLEN + darfEinsatzFreigabe (domaine einsatz_freigabe sinon einsatzleiter/master/chefin), VERWALTUNG_RUECKWEG_ROLLEN + rueckwegRolleWache (sonder.verwaltung_rueckweg), rueckwegGrundWache (motif obligatoire), monatsWache (mois clos via abschlussRepository.istGeschlossen, jour de Berlin). Clés VERWALTUNG_KEY/PERSONALAKTE_KEY, LEER/norm, catalogue standard (4 pièces de base + Prüfungsscheine), scheinSiglenNachziehen (pur), PRUEFUNGSSCHEIN_FUSIONEN. Aucune écriture."
+    ],
+    [
+     480,
+     699,
+     "akteLesen/zusammenfuehren/ohneSensibles (n°403 : fichier, nom, note dans state:personalakte) ; kv.uebersicht (lecture) ; personalakteTrennen (montage : sSet personalakte l.553 + state:verwaltung l.555, Verlauf personalakte_getrennt, gardes H3) ; dokumentTypSpeichern (h3, zelleAufStand, entmaskiert AV-08, normCodes, sSet l.622, Verlauf dokumenttyp_angelegt/pflicht/warnstufen l.639) ; dokumentTypPflichtUmschalten (cible explicite, l.670) ; début de dokumentTypLoeschen (motif, refuse si des pièces vivantes, corbeille l.698)."
+    ],
+    [
+     700,
+     939,
+     "dokumentTypLoeschen : Verlauf dokumenttyp_geloescht l.703 ; dokumentTypWiederherstellen (rôle rueckweg + motif, sSet l.730, Verlauf, cloche dispo:verwaltung l.738) ; dokumentTypEndgueltigLoeschen (refuse si pièces, sSet l.763) ; dokumentSpeichern (h3, clientRequestId idempotent, Akte via h3AkteFuerGeste, S205-2 le contrôle tombe si fichier/échéance changent, sSet personalakte l.848 puis verwaltung l.854, Verlauf l.870, retrait des cloches d'Anforderung l.874) ; dokumentLoeschen (motif, archive deletedAt + papierkorbSpur l.920, Verlauf, cloche ma: dokument-geloescht l.932)."
+    ],
+    [
+     940,
+     1139,
+     "dokumentEndgueltigLoeschen (Art. 17 : rôle rueckweg, motif, mois clos, sSet personalakte l.987 et verwaltung l.988, dateiEntfernen du binaire l.998 — écriture absente du grep, cloches ma: l.1010 et dispo:verwaltung l.1015) ; dokumentWiederherstellen (rôle, motif, mois clos, sSet l.1060, cloche dispo:verwaltung l.1067, retrait de dokument-geloescht l.1072 sous clé) ; début de mitarbeiterEntfernt : motif obligatoire, pré-contrôle Unterkunft mois clos, journal de cascade austrittAbsicht, archive des Dokumente l.1104."
+    ],
+    [
+     1140,
+     1319,
+     "mitarbeiterEntfernt suite : branches freigaben, antraege, sonstigeAntraegeRepository.mitarbeiterEntfernt l.1151, fuhrpark l.1174, fahrgemeinschaft(en) l.1207/1211, unterkunft l.1219, material l.1227, notifications l.1254 — chacune best-effort, marquée au journal de cascade ; Verlauf mitarbeiter_entfernt l.1263. dokumentPruefen : statut + motif, h3, double verdict ignoré, sSet personalakte l.1297 et verwaltung l.1298, cloche ma: dok-pruefung l.1307, retraits sous clés l.1311, Verlauf l.1312, freigabeMeldungen (EL et Lohn) l.1315."
+    ],
+    [
+     1320,
+     1519,
+     "dokumentAnfordern : type connu exigé, cloche ma: dokument-angefordert:<ma>:<typ> (médical non nommé), idempotente si identique, melde l.1373 + Verlauf l.1374 — c'est la porte que dokumentAnfordernAuto appelle au niveau ≥ 4. standardTypenSicherstellen (montage, h3) : sigles et Scheine maison l.1405, sSet l.1408 + Verlauf Systemmigration ; garde de version ; semis neuf ou migration v1→v2 (Aufenthaltstitel+Arbeitserlaubnis fusionnés)."
+    ],
+    [
+     1520,
+     1788,
+     "Suite du semis : v2→v3 Prüfungsscheine par fonction, générique dé-Pflicht, v3→v4 fusions SA/SA W et ARB/ARB W (pièces suivies ou corbeille), exemplaires dérivés du générique (lit app:stammdaten) ; sSet l.1665 + Verlauf. dokumentTypenDublettenZusammenfuehren (une fois, h3, sSet l.1745 seulement s'il y a fusion). medizinischOeffnen : type médical seul, h3AkteFuerGeste, journal DSGVO sSet personalakte.medizinischZugriffe l.1770, Verlauf medizinisch_geoeffnet sans nom ni type l.1782."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -982,6 +1027,700 @@
    ],
    "signaux": [],
    "doutes": "Sous AUS de verwaltung:urlaub_saisie_fest, rien : la fiche et le compte divergent. Appelé aussi par un écran de paie (non lu, hors dissection)."
+  },
+  {
+   "id": "verwaltung.personalakteTrennen",
+   "titre_de": "Sensible Dokumentdaten in die Personalakte verschieben (beim Öffnen)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
+    "src/modules/verwaltung/repository.js:553",
+    "src/modules/verwaltung/repository.js:555"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:personalakte (dokumente, medizinischZugriffe)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (maDokumente sans fichier/nom/note, medizinischZugriffe vidé)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › montage (src/modules/verwaltung/components/VerwaltungBereich.jsx:252)",
+   "bouton": null,
+   "declencheur": "ouverture d'écran",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/oeffnenPflege.js:15 (pflegeErlaubt = darfSchreiben('verwaltung')) ; src/lib/roles.js:1746",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:557",
+     "quoi": "personalakte_getrennt (akteur System)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Migration idempotente jouée à chaque montage par un profil qui écrit ; abandon dit par montageMelden."
+  },
+  {
+   "id": "verwaltung.standardTypenSicherstellen",
+   "titre_de": "Standard-Dokumenttypen sicherstellen (Semis/Migration beim Öffnen)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
+    "src/legacy/App.jsx:4492",
+    "src/modules/verwaltung/repository.js:1408",
+    "src/modules/verwaltung/repository.js:1665"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (dokumentTypen, maDokumente dérivés, dokumentTypenPapierkorb, dokumentTypenStandardVersion)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › montage ; coque App (src/legacy/App.jsx:4492)",
+   "bouton": null,
+   "declencheur": "ouverture d'écran",
+   "suivants": [
+    "verwaltung.dokumentTypenDublettenZusammenfuehren"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/oeffnenPflege.js:15 (pflegeErlaubt) ; src/lib/roles.js:1746",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:1669",
+     "quoi": "dokumenttypen_pruefungsscheine_je_funktion / _zusammengefuehrt / _sigle_nachgezogen / _hausfunktion_angelegt (Systemmigration)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Lit app:stammdaten pour dériver les exemplaires ; sous le régime auch_fehlend, des types neufs sans pièce peuvent fermer des hommes le jour du semis, sans cloche à la Disposition."
+  },
+  {
+   "id": "verwaltung.dokumentTypenDublettenZusammenfuehren",
+   "titre_de": "Doppelte Dokumenttypen zusammenführen (einmalig beim Öffnen)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
+    "src/modules/verwaltung/repository.js:1745"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (dokumentTypen, maDokumente.typId, dokumentTypenPapierkorb, dokumentTypenDublettenVersion)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › montage (src/modules/verwaltung/components/VerwaltungBereich.jsx:247)",
+   "bouton": null,
+   "declencheur": "geste:verwaltung.standardTypenSicherstellen",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/oeffnenPflege.js:15 (pflegeErlaubt)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:1748",
+     "quoi": "dokumenttypen_dubletten_zusammengefuehrt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Joué une seule fois (version) ; rien d'écrit sans fusion."
+  },
+  {
+   "id": "verwaltung.dokumentTypSpeichern",
+   "titre_de": "Dokumenttyp anlegen oder ändern (inkl. Plansperre je Funktion)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+    "src/modules/verwaltung/repository.js:563",
+    "src/modules/verwaltung/repository.js:622",
+    "src/modules/verwaltung/repository.js:3439",
+    "src/modules/verwaltung/repository.js:3440",
+    "src/modules/verwaltung/repository.js:3441"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.dokumentTypen"
+    },
+    {
+     "art": "table",
+     "cible": "dokument_typen (miroir dual si dualSchreiben et pas d5EinSchreiber)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
+   "bouton": "Speichern / case de la grille Plansperre",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.dokumentAnfordern"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 (verwaltung) ; garde useSchreibWache('verwaltung','dokumentTypSpeichern') src/modules/verwaltung/components/VerwaltungBereich.jsx:674",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:639",
+     "quoi": "dokumenttyp_angelegt / _geaendert / _warnstufen_geaendert",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:622",
+     "quoi": "aucune cloche à la Disposition quand une règle Plansperre durcit (hommes nouvellement bloqués)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le durcissement d'une case Plansperre peut fermer des hommes sans aucun signal à l'Einsatzleitung."
+  },
+  {
+   "id": "verwaltung.dokumentTypPflichtUmschalten",
+   "titre_de": "Dokumenttyp Pflicht ein/aus",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:710",
+    "src/modules/verwaltung/repository.js:670"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "kv.dokumentTypSpeichern (state:verwaltung.dokumentTypen.pflicht)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumenttypen › pastille Pflicht (src/modules/verwaltung/components/VerwaltungBereich.jsx:894)",
+   "bouton": "⚠ Pflicht / ·",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; garde src/modules/verwaltung/components/VerwaltungBereich.jsx:674",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:641",
+     "quoi": "dokumenttyp_pflicht_geaendert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Bascule qui ferme/ouvre TOUTES les fonctions de tous les hommes : aucun aperçu chiffré (regimeVorschau ne la couvre pas)."
+  },
+  {
+   "id": "verwaltung.dokumentTypLoeschen",
+   "titre_de": "Dokumenttyp in den Papierkorb",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:740",
+    "src/modules/verwaltung/repository.js:698"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (dokumentTypen → dokumentTypenPapierkorb)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:740)",
+   "bouton": "🗑 (avec motif)",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.dokumentTypWiederherstellen",
+    "verwaltung.dokumentTypEndgueltigLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; garde src/modules/verwaltung/components/VerwaltungBereich.jsx:674",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:703",
+     "quoi": "dokumenttyp_geloescht",
+     "devrait": false
+    }
+   ],
+   "doutes": "Refusé tant que des pièces vivantes portent le type."
+  },
+  {
+   "id": "verwaltung.dokumentTypWiederherstellen",
+   "titre_de": "Dokumenttyp wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:936",
+    "src/modules/verwaltung/repository.js:730",
+    "src/modules/verwaltung/repository.js:3462"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung (Papierkorb → dokumentTypen)"
+    },
+    {
+     "art": "table",
+     "cible": "dokument_typen.aktiv=true (dual)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Papierkorb der Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:928)",
+   "bouton": "RueckwegKnopf « zurück » (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg : master, chefin, verwaltung)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:738",
+     "quoi": "dokumenttyp_wiederhergestellt → dispo:verwaltung",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentTypEndgueltigLoeschen",
+   "titre_de": "Dokumenttyp endgültig löschen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:945",
+    "src/modules/verwaltung/repository.js:763",
+    "src/modules/verwaltung/repository.js:3467"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.dokumentTypenPapierkorb"
+    },
+    {
+     "art": "table",
+     "cible": "dokument_typen delete (dual)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Papierkorb der Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:937)",
+   "bouton": "RueckwegKnopf « endgültig » (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:765",
+     "quoi": "dokumenttyp_endgueltig_geloescht",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "verwaltung.dokumentSpeichern",
+   "titre_de": "Dokument eines Mitarbeiters erfassen oder ändern",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1145",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2553",
+    "src/modules/verwaltung/repository.js:774",
+    "src/modules/verwaltung/repository.js:848",
+    "src/modules/verwaltung/repository.js:854",
+    "src/modules/verwaltung/repository.js:3492",
+    "src/modules/verwaltung/repository.js:3493"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:personalakte.dokumente[id] (dateiId, fname, notiz, pruefungNotiz)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.maDokumente"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente › fiche MA (src/modules/verwaltung/components/VerwaltungBereich.jsx:1145) ; Medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:2598)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.dokumentPruefen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; garde useSchreibWache('verwaltung','dokumentSpeichern') src/modules/verwaltung/components/VerwaltungBereich.jsx:2475",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:870",
+     "quoi": "dokument_erfasst / dokument_geaendert (médical sans type ni échéance)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:874",
+     "quoi": "retire « Dokument angefordert » chez le MA (anforderungErledigen / Q2 anforderungErfuellen)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Une pièce changée retombe « noch nicht kontrolliert » et BLOQUE la planification : aucune cloche ne signale à la Verwaltung qu'un contrôle est dû."
+  },
+  {
+   "id": "verwaltung.dokumentLoeschen",
+   "titre_de": "Dokument aus der Akte entfernen (Archiv)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1174",
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2649",
+    "src/modules/verwaltung/repository.js:920"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.maDokumente[id].deletedAt (+ geloeschtVon/Grund sous verwaltung:papierkorb_spur)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente / Medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:2634)",
+   "bouton": "Dokument löschen (motif)",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.dokumentWiederherstellen",
+    "verwaltung.dokumentEndgueltigLoeschen"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; garde useSchreibWache src/modules/verwaltung/components/VerwaltungBereich.jsx:2475",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:924",
+     "quoi": "dokument_geloescht",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:932",
+     "quoi": "dokument_geloescht → ma:<id> (wichtig)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Retirer une pièce peut rendre un homme nicht planbar : pas de cloche à la Disposition."
+  },
+  {
+   "id": "verwaltung.dokumentEndgueltigLoeschen",
+   "titre_de": "Dokument endgültig löschen (Art. 17 DSGVO)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1461",
+    "src/modules/verwaltung/repository.js:987",
+    "src/modules/verwaltung/repository.js:988",
+    "src/modules/verwaltung/repository.js:998"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:personalakte.dokumente (entrée supprimée)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.maDokumente (filtrée)"
+    },
+    {
+     "art": "storage",
+     "cible": "file:<dateiId> + state:fileindex (dateiEntfernen)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Archivierte Dokumente (src/modules/verwaltung/components/VerwaltungBereich.jsx:1452)",
+   "bouton": "RueckwegKnopf « endgültig » (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg) ; mois clos src/modules/verwaltung/repository.js:976",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1010",
+     "quoi": "dokument-endgueltig → ma:<id>",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1015",
+     "quoi": "dokument-endgueltig-vw → dispo:verwaltung",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:999",
+     "quoi": "dokument_endgueltig_geloescht",
+     "devrait": false
+    }
+   ],
+   "doutes": "Seulement depuis la corbeille."
+  },
+  {
+   "id": "verwaltung.dokumentWiederherstellen",
+   "titre_de": "Dokument wiederherstellen",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1442",
+    "src/modules/verwaltung/repository.js:1060"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.maDokumente[id].deletedAt=null"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Archivierte Dokumente (src/modules/verwaltung/components/VerwaltungBereich.jsx:1434)",
+   "bouton": "RueckwegKnopf « zurück » (motif)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:281 (sonder.verwaltung_rueckweg) ; mois clos src/modules/verwaltung/repository.js:1055",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1067",
+     "quoi": "dokument_wiederhergestellt → dispo:verwaltung",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/wiederhergestelltGlocke.js:37",
+     "quoi": "retire dokument-geloescht:<id> chez le MA (clé verwaltung:wiederhergestellt_glocke_1121)",
+     "devrait": false
+    }
+   ],
+   "doutes": "La cloche part à dispo:verwaltung, pas à l'Einsatzleitung, alors que le commentaire l.1041 dit que l'EL doit le savoir."
+  },
+  {
+   "id": "verwaltung.dokumentPruefen",
+   "titre_de": "Dokument kontrollieren (geprüft / unklar / ungültig)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:1212",
+    "src/modules/verwaltung/repository.js:1297",
+    "src/modules/verwaltung/repository.js:1298"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:personalakte.dokumente[id].pruefungNotiz"
+    },
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.maDokumente[id].pruefung"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Dokumente › Kontrolle (src/modules/verwaltung/components/VerwaltungBereich.jsx:1212)",
+   "bouton": "geprüft / unklar / ungültig",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.dokumentAnfordern"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 (verwaltung) ; useSchreibWache de l'onglet Dokumente src/modules/verwaltung/components/VerwaltungBereich.jsx:961",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1307",
+     "quoi": "dok-pruefung:<id> Dokument ungültig/unklar → ma:<id>",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/pruefungGlocke.js:48",
+     "quoi": "retrait de dok-pruefung quand le verdict repasse geprüft (clé AUS)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/nichtPlanbarRueckzug.js:55",
+     "quoi": "retrait nicht-planbar:* quand l'homme n'est plus bloqué (clé AUS)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1315",
+     "quoi": "freigabeMeldungen : EL et Lohn apprennent le déblocage (AV-22)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:1312",
+     "quoi": "dokument_geprueft/unklar/ungueltig",
+     "devrait": false
+    }
+   ],
+   "doutes": "Les deux retraits de cloches sont sous clés AUS : par défaut la cloche « Dokument ungültig » et « nicht planbar » restent après correction."
+  },
+  {
+   "id": "verwaltung.dokumentAnfordern",
+   "titre_de": "Dokument beim Mitarbeiter anfordern",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
+    "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74",
+    "src/modules/verwaltung/repository.js:1373"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sende (dokument-angefordert:<ma>:<typ> → ma:<id>)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Radars / Unterlagenkasten (src/modules/verwaltung/components/VerwaltungBereich.jsx:181)",
+   "bouton": "Anforderung senden",
+   "declencheur": "clic | planifié:useDokumentAnfordernAuto (autopilot verw ≥ 4, src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:69)",
+   "suivants": [
+    "verwaltung.dokumentSpeichern"
+   ],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1746 ; garde useSchreibWache('verwaltung','dokumentAnfordern') src/modules/verwaltung/components/VerwaltungBereich.jsx:176",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1373",
+     "quoi": "dokument_angefordert → ma:<id> (wichtig)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:1374",
+     "quoi": "dokument_angefordert",
+     "devrait": false
+    }
+   ],
+   "doutes": "Seul geste de ce lot réellement exécuté par l'autopilot (niveau verw ≥ 4)."
+  },
+  {
+   "id": "verwaltung.medizinischOeffnen",
+   "titre_de": "Medizinisches Dokument öffnen (protokolliert)",
+   "appels": [
+    "src/modules/verwaltung/components/VerwaltungBereich.jsx:2499",
+    "src/modules/verwaltung/repository.js:1770"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:personalakte.medizinischZugriffe (journal DSGVO)"
+    }
+   ],
+   "ecran": "VerwaltungBereich › Medizin. Unterlagen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2631)",
+   "bouton": "🔓 Öffnen (protokolliert)",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/medizinSicht.js:47 (personal.gesundheit_lesen : master, chefin, verwaltung) ; RLS state:personalakte (h3AkteFuerGeste src/modules/verwaltung/repository.js:1768)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:1782",
+     "quoi": "medizinisch_geoeffnet (compteur, sans nom de fichier)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Lecture qui écrit (journal d'accès obligatoire)."
+  },
+  {
+   "id": "verwaltung.mitarbeiterEntfernt",
+   "titre_de": "Austritt: Mitarbeiter entfernen und alles Zugehörige archivieren (Kaskade)",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:528",
+    "src/modules/verwaltung/repository.js:1104",
+    "src/modules/verwaltung/repository.js:85",
+    "src/modules/verwaltung/repository.js:91",
+    "src/modules/verwaltung/repository.js:127",
+    "src/modules/verwaltung/repository.js:161",
+    "src/modules/verwaltung/repository.js:171",
+    "src/modules/verwaltung/repository.js:1151",
+    "src/modules/verwaltung/repository.js:1174",
+    "src/modules/verwaltung/repository.js:1207",
+    "src/modules/verwaltung/repository.js:1211",
+    "src/modules/verwaltung/repository.js:1219",
+    "src/modules/verwaltung/repository.js:1227",
+    "src/modules/verwaltung/repository.js:1254"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verwaltung.maDokumente (archiviert) et urlaubFreigaben (entfallen)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:qualis (archiviert)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:antraege (archiviert)"
+    },
+    {
+     "art": "repository",
+     "cible": "sonstigeAntraege, fuhrpark, fahrgemeinschaft(en), unterkunft, material, notifications .mitarbeiterEntfernt"
+    }
+   ],
+   "ecran": "StammdatenSchirm › Mitarbeiter entfernen (src/modules/stammdaten/StammdatenSchirm.jsx:528)",
+   "bouton": "🗑 Mitarbeiter entfernen",
+   "declencheur": "geste:suppression de la fiche dans les Stammdaten (motif « Austritt »)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:966 (stammGruppeDarf('mitarbeiter') pour l'écran) ; la porte elle-même n'a pas de garde de rôle (motif seul, src/modules/verwaltung/repository.js:1098)",
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:1263",
+     "quoi": "mitarbeiter_entfernt (+ une ligne par pièce archivée)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:1263",
+     "quoi": "aucune cloche à la Verwaltung/Lohn qu'un départ a été exécuté (seules les branches voisines sonnent)",
+     "devrait": true
+    }
+   ],
+   "doutes": "Cascade best-effort ; journal de cascade (austrittAbsicht/Zweig/Schliessen) rejouable par la relance (l.4038-4099). Départ = entrée de la paie (mois de sortie) : non suivie ici."
   }
  ],
  "ablaeufe": [],
@@ -992,6 +1731,13 @@
     "src/modules/verwaltung/neueFiche.js:37"
    ],
    "raison": "mécanisme anti-double-clic : exécute une seule fois le rappel d'écriture de l'écran Stammdaten ; n'écrit rien lui-même"
+  },
+  {
+   "id": "verwaltung.melde",
+   "appels": [
+    "src/modules/verwaltung/repository.js:57"
+   ],
+   "raison": "mécanisme partagé : envoi best-effort d'une cloche (ou d'un lot) par notificationsRepository.sende/sendeAlle, rend {ok,grund}"
   }
  ],
  "nonEcritures": [
@@ -1040,6 +1786,12 @@
     "src/modules/verwaltung/zweiSchluesselRejeu.js:31"
    ],
    "raison": "WeakMap.delete en mémoire (oubli de la première lecture), pas une écriture"
+  },
+  {
+   "appels": [
+    "src/modules/verwaltung/repository.js:148"
+   ],
+   "raison": "commentaire qui nomme antraegeRepository.mitarbeiterEntfernt (porte inexistante)"
   }
  ],
  "doutes": [],
@@ -1065,6 +1817,14 @@
   {
    "ort": "src/modules/verwaltung/wiederhergestelltGlocke.js:37",
    "raison": "repo.zurueckziehenAlle (retrait de cloche) non détecté"
+  },
+  {
+   "ort": "src/modules/verwaltung/repository.js:998",
+   "raison": "dateiEntfernen(dateiId) détruit le binaire file:<id> et sa ligne state:fileindex : écriture storage non détectée"
+  },
+  {
+   "ort": "src/modules/verwaltung/repository.js:1373",
+   "raison": "melde(glocke) — écriture de notification via le helper melde, non détectée (seul l.57 l'est)"
   }
  ],
  "regler_ohne_wirkung": [],

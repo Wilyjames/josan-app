@@ -260,6 +260,211 @@
      "Rendu : trois Bereiche (Meine/Arbeitstag/Fristen), compteurs, Kalender, System-Vorschläge (bouton Übernehmen l.906, Frist geschätzt), MeineZiele en lecture, BerichtBox sous contextes, cinq zones aufgabenZonen avec AufgabeKarte."
     ]
    ]
+  },
+  "src/modules/verlauf/ablehnungProtokoll.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "ablehnungProtokollieren : sous la clé mae:client, une commande qui déclare ablehnung(ctx, schritt, text) écrit l'entrée de refus par verlaufDienst.schreibe (l.17) aux étapes rechte/pruefen/schreiben ; best-effort, appelée par src/lib/befehle.js:106-113."
+    ]
+   ]
+  },
+  "src/modules/verlauf/akteurMaIdSchalter.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Clé verlauf:akteur_ma_id (AUS) : akteurMaIdAn lit schalterAn ; akteurMaIdSetzen force la valeur pour les bancs (variable de module). Aucune écriture de données."
+    ]
+   ]
+  },
+  "src/modules/verlauf/aktionen.js": {
+   "lignes": 1500,
+   "tranches": [
+    [
+     1,
+     119,
+     "Table AKTION_LABEL code → libellé allemand (K-1676), tenue par le balayage du dépôt ; codes Antrag, Assistent, aufgabe_organisation_*, backup, Excel-Import, Funktion/Kombination. Pure, aucune écriture."
+    ],
+    [
+     120,
+     519,
+     "Suite de la table : Bericht (archiviert, status, anlage, gelesen), aufgabe_* (angelegt, blockiert, erinnert, erinnerung_zurueckgenommen, status…), Ausgangsdokument/LN-Postfach, Dokumentregister, AZK, Baustelle (benannt/umbenannt…), Bestätigung, Dispo, Dokument, Nichtkonformität, Dossier. Pure."
+    ],
+    [
+     520,
+     919,
+     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure."
+    ],
+    [
+     920,
+     1219,
+     "Suite : Vertrag, Vorschlag, Woche, Zahlung, Ziel (gemeldet/unzureichend), aufgabe_unzureichend, zugriff_verweigert, codes de retour (ronde 6/7), formes historiques à espace et leurs formes soulignées, verlauf_archiv_grenze_ueberschritten, Unterkunft-Entscheidung. Pure."
+    ],
+    [
+     1220,
+     1500,
+     "Fin de table (ronde ABC, Material, Zeitbefund, Wochenplan, zwilling_*), AKTION_HISTORISCH (codes morts lus), AKTION_PRAEFIX (familles dynamiques), aktionRepli et aktionLabel (table → préfixe le plus long → repli, ne lève jamais). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/baustellenName.js": {
+   "lignes": 145,
+   "tranches": [
+    [
+     1,
+     145,
+     "Décision pure du Verlauf du nom de Baustelle : namensAkt (benannt/umbenannt/name_entfernt ou null), baustellenNamensEintrag (domaene plan, details.baustelle), namensWaechter focus/blur (une ligne par nom). Ne journalise pas lui-même : l'appelant (App.jsx) écrit. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/bereiche.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     83,
+     "Tables DOMAENE_LABEL/DOMAENE_IC, bereichName/bereichIcon, bereichKanon (plan→planung), bereichsAuswahl et bereichFiltern du filtre Bereich. Pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/components/KwWahl.jsx": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Sélecteur Jahr + KW (JosanWahl) rendant « AAAA-Www » ; sous ui:fuenf_maengel_1201 garde l'année sans KW (état local). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/components/VerlaufView.jsx": {
+   "lignes": 670,
+   "tranches": [
+    [
+     1,
+     234,
+     "Imports et aides d'affichage : dLabel/dIc, aktionLabel, tagName, personText (ne tombe jamais), gedeckteSchichtenText, betroffenText, squelette. Doc de nurDomaenen (journal borné aux domaines, sans correction). Aucune écriture."
+    ],
+    [
+     235,
+     343,
+     "État de l'écran, lecture bornée (verlaufListe/verlaufArchiv/archivStandNur/verlaufListeGezielt l.267), masque gehaltMaskieren ; correction : darfKorrigieren (!erlaubt, richtigstellenErlaubt sous clé) l.322, korrigieren → verlaufRepository.richtigstellen (l.328) avec garde ref anti double clic, relecture de la période."
+    ],
+    [
+     344,
+     409,
+     "Filtres (bereichsAuswahl, verlaufSuchen, bereichFiltern), tuile heute, groupes par jour ; csvExport : verlaufCsvText + downloadText (téléchargement local, aucune écriture de magasin)."
+    ],
+    [
+     410,
+     670,
+     "Rendu : VerlaufZwillingPanel (clé zwilling:modul_verhalten_1213), tuiles 500+, filtres Bereich/Wer/Zeitraum/KwWahl/MonatFeld/Suche, bouton Archiv, lignes (QUI, Bezug, avant→après, motif, betroffen, Konsequenzen, korrigiertDurch) ; champs « Was war falsch? » / « Was ist richtig? » et bouton « Korrektur eintragen » (l.639)."
+    ]
+   ]
+  },
+  "src/modules/verlauf/csv.js": {
+   "lignes": 205,
+   "tranches": [
+    [
+     1,
+     205,
+     "CSV du Verlauf : en-tête à dix colonnes, ordre chronologique stable (départage par index), colonne Richtigstellung, mention « teilweise — N von M », nom de fichier, formelStumm contre les formules, BOM via csvMitBom. Pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/domaenen.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Porte pure verlaufDomaeneLabel/Icon/Kanon déléguant à bereiche.js. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/kwWahl.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Règles pures de la KW : kwTeile, kwWert, kwAnzahl (52/53), kwJahre, kwJahrWechseln. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/repository.js": {
+   "lignes": 306,
+   "tranches": [
+    [
+     1,
+     148,
+     "Porte de Richtigstellung : darfRichtigstellen (istAdmin ou vue verlauf), korrigierterWert, glockenZiele (rôle de la ligne + master), richtigstellungZiel (cible seulement si la boîte a la vue verlauf), gestes en vol (Map) et schonEingetragen. Aucune écriture dans cette tranche."
+    ],
+    [
+     149,
+     253,
+     "richtigstellen : garde darfRichtigstellen + darfSchreiben('verlauf') l.166, refus de corriger une correction l.171, korrekturEintrag, anti double clic par inFlight (l.200 Map.delete = mémoire) ; eintragen : relit, écrit logEreignis eintrag_richtiggestellt (l.221, state:eventlog) puis cloches verlauf_richtiggestellt par boîte (l.238)."
+    ],
+    [
+     254,
+     306,
+     "heikleZeile : la correction hérite le masque Fixgehalt/Stundensatz (lohnsatzMaskeAn) et les marques médicales ; richtigstellenErlaubt = lecture globale ET droit d'écriture verlauf. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/schichtZeit.js": {
+   "lignes": 146,
+   "tranches": [
+    [
+     1,
+     146,
+     "Décision pure de la cloche/trace d'un changement d'heure de Schicht : zeitAenderungsFakt, zeitWaechter focus/blur (Map, l.110 merk.delete = mémoire), schichtAenderungsPlan (cloche si confirmés, Verlauf toujours si fait). L'écriture est faite par App.jsx. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/sicht.js": {
+   "lignes": 144,
+   "tranches": [
+    [
+     1,
+     144,
+     "Règles d'écran pures : heuteZahl (jour de Berlin, null hors période), bereichsWahl, ohneDoppelte, zeilenSchluessel, msBisBerlinMitternacht, ENGE_SICHT_OHNE / inEngerSichtVerdeckt (stammdaten/mitarbeiter_entfernt tu dans une vue bornée). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/wer.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "istNurMail, werName (nom tiré d'une adresse seule), werMail (adresse en petit). Pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/zaehler.js": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     87,
+     "Compteur de la tuile : VERLAUF_FENSTER_MAX 500, fensterVoll, eintraegeAnzeige « 500+ », eintraegeZahl, nullVermerk « Archiv nicht durchsucht ». Pure, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/verlauf/zeitraum.js": {
+   "lignes": 126,
+   "tranches": [
+    [
+     1,
+     126,
+     "Bornes de calendrier du filtre : montagDerKW, isoWochenWert, verlaufSpanne (tag/woche/monat/jahr, KW53 inexistante refusée), mitKorrekturenDerSpanne, verlaufHeuteFelder (jour de Berlin). Pure, aucune écriture."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1055,6 +1260,52 @@
     }
    ],
    "doutes": ""
+  },
+  {
+   "id": "verlauf.richtigstellen",
+   "titre_de": "Verlauf-Eintrag richtigstellen",
+   "appels": [
+    "src/modules/verlauf/components/VerlaufView.jsx:328",
+    "src/modules/verlauf/components/VerlaufView.jsx:639",
+    "src/modules/verlauf/repository.js:155",
+    "src/modules/verlauf/repository.js:221",
+    "src/modules/verlauf/repository.js:238"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "logEreignis → state:eventlog (aktion eintrag_richtiggestellt, ref.korrigiert)"
+    },
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sende (verlauf-richtiggestellt:<id>:<box>)"
+    }
+   ],
+   "ecran": "VerlaufView › Verlauf — wer hat was getan (src/modules/verlauf/components/VerlaufView.jsx:235 ; monté src/legacy/App.jsx:5948, vue verlauf)",
+   "bouton": "✎ Diese Eintragung richtigstellen › ✎ Korrektur eintragen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1743 (verlauf — standard master, chefin, teamleiter) ; darfRichtigstellen src/modules/verlauf/repository.js:58 (vue verlauf) appliqué l.166 ; offre écran src/modules/verlauf/components/VerlaufView.jsx:322 (jamais dans une vue bornée nurDomaenen)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verlauf/repository.js:238",
+     "quoi": "verlauf_richtiggestellt à la boîte du rôle de la ligne + master",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verlauf/repository.js:221",
+     "quoi": "eintrag_richtiggestellt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Profil : le domaine verlauf de la matrice (roles.js:1743) cite master/chefin/teamleiter ; teamleiter est le plus spécifique. Le QM lit tout mais n'écrit pas (repository.js:302)."
   }
  ],
  "ablaeufe": [
@@ -1861,6 +2112,96 @@
    "alt": [
     "tagesbericht"
    ]
+  },
+  {
+   "id": "D4.verlauf.richtigstellen",
+   "titre_de": "Falschen Verlauf-Eintrag richtigstellen",
+   "schritte": [
+    {
+     "geste": "verlauf.richtigstellen",
+     "profil": "teamleiter",
+     "ecran": "VerlaufView › Verlauf — wer hat was getan (src/modules/verlauf/components/VerlaufView.jsx:235 ; monté src/legacy/App.jsx:5948, vue verlauf)",
+     "auto": "automatisierbar",
+     "stufen": {
+      "1": "marquer la ligne démentie (« später korrigiert »)",
+      "2": "proposer la Richtigstellung pré-remplie (motif + valeur juste)",
+      "3": "écrire après Ja",
+      "4": "écrire seule pour les démentis mécaniques, cloche au rôle",
+      "5": "apprendre quelles familles d'actions se démentent"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verlauf/components/VerlaufView.jsx:610 (marque « später korrigiert », sans niveau)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_stufe) dans ce chemin"
+     },
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:eventlog (verlaufListe/verlaufListeGezielt src/modules/verlauf/components/VerlaufView.jsx:267) et istKorrektur (lib/konsequenzen.js)",
+      "schwelle": "une ligne affirme un état qu'un geste de retour postérieur (…_zurueckgenommen, …_storniert) a défait sans renvoi ref.korrigiert",
+      "sichtbar": "ligne eintrag_richtiggestellt + cloche au rôle de la ligne et à master (repository.js:238)",
+      "zurueck": "fehlt — une Richtigstellung ne se corrige pas (src/modules/verlauf/repository.js:171) et rien ne s'efface"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "La boîte du rôle de la ligne et master reçoivent la cloche verlauf_richtiggestellt (lecture seule, aucune suite écrite)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "un lecteur du journal global constate une ligne fausse",
+    "ou": "src/modules/verlauf/components/VerlaufView.jsx:643"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun détecteur de ligne démentie : comparer les gestes de retour au journal (ref) et proposer la correction"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "verlauf_richtiggestellt",
+     "ou": "src/modules/verlauf/repository.js:238",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "eintrag_richtiggestellt",
+     "ou": "src/modules/verlauf/repository.js:221",
+     "soll": false
+    }
+   ],
+   "endSignal": "entrée eintrag_richtiggestellt dans state:eventlog (src/modules/verlauf/repository.js:221) ; la ligne d'origine porte korrigiertDurch",
+   "domaene": "verw",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre ; fin sans suite écrite (cloche informative)",
+   "schutz": [
+    {
+     "ou": "src/modules/verlauf/repository.js:171",
+     "plafond": "correction de correction 0",
+     "quoi": "on corrige la ligne d'origine seulement"
+    },
+    {
+     "ou": "src/modules/verlauf/repository.js:166",
+     "plafond": "droit verlauf",
+     "quoi": "lire le journal global ET droit d'écriture verlauf"
+    },
+    {
+     "ou": "src/modules/verlauf/repository.js:279",
+     "plafond": "Fixgehalt/médical masqués",
+     "quoi": "la correction hérite la confidentialité de la ligne démentie"
+    }
+   ],
+   "trous": [
+    "Aucun détecteur : la ligne fausse n'est trouvée qu'à la lecture humaine — brancher une comparaison avec les gestes de retour",
+    "Aucun lecteur de niveau (domaine verw) dans le module verlauf",
+    "Fin sans suite : la cloche au rôle n'ouvre aucun geste (pas de cible pour qui n'a pas la vue verlauf, repository.js:104)"
+   ],
+   "alt": []
   }
  ],
  "techniques": [
@@ -1874,6 +2215,22 @@
     "src/modules/todo/components/AufgabePanel.jsx:450"
    ],
    "raison": "préférence d'affichage locale (localStorage app:aufgabenfilter), aucune donnée métier"
+  },
+  {
+   "id": "verlauf.ablehnungProtokoll",
+   "titre_de": "Ablehnung eines Befehls protokollieren",
+   "appels": [
+    "src/modules/verlauf/ablehnungProtokoll.js:17"
+   ],
+   "raison": "journalisation partagée des refus de commande (verlaufDienst.schreibe), sous clé mae:client ; mécanisme appelé par src/lib/befehle.js:106"
+  },
+  {
+   "id": "verlauf.csvExport",
+   "titre_de": "Verlauf als CSV exportieren",
+   "appels": [
+    "src/modules/verlauf/components/VerlaufView.jsx:402"
+   ],
+   "raison": "téléchargement local (downloadText), aucune écriture de magasin"
   }
  ],
  "nonEcritures": [
@@ -1908,18 +2265,33 @@
     "src/modules/todo/teamAufgabe.js:145"
    ],
    "raison": "abteilungsUebernahme écrit via speichern fourni, mais son seul écran TeamAufgaben.jsx n'est monté nulle part dans src (git grep : import seulement dans les bancs) — code mort à l'exécution"
+  },
+  {
+   "appels": [
+    "src/modules/verlauf/repository.js:200"
+   ],
+   "raison": "Map.delete de la mémoire des gestes en vol"
+  },
+  {
+   "appels": [
+    "src/modules/verlauf/schichtZeit.js:110"
+   ],
+   "raison": "Map.delete de la mémoire focus/blur"
   }
  ],
  "doutes": [
   "todo : le droit koordination est ALLE_PROFILE (roles.js:1567) ; le profil des gestes du porteur est einsatzleiter comme représentant, avec tous les autres en peutAussi.",
   "todo : TeamAufgaben.jsx (Für meine Abteilung übernehmen) n'est monté nulle part : rangé en nonEcritures, pas en geste.",
-  "todo : aufgabeErinnerungenZuruecknehmen (repository.js:180) n'a aucun appelant : rangé en nonEcritures."
+  "todo : aufgabeErinnerungenZuruecknehmen (repository.js:180) n'a aucun appelant : rangé en nonEcritures.",
+  "verlauf : csvExport rangé en technique (téléchargement), pas en geste métier.",
+  "verlauf : baustellenName.js et schichtZeit.js décident des traces du plan mais n'écrivent pas : l'écriture est dans App.jsx (hors lot)."
  ],
  "bugs": [
   "src/modules/todo/components/TeamAufgaben.jsx:18 — composant prêt (KOMM-2) mais jamais monté : « Für meine Abteilung übernehmen » est inatteignable dans l'app.",
   "src/modules/todo/repository.js:180 — aufgabeErinnerungenZuruecknehmen sans appelant : le chemin de retour du rappel (clause 232) n'existe pas à l'écran.",
   "src/modules/todo/components/TodoEcke.jsx:659 — « Erledigt » n'envoie pas de nachweis : une tâche nachweisPflicht est refusée par la porte sans champ pour le saisir dans ce coin.",
-  "src/modules/todo/components/TodoEcke.jsx:669 — une tâche auto_vorschlag reprise ne peut être ni supprimée ni stornée depuis le coin."
+  "src/modules/todo/components/TodoEcke.jsx:669 — une tâche auto_vorschlag reprise ne peut être ni supprimée ni stornée depuis le coin.",
+  "src/modules/verlauf/repository.js:104 — la cloche de Richtigstellung n'a pas de cible pour les boîtes sans vue verlauf : le destinataire ne peut rien ouvrir ni contester."
  ],
  "manques": [
   {
@@ -1949,6 +2321,14 @@
   {
    "ort": "src/modules/todo/components/ErinnerungenSenden.jsx:45",
    "raison": "erinnerungenAusloesen (envoi de cloches) absent du grep"
+  },
+  {
+   "ort": "src/modules/verlauf/repository.js:221",
+   "raison": "logEreignis (écriture state:eventlog) absent du grep"
+  },
+  {
+   "ort": "src/modules/verlauf/ablehnungProtokoll.js:17",
+   "raison": "verlaufDienst.schreibe (écriture Verlauf) absent du grep"
   }
  ],
  "regler_ohne_wirkung": [
@@ -2364,6 +2744,34 @@
    "stufe": 5,
    "fall": "nicht gelesen",
    "brancher": "lire autopilotDarf('komm', 4) avant le geste et brancher le chemin du niveau"
+  },
+  {
+   "ablauf": "D4.verlauf.richtigstellen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw') dans VerlaufView avant d'offrir/écrire la correction"
+  },
+  {
+   "ablauf": "D4.verlauf.richtigstellen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw') dans VerlaufView avant d'offrir/écrire la correction"
+  },
+  {
+   "ablauf": "D4.verlauf.richtigstellen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw') dans VerlaufView avant d'offrir/écrire la correction"
+  },
+  {
+   "ablauf": "D4.verlauf.richtigstellen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw') dans VerlaufView avant d'offrir/écrire la correction"
   }
  ],
  "schutz": [
@@ -2376,6 +2784,16 @@
    "ou": "src/modules/koordination/logic.js:1998",
    "plafond": "GF/Admin",
    "quoi": "Wiederöffnen d'un état final"
+  },
+  {
+   "ou": "src/modules/verlauf/repository.js:171",
+   "plafond": "correction de correction 0",
+   "quoi": "pas de boucle de repentirs"
+  },
+  {
+   "ou": "src/modules/verlauf/sicht.js:128",
+   "plafond": "vue bornée muette",
+   "quoi": "stammdaten/mitarbeiter_entfernt tu dans le journal de domaine"
   }
  ]
 }

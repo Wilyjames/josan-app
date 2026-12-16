@@ -1391,7 +1391,1000 @@
    "doutes": "La clôture du dossier reste au registre (teamleiter)."
   }
  ],
- "ablaeufe": [],
+ "ablaeufe": [
+  {
+   "id": "D4.audit.nkMeldungMitarbeiter",
+   "titre_de": "Abweichung vom Mitarbeiter gemeldet",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Heute › Abweichung melden (MaAbweichungMelden)",
+    "ou": "src/modules/audit/components/MaAbweichungMelden.jsx:115"
+   },
+   "erkennung": {
+    "heute": "src/modules/audit/components/MaAbweichungMelden.jsx:115 (senden, saisie humaine)",
+    "brancher": "rien à détecter côté jumeau : le fait vient du terrain ; le jumeau peut préremplir le chantier (maMeldung.js:21) et regrouper un doublon (nichtkonformitaeten.js:565)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "nichtkonformitaet nk:<id>",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:604",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "nichtkonformitaet_erfasst",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:599",
+     "soll": false
+    }
+   ],
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1645)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne démarre la suite en niveau : le QM reçoit la cloche (nichtkonformitaeten.js:604) et le fait de file nk_bewertung_offen",
+   "schutz": [
+    {
+     "ou": "src/modules/audit/components/MaAbweichungMelden.jsx:178",
+     "plafond": "garde-fou 1",
+     "quoi": "Nur-Ansicht : la porte d'écriture disparaît (ma:nur_ansicht_ohne_tuer)"
+    }
+   ],
+   "trous": [
+    "Pas de retrait d'une Meldung par le Mitarbeiter (zurück fehlt) — brancher un retrait motivé tant que le dossier est « erfasst »."
+   ],
+   "alt": [
+    "nichtkonformitaet"
+   ],
+   "schritte": [
+    {
+     "geste": "audit.nkMelden",
+     "profil": "mitarbeiter",
+     "ecran": "MaAbweichungMelden › Heute",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "plan du jour baustelleDesTages (src/modules/audit/maMeldung.js:21) + dossiers ouverts du même fait (src/lib/audit/nichtkonformitaeten.js:555)",
+      "schwelle": "le Mitarbeiter tape le fait ; le jumeau préremplit le chantier et range un doublon en Ergänzung",
+      "sichtbar": "toast « Abweichung gemeldet » + liste « Gemeldet » (MaAbweichungMelden.jsx:247)",
+      "zurueck": "fehlt (aucun retrait de Meldung)"
+     },
+     "stufen": {
+      "1": "rappeler au MA qu'il peut signaler (aucun signal aujourd'hui)",
+      "2": "proposer le chantier du jour (fait déjà : maMeldung.js:21)",
+      "3": "préparer la Meldung depuis une photo et attendre « Melden »",
+      "4": "aucun : un signalement reste un acte du Mitarbeiter",
+      "5": "apprendre les chantiers à risque à partir des Meldungen passées (nkFuerBaustellen)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "src/modules/audit/maMeldung.js:21 (baustelleDesTages propose le lieu, sans niveau)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.audit.nkBewertungQm",
+   "titre_de": "Abweichung erfassen, bewerten und Ursachen klären (QM)",
+   "ereignis": {
+    "art": "db",
+    "quoi": "state:nichtkonformitaeten insert (erfassen)",
+    "ou": "src/lib/audit/nichtkonformitaeten.js:598"
+   },
+   "erkennung": {
+    "heute": "src/lib/entscheidungen.js:1645 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
+    "brancher": "allumer qm:nk_bewertung_offen par défaut et faire lire la règle par un moteur qui lance l'évaluation proposée"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "spur bewerten/ursache",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1095",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "nk-ursache:<id>",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:680",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "nk-erklaerung:<eid> an ma:<maId>",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:939",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "évaluation faite → Einsatzleitung (aucune cloche dans bewerten)",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:616",
+     "soll": true
+    }
+   ],
+   "endSignal": "bewertung + ursache écrites (src/lib/audit/nichtkonformitaeten.js:1094) ; fehlendeSchritte passe à massnahmen",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "src/lib/entscheidungen.js:1617 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
+     "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne démarre l'Einsatzleitung en niveau : seule la cloche nk-massnahme (nichtkonformitaeten.js:732) arrive quand une mesure est posée",
+   "schutz": [
+    {
+     "ou": "src/lib/roles.js:1662",
+     "plafond": "garde-fou 2",
+     "quoi": "évaluer reste au QM/Leitung (nichtkonformitaet) ; le QM propose, il n'ordonne pas (rechte.js:5-6)"
+    }
+   ],
+   "trous": [
+    "bewerten n'émet aucune cloche : l'Einsatzleitung n'apprend pas qu'un écart « wesentlich » attend sa Sofortmaßnahme — brancher une cloche nk-bewertet à NK_MELDEN_AN."
+   ],
+   "weiter": [
+    "D4.audit.nkMassnahmeEinsatz",
+    "D4.audit.nkErklaerungMa"
+   ],
+   "alt": [
+    "nichtkonformitaet"
+   ],
+   "schritte": [
+    {
+     "geste": "audit.nkErfassen",
+     "profil": "qm",
+     "ecran": "NkRegister › Abweichung erfassen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "sources d'origine NK_HERKUNFT (src/lib/audit/nichtkonformitaeten.js:66) : Kontrollbogen, Ereignis, Reklamation, Meldung",
+      "schwelle": "un constat négatif d'une source sans dossier ouvert du même fait (garde zwilling nichtkonformitaeten.js:555)",
+      "sichtbar": "cloche nk:<id> (nichtkonformitaeten.js:604) + Verlauf l.599",
+      "zurueck": "fehlt (aucune suppression ; seulement schliessen/wiedereroeffnen)"
+     },
+     "stufen": {
+      "1": "signaler le constat négatif d'une source au QM",
+      "2": "proposer le dossier prérempli (titre, chantier, origine)",
+      "3": "créer le dossier après « Ja »",
+      "4": "créer seul le dossier sur un Kontrollbogen « fehlt », avec cloche, opposition par clôture motivée sous 1 jour ouvré",
+      "5": "apprendre quelles sources donnent des écarts réels (taux de clôture sans mesure)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.nkBewerten",
+     "profil": "qm",
+     "ecran": "NkRegister › Bewerten",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
+      "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
+      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1645) + Verlauf",
+      "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
+     },
+     "stufen": {
+      "1": "afficher « Neue Abweichung — bewerten » au QM",
+      "2": "proposer une gravité tirée des écarts semblables",
+      "3": "écrire l'évaluation proposée après « Ja »",
+      "4": "évaluer seul « gering / nicht wesentlich » une récidive déjà jugée, opposition 1 jour",
+      "5": "apprendre la gravité à partir des évaluations passées"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/entscheidungen.js:1645 (règle nk_bewertung_offen, sous clé)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.nkUrsacheFesthalten",
+     "profil": "qm",
+     "ecran": "NkRegister › Ursachen festhalten",
+     "teile": [
+      [
+       "audit.nkErklaerungAnfordern",
+       "audit.nkErklaerungZurueckziehen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "ursache existante et erklaerungen du dossier (src/lib/audit/nichtkonformitaeten.js:663)",
+      "schwelle": "dossier évalué sans analyse ; une Erklärung répondue complète l'analyse",
+      "sichtbar": "cloche nk-ursache (nichtkonformitaeten.js:680)",
+      "zurueck": "réécriture : le panneau repart des Warum écrits (NkRegister.jsx:918)"
+     },
+     "stufen": {
+      "1": "signaler « Ursache fehlt » (fehlendeSchritte)",
+      "2": "proposer les cinq Warum depuis les Erklärungen reçues",
+      "3": "écrire l'analyse proposée après « Ja »",
+      "4": "aucun : l'analyse de cause reste humaine",
+      "5": "apprendre les causes récurrentes par chantier"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/audit/nichtkonformitaeten.js:280 (nkFehlendeSchritte nomme l'étape manquante, affichée NkRegister.jsx:389)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.audit.nkMassnahmeEinsatz",
+   "titre_de": "Sofortmaßnahme und Korrektur auf der Baustelle (Einsatzleitung)",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche nk:<id> / nk-massnahme:<id>:<mid> reçue par l'Einsatzleitung",
+    "ou": "src/lib/audit/nichtkonformitaeten.js:604"
+   },
+   "erkennung": {
+    "heute": "src/lib/entscheidungen.js:826 (règle nk_frist_ueberschritten — mais besitzer qm)",
+    "brancher": "une règle de file pour l'Einsatzleitung (besitzer einsatzleiter) « Sofortmaßnahme fehlt » et « Maßnahme fällig » sur nkOffeneSchritte (nichtkonformitaeten.js:311)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "nk-sofort:<id>",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:650",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "nk-massnahme:<id>:<mid>",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "nk-korrektur:<id>:<mid>",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:836",
+     "soll": false
+    }
+   ],
+   "endSignal": "massnahme.gemeldetAm écrit (korrekturMelden src/lib/audit/nichtkonformitaeten.js:799) → règle nk_wirksamkeit_offen (src/lib/entscheidungen.js:818)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "la vérification QM démarre par la règle nk_wirksamkeit_offen (entscheidungen.js:818), sans niveau",
+   "schutz": [
+    {
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1149",
+     "plafond": "garde-fou 2",
+     "quoi": "les quatre portes de mesure sous nichtkonformitaet_massnahme"
+    }
+   ],
+   "trous": [
+    "Le retard d'une mesure (nk_frist_ueberschritten) s'affiche au QM, pas au responsable de la mesure — brancher une cloche au verantwortlichId à l'échéance."
+   ],
+   "weiter": [
+    "D4.audit.nkWirksamkeitQm"
+   ],
+   "alt": [
+    "nichtkonformitaet",
+    "qualitaet_baustelle"
+   ],
+   "schritte": [
+    {
+     "geste": "audit.nkSofortmassnahme",
+     "profil": "einsatzleiter",
+     "ecran": "NkRegister › Sofortmaßnahme",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "dossier sans sofortmassnahme (fehlendeSchritte, src/lib/audit/nichtkonformitaeten.js:280)",
+      "schwelle": "écart « wesentlich » ou hoch sans mesure immédiate",
+      "sichtbar": "cloche nk-sofort (nichtkonformitaeten.js:650)",
+      "zurueck": "fehlt (pas de retrait de Sofortmaßnahme)"
+     },
+     "stufen": {
+      "1": "signaler à l'Einsatzleitung l'écart sans mesure immédiate",
+      "2": "proposer la mesure type du même genre d'écart",
+      "3": "écrire la Sofortmaßnahme après « Ja »",
+      "4": "aucun : arrêter un chantier reste humain",
+      "5": "apprendre les mesures immédiates efficaces par type d'écart"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.nkMassnahmeHinzufuegen",
+     "profil": "einsatzleiter",
+     "ecran": "NkRegister › Maßnahme hinzufügen",
+     "teile": [
+      [
+       "audit.nkMassnahmeZurueckziehen"
+      ]
+     ],
+     "frist": "Frist de la mesure (massnahme.frist), surveillée par nk_frist_ueberschritten (src/lib/entscheidungen.js:826)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "ursache, schwere et annuaire (src/lib/audit/nichtkonformitaeten.js:691)",
+      "schwelle": "dossier évalué et analysé sans mesure vivante",
+      "sichtbar": "cloche nk-massnahme (nichtkonformitaeten.js:732)",
+      "zurueck": "massnahmeZurueckziehen avec grund (src/lib/audit/nichtkonformitaeten.js:765)"
+     },
+     "stufen": {
+      "1": "signaler « Maßnahmen fehlen »",
+      "2": "proposer mesure, responsable et Frist",
+      "3": "écrire la mesure après « Ja »",
+      "4": "poser seul la mesure type d'une récidive connue, Frist 3 jours ouvrés, opposition par retrait motivé",
+      "5": "apprendre les délais tenus par type de mesure"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/audit/nichtkonformitaeten.js:280 (nkFehlendeSchritte « massnahmen », affiché NkRegister.jsx:389)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.nkKorrekturMelden",
+     "profil": "einsatzleiter",
+     "ecran": "NkRegister › Erledigt melden",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "mesure ouverte et sa Frist (src/lib/audit/nichtkonformitaeten.js:799) ; preuve terrain (Durchführung, Kontrolle)",
+      "schwelle": "Frist échue sans déclaration → rappel ; preuve terrain trouvée → déclaration proposée",
+      "sichtbar": "cloche nk-korrektur (nichtkonformitaeten.js:836)",
+      "zurueck": "fehlt (une déclaration ne se retire pas ; la Wirksamkeit « Nein » rouvre le cycle)"
+     },
+     "stufen": {
+      "1": "signaler la mesure échue",
+      "2": "proposer « erledigt » quand une preuve terrain existe",
+      "3": "déclarer après « Ja »",
+      "4": "aucun : la déclaration engage le responsable",
+      "5": "apprendre les délais réels"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/entscheidungen.js:826 (nk_frist_ueberschritten — affiché au QM seulement)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.audit.nkWirksamkeitQm",
+   "titre_de": "Wirksamkeit der Maßnahme prüfen (QM)",
+   "ereignis": {
+    "art": "db",
+    "quoi": "state:nichtkonformitaeten massnahme.gemeldetAm (toutes les mesures déclarées)",
+    "ou": "src/lib/audit/nichtkonformitaeten.js:799"
+   },
+   "erkennung": {
+    "heute": "src/lib/entscheidungen.js:818 (règle nk_wirksamkeit_offen)",
+    "brancher": "un moteur qui lit la règle et propose la vérification avec la preuve terrain"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "nk-wirksam:<id>:<am>",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:885",
+     "soll": false
+    }
+   ],
+   "endSignal": "wirksamkeit écrite (src/lib/audit/nichtkonformitaeten.js:849) ; « Ja » ouvre la clôture, « Nein » relance une mesure",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "la clôture (teamleiter) n'est démarrée par rien : aucune règle ne la signale",
+   "schutz": [
+    {
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1019",
+     "plafond": "garde-fou 2",
+     "quoi": "pas de clôture sans Wirksamkeit vérifiée et confirmée"
+    }
+   ],
+   "trous": [
+    "Après « wirksam », aucune règle ni cloche ne demande la clôture au Teamleiter — brancher une règle « wirksam — schließen » (besitzer teamleiter)."
+   ],
+   "weiter": [
+    "D4.audit.nkAbschlussTl",
+    "D4.audit.nkMassnahmeEinsatz"
+   ],
+   "alt": [
+    "nichtkonformitaet"
+   ],
+   "schritte": [
+    {
+     "geste": "audit.nkWirksamkeitPruefen",
+     "profil": "qm",
+     "ecran": "NkRegister › Wirksamkeit prüfen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "mesures déclarées faites (nkAlleMassnahmenGemeldet, src/lib/audit/nichtkonformitaeten.js:247) + absence de récidive (NkWirksamkeitPanel, src/modules/zwillingRegler/verhalten/QmZwilling.jsx:17)",
+      "schwelle": "toutes les mesures déclarées et aucune récidive sur le chantier pendant N jours",
+      "sichtbar": "règle nk_wirksamkeit_offen + cloche nk-wirksam",
+      "zurueck": "une nouvelle vérification réécrit ; « Nein » rouvre le cycle (NkRegister.jsx:496)"
+     },
+     "stufen": {
+      "1": "afficher « Korrektur gemeldet — Wirksamkeit prüfen »",
+      "2": "proposer le verdict depuis l'absence de récidive",
+      "3": "écrire le verdict après « Ja »",
+      "4": "aucun : la preuve d'efficacité reste un acte du QM",
+      "5": "apprendre quelles mesures tiennent"
+     },
+     "ausfuehrung": {
+      "1": "src/lib/entscheidungen.js:818 (règle nk_wirksamkeit_offen)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.audit.nkAbschlussTl",
+   "titre_de": "Abweichung schließen oder wieder öffnen (Teamleitung)",
+   "ereignis": {
+    "art": "db",
+    "quoi": "state:nichtkonformitaeten wirksamkeit.wirksam = true",
+    "ou": "src/lib/audit/nichtkonformitaeten.js:849"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "règle de file « NK wirksam — schließen » pour le Teamleiter sur nkStatus === wirksamkeit_geprueft (nichtkonformitaeten.js:253)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "nk-abschluss-ma:<NK> (clé audit:nk_abschluss_ma)",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1014",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "nichtkonformitaet_wiedereroeffnet",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1061",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "dossier rouvert → QM",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1059",
+     "soll": true
+    }
+   ],
+   "endSignal": "abschluss écrit (src/lib/audit/nichtkonformitaeten.js:1032) ; le maillon « abweichungen » de la Mappe passe à vorhanden (src/modules/audit/mappeQuellen.js:173)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "fin de chaîne ; une réouverture renvoie au QM sans signal",
+   "schutz": [
+    {
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1153",
+     "plafond": "garde-fou 2",
+     "quoi": "clore/rouvrir : master, chefin, teamleiter — jamais le QM"
+    },
+    {
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1029",
+     "plafond": "garde-fou 2",
+     "quoi": "clôture sans étape R13 seulement avec Ausnahme motivée"
+    }
+   ],
+   "trous": [
+    "Rien ne déclenche la clôture (erkennung null).",
+    "wiedereroeffnen n'avertit personne — brancher une cloche au QM (nk-wiedereroeffnet)."
+   ],
+   "weiter": [
+    "D4.audit.nkWirksamkeitQm"
+   ],
+   "alt": [
+    "nichtkonformitaet"
+   ],
+   "schritte": [
+    {
+     "geste": "audit.nkSchliessen",
+     "profil": "teamleiter",
+     "ecran": "NkRegister › Dossier schließen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "wirksamkeit et nkSchritteVorAbschluss (src/lib/audit/nichtkonformitaeten.js:276)",
+      "schwelle": "Wirksamkeit confirmée et aucune étape R13 manquante",
+      "sichtbar": "Verlauf nichtkonformitaet_geschlossen + cloche au signaleur (l.1014)",
+      "zurueck": "wiedereroeffnen avec grund (src/lib/audit/nichtkonformitaeten.js:1042)"
+     },
+     "stufen": {
+      "1": "signaler au Teamleiter le dossier prêt à clore",
+      "2": "proposer la clôture",
+      "3": "clore après « Ja »",
+      "4": "clore seul un dossier « gering » vérifié efficace, opposition par réouverture",
+      "5": "apprendre le délai normal entre vérification et clôture"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.nkWiedereroeffnen",
+     "profil": "teamleiter",
+     "ecran": "NkRegister › Wieder öffnen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "dossiers clos + nouvelles Meldungen du même fait (src/lib/audit/nichtkonformitaeten.js:555)",
+      "schwelle": "récidive : Meldung sur un dossier clos du même titre/chantier",
+      "sichtbar": "Verlauf nichtkonformitaet_wiedereroeffnet (l.1061)",
+      "zurueck": "schliessen à nouveau (src/lib/audit/nichtkonformitaeten.js:1013)"
+     },
+     "stufen": {
+      "1": "signaler la récidive",
+      "2": "proposer la réouverture",
+      "3": "rouvrir après « Ja »",
+      "4": "aucun : rouvrir défait une décision",
+      "5": "apprendre les récidives"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.audit.nkErklaerungMa",
+   "titre_de": "Erklärung zur Abweichung abgeben (Mitarbeiter)",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche nk-erklaerung:<eid> an ma:<maId>",
+    "ou": "src/lib/audit/nichtkonformitaeten.js:939"
+   },
+   "erkennung": {
+    "heute": "src/modules/audit/components/MaNkErklaerungen.jsx:31 (erklaerungenFuer, carte « Deine Erklärung ist gefragt »)",
+    "brancher": "rappel si la question reste sans réponse N jours"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "nk-erklaerung-antwort:<eid>",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:1001",
+     "soll": false
+    }
+   ],
+   "endSignal": "erklaerung.antwortAm écrit (src/lib/audit/nichtkonformitaeten.js:995)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:erklaerung_glocke_faellt_1121 — retrait de cloche, signal)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "la réponse revient au QM par la cloche nk-erklaerung-antwort, sans niveau",
+   "schutz": [
+    {
+     "ou": "src/lib/audit/nichtkonformitaeten.js:991",
+     "plafond": "garde-fou 1",
+     "quoi": "seule la personne interrogée (session) répond"
+    }
+   ],
+   "trous": [
+    "Aucun rappel si la question reste sans réponse."
+   ],
+   "weiter": [
+    "D4.audit.nkBewertungQm"
+   ],
+   "schritte": [
+    {
+     "geste": "audit.nkErklaerungAbgeben",
+     "profil": "mitarbeiter",
+     "ecran": "MaNkErklaerungen › Anträge",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "question ouverte (erklaerungenFuer, src/lib/audit/nichtkonformitaeten.js:188)",
+      "schwelle": "question sans réponse depuis plus de 2 jours ouvrés → rappel",
+      "sichtbar": "carte « Deine Erklärung ist gefragt »",
+      "zurueck": "fehlt (une réponse donnée ne se réécrit pas)"
+     },
+     "stufen": {
+      "1": "montrer la question au MA",
+      "2": "proposer un texte à partir de sa Meldung",
+      "3": "envoyer après « Erklärung senden »",
+      "4": "aucun : l'explication est la parole du Mitarbeiter",
+      "5": "aucun apprentissage sur la parole d'une personne"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/audit/components/MaNkErklaerungen.jsx:65 (carte affichée tant qu'une question attend)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.audit.qmNachfassen",
+   "titre_de": "Offene Anfrage nachfassen (QM)",
+   "ereignis": {
+    "art": "frist",
+    "quoi": "Tankanfrage / Urlaubsantrag ouvert, wartetAuf haus, âge en Werkstunden (antwortLage)",
+    "ou": "src/modules/audit/components/QmUebersicht.jsx:122"
+   },
+   "erkennung": {
+    "heute": "src/modules/audit/components/QmUebersicht.jsx:122 (calculé seulement à l'ouverture de la QM-Übersicht)",
+    "brancher": "un cron qui lit antwortLage.ueberfaellig sur les deux files et pose la relance au palier antwortStufe"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "qm_nachfass qm-nachfass:<art>:<refId>[#n]:<rolle>",
+     "ou": "src/modules/audit/nachfassenRepository.js:159",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "qm_nachgefasst",
+     "ou": "src/modules/audit/nachfassenRepository.js:121",
+     "soll": false
+    }
+   ],
+   "endSignal": "relance écrite dans state:nachfassen (src/modules/audit/nachfassenRepository.js:119) ; la marque « Nachgefasst » s'affiche chez le décideur (NachfassMarke.jsx:37)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "la décision (kraftstoff / antraege) n'est pas démarrée en niveau : seule la cloche arrive",
+   "schutz": [
+    {
+     "ou": "src/lib/roles.js:1608",
+     "plafond": "garde-fou 1",
+     "quoi": "Nachfassen = rappel sans décision (Wortlaut 287)"
+    },
+    {
+     "ou": "src/modules/audit/nachfassenRepository.js:113",
+     "plafond": "garde-fou 1",
+     "quoi": "second clic dans la minute sans écriture"
+    }
+   ],
+   "trous": [
+    "Sans ouverture de l'écran, aucune relance : brancher le cron proposé.",
+    "Pas de retrait d'une relance (zurück fehlt)."
+   ],
+   "weiter_extern": [
+    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:130)",
+    "antraege : décision de l'Urlaubsantrag (vue antr)"
+   ],
+   "schritte": [
+    {
+     "geste": "audit.qmNachfassen",
+     "profil": "qm",
+     "ecran": "QmUebersicht › Offene Tankanfragen / Urlaubsanträge",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "cron",
+      "daten": "antwortLage (src/lib/antwortzeit.js) + regardJe (src/modules/audit/nachfassenRepository.js:84)",
+      "schwelle": "lage.ueberfaellig (QmUebersicht.jsx:193) et dernier regard plus ancien qu'un palier antwortStufe",
+      "sichtbar": "cloche qm_nachfass au décideur + marque NachfassMarke",
+      "zurueck": "fehlt (la relance suivante retire seulement la précédente, nachfassenRepository.js:166)"
+     },
+     "stufen": {
+      "1": "montrer la file des demandes en retard au QM",
+      "2": "proposer la relance des demandes « Überfällig »",
+      "3": "relancer après « Nachfassen »",
+      "4": "relancer seul au palier antwortStufe, une fois par palier, sans décision",
+      "5": "apprendre les délais de réponse par décideur"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/audit/components/QmUebersicht.jsx:193 (marque « Überfällig » à l'écran)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.audit.auditMappeVorbereiten",
+   "titre_de": "Audit-Mappe vorbereiten (QM)",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Audit-Mappe › Neue Audit-Mappe / Audit anlegen",
+    "ou": "src/modules/audit/components/AuditMappe.jsx:295"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune date d'audit n'existe dans le code : poser une échéance d'audit (rahmen) et un cron qui ouvre la Mappe et tire le périmètre"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "auditmappe_* (spure domaine audit)",
+     "ou": "src/data/repositories/auditMappe.js:96",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "nk:<id> / nk-massnahme (corrections assignées)",
+     "ou": "src/lib/audit/nichtkonformitaeten.js:732",
+     "soll": false
+    }
+   ],
+   "endSignal": "Mappe versionnée dans state:auditmappen (src/data/repositories/auditMappe.js:150) ; corrections au registre ; Nachweis-Paket téléchargé (AuditMappe.jsx:279)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/modules/audit/parcours.js:45 (interrupteur audit:parcours_gefuehrt — forme d'écran, pas de niveau)",
+     "src/modules/audit/mappePdf.js:22 (interrupteur audit:mappe_pdf)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "les corrections assignées démarrent le registre par la cloche nk-massnahme, sans niveau",
+   "schutz": [
+    {
+     "ou": "src/lib/roles.js:1695",
+     "plafond": "garde-fou 1",
+     "quoi": "audit_mappe : master, chefin, qm"
+    },
+    {
+     "ou": "src/modules/audit/components/AuditMappe.jsx:470",
+     "plafond": "garde-fou 1",
+     "quoi": "un maillon mesuré ne se corrige pas à la main"
+    }
+   ],
+   "trous": [
+    "Aucun déclencheur d'audit (erkennung null).",
+    "Le parcours dit que Umfang et Lücken ne partent pas au Datencenter (AuditParcours.jsx:702) alors que l'écran classique le fait : brancher mappePaketHerunterladen au pas 6."
+   ],
+   "weiter": [
+    "D4.audit.nkMassnahmeEinsatz"
+   ],
+   "weiter_extern": [
+    "datencenter : Nachweis-Paket (AuditMappe.jsx:522, mappePaket.js:93)"
+   ],
+   "alt": [
+    "audit_probe"
+   ],
+   "schritte": [
+    {
+     "geste": "audit.mappeAnlegen",
+     "profil": "qm",
+     "ecran": "AuditMappe / AuditParcours pas 1",
+     "teile": [
+      [
+       "audit.mappeRahmenSetzen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "cron",
+      "daten": "projets et Wochenplan (src/modules/audit/parcours.js:134)",
+      "schwelle": "échéance d'audit connue (à créer) N jours avant",
+      "sichtbar": "Mappe nouvelle dans la liste + Verlauf auditmappe_angelegt",
+      "zurueck": "mappeZurueckziehen (src/data/repositories/auditMappe.js:363)"
+     },
+     "stufen": {
+      "1": "rappeler l'audit à venir",
+      "2": "proposer titre et cadre (titelVorschlag, parcours.js:107)",
+      "3": "créer la Mappe après « Ja »",
+      "4": "créer seul la Mappe N jours avant l'échéance",
+      "5": "apprendre le cadre habituel par client"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "src/modules/audit/parcours.js:107 (titelVorschlag propose le titre, sans niveau)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.mappeUmfangSetzen",
+     "profil": "qm",
+     "ecran": "AuditMappe › Umfang",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "chantiers de la période (baustellenDerPeriode, src/modules/audit/parcours.js:141)",
+      "schwelle": "période et client fixés",
+      "sichtbar": "Umfang + graine affichés (AuditMappe.jsx:393)",
+      "zurueck": "nouveau tirage (umfangSetzen réécrit, version suivante)"
+     },
+     "stufen": {
+      "1": "montrer les chantiers de la période",
+      "2": "proposer la sélection cochée (fait : AuditParcours.jsx:156)",
+      "3": "fixer après « Ja »",
+      "4": "tirer seul l'échantillon avec graine gardée",
+      "5": "apprendre la taille d'échantillon utile"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "src/modules/audit/components/AuditParcours.jsx:156 (sélection par défaut proposée, sans niveau)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.mappeBefundSetzen",
+     "profil": "qm",
+     "ecran": "AuditMappe › Nachweiskette",
+     "teile": [
+      [
+       "audit.mappeGleisSetzen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "mappeQuellenLaden (src/modules/audit/mappeQuellen.js:204) et wochenBefunde (l.127)",
+      "schwelle": "maillon « nicht gemessen » faute de source",
+      "sichtbar": "pastille « von Hand » (AuditMappe.jsx:468)",
+      "zurueck": "nouveau befundSetzen (version suivante)"
+     },
+     "stufen": {
+      "1": "montrer les maillons non mesurés",
+      "2": "proposer un stand depuis une pièce trouvée",
+      "3": "écrire après « Ja »",
+      "4": "aucun : constater à la main engage l'auteur",
+      "5": "apprendre quelles sources manquent"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/audit/mappeQuellen.js:127 (wochenBefunde mesure seul quatre maillons et laisse les autres « nicht gemessen »)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.parcoursKorrekturZuweisen",
+     "profil": "qm",
+     "ecran": "AuditParcours › Korrekturen zuweisen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "luecken(ketten) et korrekturFuer (src/modules/audit/parcours.js:203)",
+      "schwelle": "lacune « fehlt » sans correction",
+      "sichtbar": "cloches nk / nk-massnahme",
+      "zurueck": "massnahmeZurueckziehen au registre (src/lib/audit/nichtkonformitaeten.js:765)"
+     },
+     "stufen": {
+      "1": "montrer les lacunes sans correction",
+      "2": "proposer la mesure (massnahmeVorschlag, parcours.js:213)",
+      "3": "assigner après « Korrektur zuweisen »",
+      "4": "assigner seul au responsable du chantier, Frist 5 jours, opposition par retrait",
+      "5": "apprendre les responsables efficaces"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "src/modules/audit/parcours.js:213 (massnahmeVorschlag, sans niveau)",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.parcoursKorrekturErledigt",
+     "profil": "qm",
+     "ecran": "AuditParcours › Als erledigt melden",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "korrekturStand (src/modules/audit/parcours.js:265)",
+      "schwelle": "mesure « offen » et preuve trouvée dans la chaîne",
+      "sichtbar": "cloche nk-korrektur",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "montrer les corrections ouvertes",
+      "2": "proposer « erledigt » quand le maillon passe à vorhanden",
+      "3": "déclarer après « Ja »",
+      "4": "déclarer seul quand le maillon mesuré passe à vorhanden",
+      "5": "apprendre les délais"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.parcoursWirksamkeit",
+     "profil": "qm",
+     "ecran": "AuditParcours › Wirksamkeit festhalten",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "wirksamkeitsNachweis (src/modules/audit/parcours.js:292)",
+      "schwelle": "Beleg ou Nachkontrolle datée non future",
+      "sichtbar": "cloche nk-wirksam",
+      "zurueck": "nouvelle vérification"
+     },
+     "stufen": {
+      "1": "montrer « erledigt, Wirksamkeit offen »",
+      "2": "proposer le Beleg trouvé",
+      "3": "écrire après « Ja »",
+      "4": "aucun : la preuve d'efficacité reste au QM",
+      "5": "apprendre les preuves acceptées"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "audit.mappeZurueckziehen",
+     "profil": "qm",
+     "ecran": "AuditMappe › zurückziehen",
+     "teile": [
+      [
+       "audit.mappeWiederherstellen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "Mappen (src/data/repositories/auditMappe.js:172)",
+      "schwelle": "audit annulé",
+      "sichtbar": "bandeau Zurückgezogen (AuditMappe.jsx:360)",
+      "zurueck": "wiederherstellen (src/data/repositories/auditMappe.js:383)"
+     },
+     "stufen": {
+      "1": "signaler une Mappe dont la période est passée",
+      "2": "proposer le retrait",
+      "3": "retirer après « Ja »",
+      "4": "aucun",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  }
+ ],
  "techniques": [
   {
    "id": "tech.audit.mappePaketDownload",
@@ -1497,6 +2490,604 @@
    "raison": "register.massnahmeHinzufuegen — dépôt injecté en paramètre"
   }
  ],
- "regler_ohne_wirkung": [],
- "schutz": []
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.audit.nkMeldungMitarbeiter",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMeldungMitarbeiter",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMeldungMitarbeiter",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMeldungMitarbeiter",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkBewertungQm",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkMassnahmeEinsatz",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkWirksamkeitQm",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkWirksamkeitQm",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkWirksamkeitQm",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkWirksamkeitQm",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkAbschlussTl",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkAbschlussTl",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkAbschlussTl",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkAbschlussTl",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkAbschlussTl",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkAbschlussTl",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkAbschlussTl",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkAbschlussTl",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkAbschlussTl",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkAbschlussTl",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkErklaerungMa",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkErklaerungMa",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkErklaerungMa",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.nkErklaerungMa",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf('terrain', n) (src/lib/autopilot/autopilot.js:58) dans la porte du registre (nichtkonformitaeten.js:1070 aendern) ou dans un moteur de file qui lit nkOffeneSchritte (nichtkonformitaeten.js:311), et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.audit.qmNachfassen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', n) dans un cron de relance qui appelle nachfassenRepository.nachfassen + nachfassGlockeLaeuten"
+  },
+  {
+   "ablauf": "D4.audit.qmNachfassen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', n) dans un cron de relance qui appelle nachfassenRepository.nachfassen + nachfassGlockeLaeuten"
+  },
+  {
+   "ablauf": "D4.audit.qmNachfassen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', n) dans un cron de relance qui appelle nachfassenRepository.nachfassen + nachfassGlockeLaeuten"
+  },
+  {
+   "ablauf": "D4.audit.qmNachfassen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('komm', n) dans un cron de relance qui appelle nachfassenRepository.nachfassen + nachfassGlockeLaeuten"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 5,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 6,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 6,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 6,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 6,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 6,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 7,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 7,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 7,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 7,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.audit.auditMappeVorbereiten",
+   "schritt": 7,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/lib/audit/nichtkonformitaeten.js:1153",
+   "plafond": "garde-fou 2",
+   "quoi": "clore/rouvrir une NK : master, chefin, teamleiter ; le QM ne clôt pas"
+  },
+  {
+   "ou": "src/lib/roles.js:1608",
+   "plafond": "garde-fou 1",
+   "quoi": "Nachfassen : rappel sans décision (master, chefin, qm)"
+  },
+  {
+   "ou": "src/lib/roles.js:1695",
+   "plafond": "garde-fou 1",
+   "quoi": "Audit-Mappe : master, chefin, qm"
+  }
+ ]
 }

@@ -315,6 +315,336 @@
      "Tirer pour recharger dans l'app installée : istInstalliert, obenAngekommen, ziehenUrteil (seuil 90 px, refus pendant saisie ou hors ligne), installation des écouteurs touch et pastille ; neuladen = location.reload. Aucune écriture de données."
     ]
    ]
+  },
+  "src/modules/schale/anker.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "CODE NON MONTÉ : gruppenAnker transcrit le nom d'un groupe du menu en ancre stable (ä→ae…, ohne-namen si vide). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/schale/components/Mobbar.jsx": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "CODE NON MONTÉ : rend la barre mobile (4 entrées + Mehr) depuis mobbarBauen ; onGo/onMehr naviguent seulement. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/schale/components/SchirmKopf.jsx": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "CODE NON MONTÉ : en-tête d'écran (titre, sous-titre, pastille de compteur, actions) ; un compteur illisible se dit « nicht gemessen ». Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/schale/components/SeitenGruppe.jsx": {
+   "lignes": 115,
+   "tranches": [
+    [
+     1,
+     115,
+     "CODE NON MONTÉ : groupe du menu latéral avec aria-expanded, pastille par faits distincts, entrées qui appellent onGo. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/schale/components/ZeitumstellungHinweis.jsx": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Monté sur /plan (src/legacy/App.jsx:11163) : énonce la règle du changement d'heure (heures écoulées, 25/23 h) quand umstellungsNacht trouve une bascule. Affichage seul."
+    ]
+   ]
+  },
+  "src/modules/schale/gruppen.js": {
+   "lignes": 145,
+   "tranches": [
+    [
+     1,
+     145,
+     "CODE NON MONTÉ : état de repli des groupes du menu par appareil dans josan:anzeige (champ gruppen) ; gruppenSchreiben l.75 écrit localStorage via anzeigeSchreiben l.98 (préférence d'affichage) ; istOffen/umschalten/sichtbareEintraege purs."
+    ]
+   ]
+  },
+  "src/modules/schale/mitteilung-themen.js": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     77,
+     "Gabarits i18n des phrases du fil de messages avec {thema} (INVITE_AN_MITARBEITER/DISPOSITION, GESENDET_AN_STELLE, GESPEICHERT_OHNE_NETZ) ; themenSatz traduit gabarit et thème séparément. Pur."
+    ]
+   ]
+  },
+  "src/modules/schale/mobbar.js": {
+   "lignes": 167,
+   "tranches": [
+    [
+     1,
+     167,
+     "CODE NON MONTÉ : mobbarAnsichten (écran de départ puis ordre du menu, 4 places), mobbarBauen (compteurs, « Mehr » compte les faits hors des quatre, dédupliqués : Set.delete l.158 en mémoire). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/schale/qcmP1Schirm.js": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     46,
+     "Clé schale:qcm_p1_schirm (schalterAn, forçable par banc) qui garde les quatre gestes écran du QCM P1 (liste de remplaçants, présence, Start auf dem Plan, conservation). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/schale/startWahl.js": {
+   "lignes": 122,
+   "tranches": [
+    [
+     1,
+     122,
+     "QCM F15 : choix « démarrer sur le Plan » dans state:dispoprofiles (champ startPlan). startPlanMoeglich (menu vivant), startWahlAnsicht, startAnsichtMitWahl (sous qcmP1SchirmAn), startWahlSetzen l.115 rend une NOUVELLE carte — l'écriture est faite par KontoView (src/legacy/App.jsx:17775, hors lot)."
+    ]
+   ]
+  },
+  "src/modules/schale/startadressen.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Mutation pure des adresses de départ (startadressenMutation, compte f.angewandt) et startadressenAnzahl ; rejouée par mutiereStammdaten dans App.jsx (src/legacy/App.jsx:11310, hors lot). Aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/schale/wochenziel.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "wochenIndex : la semaine visée par son tag (identité) ou par sa place (nombre), -1 si le tag ne désigne plus rien. Pur."
+    ]
+   ]
+  },
+  "src/modules/schale/zaehler.js": {
+   "lignes": 170,
+   "tranches": [
+    [
+     1,
+     170,
+     "CODE NON MONTÉ : compteurs du menu par faits distincts (zaehlerFuerAnsicht/Gruppe/Menue), null = illisible, adaptateur ausLegacyBadges, pastille (99+, inconnu non dessiné). Pur."
+    ]
+   ]
+  },
+  "src/modules/schale/zeitumstellung.js": {
+   "lignes": 77,
+   "tranches": [
+    [
+     1,
+     77,
+     "umstellungsNacht : compare deux midis de Berlin consécutifs pour trouver la nuit de 25/23 h d'une semaine ; ZEITUMSTELLUNG_REGEL (clé i18n). Pur."
+    ]
+   ]
+  },
+  "src/modules/tutorial-integriert/SeitenFuehrung.jsx": {
+   "lignes": 416,
+   "tranches": [
+    [
+     1,
+     210,
+     "Visite sur place d'un écran (portail sur body) : istSichtbar/elementVon (ancres visibles), releve (zones à ancre hors coque), titelVon ; Fuehrung lit l'écran jusqu'à 2,4 s puis bâtit seitenTour, reprend l'étape notée (fortsetzenNehmen) ; weiter/zurueck sautent les zones invisibles. Aucune écriture métier."
+    ],
+    [
+     211,
+     416,
+     "Pendant la visite : eingabeBeginnt('tutorial.seite') retient les mises à jour, data-tutorial-offen sur body, suivi du changement de vue ; besuchMerken/besuchVergessen notent l'étape en sessionStorage (l.233, 239) ; clavier (Échap, flèches), suivi du halo par ResizeObserver/MutationObserver, rendu voile/halo/carte et fin de visite (Im Übungsmodus ausprobieren → onUeben). Seul stockage : sessionStorage de l'onglet."
+    ]
+   ]
+  },
+  "src/modules/tutorial-integriert/TutorialAnstoss.jsx": {
+   "lignes": 125,
+   "tranches": [
+    [
+     1,
+     125,
+     "Bouton chapeau de chaque écran : magasin tutorialSpeicher du compte sur l'appareil, pulse unique noté par seiteAngebotenMerken l.90, compteur de chapitres vus, offre de reprise (angebotHolen, fortsetzenVormerken l.115), invitation phase 2 (einladungMerken l.110) ; onOeffnen ouvre la visite. Écritures localStorage/sessionStorage d'affichage uniquement."
+    ]
+   ]
+  },
+  "src/modules/tutorial-integriert/TutorialEinladung.jsx": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Bandeau d'invitation de la première fois (derrière josan:tutorial:phase2) : « Ansehen » et « Nicht jetzt » appellent onWeg (mémo d'appareil) puis onJa. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/tutorial-integriert/phase2.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     101,
+     "Interrupteur d'appareil josan:tutorial:phase2 (seul « 1 » ouvre), modulRinge (anneaux par module), einladungStand (une invitation par appareil), einladungMerken l.99 → angebotenMerken (stockage injecté). Préférence d'appareil."
+    ]
+   ]
+  },
+  "src/modules/tutorial-integriert/reprise.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "Offre de reprise lue une fois par chargement (fortsetzenAngebot sur sessionStorage + bundle courant) et consommée seulement par le toucher qui la prend. Variable de module, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tutorial-integriert/schrittWahl.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "zurueckZiel (étape visible précédente ou -1) et pfeilRichtung (flèche nue seulement, jamais depuis un champ). Pur."
+    ]
+   ]
+  },
+  "src/modules/tutorial-integriert/zonenWort.js": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     55,
+     "Nom d'une zone lu à l'écran : zeileNennt, ersteZeile, zonenLabel (aria-label/title, onglets d'une barre, titre de la zone). Pur."
+    ]
+   ]
+  },
+  "src/modules/tutorial/TutorialHost.jsx": {
+   "lignes": 177,
+   "tranches": [
+    [
+     1,
+     177,
+     "Hôte du tutoriel : bandeau Übungsmodus (TutorialLeiste), chapitres filtrés par le menu vivant (imMenue), master/chefin voient ceux de tous les profils ; démarrage d'un chapitre = ordre de mission en sessionStorage (auftragSetzen l.130) puis reload en mode démo ; fin = fortschrittMerken (localStorage du compte, l.136/171) et ordre sans chapitre (l.146) ; hors exercice monte SeitenFuehrung sur place. Aucune écriture métier."
+    ]
+   ]
+  },
+  "src/modules/tutorial/TutorialSpieler.jsx": {
+   "lignes": 337,
+   "tranches": [
+    [
+     1,
+     170,
+     "Lecteur d'un chapitre (portail body) : elementVon (ancre visible), schreibeIn (poseur natif + événement input), Buehne suit l'élément, écoute clics/saisies de la personne (preuve), relit la preuve déclarée, voix (vorlesen), minuteurs gardés dans un ref et coupés à la fermeture (S196-2). Aucune écriture de stockage."
+    ],
+    [
+     171,
+     337,
+     "zeigen : le tutoriel fait le geste lui-même (click réel via tippZiel, saisie lettre par lettre, défilement) dans l'écran réel du monde d'exercice ; jamais de signature ; fin de chapitre (merke/fehler, Noch einmal, Zur Übersicht → onEnde) ; rendu voile/halo/doigt/carte. Aucune écriture directe ; les clics touchent l'app en mode démo."
+    ]
+   ]
+  },
+  "src/modules/tutorial/TutorialStart.jsx": {
+   "lignes": 180,
+   "tranches": [
+    [
+     1,
+     180,
+     "Page d'accueil du tutoriel : anneau de progression, ModulRingReihe (phase 2), cartes de chapitres (onKapitel), groupes des autres profils, bouton « Übungsmodus verlassen ». Affichage seul."
+    ]
+   ]
+  },
+  "src/modules/tutorial/hostGesten.js": {
+   "lignes": 220,
+   "tranches": [
+    [
+     1,
+     220,
+     "Décisions pures de l'hôte sur document injecté : gezeigteSicht, sichtGewechselt, zentraleReiter, profilZeile, sichtOeffnen (touche une fois l'entrée de menu/onglet et vérifie la vue), fuehrungsAngebot, verborgen, ausserSicht, tippZiel (summary d'un details), geduldVorbei. Aucune écriture (seulement des click() de navigation)."
+    ]
+   ]
+  },
+  "src/modules/tutorial/kapitel/beruf-betrieb.js": {
+   "lignes": 265,
+   "tranches": [
+    [
+     1,
+     265,
+     "Données : chapitres d'exploitation (LN, Durchführung, Material, Fuhrpark, Kraftstoff, Unterkunft, Fahrgemeinschaft, Lohn, Personalakte) posés par sichtFuer ; tous les pas sont « lesen » sur des ancres. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tutorial/kapitel/beruf-fuehrung.js": {
+   "lignes": 276,
+   "tranches": [
+    [
+     1,
+     276,
+     "Données : chapitres de pilotage (Stammdaten, System-Health, Verlauf, Speicher, Cockpit, Wirtschaft, Projekte, Entscheidungen, QM, Audit-Mappe, Stellungnahme), pas « lesen ». Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tutorial/kapitel/domaenen.js": {
+   "lignes": 118,
+   "tranches": [
+    [
+     1,
+     118,
+     "Table DOMAENEN (vues de DISPO_ALLOW rangées en grands domaines, ancres, domaines sans chapitre avec raison), domaeneVonSicht, domaenenVon, sichtFuer. Pur."
+    ]
+   ]
+  },
+  "src/modules/tutorial/kapitel/haus.js": {
+   "lignes": 277,
+   "tranches": [
+    [
+     1,
+     277,
+     "Données : chapitres communs du bureau (Lage, Wochenplan, Bilanz, Postfach, Datencenter, Dokumentation, Abweichungen, Team, Aufgaben, Konto), pas « lesen ». Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tutorial/kapitel/register.js": {
+   "lignes": 129,
+   "tranches": [
+    [
+     1,
+     129,
+     "Registre élargi : chapitres de lib puis un par domaine non couvert (modulKapitelFuer, mémoïsé), kapitelFuerAlle/NachAlle, sichtKapitelAlle, imMenue filtre par le menu vivant (ansichtenVon), menueSchluessel. Pur."
+    ]
+   ]
+  },
+  "src/modules/tutorial/sitzung.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "sitzung() = sessionStorage ; tutorialAuftrag lit l'ordre de mission ; tutorialBeenden efface l'ordre (auftragBeenden l.18) et recharge la page. Stockage d'onglet seulement."
+    ]
+   ]
+  },
+  "src/modules/tutorial/tasten.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "escapeVerlaesst (Échap quitte sauf pendant « Ich probiere es » ou depuis un champ) et fokusAuf (focus sans défilement). Pur."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -2454,6 +2784,37 @@
     "src/modules/pwa/updateHinweis.js:15"
    ],
    "raison": "sessionStorage josan:pwa:aktualisiert : mémo d'affichage d'un onglet (pastille après rechargement), aucune donnée métier"
+  },
+  {
+   "id": "schale.gruppenRepli",
+   "appels": [
+    "src/modules/schale/gruppen.js:75",
+    "src/modules/schale/gruppen.js:98"
+   ],
+   "raison": "préférence d'affichage par appareil (localStorage josan:anzeige.gruppen) ; de plus CODE NON MONTÉ (aucun écran ne l'importe)"
+  },
+  {
+   "id": "tutorial-integriert.merker",
+   "appels": [
+    "src/modules/tutorial-integriert/SeitenFuehrung.jsx:233",
+    "src/modules/tutorial-integriert/SeitenFuehrung.jsx:239",
+    "src/modules/tutorial-integriert/TutorialAnstoss.jsx:90",
+    "src/modules/tutorial-integriert/TutorialAnstoss.jsx:110",
+    "src/modules/tutorial-integriert/TutorialAnstoss.jsx:115",
+    "src/modules/tutorial-integriert/phase2.js:99"
+   ],
+   "raison": "mémos d'appareil du tutoriel (sessionStorage étape de visite, localStorage du compte : pulse proposé, invitation faite) ; aucune donnée métier"
+  },
+  {
+   "id": "tutorial.uebungsauftrag",
+   "appels": [
+    "src/modules/tutorial/TutorialHost.jsx:130",
+    "src/modules/tutorial/TutorialHost.jsx:136",
+    "src/modules/tutorial/TutorialHost.jsx:146",
+    "src/modules/tutorial/TutorialHost.jsx:171",
+    "src/modules/tutorial/sitzung.js:18"
+   ],
+   "raison": "ordre de mission du monde d'exercice (sessionStorage) et progression des chapitres (localStorage du compte) : état d'appareil, aucune donnée métier"
   }
  ],
  "nonEcritures": [
@@ -2496,6 +2857,26 @@
     "src/modules/pwa/neue-version.js:123"
    ],
    "raison": "Set.delete / Map.delete en mémoire"
+  },
+  {
+   "appels": [
+    "src/modules/schale/mobbar.js:158"
+   ],
+   "raison": "Set.delete en mémoire"
+  },
+  {
+   "appels": [
+    "src/modules/schale/startWahl.js:115",
+    "src/legacy/App.jsx:17775"
+   ],
+   "raison": "fonction pure ; l'écriture state:dispoprofiles (choix Start auf dem Plan) est faite par KontoView dans App.jsx, hors lot (périmètre D1)"
+  },
+  {
+   "appels": [
+    "src/modules/schale/startadressen.js:23",
+    "src/legacy/App.jsx:11310"
+   ],
+   "raison": "mutation pure ; l'écriture app:stammdaten (adresses de départ) est faite par mutiereStammdaten dans App.jsx, hors lot (périmètre D1)"
   }
  ],
  "doutes": [
@@ -2503,7 +2884,9 @@
   "demo : profil master (seul détenteur de sonder.werksreset) ; la règle « master/chefin seuls → chefin » n'est pas appliquée car la chefin est refusée par nurMaster.",
   "maB3Palette.js rangé en techniques (semis DEV, jamais un geste de l'app).",
   "phasec : les écritures passent toutes par des portes hors lot (dokumentAblage, aktenRepository, qmFreigabeRepository) ; leurs cloches/Verlauf internes ne sont pas relus ici.",
-  "Profil des gestes « tous profils » (akte, dokument-senden, signature) : einsatzleiter retenu comme tenant du chantier."
+  "Profil des gestes « tous profils » (akte, dokument-senden, signature) : einsatzleiter retenu comme tenant du chantier.",
+  "schale : six fichiers portent l'en-tête « CODE NON MONTÉ » (anker, Mobbar, SchirmKopf, SeitenGruppe, gruppen, mobbar, zaehler) ; aucun geste ni Ablauf. Les deux écritures dont la règle vit ici (startWahl, startadressen) s'exécutent dans App.jsx (D1).",
+  "tutorial : TutorialSpieler clique et tape dans l'écran RÉEL (TutorialSpieler.jsx:181, 188) ; l'innocuité repose sur le mode démo en mémoire posé au rechargement (TutorialHost.jsx:132) — non vérifié côté stockage ici."
  ],
  "bugs": [
   {
