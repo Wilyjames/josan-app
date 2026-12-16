@@ -1,0 +1,4291 @@
+{
+ "teil": "fuhrpark + fahrgemeinschaft + autopilotRessourcen + geraet",
+ "quelle": "dissection du code réel (src/), sans modification ; lohnEntscheidung.js et tout fichier de paie non ouverts",
+ "modul": "fuhrpark (+ fahrgemeinschaft, autopilotRessourcen, geraet)",
+ "module_notizen": {
+  "fuhrpark": "gestes fuhrpark.* ci-dessous (repository.js, abzugTuer.js, schadenMelden.js, composants)",
+  "fahrgemeinschaft": "gestes fahrgemeinschaft.* ci-dessous",
+  "autopilotRessourcen": "7 fichiers lus en entier (RessourcenAutopilot.jsx, RessourcenKarte.jsx, ausfuehren.js, haende.js, inventar.js, planer.js, schalter.js). UN seul geste : autopilotRessourcen.fgAnalyseAutomatisch, qui n'écrit rien lui-même : il appelle la main fgAnalyseHand (haende.js:12-20) = la fonction du bouton « Analyse aktualisieren » (FgVorschlaege.jsx:126-171) et trace au Verlauf (RessourcenAutopilot.jsx:19, ausfuehren.js:47). RessourcenKarte.jsx ne fait que LIRE netz_automatik_heute via automatikRepository.heute (RessourcenKarte.jsx:36-39). inventar.js, planer.js, schalter.js : données et logique pures, aucune écriture.",
+  "geraet": "3 fichiers lus en entier (GeraeteBerechtigungen.jsx, berechtigungen.js, geraeteBerechtigungen.css). AUCUNE écriture : ni clé, ni table, ni RPC, ni cloche. Le seul geste (« Erlauben … » → « Jetzt fragen », GeraeteBerechtigungen.jsx:42-44) demande une permission au navigateur (anfragen, berechtigungen.js:86-108 : Notification.requestPermission, getUserMedia, geolocation) et ne garde l'état qu'en mémoire React (GeraeteBerechtigungen.jsx:29). Aucune ligne de grep dans ce module."
+ },
+ "gestes": [
+  {
+   "id": "fuhrpark.speichern",
+   "titel_de": "Fahrzeug speichern (anlegen / ändern)",
+   "definition": "src/modules/fuhrpark/repository.js:1742",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.fahrzeuge",
+     "fundstelle": "src/modules/fuhrpark/repository.js:275"
+    },
+    {
+     "art": "table",
+     "ziel": "fahrzeuge (upsert, miroir si dualSchreiben && !d5EinSchreiber)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1692"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:317",
+    "komponente": "FahrzeugFormular",
+    "knopf_de": "Fahrzeug speichern"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.zuordnen (Aktueller Fahrer (sofort), FuhrparkBereich.jsx:886-888)",
+    "fuhrpark.zuordnungPeriodeSpeichern (Neue Periode, FuhrparkBereich.jsx:816)",
+    "fuhrpark.loeschen"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:284 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:275",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:1692",
+    "src/modules/fuhrpark/repository.js:1744"
+   ],
+   "zweifel": "Aussi : ADAC (AdacTab, FuhrparkBereich.jsx:1429, bouton « Speichern ») et le nouveau TÜV (tuevNeu.js:44). Appelé aussi par les graines de démo (SaatPanel.jsx:152, maB3Palette.js:172)."
+  },
+  {
+   "id": "fuhrpark.loeschen",
+   "titel_de": "Fahrzeug löschen",
+   "definition": "src/modules/fuhrpark/repository.js:1756",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark (fahrzeuge → fahrzeugeArchiv, zuordnungen, dokumente, protokolle, fahrzeugAnfragen)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:990"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:474",
+    "komponente": "FahrzeuglisteTab",
+    "knopf_de": "Ja, Fahrzeug löschen"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis fahrzeug_geloescht",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1024"
+    },
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1010 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_anfrage",
+     "an": [
+      "ma (demandeur)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1017 → src/modules/fuhrpark/repository.js:57"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fz-anfrage",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:2182"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:990",
+    "src/modules/fuhrpark/repository.js:1024",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57",
+    "src/modules/fuhrpark/repository.js:2182"
+   ]
+  },
+  {
+   "id": "fuhrpark.mitarbeiterEntfernt",
+   "titel_de": "Austritt: Fahrzeuge freigeben",
+   "definition": "src/modules/fuhrpark/repository.js:1760",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark (fahrzeuge.mitarbeiterId, zuordnungen.bis)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1060"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/stammdaten/StammdatenSchirm.jsx:528",
+    "komponente": "StammdatenSchirm (cascade src/modules/verwaltung/repository.js:1174)",
+    "knopf_de": null
+   },
+   "ausloeser": "geste:verwaltung.mitarbeiterEntfernt",
+   "folgende": [],
+   "profil": "verwaltung",
+   "recht": "ohneWache src/modules/fuhrpark/repository.js:1833 ; droit de l'appelant roles.js:1746 (verwaltung) ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark admet schreiben.verwaltung)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1068, :1071 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:1060",
+    "src/modules/fuhrpark/repository.js:72"
+   ]
+  },
+  {
+   "id": "fuhrpark.zuordnen",
+   "titel_de": "Aktueller Fahrer (sofort) zuordnen",
+   "definition": "src/modules/fuhrpark/repository.js:1762",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark (fahrzeuge.mitarbeiterId, zuordnungen)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:337"
+    },
+    {
+     "art": "table",
+     "ziel": "fahrzeuge.aktueller_mitarbeiter_id (miroir sous clé)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1714"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:786",
+    "komponente": "ZuordnungKarte (tuZuordnen)",
+    "knopf_de": "Aktueller Fahrer (sofort) — choix dans la liste"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.protokollAnlegen (la cloche demande « das Übergabe-Protokoll ausfüllen », src/modules/fuhrpark/repository.js:186)"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:370 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "verlauf",
+     "typ": "logEreignis zuordnung_mit_hinweis",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:381"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrzeug_zugeordnet",
+     "an": [
+      "ma (nouveau)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:180"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrzeug_entzogen",
+     "an": [
+      "ma (ancien)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:192"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fz-entzug / fz-zuordnung (contraire)",
+     "an": [
+      "ma"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:2203-2209 (appel src/modules/fuhrpark/repository.js:178, clé fuhrpark:glocke_gegenteil_zurueck_1121)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:337",
+    "src/modules/fuhrpark/repository.js:381",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:180",
+    "src/modules/fuhrpark/repository.js:192",
+    "src/modules/fuhrpark/repository.js:1714",
+    "src/modules/fuhrpark/repository.js:1720",
+    "src/modules/fuhrpark/repository.js:2209"
+   ],
+   "zweifel": "Aussi appelé par fuhrpark.anfrageZuordnen (anfrageZuordnen.js:11) et par la Zuordnung qui suit un protocole (protokollZuordnungFolgen src/modules/fuhrpark/repository.js:1904)."
+  },
+  {
+   "id": "fuhrpark.zuordnungPeriodeSpeichern",
+   "titel_de": "Periode speichern (von–bis)",
+   "definition": "src/modules/fuhrpark/repository.js:1779",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark (zuordnungen, fahrzeuge si laufend)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:448"
+    },
+    {
+     "art": "table",
+     "ziel": "fahrzeuge.aktueller_mitarbeiter_id (sous clé, sans bis)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1714"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:816",
+    "komponente": "ZuordnungKarte (periodeSpeichern)",
+    "knopf_de": "Periode speichern"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.zuordnungPeriodeBearbeiten (bearbeiten, FuhrparkBereich.jsx:827)",
+    "fuhrpark.zuordnungPeriodeLoeschen (🗑 löschen, FuhrparkBereich.jsx:937)"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:461 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrzeug_zugeordnet",
+     "an": [
+      "ma (nouveau)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:180"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrzeug_entzogen",
+     "an": [
+      "ma (ancien)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:192"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fz-entzug / fz-zuordnung (contraire)",
+     "an": [
+      "ma"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:2203-2209 (appel src/modules/fuhrpark/repository.js:178, clé fuhrpark:glocke_gegenteil_zurueck_1121)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:448",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:180",
+    "src/modules/fuhrpark/repository.js:192",
+    "src/modules/fuhrpark/repository.js:1714",
+    "src/modules/fuhrpark/repository.js:1720",
+    "src/modules/fuhrpark/repository.js:2209"
+   ],
+   "zweifel": "Autres écrans : FahrzeugBedarf.jsx:75 (« Fahrzeugbedarf aus dem Wochenplan ») et FuhrparkZwilling.jsx:32 (zwillingRegler)."
+  },
+  {
+   "id": "fuhrpark.zuordnungPeriodeBearbeiten",
+   "titel_de": "Periode bearbeiten",
+   "definition": "src/modules/fuhrpark/repository.js:1788",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark (zuordnungen)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:524"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:827",
+    "komponente": "ZuordnungKarte",
+    "knopf_de": "Speichern (après « bearbeiten »)"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:528 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:524",
+    "src/modules/fuhrpark/repository.js:72"
+   ]
+  },
+  {
+   "id": "fuhrpark.zuordnungPeriodeLoeschen",
+   "titel_de": "Periode löschen",
+   "definition": "src/modules/fuhrpark/repository.js:1789",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark (zuordnungen)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:559"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:863",
+    "komponente": "ZuordnungKarte",
+    "knopf_de": "Ja, Zuordnung löschen"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:562 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:559",
+    "src/modules/fuhrpark/repository.js:72"
+   ]
+  },
+  {
+   "id": "fuhrpark.einstellungenSpeichern",
+   "titel_de": "Verbrauch speichern",
+   "definition": "src/modules/fuhrpark/repository.js:1791",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.einstellungen",
+     "fundstelle": "src/modules/fuhrpark/repository.js:586"
+    },
+    {
+     "art": "table",
+     "ziel": "app_config (kraftstoff_verbrauch_auto_l100 / _bus_l100, si dualSchreiben)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1729"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:133",
+    "komponente": "VerbrauchEinstellungen",
+    "knopf_de": "Verbrauch speichern"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:594 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:586",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:1729"
+   ]
+  },
+  {
+   "id": "fuhrpark.ereignisSpeichern",
+   "titel_de": "Ereignis speichern (Bußgeld, Unfall, TÜV, Panne …)",
+   "definition": "src/modules/fuhrpark/repository.js:1803",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.ereignisse",
+     "fundstelle": "src/modules/fuhrpark/repository.js:698"
+    },
+    {
+     "art": "datei",
+     "ziel": "Anhang (saveFile)",
+     "fundstelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1731"
+    },
+    {
+     "art": "datei",
+     "ziel": "Anhang orphelin retiré (dateiEntfernen)",
+     "fundstelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1690"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1692",
+    "komponente": "EreignisseTab",
+    "knopf_de": "Speichern (📎 Datei anhängen avant)"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.abzugVorschlagen (Vorschlagen, BussgeldTeil.jsx:140)",
+    "fuhrpark.panneStatusSetzen (panne : schätzen / Erledigt)",
+    "fuhrpark.ereignisLoeschen"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark) ; mois clos monatsWache src/modules/fuhrpark/repository.js:147-154",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:706 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:698",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1731",
+    "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1690"
+   ],
+   "zweifel": "Lit la décision de paie par lohnEntscheidungenLesen (src/modules/fuhrpark/repository.js:649, fichier de paie non lu). FuhrparkBereich.jsx:1690 retire une pièce jointe non envoyée quand le formulaire change : rangée ici, c'est un nettoyage."
+  },
+  {
+   "id": "fuhrpark.ereignisLoeschen",
+   "titel_de": "Ereignis entfernen",
+   "definition": "src/modules/fuhrpark/repository.js:1804",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.ereignisse",
+     "fundstelle": "src/modules/fuhrpark/repository.js:731"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1718",
+    "komponente": "EreignisseTab",
+    "knopf_de": "Ja, Ereignis entfernen"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:732 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:731",
+    "src/modules/fuhrpark/repository.js:72"
+   ],
+   "zweifel": "Refusé si un Lohnabzug est proposé et non tranché (src/modules/fuhrpark/repository.js:728, lecture du fichier de paie non lu)."
+  },
+  {
+   "id": "fuhrpark.kfzKostenSpeichern",
+   "titel_de": "Kfz-Kosten speichern",
+   "definition": "src/modules/fuhrpark/repository.js:1805",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.kfzKosten",
+     "fundstelle": "src/modules/fuhrpark/repository.js:801"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2092",
+    "komponente": "KfzKostenTab",
+    "knopf_de": "Speichern"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.kfzKostenLoeschen"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:809 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:801",
+    "src/modules/fuhrpark/repository.js:72"
+   ]
+  },
+  {
+   "id": "fuhrpark.kfzKostenLoeschen",
+   "titel_de": "Kostenposition entfernen",
+   "definition": "src/modules/fuhrpark/repository.js:1806",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.kfzKosten",
+     "fundstelle": "src/modules/fuhrpark/repository.js:828"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2116",
+    "komponente": "KfzKostenTab",
+    "knopf_de": "Ja, Kostenposition entfernen"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:829 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:828",
+    "src/modules/fuhrpark/repository.js:72"
+   ]
+  },
+  {
+   "id": "fuhrpark.versicherungSpeichern",
+   "titel_de": "Versicherung speichern",
+   "definition": "src/modules/fuhrpark/repository.js:1807",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.versicherungen",
+     "fundstelle": "src/modules/fuhrpark/repository.js:905"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2025",
+    "komponente": "VersicherungTab",
+    "knopf_de": "Speichern"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.versicherungLoeschen"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:910 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:905",
+    "src/modules/fuhrpark/repository.js:72"
+   ]
+  },
+  {
+   "id": "fuhrpark.versicherungLoeschen",
+   "titel_de": "Vertrag löschen",
+   "definition": "src/modules/fuhrpark/repository.js:1808",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.versicherungen",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1091"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2044",
+    "komponente": "VersicherungTab",
+    "knopf_de": "Ja, Vertrag löschen"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1092 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:1091",
+    "src/modules/fuhrpark/repository.js:72"
+   ]
+  },
+  {
+   "id": "fuhrpark.fuehrerscheinSetzen",
+   "titel_de": "Führerschein speichern",
+   "definition": "src/modules/fuhrpark/repository.js:1811",
+   "schreibt": [
+    {
+     "art": "rpc",
+     "ziel": "befaehigung_fuehrerschein_setzen",
+     "fundstelle": "src/modules/fuhrpark/repository.js:2057"
+    },
+    {
+     "art": "kv",
+     "ziel": "state:verwaltung (hors serveur réel)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:2064"
+    },
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.fuehrerscheine",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1133"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:956",
+    "komponente": "FuehrerscheinPanel",
+    "knopf_de": "Speichern"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.zuordnen (le permis conditionne la Zuordnung, src/modules/fuhrpark/repository.js:326)"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark) ; droit nommé sonder.fuehrerschein_pflegen src/modules/fuhrpark/repository.js:1118 ; RPC supabase/migrations/20261028010000_befaehigung_fuehrerschein_setzen.sql:73 (authorize('sonder.fuehrerschein_pflegen'), dernière et seule définition l.42)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1139 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:1133",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:2057",
+    "src/modules/fuhrpark/repository.js:2064"
+   ]
+  },
+  {
+   "id": "fuhrpark.fahrzeugDokumentAnlegen",
+   "titel_de": "Dokument ins Fahrzeug-Postfach hochladen",
+   "definition": "src/modules/fuhrpark/repository.js:1812",
+   "schreibt": [
+    {
+     "art": "datei",
+     "ziel": "Fahrzeug-Dokument (saveFile)",
+     "fundstelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1108"
+    },
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.dokumente",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1178"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1109",
+    "komponente": "FahrzeugPostfach",
+    "knopf_de": "Hochladen (data-anker fuhrpark-postfach-hochladen)"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.fahrzeugDokumentLoeschen"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1183 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_protokoll (Papier-Protokoll abgelegt)",
+     "an": [
+      "ma (nommé sur la pièce)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1188 (clé fuhrpark:fahrzeug_akte) → src/modules/fuhrpark/repository.js:57"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1108",
+    "src/modules/fuhrpark/repository.js:1178",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57"
+   ]
+  },
+  {
+   "id": "fuhrpark.fahrzeugDokumentLoeschen",
+   "titel_de": "Dokument entfernen",
+   "definition": "src/modules/fuhrpark/repository.js:1815",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.dokumente",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1205"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1144",
+    "komponente": "FahrzeugPostfach",
+    "knopf_de": "Ja, Dokument entfernen"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1206 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:1205",
+    "src/modules/fuhrpark/repository.js:72"
+   ]
+  },
+  {
+   "id": "fuhrpark.fahrzeugAnfrageStellen",
+   "titel_de": "Fahrzeug anfragen",
+   "definition": "src/modules/fuhrpark/repository.js:1813",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.fahrzeugAnfragen",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1242"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/ma-profil/ProfilMaquette.jsx:400",
+    "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20421)",
+    "knopf_de": "Fahrzeug anfragen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.anfrageZuordnen (Zuordnen & beantworten, AnfrageZuordnen.jsx:31)",
+    "fuhrpark.fahrzeugAnfrageErledigen (Beantworten / Ablehnen, FuhrparkBereich.jsx:1312)"
+   ],
+   "profil": "mitarbeiter",
+   "recht": "src/lib/torwache.js:77 (garde muette pour le drole « mitarbeiter ») ; serveur règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1120-1122 (state:fuhrpark, la partie à son id)",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1247 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_anfrage",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1253 → src/modules/fuhrpark/repository.js:57"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:1242",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57"
+   ]
+  },
+  {
+   "id": "fuhrpark.fahrzeugAnfrageErledigen",
+   "titel_de": "Fahrzeug-Anfrage beantworten",
+   "definition": "src/modules/fuhrpark/repository.js:1814",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.fahrzeugAnfragen",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1280"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1284",
+    "komponente": "ProtokollTab (beantworten)",
+    "knopf_de": "Beantworten / Bewilligen / Ablehnen"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1284 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_anfrage (beantwortet)",
+     "an": [
+      "ma (demandeur)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1288 → src/modules/fuhrpark/repository.js:57"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fz-anfrage",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:2182 (clé fuhrpark:anfrage_glocke_weg_1121)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:1280",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57",
+    "src/modules/fuhrpark/repository.js:2182"
+   ]
+  },
+  {
+   "id": "fuhrpark.protokollAnlegen",
+   "titel_de": "Übernahme / Rückgabe verbindlich unterschreiben (Mitarbeiter)",
+   "definition": "src/modules/fuhrpark/repository.js:1922",
+   "schreibt": [
+    {
+     "art": "datei",
+     "ziel": "Unterschrift (saveFile)",
+     "fundstelle": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107"
+    },
+    {
+     "art": "datei",
+     "ziel": "Unterschriften + Skizze (Josan-Formular)",
+     "fundstelle": "src/modules/fuhrpark/josanSheet.jsx:114"
+    },
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.protokolle",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1372"
+    },
+    {
+     "art": "geste",
+     "ziel": "fuhrpark.zuordnen (protokollZuordnungFolgen)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1904"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:109",
+    "komponente": "FahrzeugProtokollSheet (ouvert depuis ProfilMaquette.jsx:782/926, src/legacy/App.jsx:20486 ; QR)",
+    "knopf_de": "Übernahme verbindlich unterschreiben / Rückgabe verbindlich unterschreiben"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.zuordnen (src/modules/fuhrpark/repository.js:1904, la Zuordnung suit le PV)",
+    "fuhrpark.panneMelden / fuhrpark.schadenMelden (pendant l'usage)",
+    "fuhrpark.protokollWiderrufen (côté Fuhrpark, FuhrparkBereich.jsx:1221)"
+   ],
+   "profil": "mitarbeiter",
+   "recht": "src/lib/torwache.js:77 (garde muette pour le drole « mitarbeiter ») ; serveur règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1120-1123 (state:fuhrpark, la partie à son id) ; trigger serveur supabase/migrations/20261130160000_fuhrpark_protokoll_pflicht_server.sql:172-175 (trg_17_fuhrpark_protokoll_pflicht : Unterschrift Pflicht) ; Rückgabe seulement par le Fahrer actuel ou le Fuhrpark src/modules/fuhrpark/repository.js:1344-1346",
+   "peutAussi": [
+    "fuhrpark",
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1379 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_protokoll",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1393, :1398 → src/modules/fuhrpark/repository.js:57"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_protokoll",
+     "an": [
+      "ma (signataire, précédent)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1403 → src/modules/fuhrpark/repository.js:57"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_protokoll (Zuordnung nach Protokoll offen)",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1888 → src/modules/fuhrpark/repository.js:57"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107",
+    "src/modules/fuhrpark/josanSheet.jsx:114",
+    "src/modules/fuhrpark/josanSheet.jsx:116",
+    "src/modules/fuhrpark/josanSheet.jsx:117",
+    "src/modules/fuhrpark/repository.js:1372",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57"
+   ],
+   "zweifel": "Définition : l'enveloppe src/modules/fuhrpark/repository.js:1922 remplace la méthode l.1816 (_protokollNurPiece l.1864). Le même geste est aussi fait par le Fuhrpark-Manager : voir fuhrpark.protokollAufnehmen."
+  },
+  {
+   "id": "fuhrpark.protokollWiderrufen",
+   "titel_de": "Protokoll widerrufen",
+   "definition": "src/modules/fuhrpark/repository.js:1818",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.protokolle (widerrufen)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1463"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1221",
+    "komponente": "ProtokollListe",
+    "knopf_de": "Protokoll widerrufen"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark) ; contrôle explicite src/modules/fuhrpark/repository.js:1432-1433",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1471 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_protokoll",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1478 → src/modules/fuhrpark/repository.js:57"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_protokoll",
+     "an": [
+      "ma (signataire)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1483 → src/modules/fuhrpark/repository.js:57"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:1463",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57"
+   ]
+  },
+  {
+   "id": "fuhrpark.panneMelden",
+   "titel_de": "Panne melden",
+   "definition": "src/modules/fuhrpark/repository.js:1820",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.ereignisse (+ fahrzeuge en Werkstatt sous clé)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1516"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/ma-profil/ProfilMaquette.jsx:390",
+    "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20385)",
+    "knopf_de": "Panne melden"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.panneStatusSetzen (côté Fuhrpark : schätzen, Erledigt)"
+   ],
+   "profil": "mitarbeiter",
+   "recht": "src/lib/torwache.js:77 (garde muette pour le drole « mitarbeiter ») ; serveur règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1120-1124 (state:fuhrpark, la partie à son id) ; mois clos src/modules/fuhrpark/repository.js:1511",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1537 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_panne",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1543 → src/modules/fuhrpark/repository.js:57"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:1516",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57"
+   ]
+  },
+  {
+   "id": "fuhrpark.schadenMelden",
+   "titel_de": "Schaden / Unfall melden",
+   "definition": "src/modules/fuhrpark/repository.js:1820",
+   "schreibt": [
+    {
+     "art": "rpc",
+     "ziel": "fuhrpark_schaden_melden",
+     "fundstelle": "src/modules/fuhrpark/schadenMelden.js:83"
+    },
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.ereignisse (si la RPC n'a pas écrit)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:2122"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/SchadenMelden.jsx:48",
+    "komponente": "SchadenMelden (dans ProfilMaquette.jsx:788)",
+    "knopf_de": "Schaden / Unfall melden"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.panneStatusSetzen",
+    "fuhrpark.ereignisSpeichern + fuhrpark.abzugVorschlagen (Selbstbeteiligung Unfall)"
+   ],
+   "profil": "mitarbeiter",
+   "recht": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54 (dernière définition) ; l.82 « Nur ein Mitarbeiterkonto meldet hier einen Schaden » ; l.144 véhicule utilisé ; src/lib/torwache.js:77",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:2123 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_panne",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:2128 → src/modules/fuhrpark/repository.js:57"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/schadenMelden.js:83",
+    "src/modules/fuhrpark/repository.js:2122",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57"
+   ],
+   "frist": "7 Tage sans motif (SCHADEN_MAX_TAGE src/modules/fuhrpark/schadenMelden.js:31, :73)"
+  },
+  {
+   "id": "fuhrpark.panneStatusSetzen",
+   "titel_de": "Pannen-Status setzen (schätzen, an Leitung, Erledigt, Rechnung)",
+   "definition": "src/modules/fuhrpark/repository.js:1821",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.ereignisse (panneStatus, kosten, rechnung)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1605"
+    },
+    {
+     "art": "datei",
+     "ziel": "Rechnung (saveFile)",
+     "fundstelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1784"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1764",
+    "komponente": "EreignisseTab (panneAktion)",
+    "knopf_de": "Erledigt / Kosten schätzen / an Leitung / Rechnung anhängen (l.1785)"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.reparaturFreigeben (statut « an_leitung » → cloche dispo:chefin, src/modules/fuhrpark/repository.js:1629)"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark) ; reparaturFreigabeFehler src/modules/fuhrpark/repository.js:1574",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1615 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_panne",
+     "an": [
+      "ma (déclarant)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1625, :1638 → src/modules/fuhrpark/repository.js:57"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_panne",
+     "an": [
+      "dispo:chefin"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1629 → src/modules/fuhrpark/repository.js:57"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_panne",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/reparaturFreigabe.js:87 (appel src/modules/fuhrpark/repository.js:1607)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:1605",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57",
+    "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1784"
+   ]
+  },
+  {
+   "id": "fuhrpark.abzugVorschlagen",
+   "titel_de": "Lohnabzug vorschlagen",
+   "definition": "src/modules/fuhrpark/abzugTuer.js:73",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.ereignisse[].abzug",
+     "fundstelle": "src/modules/fuhrpark/abzugTuer.js:91"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx:104",
+    "komponente": "BussgeldZeileTeil (dans EreignisseTab, FuhrparkBereich.jsx:1860)",
+    "knopf_de": "Vorschlagen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.abzugZurueckziehen (↩ Zurückziehen, BussgeldTeil.jsx:128)",
+    "écran de paie (non lu) : la Lohnbuchhaltung tranche"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 ; garde de porte abzugRechtFehler src/modules/fuhrpark/abzugTuer.js:39-43 (même règle que fuhrparkRechtFehler) ; clé fuhrpark:bussgeld_abzug abzugTuer.js:74 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "glocke",
+     "typ": "fuhrpark_lohnabzug",
+     "an": [
+      "dispo:lohn"
+     ],
+     "fundstelle": "src/modules/fuhrpark/abzugTuer.js:92 → :32"
+    },
+    {
+     "art": "glocke",
+     "typ": "fuhrpark_lohnabzug",
+     "an": [
+      "ma (Fahrer)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/abzugTuer.js:96 → :32"
+    },
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/abzugTuer.js:100 → :36"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/abzugTuer.js:32",
+    "src/modules/fuhrpark/abzugTuer.js:36",
+    "src/modules/fuhrpark/abzugTuer.js:91"
+   ],
+   "zweifel": "fuhrparkAbzugTuer = seriellesRepository SANS option wache (abzugTuer.js:133) : pas de torWache, d'où bereich null ; seule la garde de porte abzugRechtFehler (qui laisse passer un appel sans rôle, l.40) et le serveur jugent. lohnEntscheidungenLesen (l.80) lit la paie : fichier lohnEntscheidung.js non lu."
+  },
+  {
+   "id": "fuhrpark.abzugZurueckziehen",
+   "titel_de": "Lohnabzug-Vorschlag zurückziehen",
+   "definition": "src/modules/fuhrpark/abzugTuer.js:108",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.ereignisse[].abzug (zurueckgezogen)",
+     "fundstelle": "src/modules/fuhrpark/abzugTuer.js:124"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/BussgeldTeil.jsx:115",
+    "komponente": "BussgeldZeileTeil",
+    "knopf_de": "↩ Zurückziehen"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 ; abzugRechtFehler src/modules/fuhrpark/abzugTuer.js:39-43 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "zurueckziehen",
+     "typ": "fuhrpark_lohnabzug",
+     "an": [
+      "dispo:lohn"
+     ],
+     "fundstelle": "src/modules/fuhrpark/abzugTuer.js:124"
+    },
+    {
+     "art": "glocke",
+     "typ": "fuhrpark_lohnabzug",
+     "an": [
+      "ma (Fahrer)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/abzugTuer.js:125 → :32"
+    },
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/abzugTuer.js:127 → :36"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/abzugTuer.js:32",
+    "src/modules/fuhrpark/abzugTuer.js:36",
+    "src/modules/fuhrpark/abzugTuer.js:124"
+   ]
+  },
+  {
+   "id": "fuhrpark.protokollAufnehmen",
+   "titel_de": "Protokoll unterschreiben (Fuhrpark-Manager)",
+   "definition": "src/modules/fuhrpark/repository.js:1922",
+   "schreibt": [
+    {
+     "art": "datei",
+     "ziel": "Unterschrift (saveFile)",
+     "fundstelle": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107"
+    },
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark.protokolle",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1372"
+    },
+    {
+     "art": "geste",
+     "ziel": "fuhrpark.zuordnen",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1904"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1364",
+    "komponente": "ProtokollTab (aussi ZuordnungTab l.1520)",
+    "knopf_de": "Protokoll unterschreiben"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.zuordnen (src/modules/fuhrpark/repository.js:1904)",
+    "fuhrpark.protokollWiderrufen"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark) ; trigger supabase/migrations/20261130160000_fuhrpark_protokoll_pflicht_server.sql:172-175",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1379 → src/modules/fuhrpark/repository.js:72"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_protokoll",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1393 → src/modules/fuhrpark/repository.js:57"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_protokoll",
+     "an": [
+      "ma"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1403 → src/modules/fuhrpark/repository.js:57"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:107",
+    "src/modules/fuhrpark/josanSheet.jsx:114",
+    "src/modules/fuhrpark/josanSheet.jsx:116",
+    "src/modules/fuhrpark/josanSheet.jsx:117",
+    "src/modules/fuhrpark/repository.js:1372",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57"
+   ],
+   "zweifel": "Même porte que fuhrpark.protokollAnlegen ; séparé parce que le profil change (écran Fuhrpark)."
+  },
+  {
+   "id": "fuhrpark.reparaturFreigeben",
+   "titel_de": "Reparatur freigeben / ablehnen",
+   "definition": "src/modules/fuhrpark/components/ReparaturFreigabe.jsx:35",
+   "schreibt": [
+    {
+     "art": "geste",
+     "ziel": "fuhrpark.panneStatusSetzen (panneStatus freigegeben / abgelehnt)",
+     "fundstelle": "src/modules/fuhrpark/repository.js:1605"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/ReparaturFreigabe.jsx:35",
+    "komponente": "ReparaturFreigabe (dans EreignisseTab, FuhrparkBereich.jsx:1878)",
+    "knopf_de": "✓ Reparatur freigeben / ✗ Ablehnen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.panneStatusSetzen (✓ Erledigt, ReparaturFreigabe.jsx:42)"
+   ],
+   "profil": "chefin",
+   "recht": "src/modules/fuhrpark/reparaturFreigabe.js:30-35 (sonder.reparatur_freigeben, standard [master, chefin]) ; reparaturFreigabeFehler src/modules/fuhrpark/repository.js:1574 ; roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master"
+   ],
+   "signale": [
+    {
+     "art": "glocke",
+     "typ": "fz_panne",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fuhrpark/reparaturFreigabe.js:87 (appel src/modules/fuhrpark/repository.js:1607)"
+    },
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1615 → src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:1605",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57"
+   ]
+  },
+  {
+   "id": "fuhrpark.anfrageZuordnen",
+   "titel_de": "Zuordnen & beantworten",
+   "definition": "src/modules/fuhrpark/anfrageZuordnen.js:10",
+   "schreibt": [
+    {
+     "art": "geste",
+     "ziel": "fuhrpark.zuordnen",
+     "fundstelle": "src/modules/fuhrpark/anfrageZuordnen.js:11"
+    },
+    {
+     "art": "geste",
+     "ziel": "fuhrpark.fahrzeugAnfrageErledigen",
+     "fundstelle": "src/modules/fuhrpark/anfrageZuordnen.js:13"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/AnfrageZuordnen.jsx:31",
+    "komponente": "AnfrageZuordnen",
+    "knopf_de": "🚗 Zuordnen & beantworten"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.protokollAnlegen (le MA signe l'Übernahme)"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "glocke",
+     "typ": "fahrzeug_zugeordnet",
+     "an": [
+      "ma (nouveau)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:180"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrzeug_entzogen",
+     "an": [
+      "ma (ancien)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:192"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fz-entzug / fz-zuordnung (contraire)",
+     "an": [
+      "ma"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:2203-2209 (appel src/modules/fuhrpark/repository.js:178, clé fuhrpark:glocke_gegenteil_zurueck_1121)"
+    },
+    {
+     "art": "glocke",
+     "typ": "fz_anfrage",
+     "an": [
+      "ma"
+     ],
+     "fundstelle": "src/modules/fuhrpark/repository.js:1288 → src/modules/fuhrpark/repository.js:57"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:337",
+    "src/modules/fuhrpark/repository.js:1280",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:57",
+    "src/modules/fuhrpark/repository.js:180",
+    "src/modules/fuhrpark/repository.js:192",
+    "src/modules/fuhrpark/repository.js:2182"
+   ]
+  },
+  {
+   "id": "fuhrpark.tuevNeuEintragen",
+   "titel_de": "Neues TÜV-Datum eintragen",
+   "definition": "src/modules/fuhrpark/tuevNeu.js:44",
+   "schreibt": [
+    {
+     "art": "geste",
+     "ziel": "fuhrpark.speichern (tuevBis)",
+     "fundstelle": "src/modules/fuhrpark/tuevNeu.js:44"
+    },
+    {
+     "art": "geste",
+     "ziel": "fuhrpark.ereignisSpeichern (typ tuev)",
+     "fundstelle": "src/modules/fuhrpark/tuevNeu.js:47"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1557",
+    "komponente": "WartungTab (fahrzeugLesen)",
+    "knopf_de": "Neues TÜV-Datum eintragen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fuhrpark.tuevGlockeSenden (les relances TÜV se retirent, FuhrparkWaechter.jsx:102)"
+   ],
+   "profil": "fuhrpark",
+   "recht": "roles.js:1098 (fuhrpark = FUHRPARK_SCHREIBT roles.js:1071 = [master, chefin, fuhrpark] ; darfFuhrparkSchreiben roles.js:1900) ; torWache('fuhrpark') src/modules/fuhrpark/repository.js:1832 jugée par src/lib/torwache.js:61-86 ; garde de porte fuhrparkRechtFehler src/modules/fuhrpark/repository.js:117-121 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:40 (state:fuhrpark)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis (spure src/modules/fuhrpark/repository.js:69-74)",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/repository.js:72"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:275",
+    "src/modules/fuhrpark/repository.js:698",
+    "src/modules/fuhrpark/repository.js:72",
+    "src/modules/fuhrpark/repository.js:1692",
+    "src/modules/fuhrpark/repository.js:1744"
+   ]
+  },
+  {
+   "id": "fuhrpark.tuevGlockeSenden",
+   "titel_de": "TÜV läuft ab (Wächter-Glocke)",
+   "definition": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:19",
+   "schreibt": [],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:94",
+    "komponente": "FuhrparkWaechter (sentinelle invisible, montée src/legacy/App.jsx:5557)",
+    "knopf_de": null
+   },
+   "ausloeser": "ereignis:Fuhrpark gelesen / Berliner Tag wechselt (FuhrparkWaechter.jsx:104)",
+   "folgende": [
+    "fuhrpark.tuevNeuEintragen"
+   ],
+   "profil": "system",
+   "recht": "roles.js:1748 (meldungen) ; waechterTor FuhrparkWaechter.jsx:24",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "glocke",
+     "typ": "fz_tuev",
+     "an": [
+      "dispo:fuhrpark",
+      "dispo:chefin",
+      "ma (Fahrer par protocole)"
+     ],
+     "fundstelle": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:94 (FUHRPARK_GLOCKE_BUERO src/modules/fuhrpark/logic.js:1665, fuhrparkGlockeEmpfaenger logic.js:1690)"
+    },
+    {
+     "art": "raeumen",
+     "typ": "fz_tuev",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:102"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:94",
+    "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:102"
+   ],
+   "frist": "paliers 60 / 30 / 7 Tage (STUFE_TEXT FuhrparkWaechter.jsx:17)"
+  },
+  {
+   "id": "fuhrpark.fuehrerscheinGlockeSenden",
+   "titel_de": "Führerschein läuft ab (Wächter-Glocke)",
+   "definition": "src/modules/fuhrpark/components/FuehrerscheinWaechter.jsx:13",
+   "schreibt": [],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/components/FuehrerscheinWaechter.jsx:22",
+    "komponente": "FuehrerscheinWaechter (monté FuhrparkWaechter.jsx:106)",
+    "knopf_de": null
+   },
+   "ausloeser": "ereignis:Führerscheine gelesen (FuehrerscheinWaechter.jsx:26)",
+   "folgende": [
+    "fuhrpark.fuehrerscheinSetzen"
+   ],
+   "profil": "system",
+   "recht": "roles.js:1748 ; clé FZ-02 fz02An FuehrerscheinWaechter.jsx:17",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "glocke",
+     "typ": "fz_fuehrerschein",
+     "an": [
+      "dispo:fuhrpark",
+      "ma"
+     ],
+     "fundstelle": "src/modules/fuhrpark/components/FuehrerscheinWaechter.jsx:22 (fuehrerscheinWaechter.js:42-44)"
+    },
+    {
+     "art": "raeumen",
+     "typ": "fz_fuehrerschein",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/components/FuehrerscheinWaechter.jsx:24"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/components/FuehrerscheinWaechter.jsx:22",
+    "src/modules/fuhrpark/components/FuehrerscheinWaechter.jsx:24"
+   ]
+  },
+  {
+   "id": "fuhrpark.bedarfGlockeSenden",
+   "titel_de": "<MA> braucht ein Fahrzeug (Glocke)",
+   "definition": "src/modules/fuhrpark/bedarfGlocke.js:16",
+   "schreibt": [],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/bedarfGlocke.js:31",
+    "komponente": "useFahrzeugBedarfGlocke (appelé FuhrparkWaechter.jsx:106)",
+    "knopf_de": null
+   },
+   "ausloeser": "ereignis:Plan / Fuhrpark geändert (bedarfGlocke.js:27-34)",
+   "folgende": [
+    "fuhrpark.zuordnungPeriodeSpeichern (FahrzeugBedarf.jsx:75)"
+   ],
+   "profil": "system",
+   "recht": "roles.js:1748 ; bedarfGlockeSender(hatRecht) bedarfGlocke.js:18",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "glocke",
+     "typ": "fz_bedarf",
+     "an": [
+      "dispo:fuhrpark",
+      "dispo:chefin"
+     ],
+     "fundstelle": "src/modules/fuhrpark/bedarfGlocke.js:31 (BEDARF_GLOCKE_EMPFAENGER src/modules/fuhrpark/planBedarf.js:197)"
+    },
+    {
+     "art": "raeumen",
+     "typ": "fz_bedarf",
+     "an": [],
+     "fundstelle": "src/modules/fuhrpark/bedarfGlocke.js:32"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fuhrpark/bedarfGlocke.js:31",
+    "src/modules/fuhrpark/bedarfGlocke.js:32"
+   ]
+  },
+  {
+   "id": "fuhrpark.demoSaeen",
+   "titel_de": "Demo-Fuhrpark anlegen",
+   "definition": "src/modules/fuhrpark/repository.js:1943",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fuhrpark",
+     "fundstelle": "src/modules/fuhrpark/repository.js:2016"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/kraftstoff/repository.js:3223",
+    "komponente": "seed de la démo Kraftstoff",
+    "knopf_de": null
+   },
+   "ausloeser": "start",
+   "folgende": [],
+   "profil": "system",
+   "recht": "démo seulement ; sSet direct",
+   "peutAussi": [],
+   "signale": [],
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:2016"
+   ]
+  },
+  {
+   "id": "fuhrpark.liste",
+   "titel_de": "Fahrzeugliste lesen (für Kraftstoff)",
+   "definition": "src/modules/fuhrpark/repository.js:1739",
+   "schreibt": [],
+   "ecran": {
+    "datei": "src/modules/kraftstoff/repository.js:2646",
+    "komponente": "kraftstoffRepository.fahrzeuge (Stepper ④, Leitstand)",
+    "knopf_de": null
+   },
+   "ausloeser": "ereignis:lecture par le module Kraftstoff",
+   "folgende": [],
+   "profil": "system",
+   "recht": "ohneWache src/modules/fuhrpark/repository.js:1833 ; lecture kv.liste src/modules/fuhrpark/repository.js:234-237",
+   "peutAussi": [],
+   "signale": [],
+   "fundstellen": [],
+   "zweifel": "N'écrit rien : méthode de LECTURE absente de nurLesen (src/modules/fuhrpark/repository.js:1827, seul « uebersicht » y figure), donc comptée par l'extraction comme porte d'écriture."
+  },
+  {
+   "id": "fuhrpark.einstellungen",
+   "titel_de": "Verbrauch-Einstellungen lesen",
+   "definition": "src/modules/fuhrpark/repository.js:1740",
+   "schreibt": [],
+   "ecran": {
+    "datei": "src/modules/fuhrpark/hooks.js:124",
+    "komponente": "useVerbrauchEinstellungen (KraftstoffAnfrage.jsx:360, UnterkunftBereich.jsx:66)",
+    "knopf_de": null
+   },
+   "ausloeser": "ereignis:lecture (useQuery)",
+   "folgende": [],
+   "profil": "system",
+   "recht": "ohneWache src/modules/fuhrpark/repository.js:1833 ; lecture kv.einstellungen src/modules/fuhrpark/repository.js:239-242",
+   "peutAussi": [],
+   "signale": [],
+   "fundstellen": [],
+   "zweifel": "N'écrit rien (même raison que fuhrpark.liste)."
+  },
+  {
+   "id": "fahrgemeinschaft.anlegen",
+   "titel_de": "Fahrt anlegen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:116",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft.fahrten",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:145"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:258",
+    "komponente": "FahrgemeinschaftBereich",
+    "knopf_de": "Anlegen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.einsteigen (fahrtAusVorschlag monte les passagers juste après, FahrgemeinschaftBereich.jsx:232-233)",
+    "fahrgemeinschaft.fahrgemeinschaft.aendern (bouton Speichern de la Fahrt, FahrgemeinschaftBereich.jsx:525)",
+    "fahrgemeinschaft.loeschen (🗑, FahrgemeinschaftBereich.jsx:443)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 (fahrgemeinschaft = [master, chefin, einsatzleiter, fuhrpark, fahrgemeinschaft]) ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:519 jugée par src/lib/torwache.js:61-86 ; garde de porte fahrgemeinschaftRechtFehler src/modules/fahrgemeinschaft/repository.js:104-107 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:46 (state:fahrgemeinschaft) ; corbeille supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:421",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:146"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_geaendert",
+     "an": [
+      "ma (Fahrer)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:44-47 (appel src/modules/fahrgemeinschaft/repository.js:149, clé fahrgemeinschaft:handfahrten_glocken_1121 AUS par défaut)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:145",
+    "src/modules/fahrgemeinschaft/repository.js:146",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "Deux écrans : le formulaire (FahrgemeinschaftBereich.jsx:258, bouton « Anlegen » l.621) et « ➕ Fahrt anlegen » d'un groupe reconnu (FgNichtOptimiert.jsx:115 → FahrgemeinschaftBereich.jsx:222)."
+  },
+  {
+   "id": "fahrgemeinschaft.fahrgemeinschaft.aendern",
+   "titel_de": "Fahrt ändern",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:153",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft.fahrten",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:223"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:212",
+    "komponente": "FahrgemeinschaftBereich",
+    "knopf_de": "Speichern"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.einsteigen / fahrgemeinschaft.aussteigen (mêmes cartes, FahrgemeinschaftBereich.jsx:423, :438)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 (fahrgemeinschaft = [master, chefin, einsatzleiter, fuhrpark, fahrgemeinschaft]) ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:519 jugée par src/lib/torwache.js:61-86 ; garde de porte fahrgemeinschaftRechtFehler src/modules/fahrgemeinschaft/repository.js:104-107 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:46 (state:fahrgemeinschaft) ; corbeille supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:421",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:224"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_geaendert",
+     "an": [
+      "ma (équipage)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:49-58 (appel src/modules/fahrgemeinschaft/repository.js:226, clé AUS)"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_fahrer_fehlt",
+     "an": [
+      "dispo:fahrgemeinschaft"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:37-42"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:223",
+    "src/modules/fahrgemeinschaft/repository.js:224",
+    "src/modules/fahrgemeinschaft/repository.js:597",
+    "src/modules/fahrgemeinschaft/repository.js:607"
+   ],
+   "zweifel": "L'extraction AST attribuait aussi les lignes 901/902 (aendern de fahrgemeinschaftenRepository, homonyme) : elles appartiennent à fahrgemeinschaft.fahrgemeinschaften.aendern, pas ici."
+  },
+  {
+   "id": "fahrgemeinschaft.loeschen",
+   "titel_de": "Fahrt löschen (Papierkorb)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:230",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft_papierkorb",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:260"
+    },
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft.fahrten",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:266"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:474",
+    "komponente": "FahrgemeinschaftBereich",
+    "knopf_de": "🗑 → In den Papierkorb legen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.wiederherstellen (↩ Wiederherstellen dans la corbeille, FahrgemeinschaftBereich.jsx:560)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 (fahrgemeinschaft = [master, chefin, einsatzleiter, fuhrpark, fahrgemeinschaft]) ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:519 jugée par src/lib/torwache.js:61-86 ; garde de porte fahrgemeinschaftRechtFehler src/modules/fahrgemeinschaft/repository.js:104-107 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:46 (state:fahrgemeinschaft) ; corbeille supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:421",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:272"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_geaendert",
+     "an": [
+      "ma (équipage)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:60-64 (appel src/modules/fahrgemeinschaft/repository.js:275, clé AUS)"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_fahrer_fehlt",
+     "an": [
+      "dispo:fahrgemeinschaft"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:63"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:260",
+    "src/modules/fahrgemeinschaft/repository.js:266",
+    "src/modules/fahrgemeinschaft/repository.js:272",
+    "src/modules/fahrgemeinschaft/repository.js:597",
+    "src/modules/fahrgemeinschaft/repository.js:607"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.einsteigen",
+   "titel_de": "Einsteigen (Mitfahrer eintragen)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:281",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft.fahrten[].mitfahrer",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:299"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:423",
+    "komponente": "FahrgemeinschaftBereich",
+    "knopf_de": "Einsteigen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.aussteigen (↩ <Name>, FahrgemeinschaftBereich.jsx:431-442)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 (fahrgemeinschaft = [master, chefin, einsatzleiter, fuhrpark, fahrgemeinschaft]) ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:519 jugée par src/lib/torwache.js:61-86 ; garde de porte fahrgemeinschaftRechtFehler src/modules/fahrgemeinschaft/repository.js:104-107 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:46 (state:fahrgemeinschaft) ; corbeille supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:421",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:300"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_geaendert",
+     "an": [
+      "ma (passager, Fahrer)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:599 (handwegGlocke, clé fahrgemeinschaft:handfahrten_ma AUS ; appel src/modules/fahrgemeinschaft/repository.js:301)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:299",
+    "src/modules/fahrgemeinschaft/repository.js:300",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "Aussi appelé en série par fahrtAusVorschlag (FahrgemeinschaftBereich.jsx:233) juste après anlegen."
+  },
+  {
+   "id": "fahrgemeinschaft.aussteigen",
+   "titel_de": "Aussteigen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:306",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft.fahrten[].mitfahrer",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:329"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:438",
+    "komponente": "FahrgemeinschaftBereich",
+    "knopf_de": "↩ <Name des Mitfahrers>"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 (fahrgemeinschaft = [master, chefin, einsatzleiter, fuhrpark, fahrgemeinschaft]) ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:519 jugée par src/lib/torwache.js:61-86 ; garde de porte fahrgemeinschaftRechtFehler src/modules/fahrgemeinschaft/repository.js:104-107 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:46 (state:fahrgemeinschaft) ; corbeille supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:421",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:330"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_geaendert",
+     "an": [
+      "ma"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:599 (handwegGlocke, appel src/modules/fahrgemeinschaft/repository.js:331, clé AUS)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:329",
+    "src/modules/fahrgemeinschaft/repository.js:330",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.wiederherstellen",
+   "titel_de": "Fahrt wiederherstellen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:353",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft.fahrten",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:371"
+    },
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft_papierkorb",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:372"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:113",
+    "komponente": "FahrgemeinschaftBereich",
+    "knopf_de": "↩ Wiederherstellen"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 (fahrgemeinschaft = [master, chefin, einsatzleiter, fuhrpark, fahrgemeinschaft]) ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:519 jugée par src/lib/torwache.js:61-86 ; garde de porte fahrgemeinschaftRechtFehler src/modules/fahrgemeinschaft/repository.js:104-107 ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:46 (state:fahrgemeinschaft) ; corbeille supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:421",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:373"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_geaendert",
+     "an": [
+      "ma (équipage)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:66-70 (appel src/modules/fahrgemeinschaft/repository.js:379, clé AUS)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:371",
+    "src/modules/fahrgemeinschaft/repository.js:372",
+    "src/modules/fahrgemeinschaft/repository.js:373",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.fahrgemeinschaft.mitarbeiterEntfernt",
+   "titel_de": "Austritt: Fahrten bereinigen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:393",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft.fahrten",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:420"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/stammdaten/StammdatenSchirm.jsx:528",
+    "komponente": "StammdatenSchirm (cascade verwaltungRepository.mitarbeiterEntfernt src/modules/verwaltung/repository.js:1207)",
+    "knopf_de": null
+   },
+   "ausloeser": "geste:verwaltung.mitarbeiterEntfernt",
+   "folgende": [
+    "fahrgemeinschaft.fahrgemeinschaften.mitarbeiterEntfernt (branche suivante de la même cascade, src/modules/verwaltung/repository.js:1211)"
+   ],
+   "profil": "verwaltung",
+   "recht": "ohneWache src/modules/fahrgemeinschaft/repository.js:520 (aucune garde de domaine) ; droit du geste appelant roles.js:1746 (verwaltung = [master, chefin, verwaltung]) ; serveur supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:46 (state:fahrgemeinschaft admet schreiben.verwaltung)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:422"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:420",
+    "src/modules/fahrgemeinschaft/repository.js:422"
+   ],
+   "zweifel": "L'AST lui prêtait melde (597) et les lignes 1075/1078 (homonyme de fahrgemeinschaftenRepository) : la méthode l.393-432 n'envoie aucune cloche."
+  },
+  {
+   "id": "fahrgemeinschaft.fahrgemeinschaft.fahrerAusgefallen",
+   "titel_de": "Fahrer fehlt — Schicht nicht durchgeführt (Fahrten)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:454",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft.fahrten (fahrerFehlt)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:467"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/durchfuehrung/repository.js:438",
+    "komponente": "durchfuehrungRepository.setzen → fahrerAusfall (src/modules/durchfuehrung/repository.js:99-104) → fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1508)",
+    "knopf_de": null
+   },
+   "ausloeser": "geste:durchfuehrung.setzen",
+   "folgende": [
+    "fahrgemeinschaft.fahrgemeinschaften.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1509, même appel)",
+    "fahrgemeinschaft.fahrgemeinschaft.aendern (la cloche demande « bitte neuen Fahrer setzen », handfahrtGlocken1121.js:77)"
+   ],
+   "profil": "einsatzleiter",
+   "recht": "garde torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:519 (PAS ohneWache) + roles.js:1311 ; geste appelant roles.js:1106 (durchfuehrung)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:472"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_fahrer_fehlt",
+     "an": [
+      "dispo:fahrgemeinschaft"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:72-78 (appel src/modules/fahrgemeinschaft/repository.js:477, clé AUS)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:467",
+    "src/modules/fahrgemeinschaft/repository.js:472",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "Le geste de Durchführung est permis à teamleiter et lohn (roles.js:1106) mais cette cascade passe par torWache('fahrgemeinschaft') : pour eux elle est refusée et seulement signalée (fgKaskadeRefusMelden, src/modules/fahrgemeinschaft/kaskadeRefus.js:24, appelé src/modules/durchfuehrung/repository.js:103)."
+  },
+  {
+   "id": "fahrgemeinschaft.fahrgemeinschaft.fahrerZurueck",
+   "titel_de": "Fahrer zurück (Befund zurückgenommen, Fahrten)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:485",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft.fahrten",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:497"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/durchfuehrung/repository.js:499",
+    "komponente": "durchfuehrungRepository.setzen / alleDurchgefuehrt (l.617) → fahrerWiederDa (l.105-110) → fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1513)",
+    "knopf_de": null
+   },
+   "ausloeser": "geste:durchfuehrung.setzen",
+   "folgende": [
+    "fahrgemeinschaft.fahrgemeinschaften.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1514)"
+   ],
+   "profil": "einsatzleiter",
+   "recht": "torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:519 + roles.js:1311 ; appelant roles.js:1106",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:505"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_fahrer_fehlt",
+     "an": [
+      "dispo:fahrgemeinschaft"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/handfahrtGlocken1121.js:80-83 (appel src/modules/fahrgemeinschaft/repository.js:510)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:497",
+    "src/modules/fahrgemeinschaft/repository.js:505",
+    "src/modules/fahrgemeinschaft/repository.js:607"
+   ],
+   "zweifel": "L'AST mettait 1165/1173/1179 (homonyme du registre fahrgemeinschaften) : rangés dans fahrgemeinschaft.fahrgemeinschaften.fahrerZurueck. Ausloeser aussi geste:durchfuehrung.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:617)."
+  },
+  {
+   "id": "fahrgemeinschaft.speichern",
+   "titel_de": "Analyse aktualisieren (Vorschläge berechnen)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:699",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft_vorschlaege",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:725"
+    },
+    {
+     "art": "geste",
+     "ziel": "fahrgemeinschaft.melden (adresse_pruefen, still)",
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:153"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:163",
+    "komponente": "FgVorschlaege (analysieren l.126)",
+    "knopf_de": "🔄 Analyse aktualisieren"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.bestaetigen (✓ Bestätigen, FgVorschlaege.jsx:364)",
+    "fahrgemeinschaft.ablehnen (✗ Ablehnen (mit Grund), FgVorschlaege.jsx:373)",
+    "fahrgemeinschaft.melden (adresse_pruefen still, FgVorschlaege.jsx:153)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:760 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:424 (state:fahrgemeinschaft_vorschlaege) ; bouton visible seulement si darfIchSchreiben (FgVorschlaege.jsx:199, :251)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:726"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_vorschlag",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:731-739 (FG_VORSCHLAG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1570)"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_adresse_pruefen",
+     "an": [
+      "dispo:verwaltung"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:156-160"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:725",
+    "src/modules/fahrgemeinschaft/repository.js:726",
+    "src/modules/fahrgemeinschaft/repository.js:597",
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:156"
+   ],
+   "zweifel": "Si le mois est clos, speichern rend [] sans écrire (src/modules/fahrgemeinschaft/repository.js:716). Le pilote automatique appelle la même fonction (autopilotRessourcen.fgAnalyseAutomatisch)."
+  },
+  {
+   "id": "fahrgemeinschaft.entfernen",
+   "titel_de": "Vorschlag entfernen (nach Entscheidung)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:743",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft_vorschlaege",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:751"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176",
+    "komponente": "FgVorschlaege (cascade de bestaetigen src/modules/fahrgemeinschaft/repository.js:834 / ablehnen src/modules/fahrgemeinschaft/repository.js:858 / rejeuErledigt src/modules/fahrgemeinschaft/repository.js:1665)",
+    "knopf_de": null
+   },
+   "ausloeser": "geste:fahrgemeinschaft.bestaetigen",
+   "folgende": [],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:760 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:424 (state:fahrgemeinschaft_vorschlaege)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:752"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_vorschlag",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:754 (FG_VORSCHLAG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1570)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:751",
+    "src/modules/fahrgemeinschaft/repository.js:752",
+    "src/modules/fahrgemeinschaft/repository.js:607"
+   ],
+   "zweifel": "Aucun bouton direct : n'est appelé que par bestaetigen, ablehnen et rejeuErledigt (aussi geste:fahrgemeinschaft.ablehnen)."
+  },
+  {
+   "id": "fahrgemeinschaft.bestaetigen",
+   "titel_de": "Fahrgemeinschaft bestätigen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:778",
+   "schreibt": [
+    {
+     "art": "befehl",
+     "ziel": "fahrgemeinschaftBestaetigen (src/lib/befehle.metier.js:99-113)",
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176"
+    },
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:828"
+    },
+    {
+     "art": "geste",
+     "ziel": "fahrgemeinschaft.entfernen",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:834"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176",
+    "komponente": "FgVorschlaege",
+    "knopf_de": "✓ Bestätigen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.entfernen (src/modules/fahrgemeinschaft/repository.js:834)",
+    "fahrgemeinschaft.empfangBestaetigen (le MA reçoit la cloche et répond « Ich komme », src/legacy/App.jsx:20280)",
+    "fahrgemeinschaft.mitfahrtAbsagen (src/legacy/App.jsx:20324)",
+    "fahrgemeinschaft.bestaetigungAufheben (FgVorschlaege.jsx:495)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "src/lib/befehle.metier.js:102 (rechte.fehler('fahrgemeinschaft', drole)) ; roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:829"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_abgelehnt",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:837"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_* (meldeTeilnehmer)",
+     "an": [
+      "ma (Fahrer, Mitfahrer)",
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter",
+      "dispo:fuhrpark (si véhicule de la flotte)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:838 (meldeTeilnehmer src/modules/fahrgemeinschaft/repository.js:633-654, FG_BESTAETIGUNG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1569)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:176",
+    "src/modules/fahrgemeinschaft/repository.js:828",
+    "src/modules/fahrgemeinschaft/repository.js:829",
+    "src/modules/fahrgemeinschaft/repository.js:1665",
+    "src/modules/fahrgemeinschaft/repository.js:597",
+    "src/modules/fahrgemeinschaft/repository.js:607"
+   ],
+   "zweifel": "Ce n'est PAS le Mitarbeiter qui « bestätigt » : c'est la Dispo (bouton dans FgVorschlaege, befehle.metier.js:102). Le MA confirme seulement sa venue (empfangBestaetigen). Rejeu : rejeuErledigt src/modules/fahrgemeinschaft/repository.js:1665 (entfernen + Verlauf « erneut_abgelehnt »)."
+  },
+  {
+   "id": "fahrgemeinschaft.ablehnen",
+   "titel_de": "Fahrgemeinschafts-Vorschlag ablehnen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:843",
+   "schreibt": [
+    {
+     "art": "befehl",
+     "ziel": "fahrgemeinschaftAblehnen (src/lib/befehle.metier.js:360-375)",
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191"
+    },
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:855"
+    },
+    {
+     "art": "geste",
+     "ziel": "fahrgemeinschaft.entfernen",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:858"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191",
+    "komponente": "FgVorschlaege",
+    "knopf_de": "✗ Ablehnen (mit Grund)"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.entfernen (src/modules/fahrgemeinschaft/repository.js:858)",
+    "fahrgemeinschaft.ablehnungAufheben (↩ Ablehnung aufheben, FgVorschlaege.jsx:503)",
+    "fahrgemeinschaft.speichern (la cloche dit « neue Analyse möglich », src/modules/fahrgemeinschaft/repository.js:867)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "src/lib/befehle.metier.js:363 ; roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:856"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_abgelehnt",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:863-868 (FG_ABLEHNUNG_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1576)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191",
+    "src/modules/fahrgemeinschaft/repository.js:855",
+    "src/modules/fahrgemeinschaft/repository.js:856",
+    "src/modules/fahrgemeinschaft/repository.js:1665",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "L'AST ne voyait pas l'appel via befehle.metier depuis l'écran ; il est à FgVorschlaege.jsx:191. Même remarque que bestaetigen : geste de la Dispo, pas du MA."
+  },
+  {
+   "id": "fahrgemeinschaft.fahrgemeinschaften.aendern",
+   "titel_de": "Treffpunkt / Abfahrt ändern",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:874",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:901"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:591",
+    "komponente": "FgVorschlaege",
+    "knopf_de": "✏ ändern"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:902"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_* (meldeTeilnehmer)",
+     "an": [
+      "ma (Fahrer, Mitfahrer)",
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter",
+      "dispo:fuhrpark (si véhicule de la flotte)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:907"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:901",
+    "src/modules/fahrgemeinschaft/repository.js:902",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "L'AST y joignait 223/224 (aendern du registre Fahrten) : homonyme, exclu."
+  },
+  {
+   "id": "fahrgemeinschaft.bestaetigungAufheben",
+   "titel_de": "Bestätigung zurücknehmen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:932",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften (status « Änderung erforderlich »)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:943"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:495",
+    "komponente": "FgVorschlaege",
+    "knopf_de": "↩ Bestätigung zurücknehmen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.statusSetzen (↺ wieder aktivieren, FgVorschlaege.jsx:506-513 pour « Änderung erforderlich »)",
+    "fahrgemeinschaft.fahrerWechseln (FgVorschlaege.jsx:515)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:944"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_* (meldeTeilnehmer)",
+     "an": [
+      "ma (Fahrer, Mitfahrer)",
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter",
+      "dispo:fuhrpark (si véhicule de la flotte)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:949"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:943",
+    "src/modules/fahrgemeinschaft/repository.js:944",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.ablehnungAufheben",
+   "titel_de": "Ablehnung aufheben",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:962",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften (status « Bestätigt »)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:975"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:503",
+    "komponente": "FgVorschlaege",
+    "knopf_de": "↩ Ablehnung aufheben (mit Grund)"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.empfangBestaetigen (les participants sont prévenus « doch bestätigt », src/modules/fahrgemeinschaft/repository.js:982)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:976"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_abgelehnt",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:981"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_* (meldeTeilnehmer)",
+     "an": [
+      "ma (Fahrer, Mitfahrer)",
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter",
+      "dispo:fuhrpark (si véhicule de la flotte)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:982"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:975",
+    "src/modules/fahrgemeinschaft/repository.js:976",
+    "src/modules/fahrgemeinschaft/repository.js:597",
+    "src/modules/fahrgemeinschaft/repository.js:607"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.fahrerWechseln",
+   "titel_de": "Fahrer wechseln",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:997",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften (fahrer)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1011"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:532",
+    "komponente": "FgVorschlaege",
+    "knopf_de": "🔁 Fahrer wechseln"
+   },
+   "ausloeser": "klick",
+   "folgende": [],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1012"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_* (meldeTeilnehmer)",
+     "an": [
+      "ma (Fahrer, Mitfahrer)",
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter",
+      "dispo:fuhrpark (si véhicule de la flotte)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1017"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_geaendert",
+     "an": [
+      "ma (ancien Fahrer)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1716-1717 (fahrerWechselNachlauf)"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_fahrer_fehlt / fg-empfang",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "ma"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1725 ; src/modules/fahrgemeinschaft/retraits1121.js:23-32"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1011",
+    "src/modules/fahrgemeinschaft/repository.js:1012",
+    "src/modules/fahrgemeinschaft/repository.js:597",
+    "src/modules/fahrgemeinschaft/repository.js:607"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.fahrgemeinschaften.mitarbeiterEntfernt",
+   "titel_de": "Austritt: Fahrgemeinschaften bereinigen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1043",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1075"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/stammdaten/StammdatenSchirm.jsx:528",
+    "komponente": "StammdatenSchirm (cascade src/modules/verwaltung/repository.js:1211)",
+    "knopf_de": null
+   },
+   "ausloeser": "geste:verwaltung.mitarbeiterEntfernt",
+   "folgende": [
+    "fahrgemeinschaft.fahrerWechseln (la cloche « Fahrer fehlt » demande un nouveau Fahrer, src/modules/fahrgemeinschaft/repository.js:1095)"
+   ],
+   "profil": "verwaltung",
+   "recht": "ohneWache src/modules/fahrgemeinschaft/repository.js:1495 ; droit de l'appelant roles.js:1746 ; serveur : state:fahrgemeinschaften hors matrice (supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1078"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_fahrer_fehlt",
+     "an": [
+      "dispo:fahrgemeinschaft"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1089-1096"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1075",
+    "src/modules/fahrgemeinschaft/repository.js:1078",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "L'AST y ajoutait 420/422 (homonyme du registre Fahrten) : séparés."
+  },
+  {
+   "id": "fahrgemeinschaft.fahrgemeinschaften.fahrerAusgefallen",
+   "titel_de": "Fahrer fehlt — Schicht nicht durchgeführt (Fahrgemeinschaften)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1119",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften (fahrerFehlt)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1131"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/durchfuehrung/repository.js:438",
+    "komponente": "durchfuehrungRepository.setzen → fahrerAusfall → src/modules/fahrgemeinschaft/repository.js:1509",
+    "knopf_de": null
+   },
+   "ausloeser": "geste:durchfuehrung.setzen",
+   "folgende": [
+    "fahrgemeinschaft.fahrerWechseln (« bitte neuen Fahrer setzen », src/modules/fahrgemeinschaft/repository.js:1148)"
+   ],
+   "profil": "einsatzleiter",
+   "recht": "torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (pas ohneWache) + roles.js:1311 ; appelant roles.js:1106",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1137"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_fahrer_fehlt",
+     "an": [
+      "dispo:fahrgemeinschaft"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1143-1149"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1131",
+    "src/modules/fahrgemeinschaft/repository.js:1137",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "Même trou que la branche Fahrten : teamleiter/lohn peuvent poser le statut de Durchführung mais la cascade FG leur est refusée (kaskadeRefus.js:24)."
+  },
+  {
+   "id": "fahrgemeinschaft.fahrgemeinschaften.fahrerZurueck",
+   "titel_de": "Fahrer zurück (Fahrgemeinschaften)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1156",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1165"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/durchfuehrung/repository.js:499",
+    "komponente": "durchfuehrungRepository.setzen → fahrerWiederDa → src/modules/fahrgemeinschaft/repository.js:1514",
+    "knopf_de": null
+   },
+   "ausloeser": "geste:durchfuehrung.setzen",
+   "folgende": [],
+   "profil": "einsatzleiter",
+   "recht": "torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 + roles.js:1311 ; appelant roles.js:1106",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1173"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_fahrer_fehlt",
+     "an": [
+      "dispo:fahrgemeinschaft"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1179"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1165",
+    "src/modules/fahrgemeinschaft/repository.js:1173",
+    "src/modules/fahrgemeinschaft/repository.js:1179"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.statusSetzen",
+   "titel_de": "Status setzen (Problem / beenden / wieder aktivieren)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1186",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften (status)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1207"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:610",
+    "komponente": "FgVorschlaege",
+    "knopf_de": "⚠ Problem melden / ⏹ beenden (l.640) / ↺ wieder aktivieren (l.511)"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.melden (FgVorschlaege.jsx:611, juste après le statut « Problem »)",
+    "fahrgemeinschaft.geklaert (FgProbleme.jsx:36)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1208"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_* (meldeTeilnehmer)",
+     "an": [
+      "ma (Fahrer, Mitfahrer)",
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter",
+      "dispo:fuhrpark (si véhicule de la flotte)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1210 (statusTeilnehmerMelden src/modules/fahrgemeinschaft/repository.js:1746-1752, seulement Beendet / Bestätigt)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1207",
+    "src/modules/fahrgemeinschaft/repository.js:1208",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.durchgefuehrtSetzen",
+   "titel_de": "Als durchgeführt markieren / Durchführung zurücknehmen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1216",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften (durchgefuehrt)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1238"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:573",
+    "komponente": "FgVorschlaege",
+    "knopf_de": "✓ durchgeführt / ↩ Durchführung zurücknehmen (l.484)"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.melden (zurücknehmen pose un cas « sonstiges » still, FgVorschlaege.jsx:485)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1239"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1238",
+    "src/modules/fahrgemeinschaft/repository.js:1239"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.empfangBestaetigen",
+   "titel_de": "Ich komme (Empfang bestätigen)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1247",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften[].empfangen[<maId>]",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1258"
+    }
+   ],
+   "ecran": {
+    "datei": "src/legacy/App.jsx:20280",
+    "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:441, SchichtFahrgemeinschaft.jsx:27, planGesten.js:141)",
+    "knopf_de": "✓ Ich komme"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.empfangZurueckziehen (↩ Doch nicht mitfahren, src/legacy/App.jsx:20311)"
+   ],
+   "profil": "mitarbeiter",
+   "recht": "src/lib/torwache.js:77 (la garde se tait pour le drole « mitarbeiter ») ; serveur règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110-1115 (empfangen / empfangZurueckgezogen / absagen à son id, status seulement « Problem ») ; roles.js:1748 (meldungen = tous) pour les cloches",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1259"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_empfang",
+     "an": [
+      "ma (Fahrer)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1268-1271"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1258",
+    "src/modules/fahrgemeinschaft/repository.js:1259",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.empfangZurueckziehen",
+   "titel_de": "Doch nicht mitfahren (Zusage zurückziehen)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1292",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften[].empfangen / empfangZurueckgezogen",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1308"
+    }
+   ],
+   "ecran": {
+    "datei": "src/legacy/App.jsx:20309",
+    "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:450)",
+    "knopf_de": "↩ Doch nicht mitfahren"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.empfangBestaetigen (nouvelle Zusage)"
+   ],
+   "profil": "mitarbeiter",
+   "recht": "src/lib/torwache.js:77 (la garde se tait pour le drole « mitarbeiter ») ; serveur règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110-1115 (empfangen / empfangZurueckgezogen / absagen à son id, status seulement « Problem ») ; roles.js:1748 (meldungen = tous) pour les cloches",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1309"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_empfang",
+     "an": [
+      "ma (Fahrer)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1314 (fgEmpfangWeg src/modules/fahrgemeinschaft/retraits1121.js:42-44)"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_* (meldeTeilnehmer)",
+     "an": [
+      "ma (Fahrer, Mitfahrer)",
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter",
+      "dispo:fuhrpark (si véhicule de la flotte)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1316"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1308",
+    "src/modules/fahrgemeinschaft/repository.js:1309",
+    "src/modules/fahrgemeinschaft/repository.js:597",
+    "src/modules/fahrgemeinschaft/repository.js:607"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.mitfahrtAbsagen",
+   "titel_de": "Nicht mitfahren (Absage)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1331",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften (absagen, status « Problem »)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1367"
+    },
+    {
+     "art": "geste",
+     "ziel": "fahrgemeinschaft.melden (passagier_offen)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1371"
+    }
+   ],
+   "ecran": {
+    "datei": "src/legacy/App.jsx:20324",
+    "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:459, SchichtFahrgemeinschaft.jsx:36, planGesten.js:149)",
+    "knopf_de": "Absagen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.melden (src/modules/fahrgemeinschaft/repository.js:1371)",
+    "fahrgemeinschaft.fahrerWechseln / fahrgemeinschaft.statusSetzen côté Dispo (la FG est « Problem »)"
+   ],
+   "profil": "mitarbeiter",
+   "recht": "src/lib/torwache.js:77 (la garde se tait pour le drole « mitarbeiter ») ; serveur règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110-1115 (empfangen / empfangZurueckgezogen / absagen à son id, status seulement « Problem ») ; roles.js:1748 (meldungen = tous) pour les cloches ; problème : règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1117",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1368"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_empfang",
+     "an": [
+      "ma (Fahrer)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1372"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_geaendert",
+     "an": [
+      "ma (équipage sauf lui)",
+      "dispo:fuhrpark (si véhicule)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1372-1373 (ohneDispo)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1367",
+    "src/modules/fahrgemeinschaft/repository.js:1368",
+    "src/modules/fahrgemeinschaft/repository.js:1594",
+    "src/modules/fahrgemeinschaft/repository.js:1595",
+    "src/modules/fahrgemeinschaft/repository.js:597",
+    "src/modules/fahrgemeinschaft/repository.js:607"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.stornoKaskade",
+   "titel_de": "Schicht storniert → Fahrgemeinschaft neu ordnen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1387",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften (Beendet / Problem)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1405"
+    },
+    {
+     "art": "geste",
+     "ziel": "fahrgemeinschaft.melden (sonstiges, still)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1419"
+    }
+   ],
+   "ecran": {
+    "datei": "src/legacy/App.jsx:9034",
+    "komponente": "PlanEdit.meldeStorno (src/legacy/App.jsx:8937)",
+    "knopf_de": null
+   },
+   "ausloeser": "geste:plan.meldeStorno",
+   "folgende": [
+    "fahrgemeinschaft.melden (src/modules/fahrgemeinschaft/repository.js:1419)",
+    "fahrgemeinschaft.fahrerWechseln / statusSetzen (la cloche « neu ordnen », src/modules/fahrgemeinschaft/repository.js:1424)"
+   ],
+   "profil": "einsatzleiter",
+   "recht": "ohneWache src/modules/fahrgemeinschaft/repository.js:1495 ; geste appelant : plan, roles.js:922 (DISPO_PLAN_SCHREIBT = [master, chefin, einsatzleiter]) ; serveur : clé hors matrice (supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1412"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_storno",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1421-1425 (FG_STORNO_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1577)"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_fahrer_ausgefallen / fahrgemeinschaft_geaendert",
+     "an": [
+      "ma (restants)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1761-1779 (stornoBesatzungMelden, appel src/modules/fahrgemeinschaft/repository.js:1418)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1405",
+    "src/modules/fahrgemeinschaft/repository.js:1412",
+    "src/modules/fahrgemeinschaft/repository.js:1594",
+    "src/modules/fahrgemeinschaft/repository.js:1595",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "L'id de l'appelant « plan.meldeStorno » est le nom de la fonction de PlanEdit, pas un id du dossier plan."
+  },
+  {
+   "id": "fahrgemeinschaft.aktualitaetPruefen",
+   "titel_de": "Aktualität prüfen (FG gegen Plan und Fuhrpark)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1435",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaften (status « Problem »)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1454"
+    },
+    {
+     "art": "geste",
+     "ziel": "fahrgemeinschaft.melden (still)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1457"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:65",
+    "komponente": "FgVorschlaege (useEffect l.60-70)",
+    "knopf_de": null
+   },
+   "ausloeser": "ereignis:FgVorschlaege geöffnet / Tag, Plan oder Fuhrpark geändert (FgVorschlaege.jsx:70)",
+   "folgende": [
+    "fahrgemeinschaft.melden (src/modules/fahrgemeinschaft/repository.js:1457)",
+    "fahrgemeinschaft.fahrerWechseln / statusSetzen (cloches « prüfen »)"
+   ],
+   "profil": "system",
+   "recht": "still src/modules/fahrgemeinschaft/repository.js:1493 (sauté sans trace sans le droit) ; lancé seulement si darfSchreiben('fahrgemeinschaft') src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:64 ; torWache src/modules/fahrgemeinschaft/repository.js:1494",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1485"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_<typ>",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1463-1468 (FG_PROBLEM_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1564)"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_fahrzeug_problem",
+     "an": [
+      "dispo:fuhrpark"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1469-1473"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_fahrer_ausgefallen",
+     "an": [
+      "ma (Mitfahrer)"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1476-1482"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1454",
+    "src/modules/fahrgemeinschaft/repository.js:1485",
+    "src/modules/fahrgemeinschaft/repository.js:1594",
+    "src/modules/fahrgemeinschaft/repository.js:1595",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "Akteur écrit « System » (FgVorschlaege.jsx:67) mais tourne dans la session d'un profil Dispo qui a le droit : rangé en system (constat d'ouverture)."
+  },
+  {
+   "id": "fahrgemeinschaft.setzen",
+   "titel_de": "Regeln ändern",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1524",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft_regeln",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1539"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx:70",
+    "komponente": "FgStatistik",
+    "knopf_de": "Speichern (après ✏ Regeln ändern)"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.speichern (les règles nourrissent l'analyse, FgVorschlaege.jsx:133)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache src/modules/fahrgemeinschaft/repository.js:1548 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:423",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1540"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1539",
+    "src/modules/fahrgemeinschaft/repository.js:1540"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.melden",
+   "titel_de": "Problem melden (Dispo / Kaskaden)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1585",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft_probleme",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1594"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:611",
+    "komponente": "FgVorschlaege",
+    "knopf_de": "⚠ Problem melden"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.geklaert (✓ klären, FgProbleme.jsx:81)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1662 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:422 (state:fahrgemeinschaft_probleme)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1595"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_<typ>",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1600-1604 (sauf still ; FG_PROBLEM_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1564)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1594",
+    "src/modules/fahrgemeinschaft/repository.js:1595",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "Une seule porte, trois usages : bouton Dispo (FgVorschlaege.jsx:611, :485), écrans MA (voir fahrgemeinschaft.problemMelden) et cascades still (mitfahrtAbsagen 1371, stornoKaskade 1419, aktualitaetPruefen 1457, analyse FgVorschlaege.jsx:153)."
+  },
+  {
+   "id": "fahrgemeinschaft.geklaert",
+   "titel_de": "Problem klären",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1609",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft_probleme (status geklaert)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1619"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx:36",
+    "komponente": "FgProbleme",
+    "knopf_de": "✓ klären"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.wiederOeffnen (↺ wieder öffnen, FgProbleme.jsx:108)"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1662 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:422 (state:fahrgemeinschaft_probleme) ; bouton sous darfIchSchreiben FgProbleme.jsx:80",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1620"
+    },
+    {
+     "art": "zurueckziehen",
+     "typ": "fahrgemeinschaft_<typ>",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1625"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1619",
+    "src/modules/fahrgemeinschaft/repository.js:1620",
+    "src/modules/fahrgemeinschaft/repository.js:607"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.wiederOeffnen",
+   "titel_de": "Problem wieder öffnen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1638",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft_probleme (status offen)",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1647"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx:46",
+    "komponente": "FgProbleme",
+    "knopf_de": "↺ wieder öffnen"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.geklaert"
+   ],
+   "profil": "fahrgemeinschaft",
+   "recht": "roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1662 (src/lib/torwache.js:61-86) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:422 (state:fahrgemeinschaft_probleme)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1648"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_<typ>",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1652-1656"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1647",
+    "src/modules/fahrgemeinschaft/repository.js:1648",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.problemMelden",
+   "titel_de": "Problem melden (Mitarbeiter)",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:1585",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft_probleme",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1594"
+    }
+   ],
+   "ecran": {
+    "datei": "src/legacy/App.jsx:20207",
+    "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:434, SchichtFahrgemeinschaft.jsx:44, planGesten.js:156)",
+    "knopf_de": "⚠ Problem melden"
+   },
+   "ausloeser": "klick",
+   "folgende": [
+    "fahrgemeinschaft.geklaert (côté Dispo, FgProbleme.jsx:36)"
+   ],
+   "profil": "mitarbeiter",
+   "recht": "src/lib/torwache.js:77 ; serveur règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1117-1118 (probleme : nur_neu, eigen name:von)",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1595"
+    },
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_sonstiges",
+     "an": [
+      "dispo:fahrgemeinschaft",
+      "dispo:einsatzleiter"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:1601-1604 (FG_PROBLEM_EMPFAENGER src/modules/fahrgemeinschaft/repository.js:1564)"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:1594",
+    "src/modules/fahrgemeinschaft/repository.js:1595",
+    "src/modules/fahrgemeinschaft/repository.js:597"
+   ],
+   "zweifel": "Même porte que fahrgemeinschaft.melden, séparée ici parce que le profil change (écran du MA)."
+  },
+  {
+   "id": "fahrgemeinschaft.kraftstoffKonfliktMelden",
+   "titel_de": "Kraftstoff-Anfragen prüfen (Glocke)",
+   "definition": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:17",
+   "schreibt": [],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20",
+    "komponente": "FgNichtOptimiert (monté FahrgemeinschaftBereich.jsx:323)",
+    "knopf_de": null
+   },
+   "ausloeser": "ereignis:Konflikte berechnet (useEffect FgNichtOptimiert.jsx:17-26)",
+   "folgende": [],
+   "profil": "system",
+   "recht": "seulement d'une session qui écrit : konfliktGlocken({ darf: darfIchSchreiben }) FgNichtOptimiert.jsx:18 ; roles.js:1748 (meldungen)",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "glocke",
+     "typ": "fahrgemeinschaft_kraftstoff_konflikt",
+     "an": [
+      "dispo:kraftstoff"
+     ],
+     "fundstelle": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20-25"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20"
+   ],
+   "zweifel": "N'écrit que la cloche (aucune clé métier)."
+  },
+  {
+   "id": "fahrgemeinschaft.demoSaeen",
+   "titel_de": "Demo-Fahrten anlegen",
+   "definition": "src/modules/fahrgemeinschaft/repository.js:529",
+   "schreibt": [
+    {
+     "art": "kv",
+     "ziel": "state:fahrgemeinschaft",
+     "fundstelle": "src/modules/fahrgemeinschaft/repository.js:531"
+    }
+   ],
+   "ecran": {
+    "datei": "src/legacy/App.jsx:1478",
+    "komponente": "App (démo, aussi l.3014)",
+    "knopf_de": null
+   },
+   "ausloeser": "start",
+   "folgende": [],
+   "profil": "system",
+   "recht": "démo seulement ; sSet direct sans porte sérialisée",
+   "peutAussi": [],
+   "signale": [],
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:531"
+   ]
+  },
+  {
+   "id": "autopilotRessourcen.fgAnalyseAutomatisch",
+   "titel_de": "Automatisch: Fahrgemeinschaften für morgen berechnet",
+   "definition": "src/modules/autopilotRessourcen/RessourcenAutopilot.jsx:26",
+   "schreibt": [
+    {
+     "art": "geste",
+     "ziel": "fahrgemeinschaft.speichern (via la main fgAnalyseHand → analysieren)",
+     "fundstelle": "src/modules/autopilotRessourcen/haende.js:16"
+    },
+    {
+     "art": "kv",
+     "ziel": "Verlauf (aktion autopilot_ressourcen, akteur automatisch)",
+     "fundstelle": "src/modules/autopilotRessourcen/ausfuehren.js:47"
+    }
+   ],
+   "ecran": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:234",
+    "komponente": "RessourcenAutopilot (dans FgVorschlaege)",
+    "knopf_de": null
+   },
+   "ausloeser": "ereignis:Lage geändert, Autopilot « res » Stufe ≥ 4 (RessourcenAutopilot.jsx:40-47, schalter.js:17)",
+   "folgende": [
+    "fahrgemeinschaft.speichern (FgVorschlaege.jsx:163)",
+    "fahrgemeinschaft.bestaetigen reste humain (inventar.js:33 : auto_24h, jamais exécuté car stunden > 0, ausfuehren.js:39)"
+   ],
+   "profil": "system",
+   "recht": "monté seulement si darfSchreiben('fahrgemeinschaft', drole) FgVorschlaege.jsx:234 ; clés zwilling:autopilot_1214 + autopilot:res_1214 et niveau ≥ 4 (schalter.js:8-21) ; la porte garde son torWache (src/modules/fahrgemeinschaft/repository.js:760)",
+   "peutAussi": [],
+   "signale": [
+    {
+     "art": "verlauf",
+     "typ": "logEreignis",
+     "an": [],
+     "fundstelle": "src/modules/autopilotRessourcen/RessourcenAutopilot.jsx:19"
+    }
+   ],
+   "fundstellen": [
+    "src/modules/autopilotRessourcen/RessourcenAutopilot.jsx:19",
+    "src/modules/fahrgemeinschaft/repository.js:725",
+    "src/modules/fahrgemeinschaft/repository.js:726",
+    "src/modules/fahrgemeinschaft/repository.js:597",
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:156"
+   ],
+   "zweifel": "Un seul geste planifié (planer.js:54-60 : fg_analyse pour demain, ≥ 2 MA, sans analyse déjà présente). Au plus 25 gestes par passage (ausfuehren.js:16)."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "fuhrpark.ablauf.flotte",
+   "titre_de": "Fahrzeug anlegen und zuordnen",
+   "profil": "fuhrpark",
+   "schritte": [
+    {
+     "geste": "fuhrpark.fuehrerscheinSetzen",
+     "profil": "fuhrpark",
+     "ecran": "FuehrerscheinPanel"
+    },
+    {
+     "geste": "fuhrpark.speichern",
+     "profil": "fuhrpark",
+     "ecran": "FahrzeugFormular",
+     "teile": [
+      [
+       "fuhrpark.zuordnen"
+      ],
+      [
+       "fuhrpark.zuordnungPeriodeSpeichern",
+       "fuhrpark.zuordnungPeriodeBearbeiten",
+       "fuhrpark.zuordnungPeriodeLoeschen"
+      ],
+      [
+       "fuhrpark.protokollAufnehmen"
+      ]
+     ]
+    },
+    {
+     "geste": "fuhrpark.fahrzeugDokumentAnlegen",
+     "profil": "fuhrpark",
+     "ecran": "FahrzeugPostfach"
+    },
+    {
+     "geste": "fuhrpark.fahrzeugDokumentLoeschen",
+     "profil": "fuhrpark",
+     "ecran": "FahrzeugPostfach"
+    },
+    {
+     "geste": "fuhrpark.tuevNeuEintragen",
+     "profil": "fuhrpark",
+     "ecran": "WartungTab"
+    },
+    {
+     "geste": "fuhrpark.protokollWiderrufen",
+     "profil": "fuhrpark",
+     "ecran": "ProtokollListe"
+    },
+    {
+     "geste": "fuhrpark.loeschen",
+     "profil": "fuhrpark",
+     "ecran": "FahrzeuglisteTab"
+    }
+   ],
+   "weiter": [
+    "fuhrpark.ablauf.maFahrzeug"
+   ]
+  },
+  {
+   "id": "fuhrpark.ablauf.maFahrzeug",
+   "titre_de": "Mein Fahrzeug: anfragen, übernehmen, melden, zurückgeben",
+   "profil": "mitarbeiter",
+   "schritte": [
+    {
+     "geste": "fuhrpark.fahrzeugAnfrageStellen",
+     "profil": "mitarbeiter",
+     "ecran": "ProfilMaquette"
+    },
+    {
+     "geste": "fuhrpark.protokollAnlegen",
+     "profil": "mitarbeiter",
+     "ecran": "FahrzeugProtokollSheet (Übernahme)",
+     "teile": [
+      [
+       "fuhrpark.panneMelden"
+      ],
+      [
+       "fuhrpark.schadenMelden"
+      ]
+     ]
+    },
+    {
+     "geste": "fuhrpark.schadenMelden",
+     "profil": "mitarbeiter",
+     "ecran": "SchadenMelden",
+     "frist": "7 Tage, danach Grund Pflicht (src/modules/fuhrpark/schadenMelden.js:31, :73)"
+    },
+    {
+     "geste": "fuhrpark.protokollAnlegen",
+     "profil": "mitarbeiter",
+     "ecran": "FahrzeugProtokollSheet (Rückgabe)"
+    }
+   ],
+   "weiter": [
+    "fuhrpark.ablauf.anfrage",
+    "fuhrpark.ablauf.schaden"
+   ]
+  },
+  {
+   "id": "fuhrpark.ablauf.anfrage",
+   "titre_de": "Fahrzeug-Anfrage beantworten",
+   "profil": "fuhrpark",
+   "schritte": [
+    {
+     "geste": "fuhrpark.anfrageZuordnen",
+     "profil": "fuhrpark",
+     "ecran": "AnfrageZuordnen",
+     "teile": [
+      [
+       "fuhrpark.zuordnen",
+       "fuhrpark.fahrzeugAnfrageErledigen"
+      ]
+     ]
+    },
+    {
+     "geste": "fuhrpark.fahrzeugAnfrageErledigen",
+     "profil": "fuhrpark",
+     "ecran": "ProtokollTab (Beantworten / Ablehnen)"
+    }
+   ],
+   "weiter": [
+    "fuhrpark.ablauf.maFahrzeug"
+   ]
+  },
+  {
+   "id": "fuhrpark.ablauf.schaden",
+   "titre_de": "Panne / Schaden bearbeiten, Lohnabzug vorschlagen",
+   "profil": "fuhrpark",
+   "schritte": [
+    {
+     "geste": "fuhrpark.ereignisSpeichern",
+     "profil": "fuhrpark",
+     "ecran": "EreignisseTab"
+    },
+    {
+     "geste": "fuhrpark.panneStatusSetzen",
+     "profil": "fuhrpark",
+     "ecran": "EreignisseTab (geschätzt → an_leitung)",
+     "teile": [
+      [
+       "fuhrpark.abzugVorschlagen",
+       "fuhrpark.abzugZurueckziehen"
+      ],
+      [
+       "fuhrpark.ereignisLoeschen"
+      ]
+     ]
+    },
+    {
+     "geste": "fuhrpark.abzugVorschlagen",
+     "profil": "fuhrpark",
+     "ecran": "BussgeldZeileTeil"
+    },
+    {
+     "geste": "fuhrpark.abzugZurueckziehen",
+     "profil": "fuhrpark",
+     "ecran": "BussgeldZeileTeil"
+    }
+   ],
+   "weiter": [
+    "fuhrpark.ablauf.reparaturFreigabe",
+    "écran de paie (non lu)"
+   ]
+  },
+  {
+   "id": "fuhrpark.ablauf.reparaturFreigabe",
+   "titre_de": "Reparatur freigeben",
+   "profil": "chefin",
+   "schritte": [
+    {
+     "geste": "fuhrpark.reparaturFreigeben",
+     "profil": "chefin",
+     "ecran": "ReparaturFreigabe"
+    }
+   ],
+   "weiter": [
+    "fuhrpark.ablauf.reparaturAbschluss"
+   ]
+  },
+  {
+   "id": "fuhrpark.ablauf.reparaturAbschluss",
+   "titre_de": "Reparatur erledigt",
+   "profil": "fuhrpark",
+   "schritte": [
+    {
+     "geste": "fuhrpark.panneStatusSetzen",
+     "profil": "fuhrpark",
+     "ecran": "EreignisseTab / ReparaturFreigabe (Erledigt, Rechnung anhängen)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "fuhrpark.ablauf.waechter",
+   "titre_de": "Wächter-Glocken (TÜV, Führerschein, Fahrzeugbedarf)",
+   "profil": "system",
+   "schritte": [
+    {
+     "geste": "fuhrpark.tuevGlockeSenden",
+     "profil": "system",
+     "ecran": "FuhrparkWaechter",
+     "frist": "60 / 30 / 7 Tage vor TÜV-Ablauf (src/modules/fuhrpark/components/FuhrparkWaechter.jsx:17)",
+     "teile": [
+      [
+       "fuhrpark.fuehrerscheinGlockeSenden"
+      ],
+      [
+       "fuhrpark.bedarfGlockeSenden"
+      ]
+     ]
+    }
+   ],
+   "weiter": [
+    "fuhrpark.ablauf.flotte"
+   ]
+  },
+  {
+   "id": "fuhrpark.ablauf.austritt",
+   "titre_de": "Austritt eines Mitarbeiters (Fahrzeuge freigeben)",
+   "profil": "verwaltung",
+   "schritte": [
+    {
+     "geste": "fuhrpark.mitarbeiterEntfernt",
+     "profil": "verwaltung",
+     "ecran": "StammdatenSchirm (Austritt)"
+    }
+   ],
+   "weiter": [
+    "fahrgemeinschaft.ablauf.austritt"
+   ]
+  },
+  {
+   "id": "fuhrpark.ablauf.einstellungen",
+   "titre_de": "Einstellungen Fuhrpark",
+   "profil": "fuhrpark",
+   "schritte": [
+    {
+     "geste": "fuhrpark.einstellungenSpeichern",
+     "profil": "fuhrpark",
+     "ecran": "VerbrauchEinstellungen"
+    },
+    {
+     "geste": "fuhrpark.versicherungSpeichern",
+     "profil": "fuhrpark",
+     "ecran": "VersicherungTab"
+    },
+    {
+     "geste": "fuhrpark.versicherungLoeschen",
+     "profil": "fuhrpark",
+     "ecran": "VersicherungTab"
+    },
+    {
+     "geste": "fuhrpark.kfzKostenSpeichern",
+     "profil": "fuhrpark",
+     "ecran": "KfzKostenTab"
+    },
+    {
+     "geste": "fuhrpark.kfzKostenLoeschen",
+     "profil": "fuhrpark",
+     "ecran": "KfzKostenTab"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "fuhrpark.ablauf.lesen",
+   "titre_de": "Lesetüren der Fahrzeugliste (von anderen Modulen gelesen)",
+   "profil": "system",
+   "schritte": [
+    {
+     "geste": "fuhrpark.liste",
+     "profil": "system",
+     "ecran": "Kraftstoff (kraftstoff/repository.js:2646)"
+    },
+    {
+     "geste": "fuhrpark.einstellungen",
+     "profil": "system",
+     "ecran": "useVerbrauchEinstellungen (hooks.js:124)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "fuhrpark.ablauf.start",
+   "titre_de": "Demo-Start",
+   "profil": "system",
+   "schritte": [
+    {
+     "geste": "fuhrpark.demoSaeen",
+     "profil": "system",
+     "ecran": "Demo (kraftstoff/repository.js:3223)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.autopilot",
+   "titre_de": "Autopilot: Analyse für morgen",
+   "profil": "system",
+   "schritte": [
+    {
+     "geste": "autopilotRessourcen.fgAnalyseAutomatisch",
+     "profil": "system",
+     "ecran": "RessourcenAutopilot (in FgVorschlaege)"
+    }
+   ],
+   "weiter": [
+    "fahrgemeinschaft.ablauf.vorschlag"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.vorschlag",
+   "titre_de": "Vorschlag erstellen und entscheiden",
+   "profil": "fahrgemeinschaft",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.speichern",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgVorschlaege (Analyse aktualisieren)",
+     "teile": [
+      [
+       "fahrgemeinschaft.bestaetigen",
+       "fahrgemeinschaft.entfernen"
+      ],
+      [
+       "fahrgemeinschaft.ablehnen",
+       "fahrgemeinschaft.entfernen",
+       "fahrgemeinschaft.ablehnungAufheben"
+      ]
+     ]
+    },
+    {
+     "geste": "fahrgemeinschaft.bestaetigen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgVorschlaege (✓ Bestätigen)"
+    },
+    {
+     "geste": "fahrgemeinschaft.entfernen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgVorschlaege (cascade)"
+    }
+   ],
+   "weiter": [
+    "fahrgemeinschaft.ablauf.maAntwort",
+    "fahrgemeinschaft.ablauf.pflege"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.maAntwort",
+   "titre_de": "Mitarbeiter antwortet: Ich komme / Nicht mitfahren / Problem",
+   "profil": "mitarbeiter",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.empfangBestaetigen",
+     "profil": "mitarbeiter",
+     "ecran": "MaFahrgemeinschaftPanel / ProfilMaquette / SchichtFahrgemeinschaft",
+     "teile": [
+      [
+       "fahrgemeinschaft.empfangZurueckziehen"
+      ],
+      [
+       "fahrgemeinschaft.mitfahrtAbsagen"
+      ],
+      [
+       "fahrgemeinschaft.problemMelden"
+      ]
+     ]
+    }
+   ],
+   "weiter": [
+    "fahrgemeinschaft.ablauf.probleme",
+    "fahrgemeinschaft.ablauf.pflege"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.pflege",
+   "titre_de": "Bestätigte Fahrgemeinschaft pflegen",
+   "profil": "fahrgemeinschaft",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.fahrgemeinschaften.aendern",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgVorschlaege (ENTSCHIEDEN AN DIESEM TAG)",
+     "teile": [
+      [
+       "fahrgemeinschaft.fahrerWechseln"
+      ],
+      [
+       "fahrgemeinschaft.bestaetigungAufheben"
+      ],
+      [
+       "fahrgemeinschaft.statusSetzen",
+       "fahrgemeinschaft.melden"
+      ]
+     ]
+    },
+    {
+     "geste": "fahrgemeinschaft.durchgefuehrtSetzen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgVorschlaege"
+    }
+   ],
+   "weiter": [
+    "fahrgemeinschaft.ablauf.probleme"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.fahrerAusfall",
+   "titre_de": "Fahrer ausgefallen (Durchführung) und zurück",
+   "profil": "einsatzleiter",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.fahrgemeinschaft.fahrerAusgefallen",
+     "profil": "einsatzleiter",
+     "ecran": "Durchführung (setzen)",
+     "teile": [
+      [
+       "fahrgemeinschaft.fahrgemeinschaften.fahrerAusgefallen"
+      ]
+     ]
+    },
+    {
+     "geste": "fahrgemeinschaft.fahrgemeinschaft.fahrerZurueck",
+     "profil": "einsatzleiter",
+     "ecran": "Durchführung (Befund zurückgenommen)",
+     "teile": [
+      [
+       "fahrgemeinschaft.fahrgemeinschaften.fahrerZurueck"
+      ]
+     ]
+    }
+   ],
+   "weiter": [
+    "fahrgemeinschaft.ablauf.pflege",
+    "fahrgemeinschaft.ablauf.fahrten"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.storno",
+   "titre_de": "Schicht storniert → Fahrgemeinschaft auflösen oder prüfen",
+   "profil": "einsatzleiter",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.stornoKaskade",
+     "profil": "einsatzleiter",
+     "ecran": "PlanEdit (meldeStorno)"
+    }
+   ],
+   "weiter": [
+    "fahrgemeinschaft.ablauf.probleme",
+    "fahrgemeinschaft.ablauf.pflege"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.aktualitaet",
+   "titre_de": "Aktualität beim Öffnen prüfen",
+   "profil": "system",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.aktualitaetPruefen",
+     "profil": "system",
+     "ecran": "FgVorschlaege (useEffect)"
+    },
+    {
+     "geste": "fahrgemeinschaft.kraftstoffKonfliktMelden",
+     "profil": "system",
+     "ecran": "FgNichtOptimiert"
+    }
+   ],
+   "weiter": [
+    "fahrgemeinschaft.ablauf.probleme"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.probleme",
+   "titre_de": "Problem gemeldet → geklärt → wieder offen",
+   "profil": "fahrgemeinschaft",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.melden",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgVorschlaege (⚠ Problem melden)"
+    },
+    {
+     "geste": "fahrgemeinschaft.geklaert",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgProbleme"
+    },
+    {
+     "geste": "fahrgemeinschaft.wiederOeffnen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgProbleme"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.fahrten",
+   "titre_de": "Fahrten von Hand (Fahrten-Reiter)",
+   "profil": "fahrgemeinschaft",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.anlegen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FahrgemeinschaftBereich"
+    },
+    {
+     "geste": "fahrgemeinschaft.einsteigen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FahrgemeinschaftBereich"
+    },
+    {
+     "geste": "fahrgemeinschaft.aussteigen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FahrgemeinschaftBereich"
+    },
+    {
+     "geste": "fahrgemeinschaft.fahrgemeinschaft.aendern",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FahrgemeinschaftBereich"
+    },
+    {
+     "geste": "fahrgemeinschaft.loeschen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FahrgemeinschaftBereich"
+    },
+    {
+     "geste": "fahrgemeinschaft.wiederherstellen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FahrgemeinschaftBereich (Papierkorb)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.austritt",
+   "titre_de": "Austritt: Fahrten und Fahrgemeinschaften bereinigen",
+   "profil": "verwaltung",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.fahrgemeinschaft.mitarbeiterEntfernt",
+     "profil": "verwaltung",
+     "ecran": "StammdatenSchirm (Austritt)"
+    },
+    {
+     "geste": "fahrgemeinschaft.fahrgemeinschaften.mitarbeiterEntfernt",
+     "profil": "verwaltung",
+     "ecran": "StammdatenSchirm (Austritt)"
+    }
+   ],
+   "weiter": [
+    "fahrgemeinschaft.ablauf.pflege"
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.einstellungen",
+   "titre_de": "Einstellungen Fahrgemeinschaft (Regeln)",
+   "profil": "fahrgemeinschaft",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.setzen",
+     "profil": "fahrgemeinschaft",
+     "ecran": "FgStatistik"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "fahrgemeinschaft.ablauf.start",
+   "titre_de": "Demo-Start",
+   "profil": "system",
+   "schritte": [
+    {
+     "geste": "fahrgemeinschaft.demoSaeen",
+     "profil": "system",
+     "ecran": "App (démo)"
+    }
+   ],
+   "weiter": []
+  }
+ ],
+ "techniques": [
+  {
+   "fundstellen": [
+    "src/modules/fuhrpark/lohnEntscheidung.js:39"
+   ],
+   "raison": "fichier de paie, non lu (règle de la Chefin) — une RPC appelée en lecture (lohnEntscheidungenLesen) par ereignisSpeichern/ereignisLoeschen (repository.js:649, :728) et abzugTuer.js:80, :118"
+  },
+  {
+   "fundstellen": [
+    "src/modules/fuhrpark/reglerSeuils.js:61"
+   ],
+   "raison": "RPC de LECTURE netz_signal_regler_waechter_tage (seuils des gardiens, seuilsLaden reglerSeuils.js:55-63)"
+  },
+  {
+   "fundstellen": [
+    "src/modules/fuhrpark/teamFahrzeugeLesen.js:23"
+   ],
+   "raison": "RPC de LECTURE team_fahrzeuge_lesen (vue « Fahrzeuge meines Teams »)"
+  },
+  {
+   "fundstellen": [
+    "src/modules/fuhrpark/akteLot2.js:59"
+   ],
+   "raison": "Map.delete locale : clé forcée pour les bancs (lot2Setzen), aucune donnée écrite"
+  },
+  {
+   "fundstellen": [
+    "src/modules/fuhrpark/fahrzeugAkte.js:296"
+   ],
+   "raison": "Set.delete local : désabonnement d'un écouteur (fzZielHoeren)"
+  },
+  {
+   "fundstellen": [
+    "src/modules/fuhrpark/components/FahrzeugBedarf.jsx:76"
+   ],
+   "raison": "Map.delete locale : la clé d'appel (clientRequestId) est oubliée après un zuordnenPeriode réussi"
+  },
+  {
+   "fundstellen": [
+    "src/modules/fuhrpark/aktuellerMaSchalter.js:10"
+   ],
+   "raison": "commentaire (cite dualSchreiben()/d5EinSchreiber de repository.js), aucun code"
+  },
+  {
+   "fundstellen": [
+    "src/modules/fuhrpark/repository.js:360"
+   ],
+   "raison": "commentaire dans zuordnen (parle du balayage qui cherche logEreignis/spure)"
+  },
+  {
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:576"
+   ],
+   "raison": "Set.delete local : verrou « un clic à la fois » (durchVerrou) libéré après durchgefuehrtSetzen"
+  },
+  {
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/fgTueren1111.js:95"
+   ],
+   "raison": "Set.delete local : einmalSperre (anti double tap) libère la serrure du geste"
+  },
+  {
+   "fundstellen": [
+    "src/modules/fahrgemeinschaft/repository.js:609"
+   ],
+   "raison": "infrastructure de la file des cloches du module (imHintergrund, _fgGlockenRuhe, attente d'envoi par id) : pas un geste, les envois eux-mêmes sont l.597/607"
+  }
+ ],
+ "zweifel": [
+  "Le MA ne « bestätigt » pas la Fahrgemeinschaft : bestaetigen/ablehnen sont des gestes de la Dispo (FgVorschlaege.jsx:176/191 via befehle.metier.js:99/360). Le MA répond par empfangBestaetigen (« Ich komme »), empfangZurueckziehen ou mitfahrtAbsagen (src/legacy/App.jsx:20280/20309/20324).",
+  "state:fahrgemeinschaften n'a aucune ligne dans la matrice serveur des profils (trou nommé 20261016090000_bugs947_001…sql:104 ; luecken_2.sql:46 ne couvre que state:fahrgemeinschaft) : côté serveur seule la règle MA (20261027035900…sql:1110) la juge ; côté client torWache + registerRechtPruefen sous clé (repository.js:108).",
+  "Cascade Durchführung → fahrerAusgefallen/fahrerZurueck : le geste appelant est ouvert à teamleiter et lohn (roles.js:1106) mais la porte FG garde torWache('fahrgemeinschaft') (repository.js:519, :1494, pas ohneWache) : pour eux la cascade est refusée puis seulement signalée (kaskadeRefus.js:24). Profil retenu : einsatzleiter.",
+  "fuhrparkAbzugTuer n'a pas de wache (abzugTuer.js:133, d'où bereich null) : la garde client est abzugRechtFehler, qui laisse passer un appel SANS rôle (abzugTuer.js:40). Depuis l'écran Fuhrpark le rôle est bien injecté (FuhrparkBereich.jsx:2256, enveloppe recht l.2220) ; un autre appelant sans rôle ne serait jugé que par le serveur (luecken_2.sql:40).",
+  "Gestes à deux profils, dédoublés : protokollAnlegen (MA, FahrzeugProtokollSheet selbst) / protokollAufnehmen (Fuhrpark, ProtokollTab) ; melden (Dispo + cascades) / problemMelden (MA). L'AST attribuait par homonymie les lignes de fahrgemeinschaftRepository.aendern/mitarbeiterEntfernt/fahrerZurueck aux méthodes de même nom de fahrgemeinschaftenRepository (et inversement) : corrigé.",
+  "aktualitaetPruefen est rangé en « system » (akteur « System », FgVorschlaege.jsx:67) bien qu'il tourne dans la session d'un profil Dispo qui a le droit (FgVorschlaege.jsx:64).",
+  "Appelants de démo non tracés en Ablauf : SaatPanel.jsx (saen/purgieren) et maB3Palette.js appellent speichern/zuordnen/loeschen/fuehrerscheinSetzen du Fuhrpark.",
+  "ausloeser « geste:plan.meldeStorno », « geste:durchfuehrung.setzen », « geste:verwaltung.mitarbeiterEntfernt » : ids construits ici à partir du nom des fonctions appelantes (App.jsx:8937, durchfuehrung/repository.js:242, verwaltung/repository.js:1089)."
+ ],
+ "decompte": {
+  "fuhrpark": 24,
+  "verwaltung": 3,
+  "mitarbeiter": 8,
+  "chefin": 1,
+  "system": 10,
+  "fahrgemeinschaft": 20,
+  "einsatzleiter": 5
+ }
+}

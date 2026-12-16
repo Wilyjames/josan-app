@@ -1,0 +1,4124 @@
+{
+  "modul": "kraftstoff",
+  "quelle": "dissection D3 à partir du code (16.12.2026)",
+  "gesten": [
+    {
+      "id": "kraftstoff.einreichen",
+      "titel_de": "Anfrage senden",
+      "definition": "src/modules/kraftstoff/repository.js:2860",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · anfragen[] (status eingereicht)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:640"
+        },
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_anfrage_einreichen (seulement en double écriture `dualSchreiben`)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2717"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133",
+        "komponente": "KraftstoffAnfrage (appel src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:637 via src/modules/kraftstoff/hooks.js:66)",
+        "knopf_de": "Anfrage senden"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.annehmen — la cloche « Neue Kraftstoff-Anfrage » mène au Leitstand (src/modules/kraftstoff/repository.js:643)",
+        "kraftstoff.ablehnen — même file du Leitstand (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:544)",
+        "kraftstoff.kraftstoffKorrektur.anfrageKorrigieren — la demande offen se corrige (src/modules/kraftstoff/hooks.js:70)",
+        "kraftstoff.anfrageZurueckziehen — la demande offen se retire (maB3/TankNachtraeglich.jsx:138)",
+        "kraftstoff.nachfassen — le qm peut relancer une demande ouverte (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:658)"
+      ],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; RPC : supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql:70 (eigene_mitarbeiter_id, 42501 sans profil MA, l.51)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_anfrage",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:643"
+        },
+        {
+          "art": "glocke",
+          "typ": "fahrzeug_tuev (refus TÜV dans tuevTor)",
+          "an": [
+            "fuhrpark"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:498"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_eingereicht",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:655"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_tuev_abgelehnt (refus TÜV)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:491"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:640",
+        "src/modules/kraftstoff/repository.js:655",
+        "src/modules/kraftstoff/repository.js:2717",
+        "src/modules/kraftstoff/repository.js:491",
+        "src/modules/kraftstoff/repository.js:212"
+      ],
+      "zweifel": "Appelé aussi par src/lib/befehle.metier.js:129 et par le semis démo src/lib/demo/unterkunftPruefung.demodata.js:222 (non lus en détail). schichtLage (src/modules/kraftstoff/repository.js:425) n'est qu'une LECTURE de torPruefen : écartée des écritures."
+    },
+    {
+      "id": "kraftstoff.notfallEinreichen",
+      "titel_de": "Notfall-Tankung senden",
+      "definition": "src/modules/kraftstoff/maNachtraeglich.js:87",
+      "schreibt": [
+        {
+          "art": "geste",
+          "ziel": "kraftstoff.einreichen (Anfrage Besonderheit + bloc nachtraeglich)",
+          "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:105"
+        },
+        {
+          "art": "datei",
+          "ziel": "file:<id> (tickets, saveFile avant l'envoi)",
+          "fundstelle": "src/modules/maB3/TankNachtraeglich.jsx:52"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/maB3/TankNachtraeglich.jsx:94",
+        "komponente": "TankBlattNotfall (appel src/modules/maB3/TankNachtraeglich.jsx:53)",
+        "knopf_de": "Senden"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.einreichen — appel direct (src/modules/kraftstoff/maNachtraeglich.js:105)",
+        "kraftstoff.annehmen — cloche « Nachträgliche Tankung — zu prüfen » (src/modules/kraftstoff/repository.js:645) ; sous la clé notfall_beleg_uebernehmen l'acceptation dépose le ticket comme Beleg (src/modules/kraftstoff/repository.js:4261)"
+      ],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; interrupteur kraftstoff:ma_nachtraeglich src/modules/kraftstoff/maNachtraeglich.js:84",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_anfrage (titre Nachträgliche Tankung)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:643"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_eingereicht",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:655"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:640",
+        "src/modules/kraftstoff/repository.js:655",
+        "src/modules/kraftstoff/repository.js:2717",
+        "src/modules/kraftstoff/repository.js:212"
+      ],
+      "zweifel": "Pas une méthode de repository : relais vers kraftstoffRepository.einreichen ; ses écritures sont celles de einreichen."
+    },
+    {
+      "id": "kraftstoff.tuevAbweisen",
+      "titel_de": "TÜV-Sperre melden",
+      "definition": "src/modules/kraftstoff/repository.js:2900",
+      "schreibt": [],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:441",
+        "komponente": "KraftstoffAnfrage (effet useEffect, étape ④)",
+        "knopf_de": null
+      },
+      "ausloeser": "ereignis:véhicule sans TÜV choisi à l'étape ④ (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:433-441)",
+      "folgende": [],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "fahrzeug_tuev",
+          "an": [
+            "fuhrpark"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:498"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_tuev_abgelehnt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:491"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:491",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:444"
+      ],
+      "zweifel": "N'écrit rien dans state:fuelreq : seulement la ligne de Verlauf (src/modules/kraftstoff/repository.js:491) et la cloche au Fuhrpark (src/modules/kraftstoff/repository.js:498)."
+    },
+    {
+      "id": "kraftstoff.kraftstoffKorrektur.anfrageKorrigieren",
+      "titel_de": "Korrektur senden",
+      "definition": "src/modules/kraftstoff/repository.js:3948",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · anfragen[] (champs corrigibles)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3937"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133",
+        "komponente": "KraftstoffAnfrage en mode correction (korrekturSenden src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:307, ouvert par maB3/TankMa.jsx:365 « Anfrage korrigieren »)",
+        "knopf_de": "Korrektur senden"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.annehmen / kraftstoff.ablehnen — la demande reste eingereicht, cloche ks-anfrage réémise (src/modules/kraftstoff/repository.js:3942)"
+      ],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; interrupteur korrekturAn src/modules/kraftstoff/repository.js:3924",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_anfrage (Kraftstoff-Anfrage korrigiert)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3942"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_ma_korrigiert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3938"
+        },
+        {
+          "art": "glocke",
+          "typ": "fahrzeug_tuev (tuevTor rejoué)",
+          "an": [
+            "fuhrpark"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:498"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_tuev_abgelehnt (tuevTor rejoué)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:491"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3937",
+        "src/modules/kraftstoff/repository.js:3938",
+        "src/modules/kraftstoff/repository.js:491",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.maNachtraeglich.anfrageKorrigieren",
+      "titel_de": "Korrigieren",
+      "definition": "src/modules/kraftstoff/maNachtraeglich.js:110",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · anfragen[] (betragVorschlag, grund, nachtraeglich)",
+          "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:130"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/maB3/TankNachtraeglich.jsx:137",
+        "komponente": "TankMaAktionen (appel src/modules/maB3/TankNachtraeglich.jsx:115)",
+        "knopf_de": "Korrigieren"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.annehmen / kraftstoff.ablehnen — demande toujours eingereicht (src/modules/kraftstoff/maNachtraeglich.js:114)"
+      ],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; interrupteur src/modules/kraftstoff/maNachtraeglich.js:84",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_anfrage (Kraftstoff-Anfrage korrigiert)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:134"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_ma_korrigiert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:131"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/maNachtraeglich.js:75",
+        "src/modules/kraftstoff/maNachtraeglich.js:130",
+        "src/modules/kraftstoff/maNachtraeglich.js:131"
+      ]
+    },
+    {
+      "id": "kraftstoff.anfrageZurueckziehen",
+      "titel_de": "Zurückziehen",
+      "definition": "src/modules/kraftstoff/maNachtraeglich.js:141",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · anfragen[] (status abgelehnt + zurueckgezogen)",
+          "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:147"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/maB3/TankNachtraeglich.jsx:138",
+        "komponente": "TankMaAktionen (appel src/modules/maB3/TankNachtraeglich.jsx:122)",
+        "knopf_de": "Zurückziehen"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; interrupteur src/modules/kraftstoff/maNachtraeglich.js:84",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_anfrage (Kraftstoff-Anfrage zurückgezogen)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:150"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_ma_zurueckgezogen",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:148"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/maNachtraeglich.js:75",
+        "src/modules/kraftstoff/maNachtraeglich.js:147",
+        "src/modules/kraftstoff/maNachtraeglich.js:148"
+      ]
+    },
+    {
+      "id": "kraftstoff.belegVerlustMelden",
+      "titel_de": "Beleg verloren",
+      "definition": "src/modules/kraftstoff/maNachtraeglich.js:157",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · anfragen[].belegVerlustGemeldet",
+          "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:166"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/maB3/TankNachtraeglich.jsx:139",
+        "komponente": "TankMaAktionen (appel src/modules/maB3/TankNachtraeglich.jsx:128 ; avertissement optionnel « Beleg als verloren melden » l.171)",
+        "knopf_de": "Beleg verloren"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegverlustErfassen — « Der Tank-Manager décide » (src/modules/kraftstoff/maNachtraeglich.js:26, cloche src/modules/kraftstoff/maNachtraeglich.js:169)"
+      ],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; interrupteur src/modules/kraftstoff/maNachtraeglich.js:84",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_verloren_gemeldet",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:169"
+        },
+        {
+          "art": "verlauf",
+          "typ": "belegverlust_gemeldet",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/maNachtraeglich.js:167"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/maNachtraeglich.js:75",
+        "src/modules/kraftstoff/maNachtraeglich.js:166",
+        "src/modules/kraftstoff/maNachtraeglich.js:167"
+      ]
+    },
+    {
+      "id": "kraftstoff.belegEinreichen",
+      "titel_de": "Beleg senden",
+      "definition": "src/modules/kraftstoff/repository.js:2906",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[], anfragen[].status beleg_erhalten, bewegungen[] (tankbeleg_differenz), doppelFreigaben",
+          "fundstelle": "src/modules/kraftstoff/repository.js:767"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:tankbelegzuordnung (Zuordnung multi-Baustelle, zuordnungAendern)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3600"
+        },
+        {
+          "art": "rpc",
+          "ziel": "tankbeleg_einreichen (double écriture seulement)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2729"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · doppelVersuche[] (refus doublon)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3772"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx:244",
+        "komponente": "BelegUpload (appel src/modules/kraftstoff/components/MeineAnfragen.jsx:174 via src/modules/kraftstoff/hooks.js:72)",
+        "knopf_de": "Beleg senden"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegPruefen — cloche « Tankbeleg eingereicht — bitte prüfen » (src/modules/kraftstoff/repository.js:816)",
+        "kraftstoff.belegAblehnen / kraftstoff.belegTeilAnnehmen — même carte de Prüfung (src/modules/kraftstoff/components/LeitstandBelege.jsx:80)",
+        "kraftstoff.belegErgaenzen — « Beleg nachreichen » apparaît une fois le Beleg déposé (src/modules/kraftstoff/components/MeineAnfragen.jsx:597)",
+        "kraftstoff.belegTeilHinzufuegen — Teilbelege (src/modules/kraftstoff/components/MeineAnfragen.jsx:555)",
+        "kraftstoff.doppelbelegFreigeben — un refus doublon sonne au Leitstand (src/modules/kraftstoff/repository.js:3774)",
+        "hors module : anforderungenRepository.antworten (src/modules/kraftstoff/anforderungSchliessen.js:43, appelé src/modules/kraftstoff/hooks.js:73)"
+      ],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; RPC supabase/migrations/20261213200500_n3_ks_badge.sql:196 (Beleg d'un autre compte refusé sauf kraftstoff.bearbeiten)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "beleg-fehlt:<beleg>",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:808"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_differenz",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:812"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_eingereicht",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:816"
+        },
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_eingereicht",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:826"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_doppelt (refus)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3774"
+        },
+        {
+          "art": "verlauf",
+          "typ": "doppelbeleg_abgelehnt (refus)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3776"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:767",
+        "src/modules/kraftstoff/repository.js:808",
+        "src/modules/kraftstoff/repository.js:826",
+        "src/modules/kraftstoff/repository.js:2729",
+        "src/modules/kraftstoff/repository.js:3600",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/repository.js:3772",
+        "src/modules/kraftstoff/repository.js:3776"
+      ],
+      "zweifel": "Le contrôle doublon serveur (src/modules/kraftstoff/repository.js:3725, RPC kraftstoff_beleg_doppel_vorpruefen) est une LECTURE : rangé en technique. src/modules/kraftstoff/repository.js:3513 (glockeZurueckziehen ks-doppel) n'est atteint que si une libération sur place est passée, ce que cet appel ne fait pas (src/modules/kraftstoff/repository.js:720)."
+    },
+    {
+      "id": "kraftstoff.belegErgaenzen",
+      "titel_de": "Beleg nachreichen",
+      "definition": "src/modules/kraftstoff/repository.js:2919",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[] (dateien, belegBetrag), bewegungen[] korrektur, anfragen[] (reste Teilannahme)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1522"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · doppelVersuche[] (refus doublon)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3772"
+        },
+        {
+          "art": "geste",
+          "ziel": "kraftstoff.belegTeilHinzufuegen (Beleg à Teile)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1441"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx:422",
+        "komponente": "BelegNachreichen (ouvert par « Beleg nachreichen » src/modules/kraftstoff/components/MeineAnfragen.jsx:390, appel src/modules/kraftstoff/components/MeineAnfragen.jsx:373 via src/modules/kraftstoff/hooks.js:96)",
+        "knopf_de": "Nachreichen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegPruefen — cloche « Tankbeleg nachgereicht — bitte erneut prüfen » (src/modules/kraftstoff/repository.js:1537)"
+      ],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_ergaenzt",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1537"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_korrektur",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1542"
+        },
+        {
+          "art": "verlauf",
+          "typ": "beleg_ergaenzt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1531"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_doppelt (refus)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3774"
+        },
+        {
+          "art": "verlauf",
+          "typ": "doppelbeleg_abgelehnt (refus)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3776"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1522",
+        "src/modules/kraftstoff/repository.js:1531",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/repository.js:3772",
+        "src/modules/kraftstoff/repository.js:3776",
+        "src/modules/kraftstoff/repository.js:4160",
+        "src/modules/kraftstoff/repository.js:4167"
+      ]
+    },
+    {
+      "id": "kraftstoff.belegTeilHinzufuegen",
+      "titel_de": "Weiteren Tankbeleg hochladen",
+      "definition": "src/modules/kraftstoff/repository.js:3140",
+      "schreibt": [
+        {
+          "art": "datei",
+          "ziel": "file:<id> (saveFile)",
+          "fundstelle": "src/modules/kraftstoff/components/Teilbelege.jsx:116"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[].teile[], bewegungen[] korrektur, doppelFreigaben",
+          "fundstelle": "src/modules/kraftstoff/repository.js:4160"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · doppelVersuche[] (refus doublon)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3772"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:142",
+        "komponente": "TeilUpload (ouvert par « Weiteren Tankbeleg hochladen » src/modules/kraftstoff/components/Teilbelege.jsx:126, appel src/modules/kraftstoff/components/Teilbelege.jsx:117 via src/modules/kraftstoff/hooks.js:101)",
+        "knopf_de": "Beleg senden"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegTeilPruefen / kraftstoff.belegTeilAblehnen — cloche « Weiterer Tankbeleg eingereicht » (src/modules/kraftstoff/repository.js:4162)"
+      ],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq) ; interrupteur mehrere_belege src/modules/kraftstoff/repository.js:4131",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_eingereicht (Teilbeleg)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4162"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_korrektur (kontoGlocke)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4062"
+        },
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_teil_eingereicht",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4167"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_doppelt (refus)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3774"
+        },
+        {
+          "art": "verlauf",
+          "typ": "doppelbeleg_abgelehnt (refus)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3776"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/components/Teilbelege.jsx:116",
+        "src/modules/kraftstoff/repository.js:4160",
+        "src/modules/kraftstoff/repository.js:4167",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/repository.js:3772",
+        "src/modules/kraftstoff/repository.js:3776"
+      ]
+    },
+    {
+      "id": "kraftstoff.chatSendenMa",
+      "titel_de": "Senden (Nachricht zum Tankbeleg)",
+      "definition": "src/modules/kraftstoff/hooks.js:59",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · chats[] (von ma)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2607"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/TransaktionsChat.jsx:128",
+        "komponente": "TransaktionsChat dans MeineAnfragen (src/modules/kraftstoff/components/MeineAnfragen.jsx:559) et maB3/TankBlattFil.jsx:25",
+        "knopf_de": "Senden"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.chatSenden — la réponse du Leitstand (cloche « Antwort zum Tankbeleg » src/modules/kraftstoff/repository.js:2614)"
+      ],
+      "profil": "mitarbeiter",
+      "recht": "src/lib/torwache.js:77 (la garde se tait pour drole « mitarbeiter ») ; supabase/migrations/20261113432230_t04_ma_nachtraeglich.sql:12 + supabase/migrations/20261113432670_hotfix_tank_anfrage_korrektur.sql:13 (app_state_ma_schreibregel state:fuelreq)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "kraftstoff"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_nachricht (Antwort zum Tankbeleg)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2614"
+        },
+        {
+          "art": "verlauf",
+          "typ": "nachricht_gesendet",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2635"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2607",
+        "src/modules/kraftstoff/repository.js:2635",
+        "src/modules/kraftstoff/repository.js:212"
+      ],
+      "zweifel": "Même méthode de repository que kraftstoff.chatSenden (id fourni) ; séparée ici parce que le profil et l'écran diffèrent (von: \"ma\" posé par src/modules/kraftstoff/hooks.js:60)."
+    },
+    {
+      "id": "kraftstoff.annehmen",
+      "titel_de": "Annehmen & senden",
+      "definition": "src/modules/kraftstoff/repository.js:3048",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · anfragen[] angenommen, transaktionen[], belege[] (status fehlt), bewegungen[] aufrechnung",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1342"
+        },
+        {
+          "art": "rpc",
+          "ziel": "anfrage_annehmen (double écriture, rpcLeitstand)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2747"
+        },
+        {
+          "art": "geste",
+          "ziel": "kraftstoff.belegEinreichen (ticket de la Notfall-Tankung, clé notfall_beleg_uebernehmen)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:4261"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:599",
+        "komponente": "AnfrageKarte (ouvert par « Annehmen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:543, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:193 via src/modules/kraftstoff/hooks.js:212)",
+        "knopf_de": "Annehmen & senden"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegEinreichen — le MA voit « Tankbeleg fehlt » et l'upload (Beleg status fehlt, src/modules/kraftstoff/repository.js:1341)",
+        "kraftstoff.erinnern — relance du Beleg fehlt (src/modules/kraftstoff/components/LeitstandBelege.jsx:372)",
+        "kraftstoff.freigabeKorrigieren — sur la carte tranchée (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452)",
+        "kraftstoff.rueckzahlungAnfordern — si la Schicht tombe (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:164)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:195 (authorize kraftstoff.bearbeiten)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_anfrage_angenommen",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1387"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_freigabe",
+          "an": [
+            "chefin",
+            "teamleiter",
+            "statistiker"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1387"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "ks-anfrage:<id> (clé anfrage_glocke_weg)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3863"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_angenommen",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1392"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:210",
+        "src/modules/kraftstoff/repository.js:1342",
+        "src/modules/kraftstoff/repository.js:1392",
+        "src/modules/kraftstoff/repository.js:2747",
+        "src/modules/kraftstoff/repository.js:3513",
+        "src/modules/kraftstoff/repository.js:767",
+        "src/modules/kraftstoff/repository.js:808",
+        "src/modules/kraftstoff/repository.js:826",
+        "src/modules/kraftstoff/repository.js:2729",
+        "src/modules/kraftstoff/repository.js:3600",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/repository.js:3772",
+        "src/modules/kraftstoff/repository.js:3776"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablehnen",
+      "titel_de": "Ablehnen",
+      "definition": "src/modules/kraftstoff/repository.js:3065",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · anfragen[] (status abgelehnt, ablehnungsgrund)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1641"
+        },
+        {
+          "art": "rpc",
+          "ziel": "anfrage_ablehnen (double écriture)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2747"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:613",
+        "komponente": "AnfrageKarte (ouvert par « Ablehnen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:546, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:226 via src/modules/kraftstoff/hooks.js:213)",
+        "knopf_de": "Ablehnen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.anfrageWiederOeffnen — « Entscheidung zurücknehmen » sur la carte refusée (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:332",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_anfrage_abgelehnt",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1647"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "ks-anfrage:<id> (clé anfrage_glocke_weg)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3863"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_abgelehnt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1656"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1641",
+        "src/modules/kraftstoff/repository.js:1656",
+        "src/modules/kraftstoff/repository.js:2747",
+        "src/modules/kraftstoff/repository.js:3513",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.anfrageWiederOeffnen",
+      "titel_de": "Wieder öffnen",
+      "definition": "src/modules/kraftstoff/repository.js:3134",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · anfragen[] (abgelehnt → eingereicht, revisionen[])",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1712"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:467",
+        "komponente": "AnfrageKarte (ouvert par « Entscheidung zurücknehmen » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:449, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:239 via src/modules/kraftstoff/hooks.js:218)",
+        "knopf_de": "Wieder öffnen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.annehmen / kraftstoff.ablehnen — la demande revient eingereicht dans la file (src/modules/kraftstoff/repository.js:1709)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:232-235 (revisionRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_anfrage_revision",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1722"
+        },
+        {
+          "art": "verlauf",
+          "typ": "anfrage_wieder_geoeffnet",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1715"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1712",
+        "src/modules/kraftstoff/repository.js:1715",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.freigabeKorrigieren",
+      "titel_de": "Freigegeben — Korrigieren",
+      "definition": "src/modules/kraftstoff/repository.js:3135",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · anfragen[].betragFreigegeben, transaktionen[], belege[], bewegungen[] freigabe_korrektur",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1789"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:467",
+        "komponente": "AnfrageKarte (ouvert par « Freigegeben — Korrigieren » src/modules/kraftstoff/components/LeitstandAnfragen.jsx:452, appel src/modules/kraftstoff/components/LeitstandAnfragen.jsx:252 via src/modules/kraftstoff/hooks.js:219)",
+        "knopf_de": "Speichern"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:232-235 (revisionRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_freigabe_korrigiert",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1810"
+        },
+        {
+          "art": "verlauf",
+          "typ": "freigabe_korrigiert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1804"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1789",
+        "src/modules/kraftstoff/repository.js:1804",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.erinnern",
+      "titel_de": "Erinnern",
+      "definition": "src/modules/kraftstoff/repository.js:3119",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[].erinnerungsStufe",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2572"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:372",
+        "komponente": "TransaktionsKarte (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:283 via src/modules/kraftstoff/hooks.js:258)",
+        "knopf_de": "Erinnern"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegEinreichen — la cloche « Tankbeleg fehlt — bitte einreichen » mène le MA à l'upload (src/modules/kraftstoff/repository.js:2561)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 (aucune garde de rôle dans la porte, src/modules/kraftstoff/repository.js:2539)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_fehlt",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2577"
+        },
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_erinnert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2583"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2572",
+        "src/modules/kraftstoff/repository.js:2583",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.chatSenden",
+      "titel_de": "Senden (Nachricht zur Transaktion)",
+      "definition": "src/modules/kraftstoff/repository.js:3120",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · chats[]",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2607"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/TransaktionsChat.jsx:128",
+        "komponente": "TransaktionsChat dans TransaktionsKarte (src/modules/kraftstoff/components/LeitstandBelege.jsx:425, relais src/modules/kraftstoff/hooks.js:259)",
+        "knopf_de": "Senden"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.chatSendenMa — la réponse du MA (cloche « Nachricht zu deinem Tankbeleg » src/modules/kraftstoff/repository.js:2621)",
+        "kraftstoff.chatZuruecknehmen — 30 min pour retirer (src/modules/kraftstoff/repository.js:2664)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_nachricht",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2621"
+        },
+        {
+          "art": "verlauf",
+          "typ": "nachricht_gesendet",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2635"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2607",
+        "src/modules/kraftstoff/repository.js:2635",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.chatZuruecknehmen",
+      "titel_de": "Nachricht zurücknehmen",
+      "definition": "src/modules/kraftstoff/repository.js:3121",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · chats[].zurueckgenommen",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2666"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/ChatZuruecknehmenKnopf.jsx:25",
+        "komponente": "ChatZuruecknehmenKnopf → chatZuruecknehmenKlick (src/modules/kraftstoff/chatZuruecknehmenKlick.js:16), passé par src/modules/kraftstoff/components/LeitstandBelege.jsx:426",
+        "knopf_de": "Zurücknehmen"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; auteur seul, 30 min (src/modules/kraftstoff/repository.js:2662-2664) ; interrupteur chat_zuruecknehmen src/modules/kraftstoff/repository.js:2652",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "cloche du fil (chatGlockeNachZuruecknehmen)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2670"
+        },
+        {
+          "art": "verlauf",
+          "typ": "nachricht_zurueckgenommen",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2667"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2666",
+        "src/modules/kraftstoff/repository.js:2667",
+        "src/modules/kraftstoff/repository.js:2670"
+      ],
+      "zweifel": "useKraftstoff (côté MA) n'expose pas chatZuruecknehmen : seul le Leitstand l'appelle, bien que la porte accepte von \"ma\" (src/modules/kraftstoff/repository.js:2662)."
+    },
+    {
+      "id": "kraftstoff.belegverlustErfassen",
+      "titel_de": "Verlust erfassen",
+      "definition": "src/modules/kraftstoff/repository.js:2920",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belegverluste[], anfragen[].belegVerlust",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1573"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:386",
+        "komponente": "TransaktionsKarte (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:273 via src/modules/kraftstoff/hooks.js:273)",
+        "knopf_de": "Verlust erfassen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegverlustZuruecknehmen — retour (src/modules/kraftstoff/components/LeitstandBelege.jsx:345)",
+        "kraftstoff.lohnabzugVorschlagen / kraftstoff.rueckzahlungAnfordern — la chasse au Beleg s'arrête, la dette reste à trancher"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte rechtOderStandard(sonder.fehlendes_geld_buchen, [kraftstoff, master]) src/modules/kraftstoff/repository.js:1565",
+      "peutAussi": [
+        "master"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "belegverlust",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1576"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1573",
+        "src/modules/kraftstoff/repository.js:1576"
+      ],
+      "zweifel": "Aucune cloche au MA. Le droit de la porte (sonder.fehlendes_geld_buchen, standard kraftstoff + master) est plus étroit que le domaine kraftstoff : chefin n'est pas dans le standard."
+    },
+    {
+      "id": "kraftstoff.belegverlustZuruecknehmen",
+      "titel_de": "Belegverlust zurücknehmen",
+      "definition": "src/modules/kraftstoff/repository.js:3142",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belegverluste[] (zurueckgenommenAm), anfragen[].belegVerlust=false",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2430"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:345",
+        "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:351 via src/modules/kraftstoff/hooks.js:244)",
+        "knopf_de": "Belegverlust zurücknehmen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegEinreichen — « der Tankbeleg wird wieder erwartet » (src/modules/kraftstoff/repository.js:2441)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:232-235 (revisionRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_belegverlust",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2441"
+        },
+        {
+          "art": "verlauf",
+          "typ": "belegverlust_zurueckgenommen",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2435"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2430",
+        "src/modules/kraftstoff/repository.js:2435",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.belegStellvertretend",
+      "titel_de": "Beleg für Mitarbeiter hochladen",
+      "definition": "src/modules/kraftstoff/belegStellvertretend.js:151",
+      "schreibt": [
+        {
+          "art": "datei",
+          "ziel": "file:ksv-<sha> (saveFile)",
+          "fundstelle": "src/modules/kraftstoff/belegStellvertretend.js:174"
+        },
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_beleg_stellvertretend_protokollieren (table kraftstoff_beleg_stellvertretend)",
+          "fundstelle": "src/modules/kraftstoff/belegStellvertretend.js:132"
+        },
+        {
+          "art": "geste",
+          "ziel": "kraftstoff.belegEinreichen (aktion hochladen)",
+          "fundstelle": "src/modules/kraftstoff/belegStellvertretend.js:187"
+        },
+        {
+          "art": "geste",
+          "ziel": "kraftstoff.ersetzenMitBetrag (ersetzen sous Teilannahme)",
+          "fundstelle": "src/modules/kraftstoff/belegStellvertretend.js:192"
+        },
+        {
+          "art": "geste",
+          "ziel": "kraftstoff.belegStellvertretendAnwenden (ersetzen / entfernen)",
+          "fundstelle": "src/modules/kraftstoff/belegStellvertretend.js:195"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/BelegStellvertretend.jsx:119",
+        "komponente": "BelegStellvertretend (ouvert par « Beleg für Mitarbeiter hochladen » / « Beleg ersetzen » src/modules/kraftstoff/components/BelegStellvertretend.jsx:139-140, appel src/modules/kraftstoff/components/BelegStellvertretend.jsx:57)",
+        "knopf_de": "Hochladen und protokollieren / Ersetzen und protokollieren"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegEinreichen (src/modules/kraftstoff/belegStellvertretend.js:187)",
+        "kraftstoff.ersetzenMitBetrag (src/modules/kraftstoff/belegStellvertretend.js:192)",
+        "kraftstoff.belegStellvertretendAnwenden (src/modules/kraftstoff/belegStellvertretend.js:195)",
+        "kraftstoff.doppelVersuchVorab (src/modules/kraftstoff/belegStellvertretend.js:304)",
+        "kraftstoff.belegPruefen — le Beleg déposé entre en Prüfung"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; RPC supabase/migrations/20261129901700_kraftstoff_beleg_stellvertretend_berliner_tag.sql:76 (authorize kraftstoff.bearbeiten ou sonder.vollzugriff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_stellvertretend_<aktion> (hochladen / ersetzen-Teilannahme)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/belegStellvertretend.js:199"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/belegStellvertretend.js:132",
+        "src/modules/kraftstoff/belegStellvertretend.js:174",
+        "src/modules/kraftstoff/belegStellvertretend.js:199"
+      ],
+      "zweifel": "Fonction hors porte sérialisée (elle appelle les portes ensuite). L'aktion « entfernen » existe dans le code mais aucun écran ne la passe (src/modules/kraftstoff/components/BelegStellvertretend.jsx:57 : hochladen ou ersetzen seulement)."
+    },
+    {
+      "id": "kraftstoff.belegStellvertretendAnwenden",
+      "titel_de": "Beleg ersetzen (stellvertretend)",
+      "definition": "src/modules/kraftstoff/repository.js:4271",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[] (ersetzen / entfernen, teile → ersetzteTeile)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:4271"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/BelegStellvertretend.jsx:119",
+        "komponente": "BelegStellvertretend (cascade)",
+        "knopf_de": "Ersetzen und protokollieren"
+      },
+      "ausloeser": "geste:kraftstoff.belegStellvertretend",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; torWache(\"kraftstoff\") src/modules/kraftstoff/repository.js:4272",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_stellvertretend_<aktion>",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4271"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:4271"
+      ]
+    },
+    {
+      "id": "kraftstoff.ersetzenMitBetrag",
+      "titel_de": "Beleg ersetzen (Teilannahme)",
+      "definition": "src/modules/kraftstoff/repository.js:3574",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[], bewegungen[] (ersetzenAnwenden)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3581"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/BelegStellvertretend.jsx:119",
+        "komponente": "BelegStellvertretend (cascade)",
+        "knopf_de": "Ersetzen und protokollieren"
+      },
+      "ausloeser": "geste:kraftstoff.belegStellvertretend",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; vorprüfung src/modules/kraftstoff/repository.js:3564 (lohnSperre + monatsTor) ; aucune torWache (sSeriell direct src/modules/kraftstoff/repository.js:3575)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_korrektur (Tankbeleg-Konto angepasst)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3585"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3581",
+        "src/modules/kraftstoff/repository.js:212"
+      ],
+      "zweifel": "Écrit state:fuelreq par sSeriell sans torWache ni ligne de Verlauf propre (la trace part de belegStellvertretend.js:199)."
+    },
+    {
+      "id": "kraftstoff.doppelVersuchVorab",
+      "titel_de": "Doppelbeleg vorab prüfen",
+      "definition": "src/modules/kraftstoff/repository.js:4265",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · doppelVersuche[] (refus tracé)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3772"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/BelegStellvertretend.jsx:119",
+        "komponente": "BelegStellvertretend (cascade, einreichVorpruefen src/modules/kraftstoff/belegStellvertretend.js:304)",
+        "knopf_de": "Hochladen und protokollieren"
+      },
+      "ausloeser": "geste:kraftstoff.belegStellvertretend",
+      "folgende": [
+        "kraftstoff.doppelbelegFreigeben / kraftstoff.doppelVersuchVerwerfen — cloche « Doppelter Tankbeleg abgewiesen » (src/modules/kraftstoff/repository.js:3774)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; aucune torWache (sSeriell direct src/modules/kraftstoff/repository.js:4265)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_doppelt",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3774"
+        },
+        {
+          "art": "verlauf",
+          "typ": "doppelbeleg_abgelehnt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3776"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3772",
+        "src/modules/kraftstoff/repository.js:3776",
+        "src/modules/kraftstoff/repository.js:212"
+      ],
+      "zweifel": "N'écrit que si le doublon est refusé (doppelTor ③)."
+    },
+    {
+      "id": "kraftstoff.belegPruefen",
+      "titel_de": "Eingabe übernommen / OCR übernommen / Korrigieren",
+      "definition": "src/modules/kraftstoff/repository.js:3090",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[] geprueft, anfragen[] abgeschlossen, bewegungen[] korrektur",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1866"
+        },
+        {
+          "art": "rpc",
+          "ziel": "tankbeleg_pruefen (double écriture)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2747"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:tankbelegzuordnung (Vorschlag automatique, belegAutoZuordnen)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3600"
+        },
+        {
+          "art": "geste",
+          "ziel": "kraftstoff.geldAutopilotVormerken (geldZuordnungAutopilot, niveau ≥ 4)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:199"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:213",
+        "komponente": "BelegPruefung (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:110 via src/modules/kraftstoff/hooks.js:236 ; boutons l.213 / 217 / 226)",
+        "knopf_de": "Eingabe übernommen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:415)",
+        "kraftstoff.lohnabzugVorschlagen — la différence au compte remonte en Saldo (src/modules/kraftstoff/components/LeitstandBelege.jsx:633)",
+        "kraftstoff.lexofficeFreigeben — le Beleg geprüft attend la Freigabe Lexoffice (src/modules/kraftstoff/components/LexofficeStatus.jsx:214)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:517",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "tankbeleg-eingereicht / tankbeleg-ergaenzt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1915"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_korrektur ou tankbeleg_geprueft",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1917"
+        },
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_geprueft",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1937"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1866",
+        "src/modules/kraftstoff/repository.js:1915",
+        "src/modules/kraftstoff/repository.js:1937",
+        "src/modules/kraftstoff/repository.js:2747",
+        "src/modules/kraftstoff/repository.js:3600",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/geldAutopilotLauf1214.js:21"
+      ]
+    },
+    {
+      "id": "kraftstoff.belegAblehnen",
+      "titel_de": "Beleg ablehnen",
+      "definition": "src/modules/kraftstoff/repository.js:3140",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[] (→ fehlt, ablehnungen[]), bewegungen[] korrektur",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2306"
+        },
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_beleg_ablehnen_protokollieren",
+          "fundstelle": "src/modules/kraftstoff/belegAblehnen.js:140"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/BelegAblehnen.jsx:66",
+        "komponente": "BelegAblehnen (ouvert par « Beleg ablehnen » src/modules/kraftstoff/components/BelegAblehnen.jsx:89, appel src/modules/kraftstoff/components/BelegAblehnen.jsx:81 via src/modules/kraftstoff/hooks.js:237)",
+        "knopf_de": "Beleg ablehnen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegEinreichen — « Bitte neuen Beleg hochladen » (src/modules/kraftstoff/belegAblehnen.js:135)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:34 ; RPC supabase/migrations/20261128180000_kraftstoff_beleg_ablehnen.sql:207",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "tankbeleg-eingereicht / tankbeleg-ergaenzt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2307"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_abgelehnt",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2310"
+        },
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_abgelehnt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2312"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2306",
+        "src/modules/kraftstoff/repository.js:2307",
+        "src/modules/kraftstoff/repository.js:2312",
+        "src/modules/kraftstoff/belegAblehnen.js:140",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.belegTeilAnnehmen",
+      "titel_de": "Teilweise annehmen",
+      "definition": "src/modules/kraftstoff/repository.js:3140",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[] (Teilannahme), bewegungen[]",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2343"
+        },
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_beleg_teilannahme_protokollieren",
+          "fundstelle": "src/modules/kraftstoff/belegTeilannahme.js:190"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[].teile[] (Beleg à Teile, teileSchreiben)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:4049"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/BelegTeilannahme.jsx:68",
+        "komponente": "BelegTeilannahme (ouvert par « Teilweise annehmen » src/modules/kraftstoff/components/BelegTeilannahme.jsx:90, appel src/modules/kraftstoff/components/BelegTeilannahme.jsx:83 via src/modules/kraftstoff/hooks.js:237)",
+        "knopf_de": "Teilweise annehmen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegErgaenzen — « Den Rest bitte nachreichen » (src/modules/kraftstoff/belegTeilannahme.js:185)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:34 ; RPC supabase/migrations/20261128400200_kraftstoff_beleg_teilannahme.sql:88",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "tankbeleg-eingereicht / tankbeleg-ergaenzt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2344"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_abgelehnt (teilweise angenommen)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2347"
+        },
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_teilannahme",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2349"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "idem, Beleg à Teile",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4115"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_abgelehnt (Teile)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4116"
+        },
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_teilannahme (Teile)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4118"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2343",
+        "src/modules/kraftstoff/repository.js:2344",
+        "src/modules/kraftstoff/repository.js:2349",
+        "src/modules/kraftstoff/belegTeilannahme.js:190",
+        "src/modules/kraftstoff/repository.js:4049",
+        "src/modules/kraftstoff/repository.js:4115",
+        "src/modules/kraftstoff/repository.js:4118",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/repository.js:1866",
+        "src/modules/kraftstoff/repository.js:1915",
+        "src/modules/kraftstoff/repository.js:1937"
+      ],
+      "zweifel": "Sur un Beleg à Teile couvert, teileSchreiben clôt par kv.belegPruefen dans la même écriture (src/modules/kraftstoff/repository.js:4046) : lignes 1866/1915/1937 ajoutées."
+    },
+    {
+      "id": "kraftstoff.belegTeilPruefen",
+      "titel_de": "Prüfen (Teilbeleg)",
+      "definition": "src/modules/kraftstoff/repository.js:3140",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[].teile[] geprueft, bewegungen[]",
+          "fundstelle": "src/modules/kraftstoff/repository.js:4049"
+        },
+        {
+          "art": "geste",
+          "ziel": "clôture automatique par belegPruefen (même écriture)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:4046"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:219",
+        "komponente": "TeilEntscheidung (appel src/modules/kraftstoff/components/Teilbelege.jsx:207 via src/modules/kraftstoff/hooks.js:237)",
+        "knopf_de": "Prüfen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegAbschliessen (src/modules/kraftstoff/components/Teilbelege.jsx:265)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_korrektur (kontoGlocke)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4062"
+        },
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_teil_geprueft",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4193"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:4049",
+        "src/modules/kraftstoff/repository.js:4193",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/repository.js:1866",
+        "src/modules/kraftstoff/repository.js:1915",
+        "src/modules/kraftstoff/repository.js:1937",
+        "src/modules/kraftstoff/repository.js:3600"
+      ]
+    },
+    {
+      "id": "kraftstoff.belegTeilAblehnen",
+      "titel_de": "Teilbeleg ablehnen",
+      "definition": "src/modules/kraftstoff/repository.js:3140",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[].teile[] abgelehnt, bewegungen[]",
+          "fundstelle": "src/modules/kraftstoff/repository.js:4049"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:189",
+        "komponente": "TeilAblehnenForm (ouvert par « Ablehnen » src/modules/kraftstoff/components/Teilbelege.jsx:226, appel src/modules/kraftstoff/components/Teilbelege.jsx:213 via src/modules/kraftstoff/hooks.js:237)",
+        "knopf_de": "Teilbeleg ablehnen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegTeilHinzufuegen — le MA dépose un Teil de plus (src/modules/kraftstoff/components/Teilbelege.jsx:126)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_abgelehnt (Teilbeleg abgelehnt)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4216"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_korrektur (kontoGlocke)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4062"
+        },
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_teil_abgelehnt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:4218"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:4049",
+        "src/modules/kraftstoff/repository.js:4218",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/repository.js:1866",
+        "src/modules/kraftstoff/repository.js:1915",
+        "src/modules/kraftstoff/repository.js:1937"
+      ]
+    },
+    {
+      "id": "kraftstoff.belegAbschliessen",
+      "titel_de": "Beleg abschließen",
+      "definition": "src/modules/kraftstoff/repository.js:3140",
+      "schreibt": [
+        {
+          "art": "geste",
+          "ziel": "kv.belegPruefen (état déjà calculé, TEILE_ABSCHLUSS)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:4236"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[] geprueft, anfragen[] abgeschlossen (via belegPruefen)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1866"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:265",
+        "komponente": "TeilbelegePruefung (appel src/modules/kraftstoff/components/Teilbelege.jsx:244 via src/modules/kraftstoff/hooks.js:237)",
+        "knopf_de": "Beleg abschließen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.pruefungWiederOeffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:415)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "tankbeleg-eingereicht / tankbeleg-ergaenzt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1915"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_korrektur ou tankbeleg_geprueft",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1917"
+        },
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_geprueft",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1937"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1866",
+        "src/modules/kraftstoff/repository.js:1915",
+        "src/modules/kraftstoff/repository.js:1937",
+        "src/modules/kraftstoff/repository.js:2747",
+        "src/modules/kraftstoff/repository.js:3600",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/geldAutopilotLauf1214.js:21"
+      ],
+      "zweifel": "L'entrée la donnait sans écriture : la méthode relaie vers kv.belegPruefen (src/modules/kraftstoff/repository.js:4236), qui écrit."
+    },
+    {
+      "id": "kraftstoff.pruefungWiederOeffnen",
+      "titel_de": "Prüfung wieder öffnen",
+      "definition": "src/modules/kraftstoff/repository.js:3139",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[] (geprueft → eingereicht), anfragen[] (→ beleg_erhalten)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2240"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:tankbelegzuordnung (retire le Vorschlag automatique)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3600"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:415",
+        "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:420 via src/modules/kraftstoff/hooks.js:242)",
+        "knopf_de": "Prüfung wieder öffnen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegPruefen — nouvelle Prüfung (src/modules/kraftstoff/repository.js:2211)",
+        "kraftstoff.freigabeKorrigieren — ouverte de nouveau tant que le Beleg n'est plus geprüft (src/modules/kraftstoff/repository.js:1755)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:232-235 (revisionRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_korrektur (Dein Tankbeleg wird erneut geprüft)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2274"
+        },
+        {
+          "art": "verlauf",
+          "typ": "pruefung_wieder_geoeffnet",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2266"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2240",
+        "src/modules/kraftstoff/repository.js:2266",
+        "src/modules/kraftstoff/repository.js:3600",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.doppelbelegFreigeben",
+      "titel_de": "Zweitbeleg freigeben",
+      "definition": "src/modules/kraftstoff/repository.js:3167",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · doppelFreigaben[], doppelVersuche[] freigegeben",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3807"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:78",
+        "komponente": "LeitstandDoppelbelege (appel src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:46)",
+        "knopf_de": "Zweitbeleg freigeben"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegEinreichen — « bitte erneut senden » (src/modules/kraftstoff/repository.js:3813)",
+        "kraftstoff.doppelVersuchVerwerfen — « Freigabe zurücknehmen » tant que le second Beleg n'est pas arrivé (src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:82)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfDoppelbelegFreigeben src/modules/kraftstoff/logic.js:2106 → darfFehlendesGeldBuchen src/modules/kraftstoff/logic.js:57",
+      "peutAussi": [
+        "master"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "ks-doppel:<versuch>",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3810"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_doppelt_freigegeben",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3812"
+        },
+        {
+          "art": "verlauf",
+          "typ": "doppelbeleg_freigegeben",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3815"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3807",
+        "src/modules/kraftstoff/repository.js:3815",
+        "src/modules/kraftstoff/repository.js:3513",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.doppelVersuchVerwerfen",
+      "titel_de": "Verwerfen",
+      "definition": "src/modules/kraftstoff/repository.js:3168",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · doppelVersuche[] verworfen, doppelFreigaben[] (libération retirée)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3834"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:79",
+        "komponente": "LeitstandDoppelbelege (appel src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:62 ; aussi « Freigabe zurücknehmen » l.82)",
+        "knopf_de": "Verwerfen"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfDoppelbelegFreigeben src/modules/kraftstoff/logic.js:2106",
+      "peutAussi": [
+        "master"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "ks-doppel:<versuch>",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3838"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_doppelt_verworfen",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3840"
+        },
+        {
+          "art": "verlauf",
+          "typ": "doppelbeleg_verworfen",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3843"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3834",
+        "src/modules/kraftstoff/repository.js:3843",
+        "src/modules/kraftstoff/repository.js:3513",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.rueckzahlungAnfordern",
+      "titel_de": "Rückzahlung anfordern",
+      "definition": "src/modules/kraftstoff/repository.js:2947",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · rueckzahlungen[] (offen)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2973"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:164",
+        "komponente": "LeitstandRueckzahlungen (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:129 via src/modules/kraftstoff/hooks.js:261)",
+        "knopf_de": "Rückzahlung anfordern"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.rueckzahlungErledigen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:242/244)",
+        "kraftstoff.vorschussFehlend (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:250)",
+        "kraftstoff.rueckzahlungAusnahmeGewaehren (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:252)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) (src/modules/kraftstoff/repository.js:2954)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_rueckzahlung (kritisch)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2974"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "beleg-fehlt + ks-beleg-mahnung (3/7/14)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2978"
+        },
+        {
+          "art": "verlauf",
+          "typ": "rueckzahlung_angefordert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2983"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2973",
+        "src/modules/kraftstoff/repository.js:2983",
+        "src/modules/kraftstoff/repository.js:3467",
+        "src/modules/kraftstoff/repository.js:3468",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.rueckzahlungErledigen",
+      "titel_de": "Zurückgezahlt / Mit Lohn aufgerechnet",
+      "definition": "src/modules/kraftstoff/repository.js:2989",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · rueckzahlungen[] erledigt (+ lohnabzuege[] bestaetigt si mitLohn)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3019"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:242",
+        "komponente": "LeitstandRueckzahlungen (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:138 via src/modules/kraftstoff/hooks.js:262 ; second bouton l.244)",
+        "knopf_de": "Zurückgezahlt"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.rueckzahlungWiederOeffnen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282)",
+        "écran de paie (non lu) — la ligne lohnabzuege[] « mit Lohn » est lue par la paie (src/modules/kraftstoff/repository.js:3609)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) (src/modules/kraftstoff/repository.js:2994)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "ks-rueckzahlung:<anfrage> (si dette)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3019"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_lohnabzug_verschoben",
+          "an": [
+            "lohn"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3021"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_rueckzahlung (Rückzahlung verbucht)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3026"
+        },
+        {
+          "art": "verlauf",
+          "typ": "rueckzahlung_erledigt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3035"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3019",
+        "src/modules/kraftstoff/repository.js:3035",
+        "src/modules/kraftstoff/repository.js:3513",
+        "src/modules/kraftstoff/repository.js:212"
+      ],
+      "zweifel": "Appelé aussi en cascade d'écran après vorschussFehlend (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:109, art « fehlendes Geld gebucht »)."
+    },
+    {
+      "id": "kraftstoff.vorschussFehlend",
+      "titel_de": "Nicht zurückgezahlt → fehlendes Geld",
+      "definition": "src/modules/kraftstoff/repository.js:2923",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · bewegungen[] storno_vorschuss, anfragen[].fehlendesGeld",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1616"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:250",
+        "komponente": "LeitstandRueckzahlungen · alsFehlend (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:99 via src/modules/kraftstoff/hooks.js:265)",
+        "knopf_de": "Nicht zurückgezahlt → fehlendes Geld"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.rueckzahlungErledigen — appelé juste après par l'écran (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:109)",
+        "kraftstoff.bewegungStornieren — retour (src/modules/kraftstoff/components/LeitstandBelege.jsx:362)",
+        "kraftstoff.lohnabzugVorschlagen — la dette au compte"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfFehlendesGeldBuchen src/modules/kraftstoff/logic.js:57 (src/modules/kraftstoff/repository.js:1592)",
+      "peutAussi": [
+        "master"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "vorschuss_fehlend",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1619"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "beleg-fehlt + ks-beleg-mahnung",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1621"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_fehlendes_geld",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1621"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1616",
+        "src/modules/kraftstoff/repository.js:1619",
+        "src/modules/kraftstoff/repository.js:3467",
+        "src/modules/kraftstoff/repository.js:3468",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.bewegungStornieren",
+      "titel_de": "Buchung zurücknehmen",
+      "definition": "src/modules/kraftstoff/repository.js:3141",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · bewegungen[] storno_vorschuss_storno, anfragen[].fehlendesGeld=false",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2388"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:362",
+        "komponente": "TransaktionsKarte · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:368 via src/modules/kraftstoff/hooks.js:243)",
+        "knopf_de": "Buchung zurücknehmen"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:232-235 (revisionRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_bewegung_storno",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2401"
+        },
+        {
+          "art": "verlauf",
+          "typ": "bewegung_storniert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2395"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2388",
+        "src/modules/kraftstoff/repository.js:2395",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.rueckzahlungWiederOeffnen",
+      "titel_de": "Rückzahlung wieder öffnen",
+      "definition": "src/modules/kraftstoff/repository.js:3143",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · rueckzahlungen[] (→ offen), lohnabzuege[] storniert si aufgerechnet",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2475"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282",
+        "komponente": "LeitstandRueckzahlungen · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:287 via src/modules/kraftstoff/hooks.js:245)",
+        "knopf_de": "Rückzahlung wieder öffnen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.rueckzahlungErledigen — la créance est de nouveau offen (src/modules/kraftstoff/repository.js:2471)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:232-235 (revisionRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_rueckzahlung (kritisch)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2486"
+        },
+        {
+          "art": "verlauf",
+          "typ": "rueckzahlung_wieder_geoeffnet",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2477"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2475",
+        "src/modules/kraftstoff/repository.js:2477",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.rueckzahlungAusnahmeGewaehren",
+      "titel_de": "Ausnahme gewähren",
+      "definition": "src/modules/kraftstoff/repository.js:3979",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · rueckzahlungen[] (status ausnahme)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3967"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/RueckzahlungAusnahmen.jsx:39",
+        "komponente": "AusnahmeKnopf (appel src/modules/kraftstoff/components/RueckzahlungAusnahmen.jsx:34 via src/modules/kraftstoff/hooks.js:261)",
+        "knopf_de": "Ausnahme gewähren"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.rueckzahlungAusnahmeZuruecknehmen (src/modules/kraftstoff/components/RueckzahlungAusnahmen.jsx:63)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) (src/modules/kraftstoff/repository.js:3957) ; interrupteur rueckzahlung_ausnahme src/modules/kraftstoff/repository.js:3956",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_rueckzahlung_ausnahme",
+          "an": [
+            "chefin",
+            "teamleiter",
+            "qm",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3969"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_rueckzahlung (Keine Rückzahlung nötig)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3972"
+        },
+        {
+          "art": "verlauf",
+          "typ": "rueckzahlung_ausnahme_gewaehrt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3975"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3967",
+        "src/modules/kraftstoff/repository.js:3975",
+        "src/modules/kraftstoff/repository.js:212"
+      ],
+      "zweifel": "Témoins = ausnahmeGlockenZeugen (src/modules/kraftstoff/rueckzahlungAusnahme.js:191), standard chefin/teamleiter/qm/einsatzleiter, réglable."
+    },
+    {
+      "id": "kraftstoff.rueckzahlungAusnahmeZuruecknehmen",
+      "titel_de": "Ausnahme zurücknehmen",
+      "definition": "src/modules/kraftstoff/repository.js:3979",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · rueckzahlungen[] (ausnahme → offen)",
+          "fundstelle": "src/modules/kraftstoff/ausnahmeZuruecknehmen.js:24"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/RueckzahlungAusnahmen.jsx:63",
+        "komponente": "AusnahmeRegister (appel src/modules/kraftstoff/components/RueckzahlungAusnahmen.jsx:58 via src/modules/kraftstoff/hooks.js:261)",
+        "knopf_de": "Ausnahme zurücknehmen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.rueckzahlungErledigen — la créance redevient offen (src/modules/kraftstoff/ausnahmeZuruecknehmen.js:34)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte entscheidungsRechtFehler src/modules/kraftstoff/ausnahmeZuruecknehmen.js:13",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_rueckzahlung_ausnahme (zurückgenommen)",
+          "an": [
+            "chefin",
+            "teamleiter",
+            "qm",
+            "einsatzleiter"
+          ],
+          "fundstelle": "src/modules/kraftstoff/ausnahmeZuruecknehmen.js:27"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_rueckzahlung (Rückzahlung offen)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/ausnahmeZuruecknehmen.js:30"
+        },
+        {
+          "art": "verlauf",
+          "typ": "rueckzahlung_ausnahme_zurueckgenommen",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/ausnahmeZuruecknehmen.js:33"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/ausnahmeZuruecknehmen.js:24",
+        "src/modules/kraftstoff/ausnahmeZuruecknehmen.js:33",
+        "src/modules/kraftstoff/repository.js:212"
+      ],
+      "zweifel": "L'entrée AST la donnait sans écriture : la méthode est une flèche vers ausnahmeZuruecknehmenRoh (src/modules/kraftstoff/ausnahmeZuruecknehmen.js:11), qui écrit par H.sSet."
+    },
+    {
+      "id": "kraftstoff.aufrechnungFreischalten",
+      "titel_de": "Aufrechnung freischalten",
+      "definition": "src/modules/kraftstoff/repository.js:3104",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · konten[maId].aufrechnungFreigeschaltet",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2514"
+        },
+        {
+          "art": "rpc",
+          "ziel": "aufrechnung_freischalten (double écriture)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2747"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:603",
+        "komponente": "LeitstandBelege · ligne de Saldo (case à cocher, appel src/modules/kraftstoff/components/LeitstandBelege.jsx:610 via src/modules/kraftstoff/hooks.js:257)",
+        "knopf_de": null
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.annehmen — l'Aufrechnung s'applique à la prochaine Freigabe (src/modules/kraftstoff/repository.js:1333)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) (src/modules/kraftstoff/repository.js:2504) ; RPC supabase/migrations/20260717200002_p3_kraftstoff_rpcs.sql:618",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_aufrechnung",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2520"
+        },
+        {
+          "art": "verlauf",
+          "typ": "aufrechnung_freigeschaltet",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2530"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2514",
+        "src/modules/kraftstoff/repository.js:2530",
+        "src/modules/kraftstoff/repository.js:2747",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.lohnabzugVorschlagen",
+      "titel_de": "Vom Lohn abziehen",
+      "definition": "src/modules/kraftstoff/repository.js:3124",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · lohnabzuege[] (vorgeschlagen)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1978"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:633",
+        "komponente": "LeitstandBelege · ligne de Saldo (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:639 via src/modules/kraftstoff/hooks.js:276)",
+        "knopf_de": "Vom Lohn abziehen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.lohnabzugBestaetigen / kraftstoff.lohnabzugAblehnen — écran de paie (non lu) ; cloche « Lohnabzug prüfen » (src/modules/kraftstoff/repository.js:1980)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte entscheidungsRechtFehler seulement sous kraftstoff:lohnabzug_recht_streng (src/modules/kraftstoff/repository.js:1952)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_lohnabzug (Lohnabzug prüfen)",
+          "an": [
+            "lohn"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1980"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_lohnabzug (Abzug vom Lohn vorgeschlagen)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1986"
+        },
+        {
+          "art": "verlauf",
+          "typ": "lohnabzug_vorgeschlagen",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1996"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1978",
+        "src/modules/kraftstoff/repository.js:1996",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.lohnabzugBestaetigen",
+      "titel_de": "Lohnabzug bestätigen",
+      "definition": "src/modules/kraftstoff/repository.js:3125",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · bewegungen[] lohnabzug, lohnabzuege[] bestaetigt",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2045"
+        }
+      ],
+      "ecran": {
+        "datei": "écran de paie (non lu)",
+        "komponente": "écran de paie (non lu) — relais src/modules/kraftstoff/hooks.js:425",
+        "knopf_de": null
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.lohnabzugStornieren — retour par la paie (src/modules/kraftstoff/hooks.js:436)"
+      ],
+      "profil": "lohn",
+      "recht": "src/lib/roles.js:1437 (lohn_abzuege = master, chefin, lohn) via torWache je src/modules/kraftstoff/repository.js:3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "ks-lohnabzug:<id>",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2048"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_lohnabzug (Vom Lohn abgezogen)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2049"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_lohnabzug_verschoben",
+          "an": [
+            "lohn"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2055"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_lohnabzug (Lohnabzug bestätigt)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2060"
+        },
+        {
+          "art": "verlauf",
+          "typ": "lohnabzug_bestaetigt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2072"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2045",
+        "src/modules/kraftstoff/repository.js:2072",
+        "src/modules/kraftstoff/repository.js:3513",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.lohnabzugAblehnen",
+      "titel_de": "Lohnabzug ablehnen",
+      "definition": "src/modules/kraftstoff/repository.js:3129",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · lohnabzuege[] abgelehnt",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2108"
+        }
+      ],
+      "ecran": {
+        "datei": "écran de paie (non lu)",
+        "komponente": "écran de paie (non lu) — relais src/modules/kraftstoff/hooks.js:429",
+        "knopf_de": null
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "lohn",
+      "recht": "src/lib/roles.js:1437 (lohn_abzuege = master, chefin, lohn) via torWache je src/modules/kraftstoff/repository.js:3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "zurueckziehen",
+          "typ": "ks-lohnabzug:<id>",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2122"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_lohnabzug (Kein Abzug vom Lohn)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2123"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_lohnabzug (Lohnabzug abgelehnt)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2128"
+        },
+        {
+          "art": "verlauf",
+          "typ": "lohnabzug_abgelehnt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2134"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2108",
+        "src/modules/kraftstoff/repository.js:2134",
+        "src/modules/kraftstoff/repository.js:3513",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.lohnabzugStornieren",
+      "titel_de": "Lohnabzug stornieren",
+      "definition": "src/modules/kraftstoff/repository.js:3136",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · bewegungen[] lohnabzug_storno, lohnabzuege[] storniert",
+          "fundstelle": "src/modules/kraftstoff/repository.js:2171"
+        }
+      ],
+      "ecran": {
+        "datei": "écran de paie (non lu)",
+        "komponente": "écran de paie (non lu) — relais src/modules/kraftstoff/hooks.js:438",
+        "knopf_de": null
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "lohn",
+      "recht": "src/lib/roles.js:1437 (lohn_abzuege = master, chefin, lohn) via torWache je src/modules/kraftstoff/repository.js:3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte lohnRevisionRechtFehler src/modules/kraftstoff/repository.js:272-275 → domaine abschluss src/lib/roles.js:1142",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_lohnabzug (Lohnabzug zurückgenommen)",
+          "an": [
+            "ma"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2176"
+        },
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_lohnabzug (Lohnabzug storniert)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2181"
+        },
+        {
+          "art": "verlauf",
+          "typ": "lohnabzug_storniert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:2186"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:2171",
+        "src/modules/kraftstoff/repository.js:2186",
+        "src/modules/kraftstoff/repository.js:212"
+      ],
+      "zweifel": "Double droit : la garde juge lohn_abzuege, la porte juge abschluss (mêmes standards master/chefin/lohn aujourd'hui)."
+    },
+    {
+      "id": "kraftstoff.tankbelegDirektAnlegen",
+      "titel_de": "Tankbeleg hochladen (Postfach)",
+      "definition": "src/modules/kraftstoff/repository.js:2927",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[] (direkt, quelle postfach), doppelFreigaben",
+          "fundstelle": "src/modules/kraftstoff/repository.js:913"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · doppelVersuche[] (refus)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3772"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:660",
+        "komponente": "BaustellenPostfach (addTankbeleg, appel src/modules/dateien/components/BaustellenPostfach.jsx:490 → 1710/1717)",
+        "knopf_de": "Tankbeleg hochladen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.tankbelegDirektLoeschen (src/modules/dateien/components/BaustellenPostfach.jsx:1491)",
+        "kraftstoff.doppelbelegFreigeben — refus doublon au Leitstand (src/modules/kraftstoff/repository.js:3774)"
+      ],
+      "profil": "lnb",
+      "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; libération sur place : darfDoppelbelegFreigeben (src/modules/dateien/components/BaustellenPostfach.jsx:1712)",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "lohn"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_direkt_angelegt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:919"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_doppelt (refus)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3774"
+        },
+        {
+          "art": "verlauf",
+          "typ": "doppelbeleg_abgelehnt (refus)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3776"
+        },
+        {
+          "art": "zurueckziehen",
+          "typ": "ks-doppel:<versuch> (libération sur place)",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3747"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:913",
+        "src/modules/kraftstoff/repository.js:919",
+        "src/modules/kraftstoff/repository.js:3513",
+        "src/modules/kraftstoff/repository.js:212",
+        "src/modules/kraftstoff/repository.js:3772",
+        "src/modules/kraftstoff/repository.js:3776"
+      ],
+      "zweifel": "Profil tranché : lnb (le Postfach est l'écran du LN-Management) ; teamleiter et kraftstoff y sont admis aussi (DARF_TANK)."
+    },
+    {
+      "id": "kraftstoff.tankbelegDirektLoeschen",
+      "titel_de": "Tankbeleg entfernen",
+      "definition": "src/modules/kraftstoff/repository.js:2928",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[] (geloescht, zuordnungPapierkorb)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1002"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:1491",
+        "komponente": "BaustellenPostfach (confirmation « Ja, Beleg löschen », appel src/modules/dateien/components/BaustellenPostfach.jsx:1211)",
+        "knopf_de": "Tankbeleg entfernen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.tankbelegWiederherstellen — le Papierkorb au Leitstand (src/modules/kraftstoff/components/LeitstandBelege.jsx:532)"
+      ],
+      "profil": "lnb",
+      "recht": "src/lib/roles.js:1338 (dateien) via torWache je src/modules/kraftstoff/repository.js:3183 ; écran DARF_TANK src/modules/dateien/components/BaustellenPostfach.jsx:87 (master, chefin, teamleiter, kraftstoff, lnb) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430",
+      "peutAussi": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "einsatzleiter",
+        "kraftstoff",
+        "fuhrpark",
+        "verwaltung",
+        "lohn"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_geloescht",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1013"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1002",
+        "src/modules/kraftstoff/repository.js:1013"
+      ],
+      "zweifel": "Suivi par lnManagementRepository.tankbelegDateiLoeschen (BaustellenPostfach.jsx:1215, autre module)."
+    },
+    {
+      "id": "kraftstoff.tankbelegWiederherstellen",
+      "titel_de": "Tankbeleg wiederherstellen",
+      "definition": "src/modules/kraftstoff/repository.js:2933",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · belege[] (geloescht=false, revisionen[])",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1070"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:tankbelegzuordnung (Zuordnung rendue)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3600"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:532",
+        "komponente": "LeitstandBelege · Papierkorb · RevisionKnopf (appel src/modules/kraftstoff/components/LeitstandBelege.jsx:538 via src/modules/kraftstoff/hooks.js:283)",
+        "knopf_de": "Tankbeleg wiederherstellen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.belegPruefen — la pièce regagne la file de contrôle (src/modules/kraftstoff/repository.js:1101)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:232-235 (revisionRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "tankbeleg_wiederhergestellt",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1090"
+        },
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_wiederhergestellt",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1101"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1070",
+        "src/modules/kraftstoff/repository.js:1090",
+        "src/modules/kraftstoff/repository.js:3600",
+        "src/modules/kraftstoff/repository.js:212"
+      ]
+    },
+    {
+      "id": "kraftstoff.verbrauchRegelnSpeichern",
+      "titel_de": "Toleranz speichern",
+      "definition": "src/modules/kraftstoff/repository.js:3149",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · verbrauchRegeln.schwelleProzent",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1163"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx:65",
+        "komponente": "KraftstoffEinstellungen (appel src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx:43)",
+        "knopf_de": "Speichern"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) (src/modules/kraftstoff/repository.js:1138)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "verbrauch_schwelle_gespeichert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1164"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1163",
+        "src/modules/kraftstoff/repository.js:1164"
+      ]
+    },
+    {
+      "id": "kraftstoff.wegToleranzSpeichern",
+      "titel_de": "Weg-Toleranz speichern",
+      "definition": "src/modules/kraftstoff/repository.js:3152",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · verbrauchRegeln.wegToleranzProzent",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1197"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/WegToleranzEinstellung.jsx:63",
+        "komponente": "WegToleranzEinstellung (appel src/modules/kraftstoff/components/WegToleranzEinstellung.jsx:37)",
+        "knopf_de": "Speichern"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) (src/modules/kraftstoff/repository.js:1177)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "weg_toleranz_gespeichert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1198"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1197",
+        "src/modules/kraftstoff/repository.js:1198"
+      ],
+      "zweifel": "Appelé aussi par un semis de démo (src/modules/demo/maB3Palette.js:174, non lu)."
+    },
+    {
+      "id": "kraftstoff.wochenBegruendungSpeichern",
+      "titel_de": "Begründung speichern",
+      "definition": "src/modules/kraftstoff/repository.js:3155",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · wochenBegruendungen[weekTag]",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1229"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx:98",
+        "komponente": "BegruendungFeld (appel src/modules/kraftstoff/components/Wochenprognose.jsx:87)",
+        "knopf_de": "Begründung speichern"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "wochen_begruendung_gespeichert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1230"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1229",
+        "src/modules/kraftstoff/repository.js:1230"
+      ]
+    },
+    {
+      "id": "kraftstoff.ausgabeKlassieren",
+      "titel_de": "Zuordnen",
+      "definition": "src/modules/kraftstoff/repository.js:3156",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · ausgabeKlassen[anfrageId]",
+          "fundstelle": "src/modules/kraftstoff/repository.js:1247"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/Wochenprognose.jsx:114",
+        "komponente": "KlasseWahl (liste « Zuordnen … », appel src/modules/kraftstoff/components/Wochenprognose.jsx:108)",
+        "knopf_de": null
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "ausgabe_klassiert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:1248"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:1247",
+        "src/modules/kraftstoff/repository.js:1248"
+      ]
+    },
+    {
+      "id": "kraftstoff.wocheArchivieren",
+      "titel_de": "Abgelaufene Wochen archivieren",
+      "definition": "src/modules/kraftstoff/repository.js:3158",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq · wochenArchiv[]",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3909"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/KraftstoffDossier.jsx:165",
+        "komponente": "DossierInnen (appel src/modules/kraftstoff/components/KraftstoffDossier.jsx:138 ; aussi par le Geld-Autopilot src/modules/kraftstoff/components/KraftstoffDossier.jsx:128)",
+        "knopf_de": "Abgelaufene Wochen archivieren"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff) (src/modules/kraftstoff/repository.js:3898) ; interrupteur wochen_archiv",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "woche_archiviert",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/repository.js:3910"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3909",
+        "src/modules/kraftstoff/repository.js:3910"
+      ],
+      "zweifel": "Second déclencheur sans clic : useGeldAutopilot (src/modules/kraftstoff/components/KraftstoffDossier.jsx:128) sous autopilot:geld_1214, niveau ≥ 4."
+    },
+    {
+      "id": "kraftstoff.lexofficeFreigeben",
+      "titel_de": "Freigabe bestätigen",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:186",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_lexoffice_freigeben (table kraftstoff_lexoffice_belege)",
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:188"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:141)",
+        "knopf_de": "Freigabe bestätigen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.lexofficeErneutFreigeben / kraftstoff.lexofficeBearbeiten — sur un envoi en erreur (src/modules/kraftstoff/components/LexofficeStatus.jsx:142-143)"
+      ],
+      "profil": "kraftstoff",
+      "recht": "aucun domaine SCHREIB_BEREICHE : droit serveur kraftstoff_lexoffice_tor supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104 (authorize kraftstoff.bearbeiten ou sonder.vollzugriff) ; dernière définition supabase/migrations/20261208033000_kraftstoff_lexoffice_streng.sql:175 (v_id := kraftstoff_lexoffice_tor l.184)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/kraftstoff/lexofficeStatus.js:188"
+      ]
+    },
+    {
+      "id": "kraftstoff.lexofficeVorschauSenden",
+      "titel_de": "Freigabe bestätigen (Vorschau)",
+      "definition": "src/modules/kraftstoff/lexofficeVorschau1214.js:145",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_lexoffice_vorschau_senden (table kraftstoff_lexoffice_belege)",
+          "fundstelle": "src/modules/kraftstoff/lexofficeVorschau1214.js:147"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "komponente": "LexofficeStatus sous la clé Vorschau (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:141)",
+        "knopf_de": "Freigabe bestätigen"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "aucun domaine SCHREIB_BEREICHE : droit serveur kraftstoff_lexoffice_tor supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104 (authorize kraftstoff.bearbeiten ou sonder.vollzugriff) ; dernière définition supabase/migrations/20261214161000_hotfix_lexoffice_vorschau.sql:121 (kraftstoff_lexoffice_tor l.146)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/kraftstoff/lexofficeVorschau1214.js:147"
+      ]
+    },
+    {
+      "id": "kraftstoff.lexofficeErneutFreigeben",
+      "titel_de": "Erneute Freigabe bestätigen",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:202",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_lexoffice_erneut_freigeben (table kraftstoff_lexoffice_belege)",
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:204"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:142)",
+        "knopf_de": "Erneute Freigabe bestätigen"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "aucun domaine SCHREIB_BEREICHE : droit serveur kraftstoff_lexoffice_tor supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104 (authorize kraftstoff.bearbeiten ou sonder.vollzugriff) ; dernière définition supabase/migrations/20261201005150_kraftstoff_lexoffice_uebernahme.sql:195 (l.204)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/kraftstoff/lexofficeStatus.js:204"
+      ]
+    },
+    {
+      "id": "kraftstoff.lexofficeBearbeiten",
+      "titel_de": "Korrektur speichern (Lexoffice)",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:218",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_lexoffice_bearbeiten (table kraftstoff_lexoffice_belege)",
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:220"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:143)",
+        "knopf_de": "Korrektur speichern"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "aucun domaine SCHREIB_BEREICHE : droit serveur kraftstoff_lexoffice_tor supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104 (authorize kraftstoff.bearbeiten ou sonder.vollzugriff) ; dernière définition supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:117 (l.126)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/kraftstoff/lexofficeStatus.js:220"
+      ]
+    },
+    {
+      "id": "kraftstoff.lexofficeDochSenden",
+      "titel_de": "Doch senden bestätigen",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:494",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_lexoffice_doch_senden (via schonDaRpc) (table kraftstoff_lexoffice_belege)",
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:489"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
+        "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:140)",
+        "knopf_de": "Doch senden bestätigen"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "aucun domaine SCHREIB_BEREICHE : droit serveur kraftstoff_lexoffice_tor supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104 (authorize kraftstoff.bearbeiten ou sonder.vollzugriff) ; dernière définition supabase/migrations/20261208033000_kraftstoff_lexoffice_streng.sql:76 (l.84)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/kraftstoff/lexofficeStatus.js:489"
+      ]
+    },
+    {
+      "id": "kraftstoff.lexofficeErledigt",
+      "titel_de": "Als erledigt markieren",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:507",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_lexoffice_erledigt (via schonDaRpc) (table kraftstoff_lexoffice_belege)",
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:489"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LexofficeStatus.jsx:199",
+        "komponente": "LexofficeStatus (appel src/modules/kraftstoff/components/LexofficeStatus.jsx:158)",
+        "knopf_de": "Als erledigt markieren"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "kraftstoff",
+      "recht": "aucun domaine SCHREIB_BEREICHE : droit serveur kraftstoff_lexoffice_tor supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104 (authorize kraftstoff.bearbeiten ou sonder.vollzugriff) ; dernière définition supabase/migrations/20261208032000_kraftstoff_lexoffice_schon_da.sql:228 (l.236)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/kraftstoff/lexofficeStatus.js:489"
+      ]
+    },
+    {
+      "id": "kraftstoff.lexofficeAbgleichen",
+      "titel_de": "Mit Lexoffice abgleichen",
+      "definition": "src/modules/kraftstoff/lexofficeStatus.js:520",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "kraftstoff_lexoffice_abgleichen (lance la comparaison à blanc ; résultat abgleich_am écrit par la fonction de bord)",
+          "fundstelle": "src/modules/kraftstoff/lexofficeStatus.js:522"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LexofficeAbgleich.jsx:58",
+        "komponente": "LexofficeAbgleich (appel src/modules/kraftstoff/components/LexofficeAbgleich.jsx:33)",
+        "knopf_de": "Mit Lexoffice abgleichen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.lexofficeErledigt / kraftstoff.lexofficeDochSenden — sur un Beleg « bereits in Lexoffice »"
+      ],
+      "profil": "kraftstoff",
+      "recht": "RPC supabase/migrations/20261208032000_kraftstoff_lexoffice_schon_da.sql:279 (authorize kraftstoff.bearbeiten ou sonder.vollzugriff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/kraftstoff/lexofficeStatus.js:522"
+      ],
+      "zweifel": "« Es wird nichts gesendet » : la RPC déclenche une comparaison ; je la range en écriture (elle pose un Abgleich), à confirmer."
+    },
+    {
+      "id": "kraftstoff.lexofficeSchluesselSetzen",
+      "titel_de": "Lexoffice-Schlüssel speichern",
+      "definition": "src/modules/kraftstoff/lexofficeSchluessel.js:54",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "lexoffice_schluessel_setzen (Vault)",
+          "fundstelle": "src/modules/kraftstoff/lexofficeSchluessel.js:48"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LexofficeSchluessel.jsx:74",
+        "komponente": "LexofficeSchluessel (appel src/modules/kraftstoff/components/LexofficeSchluessel.jsx:38)",
+        "knopf_de": "Speichern"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.lexofficeSchluesselLoeschen (src/modules/kraftstoff/components/LexofficeSchluessel.jsx:76)"
+      ],
+      "profil": "chefin",
+      "recht": "RPC lexoffice_schluessel_tor supabase/migrations/20261202000700_lexoffice_schluessel_app.sql:58 (authorize sonder.vollzugriff : Geschäftsführung ou Administrator)",
+      "peutAussi": [
+        "master"
+      ],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/kraftstoff/lexofficeSchluessel.js:48"
+      ],
+      "zweifel": "Hors SCHREIB_BEREICHE ; profil déduit de sonder.vollzugriff (message « nur Geschäftsführung oder Administrator »)."
+    },
+    {
+      "id": "kraftstoff.lexofficeSchluesselLoeschen",
+      "titel_de": "Schlüssel entfernen",
+      "definition": "src/modules/kraftstoff/lexofficeSchluessel.js:55",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "lexoffice_schluessel_loeschen (Vault)",
+          "fundstelle": "src/modules/kraftstoff/lexofficeSchluessel.js:48"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LexofficeSchluessel.jsx:82",
+        "komponente": "LexofficeSchluessel (ouvert par « Schlüssel entfernen » l.76, appel src/modules/kraftstoff/components/LexofficeSchluessel.jsx:50)",
+        "knopf_de": "Entfernen"
+      },
+      "ausloeser": "klick",
+      "folgende": [],
+      "profil": "chefin",
+      "recht": "RPC lexoffice_schluessel_tor supabase/migrations/20261202000700_lexoffice_schluessel_app.sql:58 (authorize sonder.vollzugriff : Geschäftsführung ou Administrator)",
+      "peutAussi": [
+        "master"
+      ],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/kraftstoff/lexofficeSchluessel.js:48"
+      ]
+    },
+    {
+      "id": "kraftstoff.geldEinspruchSetzen",
+      "titel_de": "Einspruch / Einspruch aufheben",
+      "definition": "src/modules/kraftstoff/geldAutopilot1214.js:64",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "geld_lexoffice_einspruch_setzen (table geld_lexoffice_einspruch)",
+          "fundstelle": "src/modules/kraftstoff/geldAutopilot1214.js:67"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/GeldAutopilotKarte.jsx:73",
+        "komponente": "GeldAutopilotKarte (appel src/modules/kraftstoff/components/GeldAutopilotKarte.jsx:30)",
+        "knopf_de": "Einspruch"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.lexofficeFreigeben — « die Freigabe bleibt von Hand »"
+      ],
+      "profil": "kraftstoff",
+      "recht": "RPC supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:419 (kraftstoff_lexoffice_tor : Kraftstoff-Manager / Leitung)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "trace serveur Einspruch",
+          "an": [],
+          "fundstelle": "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:443"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/geldAutopilot1214.js:67"
+      ]
+    },
+    {
+      "id": "kraftstoff.geldAutopilotVormerken",
+      "titel_de": "Geld-Autopilot (Vormerken / Erledigt)",
+      "definition": "src/modules/kraftstoff/geldAutopilotLauf1214.js:27",
+      "schreibt": [
+        {
+          "art": "rpc",
+          "ziel": "geld_autopilot_vormerken",
+          "fundstelle": "src/modules/kraftstoff/geldAutopilotLauf1214.js:37"
+        },
+        {
+          "art": "rpc",
+          "ziel": "geld_autopilot_erledigt",
+          "fundstelle": "src/modules/kraftstoff/geldAutopilotLauf1214.js:46"
+        },
+        {
+          "art": "geste",
+          "ziel": "kraftstoff.wocheArchivieren (art woche_archiviert)",
+          "fundstelle": "src/modules/kraftstoff/components/KraftstoffDossier.jsx:128"
+        },
+        {
+          "art": "geste",
+          "ziel": "lnManagementRepository.tankbelegZuordnungFreigeben (hors module, art zuordnung_tankbeleg)",
+          "fundstelle": "src/modules/kraftstoff/geldAutopilotLauf1214.js:94"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/KraftstoffDossier.jsx:128",
+        "komponente": "useGeldAutopilot (DossierInnen) et geldZuordnungAutopilot (src/modules/kraftstoff/repository.js:199)",
+        "knopf_de": null
+      },
+      "ausloeser": "ereignis:écran ouvert, données lues, niveau geld ≥ 4 (src/modules/kraftstoff/geldAutopilotLauf1214.js:75-80) / fin de belegPruefen (src/modules/kraftstoff/repository.js:199)",
+      "folgende": [
+        "kraftstoff.wocheArchivieren (src/modules/kraftstoff/components/KraftstoffDossier.jsx:128)"
+      ],
+      "profil": "system",
+      "recht": "RPC supabase/migrations/20261214160100_geld_autopilot_lot2.sql:107-108 (geld_autopilot_recht l.85 : kraftstoff.bearbeiten ou sonder.vollzugriff)",
+      "peutAussi": [
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "verlauf",
+          "typ": "trace serveur « Automatisch archiviert »",
+          "an": [],
+          "fundstelle": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:180"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/geldAutopilotLauf1214.js:21"
+      ],
+      "zweifel": "Tourne dans le navigateur d'un profil qui a le droit (kraftstoff ou Leitung) : profil « system » choisi parce que rien n'est cliqué."
+    },
+    {
+      "id": "kraftstoff.belegMahnungenSenden",
+      "titel_de": "Tankbeleg-Mahnungen",
+      "definition": "src/modules/kraftstoff/components/KraftstoffWaechter.jsx:45",
+      "schreibt": [],
+      "ecran": {
+        "datei": "src/legacy/App.jsx:5564",
+        "komponente": "KraftstoffWaechter (monté par l'App, aktiv selon src/lib/waechterGate.js:34)",
+        "knopf_de": null
+      },
+      "ausloeser": "ereignis:lecture du Leitstand avec des Belege manquants (src/modules/kraftstoff/components/KraftstoffWaechter.jsx:53)",
+      "folgende": [
+        "kraftstoff.belegEinreichen — le MA est relancé (cloche ks-beleg-mahnung)"
+      ],
+      "frist": "src/modules/kraftstoff/logic.js:829 (étages 3 / 7 / 14 jours)",
+      "profil": "system",
+      "recht": "src/lib/roles.js:1748 (meldungen = tous les profils) ; la cloche se tait si le serveur mène la famille (src/modules/kraftstoff/components/KraftstoffWaechter.jsx:74)",
+      "peutAussi": [
+        "kraftstoff",
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "tankbeleg_mahnung",
+          "an": [
+            "ma",
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/components/KraftstoffWaechter.jsx:77"
+        },
+        {
+          "art": "raeumen",
+          "typ": "ks-beleg-mahnung:* hors soll",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/components/KraftstoffWaechter.jsx:80"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/components/KraftstoffWaechter.jsx:77",
+        "src/modules/kraftstoff/components/KraftstoffWaechter.jsx:80"
+      ],
+      "zweifel": "Aucune écriture métier : seulement des cloches (src/modules/kraftstoff/logic.js:936 au MA, src/modules/kraftstoff/logic.js:947 au Kraftstoff)."
+    },
+    {
+      "id": "kraftstoff.verbrauchAlarmSenden",
+      "titel_de": "Kraftstoff über der Wochenschätzung",
+      "definition": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:224",
+      "schreibt": [],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:144",
+        "komponente": "VerbrauchAlarm",
+        "knopf_de": null
+      },
+      "ausloeser": "ereignis:semaines estimées lues au Leitstand (src/modules/kraftstoff/components/VerbrauchWoche.jsx:246)",
+      "folgende": [
+        "kraftstoff.wochenBegruendungSpeichern / kraftstoff.ausgabeKlassieren — l'alerte se justifie dans la Wochenprognose"
+      ],
+      "profil": "system",
+      "recht": "src/lib/roles.js:1748 (meldungen) ; tait si kraftstoff:alarm_server (src/modules/kraftstoff/components/VerbrauchWoche.jsx:252)",
+      "peutAussi": [
+        "kraftstoff",
+        "master",
+        "chefin"
+      ],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "kraftstoff_ueber_schaetzung",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:255"
+        },
+        {
+          "art": "raeumen",
+          "typ": "préfixe de la semaine",
+          "an": [],
+          "fundstelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:257"
+        }
+      ],
+      "fundstellen": [
+        "src/modules/kraftstoff/components/VerbrauchWoche.jsx:255",
+        "src/modules/kraftstoff/components/VerbrauchWoche.jsx:257"
+      ],
+      "zweifel": "Destinataires KS_SCHAETZ_EMPFAENGER = [kraftstoff] (src/modules/kraftstoff/verbrauchSchaetzung.js:465)."
+    },
+    {
+      "id": "kraftstoff.demoSeeden",
+      "titel_de": "Demo-Daten Kraftstoff",
+      "definition": "src/modules/kraftstoff/repository.js:3209",
+      "schreibt": [
+        {
+          "art": "kv",
+          "ziel": "plan:index, plan:week:*",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3216"
+        },
+        {
+          "art": "kv",
+          "ziel": "file:kfd-demo-* (6 images)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3271"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:fuelreq (jeu complet)",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3372"
+        },
+        {
+          "art": "kv",
+          "ziel": "state:tankbelegzuordnung",
+          "fundstelle": "src/modules/kraftstoff/repository.js:3397"
+        }
+      ],
+      "ecran": {
+        "datei": "src/legacy/App.jsx:1460",
+        "komponente": "App (chargement démo ; aussi src/legacy/App.jsx:2999)",
+        "knopf_de": null
+      },
+      "ausloeser": "start",
+      "folgende": [],
+      "profil": "system",
+      "recht": "mode démo (MEM, sSet sans réseau src/modules/kraftstoff/repository.js:3214)",
+      "peutAussi": [],
+      "signale": [],
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3216",
+        "src/modules/kraftstoff/repository.js:3217",
+        "src/modules/kraftstoff/repository.js:3271",
+        "src/modules/kraftstoff/repository.js:3293",
+        "src/modules/kraftstoff/repository.js:3314",
+        "src/modules/kraftstoff/repository.js:3329",
+        "src/modules/kraftstoff/repository.js:3344",
+        "src/modules/kraftstoff/repository.js:3358",
+        "src/modules/kraftstoff/repository.js:3372",
+        "src/modules/kraftstoff/repository.js:3397"
+      ]
+    },
+    {
+      "id": "kraftstoff.nachfassen",
+      "titel_de": "Nachfassen",
+      "definition": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:654",
+      "schreibt": [
+        {
+          "art": "geste",
+          "ziel": "nachfassenRepository.nachfassen (module audit, domaine nachfassen)",
+          "fundstelle": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:658"
+        }
+      ],
+      "ecran": {
+        "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:502",
+        "komponente": "AnfrageKarte (onNachfassen, src/modules/kraftstoff/components/LeitstandAnfragen.jsx:857)",
+        "knopf_de": "Nachfassen"
+      },
+      "ausloeser": "klick",
+      "folgende": [
+        "kraftstoff.annehmen / kraftstoff.ablehnen — relance du décideur (nachfassGlockeLaeuten src/modules/kraftstoff/components/LeitstandAnfragen.jsx:660)"
+      ],
+      "profil": "qm",
+      "recht": "src/lib/roles.js:1608 (nachfassen = master, chefin, qm) ; bouton seulement si darfNachfassen && !darfEntscheiden (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:857)",
+      "peutAussi": [],
+      "signale": [
+        {
+          "art": "glocke",
+          "typ": "nachfassen (nachfassGlockeLaeuten, non lu)",
+          "an": [
+            "kraftstoff"
+          ],
+          "fundstelle": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:660"
+        }
+      ],
+      "fundstellen": [],
+      "zweifel": "Écriture dans un autre module (audit/nachfassenRepository, non dans le grep kraftstoff) ; master/chefin décident et ne voient donc pas le bouton."
+    }
+  ],
+  "ablaeufe": [
+    {
+      "id": "kraftstoff.ablauf.maAnfrage",
+      "titre_de": "Kraftstoff anfragen (Mitarbeiter)",
+      "profil": "mitarbeiter",
+      "schritte": [
+        {
+          "geste": "kraftstoff.einreichen",
+          "profil": "mitarbeiter",
+          "ecran": "KraftstoffAnfrage",
+          "teile": [
+            [
+              "kraftstoff.einreichen"
+            ],
+            [
+              "kraftstoff.notfallEinreichen"
+            ],
+            [
+              "kraftstoff.tuevAbweisen"
+            ]
+          ]
+        },
+        {
+          "geste": "kraftstoff.kraftstoffKorrektur.anfrageKorrigieren",
+          "profil": "mitarbeiter",
+          "ecran": "KraftstoffAnfrage / TankMaAktionen",
+          "teile": [
+            [
+              "kraftstoff.kraftstoffKorrektur.anfrageKorrigieren"
+            ],
+            [
+              "kraftstoff.maNachtraeglich.anfrageKorrigieren"
+            ],
+            [
+              "kraftstoff.anfrageZurueckziehen"
+            ]
+          ]
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.leitstandEntscheidung",
+        "kraftstoff.ablauf.nachfassen"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablauf.nachfassen",
+      "titre_de": "Offene Anfrage nachfassen (QM)",
+      "profil": "qm",
+      "schritte": [
+        {
+          "geste": "kraftstoff.nachfassen",
+          "profil": "qm",
+          "ecran": "LeitstandAnfragen"
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.leitstandEntscheidung"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablauf.leitstandEntscheidung",
+      "titre_de": "Anfrage entscheiden (Leitstand)",
+      "profil": "kraftstoff",
+      "schritte": [
+        {
+          "geste": "kraftstoff.annehmen",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandAnfragen",
+          "teile": [
+            [
+              "kraftstoff.annehmen"
+            ],
+            [
+              "kraftstoff.ablehnen",
+              "kraftstoff.anfrageWiederOeffnen"
+            ]
+          ]
+        },
+        {
+          "geste": "kraftstoff.freigabeKorrigieren",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandAnfragen"
+        },
+        {
+          "geste": "kraftstoff.aufrechnungFreischalten",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandBelege"
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.maBeleg"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablauf.maBeleg",
+      "titre_de": "Tankbeleg einreichen (Mitarbeiter)",
+      "profil": "mitarbeiter",
+      "schritte": [
+        {
+          "geste": "kraftstoff.belegEinreichen",
+          "profil": "mitarbeiter",
+          "ecran": "MeineAnfragen · BelegUpload"
+        },
+        {
+          "geste": "kraftstoff.belegErgaenzen",
+          "profil": "mitarbeiter",
+          "ecran": "MeineAnfragen",
+          "teile": [
+            [
+              "kraftstoff.belegErgaenzen"
+            ],
+            [
+              "kraftstoff.belegTeilHinzufuegen"
+            ],
+            [
+              "kraftstoff.chatSendenMa"
+            ],
+            [
+              "kraftstoff.belegVerlustMelden"
+            ]
+          ]
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.leitstandBelegverfolgung",
+        "kraftstoff.ablauf.leitstandPruefung"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablauf.leitstandBelegverfolgung",
+      "titre_de": "Fehlenden Tankbeleg verfolgen (Leitstand)",
+      "profil": "kraftstoff",
+      "schritte": [
+        {
+          "geste": "kraftstoff.erinnern",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandBelege",
+          "frist": "src/modules/kraftstoff/logic.js:829 (Mahnungen automatiques à 3 / 7 / 14 jours, en parallèle)"
+        },
+        {
+          "geste": "kraftstoff.chatSenden",
+          "profil": "kraftstoff",
+          "ecran": "TransaktionsChat",
+          "teile": [
+            [
+              "kraftstoff.chatSenden"
+            ],
+            [
+              "kraftstoff.chatZuruecknehmen"
+            ]
+          ],
+          "frist": "src/modules/kraftstoff/repository.js:2664 (retrait en 30 minutes)"
+        },
+        {
+          "geste": "kraftstoff.belegStellvertretend",
+          "profil": "kraftstoff",
+          "ecran": "BelegStellvertretend",
+          "teile": [
+            [
+              "kraftstoff.belegStellvertretend",
+              "kraftstoff.doppelVersuchVorab",
+              "kraftstoff.belegEinreichen"
+            ],
+            [
+              "kraftstoff.belegStellvertretend",
+              "kraftstoff.ersetzenMitBetrag"
+            ],
+            [
+              "kraftstoff.belegStellvertretend",
+              "kraftstoff.belegStellvertretendAnwenden"
+            ]
+          ]
+        },
+        {
+          "geste": "kraftstoff.belegverlustErfassen",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandBelege",
+          "teile": [
+            [
+              "kraftstoff.belegverlustErfassen"
+            ],
+            [
+              "kraftstoff.belegverlustZuruecknehmen"
+            ]
+          ]
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.maBeleg",
+        "kraftstoff.ablauf.rueckforderung"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablauf.leitstandPruefung",
+      "titre_de": "Tankbeleg prüfen (Leitstand)",
+      "profil": "kraftstoff",
+      "schritte": [
+        {
+          "geste": "kraftstoff.belegPruefen",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandBelege · BelegPruefung",
+          "teile": [
+            [
+              "kraftstoff.belegPruefen"
+            ],
+            [
+              "kraftstoff.belegAblehnen"
+            ],
+            [
+              "kraftstoff.belegTeilAnnehmen"
+            ],
+            [
+              "kraftstoff.belegTeilPruefen",
+              "kraftstoff.belegTeilAblehnen",
+              "kraftstoff.belegAbschliessen"
+            ]
+          ]
+        },
+        {
+          "geste": "kraftstoff.doppelbelegFreigeben",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandDoppelbelege",
+          "teile": [
+            [
+              "kraftstoff.doppelbelegFreigeben"
+            ],
+            [
+              "kraftstoff.doppelVersuchVerwerfen"
+            ]
+          ]
+        },
+        {
+          "geste": "kraftstoff.pruefungWiederOeffnen",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandBelege"
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.maBeleg",
+        "kraftstoff.ablauf.rueckforderung",
+        "kraftstoff.ablauf.lexoffice"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablauf.rueckforderung",
+      "titre_de": "Rückforderung und Konto (Leitstand)",
+      "profil": "kraftstoff",
+      "schritte": [
+        {
+          "geste": "kraftstoff.rueckzahlungAnfordern",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandRueckzahlungen"
+        },
+        {
+          "geste": "kraftstoff.rueckzahlungErledigen",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandRueckzahlungen",
+          "teile": [
+            [
+              "kraftstoff.rueckzahlungErledigen"
+            ],
+            [
+              "kraftstoff.vorschussFehlend",
+              "kraftstoff.rueckzahlungErledigen"
+            ],
+            [
+              "kraftstoff.rueckzahlungAusnahmeGewaehren"
+            ]
+          ]
+        },
+        {
+          "geste": "kraftstoff.rueckzahlungWiederOeffnen",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandRueckzahlungen / LeitstandBelege",
+          "teile": [
+            [
+              "kraftstoff.rueckzahlungWiederOeffnen"
+            ],
+            [
+              "kraftstoff.bewegungStornieren"
+            ],
+            [
+              "kraftstoff.rueckzahlungAusnahmeZuruecknehmen"
+            ]
+          ]
+        },
+        {
+          "geste": "kraftstoff.lohnabzugVorschlagen",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandBelege"
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.lohnabzug"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablauf.lohnabzug",
+      "titre_de": "Lohnabzug entscheiden (Lohnbuchhaltung, écran de paie non lu)",
+      "profil": "lohn",
+      "schritte": [
+        {
+          "geste": "kraftstoff.lohnabzugBestaetigen",
+          "profil": "lohn",
+          "ecran": "écran de paie (non lu)",
+          "teile": [
+            [
+              "kraftstoff.lohnabzugBestaetigen"
+            ],
+            [
+              "kraftstoff.lohnabzugAblehnen"
+            ]
+          ]
+        },
+        {
+          "geste": "kraftstoff.lohnabzugStornieren",
+          "profil": "lohn",
+          "ecran": "écran de paie (non lu)"
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "kraftstoff.ablauf.postfachTankbeleg",
+      "titre_de": "Tankbeleg im Baustellen-Postfach (LN-Management)",
+      "profil": "lnb",
+      "schritte": [
+        {
+          "geste": "kraftstoff.tankbelegDirektAnlegen",
+          "profil": "lnb",
+          "ecran": "BaustellenPostfach"
+        },
+        {
+          "geste": "kraftstoff.tankbelegDirektLoeschen",
+          "profil": "lnb",
+          "ecran": "BaustellenPostfach"
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.papierkorb",
+        "kraftstoff.ablauf.leitstandPruefung"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablauf.papierkorb",
+      "titre_de": "Tankbeleg aus dem Papierkorb (Leitstand)",
+      "profil": "kraftstoff",
+      "schritte": [
+        {
+          "geste": "kraftstoff.tankbelegWiederherstellen",
+          "profil": "kraftstoff",
+          "ecran": "LeitstandBelege"
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.leitstandPruefung"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablauf.lexoffice",
+      "titre_de": "Tankbeleg an Lexoffice (Leitstand)",
+      "profil": "kraftstoff",
+      "schritte": [
+        {
+          "geste": "kraftstoff.lexofficeAbgleichen",
+          "profil": "kraftstoff",
+          "ecran": "LexofficeAbgleich"
+        },
+        {
+          "geste": "kraftstoff.lexofficeFreigeben",
+          "profil": "kraftstoff",
+          "ecran": "LexofficeStatus",
+          "teile": [
+            [
+              "kraftstoff.lexofficeFreigeben"
+            ],
+            [
+              "kraftstoff.lexofficeVorschauSenden"
+            ],
+            [
+              "kraftstoff.lexofficeDochSenden"
+            ],
+            [
+              "kraftstoff.lexofficeErledigt"
+            ],
+            [
+              "kraftstoff.geldEinspruchSetzen"
+            ]
+          ]
+        },
+        {
+          "geste": "kraftstoff.lexofficeErneutFreigeben",
+          "profil": "kraftstoff",
+          "ecran": "LexofficeStatus",
+          "teile": [
+            [
+              "kraftstoff.lexofficeErneutFreigeben"
+            ],
+            [
+              "kraftstoff.lexofficeBearbeiten"
+            ]
+          ]
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "kraftstoff.ablauf.lexofficeSchluessel",
+      "titre_de": "Lexoffice-Schlüssel verwalten (Leitung)",
+      "profil": "chefin",
+      "schritte": [
+        {
+          "geste": "kraftstoff.lexofficeSchluesselSetzen",
+          "profil": "chefin",
+          "ecran": "LexofficeSchluessel",
+          "teile": [
+            [
+              "kraftstoff.lexofficeSchluesselSetzen"
+            ],
+            [
+              "kraftstoff.lexofficeSchluesselLoeschen"
+            ]
+          ]
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.lexoffice"
+      ]
+    },
+    {
+      "id": "kraftstoff.ablauf.einstellungen",
+      "titre_de": "Einstellungen und Wochenbuch (Kraftstoff)",
+      "profil": "kraftstoff",
+      "schritte": [
+        {
+          "geste": "kraftstoff.verbrauchRegelnSpeichern",
+          "profil": "kraftstoff",
+          "ecran": "KraftstoffEinstellungen"
+        },
+        {
+          "geste": "kraftstoff.wegToleranzSpeichern",
+          "profil": "kraftstoff",
+          "ecran": "WegToleranzEinstellung"
+        },
+        {
+          "geste": "kraftstoff.wochenBegruendungSpeichern",
+          "profil": "kraftstoff",
+          "ecran": "Wochenprognose",
+          "teile": [
+            [
+              "kraftstoff.wochenBegruendungSpeichern"
+            ],
+            [
+              "kraftstoff.ausgabeKlassieren"
+            ]
+          ]
+        },
+        {
+          "geste": "kraftstoff.wocheArchivieren",
+          "profil": "kraftstoff",
+          "ecran": "KraftstoffDossier"
+        }
+      ],
+      "weiter": []
+    },
+    {
+      "id": "kraftstoff.ablauf.system",
+      "titre_de": "Automatische Abläufe (System)",
+      "profil": "system",
+      "schritte": [
+        {
+          "geste": "kraftstoff.demoSeeden",
+          "profil": "system",
+          "ecran": "App (Demo)"
+        },
+        {
+          "geste": "kraftstoff.belegMahnungenSenden",
+          "profil": "system",
+          "ecran": "KraftstoffWaechter",
+          "frist": "src/modules/kraftstoff/logic.js:829 (3 / 7 / 14 jours)"
+        },
+        {
+          "geste": "kraftstoff.verbrauchAlarmSenden",
+          "profil": "system",
+          "ecran": "VerbrauchAlarm"
+        },
+        {
+          "geste": "kraftstoff.geldAutopilotVormerken",
+          "profil": "system",
+          "ecran": "KraftstoffDossier / belegPruefen"
+        }
+      ],
+      "weiter": [
+        "kraftstoff.ablauf.maBeleg",
+        "kraftstoff.ablauf.einstellungen"
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:121"
+      ],
+      "raison": "Abonnement au bus d'écritures (aufSchreiben) qui vide le cache de lecture fuelreqLesung — pas une écriture métier."
+    },
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3725"
+      ],
+      "raison": "RPC de LECTURE kraftstoff_beleg_doppel_vorpruefen (doppelServerBefund, src/modules/kraftstoff/doppelServer.js:45) dans doppelTor : contrôle doublon, n'écrit rien."
+    },
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/repository.js:3873"
+      ],
+      "raison": "RPC de LECTURE kraftstoff_anfrage_nummern_lesen (numéros KA-<n>), « Lecture seule, jamais d'écriture » (src/modules/kraftstoff/repository.js:3866)."
+    },
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/geldAutopilot1214.js:58"
+      ],
+      "raison": "RPC de LECTURE geld_autopilot_heute (carte du Geld-Autopilot)."
+    },
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/schreibZeile.js:70",
+        "src/modules/kraftstoff/schreibZeile.js:73",
+        "src/modules/kraftstoff/schreibZeile.js:74",
+        "src/modules/kraftstoff/schreibZeile.js:79"
+      ],
+      "raison": "Branchement de la porte d'écriture par ligne (zeilenTuerSetzen, interrupteur schreib_zeile.<d>) : infrastructure de stockage, aucun geste propre."
+    },
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/lexofficeStatus.js:259",
+        "src/modules/kraftstoff/lexofficeStatus.js:394"
+      ],
+      "raison": "Set.delete locaux : désabonnement des cartes Lexoffice et des observateurs d'envoi."
+    },
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/ksAuswertung.js:19",
+        "src/modules/kraftstoff/offlineWartend.js:26"
+      ],
+      "raison": "Set.delete de désabonnement d'écouteurs (useSyncExternalStore)."
+    },
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/offlineWartend.js:44"
+      ],
+      "raison": "Map.delete locale de la file « hors ligne » (WARTEND) : affichage, pas d'écriture serveur."
+    },
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/logic.js:1264"
+      ],
+      "raison": "Map.delete locale dans le calcul pur wocheDynamisch."
+    },
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:444"
+      ],
+      "raison": "Set.delete local (tuevGemeldet) : l'écran réessaiera le signalement TÜV après un échec."
+    },
+    {
+      "fundstellen": [
+        "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:555",
+        "src/modules/kraftstoff/components/LeitstandBelege.jsx:470",
+        "src/modules/kraftstoff/components/MeineAnfragen.jsx:216"
+      ],
+      "raison": "Set.delete d'état React (filtres, cases cochées, Schichten servies) : préférence d'affichage."
+    }
+  ],
+  "zweifel": [
+    "Deux méthodes de repository données « sans écriture » par l'AST écrivent en réalité : rueckzahlungAusnahmeZuruecknehmen (flèche vers ausnahmeZuruecknehmen.js:24) et belegAbschliessen (relais vers kv.belegPruefen, repository.js:4236).",
+    "Profil des gestes Postfach (tankbelegDirektAnlegen / Loeschen) tranché « lnb » : l'écran admet aussi teamleiter et kraftstoff (BaustellenPostfach.jsx:87), le domaine dateien encore plus large (roles.js:1338).",
+    "Plusieurs portes ne demandent aucun droit dans le magasin et ne tiennent que par torWache + serveur : erinnern (repository.js:2539), chatSenden (2599), lohnabzugBestaetigen / Ablehnen (2007 / 2096) ; et entscheidungsRechtFehler laisse passer tout appel SANS rôle (repository.js:265).",
+    "Écritures hors torWache : ersetzenMitBetrag (sSeriell, repository.js:3575), doppelVersuchVorab (4265), et belegStellvertretend.js (saveFile + RPC + logEreignis) avant les portes ; l'aktion « entfernen » stellvertretend n'a aucun écran appelant.",
+    "Droits doubles ou divergents : lohnabzugStornieren (garde lohn_abzuege, porte abschluss), belegverlustErfassen / vorschussFehlend / doppelbeleg (sonder.fehlendes_geld_buchen = kraftstoff + master, sans chefin), Lexoffice (hors SCHREIB_BEREICHE, droit seulement serveur kraftstoff.bearbeiten).",
+    "Les RPC du Leitstand (anfrage_annehmen, anfrage_ablehnen, tankbeleg_pruefen, aufrechnung_freischalten) n'ont qu'UNE définition (20260717200002_p3_kraftstoff_rpcs.sql) et ne partent qu'en double écriture (dualSchreiben) ; en mode KV elles ne sont jamais appelées.",
+    "chatSenden est un seul geste de repository pour deux profils : séparé en kraftstoff.chatSenden (Leitstand) et kraftstoff.chatSendenMa (id ajouté, relais hooks.js:59).",
+    "lexofficeAbgleichen rangé comme écriture (lance une comparaison serveur qui pose abgleich_am) alors que le texte dit « Es wird nichts gesendet ».",
+    "Les cloches système (KraftstoffWaechter, VerbrauchAlarm, Geld-Autopilot) tournent dans le navigateur d'un profil connecté : profil « system » par convention, à confirmer."
+  ],
+  "decompte": {
+    "mitarbeiter": 11,
+    "kraftstoff": 45,
+    "lohn": 3,
+    "lnb": 2,
+    "chefin": 2,
+    "system": 4,
+    "qm": 1
+  }
+}
