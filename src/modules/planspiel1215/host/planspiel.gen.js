@@ -16199,16 +16199,21 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     const z = PL.kat()[ZEILE], name = PL.klar(String(z.e || "").replace(/^[^\p{L}\p{N}„(]+/u, "")), lohn = (z.v || [])[0] === "lohn" || z.d === "lohn" || /lohn/i.test(z.m || ""), art = ART_WORT[z.art] || ["Zeile", ""], ber = M.BEREICHE[z.d] || z.d, kn = PL.kanalVon(z), dom = DOM_VON[z.d], st = dom && !lohn ? M.domStand(dom) : null;
     const wer = (z.v || []).map((p) => (p === "cockpit" ? "chefin" : p)).filter((p, n, l) => l.indexOf(p) === n && PL.ORT.has(`prof.${p}`));
     const stufe = lohn ? "Lohn: immer Stufe 1, bleibt bei dir" : z.eig ? "Zeile der Inhaberin: bleibt immer bei dir" : z.art !== "aktion" ? "" : st ? `Bereich „${st.name}“ · Stufe ${st.stufe} · ${({ allein: "der Zwilling macht es selbst", ja: "der Zwilling wartet auf dein Ja", vorschlag: "der Zwilling schlägt nur vor", aus: "Autopilot aus: wie heute" })[st.art] || "entscheidet die App"}` : "Dieser Bereich läuft nicht automatisch";
+    // dans l'app (REPRISE 16.12., Chefin) : « Wie selbstständig bei dieser Zeile », le geste autonomie de l'app (O5) ; hors app : rien
+    const PA = window.PL_APP, ZO5 = !!(PA && typeof PA.einstellenMontieren === "function" && typeof PA.einstellenZusatz === "function" && z.id && PA.einstellenZusatz(`kat.${z.id}`, { lohn }).length);
     wurzel.hidden = false;
     wurzel.innerHTML = `<header class="pl-blatt-k"><div class="pl-blatt-t"><span class="pl-fam">Zeile im Katalog · ${esc(ber)}</span><h2>${esc(name)}</h2></div>${lohn ? pille("Lohn · nur sichtbar", "grau") : pille(art[0], art[1])}<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button></header>
 <div class="pl-blatt-i" tabindex="0"><p class="pl-satz">${esc(z.art === "aktion" ? "Eine Aktion der App: jemand führt sie aus, oder der Zwilling, wenn du es erlaubst." : z.art === "entscheidung" ? "Eine Entscheidung: sie wartet im Entscheidungsfeld des Profils, das sie treffen darf." : "Eine Meldung: sie sagt dem Profil, was passiert ist.")}</p>
 ${lohn ? `<p class="pl-schutz">${ic("schloss", 16)} Lohn bleibt außen: nur sichtbar. Der Zwilling spielt diese Zeile nie durch und führt sie nie aus.</p>` : ""}
 ${dl([["Fenster der App", PL.klar(z.b)], ["Kommt über", kn.name], ["Ausgelöst durch", PL.klar(z.a)], ["Heute zuständig", PL.klar(String(z.h || "").replace(/\b([a-z_]+)\b/g, (w) => (PL.A.profilName(w) ? PL.pname(w) : w)))], ["Selbstständigkeit", stufe]])}
+${ZO5 ? `<div class="pl-o5" data-anker="planspiel-1215.einstellen"></div>` : ""}
 ${wer.length ? `<h4 class="pl-h4">Wer es bekommt</h4><div class="pl-liste">${wer.map((p) => zeile(`prof.${p}`, p === wer[0] ? "zuerst" : "auch")).join("")}</div>` : ""}
 <div class="pl-liste">${knopf("Haus dieser Zeile zeigen", { haus: `kat:${ZEILE}` }, "pl-z breit")}${st && !lohn && z.art === "aktion" ? knopf("Selbstständigkeit einstellen", { geh: "org.haende", reiter: "stellen" }, "pl-z breit") : ""}</div>
 <p class="pl-hinweis">Eine von ${PL.kat().length} Zeilen des Katalogs: die eine Verteiltabelle der App.</p>
 ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)], ["Modul", z.m], ["Zeile", z.id]])}</div>`;
     if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
+    if (ZO5) PA.einstellenMontieren(wurzel.querySelector(".pl-o5"), { id: `kat.${z.id}`, name, einstellungen: [], lohn });
+    else if (PA && typeof PA.einstellenMontieren === "function") PA.einstellenMontieren(null);
   }
   function malen() { zeichnen(); PL.ruf("stand"); }
   function zeichnen() {
@@ -16216,8 +16221,10 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
     let i = PL.info(ID); if (!i) { ID = null; return zeichnen(); }
     let o = PL.ORT.get(ID), nSt = o && !i.lohn ? stListe(ID).length : 0, zk = i.lohn ? "grau" : Z_KLASSE[i.zustand] || ""; let zw = i.lohn ? "Lohn · nur sichtbar" : o && o.typ === "bahnhof" ? (M.ketteJetzt().engpass === o.n ? "hier hakt es" : A.glied(o.n).gemessen ? "läuft" : "nicht gemessen") : i.zustand ? PL.ZUSTAND_WORT[i.zustand] : "";
     const scroll = wurzel.querySelector(".pl-blatt-i"), st = scroll ? scroll.scrollTop : 0, gleich = GEMERKT === `${ID}|${REITER}`; GEMERKT = `${ID}|${REITER}`;
-    const O5 = REITER === "stellen" && window.PL_APP && typeof window.PL_APP.einstellenMontieren === "function" && !PL.info(ID).lohn && PL.ORT.has(ID);   // dans l'app : l'onglet « Einstellen » = le composant O5 (gestes existants)
-    let inhalt = O5 ? `<div class="pl-o5" data-anker="planspiel-1215.einstellen"></div>` : REITER === "stellen" ? stellen(ID) : null;
+    // dans l'app (REPRISE 16.12., Chefin) : un élément hors du dessin (un signal « sig.* ») reçoit aussi O5 quand l'app y ajoute une ligne
+    const ZUS = REITER === "stellen" && !PL.ORT.has(ID) && window.PL_APP && typeof window.PL_APP.einstellenZusatz === "function" ? window.PL_APP.einstellenZusatz(ID) : [];
+    const O5 = REITER === "stellen" && window.PL_APP && typeof window.PL_APP.einstellenMontieren === "function" && !PL.info(ID).lohn && (PL.ORT.has(ID) || ZUS.length > 0);   // dans l'app : l'onglet « Einstellen » = le composant O5 (gestes existants)
+    let inhalt = O5 ? `<div class="pl-o5" data-anker="planspiel-1215.einstellen"></div>${PL.ORT.has(ID) ? "" : stellen(ID)}` : REITER === "stellen" ? stellen(ID) : null;
     const AB = PL.app && PL.app.an() ? PL.app.blatt(ID, REITER) : null;   // dans l'app : uniquement les lecteurs (O7 fiche, O4)
     if (AB) { if (inhalt == null) inhalt = AB.inhalt; i = { ...i, name: AB.name || i.name, kurz: AB.kurz, gruppe: AB.familie || i.gruppe, fakten: [] }; zw = AB.pille || ""; zk = AB.lohn ? "grau" : ""; }
     else if (inhalt == null) inhalt = REITER === "was" ? wasIst(ID, i) : REITER === "passiert" ? passiert(ID, i) : wenn(ID, i);

@@ -14,7 +14,7 @@ import Einstellen from "./einstellen/Einstellen.jsx";
 |---|---|---|
 | `element` | `{ id, name, einstellungen: [ligne…] }` ; une ligne = forme longue de `stadt/einstellungen-*.json` (`key, name, art, einheit, start, min, max, schritt, optionen, regeln, fenster`) ou forme courte de `window.ZS_STELL` (`k, n, art, e, s, min, max, st, opt, reg, fen`). Champ facultatif `heute` = la valeur lue aujourd'hui. | H1 : les lignes du relevé pour cet élément (`stFuer(id)` de la maquette) |
 | `profil` | `"master"`, `"chefin"`, `"teamleiter"`, … (drole) | H1 |
-| `rechte` | `{ sollRegeln, reglerRegeln, selbstDarf, netzLeitung }` — exactement ce que rend `rechteAus(quellen, profil)` (host/quellen.js) | H1 |
+| `rechte` | `{ sollRegeln, reglerRegeln, selbstDarf, autonomieDarf, netzLeitung }` — exactement ce que rend `rechteAus(quellen, profil)` (host/quellen.js) | H1 |
 | `porten` | voir ci-dessous ; tout est facultatif | H1 |
 | `offen` | facultatif : la clé ouverte au départ | H1 |
 
@@ -22,7 +22,7 @@ import Einstellen from "./einstellen/Einstellen.jsx";
 
 | clé | rôle |
 |---|---|
-| `quellen` | les lectures EXISTANTES pour la Probe, par geste : `{ soll: { soll, historie, gemessen }, selbst: { lesen }, fristen: { fristen }, vertretung: { matrix }, netz: { verlauf } }` (voir `gesten/README.md`) |
+| `quellen` | les lectures EXISTANTES pour la Probe, par geste : `{ soll: { soll, historie, gemessen }, selbst: { lesen }, fristen: { fristen }, vertretung: { matrix }, netz: { verlauf }, autonomie: <zwilling_autonomie_lesen> }` (voir `gesten/README.md`) |
 | `jaOptionen` | facultatif, les ports des écrans par geste, passés tels quels à `geste.ja` : `{ soll: { porten }, selbst: { porten }, fristen: { porten }, vertretung: { setzen }, netz: { repo } }`. Absent : chaque geste prend son port d'aujourd'hui (`leitstandPorten()`, `selbstPorten()`, `reglerPorten()`, `vertretungSetzen`, `steuerungRepository`). |
 | `wert(key)` | facultatif : la valeur d'aujourd'hui d'une clé (sinon `ligne.heute`, sinon « nicht gelesen ») |
 | `eingabeAus(key, wert, quellen)` | facultatif : la saisie `{ id, eingabe }` de l'hôte (`host/gestenBruecke.js`) ; elle gagne sur la nôtre (`steuerung.js → eingabeAus`) |
@@ -49,3 +49,7 @@ import Einstellen from "./einstellen/Einstellen.jsx";
   die Geschäftsführung ein. ».
 
 Fichiers : `Einstellen.jsx` (affichage), `steuerung.js` (logique pure), `__tests__/einstellen-1215.test.jsx`.
+
+REPRISE 16.12. (Chefin) : sur la fiche d'un signal (`sig.<regel>`) et d'une ligne du catalogue (`kat.<id>`), l'hôte ajoute la ligne
+« Wie selbstständig bei diesem Signal » (clé `autonomie.<katalogId>`, art `stufe`, 1–5 ; Schloss au-dessus de la Grenze lue et
+pour Stufe 5 ; valeur = `stufe` lue, relue après « Ja » par `porten.wert`). Geste `autonomie` (Geschäftsführung seule).
