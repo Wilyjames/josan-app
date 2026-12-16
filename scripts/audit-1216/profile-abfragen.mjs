@@ -136,3 +136,6 @@ ABFRAGEN.kontrolle_traeger = `select g.profil, p.drole haupt, (g.profil = any(co
    from public.zwilling_profil_traeger g join public.profiles p on p.id = g.konto where g.entfernt_am is null order by 1`;
 ABFRAGEN.kontrolle_gleiches_konto = `select count(distinct g.konto)::int konten from public.zwilling_profil_traeger g join public.profiles p on p.id = g.konto
    where g.entfernt_am is null and g.profil in ('fahrgemeinschaft','fuhrpark','kraftstoff') and p.drole = 'material'`;
+ABFRAGEN.schalter_vorausblick = `select k schluessel, coalesce(rf.value ->> k, '∅') stand
+    from unnest(array['zwilling:q2_konzept_1213','zwilling:alle_sinne_1213','zwilling:katalog_ueberall_1213']) k
+    left join public.app_config rf on rf.key = 'read_from' order by 1`;
