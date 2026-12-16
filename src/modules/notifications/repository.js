@@ -2216,7 +2216,7 @@ const _notificationsRepositoryRoh = {
     if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
-}; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn); import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend });   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
+}; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn); import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh);   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
 // 17.09.2026 — domaine `meldungen` : la cloche appartient a tout le monde,
 // et c'est ecrit une fois pour toutes plutot que suppose par chaque module.
 // Les trois lectures restent libres — on ne refuse a personne de LIRE ses

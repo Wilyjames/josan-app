@@ -581,7 +581,7 @@
     [
      2101,
      2300,
-     "Façade push vers pushBackend. sende façade : nichtAvisMotif, pruefeEmpfaenger, zielFehler (E1 qui-peut-écrire-à-qui), konfigWarten ; en tables : mémo/serveurHatSchon, kvAus → ohneKvMeldung + tabelleSenden seul, sinon tabelleSenden puis kv.sende ; en kv : kv.sende puis dualSchreiben → spiegleNotifTabelle sinon pushSpiegeln (push seulement si FRISCH). sendeAlle idem en lot. l.2219 : signalEinmalAnbringen(_roh, schalterKarteAn) (clé netz:signal_einmal_1204, habille list/markGelesen/bestaetigen/ablehnen) et katalogGlockeAnbringen (clé zwilling:katalog_ueberall_1213, habille sende/sendeAlle). l.2224 mitWache torWache('meldungen'). sammelGlockenPruefen lit state:conf2 pour les cloches groupées."
+     "Façade push vers pushBackend. sende façade : nichtAvisMotif, pruefeEmpfaenger, zielFehler (E1 qui-peut-écrire-à-qui), konfigWarten ; en tables : mémo/serveurHatSchon, kvAus → ohneKvMeldung + tabelleSenden seul, sinon tabelleSenden puis kv.sende ; en kv : kv.sende puis dualSchreiben → spiegleNotifTabelle sinon pushSpiegeln (push seulement si FRISCH). sendeAlle idem en lot. l.2219 : signalEinmalAnbringen(_roh, schalterKarteAn) (clé netz:signal_einmal_1204, habille list/markGelesen/bestaetigen/ablehnen) et katalogGlockeAnbringen (clé zwilling:katalog_ueberall_1213, habille sende/sendeAlle). l.2224 mitWache torWache('meldungen'). sammelGlockenPruefen lit state:conf2 pour les cloches groupées. — SIGNALE lot 2 (relu après modification), l.2219 : même ligne, sans ligne décalée : glockeKanalAnbringen(_notificationsRepositoryRoh) monte le canal de la source (list/markGelesen) sous concept:signale_v2_1216 ; AUS appel d’hier."
     ],
     [
      2301,
@@ -741,12 +741,12 @@
     [
      1,
      110,
-     "Écran Mein digitaler Zwilling (clé zwilling:mein_zwilling_1205) : Schritte, Aufträge, Signale, Vertretung servis filtrés AU SERVEUR. SIGNAL_TEXT tiré de VORRAT_STANDARD (typ → aufgabe), signalText repli. ichVon = kontoAktuell + verlaufAkteur (drole). holen (l.74) : prop lesen, sinon schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen(). useSchlangeStand/meinZwillingAusSchlange remplacent les étapes par la file. Catalogue (verteilungAn) et Regler sous leurs clés."
+     "Écran Mein digitaler Zwilling (clé zwilling:mein_zwilling_1205) : Schritte, Aufträge, Signale, Vertretung servis filtrés AU SERVEUR. SIGNAL_TEXT tiré de VORRAT_STANDARD (typ → aufgabe), signalText repli. ichVon = kontoAktuell + verlaufAkteur (drole). holen (l.74) : prop lesen, sinon schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen(). useSchlangeStand/meinZwillingAusSchlange remplacent les étapes par la file. Catalogue (verteilungAn) et Regler sous leurs clés. — SIGNALE lot 2 (relu après modification), l.30 : import signaleAn/meinZwillingSignale ajouté sur la même ligne. — SIGNALE lot 2 (relu après modification), l.74 : holen : clé AN → « Meine Signale » = la source filtrée par le profil (ich.drole) ; AUS : la réponse telle quelle, sans promesse ajoutée."
     ],
     [
      111,
      266,
-     "Gestes : melden → ablaufGesten.weitergeben ; quittieren → auftragUebernehmen. Rendus alternatifs sous zwilling:mein_fokus_1208 (MeinZwillingFokus, signale enrichies de text), premiumUeberallAn (MeinZwillingD1Tor, signalText), ui:mein_zwilling_premium_1205. Rendu d'hier : carte « Meine Signale » (l.227-237) liste daten.signale par g.typ avec g.funktion — lecture seule, aucune cloche ni push, aucun son ; Vertretung ich_vertrete / mich_vertreten."
+     "Gestes : melden → ablaufGesten.weitergeben ; quittieren → auftragUebernehmen. Rendus alternatifs sous zwilling:mein_fokus_1208 (MeinZwillingFokus, signale enrichies de text), premiumUeberallAn (MeinZwillingD1Tor, signalText), ui:mein_zwilling_premium_1205. Rendu d'hier : carte « Meine Signale » (l.227-237) liste daten.signale par g.typ avec g.funktion — lecture seule, aucune cloche ni push, aucun son ; Vertretung ich_vertrete / mich_vertreten. — SIGNALE lot 2 (relu après modification), l.232 : titre : g.signalName (seulement posé sous la clé) sinon signalText(g.typ) d’hier."
     ]
    ]
   },

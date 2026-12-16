@@ -71,7 +71,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   const schlange = useSchlangeStand(datenRoh), daten = mzSignaleJumeau(schlange ? meinZwillingAusSchlange(datenRoh, schlange) : datenRoh, ich), nurTitel = daten && Array.isArray(daten.schritte_nur_titel) && daten.schritte_nur_titel.length ? <AutopilotNurTitel schritte={daten.schritte_nur_titel} /> : null, mitTitel = nurTitel ? <>{netzBlock}{nurTitel}</> : netzBlock;   // AUTO-1214 : étapes paie/geld en titre seul (serveur, zwilling:autopilot_1214 ; AUS : null, netzBlock d'hier) · Z1 Q2 ligne 144 : les étapes lues dans la file unique (geste, Aufträge, Vertretung : la lecture propre) ; AUS : datenRoh
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  const holen = useCallback(() => (lesen ? lesen() : schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen()), [lesen]);   // t7 l. 144/188 : clé AN, la file servie par profil
+  const holen = useCallback(() => { const r = lesen ? lesen() : schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen(); return signaleAn() ? Promise.resolve(r).then((x) => meinZwillingSignale(x, ich && ich.drole, true)) : r; }, [lesen, ich]);   /* SIGNALE 16.12 : « Meine Signale » = la source par profil sous concept:signale_v2_1216 (AUS : la réponse telle quelle) */   // t7 l. 144/188 : clé AN, la file servie par profil
   const laden = useCallback(async () => {
     let r;
     try { r = await holen(); } catch (e) { r = { fehler: String((e && e.message) || e) }; }
@@ -231,7 +231,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
             <ul className="tb-ablauf-schritte">
               {signale.map((g) => (
                 <li key={g.typ} className="tb-ablauf-schritt" data-signal={g.typ}>
-                  <div className="tb-mz-zeile"><strong className="tb-ablauf-titel">{tt(mzSignalText(g, signalText))}</strong><span className="tb-mz-meta">{g.funktion}</span></div>
+                  <div className="tb-mz-zeile"><strong className="tb-ablauf-titel">{tt(g.signalName || mzSignalText(g, signalText))}</strong><span className="tb-mz-meta">{g.funktion}</span></div>
                 </li>
               ))}
             </ul>
