@@ -1,0 +1,74 @@
+{
+ "fichiers": {
+  "src/modules/zwillingRegler/q2/notationFakten.js": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     71,
+     "Pure Funktion faktVorschlaege: schlägt Notenpunkte aus erfassten Fakten vor (tankbeleg_fehlt ab 7 Tagen fehlendem Beleg einer fuelreq-Anfrage, dokument_verspaetung bei abgelaufenem nicht erneuertem Nachweis, medizinische Typen ausgeschlossen); dedupliziert gegen bekannte Vorschläge/Ereignisse, delta über deltaFuer; schreibt nichts, Entscheidung bleibt menschlich; ln_verspaetung nicht erfasst."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2/schalter.js": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Schalter zwilling:q2_konzept_1213 über schalterAn (backendFlag), q2An liefert true nur bei explizit an, sonst false; reine Lesefunktion ohne Schreibzugriff."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2/schlangeSchirme.js": {
+   "lignes": 66,
+   "tranches": [
+    [
+     1,
+     66,
+     "Pure Abbildung: netzSchritt parst Fakt-IDs netz:funktion_folge:..#nr; meinZwillingAusSchlange übernimmt Titel/Frist/Reihenfolge der Faktenschlange für Mein-Zwilling-Schritte; cockpitAusSchlange setzt Jetzt-Schritt laufender Abläufe auf kleinste offene Stufe; keine Schreibzugriffe, kein Stufenbezug."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2/sollDatum.js": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     46,
+     "Pure Datumsanzeige des Solls: leitung/gesamt aus soll.stand (Berliner Tag), historie aus letzter Woche zwilling_kette_woche mit Wert für Glied 1 und nr; vertrag/fristen/start ohne Datum; nur Textformatierung, keine Schreibzugriffe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2/useSchlange.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "React-Hook useSchlangeStand: abonniert zwillingZustand (zustandAbonnieren), liest nach Gesten neu (zustandNeuLesen) wenn q2- und ein_zustand-Schalter an; liefert zustandStand oder null; nur Lesen, keine Autonomie-Stufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2/wocheNachspielen.js": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     101,
+     "Pure Wochen-Rejeu: freieWoche erkennt woche:<Montag> nur unter q2-Schalter und vergangen; verfuegbareWochen, wocheSchritte (früher/später), freiZeitraum KW-Text; damalsUndHeute vergleicht gesicherte zwilling_kette_woche-Stunden mit heutiger Kette Glied 1-7; werUndWann liest Profil/Vertretung des Schreibers; keine Schreibzugriffe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2/zieleDesTages.js": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     55,
+     "Pure Ableitung der Tagesziele: kompassFuerProfil + regelkreisLesen + profilRegelkreis für drole; liefert Ziele in Abweichung, Aktionen mit Zeilentext und erste Thema-ID; uebernehmbar nur wenn Tag nicht in Zukunft; schreibt nichts selbst, Übernahme in Geplant nur per menschlicher Geste (geplantZusatz)."
+    ]
+   ]
+  }
+ }
+}

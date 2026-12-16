@@ -1,0 +1,66 @@
+{
+ "fichiers": {
+  "0": [
+   1,
+   96,
+   "Kopf und Konstanten: SCHWELLEN der Kapitel-11-Ziele (alter/vor_woche/nach_woche/wochenende, z. B. kraftstoff:beleg_48h, qm:nk_5t), QUELLE_ZIELE (ziele, befunde, vorschuss, lv_erschoepft, F2B, konto_akte), OHNE_QUELLE (lohn:au_3t Gesundheitsdaten nicht gelesen), GETRENNT (material/fahrgemeinschaft geteilt), HEBEL je Profil mit Katalog-IDs. Reine Daten, schreibt nichts."
+  ],
+  "1": [
+   97,
+   150,
+   "Zeitrechnung rein: werktageZwischen, montag, plus; fristFuer liest zwilling_frist-Zeilen art objektiv mit Vorrang profil > projekt > firma; schwelleFuer mischt Konzept-Schwelle und Leitungswert; istSpaet entscheidet spaet/unbekannt, Fall ohne Datum zaehlt vorsichtig als spaet. Kein Schreiben, kein Stufenbezug."
+  ],
+  "2": [
+   151,
+   242,
+   "planStunden/planFrist/stundenVoll: Stunden aus Plan-Schichten (sid oder Baustelle+Tag), unter wahrheitAn()/messungAn() nur faktTrifft-Schichten, sonst Pauschale STUNDEN_JE_FALL (geschaetzt). QUELLEN_MESSEN liest Ziele, Befunde, Vorschuss-Antraege (nur Status/Datum, Betrag nie), LV-erschoepft-Glocken, F2B-Quellen, kontoOhneAkteMessen. zieleDefinition aus PROFIL_REGELKREISE. Alles lesend."
+  ],
+  "3": [
+   243,
+   365,
+   "profilZieleVoll: berechnet je Profil Zielstand (nicht_messbar/nicht_gemessen/abweichung/erreicht), Faelle spaet/imTakt, Stunden, Top-3-Aktionen (sortiert nach Stunden, Engpass unter q1KonzeptAn, Dringlichkeit unter Messung), Hebel mit Geste (hebelMitGeste). zielOhneHebelGrund verweigert Soll ohne Hebel. Liest nur, schreibt keine Tabelle, liest keine Autonomiestufe: reine Anzeige-/Messlogik ohne Ablauf-Ausloesung."
+  ],
+  "src/modules/diagnose/registerSpalten.js": [
+   [
+    1,
+    112,
+    "Reine Anzeigefunktionen fuer Gate-Sweep-Register: SPALTEN code/banc/ecran, codeZustand und gespieltZustand (gruen ohne Beleg wird rot, BLOCKED ohne Grund rot), torZustand mit Fix S109-2 (gruen+ohne = gruen). Kein Schreiben, kein Profil, kein Ereignis, keine Autonomiestufe."
+   ],
+   [
+    113,
+    216,
+    "Filter- und Zaehlfunktionen (toreFiltern, funktionenFiltern, zaehleTore, zaehleFunktionen mit ohne-Schluessel gegen NaN), ohneGift ersetzt undefined/NaN in Belegtexten, beweisKurz/beweisLang formatieren Datei:Zeile. Rein lesend, keine Ablauf- oder Reglerwirkung."
+   ]
+  ],
+  "scripts/of3/einladung-vorlagen-gen.mjs": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Build-Skript: liest supabase/email-templates/invite.html und reset-password.html, schreibt supabase/functions/_shared/einladungVorlagen.gen.js (EINLADUNG_HTML, PASSWORT_HTML). Kein Ablauf, kein Ereignis, kein Stufenbezug, keine DB-Schreibung; Profil: Entwickler lokal."
+    ]
+   ]
+  },
+  "src/lib/autopilot/autopilot.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     30,
+     "Client-Leser Autopilot: Meisterschalter zwilling:autopilot_1214, Domaenen netz/plan/terrain/ln/geld/res/verw/komm, Schalter autopilot:<domaene>_1214 ueber schalterAn; Leser fuer Baenke austauschbar. Kein Lohn-Domaene (Lohn bleibt menschlich)."
+    ],
+    [
+     31,
+     50,
+     "autopilotMeisterAn/autopilotAn: netz folgt nur Meister, andere Domaenen Meister UND Domaene; unbekannte Domaene -> false. AUTOPILOT_REGEL VORSCHLAG 2, NACH_JA 3, ALLEIN 4 - Stufe 5 (Lernt selbst) hat keine eigene Regel, wirkt wie 4."
+    ],
+    [
+     51,
+     72,
+     "autopilotStufenLaden ruft RPC autopilot_stufen_lesen einmal (Fehler -> null); autopilotStufe 1..5 je Domaene nur wenn Schalter an; autopilotDarf(domaene, noetig) vergleicht n>=noetig. autopilotKarteGekommen liest Stufen nur beim Wechsel AUS->AN, spaetere Aenderungen der Stufe im Regler werden bis Neuladen der Seite nicht nachgelesen (veraltete Stufe)."
+    ]
+   ]
+  }
+ }
+}

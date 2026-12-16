@@ -1,0 +1,59 @@
+{
+ "fichiers": {
+  "supabase/migrations/20261106120600_lauf4_bestaetigung_erinnerung.sql": {
+   "lignes": 248,
+   "tranches": [
+    [
+     1,
+     68,
+     "Kopfkommentar D4: Erinnerungslauf der Schicht-Bestätigung aus state:wa/state:conf2/Plan-Tabellen, Stufe 1 ab J+1, Stufe 2 ab J+3 (Berliner Tage), nie nachts, Notschalter read_from bestaetigung:erinnerung_server; deadline_bestaetigung_h und erinnerung_stufen_intervall_h ausdrücklich nicht gelesen."
+    ],
+    [
+     69,
+     122,
+     "bestaetigung_offen(p_jetzt,wa,conf2,conf): SQL-Funktion security definer, liest plan_wochen/plan_bloecke/schichten/schicht_zeilen, filtert Storniert/Ausfallschicht, effektive Person (abgerechnet vor gemeldet), maId aus Zelle oder mitarbeiter.namens_schluessel, offen = gesendet (state:wa) und conf2-Status nicht bestaetigt/abgelehnt und kein alter conf-Eintrag; erst_gesendet je (tag, maId). Revoke für anon/authenticated."
+    ],
+    [
+     123,
+     150,
+     "bestaetigung_erinnern Kopf: Notschalter app_config read_from['bestaetigung:erinnerung_server']='aus' beendet sofort; außerhalb 07–21 Uhr Berlin 'nacht'; liest state:wa per Regex ohne echtes \\u0000 und castet nach jsonb."
+    ],
+    [
+     151,
+     222,
+     "Rest des Laufs: state:conf2 Pflicht, Fehler → log_event 'bestaetigung_erinnerung.quelle_unlesbar' und Zähler 7 Tage; state:conf optional; Schleife je (tag, maId): zieht Stufe-1-Glocken älter als Sendezeit zurück (Stufe 2 bleibt), Stufe aus Tagesdifferenz, sinkt nie, e6_glocke_setzen an 'ma:<id>' Typ bestaetigung_erinnerung 'wichtig', Stufe 2 zieht Stufe 1 zurück; Block ③ zieht erledigte Erinnerungen zurück (notifications.zurueckgezogen_am). Kein Autonomie-Regler, nur Notschalter; Profil system."
+    ],
+    [
+     223,
+     248,
+     "ma_fristen_glocken(p_heute) neu: Takt-Funktion ruft nacheinander dok_ablauf_ma_glocken, uw_faellig_glocken, ln_unterschrift_erinnern, ln_unterschrift_fehlt_erinnern und bestaetigung_erinnern (p_heute → 08:00 Berlin) je in eigenem Exception-Block auf; Ergebnis als jsonb; Cron ma-fristen-glocken 23 6 * * * (hier nicht neu geplant). Revoke für Clients."
+    ]
+   ]
+  },
+  "src/modules/diagnose/sammler.js": {
+   "lignes": 529,
+   "tranches": [
+    [
+     1,
+     150,
+     "Importe (backup, Geraeteschluessel, weekEinsaetzeCache, einsatzWelt) und Beginn ERLAUBTE_PREFIXE: Liste erlaubter localStorage/KV-Praefixe (state:, plan:, spiegel:, josan:*, tagesbericht:* usw.) fuer Diagnosekontrolle Schluessel ausserhalb Schema. Reine Konstante, schreibt nichts."
+    ],
+    [
+     151,
+     263,
+     "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet."
+    ],
+    [
+     264,
+     400,
+     "Importe statistik/logic, roles DISPO_ALLOW, kontenFehler; kostenFuerDiagnose (Baustelle leer nur bei Wirkung direkt), kontenLeseHinweis (Text bei 403 von admin-accounts), rollenFuerDiagnose (nur role disposition), referenzenFuerDiagnose (Fahrzeug-Halter und offene Zuordnungen). Rein lesende Aufbereitung, kein Profil schreibt."
+    ],
+    [
+     401,
+     529,
+     "meldungenFuerDiagnose (state:notifv2 global), gueltigeZieleFuerDiagnose (dispo, ma:*, dispo:<rolle>, ma:id, konto:id), aktionenFuerDiagnose liest Gate-Sweep-Register AUDIT-Kontrolle, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose waehlt aelteste offene Divergenzmarke mit Berliner Tag und deutscher Grundtext-Uebersetzung. Keine Schreibgeste, kein autonomer Ablauf: Diagnose erkennt Befunde, loest aber kein Signal und keinen Ablauf aus."
+    ]
+   ]
+  }
+ }
+}

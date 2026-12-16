@@ -1,0 +1,120 @@
+{
+  "fichiers": {
+    "supabase/migrations/20261203001200_ln_mail.sql": {
+      "lignes": 799,
+      "tranches": [
+        [
+          1,
+          59,
+          "Kopf OF-2 LN-Mail; legt Sonderrecht sonder.ln_mail_senden im rechte_katalog an (Standard lnb/chefin/master) und saet es einmalig an ln_manager/geschaeftsfuehrung/administrator in role_permissions."
+        ],
+        [
+          60,
+          146,
+          "Schalter ln_mail_an() liest app_config read_from ln:mail_ms_1203='an'; ln_mail_leser() = hat_recht ln_mail_senden oder vollzugriff; Tabellen ln_mail_absender, ln_mail_einstellungen (Zeile '*' aktiv=true), Adresspruefung, Verlaufstabelle."
+        ],
+        [
+          147,
+          260,
+          "Tabellen ln_mail_versand (Idempotenz ueber inhalt_schluessel ausser art=erneut, Marke josan-ln-vN), versand_ln (Version eines LN nur einmal), eingang/eingang_datei, uhr; RLS: Lesen fuer ln_mail_leser, Einstellungen schreiben nur mit vollzugriff UND Schalter AN."
+        ],
+        [
+          261,
+          354,
+          "Trigger protokolliert jede Aenderung an Absender/Einstellungen in ln_mail_einstellungen_verlauf (vorher/nachher, jwt sub); ln_mail_lns liest state:dokumente aus app_state, LNW-Dokumente mit letzter Freigabe-Entscheidung der Version, nicht abgelehnt/archiviert, keine neuere Version = freigegeben (Goldene Regel), nur service_role."
+        ],
+        [
+          355,
+          444,
+          "ln_mail_versand_beginnen (service_role): Schalter AUS -> 55000, jedes LN muss per ln_mail_lns freigegeben mit gleicher datei_id sein sonst 22023, Wiederaufnahme eines fehler-Versands setzt laeuft/versuche+1, sonst Insert versand+versand_ln (23505 schon_gesendet); ln_mail_versand_ergebnis setzt gesendet/fehler."
+        ],
+        [
+          445,
+          523,
+          "ln_mail_freigabe_pruefen prueft unmittelbar vor Graph-Versand erneut die Freigabe, sonst status fehler nicht_mehr_freigegeben; ln_mail_haengende_aufraeumen setzt laeuft>15 Min auf fehler zeitueberschreitung; ids_setzen nach Lesen der Gesendeten Elemente; testmail_ergebnis setzt Absender-Teststatus. Alle nur service_role."
+        ],
+        [
+          524,
+          591,
+          "ln_mail_eingang_ablegen (service): legt gelesenen PDF-Ruecklauf mit vorgeschlagener Zuordnung (status vorschlag/zuordnen) ab, nie Schreiben in den LN; ln_mail_eingang_erledigen: menschliche Entscheidung bestaetigt/verworfen, Recht ln_mail_senden + Schalter AN, Profil lnb/chefin/master."
+        ],
+        [
+          592,
+          661,
+          "ln_mail_ticken: Schalter AUS -> 'aus'; Sperre 8 Min; ohne edge_url/pg_net/Vault-Schluessel nur letzter_grund; sonst net.http_post an Edge-Funktion ln-mail mit aktion faellig. Postfach-Cursor ln_mail_postfach_stand + ln_mail_eingang_seit (nur vorwaerts)."
+        ],
+        [
+          662,
+          767,
+          "ln_mail_termin_lauf (gelaufen/verpasst/nachgeholt) und termin_markieren (nur verpasst->nachgeholt); ln_mail_glocke schreibt notifications an glocke_empfaenger('dispo:lnb') Typen ln_mail_fehlt/fehler/erinnerung/nachholen, dedupliziert per quelle_id, nur bei Schalter AN; glocke_zurueck zieht zurueck. Keine Stufenabfrage."
+        ],
+        [
+          768,
+          799,
+          "pg_cron-Job ln-mail zu Minute 3,13,23,33,43,53 ruft ln_mail_ticken (Profil system); Einordnung der zehn Tabellen in tabellen_klassen (betrieb/system)."
+        ]
+      ]
+    },
+    "src/lib/erfahrung/lehren.js": {
+      "lignes": 303,
+      "tranches": [
+        [
+          1,
+          113,
+          "Reine Lehre-Logik (kein I/O): Schluessel state:lehren, Bereich erfahrung, drei Vorbereitungs-Bildschirme ln/unterkunft/material, Geltung nur kunde/art/funktion/material/unterkunft; Personenwoerter (mitarbeiter, name, personalnummer ...) werden abgewiesen. LEHRE_AKTIONEN kontakt_unterschrift/ankunft_pruefen/materialbedarf_pruefen alle schreibt:false - eine Lehre loest keine Schreibgeste aus (Schutz: keine automatische Entscheidung ueber Personen). Refus-Texte deutsch."
+        ],
+        [
+          114,
+          230,
+          "gleicheGeltung per slug, empreinte FNV-1a fuer deterministische lehreId (lehre:<bereich>:<hash>), normGeltung/normQuelle (verlaufIds, dokumente, faelle), lehrePruefen prueft Text<=1000, Bereich, Geltungsfelder, Aktion im richtigen Bereich, Quelle Pflicht. Zustand aktiv/geschlossen wird aus Ereignissen nach rang abgeleitet; naechsterRang."
+        ],
+        [
+          231,
+          303,
+          "normLehre/lehreGelesen normalisieren ohne Ergaenzung; lehrenFuer(lehren,bereich,kontext) sortiert Lehren in treffen/unklar/geschlossen nach Geltungsvergleich, null wenn Speicher nicht gelesen. Kein Ereignis, kein Signal, keine Autonomiestufe: Lehren werden nur angezeigt, nie automatisch angewandt (Stufe 5 Lernt selbst hat hier keinen Anschluss)."
+        ]
+      ]
+    },
+    "src/modules/zwillingRegler/etape5/ZwillingStimme.jsx": [
+      [
+        1,
+        51,
+        "Josan-Knopf-Abschnitt: liest den von der Band abgelegten Stand (useZwillingStand), zeigt Anzahl, Stunden, beste Aktion (Navigation onGehZu) und zwei Warum-Glieder; ohne Band unter raccord7 StimmeGesamt, unter Premium StimmePremium. Reine Anzeige, schreibt nichts, keine Stufe."
+      ]
+    ],
+    "src/modules/zwillingRegler/etape5/gesten.js": [
+      [
+        1,
+        74,
+        "Kopf; Importe entscheidungenFuer/entscheidungRang, modulFuer, gemeinsamerSimulator, REGEL_AUSLOESER, satzStand; stundenImSpiel gibt Stunden nur zurück wenn der Fakt sie trägt (null statt 0)."
+      ],
+      [
+        75,
+        146,
+        "nachEffekt sortiert Fakten nach Stunden, Rang, id; warumKette baut Kette Fakt/Ursache/Auslöser/Katalog/erstes Ereignis (Autor+Zeit ausgeblendet bei schutz lohn); fadenObjekt nur Schicht/Baustelle; simulatorFuer; bandStand filtert Entscheidungen auf ziel===view und setzt 'geplant' wenn satzStand != 'fait'. Reine Funktionen, kein Schreiben, keine Autonomiestufe."
+      ]
+    ],
+    "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql": [
+      [
+        1,
+        50,
+        "Kopf Dispo-Team Teil C (Wiedervorlage auf die Minute); neue Spalte notifications.sichtbar_ab (null = sofort); ist_testkonto(email) erkennt @josan-test.invalid, execute für authenticated/service_role."
+      ],
+      [
+        51,
+        124,
+        "Trigger trg_10_sichtbar_ab (before insert/update of daten): übernimmt daten.sichtbarAb nur, wenn Absender ein aktives Profil role='disposition' ohne Testkonto ist, sonst sofort; Update ohne Schlüssel setzt null. notification_upsert_geplant (service_role, für Edge-Funktion notify) ruft notification_upsert und setzt sichtbar_ab, macht Glocke wieder ungelesen/zu pushen bei Zeitänderung."
+      ],
+      [
+        125,
+        173,
+        "push_faellige_beanspruchen(p_limit): markiert Verfallene (6 h ab coalesce(sichtbar_ab,created_at)) als verfallen/verfallen_ohne_geraet/kein_empfaenger, beansprucht sichtbare Glocken mit Abo für 3 Minuten (skip locked), gibt Push-Zeilen zurück; push_probe liefert nur_abo."
+      ],
+      [
+        174,
+        330,
+        "push_uhr_ticken(p_probe): Advisory-Xact-Lock gegen Stapelung, push_uhr.letzter_tick, wertet net._http_response aus, Schalter push_uhr.aktiv, Aufräumen (veraltet/zurueckgezogen/ohne_abo, geplante erst ab sichtbar_ab), Garde 55 s, ruft dispatch_url per net.http_post mit HMAC-Signatur aus vault push_dispatch_secret; Minutentakt. Revoke auch für service_role. Reine Zustell-Infrastruktur, kein Autonomie-Niveau."
+      ]
+    ]
+  }
+}

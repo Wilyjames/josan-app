@@ -1,0 +1,44 @@
+{
+ "fichiers": {
+  "src/modules/zwillingRegler/etape5/WasWaerePanel.jsx": {
+   "lignes": 246,
+   "tranches": [
+    [
+     1,
+     95,
+     "Kopfkommentar (Schlüssel zwilling:was_waere_ueberall_1213), Importe, ECHT-Quellen: plan() liest Wochenplan über conceptReste/laden.js, netz() liest ablaufRepository.lesen/stammLesen/ablaufGesten.liste, vorschau() ruft reglerPorten().vorschau (RPC zwilling_szenario_vorschau); CSS des Panels. Nur Lesen, kein Schreiben."
+    ],
+    [
+     96,
+     150,
+     "WasWaereVergleich zeigt heute/simuliert/Delta je Messgröße (Einheit Std. unter hotfix chiffres_einsatz); Pas/Chips UI-Bausteine; WasWaerePanel-State: Art, Woche, Wahl, weeks/netz/vt. Kein Ereignis, keine Stufe, kein Regler."
+    ],
+    [
+     151,
+     246,
+     "Effekte lesen Plan bzw. Netz einmalig beim Klick; simulieren() läuft auf KOPIE der Woche/des Netzes, Vertretung über vertretungRechnen(Q.vorschau). Leere Zustände 'nicht gelesen' statt Null. Bei schutz lohn werden Betroffene ausgeblendet. Rein simulativ, schreibt nichts, keine Autonomiestufe wirkt hier."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": {
+   "lignes": 195,
+   "tranches": [
+    [
+     1,
+     90,
+     "Kopf, Importe (modulBandAn, wasWaereUeberallAn, simAbsichtSetzen, ablaufSimSetzen, useBandHandeln, BandPremium), tagKurz-Format, CSS der Band, KETTE_WORT. Keine Schreibgeste außer den importierten Sim-Absicht-Setzern."
+    ],
+    [
+     91,
+     135,
+     "Warum-Kette (warumKette), BandGehandelt zeigt 'Vom Zwilling erledigt' mit Rückgängig (h.rueckgaengig aus useBandHandeln — eigentliche Selbsthandlung lebt in verhalten/bandHandeln.js, nicht hier). ZwillingModulBand: bandStand berechnen, zwillingMelden legt Stand ab (KV im Speicher), useBandHandeln nur wenn bandAn und nicht Premium."
+    ],
+    [
+     136,
+     195,
+     "Render: WasWaere-Knopf/Panel, Premium-Band-Weiche, Satz 'Punkte warten hier', beste Aktion öffnet Anker, Simulator-Knopf setzt simAbsicht/ablaufSim (lokaler Zustand) und navigiert; Liste der Fälle mit Warum/BandReste/VerbundenKnopf, AbwesenheitErsatz bei Regel ausfall. Lohn-Schutz blendet Anzahl/Baustelle aus."
+    ]
+   ]
+  }
+ }
+}
