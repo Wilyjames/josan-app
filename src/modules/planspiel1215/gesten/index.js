@@ -85,6 +85,9 @@ export function zuordnen(key) {
   if (/^autonomie\.[A-Za-z0-9_:.-]{1,120}$/.test(k)) return { geste: NACH_ID.get("autonomie") };   // REPRISE 16.12. : « autonomie.<katalogId> »
   // PLANSPIEL A2 17.12. (clé planspiel:soll_gesten_1217) : ces clés n'existent que si l'hôte les ajoute (clé AN)
   if (/^soll\.(bestaetigen|zurueck)\.glied\.[2-57]$/.test(k) || k === "soll.alle_bestaetigen") return { geste: NACH_ID.get("soll") };
+  // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217) : idem, lignes ajoutées par l'hôte seulement si la clé est AN
+  if (/^autopilot\.stufe\.(netz|plan|terrain|ln|res|verw|komm)$/.test(k)) return { geste: NACH_ID.get("selbst") };
+  if (/^netz\.signal\.[A-Za-z0-9_:.#-]{1,120}$/.test(k)) return { geste: NACH_ID.get("netz") };
   for (const g of GESTEN) if (g.maquette.includes(k)) return { geste: g };
   return null;
 }

@@ -210,3 +210,87 @@ export function sollZusatz(element, q = {}, { an = false } = {}) {
       "Bahnhof 1 (Vertrag) und Bahnhof 6 (Freigabe) nie. Beim ersten Nein des Servers hört es auf."], fenster: "" });
   return aus;
 }
+
+// ---------- PLANSPIEL A3 17.12. (Chefin) : l'Autopilot par domaine et la Netz-Stufe 0–3 d'un signal, depuis la ville ----------
+//  Clé planspiel:autopilot_netz_1217 (carte read_from déjà lue). AUS : [] partout, aucune lecture de plus, la ville d'hier.
+//  · Autopilot : le niveau d'un domaine EST la Selbstständigkeit de son Bereich (serveur autopilot_stufe → zwilling_selbst_wert,
+//    20261214120200) ; lu par autopilot_stufen_lesen (Leitung seulement, clé AN seulement), réglé par le geste « selbst »
+//    existant (zwilling_selbststaendigkeit_setzen, Geschäftsführung seule). Geld (Lexoffice) : jamais ici (décision de la Chefin).
+//  · Netz : la Stufe 0–3 d'un signal (ligne « signal|<regel>|alle » de netz_motor_einstellungen), par le geste « netz »
+//    existant : Grund → Simulieren → Übernehmen (netz_steuerung_simulation_melden puis netz_steuerung_anwenden). Plafond du
+//    serveur (Schutz : 1 ; Lohn : 0) repris de steuerungElemente ; seuls les signaux que le Netz connaît ont une ligne.
+import { steuerungElemente, STUFE_TEXT as NETZ_STUFE_TEXT } from "../../tagesbericht/netzSteuerung.js";
+import { SELBST_BEREICHE, SELBST_STUFEN } from "../../zwillingRegler/selbst/selbst.js";
+
+export const AUTOPILOT_NETZ_SCHALTER = "planspiel:autopilot_netz_1217";
+export const autopilotNetzAn = (karte) => { try { return !!karte && typeof karte === "object" && karte[AUTOPILOT_NETZ_SCHALTER] === "an"; } catch { return false; } };
+// domaine des fenêtres → Bereich de la Selbstständigkeit (public.autopilot_bereich) ; sans geld
+export const AUTOPILOT_BEREICH = Object.freeze({ netz: "ablaeufe", plan: "planung", terrain: "terrain", ln: "leistung", res: "ressourcen", verw: "konformitaet", komm: "kommunikation" });
+const AUTOPILOT_NAME = Object.freeze({ netz: "Netz", plan: "Planung", terrain: "Terrain", ln: "LN", res: "Ressourcen", verw: "Verwaltung", komm: "Kommunikation" });
+const AP_RE = /^autopilot\.stufe\.(netz|plan|terrain|ln|res|verw|komm)$/;
+const NETZ_RE = /^netz\.signal\.([A-Za-z0-9_:.#-]{1,120})$/;
+
+/** La saisie d'une ligne A3 (null pour toute autre clé). */
+export function a3Eingabe(key, v, { grund = "" } = {}) {
+  const k = String(key || "");
+  let m;
+  if ((m = AP_RE.exec(k))) return { id: "selbst", eingabe: { stufe: v == null || v === "" ? null : Number(v), bereich: AUTOPILOT_BEREICH[m[1]] } };
+  if ((m = NETZ_RE.exec(k))) {
+    const st = v == null || v === "" ? null : Number(v);
+    return { id: "netz", eingabe: { entwurf: { werte: {}, stufen: Number.isInteger(st) ? { [`signal|${m[1]}|alle`]: st } : {} }, grund: String(grund || "") } };
+  }
+  return null;
+}
+
+/** La valeur « heute » d'une ligne A3 ; undefined pour toute autre clé. stufen = autopilot_stufen_lesen ({} : Autopilot aus). */
+export function a3Wert(key, { stufen = null, verlauf = null } = {}) {
+  const k = String(key || "");
+  let m;
+  if ((m = AP_RE.exec(k))) {
+    if (!stufen || typeof stufen !== "object" || stufen.fehler) return null;
+    if (!Object.keys(stufen).length) return "Autopilot aus";
+    return Number.isInteger(stufen[m[1]]) ? stufen[m[1]] : null;
+  }
+  if ((m = NETZ_RE.exec(k))) {
+    const s = netzSignal(verlauf, m[1]);
+    return s ? (Number.isInteger(s.stufe) ? s.stufe : "Standard") : null;
+  }
+  return undefined;
+}
+
+function netzSignal(verlauf, regel) {
+  if (!verlauf || typeof verlauf !== "object" || verlauf.fehler) return null;
+  try { return steuerungElemente({ verlauf }).signale.find((s) => s.element === regel) || null; } catch { return null; }
+}
+
+/** Les lignes « Autopilot · <Domaine> · Stufe » d'un élément qui porte autopilot.meister ou autopilot.domaene.<d>. */
+export function autopilotZusatz(element, { stufen = null, an = false } = {}) {
+  if (!an || !element || !Array.isArray(element.einstellungen)) return [];
+  const keys = element.einstellungen.map((e) => String((e && (e.key ?? e.k)) || ""));
+  const ds = keys.includes("autopilot.meister") ? Object.keys(AUTOPILOT_BEREICH)
+    : keys.map((k) => /^autopilot\.domaene\.([a-z]+)$/.exec(k)).filter((m) => m && AUTOPILOT_BEREICH[m[1]]).map((m) => m[1]);
+  return [...new Set(ds)].map((d) => ({
+    key: `autopilot.stufe.${d}`, name: `Autopilot · ${AUTOPILOT_NAME[d]} · Stufe`, art: "wahl", einheit: null, start: 2,
+    optionen: SELBST_STUFEN.map((s) => ({ w: s.n, n: `Stufe ${s.n} · ${s.satz}`, zu: s.n === 5 })),
+    regeln: ["Bis Stufe 2 schlägt der Autopilot nur vor; Stufe 3 bereitet vor und wartet auf „Ja“; ab Stufe 4 handelt er allein, mit Einspruchsfrist.",
+      `Gestellt wird die Selbstständigkeit des Bereichs „${SELBST_BEREICHE[AUTOPILOT_BEREICH[d]]}“: nur die Geschäftsführung.`,
+      stufen && typeof stufen === "object" && !stufen.fehler && !Object.keys(stufen).length ? "Der Autopilot ist gerade aus: die Stufe gilt, sobald er an ist." : "Lohn hat keinen Autopiloten."],
+    fenster: "",
+  }));
+}
+
+/** La ligne « Netz-Stufe bei diesem Signal » de la fiche « sig.<regel> » (seulement si le Netz connaît ce signal). */
+export function netzZusatz(elementId, { verlauf = null, an = false } = {}) {
+  const m = /^sig\.(.+)$/.exec(String(elementId || ""));
+  if (!an || !m || !NETZ_RE.test(`netz.signal.${m[1]}`)) return [];
+  const s = netzSignal(verlauf, m[1]);
+  if (!s) return [];
+  const max = s.grenze && Number.isInteger(s.grenze.max) ? s.grenze.max : 0;
+  return [{
+    key: `netz.signal.${m[1]}`, name: "Netz-Stufe bei diesem Signal", art: "wahl", einheit: null, start: null,
+    optionen: [0, 1, 2, 3].map((n) => ({ w: n, n: NETZ_STUFE_TEXT[n], zu: n > max })),
+    regeln: ["Erst einen Grund schreiben, dann simulieren, dann übernehmen: eine neue Version im Verlauf des Netzes.",
+      max < 3 ? `Höchstens Stufe ${max} für dieses Signal (${s.grenze.text || "Schutz"}).` : "Ohne Schutz: bis Stufe 3."],
+    fenster: "",
+  }];
+}

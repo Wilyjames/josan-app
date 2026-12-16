@@ -8,6 +8,7 @@
 import { zuordnen, geste as gesteNach, NUR_LESEN } from "../../gesten/index.js";
 import { ARTEN as FRIST_ARTEN } from "../../gesten/fristen.js";
 import { LEITUNG } from "../../gesten/rechte.js";
+import { a3Eingabe } from "../gestenBruecke.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
 
 export const GRUND_MIN = 3;
 export const GRUND_MAX = 300;
@@ -90,6 +91,7 @@ export function eingabeAus(key, wert, { einheit = null, grund = "" } = {}) {
     return { id: "fristen", eingabe: { art: m[1], element: m[2], portee: "firma", ref: "", wert: zahl(wert), einheit: EINHEIT[String(einheit || "").toLowerCase()] || "werktage" } };
   }
   if (/^netz\.steuerung\./.test(k)) return { id: "netz", eingabe: { entwurf: wert, grund: String(grund || "") } };
+  if (/^(autopilot\.stufe|netz\.signal)\./.test(k)) return a3Eingabe(k, wert, { grund });
   if ((m = /^autonomie\.([A-Za-z0-9_:.-]{1,120})$/.exec(k))) return { id: "autonomie", eingabe: { id: m[1], stufe: zahl(wert) } };   // REPRISE 16.12. : Stufe d'une ligne du catalogue
   return null;
 }

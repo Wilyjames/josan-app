@@ -49,8 +49,11 @@ function Zeile({ z, onWahl }) {
 }
 
 /** Le réglage de la valeur : −/+ (zahl), boutons (stufe, wahl, schalter). Tout gris si lecture seule. */
+// PLANSPIEL A3 17.12. : une ligne « netz.signal.<regel> » choisit sa Stufe ici (les autres lignes du Netz : le brouillon de l'hôte)
+const netzWahl = (z) => !!z && z.gesteId === "netz" && /^netz\.signal\./.test(z.key);
+
 function Regler({ z, wert, aktiv, setWert }) {
-  if (z.gesteId === "netz") return null;
+  if (z.gesteId === "netz" && !netzWahl(z)) return null;
   if (z.art === "zahl") {
     const v = wert != null ? wert : z.heute;
     return (
@@ -94,7 +97,7 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
   async function probeKlick() {
     if (!aktiv) return;
     setLaeuft(true); setFrage(false); setMeldung(null);
-    const r = await probeMachen(z, netz ? (porten.netzEntwurf ?? null) : wert, { grund, porten });
+    const r = await probeMachen(z, netz && !netzWahl(z) ? (porten.netzEntwurf ?? null) : wert, { grund, porten });
     setProbe(r); setLaeuft(false);
   }
   async function jaKlick() {
@@ -128,14 +131,14 @@ export default function Einstellen({ element = {}, profil = "", rechte = {}, por
     );
   }
 
-  const kannProbe = aktiv && (netz ? String(grund).trim().length >= GRUND_MIN : wert != null);
+  const kannProbe = aktiv && (netz ? String(grund).trim().length >= GRUND_MIN && (!netzWahl(z) || wert != null) : wert != null);
   const kannJa = aktiv && z.darf === true && !!probe && probe.ok;   // « Ja » : le droit serveur, lu et vrai
   const eigene = verlauf.filter((e) => e.key === z.key);
   return (
     <section style={S.box} aria-label="Einstellen" data-einstellen data-key={z.key}>
       <button type="button" style={{ ...S.knopf, justifySelf: "start" }} onClick={() => waehle(null)}>← Alle Einstellungen</button>
       <p style={S.titel}>{z.name}</p>
-      {z.stand === "geste" && !netz ? (
+      {z.stand === "geste" && (!netz || netzWahl(z)) ? (
         <p style={S.zahlen}>
           <span>Heute in der App <b>{wertText(z, z.heute)}</b></span>
           <span>Startwert <b>{z.start == null ? "—" : wertText(z, z.start)}</b></span>
