@@ -29,7 +29,8 @@ const registre = { _quelle: "d5bis/zusammenfuehren.mjs (lot-NN.registre.json)", 
 const lotsGelesen = [];
 for (const n of lots) {
   if (!da(`lot-${n}.registre.json`)) continue;
-  Object.assign(registre.fichiers, lesen(`lot-${n}.registre.json`).fichiers || {});
+  const meine = new Set(fs.readFileSync(path.join(HIER, `lot-${n}.liste`), "utf8").split("\n").filter(Boolean));
+  for (const [f, e] of Object.entries(lesen(`lot-${n}.registre.json`).fichiers || {})) if (meine.has(f)) registre.fichiers[f] = e;
   if (da(`lot-${n}.befunde.json`)) lotsGelesen.push(n);
 }
 

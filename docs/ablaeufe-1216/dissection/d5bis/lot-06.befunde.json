@@ -1,0 +1,1089 @@
+{
+ "lot": 6,
+ "ablaeufe": [
+  {
+   "id": "D5.leitstand.engpassRegelschleife",
+   "titel_de": "Regelkreis schliesst die Luecke: Engpass-Glied unter Soll -> Hebel vorschlagen -> nachmessen -> naechster Hebel",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Bei jeder Leitstand-Lesung liegt ein gemessenes Glied der Kette der Stunde unter seinem Soll (groesste Luecke = Engpass).",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:58"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:58 engpassNachSoll + src/modules/zwillingRegler/q1Konzept/regelschleife.js:52 schleifeSchritt (nur im Browser, beim Rendern des Leitstands)",
+    "fehlt_de": "Kein Server-Trigger/Cron: die Schleife laeuft nur, wenn jemand mit q1-Schalter den Leitstand oeffnet; Zustand nur im localStorage eines Geraets."
+   },
+   "signal": {
+    "name": "regelschleife.stand (vorschlag|laeuft|wirkt|wirkt_nicht|geschlossen|ohne_hebel)",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:80"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "leitstand.hebelVorschlagen",
+     "titel_de": "Besten Hebel fuer das Engpass-Glied waehlen und anzeigen",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:21",
+     "schreibt": "localStorage zwilling:q1_regelschleife",
+     "profil": "Leitung mit Leitstand-Ansicht (darf vom Aufrufer)",
+     "auch": [],
+     "rechtZeile": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:104",
+     "schirm": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:60",
+     "stufen": {
+      "1": "Zeigt Luecke und Hebel (immer, gleich wie 2)",
+      "2": "Schlaegt den Hebel mit groesstem Wirkungsgewicht vor",
+      "3": "Regler ohne Wirkung: kein Ja-Knopf, der etwas ausfuehrt; 'Hebel starten' oeffnet nur den Bildschirm",
+      "4": "Regler ohne Wirkung: der Zwilling fuehrt den Hebel nie selbst aus",
+      "5": "Regler ohne Wirkung: kein Lernen; nur die Reihenfolge 'versucht' wird gemerkt"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:50",
+      "2": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:50",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:7"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "leitstand.hebelStarten",
+     "titel_de": "Person startet den Hebel: Startluecke merken und Zielbildschirm oeffnen",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:54",
+     "schreibt": "localStorage zwilling:q1_regelschleife (gestartet, start_luecke)",
+     "profil": "Leitung mit Leitstand-Ansicht",
+     "auch": [],
+     "rechtZeile": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:66",
+     "schirm": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:66",
+     "stufen": {
+      "1": "Regler ohne Wirkung: kein Unterschied",
+      "2": "Regler ohne Wirkung: kein Unterschied",
+      "3": "Nach Klick 'Hebel starten': Navigation onGehZu zur Hebel-Ansicht, Ausfuehren durch die zustaendige Person",
+      "4": "Regler ohne Wirkung: keine Selbstausfuehrung",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:57",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:69"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 3,
+     "geste": "leitstand.nachmessen",
+     "titel_de": "Nachmessen: wirkt / wirkt nicht nach zwei Messungen -> naechster Hebel / geschlossen",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:63",
+     "schreibt": "localStorage zwilling:q1_regelschleife (messungen, versucht)",
+     "profil": "system (Browser der Leitung)",
+     "auch": [],
+     "rechtZeile": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:51",
+     "schirm": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:62",
+     "stufen": {
+      "1": "Misst bei jeder Lesung neu und zeigt den Stand",
+      "2": "Schlaegt nach zwei Messungen ohne Rueckgang den naechsten Hebel vor",
+      "3": "Regler ohne Wirkung: nichts nach Ja",
+      "4": "Regler ohne Wirkung: nichts selbst",
+      "5": "Regler ohne Wirkung: nichts gelernt"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:51",
+      "2": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:70",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:7"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "stand geschlossen",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:59"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Ablauf des gewaehlten Hebels (Katalog-ID hebel.katalog)",
+     "anschluss_de": "Hebel starten soll den Katalog-Ablauf des Hebels mit der Stufe aus autopilot_stufen_lesen starten statt nur zu navigieren; Zustand serverseitig statt localStorage."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.verwaltung.anforderungErfuellt",
+   "titel_de": "Dokument gespeichert -> offene Anforderung (Glocke) automatisch schliessen und im Verlauf verknuepfen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ein Dokument einer Person wird gespeichert (dokumentSpeichern, Verwaltung/Datencenter).",
+    "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:33"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:22 erfuellteAnforderungIds (im Client, im Speicherweg)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": "dokument gespeichert (Aufruf aus dokumentSpeichern)",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "verwaltung.anforderungSchliessen",
+     "titel_de": "Offene Glocken dokument_angefordert/unterlage_angefordert, die das Dokument erfuellt, zurueckziehen",
+     "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:40",
+     "schreibt": "Meldungen/Glocken (repo.zurueckziehenAlle)",
+     "profil": "verwaltung (wer das Dokument speichert)",
+     "auch": [
+      "master"
+     ],
+     "rechtZeile": null,
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: es wird nicht nur informiert, sondern immer geschlossen",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: keine Rueckfrage",
+      "4": "Schliesst die erfuellten Anforderungen selbst (immer, unter q2-Schalter)",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:40",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:33"
+     },
+     "schutz": null
+    },
+    {
+     "nr": 2,
+     "geste": "verwaltung.anforderungVerlauf",
+     "titel_de": "Verlauf 'anforderung_erfuellt' schreiben (medizinisch nur Anzahl)",
+     "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:42",
+     "schreibt": "Verlauf (spure aktion anforderung_erfuellt)",
+     "profil": "verwaltung",
+     "auch": [],
+     "rechtZeile": null,
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: immer geschrieben",
+      "2": "Regler ohne Wirkung: immer geschrieben",
+      "3": "Regler ohne Wirkung: immer geschrieben",
+      "4": "Schreibt den Verlaufseintrag selbst",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:42",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:41"
+     },
+     "schutz": "garde_medizinisch_anzahl"
+    }
+   ],
+   "endSignal": {
+    "name": "Verlauf anforderung_erfuellt",
+    "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:42"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.…nachweis_ablauf (Erneuerung)",
+     "anschluss_de": "Das Schliessen der Anforderung soll den Schritt 'Nachweis erneuert' des Nachweis-Ablaufs abschliessen und den naechsten Schritt starten."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "nachweis_ablauf"
+   ]
+  },
+  {
+   "id": "D5.q2.abwesenheitErsatz",
+   "titel_de": "Urlaub oder Ausfall ohne Grund -> Ersatzleute nach Wirkung zeigen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Ein Urlaubsantrag wird angesehen (Impakt-Vorschau) oder ein Ausfall-Fakt (regel ausfall, via zustand) steht in der Band-Liste.",
+    "beleg": "src/modules/zwillingRegler/premium/BandPremium.jsx:80"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/premium/BandPremium.jsx:80 (regel ausfall) und src/modules/zwillingRegler/q2/abwesenheitErsatz.js:19 zellenImZeitraum",
+    "fehlt_de": "Kein Server-Ereignis: die Rangliste wird nur beim Oeffnen geholt."
+   },
+   "signal": {
+    "name": "ausfall-Fakt / Urlaubszellen",
+    "beleg": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:50"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "planung.ersatzRangliste",
+     "titel_de": "Server-Rangliste der Ersatzleute holen und je Schicht (max. 3) zeigen",
+     "beleg": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:46",
+     "schreibt": "nichts (RPC lesend ersatzNachWirkung/ersatzFuerAusfall)",
+     "profil": "einsatzleiter",
+     "auch": [
+      "chefin"
+     ],
+     "rechtZeile": null,
+     "schirm": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:62",
+     "stufen": {
+      "1": "Zeigt die Rangliste (gleich wie 2)",
+      "2": "Schlaegt Ersatz nach Wochenlast vor",
+      "3": "Regler ohne Wirkung: kein Ja-Knopf: 'le choix reste un geste du Wochenplan'",
+      "4": "Regler ohne Wirkung: keine Selbstbesetzung",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:50",
+      "2": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:52",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:42"
+     },
+     "schutz": "lohn_band_ausfall"
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Wochenplan: Ersetzen",
+     "anschluss_de": "Auf Stufe 3 einen Knopf 'Einplanen' (gleiche Planungsregel wie WirkungPremium onEinplanen), auf Stufe 4 Platz 1 selbst einplanen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "abwesenheit_ersatz"
+   ]
+  },
+  {
+   "id": "D5.notation.faktVorschlag",
+   "titel_de": "Erfasster Fakt (abgelaufener Nachweis, fehlender Tankbeleg) -> Notenpunkt vorschlagen -> in Notation entscheiden",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Die Notation-Ansicht wird geoeffnet; faktVorschlaege findet Fakten ohne Vorschlag.",
+    "beleg": "src/modules/zwillingRegler/q2/NotationFakten.jsx:35"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/q2/NotationFakten.jsx:35 faktVorschlaege (Client)",
+    "fehlt_de": "Kein Server-Ereignis; erkannt nur, wenn die Notation offen ist."
+   },
+   "signal": {
+    "name": "notation fakten",
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "notation.faktVorschlagen",
+     "titel_de": "Vorschlag eines Notenpunkts anlegen (kein Punkt)",
+     "beleg": "src/modules/zwillingRegler/q2/NotationFakten.jsx:43",
+     "schreibt": "Notenvorschlag (notationRepository.faktVorschlagen)",
+     "profil": "einsatzleiter oder chefin (darf vom Aufrufer)",
+     "auch": [],
+     "rechtZeile": "src/modules/zwillingRegler/q2/NotationFakten.jsx:65",
+     "schirm": "src/modules/zwillingRegler/q2/NotationFakten.jsx:66",
+     "stufen": {
+      "1": "Liste der Fakten mit Delta",
+      "2": "Liste = Vorschlag",
+      "3": "Nach Klick 'Vorschlagen' wird der Vorschlag angelegt",
+      "4": "Regler ohne Wirkung: nie automatisch (RH-Entscheidung)",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/q2/NotationFakten.jsx:58",
+      "2": "src/modules/zwillingRegler/q2/NotationFakten.jsx:58",
+      "3": "src/modules/zwillingRegler/q2/NotationFakten.jsx:43",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q2/NotationFakten.jsx:56"
+     },
+     "schutz": "garde_notation_nur_vorschlag"
+    }
+   ],
+   "endSignal": {
+    "name": "Notenpunkt vorgeschlagen (Liste der Notation)",
+    "beleg": "src/modules/zwillingRegler/q2/NotationFakten.jsx:46"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Notation: Entscheidung mit Begruendung",
+     "anschluss_de": "Vorschlag soll als Kettenschritt mit Frist (MESSUNG_SCHWELLEN notenpunkte 2 Werktage) laufen."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.messung.stundenAbgleich",
+   "titel_de": "Plan oder Faktenliste aendert sich -> Stunden je Fakt automatisch an den Server melden",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "useEffect bei neuem Plan/Stand im Browser (Band), hoechstens einmal pro Minute.",
+    "beleg": "src/modules/zwillingRegler/messung/stundenAbgleich.js:56"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/messung/stundenAbgleich.js:21 stundenMessungen (nur geaenderte Stunden)",
+    "fehlt_de": "Laeuft nur in offenen Browsern; kein Server-Cron."
+   },
+   "signal": {
+    "name": "plan.schichten / stand.fakten",
+    "beleg": "src/modules/zwillingRegler/messung/stundenAbgleich.js:54"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "messung.stundenSetzen",
+     "titel_de": "Stunden je Fakt deponieren (max. 200)",
+     "beleg": "src/modules/zwillingRegler/messung/stundenAbgleich.js:43",
+     "schreibt": "RPC zwilling_messung_stunden_setzen",
+     "profil": "Traeger eines Profils (zwilling_messung_darf)",
+     "auch": [],
+     "rechtZeile": "supabase/migrations/20261213631000_zwilling_messung_fakt_stunden.sql:92",
+     "schirm": null,
+     "stufen": {
+      "1": "Regler ohne Wirkung: schreibt immer",
+      "2": "Regler ohne Wirkung: schreibt immer",
+      "3": "Regler ohne Wirkung: keine Rueckfrage",
+      "4": "Schreibt selbst unter messungAn()",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/modules/zwillingRegler/messung/stundenAbgleich.js:43",
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/messung/stundenAbgleich.js:37"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins (Fehler still verworfen)",
+    "beleg": "src/modules/zwillingRegler/messung/stundenAbgleich.js:58"
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.chat.problemGemeldet",
+   "titel_de": "Mitarbeiter meldet Problem im Chat -> Fall problem_gemeldet an seiner Schicht",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Nachricht vom Mitarbeiter mit Thema 'problem' in state:msgs, ungelesen.",
+    "beleg": "src/modules/zwillingRegler/q2/chatProblem.js:19"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/q2/chatProblem.js:34 problemGemeldetQuelle (Quelle der Regel problem_gemeldet)",
+    "fehlt_de": "Nur Liste/Anzeige; kein Ablauf wird gestartet."
+   },
+   "signal": {
+    "name": "regel problem_gemeldet",
+    "beleg": "src/modules/zwillingRegler/q2/chatProblem.js:47"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "chat.problemAlsFall",
+     "titel_de": "Fall mit Person, Tag, eindeutiger Schicht (ohne Freitext) in die Liste",
+     "beleg": "src/modules/zwillingRegler/q2/chatProblem.js:43",
+     "schreibt": "nichts (Fall im Speicher der Liste)",
+     "profil": "einsatzleiter",
+     "auch": [],
+     "rechtZeile": null,
+     "schirm": null,
+     "stufen": {
+      "1": "Fall erscheint in der Liste",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: keine Ausfuehrung",
+      "4": "Regler ohne Wirkung: keine Ausfuehrung",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/q2/chatProblem.js:43",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q2/chatProblem.js:34"
+     },
+     "schutz": "garde_freitext_gesundheit"
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Ablauf problem_baustelle",
+     "anschluss_de": "Der Fall problem_gemeldet soll den Ablauf 'Problem Baustelle' (Einsatzleitung Schritt 1, Frist 0) mit Stufe aus autopilot_stufen_lesen starten."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "problem_baustelle"
+   ]
+  },
+  {
+   "id": "D5.bilanz.nachtragNoetig",
+   "titel_de": "Projekt verbraucht Stunden schneller als der Auftrag erlaubt -> 'Nachtrag noetig' anzeigen",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Prognose abgerufener Stunden > Auftrag + 5 % oder Rest < 0.",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:322"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:299 bilanzSchluss (Client, Leitstand)",
+    "fehlt_de": "Kein Start des Nachtrag-Ablaufs, keine Glocke; nur Karte BilanzSchluss."
+   },
+   "signal": {
+    "name": "bilanz.urteil nachtrag",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:325"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "leitstand.bilanzAnzeigen",
+     "titel_de": "Urteil, Prognose und Plafond je Woche zeigen",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+     "schreibt": "nichts",
+     "profil": "Leitung mit Leitstand-Ansicht",
+     "auch": [],
+     "rechtZeile": null,
+     "schirm": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
+     "stufen": {
+      "1": "Informiert auf dem Leitstand",
+      "2": "Regler ohne Wirkung: kein Vorschlag 'Nachtrag erfassen'",
+      "3": "Regler ohne Wirkung: keine Ausfuehrung",
+      "4": "Regler ohne Wirkung: keine Ausfuehrung",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:290"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Ablauf nachtrag",
+     "anschluss_de": "Urteil 'nachtrag' soll den Nachtrag-Ablauf (Katalog b1f574de96 'Nachtrag erfassen') beim Projektmanager starten."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "nachtrag",
+    "projekt_controlling"
+   ]
+  },
+  {
+   "id": "D5.q2.aushangRisiko",
+   "titel_de": "Aushang nicht gelesen + geplante Schicht in 14 Tagen -> Risiko sichtbar machen",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Aushang in Kraft, Mitarbeiter hat nicht unterschrieben und ist in den naechsten 14 Tagen eingeplant.",
+    "beleg": "src/modules/zwillingRegler/q2/aushangRisiko.js:34"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/q2/aushangRisiko.js:34 schichtenInGefahr (Client)",
+    "fehlt_de": "Keine Bedingung 'rot' im Leitstand und kein Erinnerungs-Ablauf aus dieser Datei; nur Lesung."
+   },
+   "signal": {
+    "name": "schichtenInGefahr.erste",
+    "beleg": "src/modules/zwillingRegler/q2/aushangRisiko.js:61"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "aushang.risikoZeigen",
+     "titel_de": "Personen mit Schichten in Gefahr berechnen",
+     "beleg": "src/modules/zwillingRegler/q2/aushangRisiko.js:58",
+     "schreibt": "nichts",
+     "profil": "Aufrufer (Aushang-Ansicht)",
+     "auch": [],
+     "rechtZeile": null,
+     "schirm": null,
+     "stufen": {
+      "1": "Liefert die Liste fuer die Anzeige",
+      "2": "Regler ohne Wirkung: kein Vorschlag",
+      "3": "Regler ohne Wirkung: keine Erinnerung nach Ja",
+      "4": "Regler ohne Wirkung: keine Selbst-Erinnerung",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/q2/aushangRisiko.js:61",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q2/aushangRisiko.js:7"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Erinnerung an Mitarbeiter / Bedingung Einweisung",
+     "anschluss_de": "Auf Stufe 4 automatische Erinnerung vor der Schicht, sonst Fall in der Liste der Einsatzleitung."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "unterweisung_schulung"
+   ]
+  },
+  {
+   "id": "D5.vorausblick.nachweisVorEinsatz",
+   "titel_de": "Nachweis laeuft vor geplantem Einsatz ab -> Vorausblick und Band-Prognose",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Gueltigkeit eines Nachweises endet vor einer geplanten Schicht in den naechsten 4 Wochen.",
+    "beleg": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:34"
+   },
+   "erkennung": {
+    "heute": "vorausblickRechnen (etape6, ausserhalb Lot) -> src/modules/zwillingRegler/q2/bandPrognose.js:20 vorausblickMelden",
+    "fehlt_de": "Kein Ablaufstart nachweis_ablauf; Berechnung nur im Browser nach erstem Zeichnen der Lage."
+   },
+   "signal": {
+    "name": "vorausblick.ablauf.treffer",
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:83"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "vorausblick.anzeigen",
+     "titel_de": "Nachweise und betroffene Schichten in Lage und Modul-Band zeigen",
+     "beleg": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:76",
+     "schreibt": "nichts (Ablage im Browser)",
+     "profil": "Profile mit Lage-Ansicht",
+     "auch": [
+      "verwaltung"
+     ],
+     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:45",
+     "schirm": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:71",
+     "stufen": {
+      "1": "Informiert (Karte, Band-Satz)",
+      "2": "Regler ohne Wirkung: kein Vorschlag 'Nachweis erneuern'",
+      "3": "Regler ohne Wirkung: keine Ausfuehrung",
+      "4": "Regler ohne Wirkung: keine Ausfuehrung",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:87",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:42"
+     },
+     "schutz": "lohn_band_prognose"
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Ablauf nachweis_ablauf",
+     "anschluss_de": "Treffer soll den Nachweis-Ablauf (Verwaltung Schritt 1) mit Frist starten; Anforderungs-Glocke, die D5.verwaltung.anforderungErfuellt wieder schliesst."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "nachweis_ablauf"
+   ]
+  },
+  {
+   "id": "D5.q1.kontoFehlt",
+   "titel_de": "Eingeplante Person ohne App-Konto -> Fall konto_fehlt fuer den Administrator",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Geplante Schicht einer aktiven Person, die laut push_erreichbarkeit kein Konto hat.",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:116"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:116 systemFaelle via src/modules/zwillingRegler/q1Konzept/rechnen.js:62",
+    "fehlt_de": "Nur im Leitstand-Rechnen des Browsers; Fall geht in die Ausnahmen, kein Server-Fall."
+   },
+   "signal": {
+    "name": "regel konto_fehlt",
+    "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:125"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "geste": "master.kontoAnlegenOeffnen",
+     "titel_de": "Fall in Ausnahmen/Bedingung System, Aktion oeffnet Ansicht 'konto'",
+     "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:127",
+     "schreibt": "nichts (Fall im Leitstand-Modell)",
+     "profil": "master",
+     "auch": [],
+     "rechtZeile": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:125",
+     "schirm": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:182",
+     "stufen": {
+      "1": "Zeigt den Fall",
+      "2": "Option 'Konto anlegen' (OPTION_ZEILE 069dfd0446) als Navigation",
+      "3": "Regler ohne Wirkung: kein Ausfuehren nach Ja",
+      "4": "Regler ohne Wirkung: kein Selbstanlegen",
+      "5": "Regler ohne Wirkung: kein Lernen"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/q1Konzept/rechnen.js:64",
+      "2": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:120",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:109"
+     },
+     "schutz": null
+    }
+   ],
+   "endSignal": {
+    "name": "keins",
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Ablauf neueinstellung (Konto)",
+     "anschluss_de": "Fall konto_fehlt soll den Schritt 'Konto anlegen' des Einstellungs-Ablaufs starten."
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "neueinstellung"
+   ]
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "ROW.regelschleife.stufe",
+   "art": "nie_gelesen",
+   "regler": "STUFEN / autopilot_stufen_lesen",
+   "beleg": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:7",
+   "anschluss_de": "Kopf sagt 'le niveau d'autonomie le dit', der Code liest keine Stufe; schleifeSchritt/RegelSchleife sollen die Stufe des Hebel-Katalogs lesen und ab Stufe 3/4 ausfuehren."
+  },
+  {
+   "id": "ROW.anforderungErfuellt.stufe",
+   "art": "nie_gelesen",
+   "regler": "keiner (fest Stufe 4)",
+   "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:33",
+   "anschluss_de": "Selbsttaetiges Schliessen der Anforderung soll an eine Stufe gebunden werden (Standard = heute 4)."
+  },
+  {
+   "id": "ROW.stundenAbgleich.stufe",
+   "art": "nie_gelesen",
+   "regler": "keiner (nur Schalter messung)",
+   "beleg": "src/modules/zwillingRegler/messung/stundenAbgleich.js:37",
+   "anschluss_de": "Automatisches Melden der Stunden ist reine Messung; falls einstellbar, als Bereichsregler 'Messung' mit Standard an."
+  },
+  {
+   "id": "ROW.abwesenheitErsatz.stufe",
+   "art": "nie_gelesen",
+   "regler": "keiner (fest Stufe 2)",
+   "beleg": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:41",
+   "anschluss_de": "Stufe 3/4 aus Regler lesen und Einplanen anbieten bzw. ausfuehren."
+  },
+  {
+   "id": "ROW.notationFakten.stufe",
+   "art": "nie_gelesen",
+   "regler": "keiner (fest Stufe 3, Klick)",
+   "beleg": "src/modules/zwillingRegler/q2/NotationFakten.jsx:40",
+   "anschluss_de": "Bewusst ohne Stufe 4 (Personalbewertung); als Schutz mit Deckel 3 fuehren."
+  },
+  {
+   "id": "ROW.notationImRang.plus",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "NOTATION_GEWICHT (Achse notation)",
+   "beleg": "src/modules/zwillingRegler/notationImRang.js:42",
+   "anschluss_de": "Ueber dem Gruppenmittel wird PLUS mit Gewicht 0 gesetzt: die positive Seite wirkt nie auf den Rang, obwohl der Kopf 'pour' verspricht; Gewicht auch fuer PLUS setzen oder Text korrigieren."
+  },
+  {
+   "id": "ROW.leitstand.autonomieMelden",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "zwilling_autonomie_melden",
+   "beleg": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:119",
+   "anschluss_de": "Der Klick auf eine Ausnahme-Option wird als 'ausgefuehrt/korrigiert' gemeldet, obwohl nur navigiert wurde; unter lesbarAn wird gar nicht gemeldet. Messung soll erst nach echter Ausfuehrung (Verlauf-Beleg wie hebelBelegLesen) zaehlen."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "SCH.band.lohn",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/premium/BandPremium.jsx:42",
+   "text_de": "Auf Lohn-Bildschirmen (s.schutz==='lohn') zeigt das Band weder Stunden noch Objekte noch Verbunden-Knopf.",
+   "als_regler_de": "Bereichsregler 'Lohn' fest auf 0 (heute), nicht aenderbar ausser durch Geschaeftsfuehrung."
+  },
+  {
+   "id": "SCH.prognose.lohn",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:44",
+   "text_de": "Keine Prognose auf Lohn-Bildschirmen.",
+   "als_regler_de": "Gleicher Lohn-Deckel 0."
+  },
+  {
+   "id": "SCH.kachel.glied6",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/premium/kachelHf1214.jsx:97",
+   "text_de": "Glied 6 (Freigabe) wird nie zum Lohnmodul verlinkt.",
+   "als_regler_de": "Lohn-Deckel 0; regelschleife.js:37 (GLIED_VIEW 6 lohnmonat) muss denselben Schutz bekommen."
+  },
+  {
+   "id": "SCH.q1.glied6Frist",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:145",
+   "text_de": "faelligAm gibt fuer Glied 6 keine Frist: keine Soll-Faelligkeit aus der Lohn-Freigabe.",
+   "als_regler_de": "Lohn-Deckel 0."
+  },
+  {
+   "id": "SCH.glocke.geschuetzt",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/q1Konzept/glockeAnker.js:58",
+   "text_de": "Geschuetzte Glocken (Lohn, Abwesenheit, Gesundheit, Kraftstoff) bekommen keine Katalog-Zeile und werden nicht geroutet.",
+   "als_regler_de": "Bereich 'geschuetzte Glocken' auf Stufe 1 (nur Information an die adressierte Person)."
+  },
+  {
+   "id": "garde_medizinisch_anzahl",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:44",
+   "text_de": "Bei medizinischen Dokumenten schreibt der Verlauf nur die Anzahl geschlossener Anforderungen, nie Typ oder Namen.",
+   "als_regler_de": "Fester Datenschutz, kein Regler."
+  },
+  {
+   "id": "SCH.ziele.gesundheit",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/leitstand/ziele.js:59",
+   "text_de": "Ziel lohn:au_3t ohne Quelle: Gesundheitsdaten werden vom Zwilling nicht gelesen.",
+   "als_regler_de": "Fester Datenschutz."
+  },
+  {
+   "id": "garde_notation_nur_vorschlag",
+   "art": "garde_3",
+   "deckel": 3,
+   "beleg": "src/modules/zwillingRegler/q2/NotationFakten.jsx:56",
+   "text_de": "Aus Fakten wird nur ein Notenpunkt-Vorschlag, nie ein gebuchter Punkt.",
+   "als_regler_de": "Notation-Bereich mit Deckel 3 (heute: Vorschlag nach Klick)."
+  },
+  {
+   "id": "garde_freitext_gesundheit",
+   "art": "garde_1",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/q2/chatProblem.js:47",
+   "text_de": "Der Freitext einer Problem-Meldung verlaesst die Quelle nie (kann Gesundheitsdaten tragen).",
+   "als_regler_de": "Fester Datenschutz."
+  },
+  {
+   "id": "lohn_band_ausfall",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/premium/BandPremium.jsx:80",
+   "text_de": "AbwesenheitErsatz im Band nur wenn nicht Lohn-Schutz.",
+   "als_regler_de": "Lohn-Deckel 0."
+  },
+  {
+   "id": "lohn_band_prognose",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:44",
+   "text_de": "Vorausblick-Prognose im Band auf Lohn-Bildschirmen aus.",
+   "als_regler_de": "Lohn-Deckel 0."
+  }
+ ],
+ "lohn_einstiege": [
+  {
+   "beleg": "src/modules/zwillingRegler/leitstandPremium/chiffresLage1215.js:9",
+   "text_de": "Import weekEinsaetze aus lib/woche.js (Lohn-Bereich, nicht geoeffnet).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/q2/abwesenheitPrognose.js:14",
+   "text_de": "Import weekEinsaetze/geplanteSchicht aus lib/woche.js.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/q2/aushangRisiko.js:10",
+   "text_de": "Import weekEinsaetze/geplanteSchicht aus lib/woche.js.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:37",
+   "text_de": "GLIED_VIEW 6 -> 'lohnmonat': gliedHebel kann den Hebel 'Ist-Zeit Freigeben' des Lohn-Profils ueber 'Hebel starten' zum Lohnmonat oeffnen (Glied 6 nicht ausgeschlossen).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/premium/hebelKlick.js:27",
+   "text_de": "Hebel 33e0ec36bd und 0b216c7c90 oeffnen die Ansicht 'lohn' (nur Navigation).",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/q1Konzept/aktoren.js:40",
+   "text_de": "HEBEL_GESTE biegt lohn 'Urlaubskonto pruefen' auf 0b216c7c90 (Urlaubsanspruch-Kuerzung) um; ZIEL_HEBEL lohn:* (Monat schliessen, Vorschuss vom Lohn abziehen) Z. 72-75.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/q2/abschlussHindernisse.js:18",
+   "text_de": "Monatsabschluss-Pruefung: Punkte ohne Ansicht werden der Ansicht 'lohn' zugeordnet; AbschlussHindernisse.jsx zeigt den Block im Abschluss.",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/leitstand/ziele.js:211",
+   "text_de": "Quelle vorschuss liest Vorschuss-Antraege (nur Status/Datum, Betrag nie) fuer lohn:vorschuss_2t.",
+   "marke": "Lohn — D-LOHN"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "abwesenheit_ersatz",
+   "urteil": "ersetzt",
+   "durch": "D5.q2.abwesenheitErsatz",
+   "beleg": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:46"
+  },
+  {
+   "id": "problem_baustelle",
+   "urteil": "ersetzt",
+   "durch": "D5.chat.problemGemeldet",
+   "beleg": "src/modules/zwillingRegler/q2/chatProblem.js:34"
+  },
+  {
+   "id": "nachweis_ablauf",
+   "urteil": "ersetzt",
+   "durch": "D5.vorausblick.nachweisVorEinsatz",
+   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:80"
+  },
+  {
+   "id": "nachtrag",
+   "urteil": "ersetzt",
+   "durch": "D5.bilanz.nachtragNoetig",
+   "beleg": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:322"
+  },
+  {
+   "id": "neue_baustelle",
+   "urteil": "veraltet",
+   "durch": null,
+   "beleg": "src/modules/zwillingRegler/q2/neueBaustelle.js:52"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "leitstand.sollSetzen",
+   "beleg": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:54",
+   "schreibt": "RPC zwilling_leitstand_soll_setzen + Verlauf zwilling_soll",
+   "profil": "Leitung (darf vom Aufrufer)",
+   "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:51"
+  },
+  {
+   "id": "leitstand.sollSetzenD1",
+   "beleg": "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:55",
+   "schreibt": "RPC zwilling_leitstand_soll_setzen",
+   "profil": "Leitung (darf)",
+   "rechtZeile": "src/modules/zwillingRegler/premium/LeitstandPremium.jsx:132"
+  },
+  {
+   "id": "leitstand.autonomieMelden",
+   "beleg": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:119",
+   "schreibt": "RPC zwilling_autonomie_melden (ausgefuehrt|korrigiert)",
+   "profil": "authenticated",
+   "rechtZeile": "supabase/migrations/20261213650100_q7b_messung_nur_server_leitung.sql:114"
+  },
+  {
+   "id": "messung.gesteSetzen",
+   "beleg": "src/modules/zwillingRegler/messung/MessungGesten.jsx:35",
+   "schreibt": "RPC zwilling_messung_geste_setzen (belegung_angepasst, wirtschaft_geprueft, notenpunkt_abgelehnt)",
+   "profil": "unterkunft / statistiker / einsatzleiter|chefin",
+   "rechtZeile": "supabase/migrations/20261213630000_zwilling_messung_alles.sql:166"
+  },
+  {
+   "id": "messung.stundenSetzen",
+   "beleg": "src/modules/zwillingRegler/messung/stundenAbgleich.js:43",
+   "schreibt": "RPC zwilling_messung_stunden_setzen",
+   "profil": "Traeger eines Profils",
+   "rechtZeile": "supabase/migrations/20261213631000_zwilling_messung_fakt_stunden.sql:92"
+  },
+  {
+   "id": "notation.faktVorschlagen",
+   "beleg": "src/modules/zwillingRegler/q2/NotationFakten.jsx:43",
+   "schreibt": "Notenvorschlag",
+   "profil": "einsatzleiter/chefin (darf)",
+   "rechtZeile": "src/modules/zwillingRegler/q2/NotationFakten.jsx:65"
+  },
+  {
+   "id": "verwaltung.anforderungErfuellen",
+   "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:40",
+   "schreibt": "Glocken zurueckziehen + Verlauf anforderung_erfuellt",
+   "profil": "verwaltung",
+   "rechtZeile": null
+  },
+  {
+   "id": "leitstand.schleifeSchreiben",
+   "beleg": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:95",
+   "schreibt": "localStorage zwilling:q1_regelschleife",
+   "profil": "Browser der Leitung",
+   "rechtZeile": null
+  },
+  {
+   "id": "kette.schrittMelden",
+   "beleg": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:75",
+   "schreibt": "melden(z, weitergeben|erledigt) des Aufrufers (tagesbericht)",
+   "profil": "Traeger der Funktion",
+   "rechtZeile": null
+  },
+  {
+   "id": "kette.auftragQuittieren",
+   "beleg": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:107",
+   "schreibt": "quittieren(a) des Aufrufers",
+   "profil": "Traeger der Funktion (nur_traeger gesperrt)",
+   "rechtZeile": "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:107"
+  },
+  {
+   "id": "planung.einplanen",
+   "beleg": "src/modules/zwillingRegler/premium/WirkungPremium.jsx:37",
+   "schreibt": "onEinplanen des Aufrufers (Planungsregel)",
+   "profil": "Planung (pruefe().erlaubt)",
+   "rechtZeile": "src/modules/zwillingRegler/premium/WirkungPremium.jsx:29"
+  },
+  {
+   "id": "tagesbericht.zielInGeplant",
+   "beleg": "src/modules/zwillingRegler/q2/ZieleDesTages.jsx:34",
+   "schreibt": "onInGeplant -> TagEditor geplantZusatz",
+   "profil": "Hauptprofil des Tagesberichts",
+   "rechtZeile": null
+  },
+  {
+   "id": "dispoteam.nachrichtZurAufgabe",
+   "beleg": "src/modules/zwillingRegler/q2/nachrichtAufgabe.js:34",
+   "schreibt": "Aufgaben-Datensatz fuer koordinationRepository.todoSpeichern (Aufrufer)",
+   "profil": "Empfaenger-Profil (drole)",
+   "rechtZeile": null
+  }
+ ],
+ "zweifel": [
+  "anforderungErfuellt: rechtZeile und Aufrufer (dokumentSpeichern in verwaltung) nicht in diesem Lot gelesen; Profil 'verwaltung' angenommen aus Kopfkommentar.",
+  "katalog_alt 'ersetzt' fuer abwesenheit_ersatz, problem_baustelle, nachweis_ablauf, nachtrag gilt nur fuer den Erkennungs-/Vorschlagsteil; die Modell-Schritte 2-4 (u. a. personal_lohn) haben im Lot keine Entsprechung.",
+  "neue_baustelle als 'veraltet' beurteilt: q2/neueBaustelle.js ist nur ein Kapazitaets-Simulator, kein Ablauf; der Modell-Ablauf (Rechnungswesen, Sicherung, Fuhrpark, Unterkunft) wird hier nicht getragen.",
+  "hebelKlick HEBEL_VIEW enthaelt die umgebogenen IDs (0b216c7c90, 6c57baae85, 5bef0563d6, bb8cac2e06); funktioniert nur, weil ProfilZieleVoll die Hebel durch hebelMitGeste schickt (ziele.js:357 unter q1KonzeptAn). Ohne q1-Schalter bleiben vier Hebel ohne Knopf.",
+  "ZpGehandelt (bandPremiumReste.jsx) zeigt 'Vom Zwilling erledigt' mit Rueckgaengig: die eigentliche Selbstausfuehrung (useBandHandeln) liegt ausserhalb dieses Lots."
+ ]
+}
