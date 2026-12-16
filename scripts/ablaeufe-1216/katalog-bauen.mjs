@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { KATALOG, RAUS, ABLAUF_RAUS, GRUENDE, TRAEGER_TEXT } from "./spec.mjs";
-import { SIGNALE, PALIERS } from "./signale-spec.mjs";
+import { SIGNALE, PALIERS, SIGNAL_NAMEN } from "./signale-spec.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const lies = (p) => JSON.parse(readFileSync(path.join(ROOT, p), "utf8"));
@@ -93,6 +93,7 @@ export function bauen() {
   const ids = new Set(ablaeufe.map((a) => a.id));
   if (ids.size !== ablaeufe.length) fehler.push("id d'Ablauf en double");
   for (const z of SIGNALE) {
+    if (!SIGNAL_NAMEN[z.typ]) fehler.push(`signal ${z.typ} : sans nom allemand`);
     for (const p of z.profile) if (!BUERO.includes(p) && !EMPFAENGER_SONDER.includes(p)) fehler.push(`signal ${z.typ} : profil inconnu ${p}`);
     if (z.ablauf && z.ablauf !== "*") { const [id, nr] = z.ablauf.split("#"); const a = ablaeufe.find((x) => x.id === id); if (!a || !a.schritte[Number(nr) - 1]) fehler.push(`signal ${z.typ} : pas inconnu ${z.ablauf}`); }
   }
@@ -113,7 +114,7 @@ export function katalogJson({ ablaeufe, nichtAnwendbar }) {
     })),
     nicht_anwendbar: nichtAnwendbar,
     hinweise: [],
-    signale: SIGNALE.map((z) => ({ typ: z.typ, profile: z.profile, kanal: z.kanal, wann: z.wann, ablauf: z.ablauf })),
+    signale: SIGNALE.map((z) => ({ typ: z.typ, name: SIGNAL_NAMEN[z.typ], profile: z.profile, kanal: z.kanal, wann: z.wann, ablauf: z.ablauf })),
     paliers: { normal: PALIERS.normal, dringend: PALIERS.dringend },
   };
 }

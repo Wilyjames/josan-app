@@ -106,3 +106,26 @@ export const PALIERS = Object.freeze({
   dringend: { einheit: "Std.", stufen: [{ nach: 2, an: "traeger" }, { nach: 4, an: "vertretung" }, { nach: 8, an: "chefin" }] },
   vorher: { avant: "1/2/3/5 Werktage nach der Frist, für alle Schritte (reglerSimulation.js:108)" },
 });
+
+/** Le nom allemand de chaque signal, tel que le Planspiel l'affiche (« du », simple). */
+export const SIGNAL_NAMEN = Object.freeze({
+  kraftstoff_anfrage: "Neue Tankanfrage", kraftstoff_freigabe: "Tankfreigabe erteilt", tankbeleg_eingereicht: "Tankbeleg eingereicht",
+  tankbeleg_ergaenzt: "Tankbeleg ergänzt", tankbeleg_doppelt: "Möglicher Doppelbeleg", tankbeleg_mahnung: "Tankbeleg fehlt noch (Mahnung)",
+  tankbeleg_fehlt: "Tankbeleg fehlt", tankbeleg_geprueft: "Tankbeleg geprüft", kraftstoff_anfrage_angenommen: "Tankanfrage angenommen",
+  kraftstoff_anfrage_abgelehnt: "Tankanfrage abgelehnt", fz_bedarf: "Fahrzeug fehlt im Wochenplan", fz_tuev: "TÜV wird fällig",
+  fahrzeug_tuev: "TÜV wird fällig (alt)", fz_protokoll: "Fahrzeugprotokoll eingegangen", fuehrerschein_laeuft_ab: "Führerschein läuft ab",
+  fahrzeug_zugeordnet: "Fahrzeug zugeordnet", fahrzeug_entzogen: "Fahrzeug entzogen", unterkunft_entscheidung: "Unterkunft zur Entscheidung",
+  unterkunft_pruefung_kandidat: "Unterkunft zu prüfen", unterkunft_abgewaehlt: "Unterkunft abgewählt", unterkunft_freigegeben: "Unterkunft zugewiesen",
+  zuweisung_status: "Antworten auf den Wochenplan", bestaetigung_offen: "Bestätigung noch offen", bestaetigung_erinnerung: "Erinnerung: Schicht bestätigen",
+  ma_absage: "Absage eines Mitarbeiters", abwesenheit_konflikt: "Abwesenheit trifft eine Schicht", schicht_abgelehnt_ohne_ersatz: "Schicht abgelehnt, ohne Ersatz",
+  schicht_ohne_ersatz_eskalation: "Schicht weiter ohne Ersatz", ist_abweichung: "Ist weicht vom Plan ab", ma_checkin_fehlt: "Check-in fehlt",
+  ma_checkin_erinnerung: "Erinnerung: Check-in", notenvorschlag_offen: "Bewertung offen", material_geplant: "Material geplant",
+  material_vorschlag_entschieden: "Materialvorschlag entschieden", einweisung_fehlt: "Einweisung fehlt", dokument_ablauf: "Nachweis läuft ab",
+  nachweis_eingereicht: "Nachweis eingereicht", schicht_zuweisung: "Neue Schicht", antrag_neu: "Neuer Antrag", antrag_entschieden: "Antrag entschieden",
+  aufgabe_erinnerung: "Aufgabe heute fällig", aufgabe_eskaliert: "Aufgabe überfällig", kette_schritt_wartet: "Ein Schritt wartet auf dich",
+  netz_motor: "Erinnerung des Zwillings", ln_eingereicht: "LN eingereicht", ln_fehlt: "LN fehlt", ln_digital_zurueckgesetzt: "Digitaler LN zurückgesetzt",
+  ln_abgelehnt_eskalation: "LN abgelehnt und nicht geklärt", rechnung_fehlt: "Rechnung zur Woche fehlt", plan_lv: "Leistungsverzeichnis im Plan",
+  statistik_daten_unvollstaendig: "Daten für die Statistik unvollständig", anforderung_ueberfaellig: "Anforderung überfällig", bg_anzeige_frist: "Frist der BG-Unfallanzeige",
+  problem_gemeldet: "Problem auf der Baustelle", nk_frist: "Frist einer Maßnahme (Nichtkonformität)", material_rueckgabe_faellig: "Material zurückgeben",
+  push_fehlt: "Push ist nicht eingerichtet", chat_nachricht: "Neue Chat-Nachricht", team_nachricht: "Neue Team-Nachricht", dispo_nachricht: "Neue Nachricht der Dispo",
+});

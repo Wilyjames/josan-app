@@ -182,9 +182,12 @@ export function ablaufModelle(v2, { teileAn = true, modelle = null } = {}) {
     const roh = liste(a.schritte).map((s) => {
       const ken = liste(s.kennung).filter(istObj).map((k) => ({ f: txt(k.funktion_id) || null, t: txt(k.titel) }));
       return { nr: Number(s.nr), titel: txt(s.titel), namen: [...new Set([txt(s.titel), ...ken.map((k) => k.t)])], profil: txt(s.profil) || null,
-        teile: liste(s.teile).length ? s.teile : null, funktion_id: ken.length === 1 ? ken[0].f : null, frist: null };
+        teile: liste(s.teile).length ? s.teile : null, funktion_id: ken.length === 1 ? ken[0].f : null,
+        // catalogue v2-1216 : la Frist est dans le pas (et en Std. pour l'urgent) ; la v2 n'en porte pas → null, comme hier
+        frist: Number.isFinite(s.frist_werktage) ? s.frist_werktage : null, ...(Number.isFinite(s.frist_std) ? { fristStd: s.frist_std } : {}) };
     });
-    for (const x of nein) if (txt(x.ablauf_id) === txt(a.id)) roh.push({ nr: Number(x.nr), titel: txt(x.titel), namen: [txt(x.titel)], profil: null, teile: null, funktion_id: null, frist: null, grund: txt(x.grund) || null });
+    for (const x of nein) if (txt(x.ablauf_id) === txt(a.id)) roh.push({ nr: Number(x.nr), titel: txt(x.titel), namen: [txt(x.titel)], profil: null, teile: null, funktion_id: null,
+      frist: Number.isFinite(x.frist_werktage) ? x.frist_werktage : null, grund: txt(x.grund) || null, ...(txt(x.grund) && !["lohn", "vier_augen"].includes(txt(x.grund)) ? { grundText: txt(x.text) } : {}) });
     roh.sort((x, y) => x.nr - y.nr);
     for (const n of liste(a.neu)) {
       const i = roh.findIndex((x) => x.nr === Number(n.nach_nr));
@@ -199,10 +202,10 @@ export function ablaufModelle(v2, { teileAn = true, modelle = null } = {}) {
       return { nr: i + 1, titel: m ? txt(m.titel) : s.titel, traeger, profile: teile ? [...new Set(teile.map((t) => t.profil))] : s.profil ? [s.profil] : [], teile,
         funktion_id: (m && txt(m.funktion_id)) || s.funktion_id || null,
         frist: s.frist != null ? s.frist : m && Number.isFinite(m.frist_werktage) ? m.frist_werktage : null,
-        grund: s.grund || null,
+        grund: s.grund || null, ...(s.fristStd != null ? { fristStd: s.fristStd } : {}), ...(s.grundText ? { grundText: s.grundText } : {}),
         grau: s.grund === "lohn" || (teile ? teile.some((t) => t.profil === LOHN) : s.profil === LOHN) };
     });
-    return { id: txt(a.id), name: txt(a.name), schritte };
+    return { id: txt(a.id), name: txt(a.name), ...(txt(a.ausloeser) ? { ausloeser: txt(a.ausloeser) } : {}), schritte };
   });
 }
 
@@ -307,7 +310,8 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
       let text;
       if (s.grau) text = `${s.titel}. Dieser Schritt gehört zum Lohn: nur sichtbar, nie gespielt, ohne Betrag.${wer.art === "funktion" ? " Ihn trägt, wer die Funktion an diesem Tag hat." : ""}`;
       else if (s.grund === "vier_augen") text = `${s.titel}. Vier Augen: diesen Schritt trägt, wer die Funktion an diesem Tag hat, nie ein Profil allein.`;
-      else text = `${du ? "Du: " : ""}${s.titel}.${teileText} Frist: ${werktage(s.frist)}.${zus}`;
+      else if (s.grundText) text = `${s.titel}. ${s.grundText} Frist: ${s.fristStd != null ? `${s.fristStd} Std.` : werktage(s.frist)}.${zus}`;   // v2-1216 : Empfänger, Auftraggeber, jedes Profil
+      else text = `${du ? "Du: " : ""}${s.titel}.${teileText} Frist: ${s.fristStd != null ? `${s.fristStd} Std.` : werktage(s.frist)}.${zus}`;
       out.push({ titel: `Schritt ${s.nr} · ${s.grau ? "Lohn" : du ? "Du" : werText(wer)}`, text, wer, du, grau: s.grau,
         ...(nurIdx != null ? { nur: nurIdx } : {}), folge: startet.map((d) => `abl:${d.nach}`) });
     }
@@ -322,7 +326,7 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
     const nFn = a.schritte.filter((s) => werVon(s).art === "funktion").length;
     const intro = { titel: a.name, text: `${a.schritte.length} Schritte über ${profs.length} ${profs.length === 1 ? "Profil" : "Profile"}${nFn ? ` und ${nFn} ${nFn === 1 ? "Schritt" : "Schritte"} beim Träger der Funktion` : ""}. Ein Zug ist ein Dossier: er hält bei jedem, der einen Schritt trägt. Der Zwilling gibt weiter, erinnert und eskaliert.${st.length ? ` Er startet, wenn: ${kurz(st.map(faktName), 4)}.` : ""}`,
       wer: { art: "zwilling", profile: [] }, du: false, grau: false };
-    return { id: `abl:${a.id}`, art: "ablauf", titel: a.name, ausloeser: { art: st.length ? "draht" : "mensch", text: st.length ? kurz(st.map(faktName), 4) : "Ein Mensch startet den Ablauf in der App." },
+    return { id: `abl:${a.id}`, art: "ablauf", titel: a.name, ausloeser: { art: st.length ? "draht" : "mensch", text: st.length ? kurz(st.map(faktName), 4) : txt(a.ausloeser) || "Ein Mensch startet den Ablauf in der App." },
       schritte: [intro, ...ablaufTeil(a.id)], quelle: GESCHICHTEN_QUELLE };
   }
 

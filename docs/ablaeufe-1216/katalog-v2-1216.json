@@ -2994,6 +2994,7 @@
  "signale": [
   {
    "typ": "kraftstoff_anfrage",
+   "name": "Neue Tankanfrage",
    "profile": [
     "kraftstoff"
    ],
@@ -3003,6 +3004,7 @@
   },
   {
    "typ": "kraftstoff_freigabe",
+   "name": "Tankfreigabe erteilt",
    "profile": [
     "kraftstoff"
    ],
@@ -3012,6 +3014,7 @@
   },
   {
    "typ": "tankbeleg_eingereicht",
+   "name": "Tankbeleg eingereicht",
    "profile": [
     "kraftstoff"
    ],
@@ -3021,6 +3024,7 @@
   },
   {
    "typ": "tankbeleg_ergaenzt",
+   "name": "Tankbeleg ergänzt",
    "profile": [
     "kraftstoff"
    ],
@@ -3030,6 +3034,7 @@
   },
   {
    "typ": "tankbeleg_doppelt",
+   "name": "Möglicher Doppelbeleg",
    "profile": [
     "kraftstoff"
    ],
@@ -3039,6 +3044,7 @@
   },
   {
    "typ": "tankbeleg_mahnung",
+   "name": "Tankbeleg fehlt noch (Mahnung)",
    "profile": [
     "mitarbeiter"
    ],
@@ -3048,6 +3054,7 @@
   },
   {
    "typ": "tankbeleg_fehlt",
+   "name": "Tankbeleg fehlt",
    "profile": [
     "mitarbeiter"
    ],
@@ -3057,6 +3064,7 @@
   },
   {
    "typ": "tankbeleg_geprueft",
+   "name": "Tankbeleg geprüft",
    "profile": [
     "mitarbeiter"
    ],
@@ -3066,6 +3074,7 @@
   },
   {
    "typ": "kraftstoff_anfrage_angenommen",
+   "name": "Tankanfrage angenommen",
    "profile": [
     "mitarbeiter"
    ],
@@ -3075,6 +3084,7 @@
   },
   {
    "typ": "kraftstoff_anfrage_abgelehnt",
+   "name": "Tankanfrage abgelehnt",
    "profile": [
     "mitarbeiter"
    ],
@@ -3084,6 +3094,7 @@
   },
   {
    "typ": "fz_bedarf",
+   "name": "Fahrzeug fehlt im Wochenplan",
    "profile": [
     "fuhrpark"
    ],
@@ -3093,6 +3104,7 @@
   },
   {
    "typ": "fz_tuev",
+   "name": "TÜV wird fällig",
    "profile": [
     "fuhrpark"
    ],
@@ -3102,6 +3114,7 @@
   },
   {
    "typ": "fahrzeug_tuev",
+   "name": "TÜV wird fällig (alt)",
    "profile": [
     "fuhrpark"
    ],
@@ -3111,6 +3124,7 @@
   },
   {
    "typ": "fz_protokoll",
+   "name": "Fahrzeugprotokoll eingegangen",
    "profile": [
     "fuhrpark"
    ],
@@ -3120,6 +3134,7 @@
   },
   {
    "typ": "fuehrerschein_laeuft_ab",
+   "name": "Führerschein läuft ab",
    "profile": [
     "fuhrpark",
     "mitarbeiter"
@@ -3130,6 +3145,7 @@
   },
   {
    "typ": "fahrzeug_zugeordnet",
+   "name": "Fahrzeug zugeordnet",
    "profile": [
     "mitarbeiter"
    ],
@@ -3139,6 +3155,7 @@
   },
   {
    "typ": "fahrzeug_entzogen",
+   "name": "Fahrzeug entzogen",
    "profile": [
     "mitarbeiter"
    ],
@@ -3148,6 +3165,7 @@
   },
   {
    "typ": "unterkunft_entscheidung",
+   "name": "Unterkunft zur Entscheidung",
    "profile": [
     "unterkunft",
     "einsatzleiter"
@@ -3158,6 +3176,7 @@
   },
   {
    "typ": "unterkunft_pruefung_kandidat",
+   "name": "Unterkunft zu prüfen",
    "profile": [
     "unterkunft"
    ],
@@ -3167,6 +3186,7 @@
   },
   {
    "typ": "unterkunft_abgewaehlt",
+   "name": "Unterkunft abgewählt",
    "profile": [
     "unterkunft"
    ],
@@ -3176,6 +3196,7 @@
   },
   {
    "typ": "unterkunft_freigegeben",
+   "name": "Unterkunft zugewiesen",
    "profile": [
     "mitarbeiter"
    ],
@@ -3185,6 +3206,7 @@
   },
   {
    "typ": "zuweisung_status",
+   "name": "Antworten auf den Wochenplan",
    "profile": [
     "einsatzleiter"
    ],
@@ -3194,6 +3216,7 @@
   },
   {
    "typ": "bestaetigung_offen",
+   "name": "Bestätigung noch offen",
    "profile": [
     "einsatzleiter"
    ],
@@ -3203,6 +3226,7 @@
   },
   {
    "typ": "bestaetigung_erinnerung",
+   "name": "Erinnerung: Schicht bestätigen",
    "profile": [
     "mitarbeiter"
    ],
@@ -3212,6 +3236,7 @@
   },
   {
    "typ": "ma_absage",
+   "name": "Absage eines Mitarbeiters",
    "profile": [
     "einsatzleiter"
    ],
@@ -3221,6 +3246,7 @@
   },
   {
    "typ": "abwesenheit_konflikt",
+   "name": "Abwesenheit trifft eine Schicht",
    "profile": [
     "einsatzleiter"
    ],
@@ -3230,6 +3256,7 @@
   },
   {
    "typ": "schicht_abgelehnt_ohne_ersatz",
+   "name": "Schicht abgelehnt, ohne Ersatz",
    "profile": [
     "einsatzleiter"
    ],
@@ -3239,6 +3266,7 @@
   },
   {
    "typ": "schicht_ohne_ersatz_eskalation",
+   "name": "Schicht weiter ohne Ersatz",
    "profile": [
     "teamleiter",
     "chefin"
@@ -3249,6 +3277,7 @@
   },
   {
    "typ": "ist_abweichung",
+   "name": "Ist weicht vom Plan ab",
    "profile": [
     "einsatzleiter"
    ],
@@ -3258,6 +3287,7 @@
   },
   {
    "typ": "ma_checkin_fehlt",
+   "name": "Check-in fehlt",
    "profile": [
     "einsatzleiter"
    ],
@@ -3267,6 +3297,7 @@
   },
   {
    "typ": "ma_checkin_erinnerung",
+   "name": "Erinnerung: Check-in",
    "profile": [
     "mitarbeiter"
    ],
@@ -3276,6 +3307,7 @@
   },
   {
    "typ": "notenvorschlag_offen",
+   "name": "Bewertung offen",
    "profile": [
     "einsatzleiter"
    ],
@@ -3285,6 +3317,7 @@
   },
   {
    "typ": "material_geplant",
+   "name": "Material geplant",
    "profile": [
     "material"
    ],
@@ -3294,6 +3327,7 @@
   },
   {
    "typ": "material_vorschlag_entschieden",
+   "name": "Materialvorschlag entschieden",
    "profile": [
     "einsatzleiter"
    ],
@@ -3303,6 +3337,7 @@
   },
   {
    "typ": "einweisung_fehlt",
+   "name": "Einweisung fehlt",
    "profile": [
     "einsatzleiter"
    ],
@@ -3312,6 +3347,7 @@
   },
   {
    "typ": "dokument_ablauf",
+   "name": "Nachweis läuft ab",
    "profile": [
     "mitarbeiter",
     "verwaltung"
@@ -3322,6 +3358,7 @@
   },
   {
    "typ": "nachweis_eingereicht",
+   "name": "Nachweis eingereicht",
    "profile": [
     "verwaltung"
    ],
@@ -3331,6 +3368,7 @@
   },
   {
    "typ": "schicht_zuweisung",
+   "name": "Neue Schicht",
    "profile": [
     "mitarbeiter"
    ],
@@ -3340,6 +3378,7 @@
   },
   {
    "typ": "antrag_neu",
+   "name": "Neuer Antrag",
    "profile": [
     "traeger"
    ],
@@ -3349,6 +3388,7 @@
   },
   {
    "typ": "antrag_entschieden",
+   "name": "Antrag entschieden",
    "profile": [
     "mitarbeiter"
    ],
@@ -3358,6 +3398,7 @@
   },
   {
    "typ": "aufgabe_erinnerung",
+   "name": "Aufgabe heute fällig",
    "profile": [
     "traeger"
    ],
@@ -3367,6 +3408,7 @@
   },
   {
    "typ": "aufgabe_eskaliert",
+   "name": "Aufgabe überfällig",
    "profile": [
     "auftraggeber"
    ],
@@ -3376,6 +3418,7 @@
   },
   {
    "typ": "kette_schritt_wartet",
+   "name": "Ein Schritt wartet auf dich",
    "profile": [
     "traeger"
    ],
@@ -3385,6 +3428,7 @@
   },
   {
    "typ": "netz_motor",
+   "name": "Erinnerung des Zwillings",
    "profile": [
     "traeger"
    ],
@@ -3394,6 +3438,7 @@
   },
   {
    "typ": "ln_eingereicht",
+   "name": "LN eingereicht",
    "profile": [
     "lnb"
    ],
@@ -3403,6 +3448,7 @@
   },
   {
    "typ": "ln_fehlt",
+   "name": "LN fehlt",
    "profile": [
     "lnb"
    ],
@@ -3412,6 +3458,7 @@
   },
   {
    "typ": "ln_digital_zurueckgesetzt",
+   "name": "Digitaler LN zurückgesetzt",
    "profile": [
     "lnb"
    ],
@@ -3421,6 +3468,7 @@
   },
   {
    "typ": "ln_abgelehnt_eskalation",
+   "name": "LN abgelehnt und nicht geklärt",
    "profile": [
     "lnb",
     "einsatzleiter"
@@ -3431,6 +3479,7 @@
   },
   {
    "typ": "rechnung_fehlt",
+   "name": "Rechnung zur Woche fehlt",
    "profile": [
     "lnb"
    ],
@@ -3440,6 +3489,7 @@
   },
   {
    "typ": "plan_lv",
+   "name": "Leistungsverzeichnis im Plan",
    "profile": [
     "projektmanager"
    ],
@@ -3449,6 +3499,7 @@
   },
   {
    "typ": "statistik_daten_unvollstaendig",
+   "name": "Daten für die Statistik unvollständig",
    "profile": [
     "statistiker"
    ],
@@ -3458,6 +3509,7 @@
   },
   {
    "typ": "anforderung_ueberfaellig",
+   "name": "Anforderung überfällig",
    "profile": [
     "traeger"
    ],
@@ -3467,6 +3519,7 @@
   },
   {
    "typ": "bg_anzeige_frist",
+   "name": "Frist der BG-Unfallanzeige",
    "profile": [
     "verwaltung",
     "chefin"
@@ -3477,6 +3530,7 @@
   },
   {
    "typ": "problem_gemeldet",
+   "name": "Problem auf der Baustelle",
    "profile": [
     "teamleiter",
     "einsatzleiter"
@@ -3487,6 +3541,7 @@
   },
   {
    "typ": "nk_frist",
+   "name": "Frist einer Maßnahme (Nichtkonformität)",
    "profile": [
     "qm"
    ],
@@ -3496,6 +3551,7 @@
   },
   {
    "typ": "material_rueckgabe_faellig",
+   "name": "Material zurückgeben",
    "profile": [
     "mitarbeiter"
    ],
@@ -3505,6 +3561,7 @@
   },
   {
    "typ": "push_fehlt",
+   "name": "Push ist nicht eingerichtet",
    "profile": [
     "mitarbeiter"
    ],
@@ -3514,6 +3571,7 @@
   },
   {
    "typ": "chat_nachricht",
+   "name": "Neue Chat-Nachricht",
    "profile": [
     "traeger"
    ],
@@ -3523,6 +3581,7 @@
   },
   {
    "typ": "team_nachricht",
+   "name": "Neue Team-Nachricht",
    "profile": [
     "mitarbeiter"
    ],
@@ -3532,6 +3591,7 @@
   },
   {
    "typ": "dispo_nachricht",
+   "name": "Neue Nachricht der Dispo",
    "profile": [
     "traeger"
    ],

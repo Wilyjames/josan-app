@@ -78,9 +78,11 @@ export function ablaufModelle(v2, { teileAn = true, modelle = null, ausVorlagen 
     // identité d'un pas (comme le serveur de la v2) : un des couples (funktion_id, titel) de `kennung` — le titre en prod est l'un d'eux
     for (const s of liste(a.schritte)) {
       const ken = liste(s.kennung).filter(istObj).map((k) => ({ f: txt(k.funktion_id) || null, t: txt(k.titel) }));
-      roh.push({ nr: Number(s.nr), titel: txt(s.titel), namen: [...new Set([txt(s.titel), ...ken.map((k) => k.t)])], kennung: ken, profil: s.profil || null, teile: liste(s.teile).length ? s.teile : null, funktion_id: ken.length === 1 ? ken[0].f : null, frist: null, quelle: "v2" });
+      roh.push({ nr: Number(s.nr), titel: txt(s.titel), namen: [...new Set([txt(s.titel), ...ken.map((k) => k.t)])], kennung: ken, profil: s.profil || null, teile: liste(s.teile).length ? s.teile : null, funktion_id: ken.length === 1 ? ken[0].f : null,
+        // catalogue v2-1216 (concept:ablaeufe_v2_1216) : la Frist est dans le pas ; la v2 n'en porte pas → null, comme hier
+        frist: Number.isFinite(s.frist_werktage) ? s.frist_werktage : null, ...(Number.isFinite(s.frist_std) ? { fristStd: s.frist_std } : {}), quelle: "v2" });
     }
-    for (const [key, x] of nein) if (key.startsWith(`${txt(a.id)}#`)) roh.push({ nr: Number(x.nr), titel: txt(x.titel), namen: [txt(x.titel)], profil: null, teile: null, funktion_id: null, frist: null, quelle: "funktion", grund: txt(x.grund), grundText: txt(x.text) });
+    for (const [key, x] of nein) if (key.startsWith(`${txt(a.id)}#`)) roh.push({ nr: Number(x.nr), titel: txt(x.titel), namen: [txt(x.titel)], profil: null, teile: null, funktion_id: null, frist: Number.isFinite(x.frist_werktage) ? x.frist_werktage : null, quelle: "funktion", grund: txt(x.grund), grundText: txt(x.text) });
     roh.sort((x, y) => x.nr - y.nr);
     // les pas neufs (« neu » : après nach_nr) : insérés à leur place, puis la numérotation suit l'ordre (comme ablaufNutzlast)
     for (const n of liste(a.neu)) {
@@ -104,11 +106,12 @@ export function ablaufModelle(v2, { teileAn = true, modelle = null, ausVorlagen 
         teile,
         funktion_id: (m && txt(m.funktion_id)) || (k && k.f) || s.funktion_id || null,
         frist: s.frist != null ? s.frist : m && Number.isFinite(m.frist_werktage) ? m.frist_werktage : null,
+        ...(s.fristStd != null ? { fristStd: s.fristStd } : {}),
         geschuetzt: (teile ? teile.some((t) => t.profil === LOHN) : s.profil === LOHN) || s.grund === "lohn",
         ...(s.quelle === "funktion" ? { grund: s.grund, grundText: s.grundText } : {}),
       };
     });
-    return { id: txt(a.id), name: txt(a.name), schritte };
+    return { id: txt(a.id), name: txt(a.name), ...(txt(a.ausloeser) ? { ausloeser: txt(a.ausloeser) } : {}), schritte };
   });
 }
 
