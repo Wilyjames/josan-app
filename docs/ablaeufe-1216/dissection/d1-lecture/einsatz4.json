@@ -180,6 +180,106 @@
      "saatQualis, qualisMitSaat/qualisOhneSaat (null si registre non lu), SAAT_FAHRER, saatFuehrerschein, SAAT_FAHRZEUGE, SAAT_FAHRZEUG_KOSTEN_TAG=24, semence Personalakte ancien format (Q-310) : personalakteSaen — file sSeriell(state:verwaltung) l.627, refus si lecture non sûre (H3), ÉCRITURE sSet(state:verwaltung) l.636 —, personalaktePurgieren — sSeriell l.645, ÉCRITURES sSet(state:verwaltung) l.650 et sSet(state:personalakte) l.658 —, saatSichtbar : garde rechtOderStandard(\"sonder.werksreset\", rolle, [\"master\"]) l.694 + paramètre ?saat=1. Profil : master. Doute : personalakteSaen lit state:personalakte (l.632) sans h3SicherGelesen — un repli vide laisserait semer alors que la part sensible y est déjà."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/sendenHinweisSchalter.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Interrupteur T44 P39 plan:senden_hinweis (AUS par défaut, carte illisible = AUS) : sendenHinweisAn() décide si la phrase « Planen ist still — senden ist dein Klick » s'affiche à côté du bouton d'envoi ; sendenHinweisSetzen pour le banc (variable de module). Aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/sollZuTun.js": {
+   "lignes": 88,
+   "tranches": [
+    [
+     1,
+     88,
+     "Lecture pure pour « Zu tun » du Planungsassistent : sollLueckenDerWoche (manques de Sollbesetzung via schichtLuecken code « soll », par jour/Kasten avec date et Baustelle) et, sous clé planung:zutun_abgelehnt (AUS, p44AbgelehntAn), abgelehnteDerWoche (Schichten conf2 « abgelehnt » via statusVon, en points ZU_TUN « tuer » avec motif « abgelehnt — „…“ » pour proposer un remplaçant). Aucune écriture ici (le remplacement « Ersetzen » écrit chez l'hôte)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/strecke-holen.js": {
+   "lignes": 90,
+   "tranches": [
+    [
+     1,
+     90,
+     "holenMitQuelle : distance avec sa source (clause 341) — hors ligne => {fehler:\"netz\"} (S128-6, rien ne s'écrit), geocode Nominatim des deux adresses, APPEL RÉSEAU externe OSRM router.project-osrm.org (l.76, lecture) => quelle ROUTE, sinon repli vol d'oiseau ×1,3 marqué LUFTLINIE. N'écrit rien (la porte du dépôt écrit) ; aucun droit. Défaut routé connu : geocode rend null pour un 429 comme pour une adresse introuvable (verdict définitif possible en ligne)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/tapSperre.js": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "tapSperre(700 ms) : fabrique d'une garde anti double-tap au niveau du panneau (Planungsassistent « einplanen ») — vrai au premier geste, faux pendant la fenêtre. Pur, aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/useTelefonHoch.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Hook useTelefonHoch : suit la media query TELEFON_HOCH (téléphone en portrait) via matchMedia change + resize, faux sans matchMedia. Aucune écriture, aucun droit ; sert la coque et PlanEdit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/useWaOhne.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Hook useWaOhne : sous mae:client, lecture react-query [einsatzsteuerung, waOhne] de state:wa_ohne (waOhneLaden, staleTime 30 s) et abonnement useSyncExternalStore à la dernière liste connue (waOhneHoeren/waOhneStand). Lecture seule pour l'affichage « à envoyer »."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/vorschlagZeilen.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Audit planung 08.12 : vorschlagZeilen(pers, d, aenderungen) résout pour vorschlagAnwenden (App.jsx) la ligne de chaque écriture d'une proposition du Planungsassistent — ligne ouverte du jour d'abord, jamais une ligne déjà visée par la même proposition, nouvelles lignes indexées par le seul compte des lignes créées ; rend {schritte:[{pi,feld,wert}], neueZeilen}. Pur, aucune écriture ici (l'appelant écrit et refuse en Zwilling)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/wmGriffSchalter.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Interrupteur T44 P37 plan:wochenplan_ohne_griff : wmOhneGriff() vrai seulement si la clé vaut « an » (alors la poignée .wm-resize du Kasten ouvert n'est plus rendue), AUS sinon ; wmGriffSetzen pour le banc. Aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/wocheKonflikt1215.jsx": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Composant d'affichage WocheKonflikt1215 (clé hotfix:machbarkeit_paar_1215, « Diese Woche prüfen ») : rend « zugeteilt N + M zu bestätigen », « schon eingeplant », et la liste « Dieselben Personen werden auch gebraucht für » (Baustelle · jour · heure · label). Aucun bouton, aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/wochePruefen.js": {
+   "lignes": 188,
+   "tranches": [
+    [
+     1,
+     188,
+     "SMART CH9 (clé smart.zwilling_woche via zwillingWocheSchalter) : simulationsKontext, WOCHE_PRUEFEN_TEXT (bouton « Diese Woche prüfen »), offenePosten (postes ouverts par Kasten/jour, total par fonction pour que la personne posée ne couvre pas le poste ouvert), zwilling (appel de machbarkeit), wochePruefen (lignes code/benoetigt/offen/fehlt/status/mobilisierbar/zuBestaetigen/vorbehalt, couplage commun wocheGemeinsam sous hotfix:machbarkeit_paar_1215), ersatzSimulieren (conflits nommés du remplaçant avant le oui, person_unbekannt). Pur, schreibt:false, aucun droit. Incohérence : l.139 le champ zuBestaetigen est rempli avec n.unsicher.length (candidats incertains non posés) alors que machbarkeit fournit n.zuBestaetigen (posés à confirmer) — le libellé « zu bestätigen » de WocheKonflikt1215 peut compter autre chose que ce qu'il dit."
+    ]
+   ]
   }
  },
  "manques": [],

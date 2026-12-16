@@ -310,6 +310,76 @@
      "Feuille palette « Problem melden » : tracés SVG X/WARN/ZURUECK, composant C2ProblemWahl (Échap via useC2Escape, fond cliquable, boutons « Zurück »/« Schließen », une ligne par catégorie PROBLEM_KATEGORIEN, plus PROBLEM_UNFALL si mitUnfall, mention « Bei Unfall bitte zusätzlich anrufen. ») ; sous nurLesen seulement le texte NUR_ANSICHT_EINREICHEN. Aucune écriture (chaque catégorie renvoie au geste existant via onAktion), profil mitarbeiter, aucun signal. Libellés allemands en dur sans tt() (pas traduits, contrairement au reste)."
     ]
    ]
+  },
+  "src/modules/ma-einreichen/MaC2Einreichen.jsx": {
+   "lignes": 498,
+   "tranches": [
+    [
+     1,
+     169,
+     "Conversion brute de la maquette team.html : imports (DatumFeld, useC2Escape/dateiName/dateiLeeren, tippe, NUR_ANSICHT_EINREICHEN, einreichenAbteilungLabel, antragEntscheiderWort, krankEmpfaengerText) et C2Menu, la feuille « Anträge & Belege » : boutons « Leistungsnachweis » (an LN-Management), « Tankbeleg » (an Kraftstoff), « Krankmeldung » (destinataires calculés), « Urlaub & Abwesenheit », « Schicht-Tausch », « Problem melden », « Material (Info) », « Vorschuss », « Mitarbeitergespräch », « Sonstiger Antrag » — chacun émet onAktion {a:\"w-form\", v} via tippe ; sous nurLesen seulement NUR_ANSICHT_EINREICHEN. Aucune écriture, profil mitarbeiter, aucun signal. Textes en dur non traduits (pas de tt) et « LN-Management »/« Kraftstoff » fixes alors que les autres lignes passent par einreichenAbteilungLabel (routage non centralisé pour LN et Tank)."
+    ],
+    [
+     170,
+     347,
+     "C2Krank (formulaire « Krankmeldung (AU) » : Krank von*, Bis (voraussichtlich), fichier AU optionnel, Anmerkung, zusatz Arbeitsunfall, bouton « Krankmeldung senden ») et C2Sonst (« Sonstiger Antrag » : textarea « Dein Anliegen »* pré-rempli par textAnfang, pièce jointe optionnelle, bouton « Antrag senden »). Les deux soumettent le <form> à onSenden (MaC2Antrag) — aucune écriture directe ici ; erreurs #wferr et aria-invalid par champ ; profil mitarbeiter ; aucun signal. Le texte « Nach Bestätigung im Plan als abwesend » promet un effet que ce composant ne garantit pas (dépend de la décision Einsatzleitung)."
+    ],
+    [
+     348,
+     498,
+     "C2Gespraech (« Mitarbeitergespräch » : Thema optionnel, bouton « Gespräch anfragen », sans pièce ni nachFehler) et C2Vorschuss (« Vorschuss » : Betrag* texte inputMode decimal, Grund optionnel, document optionnel, mention du prélèvement au 15. et d'un seul Vorschuss ouvert par jour, bouton « Vorschuss beantragen »). Soumission déléguée à onSenden ; aucune écriture directe, profil mitarbeiter, aucun signal. C2Gespraech n'a pas de fehlerFeld (aucun champ obligatoire) ; textes « Lohnbuchhaltung »/« Lohn und Geschäftsführung » en dur hors einreichenAbteilungLabel, contrairement à l'en-tête du même formulaire."
+    ]
+   ]
+  },
+  "src/modules/ma-einreichen/c2Tasten.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Gestes clavier/fichier des feuilles Einreichen : escapeAktion (Échap → onAktion {a:\"w-sheetx\"}), hook useC2Escape (écoute keydown globale), dateiName (nom du fichier choisi ou \"\") et dateiLeeren (vide l'input file du <label>). Aucune écriture, aucune lecture d'identité, profil mitarbeiter, aucun signal. Chaque formulaire C2 ET MaC2Antrag posent leur propre écoute Échap : un Échap déclenche deux fermetures (w-sheetx puis onClose)."
+    ]
+   ]
+  },
+  "src/modules/ma-einreichen/krankDatumDe.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Interrupteur einreichen:krank_datum_de_1121 (AUS par défaut) : KRANK_DATUM_DE, krankDatumDeAn (lecture schalterAn, erreur = AUS), deDaten (ISO → JJ.MM.AAAA), krankDetail(von, bis, detail) qui compose « Krank … – … · Anmerkung » (en DE sous la clé) et detailMitDeDatum pour la recherche. Pur : aucune écriture au magasin, profil mitarbeiter, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/ma-einreichen/krankEmpfaenger.js": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "Calcule qui reçoit la cloche d'une Krankmeldung : KRANK_ZIEL_FEST [einsatzleiter], ordre ZUERST (verwaltung, lohn, einsatzleiter) puis DROLE_ORDER, krankEmpfaengerProfile() (antragGlockenEmpfaenger(\"krank\") + einsatzleiter), krankEmpfaengerText() (noms DROLE_LABEL joints « , » et « & ») et antragZielMitGlocke(typ). Pur, aucune écriture ; décrit le signal (cloche « Neu: Krankmeldung ») sans l'émettre ; profils verwaltung/lohn/einsatzleiter destinataires. KRANK_ZIEL_FEST est une copie épinglée d'ANTRAG_ZIELE.krank d'App.jsx : dérive possible si l'App change sans le banc."
+    ]
+   ]
+  },
+  "src/modules/ma-einreichen/ma-c2-verdrahtung.js": {
+   "lignes": 110,
+   "tranches": [
+    [
+     1,
+     110,
+     "Câblage des écrans C2 : EINREICHEN_ZURUECK_EVENT + zurueckMelden() (dispatchEvent « ma-einreichen:zurueck » pour rouvrir la feuille), tippe (data-a/data-v → onAktion), C2_ZU_PROD (clés maquette → ids prod, sonst→sonstiges), C2_ANTRAG_TYPEN, ANTRAG_LABEL, antragWerte(typ, form) (lit wf-* + fichier), C2_ANTRAG_MIT_DATEI/antragMitDatei, C2_TANKBELEG_FORMULAR, c2Eintrag, c2ProblemZiel (baustelle→problem, material, unterkunft/fahrzeug→Profil, abweichung→Heute), PROBLEM_ANKER, ankerAnsteuern (défilement par essais), PROBLEM_KATEGORIEN, EINGANG_ART, NUR_ANSICHT_EINREICHEN et betragText (montants allemands validés). Aucune écriture persistante (un événement DOM seulement), profil mitarbeiter, aucun signal. c2ProblemZiel rend null pour unterkunft/fahrzeug/abweichung si l'entrée « problem » manque, même si l'onglet existe ; betragText accepte « 1.200 » comme 1200 mais « 1.20 » comme 1,20 (ambiguïté point décimal/milliers)."
+    ]
+   ]
+  },
+  "src/modules/ma-einreichen/mq.js": {
+   "lignes": 3,
+   "tranches": [
+    [
+     1,
+     3,
+     "Bascule de montage MQ_EINR = {antrag: true} : App.jsx monte MaC2Antrag (palette) plutôt qu'AntragModal. Constante seule, aucune écriture, aucun profil, aucun signal."
+    ]
+   ]
   }
  },
  "manques": [],
@@ -317,6 +387,7 @@
   "src/modules/ma-design/heuteBasis.js:61 — la ligne « Schichten bestätigen » reçoit due « diese Woche » par le groupe quand lage.bestaetigen est absent alors que le compte de repli peut couvrir plus que la semaine (contredit le commentaire P001-6 l.37).",
   "src/modules/ma-design/WeitereSchichten.jsx:11 — une valeur simplement absente (Treffpunkt, Kunde…) est affichée « nicht gemessen » ; la carte jumelle MaWeitereSchichten.jsx:12 dit « nicht angegeben » : deux cartes concurrentes pour la même donnée, libellés divergents.",
   "src/modules/ma-einreichen/MaC2Antrag.jsx:53 — Échap appelle onClose directement même quand le Retour téléphone (rueckAn/useRueckTaste) est actif ; onAktion l.59 passe par zuRueck : l'entrée d'historique reste orpheline après Échap.",
-  "src/modules/ma-einreichen/MaC2ProblemWahl.jsx:24 — libellés « Problem melden », « Worum geht es? », « Bei Unfall bitte zusätzlich anrufen. » en dur sans tt() : non traduits pour les MA non germanophones."
+  "src/modules/ma-einreichen/MaC2ProblemWahl.jsx:24 — libellés « Problem melden », « Worum geht es? », « Bei Unfall bitte zusätzlich anrufen. » en dur sans tt() : non traduits pour les MA non germanophones.",
+  "src/modules/ma-einreichen/ma-c2-verdrahtung.js:107 — betragText : « 1.200 » donne 1200 mais « 1.20 » donne 1.20 et « 12.345 » donne 12345 : le point est lu tantôt comme séparateur de milliers tantôt comme décimal selon le nombre de chiffres (montant de Vorschuss ambigu)."
  ]
 }

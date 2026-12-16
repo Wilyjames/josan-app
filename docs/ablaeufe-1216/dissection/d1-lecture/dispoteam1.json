@@ -220,6 +220,61 @@
      "Bandeau « Benachrichtigungen über neue Nachrichten erhalten » de Team, visible tant que le push est désactivé sur l'appareil (getPushStatus + teamPushHinweisSichtbar) : bouton « Benachrichtigungen aktivieren » → subscribeToPush() l. 28 (abonnement push serveur) puis pushProbeSenden l. 29 (notification de test « Benachrichtigungen sind aktiv ✓ »), états verweigert/blockiert, « × » masque pour la séance seulement (aucune clé). Tout profil qui voit Team. Écritures citées dans D1 (l. 14/28/29)."
     ]
    ]
+  },
+  "src/modules/dispoteam/dispomsgsGarde.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "rpcAusDiff : traduit la différence alt → neu de la liste state:dispomsgs (écriture directe interdite côté serveur depuis 20261106150400) en gestes RPC — dispo_nachricht_senden {p_msg sans SERVER_FELDER}, dispo_nachricht_vermerken {p_ids, p_was zugestellt|gelesen|antwort_gesehen} groupé, dispo_nachricht_reagieren {p_id, p_emoji} (\"\" = toutes mes réactions), dispo_nachricht_feld {antwort|aufgabe_vermerkt|aufgabe_erledigt|zuruecknehmen|absagen}. Garde locale : rejette (erreur e.garde) suppression d'un message non planifié, modification d'un message, retrait d'un Gelesen, vermerk/réaction pour autrui, retrait par un autre que l'expéditeur. Fonction pure : construit les appels, n'appelle rien (l'exécution est dans nachrichtenRepository). Incohérence : un message retiré (zurueckgezogen) qui change aussi d'autres champs passe par `continue` sans contrôle des autres différences."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/emojiTabelle.js": {
+   "lignes": 63,
+   "tranches": [
+    [
+     1,
+     63,
+     "Table locale des emojis : chaîne roh par groupe (smileys, gesten, herzen, arbeit, verkehr, natur, essen, symbole) avec mots de recherche allemands, EMOJI_GRUPPEN, EMOJIS figé, normalisation form (accents, ß→ss), emojiSuche (début de mot d'abord), emojisDerGruppe, et « Zuletzt » : zuletztLesen / zuletztMerken qui ÉCRIT localStorage['josan.dispoteam.emojis.zuletzt'] l. 61 (cité dans D1, stockage appareil, tout profil). Aucun appel serveur, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/glockeHintergrund.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Interrupteur dispoteam:glocke_hintergrund_1121 (AUS par défaut, lu via schalterAn === true) : glockeHintergrundAn() et imHintergrund(arbeit, etikett) qui lance la cloche du message Dispo↔Dispo sans l'attendre (void, erreurs au journal). Aucune écriture propre ; détermine seulement si la cloche (écrite ailleurs, nachrichtenRepository) bloque le geste. Pas de profil."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/gruppeSpeicher.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Magasin en mémoire de la groupe « Dispo » : stand/hoerer, useDispoGruppe (useSyncExternalStore), gruppeSetzen, gruppeLeeren (+ gruppeSeitVergessen), gruppeMelderSetzen/gruppeAnkuendigen (broadcast « gruppe » via le canal), gruppeLaden coalescé : dispoGruppeRepository.lesen l. 34, puis ÉCRITURE automatique dispoGruppeRepository.vermerken(ich, neu, false) l. 37 = accusé « zugestellt » de tout nouveau message, annonce et relecture (D1 cite l. 19/37). Garde d'erreur de lecture (D3) : ne vide pas l'état déjà chargé. Bug : gruppeLeeren (déconnexion/changement de compte) n'annule pas une lecture en vol — son résultat repasse par gruppeSetzen l. 35 et réinstalle les messages de l'ancien compte."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/gruppe.js": {
+   "lignes": 284,
+   "tranches": [
+    [
+     1,
+     166,
+     "Client de la groupe « Dispo » (serveur 20261106150100) : GRUPPE_ID gruppe:dispo, GRUPPE_NAME, GRUPPE_ANZEIGE « Ganzes Team », GRUPPE_ARTEN (nachricht/audio/empfehlung/verweis), mitgliederAus (comptes actifs, sans comptes de test), liste blanche INHALT_KEYS, gruppeNormalisieren (vermerke→zugestellt/gelesenAm, réactions, citation d'un message retiré marquée « Nachricht zurückgezogen »), gruppeProfil (nom, description, photo data:image, darfVerwalten), gruppeHaken/gruppeInfo (« Gelesen von / Zugestellt an / Noch nicht bei »), gruppeUngelesen/Zuzustellen/ZuLesen, gruppeSchreibt (signal 6 s), stabileId (id d'envoi stable par brouillon), gruppeInhalt (validation : « Nachricht zu lang », « In der Gruppe nicht möglich », « Titel der Empfehlung fehlt », « Verweis wählen » ; dringend seulement true). Fonctions pures, aucune écriture. Incohérence de libellé : « Nachricht zurückgezogen » ici contre « Nachricht zurückgenommen » partout ailleurs (Moderne/Blase)."
+    ],
+    [
+     167,
+     284,
+     "Magasin à deux voies : demo (MEM via sGet/sSet clé demo:dispogruppe — profilSetzen l. 183, senden l. 196 avec auto-vermerk, vermerken l. 207, reagieren l. 212, erledigt l. 220, zurueckziehen l. 223, stumm l. 224 ; tous cités) ; server = RPC supabase : lesen via dispoGruppeSeit l. 233, dispo_gruppe_senden l. 234, dispo_gruppe_vermerken l. 235, dispo_gruppe_reagieren l. 236, dispo_gruppe_stumm_setzen l. 237, dispo_gruppe_zurueckziehen l. 238, dispo_gruppe_profil_setzen l. 240 (cités). gruppeDemoErledigt, drapeau leseFehler (D3). dispoGruppeRepository : lesen (erreur → null + leseFehler), profilSetzen/senden/zurueckziehen refusés aux comptes de test (garde locale istTestkonto ; membre vérifié côté serveur), vermerken groupé, reagieren + cloche de réaction au seul auteur notificationsRepository.sende {ziel dispoTeam gruppe:dispo} l. 276 ou zurueckziehenAlle l. 277, stumm. Profil : toute la Disposition (membres serveur). Remarque : la garde istTestkonto manque sur vermerken/reagieren/stumm (le serveur reste juge)."
+    ]
+   ]
   }
  },
  "manques": [],
@@ -228,6 +283,7 @@
   "src/modules/dispoteam/components/DispoTeamKopf.jsx:80 — la garde ansichtenVon(drole).includes(TEAM_KOPF) n'intervient qu'après les hooks : présence Realtime (l. 29), écriture zustellen (l. 58-64) et gruppeLaden (l. 73) tournent aussi pour un profil sans vue Team.",
   "src/modules/dispoteam/components/DispoGruppe.jsx:79 — audioSenden ne vérifie ni ne pose le verrou `busy` : un envoi audio et un envoi texte peuvent partir en parallèle avec la même citation `zitat`.",
   "src/modules/dispoteam/components/DispoTeamPanel.jsx:482 — « Als Aufgabe übernehmen » : todoSpeichern (l. 482) puis aufgabeVermerken (l. 483) sans transaction ni id stable ; si la seconde écriture échoue, le bouton reste affiché et un nouveau clic crée une tâche Koordination en double.",
-  "src/modules/dispoteam/components/DispoTeamPanel.jsx:652 — reaktionenGesehenMerken (écriture stockage local) appelé à l'intérieur de l'updater de setGesehen : effet de bord dans une fonction censée être pure (double exécution en StrictMode)."
+  "src/modules/dispoteam/components/DispoTeamPanel.jsx:652 — reaktionenGesehenMerken (écriture stockage local) appelé à l'intérieur de l'updater de setGesehen : effet de bord dans une fonction censée être pure (double exécution en StrictMode).",
+  "src/modules/dispoteam/gruppeSpeicher.js:35 — gruppeLeeren (l. 22) ne neutralise pas la lecture déjà lancée : à son retour, setzen(r) réinstalle la groupe du compte précédent après déconnexion/changement de compte (aucun jeton de génération)."
  ]
 }

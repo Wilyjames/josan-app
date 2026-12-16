@@ -175,6 +175,71 @@
      "speichern(z) : refuse sans motif (« Grund ist Pflicht ») ou km ≤ 0, puis ÉCRITURE distanzRepository.setzen({art,von,nach},{km arrondi 0,1, quelle MANUELL, lage, am heuteIso()}, akteur, {grund}) l.91 (citée D1), toast « Entfernung korrigiert » et onGeaendert. Rendu : bouton « ✎ Entfernung korrigieren », recherche « Adresse suchen … », 40 trajets max (« weitere — bitte suchen »), par trajet « ✎ Korrigieren » puis champs km et « Grund (Pflicht) », « Abbrechen » et « Speichern » (l.137, désactivé pendant l'envoi et sans motif). Le km pré-rempli vient de String(z.km) en notation à point : une valeur comme « 12.500 » retapée par l'utilisateur serait lue 12 500 km (règle voulue, mais sans garde de plausibilité haute)."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/components/GeoLauf.jsx": {
+   "lignes": 256,
+   "tranches": [
+    [
+     1,
+     117,
+     "Runner de remplissage de la matrice des distances (U4.4) : en-tête (holen sépare route=gemessen et luftlinie=geschätzt, cadence Nominatim 1,1 s). GeoLauf calcule geoFortschritt, monte DistanzKorrektur seulement si drole fourni et darfSchreiben('plan', drole, schreibRechte) (l.58). Si rien à calculer : bandeau « Entfernungs-Matrix · nichts zu berechnen », « keine Baustellen-Adresse hinterlegt », compteur « N / M mit Startadresse » avec les noms manquants en infobulle, bouton « Adressen erfassen » (onErfassen) ; sinon seule la correction reste. Aucune écriture dans cette tranche."
+    ],
+    [
+     118,
+     256,
+     "starten() (bouton « Matrix füllen » l.248, « Stopp » l.250) : boucle geoTakt/holenMitQuelle qui recalcule la file à chaque tour, compte geschrieben/geschätzt/nichtGefunden/aufgegeben, ÉCRIT par paquets de 20 puis en fin et en catch via schreiben() → distanzRepository.setzenViele(paare, 'geo') l.213 (citée D1), toasts bilan/« Stopp »/« Geo-Lauf abgebrochen ». Le bandeau affiche fertig/gesamt, temps restant, « ohne Startadresse », « geschätzt », « unbekannt ». DÉFAUT : « Matrix füllen » n'a AUCUNE garde de droit (seule la correction manuelle est gardée par darfSchreiben('plan')), alors que l'écriture touche le Kraftstoff et les Fahrtkosten ; l'acteur de la trace est le littéral 'geo', pas l'utilisateur."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/ImportVorschau.jsx": {
+   "lignes": 365,
+   "tranches": [
+    [
+     1,
+     185,
+     "Aperçu d'import du classeur de Dispo (B2/P1) : n'écrit rien, rend la sélection par onBestaetigen(auswahl), l'écriture et la sauvegarde préalable sont dans App.jsx. Définit ZIEL_LABEL (Kontakt, Hinweis, Bemerkung, Art der Arbeit, SiPla, Unterlagen, Ignorieren), fensterBreite, wochenAus (trois emballages), état entscheidungen + sendet (anti double tap), calcul des quatre états (fehler/laedt/ungelesen/leer) qui s'ajoutent à darfBestaetigen pour fermer la porte, phrase unique « grund », setzen(); en-tête « Import-Vorschau », « Nichts wird geschrieben, bevor du bestätigst. », bloc d'erreur et début du squelette de chargement. Aucun profil lu."
+    ],
+    [
+     186,
+     365,
+     "Rendu : squelette « Die Datei wird gelesen … », « Noch keine Datei gelesen », « Nichts zu importieren », tableau Woche/Übernommen/Vorgeschlagen/Unbekannt/Doppelt + Gesamt, section « Abwesenheiten aus der Mappe » (absenzZeilen, pastille « am selben Tag eingeplant », non reprises dans le module Urlaub), « Nicht erkannte Zellen » avec un choix de destination par cellule (boutons ZIEL_LABEL, état local seulement), « Doppelte Zellen », pied avec motif et « Noch offen N ». ÉCRITURE déléguée : « Import bestätigen » l.355 → onBestaetigen({...entscheidungen}) (citée D1 l.106/355), « Abbrechen ». Une absence planifiée le même jour n'empêche pas la confirmation (simple avertissement rouge) ; a.unvollstaendig est lu mais absenzZeilen ne le pose jamais lui-même (dépend de dispoLesen)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx": {
+   "lignes": 241,
+   "tranches": [
+    [
+     1,
+     127,
+     "Bloc « Auftrag und Nachweis » (Kunde, Vorlage, numéros du donneur d'ordre) monté dans le Schicht-Detail : imports (nachweis.js, kastenAuftrag.js, Schalter kasten:sonstiges_auch_mit_typ, lnVorbereitetNurAufWunsch), KUNDE_WAHL (InfraGO/FWD/FSG), composants Erklaerung (ⓘ « Wozu / Landet auf ») et Feld. Corps : lesen = nurLesen ou pas de onNachweisAendern ; lesenGrund ; aendern(fn) → onNachweisAendern(fn()) l.111 (écriture déléguée block.nachweis, citée D1) ; kundeSetzen → onKundeAendern l.121 (day.kunde, citée). Aucune garde de profil propre : le droit vient de l'hôte via nurLesen/callbacks. Incohérence : nurLesen=true est toujours expliqué « Dieser Monat ist abgeschlossen » alors que l'hôte peut aussi le poser pour un profil sans droit d'écriture."
+    ],
+    [
+     128,
+     241,
+     "Rendu de la grille : choix du Kunde (boutons InfraGO/FWD/FSG, « Sonstiges » qui n'efface plus le nom, champ « Name des Kunden » au commit), A-Nummer saisissable via onAnrAendern l.170 (day.anr), boutons Vorlage l.188 (vorlageSetzen, grisés si la Vorlage est déduite du Kunde, avec la source « aus dem Kundennamen/aus den Kundenstammdaten »), Auftragnehmer, champs KOPF_FELDER au commit l.215 (kopfSetzen), case « LN vorbereitet (App) » l.217 sous ln:vorbereitet_nur_auf_wunsch ; en-tête repliable « Vorlage fehlt » et « Nummern n/m ». Toutes les écritures (l.170/188/215/217) passent par l'hôte et sont citées D1 ; erreurs de la porte affichées (klartextBreit)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/KontingentMarke.jsx": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     85,
+     "Pastille de quota contractuel (hotfix Planung nach Vertrag, clé planung:vertrag_kontingent_1119) à côté de « Σ h/W » : forme courte « ist / soll h (+x %) » ou « Kein Vertrag hinterlegt », ⚠ si dépassé ; sous planung:vertrag_kontingent_durchgehend_1120 + kontext, devient KontingentKnopf qui ouvre KontingentPanel en portail sur document.body (fermé au scroll/resize) ; KontingentZwei rend semaine|mois avec leur infobulle (clé planung:vertrag_kontingent_monat_1122). stilEinsetzen injecte une feuille de style (DOM seulement). Aucune écriture persistante, aucun profil, aucun signal ; pas de défaut vu (le clic stopPropagation évite d'ouvrir la cellule du plan)."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/KontingentPanel.jsx": {
+   "lignes": 114,
+   "tranches": [
+    [
+     1,
+     114,
+     "Panneau du quota (clé planung:vertrag_kontingent_durchgehend_1120) ouvert depuis KontingentMarke : StufeChip (frei/Toleranz/über/ohne Vertrag), PanelInhalt affiche Wochenkontingent, Quelle, Geplant, Abweichung, Stand/Toleranz, la Freigabe existante et KontingentZweiSummen (barres semaine/mois, « maßgeblich »/« nur zur Information », motif). Garde : darf = hatRecht(KONTINGENT_FREIGABE_RECHT = sonder.vertrag_kontingent_freigabe, drole) l.56. ÉCRITURES : « Freigabe zurücknehmen » l.77 → kontingentFreigabeZuruecknehmen({maRef, woche, von}) et « Für diese Woche freigeben » l.79 (seulement si stufe=über) → kontingentFreigabeGeben({maRef, woche, name, urteil, von}) ; « Planung nach Vertrag öffnen » l.83 → planungNachVertragAnfordern(woche) puis navigation ; toutes citées D1. Refus du serveur traduit par fehlerKlartext, busy anti double clic. Pas de défaut vu ; maRef retombe sur le nom si la fiche n'a pas d'id (Freigabe attachée à un nom)."
+    ]
+   ]
   }
  },
  "manques": [
@@ -196,6 +261,7 @@
  "bugs": [
   "src/lib/befehle.metier.js:102 — rechte.fehler sans overrides pour fahrgemeinschaft/unterkunft(l.168)/nachtrag(l.221-222)/kosten(l.276)/entscheidung(l.334) : une surcharge Stammdaten › Schreibrechte accordée à l'écran est refusée par la commande (ou l'inverse), contrairement à schichtAendern/materialAusgeben qui la transmettent.",
   "src/lib/befehle.metier.js:123 — tankAnfrageEinreichen déclare rechte=OHNE : aucune vérification que le demandeur demande pour LUI-MÊME (anfrage.maId n'est pas comparé à l'acteur) ; n'importe quel profil peut déposer une demande au nom d'un autre Mitarbeiter.",
-  "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:222 — ablehnen() n'est gardé ni par nurLesen ni par tapSperre : le bouton « Nicht vorschlagen » (l.370) reste actif en lecture seule et peut écrire le refus d'une proposition chez l'appelant."
+  "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:222 — ablehnen() n'est gardé ni par nurLesen ni par tapSperre : le bouton « Nicht vorschlagen » (l.370) reste actif en lecture seule et peut écrire le refus d'une proposition chez l'appelant.",
+  "src/modules/einsatzsteuerung/components/GeoLauf.jsx:248 — le bouton « Matrix füllen » lance des écritures distanzRepository.setzenViele (l.213) sans aucun contrôle darfSchreiben('plan', …), alors que la correction manuelle du même magasin (l.58) l'exige ; la trace porte l'acteur 'geo' et non la personne qui a lancé la course."
  ]
 }

@@ -98,10 +98,125 @@
      1800,
      1999,
      "En-tête S4 puis entscheidungVertagen({id,bis,grund,wer,...,abdruck}) : date + motif obligatoires, ligne lfd id|vertagt|bis idempotente, ÉCRITURE sSet(entscheidungAufschuebe) l. 1852, spure entscheidung_vertagt l. 1853, cloche entscheidungVertagtNotif l. 1858. entscheidungAblehnen : motif obligatoire, lfd à la seconde, sSet l. 1904, spure entscheidung_abgelehnt (bleibtOffen) l. 1905, cloche entscheidungAbgelehntNotif l. 1913. entscheidungAufschubZuruecknehmen({lfd,grund,wer}) : retire la ligne vivante, sSet l. 1935, spure entscheidung_aufschub_zurueckgenommen l. 1937, cloche l. 1944. entscheidungZuruecknehmen({id,grund,wer}) : filtre l akte hors du registre, sSet l. 1961, spure entscheidung_wieder_geoeffnet l. 1976, cloche entscheidungGeoeffnetNotif l. 1985. Fin de l objet kv ; début de la façade _koordinationRepositoryRoh (faktenGesehen, uebersicht, todoSpeichern délèguent à kv). Aucune garde de droit sur les quatre portes de décision (wer libre, profil non jugé). Bug : l en-tête l. 1757-1762 promet que la décision reprise « rejoint verlauf » ; entscheidungZuruecknehmen la SUPPRIME du registre (l. 1974) et le champ akte.verlauf (l. 1784) n est jamais rempli — seule la ligne de journal garde la trace."
+    ],
+    [
+     2000,
+     2238,
+     "Fin de la façade _koordinationRepositoryRoh (27 portes déléguées à kv). koordinationRepository = seriellesRepository(state:koordination) : écritures sérialisées, uebersicht en lecture seule, torWache domaine koordination avec surcharges zielSpeichern/zielLoeschen → ziele, berichtAlsGelesen/berichtAnlageNachreichen → berichte_lesen, berichtGelesen sans garde propre (droit = SCHREIB_BEREICHE via torWache, profil de session). seedeDemoKoordination : semis démo (7 todos des 3 sources, 4 ziele, 4 berichte), ÉCRITURE sSet l. 2163 (écrase entscheidungen/aufschuebe/faktenVerlauf), invalidateQueries l. 2166. zielAnAlleSchreiben (HOTFIX Nr. 3) : refuse un Ziel existant, plan pur zielAnAllePlan, UNE écriture sSet l. 2189, UNE spure ziel_angelegt l. 2190, lot de cloches notificationsRepository.sendeAlle l. 2200. faktenGesehenLauf (interrupteur koordination:befund_wiederkehr, AUS = rien) : sSet faktenVerlauf l. 2221, création de tâches de récurrence via kv.todoSpeichern l. 2231, invalidateQueries l. 2236. Bugs/doutes : l. 2236 invalidateQueries hors try (contrairement au semis l. 2165) ; l. 2227 une tâche erledigt non encore geprüft n est pas comptée ouverte → une seconde tâche de récurrence peut naître ; faktenGesehen n est pas en nurLesen, donc un profil sans droit koordination qui ouvre le digest voit cette écriture refusée par torWache."
     ]
    ]
   }
  },
- "manques": [],
- "bugs": []
+ "manques": [
+  {
+   "ort": "src/modules/koordination/repository.js:934",
+   "ecrit": "notification:zurueckziehen aufgabe:<id>:<besitzerRolle>:status",
+   "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+   "bouton": "🗑",
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, facultatif si rolle nommée)",
+   "proposition": {
+    "id": "koordination.aufgabeUrteilGlockeZurueckziehen",
+    "titre_de": "Urteils-Glocke der gelöschten Aufgabe zurückziehen",
+    "declencheur": "geste:koordination.aufgabeLoeschen",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/koordination/repository.js:937",
+   "ecrit": "notification:zurueckziehen erinnerungsId(<id>)",
+   "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+   "bouton": "🗑",
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1567 (koordination)",
+   "proposition": {
+    "id": "koordination.aufgabeErinnerungZurueckziehen",
+    "titre_de": "Erinnerung der gelöschten Aufgabe zurückziehen",
+    "declencheur": "geste:koordination.aufgabeLoeschen",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/koordination/repository.js:1232",
+   "ecrit": "notification:sende zielGesendetNotif(z.an) (Urteil an Adresse dispo / ma:*)",
+   "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+   "bouton": "✓ Abschließen",
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:528 (darfZielPruefen)",
+   "proposition": {
+    "id": "koordination.zielUrteilAnAdresseMelden",
+    "titre_de": "Ziel-Urteil an die Empfänger-Adresse melden",
+    "declencheur": "geste:koordination.zielPruefen",
+    "technique": false
+   }
+  },
+  {
+   "ort": "src/modules/koordination/repository.js:1254",
+   "ecrit": "verlauf:ziel_geloescht {unbekannt:true} (domaene koordination)",
+   "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+   "bouton": "OK, löschen",
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1569 (ziele) (torWache je repository.js:2061)",
+   "proposition": {
+    "id": "koordination.zielLoeschenUnbekanntProtokollieren",
+    "titre_de": "Löschversuch eines unbekannten Ziels protokollieren",
+    "declencheur": "geste:koordination.zielLoeschen",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/koordination/repository.js:1280",
+   "ecrit": "notification:zurueckziehen ziel:<id>:<rolle>:status",
+   "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+   "bouton": "OK, löschen",
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1569 (ziele)",
+   "proposition": {
+    "id": "koordination.zielUrteilGlockeZurueckziehen",
+    "titre_de": "Urteils-Glocke des gelöschten Ziels zurückziehen",
+    "declencheur": "geste:koordination.zielLoeschen",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/koordination/repository.js:1284",
+   "ecrit": "notification:zurueckziehen ziel:<id>:rueckmeldung + ziel:<id>:<an> + ziel:<id>:<an>:status",
+   "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+   "bouton": "OK, löschen",
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1569 (ziele)",
+   "proposition": {
+    "id": "koordination.zielAdressGlockenZurueckziehen",
+    "titre_de": "Rückmelde- und Adress-Glocken des gelöschten Ziels zurückziehen",
+    "declencheur": "geste:koordination.zielLoeschen",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/koordination/repository.js:1723",
+   "ecrit": "verlauf:bericht_geloescht {unbekannt:true} (domaene koordination)",
+   "ecran": "GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756)",
+   "bouton": "Ja, löschen",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1567 (koordination) (aucune garde propre)",
+   "proposition": {
+    "id": "koordination.berichtLoeschenUnbekanntProtokollieren",
+    "titre_de": "Löschversuch eines unbekannten Berichts protokollieren",
+    "declencheur": "geste:koordination.berichtLoeschen",
+    "technique": true
+   }
+  }
+ ],
+ "bugs": [
+  "src/modules/koordination/repository.js:288 — todoSpeichern accepte un changement de statut (ex. geprueft, erledigt) sans passer par aufgabeStatusFehler : seul istEndzustand est vérifié ; la garde de rôle et la règle « l exécutant ne s auto-valide pas » de todoStatus se contournent par la porte d édition.",
+  "src/modules/koordination/repository.js:791 — todoOrganisationAkzeptieren n a aucune garde de droit (ni wer ni rolle) : tout profil ayant le domaine koordination accepte une organisation au nom du demandeur (zugewiesenVon), ce qui rend la Frist opposable au porteur.",
+  "src/modules/koordination/repository.js:1974 — entscheidungZuruecknehmen supprime l akte du registre alors que l en-tête (l. 1757-1762) promet qu elle « rejoint verlauf » ; akte.verlauf (l. 1784) n est jamais rempli, l historique de la décision n existe plus qu au journal.",
+  "src/modules/koordination/repository.js:1339 — berichtSpeichern : titel, text et kennzahlen ne suivent pas la règle « non nommé = conservé » ; une édition partielle efface le texte et les Kennzahlen du rapport.",
+  "src/modules/koordination/repository.js:1712 — berichtLoeschen ne retire aucune cloche berichtGemeldetNotifs/berichtGelesenNotif (contrairement à todoLoeschen et zielLoeschen) : clic mort vers un rapport effacé ; et aucune garde de droit propre.",
+  "src/modules/koordination/repository.js:715 — todoOrganisationZurueckziehen, todoPruefungAufheben (l. 765), zielRueckmelden (l. 1082) et les portes berichte jugent le droit sur `wer`/`rolle` fournis par l appelant, pas sur le profil de session (verlaufAkteur) ; seule torWache (domaine) juge la session.",
+  "src/modules/koordination/repository.js:1126 — zielStatus n est pas idempotent : un double clic sur le même verdict réécrit entschiedenAm et ajoute une ligne de journal et une cloche.",
+  "src/modules/koordination/repository.js:2236 — faktenGesehenLauf appelle queryClient.invalidateQueries hors try (le semis l. 2165 le protège) ; et l. 2227 une tâche erledigt non encore geprüft ne compte pas comme ouverte, une seconde tâche de récurrence peut naître.",
+  "src/modules/koordination/sichten.js:382 — vorgangsSchluessel compte toutes les tâches du fait, y compris supprimées par todoLoeschen ; après une suppression, le n retombe et une clé déjà utilisée (<id>#n) peut renvoyer l idempotence clientRequestId sur une tâche disparue (doute).",
+  "src/modules/koordination/schirmRegeln.js:48 — aufgabeUnterKreuz calcule la coche voulue depuis l instantané de l écran (!u.erledigt) : deux onglets périmés en sens inverse s annulent encore, contrairement au commentaire l. 46."
+ ]
 }

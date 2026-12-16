@@ -148,6 +148,26 @@
      3741,
      3980,
      "U6.4 AENDERUNG (hinzugefuegt/entfernt/funktion_geaendert) et textes 'Neue Schicht zugewiesen'/'Schicht entfernt'/'Funktion geändert', aenderungText, betroffenePersonen (le partant aussi prévenu), benachrichtigungenBuendeln (une entrée par personne, seulement les actions applicables, triées par jour), benachrichtigungText. U6.5 en-tête + début de zellenEntscheidung({zelle, feld, wert, stammdaten, tuer, funktion, zweitfunktion, nurLesen}) : décision d'écriture d'une cellule sans effet ; champ fonction/zweitfunktion (paire dépliée, seconde ≠ première, la porte juge la paire si la cellule a déjà quelqu'un) ; champ nom via namensPatch, et écrire 'gemeldet' recopie dans 'abgerechnet' si vide ou identique à l'ancien. Pur : les écritures réelles (setP/updateWeek, cloches) restent dans App.jsx ; profil einsatzleiter (DISPO_PLAN_SCHREIBT côté appelant). Remarque : les bündel regroupent par NOM (wer), pas par maId — deux homonymes reçoivent un seul paquet."
+    ],
+    [
+     3981,
+     4220,
+     "Fin de zellenEntscheidung : pour un nom, la porte tuer(ma résolu par le patch, funktion, nom nu, zweitfunktion) refuse sans écrire ; sinon calcul de entfernt/entferntId/zugewiesen par personne (maId d'abord, nom en recours), colonne gemeldet isolée de abgerechnet (wenDesFeldes), zelleVorher/zelleNachher pour empfaengerWechsel. zellenRefusText ('⛔ … kann nicht eingeplant werden — motifs'). E7 U7.1 : STRATEGIE (ausgewogen, guenstig, wenigste_aenderungen, freiwillige, erfahrung, last_teilen, benutzerdefiniert), STRATEGIE_LABEL et STRATEGIE_SATZ (phrases allemandes), STRATEGIE_REIHENFOLGE (sans benutzerdefiniert), GEWICHT_SCHLUESSEL, gewichteBasis (paresseuse, cycle d'import avec planungsAssistent), début de strategieGewichte. Pur, aucune écriture ni signal ; profil einsatzleiter (assistant de planification)."
+    ],
+    [
+     4221,
+     4460,
+     "strategieGewichte (Günstig satz×3 arrondi, Wenigste Änderungen bereitsGeplant 120, Freiwillige willArbeiten×2, Erfahrung note×3, Last teilen charges×3), gewichteFuer (benutzerdefiniert : seules les clés connues), unbekannteSchluessel, STRATEGIE_UNANTASTBAR. U7.2 baremId (empreinte dérivée 'barem:<hash36>' des poids triés), vorschlagFestschreiben (proposition acceptée figée avec strategie, baremId, gewichte), festschreibungIntakt, baremAm (barème en vigueur à une date). U7.3 unantastbareGruende (= valeurs de SPERRE), verhandelbareSchluessel, grenzeIntakt, gfEinstellungPruefen (réglage GF : clés de verrou → 'gesetzliche_sperre', 'Eine gesetzliche Sperre lässt sich nicht gewichten'), sperreBleibtSperre. Pur ; l'enregistrement de la proposition figée est fait par l'appelant ; profil chefin/master (GF) et einsatzleiter. BUG : la stratégie ERFAHRUNG triple GEWICHT.note, mais ni scoreBeitraege (l.1559 : NOTE_GEWICHT_PRO_PUNKT fixe) ni kandidatScore (planungsAssistent.js l.392 : notenBeitrag fixe) ne lisent G.note — le choix 'Zuerst die erfahrensten Leute' ne change aucun classement, contrairement à sa phrase."
+    ],
+    [
+     4461,
+     4700,
+     "U7.4 baremAnzeige (barème actif, 'Noch nichts gewählt: es gilt die übliche Abwägung', texte 'Label · seit JJ.MM.AAAA · wer'), baremWechsel (refus kein_barem/kein_urheber/kein_datum ; entrée d'historique abIso/wer/strategie/gewichte/baremId/geaendert/ohneWirkung), GEWICHT_LABEL (libellés métier allemands), gewichtRichtung (staerker/schwaecher/aus/neu/gleich), RICHTUNG_TEXT, baremWechselText. E8 U8.1 : ACHSE (stunden/kilometer/kraftstoff/anwesenheit/kosten), ACHSE_LABEL, ACHSEN_REIHENFOLGE, zahlOderNull (vide ≠ 0), achsenAbweichung (inconnu → keine_prognose/keine_messung/beides_unbekannt, pourcentage null si plan 0, lage = plus faible), ABWEICHUNG_GRUND_TEXT, début d'abweichungGrundText. Pur : baremWechsel construit l'entrée, la persistance est chez l'appelant ; aucun signal ; profil chefin/master (barème GF), einsatzleiter. Remarque : baremWechselText affiche abIso en ISO brut alors que baremAnzeige a été corrigé (S127-6) pour l'allemand — incohérence d'affichage."
+    ],
+    [
+     4701,
+     4940,
+     "abweichungGrundText ; prognoseGegenRealitaet (cinq axes, fehlend nommés, vollstaendig, lagen null toléré). U8.2 : SYSTEMATIK_MIN_PROBEN 5, SYSTEMATIK_EINIGKEIT 0,7, SYSTEMATIK_SCHWELLE_PROZENT 5, systematischeFehler (groupes par clé choisie, seuls les axes comparables, médiane arrondie, motifs zu_wenige_proben/kein_gemeinsamer_sinn/unter_schwelle, axe porté par chaque constat), systematikText ('<groupe> : <axe> unterschätzt um X % (n Messungen)'). U8.3 : KORREKTUR_MAX 1,5 / MIN 0,5 / NEUTRAL 1, korrekturFaktor (depuis un constat systématique seulement, borné et le dit), korrigiertePrognose (toujours depuis la prévision brute, pas d'empilement), korrekturZuruecksetzen (rend 1, grund zurueckgesetzt), début de korrekturText. Pur, aucune écriture, aucun signal ; profils einsatzleiter/chefin (bilan)."
     ]
    ]
   }

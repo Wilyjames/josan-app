@@ -78,12 +78,44 @@
      1721,
      1800,
      "Suite de refresh temps réel : sur plan:index ou relecture totale, planungRepository.listWeeks() (l.1723, lecture citée D1) + différence d'index (indexDifferenz), lecture par vagues de 6 (wochenLesen werfen:true), planBasisUebernehmen hors frappe, fusion indexMischen/wochenBehalten qui garde les semaines en cours de frappe, ré-ancrage. Puis `lade` (lecture groupée leseBuendel/sGetViele, garde kuerzlichGeschrieben et antwortAnwenden) de ~30 clés : app:stammdaten (re-fusion des Stundenlöhne mémorisés), LOHNSAETZE_KEY (lohnsaetzeMerken, cache mémoire ; ignoré sans saetzeLesbar), state:antraege, hinweise, lohn konfig/konditionen (lohnMotorNachziehen), app:demoglobal (setGlobalDemo), conf/conf2 + setBestaetigungsTor, msgs, lohn, finanzen, fuelwk, lohnabschluss, abschluss, qualis, rechnreg, ln, ist, verf, brett, brettack, psaq, anwesen, dispoprofiles, dispomsgs, showroom, durchfuehrung, ZEITBEFUND_KEY, app:ui ; invalidation react-query (invalidierungFuer, drossel). Lecture seule, aucune écriture. Incohérences : ZEITBEFUND_KEY relu avec repli {} (l.1787) alors que le boot tient null comme « non lu » ; commentaire l.1788 cite « l.998 » périmé."
+    ],
+    [
+     1801,
+     1900,
+     "Fin de l'effet temps réel : echtzeitSammler/alleDrossel/echtzeitPlaner (rafale, report si onglet caché, ignore son propre écho), frischLesen.current=refresh et leseFehlerRelesenSetzen (« Erneut laden »), relevé aenderungsAbgleich toutes les ABGLEICH_MS si le canal app_state_rt est mort (window.storage.aenderungenSeit), filet versionsTout toutes les 2 min + tabellenFrischTakt (glocke:frisch_1123), visibilitychange, window.storage.subscribe ; nettoyage complet au démontage. Long commentaire sur le miroir React→magasin et le défaut n°119 (décompte de congé parti malgré un refus CAS) et n°461 (projections state:conf/state:fuelwk). Début de projektionStillNeuLegen (l.1894) : jusqu'à 3 essais schreibMarkeVergessen + sGet frais + projektionAufFrisch. Lecture/abonnement seulement dans cette tranche ; l'écriture de la réparation commence l.1901. Commentaire l.1877 renvoie à « l.14358 à 14369 » sans vérification possible ici."
+    ],
+    [
+     1901,
+     1970,
+     "Écrivains du miroir React→magasin. projektionStillNeuLegen : sSet(key,neu) (l.1901) après relecture fraîche, au plus 3 essais, puis relecture ciblée. spiegelSchreiben (l.1914) : sSet(key,v) → true/false ; refus non-CAS = toast kollisionsMeldung + relecture si istVerweigert ; collision sur projection = réparation silencieuse ; collision sur saisie = toast « Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert… », invalidation ciblée, schreibMarkeVergessen, frischLesen. Setters persistants (tous cités D1) : setAntraege → state:antraege (l.1949-1951, retour arrière à l'écran si refus, invalidation [\"antraege\"]), setHinweise → state:hinweise, confAnwenden/setConf → state:conf (projection, setBestaetigungsTor), frischRejouer (rejoue une fonction sur la clé relue après collision, 3 essais) et setWaState → state:wa (carte convertie en delta), setMsgs → state:msgs (même rejeu, rétablit l'ancien en cas d'échec), setLohn → state:lohn (paie, classé D1 nonEcritures), début de setFin → state:finanzen. Aucune garde de profil dans ces setters : la porte serveur seule juge. Pas de cloche."
+    ],
+    [
+     1971,
+     2030,
+     "Fin de setFin (invalidation [\"fin\"]), setFuelwk → state:fuelwk (projection), setLohnAb → state:lohnabschluss (paie, D1 nonEcritures), setAbschluss → state:abschluss, setQualis → state:qualis (refuse d'écrire si la liste n'est pas un tableau, garde B3, invalidation [\"qualis\"]), setRechnreg → state:rechnreg, setLnState → state:ln — tous cités D1. Commentaire Z4 clause 226 : les cartes ist/anwesen passent désormais par les portes du Zeitbefund pour une saisie unitaire, la plume brute ne reste que pour restauration/semis. Helpers zbAkteur, zbRolle (drole de la session), zbWochen ; anwesenDurchZeitbefund (l.2025) construit anwesenAuftrag et appelle zeitbefundRepository[a.befehl](a.args) (l.2029, cité D1) ou rend null avec motif console. Garde de droit déléguée à la porte zeitbefund."
+    ],
+    [
+     2031,
+     2110,
+     "istDurchZeitbefund (l.2032) : istAuftrag puis zeitbefundRepository.istSetzen (porte Z1 : droit, mois clos, Verlauf). zbFehlschlag : relit la clé (sGet) pour remettre l'écran sur le magasin et toaste le motif de la porte. setIst (l.2050) : valeur fraîche via istSetzerWert, une seule case modifiée → porte istSetzen, sinon (carte entière, durchTor:false) spiegelSchreiben state:ist ; nurAnzeige = pas d'écriture. setVerf → state:verf via verfSchreiber (anti-rafale). setBrett/setBrettAck ne touchent plus que React (vestiges, n°461 b). setPsaq → state:psaq. setAnwesen (l.2086) : même règle que setIst vers anwesenDurchZeitbefund ou spiegelSchreiben state:anwesen. Tous cités D1. Incohérence : setAnwesen compare avec l'état `anwesen` de la fermeture du rendu (pas frisch.current comme setIst), donc deux gestes rapprochés peuvent mal détecter « une seule case » et retomber sur la plume brute sans garde de mois clos. Début du commentaire sur la perte de la seconde Meldung de présence (collision CAS)."
+    ],
+    [
+     2111,
+     2180,
+     "Commentaire du remède (file par clé sSeriell, mutation rejouée sur la vérité fraîche, une entrée et non l'objet entier) et de la clause 226 (melden pour le Sakra, qualifizieren pour l'Einsatzleitung, statuts de déplacement unterwegs/vorort/feierabend restant à l'ancienne plume). mutiereAnwesen (l.2142, useCallback) : refuse une clé vide ; si anwesenAuftrag est jouable → optimiste puis zeitbefundRepository[befehl] (melden/qualifizieren, l.2150), relecture de state:anwesen gardée par frischGelesen, toast d'erreur + relance ; sinon file sSeriell(\"state:anwesen\") qui relit, pose UNE entrée et sSet (l.2166-2169). Cité D1. Profil : Sakra (mitarbeiter) ou Einsatzleitung selon wert.von ; droit jugé par la porte zeitbefund. BUG : le catch de la file brute (l.2173) remet l'écran sur sGet(...)||{} SANS la garde frischGelesen ajoutée l.2155/2159 : une relecture tombée vide toute la carte de présence à l'écran."
+    ],
+    [
+     2181,
+     2250,
+     "Fin de mutiereAnwesen (dépendances toast/data/session). Garde n°307 : setDispoProfiles (l.2205) n'écrit state:dispoprofiles que si stableJson change. setDispoMsgs (l.2208) : delta alt→neu via dispoNachrichtenRepository.uebernehmen (file par clé, messages directs Dispo↔Dispo), toast kollisionsMeldung si refus. setShowroom → state:showroom (l.2209). setUi (l.2232) : thème/taille/police en local seulement (lokaleAnzeigeSchreiben, josan:anzeige), plus jamais app:ui partagé. setUiWieImHaus efface un champ local et reprend le standard maison. Début de setUiStandard (l.2249, réservé master selon le commentaire). Toutes ces écritures citées D1 (2205-2209, 2232, 2238, 2249). Profils : dispo (tous profils Disposition) pour dispoprofiles/dispomsgs/showroom, aucune garde locale."
     ]
    ]
   }
  },
  "manques": [],
  "bugs": [
-  "src/legacy/App.jsx:1714 — relecture temps réel : une lecture readWeek tombée (catch → undefined, l.1700) est traitée comme une semaine supprimée et retire la semaine de data.weeks ; la garde planRtLesungAnwendbar n'agit que si planung:rt_lesefehler_behalten_1206 est « an », AUS par défaut = la semaine disparaît de l'écran jusqu'au tick suivant."
+  "src/legacy/App.jsx:1714 — relecture temps réel : une lecture readWeek tombée (catch → undefined, l.1700) est traitée comme une semaine supprimée et retire la semaine de data.weeks ; la garde planRtLesungAnwendbar n'agit que si planung:rt_lesefehler_behalten_1206 est « an », AUS par défaut = la semaine disparaît de l'écran jusqu'au tick suivant.",
+  "src/legacy/App.jsx:2087 — setAnwesen calcule einzelneAenderung(anwesen,v) sur l'état React de la fermeture (pas frisch.current comme setIst l.2050) : deux saisies rapides peuvent être vues comme un changement multiple et partir par spiegelSchreiben state:anwesen brut, sans la porte Zeitbefund (droit, mois clos, Verlauf).",
+  "src/legacy/App.jsx:2173 — mutiereAnwesen, branche sSeriell : en cas d'échec, setAnwesenS(sGet(...)||{}) sans la garde frischGelesen (ajoutée aux l.2155/2159 par l'audit-fix 08.12) — une relecture tombée efface toute la présence affichée."
  ]
 }
