@@ -3088,8 +3088,30 @@
    "raison": "RPC josan_rueckmeldung_lesen : lecture du stand appris."
   }
  ],
- "doutes": [],
- "bugs": [],
+ "doutes": [
+  "Profil des gestes Josan : écran ouvert à tout profil de bureau (roles.js:197) ; einsatzleiter retenu car la porte écrivante principale (planSchreiben) est DISPO_PLAN_SCHREIBT (roles.js:922).",
+  "Rechte : rechte.write = Administrator seul ; profil chefin par la règle « master/chefin seuls → chefin », master en peutAussi.",
+  "Domaine D4.assistent.auftragMitJa = plan (porte planSchreiben) ; les autres ordres Josan relèvent de komm.",
+  "alt aufgabe_delegieren posé sur le relais par analogie (transmission à un autre profil) — à trancher par le coordinateur."
+ ],
+ "bugs": [
+  {
+   "ou": "src/lib/assistent/wissen/vollHandeln.js:152",
+   "quoi": "À niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true) : niveau 4 sans effet."
+  },
+  {
+   "ou": "src/lib/ketten/eineHand.js:85",
+   "quoi": "dauerauftragHand calcule darf (niveau ≥ 4) mais aucun appelant ne le lit (dauerauftragServer.js:101-105)."
+  },
+  {
+   "ou": "src/modules/mitteilungen/eigeneNachricht.js:10",
+   "quoi": "Aucune garde d'auteur serveur sur state:msgs : édition/suppression d'un message d'autrui possible hors écran ; aucune trace Verlauf (MsgsView.jsx:201, :206)."
+  },
+  {
+   "ou": "src/modules/rechte/RechteMatrix.jsx:73",
+   "quoi": "Changement de droit par rôle sans cloche aux comptes touchés, alors que Einzelne Personen en émet une (RechteJeKonto.jsx:36)."
+  }
+ ],
  "manques": [],
  "regler_ohne_wirkung": [
   {
