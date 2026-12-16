@@ -30,28 +30,733 @@
     ]
    ]
   },
-  "src/modules/diagnose/sammler.js": {
-   "lignes": 529,
+  "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql": {
+   "lignes": 330,
    "tranches": [
     [
      1,
+     50,
+     "Kopf Dispo-Team Teil C (Wiedervorlage auf die Minute); neue Spalte notifications.sichtbar_ab (null = sofort); ist_testkonto(email) erkennt @josan-test.invalid, execute für authenticated/service_role."
+    ],
+    [
+     51,
+     124,
+     "Trigger trg_10_sichtbar_ab (before insert/update of daten): übernimmt daten.sichtbarAb nur, wenn Absender ein aktives Profil role='disposition' ohne Testkonto ist, sonst sofort; Update ohne Schlüssel setzt null. notification_upsert_geplant (service_role, für Edge-Funktion notify) ruft notification_upsert und setzt sichtbar_ab, macht Glocke wieder ungelesen/zu pushen bei Zeitänderung."
+    ],
+    [
+     125,
+     173,
+     "push_faellige_beanspruchen(p_limit): markiert Verfallene (6 h ab coalesce(sichtbar_ab,created_at)) als verfallen/verfallen_ohne_geraet/kein_empfaenger, beansprucht sichtbare Glocken mit Abo für 3 Minuten (skip locked), gibt Push-Zeilen zurück; push_probe liefert nur_abo."
+    ],
+    [
+     174,
+     330,
+     "push_uhr_ticken(p_probe): Advisory-Xact-Lock gegen Stapelung, push_uhr.letzter_tick, wertet net._http_response aus, Schalter push_uhr.aktiv, Aufräumen (veraltet/zurueckgezogen/ohne_abo, geplante erst ab sichtbar_ab), Garde 55 s, ruft dispatch_url per net.http_post mit HMAC-Signatur aus vault push_dispatch_secret; Minutentakt. Revoke auch für service_role. Reine Zustell-Infrastruktur, kein Autonomie-Niveau."
+    ]
+   ]
+  },
+  "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql": {
+   "lignes": 176,
+   "tranches": [
+    [
+     1,
+     72,
+     "Kopf Hygiene Punkt 6: Sicherungen werden nur inventarisiert, nie gelöscht; Schema archiv ohne Rechte für anon/authenticated; Tabelle archiv.aufbewahrung_register (objekt, art, regel, octets, frist_vorschlag 90 Tage, entscheidung offen/behalten/loeschen_freigegeben von Hand) mit RLS."
+    ],
+    [
+     73,
+     137,
+     "aufbewahrung_inventar() security definer: erfasst Tabellen in Sicherungs-Schemata und public.audit_* mit Datum aus dem Namen (regel s2_6_monate oder keine, erste Frist bleibt), danach Objekte des Buckets sicherung-privat; upsert in archiv.aufbewahrung_register, schreibt nie entscheidung/notiz."
+    ],
+    [
+     138,
+     176,
+     "KV-Familie state:eventlog_archiv_tag_* als eine Zeile; nicht mehr Gesehenes vorhanden=false; Rückgabe Zähler; execute nur service_role; Cron 'aufbewahrung-inventar' 17 4 3 * * (monatlich, system). Kein Autonomie-Regler, keine Löschung, entscheidung bleibt menschlich."
+    ]
+   ]
+  },
+  "supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql": {
+   "lignes": 100,
+   "tranches": [
+    [
+     1,
+     51,
+     "Kopf Hygiene Punkt 6 Fortsetzung: md5-geprüfte Kopie der KV-Schlüssel state:eventlog_archiv_tag_* in Tabelle archiv.eventlog_kv_tage (RLS, keine Rechte für anon/authenticated); app_state bleibt unangetastet, kein Cron."
+    ],
+    [
+     52,
+     100,
+     "eventlog_kv_tage_archivieren(p_anwenden=false): Trockenlauf liefert nur Zählung neu/geändert; mit true upsert nur bei abweichendem md5; Rückgabe Parität nicht_gesichert; schreibt nie app_state, kein DELETE; execute nur service_role, manuell vom Koordinator gestartet, kein Ereignis/Niveau."
+    ]
+   ]
+  },
+  "supabase/migrations/20261106150350_rappels_push_abdeckung.sql": {
+   "lignes": 181,
+   "tranches": [
+    [
+     1,
+     49,
+     "Kopf rappels-push P4: push_abdeckung (eigene Geräte, mit config.write alle Zahlen) und push_abo_erinnern (montags Glocke push_fehlt an aktive Konten ohne Gerät, nie gepusht, Notschalter read_from push:abo_erinnerung); push_abo_ist_handy(user_agent) Regex Android/iPhone/iPad/Mobile."
+    ],
+    [
+     50,
+     101,
+     "push_abdeckung(): auth.uid Pflicht, eigene Geräte aus push_subscriptions; nur bei authorize('config.write') Aggregat über aktive Profile ohne Testkonten (konten, mit_abo, handy, aktiv_30t, je_rolle) aus auth.users.last_sign_in_at; execute für authenticated. Reine Lesefunktion."
+    ],
+    [
+     102,
+     172,
+     "push_abo_erinnern(p_jetzt): Notschalter app_config read_from['push:abo_erinnerung']; täglich Rückzug push_fehlt-Glocken bei vorhandenem Gerät oder aus Vorwoche; montags e6_glocke_setzen 'konto:<id>' Typ push_fehlt 'info' an disposition/mitarbeiter ohne Gerät mit Anmeldung in 30 Tagen, sofort push_ergebnis='nur_glocke'. Nur service_role."
+    ],
+    [
+     173,
+     181,
+     "Cron 'push-abo-erinnerung' 37 7 * * * ruft push_abo_erinnern() täglich (Profil system), nur wenn pg_cron vorhanden, sonst notice."
+    ]
+   ]
+  },
+  "supabase/migrations/20261106150351_rappels_push_aktivitaet.sql": {
+   "lignes": 173,
+   "tranches": [
+    [
+     1,
+     52,
+     "Kopf Relecture m3: Aktivität = max(last_sign_in_at, jüngste Erneuerung in auth.sessions); push_letzte_aktivitaet(uid) liest per to_jsonb tolerant refreshed_at/updated_at, nur service_role."
+    ],
+    [
+     53,
+     103,
+     "push_abdeckung() neu definiert, identisch zu 150350 außer aktiv30 aus push_letzte_aktivitaet; config.write-Gate für Gesamtzahlen; authenticated darf aufrufen, nur Lesen."
+    ],
+    [
+     104,
+     173,
+     "push_abo_erinnern() neu definiert wie 150350 mit push_letzte_aktivitaet als Aktivitätsquelle: Notschalter read_from push:abo_erinnerung, Rückzug täglich, montags Glocke push_fehlt (info, nie gepusht, nur_glocke) an aktive disposition/mitarbeiter ohne Gerät; schreibt notifications über e6_glocke_setzen; Profil system (service_role)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     18,
+     "Kopf Audit-Droits A6: Austritt einer Fiche deaktiviert nur noch Konten mit role='mitarbeiter', Dispo-Konten (z. B. GF mit eigener Fiche) bleiben aktiv; Deaktivierung von Dispo nur per setActive."
+    ],
+    [
+     19,
+     62,
+     "s2_profile_austritt_abgleichen(p_mitarbeiter): verknüpft profiles mit mitarbeiter (uuid, source_key, ma:-Präfix, id), setzt profiles.aktiv=false für ausgetretene Mitarbeiter-Konten ohne Testkonten (s2_profil_ausgetreten), schreibt event_log 'sicherheit.profile_ausgetreten' (Server S2); Trigger trg_62 und Cron unverändert; execute nur service_role. Wirkt sofort ohne Autonomie-Stufe (Schutzregel: nur mitarbeiter)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql": {
+   "lignes": 159,
+   "tranches": [
+    [
+     1,
+     42,
+     "Kopf PS-03: Einsatzplanung (dispo:einsatzleiter) bekommt Glocke bestaetigung_offen, wenn ein MA seine gesendeten Schichten nicht bestätigt; Regel bestaetigung_offen_anwesend (D4 plus gewährte Abwesenheit); Stufe 1 ab J+1, Stufe 2 ab J+3; eigener Cron bestaetigung-ep-erinnern 06:41 UTC; Notschalter read_from bestaetigung:erinnerung_ep_server."
+    ],
+    [
+     43,
+     99,
+     "bestaetigung_einsatzplanung_erinnern Kopf: Notschalter, Nachtsperre 7–21 Berlin, liest state:wa/state:conf2 (Fehler → log_event bestaetigung_ep_erinnerung.quelle_unlesbar), state:wa_ohne mit Präfix ohne:, state:conf, state:antraege und state:verwaltung.urlaubFreigaben tolerant."
+    ],
+    [
+     100,
      150,
-     "Importe (backup, Geraeteschluessel, weekEinsaetzeCache, einsatzWelt) und Beginn ERLAUBTE_PREFIXE: Liste erlaubter localStorage/KV-Praefixe (state:, plan:, spiegel:, josan:*, tagesbericht:* usw.) fuer Diagnosekontrolle Schluessel ausserhalb Schema. Reine Konstante, schreibt nichts."
+     "Schleife je (tag, maId oder Namensschlüssel): Rückzug älterer Glocken nach Neu-Senden außer Stufe 2, Stufe aus Tagen seit erstem Senden, nie sinkend, e6_glocke_setzen an 'dispo:einsatzleiter' Typ bestaetigung_offen 'wichtig' mit Name und view unbest; Stufe 2 zieht Stufe 1 zurück; Endrückzug nicht mehr lebender Kennungen. Kein Autonomie-Niveau, nur Notschalter; Profil system; revoke für Clients."
     ],
     [
      151,
-     263,
-     "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet."
+     159,
+     "Cron 'bestaetigung-ep-erinnern' 41 6 * * * ruft bestaetigung_einsatzplanung_erinnern() (nur mit pg_cron)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Team-Chat Phase 2 T2-k: Cron 'team-anforderung-auto-erinnern' alle 15 Minuten ruft team_anforderung_auto_erinnern() (Funktion in 20261108203000, je Empfänger und Stufe einmalig über auto_vor_am/auto_nach_am); vorher unschedule gleichen Namens; ohne pg_cron nur notice. Profil system, kein Niveau-Regler."
+    ]
+   ]
+  },
+  "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql": {
+   "lignes": 168,
+   "tranches": [
+    [
+     1,
+     69,
+     "Kopf T20 Verlauf-Archiv; Trigger t20_archiv_schutz auf archiv.eventlog_kv_tage verbietet DELETE (errcode 42501) und verwirft Updates, deren Wert ein Verweis {\"t20_ausgelagert\"...} wäre — Archivdaten können nicht verloren gehen."
     ],
     [
-     264,
-     400,
-     "Importe statistik/logic, roles DISPO_ALLOW, kontenFehler; kostenFuerDiagnose (Baustelle leer nur bei Wirkung direkt), kontenLeseHinweis (Text bei 403 von admin-accounts), rollenFuerDiagnose (nur role disposition), referenzenFuerDiagnose (Fahrzeug-Halter und offene Zuordnungen). Rein lesende Aufbereitung, kein Profil schreibt."
+     70,
+     98,
+     "verlauf_archiv_tage_lesen(von,bis,jetons): liefert Tagesscheiben wie app_state, ersetzt Verweise durch Archivwert, nur mit app_state_lesbar(key), Jeton-Filter als Obermenge; execute für authenticated und service_role. Reine Lesefunktion."
     ],
     [
-     401,
-     529,
-     "meldungenFuerDiagnose (state:notifv2 global), gueltigeZieleFuerDiagnose (dispo, ma:*, dispo:<rolle>, ma:id, konto:id), aktionenFuerDiagnose liest Gate-Sweep-Register AUDIT-Kontrolle, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose waehlt aelteste offene Divergenzmarke mit Berliner Tag und deutscher Grundtext-Uebersetzung. Keine Schreibgeste, kein autonomer Ablauf: Diagnose erkennt Befunde, loest aber kein Signal und keinen Ablauf aus."
+     99,
+     161,
+     "eventlog_kv_tage_auslagern(p_anwenden=false): Trockenlauf mit Byte-Bilanz; angewendet nur wenn read_from verlauf:archiv_tabelle='an' und KV-Journal still (verlauf='tables' oder verlauf:kv='aus'), ersetzt per UPDATE app_state-Werte mit gleichem md5 durch Verweis; nur service_role, manueller Geste der Koordination (A)."
+    ],
+    [
+     162,
+     168,
+     "Cron 'verlauf-archiv-tage' 23 4 * * * ruft nur eventlog_kv_tage_archivieren(true) (Kopie), nie das Auslagern. Profil system."
+    ]
+   ]
+  },
+  "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql": {
+   "lignes": 175,
+   "tranches": [
+    [
+     1,
+     45,
+     "Kopf T44: tägliche automatische Erinnerungen (Unterweisung fällig, LN zur Unterschrift, Todo fällig, Dokumentablauf) zusätzlich zu den E6-Stufen; Schalter read_from notify:auto_taeglich standardmäßig AUS; Cron notify-auto-taeglich 06:41 UTC."
+    ],
+    [
+     46,
+     124,
+     "notify_auto_taeglich_soll(tag): Soll-Liste je Objekt — uw_massgeblich 0..14 Tage an ma:<id>, lebende ln-zur-unterschrift-Glocken älter als heute, Todos aus state:koordination.todos (offen/zugewiesen/in_arbeit/blockiert/unzureichend, Frist ≤ heute, organisationDeadline wenn akzeptiert) an dispo:<rolle> oder konto:<besitzerId>, Dokumentabläufe aus dok_ablauf_ma_soll nur ma:<id>; jeweils Muster schon_heute gegen Doppelglocke."
+    ],
+    [
+     125,
+     166,
+     "notify_auto_taeglich(tag): nur wenn read_from['notify:auto_taeglich']='an' (Default aus), zieht Vortags-Glocken auto-taeglich:* zurück, überspringt Objekte, die heute schon vom Originalsender klingelten, setzt e6_glocke_setzen mit quelle_id auto-taeglich:<tag>:<objekt>; zählt je Art. Revoke für Clients, Profil system."
+    ],
+    [
+     167,
+     175,
+     "Cron 'notify-auto-taeglich' 41 6 * * * ruft notify_auto_taeglich() (nur mit pg_cron)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql": {
+   "lignes": 333,
+   "tranches": [
+    [
+     1,
+     103,
+     "Kopf SMART CH12 Daueraufträge auf dem Server; Schalter read_from['smart.dauerauftrag_server']='ein' (smart_dauerauftrag_server_an, default aus); smart_dauer_rhythmus_ok prüft {taeglich,uhrzeit} oder {wochentag 0..6,uhrzeit}; smart_dauer_letzter_termin berechnet letzte fällige Berliner Zeit; Hilfen nur service_role."
+    ],
+    [
+     104,
+     178,
+     "Tabellen smart_dauerauftraege (profil,id,satz,rhythmus,stand aktiv/pausiert/beendet,letzte_vorbereitung) und smart_vorbereitungen (stand wartet_auf_ja/ja/nein) mit RLS, nur service_role, ON DELETE CASCADE; tabellen_klassen 'betrieb'; smart_dauer_garde: Schalter EIN und aktives Profil, sonst 42501."
+    ],
+    [
+     179,
+     274,
+     "smart_dauerauftraege_lesen (eigene Aufträge) und smart_dauerauftrag_setzen (Upsert eigener Auftrag, max. 20 laufende) für authenticated; smart_dauerauftraege_vorbereiten (service_role, Cron): bei Schalter aus 0, sonst je aktivem Auftrag letzte Fälligkeit nach Anlage einfügen in smart_vorbereitungen (wartet_auf_ja) und letzte_vorbereitung setzen — führt nichts aus, feste Stufe 'Vorschlagen/Nach Ja'."
+    ],
+    [
+     275,
+     333,
+     "smart_vorbereitungen_lesen (30 eigene, wartende zuerst) und smart_vorbereitung_antworten (einmaliges ja/nein, sonst P0002) für authenticated — der Ja schreibt nur den Stand, keine Ausführung auf dem Server; Cron 'smart-dauerauftraege' */15 * * * *."
+    ]
+   ]
+  },
+  "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql": {
+   "lignes": 234,
+   "tranches": [
+    [
+     1,
+     74,
+     "Kopf T38/R16 R2: Aufbewahrung S2 bricht die Hash-Kette nicht mehr; audit_kette_art_check erlaubt art='purge'; audit_kette_siegel_inhalt (sha256 über verbleibendes event_log bis id ohne spätere Glieder), audit_kette_purge_kopf 'S2-PURGE|<µs>', audit_kette_reprise_inhalt auf gemeinsamem Siegel; alle revoke für Clients."
+    ],
+    [
+     75,
+     125,
+     "audit_kette_pruefen(): Gate verlauf.select für angemeldete Nutzer, prüft ganze Kette (vorher_hash/hash), vor letztem Siegel kein Inhaltscheck, Siegelglieder reprise/purge nachgerechnet, sonst event_log-Zeile vorhanden und Inhalt gleich; erster Bruch (kette/fehlt/inhalt/reprise/purge). Execute authenticated und service_role."
+    ],
+    [
+     126,
+     234,
+     "s2_aufbewahrung_purgen(p_anwenden=true, stichtag): löscht event_log-Partitionen älter als 6 Monate (detach+drop), Zeilen der Default-Partition, notifications älter als 6 Monate und datierte Sicherungstabellen; neu: bei gelöschten Ereignissen und db_pflichten_an() oder vorhandener Kette ein 'purge'-Glied in audit_kette; event_log 'sicherheit.aufbewahrung' (Server S2). Revoke auch für service_role, nur Cron (system). Echte DELETE/DROP ohne Autonomie-Stufe."
+    ]
+   ]
+  },
+  "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "Cron 'waisen-berechnen-stuendlich' 23 * * * * ruft app_state_datei_waisen_berechnen() nur wenn app_state_datei_waise_an() (Schalter read_from app_state.datei_waise_eng, sonst nichts); keine neue Funktion, ohne pg_cron notice. Profil system."
+    ]
+   ]
+  },
+  "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql": {
+   "lignes": 185,
+   "tranches": [
+    [
+     1,
+     82,
+     "Kopf G42: Fehler der KV→Tabellen-Spiegel (kv_spiegel_fehler) bekommen eine Alarmglocke an dispo:chefin; Tabelle kv_spiegel_fehler_alarm_stand (eine Zeile, letzte_id), mit aktuellem max(id) vorbelegt, RLS und revoke auch service_role; tabellen_klassen 'system'."
+    ],
+    [
+     83,
+     175,
+     "kv_spiegel_fehler_alarm(): nur bei read_from['kv.spiegel_fehler_alarm']='ein', zählt neue Zeilen seit letzte_id (Neustart bei geleerter Tabelle), aggregiert Top-5 Domänen und sqlstates, insert notifications typ kv_spiegel_fehler 'wichtig' an jeden glocke_empfaenger('dispo:chefin') mit quelle kv-spiegel-fehler:<max> (on conflict nothing), aktualisiert Stand; niemand außer Cron darf ausführen."
+    ],
+    [
+     176,
+     185,
+     "Cron 'kv-spiegel-fehler-alarm' 17 * * * * stündlich (Profil system); ohne pg_cron notice."
+    ]
+   ]
+  },
+  "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql": {
+   "lignes": 315,
+   "tranches": [
+    [
+     1,
+     55,
+     "Kopf Hotfix TB-28: automatische Erinnerung an Büro-Personen, ihren Tagesbericht auszufüllen; Schalter read_from tagesbericht:auto_erinnerung_1128='an' zusätzlich zu tagesbericht:modul, default aus; Crons 16:00 und 08:30 Berlin; Trigger zieht Glocke nach; ausdrücklich keine Lohn-Verbindung."
+    ],
+    [
+     56,
+     135,
+     "tagesbericht_auto_erinnerung_an_1128 (Schalter und tagesbericht_an), tagesbericht_auto_tag_faellig_1128 (schreibt, Mo–Fr, kein Feiertag RP, gültige nicht archivierte Zuordnung, kein Status feiertag), tagesbericht_auto_offen_1128 (bis 10 vorige Werktage aus tagesbericht_soll_tage nicht erfasst, plus heute beim Nachmittagslauf); alle nur service_role."
+    ],
+    [
+     136,
+     198,
+     "tagesbericht_auto_glocke_1128(profil,heute,mit_heute,senden): nur aktive role='disposition' mit tagesbericht_schreibt; nichts offen → Glocke 'tagesbericht:auto-erinnerung' zurückgezogen; ohne senden nur Text nachgezogen; mit senden notification_upsert Typ tagesbericht_erinnerung 'wichtig' nur mit Daten, gelesene/zurückgezogene gleiche Glocke mit ' · erneut' wiederbelebt."
+    ],
+    [
+     199,
+     249,
+     "tagesbericht_auto_erinnerung_1128(p_lauf,p_heute): Schalter aus → aus; Lauf aus Berliner Uhrzeit (16:00–16:29 nachmittag, 08:30–08:59 morgen), kein Werktag → nichts; für alle schreibenden Dispo-Konten mit Zuordnung und lebende Empfänger ruft die Glocke mit senden; nur service_role."
+    ],
+    [
+     250,
+     315,
+     "Trigger-Funktion tagesbericht_auto_erinnerung_nachziehen_1128 (AFTER insert/update auf tagesbericht_eintraege und tagesbericht_tage): bei Schalter an und lebender Glocke Nachziehen ohne Senden, Fehler verschluckt; Crons 'tagesbericht-auto-erinnerung-nachmittag' 0 14,15 * * 1-5 und '-morgen' 30 6,7 * * 1-5 (Profil system)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql": {
+   "lignes": 307,
+   "tranches": [
+    [
+     1,
+     59,
+     "Kopf Audit A2 TÜV: Server setzt jeden Morgen 06:00 Berlin die TÜV-Glocken (Stufen 30/7/0/abgelaufen) und zieht fz_bedarf vergangener Wochen zurück; Grund: fälschlich zurückgezogene Glocke und Anti-Auferstehungs-Garde; keine read_from-Taste, Schalter waechter_uhr.aktiv."
+    ],
+    [
+     60,
+     152,
+     "_fz_tuev_soll(state,jetzt,leitung_ruht): reine Regel aus FuhrparkWaechter/tuevGlocke — ohne stillgelegte Fahrzeuge, Berliner Tag aus tuevBis, tiefste Stufe, Kennung fz-tuev:<fz>:<bis>:<stufe>:<an>, Empfänger dispo:fuhrpark, dispo:chefin und Fahrer (letztes Übernahme-Protokoll, sonst bei Ablauf mitarbeiterId), Leitung schweigt nur bei Stufe 30 wenn ruht; Prio kritisch/wichtig; niemand darf ausführen."
+    ],
+    [
+     153,
+     196,
+     "_fz_tuev_leitung_ruht: true nur wenn Tagesbericht-Vorrat und Ruhe an, Werktag, Familie fahrzeug_tuev_laeuft_ab aktiv mit Hauptzuordnung einer aktiven Person; prüft tagesbericht_vorrat_ist_lohn (Ausschluss Lohn-Familien); Fehler → false (Leitung wird gewarnt)."
+    ],
+    [
+     197,
+     279,
+     "fuhrpark_glocken_ticken(jetzt,morgens): nur 06:xx Berlin bei morgens, aus wenn waechter_uhr.aktiv=false; liest state:fuhrpark, insert notifications typ fz_tuev je glocke_empfaenger mit on conflict do nothing (keine Auferstehung), zählt; zieht fz_bedarf-Glocken vergangener Wochen zurück. Niemand außer Cron darf ausführen."
+    ],
+    [
+     280,
+     307,
+     "Cron 'fuhrpark-glocken' 0 4,5 * * * ruft fuhrpark_glocken_ticken(now(), true); einmaliger Rückzug der fz_bedarf-Glocken vergangener Wochen beim Einspielen (josan.intern)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130030000_perf_timeouts.sql": {
+   "lignes": 325,
+   "tranches": [
+    [
+     1,
+     49,
+     "Kopf M3 Perf-Timeouts: drei Körper schneller bei gleichem Ergebnis (dokumente_ablauf_pruefen, event_log_partitionen_vorbereiten, app_state_datei_waisen_berechnen); Ersatz nur bei bekanntem md5 von prosrc, sonst Warnung; waechter_uhr_ticken alle 5 min als Aufrufer erwähnt."
+    ],
+    [
+     50,
+     136,
+     "dokumente_ablauf_pruefen() neu: je ma_dokumente Status-Snapshot aktualisieren, bei Warnstufe (warnung_tage) log_event dokument.ablauf_warnung, insert erinnerungen (Eskalation teamleiter), notifications dokument_ablauf an glocke_empfaenger('dispo:verwaltung') ohne Doppel, benachrichtige_rolle einsatzleiter; mitarbeiter_planbar_setzen nur einmal je MA und Lauf (sperrt Planbarkeit automatisch ohne Stufe). Nur service_role."
+    ],
+    [
+     137,
+     183,
+     "event_log_partitionen_vorbereiten(p_monate): überspringt Monate, deren Partition schon RLS und Policy event_log_select hat, wenn event_log_partition_anlegen den bekannten md5 hat (vermeidet ACCESS EXCLUSIVE Sperre), sonst anlegen wie zuvor; nur service_role."
+    ],
+    [
+     184,
+     325,
+     "app_state_datei_waisen_berechnen(): Kandidaten file:*/demo:file:* älter 1 h, Referenzsuche in app_state einmal je Zeile (rekursiver CTE), dann in Registry-, Datei- und kv-Spalten; markiert Waisen in app_state_datei_waise mit Autor (ma_dateiautor oder storage owner), demarkiert per UPDATE, nie DELETE; nur service_role."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql": {
+   "lignes": 197,
+   "tranches": [
+    [
+     1,
+     44,
+     "Kopf M3 L1 C02: abgelehnte Schicht ohne Ersatz → Glocke an Einsatzplanung, am Vortag Eskalation an dispo:teamleiter; stündlicher Server-Job; Schalter read_from bestaetigung:abgelehnt_ohne_ersatz_1130 (default AUS) und waechter_uhr.aktiv; keine Plansperre, kein Plan-Versand, nichts aus der Lohn."
+    ],
+    [
+     45,
+     102,
+     "l1_abgelehnt_ohne_ersatz(jetzt,conf2): Planzellen wie bestaetigung_offen (ohne Storniert/Ausfallschicht), effektive Person, A22-Leseregel (ma:homonym_kein_namensrueckfall, a22_wochen_eintrag_fusion), maId-Ermittlung, nur künftige Zellen mit conf2-Status 'abgelehnt' des aktuellen Inhabers. Revoke für Clients."
+    ],
+    [
+     103,
+     187,
+     "l1_abgelehnt_ohne_ersatz_ticken: Schalter aus / waechter_uhr aus → nichts; conf2 unlesbar → nichts; 07–20 Uhr Berlin e6_glocke_setzen an dispo:einsatzleiter (schicht_abgelehnt_ohne_ersatz, wichtig) und bei Schicht ≤ morgen an dispo:teamleiter (schicht_ohne_ersatz_eskalation, kritisch); Rückzug nicht mehr fälliger Glocken zu jeder Stunde. Nur Info, kein Ersatz-Vorschlag oder Ausführung."
+    ],
+    [
+     188,
+     197,
+     "Cron 'l1-abgelehnt-ohne-ersatz' 17 * * * * ruft l1_abgelehnt_ohne_ersatz_ticken(now()) (Profil system)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql": {
+   "lignes": 369,
+   "tranches": [
+    [
+     1,
+     67,
+     "Kopf M3 L2: zwei Server-Erinnerungsfamilien ohne Browser — Mietmaterial (Rückgabe J-3/überfällig, Kaution offen 14 Tage) an dispo:material und Stellungnahme ohne Antwort (MA ab 3 Tagen, Dispo ab 7 Tagen); Schalter waechter_uhr.aktiv plus je Familie read_from material:miete_glocke_server_1130 / notation:stellungnahme_erinnerung_1130 (default AUS); stündlicher Cron."
+    ],
+    [
+     68,
+     110,
+     "_l2_tag(text) und _l2_berliner_tag(text): sichere Datumsprüfung ohne Exception (unmögliche Tage → NULL), niemand darf ausführen."
+    ],
+    [
+     111,
+     190,
+     "_l2_miete_soll(state:material, jetzt): reine Regel — je nicht archivierter, nicht zurückgegebener Miete mit gültiger Plan-Rückgabe Glocke material_miete_rueckgabe_faellig (bald ≤3 Tage / ueberfaellig) an dispo:material; je zurückgegebener Miete mit Kaution > 0 nicht erstattet seit ≥14 Tagen material_miete_kaution_offen ohne Betrag."
+    ],
+    [
+     191,
+     251,
+     "_l2_stellungnahme_soll(state:notation, jetzt, zur_karte): je offener Stellungnahme und genanntem Verursacher ohne Antwort und offener Schuldfrage ab 3 Tagen ma:<id> stellungnahme_erinnerung (wichtig, Ziel je notation:bitte_zur_karte), ab 7 Tagen dispo:<erstelltVon oder einsatzleiter> stellungnahme_ohne_antwort (info)."
+    ],
+    [
+     252,
+     357,
+     "l2_fristen_glocken_ticken: waechter_uhr aus → aus; je Familie nur bei ihrem Schalter, Quelle unlesbar → kein Rückzug; 07–19 Uhr insert notifications je glocke_empfaenger mit Rechte-Filter hat_recht_fuer (material.miete_geld; bei waechter:glocken_recht schreiben.material / schreiben.notation), on conflict nothing; Rückzug nicht mehr fälliger Glocken der Familie. Niemand außer Cron darf ausführen."
+    ],
+    [
+     358,
+     369,
+     "Cron 'l2-fristen-glocken' 41 * * * * ruft l2_fristen_glocken_ticken(now()) stündlich (Profil system)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql": {
+   "lignes": 212,
+   "tranches": [
+    [
+     1,
+     41,
+     "Kopf M3 L3: LN-Klärung bekommt Frist (Default 2 Werktage) und stündliche Server-Erinnerung an dispo:einsatzleiter (offen) bzw. dispo:lnb (beantwortet, nicht abgeschlossen); Schalter waechter_uhr.aktiv und read_from ln:klaerung_frist_1130 (default AUS); nur Lesen von state:lnklaerung, nichts aus der Lohn."
+    ],
+    [
+     42,
+     92,
+     "_l3_tag, _l3_berliner_tag (sichere Datumsprüfung) und _l3_plus_werktage (Mo–Fr, Feiertage zählen als Werktag); niemand darf ausführen."
+    ],
+    [
+     93,
+     139,
+     "_l3_klaerung_soll(state:lnklaerung, jetzt): Frist = frist oder createdAt + 2 Werktage; überfällig und offen → dispo:einsatzleiter ln_klaerung_ueberfaellig wichtig (Ziel durchfuehrung); beantwortet → dispo:lnb info ln-klaerung-abschliessen (Ziel ln); abgeschlossen nichts."
+    ],
+    [
+     140,
+     212,
+     "l3_klaerung_fristen_ticken: waechter_uhr aus oder Schalter aus → nichts; Quelle unlesbar → nichts; 07–19 Uhr insert notifications je glocke_empfaenger on conflict nothing; Rückzug nicht mehr fälliger Glocken; Cron 'l3-klaerung-fristen' 47 * * * *. Profil system."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql": {
+   "lignes": 181,
+   "tranches": [
+    [
+     1,
+     41,
+     "Kopf Audit L6 C37/C36: Führerschein-Ablauf (Stufen 30/7/abgelaufen) läutet auch ohne Browser jeden Morgen 06:09 Berlin; Schalter waechter_uhr.aktiv und read_from fuhrpark:fz02_fristen_glocken; Wartung ohne Datum, Versicherung ohne Regel — nichts gesetzt."
+    ],
+    [
+     42,
+     102,
+     "_fz_fs_soll(fuhrpark, verwaltung, jetzt): Regel aus fuehrerscheinWaechter.js über _fz_fs_karte; nur gueltigBis AAAA-MM-JJ, Stufe 7/30/abgelaufen, Name aus zuordnungen/fahrzeugAnfragen/protokolle; je Fall zwei Glocken: dispo:fuhrpark (Ziel fzfuehrerschein) und ma:<maId> (Ziel profil), Prio kritisch/wichtig; niemand darf ausführen."
+    ],
+    [
+     103,
+     171,
+     "fuhrpark_fristen_ticken(jetzt,morgens): nur 06:xx Berlin, aus bei waechter_uhr.aktiv=false oder fz02-Schalter aus; liest state:fuhrpark und state:verwaltung (maDokumente Pflicht), unlesbar → nichts; insert notifications typ fz_fuehrerschein je glocke_empfaenger on conflict nothing, kein Rückzug. Nur Cron."
+    ],
+    [
+     172,
+     181,
+     "Cron 'fuhrpark-fristen' 9 4,5 * * * ruft fuhrpark_fristen_ticken(now(), true) (Profil system)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "M9 L5-v2 H1/C21: nur der Cron 'au-fehlt-server' 7 4,5 * * * ruft au_fehlt_server_ticken(now(), true) (Funktion aus 20261130170000, nicht hier gelesen); Funktion prüft zuerst read_from abwesenheit:au_fehlt_server_1130 (AUS) und waechter_uhr.aktiv; vorheriger gleichnamiger Job wird abgemeldet. Abwesenheits-Bezug (AU) — Nähe zur Lohn, aber hier nur Job-Plan."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130170210_psa_ausgabe_cron.sql": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "M9 C41: Cron 'psa-ausgabe-erinnern' 23 6 * * * ruft psa_ausgabe_erinnern_ticken(now()) (Funktion aus 20261130170200); unter AUS (read_from psa:ausgabe_signatur_1130) liefert sie {lauf:aus}; gleichnamiger Job zuerst abgemeldet; ohne pg_cron notice. Profil system."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql": {
+   "lignes": 163,
+   "tranches": [
+    [
+     1,
+     73,
+     "Kopf F1 C21: Rückzug im AU-fehlt-Tick betrifft nur noch vom Server beurteilte Anträge; _au_fehlt_ungeurteilt(antraege): gleiche Filter wie _au_fehlt_soll (typ krank, genehmigt, nicht gelöscht, ohne AU/fileId, id und von vorhanden), liefert Präfixe au-fehlt:<id>: für Anträge mit nicht-ISO-Datum; nur service_role."
+    ],
+    [
+     74,
+     163,
+     "au_fehlt_server_ticken(jetzt,morgens) neu: Schalter read_from abwesenheit:au_fehlt_server_1130 zuerst (AUS → nichts), nur 06:xx Berlin, waechter_uhr.aktiv; liest state:antraege und app:stammdaten.mitarbeiter, leer → nichts; je Soll aus _au_fehlt_soll notification_upsert typ au_fehlt an glocke_empfaenger; Rückzug nicht mehr fälliger au-fehlt-Glocken außer unbeurteilten; Kommentar nennt Eskalation an Verwaltung und Lohn (Empfänger in _au_fehlt_soll, nicht in diesem Lot). Nur service_role."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130194100_material_rueckgabe_server.sql": {
+   "lignes": 667,
+   "tranches": [
+    [
+     1,
+     47,
+     "Kopf Vague 3 F2 C14: 'Material-Rückgabe fällig' vom Server geführt (Familie material-rueckgabe), Übergabe per waechter_uhr.uebernommen und read_from material:rueckgabe_server_1130 (AUS); Browser (MaterialWaechter) schweigt nur wenn beides an — nie zwei Sender."
+    ],
+    [
+     48,
+     115,
+     "JS-Semantik-Helfer: _mat_js_s (String(x)), _mat_norm (normName), _mat_menge (führende Zahl), _mat_r2 (Runden), _mat_js_instant (new Date), _mat_aelter (n Kalendertage Berlin), _mat_vb_zahl (Number mit Komma); reine Funktionen."
+    ],
+    [
+     116,
+     215,
+     "_mat_rg_soll Teil 1: baustelleEnden aus Planwochen (letzter geplanter Tag je Titel), artikelStand je Artikel und Baustelle aus bewegungen (ohne verbrauch/defekt_erledigt, minus Rückgabe/Verlust/Schaden), Saldo des Verbrauchs bei verbrauchsart 'verbrauchbar'."
+    ],
+    [
+     216,
+     300,
+     "_mat_rg_soll Teil 2: je Position Menge draußen, Einsatzende 23:59:59 Berlin, in Prüfung befindliche Rückgaben abgezogen, seit-Zeitpunkt der Ausgaben, überfällig wenn Einsatz vorbei oder >7 Tage oder Baustelle entfallen >7 Tage; Kennung material-rg-faellig:<art>:<bs>:<tag>; Beginn des Träger-Rejeu (Ausgaben je Empfänger, Rückgabe-Referenzen storno/fehlschlag/annahme)."
+    ],
+    [
+     301,
+     372,
+     "_mat_rg_soll Teil 3: Halter per einheitNr, Entlastung der Träger vom zuletzt Bedienten, Anteile je Träger → ma:<id> (empfaengerId oder Name in Stammdaten) 'bitte ins Lager zurückbringen'; Dispo-Glocke an dispo:material außer wenn p_ruht (C4); letzte Schreibung je id gewinnt; Prio wichtig. Niemand darf ausführen."
+    ],
+    [
+     373,
+     415,
+     "_mat_rg_dispo_ruht: wie _fz_tuev_leitung_ruht für Familie material_rueckgabe_ueberfaellig (Vorrat und Ruhe an, Werktag, aktive Hauptzuordnung, tagesbericht_vorrat_ist_lohn ausgeschlossen); Fehler → false."
+    ],
+    [
+     416,
+     513,
+     "material_rueckgabe_fuehren(jetzt): Schalter read_from material:rueckgabe_server_1130; liest state:material (Inventar Pflicht), app:stammdaten, plan:index und plan:week:*; je Soll Upsert in notifications typ material_rueckgabe_faellig mit Garde 1064 (glocke:keine_auferstehung_1064), ma:<id> ohne Konto → dispo:verwaltung 'ohne App-Konto'; Rückzug nicht mehr fälliger. Niemand außer Tick."
+    ],
+    [
+     514,
+     560,
+     "CHECK waechter_uhr_nur_gefuehrte/waechter_uhr_familien um 'material-rueckgabe' erweitert; waechter_uhr_ticken neu: letzter_tick, Schalter waechter_uhr.aktiv; Schritt ① dokumente_ablauf_pruefen."
+    ],
+    [
+     561,
+     660,
+     "waechter_uhr_ticken Schritte ② erinnerungen_verarbeiten (Eskalation Tankbeleg/Dokument/Bestätigung/LN), ③ event_log_partitionen_vorbereiten(3), ④ ks_beleg_mahnungen_fuehren nur bei uebernommen ks-beleg-mahnung, ⑤ uk_bedarf_fuehren bei uk-bedarf, ⑥ aufgabe_eskalation_fuehren (eigener Schalter koordination:eskalation_server_1130), ⑦ material_rueckgabe_fuehren bei material-rueckgabe; Zahlen in waechter_uhr; niemand außer Cron."
+    ],
+    [
+     661,
+     667,
+     "Revoke aller _mat_*-Helfer für public, anon, authenticated, service_role."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql": {
+   "lignes": 170,
+   "tranches": [
+    [
+     1,
+     41,
+     "Kopf Vague 4 G3: offener Planungsfall (state:planungsfaelle status offen) klingelt täglich bei dispo:einsatzleiter bis geklärt; Schalter read_from bestaetigung:planungsfall_erinnerung_1130 (AUS); stündlicher eigener Cron; Garde 1064; nie nachts."
+    ],
+    [
+     42,
+     113,
+     "planungsfall_offen_erinnern(jetzt) Kopf: Schalter aus → aus, 7–21 Uhr Berlin, state:planungsfaelle fehlt/unlesbar → nichts; je offenem Fall Kennung planungsfall-offen:<id>:<Tag>, 'seit' aus created_at, Schicht aus tag/day, Text ohne Namen."
+    ],
+    [
+     114,
+     161,
+     "Upsert notifications typ abwesenheit_konflikt 'wichtig' an jeden glocke_empfaenger('dispo:einsatzleiter') mit Ziel unbest, Garde 1064 gegen Auferstehung; Rückzug der Vortagesglocken desselben Falls und aller Glocken nicht mehr offener Fälle; nur service_role. Reine Information, keine Ausführung."
+    ],
+    [
+     162,
+     170,
+     "Cron 'planungsfall-offen-erinnern' 13 * * * * ruft planungsfall_offen_erinnern() (Profil system)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql": {
+   "lignes": 276,
+   "tranches": [
+    [
+     1,
+     50,
+     "Kopf G4: Inventar aller Server-Funktionen, die notifications schreiben; drei Sender ohne Garde 1064 (e6_glocke_setzen als gemeinsame Pforte von zehn Tickern, uk_fristen_glocken, ks_schaetz_glocken_fuehren) erhalten sie unter neuem Schalter glocke:meneurs_keine_auferstehung_1130 (zusammen mit 1064, default AUS); erwähnter Zielkonflikt: neu gesendete Woche würde Stufe-1-Erinnerung nicht wiederbeleben."
+    ],
+    [
+     51,
+     101,
+     "e6_glocke_setzen(an,quelle,typ,prio,titel,text,ziel,daten): je glocke_empfaenger Upsert notifications; Glocke mit MA-Absender bleibt unangetastet (E1); Update nur bei geändertem Inhalt oder zurückgezogener Zeile wenn v_1064 nicht beide Schalter an; zählt geschrieben/unveraendert/fremder_absender. Revoke für Clients."
+    ],
+    [
+     102,
+     177,
+     "uk_fristen_glocken(heute): Notschalter read_from unterkunft:fristen_server='aus'; uk_fristen_soll unlesbar → nichts; Upsert Glocken uk-zahlung/uk-vertrag (Zahlung fällig/überfällig, Vertragsablauf, Kündigungsfrist) an glocke_empfaenger mit Garde 1064-Meneurs; Rückzug nicht mehr fälliger außer MA-Absender. Profil system (Cron unterkunft-fristen-glocken)."
+    ],
+    [
+     178,
+     276,
+     "ks_schaetz_glocken_fuehren(p): Schalter read_from kraftstoff:alarm_server='an'; Eingabe lot/jeWoche aus Edge ks-schaetz-waechter; Glocken kraftstoff_ueber_schaetzung an glocke_empfaenger, Update nur wenn zurückgezogen (einmal je Überschreitung) und unter Garde nur bei geändertem Inhalt; Rückzug je Wochenpräfix; execute service_role."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql": {
+   "lignes": 330,
+   "tranches": [
+    [
+     1,
+     37,
+     "Kopf G4-fix: unter Garde (1064 + meneurs) gilt ein erneutes Senden des Wochenplans als neue Episode — bestaetigung_erinnern und bestaetigung_einsatzplanung_erinnern tragen 'gesendet' in daten; ohne Garde wird 'gesendet' entfernt, Verhalten Byte-gleich."
+    ],
+    [
+     38,
+     100,
+     "e6_glocke_setzen neu: entfernt 'gesendet' aus daten außer unter Garde; Upsert je glocke_empfaenger, MA-Absender bleibt (E1); Vergleich ohne 'gesendet'; zurückgezogene Zeile lebt auf, wenn ohne Garde oder unter Garde mit anderem 'gesendet' (neues Senden). Revoke für Clients."
+    ],
+    [
+     101,
+     172,
+     "bestaetigung_erinnern neu: Notschalter read_from bestaetigung:erinnerung_server, Nachtsperre, state:wa/state:conf2 Pflicht (sonst log_event quelle_unlesbar), state:wa_ohne als ohne:<wk>, state:conf, state:antraege und state:verwaltung.urlaubFreigaben tolerant mit Unlesbar-Flags; bestaetigung_abwesenheiten zählt ungültige Anträge → log_event bestaetigung_erinnerung.antrag_ungueltig."
+    ],
+    [
+     173,
+     223,
+     "Schleife über bestaetigung_offen_anwesend je (tag,maId): Rückzug älterer Stufe-1-Glocken nach Neu-Senden, Stufe 1/2 nach Tagen, e6_glocke_setzen an ma:<id> bestaetigung_erinnerung mit daten erinnerung+gesendet (UTC), Stufe 2 zieht Stufe 1 zurück; Endrückzug nicht mehr offener; Rückgabe mit Unlesbar-Flags. Profil system."
+    ],
+    [
+     224,
+     330,
+     "bestaetigung_einsatzplanung_erinnern neu (wie 180100) mit 'gesendet' in daten: Notschalter erinnerung_ep_server, Quellen wa/conf2/wa_ohne/conf/antraege/verwaltung, Glocke bestaetigung_offen an dispo:einsatzleiter je (tag, maId oder Name), Stufen 1/2, Rückzüge. Revoke für Clients."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130235200_psa_ausgabe_storno.sql": {
+   "lignes": 203,
+   "tranches": [
+    [
+     1,
+     61,
+     "Kopf M9 C41: Storno einer irrtümlich erfassten PSA-Ausgabe unter Schalter read_from psa:ausgabe_storno_bestand_1201 (AUS); neue Spalten psa_ausgaben.storniert_am/storniert_von/storno_grund, Check-Constraint Grund 3–200 Zeichen; Zeile bleibt, kein DELETE; kein Bezug zu Lohn/Kosten."
+    ],
+    [
+     62,
+     109,
+     "psa_ausgabe_stornieren(id,grund): Schalter Pflicht (55000), authorize('psa.write') (42501), Grund 3–200 (22023), idempotent, unterschriebene Ausgabe nicht stornierbar (23514); setzt storniert_am/von/grund; execute authenticated (Recht im Code geprüft). Menschliche App-Eingabe, Bestand gibt der Client zurück."
+    ],
+    [
+     110,
+     128,
+     "Trigger trg_10_storniert_sperre (before update psa_ausgaben): stornierte Ausgabe kann nicht mehr unterschrieben werden (55000)."
+    ],
+    [
+     129,
+     203,
+     "psa_ausgabe_erinnern_ticken(jetzt) neu: Schalter read_from psa:ausgabe_signatur_1130 und waechter_uhr.aktiv; je unsignierter, nicht stornierter Ausgabe ≥7 Tage einmalig notification_upsert psa_ausgabe 'wichtig' an glocke_empfaenger('ma:<id>'); Rückzug bei unterschrieben oder storniert; Rechte aus C41 (service_role)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "M9 lexoffice-tankbeleg: Cron 'kraftstoff-lexoffice' */5 * * * * ruft kraftstoff_lexoffice_ticken() (Funktion aus 20261201005100, nicht in diesem Lot); unter AUS (read_from kraftstoff:lexoffice_1201) 'aus'; sonst pg_net-Aufruf der Edge-Funktion (URL in kraftstoff_lexoffice_uhr, Geheimnis im Vault); gleichnamiger Job zuerst abgemeldet. Profil system."
+    ]
+   ]
+  },
+  "supabase/migrations/20261202000400_netz_perf_lauf.sql": {
+   "lignes": 838,
+   "tranches": [
+    [
+     1,
+     54,
+     "Kopf Netz-Perf: Lauf des Netz-Motors in Scheiben mit 2-s-Budget unter neuem Schalter read_from netz:perf_1202 (AUS = ein Block wie bisher); gleiche Ergebnisse; Cron netz-perf-weiter jede Minute nur im Kommentar vorgeschlagen, nicht gesetzt; keine Lohn-Tabelle gelesen."
+    ],
+    [
+     55,
+     129,
+     "Tabelle netz_perf_lauf (eine Zeile: xid, lauf_jetzt/heute, phase b/c/d/f/g1/g2, pos, liste, zust), RLS, nur service_role select/update, tabellen_klassen system; netz_perf_jetzt/netz_perf_heute liefern Zeit/Tag des laufenden Durchgangs in derselben Transaktion; netz_perf_weiter setzt einen begonnenen Durchgang fort (Schalter an), sonst nichts."
+    ],
+    [
+     130,
+     161,
+     "netz_motor_aktion_anlegen: Stufe aus netz_motor_stufe (Aktion, Ablauf, Schritt, Signal, Test); Stufe 0 → keine Aktion; Test → simuliert; Stufe 1 → zustand 'vorgeschlagen' ohne Fälligkeit (wartet auf Leitung); Stufe 2 → 'wartet' fällig nach einspruch_stunden (Default 24 h, 1–168); Stufe ≥3 → 'wartet' sofort fällig; schreibt netz_motor_aktionen mit schutz und gewollt; nur service_role."
+    ],
+    [
+     162,
+     198,
+     "netz_motor_vorgang_oeffnen: Schritt aus tagesbericht_ablaeufe.schritte; Schutz 'paie' (netz_motor_schutz) → Lohn-Schritt wird nicht einmal verfolgt; Träger aus netz_motor_traeger, Frist frist_werktage; insert netz_motor_vorgaenge, geschlossene (nicht_verfolgt/abgelehnt/eingespruch) werden als wieder_offen neu eröffnet."
+    ],
+    [
+     199,
+     321,
+     "netz_motor_ausfuehren(id, wer): nur wartet/vorgeschlagen; Testmodus führt nichts aus; Motor rejudiziert Stufe (<2 → zurück auf vorgeschlagen bzw. hinfaellig); schliessen schließt Vorgang und legt bei erledigt/fakt_da nach echt_seit Relais 'weitergeben' auf nr+1 an (Verkettung, Stufe des nächsten Schritts neu bewertet); starten öffnet Schritt 1 wenn Fakt da; weitergeben/erinnern ermitteln Empfänger (palier 1–4: Träger, Vertretung, Leitung, GF) und setzen netz_motor_glocke; Ergebnis/Glocken_tag in netz_motor_aktionen. Ausführung = nur Glocke + Verfolgung, kein Fachgeste."
+    ],
+    [
+     322,
+     470,
+     "netz_motor_ticken Kopf: netz_motor_an Pflicht; mit netz:perf_1202 skip-locked und Wiederaufnahme der Scheibe; Werte max_aktionen_pro_lauf (25), max_glocken_pro_lauf (10), max_glocken_pro_empfaenger_tag (3); Schalter netz:stufen_1201; an_seit/echt_seit/stufen_seit; bei neuem Echtstart oder Stufen-AN fallen wartende erinnern/starten auf hinfaellig."
+    ],
+    [
+     471,
+     624,
+     "Lage (dossiers, ereignisse, aktive Glocken je Typ); Phase ⓑ beobachtet Dossiers und öffnet nächsten offenen Schritt (herkunft dossier) wenn kein Vorgänger offen und kein Relais wartet; Phase ⓒ schließt verfolgte Schritte bei abgebrochen/erledigt/fakt_da (schritt_ende)/signal_weg, respektiert Einspruch/Ablehnung bis neuer Fakt, Testmodus simuliert Relais mit berechneten Empfängern."
+    ],
+    [
+     625,
+     750,
+     "Phase ⓓ: offene Vorschläge (tagesbericht_netz_vorschlaege) — Signal weg → schliessen-Aktion, sonst tun='starten' nur wenn netz_motor_stufe ≥2 → starten-Aktion; Phase ⓕ Eskalation: je offenem Vorgang mit Frist ein Palier pro Tag (erinnerung/vertretung/leitung/gf, Schwellen aus Werten paliers), Einspruch stoppt die Leiter, Rückstand geglättet, ohne Pforte notification_upsert kein Erinnern."
+    ],
+    [
+     751,
+     838,
+     "Phase ⓖ (nie im Testmodus, zwei Runden): fällige 'wartet'-Aktionen nach faellig_ab ausführen über netz_motor_ausfuehren('motor') unter Kappungen (Aktionen je Lauf, Glocken-Einheiten je Lauf, Glocken je Empfänger und Tag), skip locked bei menschlicher Entscheidung; Scheibe sichern oder netz_motor_uhr Zähler schreiben (beobachtet, neu, ausgefuehrt, glocken, gekappt, vorgeschlagen, wuerde_laeuten); nur service_role."
     ]
    ]
   }

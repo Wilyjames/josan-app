@@ -1,37 +1,5 @@
 {
  "fichiers": {
-  "0": [
-   1,
-   96,
-   "Kopf und Konstanten: SCHWELLEN der Kapitel-11-Ziele (alter/vor_woche/nach_woche/wochenende, z. B. kraftstoff:beleg_48h, qm:nk_5t), QUELLE_ZIELE (ziele, befunde, vorschuss, lv_erschoepft, F2B, konto_akte), OHNE_QUELLE (lohn:au_3t Gesundheitsdaten nicht gelesen), GETRENNT (material/fahrgemeinschaft geteilt), HEBEL je Profil mit Katalog-IDs. Reine Daten, schreibt nichts."
-  ],
-  "1": [
-   97,
-   150,
-   "Zeitrechnung rein: werktageZwischen, montag, plus; fristFuer liest zwilling_frist-Zeilen art objektiv mit Vorrang profil > projekt > firma; schwelleFuer mischt Konzept-Schwelle und Leitungswert; istSpaet entscheidet spaet/unbekannt, Fall ohne Datum zaehlt vorsichtig als spaet. Kein Schreiben, kein Stufenbezug."
-  ],
-  "2": [
-   151,
-   242,
-   "planStunden/planFrist/stundenVoll: Stunden aus Plan-Schichten (sid oder Baustelle+Tag), unter wahrheitAn()/messungAn() nur faktTrifft-Schichten, sonst Pauschale STUNDEN_JE_FALL (geschaetzt). QUELLEN_MESSEN liest Ziele, Befunde, Vorschuss-Antraege (nur Status/Datum, Betrag nie), LV-erschoepft-Glocken, F2B-Quellen, kontoOhneAkteMessen. zieleDefinition aus PROFIL_REGELKREISE. Alles lesend."
-  ],
-  "3": [
-   243,
-   365,
-   "profilZieleVoll: berechnet je Profil Zielstand (nicht_messbar/nicht_gemessen/abweichung/erreicht), Faelle spaet/imTakt, Stunden, Top-3-Aktionen (sortiert nach Stunden, Engpass unter q1KonzeptAn, Dringlichkeit unter Messung), Hebel mit Geste (hebelMitGeste). zielOhneHebelGrund verweigert Soll ohne Hebel. Liest nur, schreibt keine Tabelle, liest keine Autonomiestufe: reine Anzeige-/Messlogik ohne Ablauf-Ausloesung."
-  ],
-  "src/modules/diagnose/registerSpalten.js": [
-   [
-    1,
-    112,
-    "Reine Anzeigefunktionen fuer Gate-Sweep-Register: SPALTEN code/banc/ecran, codeZustand und gespieltZustand (gruen ohne Beleg wird rot, BLOCKED ohne Grund rot), torZustand mit Fix S109-2 (gruen+ohne = gruen). Kein Schreiben, kein Profil, kein Ereignis, keine Autonomiestufe."
-   ],
-   [
-    113,
-    216,
-    "Filter- und Zaehlfunktionen (toreFiltern, funktionenFiltern, zaehleTore, zaehleFunktionen mit ohne-Schluessel gegen NaN), ohneGift ersetzt undefined/NaN in Belegtexten, beweisKurz/beweisLang formatieren Datei:Zeile. Rein lesend, keine Ablauf- oder Reglerwirkung."
-   ]
-  ],
   "scripts/of3/einladung-vorlagen-gen.mjs": {
    "lignes": 14,
    "tranches": [
@@ -59,6 +27,521 @@
      51,
      72,
      "autopilotStufenLaden ruft RPC autopilot_stufen_lesen einmal (Fehler -> null); autopilotStufe 1..5 je Domaene nur wenn Schalter an; autopilotDarf(domaene, noetig) vergleicht n>=noetig. autopilotKarteGekommen liest Stufen nur beim Wechsel AUS->AN, spaetere Aenderungen der Stufe im Regler werden bis Neuladen der Seite nicht nachgelesen (veraltete Stufe)."
+    ]
+   ]
+  },
+  "src/lib/erfahrung/lehren.js": {
+   "lignes": 303,
+   "tranches": [
+    [
+     1,
+     113,
+     "Reine Lehre-Logik (kein I/O): Schluessel state:lehren, Bereich erfahrung, drei Vorbereitungs-Bildschirme ln/unterkunft/material, Geltung nur kunde/art/funktion/material/unterkunft; Personenwoerter (mitarbeiter, name, personalnummer ...) werden abgewiesen. LEHRE_AKTIONEN kontakt_unterschrift/ankunft_pruefen/materialbedarf_pruefen alle schreibt:false - eine Lehre loest keine Schreibgeste aus (Schutz: keine automatische Entscheidung ueber Personen). Refus-Texte deutsch."
+    ],
+    [
+     114,
+     230,
+     "gleicheGeltung per slug, empreinte FNV-1a fuer deterministische lehreId (lehre:<bereich>:<hash>), normGeltung/normQuelle (verlaufIds, dokumente, faelle), lehrePruefen prueft Text<=1000, Bereich, Geltungsfelder, Aktion im richtigen Bereich, Quelle Pflicht. Zustand aktiv/geschlossen wird aus Ereignissen nach rang abgeleitet; naechsterRang."
+    ],
+    [
+     231,
+     303,
+     "normLehre/lehreGelesen normalisieren ohne Ergaenzung; lehrenFuer(lehren,bereich,kontext) sortiert Lehren in treffen/unklar/geschlossen nach Geltungsvergleich, null wenn Speicher nicht gelesen. Kein Ereignis, kein Signal, keine Autonomiestufe: Lehren werden nur angezeigt, nie automatisch angewandt (Stufe 5 Lernt selbst hat hier keinen Anschluss)."
+    ]
+   ]
+  },
+  "src/lib/erfahrung/lesen.js": {
+   "lignes": 288,
+   "tranches": [
+    [
+     1,
+     104,
+     "Lesehaelfte des Erfahrungsgedaechtnisses: importiert zusatzNormalisieren aus ../woche.js (Lohn-Sperrdatei, nur Import notiert, nicht gelesen). erfahrungsQuellenLesen liest lehrenRepository.liste, Verlauf (vive + Archiv gezielt), optional Dokumente und state:ln; jede gescheiterte Quelle bleibt null. ARCHIV_AKTIONEN/archivBedarf: Archiv nur fuer feste Aktionscodes und Quellen-IDs. Schreibt nichts; kein Ereignis, kein Signal, keine Stufe."
+    ],
+    [
+     105,
+     219,
+     "modellFuerKunde (kundeEntscheidung -> lnwTyp), kundeFuerBaustelle/kastenFuerBaustelle aus postfachBaustellen, kontakteFuer sammelt Kontakte aus Zusatz z.kontakte (via woche.js zusatzNormalisieren) und Ansprechpartner; verlaufsQuellen filtert Verlauf nach QUELLEN_AKTIONEN je Baustelle ohne Personennamen; quelleAufloesen loest Verlauf-IDs der Lehre auf (fehlt true/null je Archivstatus). Reine Anzeige-Hilfen."
+    ],
+    [
+     220,
+     288,
+     "erfahrungFuer setzt fuer ln/unterkunft/material Lehren, LN-Statistik (faelleAusKlassisch+faelleAusDokumenten, statistik) und Quellen-Kandidaten zusammen; gelesen:false wenn nichts gelesen. ARCHIV_NICHT_GELADEN-Marke fuer Lazy-Archiv. Nur Lesen fuer die Karte Erfahrung (useErfahrungsQuellen); keine Autonomie, kein Regler."
+    ]
+   ]
+  },
+  "src/lib/erfahrung/repository.js": {
+   "lignes": 250,
+   "tranches": [
+    [
+     1,
+     107,
+     "Schreibtuer der Lehren (state:lehren, KV) mit torWache(erfahrung): Profil laut roles.js:1740 master/chefin/teamleiter. handelnde trennt Person und Rolle; spure schreibt Verlauf domaene erfahrung best-effort; invalidiere Query-Keys lehren/erfahrung; glocke sendet Notification an dispo:<autorRolle> (lehre_geschlossen/lehre_wiedergeoeffnet), nur fuer bekannte Profile."
+    ],
+    [
+     108,
+     175,
+     "liste/holen lesen state:lehren (null bei nicht frisch gelesen). lehreSchreiben: lehrePruefen vorher, Refus speicher_stumm bei gescheiterter Lesung (Schutz gegen Ueberschreiben mit leerer Liste), deterministische ID -> zweiter Klick unveraendert, sSet state:lehren, Verlauf lehre_festgehalten. Ereignis: App-Eingabe Lehre festhalten (ErfahrungAbschnitt.jsx), keine Autonomiestufe."
+    ],
+    [
+     176,
+     250,
+     "lehreSchliessen/lehreWiederoeffnen: Grund Pflicht, speicher_stumm, Ereignis mit rang angehaengt, sSet state:lehren, Verlauf lehre_geschlossen/lehre_wiedergeoeffnet, Glocke. Export lehrenRepository via seriellesRepository mit nurLesen liste/holen und wache torWache(erfahrung). Rein menschliche Geste, kein Zwilling, kein Regler."
+    ]
+   ]
+  },
+  "src/lib/erfahrung/statistik.js": {
+   "lignes": 346,
+   "tranches": [
+    [
+     1,
+     136,
+     "Reine LN-Statistik: FENSTER 6, MINDEST_FAELLE 3 (fest im Code, kein Regler), VERGLEICH kunde/modell angewandt, leistungsart nicht erfasst; Grenzen-Texte; motivLabel aus ABLEHNUNG_GRUENDE. faelleAusKlassisch bildet Faelle aus lnWarteschlange-Dossiers und Verlauf ln_abgelehnt (Motiv aus grundId), Muster aus heutigen Kundenstammdaten. Schreibt nichts."
+    ],
+    [
+     137,
+     225,
+     "faelleAusDokumenten gruppiert LN-Dokumente nach Wurzel, Rueckgaben aus Entscheidungen korrektur_angefordert ausser papier, Verlauf-Zeile je Rueckgabe nur einmal vergeben (Fix S061-7); Kunde aus Dokument oder Plan. faelleVereinen fuehrt klassische Rueckgaben in denselben Kasten des digitalen Falls."
+    ],
+    [
+     226,
+     346,
+     "statistik(faelle,kontext,quellen): ohne Kunde/Modell leere Aussage, filtert vergleichbare Faelle vor Datum, Fenster der 6 juengsten, zaehlt Motive pro Dossier, Grenzen; aussage nur ab 3 Faellen und wenn alle Rueckgaben bekannt. Reine Anzeige in der Erfahrung-Karte, keine Personen, keine Autonomie, kein Ereignis."
+    ]
+   ]
+  },
+  "src/lib/ketten/abwesenheit.js": {
+   "lignes": 380,
+   "tranches": [
+    [
+     1,
+     105,
+     "Reine Kettendefinition Ersatz vorbereiten (KETTE_ABWESENHEIT): LOHN_BEREICHE lohn/lohn_abzuege/lohn_export/buero als Schutzliste, BEDINGUNG bestaetigung_erhalten/unterkunft_geprueft/fahrt_geprueft (keinem Schritt zugeordnet)/kunde_entschieden. Schritt 1 plan_ersetzen: Tor planungRepository.writeWeekZusammengefuehrt, Bereich plan, umkehrbar, kern (einziger vom Einzelknopf erlaubter Schritt), Vorbedingungen abwesenheit_belegt/ersatz_planbar/plan_basis_frisch."
+    ],
+    [
+     106,
+     193,
+     "Schritte 2-6: bestaetigung_anfordern (notificationsRepository.sende, meldungen, wartet auf bestaetigung_erhalten), informationen (sendeAlle, unumkehrbar), dokumente_pruefen (dokumentAblage.nachfuehren, dateien, neue Version), unterkunft_fahrt (todoSpeichern, koordination, Traeger unterkunft + fahrgemeinschaft, Ziel unterkunftRepository.zuordnen), kundeninformation (todoSpeichern fuer teamleiter, Ziel dokumentAblage.versenden, Bereich dokument-senden). Kein Lohnbereich in den Schritten."
+    ],
+    [
+     194,
+     309,
+     "Garde-fous: bestaetigungNachErsatz (Bestaetigung des Abwesenden wird nie uebernommen, nicht_bewertet bei ungelesener Quelle), dokumentNachErsatz (gesperrte Dokumente -> neue Version, Unterschriften nie uebernommen), lohnFolgeDerAbwesenheit immer aenderung:false (Schutz Lohn 0), ketteBeruehrtLohn misst Schritte gegen LOHN_BEREICHE, ersatzSichtbarkeit Codes nicht_bewertet/nicht_im_plan/im_plan_unbestaetigt/abgelehnt/bestaetigt."
+    ],
+    [
+     310,
+     380,
+     "VERFUEGBARKEIT frei/nicht_verfuegbar/will_arbeiten/nicht_bewertet; kandidatLage formt Kandidat aus Meldung plus/nein nur wenn Quelle gelesen; kandidatenLage formt kandidatenBefund des Planungsassistenten (gesperrt, nachgereiht transportiert). Rein, keine Schreibung, keine Autonomiestufe in dieser Datei."
+    ]
+   ]
+  },
+  "src/lib/ketten/auditProbe.js": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     75,
+     "Kettendefinition audit_probe: vier Aufgaben (todoRepository.todoSpeichern, Bereich koordination, umkehrbar) probe_ziehen (qm, kern), luecken_schliessen (verwaltung, Datencenter), nachweis_paket_erstellen (qm), meldung_vorbereiten (qm, OHNE_TUER - keine Tuer fuer Audit-Meldung). auditProbeLage liest probeMaengel rein. Keine Autonomiestufe, Start nur ueber Kette (menschlicher Ja)."
+    ]
+   ]
+  },
+  "src/lib/ketten/aufnahme.js": {
+   "lignes": 93,
+   "tranches": [
+    [
+     1,
+     93,
+     "Kettendefinition aufnahme (Neue Person): Aufgaben stammdaten_anlegen (verwaltung, kern), pflichtdokumente_einholen, unterweisungen_zuweisen (verwaltung), konto_einladen (master, Ziel admin-accounts darfMitarbeiterEinladen, zielUnumkehrbar), planbar_pruefen (einsatzleiter, maPlanbar). Alle als todoSpeichern im Bereich koordination. aufnahmeLage liest maPlanbar-Verdikt rein. Kein Regler, keine Stufe."
+    ]
+   ]
+  },
+  "src/lib/ketten/baustellenende.js": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     71,
+     "Kettendefinition baustellenende: fuenf Aufgaben per todoRepository.todoSpeichern (Bereich koordination, umkehrbar, zugewiesen): ln_abschliessen (lnb, kern, LN-Postfach), material_zuruecknehmen (material, materialRepository.rueckgabe), unterkunft_beenden (unterkunft), unterlagen_nachfordern (verwaltung), abschluss_vorbereiten (teamleiter, Akte). Bedingungen je Antwort des Traegers. Kein Ereignis-Ausloeser in der Datei, keine Stufe."
+    ]
+   ]
+  },
+  "src/lib/ketten/eineHand.js": {
+   "lignes": 107,
+   "tranches": [
+    [
+     1,
+     58,
+     "Eine Hand (Schalter zwilling:alle_sinne_1213): Ketten/Dauerauftraege/Netz folgen der Stufe der Katalogzeile (zwilling_autonomie, im Regler gesetzt). HAND_NOETIG_SAMMEL 3 (Schritt vom gemeinsamen Ja gedeckt), HAND_NOETIG_ALLEIN 4 (ohne Ja). eineHandLesen ruft RPC zwilling_eine_hand_lesen (Cache 2 min), liefert kette['<code>#<nr>'].stufe/grenze/katalog_id; AUS/Fehler -> null. Stufe 5 wird nicht von 4 unterschieden."
+    ],
+    [
+     59,
+     107,
+     "handDeckt: nicht-Kern, nicht zugewiesener Schritt nur gedeckt ab Stufe 3; Kern- und zugewiesene Schritte behalten eigenes Ja. handVermerk liefert Begruendung fuer Vorschau (ohneZeile/gedeckt/wartet). dauerauftragHand darf nur ab Stufe 4. eineHandMessen ruft RPC zwilling_eine_hand_messen mit ausgefuehrt/fehler je Schritt (Historie fuer Stufenaufstieg), Schluessel gehasht, einmalig je Sitzung."
+    ]
+   ]
+  },
+  "src/lib/ketten/erneuerung.js": {
+   "lignes": 197,
+   "tranches": [
+    [
+     1,
+     109,
+     "Fuenf Fristketten (Schalter smart.vorschau_kette): erneuerung_nachweis (verwaltung), erneuerung_tuev (fuhrpark), erneuerung_fuehrerschein (fuhrpark), erneuerung_material (material), je zwei todoSpeichern-Aufgaben (erneuern kern + einsaetze_sichern einsatzleiter); ersatz_schichten (einsatzleiter suchen, verwaltung nachweis pruefen). Kette-ID = objektId klein, Pflicht ohne_objekt. ERNEUERUNG_AUFGABEN_KETTEN fuer repository.js."
+    ],
+    [
+     110,
+     197,
+     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe."
+    ]
+   ]
+  },
+  "src/lib/ketten/ersatzAbgelehnt.js": {
+   "lignes": 126,
+   "tranches": [
+    [
+     1,
+     89,
+     "Schalter ketten:ersatz_abgelehnt_1130. ersatzAbgelehntLage: wenn dossierStand.sichtbarkeit im_plan_abgelehnt, Zustand ersatz_abgelehnt und naechster Kandidat (erster nicht ausgeschlossener, nicht nicht_verfuegbar) aus kandidatenLage; gesperrt = weitere gestartete Schritte ausser plan_ersetzen/bestaetigung_anfordern. Reiner Vorschlag; Ereignis Ablehnung des Ersatzes wird nur beim Oeffnen des Dossiers erkannt."
+    ],
+    [
+     90,
+     126,
+     "ersatzAbgelehntWeiter (App-Eingabe, Profil kette-Matrix): zieht Schritte 2 und 1 per kettenRepository.schrittZurueckziehen zurueck (Glocke weg, Zelle zurueck), dann kettenRepository.vorbereiten mit neuem ersatz und abgelehnteErsatz-Liste; beide Schritte brauchen neues Ja. Refus bei spaeteren gestarteten Schritten. Keine Autonomiestufe, kein Lohn."
+    ]
+   ]
+  },
+  "src/lib/ketten/kette.js": {
+   "lignes": 595,
+   "tranches": [
+    [
+     1,
+     145,
+     "Reines Kettenobjekt: SCHRITT_STAND offen/zu_genehmigen/erledigt/fehlgeschlagen/blockiert, KETTE_STAND abgeleitet, SCHRITT_REFUS deutsche Texte. SAMMEL_JA_ERLAUBT = false fest im Code (Sammel-Ja nur Kernschritt) - Konstante, kein Regler; KETTE_START_LABEL, OHNE_TUER. Grundsatz: ohne Freigabe (Ja einer Person) wird kein Schritt ausgefuehrt."
+    ],
+    [
+     146,
+     300,
+     "schrittDefinition validiert Tor/Bereich/Umkehrbarkeit (Grund Pflicht wenn unumkehrbar), traeger/mitTraeger/vorbedingungen/bedingungCode/kern/zugewiesen/zielTor/zielUnumkehrbar; ketteDefinition verlangt genau einen Kern, optional folge:true. ausfuehrungsSchluessel kette:<id>:<schritt>, naechsterRang, vergleicheEntscheidungen nach rang, freigabe() verlangt Person und Rang."
+    ],
+    [
+     301,
+     450,
+     "sammelFreigabe: ohne Recht -> eigenesJa/ohneRecht, Kern freigegeben, zugewiesen immer eigenes Ja, sonst freigegeben wenn SAMMEL_JA_ERLAUBT oder handDeckt (Katalogzeile Stufe>=3, Eine Hand). basisSignatur/basisAbweichung vergleichen Plan-Lage (sid, weekTag, block, tag, pi, abwesender, funktion, planRevision). schrittNeu, ketteStand, ketteZaehler; schrittAusfuehrbar Beginn: unbekannt, abgebrochen, schon_erledigt, ohne_freigabe."
+    ],
+    [
+     451,
+     595,
+     "schrittAusfuehrbar Rest: darfBereich, Basis-Abweichung, folge-Ketten vorgaenger_offen, Vorbedingungen null=blockiert. schrittUmkehrbar (abgebrochen-Fix S066-8), schrittWiederholbar. kettenVorschau ohne Effekt mit sammel, unumkehrbar, handVermerk. dossierAbschluss nur wenn bedingungCode beobachtet true. Import handDeckt/handVermerk aus eineHand.js am Dateiende."
+    ]
+   ]
+  },
+  "src/lib/ketten/ketteKompass.js": {
+   "lignes": 166,
+   "tranches": [
+    [
+     1,
+     103,
+     "Rein: KETTE_KOMPASS_DEFINITIONEN (abwesenheit, baustellenende, neuer_auftrag, aufnahme, audit_probe + fuenf Erneuerungsketten; plan_ersatz/funktion_folge fehlen hier). ketteWartetAuf bestimmt den ersten nicht fertigen Schritt: nicht erledigt -> wartet auf Freigabe des Eroeffner-Profils; erledigt ohne beobachtete Bedingung -> wartet auf Antwort des Traegers (Todo-Status erledigt/geprueft). Ungelesen bleibt offen."
+    ],
+    [
+     104,
+     166,
+     "kettenSchritteWartend erzeugt je wartender Kette einen Kompass-Eintrag (fuer = Profil), kettenLage zaehlt laeuft/wartetAufDich/wartetAufAndere; Schalter ketten.vorbereitet_nicht_laeuft zaehlt Ketten ohne Ja und ohne Start als vorbereitet. Imports am Dateiende (ERNEUERUNG_KETTEN, backendFlag.schalterAn). Nur Anzeige, keine Schreibung, keine Stufe."
+    ]
+   ]
+  },
+  "src/lib/ketten/kontext.js": {
+   "lignes": 94,
+   "tranches": [
+    [
+     1,
+     94,
+     "ersatzKontext (rein): baut aus Woche/Block/Tag/pi den Kontext der Kette abwesenheit (weekTag, sid, baustelleKey, baustelle, abwesender aus abgerechnet/gemeldet, abwesenderMaId, ersatz, funktion, datum). Ohne pi wird die abwesende Person nur aus gelesenen Abwesenheits-Antraegen gesucht; keine/mehrere -> Refus niemand/mehrdeutig, nie geraten. Abwesenheiten null -> mehrdeutig. Kein Schreiben, keine Stufe."
+    ]
+   ]
+  },
+  "src/lib/ketten/neuerAuftrag.js": {
+   "lignes": 176,
+   "tranches": [
+    [
+     1,
+     113,
+     "Kettendefinition neuer_auftrag: sechs todoSpeichern-Aufgaben (koordination): baustelle_anlegen (einsatzleiter, kern, Wochenplan), machbarkeit_entscheiden (projektmanager, machbarkeit.js), posten_eroeffnen (einsatzleiter, planungRepository), material_planen (material), unterkunft_pruefen (unterkunft, kandidatHinzufuegen), einweisung_vorbereiten (einsatzleiter). neuerAuftragLage liest Machbarkeits-Zeilen (luecke/nicht_beurteilbar) und Unterkunftsregel kandidatPruefen nach Entfernung/Tagen; ungelesene Regeln -> noetig null."
+    ],
+    [
+     114,
+     176,
+     "neuerAuftragAusVarianten: findet Projekt ueber A-Nummern, nimmt juengste angenommene sonst juengste erfasste Variante (nicht verworfen), Entfernung aus Schnappschuss/Anfrage, laengsteFolge der Naechte; Quelle nicht_gelesen/ohne_projekt/ohne_variante/variante. Reine Akte-Anzeige vor dem Ja, keine zweite Simulation, keine Stufe."
+    ]
+   ]
+  },
+  "src/lib/ketten/planErsatz.js": {
+   "lignes": 235,
+   "tranches": [
+    [
+     1,
+     108,
+     "Reine Plan-Ersatz-Logik (schreibt selbst nicht, Schreiben bleibt bei planungRepository.writeWeekZusammengefuehrt). Refus zelle_unbekannt/kein_tag/anderer_abwesender/abrechnung_vertretung (zurueckgezogen)/gleiche_person/kein_ersatz. zelleVon, istArbeitstag (tagGeplant oder Titel), sidVon, mitZelle kopiert nur den geaenderten Pfad."
+    ],
+    [
+     109,
+     192,
+     "ersatzEinsetzen: Garde - Zelle muss die gemeldete abwesende Person tragen; schreibt Ersatz in abgerechnet/abMaId (Feld, das effektiveZelle der Abrechnung vorrangig liest - Anschluss an Lohn/Abrechnung, D-LOHN), liefert vorher/nachher/sid. ersatzZurueck stellt vorher wieder her, Refus wenn ein Kollege inzwischen anders geschrieben hat; spaltenVon fuer alte Schritte mit gemeldet/maId."
+    ],
+    [
+     193,
+     235,
+     "planLage liefert Signatur (sid, weekTag, block, tag, pi, abwesender, funktion) fuer basisAbweichung. ersatzZelleUebernehmen (Fix M3 08.12) uebernimmt nur die Felder der eigenen Zelle aus der Server-Antwort in die Bildschirmwoche, statt alle Bloecke zu ueberschreiben. Keine Stufe, kein Regler."
+    ]
+   ]
+  },
+  "src/lib/ketten/repository.js": {
+   "lignes": 1312,
+   "tranches": [
+    [
+     1,
+     150,
+     "Tuer der Handlungsketten (state:ketten, KV), Bereich kette (roles.js:1721 master/chefin/einsatzleiter/teamleiter). Grundsatz kein Effekt ohne Ja; SAMMEL_JA_ERLAUBT false. aufSchreiben invalidiert Query ketten. KETTEN_DEFINITIONEN: abwesenheit, baustellenende, neuer_auftrag, aufnahme, audit_probe + fuenf Erneuerungsketten. AUFGABEN_KETTEN mit deterministischer id/pflicht/titel je Aufgabenkette; folgeAufgabenKette fuer funktion_folge."
+    ],
+    [
+     151,
+     302,
+     "handelnde, darfBereichFuer (Matrix darfSchreiben/schreibRechteAktuell; ohne Profil laesst alles durch), spure Verlauf domaene kette, ketteId deterministisch (Schicht+abwesender bzw. Aufgaben-id), definitionVon mit mitLektionSchritten/mitSendePflicht/folgeDefinition, KETTEN_REFUS. lageLesen (nur abwesenheit): abwesenheit_belegt aus abwesenheitTor.liste (abgelehnt/storniert/geloescht ausgenommen), ersatz_planbar ueber darfEingeplantWerden, plan_basis_frisch, plan_geschrieben, kundenregel_geprueft nur durch Menschen, optional ersatz_plan_gesendet."
+    ],
+    [
+     303,
+     400,
+     "Ausfuehrer: ersatzKennungVon (maId aus Kontext, Plan-Ergebnis oder eindeutigem Namen in app:stammdaten). fuehrePlanErsatz: ersatzEinsetzen + planungRepository.writeWeekZusammengefuehrt (Bereich plan), Ergebnis mit vorher/nachher, Woche zurueck, neueBasis nach eigenem Schreiben. fuehreBestaetigung Beginn: Notification schicht_bestaetigung an ma:<maId> mit deterministischer ID."
+    ],
+    [
+     401,
+     569,
+     "fuehreBestaetigung Ende (Glocke mit ersatzZiel, Ergebnis), fuehreInformationen (sendeAlle ersatz_information an dispo:material/fahrgemeinschaft/lnb), fuehreDokumente (dokumentAblage.fuerBaustelle, dokumentNachErsatz, nachfuehren neue Version, Unterschriften nie uebernommen, nicht gelesen = Fehler), aufgabenDesSchritts, aufgabeFuer (todoRepository.todoSpeichern quelle auto_vorschlag, refTabelle ketten, id = Ausfuehrungsschluessel), glockeFuerFehlendeFreigabe (kette_freigabe_noetig an schreibRollen des verweigerten Bereichs)."
+    ],
+    [
+     570,
+     754,
+     "AUSFUEHRER-Tabelle (plan_ersetzen, bestaetigung_anfordern, informationen, dokumente_pruefen, unterkunft_fahrt zwei Aufgaben, alle Aufgabenketten, Lektion-Schritte, kundeninformation an teamleiter). liste/holen mit abgeleitetem Stand. vorschau mit eineHandLesen. vorbereiten: oeffnet Dossier ohne Effekt und ohne Ja (deterministische ID, Pflicht-Refus, F47-Platz-Uebernahme, ersatz_gesperrt nach Start, jaAnErsatz-Schalter setzt Freigaben bei Ersatzwechsel zurueck + Glocke), sSet state:ketten, Verlauf kette_eroeffnet/kette_kontext_geaendert."
+    ],
+    [
+     755,
+     860,
+     "freigeben: traegt Ja je Schritt mit Person/Rolle/Rang ein (darfBereich aus Matrix, falsche_rolle -> Glocke an berechtigte Profile), zweiter Klick unveraendert, Verlauf kette_schritt_freigegeben je Ja. starten (Knopf Ersatz bestaetigen und Kette starten): sammelFreigabe mit SAMMEL_JA_ERLAUBT=false und hand=eineHandLesen (Katalogzeile Stufe>=3 deckt Nicht-Kern-Schritte) -> freigeben sammel:true; fuehrt nichts aus. Beginn schrittAusfuehren."
+    ],
+    [
+     861,
+     1000,
+     "schrittAusfuehren (immer durch Menschen ausgeloest, auch bei Stufe 4 kein automatischer Aufruf in dieser Datei): lageLesen, frischeBasis, schrittAusfuehrbar; Refus schon_erledigt/abgebrochen ohne Schreibung, sonst Schritt blockiert + Verlauf kette_schritt_blockiert. AUSFUEHRER bzw. folgeAusfuehren, Stand erledigt/fehlgeschlagen, neue Basis, sSet state:ketten, eineHandMessen (Historie fuer Regler), Verlauf kette_schritt_erledigt/fehlgeschlagen. schrittWiederholen. schrittZurueckziehen Beginn: Grund Pflicht, schrittUmkehrbar, plan_ersetzen via ersatzZurueck + writeWeekZusammengefuehrt."
+    ],
+    [
+     1001,
+     1150,
+     "schrittZurueckziehen Rest: bestaetigung_anfordern -> notificationsRepository.zurueckziehen, Aufgabenschritte -> todoLoeschen mit Grund, sonst nicht_umkehrbar; Schritt zurueck auf zu_genehmigen mit freigabe null (neues Ja Pflicht, S066-8), Basis neu, Verlauf kette_schritt_zurueckgezogen. abbrechen: Grund Pflicht, nur Profil mit Recht kette (darfSchreiben), abgebrochen-Eintrag, Verlauf kette_abgebrochen. dossierStand Beginn: Bestaetigung des Ersatzes aus bestaetigungRepository.list (sKey, wochenEintrag)."
+    ],
+    [
+     1151,
+     1312,
+     "dossierStand Rest: beobachtet aus Todo-Status erledigt/geprueft je zugewiesenem Schritt, dossierAbschluss, ersatzSichtbarkeit. kettenRepository = seriellesRepository mit torWache(kette). Lektion-Schritte (lektion_beachten_ln/unterkunft/material) nur fuer baustellenende, Schalter ketten.ja_an_ersatz, Import funktion_folge (tagesbericht/ablaufKette.js). Schalter ketten:bestaetigung_nach_senden_1130 fuegt Vorbedingung ersatz_plan_gesendet (zelleBestaetigbar, state:wa) ein; ersatzZiel fuer Glocke. Import eineHandLesen/eineHandMessen am Ende."
+    ]
+   ]
+  },
+  "src/lib/ketten/veraltet.js": {
+   "lignes": 111,
+   "tranches": [
+    [
+     1,
+     111,
+     "Nur lesend (QCM D2): ketteVeraltet = Stand vorbereitet/teilweise und laenger als KETTE_VERFALL_TAGE 30 (Konstante, Aufrufer darf andere Grenze geben) ohne Bewegung (geaendertAm/eroeffnetAm), ohne Datum kein Urteil. veralteteKetten listet id/kette/stand/tageOhneBewegung/offeneCodes ohne Namen; veralteteZaehlung zaehlt. Kein Schreiben, kein Nachzug, keine automatische Reaktion - Ereignis Frist abgelaufen ohne Anschluss."
+    ]
+   ]
+  },
+  "src/lib/zwilling/ablaufNetz.js": {
+   "lignes": 358,
+   "tranches": [
+    [
+     1,
+     130,
+     "Reines Ablauf-Netz (keine I/O, kein Schreiben): verbindet Funktionen, Ablauf-Modelle (tagesbericht_ablaeufe), SIGNAL_VORSCHLAEGE, KETTEN_DEFINITIONEN und Verknuepfungen startet/meldet/ergaenzt. Im Realen schlaegt ein Link nur das naechste Ablauf vor, Starten bleibt menschlich (P5, keine Rekursion). BEFUND-Codes; kreislaeufe; netzPruefen meldet unbekannte Funktionen, Signal ohne Aufgabe/Ablauf, Ablauf ohne Ausloeser/Folge, Kreislauf, ungenutzte Funktion; nicht_gelesen bei fehlender Quelle."
+    ],
+    [
+     131,
+     240,
+     "netzStand: aus funktion_folge-Dossiers (state:ketten) und Todos (folgeLage) Stand je Lauf laeuft/wartet/ueberfaellig/erledigt/abgebrochen und Last je Funktion; heute wird uebergeben. SIM_MAX_TIEFE 6; simuliereSignal Beginn: Optionen dauer/verfuegbar/unter/folgeBlockiert/kapazitaet (Schalter zwilling:was_waere_komplett_1204 bei Aufrufern), Kapazitaets-Warteschlange platz, dahinter."
+    ],
+    [
+     241,
+     358,
+     "simuliereSignal Kaskade: ablaufLaufen plant Schritte nach Werktagsfrist, Ausfall/verfuegbar blockiert, Unter-Ablaeufe ueber schritt:<id>#<nr>, Endsignale (meldet) starten Folge-Ablaeufe bis Tiefe; Ergebnis schreibt:false mit Annahmen. ausfallWirkung je Funktion. ausfuehrendeKette: deklarierte ergaenzt-Kante sonst katalogKette (katalog.js). Reine Simulation, keine Autonomiestufe."
+    ]
+   ]
+  },
+  "src/lib/zwilling/anker.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Reine Ankerliste des Panels Machbarkeit pruefen: MACHBARKEIT_WIRT_ANKER machbarkeit.tor, MACHBARKEIT_ANKER (panel, anfrage, pruefen, simulation, tabelle, optionen A-C, wirtschaft, variante speichern) und Gabarit-Anker (zeile-, annehmen- nur fuer Berechtigte, verwerfen-, funktion-). Kein Ablauf, kein Schreiben, keine Stufe."
+    ]
+   ]
+  },
+  "src/lib/zwilling/drahtLnOffenbach1208.js": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     58,
+     "Schalter ln:offenbach_signal_1208: Fakt glocke:ln_ruecklauf_bestaetigt (Server-Glocke an dispo:lnb nach bestaetigtem LN-Ruecklauf). Zwei vorgeschlagene Draehte R39 meldet ln_anforderung#3 und S109 startet einsatz_zur_rechnung (Leitung muss Ja sagen; Schutz kunde/unumkehrbar der Schritte bleibt). drahtKatalogLnOffenbach haengt bei AN an, sonst dasselbe Objekt. Kommentar sagt keine Importe - tatsaechlich importiert von netzVorschlaege/netzVerbindungen/planspiel und edge netz-vorschlaege."
+    ]
+   ]
+  },
+  "src/lib/zwilling/drahtNkVerw1214.js": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "Schalter zwilling:autopilot_1214 + autopilot:verw_1214: Regel-Fakten nk_frist_ueberschritten / nk_wirksamkeit_offen (Server verw_nk_offene_schritte). Draehte R40/R41 meldet nichtkonformitaet#2/#3 (Relance des laufenden Ablaufs), S110/S111 startet nichtkonformitaet wenn keiner laeuft; Stufe (Leitung/Selbststaendigkeit) entscheidet, Entscheiden/Pruefen/Schliessen bleibt menschlich. Katalog-Erweiterung nur bei AN."
+    ]
+   ]
+  },
+  "src/lib/zwilling/drahtResPsa1214.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Schalter zwilling:autopilot_1214 + autopilot:res_1214: Fakt psa:unter_mindest (Server tagesbericht_netz_ereignisse_psa nur wenn autopilot_darf('res',1)). Draht S112 startet materialbestellung mit schutz geld. resPsaGruppen haengt Gruppe psa an, drahtKatalogResPsa/resPsaDraht nur bei AN. Ausfuehrungsstufe = Netz/Selbststaendigkeit, kein Lohn."
+    ]
+   ]
+  },
+  "src/lib/zwilling/drahtT15.js": {
+   "lignes": 126,
+   "tranches": [
+    [
+     1,
+     88,
+     "Schalter fuhrpark:fuehrerschein_d2_1204: Fakt fuehrerschein:laeuft_ab (Server-Gruppe fuehrerschein, Migration 20261204201300). Draht S103 startet fuehrerschein_kontrolle (Server-Zwilling von S54), ohne Schutz, offen bis Ja der Leitung, Stufe hoechstens 1 fuer neuen Draht. t15Schalter, drahtKatalogT15, t15Gruppen, t15Draht, t15FristText (nur maId und Datum, kein Name)."
+    ],
+    [
+     89,
+     126,
+     "T15_NICHT_PORTIERT: elf Browser-Regeln (S14, S15, S16, S22, S26, S27, S54, S57, S70, S80, S90) mit Grund plan/juge/doublon/jumeau, warum sie nicht auf den Server kommen (Plan nur im Browser, Richter nur in JS, Doppel-Ausloeser vermeiden). Erkennung dieser Ereignisse nur im Browser bei geoeffneter App - kein Cron."
+    ]
+   ]
+  },
+  "src/lib/zwilling/drahtT15bis.js": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     85,
+     "Schalter netz:signale_server_plan_1204: Server-Fakten der Gruppe plan (schicht_problem, fahrzeug_bedarf, unterkunft_fehlt, fahrt_nach_planaenderung, material_nicht_bereit). Draehte S104 problem_baustelle, S105 fahrzeug_nehmen, S106 unterkunft, S107 fahrgemeinschaft_ausfall, S108 material_verlust - alle startet, Server-Zwillinge der Browser-Regeln S22/S57/S90/S70/S80, offen bis Ja der Leitung. t15bisSchalter, drahtKatalogT15bis, t15bisDraht."
+    ]
+   ]
+  },
+  "src/lib/zwilling/drahtVorschlaege.js": {
+   "lignes": 384,
+   "tranches": [
+    [
+     1,
+     115,
+     "Katalog der vorgeschlagenen Draehte (reine Daten): Regeln ein Fakt = ein Ausloeser, Lohn als Name mit schutz paie -> Stufe 0. START S01-S95: Kalender-, Glocken-, Regel-, Ketten- und Ereignis-Fakten starten Ablauf-Modelle (z.B. S03 ma_absage->abwesenheit_ersatz, S06 krank_aus_durchfuehrung schutz paie, S07/S10/S12/S13 schutz person, S09/S11 schutz geld, S44 schutz kunde, S47 monatsabschluss_lohn ohne Schutz nach Entscheid 30.11)."
+    ],
+    [
+     116,
+     246,
+     "UNTER U01-U17 (Schritt oeffnet Unter-Ablauf), FOLGE F01-F21 (Ende startet Folge-Ablauf; F15/F09 schutz kunde, F19 monatsabschluss_lohn->ust_bwa schutz paie), MELDET R01-R38 (Fakt meldet offenen Schritt), ENDE B01-B08 (Fakt beendet Ablauf). DRAHT_VORSCHLAEGE, NACH_D1 S96/S97 ohne Entscheidung offen. FEHLENDE_SIGNALE mit gelieferter Migration und Schalter tagesbericht:netz_* oder ausserhalb der App (Auslagen, Eingangsrechnung)."
+    ],
+    [
+     247,
+     384,
+     "DRAHT_QE_1202 (Schalter netz:draht_qe_1202: S98/S99/F22-F24, Stufe 1), DRAHT_T45_1204 (S100 ADAC, S101 Mietende, S102 Bestand niedrig, schutz geld, je eigener Server-Schalter). drahtKatalog(qeAn,t2,t45) setzt den Katalog zusammen. T2_SCHALTER (antrag_art, urlaub_storno_ende, kette_start_d2, regel_server), T2_ANTRAG_ARTEN, T2_KETTEN aufnahme/erneuerung_nachweis, T2_REGELN inkl. NK; T2_STARTER fuehrt S05 noch mit schutz paie, obwohl der Draht S05 seit 30.11 ohne Schutz ist (Widerspruch). antragArtKatalog, FZ_PROTOKOLL_ART."
+    ]
+   ]
+  },
+  "src/lib/zwilling/katalog.js": {
+   "lignes": 422,
+   "tranches": [
+    [
+     1,
+     148,
+     "Einheitlicher Katalog (rein): Modelle aus katalogModelle.gen.json (28.11) bzw. -1204 (Schalter zwilling:katalog_1204), KATALOG_KETTEN. AKTION-Standardstufen erinnern 3, schliessen 3, starten 2, weitergeben 2, vorbereiten 1. SCHUTZ_ARTEN paie/person/signatur/kunde/geld/unumkehrbar, NIVEAU_SCHUTZ_MAX 1, NIVEAU_MAX 3 (Stufen 4/5 im Katalog nicht vorgesehen). FUSION Modell->Kette (abwesenheit_ersatz, neue_baustelle, neueinstellung, baustellenende, audit_probe, nachweis_ablauf, fuehrerschein_kontrolle, fahrzeug) sonst Modul-Fluss ohne Kette. ENDE_FAKT schliesst Schritte ueber Glocken."
+    ],
+    [
+     149,
+     300,
+     "Schutz je Ablauf (monatsabschluss_lohn, urlaub_antrag paie), je Funktion (personal_lohn paie = Lohn als Schwarzer Kasten) und je Schritt (kunde/geld/person/signatur/unumkehrbar fuer viele Modellschritte), SCHUTZ_KETTE. ROLLE_FUNKTION beschreibend. bauen(): je Modellschritt ende (ENDE_FAKT oder bedingung), aktion (Schutz -> vorbereiten), endSignal schritt:<id>#<nr+1> bzw. ende:<id>; Kettenschritte mit Schutz unumkehrbar wenn nicht umkehrbar/ohne Tuer. KATALOG aus 28.11-Modellen."
+    ],
+    [
+     301,
+     422,
+     "KATALOG_GEMEINSAM (ersatz_schichten einmal). Schalter zwilling:katalog_1204 waehlt Stand 1204 (bei jeder Lesung schalterAn). katalogEintrag/katalogSchritte, niveauMax (Schutz -> 1, sonst 3), niveauDefaut = min(AKTION, niveauMax), katalogKette, katalogVerknuepfungen (ergaenzt), katalogPruefen (id_doppelt, modell_ohne_zeile, funktion_unbekannt, frist, aktion, schutz_ueber_1, ende-Schluessel, kette_ohne_zeile). Rein beschreibend, setzt keine Stufe."
+    ]
+   ]
+  },
+  "src/lib/zwilling/katalogFusion.js": {
+   "lignes": 278,
+   "tranches": [
+    [
+     1,
+     141,
+     "Schalter zwilling:kette_fusion_1204: fusionBauen bildet je §5-Modell eine Zeile mit beschreibt (Modellschritte, ausgefuehrtVon Kette, klingelt kette/modell), fuehrtAus (Ketten, geteilte, Fluss, Fakten meldet/beendet), start (kette/fakten/kalender/folgen mit Server-Sichtbarkeit), doppelStart/doppelStartServer, doppelGlocke. Lohn-Zeilen (alle Schritte paie) = blackbox ohne Ausfuehrung. fusionKatalog/fusionZeile mit T2-Schalter netz:kette_start_d2_1204. Rein, schreibt nichts."
+    ],
+    [
+     142,
+     278,
+     "fusionPruefen (kette_doppelt, kette_fremd, schritt_zweimal, blackbox_offen, doppelstart_server). fusionLage paart laufende funktion_folge-Dossiers mit Ketten gleichen Objekts und vergleicht Schrittstaende (kette_fertig/beide_offen/modell_voraus/gleich/spaeter), Doppelstarts, ohneKette - erkennt doppelte Arbeit, aber fuehrt nichts automatisch zusammen (kette_fertig wird nur als Text angezeigt). FUSION_TEXT deutsche Kartentexte."
+    ]
+   ]
+  },
+  "src/lib/zwilling/machbarkeit.js": {
+   "lignes": 889,
+   "tranches": [
+    [
+     1,
+     150,
+     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe."
+    ],
+    [
+     151,
+     330,
+     "AUSNAHME_TEXT, GRENZEN_TEXT, MAX_AUFTRAG_NAECHTE 366 mit genannter Kuerzung, QUELLEN. auftragNaechte (Liste oder von-bis, unlesbar getrennt), auftragFunktionen (Codes, Anzahl), planIndex (Einsaetze je Tag/Name aus weekEinsaetze), simulierterBlock (nur Kopie fuer arbzgMap), koppeln (maximale Zuordnung Kuhn, keine Personenwahl). Signatur machbarkeit({auftrag, weeks, sd, verf, antraege, dokumente, material, unterkuenfte, preise, jetzt})."
+    ],
+    [
+     331,
+     400,
+     "machbarkeit Beginn: fehlendeQuellen und fehlendeRichter (ohne Richter kein gedeckt), Grenzen (ArbZG-Woche je Schalter hotfix:ruhe_wochengrenze_1215, Uhrzeit, Kuerzung), stand mit regeln-Liste, leere Antwort schreibt:false wenn Auftrag/Plan/Stamm fehlen; planIndex, Nachbarwoche-Hinweis, Dokumente je Person, planbarCache Beginn."
+    ],
+    [
+     401,
+     548,
+     "planbarAm (maPlanbar, Hotfix hotfix:abdeckung_1214 nicht geprueft = NACHWEIS_OFFEN), ruheVerletzt (arbzgMap mit simuliertem Block, Schalter ruhe_wochengrenze), verfAm (state:verf nein/leer/null). pruefen je Person/Funktion/Nacht: abwesend, Schulung, Nachweis, Schein, schon hier, anderweitig eingeplant, Ruhe, Verfuegbarkeit. Je Nacht Kopplung sicher dann alle; Funktionszeilen mit luecke/nicht_beurteilbar/zu_bestaetigen/gedeckt, Personen, ausgeschlossen mit Grund (Namen nur im Ergebnis fuer die Einsatzleitung). Danach Material-, Unterkunft-, Optionen-, Wirtschaftszeile; schreibt nichts."
+    ],
+    [
+     549,
+     640,
+     "materialZeile: Inventar/Bewegungen noetig, materialVerlauf anderer Baustellen je Tag, statusWirkung(dayStatus).zaehlt aus lohn.js (Lohn-Einstieg D-LOHN), artikelStand Bestand-Defekt, frei je Nacht, Schalter hotfix:machbarkeit_paar_1215 gruppiert Artikel. unterkunftZeile: passende Unterkunft-Entscheidung (gebucht -> gedeckt, offen -> zu_bestaetigen), sonst bekannte Unterkunft aus Erfahrung, sonst luecke; preisProNacht."
+    ],
+    [
+     641,
+     776,
+     "optionenRechnen: Luecken je Nacht/Funktion; Option A (anderswo eingeplante Person umsetzen, Ersatz am Ursprung je Nacht nur einmal gezaehlt - Fix S088-6, Ruhezeit nicht geprueft), Option B (Fremdleistung mit eingegebenem Preis, sonst Preis fehlt), Option C (nur voll besetzbare Naechte mit Erloes). preisGesetzt, erloesRechnen: Stunden aus netMinutes (lohn.js, Lohn-Einstieg D-LOHN) x preisVon x Anzahl x Naechte; ohne Preis oder Uhrzeit kein Betrag."
+    ],
+    [
+     777,
+     889,
+     "wirtschaftRechnen: Vergleich Pendeln gegen Unterkunft (fahrtKosten, naechteRechnen je Block, unterkunftKosten, ersparnisRechnen, kandidatPruefen), Erloes/Kosten/Fahrten/Uebernachtung als betragPosten, Ergebnis nur wenn alle Posten real; Vorbehalte Fremdleistung/Angebot. anfrageSchnappschuss kopiert Auftragsannahmen fuer die Variante. Kein Schreiben, keine Autonomie: Variante speichert nur ein Mensch (projekteRepository.varianteSpeichern)."
+    ]
+   ]
+  },
+  "src/lib/zwilling/netzBasis.js": {
+   "lignes": 110,
+   "tranches": [
+    [
+     1,
+     110,
+     "Netz-Basis ohne Import (auch in Edge-Funktion Deno): NETZ_QUELLEN, KNOTEN, KANTE traegt/fuehrt/schritt/startet/meldet/ergaenzt (startet = nur Vorschlag). normFunktion, normAufgabe (inaktiv wenn archiviert oder gueltig_bis < Stichtag bzw. gueltig_ab > Stichtag), normAblauf (Schritte mit frist_werktage, aufgabe_id), normRegel, normKette, normVerknuepfung; netzBauen baut Kanten und nichtGelesen. Rein, schreibt nichts, keine Stufe, kein Lohnmodul."
     ]
    ]
   }

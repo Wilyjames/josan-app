@@ -1,0 +1,1224 @@
+{
+ "fichiers": {
+  "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx": {
+   "lignes": 157,
+   "tranches": [
+    [
+     1,
+     48,
+     "Kopf und Imports; Wochen-Balken (12 Wochen fristgerecht gegen Soll, rein Anzeige); Komponente ZielDetailPremium liest P.ziel(modell) beim Mount, Skelett/Fehlerzustand mit refusText; schreibt nichts."
+    ],
+    [
+     49,
+     78,
+     "Berechnet Ist/Soll/Gap, Trend und besten Hebel; simulieren ruft P.vorschau('frist'); speichern ruft P.speichern(art frist, modus training|entwurf) und bei Übernehmen P.annehmen(id) — schreibt Fristen der Ablaufschritte über die Regler-RPCs (Profil laut darf_regeln, Leitung); sollSetzen ruft P.sollSetzen({objektiv,wert}), null = wieder ableiten."
+    ],
+    [
+     79,
+     157,
+     "Render: Held mit Ist/Gap, Kennzahlen Soll/Erreichbar/Tendenz/Stellschrauben, Soll-Feld nur wenn darf, Varianten je Schritt-Frist mit Rejeu-Quote, Durchspielen/Übung/Übernehmen-Knöpfe (Übernehmen nur wenn darf). Kein Autonomie-Niveau wird hier gelesen; Frist-Regler wirkt nur über Server-Annahme."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx": {
+   "lignes": 141,
+   "tranches": [
+    [
+     1,
+     50,
+     "Kopf, Imports (stundenKette, useStundenKetteDaten, sollSetzen, ketteBerechnen, modell.js); berlinHeute, DETAILS_MAX=12; ReglerHuelle-Rahmen; ZielZeile rendert ein Ablauf-Ziel (Ist, Soll, Gap, Trend, Hebel) als Knopf — reine Anzeige."
+    ],
+    [
+     51,
+     90,
+     "ZielePremium: liest Kettendaten (useStundenKetteDaten, nur wenn stundenKetteAn), berechnet ketteZiele, lädt P.ziel für bis zu 12 aktive Ablauf-Ziele parallel; Detailansicht über ZielDetailPremium mit darf=daten.darf_regeln; Gesamtziel, Engpass, nicht erfasste Glieder werden zusammengestellt."
+    ],
+    [
+     91,
+     141,
+     "Render: Held Gesamtziel (Kette oder Ablauf-Fristquote), Karte Kette der Stunde mit KettenZielBand und Soll-Setzen (echtesSollSetzen, darf aus kd.soll.darf_regeln), Liste der Abläufe nach Gap sortiert, ruhige Abläufe einklappbar. Schreibt selbst nichts außer über Soll-Setzer der Kette."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/reglerPremium/index.jsx": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     24,
+     "Re-Exporte der acht Premium-Reiter; Wahl wählt per reglerPremiumAn() (Schlüssel zwilling:regler_premium_1213) Premium oder heutigen Reiter mit gleichen Props — nur Darstellung, kein Verhalten."
+    ],
+    [
+     25,
+     44,
+     "LadenHeute/LadenPremium, FehlerHeute/FehlerPremium: Fehlerzustände des Reglers, Code 55000 = Regler von der Leitung nicht eingeschaltet (refusText), sonst Erneut-laden-Knopf; schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/reglerPremium/modell.js": {
+   "lignes": 300,
+   "tranches": [
+    [
+     1,
+     30,
+     "Kopf und Hilfsfunktionen; KETTE_HEBEL: Texte und Ziel-View je Kettenglied 2–7 (Glied 6 ohne View, 6/7 ohne Messquelle) — reine Anzeige-Konstanten."
+    ],
+    [
+     31,
+     90,
+     "ketteZiele: aus ketteBerechnen-Ergebnis je Glied Ist/Soll/Offen/Verlust/Delta in Stunden; Anzeige-Garde: Glied mit 0 h hinter Glied mit Stunden wird nicht_erfasst statt 0 % (nur alte Messung); Engpass, Lücke, ohneVerlust berechnet; pure Funktion ohne Schreiben."
+    ],
+    [
+     91,
+     154,
+     "ABLAUF_SOLL_START=90 (Ausgangswert des Servers); trendAus (4 gegen 4 Wochen), besterHebel (Frist-Variante mit größtem Rejeu-Gewinn), ablaufZiele (Soll: Leitung > Detail > 90, sortiert nach Gap), ruhigText, gesamtziel (Kette oder Ablauf-Quote) — reine Rechenlogik."
+    ],
+    [
+     155,
+     230,
+     "ersatzVergleich und fristVergleich (vorher/nachher der Simulation); naechsteStufe spiegelt Server-Regeln zwilling_autonomie_verlauf (Stufe 3: ≥10 Läufe ≤10 % korrigiert; 4: ≥30, ≤5 %, kein Fehler); Stufe ≥4 → 'Stufe 5 kommt später' (Stufe 5 in dieser Anzeige nie erreichbar); stufenVerteilung; uebersicht der Matrix."
+    ],
+    [
+     231,
+     300,
+     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/reglerPremium/modellVoll.js": {
+   "lignes": 113,
+   "tranches": [
+    [
+     1,
+     49,
+     "Reine Modelle der Reiter Glieder/Fristen/Vergleich: gliederZiele (Ist je Glied 2–7 gegen Soll, Gap in Punkten, Status ok/warn/gefahr/ungemessen, Engpass = größtes negatives Gap), gliedTrend (2 gegen 2 Wochen), FRIST_ARTEN und FRIST_PORTEES — schreibt nichts."
+    ],
+    [
+     50,
+     81,
+     "fristenZeilen: Katalog der Fristen (fristenKatalog) mit gesetzten Werten zusammengeführt, frei = nicht Modell#Nr; vergleichUrteil zählt, welches Szenario mehr Messgrößen besser hält — Anzeige-Logik."
+    ],
+    [
+     82,
+     113,
+     "querWirkung: Quereffekt eines Punktes auf nachgelagerte Glieder aus 4 Wochen Anteilen (oder datierte Variante unter wirkungDatumAn); gesamtZiel: Ist = letztes gemessenes Glied, Soll aus serverSoll ziel=gesamt einheit=anteil, erreichbar aus 4 besten Wochen — pure Rechnung."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/reglerPremium/navigation.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "zuAnsicht(view): pushState der Adresse adresseBauen({view}) und popstate-Ereignis, damit die Hülle den View öffnet und das Recht prüft — Navigation, keine Daten geschrieben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/reglerPremium/schalter.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Schalter zwilling:regler_premium_1213 (Standard AUS) über schalterAn aus backendFlag; reglerPremiumAn liefert bei Fehler false — nur Darstellungsschalter, kein Verhaltensregler."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/reglerPremium/stil.js": {
+   "lignes": 356,
+   "tranches": [
+    [
+     1,
+     60,
+     "CSS-String REGLER_CSS Teil 1: Kette als Ziele (zr-kette, zr-drop mit verlust/engpass/leer, zr-glied, zr-zahl, zr-delta), Ziel-Detail (zr-detail, zr-hilft, zr-soll, zr-feld) — nur Darstellung, kein Verhalten."
+    ],
+    [
+     61,
+     120,
+     "CSS Teil 2: Ablauf-Zielliste (zr-ziel, data-unter), Detail-Wochenbalken und Soll-Linie, Hebel und Frist-Varianten (aria-pressed), Vorher/Nachher-Vergleich (zr-vergleich, zr-effekt gut/schlecht) — reine Gestaltung."
+    ],
+    [
+     121,
+     200,
+     "CSS Teil 3: Szenarien-Profilwahl, Selbstständigkeits-Verteilung nur Klassen zr-v1 bis zr-v4 (keine Farbe für Stufe 5), Stufen-Legende, zr-fehlt-Zustände bereit/frei/grenze/spaeter, Übersicht-Matrix, Verlauf-Chronologie je Art — Gestaltung."
+    ],
+    [
+     201,
+     290,
+     "CSS Teil 4: Breitbild-Layouts (1800 px, Container 1500 px) für Ziele/Szenarien/Autonomie/Übersicht/Verlauf; Reiter Glieder (zrv-glied, zrv-kopf, zrv-quer, zrv-hebel) und Fristen (zrv-frist, Felder, Chips) — nur Darstellung."
+    ],
+    [
+     291,
+     356,
+     "CSS Teil 5: Vergleichstabelle (zrv-vzeile, zrv-besser), Breitbild-Regeln für Glieder/Fristen/Vergleich und schmale Container-Regeln am Ende; Template-String-Abschluss — kein Verhalten."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/schliessen.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Schalter zwilling:schliessen_katalog_1213 (nur mit verteilungAn); katalogDarfSchliessen(ketteId,nr) ruft RPC zwilling_darf_schliessen und liefert darf/via/profil — Erledigt-Recht für Ablaufschritt laut Katalogzeile oder Vertretung, Server urteilt; jeder Fehler = darf false (Regel von gestern). Liest nur, schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/selbst/SelbstWahl.jsx": {
+   "lignes": 163,
+   "tranches": [
+    [
+     1,
+     40,
+     "Kopf und Imports (selbst.js, stufe5An, lesbar/katalogSatz unter hotfix chiffres_regler_1215), eager-Glob lädt alle src/modules/*/autopilot*/selbst.js (Zusatzschalter-Registrierung); CSS-String der Karte zsw — Darstellung."
+    ],
+    [
+     41,
+     80,
+     "Wahl: fünf Stufenknöpfe (SELBST_STUFEN), Stufe 5 gesperrt solange stufe5An() falsch ('noch nicht freigegeben'), optional 'Wie überall'-Knopf (null = global folgen); Zusatz: Fenster-Schalter lesen/setzen per s.lesen/s.setzen (Geschäftsführung, ein Klick)."
+    ],
+    [
+     81,
+     125,
+     "SelbstWahl: nur wenn selbstAn (Hauptschalter zwilling:autopilot_1214); liest P.lesen (zwilling_selbststaendigkeit_lesen), optional P.heute (netz_automatik_heute); darf = d.darf && !nurLesen; ja() schreibt P.setzen({stufe}) globale Stufe; bereichJa schreibt P.setzen({stufe, bereich}) je Bereich über zwilling_selbststaendigkeit_setzen."
+    ],
+    [
+     126,
+     163,
+     "Render: Titel, Stufenwahl, Vorschau-Satz (allein/nach Ja/bleiben bei dir + Katalogsatz), Ja-Knopf nur für darf (sonst 'Nur die Geschäftsführung'), fester Hinweis Lohn immer Stufe 1, Zusatzschalter-Liste, aufklappbare Bereiche mit eigener Stufe ('Wie überall' außer projekte)."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/selbst/selbst.js": {
+   "lignes": 89,
+   "tranches": [
+    [
+     1,
+     52,
+     "selbstAn = autopilotMeisterAn (Schalter zwilling:autopilot_1214); SELBST_STUFEN 1–5 Sätze (5 = passe auch Schwellen an), SELBST_BEREICHE (10 Bereiche, Lohn kein Bereich, immer Stufe 1), Texte; vorschauSatz baut 'N Aktionen laufen von allein · nach Ja · bleiben bei dir: Lohn, Projekte…' aus Servervorschau."
+    ],
+    [
+     53,
+     89,
+     "selbstPorten: RPC zwilling_selbststaendigkeit_lesen und zwilling_selbststaendigkeit_setzen (p_stufe, p_domaene, p_grund null) — der globale/bereichsweise Autonomie-Regler; netz_automatik_heute unter lesbarAn; Registry selbstSchalterRegistrieren/Liste/Leeren für Fenster-Zusatzschalter (id bereich:name, lesen/setzen Pflicht)."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/stand.js": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     50,
+     "Kopf: Katalog als einzige Verteiltabelle (Schalter zwilling:katalog_verteilung_1213); BUERO_PROFILE (15 Profile), TERRAIN_PROFILE, cockpit; verteilungAn, eineVerteilungAn (zwilling:eine_verteilung_1213); profileDerZeile entfaltet cockpit in alle Büroprofile."
+    ],
+    [
+     51,
+     103,
+     "Modulzustand STAND: verteilungStandSetzen (zeilen id→Profile, vertreten profil/durch, meine vom Server), Abonnenten; katalogVerteilung nur wenn Schalter an und gelesen; katalogProfileFuerRegel über REGEL_ANKER; empfangsProfile (eigene + meine + vertretene Profile); katalogGibt — Verteilung der Entscheidungsfile, schreibt nichts auf Server."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx": {
+   "lignes": 111,
+   "tranches": [
+    [
+     1,
+     45,
+     "Kopf, Imports aus stufe5/stand.js; CSS5 des Stufe-5-Blocks; Stepper −/+ für Minimum/Maximum (keine Auswahlliste) — Darstellung."
+    ],
+    [
+     46,
+     80,
+     "Stufe5Zeile: Block unter einer Katalogzeile mit Schwelle; Grenzen-Start aus Server oder halb/doppelt des Wertes (Kappe 90 Tage/720 Stunden); aktiv nur wenn z.stufe===5 und grenzen.aktiv; bereit wenn Stufe 4 und verlauf.erlaubt ≥4; speichern schreibt s5.P5.setzen({id,min,max}) (zwilling_stufe5_setzen, Recht darf_setzen = Geschäftsführung); zurueck schreibt zwilling_stufe5_rueckgaengig (darf_zurueck, Leitung)."
+    ],
+    [
+     81,
+     111,
+     "Render: Marke aktiv/möglich, Schwellen-Text, gilt jetzt/Grenzen/Gemessen (Median 4 Wochen)/Zuletzt (vorher→nachher, zurückgenommen), Grund; Stepper und Speichern/Grenzen ändern/Rückgängig je nach Recht; Hinweis 'nur innerhalb Grenzen, höchstens einmal am Tag, nie Lohn oder Geld' — nur Text, im Client nicht erzwungen."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/stufe5/stand.js": {
+   "lignes": 105,
+   "tranches": [
+    [
+     1,
+     50,
+     "Schalter zwilling:stufe5_1213, Marke, REFUS5-Texte je Fehlercode (55000 aus, 42501 Recht, 22023, 23514 braucht Schwelle und Stufe 4, 23P01 zu wenig Verlauf); echtesRpc, tor; verlauf() schreibt logEreignis domaene system (Client-Journal, Fehler verschluckt)."
+    ],
+    [
+     51,
+     105,
+     "stufe5Porten: lesen = RPC zwilling_stufe5_lesen; setzen = RPC zwilling_stufe5_setzen(p_id,p_min,p_max,p_grund) + Journal zwilling_autonomie {stufe 5,min,max}; zurueck = RPC zwilling_stufe5_rueckgaengig + Journal zwilling_frist; wertText, schwelleText (nur 3 Schwellen bekannt: relance aufgabe_eskalation, relance nachtrag, vorwarnung nachweis), grenzenOk/grenzenGrund (Kappe 90 Tage/720 Std), wann."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/stufe5/useStufe5.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "useStufe5: nur unter stufe5An, liest einmal zwilling_stufe5_lesen, liefert je id die Schwellenzeilen und darfSetzen/darfZurueck; stufe5Frei: Stufe 5 wählbar nur bei Zeile mit Stufe 4, verlauf.erlaubt ≥4 und gesetzten Grenzen — reiner Lese-Hook."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/stundenKette.js": {
+   "lignes": 325,
+   "tranches": [
+    [
+     1,
+     56,
+     "Kopf (pure Kette der Stunde, Schalter zwilling:stundenkette_1213); Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js (Lohn — D-LOHN, Datei nicht geöffnet); GLIEDER 1–7 mit Profil (6 Freigegeben = lohn, nicht gemessen); BEDINGUNGEN 8 Bedingungen mit Profil und Regeln der Entscheidungsfile."
+    ],
+    [
+     57,
+     131,
+     "ketteRechnen: je Glied wirksam = min(Messung, vorheriges), Verlust = Differenz, Lücke = Summe der Verluste, Engpass = größter Verlust; ketteSumme über Projekte; FRISCH_STUNDEN 24 über q1FristWirkt('veraltet','messung') einstellbar; frische/frischeText — pure Rechnung, kein Schreiben."
+    ],
+    [
+     132,
+     194,
+     "SOLL_QUELLEN (Leitung, Vertrag, Fristen, Gesamt, Historie, Start), sollAbleiten nimmt ersten vorhandenen Kandidaten; historienSoll = Median der 4 besten aus 12 Wochen; sollJeGlied; STARTWERTE je Glied (1/0,97/0,97/0,95…); Doku von wocheMessen — rein lesend."
+    ],
+    [
+     195,
+     259,
+     "wocheMessen: misst je Baustelle Stunden der fälligen Tage aus dem Wochenplan (Glied 1 alle, 2 geplant, 3 bestätigt, 4 durchgeführt nur wenn Durchführung gelesen, 5 mit LN-Status akzeptiert/unterschrieben/abgeleitet aus state:ln); 'Kein Bestellung' ausgeschlossen; wochenMessen summiert mehrere Wochen — keine Eingabe, kein Schreiben."
+    ],
+    [
+     260,
+     325,
+     "faktTrifft (unter fix:stundenkette_wahrheit_1213: sid+Person, betroffen-Liste, ma_nicht_planbar ohne Tag), bedingungenMessen: Fälle der Regeln je Bedingung in blockierte Stunden geplanter Schichten (einmal je Schicht), System nur unter q1KonzeptAn mit SYSTEM_REGELN, Kraftstoff in Stunden unter Wahrheitsschalter; bedingungsEinsaetze heute bis bedingungVorlauf (Standard 28 Tage); Importe am Dateiende."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/stundenKetteLaden.js": {
+   "lignes": 146,
+   "tranches": [
+    [
+     1,
+     44,
+     "REFUS-Texte (55000 aus, 42501 nur Geschäftsführung/Admin setzt Soll, 22023); sollLesen = RPC zwilling_soll_lesen; sollSetzen schreibt RPC zwilling_soll_setzen(p_ziel,p_geste,p_wert,p_einheit,p_abgeleitet) und Client-Journal logEreignis zwilling_soll — einziger Schreibweg dieser Datei, Profil Geschäftsführung/master laut Refus 42501."
+    ],
+    [
+     45,
+     94,
+     "Datumshilfen montagVon/montageZwischen/tagFuerMontag; wochenImFenster liest planungRepository.listWeeks und wochenLesen nur der Wochen im Fenster (Fallback Gesamtindex); lnStufenLesen = RPC zwilling_messung_ln_stufen (nur Lesen, Fehler → null)."
+    ],
+    [
+     95,
+     146,
+     "wahrLesen liest per sGetStand state:durchfuehrung, state:ist, state:anwesen, state:ln, state:projekte und state:monatsabschluss (auf Status reduziert — Lohnnähe, Lohn — D-LOHN), Plan der kommenden Wochen, LN-Stufen unter messungAn; useStundenKetteDaten: Hook unter stundenKetteAn, liest Wochen, state:ln, Soll, Periodenjeton R28 verwirft Antworten anderer Tage — nur Lesen."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/traeger.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "Schalter fix:nur_hauptprofil_1213; traegerLesen = RPC zwilling_traeger_lesen (Profile, Konten, darf_regeln); traegerSetzen schreibt RPC zwilling_profil_traeger_setzen(p_profil,p_konten) — wer ein Profil trägt (Inhaberin-Wahl) — plus Client-Journal zwilling_profil_traeger; QUELLE-Texte, traegerOrdnung (ohne Träger zuerst)."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/ueberall.js": {
+   "lignes": 204,
+   "tranches": [
+    [
+     1,
+     56,
+     "Kopf: Katalog entscheidet auch die Glocken (Schalter zwilling:katalog_ueberall_1213, Rückbau zwilling:alt_rueckbau_1213); ZIELE_GUELTIG_MS 2 Min.; bueroAdresse: dispo → 15 Büroprofile, dispo:<p> → [p], sonst null — Weiterleitung beim Senden, kein Autonomie-Niveau."
+    ],
+    [
+     57,
+     106,
+     "glockenUmleitenMitHerkunft/umleitenEine: Glocke mit Katalogzeile (glockeZeileQ1) an Büroadresse wird an Konten mit Hauptprofil (konto:<id>) oder an dispo:<profil> umgeleitet; ohne Rückbau oder bei Priorität kritisch wird nur ergänzt, nie entfernt (Schutz); keine Konten → alte Adresse; KV-Backend ohne mehrere → alte Adresse."
+    ],
+    [
+     107,
+     145,
+     "zieleLesen: RPC zwilling_glocke_ziele(p_ids) für 10-stellige Katalog-IDs, Zwischenspeicher 2 Minuten, nur Büroprofile behalten; Antwortlücke = alter Weg."
+    ],
+    [
+     146,
+     204,
+     "katalogGlockeAnbringen umhüllt repo.sende und repo.sendeAlle der Notifications: unter Schalter AN Umleitung vor dem Schreiben in notifications (mehrere Adressen nur Backend tables), Rückgabe auf Emitter-Lot zurückgemappt inkl. Serverbericht; AUS exakt der alte Aufruf; Import glockeZeileQ1 am Ende."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/uebung/VorwocheUebung.jsx": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     44,
+     "Kopf (Übung mit der Vorwoche, Schalter zwilling:vorwoche_uebung_1213); entscheidungenLaden liest verlaufListe der geschlossenen Woche und baut Fragen; useVorwocheEntscheidungen; VorwocheUebungTor/VorwocheMitEntscheidungen nur unter Schalter — liest, schreibt nichts."
+    ],
+    [
+     45,
+     76,
+     "VorwocheUebung: Fragen aus gemessener Kette und Entscheidungen, Antwort einmalig wählbar, Erklärung mit gemessener Zahl, Bilanz richtig/von, 'Noch einmal üben' setzt nur lokalen Zustand zurück — Trainingsmodus ohne jede Schreibwirkung."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/uebung/vorwocheEntscheidungen.js": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "vorwocheEntscheidungen filtert Verlaufseinträge über gesteEreignis (ohne Autor, Detail, Lohn, Gesundheit, Abwesenheit) auf die Woche; entscheidungsFragen: Bereich mit meisten Entscheidungen, häufigste Aktion (nur bei eindeutigem Ersten), Anzahl betroffener Schichten in Klassen — pure Funktion, schreibt nichts."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/uebung/vorwocheUebung.js": {
+   "lignes": 94,
+   "tranches": [
+    [
+     1,
+     50,
+     "Kopf und Schalter zwilling:vorwoche_uebung_1213 (vorwocheUebungAn); Hilfsfunktionen; Doku: Übung rejoue die gemessene Kette der Vorwoche, nicht gemessene Fragen werden nicht gestellt."
+    ],
+    [
+     51,
+     94,
+     "vorwocheUebung: Fragen Engpass (Glied mit größtem Verlust), Bedingung mit meisten blockierten Stunden, Ende ≥ Hälfte von Beauftragt, plus Entscheidungsfragen; uebungAuswerten zählt; vorwocheMessen nutzt ketteVoll und bedingungenMessen auf der Vorwoche — reine Rechnung."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx": {
+   "lignes": 106,
+   "tranches": [
+    [
+     1,
+     46,
+     "Kopf Gruppe Alarm (Schalter zwilling:modul_verhalten_1213); Imports (darfSchreiben, Repositories Fuhrpark/Verwaltung/Notifications/Fahrgemeinschaft/Unterkunft); ERSATZ_EMPFAENGER einsatzleiter, UNFALL_EMPFAENGER chefin, ANFRAGE_TYPEN; DokumentationZwilling liest Fuhrpark-Übersicht und rechnet dokumentationBefund — nur Anzeige."
+    ],
+    [
+     47,
+     69,
+     "DatencenterInnen: liest Glocken dokument_angefordert/unterlage_angefordert; darf = darfSchreiben('dateien', drole); Geste schliessen: dz.bearbStatusSetzen(dok,'bearbeitet') und danach notificationsRepository.zurueckziehenAlle([anfrage.id]) — schreibt Dokumentstatus und zieht Glocke zurück, nur nach Klick (Stufe 3 ohne Regler), Profil mit Recht dateien."
+    ],
+    [
+     70,
+     94,
+     "ErsatzInnen (nur Profil einsatzleiter): liest Verwaltungsübersicht, state:ln, Fahrgemeinschaften, Unterkünfte; Abwesenheit nur über Prädikat der Seite; rechnet ersatzBefund mit planEinsaetze — nur Anzeige, kein Schreiben."
+    ],
+    [
+     95,
+     106,
+     "UnfallInnen/UnfallAlarm (nur Profil chefin): liest Verlauf gezielt nach UNFALL_AKTION, Lesefehler → sobre Zeile; unfallBefund — Anzeige, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/AppZwilling.jsx": {
+   "lignes": 202,
+   "tranches": [
+    [
+     1,
+     45,
+     "Kopf Gruppe App (plan, antr, finanzen, bilanz, cockpit; Schalter modul_verhalten); Imports u. a. weekIndexForDate aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet), bedarfsprognose, entscheidungen, Bilanz, Antraege, Verwaltung, Bestätigung, fristenStand, planZwilling, Ruhig-/Chiffres-Hotfix-Schalter; Hilfen ein/montagIso/isoJahrVon."
+    ],
+    [
+     46,
+     83,
+     "PlanInnen: Abdeckung 4 Wochen aus bedarfsprognose nach erstem Zeichnen (Medizin-Takt unter hfAbdeckungAn), oeffnen springt zur KW; AusfallErsatz: ausfallZellen der Woche (Abwesenheit aus Anträgen) und je Zelle ErsatzNachWirkung (Serverpanel) max 3 — nur Anzeige."
+    ],
+    [
+     84,
+     125,
+     "PlanAblaufInnen: nächste Woche gegen Modell (planAblaufBefund), liest Bestätigungen und state:wa, Minutentakt; PlanAuffaelligInnen: Gewohnheit 8 Wochen; PlanZwilling montiert Karten (wochenplanKartenAn) mit Uhrzeit-offen — rein lesend."
+    ],
+    [
+     126,
+     163,
+     "AntrInnen: Tausch/Vorschuss-Anträge des Profils mit Qualifikation und Planbarkeit (maPlanbar) prüfen → antrBefund; FinanzenZwilling ohne Recht nur Hinweiszeile, sonst FinanzenWirtschaft (lazy) — Anzeige."
+    ],
+    [
+     164,
+     202,
+     "BilanzInnen: Bilanzwochen, Verlauf für Bilanz, Entscheidungsfile jetzt, wochenMessen → verhindertBefund (verhinderte Stunden); BilanzZwilling nur mit Recht sonder.josan_bilanz; CockpitKette: KettenZwillingPanel und AusfallErsatz der laufenden Woche — keine Schreibgeste."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx": {
+   "lignes": 128,
+   "tranches": [
+    [
+     1,
+     64,
+     "Kopf Aufgaben (Schalter modul_verhalten); MeineAufgabenInnen liest Nichtkonformitäten (NK_QK), baut Welt der Koordination (überfällig, blockiert, NK-Fristen), rechnet entscheidungenFuerOhneVeroeffentlichung und entscheidungAbgleich → meineAufgabenBefund; MeineAufgabenZwilling — nur Anzeige."
+    ],
+    [
+     65,
+     106,
+     "AnlegenKnopf: Knopf 'Als Aufgabe anlegen' mit Sperrgrund (nicht frei, kein Schirm); AnfrageAufgabenAnsicht: Liste offener Anfragen mit Kennzahlen und je Zeile Knopf — Darstellung, Geste erst nach Klick."
+    ],
+    [
+     107,
+     128,
+     "AnfrageAufgabenInnen: useKoordination, anfrageAufgabenBefund mit darf = darfSchreiben('koordination', drole) und rolleOk KOORD_ROLLEN; anlegen schreibt über ko.todoSpeichern (koordinationRepository, Journal aufgabe_angelegt) eine Aufgabe aus einer Nachricht — nur auf Klick, Stufe 3 fest ohne Regler."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/AushangVorSchicht.jsx": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     46,
+     "Kopf Aushang/Unterweisung ohne Lesebestätigung vor der Schicht (Bestätigung unbest, Profil Einsatzleitung); Import isSakraFn aus src/lib/lohn.js (Lohn — D-LOHN, nicht geöffnet); CSS; AushangVorSchichtZeile zeigt Satz rot/orange und Hinweis Unterweisung nicht gemessen."
+    ],
+    [
+     47,
+     61,
+     "Innen liest Anschläge, Lesungen und offene Unterweisungen der Team-Gruppen (Fehler = nicht gemessen), rechnet aushangVorSchicht; AushangVorSchicht nur für AUSHANG_EMPFAENGER und mit Wochen — reine Anzeige, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/BestaetigungRisiko.jsx": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     36,
+     "Kopf Risiko der Bestätigung (Schalter modul_verhalten); RisikoChip zeigt Risiko hoch/mittel mit 'Warum?'-Gründen je Zeile des Boards — Darstellung."
+    ],
+    [
+     37,
+     79,
+     "BestaetigungRisikoPanel 'Vor Montag melden': Schichten, die voraussichtlich nicht halten (abgelehnt, ohne Zusage hohes Risiko), Kennzahlen Personen hoch/mittel und abgelehnte Schichten, max 8 sichtbar — nur Anzeige, keine Meldung wird gesendet."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     37,
+     "Kopf Diagnose (Schalter modul_verhalten) und Vorhersage gegen Ist; VORHERSAGE_TUEREN: planLesen (Wochen −8 bis +1), vorhersagenLesen und festhalten über vorhersageRepository.festhalten({eintraege, wer, rolle}) — schreibt eingefrorene Vorhersagen (state:zwilling-vorhersage), nur auf Klick."
+    ],
+    [
+     38,
+     65,
+     "VorhersageIstPanel: liest Vorhersagen und Plan (Periodenjeton unter restAn), daten.festhalten ruft tueren.festhalten, Refus-Text als Meldung, sonst neu lesen; vorhersageIstBefund → ZwillingBefund — Stufe 3 fest (Klick), kein Regler."
+    ],
+    [
+     66,
+     79,
+     "DiagnoseZwillingPanel: Gesundheitsbefund aus Prüfung, Fehler, Sync-Kanal, Serverspeicher und Vorhersage-Mittel (diagnoseBefund) plus VorhersageIstPanel — Anzeige."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/EinsatzRuhig1215.jsx": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     38,
+     "Kopf hotfix:einsatz_ruhig_1215 (kompakte Karte über dem Wochenplan) und CSS-String EINSATZ_RUHIG_CSS (Punkt, Satz, Kontext, Knopf, Details, schmal/Druck) — Darstellung."
+    ],
+    [
+     39,
+     85,
+     "anlegenZiel sucht das Feld '+ Woche' der Werkzeugleiste; Aktion: Knopf scrollt/fokussiert dorthin oder ruft a.los() des Befunds (Fehler verschluckt); EinsatzRuhig: eine Zeile mit Punkt, Satz, Kontext, Aktion und ausklappbarem Detail — schreibt selbst nichts."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/ErsatzNachWirkung.jsx": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "ErsatzNachWirkung: unter modul_verhalten liest ersatzNachWirkung(zelle) (Server reiht drei Ersatzleute nach Wochenlast) und zeigt Vorschläge, Hinweis, Fuß — Stufe 2 (Vorschlag), Auswahl bleibt Geste des Wochenplans, nichts geschrieben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "FahrgemeinschaftZwillingPanel: unter modul_verhalten fahrgemeinschaftBefund aus Wochen, Fahrgemeinschaften, Vorschlägen; Aktion öffnet nur Reiter Vorschläge (setSeg) — Anzeige, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/FinanzenWirtschaft.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "FinanzenWirtschaft: liest useStatistik, useLeitstand (Kraftstoff), useRentabilitaet mit ablegen:false (keine Ablage), zeigt GeldZwillingPanel view rentab Jahr — Lohnspalte laut Kopf nicht einzeln gezeigt; nur Anzeige."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     37,
+     "Kopf Fuhrpark Eingänge/Fahrten/Kosten (Schalter modul_verhalten); Import allEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planAus macht aus dem Plan Einsätze mit Datum/Auto; usePlan rechnet planFahrten; FuhrparkGeldPanel verteilt auf drei Views."
+    ],
+    [
+     38,
+     59,
+     "Kosten (fzKostenBefund mit kfzKosten/Ereignissen), Postfach (fzPostfachBefund mit Dokumenten), Fahrten (fzFahrtenBefund mit Kraftstoff-Leitstand-Anfragen) — nur Anzeige, nichts geschrieben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "FuhrparkZwillingPanel (Schalter modul_verhalten, Views fzliste…fzversicherung): Geste uebernehmen = Rückfrage 'Fahrzeugvorschlag übernehmen?', Kollisionsprüfung zuordnungPeriodeFehler, periodeGrundKlaeren, dann fp.zuordnenPeriode (schreibt Fahrzeugzuordnung mit akteur, Profil mit Fuhrpark-Schreibrecht, nurLesen sperrt) — Stufe 3 fest ohne Regler; fuhrparkLage/fuhrparkBefund, flotteTuev1215; Geld-Views an FuhrparkGeldPanel."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx": {
+   "lignes": 174,
+   "tranches": [
+    [
+     1,
+     50,
+     "Kopf Verlauf/Speicher (modul_verhalten), Rückgängig machen; TUEREN: papierkorbLesen, registerLesen, dossiersLesen, wiederherstellen (Bürosperre Projekt, papierkorbWiederherstellen, Verlauf nachziehen, papierkorbGanzZurueck, Cache invalidieren) und entscheidungZurueck (koordinationRepository.entscheidungAufschubZuruecknehmen oder entscheidungZuruecknehmen mit Grund) — schreibende Rückwege."
+    ],
+    [
+     51,
+     80,
+     "rechte(drole): darfPapierkorbLesen/Wiederherstellen und Ansicht entscheidungen; rueckwegAusfuehren: Rückfrage (bei Entscheidung Pflichtgrund), dann Papierkorb-Wiederherstellung oder Entscheidungs-Rücknahme — nur auf Klick, Stufe 3 fest."
+    ],
+    [
+     81,
+     174,
+     "RueckwegListe: Kandidaten aus Verlauf (Löschungen, entscheidung_*), liest Papierkorb/Register/Dossiers nur bei Bedarf, rueckwegBefund, Knöpfe Wiederherstellen/Zurücknehmen; VerlaufZwillingPanel (verlaufBefund + Rückweg), SpeicherZwillingPanel (speicherBefund aus lnState, Rückweg im Speicher unter verhaltenRestAn)."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/GeldZwilling.jsx": {
+   "lignes": 66,
+   "tranches": [
+    [
+     1,
+     34,
+     "Kopf Geld (Controlling statzuord/statkosten/rentab/defizit, Personalakte Kosten; Schalter modul_verhalten); Import allEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); STATISTIK-Tabelle Rechnung/Überschrift je View; ausGeld/ausPlan; GeldZwillingPanel."
+    ],
+    [
+     35,
+     66,
+     "StatistikInnen baut Daten je View (Zuordnungsliste, Rentabilitätszeilen mit Flag ohneLohn wenn Lohndaten fehlen, Posten aus Herkunft ohne Lohn/Umlage); VerwaltungKostenZwilling: Kostenpositionen der Personalakte mit Baustelle gegen Plan 90 Tage — nur Anzeige, nichts geschrieben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/GfKette.jsx": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "GfKette: unter modul_verhalten und leitstandAn und nur für chefin/master montiert den Leitstand (Kette der 7 Glieder, Ausnahmen, Soll) im Zahlen-Cockpit mit Kompass-Aufgaben, darf=true, Navigation onGehZu — keine neue Schreibgeste."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     31,
+     "Kopf Kraftstoff (Betrag nur im Leitstand für Profil kraftstoff und in der eigenen Anfrage des Mitarbeiters); LeitstandInnen liest useVerbrauchsWochen, echterVerbrauch je Fahrzeug, Lexoffice-Zahl → kraftstoffBefund."
+    ],
+    [
+     32,
+     67,
+     "kraftstoffPanelSichtbar nur drole kraftstoff; KraftstoffZwillingPanel; HinweisInnen liest Meine Woche und verbrauchRegeln (Schwelle %), eigeneAnfrageHinweis; PlanHinweisZeile zeigt geplanten Weg und Begründungspflicht über Schwelle; KraftstoffPlanHinweis — nur Hinweise, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/LeitungZwilling.jsx": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "BerichteZwillingPanel (kritische Berichte gegen Aufgaben, berichteBefund) und KettenZwillingPanel (Entscheidungsfälle des Akteurs aus welt, lnState, Woche → kettenBefund, Sprung zu Entscheidungen nur wenn erreichbar) — Anzeige, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/LnZwilling.jsx": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "LnZwillingPanel: lnBefund aus Woche und allen Wochen, Geste anmahnen = mgmt.anmahnen() des LN-Management-Schirms (schreibt Mahnung, nur auf Klick, darf vom Host) — Stufe 3 fest; LnPostfachPanel: erwartete LN der letzten 42 Tage aus lnManagementListe — Anzeige."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/MaterialZwilling.jsx": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "MaterialZwillingPanel: Lagerinventar (lagerInventar, materialVerlauf) und offene Rückgaben aus Funktionen des Material-Schirms, Schichten des Plans → materialBefund; zuSeg nur Navigation — Anzeige, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/MsgsZwilling.jsx": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "MsgsZwillingPanel: offene Anfragen aus Nachrichten mit Sichtbarkeitsregel des Schirms → msgsBefund; Geste öffnet nur den Faden — kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/NotationZwilling.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "NotationZwilling: rendert NotationFakten (q2, objektive Punkte als Vorschlag, Entscheidung bleibt menschlich) nur wenn modul_verhalten an und q2 aus — verhindert Doppelanzeige; selbst kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/PeriodeZwilling.jsx": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "PeriodeZwillingPanel: Monat/Quartal gemessen und vorhergesagt in Stunden (periodeBefund) aus Wochen des Hosts — reine Anzeige."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/PersonalZwilling.jsx": {
+   "lignes": 117,
+   "tranches": [
+    [
+     1,
+     52,
+     "Kopf Personal (Personalakte-Views und Stammdaten, Schalter modul_verhalten); Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planEinsaetze flacht Schichten ab; naechsteWoche; ANSICHT-Tabelle; personalView fällt auf dokumente zurück."
+    ],
+    [
+     53,
+     101,
+     "Nachweise (nachweisBefund/psaBefund, Medizin nur wenn med), Unterweisungen, Urlaub (liest state:antraege), Bestätigungen (useUnbestaetigt, useBestaetigungRisiko, Sprung in Akte); PersonalZwilling wählt nach View — reine Anzeige, kein Schreiben."
+    ],
+    [
+     102,
+     117,
+     "StammInnen/StammZwilling: stammBefund aus Stammdaten, Plan, Qualis, Dokumenten und Funktionen — Anzeige."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx": {
+   "lignes": 160,
+   "tranches": [
+    [
+     1,
+     48,
+     "Kopf Durchführung und Zeitbefund Plan gegen Ist (Schalter modul_verhalten); Imports frage, planRefVon, durchfuehrungAbgleich/zeitbefundAbgleich; Widersprueche-Liste (max 8, aufklappbar) — Darstellung."
+    ],
+    [
+     49,
+     101,
+     "DurchfuehrungAbgleichPanel: übereinstimmende Schichten (Präsenz, Ist-Zeit ±15 Min.) — Geste nach Rückfrage df.alleDurchgefuehrt({tag, eintraege, akteur}) schreibt Durchführungs-Feststellung gesammelt (abgeschlossene Monate übersprungen), Recht darf (Durchführung) — Stufe 3 fest, kein Regler; Kennzahlen Widersprüche/stimmen/ohne Beleg."
+    ],
+    [
+     102,
+     160,
+     "ZeitbefundAbgleichPanel (nur Sicht durchfuehrung): liest Check-ins (sonstigeAntraege) und state:ln; ZeitbefundInnen: Geste nach Rückfrage ruft onFreigeben(z) je übereinstimmender Ist-Zeit (istFreigeben der Zeiterfassung, Freigabe von Ist-Zeiten = Lohnnähe, Lohn — D-LOHN), Recht darf/refus vom Host — Stufe 3 fest."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/ProjekteZwilling.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "ProjekteZwillingPanel (projekteBefund aus Projekten, Nachträgen, Wochen, Katalogen; Aktion öffnet Projekt) und ProjektierungZwillingPanel (projektierungBefund Bedarf gegen Schichten) — Anzeige, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/QmZwilling.jsx": {
+   "lignes": 69,
+   "tranches": [
+    [
+     1,
+     59,
+     "Kopf QM und Koordination (Schalter modul_verhalten); NkWirksamkeitPanel (wirksamkeitBefund), MappeUrsachePanel (Ursache in der Kette), faelleAus = entscheidungenFuer(profil, welt), QmRisikoInnen liest Nichtkonformitäten (NK_QK) → kontrollRisikoBefund — Anzeige."
+    ],
+    [
+     60,
+     69,
+     "KoordZwillingPanel (Views koord/todosall/ueberwachung, Profil teamleiter Standard): aufgabenReiheBefund, kontrollRisikoBefund mit Sprung zu Abweichungen wenn erreichbar, koordAufgabenBefund mit entscheidungAbgleich — nur Anzeige und Navigation."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/TagesberichtZwilling.jsx": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "TagesberichtVorschlag (nur Periode tag, Schalter modul_verhalten): liest Ist-Magazine der Zeiterfassung (ZEITBEFUND_QK) und Check-in-Status (statusLesenFuer, Recht schreiben.plan), Woche/LN aus Kontext → tagesberichtBefund; Geste uebernehmen = patch({text}) setzt nur das Formularfeld, nichts gesendet — Stufe 2 Vorschlag."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/UhrzeitOffen1215.jsx": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "UhrzeitOffen (hotfix:uhrzeit_lesen_1215): Schichten ohne vollständige Uhrzeit (zählen 0 Std., auch im Lohn) aus dem Plan, oeffnen wählt Woche — Hinweis, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/UnterkunftZwilling.jsx": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planSchichten flacht Plan ab; UnterkunftZwillingPanel: unterkunftBefund aus Unterkünften und Schichten, Aktion öffnet Haus — Anzeige."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     64,
+     "WaErinnerung 'Wann erinnern?' (Schalter modul_verhalten): liest state:conf2, erinnerungsPlan je Person nach Antwortgewohnheit 8 Wochen (langsam >24 h, sonst VORLAUF_H vor erster offener Schicht), Liste jetzt/Zeitpunkt — sendet nichts, Stufe 1 Information; Senden bleibt Knopf des WhatsApp-Schirms."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/WochenplanKarten1215.jsx": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "hotfix:wochenplan_karten_1215: CSS .zwk (Zeilen des Zwillings als kompakte Karte über dem Wochenplan) und KartenGruppe-Hülle — reine Darstellung, kein Verhalten."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/ZieleZwilling.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "ZieleZwillingPanel: zieleIstBefund aus Zielen und Aufgaben der Koordination (ko) mit Zeitpunkt der Öffnung — Anzeige, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx": {
+   "lignes": 131,
+   "tranches": [
+    [
+     1,
+     34,
+     "Kopf gemeinsames Panel der Verhaltensregeln (Schalter modul_verhalten; Befund-Form titel/sub/zahlen/zeilen/aktion/ruhig); ZVH_RUHIG_CSS — Darstellung."
+    ],
+    [
+     35,
+     80,
+     "Ruhig-Zeile (calm oder Fehler), Fehlergrenze Fang (Abgleich nicht verfügbar), Zeilen mit Warum-Details und GrundKnoepfe; Aktion: Knopf ruft a.los() des Befunds (Fehler verschluckt) — der einzige Auslöser aller Befund-Gesten, immer Klick, nie automatisch."
+    ],
+    [
+     81,
+     131,
+     "Ansicht: Kurzzeile EinsatzRuhig unter kurz1215, sonst Ruhig oder volles Panel in EntlastenFalte mit Aktion, Kennzahlen (ZahlenKnoepfe), Zeilen; Rechner fängt Rechenfehler; ZwillingBefund gibt null bei AUS/nicht bereit; TAGE_KURZ — kein Autonomie-Niveau wird gelesen, alle Gesten fest Stufe 3."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/abdeckungBefund1214.js": {
+   "lignes": 131,
+   "tranches": [
+    [
+     1,
+     46,
+     "Kopf hotfix:abdeckung_1214; funktionKlar (Funktionsname mit Sigle), AUSNAHME_WORT_1214, UNSICHER_WORT_1214, nachZahl — Texte."
+    ],
+    [
+     47,
+     131,
+     "abdeckungBefund1214: nicht gemessen wenn Plan/Stammdaten fehlen; je Woche Bedarf, Verfügbar, sicherer Mangel, unsicher mit Gründen, Knöpfe 'Es fehlen: n × Funktion' öffnen die KW; Kacheln Schichttage ohne Person, Wochen mit Lücken, Personen ohne Rückmeldung (Liste); Aktion öffnet erste Lücke im Plan — pure Funktion, nur Navigation."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/alarmZwilling.js": {
+   "lignes": 427,
+   "tranches": [
+    [
+     1,
+     53,
+     "Kopf Gruppe Alarm (pure Logik, Schalter modul_verhalten): Dokumentation, Datencenter, Abwesenheit→Ersatz, Arbeitsunfall→GF; Imports maPlanbar, impakt, ln, fahrgemeinschaft, unterkunft; Datums-/Textshilfen, tagVon/zeitVon in Berliner Zeit."
+    ],
+    [
+     54,
+     126,
+     "dokumentationBefund: archivierte Dokumentation nach Fokus an Mitarbeiter/Fahrzeug, unbekannter Fokus orange, ohne Fokus ganze Abteilung, Leitfäden nicht gemessen; Aktion öffnet neuestes Stück — Anzeige/Navigation."
+    ],
+    [
+     127,
+     188,
+     "DC_NIE = ['au','lohn'] (Gesundheit und Lohn nie im Datencenter-Panel, Schutz); montagAusTag; dokObjekt liest Objekt aus Quelle (LN→Schicht, Rechnung/Foto→Baustelle, MA-Dokument→Mitarbeiter, Fahrzeug); passendeAnfrage: Glocke dokument-angefordert/unterlage-angefordert gleicher MA und Typ, nach der Anfrage eingegangen, medizinische Typen ausgeschlossen."
+    ],
+    [
+     189,
+     237,
+     "datencenterBefund: neue Dokumente an ihrem Objekt, passende Anfrage zuerst; Aktion 'Anfrage erledigen' ruft schliessen(dok, anfrage) (Stand bearbeitet + Glocke zurückziehen, Host AlarmZwilling.jsx) — 'geschlossen wird nur auf Knopfdruck', Stufe 3 fest, kein Regler."
+    ],
+    [
+     238,
+     307,
+     "ERSATZ_HORIZONT 14; ersatzWirkung: Wirkung frei gewordener Schichten — Stunden (schichtStunden), LN schon begonnen (lnRecMitInhalt), Fahrgemeinschaft neu ordnen (maFgStatusAm), Bettnächte frei; nicht gelesene Quelle = nicht gemessen."
+    ],
+    [
+     308,
+     383,
+     "ersatzBefund: Schichten der nächsten 14 Tage, deren Person abwesend ist (Prädikat abwesend), Ersatzkandidaten mit gleicher Funktion, frei, nicht abwesend, maPlanbar; Zeilen mit Wirkung, Kennzahlen; 'Besetzt wird wie gewohnt im Plan' — nur Vorschlag (Stufe 2), keine Aktion, kein Schreiben."
+    ],
+    [
+     384,
+     427,
+     "UNFALL_AKTION arbeitsunfall_gemeldet, Fenster 14 Tage; unfallBaustelle liest nur Baustelle; unfallBefund: Unfälle aus Verlauf je Tag/Baustelle für GF (keine Verletzungsdaten) — Information, Stufe 1, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/appZwilling.js": {
+   "lignes": 326,
+   "tranches": [
+    [
+     1,
+     31,
+     "Kopf Gruppe App (plan, antr, bilanz; pure Logik); Imports tauschImpakt, funktionsSchluessel, zusatzZusammenfassen/weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet), antraege-Logik, DROLE_LABEL, hfAbdeckungAn; Hilfen und ORDNUNG."
+    ],
+    [
+     32,
+     120,
+     "abdeckungBefund (unter hotfix:abdeckung_1214 an abdeckungBefund1214 delegiert): Bedarf gegen einsetzbare Personen je Woche, fehlende Quellen genannt, Aktion öffnet KW; ausfallZellen: Plan-Zellen, deren Person laut abwesend(ma, iso) fehlt (max 3, ohne Motiv); ausfallBefund leitet auf Server-Vorschläge — Anzeige."
+    ],
+    [
+     121,
+     162,
+     "tauschSchicht findet Schicht eines Tauschantrags im Plan (weekTag/block/pi/tag); fruehereSchichten zählt frühere Schichten der Person auf der Baustelle; isoAus; profilListe — pure Hilfen."
+    ],
+    [
+     163,
+     251,
+     "antrBefund: offene Tausch-Anträge prüfen Qualifikation (Funktion, maPlanbar-Nachweise), Einweisung (Zusatz des Tages, frühere Schichten), Wirkung (tauschImpakt); Vorschuss zeigt nur entscheidendes Profil (antragEntscheider), nie Betrag — 'bleibt in der Lohnbuchhaltung' (Schutz Lohn); keine Entscheidung, nur Information vor der Entscheidung."
+    ],
+    [
+     252,
+     326,
+     "sidAusFall, vorDerSchicht; verhindertBefund: Fälle der Momentaufnahme, die per Geste vor Schichtbeginn geschlossen wurden, zählen als verhinderte Stunden (jede Schicht einmal), später/ohne Schicht getrennt; ohne Recht Josan-Bilanz nur Hinweis — Messung, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js": {
+   "lignes": 258,
+   "tranches": [
+    [
+     1,
+     72,
+     "Kopf Aufgaben (todos, msgs, berichte; pure Logik); Imports u. a. weekEinsaetze/NICHT_DURCHGEFUEHRT aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet), befundKarte (zeitbefund), checkinStatus; eigeneAufgaben (Profil oder Konto), meineAufgabenBefund: Aufgaben nach Wirkung, entscheidungAbgleich trennt 'Abweichung verschwunden' von 'nicht gemessen'."
+    ],
+    [
+     73,
+     141,
+     "anfrageSchluessel (stabiler clientRequestId je offener Anfrage); anfrageAufgabe baut Aufgabe (Titel ohne Nachrichtentext, besitzerRolle = drole, Priorität kritisch/wichtig, Frist = Schichttag) ohne zu schreiben; anfrageAufgabenBefund: frei nur wenn Aufgaben gelesen, Profil in KOORD_ROLLEN und darf koordination — 'Angelegt wird nur auf deinen Klick' (Stufe 3 fest)."
+    ],
+    [
+     142,
+     218,
+     "istMinuten (liest r.abrechnung.minuten = Abrechnung des Lohn-Managers, Lohnnähe, Lohn — D-LOHN), istFakten über befundKarte, checkinFakten (vor Ort/unterwegs/ohne), tagesFakten des Tages: Schichten je Baustelle, Konstat, LN, Ist, Check-in; nicht gelesen = nicht gemessen."
+    ],
+    [
+     219,
+     258,
+     "tagesberichtText (ohne Namen, ohne Betrag); tagesberichtBefund: Vorschlag des Tagesberichts, Aktion 'Aus dem Tag übernehmen' ruft uebernehmen(neu) = Textfeld füllen, nichts gesendet — Stufe 2."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/aushangVorSchicht.js": {
+   "lignes": 96,
+   "tranches": [
+    [
+     1,
+     51,
+     "Kopf (Aushang/Unterweisung nicht gelesen vor der Schicht, für Einsatzleitung); Import nextShifts aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet) und offeneLesebestaetigungen; HORIZONT 14 Tage; AUSHANG_EMPFAENGER einsatzleiter; unterweisungOffenJeMa; naechsteSchicht."
+    ],
+    [
+     52,
+     96,
+     "aushangVorSchicht: offene Lesebestätigungen plus offene Unterweisungen je Mitarbeiter, nächste Schicht in 14 Tagen, rot wenn Beginn <24 h, sortiert; aushangVorSchichtText '⚠ Vor der Schicht noch offen: …' — Information Stufe 1, keine Erinnerung wird gesendet, kein Regler."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/bandHandeln.js": {
+   "lignes": 178,
+   "tranches": [
+    [
+     1,
+     54,
+     "Kopf Fähigkeit 9 'Handeln' (Schalter zwilling:band_handeln_1213): beste Aktion der Bande läuft allein, wenn Katalogzeile Stufe ≥3 (HAND_NOETIG_SAMMEL aus eineHand) — Stufe 3 wird hier als Selbstausführung gelesen; BAND_HANDELN_STUFE; Verlaufsaktionen zwilling_band_gehandelt/rueckgaengig; Schutz: BAND_HANDELN_NIE_VIEW (Lohn-, Abwesenheits-, Medizin-, Unfall-Views), NIE_REGEL (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen), NIE_MUSTER."
+    ],
+    [
+     55,
+     113,
+     "BAND_HANDLUNGEN = nur zwei Handlungen (ln_unterschrift_fehlt, ln_fehlt) aus bandHandlungLn.js; BAND_HANDELN_NUR_KLICK listet bewusst Klick-bleibende Aktionen (Zuerst, Entscheidung schließen, Vertagen, Aufgabe übernehmen, LN-Mahnung, Anforderung erinnern, Unbestätigte erinnern, Kraftstoff nachfassen wegen Lohnverrechnung); bandHandelnVerboten; handStufeFuerZeile liest Stufe aus kette/modell/dauerauftrag; bandStufeFuerHandlung aus hand.band."
+    ],
+    [
+     114,
+     137,
+     "bandHandelnPruefen: Pforte aus→uebung→ohne_fall→geschuetzt→nur_klick→ohne_rueckweg→ohne_kontext→eine_hand_aus→ohne_zeile→stufe (<3 wartet auf Ja) → darf; Stufen 3, 4 und 5 führen identisch aus, 1 und 2 identisch Klick — kein Unterschied zwischen 4/5 und 3."
+    ],
+    [
+     138,
+     178,
+     "bandHandelnAusfuehren: einmal je Tab und Verlauf-Prüfung (Schlüssel band_handeln|view|id), ruft handlung.schreiben, schreibt Verlauf zwilling_band_gehandelt (domaene zwilling, akteur 'Zwilling') und liefert rueckgaengig (umkehren + Verlauf zwilling_band_rueckgaengig); Verlauf unlesbar → nichts läuft; bandHandelnViews listet erlaubte Views."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/bandHandlungLn.js": {
+   "lignes": 122,
+   "tranches": [
+    [
+     1,
+     37,
+     "Kopf erste Bandaktion 'Unterschrift anfordern' (Regel ln_unterschrift_fehlt, Katalogzeile ebf8ef5cfe, art band); Konstanten Regel/Katalog/Glockentyp ln_unterschrift_angefordert; ladeModule lädt unterschriftAnfordern, dokumentEmpfaenger, einsaetzeDesDokuments, notificationsRepository erst beim Aufruf."
+    ],
+    [
+     38,
+     77,
+     "LN_UNTERSCHRIFT: views ln, bereit über bandKontextHolen; schreiben: Empfänger nach Modulregel, deterministische Glocken-IDs, Garde schon_gesendet (Glocke existiert), unterschriftAnfordern mit sende über notificationsRepository.sende — schreibt nur Glocken (notifications), bei Fehler Rückzug; umkehren = zurueckziehenAlle der gesendeten IDs (Push nicht rückholbar)."
+    ],
+    [
+     78,
+     122,
+     "LN_FEHLT (Regel ln_fehlt, Katalog ba5bb34441, art band): schreiben ruft e.anfordern() = mgmt.lnAnfordern(box) (lnAnfrageRepository.anfordern, Glocken an Verantwortliche) nur als erste Anforderung (schon_offen sperrt Mahnung); umkehren = lnAnfrageRepository.erledigen({key, grund}) nur wenn erste Anforderung, sonst mahnung_nicht_umkehrbar."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/bandKontext.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Relais Schirm→Bande: Map view|regel → Resolver (Fakt → Klick-Eingaben); bandKontextSetzen (gibt Entferner zurück), bandKontextHolen (Fehler = null, Aktion bleibt Klick), Abonnenten und Stand, _bandKontextLeeren für Bänke — pur, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/befundKnoepfe1214.jsx": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     79,
+     "hotfix:abdeckung_1214: CSS der Knopf-Kacheln; ZahlKnopf (Kachel als Knopf: Liste aufklappen oder z.los() = Navigation), ZahlenKnoepfe (eine Liste offen), GrundKnoepfe (Funktionsknöpfe 'n × Funktion' öffnen die Woche) — nur Darstellung/Navigation."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js": {
+   "lignes": 138,
+   "tranches": [
+    [
+     1,
+     83,
+     "Kopf Bestätigung Risiko (pure Logik); RISIKO_WOCHEN 8, SPAET_H 24, NAH_H 72; wochenEnde; antwortGewohnheit aus state:conf2 und state:wa (Antworten, abgelehnt, unsicher, spät); schichtBeginn — keine Gesundheitsdaten, kein Schreiben."
+    ],
+    [
+     84,
+     138,
+     "zeileRisiko: Punkte für abgelehnt (+3), Frist abgelaufen (+2), Schicht <3 Tage ohne Zusage (+2), Ablehnungsquote ≥25 % (+2), spät (+1), unsicher (+1), ≥2 Erinnerungen (+1) → hoch/mittel/niedrig; risikoBild sortiert, 'hält nicht'-Liste; risikoReihe — Information Stufe 1, nichts gesendet."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/diagnoseZwilling.js": {
+   "lignes": 66,
+   "tranches": [
+    [
+     1,
+     66,
+     "diagnoseBefund (Gesundheit des Zwillings): Fehler der letzten 24 h gruppiert, nicht frische Messungen (Auto-Prüfung, Serverspeicher, Echtzeitkanal nicht SUBSCRIBED), Vorhersage gegen Ist nur wenn Wochen verglichen; aktion null — reine Information."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/dispoNachStunden.js": {
+   "lignes": 71,
+   "tranches": [
+    [
+     1,
+     71,
+     "Schalter concept:dispo_nach_stunden_1214; Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); einsaetzeJePerson (14 Tage), anfrageStunden, dispoBaender sortiert Anfragen je Band nach Stunden im Plan (nachEffektSortieren), Texte — reine Sortierung, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/erinnerungZeitpunkt.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "erinnerungsPlan: je Person mit offener/pendeln/geändert Schicht Erinnerungszeitpunkt — langsam (≥50 % Antworten >24 h) jetzt, sonst VORLAUF_H 48 h vor erster offener Schicht (Standard ohne Gewohnheit); sortiert — berechnet nur, sendet nichts."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js": {
+   "lignes": 54,
+   "tranches": [
+    [
+     1,
+     54,
+     "Server-API Ersatz nach Wirkung (Migration q6_ersatz_motor): ersatzNachWirkung = RPC zwilling_ersatz_optionen(p_tag,p_block,p_tagnr,p_pi), ersatzFuerAusfall = RPC zwilling_ersatz_fuer_fakt; Refus 42501 nur Büro, 55000 aus, 22023; ersatzZeilen ohne Abwesenheitsmotiv — Lesen, drei Vorschläge (Stufe 2), kein Einsetzen."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/faehigkeiten.js": {
+   "lignes": 229,
+   "tranches": [
+    [
+     1,
+     46,
+     "Kopf Zwölf Fähigkeiten je Schirm (pure Matrix aus Bande, Impakt-Vorschau, Verhalten des Kapitels 6); FAEHIGKEITEN 1–12 (9 Handeln 'nach der gewährten Autonomiestufe', 11 Lernen Schwellen korrigieren), FAEHIGKEIT_IDS, QUELLE-Pfade."
+    ],
+    [
+     47,
+     112,
+     "VERHALTEN_FAEHIGKEITEN: je Verhalten (bestaetigung_risiko … aushang_vor_schicht) die belegten Fähigkeiten mit Begründung; mehrfach ausdrücklich 'keine selbstständige Ausführung'/'erst auf Klick (keine Autonomiestufe)' (verlauf_rueckgaengig, nachricht_aufgabe, tagesbericht, datencenter) — kein Verhalten belegt Handeln oder Lernen."
+    ],
+    [
+     113,
+     168,
+     "ZUSATZ_JE_VIEW (unbest: abwesenheit_ersatz, aushang_vor_schicht mit Host-Beweisen), IMPAKT_JE_VIEW (plan_senden, bestaetigung, tausch), Texte OHNE_BAND, HANDELN_GEPLANT (führt nichts nach Autonomiestufe aus), ANTWORTEN halb — Konstanten der Matrix."
+    ],
+    [
+     169,
+     229,
+     "verhaltenDerAnsicht, bandBelege (Lohnschutz: Bande ohne Person/Betrag, ohne erstes Ereignis, ohne Faden; Lernen nur Impakt-Lektion, 'Schwellen korrigiert sie nicht'); faehigkeitenDerAnsicht: Handeln nur wo bandHandelnViews (ab Stufe 3 der Katalogzeile), sonst geplant; faehigkeitenJeAnsicht, faehigkeitenSummen — Dokumentationsrechnung, kein Schreiben."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     81,
+     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2)."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js": {
+   "lignes": 201,
+   "tranches": [
+    [
+     1,
+     51,
+     "Kopf Fuhrpark Eingänge/Fahrten/Kosten (pure); planFahrten ordnet Einsätze dem Fahrzeug des Tages zu (fahrzeugFuerMitarbeiterAm oder Spiegel); fahrzeugTage; tageIn."
+    ],
+    [
+     52,
+     98,
+     "fzKostenBefund: Kfz-Kosten und Ereignisse 12 Monate je Fahrzeug, Satz je Einsatztag × geplante Tage 8 Wochen (PROGNOSE_TAGE); auffällig teuer (>2× Median), kostet ohne Einsatzplan — Anzeige, Beträge in Euro nur Fahrzeugkosten."
+    ],
+    [
+     99,
+     146,
+     "fzFahrtenBefund: genehmigte Kraftstoff-Anfragen mit Fahrzeug der letzten 4 Wochen gegen Schicht im Plan (ohne Schicht, ohne Auto, anderes Fahrzeug), nur-im-Plan-Fahrten gezählt — Abgleich, kein Schreiben."
+    ],
+    [
+     147,
+     201,
+     "fzPostfachBefund: geplante Fahrzeuge ohne Fahrzeugschein/Versicherung im Postfach (rot), Rechnung ohne Kfz-Kosten in 14 Tagen (orange), neue Eingänge 7 Tage — Hinweise ('Erfassen unter Kfz-Kosten'), keine Erfassung durch den Zwilling."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js": {
+   "lignes": 132,
+   "tranches": [
+    [
+     1,
+     52,
+     "Kopf Fuhrpark (Fahrzeug aus Plan, TÜV/Führerschein gegen künftige Schichten, Schaden macht Fahrzeug unverfügbar; pure); FZ_MOTIVE mit schaden/versicherung; montageAb 8 Wochen; offeneSchaeden (Panne/Unfall nicht erledigt); versicherungBis."
+    ],
+    [
+     53,
+     86,
+     "fuhrparkLage: fahrzeugBedarf (planBedarf) über 8 Wochen, Fahrzeug mit offenem Schaden als werkstatt behandelt, Motive schaden/versicherung ergänzt, je Tag ein freies Fahrzeug nur einmal vorgeschlagen — Rechnung, kein Schreiben."
+    ],
+    [
+     87,
+     132,
+     "fuhrparkBefund: Sicht je View (Führerschein, TÜV, Versicherung, Schaden), Zeilen mit Grund und Vorschlag; Aktion 'Vorschlag übernehmen' ruft uebernehmen(erst, vorschlag) = zuordnenPeriode des Hosts, gesperrt bei Nur-Lese (darf) — Stufe 3 fest per Klick; fuhrparkBefund1215 Hotfix-Hülle."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js": {
+   "lignes": 108,
+   "tranches": [
+    [
+     1,
+     77,
+     "Kopf Gedächtnis (Verlauf und Speicher; pure, kein Schreiben); objektText; verlaufBefund: Einträge ohne Urheber (rot), Löschungen mit Hinweis Papierkorb, Spuren ≥3 Einträge je Objekt; Aktion 'Längste Spur nachspielen' setzt nur den Suchfilter des Schirms."
+    ],
+    [
+     78,
+     108,
+     "speicherBefund: LN-Dateien je Woche nicht freigegeben, ungeprüfte warnen ('Freigeben löscht den Beleg vor der Prüfung, endgültig'), aktion null — Information, Freigabe bleibt Geste des Schirms."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/verhalten/geldZwilling.js": {
+   "lignes": 278,
+   "tranches": [
+    [
+     1,
+     46,
+     "Kopf Geld/Controlling (pure, keine Schreibung, kein Lohnbetrag: Kategorie lohn|gehalt|paie ausgeschlossen); PROGNOSE_TAGE 56, LOHN-Muster (Schutz), eur0, einsatzTage gemessen/geplant je Baustelle."
+    ],
+    [
+     47,
+     109,
+     "zuordnungBefund: offene Kosten-Zuordnungsvorschläge (status vorschlag, ohne Lohn) mit Ziel-Baustelle oder Umlage, ohne Baustelle rot, alt >14 Tage orange — 'Entschieden wird in der Liste unten' (kein Zwillingsgeste); postenAusHerkunft und postenAusVerwaltung ohne Lohn und Schätzung."
+    ],
+    [
+     110,
+     163,
+     "kostenBefund: Kosten je Baustelle gemessen und Prognose (Satz je Einsatztag × geplante Tage), auffällig >2× Median oder Kosten ohne geplanten Tag — Anzeige."
+    ],
+    [
+     164,
+     219,
+     "kostenBis; wirtschaftBefund: Erlös/Kosten je Einsatztag, Prognose Gewinn und Marge 8 Wochen, Minus rot, Lohn nicht hinterlegt als info, ohneLohn-Hinweis für Profile ohne Lohnsicht; wirtschaftBefund1215-Hülle — Anzeige."
+    ],
+    [
+     220,
+     278,
+     "defizitUrsache (Erlös je Tag <80 % des Schnitts oder Kostenposten >5 Pkt. über Schnitt, sonst Einsatz); defizitBefund: Baustellen im Minus mit Ursache, ohne Erlös, ohne Lohn — Anzeige, kein Schreiben."
+    ]
+   ]
+  }
+ }
+}
