@@ -9,7 +9,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { schalterLeserSetzen } from "../../schalterKarte.js";
 import { netzBauen, netzPruefen, simuliereSignal, ausfallWirkung, ausfuehrendeKette } from "../ablaufNetz.js";
-import { jumeauNetzErgaenzen, istProfilTraeger, JUMEAU_SCHALTER, nrMax, NR_MAX_ALT, NR_MAX_NEU } from "../katalogTor.js";
+import { jumeauNetzErgaenzen, istProfilTraeger, JUMEAU_SCHALTER, nrMax, NR_MAX_ALT, NR_MAX_NEU, jumeauVerlauf } from "../katalogTor.js";
 import { katalogVerknuepfungen } from "../katalog.js";
 
 const GEN = JSON.parse(readFileSync(new URL("../katalogModelle.gen.json", import.meta.url), "utf8"));
@@ -143,6 +143,13 @@ describe("⑭ lot 5 · Was wäre / Regler : ancien id ⇒ même résultat AN et 
     karte(AUS); const a = rejoue(verlaufBasis(VERLAUF, null), { werte: VERLAUF.einstellungen.werte, stufen: VERLAUF.stufen }, o);
     karte(AN_SIG); const b = rejoue(verlaufBasis(VERLAUF, null), { werte: VERLAUF.einstellungen.werte, stufen: VERLAUF.stufen }, o);
     expect(JSON.stringify(b)).toBe(JSON.stringify(a));
+  });
+  it("le Verlauf du moteur : AUS le même objet ; AN nr_max pour les seuls Abläufe du catalogue (un Verlauf d'anciens ids : le même objet)", () => {
+    expect(jumeauVerlauf(VERLAUF, AUS)).toBe(VERLAUF);
+    expect(jumeauVerlauf(VERLAUF, AN)).toBe(VERLAUF);
+    const v = { ...VERLAUF, ablaeufe: [...VERLAUF.ablaeufe, { id: LANG.id, schritte: langModell.schritte }] };
+    expect(jumeauVerlauf(v, AUS)).toBe(v);
+    expect(jumeauVerlauf(v, AN).nr_max).toEqual({ [LANG.id]: NR_MAX_NEU });
   });
   it("traegerUrteil, Schritt steuern (ordnung), Eskalation : chaque ancien Ablauf, nr 0–10, identiques", () => {
     const modelle = GEN.modelle.map((m) => ({ ...m, name: m.id }));

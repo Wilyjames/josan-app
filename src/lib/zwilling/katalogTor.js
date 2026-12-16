@@ -212,3 +212,13 @@ export function nrMax(ablaufId, an = schalterAn) {
     return ein && NEU_NACH_ID.has(txt(ablaufId)) ? NR_MAX_NEU : NR_MAX_ALT;
   } catch { return NR_MAX_ALT; }
 }
+/** Le Verlauf du moteur (netz_zwilling_verlauf) pour le jumeau : AUS → le même objet ; AN → `nr_max` (ablauf → NR_MAX_NEU) pour
+ *  chaque Ablauf du catalogue tiré du code présent dans `ablaeufe` (reglerSimulation lit cette borne, sans import). */
+export function jumeauVerlauf(verlauf, an = schalterAn) {
+  try {
+    if (!jumeauAn(an) || !verlauf || typeof verlauf !== "object" || !Array.isArray(verlauf.ablaeufe)) return verlauf;
+    const ids = verlauf.ablaeufe.map((a) => txt(a && a.id)).filter((id) => NEU_NACH_ID.has(id));
+    if (!ids.length) return verlauf;
+    return { ...verlauf, nr_max: { ...(verlauf.nr_max && typeof verlauf.nr_max === "object" ? verlauf.nr_max : {}), ...Object.fromEntries(ids.map((id) => [id, NR_MAX_NEU])) } };
+  } catch { return verlauf; }
+}

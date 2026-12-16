@@ -24,3 +24,17 @@ session SIGNALE). Rien n'est recopié : les deux fichiers restent ceux de leurs 
 
 **Ce que la clé ne fait PAS** : aucune lecture de plus (fichiers statiques), aucune écriture au serveur depuis le client,
 aucun pas de paie joué ni lu (titres seuls), `jedes` distribué à personne.
+
+**ADAPT-JUMEAU-2 (16.12) : ce que la clé fait en plus (client)** (rapport : `docs/adapt-jumeau-1216/RAPPORT-2.md`).
+- **Das Netz** (`ablaufNetz.js · netzBauen` → `katalogTor.jumeauNetzErgaenzen`) : les Abläufe du catalogue entrent dans le
+  réseau. Le porteur est « profil:<profil> ». La paie n'y entre jamais. Avec la clé SIGNALE en plus : les règles et les liens
+  « startet » des nouveaux signaux. Le noyau `netzBasis.js` et le moteur serveur `verdrahtungKern.js` restent ceux d'hier.
+- **Was wäre / Regler** : la borne d'un pas reste 8 pour un ancien id. Pour un Ablauf du catalogue, elle passe à 40.
+  Lecteurs : `katalogTor.nrMax` (traegerUrteil, schrittSteuerung, eskalationKette) et `verlauf.nr_max` (reglerSimulation, via `jumeauVerlauf`).
+- **App Mitarbeiter** (tiroir « Mein Zwilling », d'hier et Premium) : « In der App erledigst du » montre les pas « mitarbeiter »
+  du catalogue ; « Darüber wirst du benachrichtigt » apparaît sous la clé SIGNALE aussi. Le catalogue n'est chargé qu'à la demande, clé AN.
+
+**Côté serveur** : migrations écrites, NON appliquées. `20261216400000` (catalogue + lecteurs `jumeau_*`, générée par
+`node scripts/adapt-jumeau-1216/katalog-sql.mjs`), `20261216400100` (borne nr), `20261216400200` (`zwilling_meine_ablaeufe`).
+Clé AUS : `jumeau_nr_max` = 8, `jumeau_katalog_profile` = null, donc chaque fonction répond comme hier.
+**Retour serveur** : `supabase/rollback/20261216400200…`, puis `…400100…`, puis `…400000…_inverse.sql`, dans cet ordre.
