@@ -33,10 +33,10 @@ export function nutzenMessen({ referenz = null, dossiers = null, prognoseFaelle 
   const ref = referenz && Number.isInteger(referenz.von) && Number.isInteger(referenz.bis) && String(referenz.beschrieben || "").trim() ? referenz : null;
   const out = INDIKATOREN.map((i) => ({ key: i.key, titel: i.titel, rechnung: i.rechnung, stand: NICHT, wert: NICHT, fehlt: i.fehlt ? [i.fehlt] : [], text: `${i.titel}: ${NICHT}` }));
   const setze = (key, stand, wert, fehlt, text) => Object.assign(out.find((x) => x.key === key), { stand, wert, fehlt, text });
-  if (Array.isArray(dossiers)) {
+  if (Array.isArray(dossiers) && dossiers.length) {   // aucun dossier lu = rien mesuré, jamais « teilweise » avec 0
     const n = nachfassZaehlen(dossiers);
     setze("erinnerungen", "teilweise", { versuche: n.versuche, belegt: n.belegt, mitAntwort: n.mitAntwort, faelle: n.dossiers }, ["Antwort innerhalb der Frist", "Fälle schon gelöst bei der Erinnerung"], n.text);
-  } else out.find((x) => x.key === "erinnerungen").fehlt = ["Dossiers nicht gelesen"];
+  } else out.find((x) => x.key === "erinnerungen").fehlt = [Array.isArray(dossiers) ? "Keine Dossiers im Zeitraum" : "Dossiers nicht gelesen"];
   if (Array.isArray(prognoseFaelle)) {
     const f = fehlerMasse(prognoseFaelle);
     setze("prognosen", f.auswertbar ? "gemessen" : NICHT, f.auswertbar ? { mae: f.mae, bias: f.bias, auswertbar: f.auswertbar, ausgegeben: f.ausgegeben } : NICHT, f.auswertbar ? [] : ["Keine reife Prognose mit Ist-Wert"], f.text);

@@ -30,7 +30,7 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 /** L'intention : « üben »/« simulieren »/« was wäre wenn » → uebung ; « mach »/« führe aus »/« schick »/« trag ein » → anwendung ; sinon frage. */
 export function absichtErkennen(text) {
   const t = txt(text).toLowerCase();
-  if (/\b(üben|übung|simulier\w*|was wäre wenn|probier\w* .*kopie|auf einer kopie)\b/.test(t)) return "uebung";
+  if (/(^|[^a-zäöüß])(üben|übung|simulier\w*|was wäre wenn|probier\w* .*kopie|auf einer kopie)/.test(t)) return "uebung";   // pas de \b : il ignore ü
   if (/^(bitte\s+)?(mach|führ\w*|schick\w*|sende|trag\w*|buch\w*|lös\w*|setz\w*)\b|\b(jetzt ausführen|ausführen|eintragen|abschicken)\b/.test(t)) return "anwendung";
   return "frage";
 }
@@ -85,7 +85,7 @@ export function nachEntscheidungAntworten({ dossier, beobachtungen = [], ziel = 
   return {
     beweis: b,
     rahmen: antwortRahmen({ datum: jetzt, umfang: dossier && dossier.id ? `Dossier ${dossier.id}` : "", quelle: "Dossier-Operationen (v2/dossier)", rechnung: "Belegstufen 15.1",
-      fehlendeDaten: b.gruende.map((g) => g.text), aktion: offen ? { text: `${offen} offene ${offen === 1 ? "Schritt" : "Schritte"} ansehen` } : null }),
+      fehlendeDaten: b.gruende.map((g) => g.text), aktion: offen ? { text: (offen === 1 ? "1 offener Schritt ansehen" : `${offen} offene Schritte ansehen`) } : null }),
     text: `${b.text}${offen ? ` · ${offen} offen` : ""}`,
   };
 }

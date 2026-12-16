@@ -137,7 +137,7 @@ describe("§15.3 · Josan-Assistent, logique seulement", () => {
   it("trois intentions distinctes", () => {
     expect(absichtErkennen("Warum sinken die Bestätigungen?")).toBe("frage");
     expect(absichtErkennen("Was wäre wenn der Fahrer fehlt?")).toBe("uebung");
-    expect(absichtErkennen("Schick die Erinnerung jetzt")).toBe("anwendung");
+    expect(absichtErkennen("Schick die Erinnerung jetzt")).toBe("anwendung"); expect(absichtErkennen("Üben wir das mal")).toBe("uebung"); expect(absichtErkennen("Eine Übung bitte")).toBe("uebung");
   });
   it("les six types du tableau §15.3", () => {
     expect(FRAGETYPEN).toHaveLength(6);
@@ -173,7 +173,7 @@ describe("§15.3 · Josan-Assistent, logique seulement", () => {
     d = TA.operationPlanen(d, { schritt: "erinnern:1", modul: "planung", geste: "autopilot:plan_1214" }).dossier;
     const a = nachEntscheidungAntworten({ dossier: d, jetzt: T("2026-12-16T10:00:00Z") });
     expect(a.beweis.zugeschriebenMinuten).toBeNull();
-    expect(a.rahmen.aktion).toEqual({ text: "1 offene Schritt ansehen", geste: null });
+    expect(a.rahmen.aktion).toEqual({ text: "1 offener Schritt ansehen", geste: null });
     expect(a.text).toBe("ohne belegte Ausführung · kein Gewinn zugeschrieben · 1 offen");
   });
 });
@@ -194,7 +194,7 @@ describe("§18.6 · mesurer l'intérêt pour Josan", () => {
     expect(i.wirtschaft.wert).toMatchObject({ entscheidungen: 4, abgeglichen: 1, abweichung: -300 });
     expect(i.wirtschaft.fehlt).toContain("Lohnbereich nicht gelesen");
     expect(i.prognosen).toMatchObject({ stand: "gemessen", wert: { mae: 4, bias: 4, auswertbar: 1, ausgegeben: 2 } });
-    expect(i.erinnerungen.stand).toBe("teilweise");
+    expect(i.erinnerungen).toMatchObject({ stand: "nicht gemessen", fehlt: ["Keine Dossiers im Zeitraum"] });   // dossiers: [] → jamais « teilweise » avec 0
     expect(i.planstabilitaet.wert).toBe("nicht gemessen");
   });
 });
