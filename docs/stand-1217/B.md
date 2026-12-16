@@ -64,3 +64,26 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - le banc D1 montre alors que **la lecture de D1 n'est pas intégrale sur le code actuel** : 82 fichiers absents (11 261 lignes : abwesenheit, bestaetigung, durchfuehrung, ma-*), `App.jsx` 3050–3131 et 6746–14248 sautés, et 2 défauts de données déjà relevés en B1 ;
   - ce n'est pas un lot de B : signalé à la coordination ;
   - le catalogue reprend D1 tel qu'il a été livré.
+
+## B4 — Spécification VERNETZUNG (`docs/ablaeufe-1217/VERNETZUNG.md`)
+
+- **Document** `VERNETZUNG.md`. La répartition élément par élément est **générée** par `vernetzung-bauen.mjs` :
+  - `VERNETZUNG-ZUORDNUNG.json` : chaque élément avec son motif et son lot ;
+  - `VERNETZUNG-LOSE.md` : la table chiffrée des lots.
+- **Couverture** :
+  - ① un lecteur unique `stufeFuer`, avec son jumeau SQL `vernetzung_stufe`, qui remplace les 4 endroits (V1, puis V2 pour brancher les quatre lecteurs) ;
+  - ② héritage le long des chaînes, plus un Regler « Kette » (V4) ;
+  - ③ **388 Schutz → Regler** (V3) : 247 plafonds, avec pour défaut la valeur d'aujourd'hui (0 : 101, 1 : 84, 2 : 14, 3 : 39, 4 : 8, 5 : 1), et 141 limites techniques affichées ;
+  - ④ **2 245 Regler ohne Wirkung** (1 712 relevés et 533 implicites, issus de D1/D3) : exécuteurs communs P1–P4 (V5), branchement par domaine (V6.*, 29 lots), Stufe 5 (V12, 373 éléments) ;
+  - ⑤ **784 trous**, dont 21 de détection : E1 signal de fin → événement 356, E2 tic serveur 125, E3 cloche 157, E4 fin de chaîne à confirmer 146 (V7 et V8.*, 19 lots) ;
+  - ⑥ bancs par niveau 1–5 (V9) ;
+  - ⑦ effacement des 14 périmés (V10 : filtre sous clé et migration écrite ; retrait physique seulement après accord de la Chefin).
+- **53 lots**, tous sous une clé AUS `…_1217`, avec leurs dépendances (sans cycle) et leurs chiffres.
+  - Paie en dernier, dans un lot isolé : V11, 44 Regler et 103 trous, déclencheurs seulement.
+  - 3 points de paie restent à la décision de la Chefin : le niveau 4 câblé en dur de la règle AZK, les verrous `service_role` et sans JWT, `offeneFaelleLesen` qui laisse passer quand le magasin est illisible.
+- **Choix notés** :
+  - Netz 3 → niveau 4 « ohne Einspruch » ;
+  - l'identité AUS se mesure sur l'affichage et les écritures, pas sur le bundle ;
+  - un geste sans exécuteur est plafonné à 2, et c'est dit dans le Regler ;
+  - E4 confirme une fin de chaîne au lieu d'inventer une suite.
+- Banc `tests/ablaeufe-1216/vernetzung-banc.test.mjs` : **7/7**. Session : **37/37** en UTC et en Europe/Berlin.
