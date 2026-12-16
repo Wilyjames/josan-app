@@ -61,8 +61,11 @@ const pruef = (b, wo) => { if (b && typeof b === "string" && /:\d+/.test(b) && !
 const basis = JSON.parse(fs.readFileSync(path.join(HIER, "D5-erzeugt.json"), "utf8"));
 const ablaeufe = new Map(); const row = []; const schutz = []; const lohnE = []; const katAlt = []; const schreib = []; const zweifel = [];
 const uniq = (a) => [...new Set(a.filter(Boolean))];
+const KORR = da("korrekturen.json") ? lesen("korrekturen.json").belege : {};
+const korrRe = Object.keys(KORR).length ? new RegExp(Object.keys(KORR).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?!\\d)").join("|"), "g") : null;
+const korrigieren = (o) => JSON.parse(JSON.stringify(o), (k, v) => (typeof v === "string" && korrRe ? v.replace(korrRe, (m) => KORR[m]) : v));
 for (const n of lotsGelesen) {
-  const b = lesen(`lot-${n}.befunde.json`);
+  const b = korrigieren(lesen(`lot-${n}.befunde.json`));
   for (const a of b.ablaeufe || []) {
     a.lot = uniq([...(a.lot || []), Number(n)]);
     const alt = ablaeufe.get(a.id);
@@ -98,6 +101,38 @@ function gesteDazu(id, s, quelle) {
 for (const s of schreib) gesteDazu(s.id, { ...s, titel_de: s.titel_de || s.id }, `Lot ${s.lot}`);
 
 // ---------- Abläufe ----------
+// ---------- enchaînement entre lots (d5bis/verkettung.json, prouvé par le code) ----------
+const verk = da("verkettung.json") ? lesen("verkettung.json") : { links: [], soll: [], duplikate: [], anschluss: [] };
+const fusion = new Map();
+for (const d of verk.duplikate || []) {
+  const a = ablaeufe.get(d.behalten); const b = ablaeufe.get(d.fusionner_in);
+  if (!a || !b || a === b) continue;
+  const g = new Set(a.schritte.map((s) => s.geste));
+  for (const s of b.schritte || []) if (!g.has(s.geste)) a.schritte.push(s);
+  a.schritte.forEach((s, i) => { s.nr = i + 1; });
+  a.weiter = uniq([...(a.weiter || []), ...(b.weiter || [])]);
+  a.weiter_soll = [...(a.weiter_soll || []), ...(b.weiter_soll || [])];
+  a.katalog_alt = uniq([...(a.katalog_alt || []), ...(b.katalog_alt || [])]);
+  a.lot = uniq([...a.lot, ...b.lot]);
+  a.fusioniert = uniq([...(a.fusioniert || []), b.id]);
+  fusion.set(b.id, a.id); ablaeufe.delete(b.id);
+}
+const umleiten = (id) => fusion.get(id) || id;
+const linkBeleg = new Map();
+for (const l of verk.links || []) {
+  const von = ablaeufe.get(umleiten(l.von)); const nach = umleiten(l.nach);
+  if (!von || !ablaeufe.has(nach) || von.id === nach) continue;
+  von.weiter = uniq([...(von.weiter || []), nach]);
+  linkBeleg.set(`${von.id}>${nach}`, { schreibt: l.schreibt, liest: l.liest, signal: l.signal });
+  pruef(l.schreibt, `link ${von.id}>${nach}`); pruef(l.liest, `link ${von.id}>${nach}`);
+}
+for (const x of verk.soll || []) { const a = ablaeufe.get(umleiten(x.von)); if (a) a.weiter_soll = [...(a.weiter_soll || []), { nach: umleiten(x.nach), anschluss_de: x.anschluss_de }]; }
+const anschlussVon = new Map((verk.anschluss || []).map((x) => [umleiten(x.ablauf), x.anschluss_de]));
+for (const a of ablaeufe.values()) {
+  a.weiter = uniq((a.weiter || []).map(umleiten)).filter((w) => w !== a.id);
+  const seen = new Set();
+  a.weiter_soll = (a.weiter_soll || []).map((x) => ({ ...x, nach: umleiten(x.nach) })).filter((x) => { const k = `${x.nach}|${x.anschluss_de}`; if (seen.has(k)) return false; seen.add(k); return true; });
+}
 const ids = new Set(ablaeufe.keys());
 const eingehend = new Map();
 for (const a of ablaeufe.values()) for (const w of a.weiter || []) if (ids.has(w)) eingehend.set(w, [...(eingehend.get(w) || []), a.id]);
@@ -115,14 +150,14 @@ const liste = [...ablaeufe.values()].sort((x, y) => x.id.localeCompare(y.id)).ma
   const weiterOffen = (a.weiter || []).filter((w) => !ids.has(w));
   const von = eingehend.get(a.id) || [];
   if (!weiter.length && !weiterOffen.length && !von.length) isoliert.push({ ablauf: a.id, titel_de: a.titel_de,
-    anschluss_de: (a.weiter_soll || []).map((x) => `${x.nach}: ${x.anschluss_de}`).join(" ; ") || "kein Anschluss im Code: Endsignal als Ereignis eines Folge-Ablaufs registrieren" });
+    anschluss_de: anschlussVon.get(a.id) || (a.weiter_soll || []).map((x) => `${x.nach}: ${x.anschluss_de}`).join(" ; ") || "kein Anschluss im Code: Endsignal als Ereignis eines Folge-Ablaufs registrieren" });
   return {
     id: a.id, titre_de: a.titel_de, lot: a.lot,
     ereignis: a.ereignis, erkennung: a.erkennung, signal: a.signal, endSignal: a.endSignal,
     schritte: (a.schritte || []).map((s, i) => ({ geste: s.geste, ...profilNorm(s.profil), ecran: s.schirm || null,
       nr: i + 1, titel_de: s.titel_de, beleg: s.beleg, schreibt: s.schreibt, auch: s.auch || [], rechtZeile: s.rechtZeile,
       stufen: s.stufen, ausfuehrung: s.ausfuehrung, regler: s.regler, schutz: s.schutz || null })),
-    weiter, ...(weiterOffen.length ? { weiterOffen } : {}), weiter_soll: a.weiter_soll || [], von,
+    weiter, weiter_beleg: weiter.map((w) => linkBeleg.get(`${a.id}>${w}`) || { im_lot: true }), ...(weiterOffen.length ? { weiterOffen } : {}), ...(a.fusioniert ? { fusioniert: a.fusioniert } : {}), weiter_soll: a.weiter_soll || [], von,
     verkettung_stufe: a.verkettung_stufe, katalog_alt: a.katalog_alt || [],
   };
 });
@@ -133,7 +168,7 @@ const urteil = new Map();
 const rang = { ersetzt: 3, identisch: 2, veraltet: 1 };
 for (const k of katAlt) { if (!modelle.includes(k.id)) continue; const alt = urteil.get(k.id); if (!alt || (rang[k.urteil] || 0) > (rang[alt.urteil] || 0)) urteil.set(k.id, { ...k, belege: uniq([...(alt?.belege || []), k.beleg]) }); else alt.belege = uniq([...(alt.belege || []), k.beleg]); }
 for (const a of liste) for (const id of a.katalog_alt) if (modelle.includes(id) && !urteil.has(id)) urteil.set(id, { id, urteil: "ersetzt", durch: a.id, belege: [a.ereignis?.beleg].filter(Boolean) });
-const katalogAlt = modelle.filter((id) => urteil.has(id)).map((id) => urteil.get(id));
+const katalogAlt = modelle.filter((id) => urteil.has(id)).map((id) => { const u = urteil.get(id); return { ...u, durch: umleiten(u.durch), urteile_der_lots: katAlt.filter((k) => k.id === id).map((k) => `Lot ${k.lot}: ${k.urteil}${k.durch ? ` → ${umleiten(k.durch)}` : ""}`) }; });
 const nichtBeruehrt = modelle.filter((id) => !urteil.has(id));
 
 const zaehl = (k) => liste.flatMap((a) => a.schritte).reduce((m, s) => ((m[s[k]] = (m[s[k]] || 0) + 1), m), {});
