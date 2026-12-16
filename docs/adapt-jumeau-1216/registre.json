@@ -126,7 +126,7 @@
     [
      1,
      62,
-     "relu après pose-1216-b (PLANSPIEL-KORREKTUR) : en-tête, la kette passe désormais par leitstandRechnen (modèle du Leitstand, audit 1 B2) ; imports V2 profilVerteilungV2.json et V2_1216 (porte propre au Planspiel, concept:ablaeufe_v2_1216), KATALOG_KETTEN, WO_PROFIL, signalPlan SIGNALE"
+     "relu après pose-1216-b (PLANSPIEL-KORREKTUR) : en-tête, la kette passe désormais par leitstandRechnen (modèle du Leitstand, audit 1 B2) ; imports V2 profilVerteilungV2.json et V2_1216 (porte propre au Planspiel, concept:ablaeufe_v2_1216), KATALOG_KETTEN, WO_PROFIL, signalPlan SIGNALE — relu après pose-1216-b (356c29b22c) ; ADAPT : import de signalPlanFuer (katalogTor) à la place de signaleV2An/planspielPlan, même ligne 62"
     ],
     [
      63,
@@ -136,7 +136,7 @@
     [
      115,
      155,
-     "quellenFuer : KAT = V2_1216 si concept:ablaeufe_v2_1216 sinon V2 ; signalPlan = planspielPlan() sous concept:signale_v2_1216, sinon encore V2_1216.signale (clé inexistante : plan vide) ; regelkreis reçoit ketteKw et selbstJetzt ; fiche, laeuft, geschichten lisent KAT — porte du Planspiel, distincte de katalogTor (non touchée par ADAPT)"
+     "quellenFuer : KAT = V2_1216 si concept:ablaeufe_v2_1216 sinon V2 ; signalPlan = planspielPlan() sous concept:signale_v2_1216, ADAPT : signale = ...signalPlanFuer(karte) — plan SIGNALE sous concept:signale_v2_1216, sinon aucune clé (plan d hier), plus jamais undefined ; regelkreis reçoit ketteKw et selbstJetzt ; fiche, laeuft, geschichten lisent KAT — porte du Planspiel, distincte de katalogTor (non touchée par ADAPT)"
     ]
    ]
   },
@@ -726,7 +726,7 @@
    ]
   },
   "src/lib/zwilling/katalogTor.js": {
-   "lignes": 137,
+   "lignes": 148,
    "tranches": [
     [
      1,
@@ -735,8 +735,8 @@
     ],
     [
      35,
-     137,
-     "katalogFuer rend V2 (même objet) AUS, V2_1216 AN ; katalogTabelle normalise les deux formats (teile v2-1207, un profil + auch v2-1216, jedes/lohn non distribués, nicht_anwendbar), cache WeakMap, ueberFunktion à la forme d hier pour v2 ; kontoProfile drole+droles ; signaleFuer null AUS ; renvoi en commentaire vers entsprechung1216.gen.json (pas d import, aucun asset de plus) — ADAPT : lot 3 : jumeauKatalogSchritte — étapes d un Ablauf du nouveau catalogue (pas de paie de nicht_anwendbar fusionnés, garde-fou paie, aktion vorbereiten, endSignal), [] AUS ou id inconnu"
+     148,
+     "katalogFuer rend V2 (même objet) AUS, V2_1216 AN ; katalogTabelle normalise les deux formats (teile v2-1207, un profil + auch v2-1216, jedes/lohn non distribués, nicht_anwendbar), cache WeakMap, ueberFunktion à la forme d hier pour v2 ; kontoProfile drole+droles ; signaleFuer null AUS ; renvoi en commentaire vers entsprechung1216.gen.json (pas d import, aucun asset de plus) — ADAPT : lot 3 : jumeauKatalogSchritte — étapes d un Ablauf du nouveau catalogue (pas de paie de nicht_anwendbar fusionnés, garde-fou paie, aktion vorbereiten, endSignal), [] AUS ou id inconnu — ADAPT : signalPlanFuer(karte) pour le Planspiel : { signalPlan: planspielPlan() } sous concept:signale_v2_1216, sinon {}"
     ]
    ]
   },

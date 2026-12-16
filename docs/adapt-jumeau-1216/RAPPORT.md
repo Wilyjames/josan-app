@@ -53,6 +53,11 @@ LECTURE INTÉGRALE PROUVÉE
   schrittSteuerung) verts dans les deux fuseaux.
 - Laissé tel quel (le serveur le reflète, à changer côté serveur d'abord) : la borne `nr ≤ 8` de `traegerUrteil` et de `reglerSimulation`.
 
+## Correctif Planspiel — source des signaux (constat PLANSPIEL-INHALT)
+- `quellenLeser.js:129` : `concept:ablaeufe_v2_1216` AN + `concept:signale_v2_1216` AUS donnait `signalPlan: undefined` (le catalogue tiré du code n'a pas de `signale`).
+  Désormais `...signalPlanFuer(karte)` (porte `katalogTor.js`) : plan SIGNALE (`planspielPlan`) sous la clé SIGNALE, sinon aucune clé → le lecteur garde le plan d'hier.
+  Tout AUS : inchangé. Même ligne, aucune ligne ajoutée. Banc ⑧ ; bancs Planspiel/SIGNALE/quellenFuer verts (273 + 146 tests, deux fuseaux).
+
 ## Choix tranchés
 1. La clé du jumeau seule bascule le catalogue. Les signaux SIGNALE demandent en plus `concept:signale_v2_1216` (clé de SIGNALE) : on ne double pas leur interrupteur.
 2. Un pas `jedes` (droit de tout le bureau) ne va à aucun Mein Zwilling. `auch` (« peut aussi ») n'est pas distribué : seul le profil du Schritt le reçoit.
