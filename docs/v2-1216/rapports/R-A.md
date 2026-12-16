@@ -81,3 +81,84 @@ Contrôles : `messung-schalter-manifest --pruefen` aktuell ; `zwilling-fichen-in
 - Données absentes (aucune migration demandée) : prix de location de véhicule (aucune table), prix de renfort hors `auftrag.fremdPreise`, caractère fractionnable d'un service.
 - Fiche `docs/schalter/concept-v2-l0-1216.md` à créer quand un écran lira la clé.
 - Les hotfix 1215 sont AN en prod et restent les correctifs des écrans actuels ; `hotfix:entlasten_1215` reste aus (décision de la Chefin). Correction d'ADAPTATION §0 faite sur demande de REPRISE.
+
+---
+
+# Vague 2 (16.12.2026) · Lage, chiffres, temps, contrats, glossaire
+
+Socle `reprise/v2-socle-1216` fusionné d'abord (COUVERTURE.md lu). Code : `src/modules/v2/zeit/`, clé **`concept:v2_zeit_1216`** (constante `ZEIT_SCHLUESSEL`), livrée AUS : aucun fichier de l'app n'importe `src/modules/v2` (vérifié par banc).
+
+## ADAPTATION (vague 2)
+
+| Concept | App réelle | On fait |
+|---|---|---|
+| Même verdict dans Lage, Wochenplan et Vergleich (2.1) | Trois calculs séparés : `leitstand/kette.js:294`, `einsatzsteuerung/wochePruefen.js:101`, `leitstand/simulator.js:45` | `lage.gemeinsamerVerdikt` : un calcul, un `kern.verdikt` (id stable) ; la vue ne change que le titre. |
+| 69 h, −53 vs « 6 offen · machbar » (2.2, 2.3) | `hotfix:pruefen_statt_verlust_1215` (AN en prod) pour les mots ; `lib/bedarfsprognose.js` et `wochePruefen.js` pour les deux chiffres | `bestaetigungsLuecke`, `deckungUndMachbarkeit` (les deux lignes + l'explication ; la ligne « gemeinsam » vient de `l0.postenEinmal`). |
+| Gain marginal / combiné (6.3) | Score de pondération `q1Konzept/wirkung.js:41`, pas un recalcul | `zahlen.gewinnMarginal/gewinnKombiniert` sur une fonction de recalcul injectée (moteurs R-B/R-C/T-B). |
+| Indicateurs et dénominateurs (6.4) | Pas commun | `zahlen.kennzahl` + 8 indicateurs ; coûts seulement avec prix existants. |
+| Couleur et échéance (6.5) | Goulot = plus grand écart (`kettePremium/wahrheit.js`) | `fristStand`, `reihenfolge` (règle d'ordre dite). |
+| Rapprocher 2 indicateurs (6.6) | Fenêtres différentes Lage/Ziele (`leitstandPremium/modell.js`) | `angleichen` (base, même périmètre, reliquat). |
+| Heures distinctes par service (6.7) | `hotfix:stunden_einmal_1215` (AN en prod) : tuile seulement | `stundenJeDienst` : commun + chaque service, alertes sans poste à part. |
+| Temps (13) | Rejeu `q2/wocheNachspielen.js:19`, apprentissage `leitstand/lernen.js:40`, Vergleich | `zeitachse.js` : horizons, 4 dates, 6 états de source, prévisions, semaine illisible. |
+| Contrats de données (16.3), recalcul (16.8) | Aucune forme commune ; **aucune migration** | `vertraege.js`, formes en mémoire et validateurs. |
+| Glossaire, arbitrages (19) | — | `glossar.js` ; ADAPTATION §5. |
+
+## Couverture : section → fichier → test
+
+Banc vague 2 : `src/modules/v2/zeit/__tests__/zeit.test.js` (33 tests). Vague 1 : `v2/kern/__tests__/kern.test.js`, `v2/l0/__tests__/sechs-versuche.test.js`, `v2/l0/__tests__/messung.test.js`.
+
+| § | Fichier(s) | Test(s) |
+|---|---|---|
+| 1.1–1.4 | `kern/vertrag.js` (Bedarf = engagement), `kern/verdikt.js` | kern.test « Formen des Vertrags », « Verdikt » |
+| 2.1 | `zeit/lage.js` `frageSchluessel`, `gemeinsamerVerdikt` | zeit.test §2 « 2.1 » |
+| 2.2 | `zeit/lage.js` `bestaetigungsLuecke` | zeit.test §2 « 2.2 / R51 », « anomalie » |
+| 2.3 | `zeit/lage.js` `deckungUndMachbarkeit` | zeit.test §2 « 2.3 » |
+| 2.4 | `zeit/lage.js` `vergleichBericht` | zeit.test §2 « 2.4 / 2.5 » |
+| 2.5 | `zeit/lage.js` `abhaengigeSchluesse` | zeit.test §2 « 2.4 / 2.5 » |
+| 3.1–3.2 | `docs/v2-1216/ADAPTATION.md` | zeit.test « §20 / ADAPTATION : chaque référence fichier:ligne existe » ; sechs-versuche ① |
+| 3.3 (six essais) | `l0/regeln.js`, `l0/verdikte.js` | sechs-versuche a–f (①, ②, ③) |
+| 5.1, 5.4 | `kern/vertrag.js`, `kern/verdikt.js` `stabileId` | kern.test « stabile ID » |
+| 5.2 | `zeit/lage.js` `abhaengigeSchluesse` (remonter à la source de chaque conclusion) | zeit.test §2 « 2.4 / 2.5 » |
+| 5.3 | `zeit/vertraege.js` `pruefeRelation`, `relationGiltAm` | zeit.test §16.3 |
+| 5.5 | `zeit/vertraege.js` `ARBEITSSTAENDE`, `Verdikt.kopie` | zeit.test « 5.5 », kern.test « Regel 1 » |
+| 6.1 | `zeit/zahlen.js` `GLIEDER` | zeit.test §6.1 |
+| 6.2 | `l0/messung.js` `messwert` (art), `quelle` (lecture) | messung.test « Einheiten », « Quellen » |
+| 6.3 | `zeit/zahlen.js` `gewinnMarginal`, `gewinnKombiniert` ; `l0.stundenEinmal` (exposition) | zeit.test §6.3 (tableau 0/0/+16/+4 écarté) |
+| 6.4 | `zeit/zahlen.js` `kennzahl` + 8 indicateurs | zeit.test §6.4 |
+| 6.5 | `zeit/zahlen.js` `fristStand`, `reihenfolge` | zeit.test §6.5 |
+| 6.6 | `zeit/zahlen.js` `angleichen` | zeit.test §6.6 |
+| 6.7 | `zeit/zahlen.js` `stundenJeDienst` | zeit.test §6.7 (tableau 22–2 / 0–6) |
+| 13.1 | `zeit/zeitachse.js` `HORIZONTE`, `horizontVon`, `ausfuehrungsBasis` | zeit.test « 13.1 » |
+| 13.2 | `zeit/zeitachse.js` `fakt`, `wissenAm`, `korrekturenNach` ; `kern/zeit.js` (nuit, changement d'heure) | zeit.test « 13.2 » ; kern.test Berlin (R05) |
+| 13.3 | `zeit/zeitachse.js` `quelleBewerten`, `gesamtFrisch` | zeit.test « 13.3 » |
+| 13.4 | `zeit/zeitachse.js` `prognose`, `fehlerMasse`, `wahrscheinlichkeitErlaubt` | zeit.test « 13.4 » |
+| 13.5 | `zeit/zeitachse.js` `ISTZIELE`, `prognoseGegenIst`, `ersterStart` | zeit.test « 13.5 / R55 » ; messung.test R55 |
+| 13.6 | `zeit/zeitachse.js` `naechsteWoche`, `antwortGilt`, `varianteNeuBerechnen` | zeit.test « 13.6 » |
+| 16.3 | `zeit/vertraege.js` (8 formes + intégrité) | zeit.test §16.3 |
+| 16.8 | `zeit/vertraege.js` `neuBewerten` | zeit.test §16.8 |
+| 19.1 | `zeit/glossar.js` `ARBITRAGE` ; ADAPTATION §5 | zeit.test §19 « unteilbar », « Preise » |
+| 19.2 | `zeit/glossar.js` `GLOSSAR` | zeit.test §19 « chaque terme pointe vers un nom de code qui existe » |
+| 19.3 | premier jalon = agent partagé entre deux sites, ordre inversé, double qualification | sechs-versuche a② R37, R38 (ordre inversé), ③ |
+| 20.x | ADAPTATION, ce rapport | zeit.test « §20 / ADAPTATION » |
+
+## Tests vague 2
+
+| Banc | UTC | Berlin |
+|---|---|---|
+| `src/modules/v2` entier (kern + l0 + zeit) | 90/90 | 90/90 |
+
+Pureté : chaque fichier de `zeit/` suivi transitivement, sans supabase, paquet, réseau ni import de la paie (`lohn*`, `AbwesenheitenView`). AUS : aucun fichier hors `src/modules/v2` n'importe v2.
+
+## Données réelles (lecture seule)
+
+**Non faite : « nicht gelesen ».** La lecture GET des agrégats `zwilling_kette_woche` (montag, glied, stunden, sans nom) en prod a été **refusée par le mode auto de la session** (classée « accès non autorisé »). Je ne l'ai pas contournée. Le lecteur `zeit/lesen/ketteWoche.js` est prêt et testé sur des lignes fictives de même forme. REPRISE peut faire la lecture avec son accès : `reihenAusKetteWoche(lignes)` puis `wochenPaare`, en ne gardant que des agrégats.
+
+## Décisions vague 2
+
+1. La vue ne refait jamais le calcul : `gemeinsamerVerdikt` reçoit le calcul commun ; seul le titre dépend de la vue.
+2. Une variante qui retire des heures fermes à un autre site est écartée, même si son solde est positif.
+3. Rouge (« gefahr ») seulement si l'échéance est dépassée ET que le responsable est connu ; sinon « warnung ».
+4. Une source « teilweise », « veraltet », « widerspruch » ou « nicht erlaubt » vaut « nicht gelesen » pour le Verdikt.
+5. Sans `maxAlter` fixé par son propriétaire, une source ne devient jamais « veraltet » automatiquement.
+6. La cible « Ist » d'une prévision est obligatoire à la sauvegarde ; sans elle, la prévision est refusée.
+7. Contrats 16.3 : formes en mémoire seulement, aucune migration proposée.

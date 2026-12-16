@@ -215,3 +215,22 @@ Lecture des colonnes : **Concept** = ce que demande le chapitre · **App** = ce 
 - `bereit` jamais si une source obligatoire est `nicht gelesen` (`kern/verdikt.js` le refuse en levant une erreur).
 - Textes en allemand, « du », « Std. », « nicht gemessen » / « nicht gelesen », jamais un faux 0.
 - Aucun nom réel, aucun montant inventé, aucune écriture.
+
+## 5. Arbitrages du ch. 19.1, tranchés (R-A, vague 2)
+
+Constantes dans `src/modules/v2/zeit/glossar.js` (`ARBITRAGE`), appliquées par le code V2 et testées (`zeit/__tests__/zeit.test.js`, §19).
+
+| Question (19.1) | Décision V2 | Où le code l'applique |
+|---|---|---|
+| Quelle source établit une commande ferme ? | Référence client ou besoin explicitement confirmé ; une quantité déduite du plan porte « Basis Plan » | `zeit/zahlen.js` `bedarfsDeckung` |
+| Quels services sont indivisibles ? | Tous, sauf `teilbar: true` explicite dans le Bedarf | `l0/regeln.js` `stundenEinmal`, `l0/verdikte.js` `personalVerdikt` |
+| Jusqu'où protéger une vacation confirmée ? | Maintien par défaut ; une variante qui retire des heures fermes est écartée | `zeit/zahlen.js` `gewinnMarginal` (`verworfen`) |
+| Quelle réserve exiger ? | D'abord la perte d'une ressource critique, puis les dépendances communes | T-C (`v2/resilienz`) ; L0 `zahlen.reserve` compte une personne une fois |
+| Coût ou résistance ? | Les deux valeurs, avec les perturbations auxquelles chaque variante résiste | T-B / T-C |
+| Quels prix afficher ? | Seulement les prix existants ; sinon « nicht gemessen » ; jamais de détail de paie | `l0/messung.js` `summe`, `zeit/zahlen.js` `zusatzKosten` |
+| Quand une donnée est-elle trop ancienne ? | Fixé par le propriétaire de chaque source (`maxAlter`) ; sans valeur, pas de « veraltet » automatique | `zeit/zeitachse.js` `quelleBewerten` |
+| Quels gestes peuvent partir seuls ? | Seulement les gestes Autopilot existants, à leur niveau ; aucun nouveau geste V2 | T-D (lecture seule) |
+| Quelle information garder pour apprendre ? | Le strict nécessaire pour expliquer l'action et sa mesure | `zeit/vertraege.js` `messungErgaenzen` |
+| Quel écran ouvrir en premier ? | Direction : décisions ; terrain : prochaine mission ; gestionnaire : obligations datées | R-D (maquette) |
+
+Glossaire (19.2) : `GLOSSAR` dans le même fichier ; chaque terme pointe vers un nom de code du kern, de l0 ou de zeit, dont le banc vérifie l'existence.
