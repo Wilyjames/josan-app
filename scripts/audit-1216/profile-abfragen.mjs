@@ -125,3 +125,9 @@ ABFRAGEN.schalter_zwilling = `select k schluessel, coalesce(rf.value ->> k, '∅
     from unnest(array['zwilling:regler_1213','zwilling:ablauf_kontrolle_1213','zwilling:katalog_ueberall_1213','zwilling:eine_verteilung_1213',
       'netz:eskalation_katalog_1213','ui:mein_zwilling_premium_1205','zwilling:fokus_premium_1213','zwilling:schliessen_katalog_1213']) k
     left join public.app_config rf on rf.key = 'read_from' order by 1`;
+ABFRAGEN.schalter_rechte = `select
+   coalesce((select value->>'antraege_daten_nur_ansicht' from public.app_config where key='read_from'),'∅') antraege_daten_nur_ansicht,
+   coalesce((select value->>'planung:nur_schreiben_plan' from public.app_config where key='read_from'),'∅') plan_nur_schreiben_plan`;
+ABFRAGEN.rechte_stichprobe = `select permission, count(*)::int rollen, string_agg(rolle::text, ',' order by rolle::text) welche from public.role_permissions
+   where permission in ('antraege.daten_lesen','plan.write','plan.anlegen','schreiben.plan','unterkunft.select') group by 1 order by 1`;
+ABFRAGEN.aktiv_null = `select count(*) filter (where aktiv is null)::int aktiv_null, count(*) filter (where role is null or role not in ('disposition','mitarbeiter'))::int role_unbekannt from public.profiles`;
