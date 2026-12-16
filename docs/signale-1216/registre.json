@@ -1,0 +1,1759 @@
+{
+ "fichiers": {
+  "src/lib/entscheidungen.js": {
+   "lignes": 1824,
+   "tranches": [
+    [
+     1,
+     99,
+     "En-tête F5/D1 : file unique de décisions, 15 règles (8 reprises d'eskalationen, 8 manques §7.3), aucune source par défaut (stumm = « nicht gemessen », jamais 0), id déterministe <règle>:<clé>, clôture seulement par fait résolu + source lue ou par Akte nommée. Imports : roles.js (ansichtenVon), stichtag.js (vorStichtag 01.11), rechteSpeicher, backendFlag (schalterAn/readFromKarte), zwillingRegler/stand.js (katalogVerteilung, clé zwilling:katalog_verteilung_1213), etape8 rueckbauAn (zwilling:alt_rueckbau_1213), zwillingZustand (zwilling:ein_zustand_1213), q2An. Clé entscheidungen:nur_recht (NUR_RECHT_SCHALTER l.98). Aucun import de paie, aucune écriture notifications."
+    ],
+    [
+     100,
+     199,
+     "Vocabulaire fermé : ENTSCHEIDUNG_SCHWERE rot/orange/info, IMPAKT sicherheit/geld/termin, NICHT_GEMESSEN, SCHLUESSEL_GESAMT ; quelleLesen() rend liste/zahl/stumm (NaN, chaîne, objet = stumm). BERICHT_ZIEL_JE_PROFIL : chefin/master -> berichte, teamleiter -> koord ; le QM n'a aucun écran pour le rapport critique (manque assumé)."
+    ],
+    [
+     200,
+     248,
+     "Tables de routage par profil : VORSCHAU_ZIEL_JE_PROFIL (master/chefin/verwaltung -> dokumente ; teamleiter/einsatzleiter/qm -> plan), QM_ZIEL {qm: plan}, SPERRE_ZIEL (qm/teamleiter/einsatzleiter -> plan), QM_ZIEL_FILE {qm: entscheidungen}. Ces tables changent l'écran cible, donc QUI reçoit le fait via ansichtenVon ; début de ENTSCHEIDUNG_REGELN."
+    ],
+    [
+     249,
+     326,
+     "Huit règles reprises d'eskalationen : schicht_problem (rot, besitzer teamleiter, ziel plan), ln_fehlt (rot, lnb, ziel ln, sources lnLeistungOhneNachweis puis lnFehlt, AUCUNE condition sur la validation du Zeitbefund), ln_abgelehnt (rot, lnb), schicht_unbestaetigt (orange, einsatzleiter, ziel unbest, qm -> plan), kraftstoff_offen et beleg_fehlt (orange, besitzer kraftstoff, ziel fuel), ma_nicht_planbar (rot, verwaltung, SPERRE_ZIEL), aufgabe_ueberfaellig (rot, teamleiter, todosall, sans filtre sur le titulaire de la tâche). Aucun délai propre : le fait vaut dès que la source le rend."
+    ],
+    [
+     327,
+     420,
+     "Règles nouvelles §7.3 : einweisung_fehlt (rot, einsatzleiter, ziel plan ; texte « Die Schicht beginnt, ohne dass… » : signal au début de la Schicht, sans avance), kontrolle_offen (orange, besitzer verwaltung, ziel dokumente, qm -> entscheidungen alors que le contrôle est tâche QM), abwesenheit_offen (verwaltung, ziel abwesenheiten), material_nicht_bereit (rot, material, sources nichtErhaltenGemeldet puis materialNichtBereit, textJeStand fremd/unbekannt/eigentum_ungemessen), unterkunft_fehlt (orange, unterkunft)."
+    ],
+    [
+     421,
+     516,
+     "lohn_ist_abweichung (orange, besitzer lohn, ziel lohnmonat, règle de paie) ; fahrt_nach_planaenderung (orange, fahrgemeinschaft, textJeStand fahrer_weg/platz_frei) ; bericht_kritisch (rot, chefin, BERICHT_ZIEL_JE_PROFIL) ; aufgabe_blockiert (orange, teamleiter, todosall) ; lohn_abrechnung_ungesehen (orange, besitzer chefin, ziel durchfuehrung, nurRecht sonder.korrektur_gesehen, nurFuer chefin/teamleiter/master — appliqué seulement si entscheidungen:nur_recht = an, sinon tout profil atteignant durchfuehrung la reçoit)."
+    ],
+    [
+     517,
+     618,
+     "Cinq règles Postfach LN (wortlaut-266), toutes besitzer lnb, ziel ln : ln_scan_ohne_zuordnung, ln_freigabe_ohne_empfaenger, ln_unterschrift_fehlt, ln_ruecklauf_zu_pruefen (orange), ln_zuordnung_abweichung (rot). Commentaire l.534-536 : « LES RELANCES NE SONT PAS ACTIVÉES », ces règles n'écrivent à personne. pflicht_vor_einsatz (rot, verwaltung, SPERRE_ZIEL) : obligation non couverte pour la période du besoin."
+    ],
+    [
+     619,
+     710,
+     "ln_korrektur_angefordert (orange, lnb, ziel ln, champ ou client demande correction) ; nachweis_laeuft_ab (orange, verwaltung, VORSCHAU_ZIEL_JE_PROFIL donc verwaltung/chefin/master sur dokumente, teamleiter/einsatzleiter/qm sur plan ; prévient AVANT les Schichten déjà planifiées ; textJeStand unbekannt)."
+    ],
+    [
+     711,
+     766,
+     "Vorschau Lot J : fahrzeug_tuev_laeuft_ab (orange, fuhrpark, ziel fzwartung, horizon fuhrparkHorizontTage(), 30 j par défaut, avant échéance), fuehrerschein_laeuft_ab (rot, fuhrpark, ziel fzfuehrerschein — texte : seulement si le permis EST expiré le jour planifié, aucune avance malgré le nom), material_rueckgabe_ueberfaellig (orange, material, matverfolgung, sans nombre de jours ici), monat_nicht_abschliessbar (orange, lohn, lohnmonat, à partir du 25 du mois)."
+    ],
+    [
+     767,
+     862,
+     "Nichtkonformitäten : nk_wirksamkeit_offen (rot, besitzer qm, ziel abweichungen) et nk_frist_ueberschritten (orange, qm, abweichungen — part APRÈS la Frist de la mesure, aucun rappel avant) ; la cloche korrekturMelden dit le fait une fois, la file porte l'état. dokument_auffaelligkeit (info, besitzer teamleiter, ziel datencenter, 7 sortes dans stand). Fin de ENTSCHEIDUNG_REGELN."
+    ],
+    [
+     863,
+     930,
+     "impaktVon (repli termin), REGEL_INDEX, regelVon (+ schalterRegelVon). ENTSCHEIDUNG_ANKER : 11 ancres de campagne (schicht_unbestaetigt, ln_fehlt, ln_abgelehnt, kraftstoff_offen, beleg_fehlt, material_nicht_bereit, bericht_kritisch, aufgabe_blockiert, aufgabe_ueberfaellig, abwesenheit_offen, unterkunft_fehlt). ENTSCHEIDUNG_REITER : onglets LN (postfach/offen/zeitraum), reiterFuer()."
+    ],
+    [
+     931,
+     1011,
+     "Lecture d'objet de source : NAMENS_FELDER title/baustelle/name/titel, objektLesen() normalise sid/id/baustelle/tag/beginn/frist/person/grund/stand/betroffen et `fuer` (SMART CH7 : fait réservé à des profils nommés). objektSchluessel sid > id > nom ; entscheidungId <règle>:<clé|gesamt>."
+    ],
+    [
+     1012,
+     1137,
+     "Priorité : RANG_ABFAHRT_LAEUFT 1000, 24h 900, 72h 500, impact 300/200/100, retard 8/jour plafonné 30 j, sévérité 40/20/0. Dates DE et ISO lues à minuit Berlin (berlinVersatz/berlinMitternacht). entscheidungRang : la fenêtre d'avance 72 h passe par fristWirkt('vorwarnung','abfahrt',72,{einheit:'stunden', fristOrt projet/profil}) sous zwilling:fristen_wirken_1213 et zwilling:fristen_portee_1213 ; ce rang trie seulement, il n'émet rien."
+    ],
+    [
+     1138,
+     1235,
+     "eintrag() : fabrique l'entrée (id, schwere, info si nicht gemessen, texte par textJeStand, besitzer, baustelle, sid, tag seulement si vraie date, wochentag, frist = objet.frist sinon beginn sinon tag, beleg F2, ziel, anker, anzahl, objekte, person, stand, betroffen, fuer). La Frist par défaut est le DÉBUT de la Schicht : un signal sans avance propre."
+    ],
+    [
+     1236,
+     1334,
+     "roheFile : pour chaque règle active (regelnMitSchalter), première source non muette gagne ; stumm -> entrée « nicht gemessen » sauf nurWennGefragt avec source undefined (la règle se tait) ; zahl>0 -> fait gesamt ; liste -> un fait par objet, doublons de clé repliés, sans nom -> fait gesamt. entscheidungen() filtre les Akten et trie. akteSchliesst (A3-lib-06) : un fait gesamt ou nommé par chantier n'est fermé par l'Akte que la semaine de la décision."
+    ],
+    [
+     1335,
+     1442,
+     "Routage par profil : zielFuer, regelDarf (nurRecht sous entscheidungen:nur_recht), entscheidungenFuer -> si zwilling:ein_zustand_1213 AN, entscheidungenMitZustand publie la file mesurée au serveur (zustandBeobachten) et fusionne la file serveur (q2An : file serveur seule) ; zustandInhaber liste 15 profils. entscheidungenFuerLokal : profil reçoit si ansichtenVon atteint le ziel, droit, et `fuer`. Sous katalogVerteilung : entscheidungenNachKatalog ajoute les profils du catalogue et les remplaçants (Vertretung), rangés dans « lage » ; rueckbau (zwilling:alt_rueckbau_1213) retire le chemin d'hier ; ZWILLING_GESCHUETZT (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen) jamais élargi."
+    ],
+    [
+     1443,
+     1500,
+     "brauchtQuelle : ne charge une source au boot que si une règle du profil (ou du catalogue/Vertretung) la lit. zaehlerFuerMenue : pastilles de menu par ziel, compte anzahl, null si toutes sources muettes, exclut les règles pastille:false (mitPastille) et les faits avant le 01.11 (abStichtag). zaehlerUnvollstaendig nomme les compteurs incomplets. Canal = affichage (pastille), pas de cloche."
+    ],
+    [
+     1501,
+     1605,
+     "uebernahmeAufgabe : brouillon de tâche (besitzerRolle = besitzer de la règle, prioritaet kritisch si rot, deadline = frist du fait, clientRequestId = id du fait : une tâche par fait). aufgabeZurEntscheidung retrouve la tâche par refTabelle entscheidungen. entscheidungAbgleich : offen/erledigt/entschieden/unklar (source muette = unklar, jamais d'auto-clôture). Codes d'action journal entscheidung_uebernommen/delegiert/geschlossen."
+    ],
+    [
+     1606,
+     1669,
+     "SCHALTER_REGELN : kette_schritt_wartet (clé smart.kette_kompass, nurWennGefragt, besitzer einsatzleiter fixe, ziel lage, fait limité au profil `fuer` qui doit agir, textJeStand freigabe/antwort) ; nk_bewertung_offen (clé qm:nk_bewertung_offen, qm, abweichungen, sicherheit). regelnMitSchalter ajoute SCHALTER/C2/N3/Q2/ZB_LN selon read_from (schalter ou auchSchalter = an). smartSchalterAn exporté pour lage.js."
+    ],
+    [
+     1670,
+     1729,
+     "C2_REGELN (pastille:false, nurWennGefragt) : six anforderung_ueberfaellig_<fluss> sous entscheidungen:anforderung_ueberfaellig avec besitzer distincts (bestaetigung einsatzleiter, ln lnb, kraftstoff kraftstoff, verfuegbarkeit/anschlaege/checkliste teamleiter), ziel showroom, après Frist verstrichen ; tausch_offen (einsatzleiter, antr) ; lv_alarm (projektmanager, ≤ 1/4 du Soll restant) ; bestand_niedrig (material) ; fahrzeug_bedarf (fuhrpark, fzzuord) ; rechnung_fehlt (lnb, ziel plan, « aktive Baustelle dieser Woche » : semaine EN COURS sous la clé C2 ; auchSchalter/pastilleSchalter business:rechnung_fehlt_alle_wochen_1213 l'allume et la compte au menu). mitPastille l.1729."
+    ],
+    [
+     1730,
+     1764,
+     "N3_REGELN (pastille comptée) : rechnung_ueberfaellig (chefin, finanzen, après Zahlungsziel, clé business:rechnung_ueberfaellig_1213), bg_anzeige_frist (rot, besitzer verwaltung, ziel medizinisch, texte « Frist 3 Tage » calendaires, clé business:bg_unfallanzeige_frist_1213, pas la GF), stunden_ohne_lv (projektmanager, clé business:stunden_ohne_lv_position_1213), traeger_ohne_recht (master, stamm, clé n3:q2_reste_1213). Import fristWirkt/fristOrt en bas."
+    ],
+    [
+     1765,
+     1824,
+     "regelkreisLesen (zwilling:profil_regelkreis_1213) : pour un objectif de profil, dit si la file du profil reçoit la règle (catalogue/Vertretung/rueckbau) et compte faelle ; paie protégée. Q2_REGELN : problem_gemeldet (clé zwilling:q2_konzept_1213, besitzer einsatzleiter, ziel msgs, pastille:false, message « Problem melden » non lu). Imports en bas : fuhrparkHorizontTage (vorschau/fuhrpark.js) et ZB_LN_REGELN (zeitbefundLnRegel1214.js)."
+    ]
+   ]
+  },
+  "src/modules/ln/zeitbefundLnRegel1214.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Règle ln_zeitbefund_offen (concept manque 282) sous clé concept:zeitbefund_ln_1214 : orange, besitzer lnb, ziel ln, nurWennGefragt, pastille:false, source lnZeitbefundOffen ; Ist-Zeiten d'une semaine ÉCOULÉE non validées et LN non belegt -> « LN erst nach Freigabe versenden ». Elle s'AJOUTE à ln_fehlt sans le suspendre. zielMitZeitbefund greffe la règle à l'objectif lnb « ln_3t » (LN de la semaine envoyé au plus tard 3 Werktage après). Import unique backendFlag, aucune paie."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/anker.js": {
+   "lignes": 356,
+   "tranches": [
+    [
+     1,
+     65,
+     "REGEL_ANKER : 46 règles de la file -> ligne du catalogue KATALOG-1213 (recopié en SQL par migration 20261213030000). Les six anforderung_ueberfaellig_* (l.51-56) pointent TOUTES sur la même ligne 9f00b5cd46 (« 6 Flüsse », choix de la propriétaire) : sous katalog_verteilung, les six flux aux besitzer différents reçoivent la même liste de profils. fahrzeug_bedarf et rechnung_fehlt rattachés sicher:false. ABSENTES : rechnung_ueberfaellig, bg_anzeige_frist, stunden_ohne_lv, traeger_ohne_recht, problem_gemeldet, ln_zeitbefund_offen."
+    ],
+    [
+     66,
+     150,
+     "MODELL_ANKER : 53 modèles d'Ablauf (tagesbericht_ablaeufe) -> ligne catalogue (arbeitsunfall, nichtkonformitaet, fuehrerschein_kontrolle, tank_beleg_fehlt, mietmaterial…). KETTEN_ANKER : étapes des 10 chaînes (abwesenheit, baustellenende, neuer_auftrag, aufnahme, audit_probe, erneuerung_nachweis/tuev/fuehrerschein/material, ersatz_schichten). KETTEN_ZEILEN_OHNE_SCHRITT. signalAnker(typ) : un signal du Netz prend la ligne de sa règle."
+    ],
+    [
+     151,
+     295,
+     "GLOCKE_ANKER (clé zwilling:katalog_ueberall_1213, migration 20261213110000) : 132 types de cloche -> ligne. Doublons visibles : fz_tuev 1003c24b2b et fahrzeug_tuev bdf7739317 ; fz_fuehrerschein ; material_bestand_niedrig ; tankbeleg_mahnung et tankbeleg_fehlt ; lv_alarm ; schicht_problem et ma_problem ; aufgabe_erinnerung/aufgabe_eskaliert ; arbeitsunfall ; dokument_ablauf. Seulement des rattachements : aucun émetteur ici."
+    ],
+    [
+     296,
+     356,
+     "GLOCKE_ANKER_UNSICHER (chat_nachricht sicher:false). GLOCKE_GESCHUETZT : 18 cloches paie/absence/santé (au_fehlt, arbeitsunfall, kraftstoff_lohnabzug, ist_abweichung…) restent sur le chemin d'hier. GLOCKE_ZIEL_VOM_AKT : 31 types dont le destinataire est nommé par l'acte (aufgabe_*, entscheidung_*, kette_freigabe_noetig…). EREIGNIS_ANKER (7 événements ; krankmeldung/arbeitsunfall protégés). glockeZeile(typ) : ligne qui DÉPLACE les destinataires sous la clé, sinon null. ueberallAnker() aplatit pour zwilling_anker."
+    ]
+   ]
+  },
+  "src/lib/zwilling/signalRegister.js": {
+   "lignes": 186,
+   "tranches": [
+    [
+     1,
+     57,
+     "Registre unique des signaux (concept Josan-Netz §4), dérivé de ENTSCHEIDUNG_REGELN + SCHALTER_REGELN + C2_REGELN et de VORRAT_STANDARD ; importe istLohnRegel de tagesbericht/vorrat.js (garde de paie, non ouvert ici). ROUTING_STAND zugeordnet/ohne_aufgabe/ohne_funktion/paie. SERVER_SIGNALE_1204 : adac_laeuft_ab (clé fuhrpark:adac_frist_1204, fuhrpark, ziel fzadac, tick fuhrpark_adac_ticken) et miete_ende (clé material:miete_ende_server_1204, material, tick material_miete_ende_ticken) ; KANAL_SERVER_1204 glocke fz_adac / mat_miete_ende."
+    ],
+    [
+     58,
+     121,
+     "signalRegister({server}) l.60-65 : ne lit QUE ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, C2_REGELN — N3_REGELN (4), Q2_REGELN (problem_gemeldet) et ZB_LN_REGELN (ln_zeitbefund_offen) sont HORS du registre, donc jamais routés au Netz (netzSignalRegeln filtre funktion_id). Paie -> stand paie, jamais routée. Signaux serveur ajoutés seulement clé AN. serverStarter() rend T2_STARTER. signalVon(typ)."
+    ],
+    [
+     122,
+     186,
+     "KANAL_VORSCHLAEGE (propositions, rien appliqué) : glocke fz_tuev et fahrzeug_tuev -> fahrzeug_tuev_laeuft_ab ; fz_fuehrerschein ; fz_bedarf ; material_rueckgabe_faellig ; material_bestand_niedrig -> bestand_niedrig ; material_nicht_erhalten ; kraftstoff_anfrage ; tankbeleg_mahnung et tankbeleg_fehlt -> beleg_fehlt ; todo auto:anfrage/beleg/re ; material:rueckgabe_faellig/nachbestellen ; postfach tankgeld/beleg. kanalZuSignal. signalAusEintrag : état neu/in_arbeit selon tâche refTabelle entscheidungen non close."
+    ]
+   ]
+  },
+  "src/lib/zwilling/signalEinmal.js": {
+   "lignes": 504,
+   "tranches": [
+    [
+     1,
+     111,
+     "Lot T3 clé netz:signal_einmal_1204 (jumelle SQL 20261204200600) : 9 signaux EINMAL_SIGNALE (tuev, fuehrerschein, fahrzeug_bedarf, rueckgabe, bestand, material_nicht_bereit, kraftstoff_offen, beleg_fehlt, rechnung_fehlt). Formes d'id des émetteurs : fz-tuev:<véh>:<tuevBis>:<palier>:<adresse> (FuhrparkWaechter l.65, serveur 20261130020000), fz-fs:<maId>… (serveur 20261130160100), fz-bedarf, material-rg-faellig, material-bestand, mat-nicht-erhalten, ks-anfrage, ks-beleg-mahnung:<pièce>:<jours>[:kf] ; tankbeleg_fehlt sans émetteur vivant ; fahrzeug_tuev EXCLU (décision M10 n°73). ADRESSE_ENDE retire :dispo:<rôle>/:ma:/:konto:/:kf."
+    ],
+    [
+     112,
+     207,
+     "glockeSignal : objet = 1er segment (teil) ou reste ; rueckgabeObjekt article:chantier:depuis. kanalSignal pour glocke/file/kompass/tagesbericht/todo/material/radar/postfach -> id commun <signal>:<objet>, null si illisible (jamais fusionné). EINMAL_STAENDE neu/gesehen/in_arbeit/erledigt/verworfen ; glockeStand ; gemeinsamerStand : état le plus avancé, mais pas erledigt si un canal n'est pas lu."
+    ],
+    [
+     208,
+     323,
+     "einmalFalten : replie la liste de cloches D'UNE personne par signal+objet (tête = non traitée, plus urgente, plus récente ; « Auch gemeldet » au plus 3 titres ; schluessel id|created_at). einmalGeschwister. signalEinmalAnbringen enrobe repo.list (repli) et markGelesen/bestaetigen/ablehnen (geste propagé aux sœurs) — l'ÉMISSION, l'insert dans notifications et le push ne sont PAS touchés : seul l'affichage et les gestes sont repliés."
+    ],
+    [
+     324,
+     426,
+     "Lot T3-bis clé client netz:signal_einmal_kanaele_1204 : todoKennung (objet identifiant seulement, décision n°76 ; auto:re = <semaine>|<n>), POSTFACH_ECHT anf:/feh:, kanalKennung (gesamt refusé), TODO_STAND, kanalStand, einmalAufgabe, einmalAufgabeZu : la réserve reconnaît la tâche TodoEcke du même fait au lieu d'en proposer une seconde."
+    ],
+    [
+     427,
+     504,
+     "einmalVorratZu (accroche WochenVorrat.jsx) : marque « Aufgabe läuft » quand une tâche TodoEcke dit le même fait, copie sans retrait. einmalKanalMarkieren : accroche générique, replie les doublons d'un canal sous signalEinmal.ids. einmalOhneAufgabe : retire les Vorschläge TodoEcke dont le fait a déjà une tâche (voie file refTabelle entscheidungen ou id commun). Aucune émission de signal, aucun I/O."
+    ]
+   ]
+  },
+  "src/lib/zwilling/drahtNkVerw1214.js": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "AUTO-1214 : liens Netz des Nichtkonformitäten sous DEUX clés (zwilling:autopilot_1214 ET autopilot:verw_1214). Faits serveur verw_nk_offene_schritte (20261214180100) via tagesbericht_netz_ereignisse_regel (20261214120700, aussi netz:regel_server_1204). R40 regel:nk_frist_ueberschritten -> nichtkonformitaet#2 « meldet » (relance), R41 nk_wirksamkeit_offen -> #3 « meldet » ; S110/S111 « startet » l'Ablauf nichtkonformitaet seulement si aucun ne tourne — S110 part APRÈS la Frist dépassée (aucune relance avant). nkVerwSchalter, drahtKatalogNkVerw (ajout en fin, AUS = même objet), nkVerwDraht."
+    ]
+   ]
+  },
+  "src/lib/zwilling/drahtT15.js": {
+   "lignes": 126,
+   "tranches": [
+    [
+     1,
+     88,
+     "Lot T15 : lien S103 sous clé fuhrpark:fuehrerschein_d2_1204 — fait serveur fuehrerschein:laeuft_ab (migration 20261204201300, groupe fuehrerschein, carte _fz_fs_karte) démarre l'Ablauf fuehrerschein_kontrolle quand le permis expire dans les 30 jours (ou expiré depuis ≤ 30 j) ; jumeau serveur de S54 (navigateur, Fahrer eingeplant). Clé RESTE AUS tant que les accroches edge netz-vorschlaege et écran Verbindungen manquent. t15Schalter, drahtKatalogT15, t15Gruppen, t15Draht, t15FristText (id <maId>.<AAAAMMJJ>, jamais de nom)."
+    ],
+    [
+     89,
+     126,
+     "T15_NICHT_PORTIERT : 11 liens de règles restés au navigateur, sans clé, qui ne peuvent JAMAIS sonner côté serveur : S14 nachweis_laeuft_ab (doublon S17), S15 pflicht_vor_einsatz (plan), S16 ma_nicht_planbar (juge), S22 schicht_problem -> problem_baustelle (plan), S26 kontrolle_offen (juge), S27 nk_bewertung_offen (doublon cloche nichtkonformitaet_qm_neu + S28), S54 fuehrerschein (jumeau S103), S57 fahrzeug_bedarf, S70 fahrt_nach_planaenderung, S80 material_nicht_bereit, S90 unterkunft_fehlt (plan)."
+    ]
+   ]
+  },
+  "src/lib/zwilling/reglerSimulation.js": {
+   "lignes": 1118,
+   "tranches": [
+    [
+     1,
+     66,
+     "En-tête du jumeau (M9 01.12) : rejoue 4 semaines de netz_motor_verlauf avec 2 réglages, un passage toutes les takt=15 min « comme pg_cron » (le jumeau SUPPOSE un cron du moteur, il n'en pose aucun) ; règles de niveau (0 paie, garde-fous ≤1, défaut global ≤1 sauf schalter.standard_frei, clé netz:stufen_1201, netz:geld_stufe1_1204), escalade ⓕ par paliers en jours ouvrés RP après max(échéance, début), un palier par étape et par jour, plafonds max_aktionen_pro_lauf / max_glocken_pro_lauf / max_glocken_pro_empfaenger_tag (3), palier 4 = une unité, arriéré lissé floor(rang/N)."
+    ],
+    [
+     67,
+     111,
+     "Commentaires netz-steuerung-4/6 et simulationsbericht (cloches par jour et par rôle traeger/vertretung/leitung/gf, jamais une personne) ; constantes AKTIONEN, PALIER_NAMEN [erinnerung, vertretung, leitung, gf], SCHUTZ_FOLGE ; STANDARD ligne 108 : paliers {erinnerung:1, vertretung:2, leitung:3, gf:5} jours ouvrés UNIFORMES pour toute étape, testmodus true, einspruch_stunden 24, leitung_funktion einsatzleitung, max 25 gestes / 10 cloches par passage."
+    ],
+    [
+     112,
+     200,
+     "ZUSTAENDE, GLOCKE = starten/weitergeben/erinnern (les trois gestes qui sonnent) ; werteVon fusionne défaut et réglage (paliers fusionnés un niveau) ; allesFrei lit verlauf.schalter.alles ; geldStufe1Von / kundeGeldVon (clé serveur netz:geld_stufe1_1204, netz:kunde_stufe3_1204) ; geldGeste plafonne l'argent ; schwellenVon (clé zwilling:signal_schwelle_1204) ; kettenVon lit verlauf.eskalation (clé zwilling:eskalation_1204) en [{p 1–4, wt}] ; naechsteStufe = premier palier de la chaîne ≥ palier demandé."
+    ],
+    [
+     201,
+     310,
+     "verantwortungVon / leitungZiel (clé zwilling:eskalation_verantwortung_1204) : palier 3 = Träger de la fonction responsable, ou « gf » si R = fonction de l'étape ; schwelleHaelt retient un départ automatique tant que la proposition est plus jeune que N h ; signalWegNachStart (zwilling:gleichlauf_signal_weg_1204) ; schrittEndeVon (zwilling:schritt_ende_1204) ; schutzVon classe paie/extra/neu/... ; stufeVon calcule le niveau effectif (0 si une ligne 0, plafond stufe_max, paie 0 ou 1 sous echt_alles, garde-fou ≤1, argent ≤1)."
+    ],
+    [
+     311,
+     400,
+     "einstellungVon plafonne les lignes de niveau posées sur un garde-fou ; calendrier de Berlin (berlinTeile, berlinTag mémoïsé par heure, tagPlus) ; verlaufAbdeckung (clé zwilling:verlauf_ehrlich_1213) dit combien de semaines pleines le verlauf couvre ; berlinMitternacht ; kalender(feiertage) : werktag = lun–ven hors fériés FOURNIS par le verlauf, plus = netz_motor_werktage_plus, seit = jours ouvrés dans ]von ; bis]."
+    ],
+    [
+     401,
+     500,
+     "historieSchritte (générateur, yield toutes les 250 lignes, clé zwilling:rejeu_global_1204) : vorschlagWeg (première fermeture par proposition), schliessenListe sans les lignes halt: ni erledigt:, halts de nicht_mehr_verfolgen, décisions humaines par clé logique (sim: retiré, échelle du rappel retirée), schritte (funktion, frist_werktage, défaut 0), dossiers, funktionen (ohne_traeger / ohne_vertretung par jour), gfAnzahl ; début de rejoue : plafonds maxA 25, maxG 10, maxE 3 (1–50), einspruch 24 h (1–168), test si réglage ou echtbetrieb_freigabe false."
+    ],
+    [
+     501,
+     600,
+     "fin() rend la fin observée d'une étape ; oeffnen n'ouvre jamais une étape de paie (sauf echt_alles) ; l'arriéré ouvert avant le départ est suivi dès startMs ; empfaengerDa : palier 1 = Träger, 2 = Vertretung, 3 = Leitung (fonction responsable ou GF si T17, sinon leitung_funktion), 4 = GF si gf_anzahl>0 ; empfaengerZahl palier 4 = nombre de GF ; anlegen crée le geste (niveau 0 refusé, 1 vorgeschlagen, 2 wartet einspruch_stunden, 3 immédiat ; mode test = simuliert) ; aBlanc : fermeture à blanc, relais simulé, wuerde_laeuten compté par jour et rôle."
+    ],
+    [
+     601,
+     700,
+     "ausfuehren : fermeture déclenche le relais weitergeben vers l'étape nr+1 si fait observé ; starten ouvre l'étape 1 avec frist = jours ouvrés + frist_werktage du modèle ; erinnern sonne si l'étape est ouverte ; sans destinataire → kein_empfaenger ; cloche comptée par jour et rôle (plafond C) ; boucle des passages : décisions humaines (halt → hinfaellig, erledigt, ja / Einspruch / refus ; en test aucun humain ne décide), fermetures humaines, ⓑ ouverture des étapes observées dans les dossiers (frist = heute + frist du modèle)."
+    ],
+    [
+     701,
+     800,
+     "ⓒ fermeture proposée sur fait observé (reproposée seulement sur fait nouveau, clé :n) ; ⓓ fermeture signal_weg d'une proposition, ⓔ départ automatique si niveau starten ≥ 2 et Schwelle passée ; ⓕ ESCALADE : ab = max(frist, von), arriéré lissé de floor(rang/maxE) jours ouvrés ; rappel en attente/Einspruch bloque ; palier = max fait + 1 ou chaîne G2 ; un palier par jour ; seuil = chaîne.wt sinon w.paliers (1/2/3/5) ; kal.seit(ab, heute) < seuil → rien ; plafond par destinataire simulé ; ⓖ exécution 2 tours, palier 4 = 1 unité, plafond maxG et maxE ; hypothèse « alle » = ja une minute après."
+    ],
+    [
+     801,
+     900,
+     "aktionAus exporte geste, palier, rôle qui sonne ; summierenSchritte compte gestes, vorgeschlagen (niveau 1 créés par un passage), wuerde_laeuten, gelaeutet (destinataires), glocken par palier / art / fonction, régime de la GF par jour (palier 4 ou palier 3 rendu à la GF), étapes ouvertes, en retard au stichtag (kal.seit(frist) > 0), durées moyennes ; lohn_nur_gezaehlt ; differenz récursive ; stufenWechsel liste hoch / runter / geschuetzt entre deux réglages."
+    ],
+    [
+     901,
+     1000,
+     "simuliereEinstellung (stichtag obligatoire) : deux rejeux alt / neu, gestes changés, differenz, stufenWechsel, berichtVergleich ; beobachtungen (générateur) : observations de fermeture triées par vorgang ; lohnGezaehlt compte les lignes de paie rendues en nombre seulement (jamais rejouées) ; reihe : ordre ⓖ à égalité (échéance nulls last, Ablauf, nr, anlass sans uuid, aktion, palier) ; ohneKennung retire uuid et jetons pt_ ; début de ohneUuid."
+    ],
+    [
+     1001,
+     1118,
+     "Fin de ohneUuid (ordre Postgres, null en dernier) ; echtbetriebVerweigert lit schalter.echtbetrieb_freigabe (read_from netz:echtbetrieb_freigabe) : false = rejeu en test ; glockenBericht : cloches par jour de Berlin × rôle, uuid remplacé par « ? », limit = maxE ; rolleTeile classe traeger / vertretung / leitung / gf ; berichtVergleich alt/neu ; annahme keine/alle ; jederVorschlagJa (20 rondes) ; simuliereEchtbetrieb rejoue en réel sous les deux hypothèses ; _intern réexporté pour reglerSimulationSchnell.js."
+    ]
+   ]
+  },
+  "src/lib/zwilling/drahtVorschlaege.js": {
+   "lignes": 384,
+   "tranches": [
+    [
+     1,
+     115,
+     "Catalogue des liens PROPOSÉS (§12) : règles (un fait = un déclencheur, paie schutz → niveau 0) ; START S01–S97 : kalender, regel, glocke, kette, ereignis → Ablauf ; S05 krank, S08 Urlaub, S09 Vorschuss (schutz geld) sur glocke:antrag_neu serverPruefbar false ; S06 krank_aus_durchfuehrung schutz paie ; S18 unterweisung 14/3/0 j avant ; S24 notfall sofort ; S43 rechnung überfällig (clé tagesbericht:netz_rechnung_ueberfaellig) ; S47 monatsabschluss_lohn (schutz paie retiré) ; S50/S96 TÜV (tagesbericht:netz_tuev) ; S64/S65 Kraftstoff / Beleg ; S91 Unterkunft 60 j avant."
+    ],
+    [
+     116,
+     216,
+     "UNTER U01–U17 (une étape ouvre un sous-Ablauf) ; FOLGE F01–F21 (fin d'Ablauf → suivant ; F19 monatsabschluss_lohn → ust_bwa schutz paie) ; MELDET R01–R38 (renseignent une étape : R14 tankbeleg_mahnung 3/7/14 jours serveur, R33 bestaetigung_offen J+1/J+3, R37 au_eingegangen) ; ENDE B01–B08 (le fait disparu clôt : B05 urlaub_storniert, B08 rechnung bezahlt clé tagesbericht:netz_rechnung_bezahlt)."
+    ],
+    [
+     217,
+     304,
+     "DRAHT_VORSCHLAEGE assemblé ; NACH_D1 = S96, S97 restent offen sans décision ; FEHLENDE_SIGNALE : faits à créer, avec migration D2 et clé tagesbericht:netz_* ou « ausserhalb » (Auslagen, Eingangsrechnung hors app) ; DRAHT_QE_1202 (clé client netz:draht_qe_1202) S98, S99, F22–F24 au niveau 1 ; DRAHT_T45_1204 S100 ADAC (fuhrpark:adac_frist_1204), S101 Mietmaterial, S102 bestand_niedrig, schutz geld ≤1 ; drahtKatalog ajoute ces liens selon les clés."
+    ],
+    [
+     305,
+     384,
+     "Lot T2 : quatre clés serveur read_from netz:antrag_art_1204, netz:urlaub_storno_ende_1204, netz:kette_start_d2_1204, netz:regel_server_1204 ; T2_REGELN inclut nk_frist_ueberschritten et nk_wirksamkeit_offen (liens S110/S111 de drahtNkVerw1214.js, non lu ici) ; T2_STARTER registre des démarreurs serveur (S05 krank et S08 urlaub schutz paie, S09 geld) ; t2Schalter : seul « an » allume ; antragArtKatalog retire serverPruefbar ; FZ_PROTOKOLL_ART route R17/R18 selon le type du protocole."
+    ]
+   ]
+  },
+  "src/lib/zwilling/netzBasis.js": {
+   "lignes": 110,
+   "tranches": [
+    [
+     1,
+     110,
+     "Base du réseau sans aucun import (chargeable en edge Deno, sans module de paie) : NETZ_QUELLEN, KNOTEN, KANTE (traegt, fuehrt, schritt, startet, meldet, ergaenzt) ; normalisation des fonctions, Aufgaben (inactives si archivées ou hors gueltig_ab/bis au stichtag passé), Abläufe (frist_werktage entier ≥ 0, défaut 0), règles, Ketten, liens ; netzBauen rend nœuds, arêtes et sources non lues ; n'émet aucun signal ni cloche, ne lit aucune horloge."
+    ]
+   ]
+  },
+  "src/lib/zwilling/verdrahtungKern.js": {
+   "lignes": 435,
+   "tranches": [
+    [
+     1,
+     136,
+     "Noyau du câblage (importe seulement netzBasis.js) : STUFE 0–3, STUFE_FREIGEGEBEN = 1 (aucun lien ne démarre seul), SCHUTZ paie 0, person 2, geld/kunde/unumkehrbar 1 ; QUELLE (regel, glocke, ereignis, frist, kalender, kette, ende, schritt) ; WIRKUNG startet/meldet/beendet ; DRAHT_BEFUND (constats) ; ancrage d'une étape à une Aufgabe : fest par id, titel exact, vorschlag par ressemblance cosinus ≥ 0,5 (0,75 hors fonction)."
+    ],
+    [
+     137,
+     300,
+     "verdrahten : Aufgabe partagée (porteur = table des signaux, sinon ordre du Stamm, tous voient) ; signal de paie rendu sans fonction ; signal suit la fonction qui porte son Aufgabe aujourd'hui (signal_umgezogen) ; étapes ancrées ; meldet dérivé (signal → étape de même Aufgabe, sichtbarFuer) ; liens validés (source et cible connues, règle de paie → schutz paie) ; constats schritt_ohne_signal, ablauf_ohne_start, draht_kreis ; empreinte FNV-1a."
+    ],
+    [
+     301,
+     435,
+     "abdruck FNV ; verdrahtungDiff (signaux et étapes déplacés, meldet gagnés/perdus, constats) ; stufeVon du lien : réglage plafonné par schutz puis par STUFE_FREIGEGEBEN (nicht_freigegeben) ; reaktion(fakt) n'écrit rien : melden pour l'étape de même Aufgabe, starten/beenden au niveau effectif, filtre art, un seul Ablauf par objet ; draehteMitEntscheidung : un lien vaut si décidé « ja » (table tagesbericht_draht_entscheidungen), verwaist dit, non lu = rien."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/signale.js": {
+   "lignes": 172,
+   "tranches": [
+    [
+     1,
+     102,
+     "Référentiel « Signale » de la GF (clé tagesbericht:signale) : SIGNALE_C2 et SIGNAL_VORSCHLAEGE = VORRAT_STANDARD sans code de paie (istLohnRegel) ; aktiveFunktionen ; signalAufgaben (non archivées, en vigueur au jour, une par titre) ; signaleTabelle : ligne posée par la GF sinon proposition, avertissements funktion_fehlt / aufgabe_fehlt / aufgabe_archiviert ; rien n'est écrit par ce calcul."
+    ],
+    [
+     103,
+     172,
+     "signalOp construit l'op « signal » de tagesbericht_stamm_schreiben (jamais un code de paie) ; signalGeaendert ; vorschlaegeOps « Alle Vorschläge übernehmen » ; wirksameSignale = lignes actives de la GF puis VORRAT_STANDARD vers une fonction vivante ; besetzt (titulaire haupt au jour) ; faelleJeFunktion : tuile GF des faits ouverts par fonction via wochenvorrat, « nicht gemessen » jamais zéro, aucune personne ; aucun envoi de cloche."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/signalKanal.js": {
+   "lignes": 295,
+   "tranches": [
+    [
+     1,
+     74,
+     "Canal et heures calmes (clé netz:signal_kanal_1204, serveur 20261204200800) : canaux glocke (sofort), digest (Sammelmeldung, Übersicht par personne et par jour à partir de 7 h), still ; heures calmes de Berlin von→bis ; décision M10 : une escalade erinnern palier ≥ 3 (Leitung/GF) sonne TOUJOURS ; plafonds inchangés (3 cloches par personne et par jour, 10 par passage), un Hinweis digest/still compte comme une cloche ; textes de l'écran ; kanalWorte."
+    ],
+    [
+     75,
+     163,
+     "Miroir serveur : berlin() heure et jour ISO ; berlinStunde (heure d'hiver si ambiguë) ; ruheEnde (fenêtre pouvant passer minuit, jamais une fin dans le passé) ; ruheBis : week-end calme → lundi 0 h si wochenende ; kanalZeile défaut « * » = glocke, ruhe keine, digest_stunde 7 ; kanalVon : digest non prêt → glocke ; kanalGeste : erinnern palier ≥ 3 forcé glocke, glocke retenue jusqu'à la fin du calme ; kanalForm valide la forme fermée."
+    ],
+    [
+     164,
+     295,
+     "kanalSignale : types qui ont sonné (gestes durch_motor) et déjà réglés ; kanalAenderung refuse digest si le lot de délivrance n'est pas prêt ; kanaeleMit ; kanalVergleich rejoue 4 semaines de gestes exécutés avec destinataires (max 5000) : sofort / verschoben (médiane h) / digest / still, alt contre neu ; textes de différence, codes d'erreur 42501 (seule la GF change), PT409, 55000, 22023 ; historique des versions ; rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/signalRegler.js": {
+   "lignes": 223,
+   "tranches": [
+    [
+     1,
+     99,
+     "Seuils en jours et priorité (lot T6a, clé zwilling:signal_regler_1204, catalogue serveur netz_signal_regler_katalog) : paliers « vor » décroissants ou « nach » croissants, priorité niedrig/normal/hoch décale info<wichtig<kritisch d'un cran ; échéance dépassée toujours kritisch ; noms TÜV, Führerschein, Tankbeleg (beleg_fehlt), Material-Rückgabe ; gesperrt : kraftstoff_geld reste 3/7/14 j, material faelle_nicht_gelesen ; texte : les gardiens serveur TÜV et Führerschein lisent le réglage, le Fuhrpark navigateur garde les valeurs standard."
+    ],
+    [
+     100,
+     223,
+     "reglerAenderung (mêmes refus que netz_signal_regler_anwenden : catalogue, einstellbar, bornes min/max, ordre strict) ; stufeVor ; zaehlen : objets en avertissement aujourd'hui, avertissements nés sur 28 j passés et à venir, cloches par priorité ; reglerVergleich seulement pour « vor » ; textes et lignes de différence ; codes d'erreur (seule la GF) ; historique des versions ; calcul pur, rien n'est écrit ni appelé."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/signalSchwelle.js": {
+   "lignes": 231,
+   "tranches": [
+    [
+     1,
+     100,
+     "Schwelle d'un signal (clé zwilling:signal_schwelle_1204, serveur 20261204100000) : 0–168 h d'attente avant un départ AUTOMATIQUE (niveau ≥ 2) d'un glocke:/ereignis:, le signal parti → fermeture signal_weg ; ne touche ni ja de la Leitung, ni niveau 1, ni fermetures, ni rappels ; schwelleSignale, geltendeSchwelle, schwelleAenderung (refus pseudonyme, hors 0–168, identique)."
+    ],
+    [
+     101,
+     231,
+     "schwelleVergleich : rejoue les propositions starten de 4 semaines (max 5000), départ au passage de 15 min, sort gestartet/weg/hand/wartet sous alt et neu ; propositions de niveau < 2 (paie ou geld ≤ 1) comptées ohne_automatik ; starts, évités, retardés (médiane h), charge par fonction de l'étape 1 ; textes, erreurs (seule la GF), historique ; schwelleTag ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/fristen.js": {
+   "lignes": 177,
+   "tranches": [
+    [
+     1,
+     110,
+     "Fristen récurrentes par tâche (D5, jumelle de tagesbericht_frist_regel / _werktag / _termine) : FRIST_VORLAUF_TAGE = 7 (une échéance se montre 7 j avant) ; Pâques Meeus/Jones/Butcher, feiertageRP (11 fériés légaux de Rhénanie-Palatinat, 1900–2200) calculés ici sans importer feiertageLand/feiertagListe (qui tirent des modules de paie) ; istWerktagRP ; werktagVor ramène au Werktag PRÉCÉDENT ; regelNorm liste fermée."
+    ],
+    [
+     111,
+     177,
+     "fristTermine : dates nominales (jour trop grand → dernier jour du mois) ramenées au Werktag précédent, fenêtre ≤ 800 j ; naechsteTermine ; fristDatumKurz ; regelText ; fristZustand erledigt / ueberfaellig (faellig_am < heute) / offen ; fristenFuerThema ; wochenAnfang ; aucune cloche émise, aucun escalade : affichage et calcul de dates."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/erinnerung.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     97,
+     "Rappel Tagesbericht (A12) : le QM voit qui est en retard et envoie un rappel via Dispo-Team ; erinnerungText identique au serveur (10 jours max, puis « und n weitere Tage ») ; zeitraumFuer woche/monat/dreissig, sous clés tagesbericht:stand_letzte_7_tage_1201 (7 j glissants) et tagesbericht:stand_monat_erster_1201 (mois d'hier le 1er) ; standListe trie retard d'abord ; heute_erinnert ; importe lib/dates.js et lib/roles.js (aucun module de paie)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/eskalationKette.js": {
+   "lignes": 241,
+   "tranches": [
+    [
+     1,
+     121,
+     "Chaînes d'escalade (lot G2, clé zwilling:eskalation_1204, moteur 20261204100050 ⓕ) : 1 à 4 paliers ordonnés Erinnerung → Vertretung → Leitung → GF, « nach N Werktagen » 1–60 strictement croissants ; chaîne de l'étape sinon de l'Ablauf, sinon l'échelle d'hier ; ne fait que sonner (erinnern) ; étape non « frei » (paie, geld, kunde, extra, neu, unbekannt) : seuls erinnerung et leitung permis (KETTE_SCHUTZ_ERLAUBT), juge illisible = protégé ; ketteNormal / ketteFehler / ketteAenderung refusent Vertretung et GF sur pas protégé."
+    ],
+    [
+     122,
+     241,
+     "kettenFuer pose la chaîne proposée par étape et filtre les paliers interdits sur étape protégée ; verlaufMitKette ; kettenSchluessel ; kettePlanSchritte prépare deux rejeux alt/neu sur l'Ablauf ; proPalier compte les rappels par palier ; ketteErgebnis ; ketteWorte « Erinnerung nach 1 Werktag → Leitung nach 3 Werktagen » ; erreurs (seule la GF ; 22023 Nicht freigegeben) ; historique des versions."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/eskalationVerantwortung.js": {
+   "lignes": 181,
+   "tranches": [
+    [
+     1,
+     90,
+     "Fonction responsable par Ablauf (lot T17, clé zwilling:eskalation_verantwortung_1204) : palier Leitung (3) = leitung_funktion globale (einsatzleitung) sans réglage ; R ≠ F → Träger du jour de R ; R = F → Geschäftsführung ; geste erinnern seulement ; liste blanche du serveur (netz_verantwortung_lesen().erlaubt) ; verantwortungAenderung (motorFehlt si le moteur ne lit pas encore) ; verlaufMitVerantwortung pose @verantwortung."
+    ],
+    [
+     91,
+     181,
+     "verantwortungPlanSchritte deux rejeux alt/neu ; leitungGlocken compte les rappels palier 3 par rôle (traeger:<f> ou gf) ; verantwortungErgebnis (leitung_alt / leitung_neu) ; mots de l'écran (rolleWort « Träger von … » / Geschäftsführung) ; erreurs 42501 (seule la GF), 55000 Motor, 22023 Nicht freigegeben ; historique des versions ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/meineSchritteV2.js": {
+   "lignes": 177,
+   "tranches": [
+    [
+     1,
+     111,
+     "Hotfix 15.12 (clé client hotfix:meine_schritte_v2_1215, AUS par défaut) : compte les étapes par PROFIL selon profilVerteilungV2.json (clés netz:profil_verteilung_1207, netz:profil_empfang_1206) ; les étapes nicht_anwendbar (7 Lohn, 2 Vier-Augen) n'ont aucun profil fixe et sont servies par le serveur à la personne qui porte la fonction ce jour (ueber_funktion), comptées à part ; AFFICHAGE SEUL, aucun routage changé ; schrittProfile, ueberFunktion, profilSchritte, profilTabelle."
+    ],
+    [
+     112,
+     177,
+     "meineSchritteSicht : chefin (GF) ne porte aucune étape, voit la répartition et la ligne « an die Person, die die Funktion heute trägt » ; autres profils : leurs étapes ; leitstandProfile recompte les étapes en cours (laufend, verspaetet, kein_traeger, wartet_mensch, wartet_fakt) par profil v2, étape sans profil sur la ligne « Über die Funktion » ; couleur rot/orange/gruen ; leitstandTitel ; leitstandVerteilung ; aucune cloche."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/profilEmpfang.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Destinataires par profil Cockpit (clé netz:profil_empfang_1206, serveur 20261206120500) : une étape portant un profil va à TOUS les comptes actifs de ce profil (besitzerRolle), le premier qui la fait la clôt ; profil sans membre actif → LEITUNG_ROLLE = « chefin » (ligne 25) ; ABLAUF_PROFILE liste fermée de 14 profils dont lohn ; rollenVon ; lot 2 parties parallèles (netz:profil_teile_1206, 2 à 4 parties, exige aussi la clé du lot 1)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/vorrat.js": {
+   "lignes": 236,
+   "tranches": [
+    [
+     1,
+     131,
+     "Réserve de la KW (C1-b, clé tagesbericht:vorrat) : entrées vorrat (porteurs et signale), bericht, file des décisions (entscheidungenFuer), todos ; VORRAT_LOHN_REGELN et VORRAT_LOHN_WORTTEILE excluent toute règle de paie ; VORRAT_STANDARD 38 règles signal → fonction → tâche (ex. beleg_fehlt et kraftstoff_offen → tank_ln, fahrzeug_tuev_laeuft_ab → lager_fuhrpark, material_rueckgabe_ueberfaellig → material_logistik, nk_* → qm, tausch_offen → einsatzleitung) ; istLohnRegel ; vorratKw ; themaFuer ; aufgabeKurz."
+    ],
+    [
+     132,
+     236,
+     "wochenvorrat : KW en cours seulement, porteurs haupt avant vertretung, un signal par fonction portée, dédoublonnage par id du fait puis par tâche puis contre les Aufgaben (Aufgabe läuft), nicht gemessen jamais zéro, rien écrit ; geplantZeile ligne texte (3 objets max, KW) ; uebernahmeTage (jours portés ≤ aujourd'hui) ; geplantMitZeile ajoute sans écraser ; aucune cloche ni rappel émis."
+    ]
+   ]
+  },
+  "src/lib/autopilot/autopilot.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Lecteur de l'autopilote (AUTO-1214) : clé maîtresse zwilling:autopilot_1214, domaines netz, plan, terrain, ln, geld, res, verw, komm (clés autopilot:<d>_1214) ; autopilotAn(netz) = maîtresse SEULE (ligne 27) ; les autres = maîtresse ET domaine ; lohn / paie n'ont aucun domaine → toujours faux ; niveaux 1–5 (≤2 propose, 3 prépare et attend un Ja, ≥4 agit seul) lus par autopilot_stufen_lesen une fois à l'allumage de la maîtresse ; autopilotDarf."
+    ]
+   ]
+  },
+  "src/modules/notifications/repository.js": {
+   "lignes": 2650,
+   "tranches": [
+    [
+     1,
+     120,
+     "En-tête : trois backends (demo mémoire, kv = state:notifv2 + state:notifstatus, tables = table notifications) choisis par backendFuer('notifications'). l.32 importe maByName depuis ../../lib/lohn.js (module de PAIE, noté, non ouvert). glockenNachholen (l.43-56) rejoue la file hors-réseau par RPC glocke_senden(p_liste) et glocke_zurueckziehen(p_ids). notifKey (l.84-87) = clé de cache TanStack 'dispo:<drole>' ou 'ma:<id>', suffixe '|konto:<id>' si kontoId. Début de demoSeed : avis démo an dispo / dispo:lnb / dispo:kraftstoff / dispo:lohn (typ schicht_kritisch, bestaetigung_offen, antrag_krank, ln_eskalation, tankbeleg_fehlt, whatsapp_rueckmeldung, dokument_ablauf, nachricht)."
+    ],
+    [
+     121,
+     260,
+     "Fin de demoSeed (plan_import, rechnung_bezahlt, material_bestand_niedrig, material_rueckgabe_faellig an dispo:material ; ma:* schicht_zuweisung, schicht_aenderung, anschlag ; ma:<id> ln_abgelehnt, lohn_verfuegbar, beleg_fehlt). seedeDemoNotifications écrit le seed dans state:notifv2 et VIDE state:notifstatus. Backend demo : list filtre wirdGeliefert(n, who) && !nochGeplant(n) (+ monde komm DEV) ; markGelesen pose gelesen_am ; markAlleGelesen trace au Verlauf 'notifications_alle_gelesen' avec les ids ; début du retour de lot letzteLesemarkierungZuruecknehmen (relit le journal)."
+    ],
+    [
+     261,
+     400,
+     "Backend demo suite : ablehnungGrundKorrigieren, bestaetigen (bestaetigt_am + gelesen_am), ablehnen (abgelehnt_am, ablehnung_grund), erinnern (deadline repoussée, gelesen_am remis à null = re-sonne), zurueckziehen(Alle), meldungenVomTyp, push démo en mémoire (demoPush), sende démo (id nx-<ts>-<hasard>, prioritaet 'info' par défaut, réémission identique rend l'entrée d'origine). meldungUnveraendert compare toutes les clés sauf created_at. Constantes KV_STATUS_KEY = state:notifstatus, KV_NOTIF_V2_KEY = state:notifv2."
+    ],
+    [
+     401,
+     560,
+     "spure = trace Verlauf best-effort (import dynamique lib/verlauf.js). nsVon(who) range le statut lu/accusé PAR destinataire ('ma:<id>' / 'dispo:<drole>'). statusVergessen(Alle) efface l'accusé d'ids dans tous les espaces. kv.list : lit state:notifv2 (vide sous kvAus), filtre wirdGeliefert + nochGeplant, applique wendeStatusAn ; MA = sidecar seul ; Dispo dont ansichtenVon contient 'plan' reçoit en plus state:hinweise convertis (hinweiseZuNotifications). kv.markGelesen via _setStatusErstmals {g}; markAlleGelesen écrit g sur tout non lu et trace 'notifications_alle_gelesen' (spur:false laisse l'appelant tracer)."
+    ],
+    [
+     561,
+     760,
+     "kv.letzteLesemarkierungZuruecknehmen relit le lot au journal et remet g:null (refus si déjà rendu). statusKorrigieren (motif obligatoire, trace vorher/nachher) porte markUngelesen {g:null} et quittungZuruecknehmen {b,a,ag:null}. _setStatusErstmals ne pose que les champs vides et rend true/false (pas de double trace). _schonGelesen lit gelesen_am dans state:notifv2. bestaetigen pose b (+g) et trace 'notification_bestaetigt' ; ablehnen jette « Bereits bestätigt » si b existe, pose b+a(+g), puis le motif ag via _setStatus."
+    ],
+    [
+     761,
+     960,
+     "ablehnen : trace 'notification_abgelehnt' avec motif. ablehnungGrundKorrigieren exige un refus (a ou ag) et réécrit ag. erinnern : dans la file kvSendeKette (then(frist,frist)), repousse deadline dans state:notifv2, puis statut g:null (badge re-sonne) et trace 'notification_erinnerung'. zurueckziehen retire l'id de state:notifv2, efface son accusé (S73) et trace 'notification_zurueckgezogen'. kv.sende : jamais de dokument_* dans la copie KV (l.906, regex typ/id), réémission identique = aucune écriture, sinon écriture + kuerzen, statusVergessen si contenu changé, marque FRISCH (à pousser), trace 'notification_gesendet'/'notification_geaendert'."
+    ],
+    [
+     961,
+     1120,
+     "kv.sendeAlle : un lot = une lecture et au plus une écriture de state:notifv2, statusVergessenAlle des ids remplacés, FRISCH pour les écrits, trace unique 'notifications_gesendet' (typen, an). meldungenVomTyp = lecture ÉMETTEUR sans statut (pour raeumeAuf). zurueckziehenAlle en lot, efface les accusés, trace 'notifications_zurueckgezogen' avec les ids réellement partis. kuerzen : plafond 2000 ne rogne que le traité (g ou b), butée dure 8000. kvSendeKette file sérielle ; FRISCH WeakSet = ce que le KV a vraiment écrit (miroir push)."
+    ],
+    [
+     1121,
+     1300,
+     "Backend tables : sb() lazy, eigeneId depuis la session locale, zeilenGeteilt partage la lecture en vol, meldungenLotLesen regroupe les relectures émetteur en une RPC glocke_meldungen(p_typen). lesestandJeProfil + fehltLesestand (repli gelesen_am de la ligne). adressenVon(who) : dispo + dispo:<drole> (+ toutes les dispo:<d> pour master) ou ma:* + ma:<id>, + konto:<id>. gelesenFuer lit notification_gelesen par profil. zeileAlsMeldung = FORME D'UNE LIGNE (daten à plat, id=quelle_id, an, typ, prioritaet, titel, text, ziel, deadline, created_at, gelesen_am, bestaetigt_am, abgelehnt_am, ablehnung_grund, sichtbarAb). tables.list via glockeZeilen.lesen, filtre wirdGeliefert + nochGeplant, + Hinweise KV pour Dispo/plan. _zeilenLesen paginé, exclut zurueckgezogen et typ push_probe ; _setzen update par quelle_id."
+    ],
+    [
+     1301,
+     1500,
+     "tables._lesen ; _lesestand RPC glocke_lesestand(p_profil=nsVon(who), p_quelle_ids, p_gelesen, p_an), repli update gelesen_am. markGelesen (Hinweis → kv) ; markAlleGelesen limité aux adresses du profil actif (R33) + Hinweise KV, UNE trace commune. bestaetigen (nurWenn bestaetigt_am) ; ablehnen jette « Bereits bestätigt » si 0 ligne ; erinnern update deadline + lesestand false, jette « Meldung nicht gefunden » si 0 ligne ; _korrigieren motif obligatoire ; markUngelesen, quittungZuruecknehmen ; début du retour de lot."
+    ],
+    [
+     1501,
+     1700,
+     "Retour de lot sur les deux mondes (table via _lesestand false, Hinweise via state:notifstatus). ablehnungGrundKorrigieren compare-échange (KOLLISION_MELDUNG). tabelleSenden = L'INSERT CLIENT : RPC glocke_senden(p_liste) ; erreur réseau → warteschlangeMerken ; succès vide la file. tabelleUnveraendert RPC glocke_unveraendert_lesen (à blanc, partagé en vol). tabelleMeldungen lot ; tabelleZurueckziehen RPC glocke_zurueckziehen (retrait gardé hors réseau). Push : RPC push_geraet_eintragen / push_geraet_austragen / push_kette_bereit / push_probe_anfordern, traces push_geraet_*. Façade : backends, _kvBackend, _tablesBackend."
+    ],
+    [
+     1701,
+     1900,
+     "nichtAvisMotif refuse un objet sans an (ou l'enveloppe {n:{an}}). pruefeEmpfaenger : warn console si dispo:<x> hors DISPO_ALLOW ou format inconnu (accepte dispo, ma:*, ma:, konto:<id>) — n'empêche rien. Mémo zuletztGesendet (15 min, signature sans created_at) évite de renvoyer une réémission identique ; fehlversuche : pause 30 s doublée au 2e échec ; ZUSTELLUNG garde les déviations serveur umgeleitet / ohne_empfaenger ; mitServerBericht les pose en propriété non énumérable serverBericht ; senden() ; début de serverHatSchon."
+    ],
+    [
+     1901,
+     2100,
+     "serverHatSchon demande glocke_unveraendert_lesen et marque envoyé ce que le serveur a déjà (et ohne_empfaenger). serverUnveraendert lit la réponse du RPC (geschrieben/unveraendert/empfaenger). ohneKvMeldung : id stable gx:<typ>:<an>:<ref> sous glocke:erledigt_raeumt (sinon nx-aléatoire). Façade list : faecherZusammenfassen chez master seul ; markGelesen marque toutes les copies éventaillées (master). Routage des gestes vers le backend ; zurueckziehen : table puis KV (sauf kvAus), pushRueckzug hors tables ; meldungenVomTyp ; zurueckziehenAlle ; raeumeAuf (sortie de sentinelle) ; mitarbeiterEntfernt retire les an === 'ma:<id>' exacts."
+    ],
+    [
+     2101,
+     2300,
+     "Façade push vers pushBackend. sende façade : nichtAvisMotif, pruefeEmpfaenger, zielFehler (E1 qui-peut-écrire-à-qui), konfigWarten ; en tables : mémo/serveurHatSchon, kvAus → ohneKvMeldung + tabelleSenden seul, sinon tabelleSenden puis kv.sende ; en kv : kv.sende puis dualSchreiben → spiegleNotifTabelle sinon pushSpiegeln (push seulement si FRISCH). sendeAlle idem en lot. l.2219 : signalEinmalAnbringen(_roh, schalterKarteAn) (clé netz:signal_einmal_1204, habille list/markGelesen/bestaetigen/ablehnen) et katalogGlockeAnbringen (clé zwilling:katalog_ueberall_1213, habille sende/sendeAlle). l.2224 mitWache torWache('meldungen'). sammelGlockenPruefen lit state:conf2 pour les cloches groupées."
+    ],
+    [
+     2301,
+     2500,
+     "schichtGlockenErledigen / schichtenGlockenErledigen : retirent les cloches de réponse Schicht (SCHICHT_ANTWORT_TYPEN) d'un maId pour un ziel via meldungenVomTyp + zurueckziehenAlle ; mémorise le solde hors réseau. faecherBasis/faecherSchluessel/faecherGeschwister/faecherZusammenfassen : chez l'Administrator, les copies dispo:<profil> d'un même fait (id suffixé ou au milieu, nx- même minute) se replient en une, la non lue d'abord. postfachEingangNotif : typ postfach_eingang, an dispo:einsatzleiter, id postfach-eingang:<key>:<fileId>, prioritaet info, ziel view postfach. PUSH_ADRESSE = ma:.+ | konto:.+ | dispo:.+ (dispo NU exclu du push). pushKetteEingerichtet cache 5 min ; début pushSpiegeln."
+    ],
+    [
+     2501,
+     2650,
+     "pushSpiegeln consomme FRISCH, exige adresse poussable + VITE_VAPID_PUBLIC_KEY + chaîne installée, puis spiegleNotifTabelle = supabase.functions.invoke('notify', corps notifyKoerper) ; pushRueckzug invoke notify {aktion:'zurueckziehen', ids}. notifyAntwortLesen relit le motif d'un 400. zuweisungIstNeuAufDerZelle utilise maByName (import de lib/lohn.js, non ouvert). u3ZeilenAnmelden domaine notifv2 ; nachAlter trie par created_at sous schreibZeile. Solde n°199 sous bestaetigung:gehalten_glocke_erledigt_1121 : localStorage josan.schichtGlockeSoldeOffen, rejoué par schichtSoldeNachholen."
+    ]
+   ]
+  },
+  "src/modules/notifications/glockeZeilen.js": {
+   "lignes": 122,
+   "tranches": [
+    [
+     1,
+     60,
+     "Lecture incrémentale de la table notifications par compte (W2 P14) : VOLL_ALLE_MS 10 min, UEBERLAPP_MS 2 min, SEITE 1000, SPALTEN (id, quelle_id, an, typ, prioritaet, titel, text, ziel, deadline, daten, created_at, gelesen_am, bestaetigt_am, abgelehnt_am, ablehnung_grund, sichtbar_ab). ordnen = created_at desc puis id. glockeZeilenSpeicher garde par uid une Map de lignes et un curseur ; vollLesen remplit la mémoire."
+    ],
+    [
+     61,
+     122,
+     "lesen(uid) : lecture complète si première fois, vollGewuenscht, 10 min écoulées ou écriture locale sans updated_at ; sinon zeilenSeit(curseur − 2 min) fusionnée par id, une ligne zurueckgezogen ou push_probe sort. offeneIds/fremdOffen (non lu au niveau COMPTE, tous profils). zeilenSeit pagine created_at/updated_at > isoAb, + notification_gelesen(profil,gelesen_am) si Lesestand. glockeZeilen singleton par onglet ; glockeVollFaellig à l'ouverture de la cloche."
+    ]
+   ]
+  },
+  "src/modules/notifications/glockeNoetig.js": {
+   "lignes": 201,
+   "tranches": [
+    [
+     1,
+     100,
+     "Clé glocke:noetig_1208 (schalterAn, AUS par défaut) : règle de LECTURE pour master/chefin/teamleiter seulement (NOETIG_ROLLEN). Catégories par regex sur typ : eskalation, entscheidung (hors RE_RESULTAT), recht, aufgabe, technik, sinon betrieb (noetigKategorie). TRONC : ce que an:'dispo' garde par profil (chefin décisions/escalades/recht kritisch ; teamleiter aufgaben/escalades ; master technik). Clé glocke:push_noetig_1208 (kontoStrengAn) : adresse konto: plus d'office."
+    ],
+    [
+     101,
+     201,
+     "eigenNoetig / kontoNoetig (wichtig+, deadline, catégorie ≠ betrieb, ou typ …erwaehnung). istNoetig : konto: ②/②', dispo:<drole> ③, dispo ④ TRONC, autre dispo:<x> ⑤ refusé. vorNoetigAb masque l'avant 08.12.2026 sauf Frist ouverte. noetigSchluessel (typ, glockeRef, titel/text chiffres neutralisés) dédoublonne au plus récent. glockeSelect(who) = LE select de la requête de la cloche (AUS ou autre profil : alsGelesenVorStichtag lui-même ; AN : la même suivie de glockeNoetig, fonction stable par profil). glockePushNoetig = référence JS de la règle push SQL glocke_push_noetig."
+    ]
+   ]
+  },
+  "src/modules/notifications/waechterUhr.js": {
+   "lignes": 116,
+   "tranches": [
+    [
+     1,
+     60,
+     "Couture sentinelle navigateur / horloge serveur (Q-143) : familles ks-beleg-mahnung, uk-bedarf, uk-leerstand, uk-freigabe ; WAECHTER_UHR_AUS {aktiv:false, uebernommen:[]} ; serverFuehrt(stand, famille) vrai seulement si l'horloge tourne ET la famille est dans uebernommen (vide aujourd'hui selon l'en-tête) — sinon le navigateur émet comme avant. Importe notificationsBackend de repository.js."
+    ],
+    [
+     61,
+     116,
+     "Mémoire 5 min (WAECHTER_UHR_FRISCH_MS) ; waechterUhrLesen ne jette jamais (garde le dernier stand) ; echteTuer ne questionne le serveur (RPC waechter_uhr_stand) que si notificationsBackend() === 'tables', sinon AUS ; supabase.js chargé paresseusement. Aucune écriture de notification ici : elle décide seulement QUI émet une famille de cloches."
+    ]
+   ]
+  },
+  "src/modules/notifications/waechterTor.js": {
+   "lignes": 118,
+   "tranches": [
+    [
+     1,
+     60,
+     "Porte des sentinelles (PERF WP3) : un tour sendeAlle + raeumeAuf ne part que si la signature du soll change ou après WAECHTER_NACHLAUF_MS 15 min ; échec : premier rejeu immédiat, puis pause 30 s doublée (WAECHTER_PAUSE_MS). istVerweigerung reconnaît 42501/403/permission denied (refus de droit = tour réputé fait). waechterTor() : état erledigt, laeuft, wartend (seule la plus récente demande garde la main)."
+    ],
+    [
+     61,
+     118,
+     "starte() exécute fn, mémorise la signature réussie, compte les échecs et pose pauseBis ; lauf(signatur, fn) rend true si exécuté, false si sauté/remplacé ; vergessen() et pauseRest() pour les bancs. sollSignatur = JSON.stringify des parts (repli aléatoire). Ne lit ni n'écrit de notification : elle cadence les émetteurs (aucun filtre destinataire)."
+    ]
+   ]
+  },
+  "src/modules/notifications/tagesBuendel1213.js": {
+   "lignes": 186,
+   "tranches": [
+    [
+     1,
+     95,
+     "Clé n3:q2_reste_1213 (readFromKarte, seul « an » allume) : regroupement d'AFFICHAGE pur des cloches du même sujet le même jour. betreffSchluessel = typ + titel normalisés ; buendelSchluessel ajoute le jour de Berlin (berlinTag de created_at/ts), null pour une kritisch ou sans date (jamais regroupée). istBuendel ; zaehlt délègue à zaehleUngelesen. buendelBauen : début (membres triés du plus récent, priorité la plus haute)."
+    ],
+    [
+     96,
+     186,
+     "buendelBauen rend une ligne {__buendel, id 'buendel:<clé>', tag, typ, titel, text, anzahl, prioritaet, offen, ungelesen, zaehlt, created_at, deadline la plus proche des ouverts, mitglieder intacts}. buendelnRoh garde l'ordre de première apparition ; tagesBuendeln trie priorité puis récence ; buendelnAbschnitte regroupe zuErledigen et infos séparément ; zaehleBuendel = pastille par ligne ; buendelTagWort heute/gestern/am JJ.MM. ; buendelLabel « Titel · N× heute ». Rien n'est écrit, aucun son."
+    ]
+   ]
+  },
+  "src/modules/notifications/uhrzeitGlocke.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Constructeur d'avis R34·B5 uhrzeitAenderungNotif(maId, baustelle, ziel, {alt, neu}, {tagText}) : rend {id 'schicht-uhrzeit:<maId>:<weekTag>:b<block>:t<tag>:<heure neue>', an 'ma:<maId>', typ 'schicht_uhrzeit_geaendert', prioritaet 'wichtig', titel 'Uhrzeit geändert', text et textTeile, ziel {tab:'plan', ...}}. Informatif, sans bouton à signer ; une cloche par changement (l'heure nouvelle est dans l'id). Pur : n'envoie rien lui-même (l'appelant passe par sende)."
+    ]
+   ]
+  },
+  "src/modules/notifications/hooks.js": {
+   "lignes": 238,
+   "tranches": [
+    [
+     1,
+     105,
+     "glockeNetzIntervall : relecture toutes les 20 s si le canal app_state_rt n'est pas SUBSCRIBED (60 s/20 s sous glocke:frisch), jamais onglet caché. glockeVorab applique un patch optimiste dans le cache ['notifications', key]. glockeGeteiltLesen partage la lecture en vol et en relance une seule si invalidée pendant. glockeHorcherSetzen écoute les invalidations, le message SW 'push-eingang' (push reçu app ouverte → invalidate) et l'événement online → glockenNachholen."
+    ],
+    [
+     106,
+     238,
+     "glockeTeilen : partage structurel qui garde le Symbol ANRUFEN_MA. glockeAbfrage(who) = LA requête : queryKey ['notifications', notifKey(who)], queryFn notificationsRepository.list(who) partagée, select glockeSelect(who) (l.144), refetchOnWindowFocus, refetchInterval. useNotifications(who, {userId}) : broadcast user:<id>, rend list = erinnerungMarkieren(q.data, who) (nichtErinnerbar sur les avis non ma:<soi>), bereit, gestes markGelesen/markAlleGelesen/bestaetigen/ablehnen (optimistes), erinnern, markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen, ablehnungGrundKorrigieren."
+    ]
+   ]
+  },
+  "src/modules/notifications/logic.js": {
+   "lignes": 871,
+   "tranches": [
+    [
+     1,
+     200,
+     "Forme documentée d'une notification. PRIO_RANG, prioNorm (hoch→wichtig). SIEHT_ALLE_DISPO = master. istDispoZiel vérifie DISPO_ALLOW. konto:<id> (istKontoZiel, kontoAdresse). passtZuWho = LE FILTRE DESTINATAIRE : konto seulement au kontoId ; master reçoit toute adresse Dispo valide ; autre Dispo : 'dispo' ou 'dispo:<drole>' ; MA : 'ma:*' ou 'ma:<id>'. zielErreichbar via ansichtenVon. nochGeplant (sichtbarAb futur). wirdGeliefert : passtZuWho + tronc 'dispo' seulement si la vue est ouvrable, et DISPO_AUFGABE_TYPEN retirées du profil lohn."
+    ],
+    [
+     201,
+     400,
+     "DISPO_AUFGABE_TYPEN / DISPO_AUFGABEN_OHNE_EMPFAENGER (lohn). sicheresZiel replie la vue. istOffen : kritisch sans bestaetigt_am, wichtig non lu. vergleicheZuErledigen ; gruppiere → {zuErledigen, infos}. AKTIONEN_REGISTRY par typ (schicht_zuweisung/aenderung Bestätigen/Ablehnen, ln_abgelehnt, beleg_fehlt, baustelle_storniert, bestaetigung_offen, tankbeleg_fehlt, nachricht, assistent_relais, tagesbericht_*). schichtVergangen (FRIST_TYPEN). erinnerungMarkieren ; début aktionenFuer."
+    ],
+    [
+     401,
+     600,
+     "aktionenFuer : retire Bestätigen/Ablehnen d'une Schicht passée, repli Öffnen, accusé « Zur Kenntnis genommen » sur kritisch non accusée (stichtagAccuse), Erinnerung sur non lue (sauf hinweis: et nichtErinnerbar), nurAnsicht ne garde que nav. filterePeriode tag/woche/monat. zaehleUngelesen = badge (non lues + kritisch sans accusé, sans prioNorm). ergaenzeOffene (Q32). relZeit / relFrist (heures relatives, Std./Tg., überfällig). hinweiseZuNotifications : state:hinweise → typ baustellen_hinweis info, id hinweis:<wi>_<block>, ziel plan. wendeStatusAn applique g/b/ag."
+    ],
+    [
+     601,
+     800,
+     "TIEFLINK_PARAM notif : tieflinkLesen / tieflinkMeldung (lien du push sw.js /?notif=<id>). kvVerschwundeneIds. MA_REGISTER tankbeleg_fehlt→beleg_fehlt pour an ma:. SCHICHT_OHNE_ZIEL repli « Im Plan öffnen » ; POSTFACH_OHNE_ZIEL_SCHALTER notifications:postfach_ohne_ziel_kein_plan ; istErsatzNav ; SCHICHT_ZIEL_TEIL_SCHALTER notifications:schicht_ziel_teil_1122 (ziel sans block/tag = sans cible) ; KAUTION_LOHN_ENTSCHEID_SCHALTER unterkunft:kaution_lohn_entscheid_1130 (unterkunft_kaution uk-kaution-lohnabzug: dans la cloche du Lohn)."
+    ],
+    [
+     801,
+     871,
+     "kautionLohnEntscheid et registerAktionen (registre suivant destinataire et cible). hinweisMitBaustelle nomme la Baustelle à l'affichage. ERINNERUNG_HOMONYM_SCHALTER glocke:erinnerung_homonym_refus : empfaengerMaAdresse rend 'ma:<id>' du premier homonyme (AUS) ou null si nom ambigu (AN) — adresse destinataire d'un rappel de l'Assistant. Aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2/meinZwillingProfil.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Lecture « Mein digitaler Zwilling » par PROFIL sous zwilling:q2_konzept_1213 + zwilling:ein_zustand_1213 (schlangeSchirmeAn chez l'appelant) : meinZwillingProfilLesen(repo) appelle repo.meinZwillingProfilLesen (RPC zwilling_mein_zwilling_profil_lesen), repli sur repo.meinZwillingLesen si code 55000/42883/PGRST202. profilAntwort remet la Vertretung art 'profil' dans la forme d'hier (funktion = DROLE_LABEL, jamais un nom). Les signale passent TELS QUELS (aucun filtre client)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZwilling.jsx": {
+   "lignes": 266,
+   "tranches": [
+    [
+     1,
+     110,
+     "Écran Mein digitaler Zwilling (clé zwilling:mein_zwilling_1205) : Schritte, Aufträge, Signale, Vertretung servis filtrés AU SERVEUR. SIGNAL_TEXT tiré de VORRAT_STANDARD (typ → aufgabe), signalText repli. ichVon = kontoAktuell + verlaufAkteur (drole). holen (l.74) : prop lesen, sinon schlangeSchirmeAn() ? meinZwillingProfilLesen(tagesberichtRepository) : tagesberichtRepository.meinZwillingLesen(). useSchlangeStand/meinZwillingAusSchlange remplacent les étapes par la file. Catalogue (verteilungAn) et Regler sous leurs clés."
+    ],
+    [
+     111,
+     266,
+     "Gestes : melden → ablaufGesten.weitergeben ; quittieren → auftragUebernehmen. Rendus alternatifs sous zwilling:mein_fokus_1208 (MeinZwillingFokus, signale enrichies de text), premiumUeberallAn (MeinZwillingD1Tor, signalText), ui:mein_zwilling_premium_1205. Rendu d'hier : carte « Meine Signale » (l.227-237) liste daten.signale par g.typ avec g.funktion — lecture seule, aucune cloche ni push, aucun son ; Vertretung ich_vertrete / mich_vertreten."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/ueberall.js": {
+   "lignes": 204,
+   "tranches": [
+    [
+     1,
+     106,
+     "Clé zwilling:katalog_ueberall_1213 : à l'ENVOI, une cloche an 'dispo' ou 'dispo:<profil>' dont le typ a une ligne de catalogue (glockeZeileQ1) part aux profils/comptes du jour (zwilling_glocke_ziele). bueroAdresse ; glockenUmleitenMitHerkunft ; umleitenEine : avec konten → adresses konto:<id> (profil PRINCIPAL), + l'adresse d'hier si pas de rückbau ou si kritisch ; sans konten → dispo:<p> ; plusieurs adresses refusées hors backend tables (mehrere false). Clé zwilling:alt_rueckbau_1213 = remplacer au lieu d'ajouter."
+    ],
+    [
+     107,
+     204,
+     "zieleLesen : RPC zwilling_glocke_ziele(p_ids) en mémoire 2 min par ligne (ids 10 hex), profils filtrés BUERO_PROFILE. katalogGlockeAnbringen(repo) remplace repo.sende/sendeAlle : AUS → appel d'hier inchangé ; AN → umleiten puis sende ou sendeAlle sur le lot déployé, le retour suit le lot de l'émetteur et recopie serverBericht. Marque __katalogUeberall. Import glockeZeileQ1 (q1Konzept/glockeAnker.js) en bas."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/signale.js": {
+   "lignes": 432,
+   "tranches": [
+    [
+     1,
+     140,
+     "Lecteur O2 du Planspiel (concept:planspiel_1215), PUR : signaux de REGEL_ANKER et événements EREIGNIS_ANKER (anker.js). Tables recopiées : BUERO (15 profils), GESCHUETZT (4 règles paie/absence), EREIGNIS_ALT (listes d'hier de zwilling_ereignis_profile), START_ZIEL (n3_ereignis_start_ziel), EREIGNISSE (10), SCHALTER lus dans la carte : zwilling:katalog_verteilung_1213, alt_rueckbau_1213, katalog_ueberall_1213, concept_reste_1213, n3:q2_reste_1213, entscheidungen:nur_recht. bueroDerZeile/standZeile lisent verteilungStand."
+    ],
+    [
+     141,
+     323,
+     "regelDarf, zielschirmProfile (profils qui atteignent l'écran de la règle). signalEintrag : protégé → zielschirm ; ligne catalogue lue → katalog (rückbau) ou zielschirm+katalog ; sinon zielschirm ; an null = « nicht gemessen ». ereignisProfile recopie zwilling_ereignis_profile (krankmeldung/arbeitsunfall/ausfall toujours la liste d'hier). startVon/ablaufVon/lohnSchritt (pas Lohn gris), liveVon (ereignisStarts), ereignisEintrag (krankmeldung + einsatzleiter)."
+    ],
+    [
+     324,
+     432,
+     "Plan v2-1216 : KANAL_WORT {sofort, digest 'einmal am Tag gesammelt', still 'ohne Ton, nur in der App'}, SONDER_WORT mitarbeiter/traeger/auftraggeber ; traegerVon('id#nr') lit le profil ou les teile du pas. planEintrag(z) attend {typ, name, profile[], kanal, wann, ablauf} et rend weg 'v2_1216'. lesenSignale (l.371) : plan pris SEULEMENT si qs.signalPlan est un tableau non vide d'objets {typ:string, profile:array} (l.396), sinon les 46 REGEL_ANKER ; comptes stand.signale (katalog/zielschirm ignorent v2_1216), nichtGemessen."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/lesen/ablaeufe.js": {
+   "lignes": 311,
+   "tranches": [
+    [
+     1,
+     136,
+     "Lecteur O1 PUR des Abläufe : V2_DATEI = profilVerteilungV2.json par défaut ; clés ABLAEUFE_SCHLUESSEL (netz:profil_verteilung_1207, netz:profil_empfang_1206, netz:profil_teile_1206). ablaufModelle : 53 Abläufe / 252 pas, porteur profil|teile|funktion, frist_werktage/frist_std, geste/schirm/auch (catalogue v2-1216), nicht_anwendbar gardés au détenteur de la fonction, geschuetzt si lohn. profilSchritte filtre les pas d'un profil. Aucun signal ni cloche lu ici."
+    ],
+    [
+     137,
+     311,
+     "dranLesen : pas actuel de chaque dossier (folgeLage offen/wartet), profils encore dus (teile ouvertes), fristLage, bald. lesenAblaeufe : v3 via verteilungLesung, schalterAn, eintraege Überblick ou profil, « Du bist dran » d'abord depuis meinZwilling (file serveur, schritte_nur_titel → « Bleibt bei dir » Lohn/Geld), sinon depuis dossiers (Lohn exclu) ; stand (dran, bald, dranJeProfil, kraftstoff). Valeurs inconnues → nichtGemessen."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/quellen.js": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     73,
+     "Hôte H1 : LESER = soll, regler, selbst, meinZwilling (schlangeSchirmeAn ? meinZwillingProfilLesen : meinZwillingLesen), dossiers (ablaufGesten.liste), modelle (ablaufRepository.lesen pour PLANSPIEL_LEITUNG seulement) + LESER_PLUS. quellenLesen exécute tout en parallèle (échec → null), ajoute schalter (ABLAEUFE_SCHLUESSEL via schalterAn), profilNamen DROLE_LABEL et karte = readFromKarte(). rechteAus (droits serveur), schritteAus. Aucune lecture de notifications ni de signaux de cloche."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/schalter.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "PLANSPIEL_SCHALTER concept:planspiel_1215 (planspielAn via schalterAn) ; PLANSPIEL_PROFILE 15 profils ; PLANSPIEL_LEITUNG chefin/master. ABLAEUFE_V2_SCHALTER concept:ablaeufe_v2_1216 et ablaeufeV2An(karte) lit la carte déjà lue (seul « an »). Aucune clé concept:signale_v2_1216 n'existe ici : c'est l'endroit où la déclarer (après l.30)."
+    ]
+   ]
+  },
+  "src/modules/planspiel1215/host/quellenLeser.js": {
+   "lignes": 145,
+   "tranches": [
+    [
+     1,
+     103,
+     "Imports des lectures existantes (leitstand, kette, eskalation, drähte, netzVerlauf, verteilung, katalogZeile, ereignisStarts, regelVon/zielFuer, ansichtenVon, rechtOderStandard, V2 et V2_1216 = ablaeufeV2_1216.gen.json l.35). LESER_PLUS (RPC zwilling_katalog_stand, n3_ereignis_starts_lesen, zwilling_katalog_lesen, netz_profil_verteilung_lesen). ketteAus, REGELN, ansichtenAlle, modelleFuerFiche, kAn, vertretungAus."
+    ],
+    [
+     104,
+     145,
+     "quellenFuer : KAT = V2_1216 si ablaeufeV2An(karte) sinon V2. signale reçoit schalter=karte, verteilungStand, katalogZeile, regelVon, zielFuer, ansichtenVon, rechtOderStandard, profilLabel, profilVerteilung KAT, ereignisStarts, et signalPlan: V2_1216.signale SOUS concept:ablaeufe_v2_1216 (l.117-118) — BUG : le JSON n'a pas de clé signale (clés : _quelle, version, format, dissectionen, codes, ablaeufe, nicht_anwendbar, automatisch, hinweise), signalPlan vaut undefined et le lecteur retombe en silence sur REGEL_ANKER. Le reste : regelkreis, wasWaere, fiche, laeuft, geschichten. — SIGNALE (relu après modification) : ligne 59 ajoutée, import de signaleV2An/planspielPlan ; signale.signalPlan = la source sous concept:signale_v2_1216 « an », sinon la ligne d’hier (V2_1216.signale sous ablaeufe_v2)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql": {
+   "lignes": 307,
+   "tranches": [
+    [
+     1,
+     56,
+     "En-tête Audit A2 : constat 0 cloche fz_tuev active, retrait à tort du 27.11 ; plan ①_fz_tuev_soll ②_fz_tuev_leitung_ruht ③fuhrpark_glocken_ticken ④cron fuhrpark-glocken '0 4,5 * * *' ⑤nettoyage fz_bedarf ; dit explicitement : aucune clé read_from, palier 60 laissé au navigateur ; rollback cron.unschedule."
+    ],
+    [
+     57,
+     152,
+     "_fz_tuev_soll : lit state:fuhrpark (fahrzeuge+protokolle), exclut stillgelegt, jour de Berlin, paliers 30/7/0/abgelaufen (seul le plus profond, >30 j rien) ; quelle fz-tuev:<fz>:<tuevBis>:<palier>:<an> coupée à 160 ; destinataires dispo:fuhrpark, dispo:chefin + ma:<maId> du dernier protocole Übernahme non révoqué, sinon (expiré seulement) ma:<mitarbeiterId> ; chefin retirée au palier 30 si repos C4 ; prio kritisch ≤7/abgelaufen sinon wichtig (le commentaire l.21 dit hoch→wichtig) ; ziel fzwartung ou profil."
+    ],
+    [
+     153,
+     196,
+     "_fz_tuev_leitung_ruht : reproduit tagesbericht_vorrat_ruhe pour la seule famille fahrzeug_tuev_laeuft_ab (signale aktiv ou vorrat standard, fonction non archivée, zuordnung haupt valide d'un profil actif) ; false le week-end et les fériés RP ; toute exception → false (la Leitung reçoit plus, jamais moins)."
+    ],
+    [
+     197,
+     279,
+     "fuhrpark_glocken_ticken : p_morgens → seulement à 06:xx Berlin ; inerte si waechter_uhr.aktiv=false ; josan.intern=on ; insert notifications (empfaenger_id, an, typ 'fz_tuev', prioritaet, titel, text, ziel, quelle_id, absender_id null) par profil de glocke_empfaenger(an), on conflict (empfaenger_id, quelle_id) do nothing (pas de résurrection, pas de push explicite) ; retire (zurueckgezogen_am) les fz_bedarf dont le lundi+6 < aujourd'hui ; aucun retrait TÜV, aucune garde read_from."
+    ],
+    [
+     280,
+     307,
+     "Job pg_cron 'fuhrpark-glocken' '0 4,5 * * *' UTC → fuhrpark_glocken_ticken(now(), true), une seule exécution utile à 06:00 Berlin été/hiver (l.286) ; bloc ⑤ unique : update notifications fz_bedarf des semaines passées en zurueckgezogen_am=now() (attendu 99 en prod)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql": {
+   "lignes": 185,
+   "tranches": [
+    [
+     1,
+     39,
+     "En-tête M10 T4a : palier 60 TÜV (31–60 j) jusque-là navigateur seul ; ①_fz_tuev60_soll ②fuhrpark_tuev60_ticken sous read_from fuhrpark:tuev_60_server_1204 ; plafond 500 ; cron fuhrpark-tuev-60 '19 4,5 * * *' (06:19 Berlin) ; le navigateur cesse d'envoyer le palier 60 sous la même clé + horloge active."
+    ],
+    [
+     40,
+     109,
+     "_fz_tuev60_soll : même lecture que _fz_tuev_soll mais seulement 31 ≤ jours ≤ 60 ; quelle fz-tuev:<fz>:<tuevBis>:60:<an> ; prio info ; titel 'TÜV-Termin planen', texte '… weniger als 2 Monaten ab (JJ.MM.AAAA)' ; destinataires dispo:fuhrpark, dispo:chefin, + ma:<maId> seulement si dernier protocole = Übernahme (pas de repli mitarbeiterId, pas de repos C4)."
+    ],
+    [
+     110,
+     175,
+     "fuhrpark_tuev60_ticken : garde read_from['fuhrpark:tuev_60_server_1204']='an' en premier, puis 06:xx Berlin, puis waechter_uhr (absente = uhr_aus) ; state:fuhrpark absent/illisible → ohne_fuhrpark/nicht_gelesen ; insert typ 'fz_tuev' colonnes (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id) on conflict do nothing ; plafond 500 (gekappt) ; dauer_ms ; aucun retrait."
+    ],
+    [
+     176,
+     185,
+     "Bloc pg_cron : cron.schedule('fuhrpark-tuev-60', '19 4,5 * * *', select fuhrpark_tuev60_ticken(now(), true)) si l'extension existe, sinon NOTICE ; tick utile à 06:19 Berlin."
+    ]
+   ]
+  },
+  "supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql": {
+   "lignes": 66,
+   "tranches": [
+    [
+     1,
+     21,
+     "En-tête Z1 N3 : n3_fz_tuev_aufraeumen = SORTIE seule (aucune émission) des cloches fz_tuev d'une échéance réglée ; clé read_from business:fz_tuev_sortie_1213 ; cron n3-fz-tuev-sortie '20 4,5 * * *' annoncé « après fuhrpark-glocken »."
+    ],
+    [
+     22,
+     58,
+     "n3_fz_tuev_aufraeumen : garde read_from business:fz_tuev_sortie_1213, waechter_uhr, state:fuhrpark objet non vide (sinon aus/uhr_aus/ohne_fuhrpark/nicht_gelesen/leer) ; préfixes valides fz-tuev:<id>:<tuevBis ou '-'>: hors stillgelegt ; update zurueckgezogen_am des fz_tuev actifs hors préfixe (véhicule retiré, stillgelegt, TÜV renouvelé) ; pas de garde horaire p_morgens : tourne aux deux passages (hiver 04:20Z = 05:20 Berlin, AVANT fuhrpark-glocken 06:00)."
+    ],
+    [
+     59,
+     66,
+     "Bloc pg_cron : cron.schedule('n3-fz-tuev-sortie', '20 4,5 * * *', select n3_fz_tuev_aufraeumen(now())) ; sans pg_cron un NOTICE ; double exécution quotidienne inoffensive (update idempotent)."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql": {
+   "lignes": 181,
+   "tranches": [
+    [
+     1,
+     41,
+     "En-tête Audit L6 : cloche fz_fuehrerschein jusque-là seulement dans FuehrerscheinWaechter.jsx sous read_from fuhrpark:fz02_fristen_glocken ; Wartung sans échéance, Versicherung sans cloche (non posé) ; plan _fz_fs_soll, fuhrpark_fristen_ticken, cron fuhrpark-fristen '9 4,5 * * *' (06:09 Berlin) ; palier 60 laissé au navigateur."
+    ],
+    [
+     42,
+     102,
+     "_fz_fs_soll : sur _fz_fs_karte(fuhrpark, verwaltung), gueltigBis AAAA-MM-JJ strict, paliers 30/7/abgelaufen (pas de palier 0) ; quelle fz-fs:<maId>:<gueltigBis>:<palier>:<an> ; prio kritisch ≤7/abgelaufen sinon wichtig ; deux lignes : dispo:fuhrpark (nom tiré de zuordnungen/fahrzeugAnfragen/protokolle, sinon 'Mitarbeiter', ziel fzfuehrerschein) et ma:<maId> ('Dein Führerschein …', ziel profil)."
+    ],
+    [
+     103,
+     171,
+     "fuhrpark_fristen_ticken : 06:xx Berlin, waechter_uhr.aktiv, garde read_from['fuhrpark:fz02_fristen_glocken']='an' (sinon fz02_aus) ; state:fuhrpark objet et state:verwaltung.maDokumente tableau exigés ; insert typ 'fz_fuehrerschein' (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id null) on conflict do nothing ; aucun retrait, pas de plafond."
+    ],
+    [
+     172,
+     181,
+     "Bloc pg_cron : cron.schedule('fuhrpark-fristen', '9 4,5 * * *', select fuhrpark_fristen_ticken(now(), true)) — exécution utile 06:09 Berlin ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql": {
+   "lignes": 177,
+   "tranches": [
+    [
+     1,
+     40,
+     "En-tête M10 T4a : palier 60 du permis côté serveur sous read_from fuhrpark:fuehrerschein_60_server_1204 ET fz02 ; cron fuhrpark-fs-60 '27 4,5 * * *' (minute 29 interdite car %15=14) ; prérequis vérifié : _fz_fs_karte doit exister sinon exception 42883."
+    ],
+    [
+     41,
+     90,
+     "_fz_fs60_soll : 31 ≤ jours ≤ 60 (Berlin), gueltigBis strict ; quelle fz-fs:<maId>:<gueltigBis>:60:<an> ; prio info, titel 'Führerschein läuft ab', texte 'läuft in weniger als 2 Monaten ab' ; destinataires dispo:fuhrpark (ziel fzfuehrerschein) et ma:<maId> (ziel profil), nom par namenAusFuhrpark."
+    ],
+    [
+     91,
+     167,
+     "fuhrpark_fs60_ticken : read_from fuhrpark:fuehrerschein_60_server_1204='an' d'abord, puis fz02_fristen_glocken, 06:xx Berlin, waechter_uhr ; sources illisibles → nicht_gelesen, absentes → ohne_fuhrpark/ohne_verwaltung ; insert typ 'fz_fuehrerschein' on conflict do nothing ; plafond 500, dauer_ms ; aucun retrait."
+    ],
+    [
+     168,
+     177,
+     "Bloc pg_cron : cron.schedule('fuhrpark-fs-60', '27 4,5 * * *', select fuhrpark_fs60_ticken(now(), true)) — 06:27 Berlin ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql": {
+   "lignes": 332,
+   "tranches": [
+    [
+     1,
+     49,
+     "En-tête M10 T5a : fin du Schutz ADAC devient cloche + fait Netz ; source state:fuhrpark (fahrzeuge.adac_bis jamais écrit) ; clé read_from fuhrpark:adac_frist_1204 ; destinataire porteur du jour de lager_fuhrpark (konto:<uuid>) sinon dispo:fuhrpark ; un fait = une sonnerie ; cron fuhrpark-adac '39 4,5 * * *' ; prérequis tagesbericht_netz_ereignisse_fuhrpark."
+    ],
+    [
+     50,
+     106,
+     "_fz_adac_soll : véhicule non stillgelegt, adac vrai (_uk_js_wahr), adacBis lisible (jour Berlin) ≤ 30 j ; paliers 30 (8–30 j, info), 7 (1–7, wichtig), 0 (wichtig), abgelaufen (wichtig) ; fait fz-adac:<fzId>:<adacBis>:<palier> (≤150) ; textes plaque · nom + date, jamais le numéro ADAC ; ziel fzadac."
+    ],
+    [
+     107,
+     190,
+     "fuhrpark_adac_ticken : garde read_from fuhrpark:adac_frist_1204, 06:xx Berlin, waechter_uhr ; porteur via netz_motor_traeger('lager_fuhrpark', jour) → an='konto:<uuid>' sinon 'dispo:fuhrpark' ; quelle <fait>:traeger identique quel que soit le porteur ; saute si une cloche non retirée de même quelle_id existe (not exists) ; insert typ 'fz_adac' on conflict do nothing ; plafond 500 ; défaut : après un retrait, un autre porteur recevrait à nouveau la cloche."
+    ],
+    [
+     191,
+     322,
+     "tagesbericht_netz_ereignisse_fuhrpark redéfinie : faits D2 wartung_faellig, versicherung_faellig, bussgeld, tuev_faellig (±30 j), rueckgabe_mangel (signature du Mangel, protocole précédent), plus lignes 'lot T5' fuhrpark:adac_faellig objet <id>.<AAAAMMJJ> sous la même clé ; aucune notification écrite ici ; service_role seul ; commentaire de fonction (l.321) non mis à jour pour l'ADAC."
+    ],
+    [
+     323,
+     332,
+     "Bloc pg_cron : cron.schedule('fuhrpark-adac', '39 4,5 * * *', select fuhrpark_adac_ticken(now(), true)) — 06:39 Berlin ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261204200130_material_miete_ende_server.sql": {
+   "lignes": 192,
+   "tranches": [
+    [
+     1,
+     36,
+     "En-tête M10 T5b : fin de location matériel jusque-là indice d'écran ; clé read_from material:miete_ende_server_1204 ; destinataire porteur du jour de material_logistik sinon dispo:material ; paliers 3/0/ueberfaellig ; cron material-miete-ende '49 4,5 * * *' ; ne mentionne pas l2-fristen-glocken qui sonne déjà le même retour (doublon)."
+    ],
+    [
+     37,
+     98,
+     "_mat_miete_soll : location ouverte (rueckgabeIst non lisible, status ≠ zurueckgegeben, non archivée), id non vide, rueckgabeGeplant jour réel ; paliers 3 (1–3 j, info), 0 (wichtig), ueberfaellig (wichtig) ; fait mat-miete:<id>:<rueckgabeGeplant>:<palier> ; texte désignation · Baustelle sans prix/caution ; ziel material."
+    ],
+    [
+     99,
+     182,
+     "material_miete_ende_ticken : garde read_from material:miete_ende_server_1204, 06:xx Berlin, waechter_uhr ; state:material objet ; porteur netz_motor_traeger('material_logistik') → konto:<uuid> sinon dispo:material ; quelle <fait>:traeger, saute si cloche non retirée existe ; insert typ 'mat_miete_ende' on conflict do nothing ; plafond 500 ; aucun retrait."
+    ],
+    [
+     183,
+     192,
+     "Bloc pg_cron : cron.schedule('material-miete-ende', '49 4,5 * * *', select material_miete_ende_ticken(now(), true)) — 06:49 Berlin ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql": {
+   "lignes": 369,
+   "tranches": [
+    [
+     1,
+     67,
+     "En-tête M3 L2 : deux familles serveur Mietmaterial (retour, Kaution) et Stellungnahme ; clés read_from material:miete_glocke_server_1130 et notation:stellungnahme_erinnerung_1130 (absentes = AUS) ; pose 07:00–19:59 Berlin, retrait à toute heure ; filtres de droits material.miete_geld et (waechter:glocken_recht) schreiben.material/notation ; cron l2-fristen-glocken '41 * * * *'."
+    ],
+    [
+     68,
+     110,
+     "_l2_tag (AAAA-MM-JJ jour réel ou NULL, sans exception) et _l2_berliner_tag (instant ISO validé → jour de Berlin) ; search_path vide, exécution révoquée pour tous."
+    ],
+    [
+     111,
+     191,
+     "_l2_miete_soll : location non archivée ; non rendue → J-3…J 'bald' et après J 'ueberfaellig', an dispo:material, typ material_miete_rueckgabe_faellig wichtig, quelle material-miete-faellig:<id>:<geplant>:<stufe> ; rendue ≥14 j avec Kaution>0 non erstattet → typ material_miete_kaution_offen, quelle material-miete-kaution:<id>:<rueckgabeIst>, sans montant ; ziel material."
+    ],
+    [
+     192,
+     251,
+     "_l2_stellungnahme_soll : Stellungnahme offen, par verursacher sans réponse ni Schuldfrage tranchée ; ≥3 j après createdAt → ma:<maId>, typ stellungnahme_erinnerung wichtig, quelle stellungnahme-erinnerung:<st>:<ma>, ziel tab antr (modal gespraech sauf notation:bitte_zur_karte) ; ≥7 j → dispo:<erstelltVon> (einsatzleiter par défaut), typ stellungnahme_ohne_antwort info, quelle stellungnahme-ohne-antwort:<st>:<ma>, ziel notation."
+    ],
+    [
+     252,
+     357,
+     "l2_fristen_glocken_ticken : inerte si waechter_uhr.aktiv=false ; par famille sa clé read_from ; source illisible → ohne_quelle sans balayage ; pose 7–19 h Berlin par glocke_empfaenger avec filtres hat_recht_fuer (kaution: material.miete_geld ; sous waechter:glocken_recht : schreiben.material / schreiben.notation pour dispo:*) ; insert (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id) on conflict do nothing ; retrait zurueckgezogen_am des préfixes+typ hors soll."
+    ],
+    [
+     358,
+     369,
+     "Bloc pg_cron : cron.schedule('l2-fristen-glocken', '41 * * * *', select l2_fristen_glocken_ticken(now())) — horaire, pose seulement 07:41–19:41 Berlin ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261204200140_material_bestand_niedrig_server.sql": {
+   "lignes": 329,
+   "tranches": [
+    [
+     1,
+     49,
+     "En-tête M10 T4b : règle bestand_niedrig déplacée au serveur sous read_from material:bestand_niedrig_server_1204 ; mêmes ids material-bestand:<artId> que MaterialWaechter ; porteur material_logistik sinon dispo:material ; un fait = une sonnerie avec mise à jour en place ; résurrection sauf glocke:keine_auferstehung_1064 ; retrait §11.1 ; cron material-bestand '47 * * * *' ; prérequis _mat_menge/_uk_js_clean."
+    ],
+    [
+     50,
+     78,
+     "_mat_js_zahl : imitation de Number() JS (nombre, booléen 1/0, null 0, tableau vide 0 ou singleton, chaîne décimale/Infinity/0x, sinon NULL=NaN), exception → NULL."
+    ],
+    [
+     79,
+     196,
+     "_mat_bestand_soll : regroupe bewegungen par artikelId, calcule sorties/retours par Baustelle, defekt (rueckgabe/schaden zustand defekt hors transfert, defekt_erledigt), solde Verbrauch d'un consommable, imLager=max(0,bestand−draussen−defekt) ; sonne si mindest≠null et imLager<mindest ; quelle material-bestand:<id>, prio kritisch si ≤0 sinon wichtig, titel 'Material nicht verfügbar'/'Mindestbestand unterschritten', ziel material."
+    ],
+    [
+     197,
+     319,
+     "material_bestand_ticken : garde read_from material:bestand_niedrig_server_1204, waechter_uhr, inventaire non vide ; porteur konto:<uuid> sinon dispo:material ; si une cloche non retirée existe : update en place prio/titel/text/ziel ; sinon insert typ 'material_bestand_niedrig' on conflict do update (remet gelesen/push à zéro) seulement si retirée et 1064 éteint ; retrait des material-bestand hors soll ; plafond 500 ; aucune fenêtre horaire (sonne aussi la nuit)."
+    ],
+    [
+     320,
+     329,
+     "Bloc pg_cron : cron.schedule('material-bestand', '47 * * * *', select material_bestand_ticken(now())) — chaque heure à :47 UTC, même minute que l3-klaerung-fristen ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql": {
+   "lignes": 372,
+   "tranches": [
+    [
+     1,
+     60,
+     "En-tête AUD-D12-006 E3 : cloches Unterkunft Miete/Vertrag produites par le serveur avec les mêmes ids que UnterkunftUebersicht.jsx ; destinataires dispo:unterkunft et dispo:verwaltung ; cron unterkunft-fristen-glocken 05:47 UTC ; interrupteur INVERSE read_from['unterkunft:fristen_server']='aus' (absent = actif)."
+    ],
+    [
+     61,
+     174,
+     "Aides uk_js_text, uk_js_wahr, uk_js_zahl, uk_js_tag (débordement V8), uk_js_berlin_datum, uk_euro, uk_datum_de : imitations JS pour reproduire les textes ; non SECURITY DEFINER, search_path public ; revoke public/anon/authenticated (service_role garde l'accès)."
+    ],
+    [
+     175,
+     286,
+     "uk_fristen_soll : lit state:unterkunft, _zahlungen, _vertraege, _regeln ; Miete : non payée et faelligAm < aujourd'hui → typ unterkunft_zahlung_ueberfaellig wichtig, = aujourd'hui → unterkunft_zahlung_faellig info ; quelle uk-zahlung:<drole>:<id> ; Vertrag : ablauf et kuendigung dans 0..vertragWarnTage (défaut 60) → typ unterkunft_vertrag_ablauf / unterkunft_kuendigungsfrist, wichtig ≤14 j sinon info ; une ligne par drole unterkunft et verwaltung (an dispo:<drole>)."
+    ],
+    [
+     287,
+     360,
+     "uk_fristen_glocken : garde read_from unterkunft:fristen_server≠'aus' (défaut ACTIF), pas de garde waechter_uhr ; source illisible → quelle_unlesbar ; saute une cloche d'absender mitarbeiter ; insert (empfaenger_id, an, typ, prioritaet, titel, text, ziel, deadline, daten, quelle_id, absender_id) on conflict do update si contenu changé OU zurueckgezogen (ressuscite, sans garde 1064) ; retrait uk-zahlung:/uk-vertrag: hors soll."
+    ],
+    [
+     361,
+     372,
+     "Bloc pg_cron : cron.schedule('unterkunft-fristen-glocken', '47 5 * * *', select uk_fristen_glocken()) — 06:47 Berlin hiver / 07:47 été ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     20,
+     "En-tête E6 ④ : ma_fristen_glocken orchestre dok_ablauf_ma_glocken (read_from dokumente:fristen_server), uw_faellig_glocken (unterweisung:fristen_server), ln_unterschrift_erinnern (ln:unterschrift_server), chacun avec Notschalter ; cron ma-fristen-glocken 06:23 UTC (07:23/08:23 Berlin)."
+    ],
+    [
+     21,
+     37,
+     "ma_fristen_glocken(p_heute) : appelle les trois fonctions dans des blocs séparés, capture l'erreur en {lauf:fehler, grund} ; n'insère rien elle-même (insertions dans les fonctions de 20261105040000/040100/040200, hors périmètre) ; revoke public/anon/authenticated."
+    ],
+    [
+     38,
+     46,
+     "Bloc pg_cron : cron.schedule('ma-fristen-glocken', '23 6 * * *', select ma_fristen_glocken()) — même minute 06:23 UTC que psa-ausgabe-erinnern ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql": {
+   "lignes": 175,
+   "tranches": [
+    [
+     1,
+     45,
+     "En-tête T44 : rappel quotidien entre les paliers E6 (Unterweisung, LN à signer, Todo échu, document) ; quelle auto-taeglich:<jour>:<objet> ; saute si l'émetteur d'origine a déjà sonné ce jour ; retire les auto-taeglich des jours précédents ; clé read_from notify:auto_taeglich (absente = aus) ; cron notify-auto-taeglich 06:41 UTC."
+    ],
+    [
+     46,
+     125,
+     "notify_auto_taeglich_soll : uw (uw_massgeblich 0..14 j → ma:<ma>, typ unterweisung_faellig, wichtig ≤3 j) ; ln (notifications ln-zur-unterschrift:* vivantes nées avant ce jour → même an, typ ln_unterschrift_angefordert) ; todo (state:koordination.todos ouverts échus → dispo:<besitzerRolle> si rôle existant sinon konto:<besitzerId>, typ aufgabe_erinnerung) ; dok (dok_ablauf_ma_soll, ma:<id> seulement)."
+    ],
+    [
+     126,
+     166,
+     "notify_auto_taeglich : garde read_from notify:auto_taeglich='an' ; retire tous les auto-taeglich:% d'un autre jour ; saute un objet déjà sonné aujourd'hui par son émetteur (like schon_heute, même an, non retiré) ; écrit via e6_glocke_setzen(an, quelle, typ, prio, titel, text, ziel, daten) ; pas de fenêtre horaire interne."
+    ],
+    [
+     167,
+     175,
+     "Bloc pg_cron : cron.schedule('notify-auto-taeglich', '41 6 * * *', select notify_auto_taeglich()) — même minute que bestaetigung-ep-erinnern ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261031122000_w1k2_waechter_uhr.sql": {
+   "lignes": 231,
+   "tranches": [
+    [
+     1,
+     54,
+     "En-tête W1K.2 : création de l'horloge des gardiens, un seul interrupteur waechter_uhr.aktiv (défaut false), liste uebernommen des familles serveur ; rattrape trois tâches dormantes ; à basculer seulement en mode tables (v2:read_from = tables)."
+    ],
+    [
+     55,
+     88,
+     "Table public.waechter_uhr (id=1, aktiv, uebernommen limité à ks-beleg-mahnung/uk-bedarf/uk-leerstand/uk-freigabe, letzter_tick/lauf/ok/grund/zahlen) ; RLS, tout révoqué ; classée 'system' dans tabellen_klassen."
+    ],
+    [
+     89,
+     182,
+     "waechter_uhr_ticken : met à jour letzter_tick ; aktiv=false → 'aus' ; sinon dokumente_ablauf_pruefen() (J-30/J-7 documents, crée les Erinnerungen), erinnerungen_verarbeiten() (escalade 1→2→3), event_log_partitionen_vorbereiten(3), chacun en bloc d'exception ; aucune insertion directe dans notifications ici ; écrit letzte_zahlen."
+    ],
+    [
+     183,
+     212,
+     "waechter_uhr_stand() : renvoie aktiv, uebernommen, âges du tick et du lauf, ok, grund, zahlen ; exécutable par authenticated et service_role (lu par le navigateur et System-Health)."
+    ],
+    [
+     213,
+     231,
+     "Bloc pg_cron : cron.schedule('waechter-uhr', '*/5 * * * *', select waechter_uhr_ticken()) — toutes les 5 min, rend 'aus' tant que l'interrupteur est bas ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql": {
+   "lignes": 159,
+   "tranches": [
+    [
+     1,
+     42,
+     "En-tête PS-03 : rappel à dispo:einsatzleiter quand un MA n'a pas confirmé ses Schichten ; règle bestaetigung_offen_anwesend ; typ bestaetigung_offen ; quelle bestaetigung-ep:<tag>:<maId|n:nom>:<stufe> ; stufe 1 dès J+1, stufe 2 dès J+3 ; 7–21 h ; interrupteur inverse read_from bestaetigung:erinnerung_ep_server='aus' ; cron bestaetigung-ep-erinnern 06:41 UTC."
+    ],
+    [
+     43,
+     99,
+     "bestaetigung_einsatzplanung_erinnern : garde 'aus' (absent = actif) ; nuit (<7 ou ≥21 Berlin) → rien ; lit state:wa, state:conf2 (illisibles → log_event + quelle_unlesbar), wa_ohne, conf, antraege, verwaltung.urlaubFreigaben."
+    ],
+    [
+     100,
+     147,
+     "Boucle par (tag, ma) : retire les cloches antérieures au dernier envoi sauf stufe 2 ; stufe = max(calcul J+1/J+3, ancienne) ; écrit via e6_glocke_setzen('dispo:einsatzleiter', quelle, 'bestaetigung_offen', 'wichtig', titel 'Unbestätigt:/Weiterhin unbestätigt: <nom>', texte, ziel {view:unbest, weekTag}, daten {erinnerung, weekTag, maId}) ; stufe 2 retire stufe 1 ; retrait des bestaetigung-ep: plus vivants."
+    ],
+    [
+     148,
+     159,
+     "Commentaire de fonction et bloc pg_cron : cron.schedule('bestaetigung-ep-erinnern', '41 6 * * *', select bestaetigung_einsatzplanung_erinnern()) — 07:41 Berlin hiver / 08:41 été ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql": {
+   "lignes": 197,
+   "tranches": [
+    [
+     1,
+     44,
+     "En-tête M3 L1 v2 : refus sans remplaçant → issue dispo:einsatzleiter (schicht_abgelehnt_ohne_ersatz, wichtig) et escalade J-1 dispo:teamleiter (schicht_ohne_ersatz_eskalation, kritisch) ; clé read_from bestaetigung:abgelehnt_ohne_ersatz_1130 (AUS) ; pose 07:00–20:59 ; retrait à toute heure ; cron l1-abgelehnt-ohne-ersatz '17 * * * *'."
+    ],
+    [
+     45,
+     102,
+     "l1_abgelehnt_ohne_ersatz (SQL) : cases du plan (plan_wochen/bloecke/schichten/schicht_zeilen), hors Storniert/Ausfallschicht, début calculé ; entrée conf2 lue avec fusion A22 (ma:homonym_kein_namensrueckfall) ; garde les cases à venir dont schichten[b:t:p].st = 'abgelehnt' pour l'occupant actuel ; ma_id résolu par cellule, A22 ou nom."
+    ],
+    [
+     103,
+     187,
+     "l1_abgelehnt_ohne_ersatz_ticken : garde read_from, waechter_uhr, conf2 lisible ; pose 7–20 h via e6_glocke_setzen ('dispo:einsatzleiter', abgelehnt-ohne-ersatz:<tag>:b:t:p:<wer>) ; si beginn::date − aujourd'hui ≤ 1 (J-1 ou jour même) → e6_glocke_setzen('dispo:teamleiter', abgelehnt-ohne-ersatz-eskalation:…) ; ziel {view:plan, weekTag, block, tag}, daten {weekTag, maId} ; retrait des deux typ hors soll."
+    ],
+    [
+     188,
+     197,
+     "Bloc pg_cron : cron.schedule('l1-abgelehnt-ohne-ersatz', '17 * * * *', select l1_abgelehnt_ohne_ersatz_ticken(now())) — horaire ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql": {
+   "lignes": 170,
+   "tranches": [
+    [
+     1,
+     41,
+     "En-tête V4 G3 : un Planungsfall offen sonne chaque jour chez dispo:einsatzleiter jusqu'à sa clôture ; typ abwesenheit_konflikt (réutilisé), quelle planungsfall-offen:<fallId>:<JJJJ-MM-TT> ; clé read_from bestaetigung:planungsfall_erinnerung_1130 (AUS) ; 7–21 h ; garde 1064 ; cron planungsfall-offen-erinnern '13 * * * *'."
+    ],
+    [
+     42,
+     113,
+     "planungsfall_offen_erinnern : garde read_from, nuit, state:planungsfaelle tableau (absent → leer, illisible → quelle_unlesbar) ; pour chaque cas id+status offen : quelle du jour, texte 'Planungsfall offen seit … (Schicht Wt JJ.MM.AAAA)' sans nom ; pas de garde waechter_uhr."
+    ],
+    [
+     114,
+     161,
+     "Insert direct (empfaenger_id, an, typ 'abwesenheit_konflikt', prioritaet wichtig, titel 'Planungsfall offen', text, ziel {view:unbest}, daten {planungsfall, tag}, quelle_id, absender_id null) on conflict do update si contenu changé ou retirée sans 1064 (remet gelesen/push) ; retire les cloches des jours précédents du même cas et celles des cas fermés ; execute accordé à service_role."
+    ],
+    [
+     162,
+     170,
+     "Bloc pg_cron : cron.schedule('planungsfall-offen-erinnern', '13 * * * *', select planungsfall_offen_erinnern()) — horaire, première cloche du jour ~07:13 Berlin ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Takt T2-k seulement : unschedule puis cron.schedule('team-anforderung-auto-erinnern', '*/15 * * * *', select team_anforderung_auto_erinnern()) ; la fonction (20261108203000, hors périmètre) dédoublonne par auto_vor_am/auto_nach_am par destinataire et palier ; « 2 h avant la Frist » tombe entre 2 h et 1 h 45 ; aucune notification écrite dans ce fichier."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     29,
+     "En-tête M9 L5-v2 : pose seulement le job du tick au_fehlt_server_ticken (fonction 20261130170000 hors périmètre) ; gardée par read_from abwesenheit:au_fehlt_server_1130 lue en premier dans la fonction, et waechter_uhr ; cloches via notification_upsert ; p_morgens → 06:xx Berlin."
+    ],
+    [
+     30,
+     41,
+     "Bloc pg_cron : unschedule si présent puis cron.schedule('au-fehlt-server', '7 4,5 * * *', select au_fehlt_server_ticken(now(), true)) — 06:07 Berlin été/hiver ; NOTICE sans pg_cron ; aucune fonction ni droit créé."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130170210_psa_ausgabe_cron.sql": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Job seul de la relance « PSA erhalten — bitte unterschreiben » : unschedule puis cron.schedule('psa-ausgabe-erinnern', '23 6 * * *', select psa_ausgabe_erinnern_ticken(now())) — 07:23/08:23 Berlin ; garde read_from psa:ausgabe_signatur_1130 dans la fonction (20261130170200, hors périmètre) ; aucune table, fonction ni droit ici."
+    ]
+   ]
+  },
+  "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql": {
+   "lignes": 212,
+   "tranches": [
+    [
+     1,
+     41,
+     "En-tête M3 L3 v2 : échéance Klärung LN par défaut createdAt + 2 jours ouvrés (fériés NON connus, comptés ouvrés, l.16-17) ; offen → dispo:einsatzleiter, beantwortet → dispo:lnb, typ ln_klaerung_ueberfaellig ; clé read_from ln:klaerung_frist_1130 ; pose 7–19 h ; cron l3-klaerung-fristen '47 * * * *'."
+    ],
+    [
+     42,
+     92,
+     "_l3_tag, _l3_berliner_tag (copies de _l2_*) et _l3_plus_werktage : avance jour par jour en ne comptant que lundi–vendredi (isodow<6), aucun férié ; exécution révoquée pour tous."
+    ],
+    [
+     93,
+     139,
+     "_l3_klaerung_soll : state:lnklaerung tableau ; frist explicite sinon createdAt+2 WT ; due si frist < aujourd'hui ; offen → dispo:einsatzleiter wichtig, quelle ln-klaerung-ueberfaellig:<id>:<frist>, ziel durchfuehrung ; beantwortet → dispo:lnb info, quelle ln-klaerung-abschliessen:<id>:<frist>, ziel ln ; même typ ln_klaerung_ueberfaellig."
+    ],
+    [
+     140,
+     203,
+     "l3_klaerung_fristen_ticken : waechter_uhr puis read_from ln:klaerung_frist_1130 ; source absente/illisible → aucun balayage ; pose 7–19 h insert (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id) on conflict do nothing ; retrait des deux préfixes hors soll."
+    ],
+    [
+     204,
+     212,
+     "Bloc pg_cron : cron.schedule('l3-klaerung-fristen', '47 * * * *', select l3_klaerung_fristen_ticken(now())) — horaire, même minute que material-bestand ; NOTICE sans pg_cron."
+    ]
+   ]
+  },
+  "supabase/migrations/20261208003400_ln_offenbach_signal.sql": {
+   "lignes": 347,
+   "tranches": [
+    [
+     1,
+     100,
+     "En-tête M3-LN 08.12 ; garde 20261203001200 ; ln_offenbach_signal_an() lit read_from ln:offenbach_signal_1208='an' ; ln_offenbach_signal_glocke(p_an dispo:lnb|dispo:chefin, typ ln_ruecklauf_eingegangen|ln_ruecklauf_bestaetigt|ln_kw_fehlt) insère dans notifications une ligne par glocke_empfaenger (lnb+master), ziel view ln ou projekte/lnversand, on conflict (empfaenger_id, quelle_id) do nothing, josan.intern rendu à sa valeur d'entrée"
+    ],
+    [
+     101,
+     200,
+     "ln_mail_eingang_signal_trg (AFTER INSERT/UPDATE OF status sur ln_mail_eingang) : INSERT → cloche wichtig 'Rücklauf eingegangen — zuordnen' quelle ln-ruecklauf-eingang:<id> à dispo:lnb ; bestaetigt/verworfen → retrait zurueckgezogen_am ; bestaetigt → info ln_ruecklauf_bestaetigt quelle ln-ruecklauf-ok:<dok_id> ; best-effort warning ; garde netz_plan_js_wahr ; ln_offenbach_js_clean ; début de ln_offenbach_ln_fehlt_kaesten (projets ln_modus infrago_buero)"
+    ],
+    [
+     201,
+     347,
+     "Fin de _kaesten (jour dû : planifié, personne posée via schicht_zeilen roh[1|2], non Storniert ; couvert par LNW-* hors PAPIER sur zeitraum von..bis/einsatzTage) ; ln_offenbach_ln_fehlt_pruefen : exige aussi ln:projekt_buero_1203='an', KW écoulée → cloche ln_kw_fehlt wichtig 'LN der KW n noch nicht erzeugt' à dispo:lnb ET dispo:chefin même quelle ln-kw-fehlt:<projet>:<AAAA-Wnn>:b<bloc>, rejuge 7 KW et retire ; ln_offenbach_ln_fehlt_ticken ; cron ln-offenbach-ln-fehlt '30 5 * * 1' (UTC)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql": {
+   "lignes": 182,
+   "tranches": [
+    [
+     1,
+     97,
+     "En-tête N3 13.12 : filet LN manquant pour les modes non-Büro ; n3_ln_kw_fehlt_alle_kaesten(lundi, proj, docs, ln) exclut les Kästen des projets infrago_buero, même règle du jour que 20261208003400, couverture = croix roh[3]='X', state:ln clé <tag>|<bloc>|box ou |<jour> sauf st abgelehnt, ou document dont sids contient netz_plan_sid ; agrégé par bloc (pas par projet)"
+    ],
+    [
+     98,
+     182,
+     "n3_ln_kw_fehlt_alle_pruefen sous read_from business:ln_kw_fehlt_alle_modi_1213='an' : ohne_basis si glocke absente ; cloche ln_kw_fehlt wichtig 'LN der KW n noch nicht erzeugt' via ln_offenbach_signal_glocke à dispo:lnb ET dispo:chefin, quelle ln-kw-fehlt-alle:<AAAA-Wnn>:b<bloc> ; retrait des KW rejugées ; _ticken ; cron n3-ln-kw-fehlt-alle '35 5 * * 1' — doublon de destinataires avec ln-offenbach-ln-fehlt 5 min avant"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213200200_n3_bg_frist.sql": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     91,
+     "n3_bg_frist_ticken sous business:bg_unfallanzeige_frist_1213='an' + waechter_uhr.aktiv : arbeitsunfaelle non archivés, arbeitsunfaehig, bg_anzeige null ; cloche arbeitsunfall_bg_frist à dispo:verwaltung dès la déclaration (wichtig, kritisch après J+3) et à dispo:chefin à partir de J+3 (ligne 53, kritisch), quelle bg-frist:<id>:<rôle>, mise à jour du texte en place, retrait si décision/archivé ; josan.intern remis à '' (pas à l'entrée) ; cron n3-bg-frist '17 6 * * *'"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql": {
+   "lignes": 210,
+   "tranches": [
+    [
+     1,
+     136,
+     "En-tête N3 LV ; gardes _uk_js_clean/_mat_js_*/glocke_empfaenger ; _n3_lv_zahl, _n3_lv_de1 ; _n3_lv_verbrauch_soll : par Los, Σ mengen des abrufe vs Soll = mengeLV + max(mengeNT, mengeNTManuell, Nachträge genehmigt/abgerechnet ref lv:<losId>) ; alarme si Rest/Soll ≤ seuil tracker.alarm sinon lvSchwelle sinon 0,25 ; kritisch si Rest ≤ 0 ; base lv-verbrauch:<projet>:<los>"
+    ],
+    [
+     137,
+     210,
+     "n3_lv_verbrauch_ticken sous business:lv_alarm_server_1213='an' + waechter_uhr : typ lv_alarm à dispo:projektmanager ET dispo:chefin (quelle base:<rôle>), on conflict do update qui RESSUSCITE une cloche retirée (gelesen_am/bestaetigt_am remis à null) ; plafond 500 ; retrait des lv-verbrauch:% plus dus ; cron n3-lv-verbrauch '23 5 * * *' (quotidien)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     85,
+     "zwilling_kette_woche_mahnen sous zwilling:leitstand_voll_1213='an' + waechter_uhr : si la semaine close (lundi-7) manque dans zwilling_kette_woche → cloche zwilling_kette_woche_fehlt wichtig 'Kettenwoche nicht gesichert' à dispo:chefin ET dispo:master, quelle kette-woche:<lundi>:<rôle>, ziel view lage ; retrait des autres ; cron zwilling-kette-woche-mahnen '23 6 * * 1-5' (lun-ven, reste vivante toute la semaine)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql": {
+   "lignes": 315,
+   "tranches": [
+    [
+     1,
+     135,
+     "En-tête TB-28 ; clé tagesbericht:auto_erinnerung_1128='an' + tagesbericht_an() ; tagesbericht_auto_tag_faellig_1128 (écrit, lun-ven, pas férié RP, affectation en vigueur, pas statut feiertag) ; tagesbericht_auto_offen_1128 : 10 jours ouvrés précédents non saisis via tagesbericht_soll_tage + aujourd'hui si passage 16 h"
+    ],
+    [
+     136,
+     250,
+     "tagesbericht_auto_glocke_1128 : une cloche par personne quelle stable tagesbericht:auto-erinnerung, typ tagesbericht_erinnerung wichtig, titre 'Tagesbericht ausfüllen', via notification_upsert (push false en dernier argument) ; retrait si plus rien ; texte daté ' · erneut ' pour contourner l'anti-résurrection ; job tagesbericht_auto_erinnerung_1128 : profils role disposition actifs qui écrivent, fenêtre 16:00-16:29 nachmittag / 08:30-08:59 morgen Berlin"
+    ],
+    [
+     251,
+     315,
+     "Déclencheur tagesbericht_auto_erinnerung_nachziehen_1128 AFTER sur tagesbericht_eintraege (erledigt, geplant, zielbezug) et tagesbericht_tage (status, geplant) : seulement retrait ou mise à jour du texte, erreurs avalées ; cron tagesbericht-auto-erinnerung-nachmittag '0 14,15 * * 1-5' et -morgen '30 6,7 * * 1-5'"
+    ]
+   ]
+  },
+  "supabase/migrations/20261106150350_rappels_push_abdeckung.sql": {
+   "lignes": 181,
+   "tranches": [
+    [
+     1,
+     101,
+     "En-tête rappels-push P4 (push-uhr chaque minute, 1451 cloches ohne_abo) ; push_abo_ist_handy (UA android/iphone/ipad/mobile) ; push_abdeckung() pour authenticated : ses appareils, et avec config.write les comptes actifs/abo/handy/aktiv_30t par rôle, chiffres seulement"
+    ],
+    [
+     102,
+     181,
+     "push_abo_erinnern : clé INVERSE read_from push:abo_erinnerung='aus' = arrêt (absente = actif) ; chaque jour retire push_fehlt si appareil ou autre semaine ; le lundi e6_glocke_setzen('konto:<id>', push-fehlt:<IYYY-WIW>, typ push_fehlt, info) aux comptes disposition/mitarbeiter actifs connectés < 30 j sans abo ; marquée push_gesendet_am + push_ergebnis 'nur_glocke' (jamais poussée) ; cron push-abo-erinnerung '37 7 * * *'"
+    ]
+   ]
+  },
+  "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql": {
+   "lignes": 333,
+   "tranches": [
+    [
+     1,
+     156,
+     "SMART CH12 : clé smart.dauerauftrag_server='ein' (pas 'an') ; smart_dauer_rhythmus_ok, smart_dauer_letzter_termin (Berlin) ; tables smart_dauerauftraege (profil, id, satz, rhythmus, stand, letzte_vorbereitung, 20 actifs max) et smart_vorbereitungen (wartet_auf_ja/ja/nein), RLS, service_role seul, cascade sur profil ; tabellen_klassen betrieb"
+    ],
+    [
+     157,
+     333,
+     "smart_dauer_garde (clé + compte actif, 42501) ; _lesen/_setzen pour authenticated ; smart_dauerauftraege_vorbereiten insère une préparation par dernière échéance passée (aucune notification, aucun push : rien dans public.notifications) ; smart_vorbereitung_antworten ; cron smart-dauerauftraege '*/15 * * * *'"
+    ]
+   ]
+  },
+  "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql": {
+   "lignes": 185,
+   "tranches": [
+    [
+     1,
+     82,
+     "En-tête G42 : kv_spiegel_fehler sans alarme ; canal dispo:chefin (l'Administrator via drole master dans glocke_empfaenger) ; table kv_spiegel_fehler_alarm_stand (une ligne, letzte_id initialisé au max actuel), RLS, tabellen_klassen system"
+    ],
+    [
+     83,
+     185,
+     "kv_spiegel_fehler_alarm sous read_from kv.spiegel_fehler_alarm='ein' : agrège les nouvelles lignes (nombre, heures, 5 domaines, 5 sqlstates), insère typ kv_spiegel_fehler wichtig 'KV-Spiegel: n Fehler' an=dispo:chefin, quelle kv-spiegel-fehler:<max id>, ziel diagnose, on conflict do nothing, sans poser josan.intern ; cron kv-spiegel-fehler-alarm '17 * * * *' (horaire)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261214190000_komm_autopilot_1214.sql": {
+   "lignes": 527,
+   "tranches": [
+    [
+     1,
+     134,
+     "En-tête AUTO-KOMM ; clés autopilot:komm_1214 ET zwilling:autopilot_1214 ; table komm_autopilot_1214_spur ; komm_autopilot_1214_regel (komm:vertretung_glocke 2, glocke_erloeschen 2, weitergabe_abwesend 4, weitergabe_erinnern 3 takt 24 h 3/jour, weitergabe_uebernehmen 4 72 h, quittung_erinnern 2, rueckgabe_erinnern 2 168 h) ; regel_an via autopilot_darf('komm', n) sinon les deux clés"
+    ],
+    [
+     135,
+     312,
+     "A1 vertretung appelle tagesbericht_uebergabe_glocken(true) (porteur / Leitung si ungedeckt) ; A2 retrait des cloches tb:wg:% d'offres décidées ou passées ; A3 komm_autopilot_1214_weitergaben : absent → abgelehnt ; rappels tagesbericht_weitergabe wichtig quelle tb:wg:<id>:konto:<an>:e<n> à +24/+48 h, max 3/jour ; à 72 h acceptée seule ; cloches tagesbericht_weitergabe_entschieden info à l'offrant (tb:wgd:) et au receveur (tb:wga:) avec push true ; commentaire ligne 199 dit niveau 2 mais la règle exige 4"
+    ],
+    [
+     313,
+     464,
+     "A4/A5 komm_autopilot_1214_tb_zusatz (Übergabe à quittieren, Rückgabe-Notiz dans 168 h) ; komm_autopilot_1214_uebergabe_glocke : quelle komm:uebergabe-erinnerung, typ tagesbericht_erinnerung wichtig 'Übergabe offen' via notification_upsert push false, une par personne, relancée au plus 1/jour ; _uebergabe_glocken : profils disposition actifs, envoi 7-18 h lun-ven Berlin"
+    ],
+    [
+     465,
+     527,
+     "komm_autopilot_1214_ticken (ordre weitergaben, erloeschen, vertretung, uebergabe) ; komm_autopilot_1214_heute pour compte disposition actif (compte du jour par art, offres en attente) ; cron komm-autopilot-1214 '11,41 * * * *' (toutes les 30 min)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql": {
+   "lignes": 499,
+   "tranches": [
+    [
+     1,
+     170,
+     "En-tête AUTO-GELD lot 1 : Freigabe Lexoffice des Tankbelege après 72 h d'opposition ; geld_autopilot_an = zwilling:autopilot_1214 ET autopilot:geld_1214 ; geld_autopilot_darf(n) via autopilot_darf('geld', n) dynamique ; tables geld_autopilot_verlauf, geld_lexoffice_einspruch, geld_lexoffice_hinweis (abdruck md5), geld_lexoffice_frist, RLS lecture kraftstoff.bearbeiten / sonder.vollzugriff"
+    ],
+    [
+     171,
+     303,
+     "geld_lexoffice_frist_stunden=72 ; trg_97_geld_lexoffice_frist AFTER UPDATE kraftstoff_lexoffice_belege repose frist_ab ; abdruck, gewarnt_am, auto_reif (wartet_freigabe, sans pruefen_grund, montant > 0, sans Einspruch, abgleich si kraftstoff:lexoffice_schon_da_1208) ; geld_autopilot_empfaenger : dispo:kraftstoff si titulaire (zwilling_hp_konten) sinon dispo:chefin ; geld_autopilot_glocke : typ geld_autopilot*, info, ziel kraftstoff, plafond netz_motor_werte max_glocken_pro_empfaenger_tag (3)"
+    ],
+    [
+     304,
+     407,
+     "geld_lexoffice_auto_freigeben : AUS / kraftstoff_lexoffice_an faux → rien ; niveau < 4 : cloche geld_autopilot_lexoffice_bereit quelle geld-auto-lexoffice-bereit:<jour> ; niveau ≥ 4 : annonce geld_autopilot_lexoffice_hinweis (quelle geld-auto-lexoffice-hinweis:<jour>), puis passe seule en status 'wartet' (betrag_gesendet, freigegeben_von NULL, naechster_versuch now) ≤ 25 par passage 72 h après annonce valable ; cloche geld_autopilot_lexoffice ; commentaire ligne 405 parle de 24 h"
+    ],
+    [
+     408,
+     499,
+     "geld_lexoffice_einspruch_setzen (authenticated via kraftstoff_lexoffice_tor, 55000 si déjà parti) avec trace au Verlauf ; geld_autopilot_heute (carte : allein, demnaechst, liste avec freigabe_um) ; cron geld-lexoffice-auto-freigabe '4,19,34,49 * * * *' ; l'envoi réel à Lexware n'est pas dans ce fichier (le job d'envoi kraftstoff-lexoffice n'y est pas nommé)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261130131000_l7_aufgabe_eskalation_server.sql": {
+   "lignes": 226,
+   "tranches": [
+    [
+     1,
+     107,
+     "aufgabe_eskalation_soll lit state:koordination.todos : quelle zugewiesen, statut offen/zugewiesen, sans organisationStatus, createdAt + 24 h ≤ jetzt ; destinataires poseur (gesetztVon rôle, sinon zugewiesenVon, sinon teamleiter) puis chefin ; aufgabe_eskalation_fuehren sous koordination:eskalation_server_1130='an' : e6_glocke_setzen typ aufgabe_eskaliert kritisch 'Aufgabe eskaliert — keine Rückmeldung' quelle aufgabe-eskal:<id>:<rôle>, ziel ueberwachung, retrait des non dues"
+    ],
+    [
+     108,
+     226,
+     "waechter_uhr_ticken redéfinie (aucun cron posé ici) : ① dokumente_ablauf_pruefen ② erinnerungen_verarbeiten ③ partitions event_log ④ ks_beleg_mahnungen_fuehren si 'ks-beleg-mahnung' dans uebernommen ⑤ uk_bedarf_fuehren si 'uk-bedarf' ⑥ aufgabe_eskalation_fuehren ; letzte_zahlen et letzter_lauf_ok dans waechter_uhr"
+    ]
+   ]
+  },
+  "supabase/migrations/20261204200700_netz_signal_regler.sql": {
+   "lignes": 462,
+   "tranches": [
+    [
+     1,
+     110,
+     "En-tête T6a ; clé zwilling:signal_regler_1204 ; tables netz_signal_regler (signal, tage[], prioritaet niedrig/normal/hoch, version) et _versionen ; netz_signal_regler_katalog : fahrzeug_tuev_laeuft_ab et fuehrerschein_laeuft_ab vor [60,30,7] réglables 1-180 ; beleg_fehlt nach [3,7,14] verrouillé kraftstoff_geld ; material_rueckgabe_ueberfaellig nach [7] verrouillé faelle_nicht_gelesen"
+    ],
+    [
+     111,
+     221,
+     "netz_signal_regler_an / _leitung (55000 puis 42501 si tagesbericht_ablauf_konto ≠ leitung) ; lecteurs netz_signal_regler_tage et netz_signal_regler_prio (hoch/niedrig ± un cran sur info<wichtig<kritisch) — aucun gardien ne les appelle dans ce lot ; netz_signal_regler_lesen (catalogue, état, 50 versions)"
+    ],
+    [
+     222,
+     316,
+     "netz_signal_regler_lage pour le jumeau : jours restants TÜV (state:fuhrpark fahrzeuge[].tuevBis, stillgelegt exclu) et Führerschein (_fz_fs_karte avec maDokumente de state:verwaltung), entiers seulement, ±400 j, plafond 2000 ; beleg_fehlt et material_rueckgabe toujours gelesen false"
+    ],
+    [
+     317,
+     462,
+     "netz_signal_regler_anwenden : forme fermée, signal einstellbar, simulation exigée (55000), paliers ordonnés dans les bornes, PT409 sur version, nouvelle version ; netz_signal_regler_zurueck crée une version neuve rétablissant l'avant ; aucune notification émise par ce fichier"
+    ]
+   ]
+  },
+  "supabase/migrations/20261204200800_netz_signal_kanal.sql": {
+   "lignes": 789,
+   "tranches": [
+    [
+     1,
+     155,
+     "En-tête t6b : clé netz:signal_kanal_1204 ; canal glocke/digest/still et heures calmes pour les gestes du moteur seul (starten, weitergeben, erinnern) ; tables netz_signal_kanaele (signal '*' ou type ^[a-z]+:..., kanal, ruhe, digest_stunde, wochenende, version), netz_signal_kanal_versionen, netz_signal_kanal_zustellung (aktion_id, empfaenger, kanal digest/still, unique), netz_signal_kanal_uhr ; RLS service_role"
+    ],
+    [
+     156,
+     326,
+     "netz_signal_kanal_an, _leitung, _zeile (défaut '*' glocke/keine/7 h), _digest_bereit (battement < 2 h), _ruhe_ende, _ruhe_bis (wochenende → lundi 0 h), netz_signal_kanal_von (canal du type sinon '*' sinon glocke ; digest rabattu en glocke si le passage ne tourne pas) ; netz_signal_kanal_ablegen insère une ligne de zustellung par destinataire"
+    ],
+    [
+     327,
+     439,
+     "netz_signal_kanal_zustellen : une cloche par personne et par jour via notification_upsert typ netz_motor wichtig 'Übersicht des Netzes · n Hinweise', quelle netz:digest:<profil>:<jour>, ziel tagesbericht, push false ; marque entfallen les lignes dont l'action n'a plus de vorgang offen (join netz_motor_aktionen) ; netz_signal_kanal_ticken (battement, calme de '*', à partir de digest_stunde) ; netz_signal_kanal_nachliefern ; aucun cron.schedule dans ce fichier"
+    ],
+    [
+     440,
+     615,
+     "netz_signal_kanal_form (forme fermée, 22023) ; netz_signal_kanal_anwenden (Leitung, simulation, PT409, refus 55000 'netz-signal-digest läuft nicht' si digest sans battement) ; netz_signal_kanal_zurueck (version neuve rétablissant l'avant, même refus digest)"
+    ],
+    [
+     616,
+     648,
+     "netz_signal_kanal_lesen : kanaele, 50 versions (von_ich, gilt), état du digest (stunde, bereit, offen) et plafonds lus de netz_motor_werte (max_glocken_pro_empfaenger_tag 3, max_glocken_pro_lauf 10)"
+    ],
+    [
+     649,
+     789,
+     "netz_motor_ausfuehren redéfinie (corps 20261202000400 + lignes « lot t6b ») : sous la clé et p_wer='motor', erinnern palier ≥ 3 toujours glocke ; heures calmes → faellig_ab repoussé ; glocke → netz_motor_glocke, sinon netz_signal_kanal_ablegen ; glocken_tag et empfaenger écrits comme hier (plafonds consommés)"
+    ]
+   ]
+  },
+  "supabase/migrations/20260717100002_p2_notification_triggers.sql": {
+   "lignes": 379,
+   "tranches": [
+    [
+     1,
+     184,
+     "P2 : bestaetigung_erinnerung_setzen (erinnerungen typ bestaetigung, eskalation_rolle teamleiter, +24 h) ; trg_06_deadline_reset (deadline_bestaetigung_h) ; trg_70_benachrichtigung sur zuweisungen : benachrichtige_mitarbeiter schicht_zuweisung / schicht_geaendert wichtig, benachrichtige_rolle einsatzleiter ET einsatzplaner zuweisung_status (info si bestaetigt sinon wichtig), désactive l'erinnerung"
+    ],
+    [
+     185,
+     256,
+     "trg_70_storno_benachrichtigung sur schichten : schicht_storniert wichtig 'Baustelle storniert' à chaque MA non abgelehnt (storniert/ausfall_*) et coupe les relances ; trg_70_eingang sur whatsapp_rueckmeldungen : benachrichtige_rolle einsatzleiter whatsapp_eingang wichtig avec nom du MA et réponse"
+    ],
+    [
+     257,
+     351,
+     "erinnerungen_verarbeiten : stufe ≤ 1 → benachrichtige_profil erinnerung_<typ> wichtig + einsatzplaner erinnerung_offen, stufe 2 à + erinnerung_stufen_intervall_h (12) ; stufe 2 → eskalation_<typ> kritisch au rôle eskalation_rolle, aktiv=false, log_event ; GRANT à authenticated ; cron erinnerungen-verarbeiten '*/5 * * * *' (aussi appelée par waechter_uhr_ticken ②)"
+    ],
+    [
+     352,
+     379,
+     "erzwinge_created_by : created_by forcé à auth.uid() pour les clients JWT, triggers trg_04_created_by BEFORE INSERT sur schichten, zuweisungen et material_bewegungen ; aucune colonne de notifications ni push défini dans ce fichier"
+    ]
+   ]
+  },
+  "supabase/migrations/20261202000400_netz_perf_lauf.sql": {
+   "lignes": 838,
+   "tranches": [
+    [
+     1,
+     53,
+     "En-tête : clé read_from neuve netz:perf_1202 (AUS = passage d'un bloc, verrou for update) ; AN = skip locked, budget 2 s par tranche, reprise via netz_perf_weiter. Ligne 47-48 : CRON seulement en COMMENTAIRE (« garder */15 pour netz_motor_ticken », ajouter netz-perf-weiter '* * * * *') — aucun cron.schedule exécuté dans ce fichier."
+    ],
+    [
+     54,
+     128,
+     "Table netz_perf_lauf (id=1, xid, lauf_jetzt, lauf_heute, phase b/c/d/f/g1/g2, pos, liste, zust), RLS sans policy, service_role select/update ; tabellen_klassen 'system'. netz_perf_jetzt()/netz_perf_heute() (heure/jour du passage si xid courant, sinon now()/tagesbericht_heute()) ; netz_perf_weiter() rend {lauf:'nichts'} si clé AUS ou pas de phase, sinon appelle netz_motor_ticken()."
+    ],
+    [
+     129,
+     198,
+     "netz_motor_aktion_anlegen : INSERT dans netz_motor_aktionen (schluessel préfixé 'sim:' en test, aktion, palier, stufe via netz_motor_stufe ; zustand simuliert/vorgeschlagen(stufe 1)/wartet ; faellig_ab = jetzt + einspruch_stunden (défaut 24 h, borné 1-168) au niveau 2) on conflict(schluessel) do nothing — AUCUN empfaenger écrit à la création. netz_motor_vorgang_oeffnen : frist = netz_motor_werktage_plus(heute, schritt.frist_werktage, défaut 0) — Frist en jours ouvrés seulement, aucune heure ; étape de paie (schutz='paie') jamais suivie ; rouvre les étapes fermées nicht_verfolgt/abgelehnt/eingespruch."
+    ],
+    [
+     199,
+     320,
+     "netz_motor_ausfuehren : rejuge la stufe (motor), schliessen ferme le Vorgang et crée le relais 'weitergeben:<id>' si grund erledigt/fakt_da et nr<8 ; starten ouvre l'étape 1 ; empfaenger = netz_motor_empfaenger(1 ou palier, funktion_id, heute) seulement pour starten/weitergeben/erinnern ; 0 destinataire -> zustand kein_empfaenger ; cloche via netz_motor_glocke (type netz_motor, textes palier 1 Träger / 2 Vertretung / 3 Leitung / 4 GF) ; v_n=0 -> grund ohne_glocke ; empfaenger reste NULL si cardinality=0 (et toujours NULL pour schliessen)."
+    ],
+    [
+     321,
+     500,
+     "netz_motor_ticken (redéfinie) : déclarations, garde netz_motor_an, branche perf (skip locked, reprise d'une tranche depuis zust, abandon si >1 h ou autre jour Berlin), plafonds max_aktionen_pro_lauf (25), max_glocken_pro_lauf (10), max_glocken_pro_empfaenger_tag (3), porte notification_upsert, clé netz:stufen_1201 ; point de départ an_seit/echt_seit/stufen_seit, rappels/starts en attente annulés (hinfaellig) au départ réel ; carte des dossiers v_dmap et lecture des Glocken actives par type ; phase ⓑ début."
+    ],
+    [
+     501,
+     662,
+     "Phases ⓑ (observation des dossiers : ouvre l'étape min non erledigt via vorgang_oeffnen herkunft 'dossier', sans geste ni cloche), ⓒ (fermeture observée : grund abgebrochen/erledigt/fakt_da/signal_weg, fakt_weg_am sur refus, clé schliessen:vorgang:<id>[:n], relais simulé en test avec empfaenger calculé) et ⓓ (schliessen:vorschlag:<id> si fakt disparu ; starten:vorschlag:<id> si tun='starten' et stufe>=2 et pas d'étape 1 vivante) — c'est le démarrage d'un Ablauf."
+    ],
+    [
+     663,
+     750,
+     "Phase ⓕ escalade : palier suivant = max(palier fait)+1, >4 stop, un palier par jour ; seuil v_schwelle = w.paliers.{erinnerung,vertretung,leitung,gf} en JOURS OUVRÉS (netz_motor_werktage_seit(origine, heute)), identique pour toutes les étapes, origine = greatest(frist, jour d'époque) lissée par rang/max_e ; aucune différence pour une étape à Frist 0 ; pas de porte -> gekappt ; clé erinnern:<vorgang>:<palier>:<epoch>[:n]. Empfaenger seulement calculé en simulation."
+    ],
+    [
+     751,
+     838,
+     "Phase ⓖ exécution (2 tours, réel seulement) : liste des gestes 'wartet' faellig_ab<=jetzt, skip locked en perf, plafond n_exec, destinataires précomptés via netz_motor_empfaenger(palier ou 1, funktion du Vorgang ou du schritt), unité GF=1, plafond par destinataire/jour (glocken_tag), puis netz_motor_ausfuehren ; fin : sauvegarde de tranche dans netz_perf_lauf ou remise à zéro, netz_motor_uhr.letzte_zaehler, retour jsonb ; grant service_role."
+    ]
+   ]
+  },
+  "supabase/migrations/20261204100050_netz_eskalation.sql": {
+   "lignes": 1031,
+   "tranches": [
+    [
+     1,
+     97,
+     "En-tête lot G2 : clé read_from zwilling:eskalation_1204 (seul 'an' allume) ; chaîne 1-4 paliers {palier, nach_werktagen 1-60} par étape (nr 1-8) ou Ablauf (nr 0), paliers en ordre strict, jours ouvrés croissants ; pas protégés (paie/geld/kunde/...) limités à erinnerung/leitung. Tables netz_eskalation_ketten (pk ablauf_id,nr ; kette jsonb ; version) et netz_eskalation_versionen (append-only), RLS sans policy, service_role ; tabellen_klassen 'system'."
+    ],
+    [
+     98,
+     243,
+     "netz_eskalation_an() lit la clé ; netz_eskalation_leitung() 55000 si AUS puis 42501 si pas Leitung ; netz_eskalation_pruefen() valide forme (Werktage entiers 1-60 seulement, AUCUNE unité heure) ; netz_eskalation_schutz() classe via netz_reglage_schutz (nr 0 = première classe des étapes, 'unbekannt' si aucune) ; netz_eskalation_ketten() rend {ablauf#nr: chaîne} chaîne de l'étape sinon de l'Ablauf, retire vertretung/gf si étape non frei."
+    ],
+    [
+     244,
+     419,
+     "netz_eskalation_kanon (jours en int), netz_eskalation_garde (22023 forme ou vertretung/gf sur pas protégé) ; netz_eskalation_anwenden : Grund 3-300, Entwurf fermé {art,ablauf_id,nr,wert,quelle}, simulation exigée (p_ergebnis art/stichtag/von sinon 55000), verrou advisory, PT409 si version changée, insert versionen + upsert ketten ; netz_eskalation_zurueck : rétablit 'alt' d'une version encore en vigueur, nouvelle version art zurueck. Aucune notification émise."
+    ],
+    [
+     420,
+     533,
+     "netz_eskalation_lesen() (Leitung) : standard = w.paliers, schutz par étape, ketten, liste des 50 dernières versions (von_ich, gilt), max_werktage 60. Début de la redéfinition de netz_motor_ticken (corps 20261202000400 + lignes « lot G2 ») : déclarations dont v_esk, v_ketten, v_kette, v_k_p, v_k_wt."
+    ],
+    [
+     534,
+     665,
+     "netz_motor_ticken copie : garde netz_motor_an, branche perf (zust 'esk' repris d'une tranche), lecture des plafonds, v_esk := netz_eskalation_an() au début du passage ; point de départ/époques, annulation des rappels en attente au départ réel ; v_dmap, Glocken par type ; phase ⓑ observation des dossiers identique (vorgang_oeffnen herkunft 'dossier')."
+    ],
+    [
+     666,
+     803,
+     "netz_motor_ticken copie, phases ⓒ (fermeture observée schliessen:vorgang:<id>[:n], relais simulé weitergeben avec empfaenger netz_motor_empfaenger(1, funktion du pas suivant)) et ⓓ (schliessen:vorschlag / starten:vorschlag:<id> si tun='starten' et stufe>=2) — identiques au corps du 02.12."
+    ],
+    [
+     804,
+     901,
+     "Phase ⓕ avec lignes G2 : v_ketten lu une fois par tranche si v_esk ; chaîne de l'étape -> palier suivant = premier palier de la chaîne >= palier calculé (paliers absents sautés), seuil = nach_werktagen ; sinon w.paliers (même pour toutes les étapes). Toujours netz_motor_werktage_seit(origine, heute) en jours ouvrés depuis la Frist (date) : aucun palier en heures. Clé erinnern:<id>:<palier>:<epoch>[:n]."
+    ],
+    [
+     902,
+     992,
+     "Phase ⓖ copie : exécution des gestes 'wartet' dus, destinataires précomptés (netz_motor_empfaenger), plafonds unités/par destinataire, netz_motor_ausfuehren ; fin de tranche : zust || {esk:true} si G2 AN ; netz_motor_uhr mis à jour, retour jsonb ; grant service_role."
+    ],
+    [
+     993,
+     1031,
+     "netz_zwilling_verlauf (Leitung, clé netz:zwilling_verlauf_1201 sinon 55000, p_tage 1-56) : roh lu une fois, sel pseudonyme, stand md5, schwellen (netz_signal_schwellen.stunden>0) si clé S-2 ; clé G2 AN : ajoute 'eskalation' = netz_eskalation_ketten(). Rien écrit, aucune notification."
+    ]
+   ]
+  },
+  "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql": {
+   "lignes": 1006,
+   "tranches": [
+    [
+     1,
+     120,
+     "En-tête P5 (registre documentaire, coûts, notation, todos, DSGVO ; blocage planbar J-30/J-7) ; enums dokument_kategorie, dokument_status, kosten_kategorie, kosten_verteilung, bewertung_quelle, stellungnahme_status, todo_status, todo_quelle, todo_organisation_status, sonstiger_antrag_typ ; table dokument_typen (voraussetzung_fuer_funktionen, warnung_tage défaut {30,7}, retention_tage)."
+    ],
+    [
+     121,
+     200,
+     "Table ma_dokumente (ablauf_am, status snapshot, deleted_at) + index ; dokument_status_wert (abgelaufen si <0 jour, laeuft_ab si <= max(warnung_tage), current_date et non jour Berlin) ; dokument_ist_medizinisch ; trigger trg_05_status before insert/update pose le status."
+    ],
+    [
+     201,
+     280,
+     "mitarbeiter_planbar_setzen : au passage planbar true->false notifie benachrichtige_rolle('einsatzleiter','dokument_planbar','kritisch') et ('verwaltung','dokument_planbar','wichtig') + INSERT todo auto_vorschlag rôle verwaltung, SANS clé de dédoublonnage (un todo par bascule) ; log_event planbar_gesperrt/frei. Trigger trg_60_planbar after insert/update/delete sur ma_dokumente."
+    ],
+    [
+     281,
+     405,
+     "Tables schulungen et kosten_positionen (check libellé si kategorie frei) ; trigger trg_05_basis pose erstellt_von/erstellt_rolle depuis jwt ; table ma_bewertung_ereignisse ; zuverlaessigkeit_neu = app_config zuverlaessigkeit_start (100) + somme delta bornée 0-100 ; trigger trg_50_recalc."
+    ],
+    [
+     406,
+     555,
+     "stellungnahmen + stellungnahme_verursacher, trigger stellungnahme_aktiv_sync (baustellen.stellungnahme_aktiv) et bewertung négative (app_config bewertung_delta_stellungnahme, -5) ; table todos (besitzer_id ou besitzer_rolle) ; todo_rueckmeldung notifie zugewiesen_von (todo_organisation / todo_erledigt, info) ; todo_zuweisung_melden notifie besitzer_id (todo_zugewiesen, wichtig) — aucune clé de dédoublonnage."
+    ],
+    [
+     556,
+     653,
+     "Table sonstige_antraege (tausch/vorschuss). dokumente_ablauf_pruefen : rafraîchit status, alerte seulement si v_tage = w EXACTEMENT (jour manqué = alerte perdue), dédoublonnage par log_event clé 'dokument_warnung:<id>:<w>', insert erinnerungen (typ dokument_ablauf, stufe 1 si w>=30 sinon 2, eskalation_rolle teamleiter), benachrichtige_rolle verwaltung ET einsatzleiter type dokument_ablauf 'wichtig' ; puis mitarbeiter_planbar_setzen par document. cron 'dokumente-ablauf' '0 6 * * *' (UTC) si pg_cron présent."
+    ],
+    [
+     654,
+     763,
+     "DSGVO : revoke select mitarbeiter puis grant colonne par colonne sans zuverlaessigkeit ; vues mitarbeiter_bewertung (authorize bewertung.select) et ma_dokumente_meta (dokumente.meta.select) ; dokument_medizinisch_oeffnen (42501, 22023 si non médical, log_event à chaque accès) ; dsgvo_export (dsgvo.export) agrège mitarbeiter, dokumente, schulungen, bewertung, stellungnahmen, presence, urlaub_konto, sonstige_antraege + log."
+    ],
+    [
+     764,
+     900,
+     "Triggers trg_90_updated_at et trg_99_audit sur les 9 tables ; RLS activée ; policies dokument_typen (lecture tous, écriture dokumente.write), ma_dokumente (médical réservé, sinon dokumente.select ou MA propriétaire), schulungen, kosten_positionen (kosten.select/write), ma_bewertung (jamais le MA), stellungnahmen (select/write)."
+    ],
+    [
+     901,
+     1006,
+     "Policies stellungnahme_verursacher, todos (select propriétaire/rôle/todos.uebersicht ; insert selbst ou zugewiesen ; update ; delete selbst ou todos.zuweisen), sonstige_antraege (MA en statut beantragt) ; grants select/insert/update/delete à authenticated et all à service_role sur les 9 tables."
+    ]
+   ]
+  }
+ }
+}

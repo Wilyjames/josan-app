@@ -1,0 +1,182 @@
+{
+  "fichiers": {
+    "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql": {
+      "lignes": 307,
+      "tranches": [
+        [1, 56, "En-tête Audit A2 : constat 0 cloche fz_tuev active, retrait à tort du 27.11 ; plan ①_fz_tuev_soll ②_fz_tuev_leitung_ruht ③fuhrpark_glocken_ticken ④cron fuhrpark-glocken '0 4,5 * * *' ⑤nettoyage fz_bedarf ; dit explicitement : aucune clé read_from, palier 60 laissé au navigateur ; rollback cron.unschedule."],
+        [57, 152, "_fz_tuev_soll : lit state:fuhrpark (fahrzeuge+protokolle), exclut stillgelegt, jour de Berlin, paliers 30/7/0/abgelaufen (seul le plus profond, >30 j rien) ; quelle fz-tuev:<fz>:<tuevBis>:<palier>:<an> coupée à 160 ; destinataires dispo:fuhrpark, dispo:chefin + ma:<maId> du dernier protocole Übernahme non révoqué, sinon (expiré seulement) ma:<mitarbeiterId> ; chefin retirée au palier 30 si repos C4 ; prio kritisch ≤7/abgelaufen sinon wichtig (le commentaire l.21 dit hoch→wichtig) ; ziel fzwartung ou profil."],
+        [153, 196, "_fz_tuev_leitung_ruht : reproduit tagesbericht_vorrat_ruhe pour la seule famille fahrzeug_tuev_laeuft_ab (signale aktiv ou vorrat standard, fonction non archivée, zuordnung haupt valide d'un profil actif) ; false le week-end et les fériés RP ; toute exception → false (la Leitung reçoit plus, jamais moins)."],
+        [197, 279, "fuhrpark_glocken_ticken : p_morgens → seulement à 06:xx Berlin ; inerte si waechter_uhr.aktiv=false ; josan.intern=on ; insert notifications (empfaenger_id, an, typ 'fz_tuev', prioritaet, titel, text, ziel, quelle_id, absender_id null) par profil de glocke_empfaenger(an), on conflict (empfaenger_id, quelle_id) do nothing (pas de résurrection, pas de push explicite) ; retire (zurueckgezogen_am) les fz_bedarf dont le lundi+6 < aujourd'hui ; aucun retrait TÜV, aucune garde read_from."],
+        [280, 307, "Job pg_cron 'fuhrpark-glocken' '0 4,5 * * *' UTC → fuhrpark_glocken_ticken(now(), true), une seule exécution utile à 06:00 Berlin été/hiver (l.286) ; bloc ⑤ unique : update notifications fz_bedarf des semaines passées en zurueckgezogen_am=now() (attendu 99 en prod)."]
+      ]
+    },
+    "supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql": {
+      "lignes": 185,
+      "tranches": [
+        [1, 39, "En-tête M10 T4a : palier 60 TÜV (31–60 j) jusque-là navigateur seul ; ①_fz_tuev60_soll ②fuhrpark_tuev60_ticken sous read_from fuhrpark:tuev_60_server_1204 ; plafond 500 ; cron fuhrpark-tuev-60 '19 4,5 * * *' (06:19 Berlin) ; le navigateur cesse d'envoyer le palier 60 sous la même clé + horloge active."],
+        [40, 109, "_fz_tuev60_soll : même lecture que _fz_tuev_soll mais seulement 31 ≤ jours ≤ 60 ; quelle fz-tuev:<fz>:<tuevBis>:60:<an> ; prio info ; titel 'TÜV-Termin planen', texte '… weniger als 2 Monaten ab (JJ.MM.AAAA)' ; destinataires dispo:fuhrpark, dispo:chefin, + ma:<maId> seulement si dernier protocole = Übernahme (pas de repli mitarbeiterId, pas de repos C4)."],
+        [110, 175, "fuhrpark_tuev60_ticken : garde read_from['fuhrpark:tuev_60_server_1204']='an' en premier, puis 06:xx Berlin, puis waechter_uhr (absente = uhr_aus) ; state:fuhrpark absent/illisible → ohne_fuhrpark/nicht_gelesen ; insert typ 'fz_tuev' colonnes (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id) on conflict do nothing ; plafond 500 (gekappt) ; dauer_ms ; aucun retrait."],
+        [176, 185, "Bloc pg_cron : cron.schedule('fuhrpark-tuev-60', '19 4,5 * * *', select fuhrpark_tuev60_ticken(now(), true)) si l'extension existe, sinon NOTICE ; tick utile à 06:19 Berlin."]
+      ]
+    },
+    "supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql": {
+      "lignes": 66,
+      "tranches": [
+        [1, 21, "En-tête Z1 N3 : n3_fz_tuev_aufraeumen = SORTIE seule (aucune émission) des cloches fz_tuev d'une échéance réglée ; clé read_from business:fz_tuev_sortie_1213 ; cron n3-fz-tuev-sortie '20 4,5 * * *' annoncé « après fuhrpark-glocken »."],
+        [22, 58, "n3_fz_tuev_aufraeumen : garde read_from business:fz_tuev_sortie_1213, waechter_uhr, state:fuhrpark objet non vide (sinon aus/uhr_aus/ohne_fuhrpark/nicht_gelesen/leer) ; préfixes valides fz-tuev:<id>:<tuevBis ou '-'>: hors stillgelegt ; update zurueckgezogen_am des fz_tuev actifs hors préfixe (véhicule retiré, stillgelegt, TÜV renouvelé) ; pas de garde horaire p_morgens : tourne aux deux passages (hiver 04:20Z = 05:20 Berlin, AVANT fuhrpark-glocken 06:00)."],
+        [59, 66, "Bloc pg_cron : cron.schedule('n3-fz-tuev-sortie', '20 4,5 * * *', select n3_fz_tuev_aufraeumen(now())) ; sans pg_cron un NOTICE ; double exécution quotidienne inoffensive (update idempotent)."]
+      ]
+    },
+    "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql": {
+      "lignes": 181,
+      "tranches": [
+        [1, 41, "En-tête Audit L6 : cloche fz_fuehrerschein jusque-là seulement dans FuehrerscheinWaechter.jsx sous read_from fuhrpark:fz02_fristen_glocken ; Wartung sans échéance, Versicherung sans cloche (non posé) ; plan _fz_fs_soll, fuhrpark_fristen_ticken, cron fuhrpark-fristen '9 4,5 * * *' (06:09 Berlin) ; palier 60 laissé au navigateur."],
+        [42, 102, "_fz_fs_soll : sur _fz_fs_karte(fuhrpark, verwaltung), gueltigBis AAAA-MM-JJ strict, paliers 30/7/abgelaufen (pas de palier 0) ; quelle fz-fs:<maId>:<gueltigBis>:<palier>:<an> ; prio kritisch ≤7/abgelaufen sinon wichtig ; deux lignes : dispo:fuhrpark (nom tiré de zuordnungen/fahrzeugAnfragen/protokolle, sinon 'Mitarbeiter', ziel fzfuehrerschein) et ma:<maId> ('Dein Führerschein …', ziel profil)."],
+        [103, 171, "fuhrpark_fristen_ticken : 06:xx Berlin, waechter_uhr.aktiv, garde read_from['fuhrpark:fz02_fristen_glocken']='an' (sinon fz02_aus) ; state:fuhrpark objet et state:verwaltung.maDokumente tableau exigés ; insert typ 'fz_fuehrerschein' (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id null) on conflict do nothing ; aucun retrait, pas de plafond."],
+        [172, 181, "Bloc pg_cron : cron.schedule('fuhrpark-fristen', '9 4,5 * * *', select fuhrpark_fristen_ticken(now(), true)) — exécution utile 06:09 Berlin ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql": {
+      "lignes": 177,
+      "tranches": [
+        [1, 40, "En-tête M10 T4a : palier 60 du permis côté serveur sous read_from fuhrpark:fuehrerschein_60_server_1204 ET fz02 ; cron fuhrpark-fs-60 '27 4,5 * * *' (minute 29 interdite car %15=14) ; prérequis vérifié : _fz_fs_karte doit exister sinon exception 42883."],
+        [41, 90, "_fz_fs60_soll : 31 ≤ jours ≤ 60 (Berlin), gueltigBis strict ; quelle fz-fs:<maId>:<gueltigBis>:60:<an> ; prio info, titel 'Führerschein läuft ab', texte 'läuft in weniger als 2 Monaten ab' ; destinataires dispo:fuhrpark (ziel fzfuehrerschein) et ma:<maId> (ziel profil), nom par namenAusFuhrpark."],
+        [91, 167, "fuhrpark_fs60_ticken : read_from fuhrpark:fuehrerschein_60_server_1204='an' d'abord, puis fz02_fristen_glocken, 06:xx Berlin, waechter_uhr ; sources illisibles → nicht_gelesen, absentes → ohne_fuhrpark/ohne_verwaltung ; insert typ 'fz_fuehrerschein' on conflict do nothing ; plafond 500, dauer_ms ; aucun retrait."],
+        [168, 177, "Bloc pg_cron : cron.schedule('fuhrpark-fs-60', '27 4,5 * * *', select fuhrpark_fs60_ticken(now(), true)) — 06:27 Berlin ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql": {
+      "lignes": 332,
+      "tranches": [
+        [1, 49, "En-tête M10 T5a : fin du Schutz ADAC devient cloche + fait Netz ; source state:fuhrpark (fahrzeuge.adac_bis jamais écrit) ; clé read_from fuhrpark:adac_frist_1204 ; destinataire porteur du jour de lager_fuhrpark (konto:<uuid>) sinon dispo:fuhrpark ; un fait = une sonnerie ; cron fuhrpark-adac '39 4,5 * * *' ; prérequis tagesbericht_netz_ereignisse_fuhrpark."],
+        [50, 106, "_fz_adac_soll : véhicule non stillgelegt, adac vrai (_uk_js_wahr), adacBis lisible (jour Berlin) ≤ 30 j ; paliers 30 (8–30 j, info), 7 (1–7, wichtig), 0 (wichtig), abgelaufen (wichtig) ; fait fz-adac:<fzId>:<adacBis>:<palier> (≤150) ; textes plaque · nom + date, jamais le numéro ADAC ; ziel fzadac."],
+        [107, 190, "fuhrpark_adac_ticken : garde read_from fuhrpark:adac_frist_1204, 06:xx Berlin, waechter_uhr ; porteur via netz_motor_traeger('lager_fuhrpark', jour) → an='konto:<uuid>' sinon 'dispo:fuhrpark' ; quelle <fait>:traeger identique quel que soit le porteur ; saute si une cloche non retirée de même quelle_id existe (not exists) ; insert typ 'fz_adac' on conflict do nothing ; plafond 500 ; défaut : après un retrait, un autre porteur recevrait à nouveau la cloche."],
+        [191, 322, "tagesbericht_netz_ereignisse_fuhrpark redéfinie : faits D2 wartung_faellig, versicherung_faellig, bussgeld, tuev_faellig (±30 j), rueckgabe_mangel (signature du Mangel, protocole précédent), plus lignes 'lot T5' fuhrpark:adac_faellig objet <id>.<AAAAMMJJ> sous la même clé ; aucune notification écrite ici ; service_role seul ; commentaire de fonction (l.321) non mis à jour pour l'ADAC."],
+        [323, 332, "Bloc pg_cron : cron.schedule('fuhrpark-adac', '39 4,5 * * *', select fuhrpark_adac_ticken(now(), true)) — 06:39 Berlin ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261204200130_material_miete_ende_server.sql": {
+      "lignes": 192,
+      "tranches": [
+        [1, 36, "En-tête M10 T5b : fin de location matériel jusque-là indice d'écran ; clé read_from material:miete_ende_server_1204 ; destinataire porteur du jour de material_logistik sinon dispo:material ; paliers 3/0/ueberfaellig ; cron material-miete-ende '49 4,5 * * *' ; ne mentionne pas l2-fristen-glocken qui sonne déjà le même retour (doublon)."],
+        [37, 98, "_mat_miete_soll : location ouverte (rueckgabeIst non lisible, status ≠ zurueckgegeben, non archivée), id non vide, rueckgabeGeplant jour réel ; paliers 3 (1–3 j, info), 0 (wichtig), ueberfaellig (wichtig) ; fait mat-miete:<id>:<rueckgabeGeplant>:<palier> ; texte désignation · Baustelle sans prix/caution ; ziel material."],
+        [99, 182, "material_miete_ende_ticken : garde read_from material:miete_ende_server_1204, 06:xx Berlin, waechter_uhr ; state:material objet ; porteur netz_motor_traeger('material_logistik') → konto:<uuid> sinon dispo:material ; quelle <fait>:traeger, saute si cloche non retirée existe ; insert typ 'mat_miete_ende' on conflict do nothing ; plafond 500 ; aucun retrait."],
+        [183, 192, "Bloc pg_cron : cron.schedule('material-miete-ende', '49 4,5 * * *', select material_miete_ende_ticken(now(), true)) — 06:49 Berlin ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql": {
+      "lignes": 369,
+      "tranches": [
+        [1, 67, "En-tête M3 L2 : deux familles serveur Mietmaterial (retour, Kaution) et Stellungnahme ; clés read_from material:miete_glocke_server_1130 et notation:stellungnahme_erinnerung_1130 (absentes = AUS) ; pose 07:00–19:59 Berlin, retrait à toute heure ; filtres de droits material.miete_geld et (waechter:glocken_recht) schreiben.material/notation ; cron l2-fristen-glocken '41 * * * *'."],
+        [68, 110, "_l2_tag (AAAA-MM-JJ jour réel ou NULL, sans exception) et _l2_berliner_tag (instant ISO validé → jour de Berlin) ; search_path vide, exécution révoquée pour tous."],
+        [111, 191, "_l2_miete_soll : location non archivée ; non rendue → J-3…J 'bald' et après J 'ueberfaellig', an dispo:material, typ material_miete_rueckgabe_faellig wichtig, quelle material-miete-faellig:<id>:<geplant>:<stufe> ; rendue ≥14 j avec Kaution>0 non erstattet → typ material_miete_kaution_offen, quelle material-miete-kaution:<id>:<rueckgabeIst>, sans montant ; ziel material."],
+        [192, 251, "_l2_stellungnahme_soll : Stellungnahme offen, par verursacher sans réponse ni Schuldfrage tranchée ; ≥3 j après createdAt → ma:<maId>, typ stellungnahme_erinnerung wichtig, quelle stellungnahme-erinnerung:<st>:<ma>, ziel tab antr (modal gespraech sauf notation:bitte_zur_karte) ; ≥7 j → dispo:<erstelltVon> (einsatzleiter par défaut), typ stellungnahme_ohne_antwort info, quelle stellungnahme-ohne-antwort:<st>:<ma>, ziel notation."],
+        [252, 357, "l2_fristen_glocken_ticken : inerte si waechter_uhr.aktiv=false ; par famille sa clé read_from ; source illisible → ohne_quelle sans balayage ; pose 7–19 h Berlin par glocke_empfaenger avec filtres hat_recht_fuer (kaution: material.miete_geld ; sous waechter:glocken_recht : schreiben.material / schreiben.notation pour dispo:*) ; insert (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id) on conflict do nothing ; retrait zurueckgezogen_am des préfixes+typ hors soll."],
+        [358, 369, "Bloc pg_cron : cron.schedule('l2-fristen-glocken', '41 * * * *', select l2_fristen_glocken_ticken(now())) — horaire, pose seulement 07:41–19:41 Berlin ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261204200140_material_bestand_niedrig_server.sql": {
+      "lignes": 329,
+      "tranches": [
+        [1, 49, "En-tête M10 T4b : règle bestand_niedrig déplacée au serveur sous read_from material:bestand_niedrig_server_1204 ; mêmes ids material-bestand:<artId> que MaterialWaechter ; porteur material_logistik sinon dispo:material ; un fait = une sonnerie avec mise à jour en place ; résurrection sauf glocke:keine_auferstehung_1064 ; retrait §11.1 ; cron material-bestand '47 * * * *' ; prérequis _mat_menge/_uk_js_clean."],
+        [50, 78, "_mat_js_zahl : imitation de Number() JS (nombre, booléen 1/0, null 0, tableau vide 0 ou singleton, chaîne décimale/Infinity/0x, sinon NULL=NaN), exception → NULL."],
+        [79, 196, "_mat_bestand_soll : regroupe bewegungen par artikelId, calcule sorties/retours par Baustelle, defekt (rueckgabe/schaden zustand defekt hors transfert, defekt_erledigt), solde Verbrauch d'un consommable, imLager=max(0,bestand−draussen−defekt) ; sonne si mindest≠null et imLager<mindest ; quelle material-bestand:<id>, prio kritisch si ≤0 sinon wichtig, titel 'Material nicht verfügbar'/'Mindestbestand unterschritten', ziel material."],
+        [197, 319, "material_bestand_ticken : garde read_from material:bestand_niedrig_server_1204, waechter_uhr, inventaire non vide ; porteur konto:<uuid> sinon dispo:material ; si une cloche non retirée existe : update en place prio/titel/text/ziel ; sinon insert typ 'material_bestand_niedrig' on conflict do update (remet gelesen/push à zéro) seulement si retirée et 1064 éteint ; retrait des material-bestand hors soll ; plafond 500 ; aucune fenêtre horaire (sonne aussi la nuit)."],
+        [320, 329, "Bloc pg_cron : cron.schedule('material-bestand', '47 * * * *', select material_bestand_ticken(now())) — chaque heure à :47 UTC, même minute que l3-klaerung-fristen ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql": {
+      "lignes": 372,
+      "tranches": [
+        [1, 60, "En-tête AUD-D12-006 E3 : cloches Unterkunft Miete/Vertrag produites par le serveur avec les mêmes ids que UnterkunftUebersicht.jsx ; destinataires dispo:unterkunft et dispo:verwaltung ; cron unterkunft-fristen-glocken 05:47 UTC ; interrupteur INVERSE read_from['unterkunft:fristen_server']='aus' (absent = actif)."],
+        [61, 174, "Aides uk_js_text, uk_js_wahr, uk_js_zahl, uk_js_tag (débordement V8), uk_js_berlin_datum, uk_euro, uk_datum_de : imitations JS pour reproduire les textes ; non SECURITY DEFINER, search_path public ; revoke public/anon/authenticated (service_role garde l'accès)."],
+        [175, 286, "uk_fristen_soll : lit state:unterkunft, _zahlungen, _vertraege, _regeln ; Miete : non payée et faelligAm < aujourd'hui → typ unterkunft_zahlung_ueberfaellig wichtig, = aujourd'hui → unterkunft_zahlung_faellig info ; quelle uk-zahlung:<drole>:<id> ; Vertrag : ablauf et kuendigung dans 0..vertragWarnTage (défaut 60) → typ unterkunft_vertrag_ablauf / unterkunft_kuendigungsfrist, wichtig ≤14 j sinon info ; une ligne par drole unterkunft et verwaltung (an dispo:<drole>)."],
+        [287, 360, "uk_fristen_glocken : garde read_from unterkunft:fristen_server≠'aus' (défaut ACTIF), pas de garde waechter_uhr ; source illisible → quelle_unlesbar ; saute une cloche d'absender mitarbeiter ; insert (empfaenger_id, an, typ, prioritaet, titel, text, ziel, deadline, daten, quelle_id, absender_id) on conflict do update si contenu changé OU zurueckgezogen (ressuscite, sans garde 1064) ; retrait uk-zahlung:/uk-vertrag: hors soll."],
+        [361, 372, "Bloc pg_cron : cron.schedule('unterkunft-fristen-glocken', '47 5 * * *', select uk_fristen_glocken()) — 06:47 Berlin hiver / 07:47 été ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql": {
+      "lignes": 46,
+      "tranches": [
+        [1, 20, "En-tête E6 ④ : ma_fristen_glocken orchestre dok_ablauf_ma_glocken (read_from dokumente:fristen_server), uw_faellig_glocken (unterweisung:fristen_server), ln_unterschrift_erinnern (ln:unterschrift_server), chacun avec Notschalter ; cron ma-fristen-glocken 06:23 UTC (07:23/08:23 Berlin)."],
+        [21, 37, "ma_fristen_glocken(p_heute) : appelle les trois fonctions dans des blocs séparés, capture l'erreur en {lauf:fehler, grund} ; n'insère rien elle-même (insertions dans les fonctions de 20261105040000/040100/040200, hors périmètre) ; revoke public/anon/authenticated."],
+        [38, 46, "Bloc pg_cron : cron.schedule('ma-fristen-glocken', '23 6 * * *', select ma_fristen_glocken()) — même minute 06:23 UTC que psa-ausgabe-erinnern ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql": {
+      "lignes": 175,
+      "tranches": [
+        [1, 45, "En-tête T44 : rappel quotidien entre les paliers E6 (Unterweisung, LN à signer, Todo échu, document) ; quelle auto-taeglich:<jour>:<objet> ; saute si l'émetteur d'origine a déjà sonné ce jour ; retire les auto-taeglich des jours précédents ; clé read_from notify:auto_taeglich (absente = aus) ; cron notify-auto-taeglich 06:41 UTC."],
+        [46, 125, "notify_auto_taeglich_soll : uw (uw_massgeblich 0..14 j → ma:<ma>, typ unterweisung_faellig, wichtig ≤3 j) ; ln (notifications ln-zur-unterschrift:* vivantes nées avant ce jour → même an, typ ln_unterschrift_angefordert) ; todo (state:koordination.todos ouverts échus → dispo:<besitzerRolle> si rôle existant sinon konto:<besitzerId>, typ aufgabe_erinnerung) ; dok (dok_ablauf_ma_soll, ma:<id> seulement)."],
+        [126, 166, "notify_auto_taeglich : garde read_from notify:auto_taeglich='an' ; retire tous les auto-taeglich:% d'un autre jour ; saute un objet déjà sonné aujourd'hui par son émetteur (like schon_heute, même an, non retiré) ; écrit via e6_glocke_setzen(an, quelle, typ, prio, titel, text, ziel, daten) ; pas de fenêtre horaire interne."],
+        [167, 175, "Bloc pg_cron : cron.schedule('notify-auto-taeglich', '41 6 * * *', select notify_auto_taeglich()) — même minute que bestaetigung-ep-erinnern ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261031122000_w1k2_waechter_uhr.sql": {
+      "lignes": 231,
+      "tranches": [
+        [1, 54, "En-tête W1K.2 : création de l'horloge des gardiens, un seul interrupteur waechter_uhr.aktiv (défaut false), liste uebernommen des familles serveur ; rattrape trois tâches dormantes ; à basculer seulement en mode tables (v2:read_from = tables)."],
+        [55, 88, "Table public.waechter_uhr (id=1, aktiv, uebernommen limité à ks-beleg-mahnung/uk-bedarf/uk-leerstand/uk-freigabe, letzter_tick/lauf/ok/grund/zahlen) ; RLS, tout révoqué ; classée 'system' dans tabellen_klassen."],
+        [89, 182, "waechter_uhr_ticken : met à jour letzter_tick ; aktiv=false → 'aus' ; sinon dokumente_ablauf_pruefen() (J-30/J-7 documents, crée les Erinnerungen), erinnerungen_verarbeiten() (escalade 1→2→3), event_log_partitionen_vorbereiten(3), chacun en bloc d'exception ; aucune insertion directe dans notifications ici ; écrit letzte_zahlen."],
+        [183, 212, "waechter_uhr_stand() : renvoie aktiv, uebernommen, âges du tick et du lauf, ok, grund, zahlen ; exécutable par authenticated et service_role (lu par le navigateur et System-Health)."],
+        [213, 231, "Bloc pg_cron : cron.schedule('waechter-uhr', '*/5 * * * *', select waechter_uhr_ticken()) — toutes les 5 min, rend 'aus' tant que l'interrupteur est bas ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql": {
+      "lignes": 159,
+      "tranches": [
+        [1, 42, "En-tête PS-03 : rappel à dispo:einsatzleiter quand un MA n'a pas confirmé ses Schichten ; règle bestaetigung_offen_anwesend ; typ bestaetigung_offen ; quelle bestaetigung-ep:<tag>:<maId|n:nom>:<stufe> ; stufe 1 dès J+1, stufe 2 dès J+3 ; 7–21 h ; interrupteur inverse read_from bestaetigung:erinnerung_ep_server='aus' ; cron bestaetigung-ep-erinnern 06:41 UTC."],
+        [43, 99, "bestaetigung_einsatzplanung_erinnern : garde 'aus' (absent = actif) ; nuit (<7 ou ≥21 Berlin) → rien ; lit state:wa, state:conf2 (illisibles → log_event + quelle_unlesbar), wa_ohne, conf, antraege, verwaltung.urlaubFreigaben."],
+        [100, 147, "Boucle par (tag, ma) : retire les cloches antérieures au dernier envoi sauf stufe 2 ; stufe = max(calcul J+1/J+3, ancienne) ; écrit via e6_glocke_setzen('dispo:einsatzleiter', quelle, 'bestaetigung_offen', 'wichtig', titel 'Unbestätigt:/Weiterhin unbestätigt: <nom>', texte, ziel {view:unbest, weekTag}, daten {erinnerung, weekTag, maId}) ; stufe 2 retire stufe 1 ; retrait des bestaetigung-ep: plus vivants."],
+        [148, 159, "Commentaire de fonction et bloc pg_cron : cron.schedule('bestaetigung-ep-erinnern', '41 6 * * *', select bestaetigung_einsatzplanung_erinnern()) — 07:41 Berlin hiver / 08:41 été ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql": {
+      "lignes": 197,
+      "tranches": [
+        [1, 44, "En-tête M3 L1 v2 : refus sans remplaçant → issue dispo:einsatzleiter (schicht_abgelehnt_ohne_ersatz, wichtig) et escalade J-1 dispo:teamleiter (schicht_ohne_ersatz_eskalation, kritisch) ; clé read_from bestaetigung:abgelehnt_ohne_ersatz_1130 (AUS) ; pose 07:00–20:59 ; retrait à toute heure ; cron l1-abgelehnt-ohne-ersatz '17 * * * *'."],
+        [45, 102, "l1_abgelehnt_ohne_ersatz (SQL) : cases du plan (plan_wochen/bloecke/schichten/schicht_zeilen), hors Storniert/Ausfallschicht, début calculé ; entrée conf2 lue avec fusion A22 (ma:homonym_kein_namensrueckfall) ; garde les cases à venir dont schichten[b:t:p].st = 'abgelehnt' pour l'occupant actuel ; ma_id résolu par cellule, A22 ou nom."],
+        [103, 187, "l1_abgelehnt_ohne_ersatz_ticken : garde read_from, waechter_uhr, conf2 lisible ; pose 7–20 h via e6_glocke_setzen ('dispo:einsatzleiter', abgelehnt-ohne-ersatz:<tag>:b:t:p:<wer>) ; si beginn::date − aujourd'hui ≤ 1 (J-1 ou jour même) → e6_glocke_setzen('dispo:teamleiter', abgelehnt-ohne-ersatz-eskalation:…) ; ziel {view:plan, weekTag, block, tag}, daten {weekTag, maId} ; retrait des deux typ hors soll."],
+        [188, 197, "Bloc pg_cron : cron.schedule('l1-abgelehnt-ohne-ersatz', '17 * * * *', select l1_abgelehnt_ohne_ersatz_ticken(now())) — horaire ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql": {
+      "lignes": 170,
+      "tranches": [
+        [1, 41, "En-tête V4 G3 : un Planungsfall offen sonne chaque jour chez dispo:einsatzleiter jusqu'à sa clôture ; typ abwesenheit_konflikt (réutilisé), quelle planungsfall-offen:<fallId>:<JJJJ-MM-TT> ; clé read_from bestaetigung:planungsfall_erinnerung_1130 (AUS) ; 7–21 h ; garde 1064 ; cron planungsfall-offen-erinnern '13 * * * *'."],
+        [42, 113, "planungsfall_offen_erinnern : garde read_from, nuit, state:planungsfaelle tableau (absent → leer, illisible → quelle_unlesbar) ; pour chaque cas id+status offen : quelle du jour, texte 'Planungsfall offen seit … (Schicht Wt JJ.MM.AAAA)' sans nom ; pas de garde waechter_uhr."],
+        [114, 161, "Insert direct (empfaenger_id, an, typ 'abwesenheit_konflikt', prioritaet wichtig, titel 'Planungsfall offen', text, ziel {view:unbest}, daten {planungsfall, tag}, quelle_id, absender_id null) on conflict do update si contenu changé ou retirée sans 1064 (remet gelesen/push) ; retire les cloches des jours précédents du même cas et celles des cas fermés ; execute accordé à service_role."],
+        [162, 170, "Bloc pg_cron : cron.schedule('planungsfall-offen-erinnern', '13 * * * *', select planungsfall_offen_erinnern()) — horaire, première cloche du jour ~07:13 Berlin ; NOTICE sans pg_cron."]
+      ]
+    },
+    "supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql": {
+      "lignes": 24,
+      "tranches": [
+        [1, 24, "Takt T2-k seulement : unschedule puis cron.schedule('team-anforderung-auto-erinnern', '*/15 * * * *', select team_anforderung_auto_erinnern()) ; la fonction (20261108203000, hors périmètre) dédoublonne par auto_vor_am/auto_nach_am par destinataire et palier ; « 2 h avant la Frist » tombe entre 2 h et 1 h 45 ; aucune notification écrite dans ce fichier."]
+      ]
+    },
+    "supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql": {
+      "lignes": 41,
+      "tranches": [
+        [1, 29, "En-tête M9 L5-v2 : pose seulement le job du tick au_fehlt_server_ticken (fonction 20261130170000 hors périmètre) ; gardée par read_from abwesenheit:au_fehlt_server_1130 lue en premier dans la fonction, et waechter_uhr ; cloches via notification_upsert ; p_morgens → 06:xx Berlin."],
+        [30, 41, "Bloc pg_cron : unschedule si présent puis cron.schedule('au-fehlt-server', '7 4,5 * * *', select au_fehlt_server_ticken(now(), true)) — 06:07 Berlin été/hiver ; NOTICE sans pg_cron ; aucune fonction ni droit créé."]
+      ]
+    },
+    "supabase/migrations/20261130170210_psa_ausgabe_cron.sql": {
+      "lignes": 25,
+      "tranches": [
+        [1, 25, "Job seul de la relance « PSA erhalten — bitte unterschreiben » : unschedule puis cron.schedule('psa-ausgabe-erinnern', '23 6 * * *', select psa_ausgabe_erinnern_ticken(now())) — 07:23/08:23 Berlin ; garde read_from psa:ausgabe_signatur_1130 dans la fonction (20261130170200, hors périmètre) ; aucune table, fonction ni droit ici."]
+      ]
+    },
+    "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql": {
+      "lignes": 212,
+      "tranches": [
+        [1, 41, "En-tête M3 L3 v2 : échéance Klärung LN par défaut createdAt + 2 jours ouvrés (fériés NON connus, comptés ouvrés, l.16-17) ; offen → dispo:einsatzleiter, beantwortet → dispo:lnb, typ ln_klaerung_ueberfaellig ; clé read_from ln:klaerung_frist_1130 ; pose 7–19 h ; cron l3-klaerung-fristen '47 * * * *'."],
+        [42, 92, "_l3_tag, _l3_berliner_tag (copies de _l2_*) et _l3_plus_werktage : avance jour par jour en ne comptant que lundi–vendredi (isodow<6), aucun férié ; exécution révoquée pour tous."],
+        [93, 139, "_l3_klaerung_soll : state:lnklaerung tableau ; frist explicite sinon createdAt+2 WT ; due si frist < aujourd'hui ; offen → dispo:einsatzleiter wichtig, quelle ln-klaerung-ueberfaellig:<id>:<frist>, ziel durchfuehrung ; beantwortet → dispo:lnb info, quelle ln-klaerung-abschliessen:<id>:<frist>, ziel ln ; même typ ln_klaerung_ueberfaellig."],
+        [140, 203, "l3_klaerung_fristen_ticken : waechter_uhr puis read_from ln:klaerung_frist_1130 ; source absente/illisible → aucun balayage ; pose 7–19 h insert (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id) on conflict do nothing ; retrait des deux préfixes hors soll."],
+        [204, 212, "Bloc pg_cron : cron.schedule('l3-klaerung-fristen', '47 * * * *', select l3_klaerung_fristen_ticken(now())) — horaire, même minute que material-bestand ; NOTICE sans pg_cron."]
+      ]
+    }
+  }
+}

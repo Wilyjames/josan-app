@@ -56,6 +56,7 @@ import { KATALOG_KETTEN } from "../../../lib/zwilling/katalog.js";
 import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
 import { AUFGABEN_KETTE_TEXT } from "../../ketten/aufgabenKetteText.js";
 import { drahtQuelleText } from "../../tagesbericht/netzVorschlaege.js";
+import { signaleV2An, planspielPlan } from "../../signale1216/signalPlan.js";   // SIGNALE 16.12 : la source unique des signaux, seulement sous concept:signale_v2_1216
 
 /** Les lectures (asynchrones) que les lecteurs O2–O4 ajoutent à celles de quellen.js. */
 export const LESER_PLUS = Object.freeze({
@@ -115,7 +116,7 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], p
     ablaeufe: { verteilung: KAT, schalter: q.schalter || null, dossiers: q.dossiers, modelle: q.modelle, profilNamen: DROLE_LABEL,
       meinZwilling: q.meinZwilling ? { profil, antwort: q.meinZwilling } : null, verteilungLesung: q.verteilungLesung || null },
     signale: { schalter: karte, verteilungStand: q.verteilung || null, katalogZeile, regelVon, zielFuer, ansichtenVon, rechtOderStandard, profilLabel: DROLE_LABEL, profilVerteilung: KAT, ereignisStarts: q.ereignisStarts || null,
-      ...(v2An ? { signalPlan: V2_1216.signale } : {}) },
+      ...(signaleV2An(karte) ? { signalPlan: planspielPlan() } : v2An ? { signalPlan: V2_1216.signale } : {}) },
     regelkreis: { schalter: karte, soll: q.soll || (d && d.soll) || null, ketteWoche: d && d.historie ? arr(d.historie.zeilen) : null, kette: v ? v.kette : null, bedingungen: BEDINGUNGEN,
       selbst: q.selbst || null, selbstBereiche: SELBST_BEREICHE, fristenKatalog: (() => { try { return fristenKatalog(); } catch { return null; } })(), fristen: d ? arr(d.fristen) : null,
       eskalation: eskal, draehte, regeln: REGELN },
