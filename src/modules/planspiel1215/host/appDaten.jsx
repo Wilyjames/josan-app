@@ -36,16 +36,11 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   app.werte = Object.keys(w).length ? w : null;
   app.meineSchritte = schritteAusLesen(lesen.ablaeufe, q.meinZwilling);
   app.lesen = lesen;
-  // O7 : un chunk à part (fiche.js + son relevé de 1,3 Mo, ≈ 140 ko gz). KORREKTUR 16.12 (audit 3 C3) : chargé À LA DEMANDE, à la
-  // première fiche ouverte — plus à l'ouverture de l'onglet (la ville et ses lectures ne l'attendent plus). Pendant le chargement,
-  // la fiche dit « wird geladen » (ficheLaedt) ; chargée, la fiche ouverte est repeinte. Une erreur : « nicht gelesen », comme hier.
-  let ficheFn = null, ficheImport = null;
-  const ficheHolen = () => (ficheImport = ficheImport || import("../lesen/fiche.js").then(({ lesenFiche }) => lesenFiche, () => null).then((lesenFiche) => {
-    ficheFn = ficheLeser(lesenFiche, q, { profil, heute });
-    try { const B = window.PL && window.PL.blatt; if (window.PL_APP === app && B && B.id()) B.oeffnen(B.id(), B.reiter()); } catch { /* ville pas prête */ }
-  }));
-  app.fiche = (element) => { if (ficheFn) return ficheFn(element); ficheHolen(); return null; };
-  app.ficheLaedt = () => !ficheFn;
+  // O7 : un chunk à part (fiche.js + son relevé, ≈ 140 ko gz), attendu à l'ouverture de l'onglet. KORREKTUR 16.12 (lot 3) : le
+  // chargement « à la demande » du lot 1 est retiré — tant que la fiche n'était pas là, la ville retombait sur le nom de la
+  // maquette (« Sakra vor Ort », « Übungswelt » : banc planspiel-1215-sicherheit rouge). La fiche est là avant le premier clic.
+  let lesenFiche = null; try { ({ lesenFiche } = await import("../lesen/fiche.js")); } catch { lesenFiche = null; }
+  app.fiche = ficheLeser(lesenFiche, q, { profil, heute });
   app.rechte = rechte;
   const nachher = () => appDatenLaden(app, profil, laden).then(neuMalen);
   app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher });
