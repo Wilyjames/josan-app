@@ -170,6 +170,56 @@
      "NIEMAND/nichts, ausCache (lecture du cache React Query fuhrpark/dokumentregister pour les Verweise), reaktionenGesehenLesen/Merken (stockage local des marques vues, via modern.js). MeinStatus : bouton « Status setzen » + StatusWahl → meinStatusSpeichern(meinStatusAufruf({…, setDispoProfiles, rpc: DEMO ? null : dispoRpc})) l. 620 (écriture de MON entrée state:dispoprofiles / RPC, cité). DispoTeamPanel : quellen mémoïsées, lecture des comptes actifs dispoKontenLesen l. 645, reaktionen/ungelesen/teamListe/teamGruppen/filtre, sélection dérivée de `start`, Escape ferme (sauf brouillon, pas en mode tab), groupe useDispoGruppe, rendu du corps (MeinStatus seulement si setDispoProfiles fourni, TeamListe ou panneau seiteInhalt, DispoGruppe / Gespraech / écran vide avec Schnellwahl), enveloppe onglet « Team » ou modal « Team & Nachrichten » (« Schließen »). Effet de bord dans un updater setState l. 652 (reaktionenGesehenMerken appelé dans setGesehen : rejoué en StrictMode, sans gravité car idempotent)."
     ]
    ]
+  },
+  "src/modules/dispoteam/components/DtIcon.jsx": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Table PFADE des icônes de ligne du Dispo-Team (team, klammer, senden, empfehlung, nachricht, pfeil, plus, haken, zurueck, weiter, schloss, frage, aufgabe, verweis, uhr, glocke, v-baustelle…v-dokument, suche, haken2, smiley, antworten, mikro, warn, runter, datei) et composant DtIcon (SVG currentColor, aria-hidden). Purement visuel : aucune écriture, aucun profil, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/Moderne.jsx": {
+   "lignes": 131,
+   "tranches": [
+    [
+     1,
+     131,
+     "Briques de la messagerie moderne : Haken (coche wartet/gesendet/zugestellt/gelesen, bouton « erneut senden » en échec, quittance au survol/appui long), Reaktionen (puces emoji, clic → onReagieren du parent), ReaktionsLeiste (👍 ❤️ 😂 😮 😢 🙏, « Weitere Emojis », « Antworten »), EmojiWahl mémoïsé (groupes, recherche allemande, « Zuletzt » : wahl → zuletztMerken l. 65 qui écrit la liste des récents dans le stockage local, écrivain cité en emojiTabelle.js:61), StatusWahl (statuts rapides, texte ≤ STATUS_MAX, emoji, durée, boutons « Status löschen » / « Abbrechen » / « Speichern » → onSpeichern du parent MeinStatus), StatusText, ZitatKarte. Aucune écriture serveur ici ; pas de garde de profil. Incohérence mineure : le statut rapide stocke tt(s.text) mais la mise en évidence compare text === s.text (l. 95-96), fausse dès qu'une traduction diffère."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/TeamAvatar.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Avatar d'équipe : ton() dérive une des 5 teintes d'un hachage de l'email, TeamAvatar rend les initiales (initialen de logic.js), le point vert online (orange si zustand « abwesend ») ou gris si `grau`. Purement visuel, aucune écriture, aucun profil."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/TeamChat.jsx": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Enveloppe de l'onglet « Team » de Kommunikation : construit `ich` (nom d'affichage sans adresse, rôle remplacé par kommWelt().rolle en monde DEV komm), lit la présence, aufgabenIch (kontoId = email minuscule), darfTodos = DISPO_ALLOW[drole] contient « todos » (src/lib/roles.js), ichAkte via eigeneAkte, puis délègue tout à KommTeam (props showroom, antraege, anfr, msgs/setMsgs, brettProps…). Aucune écriture directe ; garde lue : DISPO_ALLOW pour les tâches, nurLesen transmis. Remarque : en monde komm le profil affiché/les droits locaux suivent welt.rolle et non le compte réel (DEV uniquement)."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/components/TeamPushHinweis.jsx": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Bandeau « Benachrichtigungen über neue Nachrichten erhalten » de Team, visible tant que le push est désactivé sur l'appareil (getPushStatus + teamPushHinweisSichtbar) : bouton « Benachrichtigungen aktivieren » → subscribeToPush() l. 28 (abonnement push serveur) puis pushProbeSenden l. 29 (notification de test « Benachrichtigungen sind aktiv ✓ »), états verweigert/blockiert, « × » masque pour la séance seulement (aucune clé). Tout profil qui voit Team. Écritures citées dans D1 (l. 14/28/29)."
+    ]
+   ]
   }
  },
  "manques": [],

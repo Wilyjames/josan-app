@@ -73,6 +73,11 @@
      1631,
      1720,
      "Fin du boot : vorab.ui() → setUiS/applyUi, setLoaded(true) ; hydratation progressive des semaines hors fenêtre (archivPlanen, vagues de 20, wochenLesen basis:false, planBasisUebernehmen seulement pour les semaines adoptées, ré-ancrage wi). Effet temps réel (l.1659+, hors DEMO) : refresh en einzelLauf, normalisation des clés demo:, oubli des tranches du Verlauf, garde anti-écho inTipparbeit (file saveT, écriture en vol, kuerzlichGeschrieben), relecture par semaine planungRepository.readWeek(tag,{basis:false}) (l.1700, lecture citée D1 nonEcritures) puis remplacement/insertion/retrait dans data.weeks et ré-ancrage. Aucune écriture serveur. BUG connu sous interrupteur AUS (défaut) : une lecture tombée rend undefined (catch l.1700), planRtLesungAnwendbar laisse passer, et `if(!w)` l.1714 RETIRE la semaine de l'écran comme si elle était supprimée ; corrigé seulement si planung:rt_lesefehler_behalten_1206 = an."
+    ],
+    [
+     1721,
+     1800,
+     "Suite de refresh temps réel : sur plan:index ou relecture totale, planungRepository.listWeeks() (l.1723, lecture citée D1) + différence d'index (indexDifferenz), lecture par vagues de 6 (wochenLesen werfen:true), planBasisUebernehmen hors frappe, fusion indexMischen/wochenBehalten qui garde les semaines en cours de frappe, ré-ancrage. Puis `lade` (lecture groupée leseBuendel/sGetViele, garde kuerzlichGeschrieben et antwortAnwenden) de ~30 clés : app:stammdaten (re-fusion des Stundenlöhne mémorisés), LOHNSAETZE_KEY (lohnsaetzeMerken, cache mémoire ; ignoré sans saetzeLesbar), state:antraege, hinweise, lohn konfig/konditionen (lohnMotorNachziehen), app:demoglobal (setGlobalDemo), conf/conf2 + setBestaetigungsTor, msgs, lohn, finanzen, fuelwk, lohnabschluss, abschluss, qualis, rechnreg, ln, ist, verf, brett, brettack, psaq, anwesen, dispoprofiles, dispomsgs, showroom, durchfuehrung, ZEITBEFUND_KEY, app:ui ; invalidation react-query (invalidierungFuer, drossel). Lecture seule, aucune écriture. Incohérences : ZEITBEFUND_KEY relu avec repli {} (l.1787) alors que le boot tient null comme « non lu » ; commentaire l.1788 cite « l.998 » périmé."
     ]
    ]
   }

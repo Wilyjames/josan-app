@@ -160,6 +160,21 @@
      "Écran « Ersatz in dieser Woche » (QCM PK.1) : liste en lecture seule des remplacements de la semaine (Tag, Baustelle, Funktion, « Gemeldet als », « Abgerechnet als ») calculée par ersatzListe(woche) ; ne rend rien sans remplacement, et masqué entièrement sous la clé plan:ersatzliste_ausblenden_1212 (décision de la propriétaire). Aucune écriture, aucun profil, aucun signal ; pas de défaut vu."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx": {
+   "lignes": 154,
+   "tranches": [
+    [
+     1,
+     79,
+     "En-tête et état de DistanzKorrektur (correction manuelle du km de la matrice) : quatre verrous déclarés (droit darfSchreiben('plan') via la prop darfKorrigieren, motif obligatoire, trace distanz_gesetzt avec ancien/nouveau km, pas de verrou de mois car la matrice n'est pas datée). États offen/filter/bearb/laeuft (anti-double-envoi S122-8) ; sans droit le composant ne rend rien (l.59) ; zeilenAusMatrix ; kmVon lit le nombre allemand (point = milliers, virgule = décimales, double virgule refusée). Profil : écrivains du domaine plan (einsatzleiter/teamleiter/chefin selon roles.js). Aucune écriture dans cette tranche."
+    ],
+    [
+     80,
+     154,
+     "speichern(z) : refuse sans motif (« Grund ist Pflicht ») ou km ≤ 0, puis ÉCRITURE distanzRepository.setzen({art,von,nach},{km arrondi 0,1, quelle MANUELL, lage, am heuteIso()}, akteur, {grund}) l.91 (citée D1), toast « Entfernung korrigiert » et onGeaendert. Rendu : bouton « ✎ Entfernung korrigieren », recherche « Adresse suchen … », 40 trajets max (« weitere — bitte suchen »), par trajet « ✎ Korrigieren » puis champs km et « Grund (Pflicht) », « Abbrechen » et « Speichern » (l.137, désactivé pendant l'envoi et sans motif). Le km pré-rempli vient de String(z.km) en notation à point : une valeur comme « 12.500 » retapée par l'utilisateur serait lue 12 500 km (règle voulue, mais sans garde de plausibilité haute)."
+    ]
+   ]
   }
  },
  "manques": [
