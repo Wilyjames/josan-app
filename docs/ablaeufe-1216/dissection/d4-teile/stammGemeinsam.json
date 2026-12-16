@@ -1,0 +1,4432 @@
+{
+ "lot": "stammGemeinsam",
+ "fichiers": {
+  "src/modules/gemeinsam/AusgabeRueckgabe.jsx": {
+   "lignes": 184,
+   "tranches": [
+    [
+     1,
+     69,
+     "En-tête (aucune écriture annoncée) puis Ordnungsleiste : KwSchalter, JosanWahl Baustelle (nav.setFilter = état local de navigation), puces Status/Typ ; aucune écriture persistante, seulement le filtre de useModulNavigation."
+    ],
+    [
+     70,
+     184,
+     "StandardZeile/Gruppen/Spalte : rendu des entrées Ausgabe/Rückgabe par Baustelle (ordnung.js) ; e.aktion.onClick vient du module appelant (l'écriture éventuelle est chez lui). MaAnfragen : regroupe anfragen par Baustelle et KW (anfragenNachBaustelleUndKw), état replié local ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/BildZuschnitt.jsx": {
+   "lignes": 117,
+   "tranches": [
+    [
+     1,
+     60,
+     "Fenêtre de recadrage : charge la photo par URL.createObjectURL (révoquée au démontage), état zoom/dx/dy borné par begrenzen ; molette non passive ; aucune écriture serveur."
+    ],
+    [
+     61,
+     117,
+     "Pointeurs dans une Map en mémoire (l.74 zeiger.delete = Map.delete, pas une écriture), clavier, fertig() rend le JPEG via zuschneiden et appelle onFertig une seule fois (garde gesendet) ; l'envoi réel est chez l'appelant (Team/Komm). Rendu en portail dans document.body."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/FehlerZustand.jsx": {
+   "lignes": 36,
+   "tranches": [
+    [
+     1,
+     36,
+     "LeerOderFehlerSchalter : lit l'interrupteur ui:fehlerzustand (schalterAn) et le registre leseFehler ; remplace l'état vide par LeseFehlerHinweis quand la lecture est tombée ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/JosanWahl.jsx": {
+   "lignes": 258,
+   "tranches": [
+    [
+     1,
+     135,
+     "Remplaçant du <select> natif : options lues des enfants (optionenVon), mesure de la feuille (blattLage, canvas pour la largeur) ; ref appelant + ref interne ; aucune écriture."
+    ],
+    [
+     136,
+     258,
+     "waehlen() émet onChange({target:{value}}) seulement si la valeur change ; clavier (flèches, Entrée, Échap, première lettre), clic à côté ferme ; feuille en portail. Composant d'affichage : l'écriture éventuelle est dans le onChange de l'appelant."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/LeerZustand.jsx": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "État vide commun (.empty) avec geste proposé optionnel (aktion.onClick de l'appelant) ; délègue à LeerOderFehlerSchalter si quelle/fehler ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/LeereListeOderFehler.jsx": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Même logique que FehlerZustand sous la clé fehler:leere_liste_erneut_laden (lue par schalterAn, standard AUS) ; affiche LeseFehlerHinweis au lieu de l'état vide ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/LinienIcon.jsx": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     80,
+     "Table P de tracés SVG (grille 24, trait 1,8) et composant LinienIcon ; LINIEN_ICONS exporté pour les bancs ; aucune écriture ni droit."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ListenFilter.jsx": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Barre de filtre local d'une liste : lf.setQ (état mémoire de useListenFilter), Échap vide, compte n/m en aria-live ; injecte la feuille de style (stilEinsetzen) ; aucune écriture persistante."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ModulBereiche.jsx": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Cartes des Bereiche d'un module : aktivZeigen ramène la carte active au milieu (scrollLeft), pastille bereichZahl, clic → onWahl(bereichZiel(...)) = navigation ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ModulKopf.jsx": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "En-tête de module : sigle KURZ par module, titre, phrase, anneau Kennzahl, boutons aktionen (onClick de l'appelant) ; mode kompakt par attribut ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ModulNavigation.jsx": {
+   "lignes": 169,
+   "tranches": [
+    [
+     1,
+     98,
+     "Tête commune des modules : FilterReihe/GruppenReihe (nav.setFilter, nav.setGruppe = état mémoire de useModulNavigation), KwSchalter (nav.kwSchritt/kwHeute + rappel onKw de l'appelant) ; aucune écriture persistante ici."
+    ],
+    [
+     99,
+     169,
+     "ModulNavigation : champ de recherche (nav.setSuche), bouton Filter qui ouvre le Sheet (setSheetOffen, blattFokus en ref), Zurücksetzen, compteur zaehlerText, état vide ; ModulGruppe : carte de groupe avec compte. Pur affichage."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ModulSuche.jsx": {
+   "lignes": 153,
+   "tranches": [
+    [
+     1,
+     95,
+     "Recherche d'un module : modulSuchen/trefferFlach sur les quellen, raccourcis « / » et Strg+K en capture, oeffnen(t) appelle t.quelle.oeffnen (navigation de l'appelant) et dit l'échec (setOeffnenFehler) ; aucune écriture."
+    ],
+    [
+     96,
+     153,
+     "Rendu combobox/listbox groupé, statut aria-live, « nicht durchsucht » pour les sources muettes, « + n weitere » ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/Postfach.jsx": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     64,
+     "Coque Postfach : postfach(quellen,{heuteIso}) calcule « Zu erledigen » et « Nach Zeitraum », sources muettes nommées ; le bouton « → Öffnen » rend e.geste à onGeste de l'appelant ; aucune écriture. Zeile accepte quellenName mais Postfach ne le passe jamais (herkunft brute)."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/SecIkone.jsx": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Table emoji → nom de LinienIcon (KARTE), secIkonName/secIkone : remplace l'emoji d'un en-tête de section par l'icône au trait, laisse le texte ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ZentraleBand.jsx": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     64,
+     "Bande de Zentrale : imports (zentralen.js, enteteModell, ueberlauf, hfTexteMelden), sigles KURZ, zumAbschnitt (défilement dans Mein Konto), ramenen/zeigeAktiv : mesure après peinture (rAF+setTimeout) et à resize ; aucune écriture."
+    ],
+    [
+     65,
+     103,
+     "Composant : hfTexteMelden(view) à chaque rendu (réécriture DOM sous clé hotfix:texte_1214), bande modèle sous ui:entete_modell_1123/entete_alle_1123, glieder cliquables → go(view) (navigation, droits de go), onglets Team ; aucune écriture persistante."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ZentraleKopf.jsx": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Rend ModulKopf seulement sous ui:zentrale_kopf AN et hors entête modèle ; mode compact sous zentraleKopfKompaktAn ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/barrierefrei.js": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     46,
+     "Sous ui:barrierefrei (schalterAn) : bezug(id) relie étiquette/champ (htmlFor/id), klickZeile(fn) rend une ligne activable au clavier ; AUS → objets vides ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/bildZuschnitt.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Calcul pur du recadrage : deckend, begrenzen (zoom 1–4, déplacement borné), quelle (rectangle source), zuschneiden → JPEG 256 px sur fond blanc via canvas.toDataURL ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/blattFokus.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Ref à nettoyage du tiroir de filtres : focus initial, Tab qui tourne, Échap clique « Fertig », focus rendu au bouton Filter à la fermeture ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/dateiVorbereitung.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Préparation de fichiers un par un (dateienVorbereiten → ok/abgelehnt), texte des refus (abgelehntText), serrure synchrone einmalig() contre le double envoi ; aucune écriture (l'envoi est chez l'appelant)."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/diversLesbarStil.js": {
+   "lignes": 91,
+   "tranches": [
+    [
+     1,
+     64,
+     "Commentaire du wagon CSS W4b-divers-2 : huit défauts de contraste/débordement mesurés, raison d'une feuille en JS (borne MAX_ASSETS du service worker)."
+    ],
+    [
+     65,
+     91,
+     "DIVERS_LESBAR_CSS (règles en jetons) et stilEinsetzen : pose un <style id=divers-lesbar-stil> dans <head> une seule fois ; écriture DOM d'affichage uniquement, aucune donnée."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/emojiGemeinsam.jsx": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Clé ui:emoji_gemeinsam_1205 : gemI(e) rend l'emoji (AUS) ou l'icône LinienIcon correspondante (AN) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/enteteModell.js": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     58,
+     "Clés ui:entete_modell_1123 / ui:entete_alle_1123 ; petit magasin en mémoire (stand gelé + Set hoerer) : modulBandMelden annonce les Bereiche d'une vue, useModulBand/useModulBandWahl via useSyncExternalStore, modulBandGlieder ; l.41 hoerer.delete = Set.delete en mémoire ; aucune écriture persistante."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/hfTexte1214.js": {
+   "lignes": 132,
+   "tranches": [
+    [
+     1,
+     89,
+     "Hotfix texte 14.12 : liste NIE et PAIE_ZONE (jamais réécrits), knotenNeu réécrit les nœuds texte (« h » → « Std. », « im Regler ») en gardant l'original dans un WeakMap/WeakRef, zurueck rend l'original, vorDruck/nachDruck autour de l'impression ; écriture DOM seulement."
+    ],
+    [
+     90,
+     132,
+     "starten/stoppen : un MutationObserver unique, attribut html[data-hf-texte-1214], écouteurs beforeprint/afterprint ; hfTexteMelden(view) appelé par ZentraleBand à chaque rendu, passage complet en sortant d'une vue de paie ; aucune donnée persistée."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/josanWahlOptionen.js": {
+   "lignes": 131,
+   "tranches": [
+    [
+     1,
+     80,
+     "optionenVon lit les <option> (et Fragments) en {wert,text,gesperrt} ; blattLage calcule la position fixe de la feuille (en bas ou au-dessus, maxHeight) ; calcul pur, aucune écriture."
+    ],
+    [
+     81,
+     131,
+     "blattBreite (largeur bornée par la fenêtre, ZEILE_ZUGABE 60) et zeileZeigen (scrollTop de la feuille seule) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/modulBereiche.js": {
+   "lignes": 118,
+   "tranches": [
+    [
+     1,
+     81,
+     "Règles pures des Bereiche : bereichVonSeg, ersterReiterIn, bereicheLuecken (contrôle de table) ; long commentaire P100 G4 sur la pastille qui ouvre l'onglet porteur du compte."
+    ],
+    [
+     82,
+     118,
+     "Clé ui:bereich_pastille_ziel (schalterAn) ; bereichZahl (somme de zahlReiter sans onglets cachés) et bereichZiel (premier seg porteur sous AN, sinon ersterReiterIn) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/modulNavigation.js": {
+   "lignes": 266,
+   "tranches": [
+    [
+     1,
+     102,
+     "Logique pure de navigation : préfixe app:modulnav:, zahlDe/datumDe/einheitFuer/zaehlerText, KW ISO de Berlin (kwVon, kwAus borne la KW 53, kwMontag, kwVerschieben, inKw, kwLabel) ; aucune écriture."
+    ],
+    [
+     103,
+     192,
+     "Recherche (feldWert, suchPasst avec suchFalten, frappe non pliable cherchée telle quelle), filtres (aktiveFilterZahl, filterPasst), treffer en une passe, optionenAus/optionenNorm, gruppieren trié à l'allemande ; aucune écriture."
+    ],
+    [
+     193,
+     266,
+     "navStart et réducteur navReduzieren (delete f[a.id] = objet local) ; zustandLesen relit localStorage app:modulnav:<modul> ; zustandMerken l.263 écrit localStorage.setItem (préférence d'affichage de l'appareil : filtres, groupe, KW, semaine am) — écriture technique locale, absente du grep."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/modulSuche.js": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     104,
+     "Recherche de module pure : suchNorm/suchKompakt, poids 0–4 (suchGewicht), modulSuchen lit les sources via quelle.lesen() (données déjà lues), nomme les sources muettes (stumm), écarte une ligne cassée ; aucune écriture."
+    ],
+    [
+     105,
+     137,
+     "trefferFlach, listePasst (filtre de liste), suchRoh/rohIn, suchAktiv/listeAktiv, istSuchTaste (Strg+K, « / » hors champ) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/modulSucheStil.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Feuille CSS de ModulSuche/ListenFilter en jetons (MODUL_SUCHE_CSS) et stilEinsetzen qui pose <style id=modul-suche-stil> une fois ; écriture DOM d'affichage seulement."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ordnung.js": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     66,
+     "Ordre pur Ausgabe/Rückgabe : baustelleSchluessel (suchFalten), zeitwert, eintragInKw (kws multiples), ordnungFiltern par KW/Baustelle/Status/Typ ; aucune écriture."
+    ],
+    [
+     67,
+     137,
+     "nachBaustelle (groupes triés, « Ohne Baustelle » en dernier), baustellenOptionen (compte par KW), ausgabeRueckgabe (offen + offenAndereKw), anfragenNachBaustelleUndKw ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/postfachLogik.js": {
+   "lignes": 82,
+   "tranches": [
+    [
+     1,
+     82,
+     "Coque pure du Postfach : POSTFACH_STAND, DRINGLICHKEIT par Frist (jour de Berlin), quelleOk/quelleStumm, eintrag normalisé, postfach() → zuErledigen trié par urgence, nachZeitraum par mois, n=null si une source est muette ; « l'état appartient à l'objet, le Postfach ne l'écrit pas » ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/quelleGefallen.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "useQuelleGefallen : vrai si une clé lue est tombée (useLeseFehler) ET ui:fehlerzustand AN ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/statusWort.js": {
+   "lignes": 216,
+   "tranches": [
+    [
+     1,
+     142,
+     "Tables de mots de statut (Antrag, anciens mots, dimensions de document, autres, umlauts repliés) fusionnées en STATUS_WORT ; aucune écriture."
+    ],
+    [
+     143,
+     216,
+     "statusWort (clé inconnue rendue telle quelle), SERPENT/ROH_SCHLUESSEL, istRohschluessel, rohSchluesselImRendu (texte rendu sans balises) pour les bancs ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/ueberlauf.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Ref à nettoyage : pose data-ueberlauf start/mitte/ende selon le défilement (delete n.dataset.ueberlauf = attribut DOM), ResizeObserver ; ueberlaufRef stable via WeakMap ; aucune écriture de données."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/useListenFilter.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Hook de filtre local : état q en mémoire, passt via listePasst, liste filtrée et comptes ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/useModulNavigation.js": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     75,
+     "Hook useReducer(navReduzieren) initialisé par zustandLesen, rechargé si modulId change ; useEffect l.42 appelle zustandMerken (localStorage app:modulnav:<modul>) à chaque changement de filtre/groupe/KW ; matchMedia pour la forme téléphone ; setters stables."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/useOrdnung.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Relie la KW de la navigation à la semaine de la Kopfleiste : setKw sur changement de week, onKw → setWi(index) si la semaine existe dans weeks ; navigation seulement, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/wurzelMarke.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Marques de racine CSS (remplace :has) : compteur WeakMap/Map par racine .kf-lt.stk, setAttribute/removeAttribute, prédicats unterSecKind/stFormKette, ref stable useWurzelMarke via useState ; DOM seulement, aucune donnée."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/zentraleKopf.js": {
+   "lignes": 37,
+   "tranches": [
+    [
+     1,
+     37,
+     "Lecteur ui:zentrale_kopf, vonSatz (« 3 von 8 erledigt » ou rien), kennzahl (chiffre lu seulement) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/zentraleKopfKompakt.js": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "Lecteur de la clé ui:zentrale_kopf_kompakt (standard AUS) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/gemeinsam/zentralen.js": {
+   "lignes": 358,
+   "tranches": [
+    [
+     1,
+     190,
+     "Table ZENTRALEN : chaque Ressort, son profil propriétaire (eigner) et ses écrans (glieder) — kraftstoff, fuhrpark, unterkunft, fahrgemeinschaft, planung, protokoll, material, lohn (seulement les vues, rien lu de la paie), statistik, koordination, kommunikation, qualitaet, projekt, assistenz, leistungsnachweise, system, team, personal ; aucune écriture."
+    ],
+    [
+     191,
+     290,
+     "Mémo par contenu du NAV (WeakMap + Map bornée 2000), renommage sous nav:ordnung_premium_1214, zentraleVon (Haupt/Ersatz selon la vue du profil), navPremium, menueWorte/menueIkonen, zentraleSicht (onglets Team), EIGENER_KOPF, zentraleBand ; droits = NAV filtré, aucune écriture."
+    ],
+    [
+     291,
+     358,
+     "zentraleZiel (clic vers le premier écran qui porte un compte), gruppeSichtbareAnsichten, menueZentrale, KONTO_ABSCHNITTE et kontoBand (sections de Mein Konto) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/ArbzgRegelungSchalter.jsx": {
+   "lignes": 88,
+   "tranches": [
+    [
+     1,
+     42,
+     "Interrupteur Arbeitszeitregelung (clé planung:arbzg_streng) : textes, regelungAusKarte, lecture fraîche leseReadFrom, standardSetzen l.38 = supabase.rpc('arbzg_regelung_setzen',{p_an}) — écriture serveur (app_config, droit sonder.arbzg_regelung)."
+    ],
+    [
+     43,
+     88,
+     "Composant : état lu de la carte au montage (sans requête), schalten() refuse « An » si la clé est verrouillée (schalterGesperrt), umschalten relit avant d'écrire, toast « Gespeichert… Verlauf » ; boutons An/Aus. Monté par App.jsx:6019 seulement si arbzgRegelungRecht('sonder.arbzg_regelung')."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/arbzgRegelungQuellen.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "karteLesen (carte read_from du démarrage, attend konfigWarten), umschalten : relit frais et n'écrit pas si l'état a changé ailleurs, sinon appelle setzen ; aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/BaustellenAdressenPanel.jsx": {
+   "lignes": 122,
+   "tranches": [
+    [
+     1,
+     62,
+     "Panneau central des adresses de chantier : PruefZelle géocode l'adresse (lib/geo.js adressePruefen, fetch de lecture) puis l.48 écrit lat/lon/geprueft via schreiben(…, gemessen) si le droit est là et que l'adresse mesurée est encore la même (mitKoordinaten)."
+    ],
+    [
+     63,
+     92,
+     "Droits : darfBaustellenAdresseBearbeiten (baustellen.adresse_bearbeiten OU Bereich de stamm), darfArchiv = darfSchreiben plan|verwaltung ; archivUmschalten l.72 : frage → mutiereStammdaten(mit/ohneBaustelleArchiviert) + n3Emittieren(baustelleEreignis) à l'archivage + offre Rückgängig ; schreiben l.74-81 : mutiereStammdaten(mitBaustellenAdresse) avec brouillon gardé si refus ; beimVerlassen l.84-91 écrit une fois par ligne si le texte change (l.90)."
+    ],
+    [
+     93,
+     122,
+     "Rendu : compte des adresses, Rückgängig, mention nur-lesen / Freigabe je Konto, bouton archives ; tableau avec champs (onBlur), colonne Bundesland sous lohn:feiertag_arbeitsort (l.112 mutiereStammdaten(mitBaustellenBundesland)), prüfen, Einsätze, Archivieren. Imports en bas (jeKontoFreigabe, feiertageLand, n3Emittenten1213)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/baustellenAdressen.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     62,
+     "Droit BAUSTELLEN_ADRESSE_RECHT et darfBaustellenAdresseBearbeiten (droit OU Bereiche plan/verwaltung/stammdaten_import sauf clé stammdaten.adresse_nur_recht) ; adressStatus (PLZ allemande à 5 chiffres), adressZeilen (plan + carnet), adressStand ; aucune écriture."
+    ],
+    [
+     63,
+     83,
+     "adresseGeaendert (comparé aux champs montrés), mitKoordinaten (pur, pour mutiereStammdaten : ne pose le point que si l'adresse n'a pas changé), adresseNurRechtAn ; setJeKontoSchalterLeser branché à l'import ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/EintrittFeld.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Champ Eintritt (sous stammdaten:eintritt_fix_1211) : brouillon local, eintrittSchritt décide ; l.18 schreiben(s.schreiben) = le upd de la ligne Mitarbeiter (StammdatenSchirm) quand la date est entière et permise ; l.19 au blur écrit « » si le champ a été vidé."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/eintritt.js": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     40,
+     "Règles du champ Eintritt : max aujourd'hui+366 j, année en frappe (<1950) ignorée, eintrittFehler (date illisible, trop loin) ; aucune écriture."
+    ],
+    [
+     41,
+     68,
+     "Clé stammdaten:eintritt_fix_1211, eintrittSchritt (entwurf/schreiben/fehler) et eintrittBeimVerlassen ; logique pure."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/FicheLueckenHinweis.jsx": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Alerte « Pflichtangaben fehlen » (Funktion, DATEV-PNr., Eintritt) en <details>, rien tant que la Zuordnung est en lecture ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/ficheLuecken.js": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     64,
+     "FICHE_PFLICHT avec l'endroit où compléter, ficheAktiv, ficheLuecken (bestaetigteFunktionen, datevPnr, eintritt ISO), ficheLueckenListe avec compte par champ ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/KontenPruefung.jsx": {
+   "lignes": 167,
+   "tranches": [
+    [
+     1,
+     46,
+     "AkteWahl : liste cherchable des fiches sans compte (aktenSuchen), clic → onWahl(m) ; aucune écriture ici."
+    ],
+    [
+     47,
+     131,
+     "Carte « Konten prüfen » : comptes sans fiche (verwaist) → « Mit Akte verknüpfen » appelle onVerknuepfen(a,m) du parent (StammdatenSchirm) ; doubles → « Konto deaktivieren » appelle onDeaktivieren(a, akte) ; boutons bloqués pendant un autre lauf."
+    ],
+    [
+     132,
+     167,
+     "Bande « N Mitarbeiter ohne App-Zugang » : liste repliable, « Einladen » appelle onEinladen(m) si einladeStand dit einladbar ; aucune écriture propre (les gestes sont chez l'appelant)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/kontenHotfix1213.js": {
+   "lignes": 136,
+   "tranches": [
+    [
+     1,
+     60,
+     "Clé verwaltung:konten_hotfix_1213 ; nieAngemeldet, istTestkonto (domaine de test et jamais connecté), appAkte = eigeneAkte (règle unique de l'app), appNichtVerknuepft, ficheAktiv ; aucune écriture."
+    ],
+    [
+     61,
+     136,
+     "kontenPruefung : verwaist, doppelt (+ zweitkonto), ohneZugang, freieAkten ; aktenSuchen, kontoAnzeige ; FEHLER (refus serveur traduits : keine_berechtigung, schon_verknuepft…) et kontenFehlerText ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/kontenPruefungStil.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "KONTEN_PRUEFUNG_CSS (préfixe khf-, jetons de la maison, mode téléphone ≤ 560 px) posé en <style> par KontenPruefung ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/KontoUmhaengen.jsx": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Bouton « Umhängen » (comptes rôle mitarbeiter seulement) : JosanWahl des fiches cibles (umhaengZiele), « Umhängen » → kontoUmhaengenAusfuehren (frage + callAdmin) ; l'écriture passe par callAdmin du parent (edge function admin-accounts)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/kontoUmhaengen.js": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     56,
+     "umhaengZiele (fiches sans compte, inactives en fin), umhaengFrage (nomme les deux fiches), kontoUmhaengenAusfuehren l.44 : callAdmin({action:'kontoUmhaengen',…}) — écriture serveur (lien compte ↔ fiche, trace Verlauf côté serveur), toast, relecture nachher."
+    ],
+    [
+     57,
+     75,
+     "zielZustand (inaktiv/ausgetreten) et zielLabel ; pur."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/kontoFix1208.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Clé verwaltung:konto_fix_1208 ; lebendeIds, kontoFixPerMail (rattachement par e-mail d'un compte dont la fiche n'existe plus), kontoVerwaist, nichtVerknuepft (G11), emailWarnungen (G7, C7) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/OnboardingCheckliste.jsx": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Checklist d'onboarding (clé verwaltung:onboarding_checkliste_1130) : ✓/✗/? par étape et « Als Nächstes » ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/onboardingCheckliste.js": {
+   "lignes": 121,
+   "tranches": [
+    [
+     1,
+     72,
+     "Étapes ONBOARDING_SCHRITTE (Fiche → Konto → Profil → Rechte → Qualifikationen → Konditionen → Nachweise) ; nachweiseStand d'après state:verwaltung.maDokumente et state:qualis (dokumentPruefung) ; aucune écriture."
+    ],
+    [
+     73,
+     121,
+     "Fenêtre 90 jours (imOnboarding), onboardingStand (konto via kontoStand de l'écran, conditions = Vertragsart + DATEV-PNr. sans montant), onboardingListe triée par Eintritt ; aucune écriture : la checklist ne déclenche rien."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/archivRueckgaengig.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Offre « Rückgängig » d'un archivage de Baustelle (clé ui:toast_rueckgaengig) : archivStand, archivAngebot → zurueck l.45 = mutiereStammdaten du geste inverse (même porte, app:stammdaten) ; écriture seulement si l'utilisateur clique Rückgängig."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/austrittLohnGlocke.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     65,
+     "Clés lohn:austritt_glocke_1130 et lohn:austritt_urlaubsabgeltung_1130 ; austrittLohnGlocke construit la cloche austritt_lohn_schluss pour dispo:lohn (kritisch si le mois de paie est clos), cible la vue lohnmonat ; aucun montant lu."
+    ],
+    [
+     66,
+     83,
+     "austrittLohnMelden : sous AN, lit abschlussRepository.istGeschlossen(mois) puis l.81 notificationsRepository.sende(n) — cloche vers la paie (point d'entrée paie, non disséqué au-delà)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/PlanungNachVertrag.jsx": {
+   "lignes": 265,
+   "tranches": [
+    [
+     1,
+     103,
+     "Regelung : droit = istAdmin OU sonder.vertrag_kontingent_freigabe ; schreiben(feld,neu) → umschalten (relecture fraîche) → RPC vertrag_kontingent_regelung_setzen ; boutons Sperre An/Aus l.77/79, tolérance (Entrée l.86, Speichern l.89)."
+    ],
+    [
+     104,
+     127,
+     "WochenKontingentFeld : planKontingentH d'un MA sans contrat via mutiere (app:stammdaten) l.116 puis logEreignis stammdaten/mitarbeiter_geaendert l.118 ; écritures absentes du grep."
+    ],
+    [
+     128,
+     226,
+     "Woche : Freigaben lues à l'ouverture (vertrag_kontingent_freigaben_lesen), tableau quota/geplant/écart ; geben l.161 kontingentFreigabeGeben (RPC vertrag_kontingent_freigabe_setzen), nehmen l.168 kontingentFreigabeZuruecknehmen (RPC …_zuruecknehmen), droit sonder.vertrag_kontingent_freigabe ; « automatisch » affiché pour frei/toleranz."
+    ],
+    [
+     227,
+     265,
+     "Composant racine (anfrage depuis la pastille → ouvre la semaine, défile) ; BasisZeile l.260 schreiben('basis', wert) (Vertrag/Woche/Monat/beide) par la même RPC."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/planungNachVertragQuellen.js": {
+   "lignes": 88,
+   "tranches": [
+    [
+     1,
+     77,
+     "Textes PNV, REGELUNG_RPC, FELD_SCHLUESSEL ; regelungAusKarte, toleranzEingabe (0–100), karteLesen, frischLesen, regelungSetzen l.63 = supabase.rpc('vertrag_kontingent_regelung_setzen') (absent du grep), umschalten relit puis écrit et pose kontingentRegelungGesetzt localement."
+    ],
+    [
+     78,
+     88,
+     "PNV_BASIS_TEXT (vertrag/woche/monat/beide) et basisSatz ; pur."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/planungNachVertragStil.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     70,
+     "Feuille PLANUNG_NACH_VERTRAG_CSS (pnv-, kontingent-panel, kt2-) posée une fois dans <head> par stilEinsetzen ; DOM d'affichage seulement."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/WochenkontingentListe.jsx": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "Liste des MA sans contrat (sous planung:vertrag_kontingent_1119) : droit stammGruppeDarf('mitarbeiter') ET darfSchreiben('plan') ; setzen l.33 mutiere(planKontingentH) puis logEreignis l.35 ; GeduldigesFeld décimal (écritures absentes du grep)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/StammFaulBlock.jsx": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Sous stamm:faul, différer un bloc lourd jusqu'à ce qu'il approche (SichtbarBlock) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/StammKopf.jsx": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/StammMaZeile.jsx": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Sous perf:stamm_ma_zeilen, les lignes au-delà de 20 sont différées (SichtbarZeilen) sauf mode carte ou fiche neuve ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/VerbundenTiroir.jsx": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Tiroir « Verbunden » d'un MA : lit les Lohnabzüge ouverts (useLohnabzuege, lecture kraftstoff) seulement à l'ouverture, verbundenFuer, bouton Zwilling ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/stammMaZeilenSchalter.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Clé perf:stamm_ma_zeilen, STAMM_MA_SOFORT=20, Set en mémoire des fiches à poser d'emblée (l.17 sofortIds.delete = Set.delete) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/stammSchirm.js": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     79,
+     "darfPersonalakte = darfSchreiben('verwaltung') (juge renommer/retirer), ordre CSS des sections, STAMM_SPRUENGE, zielStundenNormal (1–168, demi-heures), stammRechteZeile ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/stammVorladen.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Précharge (prefetchQuery) les deux lectures du Büro-Personal (konfigListe, dispo-verzeichnis) si le profil les voit ; lectures seulement (modules lohn appelés, non lus)."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/verbundenWelt.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "weltMitAbzuegen : ajoute les Lohnabzüge ouverts au monde une fois lus ; pur."
+    ]
+   ]
+  },
+  "src/modules/stammdaten/StammdatenSchirm.jsx": {
+   "lignes": 1341,
+   "tranches": [
+    [
+     1,
+     72,
+     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug)."
+    ],
+    [
+     73,
+     115,
+     "Props et recherche Mitarbeiter ; useVerwaltung (state:verwaltung.maFunktionen) ; nachKlassierung l.111-115 : vwFn.refresh puis mutiereStammdaten(roh=>roh) = relecture fraîche (technique, pas une décision)."
+    ],
+    [
+     116,
+     198,
+     "werKlassiert (nom de la personne pour la trace) ; droits darfBetriebsregeln/darfRechteAendern/stamm:rechte_zu ; darfDokumentRegel ; registerFortschritt ; dokRegelWechseln l.176-198 : prévision (vorschauSatz), frage gefahr, dokumentRegelSetzen avec schreiben l.194 = setStammdaten (relu sous stamm:fix_gros1_1208), toast « neu gesperrt »."
+    ],
+    [
+     199,
+     295,
+     "Droits par Feldgruppe (stammDarf, maDarf, emailDarf, funktionenDarf, personalaktenDarf, importDarf) ; rechteSpur : logEreignis schreibrechte_geaendert l.226, cloches recht_geaendert à master/chefin l.250 et aux profils touchés l.281 ; rechteSetzen l.286 : schreibRechteFehler, puis RPC rechte_setzen (schreibListeSetzen l.293) ou setStammdaten.schreibrechte l.294 ; rechteGesten (App)."
+    ],
+    [
+     296,
+     361,
+     "pauseJournal/pauseSpur (Verlauf domaine lohn pour la Pausenregel) ; mitarbeiterSchreiben = mutiereStammdaten ; upd l.326-361 : droits par champ, écriture l.330, renommage mitarbeiterUmbenennen l.345, invalidation des distances si Startpunkt l.346, Verlauf mitarbeiter_geaendert l.359."
+    ],
+    [
+     362,
+     387,
+     "add l.373 : neuerMitarbeiterMitSpur (fiche « Neuer Mitarbeiter », Verlauf mitarbeiter_angelegt dans verwaltung/mitarbeiterAnlegen.js) via stammNeueFiche.schreiben (anti double-clic) puis mutiereStammdaten ; la carte neuve est amenée sous les yeux (neueFicheZeigen)."
+    ],
+    [
+     388,
+     531,
+     "del (Austritt) : austrittMonatsKarte, austrittSchichten/offeneZusagen comptés avant ; frage avec LÖSCHEN ; l.456 mitarbeiterEntfernt nurPruefen (refus mois clos), l.457 mitarbeiterEntfernen sur app:stammdaten ; l.471 updateWeek(austrittZelleLeeren) + Verlauf aus_schicht_entfernt l.472 ; toasts ; Verlauf mitarbeiter_entfernt l.491 (sans taux) ; l.509 austrittLohnMelden (cloche paie) ; l.528 cascade verwaltungRepository.mitarbeiterEntfernt('Austritt') puis relecture state:qualis."
+    ],
+    [
+     532,
+     638,
+     "Comptes : isAdmin, darfEinladen ; callAdmin l.551-559 = supabase.functions.invoke('admin-accounts') l.553 (demo : demoAdmin) ; loadKonten (cache 60 s) ; inviteMA l.565 ; einladeStand ; reinviteMA l.609 ; kontoAktivieren l.625 (setActive) ; kontoHierher l.631 (Umhängen) ; l.638 khfPruefung + khfVerknuepfen (RPC konto_akte_verknuepfen) + khfDeaktivieren (RPC konto_zweitkonto_deaktivieren), sous verwaltung:konten_hotfix_1213."
+    ],
+    [
+     639,
+     713,
+     "Monde du tiroir Verbunden (verbundenWelt) ; stammVorladen au premier rendu ; alleEinladen l.672-713 : frage, envoi un par un invite/reinvite (sammel:true) l.688, arrêt sur versand_limit, compte rendu."
+    ],
+    [
+     714,
+     753,
+     "resetPw l.714 : frage gefahr, mot de passe temporaire, callAdmin resetPassword l.723, montré une fois ; deleteAcc l.735 : LÖSCHEN, callAdmin delete l.741, cloche meldeZugangEntzug l.751."
+    ],
+    [
+     754,
+     821,
+     "Rendu : StammKopf, StammZwilling ; DEMO-MODUS (setDemoMode, isAdmin) ; Excel Export/Import (props onExport/onImport, garde importDarf) et « Einsatzplanung entfernen » (clearWeeks d'App, garde darfSchreiben plan) ; PARAMETER : Kraftstoff en lecture, chefTel l.796, zielStunden l.798 ; Soziale Medien l.802-806 ; PAUSENREGEL l.807-821 dans un fieldset TOUJOURS disabled : ses setStammdaten/setPausenregel ne partent jamais (code mort)."
+    ],
+    [
+     822,
+     909,
+     "FUNKTIONEN — eigene ergänzen (garde darfRegelnAendern && funktionenDarf) : schreib l.846 (setStammdaten + setEigeneFunktionen, Verlauf funktion_angelegt l.852), entfernen l.862-872 (sous fix_gros1 : frage + geprueftSchreiben l.867), ajout l.875 ; DOPPELFUNKTIONEN l.884-909 (setStammdaten.doppelfunktionen, Verlauf doppelfunktion_*)."
+    ],
+    [
+     910,
+     997,
+     "KOMBINATIONEN (code propre pour une paire) : kombinationGrund, schreib l.952 (setStammdaten.kombinationen) avec Verlauf angelegt/kollision, entfernen l.990, ajout l.996 ; la paie suit la première fonction."
+    ],
+    [
+     998,
+     1086,
+     "KUNDEN (KundenStammdaten d'App, droit darfRegelnAendern) ; BAUSTELLEN-ADRESSEN (panneau) ; SPERRREGEL radio l.1042 → dokRegelWechseln, avancement du registre ; VORSCHAU-HORIZONT l.1075-1086 : sous fix_gros1 GeduldigesFeld + geprueftSchreiben l.1081 + Verlauf regeln_geaendert, sinon setStammdaten direct l.1085 sans trace."
+    ],
+    [
+     1087,
+     1115,
+     "SCHREIBRECHTE (darfRechteRegeln) : tableau Bereich × Rolle, cases rechtUmschalten l.1112, « Standard » l.1114 ; Alle Rechte (RechteMatrix) et Module je Profil (ModuleJeProfil) du module rechte, repliés sous stamm:rechte_zu."
+    ],
+    [
+     1116,
+     1173,
+     "Section Mitarbeiter : recherche, bouton + Mitarbeiter l.1139 (disabled !maDarf), FicheLueckenHinweis, OnboardingCheckliste, KontenPruefung (onVerknuepfen/onDeaktivieren/onEinladen), BueroPersonal (App) ; lignes : Name l.1163, Startpunkt l.1164, Telefon l.1166, Geburtstag/Eintritt l.1167 (EintrittFeld sous eintritt_fix), E-Mail l.1168 (emailWarnungen), Urlaub/J. l.1173 (upd + urlaubAnspruchAusFiche)."
+    ],
+    [
+     1174,
+     1233,
+     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226."
+    ],
+    [
+     1234,
+     1341,
+     "Mitarbeiter nach Funktion einordnen : FunktionsListe, onUebernehmen l.1273 (funktionenBestaetigen) / onZuruecknehmen l.1275 puis nachKlassierung ; Dispositions-Zugänge (renvoi Mein Konto) ; ZertPflege (App) ; Stundenlöhne en lecture (fieldset disabled, LohnSaetze d'App, non lu) ; PSA & Sicherheit l.1320-1339 : set l.1323 au blur des textarea l.1335/1337 (setStammdaten.psa)."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/mitarbeiterAnlegen.js:62",
+     "quoi": "stammdaten/mitarbeiter_angelegt + n3Emittieren(ficheEreignis) sous n3:q2_reste_1213",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "stammdaten.mitarbeiterFeldAendern",
+    "stammdaten.mitarbeiterEinladen"
+   ],
+   "bouton": "+ Mitarbeiter",
+   "id": "stammdaten.mitarbeiterAnlegen",
+   "titre_de": "Neuen Mitarbeiter anlegen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:373",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:379",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1139",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1217"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.mitarbeiter (mutiereStammdaten, file CAS ; stammNeueFiche.schreiben)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter (src/modules/stammdaten/StammdatenSchirm.jsx:1116)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:966 (stammGruppeDarf('mitarbeiter') : Bereich plan|verwaltung|stammdaten_import ou mitarbeiter.write MITARBEITER_WRITE_SERVER) ; garde écran disabled={!maDarf} src/modules/stammdaten/StammdatenSchirm.jsx:1139",
+   "doutes": "La création est optimiste (fiche « Neuer Mitarbeiter » posée aussitôt) ; double-clic tenu par stammNeueFiche. Aucune cloche à la Dispo ni au Lohn à la création."
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:359",
+     "quoi": "stammdaten/mitarbeiter_geaendert (vorher→nachher, feld)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "stammdaten.distanzVerwerfen",
+    "stammdaten.mitarbeiterEinladen"
+   ],
+   "bouton": null,
+   "id": "stammdaten.mitarbeiterFeldAendern",
+   "titre_de": "Mitarbeiter-Fiche bearbeiten (Name, Start, Telefon, Geburtstag, Eintritt, E-Mail, Urlaub)",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:326",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:330",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:345",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:359",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1163",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1164",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1166",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1167",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1168",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1173",
+    "src/modules/stammdaten/EintrittFeld.jsx:18",
+    "src/modules/stammdaten/EintrittFeld.jsx:19"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.mitarbeiter[id].<feld> (mutiereStammdaten)"
+    },
+    {
+     "art": "repository",
+     "cible": "mitarbeiterUmbenennen (App) : plan, Anträge, Bestätigungen, WA, Durchführung suivent le nom"
+    },
+    {
+     "art": "repository",
+     "cible": "urlaubAnspruchAusFiche (state Urlaubskonto, verwaltung/urlaubSaisieFest.js:46)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter, tableau stamm-mitarbeiter (src/modules/stammdaten/StammdatenSchirm.jsx:1144)",
+   "declencheur": "clic (sortie de champ / onCommit)",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:966 (stammGruppeDarf mitarbeiter / email) ; garde src/modules/stammdaten/StammdatenSchirm.jsx:326 (f===\"email\"?emailDarf:maDarf ; name exige personalaktenDarf = darfSchreiben('verwaltung'), src/modules/stammdaten/stammSchirm.js:20)",
+   "doutes": "Le changement d'e-mail avertit (emailWarnungen) seulement sous verwaltung:konto_fix_1208. Eintritt : brouillon sous stammdaten:eintritt_fix_1211, sinon garde d'année en frappe. Urlaub : sous stamm:fix_gros1_1208 la fiche d'abord puis le compte."
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "einsatzleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": null,
+   "id": "stammdaten.distanzVerwerfen",
+   "titre_de": "Strecken nach Adressänderung verwerfen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:346"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "distanzRepository.adresseGeaendert → matrice des distances (src/modules/einsatzsteuerung/repository.js:411)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter, champ Startpunkt (src/modules/stammdaten/StammdatenSchirm.jsx:1164)",
+   "declencheur": "geste:stammdaten.mitarbeiterFeldAendern (f==='start')",
+   "profil": "verwaltung",
+   "droit": "src/modules/stammdaten/StammdatenSchirm.jsx:345 (aucune garde propre : suit le droit de upd, src/modules/stammdaten/StammdatenSchirm.jsx:326)",
+   "doutes": "Retire seulement les trajets périmés ; le recalcul attend fehlendeStrecken. Toast « Strecken verworfen »."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:568",
+     "quoi": "trace côté serveur (admin-accounts → verlauf_anhaengen), plus de trace client",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:575",
+     "quoi": "aucune cloche quand l'invitation reste sans réponse",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "stammdaten.einladungErneutSenden"
+   ],
+   "bouton": "Einladen",
+   "id": "stammdaten.mitarbeiterEinladen",
+   "titre_de": "Mitarbeiter in die App einladen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:551",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:553",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:565",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:566",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1186",
+    "src/modules/stammdaten/KontenPruefung.jsx:155"
+   ],
+   "ecrit": [
+    {
+     "art": "fetch",
+     "cible": "edge function admin-accounts action invite (compte Auth + profil, trace serveur verlauf_anhaengen)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter, colonne Konto (src/modules/stammdaten/StammdatenSchirm.jsx:1174)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:873 (einladeRollen : sonder.mitarbeiter_einladen ou master, chefin + schreibRollen('verwaltung')) ; colonne visible si isAdmin||darfEinladen src/modules/stammdaten/StammdatenSchirm.jsx:1174",
+   "doutes": "Le serveur refuse une fiche sortie (akte_ausgetreten) et un e-mail porté par deux fiches."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Alle einladbaren einladen",
+   "id": "stammdaten.alleEinladen",
+   "titre_de": "Alle einladbaren Mitarbeiter einladen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:672",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:688",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1226"
+   ],
+   "ecrit": [
+    {
+     "art": "fetch",
+     "cible": "admin-accounts invite/reinvite en série (sammel:true), arrêt sur versand_limit"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter, barre d'envoi (src/modules/stammdaten/StammdatenSchirm.jsx:1223)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen) ; garde src/modules/stammdaten/StammdatenSchirm.jsx:1223",
+   "doutes": "S'arrête net au premier versand_limit et nomme le reste ; le même bouton reprend plus tard."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Erneut senden",
+   "id": "stammdaten.einladungErneutSenden",
+   "titre_de": "Einladung erneut senden",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:609",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:612",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1202"
+   ],
+   "ecrit": [
+    {
+     "art": "fetch",
+     "cible": "admin-accounts action reinvite (lien de mot de passe)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter, colonne Konto (src/modules/stammdaten/StammdatenSchirm.jsx:1200)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen) ; état erneut src/modules/stammdaten/StammdatenSchirm.jsx:1200"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/funktionenRepository.js:103",
+     "quoi": "trace de la porte (von = nom de la personne, werKlassiert)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Übernehmen",
+   "id": "stammdaten.funktionenBestaetigen",
+   "titre_de": "Mitarbeiter nach Funktion einordnen (übernehmen / zurücknehmen)",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:111",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:113",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1273",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1275"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "funktionenRepository.funktionenBestaetigen / funktionenZuruecknehmen (app:stammdaten fiche + state:verwaltung.maFunktionen)"
+    },
+    {
+     "art": "kv",
+     "cible": "relecture mutiereStammdaten(roh=>roh)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter nach Funktion einordnen (src/modules/stammdaten/StammdatenSchirm.jsx:1268)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1847 (darfSchreiben('verwaltung'), passé en darfSchreiben src/modules/stammdaten/StammdatenSchirm.jsx:1272 ; porte torWache('verwaltung'))"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [
+    "stammdaten.kontoAktivieren"
+   ],
+   "bouton": "Umhängen",
+   "id": "stammdaten.kontoUmhaengen",
+   "titre_de": "Konto an andere Personalakte hängen",
+   "appels": [
+    "src/modules/stammdaten/kontoUmhaengen.js:44",
+    "src/modules/stammdaten/KontoUmhaengen.jsx:42",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:631",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1196",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1204"
+   ],
+   "ecrit": [
+    {
+     "art": "fetch",
+     "cible": "admin-accounts action kontoUmhaengen (profiles.mitarbeiter_id, trace serveur)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter, colonne Konto (src/modules/stammdaten/StammdatenSchirm.jsx:1204)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:832 (istAdmin = sonder.vollzugriff, master/chefin) ; garde isAdmin src/modules/stammdaten/StammdatenSchirm.jsx:1204"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Aktivieren",
+   "id": "stammdaten.kontoAktivieren",
+   "titre_de": "Gesperrtes Konto wieder aktivieren",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:625",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:628",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1199"
+   ],
+   "ecrit": [
+    {
+     "art": "fetch",
+     "cible": "admin-accounts action setActive aktiv:true"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter, colonne Konto (src/modules/stammdaten/StammdatenSchirm.jsx:1197)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:832 (istAdmin) ; garde src/modules/stammdaten/StammdatenSchirm.jsx:1197 (refusé si fiche sortie ou compte verwaist)"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Reset",
+   "id": "stammdaten.passwortZuruecksetzen",
+   "titre_de": "Passwort zurücksetzen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:714",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:723",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1203"
+   ],
+   "ecrit": [
+    {
+     "art": "fetch",
+     "cible": "admin-accounts action resetPassword (mot de passe temporaire montré une fois, jamais tracé)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter, colonne Konto (src/modules/stammdaten/StammdatenSchirm.jsx:1203)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:832 (istAdmin) ; garde src/modules/stammdaten/StammdatenSchirm.jsx:1203"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:751",
+     "quoi": "meldeZugangEntzug (rechtEntzogenNotif, App.jsx:17743) art geloescht",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Löschen",
+   "id": "stammdaten.zugangLoeschen",
+   "titre_de": "Login-Zugang endgültig löschen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:735",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:741",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:751",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1204"
+   ],
+   "ecrit": [
+    {
+     "art": "fetch",
+     "cible": "admin-accounts action delete (compte Auth ; la fiche reste)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter, colonne Konto (src/modules/stammdaten/StammdatenSchirm.jsx:1204)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:832 (istAdmin) ; garde src/modules/stammdaten/StammdatenSchirm.jsx:1204 ; mot LÖSCHEN src/modules/stammdaten/StammdatenSchirm.jsx:740"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:638",
+     "quoi": "trace serveur (wer, wann, vorher, nachher) annoncée dans la question",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "stammdaten.zweitkontoDeaktivieren"
+   ],
+   "bouton": "Mit Akte verknüpfen",
+   "id": "stammdaten.kontoAkteVerknuepfen",
+   "titre_de": "Konto mit Personalakte verknüpfen (Konten prüfen)",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:638",
+    "src/modules/stammdaten/KontenPruefung.jsx:94"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "konto_akte_verknuepfen (migration 20261213680000)"
+    }
+   ],
+   "ecran": "Stammdaten › Konten prüfen (src/modules/stammdaten/KontenPruefung.jsx:57)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen ; khfAn = clé verwaltung:konten_hotfix_1213 && (isAdmin||darfEinladen) src/modules/stammdaten/StammdatenSchirm.jsx:638 ; serveur keine_berechtigung src/modules/stammdaten/kontenHotfix1213.js:119)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Konto deaktivieren",
+   "id": "stammdaten.zweitkontoDeaktivieren",
+   "titre_de": "Zweitkonto derselben Akte deaktivieren",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:638",
+    "src/modules/stammdaten/KontenPruefung.jsx:119"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "konto_zweitkonto_deaktivieren"
+    }
+   ],
+   "ecran": "Stammdaten › Konten prüfen, carte « Zwei Konten für eine Personalakte » (src/modules/stammdaten/KontenPruefung.jsx:103)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:868 (darfMitarbeiterEinladen, même garde khfAn) ; refus serveur kein_zweitkonto/eigenes_konto src/modules/stammdaten/kontenHotfix1213.js:125"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:491",
+     "quoi": "stammdaten/mitarbeiter_entfernt (austritt, unbestaetigt)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:478",
+     "quoi": "aucune cloche à l'Einsatzleitung pour les postes libérés (toast seulement)",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "stammdaten.austrittPlanLeeren",
+    "stammdaten.austrittKaskade",
+    "stammdaten.austrittLohnMelden"
+   ],
+   "bouton": "×",
+   "id": "stammdaten.mitarbeiterEntfernen",
+   "titre_de": "Mitarbeiter entfernen (Austritt)",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:388",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:450",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:456",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:457",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:491",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1212"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (mitarbeiterEntfernen : fiche retirée, sd.austritte, taux horaire)"
+    },
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.mitarbeiterEntfernt nurPruefen (refus si séjour dans mois clos)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter, colonne × (src/modules/stammdaten/StammdatenSchirm.jsx:1212)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/modules/stammdaten/stammSchirm.js:20 (darfPersonalakte = darfSchreiben('verwaltung')) ; garde src/modules/stammdaten/StammdatenSchirm.jsx:1212 (!maDarf||!personalaktenDarf) ; mot LÖSCHEN src/modules/stammdaten/StammdatenSchirm.jsx:455"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:472",
+     "quoi": "plan/aus_schicht_entfernt par case",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": null,
+   "id": "stammdaten.austrittPlanLeeren",
+   "titre_de": "Geplante Schichten nach Austritt freigeben",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:412",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:471",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:472"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "updateWeek(tag, austrittZelleLeeren) → plan:week:<tag>"
+    }
+   ],
+   "ecran": "Stammdaten (arrière-plan du retrait, src/modules/stammdaten/StammdatenSchirm.jsx:464)",
+   "declencheur": "geste:stammdaten.mitarbeiterEntfernen",
+   "profil": "verwaltung",
+   "droit": "src/modules/stammdaten/StammdatenSchirm.jsx:464 (pas de garde propre : updateWeek passé par App, porte serveur du plan)",
+   "doutes": "Seules les cases après le jour du départ ; les mois clos sont jugés par austrittMonatGesperrt et annoncés (austrittGesperrteMelden)."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": null,
+   "id": "stammdaten.austrittKaskade",
+   "titre_de": "Dokumente, Nachweise, Fahrzeug und Bett nach Austritt archivieren",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:528",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:529"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "verwaltungRepository.mitarbeiterEntfernt(…,'Austritt') : state:verwaltung (Dokumente), state:qualis, cascade Fahrzeug/Unterkunft"
+    }
+   ],
+   "ecran": "Stammdaten (arrière-plan du retrait, src/modules/stammdaten/StammdatenSchirm.jsx:528)",
+   "declencheur": "geste:stammdaten.mitarbeiterEntfernen",
+   "profil": "verwaltung",
+   "droit": "src/modules/verwaltung/repository.js:1089 (porte mitarbeiterEntfernt, grund obligatoire)",
+   "doutes": "Échec seulement dit sous stamm:fix_gros1_1208 ; sinon console.warn."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "quoi": "austritt_lohn_schluss (kritisch si mois clos)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": null,
+   "id": "stammdaten.austrittLohnMelden",
+   "titre_de": "Lohnbuchhaltung über Austritt informieren",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:509",
+    "src/modules/stammdaten/austrittLohnGlocke.js:67",
+    "src/modules/stammdaten/austrittLohnGlocke.js:80",
+    "src/modules/stammdaten/austrittLohnGlocke.js:81"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "notificationsRepository.sende (cloche austritt_lohn_schluss → dispo:lohn)"
+    }
+   ],
+   "ecran": "Stammdaten (arrière-plan du retrait, src/modules/stammdaten/StammdatenSchirm.jsx:509)",
+   "declencheur": "geste:stammdaten.mitarbeiterEntfernen (clé lohn:austritt_glocke_1130)",
+   "profil": "verwaltung",
+   "droit": "src/modules/stammdaten/austrittLohnGlocke.js:69 (aucun droit lu : seulement la clé)",
+   "doutes": "Point d'entrée vers la paie : non disséqué au-delà."
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/verwaltung/repository.js:3807",
+     "quoi": "nicht planbar aux nouveaux bloqués (ma:<id>)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/verwaltung/repository.js:3838",
+     "quoi": "dokumentregel_geaendert",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Regel ändern",
+   "id": "stammdaten.sperrregelWechseln",
+   "titre_de": "Sperrregel für Nachweise umstellen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:176",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:193",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:194",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1042"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "dokumentRegelSetzen → app:stammdaten.dokumentRegel (setStammdaten, relue sous fix_gros1)"
+    }
+   ],
+   "ecran": "Stammdaten › Nachweise — Sperrregel (src/modules/stammdaten/StammdatenSchirm.jsx:1037)",
+   "declencheur": "clic",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:1783 (DOKUMENTREGEL_ROLLEN master, chefin, teamleiter, verwaltung) ; garde src/modules/stammdaten/StammdatenSchirm.jsx:1037 ; porte src/modules/verwaltung/repository.js:3752"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:226",
+     "quoi": "stammdaten/schreibrechte_geaendert",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:250",
+     "quoi": "recht_geaendert à dispo:master et dispo:chefin",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:281",
+     "quoi": "recht_geaendert au profil touché (erhalten/entzogen)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": null,
+   "id": "stammdaten.schreibrechteSetzen",
+   "titre_de": "Schreibrechte je Bereich ändern",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:286",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:293",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:294",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1112",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1114"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "schreibListeSetzen → rechte_setzen (role_permissions) si rechteGeladen()"
+    },
+    {
+     "art": "kv",
+     "cible": "sinon app:stammdaten.schreibrechte"
+    }
+   ],
+   "ecran": "Stammdaten › Schreibrechte (src/modules/stammdaten/StammdatenSchirm.jsx:1093)",
+   "declencheur": "clic (case à cocher)",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1754 (darfRechteAendern = rechte.write, DARF_RECHTE_AENDERN [\"master\"]) ; garde src/modules/stammdaten/StammdatenSchirm.jsx:1093",
+   "doutes": "Le droit standard est master seul ; règle de la consigne : master seul → profil chefin, master en peutAussi."
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:852",
+     "quoi": "funktion_angelegt",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:869",
+     "quoi": "funktion_entfernt",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "+ Funktion hinzufügen",
+   "id": "stammdaten.funktionKatalogPflegen",
+   "titre_de": "Eigene Funktionen anlegen, ändern, entfernen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:846",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:847",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:852",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:867",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:870",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:875"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.funktionen (setStammdaten, setEigeneFunktionen)"
+    }
+   ],
+   "ecran": "Stammdaten › Funktionen — eigene ergänzen (src/modules/stammdaten/StammdatenSchirm.jsx:835)",
+   "declencheur": "clic / frappe",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1754 (darfBetriebsregeln master, chefin, teamleiter) ET src/lib/roles.js:966 (funktionen.write FUNKTIONEN_WRITE_SERVER master, chefin, verwaltung) ; garde src/modules/stammdaten/StammdatenSchirm.jsx:835",
+   "doutes": "L'intersection des deux droits ne laisse que master/chefin par défaut ; chaque frappe écrit app:stammdaten (setStammdaten à chaque onChange)."
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:897",
+     "quoi": "doppelfunktion_angelegt / doppelfunktion_entfernt",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "+ Paar hinzufügen",
+   "id": "stammdaten.doppelfunktionenPflegen",
+   "titre_de": "Doppelfunktionen (Paare) für das Planmenü pflegen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:887",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:894",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:904",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:909"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.doppelfunktionen"
+    }
+   ],
+   "ecran": "Stammdaten › Doppelfunktionen (src/modules/stammdaten/StammdatenSchirm.jsx:884)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1754 (darfBetriebsregeln) + funktionen.write ; garde src/modules/stammdaten/StammdatenSchirm.jsx:884"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:958",
+     "quoi": "kombination angelegt / kollision / entfernt",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "+ Kombination hinzufügen",
+   "id": "stammdaten.kombinationenPflegen",
+   "titre_de": "Kombinationen mit eigenem Code pflegen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:934",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:952",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:958",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:990",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:996"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.kombinationen"
+    }
+   ],
+   "ecran": "Stammdaten › Kombinationen (src/modules/stammdaten/StammdatenSchirm.jsx:931)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1754 (darfBetriebsregeln) + funktionen.write ; garde src/modules/stammdaten/StammdatenSchirm.jsx:931"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1082",
+     "quoi": "regeln_geaendert (seulement sous fix_gros1)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": null,
+   "id": "stammdaten.vorschauHorizontSetzen",
+   "titre_de": "Horizont der Vorschau einstellen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1080",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1081",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1085"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.vorschauHorizontTage"
+    }
+   ],
+   "ecran": "Stammdaten › Vorschau — Horizont (src/modules/stammdaten/StammdatenSchirm.jsx:1075)",
+   "declencheur": "sortie de champ",
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1754 (darfBetriebsregeln, sonder.betriebsregeln) ; garde src/modules/stammdaten/StammdatenSchirm.jsx:1075",
+   "doutes": "Sans fix_gros1, aucune trace au Verlauf (l.1085)."
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261113432680_hotfix_arbzg_regelung_schalter.sql:53",
+     "quoi": "une ligne au Verlauf côté serveur",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "An / Aus",
+   "id": "stammdaten.arbzgRegelungSchalten",
+   "titre_de": "Arbeitszeitregelung (ArbZG-Prüfung) ein- und ausschalten",
+   "appels": [
+    "src/modules/stammdaten/ArbzgRegelungSchalter.jsx:38",
+    "src/modules/stammdaten/ArbzgRegelungSchalter.jsx:64",
+    "src/modules/stammdaten/ArbzgRegelungSchalter.jsx:73",
+    "src/modules/stammdaten/ArbzgRegelungSchalter.jsx:75",
+    "src/modules/stammdaten/arbzgRegelungQuellen.js:31"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "arbzg_regelung_setzen → app_config.read_from['planung:arbzg_streng']"
+    }
+   ],
+   "ecran": "Stammdaten › Arbeitszeitregelung (src/legacy/App.jsx:6019)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261113432680_hotfix_arbzg_regelung_schalter.sql:62 (hat_recht sonder.arbzg_regelung : geschaeftsfuehrung, administrator) ; montage src/legacy/App.jsx:6019"
+  },
+  {
+   "peutAussi": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:798",
+     "quoi": "aucune trace au Verlauf pour ces paramètres",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": null,
+   "id": "stammdaten.parameterSetzen",
+   "titre_de": "Parameter und Social-Media-Links pflegen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:796",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:798",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:802",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:804",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:806"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.chefTel / zielStunden / social"
+    }
+   ],
+   "ecran": "Stammdaten › Parameter (src/modules/stammdaten/StammdatenSchirm.jsx:788), Soziale Medien (src/modules/stammdaten/StammdatenSchirm.jsx:799)",
+   "declencheur": "sortie de champ",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:966 (stammGruppeDarf('stamm')) ; fieldset disabled={!stammDarf} src/modules/stammdaten/StammdatenSchirm.jsx:788"
+  },
+  {
+   "peutAussi": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1323",
+     "quoi": "aucune trace au Verlauf",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": null,
+   "id": "stammdaten.psaPflegen",
+   "titre_de": "PSA und Sicherheit je Funktion pflegen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1323",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1335",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1337"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.psa[funktion].k / .s"
+    }
+   ],
+   "ecran": "Stammdaten › PSA & Sicherheit (src/modules/stammdaten/StammdatenSchirm.jsx:1320)",
+   "declencheur": "sortie de champ",
+   "profil": "verwaltung",
+   "droit": "src/lib/roles.js:966 (stammGruppeDarf('stamm')) ; disabled={!stammDarf} src/modules/stammdaten/StammdatenSchirm.jsx:1334"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "verwaltung",
+    "unterkunft",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:77",
+     "quoi": "aucune trace au Verlauf d'une adresse changée",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "stammdaten.baustelleKoordinatenPruefen"
+   ],
+   "bouton": null,
+   "id": "stammdaten.baustelleAdresseSchreiben",
+   "titre_de": "Baustellen-Adresse eintragen",
+   "appels": [
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:74",
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:77",
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:84",
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:90",
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:112"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.baustellenAdr / baustellenAdrFelder (mutiereStammdaten, mitBaustellenAdresse)"
+    }
+   ],
+   "ecran": "Stammdaten › Baustellen-Adressen (src/modules/stammdaten/StammdatenSchirm.jsx:1036) ; Unterkunft ; Kraftstoff (src/modules/stammdaten/BaustellenAdressenPanel.jsx:94)",
+   "declencheur": "sortie de ligne",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/stammdaten/baustellenAdressen.js:23 (baustellen.adresse_bearbeiten OU Bereich plan/verwaltung/stammdaten_import) ; serveur supabase/migrations/20261031146100_k1_baustellen_adresse_recht.sql:41"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "verwaltung",
+    "unterkunft",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "prüfen",
+   "id": "stammdaten.baustelleKoordinatenPruefen",
+   "titre_de": "Baustellen-Adresse prüfen und Koordinaten speichern",
+   "appels": [
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:41",
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:45",
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:48",
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:57",
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:58"
+   ],
+   "ecrit": [
+    {
+     "art": "fetch",
+     "cible": "adressePruefen (géocodage, lecture)"
+    },
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.baustellenAdrFelder lat/lon/geprueft (mitKoordinaten)"
+    }
+   ],
+   "ecran": "Stammdaten › Baustellen-Adressen, colonne Prüfung (src/modules/stammdaten/BaustellenAdressenPanel.jsx:113)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/stammdaten/baustellenAdressen.js:23 (même droit ; écriture seulement si darf)"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "verwaltung",
+    "unterkunft",
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": null,
+   "id": "stammdaten.baustelleBundeslandSetzen",
+   "titre_de": "Bundesland der Baustelle (Feiertag am Arbeitsort) setzen",
+   "appels": [
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:112"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (mitBaustellenBundesland, lib/feiertageLand.js)"
+    }
+   ],
+   "ecran": "Stammdaten › Baustellen-Adressen, colonne Bundesland (src/modules/stammdaten/BaustellenAdressenPanel.jsx:105)",
+   "declencheur": "clic (JosanWahl)",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/stammdaten/baustellenAdressen.js:23 (même droit) ; colonne seulement sous lohn:feiertag_arbeitsort",
+   "doutes": "Donnée lue par la paie (Feiertag am Arbeitsort) : point d'entrée paie."
+  },
+  {
+   "peutAussi": [
+    "verwaltung",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:72",
+     "quoi": "n3Emittieren(baustelleEreignis) → événement baustellenende du jumeau (n3:q2_reste_1213) ; aucune ligne Verlauf",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Archivieren",
+   "id": "stammdaten.baustelleArchivieren",
+   "titre_de": "Baustelle archivieren oder zurückholen",
+   "appels": [
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:72",
+    "src/modules/stammdaten/BaustellenAdressenPanel.jsx:114",
+    "src/modules/stammdaten/archivRueckgaengig.js:45"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (mitBaustelleArchiviert / ohneBaustelleArchiviert, mutiereStammdaten)"
+    }
+   ],
+   "ecran": "Stammdaten › Baustellen-Adressen, colonne Archiv (src/modules/stammdaten/BaustellenAdressenPanel.jsx:114)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1847 (darfSchreiben plan|verwaltung, src/modules/stammdaten/BaustellenAdressenPanel.jsx:67)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql:74",
+     "quoi": "trace serveur du réglage",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "An / Aus / Speichern",
+   "id": "stammdaten.kontingentRegelungSetzen",
+   "titre_de": "Planung nach Vertrag: Sperre, Toleranz und Basis einstellen",
+   "appels": [
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:54",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:60",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:77",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:79",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:86",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:89",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:260",
+    "src/modules/stammdaten/planungNachVertragQuellen.js:63",
+    "src/modules/stammdaten/planungNachVertragQuellen.js:73"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "vertrag_kontingent_regelung_setzen (app_config.read_from : …_sperre_1119, toleranz, basis)"
+    }
+   ],
+   "ecran": "Stammdaten › Planung nach Vertrag (src/legacy/App.jsx:6019)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261120130000_hf_vertrag_kontingent_einsatzleitung.sql:55 (sonder.vollzugriff OU sonder.vertrag_kontingent_freigabe) ; écran src/modules/stammdaten/PlanungNachVertrag.jsx:43"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/PlanungNachVertrag.jsx:118",
+     "quoi": "stammdaten/mitarbeiter_geaendert feld planKontingentH",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": null,
+   "id": "stammdaten.wochenkontingentSetzen",
+   "titre_de": "Wochenkontingent ohne Vertrag setzen",
+   "appels": [
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:110",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:116",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:118",
+    "src/modules/stammdaten/WochenkontingentListe.jsx:33",
+    "src/modules/stammdaten/WochenkontingentListe.jsx:35"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten.mitarbeiter[id].planKontingentH (mutiere)"
+    }
+   ],
+   "ecran": "Stammdaten › Planung nach Vertrag › Woche (src/modules/stammdaten/PlanungNachVertrag.jsx:203) ; Wochenkontingent ohne Vertrag (src/modules/stammdaten/WochenkontingentListe.jsx:39)",
+   "declencheur": "sortie de champ",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:966 (stammGruppeDarf('mitarbeiter') ET darfSchreiben('plan'), ou sonder.vertrag_kontingent_freigabe src/modules/stammdaten/PlanungNachVertrag.jsx:152)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [
+    "stammdaten.kontingentFreigabeZuruecknehmen"
+   ],
+   "bouton": "Für diese Woche freigeben",
+   "id": "stammdaten.kontingentFreigeben",
+   "titre_de": "Überschreitung des Wochenkontingents für die Woche freigeben",
+   "appels": [
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:159",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:161",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:215"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "vertrag_kontingent_freigabe_setzen (Freigabe durable par MA et semaine)"
+    }
+   ],
+   "ecran": "Stammdaten › Planung nach Vertrag › Woche (src/modules/stammdaten/PlanungNachVertrag.jsx:208)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql:145 (sonder.vertrag_kontingent_freigabe) ; écran src/modules/stammdaten/PlanungNachVertrag.jsx:153"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Freigabe zurücknehmen",
+   "id": "stammdaten.kontingentFreigabeZuruecknehmen",
+   "titre_de": "Kontingent-Freigabe zurücknehmen",
+   "appels": [
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:166",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:168",
+    "src/modules/stammdaten/PlanungNachVertrag.jsx:212"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "vertrag_kontingent_freigabe_zuruecknehmen"
+    }
+   ],
+   "ecran": "Stammdaten › Planung nach Vertrag › Woche (src/modules/stammdaten/PlanungNachVertrag.jsx:210)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql:187 (sonder.vertrag_kontingent_freigabe)"
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D4.stammdaten.neueinstellung",
+   "titre_de": "Neueinstellung: Fiche anlegen, vervollständigen, einladen, Funktion einordnen",
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "écran Stammdaten › + Mitarbeiter (nouvelle embauche)",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1139"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/mitarbeiterAnlegen.js:62 (n3Emittieren(ficheEreignis), sous n3:q2_reste_1213) ; src/modules/stammdaten/onboardingCheckliste.js:112 (lit les étapes ouvertes, ne déclenche rien)",
+    "brancher": "abonner le jumeau à l'événement « aufnahme » et à la checklist d'onboarding : une étape false depuis > 2 jours lance le pas suivant"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "mitarbeiter_angelegt",
+     "ou": "src/modules/verwaltung/mitarbeiterAnlegen.js:62",
+     "soll": false
+    },
+    {
+     "art": "event",
+     "typ": "n3 aufnahme",
+     "ou": "src/modules/verwaltung/mitarbeiterAnlegen.js:62",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "onboarding_offen (Verwaltung, étape en retard)",
+     "ou": "src/modules/stammdaten/onboardingCheckliste.js:112",
+     "soll": true
+    }
+   ],
+   "endSignal": "funktionenRepository.funktionenBestaetigen (src/modules/stammdaten/StammdatenSchirm.jsx:1273) — la fiche porte une Funktion confirmée ; ou invitation tracée côté serveur (src/modules/stammdaten/StammdatenSchirm.jsx:566)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre : chaque pas attend un clic ; l'acceptation de l'invitation (Mitarbeiter) n'a pas de niveau",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/onboardingCheckliste.js:14",
+     "plafond": "lecture seule",
+     "quoi": "la checklist n'écrit rien et ne donne aucun droit"
+    }
+   ],
+   "trous": [
+    "Aucune cloche quand une invitation reste sans réponse (état « erneut ») — brancher une relance einladungErneutSenden après N jours (niveau 4) ou une cloche (niveau 1).",
+    "La checklist d'onboarding n'émet rien : brancher un signal par étape en retard.",
+    "Pas de suite vers Personalakte/Nachweise (verwaltung) déclenchée par le code."
+   ],
+   "alt": [
+    "neueinstellung",
+    "einstufung_funktionen"
+   ],
+   "weiter": [
+    "D4.stammdaten.kontenPruefen"
+   ],
+   "weiter_extern": [
+    "Mitarbeiter : annahme der Einladung, Passwort setzen (Konto, hors lot)",
+    "Verwaltung › Personalakte : Nachweise übernehmen (module verwaltung, hors lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.mitarbeiterAnlegen",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "contrat signé / demande d'embauche (aucune source dans l'app : la fiche est la source) — app:stammdaten.mitarbeiter lu src/modules/stammdaten/StammdatenSchirm.jsx:74",
+      "schwelle": "nouvelle personne annoncée (Bewerbung/Vertrag) sans fiche du même e-mail",
+      "sichtbar": "toast + ligne mitarbeiter_angelegt au Verlauf",
+      "zurueck": "src/modules/stammdaten/StammdatenSchirm.jsx:388 (retrait de la fiche)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Fiche anlegen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Fiche anlegen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Fiche anlegen » et l'exécuter après un Ja",
+      "4": "Exécuter « Fiche anlegen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Fiche anlegen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:373 (clic + Mitarbeiter))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:373 (clic + Mitarbeiter))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:373 (clic + Mitarbeiter))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:373 (clic + Mitarbeiter))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:373 (clic + Mitarbeiter))"
+     }
+    },
+    {
+     "geste": "stammdaten.mitarbeiterFeldAendern",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "teile": [
+      [
+       "stammdaten.distanzVerwerfen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/stammdaten/ficheLuecken.js:51 (champs obligatoires manquants)",
+      "schwelle": "Funktion, DATEV-PNr. ou Eintritt manquant sur une fiche active",
+      "sichtbar": "FicheLueckenHinweis + Verlauf mitarbeiter_geaendert",
+      "zurueck": "src/modules/stammdaten/StammdatenSchirm.jsx:359 (vorher dans le Verlauf, réécriture du champ)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Fiche vervollständigen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Fiche vervollständigen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Fiche vervollständigen » et l'exécuter après un Ja",
+      "4": "Exécuter « Fiche vervollständigen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Fiche vervollständigen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:326 (upd))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:326 (upd))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:326 (upd))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:326 (upd))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:326 (upd))"
+     }
+    },
+    {
+     "geste": "stammdaten.mitarbeiterEinladen",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "teile": [
+      [
+       "stammdaten.alleEinladen"
+      ],
+      [
+       "stammdaten.einladungErneutSenden"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/stammdaten/StammdatenSchirm.jsx:600 (einladeStand : einladbar/erneut)",
+      "schwelle": "fiche active avec e-mail unique et sans compte (st=einladbar)",
+      "sichtbar": "toast « Einladung gesendet » + trace serveur",
+      "zurueck": "src/modules/stammdaten/StammdatenSchirm.jsx:735 (Zugang löschen)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Einladen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Einladen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Einladen » et l'exécuter après un Ja",
+      "4": "Exécuter « Einladen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Einladen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:565 (inviteMA))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:565 (inviteMA))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:565 (inviteMA))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:565 (inviteMA))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:565 (inviteMA))"
+     }
+    },
+    {
+     "geste": "stammdaten.funktionenBestaetigen",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/lib/funktionsliste.js (bestaetigteFunktionen) et propositions de FunktionsListe src/modules/stammdaten/StammdatenSchirm.jsx:1270",
+      "schwelle": "une seule proposition avec Beleg (Nachweis/Schichten) et aucune Funktion confirmée",
+      "sichtbar": "trace de la porte (von = jumeau)",
+      "zurueck": "src/modules/stammdaten/StammdatenSchirm.jsx:1275 (funktionenZuruecknehmen)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Funktion übernehmen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Funktion übernehmen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Funktion übernehmen » et l'exécuter après un Ja",
+      "4": "Exécuter « Funktion übernehmen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Funktion übernehmen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:1273 (Übernehmen))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:1273 (Übernehmen))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:1273 (Übernehmen))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:1273 (Übernehmen))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:1273 (Übernehmen))"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.kontenPruefen",
+   "titre_de": "Konten prüfen: verwaiste Konten verknüpfen, Zweitkonten deaktivieren",
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "ouverture de Stammdaten : kontenPruefung trouve verwaist/doppelt (clé verwaltung:konten_hotfix_1213)",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:638"
+   },
+   "erkennung": {
+    "heute": "src/modules/stammdaten/kontenHotfix1213.js:64 (kontenPruefung, calculé à l'ouverture de l'écran seulement)",
+    "brancher": "calculer kontenPruefung côté serveur (cron ou trigger sur profiles) et émettre un signal konto_verwaist"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "konto_verwaist",
+     "ou": "src/modules/stammdaten/kontenHotfix1213.js:71",
+     "soll": true
+    }
+   ],
+   "endSignal": "RPC konto_akte_verknuepfen / konto_zweitkonto_deaktivieren puis loadKonten (src/modules/stammdaten/StammdatenSchirm.jsx:638) — plus rien dans verwaist/doppelt",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre : la carte n'existe qu'à l'écran",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/kontenHotfix1213.js:40",
+     "plafond": "comptes de test ignorés",
+     "quoi": "istTestkonto : domaine de test et jamais connecté"
+    }
+   ],
+   "trous": [
+    "Détection seulement à l'ouverture de l'écran — brancher un contrôle serveur périodique.",
+    "Aucun signal au Mitarbeiter dont le compte est relié."
+   ],
+   "alt": [],
+   "weiter": [
+    "D4.stammdaten.kontenPflegen"
+   ],
+   "weiter_extern": [],
+   "schritte": [
+    {
+     "geste": "stammdaten.kontoAkteVerknuepfen",
+     "profil": "verwaltung",
+     "ecran": "Konten prüfen (src/modules/stammdaten/KontenPruefung.jsx:57)",
+     "teile": [
+      [
+       "stammdaten.zweitkontoDeaktivieren"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/stammdaten/kontenHotfix1213.js:71 (verwaist) et :93 (freieAkten)",
+      "schwelle": "une seule fiche libre dont l'e-mail égale celui du compte",
+      "sichtbar": "question + trace serveur vorher/nachher",
+      "zurueck": "fehlt (aucun geste « entknüpfen » ; Umhängen par l'Admin)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Konto mit Akte verknüpfen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Konto mit Akte verknüpfen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Konto mit Akte verknüpfen » et l'exécuter après un Ja",
+      "4": "Exécuter « Konto mit Akte verknüpfen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Konto mit Akte verknüpfen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:638 (khfVerknuepfen))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:638 (khfVerknuepfen))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:638 (khfVerknuepfen))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:638 (khfVerknuepfen))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:638 (khfVerknuepfen))"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.kontenPflegen",
+   "titre_de": "Konten der Mitarbeiter verwalten (Umhängen, Aktivieren, Reset, Löschen)",
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "colonne Konto de Stammdaten (compte verwaist, gesperrt, perdu)",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1174"
+   },
+   "erkennung": {
+    "heute": "src/modules/stammdaten/kontoFix1208.js:49 (kontoVerwaist, à l'écran)",
+    "brancher": "signal serveur quand un compte tient à une fiche supprimée (Wiedereintritt)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "zugang entzogen",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:751",
+     "soll": false
+    }
+   ],
+   "endSignal": "loadKonten après callAdmin (src/modules/stammdaten/StammdatenSchirm.jsx:561)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:740",
+     "plafond": "mot LÖSCHEN",
+     "quoi": "suppression d'accès irréversible"
+    },
+    {
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:718",
+     "plafond": "question gefahr",
+     "quoi": "reset coupe l'accès à la seconde"
+    }
+   ],
+   "trous": [
+    "Gestes de pouvoir (reset, löschen) : la règle d'autonomie doit rester ≤ 2 (proposition) ; aucun plafond codé côté jumeau.",
+    "Aucune suite automatique après Umhängen (réactivation proposée à la main)."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "Mitarbeiter : nouvelle connexion avec le compte relié (hors lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.kontoUmhaengen",
+     "profil": "chefin",
+     "ecran": "Stammdaten › Konto",
+     "teile": [
+      [
+       "stammdaten.kontoAktivieren"
+      ],
+      [
+       "stammdaten.passwortZuruecksetzen"
+      ],
+      [
+       "stammdaten.zugangLoeschen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/stammdaten/kontoFix1208.js:41 (kontoFixPerMail : compte d'une fiche supprimée, même e-mail)",
+      "schwelle": "compte verwaist et une seule fiche vivante du même e-mail",
+      "sichtbar": "question nommant les deux fiches + trace serveur",
+      "zurueck": "src/modules/stammdaten/kontoUmhaengen.js:44 (Umhängen inverse)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Konto umhängen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Konto umhängen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Konto umhängen » et l'exécuter après un Ja",
+      "4": "Exécuter « Konto umhängen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Konto umhängen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/kontoUmhaengen.js:40 (kontoUmhaengenAusfuehren))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/kontoUmhaengen.js:40 (kontoUmhaengenAusfuehren))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/kontoUmhaengen.js:40 (kontoUmhaengenAusfuehren))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/kontoUmhaengen.js:40 (kontoUmhaengenAusfuehren))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/kontoUmhaengen.js:40 (kontoUmhaengenAusfuehren))"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.austritt",
+   "titre_de": "Austritt: Mitarbeiter entfernen und Folgen ziehen",
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "clic × sur la ligne Mitarbeiter (départ)",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1212"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "un Austritt-Datum posé sur la fiche (champ austritt) ou une Kündigung reçue devrait lancer le retrait à la date : aujourd'hui rien ne lit le champ austritt pour agir"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "mitarbeiter_entfernt",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:491",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "aus_schicht_entfernt",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:472",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "austritt_lohn_schluss",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "posten_frei (Einsatzleitung)",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:478",
+     "soll": true
+    }
+   ],
+   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:81) — la paie est prévenue",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre : la cascade (plan, documents) suit le clic sans niveau ; la suite paie n'a pas de domaine",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:455",
+     "plafond": "mot LÖSCHEN",
+     "quoi": "retrait irréversible"
+    },
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
+     "plafond": "paie 1",
+     "quoi": "zwilling_autonomie_grenze : lohn plafonné à 1 (la cloche Lohn reste information)"
+    },
+    {
+     "ou": "src/modules/verwaltung/repository.js:1098",
+     "plafond": "mois clos refuse",
+     "quoi": "un séjour dans un mois clos refuse le retrait avant toute écriture"
+    }
+   ],
+   "trous": [
+    "Les postes libérés ne sont signalés à l'Einsatzleitung que par un toast (l.478) — brancher une cloche dispo:einsatzleiter avec les Schichten.",
+    "Le départ n'est pas planifiable à une date : le geste vide le plan au jour du clic (heuteIso).",
+    "Rien ne relance les Schichten non confirmées (offeneZusagen) — brancher Bestätigung stellvertretend proposée."
+   ],
+   "alt": [
+    "austritt",
+    "austritt_lohn"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Lohn › Schlussabrechnung (Lohnmonat) — paie, hors dissection",
+    "Einsatzleitung : Schichten neu besetzen (Wochenplan, hors lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.mitarbeiterEntfernen",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "fiche.austritt (src/modules/stammdaten/ficheLuecken.js:36) + austrittSchichten src/modules/stammdaten/StammdatenSchirm.jsx:412",
+      "schwelle": "date de sortie atteinte et aucun mois clos touché",
+      "sichtbar": "boîte avec Schichten touchées + Verlauf mitarbeiter_entfernt",
+      "zurueck": "fehlt (« unwiderruflich » ; seule la fiche peut être recréée)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Mitarbeiter entfernen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Mitarbeiter entfernen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Mitarbeiter entfernen » et l'exécuter après un Ja",
+      "4": "Exécuter « Mitarbeiter entfernen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Mitarbeiter entfernen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:388 (del))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:388 (del))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:388 (del))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:388 (del))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:388 (del))"
+     }
+    },
+    {
+     "geste": "stammdaten.austrittPlanLeeren",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/stammdaten/StammdatenSchirm.jsx:471",
+     "stufen": {
+      "1": "Informer : signaler « Schichten freigeben » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Schichten freigeben » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Schichten freigeben » et l'exécuter après un Ja",
+      "4": "Exécuter « Schichten freigeben » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Schichten freigeben » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas s'exécute toujours, le niveau n'est pas lu",
+      "2": "Regler ohne Wirkung — aucune proposition, le pas s'exécute sans validation",
+      "3": "Regler ohne Wirkung — aucun Ja demandé",
+      "4": "src/modules/stammdaten/StammdatenSchirm.jsx:471",
+      "5": "Regler ohne Wirkung — rien n'apprend"
+     }
+    },
+    {
+     "geste": "stammdaten.austrittKaskade",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/stammdaten/StammdatenSchirm.jsx:528",
+     "stufen": {
+      "1": "Informer : signaler « Dokumente archivieren » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Dokumente archivieren » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Dokumente archivieren » et l'exécuter après un Ja",
+      "4": "Exécuter « Dokumente archivieren » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Dokumente archivieren » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas s'exécute toujours, le niveau n'est pas lu",
+      "2": "Regler ohne Wirkung — aucune proposition, le pas s'exécute sans validation",
+      "3": "Regler ohne Wirkung — aucun Ja demandé",
+      "4": "src/modules/stammdaten/StammdatenSchirm.jsx:528",
+      "5": "Regler ohne Wirkung — rien n'apprend"
+     }
+    },
+    {
+     "geste": "stammdaten.austrittLohnMelden",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "lohn_einstieg": "src/modules/stammdaten/austrittLohnGlocke.js:67 (austrittLohnMelden, clé lohn:austritt_glocke_1130)",
+     "auto": "Lohn — à disséquer après décision de la Chefin"
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.sperrregel",
+   "titre_de": "Sperrregel für Nachweise umstellen",
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "radio Sperrregel (Standard / auch fehlend)",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1042"
+   },
+   "erkennung": {
+    "heute": "src/modules/stammdaten/StammdatenSchirm.jsx:164 (registerFortschritt : avancement du registre, affiché)",
+    "brancher": "quand le registre atteint 100 % (F.offen===0), proposer la bascule stricte"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "nicht planbar",
+     "ou": "src/modules/verwaltung/repository.js:3807",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "dokumentregel_geaendert",
+     "ou": "src/modules/verwaltung/repository.js:3838",
+     "soll": false
+    }
+   ],
+   "endSignal": "dokumentregel_geaendert au Verlauf (src/modules/verwaltung/repository.js:3838) ; la Planung lit la règle",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "un seul curseur : le plan applique la règle sans niveau propre",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:185",
+     "plafond": "question gefahr avec compte",
+     "quoi": "le nombre de nouveaux bloqués est annoncé avant"
+    }
+   ],
+   "trous": [],
+   "alt": [
+    "nachweis_ablauf"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Wochenplan : les MA nouvellement bloqués ne sont plus planifiables (hors lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.sperrregelWechseln",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/stammdaten/StammdatenSchirm.jsx:164 (registerFortschritt)",
+      "schwelle": "registre complet (offen = 0) pour passer en strict ; jamais l'inverse seul",
+      "sichtbar": "cloches aux bloqués + Verlauf",
+      "zurueck": "src/modules/stammdaten/StammdatenSchirm.jsx:1042 (rebasculer la radio)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Sperrregel umstellen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Sperrregel umstellen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Sperrregel umstellen » et l'exécuter après un Ja",
+      "4": "Exécuter « Sperrregel umstellen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Sperrregel umstellen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:176 (dokRegelWechseln))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:176 (dokRegelWechseln))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:176 (dokRegelWechseln))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:176 (dokRegelWechseln))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:176 (dokRegelWechseln))"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.schreibrechte",
+   "titre_de": "Schreibrechte je Bereich ändern",
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "case à cocher Bereich × Rolle",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1112"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun événement métier : changement de droits = décision humaine ; le jumeau peut seulement signaler une Rolle sans droit utile"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "recht_geaendert",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:250",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "recht_geaendert (betroffen)",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:281",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "schreibrechte_geaendert",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:226",
+     "soll": false
+    }
+   ],
+   "endSignal": "rechte_setzen puis rechteSpur (src/modules/stammdaten/StammdatenSchirm.jsx:293)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/lib/roles.js:1754",
+     "plafond": "master seul",
+     "quoi": "rechte.write ; l'Administrator n'est jamais décochable"
+    }
+   ],
+   "trous": [
+    "Un changement de droits ne devrait jamais monter au-delà du niveau 2 : aucun plafond codé côté jumeau pour ce geste."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "Profils touchés : cloche recht_geaendert, Mein Konto (hors lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.schreibrechteSetzen",
+     "profil": "chefin",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/lib/roles.js:1847 (darfSchreiben, SCHREIB_BEREICHE)",
+      "schwelle": "proposition seulement (niveau ≤ 2) : profil sans aucun Bereich écrivable alors que son menu l'exige",
+      "sichtbar": "cloches master/chefin + profil touché",
+      "zurueck": "src/modules/stammdaten/StammdatenSchirm.jsx:1114 (Standard)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Schreibrecht ändern » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Schreibrecht ändern » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Schreibrecht ändern » et l'exécuter après un Ja",
+      "4": "Exécuter « Schreibrecht ändern » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Schreibrecht ändern » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:286 (rechteSetzen))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:286 (rechteSetzen))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:286 (rechteSetzen))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:286 (rechteSetzen))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:286 (rechteSetzen))"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.funktionsKatalog",
+   "titre_de": "Funktionskatalog, Doppelfunktionen und Kombinationen pflegen",
+   "domaene": "plan",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Stammdaten › Funktionen — eigene ergänzen",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:875"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "un import de plan portant un sigle inconnu (ex. « FLAPO ») devrait signaler la fonction manquante"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "funktion_angelegt",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:852",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "funktion_unbekannt_im_import",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:875",
+     "soll": true
+    }
+   ],
+   "endSignal": "setEigeneFunktionen(nr) (src/modules/stammdaten/StammdatenSchirm.jsx:847) — le sigle est reconnu dans les imports",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:845",
+     "plafond": "codes officiels intouchables",
+     "quoi": "les 13 codes du Nachweis ne se modifient pas ; collision refusée"
+    }
+   ],
+   "trous": [
+    "Aucun lien entre l'import qui perd une Schicht au sigle inconnu et cet écran."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "Wochenplan : menu Funktion (hors lot)",
+    "Lohn-Nachweis : une colonne de plus par fonction (paie)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.funktionKatalogPflegen",
+     "profil": "chefin",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "teile": [
+      [
+       "stammdaten.doppelfunktionenPflegen"
+      ],
+      [
+       "stammdaten.kombinationenPflegen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "sigles inconnus des imports de plan (lib/woche.js funktionsCode → null)",
+      "schwelle": "sigle inconnu vu dans ≥ 1 import",
+      "sichtbar": "proposition de ligne + Verlauf funktion_angelegt",
+      "zurueck": "src/modules/stammdaten/StammdatenSchirm.jsx:870 (entfernen)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Funktion anlegen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Funktion anlegen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Funktion anlegen » et l'exécuter après un Ja",
+      "4": "Exécuter « Funktion anlegen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Funktion anlegen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:846 (schreib))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:846 (schreib))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:846 (schreib))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:846 (schreib))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:846 (schreib))"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.vorschauHorizont",
+   "titre_de": "Horizont der Nachweis-Vorschau einstellen",
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "champ Vorschau-Horizont",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1080"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun événement : réglage"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "regeln_geaendert",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1082",
+     "soll": false
+    }
+   ],
+   "endSignal": "app:stammdaten.vorschauHorizontTage écrit (src/modules/stammdaten/StammdatenSchirm.jsx:1081)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "un seul curseur : la Vorschau lit le réglage",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1079",
+     "plafond": "bornes MIN/MAX",
+     "quoi": "zahlUrteil borne l'horizon"
+    }
+   ],
+   "trous": [
+    "Sans fix_gros1, aucune trace (l.1085)."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "Verwaltung › Vorschau des Nachweis-Ablaufs (hors lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.vorschauHorizontSetzen",
+     "profil": "teamleiter",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/lib/vorschauAblauf.js (vorschauHorizont)",
+      "schwelle": "réglage humain ; le jumeau propose seulement si la file Vorschau déborde",
+      "sichtbar": "Verlauf regeln_geaendert",
+      "zurueck": "src/modules/stammdaten/StammdatenSchirm.jsx:1085 (vider = standard)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Horizont setzen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Horizont setzen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Horizont setzen » et l'exécuter après un Ja",
+      "4": "Exécuter « Horizont setzen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Horizont setzen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:1080 (onCommit))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:1080 (onCommit))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:1080 (onCommit))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:1080 (onCommit))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:1080 (onCommit))"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.arbzgRegelung",
+   "titre_de": "Arbeitszeitregelung ein- oder ausschalten",
+   "domaene": "plan",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "boutons An/Aus Arbeitszeitregelung",
+    "ou": "src/modules/stammdaten/ArbzgRegelungSchalter.jsx:73"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun événement : décision de la direction"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "arbzg_regelung",
+     "ou": "supabase/migrations/20261113432680_hotfix_arbzg_regelung_schalter.sql:53",
+     "soll": false
+    }
+   ],
+   "endSignal": "read_from['planung:arbzg_streng'] écrit par la RPC (src/modules/stammdaten/ArbzgRegelungSchalter.jsx:38)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "un seul curseur : le Wochenplan lit la clé",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/ArbzgRegelungSchalter.jsx:62",
+     "plafond": "An verrouillé",
+     "quoi": "schalterGesperrt : allumer est refusé (client et serveur 20261213110000)"
+    }
+   ],
+   "trous": [
+    "Réglage légal : ne doit jamais être basculé par le jumeau (plafond 1) — non codé."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "Wochenplan, Einsatzsteuerung, Assistent : avertissements ArbZG (hors lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.arbzgRegelungSchalten",
+     "profil": "chefin",
+     "ecran": "Stammdaten › Arbeitszeitregelung",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/modules/stammdaten/arbzgRegelungQuellen.js:21 (karteLesen)",
+      "schwelle": "décision humaine seule ; niveau ≤ 1 (information)",
+      "sichtbar": "toast + Verlauf serveur",
+      "zurueck": "src/modules/stammdaten/ArbzgRegelungSchalter.jsx:75 (Aus)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « ArbZG-Prüfung umschalten » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « ArbZG-Prüfung umschalten » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « ArbZG-Prüfung umschalten » et l'exécuter après un Ja",
+      "4": "Exécuter « ArbZG-Prüfung umschalten » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « ArbZG-Prüfung umschalten » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 (schalten))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 (schalten))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 (schalten))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 (schalten))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 (schalten))"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.parameter",
+   "titre_de": "Parameter, Social-Media-Links und PSA je Funktion pflegen",
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "champs Parameter / Soziale Medien / PSA",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:796"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucun événement : saisie de référence"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "parameter_geaendert",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:796",
+     "soll": true
+    }
+   ],
+   "endSignal": "setStammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:798)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [],
+   "trous": [
+    "Aucune trace au Verlauf pour chefTel, zielStunden, social, PSA — brancher logEreignis."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "Profil Mitarbeiter (Josan folgen), Nächste-Schicht-Karte (PSA) — hors lot"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.parameterSetzen",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten (src/modules/stammdaten/StammdatenSchirm.jsx:73)",
+     "teile": [
+      [
+       "stammdaten.psaPflegen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/modules/stammdaten/StammdatenSchirm.jsx:797 (zielStundenNormal)",
+      "schwelle": "réglage humain ; aucune règle de données",
+      "sichtbar": "toast seulement",
+      "zurueck": "fehlt (pas de Verlauf pour revenir)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Parameter setzen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Parameter setzen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Parameter setzen » et l'exécuter après un Ja",
+      "4": "Exécuter « Parameter setzen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Parameter setzen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:796 (onSpeichern))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:796 (onSpeichern))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:796 (onSpeichern))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:796 (onSpeichern))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/StammdatenSchirm.jsx:796 (onSpeichern))"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.baustellenAdressen",
+   "titre_de": "Baustellen-Adresse eintragen und prüfen",
+   "domaene": "plan",
+   "ereignis": {
+    "art": "db",
+    "quoi": "nouvelle Baustelle dans plan:week sans adresse (adressStatus fehlt)",
+    "ou": "src/modules/stammdaten/baustellenAdressen.js:39"
+   },
+   "erkennung": {
+    "heute": "src/modules/stammdaten/baustellenAdressen.js:57 (adressStand : compte « ohne Adresse », affiché seulement)",
+    "brancher": "signal adresse_fehlt à la création d'une Baustelle dans le plan"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "adresse_fehlt",
+     "ou": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:97",
+     "soll": true
+    }
+   ],
+   "endSignal": "mitKoordinaten écrit lat/lon/geprueft (src/modules/stammdaten/BaustellenAdressenPanel.jsx:48)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/baustellenAdressen.js:74",
+     "plafond": "mesure liée à l'adresse",
+     "quoi": "les coordonnées ne se posent que sur l'adresse mesurée"
+    }
+   ],
+   "trous": [
+    "Aucune trace Verlauf d'une adresse changée.",
+    "La vérification (géocodage) n'est jamais lancée seule après la saisie."
+   ],
+   "alt": [
+    "neue_baustelle"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Unterkunft, Fahrgemeinschaft, Kraftstoff, LN lisent l'adresse (hors lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.baustelleAdresseSchreiben",
+     "profil": "einsatzleiter",
+     "ecran": "Baustellen-Adressen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "adresse de la Baustelle dans le plan importé / Kraftstoff › Adressen (src/lib/baustellen-adresse.js)",
+      "schwelle": "adresse complète trouvée dans une source de l'app et case vide",
+      "sichtbar": "panneau + toast",
+      "zurueck": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:90 (nouvelle saisie)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Adresse eintragen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Adresse eintragen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Adresse eintragen » et l'exécuter après un Ja",
+      "4": "Exécuter « Adresse eintragen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Adresse eintragen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 (schreiben))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 (schreiben))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 (schreiben))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 (schreiben))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 (schreiben))"
+     }
+    },
+    {
+     "geste": "stammdaten.baustelleKoordinatenPruefen",
+     "profil": "einsatzleiter",
+     "ecran": "Baustellen-Adressen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:45 (adressePruefen)",
+      "schwelle": "adresse vollstaendig sans lat/lon",
+      "sichtbar": "pastille geprüft / nicht gefunden",
+      "zurueck": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:58 (erneut prüfen)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Adresse prüfen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Adresse prüfen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Adresse prüfen » et l'exécuter après un Ja",
+      "4": "Exécuter « Adresse prüfen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Adresse prüfen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 (pruefen))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 (pruefen))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 (pruefen))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 (pruefen))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 (pruefen))"
+     }
+    },
+    {
+     "geste": "stammdaten.baustelleBundeslandSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Baustellen-Adressen",
+     "lohn_einstieg": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:112 (mitBaustellenBundesland, colonne sous lohn:feiertag_arbeitsort)",
+     "auto": "Lohn — à disséquer après décision de la Chefin"
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.baustelleArchivieren",
+   "titre_de": "Baustelle archivieren (Baustellenende)",
+   "domaene": "plan",
+   "ereignis": {
+    "art": "frist",
+    "quoi": "plus aucun Einsatz futur sur la Baustelle",
+    "ou": "src/modules/stammdaten/baustellenAdressen.js:49"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "lire weekEinsaetze : Baustelle sans Einsatz depuis N semaines → proposer l'archivage"
+   },
+   "signal_aus": [
+    {
+     "art": "event",
+     "typ": "baustellenende (n3)",
+     "ou": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:72",
+     "soll": false
+    }
+   ],
+   "endSignal": "n3Emittieren(baustelleEreignis) (src/modules/zwillingZustand/n3Emittenten1213.js:74)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre : l'événement baustellenende part vers le jumeau (n3), sans niveau",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/archivRueckgaengig.js:13",
+     "plafond": "réversible",
+     "quoi": "rien n'est supprimé, Rückgängig 8 s sous ui:toast_rueckgaengig"
+    }
+   ],
+   "trous": [
+    "Aucune ligne Verlauf pour l'archivage.",
+    "Aucun déclencheur par la fin des Einsätze."
+   ],
+   "alt": [
+    "baustellenende"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Jumeau : Ablauf baustellenende (n3, hors lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.baustelleArchivieren",
+     "profil": "einsatzleiter",
+     "ecran": "Baustellen-Adressen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/stammdaten/baustellenAdressen.js:49 (einsaetze par Baustelle)",
+      "schwelle": "0 Einsatz futur et dernier Einsatz > 4 semaines",
+      "sichtbar": "toast + Rückgängig + événement n3",
+      "zurueck": "src/modules/stammdaten/archivRueckgaengig.js:45 (geste inverse)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Baustelle archivieren » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Baustelle archivieren » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Baustelle archivieren » et l'exécuter après un Ja",
+      "4": "Exécuter « Baustelle archivieren » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Baustelle archivieren » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 (archivUmschalten))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 (archivUmschalten))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 (archivUmschalten))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 (archivUmschalten))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 (archivUmschalten))"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.stammdaten.planungNachVertrag",
+   "titre_de": "Planung nach Vertrag: Regelung, Wochenkontingent und Freigaben",
+   "domaene": "plan",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Einplanung über der Toleranz (Stufe ueber) dans la semaine",
+    "ou": "src/modules/stammdaten/PlanungNachVertrag.jsx:154"
+   },
+   "erkennung": {
+    "heute": "src/modules/stammdaten/PlanungNachVertrag.jsx:154 (kontingentWochenZeilen, calculé à l'ouverture de la section)",
+    "brancher": "émettre un signal kontingent_ueber à l'écriture du plan (einsatzsteuerung) pour lancer la Freigabe"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "kontingent_ueber",
+     "ou": "src/modules/stammdaten/PlanungNachVertrag.jsx:214",
+     "soll": true
+    },
+    {
+     "art": "verlauf",
+     "typ": "mitarbeiter_geaendert planKontingentH",
+     "ou": "src/modules/stammdaten/PlanungNachVertrag.jsx:118",
+     "soll": false
+    }
+   ],
+   "endSignal": "vertrag_kontingent_freigabe_setzen (src/modules/stammdaten/PlanungNachVertrag.jsx:161) — la semaine est libérée",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe('plan') — existe, non lu ici)",
+     "src/lib/autopilot/autopilot.js:59 (autopilotDarf)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, réglage par domaine)"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "rien ne le démarre : la Freigabe attend un clic",
+   "schutz": [
+    {
+     "ou": "src/modules/stammdaten/planungNachVertragQuellen.js:41",
+     "plafond": "toleranz 0–100",
+     "quoi": "toleranzEingabe refuse hors bornes"
+    },
+    {
+     "ou": "src/modules/stammdaten/WochenkontingentListe.jsx:51",
+     "plafond": "jamais Lohn",
+     "quoi": "Wochenkontingent : planification seulement"
+    }
+   ],
+   "trous": [
+    "« automatisch » affiché pour frei/toleranz (l.216) mais aucun geste ne se fait seul pour ueber."
+   ],
+   "alt": [],
+   "weiter": [],
+   "weiter_extern": [
+    "Wochenplan : Sperre über Toleranz (hors lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "stammdaten.kontingentRegelungSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Planung nach Vertrag",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "src/modules/stammdaten/planungNachVertragQuellen.js:37 (regelungAusKarte)",
+      "schwelle": "réglage humain",
+      "sichtbar": "toast + Verlauf serveur",
+      "zurueck": "src/modules/stammdaten/PlanungNachVertrag.jsx:79 (Aus)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Regelung setzen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Regelung setzen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Regelung setzen » et l'exécuter après un Ja",
+      "4": "Exécuter « Regelung setzen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Regelung setzen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:54 (schreiben))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:54 (schreiben))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:54 (schreiben))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:54 (schreiben))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:54 (schreiben))"
+     }
+    },
+    {
+     "geste": "stammdaten.wochenkontingentSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Planung nach Vertrag",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/lib/planung/vertragsKontingent.js (maOhneVertrag)",
+      "schwelle": "MA sans contrat et sans planKontingentH",
+      "sichtbar": "Verlauf mitarbeiter_geaendert",
+      "zurueck": "src/modules/stammdaten/PlanungNachVertrag.jsx:118 (vorher au Verlauf)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Wochenkontingent setzen » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Wochenkontingent setzen » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Wochenkontingent setzen » et l'exécuter après un Ja",
+      "4": "Exécuter « Wochenkontingent setzen » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Wochenkontingent setzen » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:110 (setzen))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:110 (setzen))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:110 (setzen))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:110 (setzen))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:110 (setzen))"
+     }
+    },
+    {
+     "geste": "stammdaten.kontingentFreigeben",
+     "profil": "einsatzleiter",
+     "ecran": "Planung nach Vertrag › Woche",
+     "teile": [
+      [
+       "stammdaten.kontingentFreigabeZuruecknehmen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/stammdaten/PlanungNachVertrag.jsx:154 (stufe ueber)",
+      "schwelle": "écart au-dessus de la tolérance avec un motif (Ausfall, Vertretung)",
+      "sichtbar": "toast + Freigabe visible dans le tableau",
+      "zurueck": "src/modules/stammdaten/PlanungNachVertrag.jsx:168 (zurücknehmen)"
+     },
+     "stufen": {
+      "1": "Informer : signaler « Freigabe geben » (cloche à l'humain), rien n'est écrit",
+      "2": "Proposer « Freigabe geben » avec les données lues, bouton de l'écran comme validation",
+      "3": "Préparer « Freigabe geben » et l'exécuter après un Ja",
+      "4": "Exécuter « Freigabe geben » seul dans les bornes de la règle, délai d'opposition 24 h, trace au Verlauf",
+      "5": "Apprendre le seuil de « Freigabe geben » à partir des décisions humaines passées (Verlauf)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:159 (geben))",
+      "2": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:159 (geben))",
+      "3": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:159 (geben))",
+      "4": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:159 (geben))",
+      "5": "Regler ohne Wirkung — aucun lecteur autopilotStufe/autopilotDarf/zwilling_autonomie_stufe dans src/modules/stammdaten ni src/modules/gemeinsam (git grep, 16.12) ; seul chemin : le geste humain (src/modules/stammdaten/PlanungNachVertrag.jsx:159 (geben))"
+     }
+    }
+   ]
+  }
+ ],
+ "techniques": [
+  {
+   "id": "gemeinsam.modulNavMerken",
+   "titre_de": "Navigationszustand je Modul auf dem Gerät merken",
+   "appels": [
+    "src/modules/gemeinsam/modulNavigation.js:263",
+    "src/modules/gemeinsam/useModulNavigation.js:42"
+   ],
+   "raison": "préférence d'affichage locale (localStorage app:modulnav:<modul> : filtres, groupe, KW), aucune donnée métier, rien au serveur."
+  },
+  {
+   "id": "stammdaten.nachKlassierungRelesen",
+   "titre_de": "Stammdaten nach Klassierung frisch lesen",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:113"
+   ],
+   "raison": "mutiereStammdaten(roh=>roh) : identité sur lecture fraîche (file CAS) pour remettre l'instantané à jour ; aucune décision métier."
+  },
+  {
+   "id": "stammdaten.demoModus",
+   "titre_de": "Demo-Modus starten/beenden",
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:758",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:759"
+   ],
+   "raison": "setDemoMode (prop d'App) : mode d'affichage avec données d'exemple, rien d'écrit sur les vraies données."
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/gemeinsam/BildZuschnitt.jsx:74"
+   ],
+   "raison": "zeiger.delete(e.pointerId) : Map.delete en mémoire (pointeurs du pincement), aucune écriture."
+  },
+  {
+   "appels": [
+    "src/modules/gemeinsam/enteteModell.js:41"
+   ],
+   "raison": "hoerer.delete(f) : Set.delete d'un abonné en mémoire (useSyncExternalStore), aucune écriture."
+  },
+  {
+   "appels": [
+    "src/modules/stammdaten/stammMaZeilenSchalter.js:17"
+   ],
+   "raison": "sofortIds.delete : Set.delete en mémoire."
+  },
+  {
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:813",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:815",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:817",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:819",
+    "src/modules/stammdaten/StammdatenSchirm.jsx:820"
+   ],
+   "raison": "Pausenregel : setStammdaten/setPausenregel dans un fieldset toujours disabled (l.807) — code mort, l'écriture vit sous Lohn › Konditionen (paie, hors dissection)."
+  },
+  {
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1208"
+   ],
+   "raison": "EinsatzbereichFeld (module lohn) reçoit mitarbeiterSchreiben : paie — hors dissection."
+  },
+  {
+   "appels": [
+    "src/modules/stammdaten/StammdatenSchirm.jsx:1318"
+   ],
+   "raison": "LohnSaetze dans un fieldset disabled : paie — hors dissection, lecture seule ici."
+  },
+  {
+   "appels": [
+    "src/modules/stammdaten/stammVorladen.js:22"
+   ],
+   "raison": "queryFn bueroRepository.konfigListe() : lecture préchargée (prefetchQuery), aucune écriture ; module lohn non lu."
+  }
+ ],
+ "doutes": [
+  "Profil des gestes de fiche : verwaltung (Feldgruppe mitarbeiter/verwaltung) ; Teamleiter et Einsatzleitung en peutAussi car stammGruppeDarf ouvre aussi par le Bereich plan.",
+  "Schreibrechte : droit standard master seul → profil chefin par la règle de la consigne (master en peutAussi).",
+  "Funktionen/Doppelfunktionen/Kombinationen : intersection darfBetriebsregeln ∩ funktionen.write → chefin (le Teamleiter n'a pas funktionen.write par défaut).",
+  "Baustellen-Adressen : profil einsatzleiter (catalogue baustellen.adresse_bearbeiten, groupe Planung) ; Bundesland marqué Lohn car il sert au Feiertag am Arbeitsort.",
+  "Aucun lecteur de niveau (autopilotStufe/autopilotDarf) dans stammdaten ni gemeinsam : tous les niveaux sont « Regler ohne Wirkung » ; les pas automatiques (plan vidé, cascade) s'exécutent quel que soit le niveau.",
+  "gemeinsam : composants d'affichage et logique pure ; aucune écriture métier, seulement la préférence de navigation (localStorage) et des feuilles <style>."
+ ],
+ "bugs": [
+  {
+   "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:807",
+   "quoi": "La section Pausenregel garde des gestionnaires d'écriture dans un fieldset toujours désactivé : code mort trompeur (le commentaire gros-1 n°30 le reconnaît)."
+  },
+  {
+   "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:1085",
+   "quoi": "Sans stamm:fix_gros1_1208, le Vorschau-Horizont s'écrit à chaque frappe (onChange) sans aucune trace au Verlauf."
+  },
+  {
+   "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:847",
+   "quoi": "Le catalogue des Funktionen écrit app:stammdaten à chaque caractère tapé (onChange → setStammdaten), une écriture serveur par frappe."
+  },
+  {
+   "ou": "src/modules/gemeinsam/Postfach.jsx:18",
+   "quoi": "Zeile accepte quellenName mais Postfach ne le transmet jamais : l'herkunft brute s'affiche."
+  },
+  {
+   "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:478",
+   "quoi": "Les postes libérés par un Austritt ne sont annoncés que par un toast à l'auteur ; l'Einsatzleitung n'est pas prévenue."
+  }
+ ],
+ "manques": [
+  {
+   "ort": "src/modules/gemeinsam/modulNavigation.js:263",
+   "raison": "localStorage.setItem (s.setItem) non attrapé par le grep : écriture technique locale (préférence de navigation)."
+  },
+  {
+   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+   "raison": "schick(n) → notificationsRepository.sende (import dynamique) non attrapé par le grep."
+  },
+  {
+   "ort": "src/modules/stammdaten/planungNachVertragQuellen.js:63",
+   "raison": "supabase.rpc(REGELUNG_RPC) derrière import dynamique, non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/PlanungNachVertrag.jsx:116",
+   "raison": "mutiere(fr => planKontingentH) : écriture app:stammdaten non attrapée."
+  },
+  {
+   "ort": "src/modules/stammdaten/PlanungNachVertrag.jsx:161",
+   "raison": "kontingentFreigabeGeben (RPC vertrag_kontingent_freigabe_setzen) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/PlanungNachVertrag.jsx:168",
+   "raison": "kontingentFreigabeZuruecknehmen (RPC) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/WochenkontingentListe.jsx:33",
+   "raison": "mutiere(planKontingentH) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:72",
+   "raison": "mutiereStammdaten (archivage) + n3Emittieren non attrapés."
+  },
+  {
+   "ort": "src/modules/stammdaten/BaustellenAdressenPanel.jsx:112",
+   "raison": "mutiereStammdaten(mitBaustellenBundesland) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/kontoUmhaengen.js:44",
+   "raison": "callAdmin({action:'kontoUmhaengen'}) (edge function admin-accounts) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/archivRueckgaengig.js:45",
+   "raison": "mutiereStammdaten (geste inverse) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:688",
+   "raison": "callAdmin(invite/reinvite) en série : appel d'edge function via variable, non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:723",
+   "raison": "callAdmin resetPassword non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:741",
+   "raison": "callAdmin delete non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:628",
+   "raison": "callAdmin setActive non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:293",
+   "raison": "schreibListeSetzen (RPC rechte_setzen) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:471",
+   "raison": "updateWeek(austrittZelleLeeren) (écriture plan) non attrapé."
+  },
+  {
+   "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:847",
+   "raison": "setStammdaten (funktionen) non attrapé ; idem 796-806, 887, 934, 1085, 1323."
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:373 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:326 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:565 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.neueinstellung",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1273 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.kontenPruefen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.kontenPruefen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.kontenPruefen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.kontenPruefen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.kontenPruefen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:638 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.kontenPflegen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.kontenPflegen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.kontenPflegen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.kontenPflegen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.kontenPflegen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/kontoUmhaengen.js:40 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:388 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "faire lire le niveau du domaine avant src/modules/stammdaten/StammdatenSchirm.jsx:471 (en dessous de 4 : seulement signaler/proposer)"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "faire lire le niveau du domaine avant src/modules/stammdaten/StammdatenSchirm.jsx:471 (en dessous de 4 : seulement signaler/proposer)"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "faire lire le niveau du domaine avant src/modules/stammdaten/StammdatenSchirm.jsx:471 (en dessous de 4 : seulement signaler/proposer)"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "faire lire le niveau du domaine avant src/modules/stammdaten/StammdatenSchirm.jsx:471 (en dessous de 4 : seulement signaler/proposer)"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "faire lire le niveau du domaine avant src/modules/stammdaten/StammdatenSchirm.jsx:528 (en dessous de 4 : seulement signaler/proposer)"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "faire lire le niveau du domaine avant src/modules/stammdaten/StammdatenSchirm.jsx:528 (en dessous de 4 : seulement signaler/proposer)"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "faire lire le niveau du domaine avant src/modules/stammdaten/StammdatenSchirm.jsx:528 (en dessous de 4 : seulement signaler/proposer)"
+  },
+  {
+   "ablauf": "D4.stammdaten.austritt",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "faire lire le niveau du domaine avant src/modules/stammdaten/StammdatenSchirm.jsx:528 (en dessous de 4 : seulement signaler/proposer)"
+  },
+  {
+   "ablauf": "D4.stammdaten.sperrregel",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.sperrregel",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.sperrregel",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.sperrregel",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.sperrregel",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:176 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.schreibrechte",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.schreibrechte",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.schreibrechte",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.schreibrechte",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.schreibrechte",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:286 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.funktionsKatalog",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.funktionsKatalog",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.funktionsKatalog",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.funktionsKatalog",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.funktionsKatalog",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:846 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.vorschauHorizont",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.vorschauHorizont",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.vorschauHorizont",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.vorschauHorizont",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.vorschauHorizont",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:1080 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.arbzgRegelung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.arbzgRegelung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.arbzgRegelung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.arbzgRegelung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.arbzgRegelung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/ArbzgRegelungSchalter.jsx:60 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.parameter",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.parameter",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.parameter",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.parameter",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.parameter",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('verw') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/StammdatenSchirm.jsx:796 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustellenAdressen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustellenAdressen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustellenAdressen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustellenAdressen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustellenAdressen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:74 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustellenAdressen",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustellenAdressen",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustellenAdressen",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustellenAdressen",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustellenAdressen",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:41 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustelleArchivieren",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustelleArchivieren",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustelleArchivieren",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustelleArchivieren",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.baustelleArchivieren",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/BaustellenAdressenPanel.jsx:72 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:54 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:110 avant le geste ; niveau 5 : apprendre du Verlauf"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 1 : cloche seule"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 2 : proposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 3 : préparer + attendre Ja"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 4 : exécuter seul avec délai d'opposition"
+  },
+  {
+   "ablauf": "D4.stammdaten.planungNachVertrag",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotStufe('plan') (src/lib/autopilot/autopilot.js:51) dans src/modules/stammdaten/PlanungNachVertrag.jsx:159 avant le geste ; niveau 5 : apprendre du Verlauf"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/stammdaten/ArbzgRegelungSchalter.jsx:62",
+   "plafond": "An verrouillé",
+   "quoi": "schalterGesperrt('planung:arbzg_streng')"
+  },
+  {
+   "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:455",
+   "plafond": "mot LÖSCHEN",
+   "quoi": "Austritt irréversible"
+  },
+  {
+   "ou": "src/modules/stammdaten/austrittLohnGlocke.js:69",
+   "plafond": "paie : cloche seule",
+   "quoi": "aucun calcul ni montant ; clé lohn:austritt_glocke_1130"
+  },
+  {
+   "ou": "src/lib/roles.js:1754",
+   "plafond": "droits : master seul",
+   "quoi": "rechte.write"
+  }
+ ]
+}

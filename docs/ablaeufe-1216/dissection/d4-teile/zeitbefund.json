@@ -1,0 +1,3186 @@
+{
+ "lot": "zeitbefund",
+ "fichiers": {
+  "src/modules/zeitbefund/index.js": {
+   "lignes": 74,
+   "tranches": [
+    [
+     1,
+     74,
+     "Surface publique du module : ré-exporte logic.js, adapter.js, einbindung.js (Z4), leser.js (Z3 lecteurs), repository.js (zeitbefundRepository, ALTE_LESER, spiegelNoetig) et la partie calculable de l'écran (zeiterfassung.js). N'exporte pas le .jsx (choix pour ne pas tirer React chez les lecteurs). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/durchfuehrungErwartet.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Garde n°237 : clé zeitbefund:durchfuehrung_erwartet_pflicht_1121 (« an » seul) ; durchfuehrungErwartetFehler(erwartet) rend le texte de refus si la clé est AN et que l'appelant n'a pas fourni le stand vu (erwartet). Pure lecture de la carte des clés, aucune écriture ; utilisée par repository.js:663 avant durchfuehrungSetzen."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/components/MindestGrundFeld.jsx": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Champ « Grund (unter 8 h) » du formulaire Abrechnung (GeduldigesFeld, onCommit remonté au parent) avec rappel MINDEST_OHNE_GRUND importé de lohn/mindestGrund.js (paie, non lu). Présentation seule, aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maIstAnzeige.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Constante MA_IST_NICHT_ERFASST = « noch nicht erfasst » : le mot de la carte MA quand state:ist n'a rien pour la Schicht (au lieu de « wie geplant »). Aucune logique, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/schichtFahrtNachtrag.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Interrupteur zeit:schicht_fahrt_nachtrag (AUS par défaut) lu par schalterKarte : AN = un état de trajet n'est plus une présence (adapter.js) et un Nachtrag d'Abrechnung rejoué n'en pose pas un second (repository.js). Lecture de clé seule."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zeTeamDesktop.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Interrupteur ui:ze_team_desktop : AN ajoute data-zed sur la carte ma-sakra-zeit pour la feuille zeTeamDesktop.css (mise en page desktop). Aucune écriture, aucun droit."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zfMineurs.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Interrupteur zeit:zf_mineurs (ZF-m1 chevauchement d'absences par maId, ZF-m3 pause vérifiée sur le LNW, ZF-m5 Krank repris prévient l'Einsatzleitung). Lecture de clé, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maTagesBoden.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "maTagesBoden(zeilen) : rend Map(ligne → minutes d'Aufstockung 8 h) en appelant mindestJeTag de ../lohn/logic.js (paie, non lu) ; exclut les jours encore ouverts ; un jour décompté par le Lohn-Manager (sp.abrechnung) est final. Calcul pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zf06Leser.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "istSpiegelZeilen(woche) lit ist_zeiten.source_key (select Supabase, lecture). zf06Journal(e) ÉCRIT une entrée Verlauf (logEreignis via ohneWarten, aktion zf06_spiegel_luecke, domaene zeitbefund, ref = clé de case) l.22 — écriture non vue par le grep (journalisation)."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zf06Spiegel.js": {
+   "lignes": 116,
+   "tranches": [
+    [
+     1,
+     60,
+     "Clé zeitbefund:zf06_restrisiken (AUS par défaut, forçable par banc zf06Setzen) ; découpage d'une clé de state:ist en woche/block/tag/pos, même regexp que la migration du miroir 20261027020000_kvs_ist.sql ; QUELLE « state:ist| »."
+    ],
+    [
+     61,
+     116,
+     "spiegelLuecken (pur) nomme chaque case de state:ist sans ligne dans ist_zeiten ; zf06Nachpruefen : clé AN → lit le miroir (leser injecté), journalise chaque trou via journal injecté (zf06Journal), ne refuse jamais rien. Détection d'événement réelle mais sous clé AUS."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zbMaId.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     1,
+     50,
+     "Clé lohn:zb_ma_id_1118 ; zbMaIdFuellen : sous EIN, une entrée de state:zeitbefunde sans maId reçoit le maId de la personne effective de sa cellule (sGet plan:week:<tag>, effektiveZelle de lib/woche.js non lu), sauf entrée d'un autre écrite par une session MA (fremd). l.25 forciert.delete = Map en mémoire (faux positif). Aucune écriture KV propre."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/istAbweichungGlocke.js": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     47,
+     "n°140 : sous zeitbefund:ist_abweichung_glocke_1121 (AUS), une écriture BUREAU qui laisse la case state:ist hors « offen » (validée/effacée) retire la cloche ist-abweichung:<case> par repo.zurueckziehenAlle en tâche de fond ; une case restée offen ne retire rien. Appelé depuis repository.js istSetzen."
+    ],
+    [
+     48,
+     80,
+     "n°227a : sous zeitbefund:ist_abweichung_ok_refus_1121 (AUS), istEntscheidGlockeNach enchaîne sur la promesse de setIst (Cockpit legacy « bestätigen ✓/ablehnen », Präsenz-Kontrolle) et retire la cloche de la case si st ok/abgelehnt et écriture acceptée. Signal de retrait, aucune écriture d'Ist."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/istDurchfuehrung.js": {
+   "lignes": 64,
+   "tranches": [
+    [
+     1,
+     33,
+     "Clé lohn:ist_durchfuehrung_schreiben_1118 (lohnEntscheidAn) : sous elle, l'Istzeit de la Lohnbuchhaltung ne rattrape QUE la Durchführung, et seulement si la Schicht est « bestaetigt » ; offen/abgelehnt/pendeln → rien ; istNichtBestaetigt rend le motif. Pur."
+    ],
+    [
+     34,
+     64,
+     "istDurchfuehrungHinweis : textes de retour à la masque (bestätigung illisible, Durchführung en file d'attente « wartet », déjà posée à la main). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/istSchritte.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     35,
+     "Clé lohn:ist_schritte_schreiben_1117 : l'Istzeit saisie par la Lohnbuchhaltung (kanal lohn, rôle de session lohn vérifié par verlaufAkteur().drole) rattrape seule les étapes « offen » ; istSchrittBestaetigung laisse passer la Bestätigung stellvertretend pour le rôle lohn sous la clé."
+    ],
+    [
+     36,
+     70,
+     "istSchritteNachholen : lit la semaine (planungRepository.readWeek) et la Bestätigung ; ÉCRIT l.53 la Bestätigung « bestaetigt » via istzeitBestaetigungRepository.antwortDurchIstzeit (grund « durch Lohnbuchhaltung (Istzeit) ») et l.64 la Durchführung « durchgefuehrt » via durchfuehrungRepository.setzen ; ne réécrit jamais un état posé par un humain ; sous 1118 seule la Durchführung, et seulement si bestaetigt. Chaîne automatique réelle (sous clé AUS)."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/qualifiziertGlocke.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Sous zeitbefund:qualifiziert_glocke_1121 (AUS) : retire la cloche zeitbefund:<id> (« Anwesenheit gemeldet — bitte qualifizieren ») quand la case qui portait abwesend est qualifiée/corrigée, ou par prudence si la case était illisible (session MA). Retrait de fond via zurueckziehenAlle, aucune écriture Zeitbefund."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/istMaId.js": {
+   "lignes": 138,
+   "tranches": [
+    [
+     1,
+     62,
+     "Règle ist-maid : la case state:ist porte le maId de la personne effective de sa cellule (effektiveZelle, lib/woche.js non lu) ; istSchluesselTeile, wocheEntpackt, istZelle, istZellenMaId, istMitMaId. Pur."
+    ],
+    [
+     63,
+     138,
+     "istKarteMitMaId / istSetzerWert : enveloppe le setIst legacy (carte entière) pour poser le maId sur chaque case neuve/changée, la cellule gagne ; marque zugeordnet (D6) conservée si cellule sans maId ; istMaIdWahl règle pure pour repository.js. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/istOhnePerson.js": {
+   "lignes": 108,
+   "tranches": [
+    [
+     1,
+     59,
+     "D6 « Stunden ohne Person » : clé zeit:ist_person_zuordnen + droit sonder.ist_person_zuordnen (rechtOderStandard, standard Lohn/GF/Admin) ; vorschlagFuer propose la fiche Stammdaten au même nom si unique ; ohnePersonListe liste les cases sans maId dont la cellule n'en a pas. Pur."
+    ],
+    [
+     60,
+     108,
+     "personenZuordnen : relit state:ist fraîche (versionVergessen + gelesenVersion), refuse si une case a entre-temps une personne, puis ÉCRIT par la RPC ist_person_zuordnen (p_version, p_eintraege) l.102 via echtesRpc (supabase.rpc l.83) ; le serveur juge droit, mois clos, et journalise event_log."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/components/IstOhnePerson.jsx": {
+   "lignes": 113,
+   "tranches": [
+    [
+     1,
+     49,
+     "Composant monté dans la Zeiterfassung : rendu nul sans zuordnenSichtbar (clé + droit) ; ohnePersonLaden lit state:ist, app:stammdaten et les plan:week concernés ; Vorschlag pré-choisi."
+    ],
+    [
+     50,
+     113,
+     "Bouton « Stunden ohne Person » → dialogue, choix d'une personne par ligne (JosanWahl), « Zuordnen » après frage() → personenZuordnen (RPC ist_person_zuordnen), toast et relecture. Pas de cloche ni Verlauf côté client (event_log côté serveur)."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maIstHinweis.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Phrases affichées au MA sous « Zeiten erfassen » : tolérance stammdaten.istToleranz (défaut 15) et paliers de pause dérivés en sondant pauseMinFor (lib/lohn.js, paie non lu) ; clé zeit:ist_hinweis_strikt pour la sonde demi-minute. Affichage seul."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maLohnSicht.js": {
+   "lignes": 163,
+   "tranches": [
+    [
+     1,
+     92,
+     "Règles d'affichage pour le MA quand le Lohn-Manager touche sa Zeit : korrekturStelle selon le rôle du tampon, geprueftNichtFrei, lohnKorrektur (heure ≠ Meldung), maIstLage. Pur."
+    ],
+    [
+     93,
+     163,
+     "Forme des cloches au MA (typ ma_ist_lohn_korrigiert, ma_zeit_abgerechnet, cible ma:<maId>, info) et korrekturGlockeWeg ; maLohnGlockeSenden/maLohnGlockeZurueckziehen envoient/retirent en tâche de fond sous zeitbefund:ma_lohn_glocke_1130 (AUS). Signaux, appelés depuis repository.js."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maRecht.js": {
+   "lignes": 90,
+   "tranches": [
+    [
+     1,
+     49,
+     "EXT-20 : la règle de ce que le Mitarbeiter écrit dans la Zeiterfassung — sa propre case, ou les cases de SA Schicht s'il y est Sakra (isSakraEinsatz, lib/lohn.js non lu), jamais une case geprüft ; miroir serveur 20261030260000 (trg_15z). Textes de refus."
+    ],
+    [
+     50,
+     90,
+     "istMaRolle, istGeprueft, sakraDerSchicht, eigeneZelle, maZeitFehler (refus) et pruefStempel (tampon geprueft posé quand l'écrivain a sonder.zeit_abrechnen via abrechnungRolleFehler). Pur, lu par la porte istSetzen."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/maStundenZeitraum.js": {
+   "lignes": 84,
+   "tranches": [
+    [
+     1,
+     84,
+     "Écran Stunden du MA : schichtEnde/istGeleistet séparent les Schichten finies des planifiées ; maStundenZeitraum fixe 12 semaines closes + la semaine courante ; maStundenTeilen et wocheImZeitraum. Calcul pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/namenUmhaengen.js": {
+   "lignes": 69,
+   "tranches": [
+    [
+     1,
+     48,
+     "zeitbefundeUmhaengen (pur) recopie les Befunde d'un ancien nom sous le nouveau (clé s:<sid>|p:<nom>), sans écraser ; spure journalise au Verlauf."
+    ],
+    [
+     49,
+     69,
+     "zeitbefundNamenRepository.umhaengen : refuse les homonymes, ÉCRIT state:zeitbefunde par sSet l.58 et trace zeitbefunde_umbenannt l.59 ; seriellesRepository avec torWache(zeitbefund). Appelé par App.jsx:3050 mitarbeiterUmbenennen dans imClient (repli démo/hors ligne quand umbenennenAmServer rend null)."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/sakraRolleKnoepfe.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Clé ze:sakra_rolle_knoepfe_aus : masque dans la vue sakra les boutons que le rôle MA ne peut utiliser ; GRUND_NEUTRAL « abwesend » (clé serveur sakra:grund_neutral_1122) ; durchfuehrungLesen formate l'état. Affichage seul."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/spaeteKorrektur.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "grundNachAbschluss : sur un mois clos, si korrekturPruefen (durchfuehrung/abschluss.js) permet le profil, demande un motif obligatoire par frage() avant le geste ; spaetGesperrt rend le refus nommé avant le clic. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/spiegel.js": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     60,
+     "spiegelFuer(e, karte) : reflet d'un Einsatz pour le MA via istEinsatz (lib/lohn.js, arbitre de paie non lu) — minutes retenues, plage, istZeit, décompte en vigueur ; gemessen:false tant que la carte n'est pas chargée. Pur."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zeitTag.js": {
+   "lignes": 83,
+   "tranches": [
+    [
+     1,
+     83,
+     "Règles de jour : tagPlus, istTagVon (jour vécu via istTagVersatz de lib/lohn.js), abweichungAmGelebtenTag (differenz.js), tagIsoAus (date allemande → ISO), tagDeutsch pour les cloches. Pur."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/logic.js": {
+   "lignes": 465,
+   "tranches": [
+    [
+     1,
+     141,
+     "Définit l'objet Zeitbefund (clé state:zeitbefunde, domaine de droits zeitbefund), les six canaux (sakra, einsatzleiter, lohn, lnb, import, nach_plan), les états de présence, l'identité s:<sid>|p:<nom> ou t:<tag>|p:<nom>, quelleVon/quelleFehler (provenance obligatoire). Pur, aucune écriture."
+    ],
+    [
+     142,
+     284,
+     "Règles de porte : praesenzStatusFehler, sakraFehler (propre équipe, jour même, sans motif), catalogue KORREKTUR_KATEGORIEN, GESEHEN_ROLLEN chefin/teamleiter/master, korrekturFehler, gesehenFehler (droit sonder.korrektur_gesehen via rechtOderStandard), nachPlanFehler (reprise du plan seulement sur confirmation explicite)."
+    ],
+    [
+     285,
+     393,
+     "leererZeitbefund (seul constructeur, valeurs d'ignorance), PRAESENZ_META, wasFehlt (ce qui manque à la clôture : présence, motif, Durchführung, Ist, Ist non tranché ZF-04), istUnentschieden, offeneNamen. Pur."
+    ],
+    [
+     394,
+     465,
+     "korrekturKategorieAus (normalise la saisie libre), uhrzeitMinuten/gleicheUhrzeit, textes de refus d'istSetzen (durée nulle, jour futur, > 14 h IST_PLAUSIBEL_MAX_MINUTEN à confirmer), istBruttoMinuten, refus du Sakra qui rouvrirait une qualification. Pur."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/leser.js": {
+   "lignes": 236,
+   "tranches": [
+    [
+     1,
+     107,
+     "Porte de lecture Z3 des consommateurs (paie, Nachweis, LNW, Klärung, clôture) : tagIsoVon unifie les trois formes de date, clé de cache par case+identité ; MAGAZINE nomme les cinq magasins lus. Pur, aucune écriture."
+    ],
+    [
+     108,
+     236,
+     "befundKarte : fuerEinsatz (cache, zeitbefundFuerEinsatz), istFuer (avec décompte du Lohn-Manager via istMitAbrechnung), praesenzFuer/durchfuehrungFuer avec gemessen, abwesenheitFuer/AmTag, wirkungFuer (NICHT_DURCHGEFUEHRT, statusWirkung de lib/lohn.js) ; karteOder. Lecture pure."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/einbindung.js": {
+   "lignes": 240,
+   "tranches": [
+    [
+     1,
+     119,
+     "Z4 : traduction d'une clé de case (weekTag_bi_d_pi) en identité complète pour les commandes du repository ; motifs nommés (OHNE_SCHLUESSEL/WOCHEN/EINSATZ/ZEITBEFUND_STATUS) ; FAHRT_STATUS hors Zeitbefund ; einsatzFinden/ortAus (maId: null en dur). Pur."
+    ],
+    [
+     120,
+     240,
+     "anwesenAuftrag route vers melden (wert.von === sakra, sans motif) ou qualifizieren (motif) ; istAuftrag prépare istSetzen ; karteUnterschied/einzelneAenderung : seule une carte changée d'UNE case passe par les commandes, les restaurations gardent l'ancienne plume. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/adapter.js": {
+   "lignes": 632,
+   "tranches": [
+    [
+     1,
+     167,
+     "Adaptateur pur quatre magasins ↔ Zeitbefund : eKey (= e.id), anwesenLesen (objet ou chaîne), praesenzBrancheVon (liste blanche PRAESENZ_STATUS) / fahrtBrancheVon (unterwegs/vorort/feierabend à part), istBrancheVon (garde geprueft/meldung), tagVonEinsatz, sidVonZelle. Aucune écriture."
+    ],
+    [
+     168,
+     345,
+     "zeitbefundFuerEinsatz : plan (copie), versprechen (state:conf2 via wochenEintrag), présence (sous zeit:schicht_fahrt_nachtrag la branche fahrt est séparée ; anwesenGehoertZu), ist (istGehoertZu), Durchführung (dwKey/dsKey), absence approuvée, puis mitZusatz ; zeitbefundAus par semaine, une ligne par personne et Schicht (weitereFunktionen). Lecture pure."
+    ],
+    [
+     346,
+     488,
+     "Absences sans Schicht (un Zeitbefund de jour abwesend par Antrag en vigueur), antragInKraft (abwesenheit/regeln.js), antragDecktTag, antraegeMaTeil (part MA : motif d'un collègue réduit à « abwesend »), antragFuerTag, zusatzFuerZeitbefund/mitZusatz (provenances, corrections, abrechnungVon dérivé). Pur."
+    ],
+    [
+     489,
+     632,
+     "zurueckInAlteSchluessel : calcule les écritures miroir (anwesen, ist, durchfuehrung) d'un Zeitbefund sans les exécuter (null = retirer la case) ; zeitbefundFinden ; interrupteurs zeitbefund:ist_folgt_person (L25), zeitbefund:abrechnung_ohne_sid (AB-ZB1), zeitbefund:anwesen_folgt_person_1121. Calcul pur ; l'écriture est faite par repository.js."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/abrechnung.js": {
+   "lignes": 807,
+   "tranches": [
+    [
+     1,
+     153,
+     "Décompte du Lohn-Manager (update 16, clauses 222/223) : quatre motifs terrain dérivés du catalogue, ABRECHNUNG_ROLLEN lohn/chefin/master, BLICK_ROLLEN = GESEHEN_ROLLEN, BLICK_ZIELE dispo:chefin/teamleiter/master (cible des cloches) ; Nachtrag après clôture réservé à chefin (sonder.zeit_nachtrag). Pur."
+    ],
+    [
+     154,
+     271,
+     "Pièce (beleg) = référence à state:dokumente seulement (belegNorm refuse un fichier) ; belegName/belegOptionen ; abrechnungRolleFehler (sonder.zeit_abrechnen), IST_FREIGABE_ROLLEN = décompte + lnb (sonder.ist_freigabe), blickRolleFehler (sonder.korrektur_gesehen). Pur."
+    ],
+    [
+     272,
+     405,
+     "Minutes : plafond du jour réel (tagesMinutenMax, 1500 le 25.10), minutenZahl, abrechnungFehler ; abgleichBeimSpeichern l.374 = fonction PURE (la marque st que garde une Ist enregistrée : ≠ plan → « offen » ZF-04) — faux positif du grep ; istMarkeNachKorrektur pour la Präsenz-Kontrolle."
+    ],
+    [
+     406,
+     603,
+     "vorschlagVon (Ist « ok » au jour vécu sinon plan sinon rien), abweichungVon (minutes/centimes arrondi symétrique), letzteAbrechnung (liste append-only, reprises marquées), abrechnungVon, doppelwert (ZF-03 vorschlagGeaendert), blickStand (trois regards non bloquants). Pur."
+    ],
+    [
+     604,
+     807,
+     "wochenMitAbrechnung, ungeseheneAbrechnungen (écarts non vus par les trois regards, redevenus à voir après correction d'Ist), entscheidungsQuelleAbrechnung (source de la file lohn_abrechnung_ungesehen), istAbweichungFuerLohn (Ist ok hors tolérance non décomptée → file Lohn), istMitAbrechnung (point unique où le décompte commande la paie), minutenAmTag/minutenGrenzeText. Lecture/calcul pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/zeiterfassung.js": {
+   "lignes": 767,
+   "tranches": [
+    [
+     1,
+     132,
+     "Moitié calculable de l'écran : satzFuer/saetzeCentAm (taux via rateFor de lib/lohn.js, null = unbekannt), SICHTEN durchfuehrung/ln/lohn/sakra et SICHT_REGEL (canal d'écriture par porte : einsatzleiter, lnb, lohn, sakra ; sakra = jour même et propre équipe), clé lohn:sakra_abrechnung_knapp_1118, sichtHindernis. Pur."
+    ],
+    [
+     133,
+     279,
+     "zeilenAus : une ligne par Zeitbefund (plan, Ist, écart au jour vécu, présence, Durchführung, absence, doppelwert du décompte, fehlt, Klärungen via refKey de ln/klaerung.js, canaux) + andereMinutenTag pour le motif 8 h par jour. Lecture pure."
+    ],
+    [
+     280,
+     395,
+     "Filtres (vor_abschluss, ohne_befund, abweichung, klaerung) cumulés, zaehler, filterWerte, gruppieren par chantier puis Kasten-jour, flachAusGruppen. Pur."
+    ],
+    [
+     396,
+     485,
+     "Gestes de masse PRÉPARÉS (pas écrits) : kastenAnwesendAuftrag (seules les lignes offen, pas de jour futur, erwartet offen), kastenNachPlanAuftrag (pas d'Ist déjà saisie), ruecknahmeUebersprungen, kastenDurchfuehrungAuftrag (pas de ligne déjà constatée, REV-ZB-19). Aucune écriture."
+    ],
+    [
+     486,
+     640,
+     "Clôture du mois : ABSCHLUSS_OHNE_ZIEL (« im Lohn-Monat abgeschlossen ») et EXPORT_WO, abschlussSperrGrund (quatre causes), abschlussHindernis (offeneNamen) ; clavier SPALTEN/tastenZiel ; historieVon (provenances, corrections, Verlauf lu). Pur."
+    ],
+    [
+     641,
+     767,
+     "Sorties fuerLnwVorbereitung et fuerNachweis (carte ist via zurueckInAlteSchluessel, nomme ce qui n'est pas freigegeben) ; abwesenheitPerson (résolution sur la fiche) ; imLauf (refus dit, rend null) ; istRueckfrage (Ist > 14 h ou passant minuit à confirmer). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/repository.js": {
+   "lignes": 1567,
+   "tranches": [
+    [
+     1,
+     144,
+     "En-tête : sept commandes, une garde torWache(zeitbefund) ; chaque commande écrit la case d'hier par miroir ET la provenance dans le sidecar state:zeitbefunde. Imports dont ../lohn/auditFix1208.js et ../lohn/mindestGrund.js (paie, non lus). ALTE_LESER nomme les lecteurs des anciennes clés ; spiegelNoetig ; invalidiere (react-query + abschlussWecken sous clé)."
+    ],
+    [
+     145,
+     242,
+     "Garde du mois clos abschlussKontext/abschlussWachePruefen (korrekturPruefen §5.2 ; mois illisible = clos sauf mois courant hors ligne M1.ba-01) et par période monatsPruefTage/abschlussWacheZeitraum. zusatzSchreiben l.219 ÉCRIT state:zeitbefunde (sGet + sSet l.226, avec zbMaIdFuellen) ; leeresZusatz/zusatzBasis (clé lohn:zb_fremd_schreiben_1118)."
+    ],
+    [
+     243,
+     332,
+     "Miroirs : spiegelEintrag (sSeriell + sSet l.250/254, retrait annoncé entfernen) puis zf06Wache (clé zf06_restrisiken) ; spiegelEintragWennFrei (l.295/299, pose seulement si aucune heure) ; spiegelEintragWennGleich (l.311/318, retire seulement si bornes inchangées). Mécanismes partagés d'écriture KV des commandes."
+    ],
+    [
+     333,
+     416,
+     "melden (Sakra) : statut, sakraFehler, identité, mois clos ; relit state:anwesen, refuse de rouvrir une qualification de la Leitung (D3) ; ÉCRIT state:anwesen (miroir l.384) + sidecar l.388 ; Verlauf zeitbefund_gemeldet l.393 ; si abwesend cloche dispo:einsatzleiter zeitbefund_gemeldet « Anwesenheit gemeldet — bitte qualifizieren » l.405 ; sinon retrait de cloche qualifiziertGlockeAus (clé AUS)."
+    ],
+    [
+     417,
+     470,
+     "qualifizieren (Einsatzleitung) : statut, pas de « anwesend » futur, motif Pflicht pour abwesend, canal, mois clos ; même verdict reposé = no-op ; REV-ZB-19 erwartet ; ÉCRIT state:anwesen (miroir l.453) + sidecar l.456 ; Verlauf zeitbefund_qualifiziert ; retrait de la cloche « bitte qualifizieren » sous clé. Aucune cloche émise vers le MA."
+    ],
+    [
+     471,
+     560,
+     "istSetzen : identité, case, mois clos ; erwartet (REV) ; Mitarbeiter limité à sa case/Schicht Sakra (maZeitFehler) ; tampon geprueft si profil sonder.zeit_abrechnen ; plausibilité (0 h, futur, > 14 h) ; maId de la cellule ; no-op si identique ; ÉCRIT state:ist (miroir l.515) + sidecar l.517 ; Verlauf zeitbefund_ist_gesetzt ; cloche ist_abweichung dispo:einsatzleiter si st offen l.535 ; cloche ist_nach_abrechnung dispo:lohn si déjà décompté l.549 ; cloches MA sous clé ; istSchritteNachholen (rattrapage Bestätigung/Durchführung, clés lohn AUS) ; retrait cloche Abweichung sous clé."
+    ],
+    [
+     561,
+     640,
+     "abwesenheitEintragen : canal, nom, dates (tagIsoAus), type urlaub/krank, abwesenheitDatumFehler, mois clos sur toute la période ; clientRequestId idempotent ; chevauchement refusé ; ÉCRIT state:antraege (sSeriell l.609, sSet l.614) statut genehmigt (ou eingereicht pour un Urlaub sans droit urlaubkonto), quelle buero ; sidecar par jour l.626 ; Verlauf zeitbefund_abwesenheit. Aucune cloche (Verwaltung/Lohn non prévenus)."
+    ],
+    [
+     641,
+     692,
+     "durchfuehrungSetzen : pas de « durchgefuehrt » futur, identité, Schicht obligatoire ; garde n°237 durchfuehrungErwartetFehler l.663 (clé) ; REV-ZB-19 relit state:durchfuehrung ; DÉLÈGUE l'écriture à durchfuehrungRepository.setzen (cloche MA, fiabilité, Fahrgemeinschaft, mois clos là-bas) ; sidecar l.676 ; Verlauf zeitbefund_durchfuehrung."
+    ],
+    [
+     693,
+     809,
+     "korrigieren : catégorie+texte, clientRequestId, mois clos (le texte vaut motif) ; ÉCRIT une entrée append-only dans sidecar.korrekturen l.732 ; Verlauf zeitbefund_korrigiert(_nach_abschluss). korrekturAlsGelesen : droit sonder.korrektur_gesehen (chefin/teamleiter/master), même regard reposé = no-op, ÉCRIT gesehen + gesehenVon[rolle] l.781 ; Verlauf zeitbefund_korrektur_gesehen. Aucune cloche à l'auteur de la correction."
+    ],
+    [
+     810,
+     955,
+     "abrechnungSetzen (Lohn-Manager) : sonder.zeit_abrechnen, abrechnungFehler, mindestGrundPruefen (paie), beleg référence, mois clos strict (ABRECHNUNG_NACH_ABSCHLUSS) ; clientRequestId ; REV-ZB-17 erwartetAbrechnung ; ÉCRIT entrée art abrechnung (version, écart minutes/centimes) dans sidecar l.918 ; Verlauf zeitbefund_abgerechnet ; cloches dispo:chefin/teamleiter/master zeitbefund_abgerechnet l.940 ; cloche MA « Zeit abgerechnet » sous clé ma_lohn_glocke_1130."
+    ],
+    [
+     956,
+     1158,
+     "abrechnungZuruecknehmen : motif, sonder.zeit_abrechnen, mois clos strict ; marque zurueckgenommen l.981 ; Verlauf. abrechnungNachtragen : chefin seule (sonder.zeit_nachtrag), motif du terrain + motif post-clôture, mois DOIT être clos ; idempotence clientRequestId et contenu identique sous zeit:schicht_fahrt_nachtrag ; ÉCRIT entrée nachtrag l.1125 ; Verlauf zeitbefund_nachtrag ; cloches aux trois regards l.1147."
+    ],
+    [
+     1159,
+     1242,
+     "kastenNachPlan : confirmation explicite (nachPlanFehler), lignes sans heure/avec Ist/futures/mois clos sautées et nommées ; ÉCRIT state:ist par spiegelEintragWennFrei l.1207 (sans marque st sauf abgleich fourni) et sidecar provenance nach_plan avec bornes l.1215 ; Verlauf zeitbefund_nach_plan. Aucune cloche."
+    ],
+    [
+     1243,
+     1383,
+     "Chemins de retour avec motif : qualifizierungZuruecknehmen (vide state:anwesen l.1270, retire quellen.praesenz l.1272), abwesenheitZuruecknehmen (seulement quelle buero ; mois clos sur la période ; retire l'Antrag de state:antraege l.1305/1308 ; provenance l.1314), kastenNachPlanZuruecknehmen (ne retire que nach_plan inchangé via spiegelEintragWennGleich ; sidecar l.1365). Verlauf pour chacun, aucune cloche."
+    ],
+    [
+     1384,
+     1490,
+     "tageZwischen (≤ 366 jours), textes de refus, zeitbefundRepository = seriellesRepository(state:zeitbefunde, torWache(zeitbefund), list en lecture) ; abwesenheitMonatsWache exposée pour telErfassen (App.jsx) ; istUhrzeit (HH:MM) ; maSchreiber, wocheLesen (plan:week), istMaIdFuer (la cellule gagne)."
+    ],
+    [
+     1491,
+     1567,
+     "istPlausibelPruefen (0 h, futur, > 14 h sans langBestaetigt pour le bureau) ; urlaubOhneKonto (droit urlaubkonto via darfSchreiben) ; vonLeitungQualifiziert ; clé zeitbefund:ist_glocke_rueckwirkend_sammeln : istGlockeKopf regroupe les cloches Abweichung rétroactives (> 7 jours) par auteur et jour. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/zeitbefund/components/Zeiterfassung.jsx": {
+   "lignes": 1778,
+   "tranches": [
+    [
+     1,
+     135,
+     "Imports de l'écran (repository Z1, logique pure, abrechnung.js, lohn/mindestGrund.js paie non lu, PlanIstAbgleich du jumeau sous zwilling:modul_verhalten_1213, IstOhnePerson) ; libellés de canaux ; neuerRuf (clientRequestId par geste) ; monatZuIn ; festeGesten (gestes fixes pour lignes mémorisées)."
+    ],
+    [
+     136,
+     215,
+     "Props de l'hôte (week/wochen/monat, drole, sicht, quatre magasins, saetzeCent, onExport, onMonatAbschliessen, onKlaerung). Droits dérivés : darf = rechteDienst.darf(zeitbefund) l.163 (pas pour une session MA), darfAbrechnen (sonder.zeit_abrechnen), darfNachtrag, darfFreigeben (sonder.ist_freigabe), istSperreVon (règle MA maZeitFehler) ; pile de retours de session (12)."
+    ],
+    [
+     216,
+     357,
+     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture."
+    ],
+    [
+     358,
+     408,
+     "Gestes unitaires : praesenzSetzen → melden (vue sakra) l.360 ou qualifizieren l.364 (erwartet REV-ZB-19) ; istSetzen l.378 avec istRueckfrage, pause ZF-m3, abgleichBeimSpeichern l.380 ; istFreigeben l.393 (abgleich ok, erwartet) + hinweis istDurchfuehrung ; durchfuehrungSetzen l.402 (monatZuVorab sous clé, Krankmeldung manquée dite)."
+    ],
+    [
+     409,
+     532,
+     "korrigieren l.433 (deux boîtes : catégorie jugée avant le texte, clientRequestId) ; nachtragen l.454 et abrechnen l.465 (vorschlag figé, satzFuer, erwartetAbrechnung REV-ZB-17, clientRequestId) ; abrechnungZurueck l.487 (motif) ; alsGesehen l.504 (commentaire facultatif) ; gestes posés dans festeGesten."
+    ],
+    [
+     533,
+     661,
+     "Gestes de masse avec boîte qui nomme les sautés : kastenAnwesend (boucle qualifizieren l.578, pile même si la boucle casse), kastenNachPlan l.604 (bestaetigt true), kastenDurchfuehrung (boucle durchfuehrungSetzen l.626) ; abwesenheitEintragen l.648 (ligne « Name; Art; von; bis », personne résolue sur la fiche) puis abwesenheitWirkung l.656 (compte, avis, message MA, hors lot)."
+    ],
+    [
+     662,
+     755,
+     "Annulation de session « Letzten Schritt zurücknehmen » avec motif obligatoire : kastenNachPlanZuruecknehmen l.689, qualifizierungZuruecknehmen l.694, abwesenheitZuruecknehmen l.698 + abwesenheitWirkung storno l.702 ; la Durchführung n'a pas de retour. Exports fuerNachweis/fuerLnwVorbereitung remis à onExport (hôte) ; Monat abschließen → onMonatAbschliessen (hôte, hors lot)."
+    ],
+    [
+     756,
+     887,
+     "Bande des décomptes non vus (ungeseheneAbrechnungen) sans bloquer la clôture ; clavier ; en-tête : boutons An den Nachweis, An die LNW-Vorbereitung, Monat abschließen, IstOhnePerson, et ZeitbefundAbgleichPanel l.846 (proposition jumeau « gesammelt freigeben » sous zwilling:modul_verhalten_1213, branchée sur istFreigeben)."
+    ],
+    [
+     888,
+     1074,
+     "Filtres collants (marques, Baustelle, Person, Erfasst von), états vides motivés, grille par chantier/Kasten avec boutons Alle anwesend l.988, Planzeiten übernehmen l.993, Kasten durchgeführt l.998 (fermés : droit, mois clos §5.2, sans Schicht) ; lignes mémorisées ; boutons au pouce Abwesenheit über einen Zeitraum l.1061 et Letzten Schritt zurücknehmen l.1066."
+    ],
+    [
+     1075,
+     1212,
+     "ZeiterfassungZeile : état dérivé (frappe en cours gardée, « Inzwischen gespeichert »), sperrPraesenz (le Sakra melde sans droit général), sperrIst (règle MA), champs ZeitFeld von/bis, pause sous zeit:zf_mineurs, bouton Speichern l.1184, bouton Freigeben l.1207 fermé avec motif ; marques geprüft/korrigiert."
+    ],
+    [
+     1213,
+     1345,
+     "Colonnes Abweichung, Abrechnung (AbrechnungZelle), Präsenz (« abwesend » ouvre le champ motif sans écrire, onBlur pose l'absence), Durchführung (motif AUSFALL_GRUENDE, GRUND_NEUTRAL affiché seulement), Mehr : Verlauf, Korrektur l.1301, Klärung (onKlaerung de l'hôte, fermé sans vue ln), détail de provenance."
+    ],
+    [
+     1346,
+     1492,
+     "AbrechnungZelle : euro seulement pour siehtLohnJePerson ; refus avant clic (droit, sans Schicht, mois clos → Nachtrag) ; formFehler = abrechnungFehler + motif Nachtrag + mindestGrundFehler (paie) ; speichernGesperrt l.1469 verrou double tap puis speichern → onNachtrag/onAbrechnen, saisie vidée seulement sur true."
+    ],
+    [
+     1493,
+     1687,
+     "Rendu de la double valeur : Vorschlag, Abrechnung, écart minutes/euros, motif/auteur/version/Beleg/Nachtrag (masqués en vue Sakra sous lohn:sakra_abrechnung_knapp_1118), trois regards + bouton Gesehen l.1586, formulaire (minutes, catégorie, texte, motif Nachtrag, MindestGrundFeld, Beleg du dépôt), boutons Abrechnen/Nachtrag eintragen l.1656, Stunden abrechnen l.1665, Nachtrag l.1669, Zurücknehmen l.1678."
+    ],
+    [
+     1688,
+     1778,
+     "HistorieTafel : provenance par champ, corrections, fils de Klärung (lus, jamais copiés), journal Verlauf filtré sur la ligne ; chaque section dit « nicht gelesen » plutôt que « keine ». Lecture seule."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/repository.js:405",
+     "quoi": "zeitbefund_gemeldet → dispo:einsatzleiter (seulement abwesend)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:393",
+     "quoi": "zeitbefund_gemeldet",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "zeitbefund.praesenzQualifizieren"
+   ],
+   "doutes": "Le Sakra est une session Mitarbeiter ; refuse de rouvrir une qualification de la Leitung (repository.js:376). Une Meldung « anwesend » ne prévient personne.",
+   "id": "zeitbefund.praesenzMelden",
+   "titre_de": "Präsenz melden (Sakra)",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:360",
+    "src/modules/zeitbefund/repository.js:357",
+    "src/modules/zeitbefund/repository.js:384",
+    "src/modules/zeitbefund/repository.js:388"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:anwesen (miroir, une case)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (provenance praesenz, kanal sakra)"
+    }
+   ],
+   "ecran": "MA › Plan › fiche du Sakra « Zeiterfassung — mein Team » (src/modules/ma/MaPlan.jsx:380, sicht sakra)",
+   "bouton": "Präsenz (Auswahl anwesend/abwesend/noch offen)",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/zeitbefund/logic.js:187 (sakraFehler : propre équipe, jour même, sans motif) ; torWache se tait pour drole mitarbeiter src/lib/torwache.js:77 ; serveur schicht_team (20261030260000)"
+  },
+  {
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:523",
+     "quoi": "zeitbefund_ist_gesetzt (details.mitarbeiter)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/repository.js:533",
+     "quoi": "ist_abweichung — exclue pour ma (!ma) : une Ist « offen » du Sakra ne sonne pas depuis la porte",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "zeitbefund.istSetzen",
+    "zeitbefund.istFreigeben"
+   ],
+   "doutes": "La cloche Abweichung du Mitarbeiter ne part que de saveIst (App.jsx) ; la saisie du Sakra par la Zeiterfassung reste muette.",
+   "id": "zeitbefund.istSakraMelden",
+   "titre_de": "Ist-Zeit melden (Sakra / Mitarbeiter)",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:378",
+    "src/modules/zeitbefund/repository.js:497",
+    "src/modules/zeitbefund/repository.js:515",
+    "src/modules/zeitbefund/repository.js:517"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ist (case, meldung {von,bis,wer})"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (provenance ist)"
+    }
+   ],
+   "ecran": "MA › Plan › fiche du Sakra « Zeiterfassung — mein Team » (src/modules/ma/MaPlan.jsx:380, sicht sakra)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/zeitbefund/maRecht.js:77 (maZeitFehler : sa case ou les cases de SA Schicht s'il est Sakra, jamais une case geprüft), appliqué à la porte src/modules/zeitbefund/repository.js:497 ; serveur trg_15z"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:461",
+     "quoi": "zeitbefund_qualifiziert",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/qualifiziertGlocke.js:45",
+     "quoi": "retrait de zeitbefund:<id> (clé zeitbefund:qualifiziert_glocke_1121 AUS)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "zeitbefund.durchfuehrungSetzen",
+    "zeitbefund.istSetzen"
+   ],
+   "doutes": "Profil : einsatzleiter choisi parmi six profils égaux de la matrice (la clause 226 confie la qualification à l'Einsatzleitung). Pas de cloche au Mitarbeiter qualifié absent.",
+   "id": "zeitbefund.praesenzQualifizieren",
+   "titre_de": "Präsenz qualifizieren (Einsatzleitung)",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:364",
+    "src/modules/zeitbefund/repository.js:425",
+    "src/modules/zeitbefund/repository.js:453",
+    "src/modules/zeitbefund/repository.js:456"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:anwesen (st, grund)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (provenance praesenz)"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775)",
+   "bouton": "Präsenz (Auswahl) + Grund (Pflicht)",
+   "declencheur": "clic | événement: cloche zeitbefund_gemeldet",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:461",
+     "quoi": "zeitbefund_qualifiziert par ligne",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "zeitbefund.kastenDurchgefuehrt"
+   ],
+   "doutes": "Boucle de qualifizieren ; lignes futures et déjà qualifiées sautées et nommées (zeiterfassung.js:416).",
+   "id": "zeitbefund.kastenAlleAnwesend",
+   "titre_de": "Kasten: Alle anwesend",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:560",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:578",
+    "src/modules/zeitbefund/repository.js:425",
+    "src/modules/zeitbefund/repository.js:453"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:anwesen (lignes offen → anwesend)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:988)",
+   "bouton": "Alle anwesend",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:1277",
+     "quoi": "zeitbefund_qualifizierung_zurueck",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "doutes": "Pile de session seulement (12 derniers gestes) : la reprise d'une qualification d'une autre session n'a pas de bouton.",
+   "id": "zeitbefund.ruecknahmeQualifizierung",
+   "titre_de": "Qualifizierung zurücknehmen",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:694",
+    "src/modules/zeitbefund/repository.js:1253",
+    "src/modules/zeitbefund/repository.js:1270",
+    "src/modules/zeitbefund/repository.js:1272"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:anwesen (case retirée)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (quellen.praesenz retirée)"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "bouton": "Letzten Schritt zurücknehmen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/repository.js:535",
+     "quoi": "ist_abweichung → dispo:einsatzleiter (st offen)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/repository.js:549",
+     "quoi": "ist_nach_abrechnung → dispo:lohn (déjà décompté)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:523",
+     "quoi": "zeitbefund_ist_gesetzt",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/maLohnSicht.js:161",
+     "quoi": "ma_ist_lohn_korrigiert → ma:<maId> (clé zeitbefund:ma_lohn_glocke_1130 AUS)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/maLohnSicht.js:152",
+     "quoi": "retrait ma-ist-lohn:<case>",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/istAbweichungGlocke.js:45",
+     "quoi": "retrait ist-abweichung:<case> (clé AUS)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "zeitbefund.istFreigeben",
+    "zeitbefund.abrechnungSetzen"
+   ],
+   "doutes": "abgleichBeimSpeichern (abrechnung.js:374) pose « offen » si l'heure s'écarte du plan : c'est la porte qui décide qui doit trancher.",
+   "id": "zeitbefund.istSetzen",
+   "titre_de": "Ist-Zeit erfassen (Speichern)",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:372",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:378",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:380",
+    "src/modules/zeitbefund/repository.js:484",
+    "src/modules/zeitbefund/repository.js:515",
+    "src/modules/zeitbefund/repository.js:517"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ist (von, bis, pause, st offen/null, maId, geprueft si sonder.zeit_abrechnen)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (provenance ist)"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:1232",
+     "quoi": "zeitbefund_nach_plan",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "zeitbefund.istFreigeben"
+   ],
+   "doutes": "Les heures reprises partent SANS marque « ok » (pas de st) : elles restent à libérer.",
+   "id": "zeitbefund.kastenNachPlan",
+   "titre_de": "Kasten: Planzeiten übernehmen",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:604",
+    "src/modules/zeitbefund/repository.js:1175",
+    "src/modules/zeitbefund/repository.js:1207",
+    "src/modules/zeitbefund/repository.js:1215"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ist (cases libres seulement, heures du plan)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (quellen.ist kanal nach_plan + bornes)"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:993)",
+   "bouton": "Planzeiten übernehmen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163 ; confirmation explicite src/modules/zeitbefund/logic.js:279"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:1373",
+     "quoi": "zeitbefund_nach_plan_zurueck",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "doutes": "",
+   "id": "zeitbefund.ruecknahmeNachPlan",
+   "titre_de": "Planzeiten-Übernahme zurücknehmen",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:689",
+    "src/modules/zeitbefund/repository.js:1332",
+    "src/modules/zeitbefund/repository.js:1359",
+    "src/modules/zeitbefund/repository.js:1365"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ist (case retirée si bornes inchangées)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (quellen.ist retirée)"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "bouton": "Letzten Schritt zurücknehmen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:684",
+     "quoi": "zeitbefund_durchfuehrung",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "zeitbefund.istFreigeben"
+   ],
+   "doutes": "Les retombées (cloche MA kritisch, fiabilité, Fahrgemeinschaft, Krankmeldung) vivent dans durchfuehrung/repository.js, hors lot. Garde n°237 erwartet sous clé (repository.js:663).",
+   "id": "zeitbefund.durchfuehrungSetzen",
+   "titre_de": "Durchführung befunden (Zeile)",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:402",
+    "src/modules/zeitbefund/repository.js:649",
+    "src/modules/zeitbefund/repository.js:663",
+    "src/modules/zeitbefund/repository.js:676"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "durchfuehrungRepository.setzen (state:durchfuehrung)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (provenance durchfuehrung)"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775)",
+   "bouton": "Durchführung (Auswahl) / Grund wählen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163 ; porte déléguée domaine durchfuehrung (lnb refusé)"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:684",
+     "quoi": "zeitbefund_durchfuehrung par ligne",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "doutes": "",
+   "id": "zeitbefund.kastenDurchgefuehrt",
+   "titre_de": "Kasten durchgeführt",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:617",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:626",
+    "src/modules/zeitbefund/repository.js:649",
+    "src/modules/zeitbefund/repository.js:676"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "durchfuehrungRepository.setzen par ligne offen"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:998)",
+   "bouton": "Kasten durchgeführt",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:632",
+     "quoi": "zeitbefund_abwesenheit",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "zeitbefund.praesenzQualifizieren"
+   ],
+   "doutes": "La suite (compte d'Urlaub, Einsatzleitung, message MA) est abwesenheitWirkung (abwesenheit/wirkung.js, hors lot) appelée par l'écran l.656, pas par la porte : un autre appelant de la porte n'a pas de suite.",
+   "id": "zeitbefund.abwesenheitEintragen",
+   "titre_de": "Abwesenheit über einen Zeitraum eintragen",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:648",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:656",
+    "src/modules/zeitbefund/repository.js:575",
+    "src/modules/zeitbefund/repository.js:609",
+    "src/modules/zeitbefund/repository.js:614",
+    "src/modules/zeitbefund/repository.js:626"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:antraege (Antrag genehmigt, ou eingereicht pour un Urlaub sans droit urlaubkonto ; quelle buero)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (un Befund de jour par jour, provenance abwesenheit)"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1061)",
+   "bouton": "Abwesenheit über einen Zeitraum",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163 ; urlaubkonto src/lib/roles.js:1746 (urlaubOhneKonto src/modules/zeitbefund/repository.js:1510)"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:1320",
+     "quoi": "zeitbefund_abwesenheit_zurueck",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "doutes": "",
+   "id": "zeitbefund.ruecknahmeAbwesenheit",
+   "titre_de": "Abwesenheit zurücknehmen",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:698",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:702",
+    "src/modules/zeitbefund/repository.js:1292",
+    "src/modules/zeitbefund/repository.js:1305",
+    "src/modules/zeitbefund/repository.js:1308",
+    "src/modules/zeitbefund/repository.js:1314"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:antraege (Antrag quelle buero retiré, entfernen annoncé)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (quellen.abwesenheit retirée)"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "bouton": "Letzten Schritt zurücknehmen",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163"
+  },
+  {
+   "peutAussi": [
+    "teamleiter",
+    "lohn",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:737",
+     "quoi": "zeitbefund_korrigiert(_nach_abschluss)",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/repository.js:737",
+     "quoi": "aucune cloche aux GESEHEN_ROLLEN (chefin, teamleiter, master) qui doivent poser le gesehen",
+     "devrait": true
+    }
+   ],
+   "suivants": [
+    "zeitbefund.korrekturGesehen"
+   ],
+   "doutes": "",
+   "id": "zeitbefund.korrigieren",
+   "titre_de": "Korrektur eintragen (Kategorie + Text)",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:422",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:433",
+    "src/modules/zeitbefund/repository.js:701",
+    "src/modules/zeitbefund/repository.js:732"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (korrekturen, append-only)"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301)",
+   "bouton": "Korrektur",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1137 (SCHREIB_BEREICHE.zeitbefund : master, chefin, einsatzleiter, teamleiter, lohn, lnb) ; garde torWache(\"zeitbefund\") src/modules/zeitbefund/repository.js:1430 → src/lib/torwache.js:78 ; écran rechteDienst.darf src/modules/zeitbefund/components/Zeiterfassung.jsx:163 ; mois clos korrekturPruefen src/modules/zeitbefund/repository.js:726"
+  },
+  {
+   "peutAussi": [
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:523",
+     "quoi": "zeitbefund_ist_gesetzt",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/istAbweichungGlocke.js:45",
+     "quoi": "retrait ist-abweichung:<case> (clé zeitbefund:ist_abweichung_glocke_1121 AUS)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "zeitbefund.istSchritteNachholen",
+    "zeitbefund.abrechnungSetzen"
+   ],
+   "doutes": "Profil lohn parmi lohn/lnb (deux profils métier égaux) ; l'Einsatzleitung, qui reçoit la cloche Abweichung, ne peut pas libérer.",
+   "id": "zeitbefund.istFreigeben",
+   "titre_de": "Ist-Zeit freigeben",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:391",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:393",
+    "src/modules/zeitbefund/repository.js:484",
+    "src/modules/zeitbefund/repository.js:515"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:ist (st ok)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (provenance ist)"
+    }
+   ],
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
+   "bouton": "Freigeben",
+   "declencheur": "clic",
+   "profil": "lohn",
+   "droit": "src/modules/zeitbefund/abrechnung.js:261 (istFreigabeRolleFehler, sonder.ist_freigabe, standard lohn/chefin/master/lnb abrechnung.js:255) ; écran src/modules/zeitbefund/components/Zeiterfassung.jsx:185"
+  },
+  {
+   "peutAussi": [],
+   "signaux": [],
+   "suivants": [],
+   "doutes": "Automatique mais sous deux clés lohn AUS ; seul le kanal lohn (vue Lohn) le déclenche ; jamais d'écrasement d'un état humain.",
+   "id": "zeitbefund.istSchritteNachholen",
+   "titre_de": "Bestätigung und Durchführung durch Istzeit nachholen",
+   "appels": [
+    "src/modules/zeitbefund/repository.js:557",
+    "src/modules/zeitbefund/istSchritte.js:53",
+    "src/modules/zeitbefund/istSchritte.js:64"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "istzeitBestaetigungRepository.antwortDurchIstzeit (state:conf2, bestaetigt) — sous lohn:ist_schritte_schreiben_1117 seul"
+    },
+    {
+     "art": "repository",
+     "cible": "durchfuehrungRepository.setzen (durchgefuehrt, notiz « durch Lohnbuchhaltung (Istzeit) »)"
+    }
+   ],
+   "ecran": "aucun (suite de istSetzen, kanal lohn)",
+   "bouton": null,
+   "declencheur": "geste:zeitbefund.istFreigeben",
+   "profil": "lohn",
+   "droit": "src/modules/zeitbefund/istSchritte.js:23 (rôle de session lohn) ; clés src/modules/zeitbefund/istSchritte.js:18 et src/modules/zeitbefund/istDurchfuehrung.js:15"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/repository.js:940",
+     "quoi": "zeitbefund_abgerechnet → dispo:chefin, dispo:teamleiter, dispo:master",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:923",
+     "quoi": "zeitbefund_abgerechnet",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/maLohnSicht.js:161",
+     "quoi": "ma_zeit_abgerechnet → ma:<maId> (clé AUS)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "zeitbefund.korrekturGesehen"
+   ],
+   "doutes": "Paie : mindestGrundPruefen (lohn/mindestGrund.js) non lu.",
+   "id": "zeitbefund.abrechnungSetzen",
+   "titre_de": "Stunden abrechnen (Lohn-Manager)",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:463",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:465",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:1469",
+    "src/modules/zeitbefund/repository.js:834",
+    "src/modules/zeitbefund/repository.js:918"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (korrekturen : entrée art abrechnung, minutes, écart, version)"
+    }
+   ],
+   "ecran": "Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1665)",
+   "bouton": "Stunden abrechnen / Neu abrechnen → Abrechnen",
+   "declencheur": "clic",
+   "profil": "lohn",
+   "droit": "src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen, standard lohn/chefin/master) ; écran src/modules/zeitbefund/components/Zeiterfassung.jsx:170"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:993",
+     "quoi": "zeitbefund_abrechnung_zurueck",
+     "devrait": false
+    },
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/repository.js:993",
+     "quoi": "aucune cloche aux trois regards ni au MA alors que le décompte qu'ils ont vu disparaît",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "doutes": "",
+   "id": "zeitbefund.abrechnungZuruecknehmen",
+   "titre_de": "Abrechnung zurücknehmen",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:487",
+    "src/modules/zeitbefund/repository.js:961",
+    "src/modules/zeitbefund/repository.js:981"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (entrée marquée zurueckgenommen)"
+    }
+   ],
+   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)",
+   "bouton": "Zurücknehmen",
+   "declencheur": "clic",
+   "profil": "lohn",
+   "droit": "src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:798",
+     "quoi": "zeitbefund_korrektur_gesehen",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "doutes": "Le bouton n'existe que sur un décompte (Zeiterfassung.jsx:497) : une correction ordinaire (korrigieren) n'a aucun bouton « gesehen » à l'écran.",
+   "id": "zeitbefund.korrekturGesehen",
+   "titre_de": "Abweichende Abrechnung als gesehen markieren",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:496",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:504",
+    "src/modules/zeitbefund/repository.js:765",
+    "src/modules/zeitbefund/repository.js:781"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (gesehen + gesehenVon[rolle])"
+    }
+   ],
+   "ecran": "Zeiterfassung › Abrechnung › drei Blicke (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)",
+   "bouton": "Gesehen",
+   "declencheur": "clic | événement: cloche zeitbefund_abgerechnet",
+   "profil": "teamleiter",
+   "droit": "src/modules/zeitbefund/logic.js:259 (gesehenFehler, sonder.korrektur_gesehen, GESEHEN_ROLLEN chefin/teamleiter/master logic.js:234)"
+  },
+  {
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitbefund/repository.js:1147",
+     "quoi": "zeitbefund_nachtrag → trois regards",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/repository.js:1130",
+     "quoi": "zeitbefund_nachtrag",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "zeitbefund.korrekturGesehen"
+   ],
+   "doutes": "",
+   "id": "zeitbefund.abrechnungNachtragen",
+   "titre_de": "Nachtrag nach Monatsabschluss eintragen",
+   "appels": [
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:452",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:454",
+    "src/modules/zeitbefund/repository.js:1029",
+    "src/modules/zeitbefund/repository.js:1125"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (entrée abrechnung avec nachtrag {grund, von, ts, monat})"
+    }
+   ],
+   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)",
+   "bouton": "Nachtrag → Nachtrag eintragen",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "src/modules/zeitbefund/abrechnung.js:146 (nachtragRolleFehler, sonder.zeit_nachtrag, NACHTRAG_ROLLEN chefin abrechnung.js:136)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "doutes": "Clé zeit:ist_person_zuordnen (AN dans la carte de prod 05.12). Journal côté serveur seulement.",
+   "id": "zeitbefund.stundenZuordnen",
+   "titre_de": "Stunden ohne Person zuordnen",
+   "appels": [
+    "src/modules/zeitbefund/components/IstOhnePerson.jsx:56",
+    "src/modules/zeitbefund/istOhnePerson.js:83",
+    "src/modules/zeitbefund/istOhnePerson.js:102"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "ist_person_zuordnen (state:ist : maId + marque zugeordnet, event_log ist_person_zugeordnet)"
+    }
+   ],
+   "ecran": "Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:833)",
+   "bouton": "Zuordnen",
+   "declencheur": "clic",
+   "profil": "lohn",
+   "droit": "src/modules/zeitbefund/istOhnePerson.js:42 (sonder.ist_person_zuordnen, groupe Lohn) ; serveur supabase/migrations/20261113433120_d6_ist_person_zuordnen.sql:18"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/zeitbefund/namenUmhaengen.js:59",
+     "quoi": "zeitbefunde_umbenannt",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "doutes": "Profil chefin = intersection du droit zeitbefund et de l'écran Stammdaten (verwaltung) : un profil verwaltung qui renomme en démo est refusé par la garde zeitbefund, sans bruit (.catch console.warn App.jsx:3050).",
+   "id": "zeitbefund.namenUmhaengen",
+   "titre_de": "Zeitbefunde nach Umbenennung umhängen",
+   "appels": [
+    "src/modules/zeitbefund/namenUmhaengen.js:52",
+    "src/modules/zeitbefund/namenUmhaengen.js:58"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:zeitbefunde (copie sous la clé du nouveau nom)"
+    }
+   ],
+   "ecran": "Stammdaten › Mitarbeiter › Name ändern (cascade src/legacy/App.jsx:3050, repli démo/hors ligne)",
+   "bouton": null,
+   "declencheur": "geste: renommage d'un Mitarbeiter (mitarbeiterUmbenennen)",
+   "profil": "chefin",
+   "droit": "torWache(\"zeitbefund\") src/modules/zeitbefund/namenUmhaengen.js:69 → src/lib/roles.js:1137 ; le renommage lui-même est verwaltung (schreiben.verwaltung, serveur mitarbeiter_umbenennen)"
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D4.zeitbefund.sakraMeldung",
+   "titre_de": "Sakra meldet Präsenz und Ist-Zeit seines Teams",
+   "schritte": [
+    {
+     "geste": "zeitbefund.praesenzMelden",
+     "profil": "mitarbeiter",
+     "ecran": "MaPlan › Zeiterfassung sicht sakra (src/modules/ma/MaPlan.jsx:380)",
+     "frist": "jour même seulement (src/modules/zeitbefund/zeiterfassung.js:99, logic.js:192)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "check-in du téléphone (état fahrt vorort/feierabend dans state:anwesen, src/modules/zeitbefund/adapter.js:110) et équipe du Sakra (src/modules/zeitbefund/zeiterfassung.js:211)",
+      "schwelle": "membre de l'équipe avec check-in « vorort » le jour de la Schicht → anwesend ; sans check-in à la fin de la Schicht (maStundenZeitraum.js:34) → abwesend signalé sans motif",
+      "sichtbar": "cloche zeitbefund_gemeldet src/modules/zeitbefund/repository.js:405 et Verlauf zeitbefund_gemeldet repository.js:393",
+      "zurueck": "qualifizierungZuruecknehmen src/modules/zeitbefund/repository.js:1253 (Leitung) ou nouvelle Meldung"
+     },
+     "stufen": {
+      "1": "rappeler au Sakra les membres sans présence à la fin de la Schicht",
+      "2": "proposer anwesend pour chaque check-in vorort",
+      "3": "poser la Meldung après le Ja du Sakra",
+      "4": "poser seul anwesend pour un check-in vorort ; absent signalé si aucun check-in, opposition par le Sakra jusqu'à minuit",
+      "5": "apprendre la fiabilité check-in ↔ présence par personne (Verlauf zeitbefund_gemeldet vs qualifiziert)"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "zeitbefund.istSakraMelden",
+     "profil": "mitarbeiter",
+     "ecran": "MaPlan › Zeiterfassung sicht sakra (src/modules/ma/MaPlan.jsx:380)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "heures de check-in/check-out et plan de la case (src/modules/zeitbefund/adapter.js:216)",
+      "schwelle": "écart ≤ stammdaten.istToleranz (src/modules/zeitbefund/maIstHinweis.js:57) → proposer l'heure ; au-delà → case « offen » (src/modules/zeitbefund/abrechnung.js:384)",
+      "sichtbar": "Verlauf zeitbefund_ist_gesetzt src/modules/zeitbefund/repository.js:523 ; marque « korrigiert » côté bureau",
+      "zurueck": "réécriture par le bureau istSetzen src/modules/zeitbefund/repository.js:484 ; fehlt pour le Sakra lui-même une fois la case geprüft"
+     },
+     "stufen": {
+      "1": "dire au Sakra quelles heures manquent",
+      "2": "pré-remplir von/bis depuis le check-in",
+      "3": "enregistrer après Ja",
+      "4": "enregistrer seul dans la tolérance, case « offen » sinon",
+      "5": "apprendre l'écart habituel check-in/Ist par chantier"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.zeitbefund.praesenzQualifizieren",
+    "D4.zeitbefund.istErfassung"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "frist",
+    "quoi": "jour de la Schicht, sur la fiche du Sakra (vue nurHeute)",
+    "ou": "src/modules/zeitbefund/zeiterfassung.js:99"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "un déclencheur fin de Schicht (schichtEnde, src/modules/zeitbefund/maStundenZeitraum.js:34) qui ouvre la Meldung au Sakra ou au jumeau"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "zeitbefund_gemeldet",
+     "ou": "src/modules/zeitbefund/repository.js:405",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_gemeldet",
+     "ou": "src/modules/zeitbefund/repository.js:393",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "ist_abweichung (Ist offen du Sakra)",
+     "ou": "src/modules/zeitbefund/repository.js:533",
+     "soll": true
+    }
+   ],
+   "endSignal": "state:anwesen écrit (src/modules/zeitbefund/repository.js:384) ; Ist du Sakra rangé sous meldung (repository.js:503)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 8377d17567, 459064cc60)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+    ],
+    "granularite": "schritt"
+   },
+   "kette": "propre (domaine terrain) ; la cloche zeitbefund_gemeldet est le seul fil vers l'Einsatzleitung, rien ne le démarre : aucun niveau n'est lu dans src/modules/zeitbefund ; la suite part d'une cloche ou d'un humain",
+   "schutz": [
+    {
+     "ou": "src/modules/zeitbefund/maRecht.js:77",
+     "plafond": "garde-fou : sa case ou sa Schicht Sakra, jamais une case geprüft",
+     "quoi": "maZeitFehler"
+    },
+    {
+     "ou": "src/modules/zeitbefund/logic.js:187",
+     "plafond": "garde-fou : propre équipe, jour même, sans motif",
+     "quoi": "sakraFehler"
+    }
+   ],
+   "trous": [
+    "Une Ist « offen » saisie par le Sakra ne sonne pas : repository.js:533 exclut ma ; brancher la cloche ist_abweichung pour la vue sakra",
+    "Une Meldung « anwesend » ne déclenche rien ; seule abwesend sonne (repository.js:403)",
+    "Rien ne rappelle au Sakra de pointer : brancher un rappel fin de Schicht"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.zeitbefund.praesenzQualifizieren",
+   "titre_de": "Einsatzleitung qualifiziert die Präsenz",
+   "schritte": [
+    {
+     "geste": "zeitbefund.praesenzQualifizieren",
+     "profil": "einsatzleiter",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1234)",
+     "teile": [
+      [
+       "zeitbefund.kastenAlleAnwesend"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:444), Durchführung",
+      "schwelle": "absence signalée couverte par un Antrag genehmigt → abwesend avec le type de l'Antrag comme motif ; Meldung anwesend du Sakra → confirmer ; sinon laisser à l'humain",
+      "sichtbar": "Verlauf zeitbefund_qualifiziert src/modules/zeitbefund/repository.js:461 ; retrait de la cloche qualifiziertGlocke.js:45",
+      "zurueck": "qualifizierungZuruecknehmen src/modules/zeitbefund/repository.js:1253"
+     },
+     "stufen": {
+      "1": "cloche « Anwesenheit gemeldet — bitte qualifizieren » à l'Einsatzleitung",
+      "2": "proposer le motif tiré de l'Antrag en vigueur",
+      "3": "qualifier après Ja",
+      "4": "qualifier seul les cas couverts par un Antrag genehmigt, opposition 24 h",
+      "5": "apprendre les motifs habituels par personne/chantier"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zeitbefund/repository.js:405 (cloche émise par melden)",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "zeitbefund.ruecknahmeQualifizierung",
+     "profil": "einsatzleiter",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "Verlauf zeitbefund_qualifiziert et Antrag retiré (src/modules/zeitbefund/repository.js:1301)",
+      "schwelle": "qualification abwesend dont l'Antrag source a été repris → rouvrir la case",
+      "sichtbar": "Verlauf zeitbefund_qualifizierung_zurueck src/modules/zeitbefund/repository.js:1277",
+      "zurueck": "nouvelle qualification src/modules/zeitbefund/repository.js:425"
+     },
+     "stufen": {
+      "1": "signaler la qualification devenue sans fondement",
+      "2": "proposer la reprise",
+      "3": "reprendre après Ja",
+      "4": "reprendre seul avec motif automatique",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.zeitbefund.durchfuehrungBefund"
+   ],
+   "weiter_extern": [
+    "clôture du mois : wasFehlt réclame présence et motif (src/modules/zeitbefund/logic.js:347), Monat abschließen par l'hôte"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche zeitbefund_gemeldet (Meldung abwesend du Sakra)",
+    "ou": "src/modules/zeitbefund/repository.js:405"
+   },
+   "erkennung": {
+    "heute": "src/modules/zeitbefund/repository.js:403",
+    "brancher": "le jumeau doit s'abonner à zeitbefund_gemeldet et aux cases offen d'une Schicht passée (wasFehlt logic.js:350), pas seulement l'humain"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_qualifiziert",
+     "ou": "src/modules/zeitbefund/repository.js:461",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "retrait zeitbefund:<id>",
+     "ou": "src/modules/zeitbefund/qualifiziertGlocke.js:45",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "au MA qualifié abwesend",
+     "ou": "src/modules/zeitbefund/repository.js:468",
+     "soll": true
+    }
+   ],
+   "endSignal": "state:anwesen qualifié (src/modules/zeitbefund/repository.js:453), lu par la clôture et la paie via leser.js:164",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 5974196179, 4a5270ac1f)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+    ],
+    "granularite": "schritt"
+   },
+   "kette": "rien ne le démarre : aucun niveau n'est lu dans src/modules/zeitbefund ; la suite part d'une cloche ou d'un humain",
+   "schutz": [
+    {
+     "ou": "src/modules/zeitbefund/logic.js:152",
+     "plafond": "garde-fou : motif obligatoire pour abwesend",
+     "quoi": "praesenzGrundFehler"
+    },
+    {
+     "ou": "src/modules/zeitbefund/repository.js:153",
+     "plafond": "garde-fou : mois clos (§5.2)",
+     "quoi": "abschlussKontext"
+    }
+   ],
+   "trous": [
+    "Le MA qualifié absent n'est pas prévenu (aucune cloche ma:<id> dans qualifizieren)",
+    "Les cases jamais signalées restent « offen » sans détection jusqu'à la clôture"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.zeitbefund.istErfassung",
+   "titre_de": "Ist-Zeiten erfassen (Zeile oder Kasten nach Plan)",
+   "schritte": [
+    {
+     "geste": "zeitbefund.istSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1184)",
+     "teile": [
+      [
+       "zeitbefund.kastenNachPlan"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "plan de la case (src/modules/zeitbefund/adapter.js:216), Meldung du Sakra (repository.js:503), check-in",
+      "schwelle": "Meldung ou check-in = plan, ou écart ≤ istToleranz → reprendre (canal nach_plan, src/modules/zeitbefund/repository.js:1226) ; au-delà → case offen + cloche ist_abweichung",
+      "sichtbar": "Verlauf zeitbefund_ist_gesetzt/zeitbefund_nach_plan (src/modules/zeitbefund/repository.js:1232), cloche ist_abweichung repository.js:535",
+      "zurueck": "kastenNachPlanZuruecknehmen src/modules/zeitbefund/repository.js:1332"
+     },
+     "stufen": {
+      "1": "cloche Abweichung Ist/Soll à l'Einsatzleitung",
+      "2": "proposer les heures du plan pour les cases sans Ist",
+      "3": "reprendre le plan après Ja (Kasten)",
+      "4": "reprendre seul les cases concordantes à J+1, opposition par reprise",
+      "5": "apprendre les écarts typiques par chantier"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zeitbefund/repository.js:535 (cloche ist_abweichung)",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "zeitbefund.ruecknahmeNachPlan",
+     "profil": "einsatzleiter",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "quellen.ist kanal nach_plan et bornes (src/modules/zeitbefund/repository.js:1343)",
+      "schwelle": "heure posée nach Plan contredite par une Meldung ultérieure",
+      "sichtbar": "Verlauf zeitbefund_nach_plan_zurueck src/modules/zeitbefund/repository.js:1373",
+      "zurueck": "re-reprise src/modules/zeitbefund/repository.js:1175"
+     },
+     "stufen": {
+      "1": "signaler la contradiction",
+      "2": "proposer la reprise",
+      "3": "reprendre après Ja",
+      "4": "reprendre seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.zeitbefund.istFreigabe"
+   ],
+   "weiter_extern": [
+    "Lohn : cloche ist_nach_abrechnung à dispo:lohn quand la case est déjà décomptée (src/modules/zeitbefund/repository.js:549)"
+   ],
+   "ereignis": {
+    "art": "frist",
+    "quoi": "fin de la Schicht (schichtEnde)",
+    "ou": "src/modules/zeitbefund/maStundenZeitraum.js:34"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "cron fin de Schicht + J+1 : cases sans Ist avec plan (kastenNachPlanAuftrag src/modules/zeitbefund/zeiterfassung.js:433)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "ist_abweichung",
+     "ou": "src/modules/zeitbefund/repository.js:535",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "ist_nach_abrechnung",
+     "ou": "src/modules/zeitbefund/repository.js:549",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_ist_gesetzt",
+     "ou": "src/modules/zeitbefund/repository.js:523",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_nach_plan",
+     "ou": "src/modules/zeitbefund/repository.js:1232",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:ist écrit (src/modules/zeitbefund/repository.js:515), st offen si écart",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 459064cc60, b7111c5855, e2b6d28914)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+    ],
+    "granularite": "schritt"
+   },
+   "kette": "rien ne le démarre : aucun niveau n'est lu dans src/modules/zeitbefund ; la suite part d'une cloche ou d'un humain",
+   "schutz": [
+    {
+     "ou": "src/modules/zeitbefund/repository.js:1496",
+     "plafond": "garde-fou : 0 h, jour futur, > 14 h sans confirmation",
+     "quoi": "istPlausibelPruefen"
+    },
+    {
+     "ou": "src/modules/zeitbefund/logic.js:279",
+     "plafond": "garde-fou : nach Plan seulement confirmé",
+     "quoi": "nachPlanFehler"
+    }
+   ],
+   "trous": [
+    "La cloche ist_abweichung va à dispo:einsatzleiter (repository.js:536) qui n'a pas sonder.ist_freigabe (abrechnung.js:255) : la suite (Freigeben, lohn/lnb) n'est prévenue par rien ; brancher une cloche dispo:lohn ou donner la décision à l'Einsatzleitung",
+    "Les heures reprises nach Plan partent sans marque ok : rien ne déclenche leur libération"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.zeitbefund.durchfuehrungBefund",
+   "titre_de": "Durchführung befunden (Zeile oder Kasten)",
+   "schritte": [
+    {
+     "geste": "zeitbefund.durchfuehrungSetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1281)",
+     "teile": [
+      [
+       "zeitbefund.kastenDurchgefuehrt"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "présence anwesend et Ist (src/modules/zeitbefund/leser.js:154, :164), Bestätigung (src/modules/zeitbefund/istDurchfuehrung.js:25)",
+      "schwelle": "anwesend + Ist dans la tolérance + Schicht bestaetigt → durchgefuehrt ; jamais un jour futur (src/modules/zeitbefund/logic.js:439)",
+      "sichtbar": "Verlauf zeitbefund_durchfuehrung src/modules/zeitbefund/repository.js:684 et cloche MA de durchfuehrungRepository",
+      "zurueck": "fehlt (la Durchführung n'a pas de retour dans Z1, Zeiterfassung.jsx:670)"
+     },
+     "stufen": {
+      "1": "signaler les Schichten passées sans constat",
+      "2": "proposer « durchgeführt » pour les lignes concordantes",
+      "3": "constater après Ja (Kasten)",
+      "4": "constater seul les lignes concordantes",
+      "5": "apprendre les motifs d'Ausfall"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "src/modules/zeitbefund/istSchritte.js:64 (seulement après une Freigabe du kanal lohn, sous lohn:ist_schritte_schreiben_1117/ist_durchfuehrung_schreiben_1118, sans niveau)",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.zeitbefund.istFreigabe"
+   ],
+   "weiter_extern": [
+    "durchfuehrungRepository.setzen : cloche kritisch au MA, fiabilité, Fahrgemeinschaft, Krankmeldung (src/modules/durchfuehrung/repository.js, hors lot)",
+    "paie : « Lohn erst nach Durchführung » (wirkungFuer leser.js:208)"
+   ],
+   "ereignis": {
+    "art": "frist",
+    "quoi": "Schicht passée encore « offen » au constat",
+    "ou": "src/modules/zeitbefund/logic.js:356"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "détecter les Schichten passées sans Durchführung (wasFehlt « durchfuehrung ») et lancer le constat"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_durchfuehrung",
+     "ou": "src/modules/zeitbefund/repository.js:684",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:durchfuehrung écrit par durchfuehrungRepository.setzen (appelé src/modules/zeitbefund/repository.js:663)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 7e1c2c2aad)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+    ],
+    "granularite": "schritt"
+   },
+   "kette": "rien ne le démarre : aucun niveau n'est lu dans src/modules/zeitbefund ; la suite part d'une cloche ou d'un humain",
+   "schutz": [
+    {
+     "ou": "src/modules/zeitbefund/durchfuehrungErwartet.js:27",
+     "plafond": "garde-fou : pas de constat sans le stand vu (clé AUS)",
+     "quoi": "durchfuehrungErwartetFehler"
+    }
+   ],
+   "trous": [
+    "Pas de chemin de retour pour un constat posé par erreur depuis la Zeiterfassung"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.zeitbefund.abwesenheitZeitraum",
+   "titre_de": "Abwesenheit über einen Zeitraum eintragen",
+   "schritte": [
+    {
+     "geste": "zeitbefund.abwesenheitEintragen",
+     "profil": "einsatzleiter",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1061)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:724), Anträge existants (src/modules/zeitbefund/repository.js:613)",
+      "schwelle": "MA identifié, période lisible, aucun chevauchement → krank genehmigt ; Urlaub → eingereicht si le profil n'a pas urlaubkonto (repository.js:1510)",
+      "sichtbar": "Verlauf zeitbefund_abwesenheit src/modules/zeitbefund/repository.js:632 et abwesenheitWirkung (Zeiterfassung.jsx:656)",
+      "zurueck": "abwesenheitZuruecknehmen src/modules/zeitbefund/repository.js:1292"
+     },
+     "stufen": {
+      "1": "signaler une Krankmeldung non inscrite",
+      "2": "pré-remplir « Name; Art; von; bis »",
+      "3": "inscrire après Ja",
+      "4": "inscrire seul une Krankmeldung identifiée, opposition par reprise",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "zeitbefund.ruecknahmeAbwesenheit",
+     "profil": "einsatzleiter",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "Antrag quelle buero (src/modules/zeitbefund/repository.js:1301)",
+      "schwelle": "absence posée en double d'un Antrag du circuit d'approbation → reprendre celle du bureau",
+      "sichtbar": "Verlauf zeitbefund_abwesenheit_zurueck src/modules/zeitbefund/repository.js:1320",
+      "zurueck": "nouvelle inscription src/modules/zeitbefund/repository.js:575"
+     },
+     "stufen": {
+      "1": "signaler le doublon",
+      "2": "proposer la reprise",
+      "3": "reprendre après Ja",
+      "4": "reprendre seul",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.zeitbefund.praesenzQualifizieren"
+   ],
+   "weiter_extern": [
+    "abwesenheitWirkung (src/modules/abwesenheit/wirkung.js) : compte d'Urlaub, Einsatzleitung, message au MA",
+    "Urlaub « eingereicht » : genehmigt par la Lohnbuchhaltung/Verwaltung (circuit des Anträge, hors lot)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "appel ou Krankmeldung d'un MA reçue au bureau",
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:630"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "brancher l'événement Krankmeldung du MA (modules zeitMeldung/antraege) sur cette inscription"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_abwesenheit",
+     "ou": "src/modules/zeitbefund/repository.js:632",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "à l'Einsatzleitung (Schichten touchées) depuis la porte",
+     "ou": "src/modules/zeitbefund/repository.js:637",
+     "soll": true
+    }
+   ],
+   "endSignal": "state:antraege porte l'Antrag (src/modules/zeitbefund/repository.js:614)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue d1574c53a8)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+    ],
+    "granularite": "schritt"
+   },
+   "kette": "rien ne le démarre : aucun niveau n'est lu dans src/modules/zeitbefund ; la suite part d'une cloche ou d'un humain",
+   "schutz": [
+    {
+     "ou": "src/modules/zeitbefund/repository.js:206",
+     "plafond": "garde-fou : mois clos sur toute la période",
+     "quoi": "abschlussWacheZeitraum"
+    }
+   ],
+   "trous": [
+    "La suite (abwesenheitWirkung) est appelée par l'écran, pas par la porte : un autre appelant n'a ni compte ni avis"
+   ],
+   "alt": [
+    "abwesenheit_ersatz"
+   ]
+  },
+  {
+   "id": "D4.zeitbefund.korrektur",
+   "titre_de": "Korrektur mit Kategorie und Text",
+   "schritte": [
+    {
+     "geste": "zeitbefund.korrigieren",
+     "profil": "einsatzleiter",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "réponse d'une Klärung sur la case (src/modules/zeitbefund/zeiterfassung.js:155), Ist saisie après décompte (src/modules/zeitbefund/abrechnung.js:569)",
+      "schwelle": "Ist corrigée après décompte → correction « nachgemeldet » avec le texte de la Klärung",
+      "sichtbar": "Verlauf zeitbefund_korrigiert src/modules/zeitbefund/repository.js:737",
+      "zurueck": "fehlt (append-only, aucune porte de retrait)"
+     },
+     "stufen": {
+      "1": "signaler la case à expliquer",
+      "2": "proposer catégorie + texte",
+      "3": "inscrire après Ja",
+      "4": "inscrire seul la note dérivée de la Klärung",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.zeitbefund.blick"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "écart à expliquer sur une case",
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:422"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "cases avec Klärung répondue ou Ist modifiée après décompte"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_korrigiert",
+     "ou": "src/modules/zeitbefund/repository.js:737",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "aux GESEHEN_ROLLEN",
+     "ou": "src/modules/zeitbefund/repository.js:737",
+     "soll": true
+    }
+   ],
+   "endSignal": null,
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 5c8e52b910)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+    ],
+    "granularite": "schritt"
+   },
+   "kette": "rien ne le démarre : aucun niveau n'est lu dans src/modules/zeitbefund ; la suite part d'une cloche ou d'un humain",
+   "schutz": [],
+   "trous": [
+    "Suite déclenchée par rien : korrigieren n'émet aucune cloche et l'écran n'a pas de bouton « gesehen » pour une correction ordinaire (Zeiterfassung.jsx:497) ; brancher une cloche aux trois regards et le bouton"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.zeitbefund.istFreigabe",
+   "titre_de": "Ist-Zeit freigeben und fehlende Schritte nachholen",
+   "schritte": [
+    {
+     "geste": "zeitbefund.istFreigeben",
+     "profil": "lohn",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "zeitbefundAbgleich : Ist = plan et présence, check-in, LN (src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:119)",
+      "schwelle": "Ist concordante avec plan et présence → libérer ; écart → laisser à l'humain",
+      "sichtbar": "proposition « gesammelt freigeben » PlanIstAbgleich.jsx:128 ; Verlauf zeitbefund_ist_gesetzt src/modules/zeitbefund/repository.js:523",
+      "zurueck": "fehlt (la marque ok ne tombe que si les heures changent, src/modules/zeitbefund/abrechnung.js:381)"
+     },
+     "stufen": {
+      "1": "montrer les écarts Plan/Ist",
+      "2": "proposer « N Ist-Zeiten stimmen — gesammelt freigeben »",
+      "3": "libérer après Ja, ligne par ligne par istFreigeben",
+      "4": "libérer seul les lignes concordantes à J+1",
+      "5": "apprendre quelles concordances l'humain refuse"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:122 (sous zwilling:modul_verhalten_1213, sans niveau)",
+      "2": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:128 (proposition, sans niveau)",
+      "3": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133 (exécute après Ja)",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "zeitbefund.istSchritteNachholen",
+     "profil": "lohn",
+     "ecran": "aucun (suite de la porte istSetzen)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/zeitbefund/repository.js:557 → src/modules/zeitbefund/istSchritte.js:36 (sous lohn:ist_schritte_schreiben_1117 / lohn:ist_durchfuehrung_schreiben_1118)",
+     "stufen": {
+      "1": "dire à la masque ce qui n'a pas été fait (istDurchfuehrungHinweis)",
+      "2": "proposer la Bestätigung manquante au Disponent",
+      "3": "poser après Ja",
+      "4": "poser seul Bestätigung/Durchführung restées offen",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zeitbefund/istDurchfuehrung.js:44",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "src/modules/zeitbefund/istSchritte.js:64 (clé lohn, pas de niveau)",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.zeitbefund.lohnAbrechnung"
+   ],
+   "weiter_extern": [
+    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:671)",
+    "Bestätigung et Durchführung rattrapées (bestaetigung/istzeitTor.js, durchfuehrung/repository.js)"
+   ],
+   "ereignis": {
+    "art": "db",
+    "quoi": "state:ist case avec heures, st ≠ ok",
+    "ou": "src/modules/zeitbefund/zeiterfassung.js:671"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:119",
+    "brancher": "partiel (écran seulement, clé AUS) : une détection serveur des Ist non libérées après la Schicht"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_ist_gesetzt",
+     "ou": "src/modules/zeitbefund/repository.js:523",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "aux libérateurs (dispo:lohn/lnb) quand une Ist reste offen",
+     "ou": "src/modules/zeitbefund/repository.js:536",
+     "soll": true
+    }
+   ],
+   "endSignal": "state:ist st ok (src/modules/zeitbefund/repository.js:515) — fait tomber « geplant » au LNW",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue 5bae7798e1)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)",
+     "clé zwilling:modul_verhalten_1213 (src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:108)"
+    ],
+    "granularite": "schritt"
+   },
+   "kette": "la Durchführung/Bestätigung héritent de la Freigabe par clé lohn, sans niveau ; rien ne le démarre : aucun niveau n'est lu dans src/modules/zeitbefund ; la suite part d'une cloche ou d'un humain",
+   "schutz": [
+    {
+     "ou": "src/modules/zeitbefund/abrechnung.js:261",
+     "plafond": "garde-fou : sonder.ist_freigabe",
+     "quoi": "istFreigabeRolleFehler"
+    },
+    {
+     "ou": "src/modules/zeitbefund/istSchritte.js:61",
+     "plafond": "garde-fou : jamais d'écrasement d'un état posé à la main",
+     "quoi": "seul « offen » est rattrapé"
+    }
+   ],
+   "trous": [
+    "Rien ne prévient les profils qui libèrent : la cloche Abweichung va à l'Einsatzleitung"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.zeitbefund.lohnAbrechnung",
+   "titre_de": "Stunden abrechnen (Lohn-Manager)",
+   "schritte": [
+    {
+     "auto": "Lohn — à disséquer après décision de la Chefin",
+     "geste": "zeitbefund.abrechnungSetzen",
+     "profil": "lohn",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1656)"
+    },
+    {
+     "auto": "Lohn — à disséquer après décision de la Chefin",
+     "geste": "zeitbefund.abrechnungZuruecknehmen",
+     "profil": "lohn",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)"
+    }
+   ],
+   "weiter": [
+    "D4.zeitbefund.blick",
+    "D4.zeitbefund.nachtrag"
+   ],
+   "weiter_extern": [
+    "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:776) fait commander le décompte",
+    "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:161)"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung",
+    "ou": "src/modules/zeitbefund/abrechnung.js:728"
+   },
+   "erkennung": {
+    "heute": "src/modules/zeitbefund/abrechnung.js:728",
+    "brancher": "paie : à disséquer après décision de la Chefin"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "zeitbefund_abgerechnet",
+     "ou": "src/modules/zeitbefund/repository.js:940",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_abgerechnet",
+     "ou": "src/modules/zeitbefund/repository.js:923",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "retrait/annonce aux trois regards à la reprise",
+     "ou": "src/modules/zeitbefund/repository.js:993",
+     "soll": true
+    }
+   ],
+   "endSignal": "entrée art abrechnung dans state:zeitbefunde (src/modules/zeitbefund/repository.js:918)",
+   "domaene": "lohn",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:111 (plafond lohn 1)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:113 (plafond 2, ancres lohn_ist_abweichung / lohn_abrechnung_ungesehen)"
+    ],
+    "granularite": "schritt"
+   },
+   "kette": "rien ne le démarre (paie humaine par décision)",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:111",
+     "plafond": "paie 1",
+     "quoi": "zwilling_autonomie_grenze modul lohn"
+    },
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:113",
+     "plafond": "ancres de paie 2",
+     "quoi": "lohn_ist_abweichung, lohn_abrechnung_ungesehen"
+    },
+    {
+     "ou": "src/modules/zeitbefund/repository.js:857",
+     "plafond": "garde-fou : mois clos strict",
+     "quoi": "ABRECHNUNG_NACH_ABSCHLUSS"
+    }
+   ],
+   "trous": [
+    "La reprise d'un décompte ne prévient ni les trois regards ni le MA"
+   ],
+   "alt": [
+    "monatsabschluss_lohn"
+   ]
+  },
+  {
+   "id": "D4.zeitbefund.blick",
+   "titre_de": "Abweichende Abrechnung als gesehen markieren",
+   "schritte": [
+    {
+     "auto": "Lohn — à disséquer après décision de la Chefin",
+     "geste": "zeitbefund.korrekturGesehen",
+     "profil": "teamleiter",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)"
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:779), non bloquante"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche zeitbefund_abgerechnet / zeitbefund_nachtrag",
+    "ou": "src/modules/zeitbefund/repository.js:940"
+   },
+   "erkennung": {
+    "heute": "src/modules/zeitbefund/abrechnung.js:691",
+    "brancher": "paie : à disséquer après décision de la Chefin"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_korrektur_gesehen",
+     "ou": "src/modules/zeitbefund/repository.js:798",
+     "soll": false
+    }
+   ],
+   "endSignal": "gesehenVon complet (blickStand vollstaendig, src/modules/zeitbefund/abrechnung.js:597)",
+   "domaene": "lohn",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:113 (ancre lohn_abrechnung_ungesehen, plafond 2)"
+    ],
+    "granularite": "schritt"
+   },
+   "kette": "rien ne le démarre (regard humain)",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:113",
+     "plafond": "ancres de paie 2",
+     "quoi": "lohn_abrechnung_ungesehen"
+    }
+   ],
+   "trous": [
+    "Les corrections ordinaires (korrigieren) n'ont pas de « gesehen » à l'écran"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.zeitbefund.nachtrag",
+   "titre_de": "Nachtrag nach Monatsabschluss",
+   "schritte": [
+    {
+     "auto": "Lohn — à disséquer après décision de la Chefin",
+     "geste": "zeitbefund.abrechnungNachtragen",
+     "profil": "chefin",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)"
+    }
+   ],
+   "weiter": [
+    "D4.zeitbefund.blick"
+   ],
+   "weiter_extern": [
+    "export : colonne Nachtrag et écart à la photo du mois (lohn/logic.js, non lu)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "erreur découverte après la clôture du mois",
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:452"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "paie : à disséquer après décision de la Chefin"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "zeitbefund_nachtrag",
+     "ou": "src/modules/zeitbefund/repository.js:1147",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "zeitbefund_nachtrag",
+     "ou": "src/modules/zeitbefund/repository.js:1130",
+     "soll": false
+    }
+   ],
+   "endSignal": "entrée nachtrag dans state:zeitbefunde (src/modules/zeitbefund/repository.js:1125)",
+   "domaene": "lohn",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:111 (plafond lohn 1)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre (paie humaine)",
+   "schutz": [
+    {
+     "ou": "src/modules/zeitbefund/repository.js:1044",
+     "plafond": "garde-fou : mois sûrement clos",
+     "quoi": "NACHTRAG_MONAT_OFFEN / MONAT_UNLESBAR"
+    }
+   ],
+   "trous": [],
+   "alt": []
+  },
+  {
+   "id": "D4.zeitbefund.stundenOhnePerson",
+   "titre_de": "Stunden ohne Person zuordnen",
+   "schritte": [
+    {
+     "geste": "zeitbefund.stundenZuordnen",
+     "profil": "lohn",
+     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:833)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "ohnePersonListe (src/modules/zeitbefund/istOhnePerson.js:60) et vorschlagFuer (istOhnePerson.js:47)",
+      "schwelle": "Vorschlag eindeutig (une seule fiche au même nom) → rattacher ; mehrdeutig/keine_fiche → laisser à l'humain",
+      "sichtbar": "event_log ist_person_zugeordnet (serveur) et toast",
+      "zurueck": "fehlt (la RPC refuse une case déjà rattachée, aucune porte de retrait)"
+     },
+     "stufen": {
+      "1": "compter les heures sans personne",
+      "2": "pré-choisir la fiche unique",
+      "3": "rattacher après Ja",
+      "4": "rattacher seul les Vorschläge eindeutig",
+      "5": "apprendre les graphies de noms"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "src/modules/zeitbefund/components/IstOhnePerson.jsx:42 (Vorschlag pré-choisi, sous zeit:ist_person_zuordnen, sans niveau)",
+      "3": "src/modules/zeitbefund/components/IstOhnePerson.jsx:56 (après la boîte « Stunden zuordnen? »)",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "paie et vue MA lisent la case par son maId (fenêtre app_state_ma_woche_im_fenster)"
+   ],
+   "ereignis": {
+    "art": "db",
+    "quoi": "state:ist case sans maId dont la cellule n'en a pas",
+    "ou": "src/modules/zeitbefund/istOhnePerson.js:67"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "la liste n'est calculée qu'à l'ouverture du dialogue (IstOhnePerson.jsx:45) : une détection à l'écriture de state:ist"
+   },
+   "signal_aus": [],
+   "endSignal": "maId + zugeordnet posés par la RPC ist_person_zuordnen (src/modules/zeitbefund/istOhnePerson.js:102)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, lignes du catalogue e99115d1ab)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:286 (zwilling_selbststaendigkeit_setzen, domaine)",
+     "src/lib/autopilot/autopilot.js:51 (autopilotStufe/autopilotDarf — aucun appel dans src/modules/zeitbefund)"
+    ],
+    "granularite": "schritt"
+   },
+   "kette": "rien ne le démarre : aucun niveau n'est lu dans src/modules/zeitbefund ; la suite part d'une cloche ou d'un humain",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261113433120_d6_ist_person_zuordnen.sql:18",
+     "plafond": "garde-fou : droit + mois clos + case sans personne",
+     "quoi": "ist_person_zuordnen"
+    }
+   ],
+   "trous": [],
+   "alt": []
+  },
+  {
+   "id": "D4.zeitbefund.namenUmhaengen",
+   "titre_de": "Zeitbefunde nach Umbenennung umhängen",
+   "schritte": [
+    {
+     "geste": "zeitbefund.namenUmhaengen",
+     "profil": "chefin",
+     "ecran": "aucun (cascade de Stammdaten › Name ändern)",
+     "auto": "automatisch",
+     "auto_beleg": "src/legacy/App.jsx:3050 (imClient, repli quand umbenennenAmServer rend null)",
+     "stufen": {
+      "1": "Verlauf zeitbefunde_umbenannt",
+      "2": "—",
+      "3": "—",
+      "4": "recopie seule sous le nouveau nom, homonymes exclus",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zeitbefund/namenUmhaengen.js:59",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "src/modules/zeitbefund/namenUmhaengen.js:58 (sans niveau)",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "en équipe : mitarbeiter_umbenennen côté serveur (src/lib/bugs947/umbenennenServer.js)"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "renommage d'un Mitarbeiter (mitarbeiterUmbenennen)",
+    "ou": "src/legacy/App.jsx:3050"
+   },
+   "erkennung": {
+    "heute": "src/legacy/App.jsx:3050",
+    "brancher": ""
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "zeitbefunde_umbenannt",
+     "ou": "src/modules/zeitbefund/namenUmhaengen.js:59",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:zeitbefunde recopié (src/modules/zeitbefund/namenUmhaengen.js:58)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "hérite du geste de renommage",
+   "schutz": [],
+   "trous": [],
+   "alt": []
+  }
+ ],
+ "techniques": [
+  {
+   "id": "zeitbefund.zf06Journal",
+   "appels": [
+    "src/modules/zeitbefund/zf06Leser.js:22"
+   ],
+   "raison": "journalisation Verlauf d'un trou du miroir ist_zeiten (aktion zf06_spiegel_luecke), sous clé zeitbefund:zf06_restrisiken AUS ; ne refuse rien"
+  },
+  {
+   "id": "zeitbefund.zusatzSchreiben",
+   "appels": [
+    "src/modules/zeitbefund/repository.js:219",
+    "src/modules/zeitbefund/repository.js:226"
+   ],
+   "raison": "mécanisme partagé : écriture du sidecar state:zeitbefunde (provenance/corrections) appelée par chaque commande ; les appels sont rangés dans les gestes"
+  },
+  {
+   "id": "zeitbefund.spiegelEintrag",
+   "appels": [
+    "src/modules/zeitbefund/repository.js:250",
+    "src/modules/zeitbefund/repository.js:254"
+   ],
+   "raison": "mécanisme partagé : miroir d'une case de state:anwesen/state:ist (sSeriell + sSet, retrait annoncé), suivi du guetteur ZF-06"
+  },
+  {
+   "id": "zeitbefund.spiegelEintragWennFrei",
+   "appels": [
+    "src/modules/zeitbefund/repository.js:295",
+    "src/modules/zeitbefund/repository.js:299"
+   ],
+   "raison": "mécanisme partagé de kastenNachPlan : pose une case state:ist seulement si aucune heure (S207-1)"
+  },
+  {
+   "id": "zeitbefund.spiegelEintragWennGleich",
+   "appels": [
+    "src/modules/zeitbefund/repository.js:311",
+    "src/modules/zeitbefund/repository.js:318"
+   ],
+   "raison": "mécanisme partagé de kastenNachPlanZuruecknehmen : retire une case state:ist seulement si ses bornes sont inchangées (S206-5)"
+  },
+  {
+   "id": "zeitbefund.istEntscheidGlockeNach",
+   "appels": [
+    "src/modules/zeitbefund/istAbweichungGlocke.js:76"
+   ],
+   "raison": "retrait de cloche ist-abweichung enchaîné sur setIst du Cockpit/Präsenz-Kontrolle (legacy App.jsx, hors lot) sous clé zeitbefund:ist_abweichung_ok_refus_1121 AUS ; aucun geste du lot"
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/zeitbefund/zbMaId.js:25"
+   ],
+   "raison": "forciert.delete : Map en mémoire du banc (zbMaIdSetzen), aucune écriture persistante"
+  },
+  {
+   "appels": [
+    "src/modules/zeitbefund/abrechnung.js:374"
+   ],
+   "raison": "abgleichBeimSpeichern : fonction pure qui calcule la marque st (offen/ok/null) d'une Ist enregistrée ; le verbe « Speichern » trompe le grep, aucune écriture"
+  }
+ ],
+ "doutes": [
+  "Aucun lecteur de niveau (autopilotDarf, autopilotStufe, zwilling_autonomie_stufe, netz_motor_stufe) dans src/modules/zeitbefund : tous les niveaux 2–5 sont « Regler ohne Wirkung », sauf la proposition PlanIstAbgleich (clé zwilling:modul_verhalten_1213) et istSchritteNachholen (clés lohn).",
+  "Profil des gestes de la matrice zeitbefund (six profils égaux) : einsatzleiter retenu pour présence/Ist/Durchführung/absence (clause 226), lohn pour Freigabe/Abrechnung.",
+  "Abrechnung, Nachtrag, gesehen : marqués « Lohn — à disséquer » (le décompte commande la paie, istMitAbrechnung abrechnung.js:776).",
+  "domaene : terrain pour la saisie du terrain, verw pour les absences, lohn pour le décompte ; le catalogue jumeau range ces lignes sous « planung »."
+ ],
+ "bugs": [
+  {
+   "ort": "src/modules/zeitbefund/repository.js:533",
+   "quoi": "Une Ist « offen » saisie par le Sakra (session MA) dans la Zeiterfassung ne fait sonner personne : la porte exclut ma et seule saveIst (App.jsx) sonne pour le MA."
+  },
+  {
+   "ort": "src/modules/zeitbefund/repository.js:536",
+   "quoi": "La cloche ist_abweichung va à dispo:einsatzleiter, profil qui n'a pas sonder.ist_freigabe (abrechnung.js:255) : la décision ne peut pas être prise par qui est prévenu."
+  },
+  {
+   "ort": "src/modules/zeitbefund/namenUmhaengen.js:69",
+   "quoi": "Repli démo du renommage : torWache(zeitbefund) refuse un profil verwaltung (roles.js:1137), l'échec est avalé par .catch(console.warn) App.jsx:3050."
+  },
+  {
+   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:497",
+   "quoi": "« Gesehen » n'existe que pour un décompte ; une correction ordinaire (korrigieren) attend un gesehen qu'aucun bouton ne pose."
+  }
+ ],
+ "manques": [
+  {
+   "ort": "src/modules/zeitbefund/zf06Leser.js:22",
+   "raison": "logEreignis (Verlauf) non vu par le grep"
+  },
+  {
+   "ort": "src/modules/zeitbefund/istAbweichungGlocke.js:45",
+   "raison": "zurueckziehenAlle (retrait de cloche) non vu par le grep"
+  },
+  {
+   "ort": "src/modules/zeitbefund/istAbweichungGlocke.js:76",
+   "raison": "zurueckziehenAlle (retrait de cloche) non vu par le grep"
+  },
+  {
+   "ort": "src/modules/zeitbefund/qualifiziertGlocke.js:45",
+   "raison": "zurueckziehenAlle (retrait de cloche) non vu par le grep"
+  },
+  {
+   "ort": "src/modules/zeitbefund/maLohnSicht.js:152",
+   "raison": "repo.zurueckziehen non vu par le grep"
+  },
+  {
+   "ort": "src/modules/zeitbefund/maLohnSicht.js:161",
+   "raison": "repo.sende (cloche au MA) non vu par le grep"
+  },
+  {
+   "ort": "src/modules/zeitbefund/istOhnePerson.js:102",
+   "raison": "rpc injecté (ist_person_zuordnen) : seul echtesRpc l.83 est vu"
+  },
+  {
+   "ort": "src/modules/zeitbefund/namenUmhaengen.js:59",
+   "raison": "logEreignis (Verlauf) non vu par le grep — idem pour toutes les lignes logEreignis de repository.js"
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.zeitbefund.sakraMeldung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire le niveau du domaine terrain et le check-in (ma_checkin_status) pour proposer/poser la Meldung"
+  },
+  {
+   "ablauf": "D4.zeitbefund.sakraMeldung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire le niveau du domaine terrain et le check-in (ma_checkin_status) pour proposer/poser la Meldung"
+  },
+  {
+   "ablauf": "D4.zeitbefund.sakraMeldung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire le niveau du domaine terrain et le check-in (ma_checkin_status) pour proposer/poser la Meldung"
+  },
+  {
+   "ablauf": "D4.zeitbefund.sakraMeldung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire le niveau du domaine terrain et le check-in (ma_checkin_status) pour proposer/poser la Meldung"
+  },
+  {
+   "ablauf": "D4.zeitbefund.sakraMeldung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire le niveau du domaine terrain et le check-in (ma_checkin_status) pour proposer/poser la Meldung"
+  },
+  {
+   "ablauf": "D4.zeitbefund.sakraMeldung",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 1) avant zeitbefund.istSakraMelden"
+  },
+  {
+   "ablauf": "D4.zeitbefund.sakraMeldung",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 2) avant zeitbefund.istSakraMelden"
+  },
+  {
+   "ablauf": "D4.zeitbefund.sakraMeldung",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 3) avant zeitbefund.istSakraMelden"
+  },
+  {
+   "ablauf": "D4.zeitbefund.sakraMeldung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 4) avant zeitbefund.istSakraMelden"
+  },
+  {
+   "ablauf": "D4.zeitbefund.sakraMeldung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 5) avant zeitbefund.istSakraMelden"
+  },
+  {
+   "ablauf": "D4.zeitbefund.praesenzQualifizieren",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 2) avant zeitbefund.praesenzQualifizieren"
+  },
+  {
+   "ablauf": "D4.zeitbefund.praesenzQualifizieren",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 3) avant zeitbefund.praesenzQualifizieren"
+  },
+  {
+   "ablauf": "D4.zeitbefund.praesenzQualifizieren",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 4) avant zeitbefund.praesenzQualifizieren"
+  },
+  {
+   "ablauf": "D4.zeitbefund.praesenzQualifizieren",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 5) avant zeitbefund.praesenzQualifizieren"
+  },
+  {
+   "ablauf": "D4.zeitbefund.praesenzQualifizieren",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 1) avant zeitbefund.ruecknahmeQualifizierung"
+  },
+  {
+   "ablauf": "D4.zeitbefund.praesenzQualifizieren",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 2) avant zeitbefund.ruecknahmeQualifizierung"
+  },
+  {
+   "ablauf": "D4.zeitbefund.praesenzQualifizieren",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 3) avant zeitbefund.ruecknahmeQualifizierung"
+  },
+  {
+   "ablauf": "D4.zeitbefund.praesenzQualifizieren",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 4) avant zeitbefund.ruecknahmeQualifizierung"
+  },
+  {
+   "ablauf": "D4.zeitbefund.praesenzQualifizieren",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 5) avant zeitbefund.ruecknahmeQualifizierung"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istErfassung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 2) avant zeitbefund.istSetzen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istErfassung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 3) avant zeitbefund.istSetzen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istErfassung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 4) avant zeitbefund.istSetzen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istErfassung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 5) avant zeitbefund.istSetzen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istErfassung",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 1) avant zeitbefund.ruecknahmeNachPlan"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istErfassung",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 2) avant zeitbefund.ruecknahmeNachPlan"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istErfassung",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 3) avant zeitbefund.ruecknahmeNachPlan"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istErfassung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 4) avant zeitbefund.ruecknahmeNachPlan"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istErfassung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 5) avant zeitbefund.ruecknahmeNachPlan"
+  },
+  {
+   "ablauf": "D4.zeitbefund.durchfuehrungBefund",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 1) avant zeitbefund.durchfuehrungSetzen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.durchfuehrungBefund",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 2) avant zeitbefund.durchfuehrungSetzen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.durchfuehrungBefund",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 3) avant zeitbefund.durchfuehrungSetzen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.durchfuehrungBefund",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 5) avant zeitbefund.durchfuehrungSetzen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.abwesenheitZeitraum",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"verw\", 1) avant zeitbefund.abwesenheitEintragen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.abwesenheitZeitraum",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"verw\", 2) avant zeitbefund.abwesenheitEintragen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.abwesenheitZeitraum",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"verw\", 3) avant zeitbefund.abwesenheitEintragen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.abwesenheitZeitraum",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"verw\", 4) avant zeitbefund.abwesenheitEintragen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.abwesenheitZeitraum",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"verw\", 5) avant zeitbefund.abwesenheitEintragen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.abwesenheitZeitraum",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"verw\", 1) avant zeitbefund.ruecknahmeAbwesenheit"
+  },
+  {
+   "ablauf": "D4.zeitbefund.abwesenheitZeitraum",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"verw\", 2) avant zeitbefund.ruecknahmeAbwesenheit"
+  },
+  {
+   "ablauf": "D4.zeitbefund.abwesenheitZeitraum",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"verw\", 3) avant zeitbefund.ruecknahmeAbwesenheit"
+  },
+  {
+   "ablauf": "D4.zeitbefund.abwesenheitZeitraum",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"verw\", 4) avant zeitbefund.ruecknahmeAbwesenheit"
+  },
+  {
+   "ablauf": "D4.zeitbefund.abwesenheitZeitraum",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"verw\", 5) avant zeitbefund.ruecknahmeAbwesenheit"
+  },
+  {
+   "ablauf": "D4.zeitbefund.korrektur",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 1) avant zeitbefund.korrigieren"
+  },
+  {
+   "ablauf": "D4.zeitbefund.korrektur",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 2) avant zeitbefund.korrigieren"
+  },
+  {
+   "ablauf": "D4.zeitbefund.korrektur",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 3) avant zeitbefund.korrigieren"
+  },
+  {
+   "ablauf": "D4.zeitbefund.korrektur",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 4) avant zeitbefund.korrigieren"
+  },
+  {
+   "ablauf": "D4.zeitbefund.korrektur",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 5) avant zeitbefund.korrigieren"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istFreigabe",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"terrain\", 4) pour libérer seul les lignes de zeitbefundAbgleich.freigeben"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istFreigabe",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire autopilotDarf(\"terrain\", 4) pour libérer seul les lignes de zeitbefundAbgleich.freigeben"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istFreigabe",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 2) avant zeitbefund.istSchritteNachholen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istFreigabe",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 3) avant zeitbefund.istSchritteNachholen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.istFreigabe",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 5) avant zeitbefund.istSchritteNachholen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.stundenOhnePerson",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 1) avant zeitbefund.stundenZuordnen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.stundenOhnePerson",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 4) avant zeitbefund.stundenZuordnen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.stundenOhnePerson",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lire zwilling_autonomie_stufe(ligne) / autopilotDarf(\"terrain\", 5) avant zeitbefund.stundenZuordnen"
+  },
+  {
+   "ablauf": "D4.zeitbefund.namenUmhaengen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "sans objet : cascade technique, aucun réglage utile"
+  },
+  {
+   "ablauf": "D4.zeitbefund.namenUmhaengen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "sans objet : cascade technique, aucun réglage utile"
+  },
+  {
+   "ablauf": "D4.zeitbefund.namenUmhaengen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "sans objet : cascade technique, aucun réglage utile"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:111",
+   "plafond": "paie 1",
+   "quoi": "zwilling_autonomie_grenze : modul lohn"
+  },
+  {
+   "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:113",
+   "plafond": "ancres de paie 2",
+   "quoi": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:691, :728)"
+  },
+  {
+   "ou": "src/modules/zeitbefund/repository.js:153",
+   "plafond": "garde-fou mois clos",
+   "quoi": "abschlussKontext sur toutes les portes"
+  },
+  {
+   "ou": "src/modules/zeitbefund/maRecht.js:77",
+   "plafond": "garde-fou MA",
+   "quoi": "le Mitarbeiter n'écrit que sa case / sa Schicht Sakra"
+  }
+ ]
+}
