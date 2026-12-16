@@ -15037,6 +15037,7 @@ window.PL_KORREKTUR = (() => {
     if (f === "wenn") return ["Was wäre, wenn?", "Aus der App", wennListe()];
     return null;   // « Einstellen » : les réglages (valeurs lues seulement, cf. p2-motor), via les gestes existants
   }
+  PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();
 
@@ -15426,7 +15427,7 @@ window.PL_KORREKTUR = (() => {
   }
 
   // ---------- les branchements du système (SVG, par-dessus la ville) ----------
-  const KNAPP = new Set(); let entzerrNoetig = false;
+  const KNAPP = new Set(), WEG = new Set(); let entzerrNoetig = false;
   let host, cv, cache = null, S0 = 1, svg, welt, gLinie, gWeg, gLicht, gKreis, gOrt, gHaus, gChip, gFx, cam = { x: W / 2, y: H / 2, k: 0.5 }, ziel = null, einsatz = { l: 0, r: 0, o: 0, u: 0 }, HOERER = {}, gewaehlt = null, fokusSet = null, LOD = "", SKAL = 0, PROBE = null, schmutz = true, scharfNoetig = false, ruhe = 0;
   const bereitOrt = new Map(), CHIP = new Map(), ZST = new Map(), MARKEN = new Map(), PZEILE = new Map(); let LINIEN = [], gBezug = null, BEZUG = [];
   const an = (name, fn) => { (HOERER[name] = HOERER[name] || []).push(fn); };
@@ -15623,12 +15624,16 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   const RANG = { turm: 1, bahnhof: 3, organ: 4, mensch: 5, kanal: 5, baustelle: 5, profil: 6 };
   const rangVon = (id) => (gewaehlt === id || ZWANG.has(id) || PZEILE.has(id) || ZST.has(id) || MARKEN.has(id) ? 0 : id === "prof.mitarbeiter" ? 2 : RANG[ORT[id].art] || 7);
   function entzerren() {
-    entzerrNoetig = false; const vor = new Set(KNAPP); KNAPP.clear();
+    entzerrNoetig = false; const vor = new Set(KNAPP), vorWeg = new Set(WEG); KNAPP.clear(); WEG.clear();
     // O11 : dans l'app, la scène est plus basse que la page validée — la caméra d'ouverture tombe au niveau « b » ; l'écart y joue aussi
     if (LOD === "a" || LOD === "0" || svg.closest(".pl-in-app")) { const L = [...CHIP.entries()].filter(([, c]) => c.wv > 0).sort((p, q) => rangVon(p[0]) - rangVon(q[0]) || ORT[p[0]].y - ORT[q[0]].y), gesetzt = [];
       const box = (c, w, h, x0, y0) => ({ l: c.ax + x0 * SKAL, r: c.ax + (x0 + w) * SKAL, o: c.ay + y0 * SKAL, u: c.ay + (y0 + h) * SKAL }), trifft = (a) => gesetzt.some((b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.u, b.u) - Math.max(a.o, b.o) > 2);
-      for (const [id, c] of L) { let b = box(c, c.wv, c.hv, c.x0v, c.y0v); if (rangVon(id) > 0 && c.namev && trifft(b)) { KNAPP.add(id); const lg = ORT[id].lage; b = box(c, 34, 30, lg === "l" ? -34 : lg === "r" ? 0 : -17, lg === "o" ? -30 : lg === "u" ? 0 : -15); } gesetzt.push(b); if (c.pille && !KNAPP.has(id)) gesetzt.push(box(c, c.pille.w, c.pille.h, c.pille.x, c.pille.y)); } }
-    CHIP.forEach((c, id) => { if (vor.has(id) !== KNAPP.has(id)) chipMalen(id); }); entzerrNoetig = false;
+      // dans l'app (O11) : seules l'étiquette choisie et les forcées gardent leur priorité ; une étiquette qui touche encore une autre
+      //  une fois repliée se retire de la vue d'ensemble (WEG) — elle revient dès qu'on approche ou qu'on la choisit
+      const app = !!svg.closest(".pl-in-app"), rang = (id) => (app ? (gewaehlt === id || ZWANG.has(id) ? 0 : id === "prof.mitarbeiter" ? 2 : RANG[ORT[id].art] || 7) : rangVon(id));
+      if (app) L.sort((p, q) => rang(p[0]) - rang(q[0]) || ORT[p[0]].y - ORT[q[0]].y);
+      for (const [id, c] of L) { let b = box(c, c.wv, c.hv, c.x0v, c.y0v); if (rang(id) > 0 && c.namev && trifft(b)) { KNAPP.add(id); const lg = ORT[id].lage; b = box(c, 34, 30, lg === "l" ? -34 : lg === "r" ? 0 : -17, lg === "o" ? -30 : lg === "u" ? 0 : -15); } if (app && rang(id) > 0 && trifft(b)) { WEG.add(id); continue; } gesetzt.push(b); if (c.pille && !KNAPP.has(id)) gesetzt.push(box(c, c.pille.w, c.pille.h, c.pille.x, c.pille.y)); } }
+    CHIP.forEach((c, id) => { if (vor.has(id) !== KNAPP.has(id) || vorWeg.has(id) !== WEG.has(id)) chipMalen(id); if (WEG.has(id)) { c.g.style.display = "none"; if (c.stiel) c.stiel.style.display = "none"; } else if (vorWeg.has(id)) c.g.style.display = ""; }); entzerrNoetig = false;
   }
   const chipsStellen = () => CHIP.forEach((c) => c.g.setAttribute("transform", `translate(${c.ax} ${c.ay}) scale(${SKAL.toFixed(3)})`));
 
@@ -16081,6 +16086,7 @@ ${wer.length ? `<h4 class="pl-h4">Wer es bekommt</h4><div class="pl-liste">${wer
 <div class="pl-liste">${knopf("Haus dieser Zeile zeigen", { haus: `kat:${ZEILE}` }, "pl-z breit")}${st && !lohn && z.art === "aktion" ? knopf("Selbstständigkeit einstellen", { geh: "org.haende", reiter: "stellen" }, "pl-z breit") : ""}</div>
 <p class="pl-hinweis">Eine von ${PL.kat().length} Zeilen des Katalogs: die eine Verteiltabelle der App.</p>
 ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)], ["Modul", z.m], ["Zeile", z.id]])}</div>`;
+    if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
   }
   function malen() { zeichnen(); PL.ruf("stand"); }
   function zeichnen() {
@@ -16098,6 +16104,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
 <nav class="pl-reiter" role="tablist">${REITER_LISTE.map(([k, t]) => `<button role="tab" aria-selected="${REITER === k}" class="${REITER === k ? "an" : ""}" data-reiter="${k}">${esc(t)}${k === "stellen" && nSt && !AB ? `<em>${nSt}</em>` : ""}</button>`).join("")}</nav>
 <div class="pl-blatt-i" tabindex="0">${inhalt}</div>
 <footer class="pl-blatt-f">${i.lohn || AB ? "" : `${knopf("Warum?", { spiel: `warum:${ID}` }, "leise")}${knopf("Verlauf", { spiel: `verlauf:${ID}` }, "leise")}${i.oeffnen ? `<span class="pl-app" title="In der App">${ic("ort.fenster", 15)} ${esc(PL.kurz(PL.klar(i.oeffnen.label), 40))}</span>` : ""}`}</footer>`;
+    if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
     if (gleich) { const neu = wurzel.querySelector(".pl-blatt-i"); if (neu) neu.scrollTop = st; }
     if (O5) window.PL_APP.einstellenMontieren(wurzel.querySelector(".pl-o5"), { id: ID, name: i.name, einstellungen: stListe(ID) });
     else if (window.PL_APP && typeof window.PL_APP.einstellenMontieren === "function") window.PL_APP.einstellenMontieren(null);
@@ -16482,6 +16489,7 @@ ${technik([["Ausgelöst durch", PL.klarRoh(z.a)], ["Zuständig", PL.klarRoh(z.h)
 ${alle.length ? `<div class="pl-sp-chips">${alle.map((x) => `<button class="pl-chip" data-geh="${esc(x)}">${esc(PL.kurz(nm(x), 34))}</button>`).join("")}</div>` : ""}
 ${folge.length ? `<div class="pl-sp-chips">${folge.map((f) => `<button class="pl-chip weiter" ${f.spiel ? `data-spiel="${esc(f.spiel)}"` : `data-geh="${esc(f.geh)}" data-reiter="${esc(f.reiter || "")}"`}>${esc(PL.kurz(f.name, 44))} →</button>`).join("")}</div>` : ""}</div>
 <div class="pl-sp-f"><button class="pl-kn" data-sp="zurueck" ${naechster(i, -1) < 0 ? "disabled" : ""}>Zurück</button><button class="pl-kn leise" data-sp="auto" aria-pressed="${auto}">${auto ? "Anhalten" : "Von allein abspielen"}</button><button class="pl-kn haupt" data-sp="${letzter ? "zu" : "weiter"}">${letzter ? "Fertig" : "Weiter"}</button></div>`;
+    if (PL.sauber) PL.sauber(wurzel);   // dans l'app : les mots de la ville, avant toute lecture
   }
   function start(kennung, von, o) {
     const g = bauen(kennung); if (!g || !g.schritte || !g.schritte.length) { PL.ruf("sagen", "Dafür gibt es hier nichts abzuspielen.", "nein"); return false; }
@@ -16823,6 +16831,7 @@ ${B.fach("za", "Was danach von allein starten kann", raus.length, raus.length ? 
       const [titel, unter, inhalt] = (PL.app && PL.app.an() && PL.app.frage(FRAGE)) || (FRAGE === "ueberblick" ? ueberblick() : FRAGE === "laeuft" ? laeuftF() : FRAGE === "platz" ? platzF() : FRAGE === "wenn" ? wennF() : stellenF());
       frageEl.dataset.f = FRAGE; frageEl.innerHTML = `<header class="pl-blatt-k"><div class="pl-blatt-t"><span class="pl-fam">${esc(unter)}</span><h2>${esc(titel)}</h2></div><button class="pl-zu" data-fzu="1" aria-label="Schließen">×</button></header><div class="pl-blatt-i" tabindex="0">${inhalt}</div>`;
       if (gleich) frageEl.querySelector(".pl-blatt-i").scrollTop = st;
+      if (PL.sauber) PL.sauber(frageEl);   // dans l'app : les mots de la ville, avant toute lecture
       if (PL.app && PL.app.an() && !PL.app.frage(FRAGE)) PL.app.textOhneZahl(frageEl);   // un panneau de la maquette, dans l'app : sans quantité non lue
     }
     function frage(f, bleib) {
