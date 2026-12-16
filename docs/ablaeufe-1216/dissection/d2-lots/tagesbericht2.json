@@ -340,6 +340,186 @@
      "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture."
     ]
    ]
+  },
+  "src/modules/tagesbericht/components/TeamCockpit.jsx": {
+   "lignes": 425,
+   "tranches": [
+    [
+     1,
+     300,
+     "Cockpit Team en lecture seule via useTeam : tuiles KACHELN (erfasst/soll/offen/Stunden/Quote/ohne Zeit/nachgetragen), FilterListe, PersonenKarten ; règle teamTagErfasst (STATUS_ERFASST_OHNE_TEXT compte comme erfasst) ; message 42501 si pas Leitung. Aucune écriture, aucun appel extrait."
+    ],
+    [
+     301,
+     425,
+     "MonatsMatrix Tage/Stunden, StatusSpiegel, Legende ; les clics ouvrent un jour (onTagOeffnen) sans écrire ; commentaire explicite « aucun lien vers la paie » — les heures sont affichées, jamais transmises au Lohn."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/TeamKalender.jsx": {
+   "lignes": 344,
+   "tranches": [
+    [
+     1,
+     300,
+     "Grille personnes × jours en lecture seule : sollTage, tagErfasst, variante de design KalenderDesign, couleurs de quote par JahrMonate ; navigation de période ; aucune écriture."
+    ],
+    [
+     301,
+     344,
+     "Rendu des cellules et légende ; clic = onTagOeffnen (ouvre le TagEditor d'une personne en lecture/Leitung) ; pas de setter persistant."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/TextAnzeige.jsx": {
+   "lignes": 118,
+   "tranches": [
+    [
+     1,
+     118,
+     "Rendu pur du texte d'un thème via textFormat.parse, jamais en HTML ; listes typées seulement à partir de 2 lignes (design) ; aucune écriture, aucun effet."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/ThemaKarte.jsx": {
+   "lignes": 236,
+   "tranches": [
+    [
+     1,
+     236,
+     "Carte d'une tâche : SchreibFeld par FELDER, EingabeRest (conflit PT409 en deux colonnes « Auf dem Server » / « Deine Eingabe »), bouton Schwärzen en mode lecture → onSchwaerzen du parent (:194, geste leitungSchwaerzen tenu par tagesbericht3), badge « aus Vorschlag », OHNE_ALT masque zielbezug en compact, repli F1. Aucun appel extrait."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/UebergabeNotiz.jsx": {
+   "lignes": 396,
+   "tranches": [
+    [
+     1,
+     300,
+     "Übergabe (clé tagesbericht:uebergabe) : GelesenKnopf (quittieren :47, clé uebergabe_quittung), RueckgabeEintrag (Rückgabe-Notiz ≤500, Speichern :84 / Archivieren :90 via rg.schreiben), EigeneNotiz du titulaire (Speichern :160 avec conflit PT409 → EingabeRest, Archivieren :172) ; UebergabeKern lit useUebergabe ; rappel fixe « keinen Grund der Abwesenheit ». Les écritures passent par les hooks de uebergabe.js / uebergabeQuittung.js (lot tagesbericht4) — aucune ligne extraite ici."
+    ],
+    [
+     301,
+     396,
+     "Listes Leitung (lecture seule, masquée sous clé design → Team › Vertretung), Rückgabe an mich (lecture), Rückgabe schreiben ; UebergabeLeitungAnsicht/UebergabeLeitung/LeitungMitGelesen : lecture seule avec « gelesen am » ; nameVon n'affiche qu'un nom de profil, pas de motif d'absence. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/UngedecktKachel.jsx": {
+   "lignes": 62,
+   "tranches": [
+    [
+     1,
+     62,
+     "Tuile « Ungedeckte Funktionen » du Cockpit GF (clés ungedeckt+vertretung+design) : lecture useVertretungsplan, projection ungedecktJeFunktion (vertretungQuelle.js — fichier interdit, non ouvert), par fonction jamais par personne ; bouton « Zum Vertretungsplan » = navigation. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/VerlaufAbdeckung.jsx": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Affiche la couverture réelle du Verlauf au-dessus d'un rejeu du réseau (clé zwilling:verlauf_ehrlich_1213) et nachgespieltSatz corrige la phrase « vier Wochen nachgespielt » ; pur, aucune lecture ni écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/Vertretungsplan.jsx": {
+   "lignes": 194,
+   "tranches": [
+    [
+     1,
+     194,
+     "Vertretungsplan de la Leitung : matrice Funktion × Werktag (gehalten / vertreten / ungedeckt), Last par personne (≥3 ambre), absences de la période ; formulaire « Heute vertreten » (:138) → onEintragen :180 confirme le rétroactif puis useFensterSchreiben().schreiben (:183, hooks.js → repository.js:527 tagesbericht_fenster_schreiben, lot tagesbericht3). Sans motif. Aucune ligne extraite ici."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/VorschlagPanel.jsx": {
+   "lignes": 226,
+   "tranches": [
+    [
+     1,
+     226,
+     "Panneau « Aus dem Cockpit » (clé tagesbericht:vorschlag) : sept règles (proposer ≠ écrire, jamais un statut/heure, jamais écraser → « Anhängen », étiquette « Vorschlag – nicht gespeichert »). HerkunftQuelle remonte setzen au TagEditor (marque « aus Vorschlag » posée APRÈS l'enregistrement, TagEditor.jsx:618). Lignes Geplant du dernier jour (Erledigt / Noch offen / Entfällt), Verlauf du Cockpit (comptes seulement), Aufträge Josan ; « Vorschlag abschalten » (Art. 21) :89 → useHerkunft.abwaehlen (hooks.js → tagesbericht_vorschlag_abwahl). Reprise = onUebernehmen vers le brouillon du TagEditor (pas d'écriture propre). Aucune ligne extraite."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/WochenVorrat.jsx": {
+   "lignes": 173,
+   "tranches": [
+    [
+     1,
+     173,
+     "Bloc Wochenvorrat (clé tagesbericht:vorrat) : faits de la file des décisions (entscheidungenFuer, profil principal drole) par fonction et tâche ; « In Geplant übernehmen » rend une ligne à onInGeplant (le TagEditor l'ajoute au Geplant puis enregistre normalement) ; « Als Aufgabe » :117 → uebernahmeAufgabe puis useKoordination().todoSpeichern (:125, module koordination, refId = id du fait, jamais deux tâches). Jamais de cloche. Aucune ligne extraite ici."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/ZeitWahl.jsx": {
+   "lignes": 104,
+   "tranches": [
+    [
+     1,
+     104,
+     "Champ heure HH:MM avec datalist du raster (05:00–23:00 au quart d'heure) ; zeitNormalisieren pur (« 930 » → 09:30) ; ne remonte (onChange) qu'une valeur résolue, une saisie illisible reste locale avec aria-invalid. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/ZielBezugWahl.jsx": {
+   "lignes": 96,
+   "tranches": [
+    [
+     1,
+     96,
+     "Sous clé tagesbericht:ziele : « Bezug zu Ziel » (un objectif au plus, Funktionsziele de la fonction + Entwicklungsziele propres) et « Hindernis » + Art (liste fermée) ; écrit TOUT DE SUITE via useZieleSchreiben().bezug (:48 → hooks.js → repository.js:665 tagesbericht_zielbezug_schreiben, lot tagesbericht3) ; cocher Hindernis n'écrit rien avant le choix de l'Art. Aucune ligne extraite."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/ZielKarte.jsx": {
+   "lignes": 150,
+   "tranches": [
+    [
+     1,
+     150,
+     "Carte d'un objectif (personne et GF) : temps écoulé, jauge de l'objectif (Messpunkt/Meilensteine/Ja-Nein), « Stand der Arbeit, nicht der Person », jauge GF par fonction (klein → masqué), variante design ; MesspunktForm :116 valide l'entier (messwertLesen) puis onSenden de l'appelant (ZieleTeam) — pas d'écriture propre."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/ZielgespraechTeile.jsx": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "ProtokollAnsicht : lecture du protocole d'un Zielgespräch (Rückblick, Unterstützung, Entwicklungsziele, Vereinbarungen) en texte brut ; aucune échelle ni note ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/ZielgespraechTermin.jsx": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "« Termin vorschlagen » (clé zielgespraech_termin, GF qui a ouvert l'entretien, statut geplant) : date/heure/lieu → terminVorschlagen (:41, zielgespraechTermin.js → dispo_chat_termin_anlegen dans le fil à deux, titre neutre « Gespräch ») puis zielgespraechRepository.terminRefSchreiben (:44, op verschieben sur l'entretien) ; échec de la référence dit clairement « nicht vermerkt »."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/ZieleTeam.jsx": {
+   "lignes": 355,
+   "tranches": [
+    [
+     1,
+     300,
+     "Onglet Ziele de la Leitung (clé tagesbericht:ziele) : Gesten d'un Funktionsziel actif (MesspunktForm → messpunkt, Meilenstein coché :54, Ja/Nein :63, Abschließen avec Ergebnis/Warum :84, Archivieren :68) via useZieleSchreiben (hooks.js → repository.js:650 tagesbericht_ziele_schreiben, lot tagesbericht3) ; FunktionszielForm :97 (trimestre civil, messart, jusqu'à 12 jalons) ; EntwicklungszielForm :171 (vereinbart mit der Person, sans résultat) ; Hindernis-Tafel retirée (DSGVO2). Variante design. Aucune ligne extraite."
+    ],
+    [
+     301,
+     355,
+     "Rendu classique : cartes des Funktionsziele avec Gesten, liste des Entwicklungsziele (nom, titre, période, Stand tenu par la personne), puis les deux formulaires ; aucun tri ni comparaison entre personnes ; aucune écriture directe."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1314,6 +1494,80 @@
     },
     "ref": "keiner",
     "regler": "aucun — le geste règle les Stufen des lignes du Netz"
+   }
+  },
+  {
+   "id": "tagesbericht.zielgespraechTerminSenden",
+   "titre_de": "Termin für ein Zielgespräch im Chat vorschlagen und am Gespräch vermerken",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZielgespraechTermin.jsx:35",
+   "appels": [
+    "src/modules/tagesbericht/components/ZielgespraechTermin.jsx:44"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZielgespraechTermin.jsx:41",
+    "src/modules/tagesbericht/zielgespraechTermin.js:92"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "dispo_chat_termin_anlegen → Termin dans le fil à deux du Dispo-Team"
+    },
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_zielgespraech_schreiben (op verschieben : référence du Termin)"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Zielgespräche › carte « geplant » src/modules/tagesbericht/components/ZielgespraechTermin.jsx:50",
+   "bouton": "« Termin vorschlagen » puis « Termin senden »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125300000_tagesbericht_zielgespraech.sql:385 (GF qui a ouvert l'entretien, eigen_gf) ; Termin : supabase/migrations/20261108240400_team_dispo_umfragen_termine.sql:266",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "chat",
+     "ou": "src/modules/tagesbericht/zielgespraechTermin.js:92",
+     "quoi": "Termin « Gespräch » dans le chat à deux (la personne le voit)",
+     "devrait": true
+    },
+    {
+     "type": "texte",
+     "ou": "src/modules/tagesbericht/components/ZielgespraechTermin.jsx:45",
+     "quoi": "« Termin im Chat vorgeschlagen »",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "zeit",
+    "was": "Zielgespräch « geplant » sans Termin",
+    "erkannt": null,
+    "brancher": "lecture tagesbericht_zielgespraeche_uebersicht : entretien geplant sans terminRef à J-10 → cloche GF"
+   },
+   "signal_aus": "Termin dans le chat + référence sur l'entretien",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "zwilling",
+     "liest": [
+      "tagesbericht_zielgespraeche_uebersicht (geplant, datum, termin)",
+      "agenda de la GF et de la personne (dispo)"
+     ],
+     "schwelle": "proposer date/heure libres des deux, la GF envoie ; jamais envoyé seul (entretien personnel)",
+     "sichtbar": "champs pré-remplis « vorgeschlagen »",
+     "zurueck": "nouveau Termin (verschieben)",
+     "brancher": "pré-remplir datum/zeit dans ZielgespraechTermin"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la GF choisit et envoie",
+     "pfad": "src/modules/tagesbericht/components/ZielgespraechTermin.jsx:59"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
    }
   }
  ],
@@ -2542,6 +2796,723 @@
     "tagesbericht3"
    ],
    "note_ausloeser": "Déclencheur UI de ce lot ; la ligne d'écriture extraite vit dans tagesbericht3 — le geste est compté là, ici gardé avec ses champs d'autonomie pour l'assemblage."
+  },
+  {
+   "id": "tagesbericht.uebergabeNotizSchreiben",
+   "titre_de": "Übergabe-Notiz für eine Funktion schreiben, ändern oder archivieren",
+   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:158",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:160",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:172",
+    "src/modules/tagesbericht/uebergabe.js:89"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht4"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_uebergabe_schreiben → tagesbericht_uebergaben (versionnée, PT409)"
+    }
+   ],
+   "ecran": "Mein Tagesbericht › Übergabe › Meine Übergaben src/modules/tagesbericht/components/UebergabeNotiz.jsx:289",
+   "bouton": "« Speichern » / « Archivieren »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.uebergabeQuittieren"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261125320000_tagesbericht_uebergabe.sql:288 (titulaire de la fenêtre et de la fonction ; konto :153 ; 42501 sinon)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:378",
+     "quoi": "« Übergabe offen » à soi tant que la note manque (A4)",
+     "devrait": true
+    }
+   ],
+   "ereignis": {
+    "art": "zeit",
+    "was": "une fenêtre d'absence (Vertretung) s'ouvre bientôt pour une fonction tenue sans note",
+    "erkannt": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:456 (cloche « Übergabe offen », jours ouvrés 07–19 h)"
+   },
+   "signal_aus": "note versionnée lisible par le remplaçant (fuer_mich) et la Leitung",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "zwilling",
+     "liest": [
+      "tagesbericht_uebergabe_lesen (fonctions tenues, fenêtre) src/modules/tagesbericht/uebergabe.js:78",
+      "Tagesberichte des 5 derniers jours ouvrés de la personne pour la fonction"
+     ],
+     "schwelle": "proposer un brouillon (offen / wo liegt was / bis wann) à partir des derniers Tagesberichte ; jamais un motif d'absence ; enregistrement par la personne",
+     "sichtbar": "brouillon pré-rempli « vom Zwilling vorgeschlagen » dans le champ",
+     "zurueck": "Ändern / Archivieren (même RPC)",
+     "brancher": "pré-remplir entwurf dans EigeneNotiz depuis un résumé serveur"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la personne écrit la note à la main",
+     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:186"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Déclencheur UI de ce lot ; écriture extraite dans tagesbericht4 (uebergabe.js)."
+  },
+  {
+   "id": "tagesbericht.uebergabeQuittieren",
+   "titre_de": "Übergabe als „Gelesen und übernommen“ quittieren",
+   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:46",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:47",
+    "src/modules/tagesbericht/uebergabeQuittung.js:83"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht4"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_uebergabe_quittieren → tagesbericht_uebergabe_quittungen (par version de note)"
+    }
+   ],
+   "ecran": "Mein Tagesbericht › Übergabe › Für dich src/modules/tagesbericht/components/UebergabeNotiz.jsx:275",
+   "bouton": "« Gelesen und übernommen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.rueckgabeSchreiben"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261126230000_tagesbericht_uebergabe_quittung.sql:270 (seulement le remplaçant porteur des jours, jamais le titulaire : 42501 :288)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "texte",
+     "ou": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:43",
+     "quoi": "« Gelesen und übernommen am … » ; le titulaire et la Leitung voient « gelesen » :207/:317",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "cloche « Funktion X heute zu vertreten » au porteur du jour",
+    "erkannt": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:146 (tagesbericht_uebergabe_glocken(true) appelé par le tic)"
+   },
+   "signal_aus": "ligne de quittung datée, visible du titulaire",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "tagesbericht_uebergabe_quittungen (déjà quittée ?)",
+      "jour de Vertretung atteint"
+     ],
+     "schwelle": "aucune quittung automatique (l'accusé reste humain, décision 14.12 :38) ; à 10 h du 1er jour sans quittung → cloche au titulaire et à la Leitung",
+     "sichtbar": "cloche « Übergabe noch nicht gelesen »",
+     "zurueck": "la personne quitte ensuite ; la cloche s'éteint",
+     "brancher": "palier supplémentaire dans komm_autopilot_1214_uebergabe_glocke"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "le remplaçant quitte à la main",
+     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:52"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Déclencheur UI de ce lot ; écriture extraite dans tagesbericht4 (uebergabeQuittung.js)."
+  },
+  {
+   "id": "tagesbericht.rueckgabeSchreiben",
+   "titre_de": "Rückgabe-Notiz nach der Vertretung schreiben oder archivieren",
+   "fichier_ligne": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:83",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:84",
+    "src/modules/tagesbericht/components/UebergabeNotiz.jsx:90",
+    "src/modules/tagesbericht/uebergabeQuittung.js:108"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht4"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_rueckgabe_schreiben → tagesbericht_rueckgaben (versionnée)"
+    }
+   ],
+   "ecran": "Mein Tagesbericht › Übergabe › Rückgabe schreiben src/modules/tagesbericht/components/UebergabeNotiz.jsx:337",
+   "bouton": "« Speichern » / « Archivieren »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261128120000_tagesbericht_rueckgabe_geteilt.sql:28 (seulement sa propre Rückgabe, 42501 ; konto 20261126230000:203)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "liste",
+     "ou": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:326",
+     "quoi": "le titulaire lit « Rückgabe — zurück in deiner Funktion »",
+     "devrait": true
+    }
+   ],
+   "ereignis": {
+    "art": "zeit",
+    "was": "fin des jours de Vertretung portés",
+    "erkannt": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:378 (cloche « Übergabe offen » A5)"
+   },
+   "signal_aus": "note lisible du titulaire à son retour ; aucune cloche au titulaire",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "zwilling",
+     "liest": [
+      "Tagesberichte du remplaçant sur les jours portés pour la fonction"
+     ],
+     "schwelle": "brouillon « erledigt / offen » proposé ; enregistrement par la personne",
+     "sichtbar": "brouillon pré-rempli",
+     "zurueck": "Ändern / Archivieren",
+     "brancher": "pré-remplir RueckgabeEintrag + cloche au titulaire à l'écriture"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "le remplaçant écrit à la main",
+     "pfad": "src/modules/tagesbericht/components/UebergabeNotiz.jsx:100"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Déclencheur UI de ce lot ; écriture extraite dans tagesbericht4 (uebergabeQuittung.js)."
+  },
+  {
+   "id": "tagesbericht.vertretungHeuteEintragen",
+   "titre_de": "Abwesenheit „Heute vertreten“ für eine Person ohne Grund eintragen",
+   "fichier_ligne": "src/modules/tagesbericht/components/Vertretungsplan.jsx:180",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/Vertretungsplan.jsx:183",
+    "src/modules/tagesbericht/hooks.js:355",
+    "src/modules/tagesbericht/repository.js:527"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht3"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_fenster_schreiben → tagesbericht_fenster (fenêtre d'absence sans motif, rueckwirkend tracé)"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Vertretung › Heute vertreten src/modules/tagesbericht/components/Vertretungsplan.jsx:138",
+   "bouton": "« Heute vertreten »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125200000_tagesbericht_vertretung.sql:368 (fenêtre d'autrui : Leitung seulement, 42501 ; soi-même permis)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "texte",
+     "ou": "src/modules/tagesbericht/components/Vertretungsplan.jsx:185",
+     "quoi": "« Eingetragen. Die Vertretung sieht: Funktion zu vertreten. »",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:146",
+     "quoi": "le porteur Vertretung reçoit « Funktion X heute zu vertreten » au tic suivant",
+     "devrait": true
+    }
+   ],
+   "ereignis": {
+    "art": "personne",
+    "was": "une personne annonce le matin qu'elle est absente (appel, message)",
+    "erkannt": null,
+    "brancher": "pas de capteur : l'annonce arrive hors app ; un jour sans Tagesbericht à 10 h ne suffit pas (pas de motif à inférer)"
+   },
+   "signal_aus": "fenêtre visible dans la matrice ; cloche de Vertretung au porteur",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "tagesbericht_kann_nicht / fenêtre posée par la personne elle-même (MeineVertretung)",
+      "tagesbericht_vertretungsplan (ungedeckt du jour)"
+     ],
+     "schwelle": "aucune pose de fenêtre pour autrui sans la Leitung (pas de motif, pas d'inférence) ; si la personne a posé sa propre fenêtre la veille → rien à faire ; si une fonction reste ungedeckt à 8 h → cloche Leitung (existe : :146)",
+     "sichtbar": "cloche « ungedeckt » à la Leitung",
+     "zurueck": "archiver la fenêtre (même RPC, archiviert)",
+     "brancher": "rien de neuf : le geste reste une décision Leitung quand l'annonce vient hors app"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung pose la fenêtre à la main",
+     "pfad": "src/modules/tagesbericht/components/Vertretungsplan.jsx:159"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Déclencheur UI de ce lot ; écriture extraite dans tagesbericht3 (repository.js)."
+  },
+  {
+   "id": "tagesbericht.vorschlagHerkunftSetzen",
+   "titre_de": "Herkunft „aus Vorschlag“ eines übernommenen Feldes markieren",
+   "fichier_ligne": "src/modules/tagesbericht/components/TagEditor.jsx:618",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/VorschlagPanel.jsx:40",
+    "src/modules/tagesbericht/hooks.js:567",
+    "src/modules/tagesbericht/repository.js:395"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht3"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_herkunft_setzen → marque de provenance du champ (vorschlag / null)"
+    }
+   ],
+   "ecran": "Mein Tagesbericht › Tag › Aus dem Cockpit src/modules/tagesbericht/components/VorschlagPanel.jsx:215",
+   "bouton": "« Übernehmen » / « Anhängen » / « Erledigt » / « Noch offen » puis l'enregistrement du jour",
+   "declencheur": "geste:tagesbericht.tagSpeichern",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:296 (soi-même seulement, son jour)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "badge",
+     "ou": "src/modules/tagesbericht/components/ThemaKarte.jsx:1",
+     "quoi": "« aus Vorschlag » sur le champ",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "geste",
+    "was": "enregistrement réussi d'un champ repris d'une proposition",
+    "erkannt": "src/modules/tagesbericht/components/TagEditor.jsx:618"
+   },
+   "signal_aus": "marque visible sur la carte de tâche",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/tagesbericht/components/TagEditor.jsx:618 (posée seule après l'enregistrement, sans clic de plus)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "posée par le code après le geste de reprise",
+     "pfad": "src/modules/tagesbericht/components/TagEditor.jsx:618"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Écriture extraite dans tagesbericht3 (repository.js) ; déclenchée par TagEditor de ce lot."
+  },
+  {
+   "id": "tagesbericht.vorschlagAbschalten",
+   "titre_de": "Vorschlag aus dem Cockpit abschalten oder wieder einschalten (Widerspruch Art. 21)",
+   "fichier_ligne": "src/modules/tagesbericht/components/VorschlagPanel.jsx:89",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/VorschlagPanel.jsx:98",
+    "src/modules/tagesbericht/components/VorschlagPanel.jsx:149",
+    "src/modules/tagesbericht/hooks.js:570"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht3"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_vorschlag_abwahl → tagesbericht_personen.vorschlag_aus"
+    }
+   ],
+   "ecran": "Mein Tagesbericht › Tag › Aus dem Cockpit src/modules/tagesbericht/components/VorschlagPanel.jsx:207",
+   "bouton": "« Vorschlag abschalten » / « Wieder einschalten »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:353 (soi-même ; upsert sur son profil)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "texte",
+     "ou": "src/modules/tagesbericht/components/VorschlagPanel.jsx:147",
+     "quoi": "« Du hast den Vorschlag abgeschaltet. »",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "personne",
+    "was": "la personne s'oppose au traitement (Art. 21)",
+    "erkannt": null,
+    "brancher": "aucun : une opposition est une volonté, jamais inférée"
+   },
+   "signal_aus": "vorschlag_aus=true, plus rien n'est lu pour elle",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "personne",
+     "liest": [
+      "volonté exprimée par la personne"
+     ],
+     "schwelle": "jamais automatique : droit d'opposition de la personne seule",
+     "sichtbar": "ligne « abgeschaltet »",
+     "zurueck": "« Wieder einschalten » (même RPC, false)",
+     "brancher": "aucun"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la personne décide",
+     "pfad": "src/modules/tagesbericht/components/VorschlagPanel.jsx:207"
+    },
+    "ref": "keiner",
+    "regler": "aucun — un droit, pas un niveau"
+   },
+   "note_ausloeser": "Écriture extraite dans tagesbericht3 (repository.js vorschlagAbwahl)."
+  },
+  {
+   "id": "tagesbericht.vorratAlsAufgabe",
+   "titre_de": "Fakt aus dem Wochenvorrat als Aufgabe anlegen",
+   "fichier_ligne": "src/modules/tagesbericht/components/WochenVorrat.jsx:117",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/WochenVorrat.jsx:125",
+    "src/modules/koordination/hooks.js:89",
+    "src/modules/koordination/repository.js:250"
+   ],
+   "schreibt_in_lot": [
+    "koordination (hors lots tagesbericht)"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "koordinationRepository.todoSpeichern → Todo (refTabelle entscheidungen, refId = id du fait)"
+    }
+   ],
+   "ecran": "Mein Tagesbericht › KW › Wochenvorrat src/modules/tagesbericht/components/WochenVorrat.jsx:164",
+   "bouton": "« Als Aufgabe »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/modules/koordination/repository.js:250 (garde côté koordination, non disséquée ici ; écran monté hors nurLesen pour soi)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "texte",
+     "ou": "src/modules/tagesbericht/components/WochenVorrat.jsx:127",
+     "quoi": "« Aufgabe angelegt. » ; la ligne dit ensuite « Aufgabe läuft »",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "db",
+    "was": "un fait de la file des décisions concerne une fonction portée cette KW",
+    "erkannt": "src/modules/tagesbericht/components/WochenVorrat.jsx:103 (entscheidungenFuer à l'affichage seulement)"
+   },
+   "signal_aus": "tâche dans la TodoEcke",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "entscheidungenFuer(profil) src/lib/entscheidungen.js",
+      "todos existants (refId)"
+     ],
+     "schwelle": "fait rouge avec Frist ≤ 3 jours ouvrés et aucune tâche liée → créer la tâche seul (refId empêche le doublon)",
+     "sichtbar": "« Aufgabe läuft · automatisch » dans le Vorrat",
+     "zurueck": "supprimer / clore la tâche dans la TodoEcke",
+     "brancher": "tic serveur sur la file des décisions ; aujourd'hui calculée côté client seulement (pas de lecteur serveur)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la personne crée la tâche à la main",
+     "pfad": "src/modules/tagesbericht/components/WochenVorrat.jsx:77"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Écriture hors module tagesbericht (koordination)."
+  },
+  {
+   "id": "tagesbericht.zielbezugSetzen",
+   "titre_de": "Bezug zu Ziel und Hindernis einer Tagesaufgabe setzen",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:150",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZielBezugWahl.jsx:153",
+    "src/modules/tagesbericht/repository.js:665"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht3"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_zielbezug_schreiben → bezuege (thema, ziel, hindernis_art) du jour"
+    }
+   ],
+   "ecran": "Mein Tagesbericht › Tag › Aufgabe › Bezug zu Ziel src/modules/tagesbericht/components/ZielBezugWahl.jsx:164",
+   "bouton": "choix « Bezug zu Ziel » / « Art des Hindernisses »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:682 (son jour ; entrée existante exigée ; Hindernis exige le texte)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "texte",
+     "ou": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:156",
+     "quoi": "« Gespeichert »",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "geste",
+    "was": "une tâche du jour reçoit un texte",
+    "erkannt": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:161"
+   },
+   "signal_aus": "compte de Bezüge dans la jauge GF (par fonction)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "zwilling",
+     "liest": [
+      "ziele en vigueur de la fonction de la tâche",
+      "bezuege des jours précédents pour la même tâche"
+     ],
+     "schwelle": "proposer le Bezug repris la veille pour la même tâche quand un seul objectif est possible ; jamais un Hindernis (rien n'est déduit du texte, :111)",
+     "sichtbar": "choix pré-rempli « wie gestern »",
+     "zurueck": "« — kein Bezug — »",
+     "brancher": "pré-remplir wert.ziel_id"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la personne choisit",
+     "pfad": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:167"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Écriture extraite dans tagesbericht3 (repository.js)."
+  },
+  {
+   "id": "tagesbericht.zielAnlegen",
+   "titre_de": "Funktionsziel anlegen oder Entwicklungsziel festhalten",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZieleTeam.jsx:97",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZieleTeam.jsx:102",
+    "src/modules/tagesbericht/components/ZieleTeam.jsx:174",
+    "src/modules/tagesbericht/repository.js:650"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht3"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_ziele_schreiben (op ziel + schritte)"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Ziele src/modules/tagesbericht/components/ZieleTeam.jsx:258",
+   "bouton": "« Ziel anlegen » / « Festhalten »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.zielFortschreiben"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:352 (tagesbericht_ziele_konto : Leitung = sonder.vollzugriff)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "texte",
+     "ou": "src/modules/tagesbericht/components/ZieleTeam.jsx:33",
+     "quoi": "« Gespeichert »",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "zeit",
+    "was": "début de trimestre sans Funktionsziel pour une fonction ; Zielgespräch conclu avec Entwicklungsziele",
+    "erkannt": null,
+    "brancher": "au 1er jour ouvré du trimestre : fonctions sans objectif → cloche Leitung ; Entwicklungsziele du protocole confirmé → proposés"
+   },
+   "signal_aus": "carte d'objectif visible ; la personne peut s'y référer",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "zwilling",
+     "liest": [
+      "ziele du trimestre précédent (abgeschlossen/teilweise)",
+      "protocole Zielgespräch (entwicklungsziele)"
+     ],
+     "schwelle": "proposer la reconduction d'un objectif « teilweise/nicht erreicht » au trimestre suivant ; création par la Leitung",
+     "sichtbar": "formulaire pré-rempli « aus Vorquartal »",
+     "zurueck": "Archivieren",
+     "brancher": "pré-remplir FunktionszielForm"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung crée à la main",
+     "pfad": "src/modules/tagesbericht/components/ZieleTeam.jsx:160"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Écriture extraite dans tagesbericht3 (repository.js)."
+  },
+  {
+   "id": "tagesbericht.zielFortschreiben",
+   "titre_de": "Messpunkt, Meilenstein oder Ja/Nein eines Funktionsziels fortschreiben",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZieleTeam.jsx:44",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZieleTeam.jsx:48",
+    "src/modules/tagesbericht/components/ZieleTeam.jsx:54",
+    "src/modules/tagesbericht/components/ZieleTeam.jsx:63",
+    "src/modules/tagesbericht/components/ZielKarte.jsx:127",
+    "src/modules/tagesbericht/repository.js:655"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht3"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_messpunkt_schreiben / tagesbericht_ziele_schreiben (schritt, janein)"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Ziele › Zielkarte src/modules/tagesbericht/components/ZieleTeam.jsx:47",
+   "bouton": "« Messpunkt übernehmen » / case Meilenstein / « Als erfüllt markieren »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.zielAbschliessen"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:625 (messpunkt) et :352 (ops), konto Leitung",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "jauge",
+     "ou": "src/modules/tagesbericht/components/ZielKarte.jsx:94",
+     "quoi": "jauge de l'objectif mise à jour",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "zeit",
+    "was": "relevé périodique dû (Messpunkt) ou jalon atteint",
+    "erkannt": null,
+    "brancher": "pas de capteur : la valeur mesurée vient d'un autre module (aucun calcul repris, ZielKarte.jsx:8)"
+   },
+   "signal_aus": "jauge de l'objectif",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "source de mesure déclarée par objectif (à créer : einheit → requête)"
+     ],
+     "schwelle": "relevé hebdomadaire automatique quand une source est liée ; sinon cloche « Messpunkt fällig » toutes les 2 semaines",
+     "sichtbar": "Messpunkt « automatisch » avec la source",
+     "zurueck": "nouveau Messpunkt à la main (le dernier fait foi)",
+     "brancher": "champ source sur l'objectif + tic"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung relève à la main",
+     "pfad": "src/modules/tagesbericht/components/ZielKarte.jsx:146"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Écriture extraite dans tagesbericht3 (repository.js)."
+  },
+  {
+   "id": "tagesbericht.zielAbschliessen",
+   "titre_de": "Funktionsziel mit Ergebnis abschließen oder archivieren",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZieleTeam.jsx:84",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/ZieleTeam.jsx:68",
+    "src/modules/tagesbericht/repository.js:650"
+   ],
+   "schreibt_in_lot": [
+    "tagesbericht3"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_ziele_schreiben (op abschluss : ergebnis, warum ; op ziel archiviert)"
+    }
+   ],
+   "ecran": "Tagesberichte · Team › Ziele › Zielkarte › Abschließen src/modules/tagesbericht/components/ZieleTeam.jsx:70",
+   "bouton": "« Ergebnis festhalten » / « Archivieren »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:352 (konto Leitung)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "pastille",
+     "ou": "src/modules/tagesbericht/components/ZielKarte.jsx:75",
+     "quoi": "« Zeitraum vorbei — bitte abschließen. » tant que non clos",
+     "devrait": true
+    }
+   ],
+   "ereignis": {
+    "art": "zeit",
+    "was": "fin de la période de l'objectif (faellig)",
+    "erkannt": "src/modules/tagesbericht/components/ZielKarte.jsx:75 (pastille à l'affichage seulement, aucune cloche)",
+    "brancher": "cloche Leitung le lendemain de bis pour chaque objectif faellig"
+   },
+   "signal_aus": "carte « Ergebnis : … », grisée",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "zwilling",
+     "liest": [
+      "messStand (anteil) de l'objectif",
+      "messart janein / meilensteine"
+     ],
+     "schwelle": "proposer erreicht si anteil ≥ 1, teilweise si 0 < anteil < 1, nicht erreicht si 0 ; Warum reste humain",
+     "sichtbar": "Ergebnis pré-choisi « vorgeschlagen »",
+     "zurueck": "modifier l'Ergebnis tant que non archivé",
+     "brancher": "pré-remplir ergebnis dans Gesten + cloche faellig"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung clôt à la main",
+     "pfad": "src/modules/tagesbericht/components/ZieleTeam.jsx:83"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   },
+   "note_ausloeser": "Écriture extraite dans tagesbericht3 (repository.js)."
   }
  ]
 }

@@ -1,0 +1,339 @@
+{
+ "lot": "tagesbericht3",
+ "fichiers": {
+  "src/modules/tagesbericht/dossierProfil.js": {
+   "lignes": 56,
+   "tranches": [
+    [
+     1,
+     56,
+     "Lot DP (08.12) : clé netz:dossier_profil_aktuell_1208 (dossierProfilAn l.15). ketteMitModell (l.38) complète, à la LECTURE seule, les étapes figées d'un dossier (kontext.folge.schritte) avec profil/teile rendus par le serveur netz_dossier_profil_lesen ; teileAus (l.22) valide 2..n teile à profils distincts (profilTeileAn). Aucune écriture, rien de réécrit ; aucun signal, aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/entlastung.js": {
+   "lignes": 144,
+   "tranches": [
+    [
+     1,
+     144,
+     "Simulation pure « Entlastung Einsatzleitung » (clé zwilling:qv2_entlastung_1203) : entlastungSzenario (l.88) cherche les étapes de la fonction einsatzleitung reprises au catalogue (katalogSchritte l.98), hors garde-fous §7 et SCHUTZ_WOERTER (lohn|geld|wochenplan|plansperre l.53), avec une cible sicherung/fuhrpark_uebergabe dans le même Ablauf ; calcule charge avant/après (offeneJeFunktion) et mesure netz_messung (messungIndex l.58). Produit un brouillon entwurfNeu art « traeger » (l.128) sans rien écrire : la Leitung seule übernimmt (texte l.44). Aucun I/O, aucun niveau lu."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/entwurfAblage.js": {
+   "lignes": 146,
+   "tranches": [
+    [
+     1,
+     146,
+     "Brouillons locaux du Tagesbericht en localStorage, clé tagesbericht:entwurf:<profil>:<datum> (l.28) : entwurfLesen/Schreiben/Loeschen (l.60-77), purge après 14 jours (ENTWURF_TAGE l.22), purge des brouillons d'un autre profil (entwuerfeAufraeumen l.81), purge totale au signOut voulu (alleEntwuerfeLoeschen l.114, appelée par AuthGate), garde onAuthStateChange (entwurfWacheStarten l.129). Écriture d'appareil seulement (technique), aucune donnée serveur, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/erinnerung.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     97,
+     "Partie pure du Erfassungsstand (lot 5) : tagKurz, erinnerungText (l.36, mot pour mot public.tagesbericht_erinnerung_text, 10 jours puis « und n weitere Tage »), zeitraumFuer (woche/monat/dreissig, options 7 jours glissants et mois d'hier l.52-58), standListe (l.71) trie verzug/aktuell avec heute_erinnert. Aucune écriture : prépare le geste QM « Erinnerung senden » (hooks.js / repository.js)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/eskalationKette.js": {
+   "lignes": 241,
+   "tranches": [
+    [
+     1,
+     241,
+     "Lot G2 (clé zwilling:eskalation_1204) : chaîne d'escalade 1–4 paliers Erinnerung → Vertretung → Leitung → GF « nach N Werktagen » (1–60 croissants, ketteFehler l.68). Garde-fou : étape non « frei » au juge netz_reglage_schutz → seulement erinnerung/leitung (KETTE_SCHUTZ_ERLAUBT l.27, refus l.116, 22023 au serveur). ketteAenderung (l.104) compare au réglage lu (netz_eskalation_lesen), kettePlanSchritte (l.154) rejoue 4 semaines avant/après, ketteErgebnis compte les « erinnern » par palier (l.178). Fichier pur : rien n'écrit ; le moteur (phase ⓕ 20261204100050) ne fait que sonner, jamais déplacer ni exécuter (l.6-7). Texte : seule la GF change (42501 l.226)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/eskalationVerantwortung.js": {
+   "lignes": 181,
+   "tranches": [
+    [
+     1,
+     181,
+     "Lot T17 (clé zwilling:eskalation_verantwortung_1204) : fonction responsable par Ablauf pour le palier « Leitung » (3) ; R=F → GF (l.4-6). Liste blanche du serveur seule (erlaubtVon l.57, netz_verantwortung_lesen jugé par netz_reglage_schutz) ; verantwortungAenderung (l.66) signale motorFehlt quand le moteur ne lit pas encore la fonction (l.79, texte « Motor liest … noch nicht » l.34) ; rejeu avant/après (verantwortungPlanSchritte l.92) et comptage des cloches palier 3 par rôle (leitungGlocken l.115). Pur, aucune écriture ; PT409/55000/22023 traduits (l.163)."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/farben.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Couleur d'une personne : la sienne si du registre REGISTERFARBEN, sinon hachage stable de l'id (farbeFuer l.15) ; lue par Cockpit, Teamkalender et Lesen sous tagesbericht:design. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/fristen.js": {
+   "lignes": 177,
+   "tranches": [
+    [
+     1,
+     177,
+     "Règle pure des Fristen D5, jumelle de tagesbericht_frist_regel/_termine : fériés RP calculés ici (ostern l.50, feiertageRP l.66, sans import de paie), werktagVor (l.82), liste fermée monatlich/monatlich_letzter/woechentlich/quartalsweise/jaehrlich (regelNorm l.93), fristTermine ≤ 800 jours (l.113), naechsteTermine, fristZustand erledigt/ueberfaellig/offen (l.164) calculé au client seulement : l'échéance dépassée n'est détectée qu'à l'écran, aucun signal ni cron."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/fristenHooks.js": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     58,
+     "Hooks React-Query des Fristen (clé tagesbericht:fristen) : lectures useMeineFristen (l.31, lesen), useFristRegeln (l.33), useFristenWoche (l.35) ; écritures useFristErledigen (l.50 → fristenRepository.erledigen l.51) et useFristSchreiben (l.55 → schreiben l.56), relecture après succès ou conflit (l.41-42). Aucun signal hors écran."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/fristenRepository.js": {
+   "lignes": 240,
+   "tranches": [
+    [
+     1,
+     240,
+     "Porte client des Fristen : 5 RPC (FRISTEN_RPC l.18). Écritures tagesbericht_frist_erledigen (l.137 ; serveur : seul le porteur du jour de la fonction, 20261126120000:424, retour seulement par celui qui a coché :441) et tagesbericht_frist_schreiben (l.149 ; Leitung seule :500) ; lectures fristen_lesen (l.131), frist_regeln (l.142), fristen_woche (l.155). Démo en mémoire (l.51-125). fristUmziehen (l.186) : après un renommage daté (fristUmzugPlan l.167), repose la règle active de l'ancienne tâche sur la neuve via repo.schreiben (l.198, hors extracteur), idempotent ; fristNachzuholen (l.235) offre « Frist erneut übertragen » 14 jours (l.225). Aucun signal : ni cloche d'échéance, ni cron."
+    ]
+   ]
+  }
+ },
+ "gestes": [
+  {
+   "id": "tagesbericht.fristErledigen",
+   "titre_de": "Frist als erledigt markieren (oder zurücknehmen)",
+   "fichier_ligne": "src/modules/tagesbericht/fristenRepository.js:137",
+   "appels": [
+    "src/modules/tagesbericht/fristenRepository.js:137",
+    "src/modules/tagesbericht/fristenHooks.js:51"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/Fristen.jsx:40",
+    "src/modules/tagesbericht/components/Fristen.jsx:42",
+    "src/modules/tagesbericht/components/Fristen.jsx:48"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_frist_erledigen → table tagesbericht_frist_erledigt"
+    }
+   ],
+   "ecran": "Fristen (Mein Tagesbericht) src/modules/tagesbericht/components/Fristen.jsx:85",
+   "bouton": "« Erledigt » / « Rückgängig »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261126120000_tagesbericht_fristen.sql:424 (seul le porteur du jour de la fonction, tagesbericht_traeger_am ; 42501) ; :441 (zurück : seul qui a coché)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/tagesbericht/components/Fristen.jsx:53",
+     "quoi": "message d'erreur local seulement",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": "src/modules/tagesbericht/fristen.js:164",
+     "quoi": "une Frist ueberfaellig n'est visible qu'à l'écran (fristZustand) : aucune cloche au porteur ni à la Leitung",
+     "devrait": true
+    }
+   ],
+   "doutes": "Le porteur du jour seul coche : une Vertretung qui porte la fonction ce jour-là peut cocher, la Leitung non (même vollzugriff).",
+   "ereignis": {
+    "art": "frist",
+    "was": "échéance calculée d'une règle tagesbericht_fristen (faellig_am, heute−28 … heute+7)",
+    "erkannt": null,
+    "brancher": "un cron quotidien qui appelle tagesbericht_frist_termine pour heute et pose une cloche au porteur (tagesbericht_traeger_am), puis une seconde à la Leitung quand ueberfaellig"
+   },
+   "signal_aus": "aucun (état erledigt en table, relu par fristenNeuLaden src/modules/tagesbericht/fristenHooks.js:41)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/fristenRepository.js:131 (fristen_lesen : faellig_am, thema_id)",
+      "src/modules/tagesbericht/repository.js:215 (Tagesbericht du jour : la tâche thema_id saisie)"
+     ],
+     "schwelle": "le Tagesbericht du porteur pour faellig_am contient une saisie sur la tâche thema_id de la Frist → coche proposée/posée",
+     "sichtbar": "coche « erledigt » dans Fristen avec mention « vom Zwilling »",
+     "zurueck": "« Rückgängig » (p_zurueck=true, src/modules/tagesbericht/fristenRepository.js:135)",
+     "brancher": "lecteur Tagesbericht ↔ Frist côté serveur (aujourd'hui aucun lien entre saisie et coche)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Frist s'affiche dans Mein Tagesbericht ; le porteur coche à la main",
+     "pfad": "src/modules/tagesbericht/components/Fristen.jsx:42"
+    },
+    "ref": "keiner",
+    "regler": "aucun — les Fristen ne lisent aucun niveau (granularité : aucune)"
+   }
+  },
+  {
+   "id": "tagesbericht.fristSchreiben",
+   "titre_de": "Frist-Regel für eine Aufgabe festlegen, ändern oder entfernen",
+   "fichier_ligne": "src/modules/tagesbericht/fristenRepository.js:149",
+   "appels": [
+    "src/modules/tagesbericht/fristenRepository.js:149",
+    "src/modules/tagesbericht/fristenHooks.js:56"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/Fristen.jsx:114",
+    "src/modules/tagesbericht/components/Fristen.jsx:122"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_frist_schreiben → table tagesbericht_fristen (version + 1, archiviert)"
+    }
+   ],
+   "ecran": "FristEditor (Stamm) src/modules/tagesbericht/components/Fristen.jsx:110",
+   "bouton": "« Speichern » / « Frist entfernen »",
+   "declencheur": "clic",
+   "suivants": [
+    "tagesbericht.fristErledigen"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261126120000_tagesbericht_fristen.sql:500 (k <> 'leitung' → 42501 ; leitung = sonder.vollzugriff, 20261124210000_tagesbericht_basis.sql:280)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/tagesbericht/components/Fristen.jsx:124",
+     "quoi": "« Frist gespeichert » / « Frist entfernt » à l'écran",
+     "devrait": false
+    }
+   ],
+   "doutes": "Conflit PT409 → KONFLIKT_CODE et relecture (fristenHooks.js:42).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic sur le FristEditor d'une tâche du Stamm (tagesbericht_fristen insert/update)",
+    "erkannt": null,
+    "brancher": "trigger after insert/update sur tagesbericht_fristen → Verlauf Stamm « Frist geändert »"
+   },
+   "signal_aus": "aucun (message local src/modules/tagesbericht/components/Fristen.jsx:124)",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/fristenRepository.js:142 (règles actives)",
+      "src/modules/tagesbericht/repository.js:285 (Stamm : themen)"
+     ],
+     "schwelle": "une tâche saisie ≥ 3 fois au même rang du mois (ou même jour de semaine) sur 3 mois sans règle → règle proposée",
+     "sichtbar": "règle en brouillon dans le FristEditor « vom Zwilling vorgeschlagen »",
+     "zurueck": "Frist entfernen (archiviert=true, même RPC)",
+     "brancher": "détecteur de récurrence sur les saisies du Tagesbericht"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung pose la règle à la main",
+     "pfad": "src/modules/tagesbericht/components/Fristen.jsx:122"
+    },
+    "ref": "keiner",
+    "regler": "aucun (granularité : aucune)"
+   }
+  }
+ ],
+ "techniques": [
+  {
+   "id": "tagesbericht.tech.entwurfAblage",
+   "appels": [],
+   "raison": "Brouillons de saisie du Tagesbericht en localStorage (entwurfSchreiben src/modules/tagesbericht/entwurfAblage.js:70, purges :81 :114, garde de session :129) : commodité d'appareil, jamais une vérité ; le geste métier est tagSchreiben (repository)."
+  }
+ ],
+ "lectures": [
+  {
+   "appels": [
+    "src/modules/tagesbericht/fristenRepository.js:131",
+    "src/modules/tagesbericht/fristenHooks.js:31"
+   ],
+   "raison": "RPC tagesbericht_fristen_lesen : lecture de mes échéances"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/fristenRepository.js:142",
+    "src/modules/tagesbericht/fristenHooks.js:33"
+   ],
+   "raison": "RPC tagesbericht_frist_regeln : lecture des règles actives"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/fristenRepository.js:155",
+    "src/modules/tagesbericht/fristenHooks.js:36"
+   ],
+   "raison": "RPC tagesbericht_fristen_woche : lecture de la semaine par fonction (Cockpit Leitung)"
+  }
+ ],
+ "ablaeufe": [],
+ "doutes": [],
+ "bugs": [
+  "src/modules/tagesbericht/fristen.js:164 — une Frist überfällig n'est connue que du rendu (fristZustand) : aucun cron ni cloche ne la signale au porteur ou à la Leitung."
+ ],
+ "regler_ohne_wirkung": [],
+ "schutz": [],
+ "stufen_befunde": [],
+ "gestes_hors_extracteur": [
+  {
+   "id": "tagesbericht.fristUmziehen",
+   "titre_de": "Frist nach dem Umbenennen einer Aufgabe übertragen",
+   "fichier_ligne": "src/modules/tagesbericht/fristenRepository.js:198",
+   "appels": [],
+   "autres_lieux": [
+    "src/modules/tagesbericht/fristenRepository.js:198",
+    "src/modules/tagesbericht/components/StammEditor.jsx:175",
+    "src/modules/tagesbericht/components/Fristen.jsx:217"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "tagesbericht_frist_schreiben (règle de l'ancienne tâche posée sur la neuve)"
+    }
+   ],
+   "ecran": "StammEditor src/modules/tagesbericht/components/StammEditor.jsx:175 ; FristNachholen src/modules/tagesbericht/components/Fristen.jsx:217",
+   "bouton": "automatique après « Umbenennen ab » ; « Frist erneut übertragen »",
+   "declencheur": "geste:tagesbericht.stammSpeichern",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261126120000_tagesbericht_fristen.sql:500 (Leitung seule)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "toast",
+     "ou": "src/modules/tagesbericht/components/StammEditor.jsx:178",
+     "quoi": "« Frist übertragen ab … » ou « Frist nicht übertragen »",
+     "devrait": false
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "endSignal de stammSpeichern : renommage daté (deux ops thema, fristUmzugPlan)",
+    "erkannt": "src/modules/tagesbericht/components/StammEditor.jsx:175",
+    "brancher": "—"
+   },
+   "signal_aus": "aucun hors écran",
+   "auto": {
+    "klasse": "automatisch",
+    "beleg": "src/modules/tagesbericht/components/StammEditor.jsx:175 (appel enchaîné après stammSchreiben accepté, idempotent fristenRepository.js:193)"
+   },
+   "stufen": {
+    "1": {
+     "tut": "report automatique enchaîné, rattrapage manuel 14 jours",
+     "pfad": "src/modules/tagesbericht/fristenRepository.js:186"
+    },
+    "ref": "keiner",
+    "regler": "aucun"
+   }
+  }
+ ]
+}
