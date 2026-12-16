@@ -1,0 +1,32 @@
+// V2 · T-A · Pureté : aucun moteur du dossier n'importe supabase, même transitivement ; aucun écran n'importe le lot.
+import { describe, it, expect } from "vitest";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { reinheit } from "../../kern/__tests__/reinheit.js";
+
+const DIR = new URL("../", import.meta.url).pathname;
+const MOTOREN = ["index.js", "beziehung.js", "graph.js", "identitaet.js", "segmente.js", "vorfall.js", "entscheidung.js", "einsatzDossier.js"];
+
+describe("Pureté des moteurs (CONTRAT §1)", () => {
+  for (const f of MOTOREN) {
+    it(`${f} : aucun supabase, réseau ni stockage, même transitif`, () => {
+      const r = reinheit(join(DIR, f));
+      expect(r.verboten).toEqual([]);
+      expect(r.dateien.some((x) => /lesen\//.test(x))).toBe(false);
+    });
+  }
+  it("aucun .jsx dans le lot (pas d'UI)", () => {
+    const alle = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? alle(join(d, n)) : [join(d, n)]));
+    expect(alle(DIR).filter((x) => x.endsWith(".jsx"))).toEqual([]);
+  });
+  it("aucun fichier hors du lot n'importe v2/dossier (clé AUS = app identique)", () => {
+    const SRC = new URL("../../../../", import.meta.url).pathname;
+    const alle = (d) => readdirSync(d).flatMap((n) => {
+      const p = join(d, n);
+      if (n === "node_modules" || p.includes("/v2/dossier")) return [];
+      return statSync(p).isDirectory() ? alle(p) : /\.(jsx?|mjs)$/.test(n) ? [p] : [];
+    });
+    const treffer = alle(SRC).filter((p) => /v2\/dossier/.test(readFileSync(p, "utf8")));
+    expect(treffer).toEqual([]);
+  });
+});
