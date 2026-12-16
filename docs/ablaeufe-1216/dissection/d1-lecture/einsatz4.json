@@ -280,6 +280,61 @@
      "SMART CH9 (clé smart.zwilling_woche via zwillingWocheSchalter) : simulationsKontext, WOCHE_PRUEFEN_TEXT (bouton « Diese Woche prüfen »), offenePosten (postes ouverts par Kasten/jour, total par fonction pour que la personne posée ne couvre pas le poste ouvert), zwilling (appel de machbarkeit), wochePruefen (lignes code/benoetigt/offen/fehlt/status/mobilisierbar/zuBestaetigen/vorbehalt, couplage commun wocheGemeinsam sous hotfix:machbarkeit_paar_1215), ersatzSimulieren (conflits nommés du remplaçant avant le oui, person_unbekannt). Pur, schreibt:false, aucun droit. Incohérence : l.139 le champ zuBestaetigen est rempli avec n.unsicher.length (candidats incertains non posés) alors que machbarkeit fournit n.zuBestaetigen (posés à confirmer) — le libellé « zu bestätigen » de WocheKonflikt1215 peut compter autre chose que ce qu'il dit."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/zusatz.js": {
+   "lignes": 835,
+   "tranches": [
+    [
+     1,
+     220,
+     "Règle pure du Zusatz z (index 14 de la cellule de jour, mission B2) : en-tête des quatre règles (couche supérieure jamais déduite, roh conservé, inconnu = unbekannt jamais « josan », portée de copie explicite), ré-export de sakraSetzen/gemeldetSetzen/bemerkungLnwSetzen (lib/nachweis.js), vocabulaire KONTAKT_ART(EN), HINWEIS_KATEGORIE(N), EIGENTUM_WERT/FELDER, libellés allemands KONTAKT/KATEGORIE/EIGENTUM/EINWEISUNG_LABEL, EINWEISUNG_STATUS(_FOLGE), ZUSATZ_INDEX=14/SID_INDEX=13 (piège du push de packWeek), ZUSATZ_TEXTFELDER (artDerArbeit, betra, sipla, unterlagen), GELTUNG, QUELLE, KLASSIFIZIERUNG, IMPORT_ZIEL(E), TELEFON_BREITE/istTelefon, rohVon, eigentumWert, kategorieVon. Aucune écriture, aucun droit."
+    ],
+    [
+     221,
+     429,
+     "geltungVon, istLeererZusatz (porte de l'index 14 : listes, Betra, champs texte, lnw via lnwTagNormalisieren, Einweisung, eigentum tranché ou firme), zusatzNormalisieren, mitRoh, kontaktNormalisieren, hinweisNormalisieren, bemerkungNormalisieren, eigentumNormalisieren, einweisungNormalisieren, hinweiseSortiert (critique > catégorie > heure, tri stable), kontaktePaare (indice brut ri conservé, correctif R02), kontakteSortiert, BADGE_TON, début de zusatzBadges. Pur, aucune écriture."
+    ],
+    [
+     430,
+     639,
+     "Fin de zusatzBadges (einweisung, eigentum non-Josan, bemerkungen), zusatzZaehler, puis les gestes qui rendent un z neuf sans écrire (App.jsx écrit) : einweisungSetzen (personne + heure + quelle hand obligatoires), einweisungPflichtSetzen, eigentumSetzen (S130-8 : refuse une firme sur une Maßnahme Josan), kastenEigentumNormalisieren/Setzen (Wortlaut 254), klassifizierungBestaetigen (auteur + heure), hinweisSetzen, hinweisEntfernen (par id), kontaktSetzen, kontaktEntfernen (par indice brut), textFeldSetzen, bemerkungHinzufuegen, début de kopieZiele. Incohérence : eigentumSetzen(\"massnahme\",\"josan\") n'efface ni ne refuse une firme déjà posée — le contresens S130-8 reste atteignable par l'ordre inverse des gestes ; hinweisEntfernen avec un id vide retire toutes les consignes sans id."
+    ],
+    [
+     640,
+     835,
+     "Fin de kopieZiele (aucun défaut, refuse liste vide ou réduite au jour d'origine), kopiePlan (id neuf par jour), détection par mots-clés MOTS/KRITISCH_MOTS, hinweisVorschlagen (toujours vorgeschlagen, quelle import, roh), eigentumVorschlag (« nicht von Josan » -> vœu fremd), einweisungVorschlag (pflicht seulement), aperçu d'import : zellenSchluessel, zellText, istUnbekannt, unbekannteZellen, unbekannteOhneEntscheidung, darfBestaetigen (garde du bouton de confirmation de l'écran 2), vorschauZusammenfassung, duplikateZellen. Pur, aucune écriture. Doute : les mots-clés sont cherchés par sous-chaîne (« box », « psa ») et peuvent classer à tort — sans effet persistant puisque seulement « vorgeschlagen »."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/zwillingBlase.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Hotfix 06.11 : la bulle Zwilling ({tag, kaesten, d, seit, zahl}) vit dans un magasin de module doublé du stockage navigateur (clé locale josan:zwillingBlase) pour survivre au démontage et au rechargement. ÉCRITURE locale (navigateur, non serveur) localStorage.setItem/removeItem l.37-38 via zwillingBlaseSetzen ; hook useZwillingBlase (forme useState, useSyncExternalStore), zwillingBlaseVergessen pour les bancs. Seul « Zwilling fertig » (App.jsx zwillingFertig) l'éteint ; aucune garde de droit ici. Effet : tant que la bulle est armée, les cloches de planification sont retenues."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/zwillingWocheSchalter.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Interrupteur SMART CH9 smart.zwilling_woche lu sur readFromKarte (EIN seulement si « an », illisible = AUS) ; exporte ZWILLING_WOCHE_SCHALTER et zwillingWocheAn, isolé pour que les hôtes le lisent sans charger le Zwilling. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/wochenplan/RundDeckung1215.jsx": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Hotfix 15.12 hotfix:rund_um_die_uhr_1215 : CSS wrd- et composant RundDeckung — un <details> replié « n Hinweise zur 24-Std.-Abdeckung » (deckungZusammenfassung) qui, déplié, liste par jour les Lücke/Überlappung von–bis d'une Baustelle rund um die Uhr. Affichage seul, aucun bouton autre que le dépliant, aucune écriture, aucun droit. Incohérence i18n : la phrase l.44 (« … an N Tagen. Parallele Teams … zählen nicht als Überlappung. ») et les mots Lücke(n)/Überlappung(en) de teile ne passent pas par tt, contrairement au reste du composant."
+    ]
+   ]
   }
  },
  "manques": [],
@@ -287,6 +342,8 @@
   "src/modules/einsatzsteuerung/planSenden.js:898 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client).",
   "src/modules/einsatzsteuerung/planSenden.js:576 — waSchluesselSchreibbar.aktuell compare D.stand.am brut par chaîne (am > t) au lieu de planAm/amVergleich : le tampon d'une saisie MA ou un format différent fait juger « changée » une cellule à jour (incohérent avec HF5 l.451 et la Lage l.411-412).",
   "src/modules/einsatzsteuerung/planSenden.js:882 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque.",
-  "src/modules/einsatzsteuerung/saat.js:331 — distanzenSaen/distanzenPurgieren (l.339) passent l'akteur \"saat\" (un mot, pas une personne) au Verlauf distanzen_gesetzt/distanzen_entfernt : défaut GS④ corrigé pour adresseGeaendert mais pas ici."
+  "src/modules/einsatzsteuerung/saat.js:331 — distanzenSaen/distanzenPurgieren (l.339) passent l'akteur \"saat\" (un mot, pas une personne) au Verlauf distanzen_gesetzt/distanzen_entfernt : défaut GS④ corrigé pour adresseGeaendert mais pas ici.",
+  "src/modules/einsatzsteuerung/zusatz.js:513 — eigentumSetzen(feld=\"massnahme\", wert=\"josan\") ne vérifie pas eigentum.firma : poser la firme puis passer la Maßnahme à Josan recrée le contresens que S130-8 (l.505) prétend refuser.",
+  "src/modules/wochenplan/RundDeckung1215.jsx:44 — sous-titre allemand en dur, non traduit (pas de tt) alors que titre, résumé et jours le sont : un Mitarbeiter/Disponent dans une autre langue lit un mélange."
  ]
 }

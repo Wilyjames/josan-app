@@ -6,7 +6,7 @@
    "tranches": [
     [
      1,
-     110,
+     109,
      "MSK.A, côté écriture de la carte « Heute » du MA (importée seulement par App.jsx). Définit MA_HEUTE_KEY='josan:ma:heute', heuteKarteBauen (pure : konto+tag obligatoires, ligne du jour + prochaine), les interrupteurs ma:heute_karte et ma:heute_karte_lesung (heuteKarteSchalterLesen exige les deux à true), heuteKarteAn. ÉCRITURE l.107 : localStorage.setItem('josan:ma:heute', JSON) par heuteKarteSchreiben, seulement si schalter===true ; profil mitarbeiter (appareil), aucune garde de droit (donnée locale). Pas de signal. Pas de bug ; la ligne citée dans D1 est la 106 (garde) et non la 107 (setItem), décalage d'une ligne."
     ]
    ]
@@ -168,10 +168,45 @@
      4701,
      4940,
      "abweichungGrundText ; prognoseGegenRealitaet (cinq axes, fehlend nommés, vollstaendig, lagen null toléré). U8.2 : SYSTEMATIK_MIN_PROBEN 5, SYSTEMATIK_EINIGKEIT 0,7, SYSTEMATIK_SCHWELLE_PROZENT 5, systematischeFehler (groupes par clé choisie, seuls les axes comparables, médiane arrondie, motifs zu_wenige_proben/kein_gemeinsamer_sinn/unter_schwelle, axe porté par chaque constat), systematikText ('<groupe> : <axe> unterschätzt um X % (n Messungen)'). U8.3 : KORREKTUR_MAX 1,5 / MIN 0,5 / NEUTRAL 1, korrekturFaktor (depuis un constat systématique seulement, borné et le dit), korrigiertePrognose (toujours depuis la prévision brute, pas d'empilement), korrekturZuruecksetzen (rend 1, grund zurueckgesetzt), début de korrekturText. Pur, aucune écriture, aucun signal ; profils einsatzleiter/chefin (bilan)."
+    ],
+    [
+     4941,
+     5200,
+     "Fin de korrekturText ('Korrektur ×f · groupe · n Messungen · seit … · begrenzt — Rohwert wäre ×r'). E9 U9.1 : BEWERTBAR_MIN_POSTEN 3, bewertbarkeit (keine_kosten/zu_wenige_posten/nicht_vergleichbar), optimierbareSchichten (bewertbar + nichtBewertbar + anteil), reparaturenListe (causes groupées et comptées). U9.2 : MAGERER_GEWINN_JE_PERSON 5, optimierungVorschlag (gain seulement si darfRanken, personnes dérangées dédoublonnées, verhaeltnis €/personne, mager), optimierungText ('X EUR gespart / N Bestätigungen erneut einholen · N Personen betroffen' ou 'keine Rückfragen nötig'), optimierungenEinzeln (jamais de somme). U9.3 : OPTIMIERER_BESCHRIFTUNG 'Lösungen vorschlagen', OPTIMIERER_VERBOTENE_BESCHRIFTUNG. Pur : rien n'applique, aucune écriture ni signal ; profil einsatzleiter."
+    ],
+    [
+     5201,
+     5462,
+     "optimierungAnnehmen (refus kein_vorschlag/kein_einsatzleiter/kein_datum ; rend les actions pour U6.2 et la trace 'angenommen', n'applique rien), optimierungAblehnen (motif obligatoire, kein_motiv). Dette 5 : PERSONEN_FELDER, gruppiertNachPerson (clé produite comparée aux champs personnels, y compris clés composées), systematikOhnePersonenurteil (refus 'personenurteil_nicht_angefordert' sans ueberPersonen:true). Dette 1 : GEO_MAX_VERSUCHE 3, GEO_ERGEBNIS, geoTakt (un tour de file sans horloge ni réseau propre : gestoppt/gewartet/aufgegeben → case endgueltig 'Nach 3 Versuchen nicht ermittelbar', netz → essai compté, nicht_gefunden → endgueltig, geschrieben → matrixSchreiben) ; geoFortschritt (gesamt/fertig/offen/restSekunden). Pur : la matrice est rendue, sa persistance KV se fait chez l'appelant ; aucun signal. BUG : l.5444 une réponse sans lage est écrite 'berechnet' (rankfähig) avec quelle '' — un repli à vol d'oiseau (routeKm hav×1,3) non déclaré par holen redevient un nombre qui départage, contrairement à distanzLage (source inconnue = unbekannt)."
     ]
    ]
   }
  },
- "manques": [],
- "bugs": []
+ "manques": [
+  {
+   "ort": "src/modules/einsatzsteuerung/maHeuteKarte.js:107",
+   "ecrit": "localStorage:josan:ma:heute",
+   "ecran": "App (session du Mitarbeiter, après calcul de nextShifts) → lue par la coque légère MaSchlank",
+   "bouton": null,
+   "profil": "mitarbeiter",
+   "droit": "src/modules/einsatzsteuerung/maHeuteKarte.js:105 (interrupteur ma:heute_karte + ma:heute_karte_lesung, aucun droit : donnée locale de l appareil)",
+   "proposition": {
+    "id": "einsatzsteuerung.heuteKarteSchreiben",
+    "titre_de": "Heute-Karte auf dem Gerät ablegen",
+    "declencheur": "chargement",
+    "technique": true
+   },
+   "note": "D1 cite la ligne 106 (garde) dans techniques[60] ; le setItem réel est l.107 — correction de ligne, pas un geste neuf."
+  }
+ ],
+ "bugs": [
+  "src/modules/einsatzsteuerung/logic.js:4249 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change.",
+  "src/modules/einsatzsteuerung/logic.js:5444 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4.",
+  "src/modules/einsatzsteuerung/logic.js:1517 — scoreBeitraege résout le candidat par maByName (premier homonyme) : Stundensatz, note, Scheine et proximité d un homonyme peuvent être prêtés à l autre dans l explication du score.",
+  "src/modules/einsatzsteuerung/meineSchicht.js:61 — interrupteur mae:fiche_mehrdeutig_streng AUS par défaut : sans maId de session, le second homonyme reçoit la fiche (et les Schichten) du premier.",
+  "src/modules/einsatzsteuerung/logic.js:3815 — benachrichtigungenBuendeln regroupe par nom (wer) et non par maId : deux homonymes touchés reçoivent un seul paquet de changements mêlés.",
+  "src/modules/einsatzsteuerung/logic.js:4582 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date.",
+  "src/modules/einsatzsteuerung/logic.js:3387 — fahrtKostenTeilen : la somme des parts arrondies peut manquer 1–2 centimes (10,00 € / 3 = 9,99 €), non attribués par choix, décision du propriétaire en attente.",
+  "src/modules/einsatzsteuerung/logic.js:1826 — en-tête S33 contradictoire : la règle ③ dit que la colonne abgerechnet « ne se touche pas », alors que austrittSchichten/austrittZelleLeeren la vident après le Stichtag (révision Wortlaut 378)."
+ ]
 }

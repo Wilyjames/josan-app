@@ -108,6 +108,26 @@
      2181,
      2250,
      "Fin de mutiereAnwesen (dépendances toast/data/session). Garde n°307 : setDispoProfiles (l.2205) n'écrit state:dispoprofiles que si stableJson change. setDispoMsgs (l.2208) : delta alt→neu via dispoNachrichtenRepository.uebernehmen (file par clé, messages directs Dispo↔Dispo), toast kollisionsMeldung si refus. setShowroom → state:showroom (l.2209). setUi (l.2232) : thème/taille/police en local seulement (lokaleAnzeigeSchreiben, josan:anzeige), plus jamais app:ui partagé. setUiWieImHaus efface un champ local et reprend le standard maison. Début de setUiStandard (l.2249, réservé master selon le commentaire). Toutes ces écritures citées D1 (2205-2209, 2232, 2238, 2249). Profils : dispo (tous profils Disposition) pour dispoprofiles/dispomsgs/showroom, aucune garde locale."
+    ],
+    [
+     2251,
+     2310,
+     "Fin de setUiStandard : spiegelSchreiben(\"app:ui\",ohneAnzeige(v)) (l.2251, standard d'affichage de la maison ; pas de garde de profil dans le setter, la restriction master est côté appelant/porte). Commentaire S97 sur persistAll. persistAll(d,nur) (l.2284) : chaque pièce tente sa chance — planungRepository.writeIndex (vereinigen si écriture partielle, planung:index_vereinigen_1206), boucle planungRepository.writeWeek par semaine de persistTeiles, stammdatenSchreiben(d.stammdaten,{schreiben:sSet,drole}) pour app:stammdaten (paie séparée dans state:lohnsaetze) ; les refus sont ramassés (« Wochen-Übersicht », « Wochenplan <tag> », « Stammdaten »). Écritures citées D1 (2284/2286/2289/2293, geste app.wocheAnlegen et autres). Garde de droit : porte planung (DISPO_PLAN_SCHREIBT) et porte stammdaten par drole. Début du commentaire sur le motif par pièce."
+    ],
+    [
+     2311,
+     2400,
+     "Fin de persistAll : construit une erreur « Nicht gespeichert: … » qui nomme chaque pièce refusée avec son motif propre (un motif unique → phrase courte), err.teile porte le détail, puis throw. Commentaires §14.3/S10/W5 clause 241 ② (fusion multi-planificateurs). État planKonflikte. Création unique de la file schreibFile saveT.current (l.2364) : belegen (eingabeBeginnt plan:schreiben:<tag>, empêche le rechargement de version), schreiben = planungRepository.writeWeekZusammengefuehrt(tag,w) (l.2366, écriture fusionnante de plan:week:<tag>), rebasage antwortUmbasieren + serverWocheUebernehmen, conflits non tranchés vers setPlanKonflikte, planHinweiseMelden (toasts des indications de la porte), planSchreibGemeldet (témoin n°1021) ; vormerken = planungRepository.vormerkenWeek (dépôt synchrone hors ligne, l.2381) ; délai 400 ms ; aufFehler = toast schreibFehlerSatz. saveWeekDebounced et wocheFertig (l.2388). Début de l'effet « dernier souffle » (spuelen sur pagehide/visibilitychange). Écritures citées D1. Garde : porte planung côté serveur. Effet de bord à l'intérieur du corps de rendu (initialisation de saveT.current l.2364) — accepté car idempotent."
+    ],
+    [
+     2401,
+     2470,
+     "Fin de l'effet « dernier souffle » (pagehide, visibilitychange, spuelen au démontage). updateWeek (l.2409, useCallback) : semaine introuvable → toast « Diese Woche ist nicht mehr geladen… », wocheAendern, refus kontingentWocheSperre (planung:vertrag_kontingent_monat_1122), puis saveWeekDebounced (écriture plan:week via la file) et planWirkungMerken — cité D1. Les effets de bord (toast, mise en file, planWirkungMerken) sont lancés DANS le updater de setData : en StrictMode/rendu concurrent le updater peut être rejoué (double mise en file coalescée, double toast). stammdatenFolge (l.2426, letzteSchreibfolge) : stammdatenSchreiben(wert,{schreiben:spiegelSchreiben,drole}) avec toast « Keine Berechtigung für diese Änderung… » sur refus de droit et relecture sur abandon. setStammdaten (l.2433) trie les MA et planifie l'écriture app:stammdaten. mutiereStammdaten (l.2441) : optimiste, puis sSeriell(\"app:stammdaten\") relit, rejoue la mutation, stammdatenSchreiben(…,{schreiben:sSet}) (garde ok===false dormante, notée en commentaire), restauration de l'état fraîchement lu ou de l'état d'avant. Toutes citées D1. Droit : porte stammdaten par drole (SCHREIB_BEREICHE stammdaten). Commentaire l.2451 renvoie à « l.1927 » pour spiegelSchreiben (réellement l.1914-1940)."
+    ],
+    [
+     2471,
+     2550,
+     "Logique de lecture pure, aucune écriture : befund (l.2487, useMemo befundKarte sur anwesen/ist/durchfuehrung/antraege/conf2 et le sidecar zeitbefunde — null transmis tel quel tant que non lu), saetzeCent (l.2510, table datée des taux par saetzeCentAm sur les stammdaten), début de lohnAbrechnungUngesehen (l.2541) : semaines à décompte du sidecar (wochenMitAbrechnung), null si sidecar non lu ou si une semaine nommée manque au plan, [] si rien. Commentaires I1 update 16 / clause 222 (le Grundlohn seul est posé, zéro n'est pas un taux). Concerne la paie/statistique en lecture ; pas de profil ni de cloche."
     ]
    ]
   }

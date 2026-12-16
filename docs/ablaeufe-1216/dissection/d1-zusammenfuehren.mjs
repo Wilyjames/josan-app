@@ -40,6 +40,7 @@ for (const l of lose) {
   for (const b of l.bugs || []) bugs.push({ lot: l.lot, text: String(b) });
   for (const m of l.manques || []) {
     const p = m.proposition || {};
+    if (/^lohn\./.test(String(p.id || "")) && !schonDa.has(m.ort)) { schonDa.add(m.ort); nonEcritures.push({ appels: [m.ort], raison: "paie — hors dissection (ABL garde les titres existants)", teil: "lecture" }); continue; }
     if (!m || !m.ort || schonDa.has(m.ort) || neuGesehen.has(m.ort + "|" + p.id)) continue;   // une ligne déjà citée n'est pas « manquée » ; une même ligne peut porter plusieurs gestes nouveaux
     neuGesehen.add(m.ort + "|" + p.id);
     const ausloeser = /^geste:/.test(String(p.declencheur || "")) ? String(p.declencheur).slice(6).trim() : null;   // une cascade déclenchée par un geste est un pas MÉTIER suivant, pas une technique
@@ -100,6 +101,16 @@ for (const g of gestes) {
   if (DROIT[g.id]) g.droit = DROIT[g.id];
   g.droit = String(g.droit || "").replace(/(^|[\s(;,])App\.jsx:/g, "$1src/legacy/App.jsx:");
 }
+// ②b PAIE (ordre REPRISE 16.12) : la branche « Ist-Zeit nach Monatsabschluss »
+//    (MaPlan.jsx:171, cloche lohn_klaerung) reste hors dissection, comme dans la part mab.
+for (const id of ["ma.istKorrekturNachAbschluss"]) {
+  const i = gestes.findIndex((g) => g.id === id); if (i < 0) continue;
+  const g = gestes.splice(i, 1)[0];
+  nonEcritures.push({ appels: [...new Set([...(g.appels || []), ...(g.signaux || []).map((x) => x.ou).filter(Boolean)])], raison: "paie — hors dissection (Ist-Zeit nach Monatsabschluss → dispo:lohn, lohn_klaerung) ; ABL garde les titres existants", teil: g.teil });
+  for (const a of ablaeufe) a.schritte = (a.schritte || []).filter((x) => x.geste !== id);
+  for (const x of gestes) x.suivants = (x.suivants || []).filter((y) => y !== id);
+}
+for (let i = ablaeufe.length - 1; i >= 0; i--) if (!(ablaeufe[i].schritte || []).length) { const weg = ablaeufe.splice(i, 1)[0].id; for (const a of ablaeufe) a.weiter = (a.weiter || []).filter((w) => w !== weg); }
 // ③ ids devinés par une part pour un geste d'une autre part du même D1.
 const GESTE = { "einsatzsteuerung.planSenden": "einsatzsteuerung.planAnAlleSenden", "einsatz.planSenden": "einsatzsteuerung.planAnAlleSenden" };
 const gIds = new Set(gestes.map((g) => g.id));

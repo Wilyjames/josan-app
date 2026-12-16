@@ -240,6 +240,46 @@
      "Panneau du quota (clé planung:vertrag_kontingent_durchgehend_1120) ouvert depuis KontingentMarke : StufeChip (frei/Toleranz/über/ohne Vertrag), PanelInhalt affiche Wochenkontingent, Quelle, Geplant, Abweichung, Stand/Toleranz, la Freigabe existante et KontingentZweiSummen (barres semaine/mois, « maßgeblich »/« nur zur Information », motif). Garde : darf = hatRecht(KONTINGENT_FREIGABE_RECHT = sonder.vertrag_kontingent_freigabe, drole) l.56. ÉCRITURES : « Freigabe zurücknehmen » l.77 → kontingentFreigabeZuruecknehmen({maRef, woche, von}) et « Für diese Woche freigeben » l.79 (seulement si stufe=über) → kontingentFreigabeGeben({maRef, woche, name, urteil, von}) ; « Planung nach Vertrag öffnen » l.83 → planungNachVertragAnfordern(woche) puis navigation ; toutes citées D1. Refus du serveur traduit par fehlerKlartext, busy anti double clic. Pas de défaut vu ; maRef retombe sur le nom si la fiche n'a pas d'id (Freigabe attachée à un nom)."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/components/NachweisPanel.jsx": {
+   "lignes": 708,
+   "tranches": [
+    [
+     1,
+     180,
+     "En-tête du NachweisPanel (moitié documentaire du Schicht-Detail, n'écrit rien lui-même, rend la forme neuve par onNachweisAendern/onLnwAendern/onPersonAendern). Imports (nachweis.js : statuts matériel, sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen, lnwBuchstabeSetzen, vorschau*), MODUS_LABEL, ZU_ERGAENZEN, composants Erklaerung (ⓘ Wozu/Landet auf selon la Vorlage), kurzDatum (jj.mm.aa), Sektion (<details>), signature (nachweis, lnw, datum, personen, kunde, nurLesen, plan*, callbacks), états fehler/statusOffen/eigenerStatus, normalisation et liste du matériel (plan d'abord, puis saisies anciennes). Aucune écriture dans la tranche ; aucun profil lu (nurLesen vient de l'hôte)."
+    ],
+    [
+     181,
+     360,
+     "zeilenKey (clé article/indice = celle de l'écriture, fix S124-4), offenKey relu à chaque rendu, meldungZeilen (regroupe par article et additionne les quantités, S124-7), Vorlage déduite par vorlageDesKastens, spalten, Personalnummer selon Vorlage, kundeFuerCode. Portes d'écriture : nwAendern → onNachweisAendern l.272 (block.nachweis) et lnwAendern → onLnwAendern l.277 (day.z.lnw), refus affichés. Sakra posée/proposée, aperçu vorschauSakraZeile. Rendu : section « Auftrag und Nachweis » (KastenAuftrag embarqué, callbacks coupés en lecture), début de « Material der Baustelle » (état vide, tableau Material/Menge/Zeitraum/Heute). Écritures citées D1 (l.272/277)."
+    ],
+    [
+     361,
+     540,
+     "Par ligne de matériel : statusSetzen l.361 (planStatusSetzen par article ou materialStatusSetzen par indice) déclenché par « Status setzen », les puces de statut (MATERIAL_STATI, HAUS_STATI et déjà employés, multi-statut), « ohne Status », « Eigener Status » + « Hinzufügen » ; retrait « ✕ » l.469 (materialEntfernen, seulement pour une ligne saisie ici). Affiche la colonne du gabarit, « nicht bestimmbar », « von der Einsatzleitung gesetzt ». Section « Team des Tages » : explication, état vide, en-têtes Mitarbeiter/Sakra/Buchstabe/Personalnummer, calcul schreibPlatz (p.index obligatoire) et lettre buchstabeFuer. Écritures citées D1 (l.361/469). Défaut mineur : les lignes du tableau matériel gardent key={i} (l.365) alors que le correctif S124-4 a fait des clés stables pour le sélecteur."
+    ],
+    [
+     541,
+     708,
+     "Ligne d'équipe : bouton Sakra « wählen »/« Sakra » l.554 (sakraSetzen sur lnw), pastille « Vorschlag », champ Buchstabe l.583 (onPersonAendern(schreibPlatz,{lnwBuchstabe}) écrit à chaque frappe, fermé sans p.index), Personalnummer en lecture seule. Section « Meldung der Sakra » : quantité gemeldet par article au commit l.629 (gemeldetSetzen) et « Bemerkung für den Nachweis » l.640 (bemerkungLnwSetzen). Section « So steht es auf dem Nachweis » : manques, Vorlage/Auftragnehmer/Auftraggeber, ligne d'aperçu (pause « nicht gemessen »), rappel que Nachweis-Nr. et signatures restent vides. Écritures citées D1. Incohérence : en lecture seule le bouton Sakra dit toujours « Dieser Monat ist abgeschlossen » (l.553) même si la lecture seule vient du profil."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/NamensWahl.jsx": {
+   "lignes": 319,
+   "tranches": [
+    [
+     1,
+     160,
+     "Champ de choix de nom W3 (NamensWahl) qui remplace StabilesFeld+datalist : garde la loi S01 (valeur locale pendant la frappe, écho propre ignoré via uebernehmen/feldEcho), ne juge aucun droit (pruefe = darfEingeplantWerden/monatSperrt chez l'appelant), n'écrit rien pendant la frappe. ahnenStile lit les styles des ancêtres pour lageArt (fixed vs absolute) ; props (wert, eintraege, onWahl, onLeeren, pruefe, readOnly, kennung, kontext…), état z/lage, classement sichtbareVorschlaege mémoïsé, adoption de la valeur externe, mesure messen() suivie au scroll/resize, début du rejugement d'un refus quand le kontext de la ligne change. Aucune écriture dans la tranche."
+    ],
+    [
+     161,
+     319,
+     "Fin du rejugement : refusNeuBewerten peut ÉMETTRE onWahl l.167 (pose du nom quand la ligne change de fonction). anwenden(geste) via wahlSchritt : SETZEN → onWahl l.183, LEEREN → onLeeren l.186 sinon onWahl vide l.187 (écritures de la cellule gemeldet chez l'hôte, citées D1 l.62/167/183/187). Clavier (flèches, Enter, Escape, Tab), refusText « ⛔ … kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » ou motif de la porte, marque violette « fremd » (fonction non zugeordnet), combobox ARIA, liste de suggestions (clic = waehlen), blur qui rend la vérité du magasin sauf refus/question ouverte. Risque : l'effet l.158-169 dépend de z/ctx/onWahl et peut émettre une écriture sans geste de l'utilisateur dès que kontext change (voulu par AUD-D04-G2-001, mais déclencheur non manuel)."
+    ]
+   ]
   }
  },
  "manques": [

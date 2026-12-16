@@ -275,9 +275,58 @@
      "Magasin à deux voies : demo (MEM via sGet/sSet clé demo:dispogruppe — profilSetzen l. 183, senden l. 196 avec auto-vermerk, vermerken l. 207, reagieren l. 212, erledigt l. 220, zurueckziehen l. 223, stumm l. 224 ; tous cités) ; server = RPC supabase : lesen via dispoGruppeSeit l. 233, dispo_gruppe_senden l. 234, dispo_gruppe_vermerken l. 235, dispo_gruppe_reagieren l. 236, dispo_gruppe_stumm_setzen l. 237, dispo_gruppe_zurueckziehen l. 238, dispo_gruppe_profil_setzen l. 240 (cités). gruppeDemoErledigt, drapeau leseFehler (D3). dispoGruppeRepository : lesen (erreur → null + leseFehler), profilSetzen/senden/zurueckziehen refusés aux comptes de test (garde locale istTestkonto ; membre vérifié côté serveur), vermerken groupé, reagieren + cloche de réaction au seul auteur notificationsRepository.sende {ziel dispoTeam gruppe:dispo} l. 276 ou zurueckziehenAlle l. 277, stumm. Profil : toute la Disposition (membres serveur). Remarque : la garde istTestkonto manque sur vermerken/reagieren/stumm (le serveur reste juge)."
     ]
    ]
+  },
+  "src/modules/dispoteam/hooks.js": {
+   "lignes": 198,
+   "tranches": [
+    [
+     1,
+     95,
+     "Hooks de présence Dispo-Team (canal Realtime privé `dispo-praesenz`, policy 20261103140000, rien en base) : useDispoPraesenz, useSchreibt, useSichtbar (onglet visible → condition de « gelesen »), useAktivitaet (aktiv/abwesend après AKTIV_GRENZE_MS, une seule minuterie remise au plus toutes les 10 s), neuVersuchMs (20 s → 5 min), kanalResteEntfernen (retire les anciens canaux du même nom), début de useDispoPraesenzKanal : charge utile praesenzNutzlast + champ `b` de bearbeitung.js, refs synchronisées. Aucune écriture persistante ; profil : comptes Dispo seulement (coque Dispo)."
+    ],
+    [
+     96,
+     169,
+     "Effet du canal : exclu pour compte de test, DEMO ou hors mode équipe (l. 98) ; ouverture supabase.channel(private, presence key = kontoId), écoute presence sync/join/leave → praesenzSetzen + bearbeitungAusKanal, broadcast « schreibt » (schreibtPruefen) et « gruppe » → gruppeLaden() l. 120 (qui peut déclencher l'accusé zugestellt automatique de gruppeSpeicher.js:37) ; à SUBSCRIBED : schreibtSenderSetzen → kanal.send broadcast schreibt l. 128, gruppeMelderSetzen → broadcast gruppe l. 129, kanal.track l. 130 ; refus CHANNEL_ERROR/TIMED_OUT → vidage et nouvel essai lent ; démontage : untrack/removeChannel l. 103-104. Re-track sur changement de nom/vue/état/`b` l. 161 ; resynchronisation quand dispoProfiles change. Technique dispoteam.praesenzKanal (citée). Remarque : chaque broadcast « gruppe » fait relire la groupe par tous les onglets ; ceux qui trouvent du neu écrivent un vermerk puis rediffusent « gruppe » — amplification N×N bornée mais réelle."
+    ],
+    [
+     170,
+     198,
+     "Ligne 170 (2420 caractères, lue entièrement en deux morceaux) : leisteOeffnen/leisteSchliessen/leisteTippen (une seule barre de réactions ouverte), zurueckgenommenIds, file d'attente locale par fil WARTESCHLANGE + useAusstehend (mémoire de l'onglet), feldHoehe (hauteur du textarea ajustée seulement si elle change). Puis useLangDruck (appui long 500 ms ou clic droit) et horloge à la minute partagée (minStellen/minAbo/useMinute, minuterie arrêtée sans abonné, D1 cite l. 193 en non-écriture). Aucune écriture persistante, aucun profil, aucun signal."
+    ]
+   ]
   }
  },
- "manques": [],
+ "manques": [
+  {
+   "ort": "src/modules/dispoteam/components/DispoTeamPanel.jsx:511",
+   "ecrit": "realtime:broadcast dispo-praesenz event=schreibt {von, an: kollege.id} (via schreibtMelden → praesenzSpeicher → hooks.js:128)",
+   "ecran": "Dispo-Team › Gespräch (fenêtre Kopfleiste / onglet Team) — textarea du composeur",
+   "bouton": null,
+   "profil": "teamleiter",
+   "droit": "src/modules/dispoteam/hooks.js:98 (canal réservé aux comptes Dispo, policy realtime.messages 20261103140000 ; vue Team via ansichtenVon, src/lib/roles.js)",
+   "proposition": {
+    "id": "dispoteam.schreibtMelden",
+    "titre_de": "« schreibt … » an den Kollegen melden",
+    "declencheur": "saisie",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/dispoteam/components/DispoGruppe.jsx:140",
+   "ecrit": "realtime:broadcast dispo-praesenz event=schreibt {von, an: gruppe:dispo} (via schreibtMelden → hooks.js:128)",
+   "ecran": "Dispo-Team › Gruppe « Dispo » — textarea « Nachricht an die Gruppe Dispo … »",
+   "bouton": null,
+   "profil": "teamleiter",
+   "droit": "src/modules/dispoteam/hooks.js:98 (canal réservé aux comptes Dispo, policy realtime.messages 20261103140000)",
+   "proposition": {
+    "id": "dispoteam.gruppeSchreibtMelden",
+    "titre_de": "« schreibt … » in der Gruppe melden",
+    "declencheur": "saisie",
+    "technique": true
+   }
+  }
+ ],
  "bugs": [
   "src/modules/dispoteam/components/DispoTeamKopf.jsx:40 — avec `go` défini (cas normal), l'écouteur OEFFNEN_EREIGNIS fait go(TEAM_KOPF) et jette e.detail.email : un clic sur un collègue (DispoTeamLeiste.jsx:45, dispoTeamOeffnen(k.email)) ou une cloche n'ouvre pas la conversation visée, seulement l'écran Team.",
   "src/modules/dispoteam/components/DispoTeamKopf.jsx:80 — la garde ansichtenVon(drole).includes(TEAM_KOPF) n'intervient qu'après les hooks : présence Realtime (l. 29), écriture zustellen (l. 58-64) et gruppeLaden (l. 73) tournent aussi pour un profil sans vue Team.",

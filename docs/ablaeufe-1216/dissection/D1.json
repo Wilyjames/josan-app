@@ -10,8 +10,8 @@
   "decompte_profils": {
    "einsatzleiter": 209,
    "verwaltung": 24,
-   "teamleiter": 36,
-   "chefin": 34,
+   "teamleiter": 42,
+   "chefin": 36,
    "kraftstoff": 6,
    "material": 14,
    "lnb": 11,
@@ -24,9 +24,9 @@
    "fuhrpark": 1,
    "lohn": 1
   },
-  "n_gestes": 474,
-  "n_ablaeufe": 183,
-  "n_techniques": 113
+  "n_gestes": 482,
+  "n_ablaeufe": 185,
+  "n_techniques": 118
  },
  "gestes": [
   {
@@ -11880,7 +11880,10 @@
    "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
    "bouton": "🗑",
    "declencheur": "clic",
-   "suivants": [],
+   "suivants": [
+    "koordination.aufgabeUrteilGlockeZurueckziehen",
+    "koordination.aufgabeErinnerungZurueckziehen"
+   ],
    "profil": "teamleiter",
    "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, seulement si Schalter koordination:loeschen_nur_poseur src/modules/koordination/hooks.js:105)",
    "peutAussi": [
@@ -12338,7 +12341,9 @@
    "ecran": "GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756)",
    "bouton": "Ja, löschen",
    "declencheur": "clic",
-   "suivants": [],
+   "suivants": [
+    "koordination.berichtLoeschenUnbekanntProtokollieren"
+   ],
    "profil": "chefin",
    "droit": "src/lib/roles.js:1567 (koordination) (aucune garde propre ; vue berichte DISPO_ALLOW src/lib/roles.js:198)",
    "peutAussi": [
@@ -12712,7 +12717,9 @@
    "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
    "bouton": "✓ Abschließen",
    "declencheur": "clic",
-   "suivants": [],
+   "suivants": [
+    "koordination.zielUrteilAnAdresseMelden"
+   ],
    "profil": "teamleiter",
    "droit": "src/lib/roles.js:1567 (koordination) (torWache, zielStatus hors table je) + src/modules/koordination/logic.js:528 (darfZielPruefen : poseur ou chefin/master)",
    "peutAussi": [
@@ -12858,7 +12865,11 @@
    "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
    "bouton": "OK, löschen",
    "declencheur": "clic",
-   "suivants": [],
+   "suivants": [
+    "koordination.zielLoeschenUnbekanntProtokollieren",
+    "koordination.zielUrteilGlockeZurueckziehen",
+    "koordination.zielAdressGlockenZurueckziehen"
+   ],
    "profil": "teamleiter",
    "droit": "src/lib/roles.js:1569 (ziele) (torWache je src/modules/koordination/repository.js:2061)",
    "peutAussi": [
@@ -15878,44 +15889,6 @@
    "teil": "abwma"
   },
   {
-   "id": "ma.istKorrekturNachAbschluss",
-   "titre_de": "Ist-Korrektur nach Monatsabschluss anfragen",
-   "appels": [
-    "src/modules/ma/MaPlan.jsx:175"
-   ],
-   "ecrit": [
-    {
-     "art": "repository",
-     "cible": "notificationsRepository.sende"
-    }
-   ],
-   "ecran": "Plan (MA), Tageskarte › Ist — src/modules/ma/MaPlan.jsx:164",
-   "bouton": "Korrektur anfragen",
-   "declencheur": "clic",
-   "suivants": [
-    "zeitbefund.lohnKorrektur"
-   ],
-   "profil": "mitarbeiter",
-   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht)",
-   "peutAussi": [],
-   "signaux": [
-    {
-     "type": "notification",
-     "ou": "src/modules/ma/MaPlan.jsx:171",
-     "quoi": "dispo:lohn « Ist-Zeit nach Monatsabschluss » (lohn_klaerung)",
-     "devrait": false
-    },
-    {
-     "type": "verlauf",
-     "ou": "src/modules/ma/MaPlan.jsx:175",
-     "quoi": "ist_korrektur_nach_abschluss",
-     "devrait": false
-    }
-   ],
-   "doutes": "Grenzfall Paie: schreibt keine Lohndaten, nur Glocke + Verlauf an das Lohnbüro; daher als Geste behalten. Folge-Id geraten.",
-   "teil": "abwma"
-  },
-  {
    "id": "ma.schichtBeantworten",
    "titre_de": "Schicht bestätigen / unsicher / ablehnen",
    "appels": [
@@ -18554,6 +18527,212 @@
    "peutAussi": [],
    "signaux": [],
    "doutes": "trouvé à la relecture intégrale (lot bestdurch3) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "koordination.leserBreiteMerken",
+   "appels": [
+    "src/modules/koordination/components/BerichtLeser.jsx:191"
+   ],
+   "ecrit": [
+    {
+     "art": "localStorage",
+     "cible": "app:berichtleser (leserBreiteSchreiben, largeur du lecteur ; aussi l.202 au clavier)"
+    }
+   ],
+   "ecran": "BerichtLeser (GfCockpit ▸ Berichte, TeamleiterBereich ▸ Koordination)",
+   "bouton": null,
+   "declencheur": "geste:glisser-ou-flèches sur la poignée « Breite anpassen »",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "aucun (préférence d'appareil)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot koordination1) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "koordination.aufgabeUrteilGlockeZurueckziehen",
+   "titre_de": "Urteils-Glocke der gelöschten Aufgabe zurückziehen",
+   "appels": [
+    "src/modules/koordination/repository.js:934"
+   ],
+   "ecrit": [
+    {
+     "art": "notification",
+     "cible": "zurueckziehen aufgabe:<id>:<besitzerRolle>:status"
+    }
+   ],
+   "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+   "bouton": "🗑",
+   "declencheur": "geste:koordination.aufgabeLoeschen",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:2168 (darfAufgabePruefen, facultatif si rolle nommée)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot koordination3) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "koordination.aufgabeErinnerungZurueckziehen",
+   "titre_de": "Erinnerung der gelöschten Aufgabe zurückziehen",
+   "appels": [
+    "src/modules/koordination/repository.js:937"
+   ],
+   "ecrit": [
+    {
+     "art": "notification",
+     "cible": "zurueckziehen erinnerungsId(<id>)"
+    }
+   ],
+   "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)",
+   "bouton": "🗑",
+   "declencheur": "geste:koordination.aufgabeLoeschen",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1567 (koordination)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot koordination3) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "koordination.zielUrteilAnAdresseMelden",
+   "titre_de": "Ziel-Urteil an die Empfänger-Adresse melden",
+   "appels": [
+    "src/modules/koordination/repository.js:1232"
+   ],
+   "ecrit": [
+    {
+     "art": "notification",
+     "cible": "sende zielGesendetNotif(z.an) (Urteil an Adresse dispo / ma:*)"
+    }
+   ],
+   "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+   "bouton": "✓ Abschließen",
+   "declencheur": "geste:koordination.zielPruefen",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1567 (koordination) + src/modules/koordination/logic.js:528 (darfZielPruefen)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot koordination3) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "koordination.zielLoeschenUnbekanntProtokollieren",
+   "titre_de": "Löschversuch eines unbekannten Ziels protokollieren",
+   "appels": [
+    "src/modules/koordination/repository.js:1254"
+   ],
+   "ecrit": [
+    {
+     "art": "verlauf",
+     "cible": "ziel_geloescht {unbekannt:true} (domaene koordination)"
+    }
+   ],
+   "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+   "bouton": "OK, löschen",
+   "declencheur": "geste:koordination.zielLoeschen",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1569 (ziele) (torWache je repository.js:2061)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot koordination3) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "koordination.zielUrteilGlockeZurueckziehen",
+   "titre_de": "Urteils-Glocke des gelöschten Ziels zurückziehen",
+   "appels": [
+    "src/modules/koordination/repository.js:1280"
+   ],
+   "ecrit": [
+    {
+     "art": "notification",
+     "cible": "zurueckziehen ziel:<id>:<rolle>:status"
+    }
+   ],
+   "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+   "bouton": "OK, löschen",
+   "declencheur": "geste:koordination.zielLoeschen",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1569 (ziele)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot koordination3) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "koordination.zielAdressGlockenZurueckziehen",
+   "titre_de": "Rückmelde- und Adress-Glocken des gelöschten Ziels zurückziehen",
+   "appels": [
+    "src/modules/koordination/repository.js:1284"
+   ],
+   "ecrit": [
+    {
+     "art": "notification",
+     "cible": "zurueckziehen ziel:<id>:rueckmeldung + ziel:<id>:<an> + ziel:<id>:<an>:status"
+    }
+   ],
+   "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)",
+   "bouton": "OK, löschen",
+   "declencheur": "geste:koordination.zielLoeschen",
+   "suivants": [],
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1569 (ziele)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot koordination3) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "koordination.berichtLoeschenUnbekanntProtokollieren",
+   "titre_de": "Löschversuch eines unbekannten Berichts protokollieren",
+   "appels": [
+    "src/modules/koordination/repository.js:1723"
+   ],
+   "ecrit": [
+    {
+     "art": "verlauf",
+     "cible": "bericht_geloescht {unbekannt:true} (domaene koordination)"
+    }
+   ],
+   "ecran": "GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756)",
+   "bouton": "Ja, löschen",
+   "declencheur": "geste:koordination.berichtLoeschen",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/lib/roles.js:1567 (koordination) (aucune garde propre)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot koordination3) — écriture absente de la première dissection",
+   "teil": "lecture"
+  },
+  {
+   "id": "maTeamB1.pushProbeSenden",
+   "titre_de": "Testbenachrichtigung nach dem Einschalten senden",
+   "appels": [
+    "src/modules/maTeamB1/teamPush.js:36"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "push_probe_anfordern (via pushProbeSenden, notifications/push.js:298 → notifications/repository.js:1687)"
+    }
+   ],
+   "ecran": "Team MA — bandeau « Benachrichtigungen aus »",
+   "bouton": "Einschalten",
+   "declencheur": "geste:maTeamB1.pushEinschalten",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/modules/maTeamB1/teamPush.js:25 (garde locale nurLesen : pas de bandeau en Nur-Ansicht)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "trouvé à la relecture intégrale (lot mab3) — écriture absente de la première dissection",
    "teil": "lecture"
   }
  ],
@@ -21372,6 +21551,16 @@
      "geste": "koordination.aufgabeLoeschen",
      "profil": "teamleiter",
      "ecran": "Alle Aufgaben"
+    },
+    {
+     "geste": "koordination.aufgabeUrteilGlockeZurueckziehen",
+     "profil": "teamleiter",
+     "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)"
+    },
+    {
+     "geste": "koordination.aufgabeErinnerungZurueckziehen",
+     "profil": "teamleiter",
+     "ecran": "TeamleiterBereich › Alle Aufgaben › AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:668)"
     }
    ],
    "weiter": [],
@@ -21498,6 +21687,11 @@
      "geste": "koordination.berichtLoeschen",
      "profil": "chefin",
      "ecran": "Berichte"
+    },
+    {
+     "geste": "koordination.berichtLoeschenUnbekanntProtokollieren",
+     "profil": "chefin",
+     "ecran": "GfCockpit › BerichteTab (src/modules/koordination/components/GfCockpit.jsx:756)"
     }
    ],
    "weiter": [],
@@ -21533,6 +21727,26 @@
      "geste": "koordination.zielLoeschen",
      "profil": "teamleiter",
      "ecran": "Ziele"
+    },
+    {
+     "geste": "koordination.zielUrteilAnAdresseMelden",
+     "profil": "teamleiter",
+     "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)"
+    },
+    {
+     "geste": "koordination.zielLoeschenUnbekanntProtokollieren",
+     "profil": "teamleiter",
+     "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)"
+    },
+    {
+     "geste": "koordination.zielUrteilGlockeZurueckziehen",
+     "profil": "teamleiter",
+     "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)"
+    },
+    {
+     "geste": "koordination.zielAdressGlockenZurueckziehen",
+     "profil": "teamleiter",
+     "ecran": "TeamleiterBereich › ZieleTab › ZielBlock (src/modules/koordination/components/TeamleiterBereich.jsx:1220)"
     }
    ],
    "weiter": [
@@ -22884,6 +23098,31 @@
    ],
    "weiter": [],
    "teil": "lecture"
+  },
+  {
+   "id": "D1.koordination.leserBreiteMerken",
+   "schritte": [
+    {
+     "geste": "koordination.leserBreiteMerken",
+     "profil": "chefin",
+     "ecran": "BerichtLeser (GfCockpit ▸ Berichte, TeamleiterBereich ▸ Koordination)"
+    }
+   ],
+   "weiter": [],
+   "teil": "lecture"
+  },
+  {
+   "id": "D1.maTeamB1.pushProbeSenden",
+   "titre_de": "Testbenachrichtigung nach dem Einschalten senden",
+   "schritte": [
+    {
+     "geste": "maTeamB1.pushProbeSenden",
+     "profil": "mitarbeiter",
+     "ecran": "Team MA — bandeau « Benachrichtigungen aus »"
+    }
+   ],
+   "weiter": [],
+   "teil": "lecture"
   }
  ],
  "techniques": [
@@ -23849,6 +24088,22 @@
    "teil": "mab"
   },
   {
+   "id": "dispoteam.schreibtMelden",
+   "appels": [
+    "src/modules/dispoteam/components/DispoTeamPanel.jsx:511"
+   ],
+   "raison": "« schreibt … » an den Kollegen melden (relecture intégrale, lot dispoteam1)",
+   "teil": "lecture"
+  },
+  {
+   "id": "dispoteam.gruppeSchreibtMelden",
+   "appels": [
+    "src/modules/dispoteam/components/DispoGruppe.jsx:140"
+   ],
+   "raison": "« schreibt … » in der Gruppe melden (relecture intégrale, lot dispoteam1)",
+   "teil": "lecture"
+  },
+  {
    "id": "zwilling.planungsassistentFaktenMelden",
    "appels": [
     "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:195"
@@ -23942,6 +24197,30 @@
     "src/modules/einsatzsteuerung/components/SaatPanel.jsx:328"
    ],
    "raison": "Saat purgieren: Prüf-Mitarbeiter und Stundensätze entfernen (relecture intégrale, lot einsatz2)",
+   "teil": "lecture"
+  },
+  {
+   "id": "einsatzsteuerung.heuteKarteSchreiben",
+   "appels": [
+    "src/modules/einsatzsteuerung/maHeuteKarte.js:107"
+   ],
+   "raison": "Heute-Karte auf dem Gerät ablegen (relecture intégrale, lot einsatz3)",
+   "teil": "lecture"
+  },
+  {
+   "id": "koordination.fristErinnerungSenden",
+   "appels": [
+    "src/modules/koordination/components/KoordinationWaechter.jsx:136"
+   ],
+   "raison": "repository:todoRepository.aufgabeErinnerungenSenden → kv:state:aufgabenerinnerung + glocke_senden (rappel heute fällig / überfällig) + Verlauf (relecture intégrale, lot koordination1)",
+   "teil": "lecture"
+  },
+  {
+   "id": "maTeamB1.seedPalette",
+   "appels": [
+    "src/modules/maTeamB1/seedPalette.maTeamB1.js:135"
+   ],
+   "raison": "Beispielwelt Team: Unterweisung und Schicht-Chat vorbelegen (relecture intégrale, lot mab3)",
    "teil": "lecture"
   }
  ],
@@ -24471,6 +24750,21 @@
    ],
    "raison": "commentaire",
    "teil": "mab"
+  },
+  {
+   "appels": [
+    "src/legacy/App.jsx:16895"
+   ],
+   "raison": "paie — hors dissection (ABL garde les titres existants)",
+   "teil": "lecture"
+  },
+  {
+   "appels": [
+    "src/modules/ma/MaPlan.jsx:175",
+    "src/modules/ma/MaPlan.jsx:171"
+   ],
+   "raison": "paie — hors dissection (Ist-Zeit nach Monatsabschluss → dispo:lohn, lohn_klaerung) ; ABL garde les titres existants",
+   "teil": "abwma"
   }
  ],
  "ecrans": [
@@ -25729,7 +26023,7 @@
   "[mab] Plusieurs boutons/écritures sont dans des modules hors part (KraftstoffAnfrage, TransaktionsChat, Teilbelege, ChatSprache, Reaktionen, zeitMeldung) : appels cités côté part + porte du repository, libellés parfois null.",
   "[mab] Quittances de lecture (fil, Dispo rm:true, cloches, canal Sakra) rangées en techniques ; la Lesebestätigung du Schwarzes Brett et l'Unterweisung (signature) sont des gestes métier.",
   "[mab] MaterialMa ouvre l'ancien écran MaterialMaBereich (scan, Rückgabe) et MaterialScan : leurs écritures appartiennent au module material (hors part), non recensées ici.",
-  "[coordinatrice] Relecture intégrale : 11 lots ; 2 gestes et 12 techniques ajoutés pour des écritures que la première dissection n'avait pas citées (teil « lecture »).",
+  "[coordinatrice] Relecture intégrale : 16 lots ; 11 gestes et 17 techniques ajoutés pour des écritures que la première dissection n'avait pas citées (teil « lecture »).",
   "[coordinatrice] Les parts koordination et abwma ont contrôlé leurs fichiers de pure logique (logic.js, sichten.js, regeln, deckung…) par grep d'écriture et non ligne à ligne : aucune écriture n'y a été trouvée, mais la lecture intégrale reste à faire si ABL l'exige.",
   "[coordinatrice] Doublons d'écran assumés : les écritures du Plan MA existent sous ma.* (MaPlan.jsx, ancien écran) et maDesign2.* (Plan palette, écran rendu sous MQ2) — même écriture, deux écrans ; le check-in existe sous maHeute.* et maTeamB1.*.",
   "[coordinatrice] Les setters persistants de App.jsx (setConf, setMsgs, updateWeek, setStammdaten…) sont rangés en techniques « app.mechanik.* » par la part app1 ; les gestes métier qui les appellent (dans les autres parts) citent les mêmes lignes.",
@@ -25743,6 +26037,158 @@
   {
    "lot": "abwma2",
    "text": "src/modules/ma-design/WeitereSchichten.jsx:11 — une valeur simplement absente (Treffpunkt, Kunde…) est affichée « nicht gemessen » ; la carte jumelle MaWeitereSchichten.jsx:12 dit « nicht angegeben » : deux cartes concurrentes pour la même donnée, libellés divergents."
+  },
+  {
+   "lot": "abwma2",
+   "text": "src/modules/ma-einreichen/MaC2Antrag.jsx:53 — Échap appelle onClose directement même quand le Retour téléphone (rueckAn/useRueckTaste) est actif ; onAktion l.59 passe par zuRueck : l'entrée d'historique reste orpheline après Échap."
+  },
+  {
+   "lot": "abwma2",
+   "text": "src/modules/ma-einreichen/MaC2ProblemWahl.jsx:24 — libellés « Problem melden », « Worum geht es? », « Bei Unfall bitte zusätzlich anrufen. » en dur sans tt() : non traduits pour les MA non germanophones."
+  },
+  {
+   "lot": "abwma2",
+   "text": "src/modules/ma-einreichen/ma-c2-verdrahtung.js:107 — betragText : « 1.200 » donne 1200 mais « 1.20 » donne 1.20 et « 12.345 » donne 12345 : le point est lu tantôt comme séparateur de milliers tantôt comme décimal selon le nombre de chiffres (montant de Vorschuss ambigu)."
+  },
+  {
+   "lot": "abwma3",
+   "text": "src/modules/ma/MaPlan.jsx:649 — « entfernen » LN : dateiEntfernen efface le fichier AVANT setLnState('state:ln'), dont le verdict n'est pas lu ; si la porte refuse, les clés LN pointent vers un fichier supprimé et le toast dit « LN entfernt » ; logEreignis sans .catch."
+  },
+  {
+   "lot": "abwma3",
+   "text": "src/modules/ma/MaPlan.jsx:691 — « Kann nicht » : la cloche maMeldungSenden('absage') part sans lire le verdict de setMsgs (sendProblem l.313 et Notfall l.757 le lisent) → cloche vers une Meldung possiblement refusée."
+  },
+  {
+   "lot": "abwma3",
+   "text": "src/modules/ma/MaPlan.jsx:586 — durchfuehrungRepository.sakraMeldung écrit la ligne Verlauf même si mutiereAnwesen (l.574) a échoué : le .catch(()=>{}) muet (aussi l.530) cache l'échec au Sakra."
+  },
+  {
+   "lot": "abwma3",
+   "text": "src/modules/ma/MaPlan.jsx:95 — si ersterGesperrterMonat rejette, l'erreur est relancée hors du try : rejet non géré dans le onChange, pas de toast, la modale LN reste ouverte."
+  },
+  {
+   "lot": "abwma3",
+   "text": "src/modules/ma/MaPlan.jsx:680 — le formulaire Ist se ferme et la saisie (istTipp) est jetée même quand saveIst refuse (retour false)."
+  },
+  {
+   "lot": "abwma3",
+   "text": "src/modules/ma/MaPlan.jsx:698 — setPsaq({...psaq,…}) et l.243-244 setConf({...conf,…}) partent d'une copie de fermeture, sans mise à jour fonctionnelle ni rueckmeldung (perte possible d'une écriture concurrente, refus silencieux)."
+  },
+  {
+   "lot": "abwma3",
+   "text": "src/modules/ma/MaPlan.jsx:357 — branche onAktion art==='geaendert' morte (naechsteAktion, maPlanLogik.js:85, rend 'bestaetigen' update:true) ; variable g inutile."
+  },
+  {
+   "lot": "abwma3",
+   "text": "src/modules/ma/MeineUnterschriften.jsx:21 — PsaAusgabeUnterschreiben monté sans toast : signature réussie sans confirmation visible."
+  },
+  {
+   "lot": "abwma3",
+   "text": "src/modules/ma/lnZiel.js:15 — block null si la recherche par nom échoue alors que f.block est connu."
+  },
+  {
+   "lot": "app1",
+   "text": "src/legacy/App.jsx:1714 — relecture temps réel : une lecture readWeek tombée (catch → undefined, l.1700) est traitée comme une semaine supprimée et retire la semaine de data.weeks ; la garde planRtLesungAnwendbar n'agit que si planung:rt_lesefehler_behalten_1206 est « an », AUS par défaut = la semaine disparaît de l'écran jusqu'au tick suivant."
+  },
+  {
+   "lot": "app1",
+   "text": "src/legacy/App.jsx:2087 — setAnwesen calcule einzelneAenderung(anwesen,v) sur l'état React de la fermeture (pas frisch.current comme setIst l.2050) : deux saisies rapides peuvent être vues comme un changement multiple et partir par spiegelSchreiben state:anwesen brut, sans la porte Zeitbefund (droit, mois clos, Verlauf)."
+  },
+  {
+   "lot": "app1",
+   "text": "src/legacy/App.jsx:2173 — mutiereAnwesen, branche sSeriell : en cas d'échec, setAnwesenS(sGet(...)||{}) sans la garde frischGelesen (ajoutée aux l.2155/2159 par l'audit-fix 08.12) — une relecture tombée efface toute la présence affichée."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:14575 — sous ft3, « if(await setRec(...)===false)return » ne peut jamais être vrai : setRec rend undefined (ou rien quand la garde refuse) ; l escalade lnAblehnungZaehlen part donc aussi quand l écriture a été refusée par lnMonatStop/nurLesenStop, et lnNotify/updateWeek suivent sans vérification."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:14378 — setRec/waErhalten/setFlag/sakraAn/anmahnen ne testent pas lnDarf (darfSchreiben ln, l.14414) : seul le rendu masque certains boutons ; « RE setzen ✓ » (l.14719) et « Fehlende anmahnen » (l.14634) n ont aucune garde de droit, « LN setzen ✓ » seulement sous ft3 (l.14710)."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:14628 — la vue LN (LNView) porte data-anker=\"loehne\", l ancre de la vue Stundenlöhne : collision d ancre entre deux écrans."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:16451 — sous AUS (ft3 éteint), décocher « abgerechnet » (retirer une libération de salaire) ne demande aucun droit (darfLohn lohn_freigabe seulement pour cocher)."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:16701 — l id de la case « abgerechnet » vient de maByName(sd,n) alors que toggleAb sous lohn:toggleab_garde_1119 résout l id sur la liste des homonymes : l affichage coché et l écriture peuvent viser des ids différents."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:16856 — « LO setzen ✓ » écrit days[].lo sans darfLohn/darfSchreiben sauf si l interrupteur lo_setzen_nur_schreiber est sur ein ; le onClick ne revérifie pas ce droit."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:16895 — Sonderfall : « if(!a8.ok) » plante si frage rend null/undefined (annulation) ; l erreur est avalée et affichée en toast d erreur."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:17347 — setKasten n applique le verrou de semaine abgerechnet que sous FIX4 ; sous AUS une Rechnungs-Nr. s écrit dans une semaine décomptée, alors que reSync/propagateNr la refusent."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:15695 — toast appelé à l intérieur de l updater de updateWeek (aussi l.15945) : effet de bord dans un updater, peut se répéter (StrictMode) ou s afficher alors que la mutation est rejouée."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:15725 — « + übernehmen » (proposition Bedarf) pousse une position sans anti-double-clic ; « alle übernehmen » (l.15713) ne l a que sous ft3 : doublons possibles dans le plan matériel."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:15216 — sous AUS ft3, le rapport WhatsApp Kraftstoff écrit sd.verbrauch brut (« undefined l/100 km » si non réglé)."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:17530 — année de comparaison Vorjahr codée en dur 2025 hors FIX4."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:17786 — delFoto sans try/catch : un échec de sSet laisse une promesse rejetée sans message ; l.17779 un échec d écriture est annoncé « Foto konnte nicht verarbeitet werden »."
+  },
+  {
+   "lot": "app5",
+   "text": "src/legacy/App.jsx:16980 — plusieurs toasts/messages en allemand brut hors tt() dans BstManuell/FinanzenView (l.16980, 16994, 17228, 17229, 17348, 17435, 17454, 17475)."
+  },
+  {
+   "lot": "app6",
+   "text": "src/legacy/App.jsx:21445 — MaChat : la suppression 🗑 d'un message Dispo propre ne revérifie ni la fenêtre de 30 min ni nurLesen au moment de la confirmation (frage asynchrone) ; l'édition, elle, revérifie l'âge (l.21440). Un message peut être supprimé après 30 min si la boîte reste ouverte."
+  },
+  {
+   "lot": "app6",
+   "text": "src/legacy/App.jsx:21863 — MaProfil : l'indication « Mindestens 6 Zeichen » contredit savePassword (l.21651) qui exige 10 caractères quand PASSWORT_MIN()>6 ; le salarié lit une règle fausse."
+  },
+  {
+   "lot": "app6",
+   "text": "src/legacy/App.jsx:21834 — Notfall-Telefon : la validation compte v.length (caractères, '+' compris) alors que Telefon (l.21753) compte les chiffres ; et FirstLogin (l.21876) enregistre notfallTel sans aucune validation."
+  },
+  {
+   "lot": "app6",
+   "text": "src/legacy/App.jsx:21877 — FirstLogin.save : sous !FIX4() le toast « Willkommen an Bord! Profil eingerichtet ✓ » part sans attendre ni vérifier l'écriture setStammdaten (refus ou file hors ligne non dits)."
+  },
+  {
+   "lot": "app6",
+   "text": "src/legacy/App.jsx:17856 — toggleActive : la confirmation avant de DÉSACTIVER un Zugang n'existe que sous FIX4() ; interrupteur éteint, un clic coupe l'accès sans boîte, alors que deleteAcc et resetPw confirment toujours."
+  },
+  {
+   "lot": "app6",
+   "text": "src/legacy/App.jsx:21577 — MaProfil.updMe écrit setStammdaten({...data.stammdaten,…}) à partir de l'objet capturé au rendu (pas de forme fonctionnelle) : deux champs modifiés à la suite (onBlur Startpunkt puis Telefon) ou une modification concurrente peuvent s'écraser (même schéma FirstLogin.patch l.21874)."
+  },
+  {
+   "lot": "app6",
+   "text": "src/legacy/App.jsx:19727 — submit : sous !FIX4() un refus de la porte abwesenheitTor (tor.ok faux) ferme encore le modal, contrairement à la règle n°124 (le refus se lit là où le geste a eu lieu)."
+  },
+  {
+   "lot": "app6",
+   "text": "src/legacy/App.jsx:22069 — AntragModal (tausch) : la Schicht choisie est transmise comme libellé affiché traduit (tt(DAYS_S…) · date · Baustelle) dans von/detail, sans identifiant de Schicht ; la langue du salarié change la donnée enregistrée."
+  },
+  {
+   "lot": "app6",
+   "text": "src/legacy/App.jsx:18165 — ShowroomView.togglePin (composant non monté) : setShowroom reçoit un tableau calculé sur showroom capturé, pas une forme fonctionnelle comme les autres setters du même écran."
   },
   {
    "lot": "bestdurch3",
@@ -25793,6 +26239,42 @@
    "text": "src/modules/dispoteam/components/DispoTeamPanel.jsx:652 — reaktionenGesehenMerken (écriture stockage local) appelé à l'intérieur de l'updater de setGesehen : effet de bord dans une fonction censée être pure (double exécution en StrictMode)."
   },
   {
+   "lot": "dispoteam1",
+   "text": "src/modules/dispoteam/gruppeSpeicher.js:35 — gruppeLeeren (l. 22) ne neutralise pas la lecture déjà lancée : à son retour, setzen(r) réinstalle la groupe du compte précédent après déconnexion/changement de compte (aucun jeton de génération)."
+  },
+  {
+   "lot": "dispoteam3",
+   "text": "src/modules/dispoteam/kommServer.js:199 — anheften (dispo_gruppe_anheften / dispo_nachricht_anheften) n'a pas la garde nurAnsicht(o) : sous viewAs (Nur-Ansicht) l'épinglage écrit quand même, contrairement à toutes les autres écritures de kommServer (règle U2 / C.aud-droits)."
+  },
+  {
+   "lot": "dispoteam3",
+   "text": "src/modules/dispoteam/kommServer.js:242 — terminZusagen (dispo_chat_termin_zusagen) sans garde nurAnsicht : même trou que anheften, une Zusage peut partir en lecture seule."
+  },
+  {
+   "lot": "dispoteam3",
+   "text": "src/modules/dispoteam/logic.js:649 — nachrichtAlsAufgabe appelle aufgabeGueltig(m, dispoProfiles) sans `konten` : la règle mn1 (seule la lecture serveur dispo_team_konten fait foi) est contournée, le registre state:dispoprofiles écrit par le client décide qui peut donner une Aufgabe (appelé par nachrichtenRepository.js:107)."
+  },
+  {
+   "lot": "dispoteam3",
+   "text": "src/modules/dispoteam/modern.js:138 — statusBauen « heute » fixe la fin à 23:59 de l'heure LOCALE de l'appareil, pas de Berlin (même défaut d'heure locale dans logic.js:711 uhrzeit/zeitLabel, kommServer.js:256 terminAnzeige, komm/nachrichtenInfo.js:9) alors que postfachAktionen a été corrigé en heure de Berlin (B10)."
+  },
+  {
+   "lot": "dispoteam3",
+   "text": "src/modules/dispoteam/nachrichtenRepository.js:100 — sous glockeHintergrundAn, `glocke` vaut la chaîne \"hintergrund\" au lieu d'un booléen : un appelant qui teste glocke === true se trompe."
+  },
+  {
+   "lot": "dispoteam3",
+   "text": "src/modules/dispoteam/teamBuendel.js:138 — après un vidage à MAX_AUFRUFE, la minuterie armée au premier appel reste active et relance los() sur une file vide (erst undefined, TypeError avalé) ou vide prématurément le lot suivant."
+  },
+  {
+   "lot": "dispoteam3",
+   "text": "src/modules/dispoteam/praesenzSpeicher.js:37 — praesenzLeeren (déconnexion) ne vide pas les minuteries `uhren` des signaux « schreibt » : elles survivent à la déconnexion et notifient encore les abonnés."
+  },
+  {
+   "lot": "dispoteam3",
+   "text": "src/modules/dispoteam/komm/schulungZuweisungGlocke.js:14 — la clé est lue par data/backendFlag.schalterAn alors que les voisins (postfachZahl, teamPremium) lisent lib/schalterKarte.schalterAn : deux lecteurs de clés différents dans le même module (doute de cohérence)."
+  },
+  {
    "lot": "einsatz1",
    "text": "src/lib/befehle.metier.js:102 — rechte.fehler sans overrides pour fahrgemeinschaft/unterkunft(l.168)/nachtrag(l.221-222)/kosten(l.276)/entscheidung(l.334) : une surcharge Stammdaten › Schreibrechte accordée à l'écran est refusée par la commande (ou l'inverse), contrairement à schichtAendern/materialAusgeben qui la transmettent."
   },
@@ -25803,6 +26285,10 @@
   {
    "lot": "einsatz1",
    "text": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:222 — ablehnen() n'est gardé ni par nurLesen ni par tapSperre : le bouton « Nicht vorschlagen » (l.370) reste actif en lecture seule et peut écrire le refus d'une proposition chez l'appelant."
+  },
+  {
+   "lot": "einsatz1",
+   "text": "src/modules/einsatzsteuerung/components/GeoLauf.jsx:248 — le bouton « Matrix füllen » lance des écritures distanzRepository.setzenViele (l.213) sans aucun contrôle darfSchreiben('plan', …), alors que la correction manuelle du même magasin (l.58) l'exige ; la trace porte l'acteur 'geo' et non la personne qui a lancé la course."
   },
   {
    "lot": "einsatz2",
@@ -25841,6 +26327,38 @@
    "text": "src/modules/einsatzsteuerung/entferntMaId.js:15 — schalterAn importé de data/backendFlag.js alors qu'entferntWieder.js:23 et kastenFluss1121.js:12 lisent lib/schalterKarte.js : deux sources pour les interrupteurs read_from du même module (à vérifier si équivalentes)."
   },
   {
+   "lot": "einsatz3",
+   "text": "src/modules/einsatzsteuerung/logic.js:4249 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change."
+  },
+  {
+   "lot": "einsatz3",
+   "text": "src/modules/einsatzsteuerung/logic.js:5444 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4."
+  },
+  {
+   "lot": "einsatz3",
+   "text": "src/modules/einsatzsteuerung/logic.js:1517 — scoreBeitraege résout le candidat par maByName (premier homonyme) : Stundensatz, note, Scheine et proximité d un homonyme peuvent être prêtés à l autre dans l explication du score."
+  },
+  {
+   "lot": "einsatz3",
+   "text": "src/modules/einsatzsteuerung/meineSchicht.js:61 — interrupteur mae:fiche_mehrdeutig_streng AUS par défaut : sans maId de session, le second homonyme reçoit la fiche (et les Schichten) du premier."
+  },
+  {
+   "lot": "einsatz3",
+   "text": "src/modules/einsatzsteuerung/logic.js:3815 — benachrichtigungenBuendeln regroupe par nom (wer) et non par maId : deux homonymes touchés reçoivent un seul paquet de changements mêlés."
+  },
+  {
+   "lot": "einsatz3",
+   "text": "src/modules/einsatzsteuerung/logic.js:4582 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date."
+  },
+  {
+   "lot": "einsatz3",
+   "text": "src/modules/einsatzsteuerung/logic.js:3387 — fahrtKostenTeilen : la somme des parts arrondies peut manquer 1–2 centimes (10,00 € / 3 = 9,99 €), non attribués par choix, décision du propriétaire en attente."
+  },
+  {
+   "lot": "einsatz3",
+   "text": "src/modules/einsatzsteuerung/logic.js:1826 — en-tête S33 contradictoire : la règle ③ dit que la colonne abgerechnet « ne se touche pas », alors que austrittSchichten/austrittZelleLeeren la vident après le Stichtag (révision Wortlaut 378)."
+  },
+  {
    "lot": "einsatz4",
    "text": "src/modules/einsatzsteuerung/planSenden.js:898 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client)."
   },
@@ -25851,6 +26369,114 @@
   {
    "lot": "einsatz4",
    "text": "src/modules/einsatzsteuerung/planSenden.js:882 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque."
+  },
+  {
+   "lot": "einsatz4",
+   "text": "src/modules/einsatzsteuerung/saat.js:331 — distanzenSaen/distanzenPurgieren (l.339) passent l'akteur \"saat\" (un mot, pas une personne) au Verlauf distanzen_gesetzt/distanzen_entfernt : défaut GS④ corrigé pour adresseGeaendert mais pas ici."
+  },
+  {
+   "lot": "einsatz4",
+   "text": "src/modules/einsatzsteuerung/zusatz.js:513 — eigentumSetzen(feld=\"massnahme\", wert=\"josan\") ne vérifie pas eigentum.firma : poser la firme puis passer la Maßnahme à Josan recrée le contresens que S130-8 (l.505) prétend refuser."
+  },
+  {
+   "lot": "einsatz4",
+   "text": "src/modules/wochenplan/RundDeckung1215.jsx:44 — sous-titre allemand en dur, non traduit (pas de tt) alors que titre, résumé et jours le sont : un Mitarbeiter/Disponent dans une autre langue lit un mélange."
+  },
+  {
+   "lot": "koordination1",
+   "text": "src/modules/koordination/components/GfCockpit.jsx:1198 — le monde de la file (akten, todosUeberfaellig, todosBlockiert) est gardé par ko.laedt et non ko.gelesen : sur une lecture des tâches EN ERREUR, ko.todos retombe à [] et la file/Kompass/Digest annoncent « 0 überfällig, 0 blockiert » comme mesuré (le défaut exact corrigé dans KoordinationWaechter.jsx:88, M7)."
+  },
+  {
+   "lot": "koordination1",
+   "text": "src/modules/koordination/components/Entscheidungsfeld.jsx:115 — tagText fait new Date(iso) sur un jour nu (« 2026-10-12 ») : minuit UTC, affiché la veille dans un fuseau à l'ouest de Greenwich ; la correction S140-1 n'a été faite que dans EntscheidungsSicht.jsx:61. Même défaut dans MeineZiele.jsx:70 (tagLbl) ; GfLeitlinien.jsx:75 et GfAufgabenblick.jsx:49 tranchent l'horodatage en UTC (slice)."
+  },
+  {
+   "lot": "koordination1",
+   "text": "src/modules/koordination/components/GfLeitlinien.jsx:23 — garde fail-open : darf = !drole || darfSchreiben(...) ; sans profil lu dans verlaufAkteur, l'écran ouvre l'édition des Leitlinien (la porte/serveur doivent rattraper)."
+  },
+  {
+   "lot": "koordination1",
+   "text": "src/modules/koordination/components/Entscheidungsfeld.jsx:269 — e.objekte.length sans garde (EntscheidungsSicht.jsx:137 écrit (e.objekte || [])) : un fait serveur sans objekte ferait tomber l'écran."
+  },
+  {
+   "lot": "koordination1",
+   "text": "src/modules/koordination/components/GfCockpit.jsx:873 — archivieren et wiederherstellen (l.888) passent rolle: akteur alors que lesen/setzeStatus/Anlage passent rolle: drole : incohérence latente si l'hôte fournit un drole différent."
+  },
+  {
+   "lot": "koordination1",
+   "text": "src/modules/koordination/components/GfCockpit.jsx:378 — ZuweisenBox envoie sans validation locale besitzerRolle/titel marqués obligatoires (*) : un clic « Zuweisen » sur un formulaire vide part à la porte."
+  },
+  {
+   "lot": "koordination1",
+   "text": "src/modules/koordination/components/BerichtLeser.jsx:337 — aufgabeHaengen (« Verknüpfen ») sans garde d'occupation, contrairement à aufgabeNeu (aufgabeLauf) : double clic = double écriture todoSpeichern possible."
+  },
+  {
+   "lot": "koordination1",
+   "text": "src/modules/koordination/components/Entscheidungsfeld.jsx:514 — startFilter « qualitaet » accepté pour tout profil (test sur FILTER, pas filterSichtbar) : l'écran peut s'ouvrir sur un filtre invisible."
+  },
+  {
+   "lot": "koordination1",
+   "text": "src/modules/koordination/components/EntscheidungsSicht.jsx:49 — sévérité info libellée NICHT_GEMESSEN (idem Entscheidungsfeld.jsx:74) : un fait mesuré de sévérité info porte la pastille « nicht gemessen » (doute : peut-être voulu)."
+  },
+  {
+   "lot": "koordination3",
+   "text": "src/modules/koordination/repository.js:288 — todoSpeichern accepte un changement de statut (ex. geprueft, erledigt) sans passer par aufgabeStatusFehler : seul istEndzustand est vérifié ; la garde de rôle et la règle « l exécutant ne s auto-valide pas » de todoStatus se contournent par la porte d édition."
+  },
+  {
+   "lot": "koordination3",
+   "text": "src/modules/koordination/repository.js:791 — todoOrganisationAkzeptieren n a aucune garde de droit (ni wer ni rolle) : tout profil ayant le domaine koordination accepte une organisation au nom du demandeur (zugewiesenVon), ce qui rend la Frist opposable au porteur."
+  },
+  {
+   "lot": "koordination3",
+   "text": "src/modules/koordination/repository.js:1974 — entscheidungZuruecknehmen supprime l akte du registre alors que l en-tête (l. 1757-1762) promet qu elle « rejoint verlauf » ; akte.verlauf (l. 1784) n est jamais rempli, l historique de la décision n existe plus qu au journal."
+  },
+  {
+   "lot": "koordination3",
+   "text": "src/modules/koordination/repository.js:1339 — berichtSpeichern : titel, text et kennzahlen ne suivent pas la règle « non nommé = conservé » ; une édition partielle efface le texte et les Kennzahlen du rapport."
+  },
+  {
+   "lot": "koordination3",
+   "text": "src/modules/koordination/repository.js:1712 — berichtLoeschen ne retire aucune cloche berichtGemeldetNotifs/berichtGelesenNotif (contrairement à todoLoeschen et zielLoeschen) : clic mort vers un rapport effacé ; et aucune garde de droit propre."
+  },
+  {
+   "lot": "koordination3",
+   "text": "src/modules/koordination/repository.js:715 — todoOrganisationZurueckziehen, todoPruefungAufheben (l. 765), zielRueckmelden (l. 1082) et les portes berichte jugent le droit sur `wer`/`rolle` fournis par l appelant, pas sur le profil de session (verlaufAkteur) ; seule torWache (domaine) juge la session."
+  },
+  {
+   "lot": "koordination3",
+   "text": "src/modules/koordination/repository.js:1126 — zielStatus n est pas idempotent : un double clic sur le même verdict réécrit entschiedenAm et ajoute une ligne de journal et une cloche."
+  },
+  {
+   "lot": "koordination3",
+   "text": "src/modules/koordination/repository.js:2236 — faktenGesehenLauf appelle queryClient.invalidateQueries hors try (le semis l. 2165 le protège) ; et l. 2227 une tâche erledigt non encore geprüft ne compte pas comme ouverte, une seconde tâche de récurrence peut naître."
+  },
+  {
+   "lot": "koordination3",
+   "text": "src/modules/koordination/sichten.js:382 — vorgangsSchluessel compte toutes les tâches du fait, y compris supprimées par todoLoeschen ; après une suppression, le n retombe et une clé déjà utilisée (<id>#n) peut renvoyer l idempotence clientRequestId sur une tâche disparue (doute)."
+  },
+  {
+   "lot": "koordination3",
+   "text": "src/modules/koordination/schirmRegeln.js:48 — aufgabeUnterKreuz calcule la coche voulue depuis l instantané de l écran (!u.erledigt) : deux onglets périmés en sens inverse s annulent encore, contrairement au commentaire l. 46."
+  },
+  {
+   "lot": "mab3",
+   "text": "src/modules/maTeamB1/useTeamMaChats.js:82 — le verrou de « Ich bin da » est l'état React `busy` (pas une ref) : deux touchers avant le rendu suivant passent tous deux la garde et lancent deux checkinAusfuehren (les autres envois du module utilisent des refs : sendeSperre.js, useTeamFuerDich laufend)."
+  },
+  {
+   "lot": "mab3",
+   "text": "src/modules/maTeamB2/maGruppeAnsicht.js:17 — darfSchreiben exige g.verwalter : un MA simple membre d'un groupe Allgemein/Projekt ne voit jamais la saisie, alors que useMaGruppe.js:46-48 annonce le rétablissement de l'écriture du MA dans ces groupes et que sendenGeste (useMaGruppe.js:53) ne vérifie que l'Unterweisung — UI et geste incohérents."
+  },
+  {
+   "lot": "mab3",
+   "text": "src/modules/maTeamB1/useTeamFuerDich.js:77 — ts1 appelle w.ts1Grund (dialogue frage du motif) AVANT le verrou `sperre`/laufend : un double toucher sur « Nein » ouvre deux dialogues et peut envoyer deux réponses TS-1 successives."
+  },
+  {
+   "lot": "mab3",
+   "text": "src/modules/maTeamB1/heldImmer.js:7 — tag0 met minuit dans le fuseau de l'appareil, alors que les dates affichées forcent Europe/Berlin : hors fuseau Berlin, « prochain Einsatz » / « Heute kein Einsatz » peuvent viser le mauvais jour."
+  },
+  {
+   "lot": "mab3",
+   "text": "src/modules/maTeamB1/dispoFaden.js:74 — dispoSenden n'attrape pas une exception de nachher() (try/finally seul) : l'appelant reçoit un rejet alors que le message est déjà accepté par setMsgs."
   }
  ],
  "lecture": {
