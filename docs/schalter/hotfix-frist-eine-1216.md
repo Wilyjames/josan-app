@@ -1,9 +1,9 @@
 # hotfix:frist_eine_1216 — une Frist d'étape, une seule source (FIX-CHIFFRES, audit 4 point 1.4 — 16.12.2026)
 
 **Clé** : `read_from["hotfix:frist_eine_1216"] = "an"` — AUS par défaut (absente).
-Serveur seulement (migration ÉCRITE, non appliquée) : `supabase/migrations/20261216100200_frist_eine_quelle.sql`
+Serveur seulement (migration ÉCRITE, non appliquée) : `supabase/migrations/20261216110200_frist_eine_quelle.sql`
 (`hotfix_frist_eine_1216_an()`, triggers `frist_eine_1216_aus_reglage` sur `netz_reglage_versionen` et
-`frist_eine_1216_ins_modell` sur `zwilling_frist`) ; inverse : `supabase/rollback/20261216100200_frist_eine_quelle_inverse.sql`
+`frist_eine_1216_ins_modell` sur `zwilling_frist`) ; inverse : `supabase/rollback/20261216110200_frist_eine_quelle_inverse.sql`
 (désactive les deux triggers, n'efface rien). Banc : `src/__tests__/fix-chiffres-1216/frist-eine-1216-pglite.test.js`.
 
 **Rückweg** : clé absente ou ≠ "an" → les deux triggers sortent sans rien faire : chaque écran écrit sa table, comme hier.

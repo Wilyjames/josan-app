@@ -1,6 +1,6 @@
 // ============================================================
 //  FIX-CHIFFRES 16.12.2026 (audit 1, G14) — clé `hotfix:automatik_alle_1216` (AUS par défaut).
-//  Fiche : docs/schalter/hotfix-automatik-alle-1216.md. Serveur : zwilling_automatik_alle_heute() (migration 20261216100100).
+//  Fiche : docs/schalter/hotfix-automatik-alle-1216.md. Serveur : zwilling_automatik_alle_heute() (migration 20261216110100).
 //  « heute N ausgeführt » ne voyait que le Netz des Abläufe (3 le 15.12) quand l'autopilote Terrain en avait fait 44.
 //  Clé AN : la porte `heute` de la Selbstständigkeit lit AUSSI les journaux des autopilotes (Terrain, Geld, Kommunikation,
 //  Planung) et la phrase les additionne, par Bereich. Un journal non lu : « nicht gemessen », jamais 0.

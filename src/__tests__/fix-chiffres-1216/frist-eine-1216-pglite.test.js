@@ -1,5 +1,5 @@
 // ============================================================
-//  FIX-CHIFFRES 16.12.2026 — 20261216100200 (hotfix:frist_eine_1216) : une Frist d'étape, une source (zwilling_frist),
+//  FIX-CHIFFRES 16.12.2026 — 20261216110200 (hotfix:frist_eine_1216) : une Frist d'étape, une source (zwilling_frist),
 //  le modèle d'Ablauf en copie. Monde INVENTÉ (un Ablauf « banc_frist » de 2 étapes).
 //  ① fichier additif ; ② clé AUS : chaque écran garde sa table (comme hier) ; ③ Regler → modèle (version + 1, trace, les autres
 //  clés de l'étape gardées, pas de boucle) ; ④ Cockpit → zwilling_frist (trace) ; 0 Werktage → la ligne firma désactivée ;
@@ -12,8 +12,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../m2-s-droits/_welt.js";
 
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
-const MIG = "supabase/migrations/20261216100200_frist_eine_quelle.sql";
-const INV = "supabase/rollback/20261216100200_frist_eine_quelle_inverse.sql";
+const MIG = "supabase/migrations/20261216110200_frist_eine_quelle.sql";
+const INV = "supabase/rollback/20261216110200_frist_eine_quelle_inverse.sql";
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
@@ -30,7 +30,7 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
 
-describe("20261216100200", () => {
+describe("20261216110200", () => {
   it("① additif : ni DELETE, ni DROP, ni TRUNCATE", () => {
     for (const f of [MIG, INV]) expect(/\b(delete\s+from|drop\s|truncate)\b/i.test(lies(f).replace(/^--.*$/gm, ""))).toBe(false);
   });

@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261216100100 · FIX-CHIFFRES 16.12.2026 (audit 1, G14) — clé hotfix:automatik_alle_1216.
+-- 20261216110100 · FIX-CHIFFRES 16.12.2026 (audit 1, G14) — clé hotfix:automatik_alle_1216.
 -- =============================================================================
 -- Constat (prod, lecture seule, audit 1) : la Selbstständigkeit dit « heute 3 durch das Netz der Abläufe ausgeführt »
 -- (netz_automatik_heute ne compte que netz_motor_aktionen et tagesbericht_netz_vorschlaege) alors que le même jour
@@ -17,7 +17,7 @@
 --     Clé AUS : 55000 (l'écran ne l'appelle pas). Hors Leitung : 42501 (même garde que netz_automatik_heute).
 -- Lecture seule (stable), security definer, search_path ''. Aucun DELETE, aucun DROP, aucune table.
 -- ÉCRITE, JAMAIS APPLIQUÉE PAR LA SESSION FIX-CHIFFRES : REPRISE l'applique.
--- INVERSE : supabase/rollback/20261216100100_automatik_alle_bereiche_inverse.sql (retire le droit d'exécution : inerte).
+-- INVERSE : supabase/rollback/20261216110100_automatik_alle_bereiche_inverse.sql (retire le droit d'exécution : inerte).
 -- =============================================================================
 
 create or replace function public.hotfix_automatik_alle_1216_an()

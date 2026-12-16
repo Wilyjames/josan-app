@@ -1,5 +1,5 @@
 // ============================================================
-//  FIX-CHIFFRES 16.12.2026 — 20261216100000 (hotfix:kette_historie_1216) : KW 49–50, maillons 4–6 à 0 → null, avec trace.
+//  FIX-CHIFFRES 16.12.2026 — 20261216110000 (hotfix:kette_historie_1216) : KW 49–50, maillons 4–6 à 0 → null, avec trace.
 //  Monde INVENTÉ (les nombres de l'audit 1). ① fichier additif ; ② clé AUS : rien ne change ; ③ clé AN : 4–6 à 0 → null,
 //  trace, rien d'autre touché (maillons 1–3, autre semaine, un chiffre ≠ 0) ; rejouée : idempotente ; ④ l'inverse remet 0.
 // ============================================================
@@ -10,8 +10,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../m2-s-droits/_welt.js";
 
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
-const MIG = "supabase/migrations/20261216100000_kette_historie_kw49_50_nullen.sql";
-const INV = "supabase/rollback/20261216100000_kette_historie_kw49_50_nullen_inverse.sql";
+const MIG = "supabase/migrations/20261216110000_kette_historie_kw49_50_nullen.sql";
+const INV = "supabase/rollback/20261216110000_kette_historie_kw49_50_nullen_inverse.sql";
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const stand = async () => Object.fromEntries((await q("select montag::text m, glied g, stunden::float8 s from public.zwilling_kette_woche order by 1, 2")).map((r) => [`${r.m}|${r.g}`, r.s]));
@@ -27,7 +27,7 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
 
-describe("20261216100000", () => {
+describe("20261216110000", () => {
   it("① additif : ni DELETE, ni DROP, ni TRUNCATE ; gardé par la clé", () => {
     for (const f of [MIG, INV]) expect(/\b(delete\s+from|drop\s|truncate)\b/i.test(lies(f).replace(/^--.*$/gm, ""))).toBe(false);
     expect(lies(MIG)).toContain("'hotfix:kette_historie_1216' = 'an'");

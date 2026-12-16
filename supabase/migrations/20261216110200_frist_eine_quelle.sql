@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261216100200 · FIX-CHIFFRES 16.12.2026 (audit 4, point 1.4) — clé hotfix:frist_eine_1216.
+-- 20261216110200 · FIX-CHIFFRES 16.12.2026 (audit 4, point 1.4) — clé hotfix:frist_eine_1216.
 -- =============================================================================
 -- Constat (vérifié dans le code) : la Frist d'une étape d'Ablauf se réglait à deux endroits, dans deux tables :
 --   (a) Cockpit › Expertenansicht › « Einstellung testen » → netz_reglage_anwenden → tagesbericht_ablaeufe.schritte[].frist_werktage
@@ -19,7 +19,7 @@
 -- Clé AUS : les deux triggers sortent sans rien faire (le comportement d'hier, à l'octet).
 -- Aucun DELETE, aucun DROP, aucune table, aucune donnée de paie.
 -- ÉCRITE, JAMAIS APPLIQUÉE PAR LA SESSION FIX-CHIFFRES : REPRISE l'applique.
--- INVERSE : supabase/rollback/20261216100200_frist_eine_quelle_inverse.sql (désactive les deux triggers ; rien n'est effacé).
+-- INVERSE : supabase/rollback/20261216110200_frist_eine_quelle_inverse.sql (désactive les deux triggers ; rien n'est effacé).
 -- =============================================================================
 
 create or replace function public.hotfix_frist_eine_1216_an()

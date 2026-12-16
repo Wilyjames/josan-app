@@ -1,5 +1,5 @@
 // ============================================================
-//  FIX-CHIFFRES 16.12.2026 — G14 (hotfix:automatik_alle_1216) : 20261216100100 + la phrase de la Selbstständigkeit.
+//  FIX-CHIFFRES 16.12.2026 — G14 (hotfix:automatik_alle_1216) : 20261216110100 + la phrase de la Selbstständigkeit.
 //  Monde INVENTÉ. ① fichier additif ; ② clé AUS : 55000 ; ③ clé AN : comptes par Bereich, Leitung seule (42501 sinon) ;
 //  ④ la phrase : AUS celle d'hier, AN tous les Bereiche ; un journal non lu → « mindestens … nicht gemessen ».
 // ============================================================
@@ -13,7 +13,7 @@ import { katalogSatzKlar } from "../../lib/hotfixChiffresRegler1215.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
-const MIG = "supabase/migrations/20261216100100_automatik_alle_bereiche.sql";
+const MIG = "supabase/migrations/20261216110100_automatik_alle_bereiche.sql";
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const J = (x) => JSON.stringify(x);
@@ -43,7 +43,7 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 afterEach(() => schalterLeserSetzen(null));
 
-describe("20261216100100", () => {
+describe("20261216110100", () => {
   it("① additif : ni DELETE, ni DROP, ni TRUNCATE ; lecture seule (stable)", () => {
     expect(/\b(delete\s+from|drop\s|truncate|insert\s+into|update\s+public)\b/i.test(lies(MIG).replace(/^--.*$/gm, ""))).toBe(false);
   });

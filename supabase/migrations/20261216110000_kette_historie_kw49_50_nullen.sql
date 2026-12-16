@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261216100000 · FIX-CHIFFRES 16.12.2026 (audit 1, B1) — clé hotfix:kette_historie_1216.
+-- 20261216110000 · FIX-CHIFFRES 16.12.2026 (audit 1, B1) — clé hotfix:kette_historie_1216.
 -- =============================================================================
 -- Constat (prod, lecture seule, audit 1 du 16.12) : zwilling_kette_woche porte Durchgeführt / Nachgewiesen / Freigegeben = 0
 -- pour KW 49 (lundi 2026-11-30) et KW 50 (lundi 2026-12-07), écrits lundi à 00:00 avant toute saisie (state:ist 0 et 1
@@ -12,7 +12,7 @@
 --  · Chaque ligne changée laisse sa trace dans zwilling_kette_woche_verlauf (vorher 0, nachher null, von null = le serveur,
 --    grund 'FIX-CHIFFRES 1216 B1: 0 vor jeder Erfassung -> nicht gemessen'), comme zwilling_kette_woche_korrigieren.
 --  · Aucun DELETE, aucun DROP, aucune table créée, aucune donnée de paie lue ou écrite. Rejouée : idempotente.
--- INVERSE : supabase/rollback/20261216100000_kette_historie_kw49_50_nullen_inverse.sql (remet 0 là où cette migration a
+-- INVERSE : supabase/rollback/20261216110000_kette_historie_kw49_50_nullen_inverse.sql (remet 0 là où cette migration a
 -- mis null, d'après sa trace, et trace le retour).
 -- =============================================================================
 

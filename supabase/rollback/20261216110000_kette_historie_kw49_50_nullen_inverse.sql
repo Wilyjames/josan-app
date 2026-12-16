@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261216100000_kette_historie_kw49_50_nullen.sql (FIX-CHIFFRES 16.12, B1).
+-- INVERSE de 20261216110000_kette_historie_kw49_50_nullen.sql (FIX-CHIFFRES 16.12, B1).
 -- Remet stunden = 0 sur chaque ligne que la migration a mise à null (d'après sa trace dans zwilling_kette_woche_verlauf),
 -- SEULEMENT si la ligne est encore null (un chiffre écrit depuis par la Leitung ou le Nachtrag n'est jamais écrasé).
 -- Trace le retour (grund 'FIX-CHIFFRES 1216 B1 Rückweg'). Aucun DELETE : la trace de l'aller reste.

@@ -205,7 +205,7 @@
     ]
    ]
   },
-  "supabase/migrations/20261216100000_kette_historie_kw49_50_nullen.sql": {
+  "supabase/migrations/20261216110000_kette_historie_kw49_50_nullen.sql": {
    "lignes": 38,
    "tranches": [
     [
@@ -220,7 +220,7 @@
     ]
    ]
   },
-  "supabase/rollback/20261216100000_kette_historie_kw49_50_nullen_inverse.sql": {
+  "supabase/rollback/20261216110000_kette_historie_kw49_50_nullen_inverse.sql": {
    "lignes": 24,
    "tranches": [
     [
@@ -960,7 +960,7 @@
     ]
    ]
   },
-  "supabase/migrations/20261216100100_automatik_alle_bereiche.sql": {
+  "supabase/migrations/20261216110100_automatik_alle_bereiche.sql": {
    "lignes": 70,
    "tranches": [
     [
@@ -990,7 +990,7 @@
     ]
    ]
   },
-  "supabase/migrations/20261216100200_frist_eine_quelle.sql": {
+  "supabase/migrations/20261216110200_frist_eine_quelle.sql": {
    "lignes": 123,
    "tranches": [
     [
@@ -1010,7 +1010,7 @@
     ]
    ]
   },
-  "supabase/rollback/20261216100100_automatik_alle_bereiche_inverse.sql": {
+  "supabase/rollback/20261216110100_automatik_alle_bereiche_inverse.sql": {
    "lignes": 6,
    "tranches": [
     [
@@ -1020,7 +1020,7 @@
     ]
    ]
   },
-  "supabase/rollback/20261216100200_frist_eine_quelle_inverse.sql": {
+  "supabase/rollback/20261216110200_frist_eine_quelle_inverse.sql": {
    "lignes": 14,
    "tranches": [
     [
@@ -1231,7 +1231,7 @@
     [
      131,
      199,
-     "Liste figee NACH des migrations jouees apres D1 (C, B, G3, E, netz, zwilling, autopilot...) ; ligne 197 completee en fin de tableau par 20261216100000_kette_historie_kw49_50_nullen.sql, 20261216100100_automatik_alle_bereiche.sql et 20261216100200_frist_eine_quelle.sql, suivie des commentaires d'historique ; ligne 199 compare la liste a migrationsListe() apres MIG"
+     "Liste figee NACH des migrations jouees apres D1 (C, B, G3, E, netz, zwilling, autopilot...) ; ligne 197 completee en fin de tableau par 20261216110000_kette_historie_kw49_50_nullen.sql, 20261216110100_automatik_alle_bereiche.sql et 20261216110200_frist_eine_quelle.sql, suivie des commentaires d'historique ; ligne 199 compare la liste a migrationsListe() apres MIG"
     ],
     [
      200,

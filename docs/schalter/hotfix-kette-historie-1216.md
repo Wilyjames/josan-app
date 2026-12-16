@@ -4,8 +4,8 @@
 Module pur : `src/lib/hotfixKetteHistorie1216.js` (`ketteHistorieAn`, `nachtragWochen`, `zeileOhneFalscheNull`,
 `quellenVoll`, `unterschiede`, `historieNachtragen`). Appelant : `src/modules/zwillingRegler/leitstand/laden.js`
 (`vorwocheSichern` → `historieNachtragenLeitstand`). Migration ÉCRITE (non appliquée) :
-`supabase/migrations/20261216100000_kette_historie_kw49_50_nullen.sql` ; inverse :
-`supabase/rollback/20261216100000_kette_historie_kw49_50_nullen_inverse.sql`.
+`supabase/migrations/20261216110000_kette_historie_kw49_50_nullen.sql` ; inverse :
+`supabase/rollback/20261216110000_kette_historie_kw49_50_nullen_inverse.sql`.
 
 **Rückweg** : clé absente ou ≠ "an" → `vorwocheSichern` suit la ligne d'hier (écrite une fois) ; la migration ne fait rien
 si la clé n'est pas « an » au moment où elle tourne. Retour des données : poser l'inverse (remet 0 d'après la trace).

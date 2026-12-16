@@ -32,8 +32,8 @@ Fichiers touchés ou en cause (46 fichiers, voir § 8 pour la preuve) :
 - bibliothèques : `src/lib/{hotfixZahlen1215,hotfixChiffresZwilling1215,lesbarZahlen1215,hotfixChiffresRegler1215}.js`,
   neufs `src/lib/{hotfixKetteHistorie1216,hotfixChiffres1216,hotfixAutomatikAlle1216}.js` ;
 - SQL en cause : `supabase/migrations/{20261204100010_netz_reglage_schutz_2,20261213650100_q7b_messung_nur_server_leitung,
-  20261213090000_zwilling_regler,20261214120100_autopilot_netz}.sql` ; neufs : `20261216100000`, `20261216100100`,
-  `20261216100200` et leurs inverses dans `supabase/rollback/` ;
+  20261213090000_zwilling_regler,20261214120100_autopilot_netz}.sql` ; neufs : `20261216110000`, `20261216110100`,
+  `20261216110200` et leurs inverses dans `supabase/rollback/` ;
 - bancs neufs : `src/__tests__/fix-chiffres-1216/*` ; contrôle : `scripts/lecture/registre-pruefen.mjs`.
 Exclus (paie) : tout fichier de paie — jamais ouvert.
 
@@ -106,14 +106,14 @@ poids = part de la Lücke sur la fenêtre du Leitstand, `anteil()` ; semaine clo
 
 ## 5. Ce que fait chaque clé, et l'ordre de pose
 
-1. `hotfix:kette_historie_1216` (lot 1) : allumer, PUIS appliquer `20261216100000` (sinon elle ne fait rien) ; contrôle :
+1. `hotfix:kette_historie_1216` (lot 1) : allumer, PUIS appliquer `20261216110000` (sinon elle ne fait rien) ; contrôle :
    KW 49/50 maillons 4–6 null, 5 lignes `zwilling_kette_woche_verlauf` « FIX-CHIFFRES 1216 B1 … ». Retour : l'inverse.
    Note : si une ouverture à minuit tombe encore avant le chargement de la carte, la ligne d'hier peut repasser une fois ; elle
    est réécrite à l'ouverture suivante (Nachtrag), tant que la semaine a moins de 21 jours.
 2. `hotfix:chiffres_1216` (lot 2) : client seul, aucune migration.
 3. `hotfix:eine_quelle_1216` (lot 4) : client seul.
-4. `hotfix:automatik_alle_1216` (lot 3) : appliquer `20261216100100`, puis allumer.
-5. `hotfix:frist_eine_1216` (lot 5) : appliquer `20261216100200`, puis allumer.
+4. `hotfix:automatik_alle_1216` (lot 3) : appliquer `20261216110100`, puis allumer.
+5. `hotfix:frist_eine_1216` (lot 5) : appliquer `20261216110200`, puis allumer.
 Fiches : `docs/schalter/hotfix-{kette-historie,chiffres,eine-quelle,automatik-alle,frist-eine}-1216.md` ; manifestes
 (`schalterManifest.json`, `fichenIndex.json`) régénérés par script.
 
@@ -175,7 +175,7 @@ LECTURE INTÉGRALE PROUVÉE
   - `FaktenPrognose.jsx:33` / `prognose.js:19-23` : `aus[0]` trié par goulot, recherche dans la liste tronquée.
   - `zahlenQuelle1216.js:99` : libellé de plage quand `bis` est vide (semaine suivante) — le texte seul, pas les chiffres.
   - `KettePremium.jsx:330` : `SOLL_QUELLEN.find(...).label` sans repli.
-  - Frist (`20261216100200`) : Cockpit à 0 → `zwilling_frist_wert` ignore un modèle à 0 (null) ; recopie vers le modèle
+  - Frist (`20261216110200`) : Cockpit à 0 → `zwilling_frist_wert` ignore un modèle à 0 (null) ; recopie vers le modèle
     limitée aux entiers 1–30 Werktage, portée firma ; `new.nr` NULL non gardé ; l'écriture du modèle contourne
     `netz_reglage_schreiben` (même verrou, même `max(version)+1`). Rejouer la migration après le retour
     (`disable trigger`) réactive-t-il le trigger ? non vérifié : poser le retour en dernier, et ne pas rejouer 100200 après.
