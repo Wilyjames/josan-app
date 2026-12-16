@@ -16,9 +16,10 @@ const lots = readdirSync(path.join(HIER, "d2-lots")).filter((f) => f.endsWith(".
 
 const gestes = [], ablaeufe = [], techniques = [], lectures = [], doutes = [], bugs = [];
 const G = new Map(), T = new Map(), A = new Set();
+const AUTO = { regler_ohne_wirkung: [], schutz: [], stufen_befunde: [] };
 const uniq = (a) => [...new Set(a)];
 for (const l of lots) {
-  for (const g of l.gestes || []) {
+  for (const g of [...(l.gestes || []), ...(l.gestes_hors_extracteur || [])]) {   // D2bis : les gestes hors extracteur rejoignent les gestes
     const alt = G.get(g.id);
     if (alt) {
       doutes.push(`id ${g.id} rendu par ${alt.lot} et ${l.lot} — fusionné`);
@@ -39,6 +40,7 @@ for (const l of lots) {
   for (const x of l.lectures || []) lectures.push({ ...x, lot: l.lot });
   for (const a of l.ablaeufe || []) { let id = a.id; let k = 2; while (A.has(id)) id = `${a.id}.${k++}`; A.add(id); ablaeufe.push({ ...a, id, lot: l.lot }); }
   for (const d of l.doutes || []) doutes.push(`[${l.lot}] ${d}`);
+  for (const k of ["regler_ohne_wirkung", "schutz", "stufen_befunde"]) for (const x of l[k] || []) AUTO[k].push(typeof x === "string" ? { lot: l.lot, text: x } : { ...x, lot: l.lot });
   for (const b of l.bugs || []) bugs.push({ lot: l.lot, text: String(b) });
 }
 // suivants et pas vers des gestes inexistants : retirés et signalés
@@ -85,7 +87,12 @@ const D2 = {
     decompte_profils: decompte, decompte_ablaeufe_profils: decompteAbl,
   },
   gestes, ablaeufe: coupes, techniques, lectures, doutes, bugs,
+  ...AUTO,
 };
+const kl = {}; for (const g of gestes) { const k = (g.auto && g.auto.klasse) || "?"; kl[k] = (kl[k] || 0) + 1; }
+D2.meta.decompte_klassen = kl;
+D2.meta.n_trous = coupes.reduce((s, a) => s + (a.trous || []).length, 0);
+D2.meta.n_regler_ohne_wirkung = AUTO.regler_ohne_wirkung.length;
 writeFileSync(path.join(HIER, "D2.json"), JSON.stringify(D2, null, 1) + "\n");
 // registre de lecture
 const fichiers = {};
