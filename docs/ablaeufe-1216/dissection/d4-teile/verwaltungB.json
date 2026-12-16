@@ -923,7 +923,7 @@
     }
    ],
    "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:47)",
-   "bouton": "Unterschreiben",
+   "bouton": "✍ Erhalt bestätigen und unterschreiben",
    "declencheur": "clic",
    "suivants": [],
    "profil": "mitarbeiter",
@@ -2953,7 +2953,1845 @@
    "doutes": "Aucune cloche à l'Einsatzleitung alors que le régime peut fermer des équipes entières déjà planifiées."
   }
  ],
- "ablaeufe": [],
+ "ablaeufe": [
+  {
+   "id": "D4.verwaltung.neueinstellung",
+   "titre_de": "Neueinstellung: Fiche, Funktionen, Nachweise",
+   "schritte": [
+    {
+     "geste": "verwaltung.mitarbeiterFicheAnlegen",
+     "profil": "verwaltung",
+     "ecran": "StammdatenSchirm › Mitarbeiter (src/modules/stammdaten/StammdatenSchirm.jsx:373)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/stammdaten/StammdatenSchirm.jsx:373",
+      "schwelle": "nouvelle embauche saisie (contrat signé) sans fiche existante",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Neuen Mitarbeiter anlegen (+ Mitarbeiter)",
+      "2": "proposer « Neuen Mitarbeiter anlegen (+ Mitarbeiter) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Neuen Mitarbeiter anlegen (+ Mitarbeiter) » et l'exécuter après un Ja",
+      "4": "exécuter « Neuen Mitarbeiter anlegen (+ Mitarbeiter) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Neuen Mitarbeiter anlegen (+ Mitarbeiter) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.mitarbeiterAnlegen",
+     "profil": "verwaltung",
+     "ecran": "aucun écran : porte exportée stammdaten.neuerMitarbeiterMitSpur (src/modules/verwaltung/mitarbeiterAnlegen.js:124)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/verwaltung/mitarbeiterAnlegen.js:91",
+      "schwelle": "même condition, chemin programmatique sans écran",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Mitarbeiter mit fester Kennung anlegen (Tür außerhalb des Schirms)",
+      "2": "proposer « Mitarbeiter mit fester Kennung anlegen (Tür außerhalb des Schirms) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Mitarbeiter mit fester Kennung anlegen (Tür außerhalb des Schirms) » et l'exécuter après un Ja",
+      "4": "exécuter « Mitarbeiter mit fester Kennung anlegen (Tür außerhalb des Schirms) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Mitarbeiter mit fester Kennung anlegen (Tür außerhalb des Schirms) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.urlaubAnspruchAusFiche",
+     "profil": "verwaltung",
+     "ecran": "StammdatenSchirm › fiche › Urlaub/J. (src/modules/stammdaten/StammdatenSchirm.jsx:1173)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/stammdaten/StammdatenSchirm.jsx:1173",
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen",
+      "2": "proposer « Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen » et l'exécuter après un Ja",
+      "4": "exécuter « Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/stammdaten/StammdatenSchirm.jsx:1173) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/stammdaten/StammdatenSchirm.jsx:1173) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/stammdaten/StammdatenSchirm.jsx:1173) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/stammdaten/StammdatenSchirm.jsx:1173) quel que soit le niveau réglé",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.funktionenSetzen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Mitarbeiter › Funktionen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1099)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:3027)",
+      "schwelle": "Funktionen connues du contrat/qualifications, toutes au catalogue (refus sinon, repository.js:3043)",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Funktionen eines Mitarbeiters setzen",
+      "2": "proposer « Funktionen eines Mitarbeiters setzen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Funktionen eines Mitarbeiters setzen » et l'exécuter après un Ja",
+      "4": "exécuter « Funktionen eines Mitarbeiters setzen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Funktionen eines Mitarbeiters setzen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.nachweisUebernehmen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Dokumente › Eingereichte Nachweise (src/modules/verwaltung/BefaehigungFelder.jsx:51)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/verwaltung/BefaehigungFelder.jsx:40",
+      "schwelle": "Befähigung saisie sur la fiche avec date d'échéance",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Eingereichten Nachweis übernehmen",
+      "2": "proposer « Eingereichten Nachweis übernehmen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Eingereichten Nachweis übernehmen » et l'exécuter après un Ja",
+      "4": "exécuter « Eingereichten Nachweis übernehmen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Eingereichten Nachweis übernehmen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentSpeichern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Dokumente › fiche MA (src/modules/verwaltung/components/VerwaltungBereich.jsx:1145) ; Medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:2598)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:774)",
+      "schwelle": "pièce reçue (fichier + type) pour un type Pflicht manquant",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokument eines Mitarbeiters erfassen oder ändern",
+      "2": "proposer « Dokument eines Mitarbeiters erfassen oder ändern » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokument eines Mitarbeiters erfassen oder ändern » et l'exécuter après un Ja",
+      "4": "exécuter « Dokument eines Mitarbeiters erfassen oder ändern » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokument eines Mitarbeiters erfassen oder ändern »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentPruefen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Dokumente › Kontrolle (src/modules/verwaltung/components/VerwaltungBereich.jsx:1212)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:1297)",
+      "schwelle": "pièce lisible, dates cohérentes, type attendu",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokument kontrollieren (geprüft / unklar / ungültig)",
+      "2": "proposer « Dokument kontrollieren (geprüft / unklar / ungültig) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokument kontrollieren (geprüft / unklar / ungültig) » et l'exécuter après un Ja",
+      "4": "exécuter « Dokument kontrollieren (geprüft / unklar / ungültig) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokument kontrollieren (geprüft / unklar / ungültig) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "nouvelle fiche Mitarbeiter dans les Stammdaten",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:373"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "écouter l'insert de app:stammdaten.mitarbeiter (nouvel id) et ouvrir l'Ablauf avec la liste des types Pflicht manquants"
+   },
+   "endSignal": null,
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre : chaque pas est un clic séparé ; la suite (Nachweis) ne démarre qu'à l'échéance",
+   "weiter": [
+    "D4.verwaltung.nachweisAblauf"
+   ],
+   "weiter_extern": [
+    "Lohn — à disséquer après décision de la Chefin : la fiche nourrit la paie (Stammdaten)"
+   ],
+   "trous": [
+    "Aucun signal « nouvel homme » vers l'Einsatzleitung ni vers la demande des pièces Pflicht : brancher dokumentAnfordern sur la création de fiche",
+    "mitarbeiterAnlegen n'a aucun appelant dans l'app"
+   ],
+   "alt": [
+    "neueinstellung",
+    "einstufung_funktionen"
+   ]
+  },
+  {
+   "id": "D4.verwaltung.dokumentTypen",
+   "titre_de": "Dokumenttypen und Sperrregel pflegen",
+   "schritte": [
+    {
+     "geste": "verwaltung.standardTypenSicherstellen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › montage ; coque App (src/legacy/App.jsx:4492)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Standard-Dokumenttypen sicherstellen (Semis/Migration beim Öffnen)",
+      "2": "proposer « Standard-Dokumenttypen sicherstellen (Semis/Migration beim Öffnen) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Standard-Dokumenttypen sicherstellen (Semis/Migration beim Öffnen) » et l'exécuter après un Ja",
+      "4": "exécuter « Standard-Dokumenttypen sicherstellen (Semis/Migration beim Öffnen) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Standard-Dokumenttypen sicherstellen (Semis/Migration beim Öffnen) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:246) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:246) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:246) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:246) quel que soit le niveau réglé",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypenDublettenZusammenfuehren",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › montage (src/modules/verwaltung/components/VerwaltungBereich.jsx:247)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:247",
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Doppelte Dokumenttypen zusammenführen (einmalig beim Öffnen)",
+      "2": "proposer « Doppelte Dokumenttypen zusammenführen (einmalig beim Öffnen) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Doppelte Dokumenttypen zusammenführen (einmalig beim Öffnen) » et l'exécuter après un Ja",
+      "4": "exécuter « Doppelte Dokumenttypen zusammenführen (einmalig beim Öffnen) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Doppelte Dokumenttypen zusammenführen (einmalig beim Öffnen) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:247) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:247) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:247) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:247) quel que soit le niveau réglé",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.personalakteTrennen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › montage (src/modules/verwaltung/components/VerwaltungBereich.jsx:252)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:252",
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Sensible Dokumentdaten in die Personalakte verschieben (beim Öffnen)",
+      "2": "proposer « Sensible Dokumentdaten in die Personalakte verschieben (beim Öffnen) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Sensible Dokumentdaten in die Personalakte verschieben (beim Öffnen) » et l'exécuter après un Ja",
+      "4": "exécuter « Sensible Dokumentdaten in die Personalakte verschieben (beim Öffnen) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Sensible Dokumentdaten in die Personalakte verschieben (beim Öffnen) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:252) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:252) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:252) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/VerwaltungBereich.jsx:252) quel que soit le niveau réglé",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypSpeichern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:563)",
+      "schwelle": "type demandé par une Funktion du catalogue et absent du registre",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokumenttyp anlegen oder ändern (inkl. Plansperre je Funktion)",
+      "2": "proposer « Dokumenttyp anlegen oder ändern (inkl. Plansperre je Funktion) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokumenttyp anlegen oder ändern (inkl. Plansperre je Funktion) » et l'exécuter après un Ja",
+      "4": "exécuter « Dokumenttyp anlegen oder ändern (inkl. Plansperre je Funktion) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokumenttyp anlegen oder ändern (inkl. Plansperre je Funktion) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypPflichtUmschalten",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Dokumenttypen › pastille Pflicht (src/modules/verwaltung/components/VerwaltungBereich.jsx:894)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:670)",
+      "schwelle": "type Voraussetzung d'une Funktion planifiée ; aperçu chiffré des hommes bloqués = 0 ou validé",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:670 (verwaltung.dokumentTypPflichtUmschalten)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokumenttyp Pflicht ein/aus",
+      "2": "proposer « Dokumenttyp Pflicht ein/aus » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokumenttyp Pflicht ein/aus » et l'exécuter après un Ja",
+      "4": "exécuter « Dokumenttyp Pflicht ein/aus » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokumenttyp Pflicht ein/aus »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypLoeschen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:740)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:698)",
+      "schwelle": "type sans aucune pièce vivante (déjà refusé sinon)",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:730 (verwaltung.dokumentTypWiederherstellen)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokumenttyp in den Papierkorb",
+      "2": "proposer « Dokumenttyp in den Papierkorb » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokumenttyp in den Papierkorb » et l'exécuter après un Ja",
+      "4": "exécuter « Dokumenttyp in den Papierkorb » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokumenttyp in den Papierkorb »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Papierkorb der Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:928)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:730)",
+      "schwelle": "type supprimé redemandé par une pièce entrante",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokumenttyp wiederherstellen",
+      "2": "proposer « Dokumenttyp wiederherstellen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokumenttyp wiederherstellen » et l'exécuter après un Ja",
+      "4": "exécuter « Dokumenttyp wiederherstellen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokumenttyp wiederherstellen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentTypEndgueltigLoeschen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Papierkorb der Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:937)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:763)",
+      "schwelle": "type en corbeille depuis > 90 jours sans pièce",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokumenttyp endgültig löschen",
+      "2": "proposer « Dokumenttyp endgültig löschen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokumenttyp endgültig löschen » et l'exécuter après un Ja",
+      "4": "exécuter « Dokumenttyp endgültig löschen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokumenttyp endgültig löschen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentRegelSetzen",
+     "profil": "verwaltung",
+     "ecran": "Stammdaten › Sperrregel (src/modules/stammdaten/StammdatenSchirm.jsx:1042)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/verwaltung/regimeVorschau.js:86",
+      "schwelle": "aperçu regimeVorschau : nombre de personnes nouvellement bloquées = 0",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:3747 (verwaltung.dokumentRegelSetzen)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Sperrregel für die Planung ändern",
+      "2": "proposer « Sperrregel für die Planung ändern » pré-rempli, un clic l'accepte",
+      "3": "préparer « Sperrregel für die Planung ändern » et l'exécuter après un Ja",
+      "4": "exécuter « Sperrregel für die Planung ändern » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Sperrregel für die Planung ändern »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "ouverture de la Verwaltung (montage) puis édition du registre",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:246"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:246",
+    "brancher": "pour les pas manuels : signal « Funktion sans type Voraussetzung » calculé sur maFunktionen + dokumentTypen"
+   },
+   "endSignal": "src/modules/verwaltung/repository.js:3838 (Verlauf dokumentregel_geaendert)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "propre (domaine verw) pour le montage ; rien pour les éditions",
+   "weiter": [
+    "D4.verwaltung.nachweisAblauf"
+   ],
+   "trous": [
+    "Le changement de Sperrregel ne prévient pas l'Einsatzleitung : brancher une cloche dispo:einsatzleiter sur neuGesperrt (repository.js:3801)"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.verwaltung.nachweisAblauf",
+   "titre_de": "Nachweis läuft ab: melden, anfordern, erneuern, prüfen",
+   "schritte": [
+    {
+     "geste": "verwaltung.dokumentAblaufMelden",
+     "profil": "verwaltung",
+     "ecran": "boot de l'App (ablaufAmBootMelden, src/legacy/App.jsx:3717) ; VerwaltungBereich (src/modules/verwaltung/components/VerwaltungBereich.jsx:3068)",
+     "auto": "automatisch",
+     "auto_beleg": "src/legacy/App.jsx:3718",
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Ablauf-Warnungen für Dokumente senden (J-60/J-30/J-7/abgelaufen)",
+      "2": "proposer « Ablauf-Warnungen für Dokumente senden (J-60/J-30/J-7/abgelaufen) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Ablauf-Warnungen für Dokumente senden (J-60/J-30/J-7/abgelaufen) » et l'exécuter après un Ja",
+      "4": "exécuter « Ablauf-Warnungen für Dokumente senden (J-60/J-30/J-7/abgelaufen) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Ablauf-Warnungen für Dokumente senden (J-60/J-30/J-7/abgelaufen) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/legacy/App.jsx:3718) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/legacy/App.jsx:3718) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/legacy/App.jsx:3718) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/legacy/App.jsx:3718) quel que soit le niveau réglé",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentAnfordern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Radars / Unterlagenkasten (src/modules/verwaltung/components/VerwaltungBereich.jsx:181)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:33 (anfordernKandidaten)",
+      "schwelle": "pièce à échéance (Vorschau) sans demande ouverte pour (personne, type)",
+      "sichtbar": "cloche au MA + Verlauf, bouton « Anforderung senden » reste",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokument beim Mitarbeiter anfordern",
+      "2": "proposer « Dokument beim Mitarbeiter anfordern » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokument beim Mitarbeiter anfordern » et l'exécuter après un Ja",
+      "4": "exécuter « Dokument beim Mitarbeiter anfordern » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokument beim Mitarbeiter anfordern »"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/verwaltung/repository.js:2708 (cloche d'échéance dispo:verwaltung, hors niveau)",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27 et src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentSpeichern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Dokumente › fiche MA (src/modules/verwaltung/components/VerwaltungBereich.jsx:1145) ; Medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:2598)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:774)",
+      "schwelle": "pièce renvoyée par le MA (upload) pour le type demandé",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokument eines Mitarbeiters erfassen oder ändern",
+      "2": "proposer « Dokument eines Mitarbeiters erfassen oder ändern » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokument eines Mitarbeiters erfassen oder ändern » et l'exécuter après un Ja",
+      "4": "exécuter « Dokument eines Mitarbeiters erfassen oder ändern » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokument eines Mitarbeiters erfassen oder ändern »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentPruefen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Dokumente › Kontrolle (src/modules/verwaltung/components/VerwaltungBereich.jsx:1212)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:1297)",
+      "schwelle": "pièce lisible, nouvelle échéance > ancienne",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokument kontrollieren (geprüft / unklar / ungültig)",
+      "2": "proposer « Dokument kontrollieren (geprüft / unklar / ungültig) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokument kontrollieren (geprüft / unklar / ungültig) » et l'exécuter après un Ja",
+      "4": "exécuter « Dokument kontrollieren (geprüft / unklar / ungültig) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokument kontrollieren (geprüft / unklar / ungültig) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.medizinischOeffnen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Medizin. Unterlagen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2631)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:1770)",
+      "schwelle": "pièce médicale à contrôler ; accès journalisé",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Medizinisches Dokument öffnen (protokolliert)",
+      "2": "proposer « Medizinisches Dokument öffnen (protokolliert) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Medizinisches Dokument öffnen (protokolliert) » et l'exécuter après un Ja",
+      "4": "exécuter « Medizinisches Dokument öffnen (protokolliert) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Medizinisches Dokument öffnen (protokolliert) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentLoeschen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Dokumente / Medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:2634)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:920)",
+      "schwelle": "pièce remplacée par une plus récente du même type",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:1060 (verwaltung.dokumentWiederherstellen)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokument aus der Akte entfernen (Archiv)",
+      "2": "proposer « Dokument aus der Akte entfernen (Archiv) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokument aus der Akte entfernen (Archiv) » et l'exécuter après un Ja",
+      "4": "exécuter « Dokument aus der Akte entfernen (Archiv) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokument aus der Akte entfernen (Archiv) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Archivierte Dokumente (src/modules/verwaltung/components/VerwaltungBereich.jsx:1434)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:1060)",
+      "schwelle": "pièce supprimée par erreur (dernière du type)",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokument wiederherstellen",
+      "2": "proposer « Dokument wiederherstellen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokument wiederherstellen » et l'exécuter après un Ja",
+      "4": "exécuter « Dokument wiederherstellen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokument wiederherstellen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.dokumentEndgueltigLoeschen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Archivierte Dokumente (src/modules/verwaltung/components/VerwaltungBereich.jsx:1452)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:987)",
+      "schwelle": "pièce en corbeille au-delà du délai de conservation",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Dokument endgültig löschen (Art. 17 DSGVO)",
+      "2": "proposer « Dokument endgültig löschen (Art. 17 DSGVO) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Dokument endgültig löschen (Art. 17 DSGVO) » et l'exécuter après un Ja",
+      "4": "exécuter « Dokument endgültig löschen (Art. 17 DSGVO) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Dokument endgültig löschen (Art. 17 DSGVO) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "verw",
+   "ereignis": {
+    "art": "frist",
+    "quoi": "maDokumente.ablaufAm − warnungTage",
+    "ou": "src/modules/verwaltung/repository.js:2569"
+   },
+   "erkennung": {
+    "heute": "src/legacy/App.jsx:3718",
+    "brancher": "cron serveur quotidien (aujourd'hui la détection n'a lieu qu'au boot d'un navigateur Verwaltung)"
+   },
+   "endSignal": "src/modules/verwaltung/repository.js:1297 (pruefung.status geprueft)",
+   "regler": {
+    "wo": [
+     "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+     "src/modules/verwaltung/autopilot/schalter.js:10",
+     "src/lib/autopilot/autopilot.js:57"
+    ],
+    "granularite": "domaene"
+   },
+   "kette": "propre (domaine verw) : seul dokumentAnfordern lit le niveau ; les autres pas sont des clics",
+   "weiter_extern": [
+    "Planung : maPlanbar relit la pièce et rouvre la planifiabilité (logic.js)"
+   ],
+   "trous": [
+    "Pas de cron serveur pour dokumentAblaufMelden : personne n'ouvre l'app → aucune alerte",
+    "Pièce expirée ou retirée : pas de cloche à l'Einsatzleitung sur l'homme devenu non planifiable"
+   ],
+   "alt": [
+    "nachweis_ablauf",
+    "fuehrerschein_kontrolle"
+   ]
+  },
+  {
+   "id": "D4.verwaltung.schulung",
+   "titre_de": "Schulung planen, absagen, wieder ansetzen",
+   "schritte": [
+    {
+     "geste": "verwaltung.schulungSpeichern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Schulungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1522)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:1790)",
+      "schwelle": "Nachweis à échéance couvert par un thème de Schulung connu",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Schulung eintragen oder ändern (inkl. als bezahlt markieren)",
+      "2": "proposer « Schulung eintragen oder ändern (inkl. als bezahlt markieren) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Schulung eintragen oder ändern (inkl. als bezahlt markieren) » et l'exécuter après un Ja",
+      "4": "exécuter « Schulung eintragen oder ändern (inkl. als bezahlt markieren) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Schulung eintragen oder ändern (inkl. als bezahlt markieren) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.schulungLoeschen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Schulungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:1553)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:1945)",
+      "schwelle": "Schulung annulée par le prestataire",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:1980 (verwaltung.schulungWiederherstellen)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Schulung absagen (Papierkorb)",
+      "2": "proposer « Schulung absagen (Papierkorb) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Schulung absagen (Papierkorb) » et l'exécuter après un Ja",
+      "4": "exécuter « Schulung absagen (Papierkorb) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Schulung absagen (Papierkorb) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.schulungWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Schulungen › Papierkorb (src/modules/verwaltung/components/VerwaltungBereich.jsx:1721)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:1980)",
+      "schwelle": "annulation saisie par erreur",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Schulung wiederherstellen",
+      "2": "proposer « Schulung wiederherstellen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Schulung wiederherstellen » et l'exécuter après un Ja",
+      "4": "exécuter « Schulung wiederherstellen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Schulung wiederherstellen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "saisie d'une Schulung dans la Verwaltung",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1522"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "partir de la cloche d'échéance (dokumentAblaufMelden) pour proposer la Schulung"
+   },
+   "endSignal": "src/modules/verwaltung/repository.js:1877 (sSet de la Schulung)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "weiter_extern": [
+    "Lohn — à disséquer après décision de la Chefin : les heures de Schulung (stundenProTag) partent vers la paie",
+    "avis au MA et lecture des conflits du plan (repository.js:1911)"
+   ],
+   "trous": [],
+   "alt": [
+    "unterweisung_schulung"
+   ]
+  },
+  {
+   "id": "D4.verwaltung.urlaubKonto",
+   "titre_de": "Urlaubskonto führen: Korrektur, Jahreswechsel, Verfall",
+   "schritte": [
+    {
+     "geste": "verwaltung.urlaubSpeichern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Urlaub-Verwaltung (src/modules/verwaltung/components/VerwaltungBereich.jsx:1896)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:2000)",
+      "schwelle": "écart entre compte saisi et compte calculé, avec motif",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Urlaubskonto korrigieren (Anspruch, Genommen, Übertrag)",
+      "2": "proposer « Urlaubskonto korrigieren (Anspruch, Genommen, Übertrag) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Urlaubskonto korrigieren (Anspruch, Genommen, Übertrag) » et l'exécuter après un Ja",
+      "4": "exécuter « Urlaubskonto korrigieren (Anspruch, Genommen, Übertrag) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Urlaubskonto korrigieren (Anspruch, Genommen, Übertrag) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.urlaubJahrUebernehmen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Urlaub (ouverture de la fiche, src/modules/verwaltung/components/VerwaltungBereich.jsx:1866) ; UrlaubJahreswechselKnopf (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:2154)",
+      "schwelle": "nouvelle année civile, compte encore sur l'année précédente",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Urlaubskonto ins neue Jahr übernehmen",
+      "2": "proposer « Urlaubskonto ins neue Jahr übernehmen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Urlaubskonto ins neue Jahr übernehmen » et l'exécuter après un Ja",
+      "4": "exécuter « Urlaubskonto ins neue Jahr übernehmen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Urlaubskonto ins neue Jahr übernehmen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.urlaubVorlageSetzen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Urlaub › Vorlage (src/modules/verwaltung/components/VerwaltungBereich.jsx:1788)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:2460)",
+      "schwelle": "modèle de congé fourni par la direction",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:2495 (verwaltung.urlaubVorlageEntfernen)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Urlaubsantrag-Vorlage hochladen",
+      "2": "proposer « Urlaubsantrag-Vorlage hochladen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Urlaubsantrag-Vorlage hochladen » et l'exécuter après un Ja",
+      "4": "exécuter « Urlaubsantrag-Vorlage hochladen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Urlaubsantrag-Vorlage hochladen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.urlaubVorlageEntfernen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Urlaub › Vorlage (src/modules/verwaltung/components/VerwaltungBereich.jsx:1932)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:2495)",
+      "schwelle": "modèle remplacé",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Urlaubsantrag-Vorlage entfernen",
+      "2": "proposer « Urlaubsantrag-Vorlage entfernen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Urlaubsantrag-Vorlage entfernen » et l'exécuter après un Ja",
+      "4": "exécuter « Urlaubsantrag-Vorlage entfernen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Urlaubsantrag-Vorlage entfernen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.uebertragVerfallBuchen",
+     "profil": "verwaltung",
+     "ecran": "Sentinelle UebertragVerfallWaechter montée dans l'App (src/legacy/App.jsx:5568) ; onglet Urlaub (src/modules/verwaltung/components/VerwaltungBereich.jsx:1830)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43",
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Verfall des Resturlaubs (01.04) dokumentieren",
+      "2": "proposer « Verfall des Resturlaubs (01.04) dokumentieren » pré-rempli, un clic l'accepte",
+      "3": "préparer « Verfall des Resturlaubs (01.04) dokumentieren » et l'exécuter après un Ja",
+      "4": "exécuter « Verfall des Resturlaubs (01.04) dokumentieren » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Verfall des Resturlaubs (01.04) dokumentieren »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43) quel que soit le niveau réglé",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.uebertragVerfallAufheben",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Urlaub (src/modules/verwaltung/components/VerwaltungBereich.jsx:2165)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:2547)",
+      "schwelle": "report prolongé par accord écrit",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Verfall des Übertrags aufheben",
+      "2": "proposer « Verfall des Übertrags aufheben » pré-rempli, un clic l'accepte",
+      "3": "préparer « Verfall des Übertrags aufheben » et l'exécuter après un Ja",
+      "4": "exécuter « Verfall des Übertrags aufheben » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Verfall des Übertrags aufheben »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.urlaubEinheitUmstellen",
+     "profil": "verwaltung",
+     "ecran": "aucun écran : porte exportée einheitUmstellen (src/modules/verwaltung/urlaubEinheitSchreiben.js:72)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/verwaltung/urlaubEinheitSchreiben.js:98",
+      "schwelle": "unité (Tage/Stunden) différente de celle du contrat",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Urlaubskonten auf Personentage umstellen",
+      "2": "proposer « Urlaubskonten auf Personentage umstellen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Urlaubskonten auf Personentage umstellen » et l'exécuter après un Ja",
+      "4": "exécuter « Urlaubskonten auf Personentage umstellen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Urlaubskonten auf Personentage umstellen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "verw",
+   "ereignis": {
+    "art": "frist",
+    "quoi": "Jahreswechsel et 01.04 (Verfall du report)",
+    "ou": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:36"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:36",
+    "brancher": "cron serveur annuel (aujourd'hui veilleur client monté par App.jsx)"
+   },
+   "endSignal": "src/modules/verwaltung/repository.js:2515 (marque annuelle du Verfall)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre (veilleur sans niveau)",
+   "weiter_extern": [
+    "Lohn — à disséquer après décision de la Chefin : le compte de congé alimente la paie"
+   ],
+   "trous": [
+    "urlaubEinheitUmstellen n'a aucun appelant ; écriture sans h3RegisterGeprueft (urlaubEinheitSchreiben.js:80)"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.verwaltung.urlaubAntragWirkung",
+   "titre_de": "Genehmigter Urlaub: buchen, Einsatz-Freigabe anfordern, Storno",
+   "schritte": [
+    {
+     "geste": "verwaltung.urlaubVerbuchen",
+     "profil": "verwaltung",
+     "ecran": "aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:81)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/abwesenheit/wirkung.js:91",
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Genehmigten Urlaub vom Urlaubskonto abbuchen",
+      "2": "proposer « Genehmigten Urlaub vom Urlaubskonto abbuchen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Genehmigten Urlaub vom Urlaubskonto abbuchen » et l'exécuter après un Ja",
+      "4": "exécuter « Genehmigten Urlaub vom Urlaubskonto abbuchen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Genehmigten Urlaub vom Urlaubskonto abbuchen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:91) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:91) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:91) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:91) quel que soit le niveau réglé",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.einsatzFreigabeAnfordern",
+     "profil": "verwaltung",
+     "ecran": "aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:105)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/abwesenheit/wirkung.js:105",
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Einsatz-Freigabe bei der Einsatzleitung anfordern",
+      "2": "proposer « Einsatz-Freigabe bei der Einsatzleitung anfordern » pré-rempli, un clic l'accepte",
+      "3": "préparer « Einsatz-Freigabe bei der Einsatzleitung anfordern » et l'exécuter après un Ja",
+      "4": "exécuter « Einsatz-Freigabe bei der Einsatzleitung anfordern » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Einsatz-Freigabe bei der Einsatzleitung anfordern »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:105) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:105) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:105) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:105) quel que soit le niveau réglé",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.urlaubStornieren",
+     "profil": "verwaltung",
+     "ecran": "aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/abwesenheit/wirkung.js:192",
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Urlaub stornieren — Tage zurückbuchen",
+      "2": "proposer « Urlaub stornieren — Tage zurückbuchen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Urlaub stornieren — Tage zurückbuchen » et l'exécuter après un Ja",
+      "4": "exécuter « Urlaub stornieren — Tage zurückbuchen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Urlaub stornieren — Tage zurückbuchen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:192) quel que soit le niveau réglé",
+      "2": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:192) quel que soit le niveau réglé",
+      "3": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:192) quel que soit le niveau réglé",
+      "4": "Regler ohne Wirkung — le pas tourne seul (src/modules/abwesenheit/wirkung.js:192) quel que soit le niveau réglé",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "verw",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Antrag Urlaub genehmigt / storniert (hors lot)",
+    "ou": "src/modules/abwesenheit/wirkung.js:81"
+   },
+   "erkennung": {
+    "heute": "src/modules/abwesenheit/wirkung.js:81",
+    "brancher": ""
+   },
+   "endSignal": "src/modules/verwaltung/repository.js:2297 (cloche einsatz-freigabe → dispo:einsatzleiter)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "hérite : déclenché par l'approbation, sans niveau propre",
+   "weiter": [
+    "D4.verwaltung.einsatzFreigabe"
+   ],
+   "weiter_extern": [
+    "Lohn — à disséquer après décision de la Chefin : congé pris → paie"
+   ],
+   "trous": [],
+   "alt": [
+    "urlaub_antrag"
+   ]
+  },
+  {
+   "id": "D4.verwaltung.einsatzFreigabe",
+   "titre_de": "Einsatz-Freigabe für Urlaub entscheiden",
+   "schritte": [
+    {
+     "geste": "verwaltung.einsatzFreigabeEntscheiden",
+     "profil": "einsatzleiter",
+     "ecran": "AbwesenheitenView › Einsatz-Freigaben (src/modules/abwesenheit/components/AbwesenheitenView.jsx:140 — écran non lu, exclu)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/verwaltung/repository.js:2276 (urlaubFreigaben offen)",
+      "schwelle": "aucune Schicht non remplaçable sur la période ; remplaçant disponible",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:2421 (verwaltung.einsatzFreigabeZurueckziehen)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Einsatz-Freigabe erteilen oder ablehnen",
+      "2": "proposer « Einsatz-Freigabe erteilen oder ablehnen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Einsatz-Freigabe erteilen oder ablehnen » et l'exécuter après un Ja",
+      "4": "exécuter « Einsatz-Freigabe erteilen oder ablehnen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Einsatz-Freigabe erteilen oder ablehnen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.einsatzFreigabeZurueckziehen",
+     "profil": "einsatzleiter",
+     "ecran": "AbwesenheitenView › entschieden (src/modules/abwesenheit/components/AbwesenheitenView.jsx:169 — non lu)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:2421)",
+      "schwelle": "décision prise sur un plan qui a changé",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:2345 (verwaltung.einsatzFreigabeEntscheiden)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Einsatz-Freigabe-Entscheidung zurücknehmen",
+      "2": "proposer « Einsatz-Freigabe-Entscheidung zurücknehmen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Einsatz-Freigabe-Entscheidung zurücknehmen » et l'exécuter après un Ja",
+      "4": "exécuter « Einsatz-Freigabe-Entscheidung zurücknehmen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Einsatz-Freigabe-Entscheidung zurücknehmen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "plan",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche einsatz-freigabe:<antrag> à dispo:einsatzleiter",
+    "ou": "src/modules/verwaltung/repository.js:2297"
+   },
+   "erkennung": {
+    "heute": "src/modules/verwaltung/repository.js:2297",
+    "brancher": ""
+   },
+   "endSignal": "src/modules/verwaltung/repository.js:2345 (statut de la Freigabe écrit) + cloches 2355/2361",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre au niveau : l'Einsatzleitung clique",
+   "weiter_extern": [
+    "Verwaltung et MA avertis (repository.js:2355, 2361)"
+   ],
+   "trous": [
+    "Pas d'échéance ni de relance si l'Einsatzleitung ne décide pas : brancher une frist avant le premier jour de congé"
+   ],
+   "alt": [
+    "urlaub_antrag"
+   ]
+  },
+  {
+   "id": "D4.verwaltung.psaBestand",
+   "titre_de": "PSA-Bestand und Bestellungen",
+   "schritte": [
+    {
+     "geste": "verwaltung.psaArtikelSpeichern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › PSA & Kleidung (src/modules/verwaltung/components/VerwaltungBereich.jsx:2713)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:3069)",
+      "schwelle": "article nouveau ou seuil mindest à ajuster",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Artikel anlegen/ändern",
+      "2": "proposer « PSA-Artikel anlegen/ändern » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Artikel anlegen/ändern » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Artikel anlegen/ändern » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Artikel anlegen/ändern »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.psaBestellungSpeichern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › PSA › Bestellungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2736)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/verwaltung/repository.js:3069 (psaArtikel.bestand/mindest)",
+      "schwelle": "bestand < mindest sans commande ouverte",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Bestellung anlegen/ändern",
+      "2": "proposer « PSA-Bestellung anlegen/ändern » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Bestellung anlegen/ändern » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Bestellung anlegen/ändern » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Bestellung anlegen/ändern »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.psaBestellungLiefern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › PSA › Bestellungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2743)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:3221)",
+      "schwelle": "livraison confirmée (bon de livraison)",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:3263 (verwaltung.psaLieferungStornieren)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Bestellung als geliefert buchen",
+      "2": "proposer « PSA-Bestellung als geliefert buchen » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Bestellung als geliefert buchen » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Bestellung als geliefert buchen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Bestellung als geliefert buchen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.psaLieferungStornieren",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › PSA › Bestellungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2933)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:3263)",
+      "schwelle": "livraison cochée par erreur",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Lieferung stornieren",
+      "2": "proposer « PSA-Lieferung stornieren » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Lieferung stornieren » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Lieferung stornieren » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Lieferung stornieren »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.psaBestellungLoeschen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › PSA › Bestellungen (src/modules/verwaltung/components/VerwaltungBereich.jsx:2760)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:3299)",
+      "schwelle": "commande annulée",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:3361 (verwaltung.psaBestellungWiederherstellen)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Bestellung in den Papierkorb",
+      "2": "proposer « PSA-Bestellung in den Papierkorb » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Bestellung in den Papierkorb » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Bestellung in den Papierkorb » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Bestellung in den Papierkorb »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.psaBestellungWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › PSA › Papierkorb (src/modules/verwaltung/components/VerwaltungBereich.jsx:2985)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:3361)",
+      "schwelle": "annulation par erreur",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Bestellung wiederherstellen",
+      "2": "proposer « PSA-Bestellung wiederherstellen » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Bestellung wiederherstellen » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Bestellung wiederherstellen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Bestellung wiederherstellen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.psaArtikelLoeschen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › PSA & Kleidung (src/modules/verwaltung/components/VerwaltungBereich.jsx:2731)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:3125)",
+      "schwelle": "article retiré du catalogue, bestand 0",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:3149 (verwaltung.psaArtikelWiederherstellen)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Artikel in den Papierkorb",
+      "2": "proposer « PSA-Artikel in den Papierkorb » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Artikel in den Papierkorb » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Artikel in den Papierkorb » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Artikel in den Papierkorb »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.psaArtikelWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › PSA › Papierkorb (src/modules/verwaltung/components/VerwaltungBereich.jsx:2961)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:3149)",
+      "schwelle": "retrait par erreur",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Artikel wiederherstellen",
+      "2": "proposer « PSA-Artikel wiederherstellen » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Artikel wiederherstellen » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Artikel wiederherstellen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Artikel wiederherstellen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "res",
+   "ereignis": {
+    "art": "db",
+    "quoi": "state:verwaltung.psaArtikel.bestand sous mindest",
+    "ou": "src/modules/verwaltung/repository.js:3104"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "le radar à l'écran (VerwaltungBereich) calcule le sous-seuil mais n'émet rien : émettre un signal res au passage sous le seuil"
+   },
+   "endSignal": "src/modules/verwaltung/repository.js:3244 (stock + coût psa_kleidung écrits)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "weiter": [
+    "D4.verwaltung.psaAusgabe"
+   ],
+   "weiter_extern": [
+    "Statistik : le coût psa_kleidung entre dans la répartition"
+   ],
+   "trous": [
+    "Sous-seuil sans signal ni proposition de commande"
+   ],
+   "alt": [
+    "materialbestellung"
+   ]
+  },
+  {
+   "id": "D4.verwaltung.psaAusgabe",
+   "titre_de": "PSA an Mitarbeiter ausgeben",
+   "schritte": [
+    {
+     "geste": "verwaltung.psaAusgabeAnlegen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › PSA & Kleidung › PsaAusgabeErfassen (src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:118)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:49",
+      "schwelle": "article remis à un MA (stock suffisant)",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:75 (verwaltung.psaAusgabeStornieren)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Ausgabe an Mitarbeiter erfassen (mit Bestandsabbuchung)",
+      "2": "proposer « PSA-Ausgabe an Mitarbeiter erfassen (mit Bestandsabbuchung) » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Ausgabe an Mitarbeiter erfassen (mit Bestandsabbuchung) » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Ausgabe an Mitarbeiter erfassen (mit Bestandsabbuchung) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Ausgabe an Mitarbeiter erfassen (mit Bestandsabbuchung) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.psaAusgabeStornieren",
+     "profil": "verwaltung",
+     "ecran": "PsaAusgabeErfassen › ligne de remise (src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:164)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:75)",
+      "schwelle": "remise saisie par erreur, non signée",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Ausgabe stornieren (mit Bestandsrückbuchung)",
+      "2": "proposer « PSA-Ausgabe stornieren (mit Bestandsrückbuchung) » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Ausgabe stornieren (mit Bestandsrückbuchung) » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Ausgabe stornieren (mit Bestandsrückbuchung) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Ausgabe stornieren (mit Bestandsrückbuchung) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.psaBestandZurueckbuchen",
+     "profil": "verwaltung",
+     "ecran": "PsaAusgabeErfassen › remise stornée (src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157)",
+      "schwelle": "storno d'une remise qui avait décompté le stock",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : PSA-Bestand nach Storno zurückbuchen",
+      "2": "proposer « PSA-Bestand nach Storno zurückbuchen » pré-rempli, un clic l'accepte",
+      "3": "préparer « PSA-Bestand nach Storno zurückbuchen » et l'exécuter après un Ja",
+      "4": "exécuter « PSA-Bestand nach Storno zurückbuchen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « PSA-Bestand nach Storno zurückbuchen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "res",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "remise d'un article PSA saisie par la Verwaltung",
+    "ou": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:49"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "partir de l'embauche ou de l'usure déclarée pour proposer la remise"
+   },
+   "endSignal": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:107 (psa_ausgabe_anlegen)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "weiter": [
+    "D4.verwaltung.psaAusgabeUnterschrift"
+   ],
+   "trous": [],
+   "alt": [
+    "materialbestellung"
+   ]
+  },
+  {
+   "id": "D4.verwaltung.psaAusgabeUnterschrift",
+   "titre_de": "PSA-Erhalt unterschreiben",
+   "schritte": [
+    {
+     "geste": "verwaltung.psaAusgabeUnterschreiben",
+     "profil": "mitarbeiter",
+     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:47)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:189",
+      "schwelle": "remise ouverte au nom du MA connecté",
+      "sichtbar": "rappel J+7 (sql:262) tant que non signé",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "rappeler au MA la signature due (cron J+7 existant)",
+      "2": "proposer la signature à l'ouverture du profil",
+      "3": "signer après Ja explicite du MA (la signature reste un acte personnel)",
+      "4": "jamais seul : une signature ne se délègue pas — borne 3",
+      "5": "apprendre le meilleur moment du rappel"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:213 (psa_ausgabe_erinnern_ticken, hors niveau)",
+      "2": "Regler ohne Wirkung",
+      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 (clic du MA)",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "res",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "remise PSA créée au nom du MA",
+    "ou": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:107"
+   },
+   "erkennung": {
+    "heute": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:213",
+    "brancher": ""
+   },
+   "endSignal": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:171 (psa_ausgabe_unterschreiben)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "hérite de la remise ; rappel par cron quotidien",
+   "trous": [
+    "Signature terminée : aucun retour à la Verwaltung (pas de cloche « signé »)"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.verwaltung.kosten",
+   "titre_de": "Kostenpositionen erfassen und korrigieren",
+   "schritte": [
+    {
+     "geste": "verwaltung.kostenSpeichern",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Kosten (src/modules/verwaltung/components/VerwaltungBereich.jsx:2264)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:2874)",
+      "schwelle": "facture/justificatif reçu avec montant et catégorie",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Kostenposition erfassen/ändern",
+      "2": "proposer « Kostenposition erfassen/ändern » pré-rempli, un clic l'accepte",
+      "3": "préparer « Kostenposition erfassen/ändern » et l'exécuter après un Ja",
+      "4": "exécuter « Kostenposition erfassen/ändern » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Kostenposition erfassen/ändern »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.kostenLoeschen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Kosten (src/modules/verwaltung/components/VerwaltungBereich.jsx:2249)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:2938)",
+      "schwelle": "doublon d'une position (même montant, date, libellé)",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "src/modules/verwaltung/repository.js:2987 (verwaltung.kostenWiederherstellen)"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Kostenposition in den Papierkorb",
+      "2": "proposer « Kostenposition in den Papierkorb » pré-rempli, un clic l'accepte",
+      "3": "préparer « Kostenposition in den Papierkorb » et l'exécuter après un Ja",
+      "4": "exécuter « Kostenposition in den Papierkorb » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Kostenposition in den Papierkorb »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    },
+    {
+     "geste": "verwaltung.kostenWiederherstellen",
+     "profil": "verwaltung",
+     "ecran": "VerwaltungBereich › Kosten › Papierkorb (src/modules/verwaltung/components/VerwaltungBereich.jsx:2454)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "state:verwaltung lu par la porte (src/modules/verwaltung/repository.js:2987)",
+      "schwelle": "suppression par erreur",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Kostenposition wiederherstellen",
+      "2": "proposer « Kostenposition wiederherstellen » pré-rempli, un clic l'accepte",
+      "3": "préparer « Kostenposition wiederherstellen » et l'exécuter après un Ja",
+      "4": "exécuter « Kostenposition wiederherstellen » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Kostenposition wiederherstellen »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "geld",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "saisie d'une Kostenposition",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2224"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "brancher l'entrée Lexoffice/justificatifs pour proposer la position"
+   },
+   "endSignal": "src/modules/verwaltung/repository.js:2912 (sSet kostenPositionen)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre",
+   "weiter_extern": [
+    "Statistik : répartition des coûts (state:statistik.zuordnungen)"
+   ],
+   "trous": [],
+   "alt": []
+  },
+  {
+   "id": "D4.verwaltung.austritt",
+   "titre_de": "Austritt: Mitarbeiter entfernen und Kaskade",
+   "schritte": [
+    {
+     "geste": "verwaltung.mitarbeiterEntfernt",
+     "profil": "verwaltung",
+     "ecran": "StammdatenSchirm › Mitarbeiter entfernen (src/modules/stammdaten/StammdatenSchirm.jsx:528)",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "src/modules/stammdaten/StammdatenSchirm.jsx:528",
+      "schwelle": "date de sortie atteinte (contrat terminé)",
+      "sichtbar": "ligne Verlauf + cloche dispo:verwaltung, bouton de retour",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "signaler à la Verwaltung qu'il faudrait : Austritt: Mitarbeiter entfernen und alles Zugehörige archivieren (Kaskade)",
+      "2": "proposer « Austritt: Mitarbeiter entfernen und alles Zugehörige archivieren (Kaskade) » pré-rempli, un clic l'accepte",
+      "3": "préparer « Austritt: Mitarbeiter entfernen und alles Zugehörige archivieren (Kaskade) » et l'exécuter après un Ja",
+      "4": "exécuter « Austritt: Mitarbeiter entfernen und alles Zugehörige archivieren (Kaskade) » seul dans les bornes (mois ouvert, droit du rôle), avec un délai d'opposition de 24 h et la trace Verlauf",
+      "5": "apprendre des corrections humaines passées (Verlauf) le seuil de « Austritt: Mitarbeiter entfernen und alles Zugehörige archivieren (Kaskade) »"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung",
+      "2": "Regler ohne Wirkung",
+      "3": "Regler ohne Wirkung",
+      "4": "Regler ohne Wirkung",
+      "5": "Regler ohne Wirkung"
+     }
+    }
+   ],
+   "domaene": "verw",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "suppression de la fiche dans les Stammdaten (motif Austritt)",
+    "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:528"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "frist sur la date de sortie de la fiche"
+   },
+   "endSignal": "src/modules/verwaltung/repository.js:4073 (absichtSchliessen du journal de cascade)",
+   "regler": {
+    "wo": [
+     "src/lib/autopilot/autopilot.js:57 (autopilotDarf — aucun appel pour cet Ablauf)",
+     "src/modules/zwillingRegler/etape7/stand.js:95"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "un seul geste qui porte dix branches (cascade)",
+   "weiter_extern": [
+    "Lohn — à disséquer après décision de la Chefin : Austritt → papiers et dernier salaire",
+    "branches Fuhrpark, Fahrgemeinschaft, Unterkunft, Material (hors lot)"
+   ],
+   "trous": [
+    "Cascade interrompue jamais rejouée : verwaltungKaskadenWiederaufnehmen (repository.js:4092) sans appelant — brancher dans OfflineLeiste"
+   ],
+   "alt": [
+    "austritt",
+    "austritt_lohn"
+   ]
+  }
+ ],
  "techniques": [
   {
    "id": "verwaltung.neueFicheSperre",
@@ -3055,7 +4893,9 @@
   }
  ],
  "doutes": [
-  "dokumentRegelSetzen n'avertit pas l'Einsatzleitung des hommes nouvellement bloqués, seulement les hommes eux-mêmes"
+  "dokumentRegelSetzen n'avertit pas l'Einsatzleitung des hommes nouvellement bloqués, seulement les hommes eux-mêmes",
+  "Pas « automatisch » laissés aux niveaux 1-3 en « Regler ohne Wirkung » : ils tournent seuls quel que soit le niveau, donc le réglage n'a pas d'effet",
+  "Signature PSA bornée au niveau 3 : acte personnel du MA"
  ],
  "bugs": [
   {
@@ -3105,6 +4945,1930 @@
    "raison": "le miroir kosten_positionen n'est ni désactivé par kostenLoeschen ni par psaLieferungStornieren"
   }
  ],
- "regler_ohne_wirkung": [],
- "schutz": []
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/stammdaten/StammdatenSchirm.jsx:373 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/stammdaten/StammdatenSchirm.jsx:373 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/stammdaten/StammdatenSchirm.jsx:373 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/stammdaten/StammdatenSchirm.jsx:373 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/stammdaten/StammdatenSchirm.jsx:373 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/mitarbeiterAnlegen.js:91 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/mitarbeiterAnlegen.js:91 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/mitarbeiterAnlegen.js:91 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/mitarbeiterAnlegen.js:91 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/mitarbeiterAnlegen.js:91 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/stammdaten/StammdatenSchirm.jsx:1173 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/stammdaten/StammdatenSchirm.jsx:1173 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/stammdaten/StammdatenSchirm.jsx:1173 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/stammdaten/StammdatenSchirm.jsx:1173 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/stammdaten/StammdatenSchirm.jsx:1173 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3027 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3027 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3027 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3027 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3027 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 5,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/BefaehigungFelder.jsx:40 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/BefaehigungFelder.jsx:40 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/BefaehigungFelder.jsx:40 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/BefaehigungFelder.jsx:40 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/BefaehigungFelder.jsx:40 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 6,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:774 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 6,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:774 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 6,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:774 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 6,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:774 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 6,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:774 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 7,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1297 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 7,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1297 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 7,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1297 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 7,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1297 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.neueinstellung",
+   "schritt": 7,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1297 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:246 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:246 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:246 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:246 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:246 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:247 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:247 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:247 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:247 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:247 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:252 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:252 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:252 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:252 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/VerwaltungBereich.jsx:252 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:563 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:563 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:563 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:563 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:563 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 5,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:670 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:670 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:670 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:670 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:670 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 6,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:698 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 6,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:698 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 6,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:698 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 6,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:698 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 6,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:698 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 7,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:730 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 7,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:730 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 7,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:730 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 7,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:730 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 7,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:730 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 8,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:763 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 8,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:763 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 8,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:763 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 8,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:763 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 8,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:763 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 9,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3747 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 9,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3747 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 9,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3747 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 9,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3747 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.dokumentTypen",
+   "schritt": 9,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3747 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/legacy/App.jsx:3718 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/legacy/App.jsx:3718 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/legacy/App.jsx:3718 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/legacy/App.jsx:3718 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/legacy/App.jsx:3718 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1373 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1373 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1373 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:774 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:774 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:774 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:774 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:774 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1297 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1297 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1297 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1297 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1297 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 5,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1770 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1770 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1770 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1770 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1770 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 6,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:920 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 6,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:920 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 6,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:920 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 6,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:920 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 6,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:920 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 7,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1060 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 7,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1060 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 7,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1060 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 7,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1060 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 7,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1060 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 8,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:987 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 8,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:987 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 8,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:987 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 8,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:987 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.nachweisAblauf",
+   "schritt": 8,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:987 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1790 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1790 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1790 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1790 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1790 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1945 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1945 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1945 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1945 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1945 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1980 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1980 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1980 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1980 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.schulung",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1980 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2000 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2000 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2000 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2000 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2000 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2154 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2154 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2154 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2154 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2154 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2460 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2460 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2460 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2460 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2460 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2495 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2495 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2495 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2495 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2495 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 5,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 6,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2547 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 6,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2547 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 6,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2547 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 6,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2547 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 6,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2547 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 7,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/urlaubEinheitSchreiben.js:98 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 7,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/urlaubEinheitSchreiben.js:98 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 7,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/urlaubEinheitSchreiben.js:98 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 7,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/urlaubEinheitSchreiben.js:98 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubKonto",
+   "schritt": 7,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/urlaubEinheitSchreiben.js:98 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:91 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:105 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.urlaubAntragWirkung",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "entourer src/modules/abwesenheit/wirkung.js:192 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)"
+  },
+  {
+   "ablauf": "D4.verwaltung.einsatzFreigabe",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2345 derrière autopilotDarf('plan', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.einsatzFreigabe",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2345 derrière autopilotDarf('plan', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.einsatzFreigabe",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2345 derrière autopilotDarf('plan', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.einsatzFreigabe",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2345 derrière autopilotDarf('plan', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.einsatzFreigabe",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2345 derrière autopilotDarf('plan', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.einsatzFreigabe",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2421 derrière autopilotDarf('plan', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.einsatzFreigabe",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2421 derrière autopilotDarf('plan', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.einsatzFreigabe",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2421 derrière autopilotDarf('plan', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.einsatzFreigabe",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2421 derrière autopilotDarf('plan', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.einsatzFreigabe",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2421 derrière autopilotDarf('plan', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3069 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3069 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3069 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3069 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3069 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3180 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3180 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3180 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3180 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3180 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3221 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3221 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3221 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3221 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3221 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 4,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3263 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3263 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3263 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3263 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3263 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 5,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3299 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3299 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3299 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3299 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3299 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 6,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3361 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 6,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3361 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 6,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3361 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 6,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3361 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 6,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3361 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 7,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3125 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 7,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3125 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 7,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3125 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 7,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3125 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 7,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3125 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 8,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3149 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 8,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3149 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 8,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3149 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 8,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3149 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaBestand",
+   "schritt": 8,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3149 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3586 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3586 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3586 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3586 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:3586 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:75 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:75 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:75 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:75 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:75 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157 derrière autopilotDarf('res', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157 derrière autopilotDarf('res', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabe",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:157 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabeUnterschrift",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabeUnterschrift",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.psaAusgabeUnterschrift",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:47 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2874 derrière autopilotDarf('geld', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2874 derrière autopilotDarf('geld', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2874 derrière autopilotDarf('geld', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2874 derrière autopilotDarf('geld', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2874 derrière autopilotDarf('geld', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2938 derrière autopilotDarf('geld', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2938 derrière autopilotDarf('geld', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2938 derrière autopilotDarf('geld', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2938 derrière autopilotDarf('geld', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2938 derrière autopilotDarf('geld', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2987 derrière autopilotDarf('geld', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2987 derrière autopilotDarf('geld', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2987 derrière autopilotDarf('geld', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2987 derrière autopilotDarf('geld', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.kosten",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:2987 derrière autopilotDarf('geld', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.austritt",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1104 derrière autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.austritt",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1104 derrière autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.austritt",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1104 derrière autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.austritt",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1104 derrière autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  },
+  {
+   "ablauf": "D4.verwaltung.austritt",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "appeler la porte src/modules/verwaltung/repository.js:1104 derrière autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
+   "plafond": "lohn 1 / geld 3 hors clé / sinon 4",
+   "quoi": "zwilling_autonomie_grenze"
+  },
+  {
+   "ou": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "plafond": "verw ≥ 4 + clés autopilot:verw_1214 et zwilling:autopilot_1214",
+   "quoi": "seule exécution autonome du lot (dokumentAnfordern)"
+  },
+  {
+   "ou": "src/modules/verwaltung/repository.js:2880",
+   "plafond": "mois clos = refus",
+   "quoi": "monatsWache sur Kosten, PSA, Schulungen, Urlaub"
+  },
+  {
+   "ou": "src/modules/verwaltung/repository.js:281",
+   "plafond": "master/chefin/verwaltung",
+   "quoi": "rueckwegRolleWache pour tout retour de corbeille"
+  },
+  {
+   "ou": "src/modules/verwaltung/repository.js:3607",
+   "plafond": "droit d'écriture par verbe",
+   "quoi": "torWache(verwaltung)"
+  }
+ ]
 }

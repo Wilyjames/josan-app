@@ -840,6 +840,171 @@
      "dossierLinkGesperrt (clé smart:dossier_link_sicht, dossierSichtbar) et DossierGesperrt. Garde d'affichage."
     ]
    ]
+  },
+  "src/modules/smart/bandSieben.js": {
+   "lignes": 211,
+   "tranches": [
+    [
+     1,
+     64,
+     "En-tête lot sept dimensions ; interrupteur smart.band_sieben lu par bandSiebenAn l.42 sur la carte read_from (AUS = bande d'hier) ; textes BAND_SIEBEN_TEXT et ordre BAND_SIEBEN_REIHE figés, aucun nombre dans les clés."
+    ],
+    [
+     65,
+     107,
+     "Tables internes : chaînes closes (erledigt/abgebrochen), rang de gravité, DEFINITIONEN des cinq chaînes (Abwesenheit, Baustellenende, neuer Auftrag, Aufnahme, Audit-Probe), traegerVon et satz() qui fabrique UNE phrase par dimension avec anzahl/namen/aktion séparés du texte."
+    ],
+    [
+     108,
+     197,
+     "bandSiebenSaetze(profil, view, welt) : lit kompass, ketten (pas en attente offen/zu_genehmigen du profil porteur), auftraege, varianten, lektionen de la welt reçue ; rend au plus une phrase par dimension, triée par gravité ; fonction pure, aucune écriture ni appel repository."
+    ],
+    [
+     198,
+     211,
+     "bandSiebenMischen : ajoute les phrases sept-dimensions au beifahrer existant seulement si an, sans doublon de dimension ; pur, rend un nouvel objet, ne touche à aucun magasin."
+    ]
+   ]
+  },
+  "src/modules/smart/components/Herkunft.jsx": {
+   "lignes": 129,
+   "tranches": [
+    [
+     1,
+     39,
+     "En-tête lot I « Warum? » : la provenance d'un compte (règle, sources lues et muettes, Rechnung) lue de herkunftVon, jamais recalculée ; STAND_WORT, datumZeit et zahlText formatent sans inventer (absent = « — »)."
+    ],
+    [
+     40,
+     129,
+     "Composant Herkunft : bouton « Warum? » repliable, règle, sources avec stand gelesen/stumm, ligne de calcul ; HerkunftZeitleiste/erstes sous zwilling:warum_erstes_1213 ; bouton « Was wäre, wenn … » seulement si onSimulation est donné. Rendu pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/components/JosanBand.jsx": {
+   "lignes": 182,
+   "tranches": [
+    [
+     1,
+     53,
+     "En-tête bande « Josan denkt mit » : rendu seul de beifahrer.js, geste sans porte non rendu ; JosanMarke SVG ; JosanSatz exporté pour la Lage avec état Warum local ; correctif du 07.10 qui fait traverser onDossier jusqu'à la phrase."
+    ],
+    [
+     54,
+     103,
+     "Satz : dimension, texte tt, compte et noms à part ; boutons Warum, Erledigen (seulement si onGehZu et aktion.view), Später (si onSpaeter), Dossier öffnen l.95 (si onDossier) qui déclenche smart.dossierAnlegen chez l'hôte ; volet Warum avec BandWarumKette sous warum_erstes."
+    ],
+    [
+     104,
+     182,
+     "JosanBand : mode kompakt une ligne (plan MA) dépliable, « noch nicht gelesen » dit quand la file n'est pas lue, null sur l'écran Kompass ou s'il n'y a rien ; renvoi « Lage öffnen » si quelque chose attend ailleurs. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/components/KatalogSchirm.jsx": {
+   "lignes": 148,
+   "tranches": [
+    [
+     1,
+     52,
+     "En-tête écran « Was kann ich dich fragen? » : phrases venues de katalog.js seul, droits jugés par katalogFuer sur roles.js, l'interdit reste visible grisé avec ses porteurs ; profilWort et passt (recherche sans casse ni accent)."
+    ],
+    [
+     53,
+     148,
+     "KatalogSchirm : recherche, case « auch zeigen, was mein Profil nicht darf », domaines en <details> fermés (M13) ouverts par une recherche ; bouton phrase seulement si onFrage, « Öffnen » si zeigt.anker, « noch nicht lesbar » via katalogLesbar (Z1). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/components/VerbundenPanel.jsx": {
+   "lignes": 135,
+   "tranches": [
+    [
+     1,
+     57,
+     "En-tête volet « Verbunden » (lot E) : ne lit rien, montre verbundenFuer ; trois règles (non lu visible, vide ≠ non lu, pas de bouton sans onGehZu) ; clé de groupe vide/plein (AUDIT2 A2-outils-13) ; Zeile avec bouton Öffnen seulement si ziel.view."
+    ],
+    [
+     58,
+     135,
+     "Gruppe repliable (fermée si vide), motif « nicht gelesen » sorti du pli (correctif 07.10) ; VerbundenPanel : objet illisible dit en clair, compteur « x von y Gruppen gelesen ». Rendu pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/smart/components/LageMitarbeiter.jsx": {
+   "lignes": 320,
+   "tranches": [
+    [
+     1,
+     52,
+     "En-tête Lage du Mitarbeiter (lot B, r363.8, lage-real) : ne calcule rien, horizons/comptes de lageMitarbeiter.js ; imports maHeute (HeuteHeld, Aufgaben, Woche, FuerDich, NeuInTeam, MeinZwilling) et PushEinladung."
+    ],
+    [
+     53,
+     114,
+     "Horizont : stand nicht gelesen / leer / offen, Schichten, points Kompass (3 max), Nachweise qui expirent avec date ou « Datum unbekannt » ; kurzDatum et zeige() (défilement vers la Mappe), aucun écrit."
+    ],
+    [
+     115,
+     170,
+     "Begruessung, liste « à faire » : Schicht bestätigen (porte onPlan), autres Schichten de la semaine, documents à signer (ZU_ART.UNTERSCHREIBEN), Leistungsnachweis manquant, points Kompass, Nachweise à renouveler ; tous des renvois, la confirmation ou la signature se font ailleurs."
+    ],
+    [
+     171,
+     249,
+     "Rendu du héros : HeuteHeld ou HeuteFreiQuellen ou carte « Nächste Schicht », HeuteAufgabenQuellen, FuerDichPlatz, MeinZwillingPlatz, HeuteWoche (onSchicht), AllesZurSchicht, NeuInTeam ; repli sans q : semaine de 7 jours. Les gestes passent par les props de l'hôte."
+    ],
+    [
+     250,
+     320,
+     "LageMitarbeiter : PushEinladung toujours monté, « Deine Lage » repliée (horizons, dimensions avec onDimension), dimension sans source MA cachée (SIM5 T10), raisons du « nicht gemessen » en clair ; notes AUDIT2 en fin. Aucune écriture dans ce fichier."
+    ]
+   ]
+  },
+  "src/modules/smart/components/Lage.jsx": {
+   "lignes": 600,
+   "tranches": [
+    [
+     1,
+     69,
+     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut."
+    ],
+    [
+     70,
+     131,
+     "wasWaereWenn (smart.zwilling_woche) ; Dimension avec compte ou « nicht gemessen » et Herkunft ; RadarKarte : score, lacunes, chantiers les plus faibles, « noch keine Audit-Probe » — lecture du Radar écrit par smart.radarAblegen, aucun écrit."
+    ],
+    [
+     132,
+     203,
+     "EntwuerfeWartend (brouillons « Wartet auf dein Ja », le oui se donne dans l'assistant) ; RelaisKarte : questions adressées au profil et « Deine Fragen » avec réponse — la réponse s'écrit dans la cloche (smart.relaisBeantworten), pas ici ; Stat."
+    ],
+    [
+     204,
+     290,
+     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit."
+    ],
+    [
+     291,
+     357,
+     "MorgenAbend (smart.morgen_abend) : « Heute zuerst » la tâche la plus urgente et le soir fait/reste ; WarnZeile (hotfix 13.11) une ligne par nature d'alerte avec porte Öffnen ; SCHWERE_TON. Aucune écriture."
+    ],
+    [
+     358,
+     445,
+     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi."
+    ],
+    [
+     446,
+     512,
+     "Carte « Deine Aufgaben » groupée par règle, brouillons, règles muettes « Nicht gemessen », Kompass complet replié avec onVertagen (écriture portée par Kompass/hôte, hors lot) ; replis Ablauf-Kontrolle, Vorausblick, Ketten, Fristketten, Ziele, Relais, Radar (Öffnen sous radarOeffnenErlaubt)."
+    ],
+    [
+     513,
+     600,
+     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Josan (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -3414,6 +3579,681 @@
      }
     }
    ]
+  },
+  {
+   "id": "D4.smart.dossierFall",
+   "titre_de": "Dossier zu einer Entscheidung führen (Einsatzleitung)",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "« Dossier öffnen » sur une phrase de Josan (bande ou Lage)",
+    "ou": "src/modules/smart/components/JosanBand.jsx:96"
+   },
+   "erkennung": {
+    "heute": "src/legacy/App.jsx:4902 (anlegen au clic, sur une entscheidung déjà dans la file)",
+    "brancher": "ouvrir le dossier dès qu'une décision rouge entre dans la file (dossierAbgleichen voit déjà la file, dossierRepository.js:125)"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dossier_angelegt",
+     "ou": "src/modules/smart/dossierRepository.js:118",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "dossier_entschieden au besitzer",
+     "ou": "src/modules/smart/dossierRepository.js:195",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "dossier_weitergegeben",
+     "ou": "src/modules/smart/dossierRepository.js:267",
+     "soll": false
+    }
+   ],
+   "endSignal": "dossier erledigt (loesungBestaetigen src/modules/smart/dossierRepository.js:208 ou entscheiden src/modules/smart/dossierRepository.js:190), décision fermée dans koordination (src/modules/smart/dossierRepository.js:186)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "le report rouvre seul à l'échéance par dossierAbgleichen (aufschub_abgelaufen) ; la décision ferme l'entscheidung de koordination, sans niveau",
+   "schutz": [
+    {
+     "ou": "src/modules/smart/dossierRepository.js:297",
+     "plafond": "garde-fou 2",
+     "quoi": "torWache('dossier') : toute écriture refusée hors droit dossier (roles.js:1695)"
+    },
+    {
+     "ou": "src/modules/smart/dossierRepository.js:168",
+     "plafond": "garde-fou 1",
+     "quoi": "retour arrière du dossier si la porte koordination refuse le report"
+    }
+   ],
+   "trous": [
+    "Le QM n'a pas le droit dossier (src/lib/roles.js:1695) alors que les écarts NK passent par lui : un dossier de qualité ne peut pas être tenu par son responsable."
+   ],
+   "alt": [
+    "fall_dossier"
+   ],
+   "schritte": [
+    {
+     "geste": "smart.dossierAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "Lage / bande Josan › Dossier öffnen",
+     "teile": [
+      [
+       "smart.dossierWeitergeben",
+       "smart.dossierKetteVermerken"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "entscheidung de la file (beifahrer) et dossiers existants state:dossiers (src/modules/smart/dossierRepository.js:108)",
+      "schwelle": "une décision rouge sans dossier ouvert",
+      "sichtbar": "Verlauf dossier_angelegt (dossierRepository.js:118) et pile « Offen » de la Lage (Lage.jsx:547)",
+      "zurueck": "fehlt (un dossier ne se supprime pas ; il se clôt)"
+     },
+     "stufen": {
+      "1": "signaler la décision qui mérite un dossier",
+      "2": "proposer le dossier prérempli (événement, conséquences, chaîne)",
+      "3": "ouvrir le dossier après « Ja »",
+      "4": "ouvrir seul le dossier d'une décision rouge, avec cloche, opposition par clôture motivée",
+      "5": "apprendre quelles règles finissent en dossier"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "smart.dossierAufschieben",
+     "profil": "einsatzleiter",
+     "ecran": "DossierSchirm › Aufschieben",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "frist et besitzer de l'entscheidung (koordinationRepository via dossierRepository.js:166)",
+      "schwelle": "report motivé avec date ; le jumeau peut proposer la date du prochain plan",
+      "sichtbar": "Verlauf dossier_aufgeschoben + pile « Aufgeschoben » (Lage.jsx:546)",
+      "zurueck": "wiederOeffnen (dossierRepository.js:233) annule le report"
+     },
+     "stufen": {
+      "1": "rappeler l'échéance du dossier",
+      "2": "proposer un report jusqu'au prochain fait attendu",
+      "3": "reporter après « Ja »",
+      "4": "aucun : un report reste une décision motivée",
+      "5": "apprendre les reports qui se résolvent seuls"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "smart.dossierEntscheiden",
+     "profil": "einsatzleiter",
+     "ecran": "DossierSchirm › Entscheiden",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "conséquences module par module du dossier et état de la file",
+      "schwelle": "décision humaine ; le jumeau propose l'option qui ferme le plus de conséquences",
+      "sichtbar": "cloche dossier_entschieden au responsable (dossierRepository.js:195)",
+      "zurueck": "wiederOeffnen (dossierRepository.js:231) rouvre la décision"
+     },
+     "stufen": {
+      "1": "montrer les options et leurs conséquences",
+      "2": "proposer une option",
+      "3": "exécuter l'option après « Ja »",
+      "4": "aucun : décider reste humain",
+      "5": "apprendre les options retenues par type de dossier"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "smart.dossierLoesungBestaetigen",
+     "profil": "einsatzleiter",
+     "ecran": "DossierSchirm › Lösung bestätigen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "constat loesung_festgestellt écrit par dossierAbgleichen (dossierRepository.js:139)",
+      "schwelle": "le fait d'origine a disparu de la file",
+      "sichtbar": "cloche « Dossier erledigt » (dossierRepository.js:212)",
+      "zurueck": "wiederOeffnen (dossierRepository.js:252)"
+     },
+     "stufen": {
+      "1": "signaler « zu bestätigen » (Lage.jsx:552)",
+      "2": "proposer la clôture",
+      "3": "clore après « Ja »",
+      "4": "clore seul quand le fait est absent depuis 1 jour ouvré, cloche, opposition par Wieder öffnen",
+      "5": "apprendre quand une solution constatée tient"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/smart/components/Lage.jsx:552 (chip « zu bestätigen », sans niveau)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    },
+    {
+     "geste": "smart.dossierWiederOeffnen",
+     "profil": "einsatzleiter",
+     "ecran": "DossierSchirm › Wieder öffnen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "constat fakt_wieder_da (dossierAbgleichen) et clôture précédente",
+      "schwelle": "le fait revient après clôture",
+      "sichtbar": "cloche à celui qui avait clos (dossierRepository.js:245)",
+      "zurueck": "une nouvelle décision referme"
+     },
+     "stufen": {
+      "1": "signaler que le fait est revenu",
+      "2": "proposer la réouverture",
+      "3": "rouvrir après « Ja »",
+      "4": "rouvrir seul quand le fait revient, cloche à l'auteur de la clôture",
+      "5": "apprendre les clôtures fragiles"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.smart.dossierAbgleich",
+   "titre_de": "Dossiers mit der Warteschlange abgleichen",
+   "ereignis": {
+    "art": "db",
+    "quoi": "la file des décisions change (menueWelt)",
+    "ou": "src/legacy/App.jsx:4908"
+   },
+   "erkennung": {
+    "heute": "src/legacy/App.jsx:4915 (effet de la coque à chaque changement de la file)",
+    "brancher": "même constat côté serveur pour les dossiers des absents (aujourd'hui seulement quand quelqu'un a l'app ouverte)"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "dossier_loesung_festgestellt / fakt_wieder_da / aufschub_abgelaufen",
+     "ou": "src/modules/smart/dossierRepository.js:139",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "report expiré ou solution constatée → responsable",
+     "ou": "src/modules/smart/dossierRepository.js:141",
+     "soll": true
+    }
+   ],
+   "endSignal": "constats écrits dans state:dossiers (src/modules/smart/dossierRepository.js:132)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "la solution constatée attend smart.dossierLoesungBestaetigen (D4.smart.dossierFall), sans cloche",
+   "schutz": [
+    {
+     "ou": "src/modules/smart/dossierRepository.js:297",
+     "plafond": "garde-fou 2",
+     "quoi": "torWache('dossier') en mode still : sauté sans droit"
+    }
+   ],
+   "trous": [
+    "Aucune cloche quand un report expire ou qu'une solution est constatée (dossierRepository.js:141) : le responsable ne l'apprend qu'en ouvrant la Lage."
+   ],
+   "weiter": [
+    "D4.smart.dossierFall"
+   ],
+   "alt": [
+    "fall_dossier"
+   ],
+   "schritte": [
+    {
+     "geste": "smart.dossierAbgleichen",
+     "profil": "einsatzleiter",
+     "ecran": "Coque (effet)",
+     "auto": "automatisch",
+     "auto_beleg": "src/legacy/App.jsx:4915",
+     "stufen": {
+      "1": "constater et tracer (fait aujourd'hui)",
+      "2": "constater et proposer la clôture",
+      "3": "constater et clore après « Ja »",
+      "4": "clore seul la solution constatée, cloche",
+      "5": "apprendre les constats sûrs"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:4915 (automatique, sans niveau)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.smart.bilanzWochenbild",
+   "titre_de": "Wochenbild der Josan-Bilanz festhalten",
+   "ereignis": {
+    "art": "zeit",
+    "quoi": "ouverture de la Lage dans une nouvelle semaine",
+    "ou": "src/legacy/App.jsx:4609"
+   },
+   "erkennung": {
+    "heute": "src/legacy/App.jsx:4616 (effet à l'ouverture, une image par semaine)",
+    "brancher": "image de fin de semaine côté serveur (aujourd'hui rien si personne n'ouvre la Lage)"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "bilanz_momentaufnahme_angelegt",
+     "ou": "src/modules/smart/bilanzRepository.js:58",
+     "soll": false
+    }
+   ],
+   "endSignal": "state:smart-bilanz wochen[] (src/modules/smart/bilanzRepository.js:57)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "aucune suite : l'image est lue par la carte « Was hat Josan verhindert? »",
+   "schutz": [
+    {
+     "ou": "src/modules/smart/bilanzRepository.js:36",
+     "plafond": "garde-fou 2",
+     "quoi": "sonder.josan_bilanz requis pour écrire"
+    }
+   ],
+   "trous": [
+    "Une semaine sans ouverture de la Lage n'a pas d'image : la bilan a des trous silencieux."
+   ],
+   "alt": [],
+   "schritte": [
+    {
+     "geste": "smart.bilanzWochenbild",
+     "profil": "chefin",
+     "ecran": "Lage › Bilanz",
+     "auto": "automatisch",
+     "auto_beleg": "src/legacy/App.jsx:4616",
+     "stufen": {
+      "1": "prendre l'image à l'ouverture (fait)",
+      "2": "prendre l'image et la commenter",
+      "3": "prendre l'image en fin de semaine sans ouverture",
+      "4": "idem, envoyée à la Chefin",
+      "5": "apprendre les semaines à commenter"
+     },
+     "ausfuehrung": {
+      "1": "src/legacy/App.jsx:4616 (automatique, sans niveau)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.smart.kiSchalter",
+   "titre_de": "KI-Modell für Josan ein- oder ausschalten (Chefin)",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "interrupteur KI dans l'assistant",
+    "ou": "src/modules/smart/components/KiSchalter.jsx:31"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "rien à détecter : décision de gouvernance de la Chefin"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "smart.ki_schalter",
+     "ou": "src/modules/smart/kiSchalter.js:51",
+     "soll": false
+    }
+   ],
+   "endSignal": "app_config.read_from[smart.kein_modell] écrit par smart_ki_setzen (src/modules/smart/kiSchalter.js:51)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "aucune suite : l'assistant lit l'interrupteur au prochain appel",
+   "schutz": [
+    {
+     "ou": "src/lib/rechteKatalog.js:119",
+     "plafond": "garde-fou 3",
+     "quoi": "sonder.josan_ki réservé master/chefin, vérifié aussi côté serveur"
+    }
+   ],
+   "trous": [
+    "Aucune cloche aux autres profils quand le modèle est coupé : l'assistant change de comportement sans prévenir."
+   ],
+   "alt": [],
+   "schritte": [
+    {
+     "geste": "smart.kiSetzen",
+     "profil": "chefin",
+     "ecran": "AssistentFrage › KI-Schalter",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Chefin",
+      "daten": "état actuel de smart.kein_modell (src/modules/smart/kiSchalter.js:42)",
+      "schwelle": "aucun seuil : acte de gouvernance humain",
+      "sichtbar": "event_log smart.ki_schalter",
+      "zurueck": "remettre l'interrupteur"
+     },
+     "stufen": {
+      "1": "montrer l'état du modèle",
+      "2": "aucun",
+      "3": "aucun",
+      "4": "aucun : gouvernance non déléguée",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.smart.relaisFrage",
+   "titre_de": "Frage an ein anderes Profil weitergeben (Staffelstab)",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:638"
+   },
+   "erkennung": {
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:638 (écrit avec l'envoi de la cloche)",
+    "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "question au profil cible",
+     "ou": "src/modules/smart/relaisRepository.js:42",
+     "soll": false
+    }
+   ],
+   "endSignal": "ligne smart_relais (src/modules/smart/relaisRepository.js:42), visible « Wartet auf dich » (Lage.jsx:165)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "la réponse attend le profil cible (D4.smart.relaisAntwort)",
+   "schutz": [
+    {
+     "ou": "src/modules/smart/relaisRepository.js:28",
+     "plafond": "garde-fou 2",
+     "quoi": "porte du relais sous smart.staffelstab_lage"
+    }
+   ],
+   "trous": [],
+   "weiter": [
+    "D4.smart.relaisAntwort"
+   ],
+   "alt": [],
+   "schritte": [
+    {
+     "geste": "smart.relaisStellen",
+     "profil": "einsatzleiter",
+     "ecran": "AssistentFrage › Relais",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:638",
+     "stufen": {
+      "1": "écrire le relais avec la cloche (fait)",
+      "2": "proposer le profil cible",
+      "3": "relayer après « Ja »",
+      "4": "relayer seul une question hors droit",
+      "5": "apprendre qui répond à quoi"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:638 (automatique avec l'envoi)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.smart.relaisAntwort",
+   "titre_de": "Weitergegebene Frage beantworten",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche de relais reçue",
+    "ou": "src/modules/notifications/components/NotificationBell.jsx:226"
+   },
+   "erkennung": {
+    "heute": "src/modules/smart/components/Lage.jsx:171 (« Wartet auf dich », lecture)",
+    "brancher": "rappel quand une question attend depuis plus d'un jour ouvré"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "réponse au demandeur",
+     "ou": "src/modules/smart/relaisRepository.js:50",
+     "soll": true
+    }
+   ],
+   "endSignal": "antwort écrite (src/modules/smart/relaisRepository.js:50), visible « Deine Fragen » (Lage.jsx:183)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "aucune suite : le demandeur lit la réponse dans sa Lage",
+   "schutz": [
+    {
+     "ou": "src/modules/smart/relaisRepository.js:28",
+     "plafond": "garde-fou 2",
+     "quoi": "seul le profil cible répond (contrôle serveur)"
+    }
+   ],
+   "trous": [
+    "Aucun rappel ni échéance pour une question non répondue ; aucune cloche de retour au demandeur."
+   ],
+   "alt": [],
+   "schritte": [
+    {
+     "geste": "smart.relaisBeantworten",
+     "profil": "teamleiter",
+     "ecran": "NotificationBell › Antworten",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "question relayée et données que le profil cible peut lire",
+      "schwelle": "proposer une réponse tirée des faits lisibles",
+      "sichtbar": "réponse visible « Deine Fragen » (Lage.jsx:183)",
+      "zurueck": "fehlt (une réponse ne se corrige pas)"
+     },
+     "stufen": {
+      "1": "rappeler la question en attente",
+      "2": "proposer une réponse",
+      "3": "envoyer la réponse après « Ja »",
+      "4": "aucun : répondre au nom d'un profil reste humain",
+      "5": "apprendre les réponses types"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.smart.radarAblage",
+   "titre_de": "Audit-Probe einer Baustelle im Radar ablegen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "ouverture de l'Akte d'un chantier (probe calculée)",
+    "ou": "src/modules/projekte/components/AkteAnsicht.jsx:262"
+   },
+   "erkennung": {
+    "heute": "src/modules/projekte/components/AkteAnsicht.jsx:262 (dépôt à l'affichage)",
+    "brancher": "calcul nocturne des probes de tous les chantiers actifs (aujourd'hui seulement les Akten ouvertes)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "lacune nouvelle → QM",
+     "ou": "src/modules/smart/radarRepository.js:54",
+     "soll": true
+    }
+   ],
+   "endSignal": "dernière probe par chantier (src/modules/smart/radarRepository.js:54), lue par RadarKarte (Lage.jsx:106)",
+   "domaene": "terrain",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "aucune suite : une lacune ne lance ni NK ni Audit-Mappe",
+   "schutz": [
+    {
+     "ou": "src/modules/smart/radarRepository.js:28",
+     "plafond": "garde-fou 2",
+     "quoi": "sonder.smart_radar requis"
+    }
+   ],
+   "trous": [
+    "Un chantier jamais ouvert n'a pas de probe : le score du Radar ignore les chantiers les moins suivis."
+   ],
+   "weiter": [
+    "D4.audit.auditMappeVorbereiten"
+   ],
+   "alt": [
+    "audit_probe"
+   ],
+   "schritte": [
+    {
+     "geste": "smart.radarAblegen",
+     "profil": "qm",
+     "ecran": "AkteAnsicht › Audit-Probe",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/projekte/components/AkteAnsicht.jsx:262",
+     "stufen": {
+      "1": "déposer la probe à l'affichage (fait)",
+      "2": "signaler la lacune au QM",
+      "3": "proposer un écart NK depuis la lacune",
+      "4": "ouvrir seul l'écart NK, opposition 1 jour",
+      "5": "apprendre les lacunes récurrentes"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/projekte/components/AkteAnsicht.jsx:262 (automatique, sans niveau)",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.smart.woerterbuch",
+   "titre_de": "Wörterbuch-Vorschlag annehmen oder ablehnen",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "écran Wörterbuch de l'assistant",
+    "ou": "src/modules/smart/components/WoerterbuchSchirm.jsx:64"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "brancher vorschlagen (src/modules/smart/woerterbuchRepository.js:88) sur les questions non comprises de l'assistant"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "woerterbuch_entschieden",
+     "ou": "src/modules/smart/woerterbuchRepository.js:108",
+     "soll": false
+    }
+   ],
+   "endSignal": "stand angenommen/abgelehnt dans state:woerterbuch (src/modules/smart/woerterbuchRepository.js:104)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "aucune : sans vorschlagen appelé, la liste reste vide",
+   "schutz": [
+    {
+     "ou": "src/modules/smart/woerterbuchRepository.js:56",
+     "plafond": "garde-fou 2",
+     "quoi": "istAdmin requis"
+    }
+   ],
+   "trous": [
+    "vorschlagen n'a aucun appelant dans l'app : l'écran du Wörterbuch n'a jamais rien à décider."
+   ],
+   "alt": [],
+   "schritte": [
+    {
+     "geste": "smart.woerterbuchAnnehmen",
+     "profil": "master",
+     "ecran": "WoerterbuchSchirm › Annehmen",
+     "teile": [
+      [
+       "smart.woerterbuchAblehnen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "propositions state:woerterbuch et fréquence de la tournure",
+      "schwelle": "une tournure vue souvent et comprise par la même phrase du catalogue",
+      "sichtbar": "cloche woerterbuch_entschieden (woerterbuchRepository.js:108)",
+      "zurueck": "ablehnen (woerterbuchRepository.js:125)"
+     },
+     "stufen": {
+      "1": "signaler une proposition",
+      "2": "proposer annehmen/ablehnen",
+      "3": "décider après « Ja »",
+      "4": "accepter seul une tournure fréquente et sans ambiguïté",
+      "5": "apprendre le vocabulaire de la maison"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
+      "5": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code"
+     }
+    }
+   ]
   }
  ],
  "techniques": [
@@ -4168,6 +5008,391 @@
    "stufe": 5,
    "fall": "nicht gelesen",
    "brancher": "lire autopilotDarf('verw', n) dans le parcours (AuditParcours.jsx:188) et dans un cron d'échéance d'audit"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 3,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 3,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 4,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 4,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 4,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 4,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 5,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 5,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 5,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 5,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierFall",
+   "schritt": 5,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierAbgleich",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierAbgleich",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierAbgleich",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.dossierAbgleich",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.bilanzWochenbild",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.bilanzWochenbild",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.bilanzWochenbild",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.bilanzWochenbild",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.kiSchalter",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.kiSchalter",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.kiSchalter",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.kiSchalter",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.kiSchalter",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.relaisFrage",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.relaisFrage",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.relaisFrage",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.relaisFrage",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.relaisAntwort",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.relaisAntwort",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.relaisAntwort",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.relaisAntwort",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.relaisAntwort",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.radarAblage",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.radarAblage",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.radarAblage",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.radarAblage",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.woerterbuch",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.woerterbuch",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.woerterbuch",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.woerterbuch",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
+  },
+  {
+   "ablauf": "D4.smart.woerterbuch",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "importer autopilotDarf(domaine, n) (src/lib/autopilot/autopilot.js:58) dans la porte du dépôt smart concerné et brancher zwilling_autonomie_* pour la ligne du catalogue"
   }
  ],
  "schutz": [

@@ -545,6 +545,136 @@
      "abzugKappung (plafond de la coupe au disponible du mois, reste reporté), liegengebliebene (demandes ouvertes depuis ≥ 3 jours, avec wartetAuf : Mitarbeiter / Kollege / Einsatzleitung / Lohn / Entscheider) et c3oxPaieTag (jour de Berlin). Pur. liegengebliebene est une DÉTECTION d'oubli qui ne produit qu'une puce à l'écran : aucune cloche, aucune relance."
     ]
    ]
+  },
+  "src/modules/arbeitsunfall/repository.js": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     44,
+     "Porte client : helper rpc (l.19-30, supabase.rpc, panne réseau → erreur ohneNetz), sitzungUid (uid de session lu hors réseau, clé de la file), neueUnfallId. Aucune écriture propre."
+    ],
+    [
+     45,
+     87,
+     "arbeitsunfallRepository : melden (l.47) → RPC arbeitsunfall_melden puis cloches unfallGlocken (l.53, best-effort) et Verlauf unfallSpur (l.55) ; meldenOderWarten (l.60) : sans réseau, met la déclaration en file locale ; nachholen (l.70) rejoue la file ; wartende/verwerfen (file locale) ; eigene (lecture) ; krankVerknuepfen (l.76 → RPC arbeitsunfall_krank_verknuepfen, ÉCRIT, absent du grep) ; verbandbuch (lecture) ; bearbeiten (l.80 → RPC verbandbuch_bearbeiten, ÉCRIT, absent du grep). Au chargement : rejeu de la file à l'événement online (l.85) et 5 s après (l.86)."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/warteschlange.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "File hors ligne de la déclaration dans localStorage, clé josan:arbeitsunfall:warten:<uid> : minimal (champs de la RPC seulement, jamais le binaire), wartende (lecture), schreiben (l.33, setItem/removeItem), einreihen (l.41), entfernen (l.43), nachholen (rejoue, efface ce qui est pris, marque fehler l.53 sur refus serveur, s'arrête sans réseau). Brouillon local : technique."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/logic.js": {
+   "lignes": 131,
+   "tranches": [
+    [
+     1,
+     50,
+     "Pur : wannText (heure de Berlin), clé ma:arbeitsunfall, textes (hors ligne, envoyé, AU-Hinweis), unfallFehler (mêmes refus que le serveur : date, futur, Baustelle, Hergang, Körperteil, Erste Hilfe, AU), jetztLokal."
+    ],
+    [
+     51,
+     131,
+     "Pur : unfallGlocken — cloche « Arbeitsunfall gemeldet » à dispo:verwaltung (vue medizinisch, l.66) et dispo:einsatzleiter (vue plan, l.68), sans rien de médical ; sous zwilling:q5_t7_1213 aussi dispo:qm (l.84) et dispo:fuhrpark (l.86) ; unfallSpur (Verlauf idempotent par id) ; VERBANDBUCH_KOPF, verbandbuchZeilen ; clé arbeitsunfall:bearbeitung_1130 et unfallStand (offen / bg_offen / erledigt). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx": {
+   "lignes": 128,
+   "tranches": [
+    [
+     1,
+     71,
+     "Feuille du MA : à l'ouverture rejoue la file (l.45) puis lit la file (l.44) ; senden (l.48) : unfallFehler, photo sous arbeitsunfall:foto (unfallFotoAblegen → magasin de fichiers), puis arbeitsunfallRepository.meldenOderWarten (l.64) ; toast envoyé / en attente / photo plus tard. Verrou laeuft, id du brouillon stable (idempotence serveur)."
+    ],
+    [
+     72,
+     128,
+     "Rendu : avertissement 112, liste des déclarations en attente avec « Verwerfen » (l.96, frage puis arbeitsunfallRepository.verwerfen → file locale), champs date/Baustelle/Hergang/Körperteil/Zeuge, Ja/Nein Erste Hilfe et AU, photo (clé), bouton « Unfall melden » (l.121) ; écran final avec AU-Hinweis (renvoie à la Krankmeldung)."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/components/Verbandbuch.jsx": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     48,
+     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130."
+    ],
+    [
+     49,
+     75,
+     "StandZelle : « Als bearbeitet markieren » (l.59), « BG-Unfallanzeige erstattet » avec date (l.62), « Keine BG-Anzeige nötig » (l.63), et « doch erstattet » après nicht_noetig (l.70) — tous par geste(r, bg)."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Case « Arbeitsunfall » de la Krankmeldung : coche, présélectionne la première déclaration (l.21) et laisse choisir ; aucune écriture ici (le lien part de MaC2Antrag.jsx:90 via krankVerknuepfen)."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/bgFrist1213.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Pur : bgFristListe — chaque déclaration AU sans décision BG, non archivée → fait « Arbeitsunfall vom … » avec échéance jour+3 et überfällig ; lu par src/hooks/useC2Quellen.js:130 sous business:bg_unfallanzeige_frist_1213. Aucune écriture ; jumeau serveur n3_bg_frist_ticken."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/foto.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "unfallFotoAblegen : dépose la photo préparée dans le magasin de fichiers (anhangOderOhneNetz, l.26 — écriture de fichier, absente du grep) et rend { fotoDatei, fotoSpaeter } ; sans réseau, pas de photo."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/fotoSchalter.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Lecteur de la clé arbeitsunfall:foto (AUS par défaut) et forçage de banc. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/nkAuto.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "nkAusUnfall (pur : AU ou BG erstattet → saisie de Nichtkonformität « ereignis » sur la Baustelle, sans rien de médical) et nkNachBearbeitung (l.41) : sous arbeitsunfall:nk_auto_1130, ÉCRIT via nichtkonformitaetenRepository.erfassen (l.47, absent du grep) ; ne lève jamais."
+    ]
+   ]
+  },
+  "src/modules/arbeitsunfall/verbandbuchPdf.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Compose le PDF paysage du Verbandbuch (lib/export) et le télécharge ; aucune écriture en base."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1427,6 +1557,182 @@
     }
    ],
    "doutes": "Verrou des mois clos (abschlussRepository) des deux côtés."
+  },
+  {
+   "id": "arbeitsunfall.unfallMelden",
+   "titre_de": "Arbeitsunfall melden",
+   "appels": [
+    "src/modules/arbeitsunfall/repository.js:48",
+    "src/modules/arbeitsunfall/repository.js:22",
+    "src/modules/arbeitsunfall/repository.js:61",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:64",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:121",
+    "src/modules/arbeitsunfall/foto.js:26"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "arbeitsunfall_melden (table arbeitsunfaelle)"
+    },
+    {
+     "art": "storage",
+     "cible": "photo (magasin de fichiers, sous arbeitsunfall:foto)"
+    }
+   ],
+   "ecran": "MA-App › Problem melden › Arbeitsunfall (src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx:31)",
+   "bouton": "Unfall melden",
+   "declencheur": "clic",
+   "suivants": [
+    "arbeitsunfall.krankVerknuepfen",
+    "arbeitsunfall.verbandbuchBearbeiten"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:129 (arbeitsunfall_ich : seul le Mitarbeiter lui-même, compte MA actif lié à sa fiche ; clé ma:arbeitsunfall l.126)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "quoi": "arbeitsunfall → dispo:verwaltung (logic.js:66) et dispo:einsatzleiter (logic.js:68) ; + qm/fuhrpark sous zwilling:q5_t7_1213",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/arbeitsunfall/repository.js:55",
+     "quoi": "arbeitsunfall_gemeldet",
+     "devrait": false
+    }
+   ],
+   "doutes": "Cloches émises par le client (best-effort) : une déclaration rejouée par la file les ré-émet (ids stables, donc upsert)."
+  },
+  {
+   "id": "arbeitsunfall.unfallNachholen",
+   "titre_de": "Wartende Unfallmeldungen nachsenden",
+   "appels": [
+    "src/modules/arbeitsunfall/repository.js:70",
+    "src/modules/arbeitsunfall/repository.js:85",
+    "src/modules/arbeitsunfall/repository.js:86",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:45"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "arbeitsunfall_melden (rejeu de la file)"
+    }
+   ],
+   "ecran": "aucun (événement online, ouverture de la feuille)",
+   "bouton": null,
+   "declencheur": "événement:retour du réseau (online) / 5 s après chargement / ouverture de la feuille",
+   "suivants": [
+    "arbeitsunfall.verbandbuchBearbeiten"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:162 (rejeu : même profil que la déclaration d'origine)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "quoi": "mêmes cloches que la déclaration",
+     "devrait": false
+    }
+   ],
+   "doutes": "Tourne seul dans le navigateur du MA ; rien côté serveur."
+  },
+  {
+   "id": "arbeitsunfall.krankVerknuepfen",
+   "titre_de": "Krankmeldung mit Unfallmeldung verknüpfen",
+   "appels": [
+    "src/modules/arbeitsunfall/repository.js:76",
+    "src/modules/ma-einreichen/MaC2Antrag.jsx:90"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "arbeitsunfall_krank_verknuepfen (arbeitsunfaelle.krank_antrag_id)"
+    }
+   ],
+   "ecran": "MA-App › Krankmeldung › case Arbeitsunfall (src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx:18)",
+   "bouton": "Krankmeldung senden",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:198 (update limité à SA déclaration ; 42501 sinon l.201)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "Le lien vit dans le Verbandbuch, pas sur la Krankmeldung (state:antraege)."
+  },
+  {
+   "id": "arbeitsunfall.verbandbuchBearbeiten",
+   "titre_de": "Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige)",
+   "appels": [
+    "src/modules/arbeitsunfall/repository.js:80",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:59",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:62",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:63",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:70"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "verbandbuch_bearbeiten (arbeitsunfaelle.bearbeitet_am, bg_anzeige, bg_anzeige_am)"
+    }
+   ],
+   "ecran": "Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2826)",
+   "bouton": "Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig",
+   "declencheur": "clic",
+   "suivants": [
+    "arbeitsunfall.nkErfassen"
+   ],
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261130160200_arbeitsunfall_bearbeitung.sql:93 (hat_recht_fuer lesen.verbandbuch : Verwaltung, Lohn, GF, Administrator ; clé arbeitsunfall:bearbeitung_1130 l.91)",
+   "peutAussi": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "supabase/migrations/20261213200200_n3_bg_frist.sql:65",
+     "quoi": "arbeitsunfall_bg_frist retirée au prochain passage quand la décision BG est posée",
+     "devrait": false
+    }
+   ],
+   "doutes": "La BG-Unfallanzeige elle-même se fait hors de l'app ; l'app n'en garde que la date."
+  },
+  {
+   "id": "arbeitsunfall.nkErfassen",
+   "titre_de": "Nichtkonformität aus Arbeitsunfall eröffnen",
+   "appels": [
+    "src/modules/arbeitsunfall/nkAuto.js:47",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:17"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "nichtkonformitaetenRepository.erfassen (registre des NK)"
+    }
+   ],
+   "ecran": "aucun (suite automatique du geste Verbandbuch)",
+   "bouton": null,
+   "declencheur": "geste:arbeitsunfall.verbandbuchBearbeiten",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261130160200_arbeitsunfall_bearbeitung.sql:93 (hérite du geste qui le déclenche ; clé arbeitsunfall:nk_auto_1130, src/modules/arbeitsunfall/nkAuto.js:21)",
+   "peutAussi": [
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/arbeitsunfall/nkAuto.js:47",
+     "quoi": "aucune cloche à la QM quand le dossier s'ouvre",
+     "devrait": true
+    }
+   ],
+   "doutes": "Un seul dossier par accident (refus schon_erfasst du registre)."
   }
  ],
  "ablaeufe": [
@@ -2412,6 +2718,215 @@
      }
     }
    ]
+  },
+  {
+   "id": "D4.arbeitsunfall.melden",
+   "titre_de": "Arbeitsunfall melden",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le MA ouvre Problem melden › Arbeitsunfall",
+    "ou": "src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx:31"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune détection : une Krankmeldung cochée « Arbeitsunfall » sans déclaration (KrankUnfallFeld, liste vide) devrait rappeler au MA de déclarer"
+   },
+   "domaene": "verw",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "propre : le Verbandbuch démarre sur la cloche arbeitsunfall, sans niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "arbeitsunfall (verwaltung, einsatzleiter)",
+     "ou": "src/modules/arbeitsunfall/repository.js:53",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "arbeitsunfall_gemeldet",
+     "ou": "src/modules/arbeitsunfall/repository.js:55",
+     "soll": false
+    }
+   ],
+   "endSignal": "ligne arbeitsunfaelle insérée (supabase/migrations/20261113432240_t01_arbeitsunfall_verbandbuch.sql:174)",
+   "schutz": [],
+   "alt": [
+    "arbeitsunfall"
+   ],
+   "trous": [
+    "La cloche à l'Einsatzleitung (« bitte Einsatz prüfen », logic.js:68) ne mène à aucun geste de remplacement : brancher le Planungsassistent sur la Schicht suivante du MA quand arbeitsunfaehig = ja"
+   ],
+   "weiter": [
+    "D4.arbeitsunfall.verbandbuch"
+   ],
+   "weiter_extern": [
+    "Einsatzleitung › Plan (cloche « bitte Einsatz prüfen »)",
+    "QM › Abweichungen et Fuhrpark › Ereignisse sous zwilling:q5_t7_1213"
+   ],
+   "schritte": [
+    {
+     "geste": "arbeitsunfall.unfallMelden",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Problem melden › Arbeitsunfall",
+     "teile": [
+      [
+       "arbeitsunfall.unfallNachholen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "Krankmeldung avec case Arbeitsunfall (src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx:20), déclarations du MA (arbeitsunfaelle_eigene)",
+      "schwelle": "Krankmeldung « Arbeitsunfall » sans déclaration",
+      "sichtbar": "rappel au MA",
+      "zurueck": "fehlt (aucune porte pour retirer une déclaration posée)"
+     },
+     "stufen": {
+      "1": "rappeler au MA de déclarer l'accident",
+      "2": "ouvrir la feuille préremplie (date, Baustelle du jour)",
+      "3": "envoi après tap",
+      "4": "jamais seul : déclaration légale personnelle",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "arbeitsunfall.krankVerknuepfen",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Krankmeldung",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "déclarations du MA (src/modules/arbeitsunfall/repository.js:74)",
+      "schwelle": "une seule déclaration des 3 derniers jours",
+      "sichtbar": "case pré-cochée sur la Krankmeldung",
+      "zurueck": "fehlt (pas de déliaison)"
+     },
+     "stufen": {
+      "1": "signaler qu'une déclaration existe",
+      "2": "présélectionner la déclaration",
+      "3": "lien après envoi de la Krankmeldung",
+      "4": "lien seul quand il n'y a qu'une déclaration récente",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "src/modules/arbeitsunfall/components/KrankUnfallFeld.jsx:21 (présélection de la première, sans niveau)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.arbeitsunfall.verbandbuch",
+   "titre_de": "Verbandbuch führen und BG-Unfallanzeige fristgerecht entscheiden",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "cloche arbeitsunfall à dispo:verwaltung ; échéance BG jour+3",
+    "ou": "src/modules/arbeitsunfall/logic.js:66"
+   },
+   "erkennung": {
+    "heute": "supabase/migrations/20261213200200_n3_bg_frist.sql:87 (cron n3-bg-frist 06:17, n3_bg_frist_ticken)",
+    "brancher": "rien : la frist est détectée sous business:bg_unfallanzeige_frist_1213"
+   },
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "supabase/migrations/20261213200200_n3_bg_frist.sql:39 (clé business:bg_unfallanzeige_frist_1213)",
+     "src/modules/arbeitsunfall/nkAuto.js:21 (arbeitsunfall:nk_auto_1130)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "propre : la Nichtkonformität part seule derrière sa clé, sans niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "arbeitsunfall_bg_frist (verwaltung, chefin à J+3)",
+     "ou": "supabase/migrations/20261213200200_n3_bg_frist.sql:65",
+     "soll": false
+    }
+   ],
+   "endSignal": "arbeitsunfaelle.bg_anzeige posé (supabase/migrations/20261130160200_arbeitsunfall_bearbeitung.sql:108)",
+   "schutz": [],
+   "alt": [
+    "arbeitsunfall"
+   ],
+   "trous": [
+    "Aucun profil ne voit l'Ausfallzeit pour la paie : la suite Lohn n'est déclenchée par rien (Lohn — à disséquer après décision de la Chefin)"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "QM : évaluer la Nichtkonformität ouverte (lib/audit/nichtkonformitaeten.js)",
+    "Lohn : Ausfallzeit (paie, hors dissection)"
+   ],
+   "schritte": [
+    {
+     "geste": "arbeitsunfall.verbandbuchBearbeiten",
+     "profil": "verwaltung",
+     "ecran": "Verwaltung › medizinisch › Verbandbuch",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "arbeitsunfaelle.arbeitsunfaehig, bg_anzeige, unfall_am (supabase/migrations/20261213200200_n3_bg_frist.sql:48)",
+      "schwelle": "AU = ja et aucune décision BG à J+3",
+      "sichtbar": "cloche arbeitsunfall_bg_frist à la Verwaltung puis à la GF",
+      "zurueck": "verbandbuch_bearbeiten accepte erstattet après nicht_noetig (src/modules/arbeitsunfall/components/Verbandbuch.jsx:70)"
+     },
+     "stufen": {
+      "1": "cloche BG-Frist à la Verwaltung, puis à la GF à J+3",
+      "2": "fait au cockpit (bgFristListe)",
+      "3": "marque « bearbeitet » préparée, posée après Ja",
+      "4": "jamais seul : la BG-Anzeige est un acte légal hors app",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "supabase/migrations/20261213200200_n3_bg_frist.sql:68 (sous business:bg_unfallanzeige_frist_1213, aucun niveau lu)",
+      "2": "src/hooks/useC2Quellen.js:130 (sous la même clé, aucun niveau lu)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "arbeitsunfall.nkErfassen",
+     "profil": "verwaltung",
+     "ecran": "aucun (suite)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/arbeitsunfall/nkAuto.js:41 nkNachBearbeitung (sous arbeitsunfall:nk_auto_1130)",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "ligne du Verbandbuch traitée (src/modules/arbeitsunfall/components/Verbandbuch.jsx:17)",
+      "schwelle": "AU = ja ou BG erstattet",
+      "sichtbar": "dossier au registre des NK (aucune cloche)",
+      "zurueck": "fehlt (dossier NK à clore dans le registre)"
+     },
+     "stufen": {
+      "1": "signaler à la QM",
+      "2": "proposer le dossier",
+      "3": "ouvrir après Ja",
+      "4": "ouvrir seul (aujourd'hui, sous clé)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "src/modules/arbeitsunfall/nkAuto.js:47 (sous la clé, aucun niveau lu)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
   }
  ],
  "techniques": [
@@ -2435,6 +2950,18 @@
     "src/modules/antraege/repository.js:1834"
    ],
    "raison": "semis démo de state:sonstige_antraege (src/legacy/App.jsx:1475 et :3011, mode démo seulement)"
+  },
+  {
+   "id": "arbeitsunfall.warteschlange",
+   "appels": [
+    "src/modules/arbeitsunfall/warteschlange.js:33",
+    "src/modules/arbeitsunfall/warteschlange.js:41",
+    "src/modules/arbeitsunfall/warteschlange.js:43",
+    "src/modules/arbeitsunfall/warteschlange.js:53",
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:96",
+    "src/modules/arbeitsunfall/repository.js:72"
+   ],
+   "raison": "brouillon local hors ligne (localStorage, clé par uid) : mise en file, retrait après envoi, marque d'erreur, « Verwerfen » par le MA"
   }
  ],
  "nonEcritures": [
@@ -2471,6 +2998,13 @@
     "src/modules/antraege/repository.js:1259"
    ],
    "raison": "porte sans appelant : aucun écran n'appelle sa.antragLoeschen (git grep) — écriture morte, la corbeille ne se remplit jamais"
+  },
+  {
+   "appels": [
+    "src/modules/arbeitsunfall/components/ArbeitsunfallMelden.jsx:44",
+    "src/modules/arbeitsunfall/components/Verbandbuch.jsx:20"
+   ],
+   "raison": "lectures : file locale wartende ; RPC verbandbuch_lesen"
   }
  ],
  "doutes": [
@@ -2493,9 +3027,30 @@
   {
    "ou": "src/modules/antraege/repository.js:1601",
    "quoi": "Le check-in écrit dans state:sonstige_antraege et le statut dans ma_checkin_status : deux vérités ; checkinKorrigieren ne corrige pas ma_checkin_status."
+  },
+  {
+   "ou": "src/modules/arbeitsunfall/nkAuto.js:47",
+   "quoi": "La Nichtkonformität ouverte automatiquement ne prévient personne (aucune cloche à la QM)."
   }
  ],
- "manques": [],
+ "manques": [
+  {
+   "ort": "src/modules/arbeitsunfall/repository.js:76",
+   "raison": "krankVerknuepfen → rpc() helper : écriture RPC non détectée par le grep (appel via rpc(name, args))"
+  },
+  {
+   "ort": "src/modules/arbeitsunfall/repository.js:80",
+   "raison": "bearbeiten → RPC verbandbuch_bearbeiten : écriture non détectée"
+  },
+  {
+   "ort": "src/modules/arbeitsunfall/nkAuto.js:47",
+   "raison": "r.erfassen(satz) : écriture de repository non détectée"
+  },
+  {
+   "ort": "src/modules/arbeitsunfall/foto.js:26",
+   "raison": "ablegen (anhangOderOhneNetz) : écriture de fichier non détectée"
+  }
+ ],
  "regler_ohne_wirkung": [
   {
    "ablauf": "D4.anforderungen.anforderungStellen",
@@ -2895,6 +3450,118 @@
    "stufe": 5,
    "fall": "nicht gelesen",
    "brancher": "brancher le lecteur autopilotDarf du domaine terrain sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.melden",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.arbeitsunfall.verbandbuch",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
   }
  ],
  "schutz": [
