@@ -3,4 +3,4 @@ export * from "./wochen.js";
 export * from "./beweis.js";
 export * from "./nachspielen.js";
 export * from "./kette.js";
-export * from "./vertrag.local.js";
+export * from "./dossierBezug.js";

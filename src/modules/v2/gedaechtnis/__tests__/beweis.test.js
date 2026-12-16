@@ -4,7 +4,7 @@ import { schleifeSchritt, schleifeStarten } from "../../../zwillingRegler/q1Konz
 import { ENTSCHEIDUNG_STATUS } from "../../../statistik/wirtschaft.js";
 import { beweisLesen, hebelBewerten, nachfassZaehlen, einmalJeSchluessel } from "../beweis.js";
 import * as TA from "../../dossier/entscheidung.js";
-import * as V from "../vertrag.local.js";
+import * as V from "../dossierBezug.js";
 import { gedaechtnisDossier, REGISTER_STATUS, registerAussage } from "../kette.js";
 import { vierDaten, wertZumZeitpunkt, wocheZumZeitpunkt, prognoseVergleichen } from "../nachspielen.js";
 
