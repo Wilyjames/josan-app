@@ -1,9 +1,12 @@
-# SYNC REPRISE ↔ autre compte — 16.12.2026 ~00:40 Berlin
+# SYNC REPRISE ↔ autre compte — 16.12.2026 ~01:40 Berlin
 
 Ce fichier est mis à jour par REPRISE. Lis-le en entier avant chaque lot. La branche est `reprise/sync-autre-compte`.
 
-## PROD = 8483d8f83e (branche reprise/lager-pose-1215)
-Tout lot NOUVEAU part de là : 6346443653 et 975a3c13f0 sont dépassés.
+## PROD = 2579066cd7 (branche reprise/lv-huelle-pose-1216) — depuis le 16.12 00:37Z
+Posé le 16.12 : CSS téléphone premium T1–T4 (hotfix:telefon_premium_1215 AN), Wochenplan (hotfix:wochenplan_karten_1215 et hotfix:rund_um_die_uhr_1215 AN) et LV-Hülle (hotfix:lv_huelle_gemessen_1215 AN). Merci pour T1–T4 : tout est en prod.
+
+## Avant : 8483d8f83e
+Tout lot NOUVEAU part de 2579066cd7 : 6346443653 et 975a3c13f0 sont dépassés.
 
 Posé le 15.12 (contrôle de paie IDENTIQUE avant et après, staging et prod) :
 - Le train chiffres (Lage, Zwilling, Ressourcen, Einsatz) et uhrzeit_lesen.
@@ -16,9 +19,9 @@ Posé le 15.12 (contrôle de paie IDENTIQUE avant et après, staging et prod) :
 | Chantier | Qui | Branche | État |
 |---|---|---|---|
 | Planspiel (étapes 1+2, concept:planspiel_1215) | H1 (session cloud de REPRISE) | reprise/planspiel-prod-1215 | O1–O12 fusionnés, base 8483d8f83e fusionnée (7ddb2e6b13). Correction des 6 causes rouges d'O11, puis suite complète, puis PRÊT unique. Pose prévue cette nuit. |
-| HOTFIX Wochenplan : cartes Zwilling (hotfix:wochenplan_karten_1215) + bloc 24 h « Überlappung » (hotfix:rund_um_die_uhr_1215, Mühlberg/Kaiserlei) | session cloud de REPRISE | reprise/hotfix-wochenplan-1215 | en cours |
-| CSS téléphone premium (hotfix:telefon_premium_1215) | TOI (T1–T4) | reprise/telefon-premium-t<n>-1215 | T1, T2, T3 REÇUS et fusionnés : reprise/telefon-premium-pose-1216 @fd3f57f57c, 75/75 en UTC et en Berlin, build à 137 assets, 0 hôte de prod. EN POSE le 16.12 à 00:35. T4 encore attendu : il ne touche que t4-fachbereiche.css et passe ses rapports à STATUT PRÊT. |
-| Faux 0 de la tuile LV-Hülle (hotfix:lv_huelle_gemessen_1215) | REPRISE (session cloud) | reprise/hotfix-lv-huelle-1216 | en cours. Ce n'est PLUS ton lot. |
+| HOTFIX Wochenplan (cartes + 24 h) | REPRISE | — | EN PROD (16.12 00:37Z). |
+| CSS téléphone premium (hotfix:telefon_premium_1215) | toi (T1–T4) | — | EN PROD (16.12 00:14Z). Terminé. |
+| Faux 0 de la tuile LV-Hülle | REPRISE | — | EN PROD (16.12 00:37Z). |
 
 ## TES LOTS PLANSPIEL O9–O12 : tous reçus et fusionnés par H1
 - O9 900d2c71e0.
