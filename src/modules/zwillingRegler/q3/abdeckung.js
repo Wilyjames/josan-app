@@ -12,7 +12,7 @@ import { sollAbleiten, STARTWERTE } from "../stundenKette.js";
 import { stundenSumme } from "../etape5/impakt.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
-import { offenePosten } from "../../../lib/planung/wochenVorschlag.js";
+import { offenePosten } from "../../../lib/planung/wochenVorschlag.js"; import { prognoseKlarAn, abdeckungIst } from "../../../lib/hotfixPrognoseKlar1216.js";   // FIX-CHIFFRES 16.12 G20
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const zahl = (v) => { const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN; return Number.isFinite(n) ? n : null; };
@@ -65,7 +65,7 @@ export function abdeckungsText(lage) {
     : lage.soll.gelesen ? `${s.label} — die Leitung hat für „Geplant“ nichts festgelegt` : `${s.label} — Soll der Leitung gerade nicht lesbar`;
   if (!lage || lage.stand === "leer") return { pille: "Kein Posten", satz: "Diese Woche hat keine Schicht im Plan.", herkunft };
   if (lage.stand === "ungemessen") return { pille: `Soll ${pz(s.wert)}`, satz: "Abdeckung nicht gemessen — nicht jede Schicht hat Uhrzeiten im Plan.", herkunft };
-  const ist = `Mit dem Vorschlag ${h(lage.geplantStunden)} von ${h(lage.basisStunden)} geplant (${pz(lage.anteil)})`;
+  const ist = prognoseKlarAn() ? abdeckungIst(h(lage.geplantStunden), h(lage.basisStunden), pz(lage.anteil)) : `Mit dem Vorschlag ${h(lage.geplantStunden)} von ${h(lage.basisStunden)} geplant (${pz(lage.anteil)})`;   // G20 (hotfix:prognose_klar_1216) : la pause dite ; AUS : hier
   return lage.stand === "erreicht"
     ? { pille: "Soll erreicht", satz: `${ist} — Soll ${pz(s.wert)} erreicht.`, herkunft }
     : { pille: `${h(lage.fehlenStunden)} unter Soll`, satz: `${ist} — für das Soll von ${pz(s.wert)} fehlen ${h(lage.fehlenStunden)}`, herkunft };

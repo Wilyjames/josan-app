@@ -13,7 +13,7 @@ import { abwesenheitInKraft } from "../../abwesenheit/regeln.js";
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { kwVon } from "../etape6/vorausblick.js";
+import { kwVon } from "../etape6/vorausblick.js"; import { prognoseKlarAn, wochenTage, abwesenheitZaehlen } from "../../../lib/hotfixPrognoseKlar1216.js";   // FIX-CHIFFRES 16.12 G19
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const norm = (v) => txt(v).toLowerCase().replace(/\s+/g, " ");
@@ -46,10 +46,10 @@ export function abwesenheitPrognose({ antraege = null, weeks = null, heute = "",
   }
   const trifft = (a, s) => { const aid = txt(a.mitarbeiterId || a.maId); return aid ? aid === s.id : !!s.name && norm(a.name) === s.name; };
   const erster = montagVon(txt(heute));
-  const aus = [];
-  for (let k = 1; k <= wochen; k += 1) {
+  const aus = []; const klar = prognoseKlarAn();   // G19 (hotfix:prognose_klar_1216) : AN, la semaine en cours d'abord, lundi → dimanche, une fois par personne et par jour
+  for (let k = klar ? 0 : 1; k <= (klar ? wochen - 1 : wochen); k += 1) {
     const montag = plusTage(erster, 7 * k);
-    const tage = [0, 1, 2, 3, 4].map((i) => plusTage(montag, i));
+    const tage = klar ? wochenTage(montag, txt(heute)) : [0, 1, 2, 3, 4].map((i) => plusTage(montag, i)); const treffer = [];
     const sicher = { p: new Set(), tage: 0 }, moeglich = { p: new Set(), tage: 0 };
     const getroffen = new Set();
     for (const a of relevant) {
@@ -57,11 +57,11 @@ export function abwesenheitPrognose({ antraege = null, weeks = null, heute = "",
       const ziel = abwesenheitInKraft(a) ? sicher : moeglich;
       for (const iso of tage) {
         if (iso < von || iso > bis) continue;
-        ziel.p.add(wer(a)); ziel.tage += 1;
+        ziel.p.add(wer(a)); ziel.tage += 1; treffer.push({ wer: wer(a), iso, sicher: ziel === sicher });
         (schichtenAm.get(iso) || []).forEach((s, i) => { if (trifft(a, s)) getroffen.add(`${iso}#${i}`); });
       }
     }
-    aus.push({ kw: kwVon(montag), montag, sicher: { personen: sicher.p.size, tage: sicher.tage }, moeglich: { personen: moeglich.p.size, tage: moeglich.tage },
+    const z = klar ? abwesenheitZaehlen(treffer) : null; aus.push({ kw: kwVon(montag), montag, sicher: z ? z.sicher : { personen: sicher.p.size, tage: sicher.tage }, moeglich: z ? z.moeglich : { personen: moeglich.p.size, tage: moeglich.tage },
       schichten: planGelesen ? getroffen.size : null });
   }
   return { stand: "gemessen", planGelesen, wochen: aus };

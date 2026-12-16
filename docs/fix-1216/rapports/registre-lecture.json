@@ -51,7 +51,7 @@
     [
      1,
      45,
-     "En-tête de la chaîne complète (moteur 3 : enveloppe LV au prorata au maillon 1, statut Freigabe au 6, Abrufe au 7) ; num() rend null pour vide (pas 0) ; LN_BELEGT ; réexport aktiveProjekte/bilanzStunden."
+     "En-tête de la chaîne complète (moteur 3 : enveloppe LV au prorata au maillon 1, statut Freigabe au 6, Abrufe au 7) ; num() rend null pour vide (pas 0) ; LN_BELEGT ; réexport aktiveProjekte/bilanzStunden. Lot 7 : L44 importe fensterSollAn/fensterTage/sollImFenster et bedingungVorlauf (fristenWirken), en fin de ligne."
     ],
     [
      46,
@@ -81,7 +81,7 @@
     [
      393,
      455,
-     "profilSollAusGesamt : Soll/Ist par profil depuis son dernier maillon, blockiert des conditions, budget q1, Soll de condition par semaine soustrait d'heures sur 28 jours (G9) ; GEWICHT = (verlust + blockiert porté) / somme, arrondi 3 décimales — définition du poids (G4) ; messbareGlieder."
+     "profilSollAusGesamt : Soll/Ist par profil depuis son dernier maillon, blockiert des conditions, budget q1, Soll de condition par semaine soustrait d'heures sur 28 jours (G9) ; GEWICHT = (verlust + blockiert porté) / somme, arrondi 3 décimales — définition du poids (G4) ; messbareGlieder. Lot 7 G9 : L443 sous hotfix:fenster_soll_1216 le Soll « je Woche » d'une condition est ramené à la fenêtre (Vorlauf+1 jours) : Soll×Tage/7 ; garde blockiert_soll_tage et blockiert_soll_woche_h pour le texte ; AUS : bs.wert."
     ],
     [
      456,
@@ -96,7 +96,7 @@
     [
      1,
      57,
-     "En-tête HF1 (vérité de la Kette der Stunde : constat lu explicitement, trois états ja/offen/nein, Lücke télescopique), clés fix:stundenkette_wahrheit_1213 et zwilling:kette_premium_1213 lues par backendFlag.schalterAn (faux avant chargement de la carte), STATUS_TEXT. Ligne 34 complétée : import de chiffres1216An (FIX-CHIFFRES B4)."
+     "En-tête HF1 (vérité de la Kette der Stunde : constat lu explicitement, trois états ja/offen/nein, Lücke télescopique), clés fix:stundenkette_wahrheit_1213 et zwilling:kette_premium_1213 lues par backendFlag.schalterAn (faux avant chargement de la carte), STATUS_TEXT. Ligne 34 complétée : import de chiffres1216An (FIX-CHIFFRES B4). Lot 6 : L34 importe aussi heuteFensterAn / fensterGrenzen (hotfixHeuteFenster1216), en fin de ligne d'import."
     ],
     [
      58,
@@ -121,7 +121,7 @@
     [
      314,
      354,
-     "zeitraum : du lundi de la semaine précédente à AUJOURD'HUI inclus (bis: h — G6) et futur heute+1..heute+Vorlauf (G11) ; kwSpanne, standText Berlin."
+     "zeitraum : du lundi de la semaine précédente à AUJOURD'HUI inclus (bis: h — G6) et futur heute+1..heute+Vorlauf (G11) ; kwSpanne, standText Berlin. Lot 6 G6/G11 : L337-340 zeitraum() sous hotfix:heute_fenster_1216 — bis = hier (hb), zukunft.von = aujourd'hui, la fin du Vorlauf inchangée ; kw et text sur hb ; AUS hb = h, zVon = h+1."
     ],
     [
      355,
@@ -131,7 +131,7 @@
     [
      411,
      454,
-     "ketteBerechnen : AUS = moteur 1 (wochenMessen) ; AN = moteur 2 + bilan + vertrag/huelle + lnFakten + lnStufen + lvBeobachter ; rend kette, bed, zeitraum."
+     "ketteBerechnen : AUS = moteur 1 (wochenMessen) ; AN = moteur 2 + bilan + vertrag/huelle + lnFakten + lnStufen + lvBeobachter ; rend kette, bed, zeitraum. Lot 6 G6 : L424 ketteWahrMessen bis = z.bis sous la clé (sinon heute) ; L426 bilanzEinrechnen idem — la Kette et le maillon 7 s'arrêtent au même jour clos."
     ]
    ]
   },
@@ -435,23 +435,18 @@
    "tranches": [
     [
      1,
-     30,
-     "En-tête clé hotfix:chiffres_zwilling_1215 (affichage seul, AUS à l'octet), czAn, czWert (AUS alt, AN neu ou neu()), zahlDe, rund2 et stdWieCockpit « 279,25 Std. » (même arrondi 2 déc. que stundenText mais sans séparateur de milliers : « 1316,5 Std. » vs stundenSumme « 1.316,5 Std. » — deux formats pour le même total)."
-    ],
-    [
-     31,
      56,
-     "Z-01 kalenderStunden : AN, ohne>0 et mit=0 → null, sinon stdWieCockpit avec « mindestens » si jours sans heure ; BUG identique à teamStunden : mit = 0 et ohne = 0 → « 0 Std. » faux 0. Z-02 quoteLabel : « Erfassungsquote · x von y Soll-Tagen » si soll > 0 (sous chiffres_1216 y exclut aujourd'hui non saisi)."
+     "En-tete hotfix:chiffres_zwilling_1215 (affichage seul, AUS rend alt) ; czAn et czWert avec repli sur alt en cas d'erreur ; stdWieCockpit ecrit 279,25 Std. ; kalenderStunden (Z-01, null si aucune heure, mindestens si jours sans Zeit) et quoteLabel (Z-02, N von M Soll-Tagen)."
     ],
     [
      57,
      99,
-     "Z-04 fokusWoche (czWert), Z-05 ruheTitel/ruheSatz (« N Schritt(e) bleibt/bleiben bei dir », phrase Lohn/Geld réécrite par regex sur le texte d'hier ; si le texte ne commence pas par les motifs, il est collé tel quel après « Sonst »-absent), schritteLabel, Z-06 offenWert (« mind. N » si une lecture manque), Z-07 maLaedt (domaines non lus) et maChip (« bei dir: wird gelesen » au lieu d'un 0 non lu)."
+     "fokusWoche (Z-04) ; ruheTitel et ruheSatz (Z-05) disant N Schritt(e) bleibt/bleiben bei dir et Lohn und Geld laufen nicht automatisch ; schritteLabel ; offenWert (Z-06) prefixe mind. quand une lecture manque ; maLaedt compte les domaines nicht gelesen et maChip (Z-07) rend label: wird gelesen pendant la lecture."
     ],
     [
      100,
      139,
-     "Z-08 vorhersageWas (« 1 Schicht », « davon N vergangen ohne Status — nicht in den Stunden »), Z-09/10 stundenVollstaendig (faux dès qu'un fait d'une règle à heures n'a pas d'heure) et stundenOderNull (somme partielle → null sous clé), Z-11 vorhersageZahl (« 1.239,5 »), Z-12 bedarfFuss (remplace le nombre final par « N Schicht(en) » ; regex [-\\d.,]+$ réécrit aussi un pied finissant par un point)."
+     "vorhersageWas (Z-08) corrige 1 Schichten et ajoute les Schichten passees sans statut ; stundenVollstaendig et stundenOderNull (Z-09/Z-10) cachent une somme d'heures partielle ; vorhersageZahl (Z-11) separateur de milliers allemand ; bedarfFuss (Z-12) ajoute l'unite Schicht/Schichten."
     ]
    ]
   },
@@ -626,7 +621,7 @@
     [
      201,
      236,
-     "Colonne droite : poids des profils (anteil(gewicht), gewichtBasis, Soll/Verlust/blockiert en Std.) — gewichte calculés par modell avec bed sur 4 semaines À VENIR contre une chaîne de la KW (semaines mélangées) ; Bedingungen offen (Std. blockiert ou Fälle, par condition, sans dédup globale) / ruhig (system = ungemessen) ; KetteResteKarte, PremiumSeite ; imports en bas (FIX-CHIFFRES B5 ausnahmenWeitere, isoPlus)."
+     "Colonne droite : poids des profils (anteil(gewicht), gewichtBasis, Soll/Verlust/blockiert en Std.) — gewichte calculés par modell avec bed sur 4 semaines À VENIR contre une chaîne de la KW (semaines mélangées) ; Bedingungen offen (Std. blockiert ou Fälle, par condition, sans dédup globale) / ruhig (system = ungemessen) ; KetteResteKarte, PremiumSeite ; imports en bas (FIX-CHIFFRES B5 ausnahmenWeitere, isoPlus). Lot 7 G9 : L210 le texte « (erlaubt …) » dit la fenêtre quand blockiert_soll_tage existe (erlaubtText), sinon l'ancien texte. Lot 7 : L236 import erlaubtText ajouté après le commentaire bloc /* … */ (pas après un //), aucune ligne ajoutée."
     ]
    ]
   },
@@ -636,12 +631,12 @@
     [
      1,
      17,
-     "En-tête du modèle pur ; imports bedingungenMessen/bedingungsEinsaetze, wahrheitAn, zahlenAn, ketteVoll/sollJeGliederVoll/profilSollAusGesamt, ausnahmen/zustandKacheln/ausnahmenDeckel, chiffresV/chiffresKacheln, aeltesterFall, chiffres1216An/ausnahmenAnzeige (FIX-CHIFFRES 16.12), q1Rechnen, ketteMitSollEngpass ; isoVonWoche."
+     "En-tête du modèle pur ; imports bedingungenMessen/bedingungsEinsaetze, wahrheitAn, zahlenAn, ketteVoll/sollJeGliederVoll/profilSollAusGesamt, ausnahmen/zustandKacheln/ausnahmenDeckel, chiffresV/chiffresKacheln, aeltesterFall, chiffres1216An/ausnahmenAnzeige (FIX-CHIFFRES 16.12), q1Rechnen, ketteMitSollEngpass ; isoVonWoche. Lot 10 : L14 importe aussi eineQuelleAn/engpassEinheitlich (zahlenQuelle1216 ; cycle d'import sans effet, appel à l'exécution seulement)."
     ],
     [
      18,
      34,
-     "leitstandRechnen : fenster = fensterFrei ; ketteVoll sur la semaine du fenster, enveloppée par chiffresV ; q1Rechnen ; bed sur bedingungsEinsaetze (4 semaines à venir) sauf Vorwoche ; soll ; kq = goulot du Soll sous Q1 ; L30 FIX-CHIFFRES B5 : max Infinity (toutes les règles comptées) puis ausnahmenAnzeige ; L31 âge via faelle d'origine (pas fq). L32 : gewichte = profilSollAusGesamt(kq de la KW, soll, bed des 4 semaines à venir) — semaines mélangées dans le poids d'un profil ; kacheln sur ausAlle."
+     "leitstandRechnen : fenster = fensterFrei ; ketteVoll sur la semaine du fenster, enveloppée par chiffresV ; q1Rechnen ; bed sur bedingungsEinsaetze (4 semaines à venir) sauf Vorwoche ; soll ; kq = goulot du Soll sous Q1 ; L30 FIX-CHIFFRES B5 : max Infinity (toutes les règles comptées) puis ausnahmenAnzeige ; L31 âge via faelle d'origine (pas fq). L32 : gewichte = profilSollAusGesamt(kq de la KW, soll, bed des 4 semaines à venir) — semaines mélangées dans le poids d'un profil ; kacheln sur ausAlle. Lot 10 G8 : L29 sous hotfix:eine_quelle_1216 le goulot du Leitstand = engpassEinheitlich (sous le Soll, sinon plus grande perte, engpassLuecke retiré quand la règle est « verlust ») ; AUS kq d'hier."
     ],
     [
      35,
@@ -836,27 +831,27 @@
    ]
   },
   "src/modules/zwillingRegler/quelle/zahlenQuelle1216.js": {
-   "lignes": 124,
+   "lignes": 96,
    "tranches": [
     [
      1,
-     45,
-     "En-tête FIX-CHIFFRES 16.12 (clé hotfix:eine_quelle_1216) : source unique = leitstandRechnen ; définitions Ist prouvé, goulot sous Soll sinon perte max, poids = part de la Lücke sur la même fenêtre ; eineQuelleAn ; R1, num, kwVon (semaine ISO), dm ; ENGPASS_REGEL unter_soll / verlust."
+     27,
+     "En-tête de la source unique (choix : la mesure du Leitstand ; Ist prouvé, goulot sous le Soll sinon plus grande perte, poids, semaine close) ; imports GLIEDER, leitstandRechnen, anteil ; réexport de la clé et de la règle du goulot depuis engpassRegel1216.js (lot 10 : module feuille, plus de cycle d'import)."
     ],
     [
-     46,
-     81,
-     "engpassEinheitlich : engpassNachSoll, sinon si un Soll mesurable existe → null, sinon maillon mesuré non estimé à perte max (règle verlust) ; gliedZahl : Ist prouvé (ist ou wirksam − offen), offen, verlust, anteil ; gewichtAnzeige (anteil 1 décimale)."
+     28,
+     52,
+     "Helpers R1, num, kwVon (ISO), dm, plusTage ; gliedZahl : Ist prouvé (wirksam − offen), offen, verlust, part de la base ; gewichtAnzeige : poids > 0 affiché par anteil(), sinon null."
     ],
     [
-     82,
-     106,
-     "wocheQuelle : leitstandRechnen puis basis, luecke, glieder via gliedZahl, engpass (recalculé sur r.kette déjà Q1), gewichte/soll/modell ; L99 bug de texte : pour « naechste » (bis null) la plage affiche montag–montag (« 21.12.–21.12. · Vorschau ») et, sous hotfixAnzeige un lundi, bis = dimanche précédent (plage inversée)."
+     53,
+     77,
+     "wocheQuelle : leitstandRechnen puis basis, Lücke, glieder, engpass (engpassEinheitlich), poids, Soll ; libellé corrigé (lot 10) : semaine suivante jusqu'au dimanche, lundi sans jour clos = le lundi seul, jamais une plage inversée."
     ],
     [
-     107,
-     124,
-     "letzteWocheAnteile (G7) : regroupe l'historique par montag, garde la dernière semaine où le maillon 1 est > 0, parts de chaque maillon de CETTE semaine (null reste null, plafonné à 1), texte KW."
+     78,
+     96,
+     "letzteWocheAnteile (G7) : regroupe l'historique par lundi, garde la dernière semaine où le maillon 1 est mesuré, parts de cette seule semaine (null reste null), avec sa KW."
     ]
    ]
   },
@@ -1201,12 +1196,12 @@
    ]
   },
   "src/__tests__/fix-chiffres-1216/gleichheit-1216.test.js": {
-   "lignes": 123,
+   "lignes": 138,
    "tranches": [
     [
      1,
-     123,
-     "Banc d'égalité hotfix:eine_quelle_1216 + kette_historie_1216 : stub localStorage, carte de clés, KW 50 rejouée le 14.12 ; ① leitstandRechnen = wocheQuelle (Ist prouvé, offen, Lücke, goulot, poids) ; ② vorwocheSichern écrit null pour maillon offen/non mesuré, jamais 0, Glieder et Tempo lisent la même semaine ; ④ engpassEinheitlich (verlust / unter_soll / null si tenu) ; ⑤ gewichtAnzeige 1 décimale. Aucune base, aucun fichier de paie."
+     138,
+     "Banc d'égalité écrit et relu : ① Leitstand = source (Ist prouvé, offen, Lücke, goulot, poids) pour KW 50, et (lot 10) sans Soll de la Leitung le même goulot des deux côtés ; ② historie sans faux 0 ; ③ Glieder une semaine ; ④ goulot KettePremium ; ⑤ poids du profil. Plus le libellé de semaine : « KW 52 · 21.12.–27.12. · Vorschau », Vorwoche « KW 50 · 07.12.–13.12. »."
     ]
    ]
   },
@@ -1257,6 +1252,296 @@
      713,
      799,
      "Test 15 (tables et helpers en direct 42501, EXECUTE/security definer/search_path, RLS sans policy classe betrieb, role_permissions inchangees, texte de migration sans delete/drop ni paie/absences RH, errcodes 22023/42501/PT409) et test 16 aller-retour via l'inverse (corps d'avant mot pour mot, donnees gardees) puis re-aller"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstandPremium/ketteImLeitstand.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     22,
+     "En-tête AUTO-RES 14.12 (concept:kette_im_leitstand_1214) : lnFakten, lvBeobachter, Schicht↔LV rendus dans le Leitstand ; imports schalterAn, ketteBerechnen et (lot 7) fensterSollAn/zeitraumText ; clé et helpers istObjekt, R1."
+    ],
+    [
+     23,
+     30,
+     "ketteImLeitstandRechnen : aplatit daten.wahr, appelle ketteBerechnen(flach, [], heute) — la fenêtre de la Kette, pas celle du curseur (G10) ; L29 sous hotfix:fenster_soll_1216 joint zeitraum « Zeitraum: KW … » aux lnFakten, AUS l'objet d'hier."
+    ],
+    [
+     31,
+     48,
+     "baustellenMitVerlust : chantiers qui perdent au maillon nr (passé le maillon mesuré précédent, pas celui-ci), somme des heures par Baustelle, tri décroissant puis nom en allemand ; ignore nr hors 2–6 ou non mesuré."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/kettePremium/VertragListe.jsx": {
+   "lignes": 66,
+   "tranches": [
+    [
+     1,
+     22,
+     "En-tête HF1 ligne 26 (Soll du contrat par projet et fonction) ; imports tt, hfTexteAn, lw/stundenKlar/fnKlar, ZeilenKnopf/projektZiel ; h() formate « Std. » ou « — » ; CSS kvl (px préexistants, non touchés)."
+    ],
+    [
+     23,
+     48,
+     "VertragListe : maillon 1 seulement, 8 projets max, Soll (ou « beauftragt ») et geplant par projet et par fonction, « Funktionen ohne Soll », note d'estimation au prorata, « Über dem Soll geplant » quand mehr > 0."
+    ],
+    [
+     49,
+     66,
+     "LnFaktenListe : maillon 5, arten avec heures et Fälle, « Ohne Meldung der Assistenten » ; L56 (lot 7 G10) affiche f.zeitraum en petit sous le titre quand la clé l'a joint ; note « Zuständig: LN-Management »."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/fristenWirken.js": {
+   "lignes": 180,
+   "tranches": [
+    [
+     1,
+     60,
+     "Fristen qui agissent (zwilling:fristen_wirken_1213) : cache 10 min, lecture zwilling_fristen_wirksam, 403 mémorisé, vue Mitarbeiter jamais lue ; fristGefunden priorité profil > projet (liste de clés) > firma, aktiv ≠ false."
+    ],
+    [
+     61,
+     110,
+     "fristWirkt : valeur réglée si clé AN, même unité, > 0, sinon hier (un 0 réglé est ignoré, cf. risque Frist §9) ; fristOrt sous zwilling:fristen_portee_1213 ; FRISTEN_KATALOG (schritt, abfahrt 72 h, objektiv …) ; import q1KonzeptAn."
+    ],
+    [
+     111,
+     180,
+     "F2B_FRISTEN et Q1_FRISTEN sous leurs clés ; fristenKatalog ; q1FristWirkt et q1Portee seulement sous Q1 ; BEDINGUNG_FRISTEN et bedingungVorlauf() : Frist vorwarnung/bedingung_vorlauf en tage, 28 par défaut, bornée 1–90 — la fenêtre lue par G9 (Vorlauf + 1 jours)."
+    ]
+   ]
+  },
+  "src/lib/hotfixHeuteFenster1216.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Fichier écrit dans cette session et relu en entier : clé hotfix:heute_fenster_1216, fensterGrenzen(heute) → { bis: hier, zukunftVon: aujourd'hui }, null si jour invalide."
+    ]
+   ]
+  },
+  "src/lib/hotfixFensterSoll1216.js": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Fichier écrit dans cette session et relu en entier : clé hotfix:fenster_soll_1216, fensterTage (Vorlauf+1), sollImFenster (Soll×Tage/7, null jamais 0), erlaubtText, zeitraumText."
+    ]
+   ]
+  },
+  "src/__tests__/fix-chiffres-1216/heute-fenster-1216.test.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     42,
+     "Fichier écrit dans cette session et relu en entier : banc G6/G11 : zeitraum AUS = hier, AN bis = hier et à venir dès aujourd'hui, lundi = semaine passée entière, jour invalide → null."
+    ]
+   ]
+  },
+  "src/__tests__/fix-chiffres-1216/fenster-soll-1216.test.js": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     75,
+     "Fichier écrit dans cette session et relu en entier : banc G9/G10 : poids 48/58 AUS, 0 AN (66,3 Std. admises en 29 jours), fonctions pures, période jointe aux lnFakten sous la clé (ketteBerechnen simulé)."
+    ]
+   ]
+  },
+  "src/modules/zwillingMa/ZwillingMaAnsicht.jsx": {
+   "lignes": 188,
+   "tranches": [
+    [
+     1,
+     64,
+     "En-tete M3 (vue du jumeau etendu, deux portes MeinStand/ZwillingMaFiche), imports dont la ligne 17 modifiee qui ajoute maMindestensAn, maGefallen, mindWert de hotfixMaMindestens1216 a cote de maLaedt/maChip ; feuille CSS locale zwma- en jetons et zwmaStilEinsetzen qui pose le <style id=zwma-stil> une seule fois."
+    ],
+    [
+     65,
+     139,
+     "geheZu pousse l'adresse (/ma/<tab> ou vue bureau) puis emet popstate ; FadenZeile et BereichKarte rendent fils, Am Zug, Einbehalt, Blockiert, details Erledigt ; ZwillingMaDarstellung filtre la chaine (maKetteOhneLohnwort) et lignes 120-121 modifiees : sous la cle, vue ma, filtre actif, aucune lecture en cours et maGefallen(roh)>0, pastilles bei dir / beim Buero en mindWert(n,true) ; sinon maChip d'avant, donc cle AUS = rendu d'hier ; puis Kettenbrueche et raster."
+    ],
+    [
+     140,
+     188,
+     "MeinStand assemble la chaine sicht ma via useZwillingQuellen et ketteBauen et ferme le tiroir avant geheZu ; useKonten lit le cache 60 s ou invoque admin-accounts list avec message d'erreur ; ZwillingMaFiche monte la vue bureau avec titre Zwilling · nom ; export par defaut MeinStand."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZwillingFokus.jsx": {
+   "lignes": 375,
+   "tranches": [
+    [
+     1,
+     41,
+     "En-tete du Fokus (cle zwilling:mein_fokus_1208, pleine largeur, tuiles qui comptent ce qui est liste), imports dont la ligne 26 modifiee ajoutant maMindestensAn et mindWert a offenWert/ruheTitel/ruheSatz ; SCHWERE, REFUS des codes 55000/42501/22023 et constantes des titres calmes et Nicht alles gelesen."
+    ],
+    [
+     42,
+     112,
+     "Chaine CSS tb-mzf- complete : en-tete, grille de tuiles 2 puis 4 colonnes par requete de conteneur, tons gefahr/warn, raster de cartes 1 a 4 colonnes, badges de Frist, boutons, menu secondaire, blocs Signale/Vertretung, etat calme et ajustements tactiles et telephone."
+    ],
+    [
+     113,
+     176,
+     "Fortschritt dessine Schritt n/a et 12 segments au plus ; le composant lit les etapes du Netz (undefined en lecture, null illisible, [] sur 42501), netzErledigt avec verrou et messages REFUS, puis calcule eintraege, zahlen, gruppen, signale, Vertretung, quittiert, datumText et le compte gemeinsam du zustand."
+    ],
+    [
+     177,
+     206,
+     "En-tete : titre, phrase, date et fonctions du jour ; tuiles Offen via offenWert (ligne 199) puis lignes 200-202 modifiees Ueberfaellig, Heute faellig, Diese Woche en mindWert(n, maMindestensAn() && lecture manquante : netz null/undefined, schritte_gelesen false, katalog laedt/fehler) ; cle AUS le second argument vaut false, donc le chiffre d'avant. Relu après correction : L199 sous hotfix:ma_mindestens_1216, « Offen » passe aussi par mindWert (même condition de lecture manquante), offenWert sinon — plus de mélange de clés."
+    ],
+    [
+     207,
+     288,
+     "wurzel enveloppe le module (style, kopf, vorne, zusatz, breitStil) ; etats Wird geladen et fehlerKnoten ; hinweise pour meldung, netzMeldung, Ablaeufe nicht gelesen et Netz en lecture ; aktion choisit Erledigt, Zur Kenntnis, Uebernehmen ou menu weitergeben ; blocs Vertretung et Signale."
+    ],
+    [
+     289,
+     375,
+     "Sans entree : attente silencieuse pendant la lecture, Nicht alles gelesen si une lecture est tombee, sinon etat calme premium (FokusRuhe) ou classique avec ruheTitel/ruheSatz ; avec entrees : FokusStufen premium ou grille de cartes par Vorgang triees par gravite avec badge de Frist ; katalogAllein en fin de fichier."
+    ]
+   ]
+  },
+  "src/modules/zwillingMa/maWortfilter.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     20,
+     "En-tete de la cle ma:mein_zwilling_sichtbar_1214 (affichage seul, vue ma) et table ERSATZ des remplacements : vom Lohn einbehalten devient einbehalten, Lohnbuchhaltung devient Buero, Lohnabzug Abzug, Lohnabrechnung et Lohn deviennent Abrechnung."
+    ],
+    [
+     21,
+     42,
+     "ohneLohnwort applique ERSATZ aux chaines contenant lohn ; fadenOhne nettoie titel/detail/zustand/grund/wer et le texte du geste ; maKetteOhneLohnwort, cle AN et vue ma seulement, ecarte les domaines illisibles, vide teil et nichtLesbar et rend un nouvel objet (sinon le meme objet, d'ou le test kette !== roh)."
+    ]
+   ]
+  },
+  "src/lib/hotfixMaMindestens1216.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Fichier écrit dans cette session et relu en entier : clé hotfix:ma_mindestens_1216, maGefallen (sources tombées hors « nicht gelesen » et refus voulus 42501), mindWert (« mind. N » si incomplet, sinon la valeur telle quelle)."
+    ]
+   ]
+  },
+  "src/__tests__/fix-chiffres-1216/ma-mindestens-1216.test.jsx": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     81,
+     "Banc G15/G16 écrit et relu : maGefallen, rendu MA AUS « 0 bei dir » / AN « mind. 0 bei dir », refus voulu sans « mind. », Fokus : quatre tuiles « mind. N » sous la clé, Offen aligné même sans la clé 1215."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2/abwesenheitPrognose.js": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     30,
+     "En-tête Q2 (prévision des absences, 4 KW, sicher/moeglich/schichten, aucune maladie devinée) ; imports regeln/logic d'abwesenheit (non suivis), woche, dates, kwVon et (L16) hotfixPrognoseKlar1216 ; helpers txt/norm/plusTage/montagVon, TYPEN, wer()."
+    ],
+    [
+     31,
+     47,
+     "abwesenheitPrognose : Anträge illisibles → nicht_gemessen ; filtre urlaub/krank/abwesend en vigueur ou Urlaub demandé ; index des Schichten planifiées par jour (hors Storniert) ; trifft() par maId sinon par nom normalisé."
+    ],
+    [
+     48,
+     68,
+     "Boucle des semaines : AUS k=1..4, lundi→vendredi, un jour compté par Antrag (doublons possibles) ; sous hotfix:prognose_klar_1216 (L49-52,60,64) k=0..3 depuis aujourd'hui, 7 jours, treffer dédoublonnés par abwesenheitZaehlen (accordé l'emporte) ; Schichten touchées inchangées."
+    ],
+    [
+     69,
+     81,
+     "abwesenheitKacheln : une tuile par KW, valeur = personnes sûres, pied jours/Schichten touchées/+beantragt, ton gefahr/warn/ok ; ABW_HINWEIS (absences connues seulement)."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q3/abdeckung.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     29,
+     "En-tête Q3 A1 (Soll de « Geplant » pour le Planungsassistent, heures du plan pause non déduite) ; imports et (L15) hotfixPrognoseKlar1216 ; abdeckungsSoll : glied:2 en anteil de la Leitung sinon STARTWERTE[2], gelesen/code."
+    ],
+    [
+     30,
+     54,
+     "abdeckungsLage : base = Schichten nommées + postes ouverts, geplant = Schichten qui comptent + brouillon ; stundenSumme brut ; heure inconnue → ungemessen ; anteil, fehlenStunden, stand erreicht/darunter/leer."
+    ],
+    [
+     55,
+     72,
+     "Textes : pz/h avec espace insécable ; herkunft du Soll ; L68 sous la clé abdeckungIst ajoute « Planzeiten inkl. Pause » (G20), AUS la phrase d'hier ; pastilles « Soll erreicht » / « N Std. unter Soll »."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q3/vorausO2Laden.js": {
+   "lignes": 34,
+   "tranches": [
+    [
+     1,
+     34,
+     "Fabrique O2 : charge wochePruefen et wochenPrognose, puis distances, parc, règles, logements ; L19-20 sous hotfix:prognose_klar_1216 ajoute basis.annahmen (kraftstoffAnnahmen) — matrice vide, règles ou logements illisibles nommés (G21) ; mitO2 n'agit que sous q3."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q3/vorausO2.js": {
+   "lignes": 80,
+   "tranches": [
+    [
+     1,
+     44,
+     "En-tête O2 (juges injectés, source non lue = nicht gemessen) ; L12 imports dont prognoseKlarAn/kachelMitAnnahmen avant le commentaire ; kommendeWochen depuis le lundi en cours (la même origine que G19 sous la clé) ; machbarkeitJeKw par semaine."
+    ],
+    [
+     45,
+     80,
+     "kraftstoffJeKw : prognose par semaine, prix des Stammdaten, L58 joint basis.annahmen quand présentes ; tuiles : machbarkeitKachel ; L72 kraftstoffKachel sous la clé enveloppe kraftstoffKachelHier avec « teilweise gemessen » (G21), AUS la tuile d'hier à l'identique."
+    ]
+   ]
+  },
+  "src/lib/hotfixPrognoseKlar1216.js": {
+   "lignes": 57,
+   "tranches": [
+    [
+     1,
+     57,
+     "Fichier écrit et relu : clé hotfix:prognose_klar_1216, wochenTage (lundi→dimanche sans jours passés), abwesenheitZaehlen (personne×jour, accordé l'emporte), abdeckungIst (pause dite), kraftstoffAnnahmen, kachelMitAnnahmen (warn, titre)."
+    ]
+   ]
+  },
+  "src/__tests__/fix-chiffres-1216/prognose-klar-1216.test.js": {
+   "lignes": 73,
+   "tranches": [
+    [
+     1,
+     73,
+     "Banc G19/G20/G21 écrit et relu : semaine en cours d'abord et 7 jours sûrs sans doublon sous la clé, phrase d'Abdeckung avec la pause, tuile Kraftstoff « teilweise gemessen » ; AUS à l'identique."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/quelle/engpassRegel1216.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Module feuille écrit et relu (lot 10) : clé hotfix:eine_quelle_1216 (eineQuelleAn), ENGPASS_REGEL, engpassEinheitlich — engpassNachSoll, sinon null si un Soll mesurable est tenu, sinon la plus grande perte mesurée non estimée ; aucun import du Leitstand."
     ]
    ]
   }

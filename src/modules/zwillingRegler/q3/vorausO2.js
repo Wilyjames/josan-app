@@ -9,7 +9,7 @@
 //  Une source non lue est « nicht gemessen », jamais zéro.
 // ============================================================
 import { dayDate, isoDay, isoWeek } from "../../../lib/dates.js";
-import { euro } from "../../../lib/format.js"; import { lesbarAn, teilweiseText } from "../../../lib/hotfixLesbar1215.js"; import { nennerAn, machbarkeitNenner, nennerKachel } from "../../../lib/hotfixAbdeckungNenner1215.js"; import { kraftstoffUnbekannt, nullFahrten } from "../../../lib/lesbarZahlen1215.js"; import { kraftstoffKachel1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R1
+import { euro } from "../../../lib/format.js"; import { lesbarAn, teilweiseText } from "../../../lib/hotfixLesbar1215.js"; import { nennerAn, machbarkeitNenner, nennerKachel } from "../../../lib/hotfixAbdeckungNenner1215.js"; import { kraftstoffUnbekannt, nullFahrten } from "../../../lib/lesbarZahlen1215.js"; import { kraftstoffKachel1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { prognoseKlarAn, kachelMitAnnahmen } from "../../../lib/hotfixPrognoseKlar1216.js";   // hotfix:chiffres_ressourcen_1215 R1 · FIX-CHIFFRES 16.12 G21
 
 export const NICHT_GEMESSEN = "nicht_gemessen";
 
@@ -55,7 +55,7 @@ export function kraftstoffJeKw({ wochen, sd = null, basis = null, prognose }) {
     } catch { p = null; }
     const s = p && p.summe;
     return { kw: kwVon(week), weekTag: week.tag, gemessen: !!s, fahrten: s ? s.anzahl : null, km: s ? s.km : null, liter: s ? s.liter : null,
-      eur: s && s.anzahl ? s.eur : s ? 0 : null, offen: s ? s.offen : null, geschaetzt: s ? s.geschaetzt : null, preisFehlt: preisEurL == null, ...(lesbarAn() && p && Array.isArray(p.fahrten) ? { nullen: nullFahrten(p.fahrten) } : {}) };
+      eur: s && s.anzahl ? s.eur : s ? 0 : null, offen: s ? s.offen : null, geschaetzt: s ? s.geschaetzt : null, preisFehlt: preisEurL == null, ...(Array.isArray(basis.annahmen) && basis.annahmen.length ? { annahmen: basis.annahmen } : {}), ...(lesbarAn() && p && Array.isArray(p.fahrten) ? { nullen: nullFahrten(p.fahrten) } : {}) };
   });
   return { stand: aus.some((w) => w.gemessen) ? "gemessen" : NICHT_GEMESSEN, wochen: aus };
 }
@@ -69,7 +69,7 @@ export function machbarkeitKachel(w) {
   if (w.posten > 0) return { wert: `${w.posten}`, fuss: "offen · machbar", ton: "warn" };
   return { wert: "✓", fuss: "nichts offen", ton: "ok" };
 }
-export function kraftstoffKachel(w) {
+export function kraftstoffKachel(w) { if (prognoseKlarAn() && Array.isArray(w.annahmen) && w.annahmen.length) return kachelMitAnnahmen(kraftstoffKachelHier({ ...w, annahmen: undefined }), w.annahmen); return kraftstoffKachelHier(w); }   /* FIX-CHIFFRES 16.12 G21 (hotfix:prognose_klar_1216) ; AUS : la tuile d'hier */ function kraftstoffKachelHier(w) {
   if (!w.gemessen) return { wert: "–", fuss: "nicht gemessen", ton: "grau" };
   if (!w.fahrten) return { wert: "0 km", fuss: "keine Fahrt im Plan", ton: "ok" }; if (lesbarAn()) { const u = kraftstoffUnbekannt(w); if (u) return kraftstoffKachel1215(u, w); }   // hotfix:lesbar_1215 (K9, R54) : des montants manquent → « unbekannt », jamais 0,00 €
   const eur = w.eur != null && !w.preisFehlt ? euro(w.eur) : null;

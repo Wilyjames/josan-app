@@ -4,7 +4,7 @@
 //  Weg-Toleranz) — les MÊMES dépôts que le Kraftstoff-Manager. Une lecture tombée : `basis` null → « nicht gemessen ».
 //  AUS : rien n'est chargé (la fabrique d'hier, telle quelle).
 // ============================================================
-import { q3An } from "./schalter.js";
+import { q3An } from "./schalter.js"; import { prognoseKlarAn, kraftstoffAnnahmen } from "../../../lib/hotfixPrognoseKlar1216.js";   // FIX-CHIFFRES 16.12 G21
 
 export async function vorausO2Laden() {
   const [{ wochePruefen }, { wochenPrognose }] = await Promise.all([
@@ -17,7 +17,7 @@ export async function vorausO2Laden() {
     const [matrix, fahrzeuge, regeln, uk] = await Promise.all([distanzRepository.lesen(), kraftstoffRepository.fahrzeuge(),
       kraftstoffRepository.verbrauchRegeln(), unterkunftRepository.liste().catch(() => null)]);   // logement illisible : départ du domicile (règle de planFahrten)
     basis = { matrix: matrix || {}, fahrzeuge: Array.isArray(fahrzeuge) ? fahrzeuge : [], unterkuenfte: Array.isArray(uk) ? uk : null,
-      wegToleranzProzent: regeln ? wegToleranzWert(regeln) : 0 };
+      wegToleranzProzent: regeln ? wegToleranzWert(regeln) : 0, ...(prognoseKlarAn() ? { annahmen: kraftstoffAnnahmen({ matrix, regeln, uk }) } : {}) };   // G21 : les hypothèses dites (AUS : rien)
   } catch { basis = null; }
   return { pruefen: wochePruefen, prognose: wochenPrognose, basis };
 }

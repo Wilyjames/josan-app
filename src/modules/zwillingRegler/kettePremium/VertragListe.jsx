@@ -53,7 +53,7 @@ export function LnFaktenListe({ g }) {
   return (
     <div className="kvl" data-anker="zwilling.stundenkette.lnfakten">
       <style>{CSS}</style>
-      <h4>{tt(lw("Noch nicht nachgewiesen — aus der LN-Prüfung"))}</h4>
+      <h4>{tt(lw("Noch nicht nachgewiesen — aus der LN-Prüfung"))}</h4>{f.zeitraum ? <small className="kvl-hinweis" data-fix1216="zeitraum">{f.zeitraum}</small> : null}
       <ul className="kvl-posten" style={{ paddingLeft: 0 }}>
         {f.arten.filter((a) => a.stunden > 0).map((a) => (
           <li key={a.key} data-lnfakt={a.key}><span title={tt(a.label)}>{tt(a.label)}</span><b>{h(a.stunden)}{a.faelle ? ` · ${a.faelle} ${tt(a.faelle === 1 ? "Fall" : "Fälle")}` : ""}</b></li>
