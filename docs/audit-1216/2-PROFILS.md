@@ -26,7 +26,7 @@ Mesure prod en **lecture seule** : `node scripts/audit-1216/profile-messung.mjs 
 | Comptes Dispo reliés à une fiche Mitarbeiter (pour voir leurs congés) | **1 / 20** |
 | `profiles.zuletzt_gesehen_am` renseigné | **0 / 20** (colonne jamais écrite) |
 | Compte dont l'enum serveur `rolle` ne correspond pas au profil | **1** (un compte QM avec `rolle = mitarbeiter`) |
-| Träger choisi qui ne porte pas le profil | 1 (statistiker porté par un compte Admin) |
+| Träger choisi qui ne porte pas le profil | 1 (Fahrgemeinschaft, porté par un compte de profil principal Material qui n'a pas Fahrgemeinschaft dans ses profils) |
 | Comptes `drole` null / hors liste / `aktiv` null / `role` inconnu | 0 / 0 / 0 / 0 |
 | Interrupteurs | `zwilling:regler_1213` AN · `zwilling:ablauf_kontrolle_1213` AN · `fix:nur_hauptprofil_1213` AN · `antraege_daten_nur_ansicht` ein · `planung:nur_schreiben_plan` AN · `rechte_nur_aktives_profil` **absente (= union)** · `hotfix:entlasten_1215` aus |
 | Droits sensibles (role_permissions) | `antraege.daten_lesen` : **15 rôles** · `unterkunft.select` : 10 rôles (dont statistiker, ln_manager, qm) · `ansicht.medizinisch` : admin, GF, verwaltung, **qm** · `personal.gesundheit_lesen` : admin, GF, verwaltung, einsatzleiter, teamleiter · `ansicht.abwesenheiten` + `schreiben.abwesenheit` : aussi **unterkunft, fahrgemeinschaft** |
@@ -99,7 +99,7 @@ Mesure prod en **lecture seule** : `node scripts/audit-1216/profile-messung.mjs 
 
 **G5 · N'importe quel compte peut être choisi comme Träger de n'importe quel profil, paie comprise.**
 - Gravité : gênant · Effort : **S**
-- Ce que voit l'utilisateur : la GF choisit dans la liste de **tous** les comptes. Le compte choisi reçoit ensuite les faits du profil, y compris les faits protégés. Mesure : 1 Träger ne porte pas le profil (statistiker porté par un compte Admin).
+- Ce que voit l'utilisateur : la GF choisit dans la liste de **tous** les comptes. Le compte choisi reçoit ensuite les faits du profil, y compris les faits protégés. Mesure : 1 Träger ne porte pas le profil : Fahrgemeinschaft est confié à un compte Material qui n'a pas ce profil.
 - Cause : `zwilling_profil_traeger_setzen` (`20261213121300_zwilling_nur_hauptprofil.sql:503-506`) ; `zwilling_hp_traeger` `:69-80` ; `zwilling_fakten_lesen` `:341` ; client `VerteilungRegler.jsx:545`.
 - Correction : exiger `profil = drole OR profil = any(droles)`, interdire `lohn`, et filtrer de même la liste client.
 

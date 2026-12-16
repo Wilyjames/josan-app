@@ -131,3 +131,8 @@ ABFRAGEN.schalter_rechte = `select
 ABFRAGEN.rechte_stichprobe = `select permission, count(*)::int rollen, string_agg(rolle::text, ',' order by rolle::text) welche from public.role_permissions
    where permission in ('antraege.daten_lesen','plan.write','plan.anlegen','schreiben.plan','unterkunft.select') group by 1 order by 1`;
 ABFRAGEN.aktiv_null = `select count(*) filter (where aktiv is null)::int aktiv_null, count(*) filter (where role is null or role not in ('disposition','mitarbeiter'))::int role_unbekannt from public.profiles`;
+// contrôle (vérification 16.12) : quel profil a un Träger hors profil, et les Träger de fahrgemeinschaft/fuhrpark/kraftstoff sont-ils un même compte ?
+ABFRAGEN.kontrolle_traeger = `select g.profil, p.drole haupt, (g.profil = any(coalesce(p.droles,'{}'))) in_droles, cardinality(coalesce(p.droles,'{}'))::int anzahl_droles
+   from public.zwilling_profil_traeger g join public.profiles p on p.id = g.konto where g.entfernt_am is null order by 1`;
+ABFRAGEN.kontrolle_gleiches_konto = `select count(distinct g.konto)::int konten from public.zwilling_profil_traeger g join public.profiles p on p.id = g.konto
+   where g.entfernt_am is null and g.profil in ('fahrgemeinschaft','fuhrpark','kraftstoff') and p.drole = 'material'`;
