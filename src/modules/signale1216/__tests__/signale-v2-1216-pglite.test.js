@@ -60,11 +60,30 @@ describe("SIGNALE v2 serveur", () => {
     expect((await zeilen("banc-an-2")).filter((x) => x.drole === "lohn")).toEqual([]);
   });
 
+  it("② AN : un profil sans titulaire actif (comme Kraftstoff en prod) : le signal n'est jamais perdu, il reste au compte qui le reçoit", async () => {
+    await q("update public.profiles set aktiv = false where id = $1", [sub("kraftstoff")]);
+    await glocke("verwaltung", "dispo:verwaltung", "kraftstoff_anfrage", "banc-ohne-halter");
+    const r = await zeilen("banc-ohne-halter");
+    await q("update public.profiles set aktiv = true where id = $1", [sub("kraftstoff")]);
+    expect(r.length).toBeGreaterThan(0);
+    expect(r.every((x) => x.an === "dispo:kraftstoff")).toBe(true);
+  });
+
+  it("② AN : dispo:master seulement pour une décision de l'Administrator ; copie d'un compte à plusieurs profils tombe", async () => {
+    await glocke("master", "dispo:master", "aufgabe_eskaliert", "banc-master");
+    expect(await zeilen("banc-master")).toEqual([]);
+    await glocke("master", "dispo:master", "zwilling_kette_woche_fehlt", "banc-master-eigen");
+    expect((await zeilen("banc-master-eigen")).length).toBe(1);
+    await glocke("lohn", "dispo:teamleiter", "antrag_neu", "banc-antrag");
+    await glocke("teamleiter", "dispo:teamleiter", "antrag_neu", "banc-antrag");
+    expect((await zeilen("banc-antrag")).map((x) => x.drole)).toEqual(["teamleiter"]);
+  });
+
   it("② AN : « still » et « digest » sans push ; adresse personnelle et type inconnu intacts", async () => {
     await glocke("kraftstoff", "dispo:kraftstoff", "tankbeleg_ergaenzt", "banc-still");
     expect((await zeilen("banc-still"))[0]).toMatchObject({ kanal: "still", push_ergebnis: "nur_glocke" });
-    await glocke("ma", `ma:${KONTEN.ma.maId}`, "schicht_zuweisung", "banc-ma");
-    expect((await zeilen("banc-ma"))[0]).toMatchObject({ drole: null, kanal: "sofort", push_ergebnis: null });
+    await glocke("ma", `ma:${KONTEN.ma.maId}`, "schicht_zuweisung", "banc-pers");
+    expect((await zeilen("banc-pers"))[0]).toMatchObject({ drole: null, kanal: "sofort", push_ergebnis: null });
     await glocke("verwaltung", "dispo:verwaltung", "ein_unbekannter_typ", "banc-unbekannt");
     expect((await zeilen("banc-unbekannt"))[0]).toMatchObject({ an: "dispo:verwaltung", kanal: null });
     await glocke("lohn", "dispo:lohn", "ma_ist_lohn_korrigiert", "banc-paie");

@@ -26,6 +26,14 @@ export function planZeilen() {
     z.push({ typ: m[1], neu: s.typ, profile: s.an.filter((p) => BUERO.includes(p)), kanal: s.kanal, ablauf: s.ablauf,
       fristStd: s.frist && s.frist.std != null ? s.frist.std : null, fristWt: s.frist && s.frist.wt != null ? s.frist.wt : null });
   }
+  // un type dont le destinataire dépend du contenu (« glocke:antrag_neu#urlaub » …) : sans profil imposé (rien n'est redirigé),
+  // canal « sofort » ; seules les copies aux comptes qui ne portent pas le profil adressé tombent (titulaire présent)
+  const varianten = new Map();
+  for (const s of SIGNALE) for (const v of s.vorher || []) {
+    const m = /^glocke:([a-z0-9_-]+)#/.exec(v);
+    if (m && !z.some((x) => x.typ === m[1]) && !varianten.has(m[1])) varianten.set(m[1], s.typ);
+  }
+  for (const [typ, neu] of varianten) z.push({ typ, neu, profile: [], kanal: "sofort", ablauf: null, fristStd: null, fristWt: null });
   return z.sort((a, b) => a.typ.localeCompare(b.typ));
 }
 
@@ -56,8 +64,9 @@ export function migrationSql() {
 --  ① signale_v2_plan : une ligne par type de notification → type v2, profils porteurs, canal, pas, Frist.
 --  ② déclencheur trg_01_signale_v2 (BEFORE INSERT on notifications), clé AN seulement :
 --     · une copie à un profil du bureau qui ne porte pas le pas (dispo:<x>, x hors profils) ne part plus ; le porteur la
---       reçoit une fois (même quelle_id + « :sv2:<profil> ») ; la copie de l'Administrator / de la GF par l'expansion
---       de glocke_empfaenger tombe aussi quand ils ne portent pas le pas (ils arrivent au 3e palier) ;
+--       reçoit une fois (même quelle_id + « :sv2:<profil> ») ; un compte qui reçoit dispo:<x> sans porter x (expansion de
+--       l'Administrator, comptes à plusieurs profils : Lohn, QM, GF) n'a plus la copie, si un titulaire de x existe ;
+--       dispo:master seulement pour les décisions de l'Administrator ;
 --     · Lohn ne reçoit plus aucun type du plan (aucun n'est de paie) ;
 --     · canal : daten.signal_kanal ; « still » et « digest » ne poussent pas (push_ergebnis = 'nur_glocke') ;
 --     · adresses personnelles (konto:, ma:) : jamais redirigées (la personne concernée).
@@ -116,14 +125,24 @@ begin
                case when p.kanal = 'sofort' then null else now() end,
                case when p.kanal = 'sofort' then null else 'nur_glocke' end
           from public.glocke_empfaenger('dispo:' || v_prof) e
-         where not exists (select 1 from public.profiles pr where pr.id = e and pr.drole in ('master', 'chefin') and pr.drole <> all (p.profile))
+         where not exists (select 1 from public.profiles pr where pr.id = e and pr.drole <> v_prof and pr.drole <> all (p.profile)
+                             and exists (select 1 from public.glocke_empfaenger('dispo:' || v_prof) e2 join public.profiles p2 on p2.id = e2 where p2.drole = v_prof))
         on conflict do nothing;
       end loop;
       return null;
     end if;
-    -- l'Administrator / la GF reçoivent toute adresse dispo:* par l'expansion : pas quand ils ne portent pas le pas
+  end if;
+  if v_an like 'dispo:%' then
+    -- l'Administrator n'est destinataire que de ses propres décisions (master dans les profils du pas)
+    if substr(v_an, 7) = 'master' and 'master' <> all (p.profile) then return null; end if;
+    -- un compte reçoit dispo:<x> sans porter x (expansion Admin, compte à plusieurs profils : Lohn, QM, GF…) : la copie tombe,
+    -- SEULEMENT si un autre compte porte x comme profil principal (jamais de signal perdu)
     select drole into v_drole from public.profiles where id = new.empfaenger_id;
-    if v_drole in ('master', 'chefin') and v_drole <> all (p.profile) and substr(v_an, 7) <> v_drole then return null; end if;
+    if v_drole is not null and v_drole <> substr(v_an, 7) and v_drole <> all (p.profile)
+       and exists (select 1 from public.glocke_empfaenger(v_an) e join public.profiles pr on pr.id = e
+                    where e <> new.empfaenger_id and pr.drole = substr(v_an, 7)) then
+      return null;
+    end if;
   end if;
   new.daten := coalesce(new.daten, '{}'::jsonb) || jsonb_build_object('signal_kanal', p.kanal, 'signal_typ', p.neu_typ);
   if p.kanal in ('still', 'digest') and new.push_gesendet_am is null then

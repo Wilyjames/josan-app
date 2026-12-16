@@ -107,9 +107,10 @@ Build (`VITE_SUPABASE_URL=https://example.invalid VITE_SUPABASE_ANON_KEY=x`) : v
 ## LOT 3 — le serveur (migration ÉCRITE, non appliquée)
 `supabase/migrations/20261216300000_signale_v2.sql` + `supabase/rollback/20261216300000_signale_v2_inverse.sql`, **générés** par
 `node scripts/signale-1216/migration-schreiben.mjs` (`--check`) depuis la source. Additive, réversible, inerte clé AUS.
-- **Destinataires des Glocken** : `signale_v2_plan` (131 types de notification → type v2, profils, canal, pas, Frist) et le déclencheur
+- **Destinataires des Glocken** : `signale_v2_plan` (132 types de notification → type v2, profils, canal, pas, Frist) et le déclencheur
   `trg_01_signale_v2` (BEFORE INSERT). Clé AN : une copie à un profil qui ne porte pas le pas ne part plus, le porteur la reçoit une fois ;
-  l'Admin et la GF en copie par l'expansion de `glocke_empfaenger` tombent ; Lohn ne reçoit aucun type du plan ; `konto:`/`ma:` jamais redirigés.
+  un compte qui reçoit `dispo:<x>` sans porter x (expansion Admin, comptes à plusieurs profils : Lohn, QM, GF) n'a plus la copie, **seulement si un
+  titulaire de x existe** ; `dispo:master` seulement pour les décisions de l'Admin ; Lohn ne reçoit aucun type du plan ; `konto:`/`ma:` jamais redirigés.
 - **Canal** : `daten.signal_kanal` ; `still` et `digest` ne poussent pas (`push_ergebnis = 'nur_glocke'`, le marqueur que la push-uhr respecte déjà).
 - **Digest** : `signale_v2_digest_zustellen()` + tâche `signale-v2-digest` (05:13 et 06:13 UTC, une Sammelmeldung poussée par compte et par
   jour). Choix : le digest du moteur (`netz-signal-digest`) ne sert que les actions du moteur (constat de lecture) ; y router les émetteurs
@@ -125,7 +126,7 @@ Build (`VITE_SUPABASE_URL=https://example.invalid VITE_SUPABASE_ANON_KEY=x`) : v
   · `ausloeser` des 36 Abläufe jamais lancés : ils venaient de l'ancien catalogue écrit à la main ; le catalogue tiré du code a d'autres ids
     (338 Abläufe) : relève d'ADAPT-JUMEAU / ABL ;
   · index et purge de `notifications`, boucle du jumeau : FIX-SERVEUR (sa branche lue : seul `20261216100000_zwilling_echo_still` existe ; rien n'est doublé).
-- Banc `signale-v2-1216-pglite.test.js` (arbre entier, 8/8, UTC et Europe/Berlin) : AUS à l'octet, copie → porteur, ni Admin/GF/Lohn, still/digest
+- Banc `signale-v2-1216-pglite.test.js` (arbre entier, 10/10, profil sans titulaire compris, UTC et Europe/Berlin) : AUS à l'octet, copie → porteur, ni Admin/GF/Lohn, still/digest
   sans push, paie et inconnu intacts, Sammelmeldung une fois par jour, fusion appliquée puis remise exactement, paliers en Std., l'inverse retire tout.
   Gardes de migrations (versions uniques, trois décisions, Wortlaut 477, gestes et gardes, schalter f2, garde 1064 des Glocken) : 90/90.
 - Pose : appliquer la migration, `read_from["concept:signale_v2_1216"] = "an"`, puis `select public.signale_v2_cron_anwenden();`.
@@ -136,5 +137,39 @@ Build (`VITE_SUPABASE_URL=https://example.invalid VITE_SUPABASE_ANON_KEY=x`) : v
 toutes les 5 min). La décision reste humaine, l'envoi est automatique. À trancher au regard de « Lexoffice jamais automatique ».
 La source SIGNALE garde la Freigabe comme signal `sofort` au profil Kraftstoff ; elle ne touche pas à l'envoi.
 
-## Mesure en prod
-À venir (lot 4).
+## LOT 4 — mesure en prod (lecture seule, agrégats, aucun nom)
+`node scripts/signale-1216/messung.mjs --ref prod --json` (16.12, 09:02 UTC ; `begin transaction read only … rollback`, `read_only: true` ;
+types « lohn » exclus du SQL). Données : `docs/signale-1216/messung-prod-1216.json` (type × profil adressé × profil du compte ; comptes seulement).
+Clés lues : `concept:signale_v2_1216` absente (= AUS), `netz:signal_einmal_1204` an, `kraftstoff:lexoffice_1201` an, `fix:nur_hauptprofil_1213` an.
+
+Glocken sur 30 jours par profil du compte — **avant** (mesuré) / **après** (simulé : la source + le déclencheur de 20261216300000 ;
+digest = une Sammelmeldung par compte et par jour ; une copie redirigée compte une fois par fait au porteur) :
+
+| profil | avant | après |
+|---|---|---|
+| Administrator (master) | 2 953 | 528 |
+| Mitarbeiter | 2 553 | 2 034 |
+| Einsatzleitung | 1 774 | 622 |
+| Geschäftsführung (chefin) | 1 659 | 149 |
+| Verwaltung | 616 | 499 |
+| LN-Management | 494 | 479 |
+| Material | 371 | 355 |
+| Lohn | 243 | 14 |
+| QM | 140 | 18 |
+| Projektmanager | 100 | 13 |
+| Teamleiter | 94 | 10 |
+| Fuhrpark | 0 | 17 |
+| Kraftstoff | 0 | 105 |
+| Statistiker | 0 | 5 |
+| Unterkunft | 0 | 19 |
+| **Push** (toutes les Glocken poussées) | **10 997** | **2 960** |
+
+Lecture des chiffres :
+- **Lohn 14** : ses propres messages (Push, chat, Tagesbericht à son compte) et l'Antrag Vorschuss adressé à `dispo:lohn` (paie, non touché).
+- **Administrator 528** : Kraftstoff, Fuhrpark, Unterkunft et Statistiker **n'ont aucun compte dont c'est le profil principal** en prod ; leurs
+  signaux vont aux comptes choisis comme Träger (dont l'Admin). Le déclencheur ne retire une copie que si un titulaire existe (jamais de perte).
+  Les profils Kraftstoff/Fuhrpark/Unterkunft/Statistiker ci-dessus comptent les cloches qui leur sont adressées.
+- **Mitarbeiter** : les cloches personnelles restent ; seul le canal change (still/digest).
+- C'est une **simulation** sur les lignes mesurées : le chiffre réel après bascule est **nicht gemessen** (la clé n'est pas posée).
+  À remesurer avec le même script, mêmes requêtes.
+
