@@ -9,7 +9,7 @@ const stunden = (h) => (h === null || h === undefined ? null : `${Number(h).toLo
 const wort = (n, eins, viele) => (n === 1 ? eins : viele);
 /** Revue d'intégration 13.12 : un total SANS aucun Soll-Tag ni jour saisi (personne n'a de Tagesbericht dans la période)
  *  ne mesure rien — « nicht gemessen », jamais « 0 offene Tage · 0 h · Lückenlos / Alles erfasst ». */
-export const gesamtGemessen = (g) => (g && (Number(g.soll) > 0 || Number(g.erfasst) > 0) ? g : null);
+export const gesamtGemessen = (g) => (g && (Number(g.soll) > 0 || Number(g.erfasst) > 0 || Number(g.heuteOffen) > 0) ? g : null);   // FIX-CHIFFRES 16.12 G2 : seul aujourd'hui dû (clé hotfix:chiffres_1216) n'est pas « nichts gemessen » ; AUS : heuteOffen > 0 implique soll > 0 (inchangé)
 
 /** Le geste « aller à » : défile jusqu'à l'élément et lui donne le focus (un bouton, un champ). Rend true s'il existe. */
 export function zuAnker(selektor) {
@@ -35,7 +35,7 @@ export function uebersichtLage(d, gesten = {}) {
   const g = gesamtGemessen(d.gesamt || null);
   const offen = g ? Number(g.offen) || 0 : null;
   const ung = d.ungedeckt || null;
-  const ton = ung && ung.heute > 0 ? "rot" : (fehlen > 0 || (offen || 0) > 0) ? "orange" : (n || g) ? "ok" : "grau";
+  const ueb = g && chiffres1216An() && Number.isInteger(g.heuteOffen) ? Math.max(0, (offen || 0) - g.heuteOffen) : (offen || 0); const ton = ung && ung.heute > 0 ? "rot" : (fehlen > 0 || ueb > 0) ? "orange" : (n || g) ? "ok" : "grau";   /* FIX-CHIFFRES 16.12 G2 : la couleur sur les jours clos, comme le Kalender ; AUS : ueb = offen */
   const titel = ung && ung.heute > 0 ? `${ung.heute} ${wort(ung.heute, "Funktion ist", "Funktionen sind")} heute ungedeckt`
     : !n ? "Heute ist noch kein Bericht fällig"
     : fehlen > 0 ? `${ab} von ${n} Berichten von heute sind da`

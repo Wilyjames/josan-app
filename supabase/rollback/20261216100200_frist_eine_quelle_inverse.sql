@@ -4,5 +4,11 @@
 -- recopiées restent (elles sont tracées : zwilling_regler_verlauf et netz_reglage_versionen, grund « FIX-CHIFFRES 1216 … »).
 -- Rien n'est effacé.
 -- =============================================================================
-alter table public.netz_reglage_versionen disable trigger frist_eine_1216_aus_reglage;
-alter table public.zwilling_frist disable trigger frist_eine_1216_ins_modell;
+do $r$ begin
+  if exists (select 1 from pg_trigger where tgname = 'frist_eine_1216_aus_reglage') then
+    alter table public.netz_reglage_versionen disable trigger frist_eine_1216_aus_reglage;
+  end if;
+  if exists (select 1 from pg_trigger where tgname = 'frist_eine_1216_ins_modell') then
+    alter table public.zwilling_frist disable trigger frist_eine_1216_ins_modell;
+  end if;
+end $r$;

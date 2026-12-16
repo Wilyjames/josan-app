@@ -35,7 +35,7 @@ returns trigger language plpgsql security definer set search_path = '' as $$
 declare
   v_el text;
   v_w int;
-  v_alt public.zwilling_frist%rowtype;
+  v_alt record;   -- record, pas %rowtype : la fonction se crée aussi dans un monde sans ces tables
 begin
   if new.feld <> 'frist' or pg_trigger_depth() > 1 or not public.hotfix_frist_eine_1216_an() then
     return null;
@@ -45,7 +45,7 @@ begin
   end if;
   v_el := new.ablauf_id || '#' || new.nr::text;
   v_w := (new.neu ->> 'frist_werktage')::numeric::int;
-  select * into v_alt from public.zwilling_frist f where f.art = 'schritt' and f.element = v_el and f.portee = 'firma' and f.portee_ref = '' for update;
+  select f.id, f.aktiv, f.wert, f.einheit into v_alt from public.zwilling_frist f where f.art = 'schritt' and f.element = v_el and f.portee = 'firma' and f.portee_ref = '' for update;
   if v_w > 0 then
     insert into public.zwilling_frist (art, element, portee, portee_ref, wert, einheit, herkunft, aktiv, geaendert_am, geaendert_von)
     values ('schritt', v_el, 'firma', '', v_w, 'werktage', 'leitung', true, now(), new.geaendert_von)
@@ -65,14 +65,18 @@ begin
 end;
 $$;
 revoke all on function public.frist_eine_1216_aus_reglage() from public, anon, authenticated;
-create or replace trigger frist_eine_1216_aus_reglage after insert on public.netz_reglage_versionen
-  for each row execute function public.frist_eine_1216_aus_reglage();
+do $t1$ begin   -- sans le Netz (monde partiel) : pas de trigger, rien d'autre ne change
+  if to_regclass('public.netz_reglage_versionen') is not null and to_regclass('public.zwilling_frist') is not null then
+    execute 'create or replace trigger frist_eine_1216_aus_reglage after insert on public.netz_reglage_versionen
+      for each row execute function public.frist_eine_1216_aus_reglage()';
+  end if;
+end $t1$;
 
 -- ② Regler (zwilling_frist) → le modèle d'Ablauf
 create or replace function public.frist_eine_1216_ins_modell()
 returns trigger language plpgsql security definer set search_path = '' as $$
 declare
-  v_a public.tagesbericht_ablaeufe;
+  v_a record;
   v_nr int;
   v_w int;
   v_alt jsonb;
@@ -90,7 +94,7 @@ begin
   end if;
   v_nr := split_part(new.element, '#', 2)::int;
   v_w := new.wert::int;
-  select * into v_a from public.tagesbericht_ablaeufe a where a.id = split_part(new.element, '#', 1) and a.archiviert_am is null for update;
+  select a.id, a.schritte, a.version into v_a from public.tagesbericht_ablaeufe a where a.id = split_part(new.element, '#', 1) and a.archiviert_am is null for update;
   if not found then return null; end if;
   select s into v_alt from jsonb_array_elements(v_a.schritte) s where (s ->> 'nr') = v_nr::text limit 1;
   if v_alt is null or (jsonb_typeof(v_alt -> 'frist_werktage') = 'number' and (v_alt ->> 'frist_werktage')::numeric = v_w) then
@@ -111,5 +115,9 @@ begin
 end;
 $$;
 revoke all on function public.frist_eine_1216_ins_modell() from public, anon, authenticated;
-create or replace trigger frist_eine_1216_ins_modell after insert or update on public.zwilling_frist
-  for each row execute function public.frist_eine_1216_ins_modell();
+do $t2$ begin
+  if to_regclass('public.netz_reglage_versionen') is not null and to_regclass('public.zwilling_frist') is not null then
+    execute 'create or replace trigger frist_eine_1216_ins_modell after insert or update on public.zwilling_frist
+      for each row execute function public.frist_eine_1216_ins_modell()';
+  end if;
+end $t2$;

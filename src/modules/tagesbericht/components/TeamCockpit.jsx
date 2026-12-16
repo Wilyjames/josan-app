@@ -173,7 +173,7 @@ export function cockpitDaten({ team, von, bis, heute, namen = null, funktionsNam
       letzterTag: letzter,
       daten: {
         erfasst: erfasst.map((t) => t.datum),
-        offen: sollListe.filter((d) => !erfasstSet.has(d) && !feiertagSet.has(d)),
+        offen: [...sollListe.filter((d) => !erfasstSet.has(d) && !feiertagSet.has(d)), ...(chiffres1216An() && k.heuteOffen > 0 && !sollListe.includes(heute) ? [heute] : [])],   /* FIX-CHIFFRES 16.12 G2 : la liste = la tuile (überfällig + heute) ; AUS : comme hier */
         // « ohne Zeit » : un jour de travail saisi sans heure — un jour d'absence (Urlaub, Krank, Frei, Feiertag) n'en a pas à avoir
         ohneZeit: erfasst.filter((t) => (!t.von || !t.bis) && !STATUS_OHNE_BERICHT.includes(t.status) && t.status !== "feiertag").map((t) => t.datum),
         nachgetragen: tage.filter((t) => t.nachgetragen).map((t) => t.datum),
