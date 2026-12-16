@@ -158,11 +158,45 @@
      2931,
      3000,
      "Fin de dispoSchreiben (journal avec entscheidungen, setDispoVorschau(null), toast « Dispo-Import: n Wochen · m Zellen übernommen »). importSharePoint (l.2937) : vérifie la configuration, frage « SharePoint-Import » (champ lien, bouton « Laden »), downloadSharePointExcel puis loadFile — pas d'écriture propre. clearWeeks (l.2949) : frage « Gesamte Einsatzplanung entfernen? » avec mot « LÖSCHEN » et bouton « OK, löschen » ; baustellenLoeschplan(alles) → baustelleSidecarsLoeschen (sidecars Material/QR, Rückgaben, Dateien, notifications… avec wer/grund, l.2962), writeWeek de chaque semaine vidée (l.2965), persistAll(nd) avec stammdaten.imports:[] (l.2966), puis rechargement de state:hinweise/ln/finanzen — AUS : par setHinweise/setLnState/setFin qui RÉÉCRIVENT les valeurs relues ; AN : relecture seule. Toast « ✓ Einsatzplanung entfernt · n Baustellenkasten vollständig bereinigt ». useDemo (l.2974) : frage « Demo laden — bestehende Planung ersetzen? » puis persistAll des données démo dans le magasin RÉEL, sSet state:brett/brettack (l.2987), setters miroirs (antraege, msgs, ln, ist/anwesen durchTor:false, verf, psaq, qualis, fuelwk, hinweise, conf, rechnreg, fin, dispoprofiles/msgs, showroom), seedeDemoBestaetigung/Kraftstoff/Ln. Toutes citées D1 (2937-3000). Aucune garde de profil locale dans ces fonctions : la restriction dépend des boutons appelants (vus l.3090+)."
+    ],
+    [
+     3001,
+     3049,
+     "Fin de useDemo (« Demo laden » dans le magasin RÉEL du mandant) : seedeDemoSakraKanal, Chat, Anschlaege, Dateien, Verwaltung, Statistik, Lohn, Material, Koordination, Notation, SonstigeAntraege, Diagnose, Unterkunft, Fahrgemeinschaft, Buero, LnKlaerung, seedeDemoNotifications (cloches démo dans la vraie table, l.3019), seedeDemoRest (l.3020) et seedeDemoOktober (l.3022) avec toast d'échec, puis « Demo geladen — alle Rollen & Szenarien aktiv ». D1 ne cite de ce bloc que l.3000 et l.3020 (technique app.demo.laden) : les écritures l.3001-3019 et 3022 ne sont citées nulle part. Rendu anticipé : verrou du mode client KundenModusSperre (gastgeberPruefen, Abmelden/Verlassen, l.3029) ; écran de chargement (logo, « wird geladen », PlanSpeicherWartet, BootWache) tant que !loaded. demoBanner (l.3043) : bandeau « GLOBALE DEMO — nichts hier zählt im echten Betrieb… » si la démo globale est active, sinon TutorialLeiste dans le monde d'exercice sans session. Aucune garde de profil dans useDemo lui-même."
     ]
    ]
   }
  },
- "manques": [],
+ "manques": [
+  {
+   "ort": "src/legacy/App.jsx:3001",
+   "ecrit": "repository:seedeDemoSakraKanal/seedeDemoChat/seedeDemoAnschlaege/seedeDemoDateien/seedeDemoVerwaltung/seedeDemoStatistik/seedeDemoLohn/seedeDemoMaterial/seedeDemoKoordination/seedeDemoNotation/seedeDemoSonstigeAntraege/seedeDemoDiagnose/seedeDemoUnterkunft/seedeDemoFahrgemeinschaft/seedeDemoBuero/seedeDemoLnKlaerung/seedeDemoNotifications/seedeDemoOktober (l.3001-3019, 3022) — écrivent dans le magasin RÉEL du mandant (chat, anschlaege, dateien, verwaltung, notifications…)",
+   "ecran": "Login / écran « Noch keine Daten » — useDemo (App.jsx:2974)",
+   "bouton": "OK, Demo laden",
+   "profil": "master",
+   "droit": "src/legacy/App.jsx:3393 (bouton Login, garde côté appelant) ; aucune garde dans useDemo",
+   "proposition": {
+    "id": "app.demoLadenModule",
+    "titre_de": "Demo laden — Module säen",
+    "declencheur": "geste:app.demo.laden",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/legacy/App.jsx:1466",
+   "ecrit": "repository:seedeDemoChat/Anschlaege/Dateien/Verwaltung/Statistik/Lohn/Material/Koordination/Notation/SonstigeAntraege/Diagnose/Unterkunft/Fahrgemeinschaft/Buero/LnKlaerung (l.1466-1480) + seedeDemoNotifications (l.1481) — magasin démo local (DEMO)",
+   "ecran": "App (chargement en mode démo)",
+   "bouton": null,
+   "profil": "master",
+   "droit": "src/legacy/App.jsx:1439 (demoOn ou account.__devDemo)",
+   "proposition": {
+    "id": "app.demoBootSaatModule",
+    "titre_de": "Demo-Start — Module säen",
+    "declencheur": "chargement",
+    "technique": true
+   }
+  }
+ ],
  "bugs": [
   "src/legacy/App.jsx:1714 — relecture temps réel : une lecture readWeek tombée (catch → undefined, l.1700) est traitée comme une semaine supprimée et retire la semaine de data.weeks ; la garde planRtLesungAnwendbar n'agit que si planung:rt_lesefehler_behalten_1206 est « an », AUS par défaut = la semaine disparaît de l'écran jusqu'au tick suivant.",
   "src/legacy/App.jsx:2087 — setAnwesen calcule einzelneAenderung(anwesen,v) sur l'état React de la fermeture (pas frisch.current comme setIst l.2050) : deux saisies rapides peuvent être vues comme un changement multiple et partir par spiegelSchreiben state:anwesen brut, sans la porte Zeitbefund (droit, mois clos, Verlauf).",
