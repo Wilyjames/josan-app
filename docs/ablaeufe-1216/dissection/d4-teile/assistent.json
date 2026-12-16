@@ -422,7 +422,7 @@
    ]
   },
   "src/modules/assistent/vorwarnen.js": {
-   "lignes": 173,
+   "lignes": 172,
    "tranches": [
     [
      1,
@@ -433,6 +433,11 @@
      114,
      173,
      "vorwarnungen (l.114) : une phrase par personne en infraction ArbZG (arbzgMap sous arbzgRegelungAn l.120-143), « Rückgaben … in Verzug » si auditKennzahlen compte > 0 (l.146-152), anomalies (l.155), veilles réalisées (l.163) ; aucune écriture, aucune cloche, aucun push : seulement des phrases à afficher."
+    ],
+    [
+     114,
+     172,
+     "vorwarnungen (l.114) : une phrase par personne en infraction ArbZG (arbzgMap sous arbzgRegelungAn l.120-143), « Rückgaben … in Verzug » si auditKennzahlen > 0 (l.146-152), anomalies (l.155), veilles réalisées (l.163), c3oxUtc (l.172) ; aucune écriture, aucune cloche."
     ]
    ]
   },
@@ -697,13 +702,2660 @@
    ]
   }
  },
- "gestes": [],
- "ablaeufe": [],
- "techniques": [],
- "nonEcritures": [],
+ "gestes": [
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/assistent/handeln.js:183",
+     "quoi": "wartendeEntwuerfe : la ligne « wartet auf Ja » lue par la Lage/Kompass (pas une cloche)",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "assistent.auftragAusfuehren",
+    "assistent.befehlAblehnen"
+   ],
+   "bouton": "Fragen",
+   "id": "assistent.entwurfVorbereiten",
+   "titre_de": "Auftrag als Entwurf vorbereiten (wartet auf Ja)",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:471",
+    "src/modules/assistent/components/AssistentFrage.jsx:488",
+    "src/modules/assistent/components/AssistentFrage.jsx:490",
+    "src/modules/assistent/handeln.js:95",
+    "src/modules/assistent/handeln.js:197"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "livre des ordres (auftraege) de l'appareil, ou du compte sous smart.auftragsbuch_server (src/modules/smart/speicher.js) : ligne « Entwurf: … » STUFE vorbereiten, stand offen"
+    }
+   ],
+   "ecran": "Josan-Assistent › Unterhaltung (AssistentFrage gross, src/legacy/App.jsx:5969) ; tiroir Josan de chaque écran (src/legacy/App.jsx:6164)",
+   "declencheur": "événement:phrase tapée/dictée reconnue comme ordre (stellen, AssistentFrage.jsx:446)",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
+   "doutes": "N'existe que sous josan.handeln (handeln.js:63) ; sous josan:voll_handeln_1213 l'échelle de la ligne du catalogue transforme l'ordre en simple préparation si le niveau < requis (vollHandeln.js:142-168)."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Nein",
+   "id": "assistent.befehlAblehnen",
+   "titre_de": "Auftrag ablehnen (Nein)",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:535",
+    "src/modules/assistent/handeln.js:203"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "livre des ordres : ligne Entwurf → VERWORFEN « Nein gesagt. »"
+    }
+   ],
+   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:97)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
+   "doutes": "Solde aussi le tour d'un Dauerauftrag (dauerGetan l.535)."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/lib/assistent/auftragLauf.js:255",
+     "quoi": "assistent_anfrage_gesendet",
+     "devrait": false
+    }
+   ],
+   "suivants": [
+    "assistent.jaMessen",
+    "assistent.auftragZuruecknehmen"
+   ],
+   "bouton": "Ja, ausführen",
+   "id": "assistent.auftragAusfuehren",
+   "titre_de": "Auftrag nach Ja ausführen",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:528",
+    "src/modules/assistent/components/AssistentFrage.jsx:530",
+    "src/modules/assistent/handeln.js:281",
+    "src/lib/assistent/auftragLauf.js:212"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "auftragAusfuehren : portes de l'hôte (sende → notifications, planSchreiben → plan:week par updateWeek, veilleSetzen, ketteStarten, antragVorbereiten, szenarioSpeichern) ; livre des ordres ERLEDIGT/GESCHEITERT (auftragLauf.js:245)"
+    },
+    {
+     "art": "repository",
+     "cible": "logEreignis → Verlauf assistent_anfrage_gesendet (auftragLauf.js:255)"
+    }
+   ],
+   "ecran": "AuftragKarte dans le fil (src/modules/assistent/components/AuftragKarte.jsx:94)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
+   "doutes": "Le profil réel est celui que la porte accepte ; plan-schreiben (le geste écrivant le plus fréquent) est DISPO_PLAN_SCHREIBT → einsatzleiter. Bloqué si un contrôle « verweigert » (AssistentFrage.jsx:525, handeln.js:150)."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": null,
+   "id": "assistent.jaMessen",
+   "titre_de": "Ja für die Selbstständigkeit messen",
+   "appels": [
+    "src/modules/assistent/vollHandelnTueren.js:40",
+    "src/modules/assistent/vollHandelnTueren.js:62",
+    "src/modules/assistent/vollHandelnTueren.js:86",
+    "src/lib/assistent/auftragLauf.js:266"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "zwilling_josan_ja_messen → zwilling_autonomie_messung (supabase/migrations/20261213153000_josan_voll_messung_baustelle.sql:90)"
+    }
+   ],
+   "ecran": "arrière-plan du livre des ordres (aucun écran)",
+   "declencheur": "geste:assistent.auftragAusfuehren",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261213153000_josan_voll_messung_baustelle.sql:90 (SECURITY DEFINER, connecté, droit jugé au serveur) ; porte seulement sous josan:voll_handeln_1213 (src/modules/assistent/vollHandelnTueren.js:69)",
+   "doutes": "Mesure seulement : ne monte AUCUN niveau (vollHandelnTueren.js:16-17)."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/lib/assistent/auftragLauf.js:343",
+     "quoi": "jaMessen « korrigiert » (mesure, pas une trace Verlauf)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Ja, rückgängig machen",
+   "id": "assistent.auftragZuruecknehmen",
+   "titre_de": "Ausgeführten Auftrag rückgängig machen",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:540",
+    "src/modules/assistent/vollHandelnTueren.js:82",
+    "src/lib/assistent/auftragLauf.js:315"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "rueckgaengigAusfuehren : portes de retour (planZuruecknehmen, veilleZuruecknehmen, ketteAbbrechen, szenarioVerwerfen)"
+    }
+   ],
+   "ecran": "AuftragKarte (src/modules/assistent/components/AuftragKarte.jsx:116)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
+   "doutes": "Un message parti ne se reprend pas (AuftragKarte.jsx:125)."
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Ja, ausführen",
+   "id": "assistent.szenarioSpeichern",
+   "titre_de": "Antwort als Szenario im Regler speichern",
+   "appels": [
+    "src/modules/assistent/vollHandelnTueren.js:74",
+    "src/modules/assistent/vollHandelnTueren.js:91",
+    "src/modules/assistent/components/AssistentFrage.jsx:643"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "zwilling_szenario_speichern (reglerPorten, zwillingRegler/etape7/stand.js) — modus entwurf (Leitung) ou training"
+    }
+   ],
+   "ecran": "Josan-Assistent › réponse de domaine, geste « auftrag » puis AuftragKarte",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "src/modules/assistent/vollHandelnTueren.js:95 (Entwurf pour chefin/master, sinon Übung) ; darfSzenario src/lib/assistent/wissen/szenario.js ; serveur zwilling_szenario_speichern juge le droit (vollHandelnTueren.js:9)",
+   "doutes": "Les autres profils de bureau ne sauvent qu'une Übung qui ne change rien (l.99)."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:634",
+     "quoi": "meldung du relais (porte sende)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/lib/assistent/auftragLauf.js:255",
+     "quoi": "assistent_anfrage_gesendet",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Ja, fragen",
+   "id": "assistent.relaisSenden",
+   "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:634",
+    "src/modules/assistent/components/AssistentFrage.jsx:638",
+    "src/modules/smart/relaisRepository.js:42"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "auftragAusfuehren(relaisAlsAuftrag) → porte sende (notification au profil porteur)"
+    },
+    {
+     "art": "rpc",
+     "cible": "smart_relais_stellen (sous smart.staffelstab_lage)"
+    }
+   ],
+   "ecran": "Antwort › bloc Relais (AssistentFrage.jsx:309)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
+   "doutes": "Le relais ne part qu'après un refus de DROIT (relaisFuer l.617)."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/lib/assistent/geste.js:74",
+     "quoi": "meldung du geste",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/lib/assistent/geste.js:84",
+     "quoi": "assistent_anfrage_gesendet",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "libellé du geste (x.text)",
+   "id": "assistent.gesteAusfuehren",
+   "titre_de": "Vorgeschlagene Geste ausführen",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:647",
+    "src/lib/assistent/geste.js:74",
+    "src/lib/assistent/geste.js:84"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "gesteAusfuehren → tueren.sende (notification) puis logEreignis"
+    }
+   ],
+   "ecran": "Antwort › rangée des gestes (AssistentFrage.jsx:332)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Ja, ausführen",
+   "id": "assistent.auftragAnnehmen",
+   "titre_de": "Auftrag aus der Liste annehmen",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:662",
+    "src/modules/assistent/components/AssistentFrage.jsx:667"
+   ],
+   "ecrit": [
+    {
+     "art": "befehl",
+     "cible": "gesteAusfuehren(a.geste) → portes de l'hôte"
+    },
+    {
+     "art": "kv",
+     "cible": "livre des ordres ERLEDIGT/GESCHEITERT avec motif"
+    }
+   ],
+   "ecran": "Josan-Assistent › Aufträge (AuftraegeListe.jsx:96)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Verwerfen",
+   "id": "assistent.auftragVerwerfen",
+   "titre_de": "Auftrag aus der Liste verwerfen",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:676"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "livre des ordres VERWORFEN « Von der Person verworfen. »"
+    }
+   ],
+   "ecran": "Josan-Assistent › Aufträge (AuftraegeListe.jsx:100)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "signaux": [],
+   "suivants": [
+    "assistent.dauerauftragGetan",
+    "assistent.dauerauftraegeSichern"
+   ],
+   "bouton": "Anlegen",
+   "id": "assistent.dauerauftragAnlegen",
+   "titre_de": "Dauerauftrag anlegen",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:545",
+    "src/modules/assistent/components/AssistentFrage.jsx:547"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "dauerauftraege de l'appareil (lib/assistent/dauerauftraege.js, geraeteSpeicher)"
+    }
+   ],
+   "ecran": "Josan-Assistent › Heute › Daueraufträge (HeuteReiter.jsx:137)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Pausieren / Fortsetzen / Beenden",
+   "id": "assistent.dauerauftragStand",
+   "titre_de": "Dauerauftrag pausieren, fortsetzen oder beenden",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:555"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "dauerauftraege de l'appareil : stand aktiv/pausiert/beendet"
+    }
+   ],
+   "ecran": "Josan-Assistent › Heute (HeuteReiter.jsx:117-121)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": null,
+   "id": "assistent.dauerauftragGetan",
+   "titre_de": "Dauerauftrag-Termin als erledigt buchen",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:522",
+    "src/modules/assistent/components/AssistentFrage.jsx:497",
+    "src/modules/assistent/components/AssistentFrage.jsx:532"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "dauerauftraege de l'appareil : tour soldé (dauerauftragGetan)"
+    }
+   ],
+   "ecran": "Josan-Assistent › Heute → fil (onVorbereiten, AssistentFrage.jsx:743)",
+   "declencheur": "geste:assistent.auftragAusfuehren | geste:assistent.befehlAblehnen",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:197 (« assistent » au socle STATS_BASE : écran Josan ouvert à tout profil de bureau, aucune garde à l'écran AssistentFrage.jsx:349) ; chaque porte juge : planSchreiben → DISPO_PLAN_SCHREIBT src/lib/roles.js:922, sende → torWache(meldungen) (src/lib/assistent/geste.js:9)",
+   "doutes": "Le tour se solde seulement après la réponse oui/non (l.520-522)."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [],
+   "suivants": [
+    "assistent.vorbereitungAntworten"
+   ],
+   "bouton": "Auf dem Konto sichern",
+   "id": "assistent.dauerauftraegeSichern",
+   "titre_de": "Daueraufträge auf dem Konto sichern",
+   "appels": [
+    "src/modules/assistent/dauerauftragServer.js:33",
+    "src/modules/assistent/dauerauftragServer.js:55",
+    "src/modules/assistent/dauerauftragServer.js:58",
+    "src/modules/assistent/dauerauftragServer.js:94"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "smart_dauerauftrag_setzen → smart_dauerauftraege (supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:201)"
+    }
+   ],
+   "ecran": "Heute › Vom Server vorbereitet (VorbereitungenServer.jsx:41)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:158 (smart_dauer_garde : clé smart.dauerauftrag_server + compte actif, tout profil ; chacun ses ordres)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [],
+   "suivants": [
+    "assistent.entwurfVorbereiten"
+   ],
+   "bouton": "Ja, vorbereiten / Nein",
+   "id": "assistent.vorbereitungAntworten",
+   "titre_de": "Vom Server vorbereiteten Auftrag bestätigen oder ablehnen",
+   "appels": [
+    "src/modules/assistent/dauerauftragServer.js:74",
+    "src/modules/assistent/dauerauftragServer.js:92",
+    "src/modules/assistent/dauerauftragServer.js:93",
+    "src/modules/assistent/components/VorbereitungenServer.jsx:60"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "smart_vorbereitung_antworten → smart_vorbereitungen.stand ja/nein (migration 20261112420400 l.299)"
+    }
+   ],
+   "ecran": "Heute › Vom Server vorbereitet (VorbereitungenServer.jsx:32-37)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:299 (smart_vorbereitung_antworten, garde smart_dauer_garde l.158)",
+   "doutes": "Le oui ne fait que rouvrir le chemin d'hier (onVorbereiten → stellen) : l'ordre attend ensuite son propre Ja."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [],
+   "suivants": [
+    "assistent.lernenZuruecksetzen"
+   ],
+   "bouton": "Ja / Nein",
+   "id": "assistent.rueckmeldungGeben",
+   "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:681",
+    "src/modules/assistent/components/AssistentFrage.jsx:690",
+    "src/modules/assistent/lernenRepository.js:28",
+    "src/modules/assistent/lernenRepository.js:66"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "rueckmeldungen de l'appareil (lib/assistent/rueckmeldung.js)"
+    },
+    {
+     "art": "rpc",
+     "cible": "josan_rueckmeldung_setzen → josan_rueckmeldung (sous josan.lernen)"
+    }
+   ],
+   "ecran": "RueckmeldungLeiste sous une réponse (RueckmeldungLeiste.jsx:32-45)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81 (josan_lernen_garde : profil demandé = profil du compte)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm",
+    "mitarbeiter"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Rückgängig",
+   "id": "assistent.lernenZuruecksetzen",
+   "titre_de": "Gelernte Ablehnungen zurücksetzen",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:693",
+    "src/modules/assistent/lernenRepository.js:75"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "josan_rueckmeldung_zuruecksetzen → josan_rueckmeldung_zurueck"
+    }
+   ],
+   "ecran": "Unterhaltung › « Weniger davon » (AssistentFrage.jsx:914)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81 (josan_lernen_garde)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fuhrpark",
+    "verwaltung",
+    "kraftstoff",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "signaux": [],
+   "suivants": [
+    "mitteilungen.nachrichtAnMaSenden"
+   ],
+   "bouton": null,
+   "id": "mitteilungen.gelesenQuittieren",
+   "titre_de": "Nachrichten eines Mitarbeiters als gelesen markieren",
+   "appels": [
+    "src/modules/mitteilungen/MsgsView.jsx:63",
+    "src/modules/mitteilungen/MsgsView.jsx:65",
+    "src/legacy/App.jsx:1965"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs : rd:true sur les messages du MA visibles"
+    }
+   ],
+   "ecran": "Team › Mitteilungen (MsgsView, src/legacy/App.jsx:5824)",
+   "declencheur": "ouverture d'écran (fil d'un MA choisi)",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1028 (ROLE_TOPICS : einsatzleiter allgemein/problem ; les fils visibles seulement) ; vue msgs dans DISPO_ALLOW src/lib/roles.js:279",
+   "doutes": "Le fil « lohn » (paie) n'est quittancé que par le profil lohn : hors dissection."
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fuhrpark",
+    "verwaltung",
+    "kraftstoff",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/mitteilungen/MsgsView.jsx:77",
+     "quoi": "mitteilungNotif (notificationsRepository.sendeAlle)",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Senden",
+   "id": "mitteilungen.nachrichtAnMaSenden",
+   "titre_de": "Mitteilung an einen Mitarbeiter senden",
+   "appels": [
+    "src/modules/mitteilungen/MsgsView.jsx:81",
+    "src/modules/mitteilungen/MsgsView.jsx:82",
+    "src/modules/mitteilungen/MsgsView.jsx:77"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs : message from dispo, topic choisi (sSet, App.jsx:1965)"
+    }
+   ],
+   "ecran": "Team › Mitteilungen › fil du MA (MsgsView.jsx:210)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/lib/roles.js:1028 (sujets permis ROLE_TOPICS) ; aucun darfSchreiben à l'écran (MsgsView.jsx:76-83)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fuhrpark",
+    "verwaltung",
+    "kraftstoff",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Senden",
+   "id": "mitteilungen.pultAntwortSenden",
+   "titre_de": "Im Abteilungsfaden antworten",
+   "appels": [
+    "src/modules/mitteilungen/MsgsView.jsx:78"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "chatRepository (pultAntwortSenden) → fil chat:konv du propriétaire"
+    }
+   ],
+   "ecran": "Team › Mitteilungen avec un fil d'Abteilung ouvert (MsgsView.jsx:220)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/mitteilungen/MsgsView.jsx:78 (pultAntwortSenden reçoit drole + schreibRechte ; refus verboten rendu)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fuhrpark",
+    "verwaltung",
+    "kraftstoff",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/mitteilungen/MsgsView.jsx:201",
+     "quoi": "aucune trace de l'édition",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "✎ bearbeiten",
+   "id": "mitteilungen.nachrichtBearbeiten",
+   "titre_de": "Eigene Mitteilung bearbeiten",
+   "appels": [
+    "src/modules/mitteilungen/MsgsView.jsx:201"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs : text + edit"
+    }
+   ],
+   "ecran": "Team › Mitteilungen › bulle (MsgsView.jsx:205)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/mitteilungen/eigeneNachricht.js:26 (garde d'écran seulement, 30 min, MsgsView.jsx:193)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fuhrpark",
+    "verwaltung",
+    "kraftstoff",
+    "material",
+    "lnb",
+    "projektmanager",
+    "qm"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/mitteilungen/MsgsView.jsx:206",
+     "quoi": "aucune trace de la suppression",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "🗑 löschen",
+   "id": "mitteilungen.nachrichtLoeschen",
+   "titre_de": "Eigene Mitteilung löschen",
+   "appels": [
+    "src/modules/mitteilungen/MsgsView.jsx:206"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs : message retiré"
+    }
+   ],
+   "ecran": "Team › Mitteilungen › bulle (MsgsView.jsx:206)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/mitteilungen/eigeneNachricht.js:26 (garde d'écran seulement ; aucune garde d'auteur serveur, l.10)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/mitteilungen/MsgsView.jsx:97",
+     "quoi": "mitteilungNotif par MA",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "📢 An ALLE",
+   "id": "mitteilungen.anAlleSenden",
+   "titre_de": "Mitteilung an alle Mitarbeiter senden",
+   "appels": [
+    "src/modules/mitteilungen/MsgsView.jsx:94",
+    "src/modules/mitteilungen/MsgsView.jsx:97"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs : un message par MA"
+    }
+   ],
+   "ecran": "Team › Mitteilungen (MsgsView.jsx:125)",
+   "declencheur": "clic",
+   "profil": "teamleiter",
+   "droit": "src/lib/roles.js:1028 (bouton seulement si le profil lit tous les sujets : master/chefin/teamleiter, MsgsView.jsx:99, l.125)"
+  },
+  {
+   "peutAussi": [
+    "chefin",
+    "master",
+    "teamleiter",
+    "verwaltung",
+    "fuhrpark",
+    "kraftstoff",
+    "material",
+    "lnb",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "projektmanager",
+    "qm"
+   ],
+   "signaux": [],
+   "suivants": [],
+   "bouton": "Archivieren",
+   "id": "mitteilungen.fadenArchivieren",
+   "titre_de": "Abteilungsfaden archivieren",
+   "appels": [
+    "src/modules/mitteilungen/components/MitteilungenZentrale.jsx:162"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "chatRepository.archivieren (chat:konv archiviert)"
+    }
+   ],
+   "ecran": "Mitteilungen-Zentrale › Anfragen (MitteilungenZentrale.jsx:91)",
+   "declencheur": "clic",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/chat/repository.js:1331 (abteilungGesteVerboten : seule l'Abteilung du fil archive)"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/rechte/ModuleJeProfil.jsx:59",
+     "quoi": "aucune cloche aux comptes du profil changé",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "Speichern",
+   "id": "rechte.moduleJeProfilSpeichern",
+   "titre_de": "Module je Profil speichern",
+   "appels": [
+    "src/modules/rechte/ModuleJeProfil.jsx:59"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "rechte_setzen → role_permissions"
+    }
+   ],
+   "ecran": "Stammdaten › Alle Rechte › Module je Profil (src/modules/stammdaten/StammdatenSchirm.jsx:1115)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261113433010_e7_k1_ma_schutz_kontoart.sql:94 (rechte_setzen : hat_recht('rechte.write')) ; garde d'écran darfRechteAendern src/modules/stammdaten/StammdatenSchirm.jsx:133",
+   "doutes": "rechte.write = Administrator seul (RechteMatrix.jsx:79) : règle de la consigne → chefin quand master/chefin sont seuls."
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/rechte/RechteMatrix.jsx:73",
+     "quoi": "aucune cloche aux comptes du rôle",
+     "devrait": true
+    }
+   ],
+   "suivants": [],
+   "bouton": "Haken",
+   "id": "rechte.rechtUmschalten",
+   "titre_de": "Einzelnes Recht einer Rolle geben oder entziehen",
+   "appels": [
+    "src/modules/rechte/RechteMatrix.jsx:73"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "rechte_setzen [{drole, recht, an}] → role_permissions"
+    }
+   ],
+   "ecran": "Stammdaten › Alle Rechte (RechteMatrix.jsx:116)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261113433010_e7_k1_ma_schutz_kontoart.sql:94 (hat_recht('rechte.write'))"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/rechte/RechteJeKonto.jsx:36",
+     "quoi": "recht_geaendert à konto:<id>",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Haken « nur für diese Person »",
+   "id": "rechte.jeKontoGeben",
+   "titre_de": "Recht nur für eine Person geben",
+   "appels": [
+    "src/modules/rechte/RechteJeKonto.jsx:90",
+    "src/modules/rechte/RechteJeKonto.jsx:95"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "rechte_je_konto_geben → rechte_je_konto"
+    }
+   ],
+   "ecran": "Alle Rechte › Einzelne Personen (RechteMatrix.jsx:156)",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261113432720_m2_rechte_je_konto.sql:161 (hat_recht('rechte.write'))"
+  },
+  {
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/rechte/RechteJeKonto.jsx:95",
+     "quoi": "recht_geaendert",
+     "devrait": false
+    }
+   ],
+   "suivants": [],
+   "bouton": "Haken décoché",
+   "id": "rechte.jeKontoBeenden",
+   "titre_de": "Personenrecht beenden",
+   "appels": [
+    "src/modules/rechte/RechteJeKonto.jsx:92"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "rechte_je_konto_beenden → rechte_je_konto.bis"
+    }
+   ],
+   "ecran": "Alle Rechte › Einzelne Personen",
+   "declencheur": "clic",
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261113432720_m2_rechte_je_konto.sql:161 (rechte.write)"
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D4.assistent.auftragMitJa",
+   "titre_de": "Josan-Auftrag: Entwurf, Ja, Ausführung, Rückgängig",
+   "schritte": [
+    {
+     "geste": "assistent.entwurfVorbereiten",
+     "profil": "einsatzleiter",
+     "ecran": "Josan › Unterhaltung",
+     "teile": [
+      [
+       "assistent.befehlAblehnen"
+      ]
+     ],
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:488 (handelnBefehl puis entwurfMerken l.490, dès que la phrase est lue comme ordre)",
+     "stufen": {
+      "1": "Ligne « wartet auf Ja » dans la Lage/Kompass (wartendeEntwuerfe)",
+      "2": "Brouillon préparé, l'écran du geste ouvert seulement (niveau de la ligne < requis)",
+      "3": "Brouillon complet avec contrôles, attend le Ja",
+      "4": "Préparer seul à l'événement (sans phrase), borné par la ligne du catalogue",
+      "5": "Apprendre quels brouillons sont refusés (josan_rueckmeldung, jaMessen)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/handeln.js:183",
+      "2": "src/lib/assistent/wissen/vollHandeln.js:159",
+      "3": "src/modules/assistent/handeln.js:151",
+      "4": "Regler ohne Wirkung — rien ne prépare un brouillon sans phrase humaine (stellen AssistentFrage.jsx:446 est le seul départ)",
+      "5": "Regler ohne Wirkung — lernenRepository ne fait que réordonner les exemples (lernenRepository.js:87)"
+     }
+    },
+    {
+     "geste": "assistent.auftragAusfuehren",
+     "profil": "einsatzleiter",
+     "ecran": "AuftragKarte",
+     "teile": [
+      [
+       "assistent.jaMessen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "niveau de la ligne du catalogue autonomieVon src/lib/assistent/wissen/vollHandeln.js:107 (zwilling_autonomie_lesen) ; contrôles handeln.js:150 (ArbZG, plan, destinataire)",
+      "schwelle": "niveau ≥ 4 ET aucun contrôle « verweigert » ET ArbZG frei ; plan-schreiben seulement sur une ligne libre (planTuerDarf)",
+      "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:255) + ligne Aufträge",
+      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:315"
+     },
+     "stufen": {
+      "1": "Informer : ligne dans Aufträge, rien ne part",
+      "2": "Proposer : l'ordre devient « ouvrir l'écran » (vorbereitet)",
+      "3": "Exécuter après « Ja, ausführen »",
+      "4": "Exécuter seul dans la grenze de la ligne, retour possible par Rückgängig pendant la session",
+      "5": "Monter/descendre la ligne d'après les mesures zwilling_autonomie_messung"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/AuftraegeListe.jsx:77",
+      "2": "src/lib/assistent/wissen/vollHandeln.js:159",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:528",
+      "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:152)",
+      "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
+     }
+    },
+    {
+     "geste": "assistent.auftragZuruecknehmen",
+     "profil": "einsatzleiter",
+     "ecran": "AuftragKarte",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:291) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
+      "schwelle": "le serveur a refusé l'écriture OU l'humain défait dans le délai ; jamais pour un message déjà parti",
+      "sichtbar": "compte rendu du retour (AuftragKarte.jsx:120) + jaMessen « korrigiert »",
+      "zurueck": "fehlt (un retour ne se défait pas ; un message reste parti, AuftragKarte.jsx:125)"
+     },
+     "stufen": {
+      "1": "Montrer ce que le retour ferait",
+      "2": "Proposer le retour",
+      "3": "Retour après « Ja, rückgängig machen »",
+      "4": "Retour seul après refus prouvé du serveur",
+      "5": "Apprendre des retours (korrigiert) pour baisser la ligne"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/AuftragKarte.jsx:111",
+      "2": "src/modules/assistent/components/AuftragKarte.jsx:113",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:540",
+      "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
+      "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.assistent.szenario"
+   ],
+   "weiter_extern": [
+    "Wochenplan : cellule écrite par planSchreiben (src/lib/assistent/planTuer.js) → Abläufe du plan (D1)",
+    "Notifications : la cloche envoyée par la porte sende (module notifications)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "phrase tapée ou dictée dans le champ Josan, lue comme ordre (auftragAusSatz)",
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:471"
+   },
+   "erkennung": {
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:471 (stellen → auftragAusSatz/vollBefehl, seulement sur saisie humaine)",
+    "brancher": "Faire produire l'ordre par le jumeau sur un fait (file zwilling_fakten / Lage) : zustandLesen → auftragAusSatz → entwurfMerken, sans phrase"
+   },
+   "signal_aus": [
+    {
+     "art": "verlauf",
+     "typ": "assistent_anfrage_gesendet",
+     "ou": "src/lib/assistent/auftragLauf.js:255",
+     "soll": false
+    },
+    {
+     "art": "rpc",
+     "typ": "zwilling_josan_ja_messen",
+     "ou": "src/modules/assistent/vollHandelnTueren.js:62",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "meldung de la porte sende",
+     "ou": "src/lib/assistent/auftragLauf.js:212",
+     "soll": false
+    }
+   ],
+   "endSignal": "livre des ordres ERLEDIGT/GESCHEITERT (src/lib/assistent/auftragLauf.js:245)",
+   "domaene": "plan",
+   "regler": {
+    "wo": [
+     "src/lib/assistent/wissen/vollHandeln.js:142 (autonomieAnwenden : niveau de la ligne vs STUFE_NOETIG l.64)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:139 (zwilling_autonomie_setzen, Chefin)",
+     "supabase/migrations/20261214120200_autopilot_autonomie.sql:107 (zwilling_autonomie_grenze)",
+     "src/modules/assistent/handeln.js:63 (josan.handeln)",
+     "src/modules/assistent/vollHandelnTueren.js:69 (josan:voll_handeln_1213)"
+    ],
+    "granularite": "ablauf"
+   },
+   "kette": "propre (ligne du catalogue de chaque Auftrag, pas le domaine autopilot « plan » : autopilotDarf n'est lu nulle part dans le module) ; la suite (Wochenplan, cloche) démarre par l'écriture de la porte, sans niveau hérité",
+   "schutz": [
+    {
+     "ou": "src/modules/assistent/handeln.js:150",
+     "plafond": "blockiert = 0",
+     "quoi": "un contrôle « verweigert » (ArbZG, plan, destinataire) retire le bouton Ja"
+    },
+    {
+     "ou": "src/modules/assistent/handelnTueren.js:80",
+     "plafond": "exception ArbZG jamais posée par Josan",
+     "quoi": "l'aperçu juge même pour qui a sonder.arbzg_ausnahme"
+    }
+   ],
+   "trous": [
+    "Niveau 4 sans effet : vollHandeln.js:152 garde wartetAufJa à tout niveau ≥ 3 — brancher : à stufe ≥ 4 appeler auftragAusfuehren sans carte, avec délai d'opposition et Rückgängig",
+    "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Josan : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
+    "Aucun départ sans phrase humaine (voir erkennung)"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.assistent.szenario",
+   "titre_de": "Antwort als Szenario im Regler speichern",
+   "schritte": [
+    {
+     "geste": "assistent.szenarioSpeichern",
+     "profil": "chefin",
+     "ecran": "Josan › réponse de domaine",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "réponse « Was wäre wenn » avec szenario.eingaben (src/modules/assistent/vollHandelnTueren.js:118, lecture zwilling_szenario_vorschau)",
+      "schwelle": "une Vertretung lue comme manquante pour un profil → sauver une Übung ; Entwurf seulement par la Leitung",
+      "sichtbar": "scénario visible dans le Regler (étape 7) + compte rendu AuftragKarte",
+      "zurueck": "szenarioVerwerfen src/modules/assistent/vollHandelnTueren.js:82"
+     },
+     "stufen": {
+      "1": "Dire le scénario dans la réponse",
+      "2": "Proposer « Als Szenario speichern »",
+      "3": "Sauver après Ja",
+      "4": "Sauver seul une Übung",
+      "5": "Proposer les scénarios déjà utiles"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/vollHandelnTueren.js:124",
+      "2": "src/modules/assistent/vollHandelnTueren.js:113",
+      "3": "src/modules/assistent/vollHandelnTueren.js:74",
+      "4": "Regler ohne Wirkung — aucun appel hors du Ja (seul auftragAusfuehren appelle la porte)",
+      "5": "Regler ohne Wirkung — rien ne lit les scénarios sauvés pour proposer"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Regler (zwillingRegler/etape7) : appliquer l'Entwurf avec son propre Ja"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "question « Was wäre wenn <Profil> ausfällt » (réponse de domaine)",
+    "ou": "src/modules/assistent/vollHandelnTueren.js:118"
+   },
+   "erkennung": {
+    "heute": "src/modules/assistent/vollHandelnTueren.js:118 (szenarioNachrechnen à la question)",
+    "brancher": "Détecter une Vertretung manquante (zwilling_katalog_stand) et calculer le scénario sans question"
+   },
+   "signal_aus": [
+    {
+     "art": "rpc",
+     "typ": "zwilling_szenario_speichern",
+     "ou": "src/modules/assistent/vollHandelnTueren.js:74",
+     "soll": false
+    }
+   ],
+   "endSignal": "scénario enregistré (id rendu, src/modules/assistent/vollHandelnTueren.js:76)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/lib/assistent/wissen/vollHandeln.js:142",
+     "src/modules/assistent/vollHandelnTueren.js:69 (josan:voll_handeln_1213)"
+    ],
+    "granularite": "ablauf"
+   },
+   "kette": "rien ne le démarre seul ; l'application dans le Regler a son propre Ja (vollHandelnTueren.js:98)",
+   "schutz": [
+    {
+     "ou": "src/modules/assistent/vollHandelnTueren.js:95",
+     "plafond": "Übung hors Leitung",
+     "quoi": "un profil de bureau ne sauve qu'une Übung, Baustellen-Stopp toujours Übung"
+    }
+   ],
+   "trous": [
+    "Aucune suite automatique : l'Entwurf attend dans le Regler sans cloche — brancher une cloche à la Chefin à la création d'un Entwurf"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.assistent.relais",
+   "titre_de": "Frage an das zuständige Profil weitergeben",
+   "schritte": [
+    {
+     "geste": "assistent.relaisSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Antwort › Relais",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "refus de droit e.refus + profil porteur relaisVorschlagen (AssistentFrage.jsx:619) + matrice zustaendigFuer (src/modules/assistent/zustaendig.js:60)",
+      "schwelle": "refus de DROIT avec un porteur nommé et un responsable dans la matrice",
+      "sichtbar": "ligne ergebnis « Die Anfrage ist gesendet » + Verlauf + réponse revenue dans le fil (AssistentFrage.jsx:796)",
+      "zurueck": "fehlt (un message parti ne se reprend pas)"
+     },
+     "stufen": {
+      "1": "Nommer qui peut (Zuständig)",
+      "2": "Proposer « Ja, fragen »",
+      "3": "Envoyer après Ja",
+      "4": "Envoyer seul la question au porteur",
+      "5": "Apprendre quels relais reçoivent une réponse"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/zustaendig.js:93",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:323",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:634",
+      "4": "Regler ohne Wirkung — aucun envoi sans clic",
+      "5": "Regler ohne Wirkung — aucune lecture des réponses pour régler le relais"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Profil porteur : réponse par smart_relais_beantworten (src/modules/smart/relaisRepository.js:46), revenue dans le fil du demandeur"
+   ],
+   "ereignis": {
+    "art": "signal",
+    "quoi": "refus de droit dans une réponse de Josan",
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:617"
+   },
+   "erkennung": {
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:615 (relaisFuer au rendu de la réponse)",
+    "brancher": null
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "meldung relais (porte sende)",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:634",
+     "soll": false
+    },
+    {
+     "art": "rpc",
+     "typ": "smart_relais_stellen",
+     "ou": "src/modules/smart/relaisRepository.js:42",
+     "soll": false
+    }
+   ],
+   "endSignal": "relaisGesendet posé sur l'entrée (AssistentFrage.jsx:638)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/modules/assistent/josanSchalter.js:19 (josan.zustaendig)",
+     "src/modules/smart/relaisRepository.js:20 (smart.staffelstab_lage)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne démarre la réponse du profil porteur : elle dépend de sa lecture de la cloche",
+   "schutz": [],
+   "trous": [
+    "Aucun niveau ne porte sur le relais : brancher autopilotDarf(\"komm\") pour l'envoyer seul",
+    "Pas de relance si le porteur ne répond pas — brancher une échéance (Frist) sur smart_relais"
+   ],
+   "alt": [
+    "aufgabe_delegieren"
+   ]
+  },
+  {
+   "id": "D4.assistent.geste",
+   "titre_de": "Vorgeschlagene Geste aus einer Antwort ausführen",
+   "schritte": [
+    {
+     "geste": "assistent.gesteAusfuehren",
+     "profil": "einsatzleiter",
+     "ecran": "Antwort › gestes",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "f.gesten de formulieren (src/lib/assistent/formulierung.js) sur la question reconnue",
+      "schwelle": "geste sans refus (x.refus nul) et porte sende disponible",
+      "sichtbar": "ligne ergebnis + Verlauf assistent_anfrage_gesendet (src/lib/assistent/geste.js:84)",
+      "zurueck": "fehlt"
+     },
+     "stufen": {
+      "1": "Montrer le geste",
+      "2": "Proposer le bouton",
+      "3": "Exécuter au clic",
+      "4": "Envoyer seul la meldung",
+      "5": "Apprendre les gestes utiles"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:332",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:335",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:647",
+      "4": "Regler ohne Wirkung — aucun envoi sans clic",
+      "5": "Regler ohne Wirkung — aucun apprentissage des gestes"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Cloche du destinataire (module notifications)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "réponse de Josan portant un geste",
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:332"
+   },
+   "erkennung": {
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:332",
+    "brancher": "Lier le geste à un fait de la file (Lage) au lieu d'une question"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "meldung",
+     "ou": "src/lib/assistent/geste.js:74",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "assistent_anfrage_gesendet",
+     "ou": "src/lib/assistent/geste.js:84",
+     "soll": false
+    }
+   ],
+   "endSignal": "résultat setErgebnis (AssistentFrage.jsx:651)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre seul",
+   "schutz": [],
+   "trous": [
+    "Aucun réglage : brancher autopilotDarf(\"komm\", 4)"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.assistent.auftragsliste",
+   "titre_de": "Aufträge-Liste: annehmen oder verwerfen",
+   "schritte": [
+    {
+     "geste": "assistent.auftragAnnehmen",
+     "profil": "einsatzleiter",
+     "ecran": "Josan › Aufträge",
+     "teile": [
+      [
+       "assistent.auftragVerwerfen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "ligne du livre des ordres stufe ausfuehren + stand offen (AuftraegeListe.jsx:77) ; relance auftraegeLage.wartetSeitGestern",
+      "schwelle": "attend depuis > 1 jour et la porte est disponible",
+      "sichtbar": "état ERLEDIGT/GESCHEITERT avec motif dans la liste",
+      "zurueck": "fehlt (pas de Rückgängig depuis la liste)"
+     },
+     "stufen": {
+      "1": "« Etwas wartet seit gestern auf dein Ja »",
+      "2": "Boutons Ja / Verwerfen",
+      "3": "Exécuter au Ja",
+      "4": "Exécuter seul après le délai",
+      "5": "Apprendre ce qui est toujours accepté"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/AuftraegeListe.jsx:63",
+      "2": "src/modules/assistent/components/AuftraegeListe.jsx:96",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:662",
+      "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
+      "5": "Regler ohne Wirkung — aucun apprentissage"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Portes de l'hôte (cloche, plan) comme D4.assistent.auftragMitJa"
+   ],
+   "ereignis": {
+    "art": "frist",
+    "quoi": "ordre « Wartet auf dein Ja » non confirmé depuis la veille",
+    "ou": "src/modules/assistent/components/AuftraegeListe.jsx:63"
+   },
+   "erkennung": {
+    "heute": "src/modules/assistent/components/AuftraegeListe.jsx:63 (à l'ouverture de l'onglet seulement)",
+    "brancher": "cron/cloche quand wartetSeitGestern n'est pas vide"
+   },
+   "signal_aus": [],
+   "endSignal": "auftragSetzen ERLEDIGT/GESCHEITERT/VERWORFEN (AssistentFrage.jsx:667, :676)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre seul",
+   "schutz": [],
+   "trous": [
+    "La relance n'émet aucune cloche : brancher une notification à l'auteur"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.assistent.dauerauftragGeraet",
+   "titre_de": "Dauerauftrag auf dem Gerät: anlegen, vorbereiten, verbuchen",
+   "schritte": [
+    {
+     "geste": "assistent.dauerauftragAnlegen",
+     "profil": "einsatzleiter",
+     "ecran": "Josan › Heute",
+     "teile": [
+      [
+       "assistent.dauerauftragStand"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "phrase + rythme (rhythmusLesen, src/lib/assistent/dauerauftraege.js)",
+      "schwelle": "ordre répétitif reconnu (même phrase ≥ 3 fois au même jour/heure dans le Verlauf de l'appareil)",
+      "sichtbar": "liste des Daueraufträge (HeuteReiter.jsx:108)",
+      "zurueck": "dauerauftragStand beendet (AssistentFrage.jsx:555)"
+     },
+     "stufen": {
+      "1": "Montrer les ordres répétés",
+      "2": "Proposer un Dauerauftrag",
+      "3": "Créer après « Anlegen »",
+      "4": "Créer seul sur répétition",
+      "5": "Apprendre le rythme"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/HeuteReiter.jsx:108",
+      "2": "src/modules/assistent/components/HeuteReiter.jsx:128",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:547",
+      "4": "Regler ohne Wirkung — aucune création automatique",
+      "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
+     }
+    },
+    {
+     "geste": "assistent.dauerauftragGetan",
+     "profil": "einsatzleiter",
+     "ecran": "Josan › Heute → fil",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:522 (dauerGetan appelé après le oui l.532 ou le non l.535)",
+     "stufen": {
+      "1": "« fällig seit » dans Heute",
+      "2": "« Jetzt vorbereiten »",
+      "3": "Phrase posée au fil, attend le Ja",
+      "4": "Préparer seul à l'échéance",
+      "5": "Sauter les échéances toujours refusées"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/HeuteReiter.jsx:98",
+      "2": "src/modules/assistent/components/HeuteReiter.jsx:101",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:743",
+      "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
+      "5": "Regler ohne Wirkung — aucun apprentissage"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.assistent.auftragMitJa",
+    "D4.assistent.dauerauftragServer"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "frist",
+    "quoi": "échéance d'un ordre permanent de l'appareil (rythme jour/heure)",
+    "ou": "src/modules/assistent/components/HeuteReiter.jsx:93"
+   },
+   "erkennung": {
+    "heute": "src/modules/assistent/components/HeuteReiter.jsx:93 (heuteLage à l'ouverture de l'onglet)",
+    "brancher": "Passer par le serveur (smart.dauerauftrag_server) : cron */15"
+   },
+   "signal_aus": [],
+   "endSignal": "dauerauftragGetan (AssistentFrage.jsx:522)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "hérite : « Jetzt vorbereiten » pose la phrase dans le fil et l'ordre suit D4.assistent.auftragMitJa avec le niveau de SA ligne",
+   "schutz": [],
+   "trous": [
+    "Sur l'appareil, rien ne détecte l'échéance hors de l'onglet Heute"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.assistent.dauerauftragServer",
+   "titre_de": "Dauerauftrag auf dem Konto: vom Server vorbereitet, bestätigt",
+   "schritte": [
+    {
+     "geste": "assistent.dauerauftraegeSichern",
+     "profil": "einsatzleiter",
+     "ecran": "Heute › Vom Server vorbereitet",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "dauerListe de l'appareil vs liste du compte (VorbereitungenServer.jsx:20-21)",
+      "schwelle": "un ordre de l'appareil absent du compte et smart.dauerauftrag_server EIN",
+      "sichtbar": "compteur « Auf dem Konto sichern n »",
+      "zurueck": "smart_dauerauftrag_setzen stand beendet (dauerauftragServer.js:55)"
+     },
+     "stufen": {
+      "1": "Compter les ordres non sauvés",
+      "2": "Bouton « Auf dem Konto sichern »",
+      "3": "Sauver au clic",
+      "4": "Sauver seul à l'ouverture",
+      "5": "—  rien à apprendre (copie)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/VorbereitungenServer.jsx:20",
+      "2": "src/modules/assistent/components/VorbereitungenServer.jsx:41",
+      "3": "src/modules/assistent/dauerauftragServer.js:94",
+      "4": "Regler ohne Wirkung — aucune copie automatique",
+      "5": "Regler ohne Wirkung — sans objet"
+     }
+    },
+    {
+     "geste": "assistent.vorbereitungAntworten",
+     "profil": "einsatzleiter",
+     "ecran": "Heute › Vom Server vorbereitet",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "cron",
+      "daten": "smart_vorbereitungen wartet_auf_ja posées par smart_dauerauftraege_vorbereiten (supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:235) ; niveau « Vom Server vorbereitet » dauerauftragHand (src/lib/ketten/eineHand.js:82)",
+      "schwelle": "ligne du catalogue ≥ 4 (HAND_NOETIG_ALLEIN, eineHand.js:85)",
+      "sichtbar": "liste « Vom Server vorbereitet » avec le niveau (VorbereitungenServer.jsx:31)",
+      "zurueck": "smart_vorbereitung_antworten p_ja=false (dauerauftragServer.js:74)"
+     },
+     "stufen": {
+      "1": "Préparation visible « wartet auf Ja »",
+      "2": "Boutons Ja / Nein",
+      "3": "Ja → l'ordre est posé au fil",
+      "4": "Répondre ja seul et poser l'ordre",
+      "5": "Apprendre des non répétés"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/VorbereitungenServer.jsx:28",
+      "2": "src/modules/assistent/components/VorbereitungenServer.jsx:32",
+      "3": "src/modules/assistent/dauerauftragServer.js:92",
+      "4": "Regler ohne Wirkung — gelesen ohne Wirkung : dauerauftragHand calcule darf (eineHand.js:85) mais personne ne lit ce champ",
+      "5": "Regler ohne Wirkung — aucun apprentissage"
+     }
+    }
+   ],
+   "weiter": [
+    "D4.assistent.auftragMitJa"
+   ],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "frist",
+    "quoi": "échéance d'un smart_dauerauftraege actif (cron */15)",
+    "ou": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:329"
+   },
+   "erkennung": {
+    "heute": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:329 (pg_cron smart-dauerauftraege)",
+    "brancher": null
+   },
+   "signal_aus": [
+    {
+     "art": "rpc",
+     "typ": "smart_vorbereitung_antworten",
+     "ou": "src/modules/assistent/dauerauftragServer.js:74",
+     "soll": false
+    },
+    {
+     "art": "glocke",
+     "typ": "aucune cloche quand une préparation attend",
+     "ou": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:261",
+     "soll": true
+    }
+   ],
+   "endSignal": "smart_vorbereitungen.stand ja/nein (supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:311)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/modules/assistent/dauerauftragServer.js:101 (mitEinerHand)",
+     "src/lib/ketten/eineHand.js:82 (dauerauftragHand)",
+     "src/modules/assistent/dauerauftragServer.js:23 (smart.dauerauftrag_server)"
+    ],
+    "granularite": "ablauf"
+   },
+   "kette": "hérite : le Ja rouvre le chemin d'hier (onVorbereiten) et l'ordre prend le niveau de sa ligne dans D4.assistent.auftragMitJa",
+   "schutz": [],
+   "trous": [
+    "Regler ohne Wirkung au niveau 4 (darf jamais lu) — brancher : si hand.darf, appeler antworten(v,true) puis onVorbereiten",
+    "Le cron prépare sans cloche : brancher une notification au profil propriétaire"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.assistent.lernen",
+   "titre_de": "Josan lernt aus Rückmeldungen",
+   "schritte": [
+    {
+     "geste": "assistent.rueckmeldungGeben",
+     "profil": "einsatzleiter",
+     "ecran": "Réponse › War das hilfreich?",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "question corrigée juste après la réponse (korrigierteFrage src/modules/assistent/fadenRegeln.js:37) ou relance immédiate de la même famille",
+      "schwelle": "correction ou reformulation dans la minute = « nicht hilfreich » implicite",
+      "sichtbar": "« Weniger davon, weil du 3× Nein gesagt hast » (AssistentFrage.jsx:908)",
+      "zurueck": "lernenZuruecksetzen src/modules/assistent/lernenRepository.js:72"
+     },
+     "stufen": {
+      "1": "Indicateur de l'appareil",
+      "2": "Demander « War das hilfreich? »",
+      "3": "Noter au clic",
+      "4": "Noter seul les corrections",
+      "5": "Descendre les familles refusées ≥ 3 fois"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/RueckmeldungLeiste.jsx:52",
+      "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:681",
+      "4": "Regler ohne Wirkung — aucun avis implicite",
+      "5": "src/modules/assistent/lernenRepository.js:87"
+     }
+    },
+    {
+     "geste": "assistent.lernenZuruecksetzen",
+     "profil": "einsatzleiter",
+     "ecran": "Unterhaltung › Weniger davon",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "stand josan_rueckmeldung (lernenRepository.js:40)",
+      "schwelle": "famille redevenue utile (hilfreich après la descente)",
+      "sichtbar": "famille revenue dans les exemples",
+      "zurueck": "un nouveau « Nein »"
+     },
+     "stufen": {
+      "1": "Dire pourquoi une famille descend",
+      "2": "Proposer « Rückgängig »",
+      "3": "Remettre au clic",
+      "4": "Remettre seul après un hilfreich",
+      "5": "Oublier les refus anciens"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:909",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:914",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:693",
+      "4": "Regler ohne Wirkung — aucune remise automatique",
+      "5": "Regler ohne Wirkung — aucun oubli dans le temps"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "réponse affichée sous une question",
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:851"
+   },
+   "erkennung": {
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:851 (zeigtRueckmeldung)",
+    "brancher": null
+   },
+   "signal_aus": [
+    {
+     "art": "rpc",
+     "typ": "josan_rueckmeldung_setzen",
+     "ou": "src/modules/assistent/lernenRepository.js:66",
+     "soll": false
+    }
+   ],
+   "endSignal": "stand du compte rendu (setLernStand, AssistentFrage.jsx:691)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/modules/assistent/lernenRepository.js:22 (josan.lernen)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien : l'apprentissage ne change que l'ordre des exemples, jamais un niveau d'autonomie",
+   "schutz": [
+    {
+     "ou": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:97",
+     "plafond": "profil = compte",
+     "quoi": "on n'apprend que pour soi"
+    }
+   ],
+   "trous": [
+    "Le niveau 5 « Lernt selbst » n'est relié ni aux avis ni à jaMessen : brancher josan_rueckmeldung + zwilling_autonomie_messung vers une proposition de niveau"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.mitteilungen.maNachrichtBeantworten",
+   "titre_de": "Mitteilung eines Mitarbeiters lesen und beantworten",
+   "schritte": [
+    {
+     "geste": "mitteilungen.gelesenQuittieren",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Mitteilungen",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/mitteilungen/MsgsView.jsx:63 (effet à l'ouverture du fil : quittungAuto l.65)",
+     "stufen": {
+      "1": "Ligne « n ungelesene Mitteilungen » dans la file",
+      "2": "Ouvrir le fil",
+      "3": "Quittancer à l'ouverture",
+      "4": "—",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/mitteilungen/warteschlange.js:181",
+      "2": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx:170",
+      "3": "src/modules/mitteilungen/MsgsView.jsx:65",
+      "4": "Regler ohne Wirkung — sans objet (déjà automatique, aucun réglage)",
+      "5": "Regler ohne Wirkung — sans objet"
+     }
+    },
+    {
+     "geste": "mitteilungen.nachrichtAnMaSenden",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Mitteilungen › fil",
+     "teile": [
+      [
+       "mitteilungen.pultAntwortSenden"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "message du MA non lu (state:msgs from ma, warteschlange.js:181) ; sujet msgTopic ; réponses-types",
+      "schwelle": "question fréquente reconnue (Faktenraum) dans un sujet allgemein/problem, jamais lohn",
+      "sichtbar": "message dans le fil + cloche mitteilungNotif au MA",
+      "zurueck": "nachrichtLoeschen dans les 30 min (MsgsView.jsx:206)"
+     },
+     "stufen": {
+      "1": "Ligne dans la file Anfragen",
+      "2": "Proposer une réponse (Josan)",
+      "3": "Envoyer après Senden",
+      "4": "Répondre seul aux questions reconnues",
+      "5": "Apprendre les réponses-types"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/mitteilungen/warteschlange.js:197",
+      "2": "Regler ohne Wirkung — aucun brouillon de réponse proposé",
+      "3": "src/modules/mitteilungen/MsgsView.jsx:81",
+      "4": "Regler ohne Wirkung — aucune réponse automatique",
+      "5": "Regler ohne Wirkung — aucun apprentissage"
+     }
+    },
+    {
+     "geste": "mitteilungen.nachrichtBearbeiten",
+     "profil": "einsatzleiter",
+     "ecran": "Team › Mitteilungen › bulle",
+     "teile": [
+      [
+       "mitteilungen.nachrichtLoeschen"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "message propre de moins de 30 min (MsgsView.jsx:193)",
+      "schwelle": "seulement l'auteur (komm:nur_eigene_nachrichten)",
+      "sichtbar": "« (bearbeitet) » sur la bulle",
+      "zurueck": "fehlt (aucune version gardée)"
+     },
+     "stufen": {
+      "1": "Montrer ✎/🗑",
+      "2": "Proposer la correction",
+      "3": "Corriger au clic",
+      "4": "—",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/mitteilungen/MsgsView.jsx:205",
+      "2": "Regler ohne Wirkung — aucune proposition",
+      "3": "src/modules/mitteilungen/MsgsView.jsx:201",
+      "4": "Regler ohne Wirkung — sans objet",
+      "5": "Regler ohne Wirkung — sans objet"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Le MA lit la cloche mitteilungNotif dans sa Mappe (hors lot)"
+   ],
+   "ereignis": {
+    "art": "db",
+    "quoi": "state:msgs : nouveau message from:\"ma\" non lu",
+    "ou": "src/modules/mitteilungen/warteschlange.js:186"
+   },
+   "erkennung": {
+    "heute": "src/modules/mitteilungen/warteschlange.js:181 (lu à l'affichage de la file, pas d'abonnement)",
+    "brancher": "abonnement realtime sur state:msgs ou cloche au profil du sujet à l'écriture du MA"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "mitteilungNotif",
+     "ou": "src/modules/mitteilungen/MsgsView.jsx:77",
+     "soll": false
+    },
+    {
+     "art": "verlauf",
+     "typ": "aucune trace des messages envoyés/édités/effacés",
+     "ou": "src/modules/mitteilungen/MsgsView.jsx:81",
+     "soll": true
+    }
+   ],
+   "endSignal": "message from dispo écrit dans state:msgs (MsgsView.jsx:81)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [
+     "src/modules/mitteilungen/eigeneNachricht.js:17 (komm:nur_eigene_nachrichten)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien : la réponse du MA est un nouvel événement",
+   "schutz": [
+    {
+     "ou": "src/lib/roles.js:1028",
+     "plafond": "lohn : fil réservé au profil lohn",
+     "quoi": "les fils de paie ne sont lus/écrits que par lohn — Lohn — à disséquer après décision de la Chefin"
+    }
+   ],
+   "trous": [
+    "Le domaine autopilot komm n'est lu nulle part : aucune réponse ne peut partir seule",
+    "Aucune trace Verlauf des messages (édition/suppression invisibles)"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.mitteilungen.anAlle",
+   "titre_de": "Mitteilung an alle Mitarbeiter",
+   "schritte": [
+    {
+     "geste": "mitteilungen.anAlleSenden",
+     "profil": "teamleiter",
+     "ecran": "Team › Mitteilungen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "texte + sujet + liste des MA (MsgsView.jsx:93)",
+      "schwelle": "jamais seul : confirmation par le mot SENDEN (MsgsView.jsx:88-91) ; automatisable seulement pour des annonces planifiées validées",
+      "sichtbar": "toast « Broadcast an n Mitarbeiter » + cloches",
+      "zurueck": "fehlt (« Eine gesendete Mitteilung kann nicht zurückgenommen werden », l.90)"
+     },
+     "stufen": {
+      "1": "—",
+      "2": "Proposer le texte",
+      "3": "Envoyer après SENDEN",
+      "4": "Envoyer une annonce planifiée",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung — sans objet",
+      "2": "Regler ohne Wirkung — aucune proposition",
+      "3": "src/modules/mitteilungen/MsgsView.jsx:94",
+      "4": "Regler ohne Wirkung — aucune planification",
+      "5": "Regler ohne Wirkung — sans objet"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Chaque MA reçoit la cloche (Mappe, hors lot)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "texte saisi puis « An ALLE »",
+    "ou": "src/modules/mitteilungen/MsgsView.jsx:125"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "Événement métier (Plansperre, météo, fermeture) → proposition d'annonce"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "mitteilungNotif ×n",
+     "ou": "src/modules/mitteilungen/MsgsView.jsx:97",
+     "soll": false
+    }
+   ],
+   "endSignal": "messages écrits dans state:msgs (MsgsView.jsx:94)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre seul",
+   "schutz": [
+    {
+     "ou": "src/modules/mitteilungen/MsgsView.jsx:88",
+     "plafond": "mot SENDEN",
+     "quoi": "la diffusion à toute la maison exige le mot"
+    }
+   ],
+   "trous": [
+    "Aucune détection d'événement ne propose une annonce"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.mitteilungen.fadenArchivieren",
+   "titre_de": "Abteilungsfaden aus der Anfragen-Schlange archivieren",
+   "schritte": [
+    {
+     "geste": "mitteilungen.fadenArchivieren",
+     "profil": "einsatzleiter",
+     "ecran": "Mitteilungen-Zentrale › Anfragen",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "fil du Posteingang (ausPosteingang warteschlange.js:167) : dernier message du bureau, aucun message du MA depuis",
+      "schwelle": "fil répondu par le bureau et silencieux depuis 7 jours",
+      "sichtbar": "toast « Unterhaltung archiviert » ; un nouveau message rouvre le fil",
+      "zurueck": "un message reçu rouvre toujours (src/modules/chat/repository.js:1345)"
+     },
+     "stufen": {
+      "1": "Ligne Nachricht dans la file",
+      "2": "Bouton Archivieren",
+      "3": "Archiver au clic",
+      "4": "Archiver seul après silence",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/mitteilungen/warteschlange.js:167",
+      "2": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx:88",
+      "3": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx:162",
+      "4": "Regler ohne Wirkung — aucun archivage automatique",
+      "5": "Regler ohne Wirkung — sans objet"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [],
+   "ereignis": {
+    "art": "db",
+    "quoi": "chat:konv d'une Abteilung avec message non archivé du MA",
+    "ou": "src/modules/mitteilungen/useAnfragen.js:40"
+   },
+   "erkennung": {
+    "heute": "src/modules/mitteilungen/useAnfragen.js:39 (requête à l'ouverture)",
+    "brancher": null
+   },
+   "signal_aus": [],
+   "endSignal": "fil archiviert (src/modules/chat/repository.js:1330)",
+   "domaene": "komm",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien",
+   "schutz": [
+    {
+     "ou": "src/modules/chat/repository.js:1331",
+     "plafond": "nurAnsicht",
+     "quoi": "seule l'Abteilung du fil archive"
+    }
+   ],
+   "trous": [
+    "Aucun archivage automatique des fils clos"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.rechte.rollenRechte",
+   "titre_de": "Rechte einer Rolle einstellen",
+   "schritte": [
+    {
+     "geste": "rechte.moduleJeProfilSpeichern",
+     "profil": "chefin",
+     "ecran": "Stammdaten › Alle Rechte",
+     "teile": [
+      [
+       "rechte.rechtUmschalten"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "rechte_katalog + role_permissions (vorschauBerechnen src/lib/rechteModule.js)",
+      "schwelle": "jamais seul sur un droit : seulement l'application d'un Entwurf validé (Rechte-Vorlage) ; rechte.write reste à l'Administrator",
+      "sichtbar": "Vorschau des lignes + toast",
+      "zurueck": "rechte_setzen inverse (même écran)"
+     },
+     "stufen": {
+      "1": "Vorschau",
+      "2": "Proposer un jeu de droits",
+      "3": "Enregistrer après Speichern",
+      "4": "—",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/rechte/ModuleJeProfil.jsx:97",
+      "2": "Regler ohne Wirkung — aucune proposition",
+      "3": "src/modules/rechte/ModuleJeProfil.jsx:59",
+      "4": "Regler ohne Wirkung — sans objet (droit humain)",
+      "5": "Regler ohne Wirkung — sans objet"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Les comptes du rôle voient leur menu changer (rechteAbonnieren) — aucune cloche"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Administrator choisit un rôle et des modes",
+    "ou": "src/modules/rechte/ModuleJeProfil.jsx:69"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "Événement : nouveau profil / nouvelle vue → proposer le droit"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "aucune cloche aux comptes du rôle",
+     "ou": "src/modules/rechte/RechteMatrix.jsx:73",
+     "soll": true
+    }
+   ],
+   "endSignal": "role_permissions écrites (rechte_setzen, src/modules/rechte/ModuleJeProfil.jsx:59)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/modules/rechte/matrixSicher1122.js:24"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien",
+   "schutz": [
+    {
+     "ou": "src/modules/rechte/RechteMatrix.jsx:82",
+     "plafond": "rechte.write et master verrouillés",
+     "quoi": "jamais une case pour rechte.write ; master tout"
+    }
+   ],
+   "trous": [
+    "Aucune cloche aux comptes touchés par un changement de rôle (contrairement à Einzelne Personen)"
+   ],
+   "alt": []
+  },
+  {
+   "id": "D4.rechte.jeKonto",
+   "titre_de": "Recht nur für eine Person geben und beenden",
+   "schritte": [
+    {
+     "geste": "rechte.jeKontoGeben",
+     "profil": "chefin",
+     "ecran": "Alle Rechte › Einzelne Personen",
+     "teile": [
+      [
+       "rechte.jeKontoBeenden"
+      ]
+     ],
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "absence du titulaire (Vertretung du jour, zwilling_katalog_stand) + liste fermée JE_KONTO_GEBBAR",
+      "schwelle": "Vertretung posée pour une personne sans le droit → droit temporaire avec bis = fin de l'absence",
+      "sichtbar": "cloche recht_geaendert à la personne (RechteJeKonto.jsx:36)",
+      "zurueck": "jeKontoBeenden src/modules/rechte/RechteJeKonto.jsx:92"
+     },
+     "stufen": {
+      "1": "Montrer qui a le droit",
+      "2": "Proposer le droit temporaire",
+      "3": "Donner au Haken",
+      "4": "Donner seul pendant la Vertretung",
+      "5": "—"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/rechte/RechteJeKonto.jsx:134",
+      "2": "Regler ohne Wirkung — aucune proposition liée à une Vertretung",
+      "3": "src/modules/rechte/RechteJeKonto.jsx:90",
+      "4": "Regler ohne Wirkung — aucun don automatique",
+      "5": "Regler ohne Wirkung — sans objet"
+     }
+    }
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "La personne reçoit recht_geaendert (cloche, module notifications)"
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "Administrator coche un droit pour une personne",
+    "ou": "src/modules/rechte/RechteJeKonto.jsx:124"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "Vertretung du jour → proposer le droit (liste fermée)"
+   },
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "recht_geaendert",
+     "ou": "src/modules/rechte/RechteJeKonto.jsx:36",
+     "soll": false
+    }
+   ],
+   "endSignal": "rechte_je_konto écrite (supabase/migrations/20261113432720_m2_rechte_je_konto.sql:152)",
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/modules/rechte/RechteMatrix.jsx:146 (rechte.je_konto)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "rien",
+   "schutz": [
+    {
+     "ou": "src/modules/rechte/RechteJeKonto.jsx:83",
+     "plafond": "soi-même 0",
+     "quoi": "pas de droit donné à soi-même (aussi 42501 au serveur)"
+    }
+   ],
+   "trous": [
+    "Aucun lien Vertretung → droit temporaire"
+   ],
+   "alt": []
+  }
+ ],
+ "techniques": [
+  {
+   "id": "assistent.verlaufMerken",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:509"
+   ],
+   "raison": "Historique des questions sur l'appareil (gedaechtnis.js ; sur le compte sous josan.gedaechtnis) : mémoire d'affichage, pas un geste métier."
+  },
+  {
+   "id": "assistent.favoritUmschalten",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:696"
+   ],
+   "raison": "Favori d'une question (étoile), préférence de l'appareil."
+  },
+  {
+   "id": "assistent.verlaufLeeren",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:775"
+   ],
+   "raison": "Effacer l'historique de l'appareil : préférence locale."
+  },
+  {
+   "id": "assistent.diktatErlauben",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:607",
+    "src/modules/assistent/stimme.js:47"
+   ],
+   "raison": "Accord du micro stocké en localStorage (josan:assistent:stimme) : préférence de l'appareil."
+  },
+  {
+   "id": "assistent.planSatzAblegen",
+   "appels": [
+    "src/modules/assistent/components/AssistentFrage.jsx:842"
+   ],
+   "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:24) ; rien n'est écrit au plan."
+  },
+  {
+   "id": "assistent.stilEinsetzen",
+   "appels": [
+    "src/modules/assistent/antwortPremium/AntwortBreit.jsx:59",
+    "src/modules/assistent/antwortPremium/AntwortBreit.jsx:84",
+    "src/modules/assistent/frageLesbarStil.js:37",
+    "src/modules/assistent/premium/Stil.jsx:42",
+    "src/modules/assistent/premium/Stil.jsx:55"
+   ],
+   "raison": "Feuilles <style> et attribut body posés sous des clés d'affichage : DOM seulement."
+  },
+  {
+   "id": "assistent.bildschirmZurueck",
+   "appels": [
+    "src/modules/assistent/planBestaetigt.js:144"
+   ],
+   "raison": "Remet la cellule de l'écran par updateWeek après un refus PROUVÉ du serveur ; la base n'a rien pris (unveraendert) : mécanisme de cohérence de l'écran."
+  },
+  {
+   "id": "mitteilungen.merkeBereich",
+   "appels": [
+    "src/modules/mitteilungen/components/MitteilungenZentrale.jsx:46"
+   ],
+   "raison": "Bereich ouvert (anfragen/nachrichten) mémorisé en localStorage : préférence d'affichage."
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/modules/assistent/ki.js:34"
+   ],
+   "raison": "Appel de l'Edge Function assistent-ki : reformule une phrase pseudonymisée, n'écrit rien."
+  },
+  {
+   "appels": [
+    "src/modules/assistent/vollHandelnTueren.js:61"
+   ],
+   "raison": "Map.delete en mémoire (GEMESSEN, borne 200)."
+  },
+  {
+   "appels": [
+    "src/modules/mitteilungen/bereichSignal.js:43"
+   ],
+   "raison": "Set.delete : désabonnement d'un auditeur useSyncExternalStore."
+  },
+  {
+   "appels": [
+    "src/modules/assistent/wissen/quellen-kaufmaennisch.js:45"
+   ],
+   "raison": "projektierungRepository.auflisten : lecture pour welt.wissen."
+  },
+  {
+   "appels": [
+    "src/modules/assistent/wissen/quellen-zwilling.js:85"
+   ],
+   "raison": "tagesberichtRepository.meinZwillingLesen : lecture."
+  },
+  {
+   "appels": [
+    "src/modules/assistent/wissen/quellen-zwilling.js:108"
+   ],
+   "raison": "bilanzRepository.wochen : lecture."
+  },
+  {
+   "appels": [
+    "src/modules/rechte/RechteJeKonto.jsx:60"
+   ],
+   "raison": "RPC dispo_team_konten : lecture de la liste des comptes."
+  },
+  {
+   "appels": [
+    "src/modules/assistent/lernenRepository.js:40"
+   ],
+   "raison": "RPC josan_rueckmeldung_lesen : lecture du stand appris."
+  }
+ ],
  "doutes": [],
  "bugs": [],
  "manques": [],
- "regler_ohne_wirkung": [],
- "schutz": []
+ "regler_ohne_wirkung": [
+  {
+   "ablauf": "D4.assistent.auftragMitJa",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "rien ne prépare un brouillon sans phrase humaine (stellen AssistentFrage.jsx:446 est le seul départ)"
+  },
+  {
+   "ablauf": "D4.assistent.auftragMitJa",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "lernenRepository ne fait que réordonner les exemples (lernenRepository.js:87)"
+  },
+  {
+   "ablauf": "D4.assistent.auftragMitJa",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "gelesen ohne Wirkung",
+   "brancher": "gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:152)"
+  },
+  {
+   "ablauf": "D4.assistent.auftragMitJa",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
+  },
+  {
+   "ablauf": "D4.assistent.auftragMitJa",
+   "schritt": 3,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)"
+  },
+  {
+   "ablauf": "D4.assistent.auftragMitJa",
+   "schritt": 3,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "la mesure korrigiert n'abaisse aucun niveau"
+  },
+  {
+   "ablauf": "D4.assistent.szenario",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucun appel hors du Ja (seul auftragAusfuehren appelle la porte)"
+  },
+  {
+   "ablauf": "D4.assistent.szenario",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "rien ne lit les scénarios sauvés pour proposer"
+  },
+  {
+   "ablauf": "D4.assistent.relais",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucun envoi sans clic"
+  },
+  {
+   "ablauf": "D4.assistent.relais",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucune lecture des réponses pour régler le relais"
+  },
+  {
+   "ablauf": "D4.assistent.geste",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucun envoi sans clic"
+  },
+  {
+   "ablauf": "D4.assistent.geste",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucun apprentissage des gestes"
+  },
+  {
+   "ablauf": "D4.assistent.auftragsliste",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucun délai ne déclenche l'exécution"
+  },
+  {
+   "ablauf": "D4.assistent.auftragsliste",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucun apprentissage"
+  },
+  {
+   "ablauf": "D4.assistent.dauerauftragGeraet",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucune création automatique"
+  },
+  {
+   "ablauf": "D4.assistent.dauerauftragGeraet",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucun apprentissage du rythme"
+  },
+  {
+   "ablauf": "D4.assistent.dauerauftragGeraet",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)"
+  },
+  {
+   "ablauf": "D4.assistent.dauerauftragGeraet",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucun apprentissage"
+  },
+  {
+   "ablauf": "D4.assistent.dauerauftragServer",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucune copie automatique"
+  },
+  {
+   "ablauf": "D4.assistent.dauerauftragServer",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "gelesen ohne Wirkung",
+   "brancher": "gelesen ohne Wirkung : dauerauftragHand calcule darf (eineHand.js:85) mais personne ne lit ce champ"
+  },
+  {
+   "ablauf": "D4.assistent.dauerauftragServer",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucun apprentissage"
+  },
+  {
+   "ablauf": "D4.assistent.lernen",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucun avis implicite"
+  },
+  {
+   "ablauf": "D4.assistent.lernen",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucune remise automatique"
+  },
+  {
+   "ablauf": "D4.assistent.lernen",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucun oubli dans le temps"
+  },
+  {
+   "ablauf": "D4.mitteilungen.maNachrichtBeantworten",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "aucun brouillon de réponse proposé"
+  },
+  {
+   "ablauf": "D4.mitteilungen.maNachrichtBeantworten",
+   "schritt": 2,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucune réponse automatique"
+  },
+  {
+   "ablauf": "D4.mitteilungen.maNachrichtBeantworten",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "aucun apprentissage"
+  },
+  {
+   "ablauf": "D4.mitteilungen.maNachrichtBeantworten",
+   "schritt": 3,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "aucune proposition"
+  },
+  {
+   "ablauf": "D4.mitteilungen.anAlle",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "aucune proposition"
+  },
+  {
+   "ablauf": "D4.mitteilungen.anAlle",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucune planification"
+  },
+  {
+   "ablauf": "D4.mitteilungen.fadenArchivieren",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucun archivage automatique"
+  },
+  {
+   "ablauf": "D4.rechte.rollenRechte",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "aucune proposition"
+  },
+  {
+   "ablauf": "D4.rechte.jeKonto",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "aucune proposition liée à une Vertretung"
+  },
+  {
+   "ablauf": "D4.rechte.jeKonto",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "aucun don automatique"
+  }
+ ],
+ "schutz": [
+  {
+   "ou": "src/modules/assistent/handeln.js:150",
+   "plafond": "blockiert",
+   "quoi": "un contrôle verweigert retire le Ja"
+  },
+  {
+   "ou": "src/lib/assistent/wissen/vollHandeln.js:147",
+   "plafond": "STUFE_NOETIG",
+   "quoi": "ausfuehren exige stufe 3 de la ligne"
+  },
+  {
+   "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
+   "plafond": "lohn 1, ancres paie 2, geld 3, sinon 4",
+   "quoi": "zwilling_autonomie_grenze borne la ligne lue par Josan"
+  },
+  {
+   "ou": "src/lib/roles.js:1028",
+   "plafond": "fil lohn au seul profil lohn",
+   "quoi": "paie hors dissection"
+  },
+  {
+   "ou": "src/modules/rechte/RechteMatrix.jsx:82",
+   "plafond": "rechte.write verrouillé",
+   "quoi": "Administrator seul"
+  }
+ ]
 }

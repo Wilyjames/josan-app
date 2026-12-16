@@ -1528,6 +1528,7 @@
    "appels": [
     "src/modules/stammdaten/StammdatenSchirm.jsx:509",
     "src/modules/stammdaten/austrittLohnGlocke.js:67",
+    "src/modules/stammdaten/austrittLohnGlocke.js:80",
     "src/modules/stammdaten/austrittLohnGlocke.js:81"
    ],
    "ecrit": [
@@ -3571,6 +3572,12 @@
     "src/modules/stammdaten/StammdatenSchirm.jsx:1318"
    ],
    "raison": "LohnSaetze dans un fieldset disabled : paie — hors dissection, lecture seule ici."
+  },
+  {
+   "appels": [
+    "src/modules/stammdaten/stammVorladen.js:22"
+   ],
+   "raison": "queryFn bueroRepository.konfigListe() : lecture préchargée (prefetchQuery), aucune écriture ; module lohn non lu."
   }
  ],
  "doutes": [
