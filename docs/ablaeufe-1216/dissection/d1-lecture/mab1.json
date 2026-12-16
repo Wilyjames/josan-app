@@ -1,0 +1,635 @@
+{
+ "lot": "mab1",
+ "fichiers": {
+  "src/modules/maB3/Blatt.jsx": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Composant Blatt (feuille palette .mx-scrim/.mx-sheet, role=dialog) : Échap/focus/nom accessible via blattEinrichten, retour navigateur via useRueckTaste (le fond ferme par la même entrée d'historique). Aucune écriture persistante, pas de garde de droit ; simple conteneur des feuilles Tank/Material du MA."
+    ]
+   ]
+  },
+  "src/modules/maB3/KraftstoffEinstieg.jsx": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "Point de montage Tank du MA : sans ohneZurueck rend l'ancien écran (Alt = KraftstoffBereich), sinon TankMa enveloppé dans Rueckfall('kraftstoff') avec repli sur l'ancien écran. Transmet me/name/sd/toast/nurLesen/onTeam/onZuSchichten ; aucune écriture propre, le droit (nurLesen) vient d'App.jsx."
+    ]
+   ]
+  },
+  "src/modules/maB3/MaterialBlattBs.jsx": {
+   "lignes": 86,
+   "tranches": [
+    [
+     1,
+     86,
+     "Feuille « Material nach Baustelle » (mtBs) : regroupe meinMaterial par Baustelle, ligne par article (code matArtikelCode, « seit », « zurück bis »), clic → onArt (ouvre la fiche article). Bouton « QR-Code scannen » seulement si onScan (absent en Nur-Ansicht, A2-ma-22). Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/MaterialBlattFoto.jsx": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Feuille « Foto des Ablageorts » : charge la pièce via dateiFuerAnsicht(fotoId) (lecture), affiche l'image ; onGesehen est appelé au chargement de l'image OU si la photo est introuvable/erreur, ce qui débloque les trois issues de l'Übergabe (verrou n°310 ⑨). Aucune écriture ; état local datei/fehler, garde aktiv contre setState après démontage."
+    ]
+   ]
+  },
+  "src/modules/maB3/MaterialBlattPr.jsx": {
+   "lignes": 98,
+   "tranches": [
+    [
+     1,
+     98,
+     "Feuille « Rückgaben in Prüfung » (mtPr) : liste les Rückgaben en Prüfung et les 5 dernières décidées (akzeptiert/abgelehnt, pruefNotiz), clic → onArt, bouton « Noch bei mir » → onJump. Purement affichage, aucune écriture ni garde de droit. Message vide « In den letzten 7 Tagen wurde nichts entschieden. »"
+    ]
+   ]
+  },
+  "src/modules/maB3/MaterialBlattUebergabe.jsx": {
+   "lignes": 119,
+   "tranches": [
+    [
+     1,
+     119,
+     "Feuille des trois issues d'une Übergabe (voll/teil/ab : « Ja, alles erhalten », « Teilannahme bestätigen », « Ja, komplett ablehnen ») avec Zustand, Mängel (Pflicht si defekt/beschädigt), Grund, Foto. ÉCRITURES : saveFile(matan-<uid>) l.57 puis onBestaetigen = mat.uebergabeBestaetigen(id, maName, {zustand, notiz, maengel, fotoId, annahme, mengeErhalten}) l.58 (citées dans D1, geste maB3.materialUebergabeAnnehmen). Profil mitarbeiter ; la garde nurLesen est chez l'hôte (MaterialMa masque les boutons). Remarque : la photo est déposée avant la confirmation (id gardé d'un essai à l'autre, pas d'orphelin multiple mais un orphelin possible si l'utilisateur abandonne après un échec)."
+    ]
+   ]
+  },
+  "src/modules/maB3/MaterialMa.jsx": {
+   "lignes": 423,
+   "tranches": [
+    [
+     1,
+     210,
+     "Écran Material du MA (palette) : imports, dérivations reprises de MaterialMaBereich (meinMaterialOhneUnterwegs, rueckgaben + file garée ausstandEintrag('state:material') en LECTURE, nichtGesendet, pruefung, uebergaben, verlauf 7 jours), héros « Mein Material » avec « QR-Code scannen » (masqué si nurLesen) et 4 tuiles (sauts/feuilles bs, pr), carte « Übergabe am Einsatzort bestätigen » avec bouton Foto (feuille foto ou ancien écran si pas de fotoId) et « Antworten in Team » (onTeam('mat')). Aucune écriture directe ici ; updateWeek est seulement transmis à MaterialMaBereich (l.84). Remarque : sans fotoId, le bouton Foto ouvre l'ancien écran (setAlt) sans marquer fotoGesehen — sans conséquence car le verrou n'existe que si fotoId."
+    ],
+    [
+     211,
+     423,
+     "Suite : boutons « ✓ Alles annehmen / ◐ Nur teilweise … / ✗ Ablehnen » (masqués si nurLesen, désactivés tant que la photo n'est pas vue), carte « Noch bei mir » (QR SVG, puces de délai kartenPuces, clic → ancien écran avec artOeffnenId), « Mein Verlauf » (étiquette NICHT_GESENDET_WORT pour une Rückgabe jamais envoyée), en-tête optionnel (cloche onGlocke, profil). Montage des feuilles Bs/Pr/Foto/Übergabe ; l.415 passe mat.uebergabeBestaetigen à MaterialBlattUebergabe (citée D1), scanner MaterialScan (l.420) → ancien écran. Pas d'écriture propre ; profil mitarbeiter, garde nurLesen seule (pas de darfSchreiben)."
+    ]
+   ]
+  },
+  "src/modules/maB3/MaterialMaEinstieg.jsx": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Montage Material : un lien profond (openId) ou un plantage garde l'ancien écran MaterialMaBereich (état tief collant, A2-ma-06), sinon MaterialMa dans Rueckfall('material'). setState pendant le rendu (if openId && !tief setTief) — motif React toléré mais fragile. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/Rueckfall.jsx": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Error boundary Rueckfall : getDerivedStateFromError → rend le fallback ; componentDidCatch l.8 appelle grenzeMelden(fehler, 'Rueckfall:<lieu>') qui pousse une entrée client_fehler au journal (pushFehler, catégorie render). ÉCRITURE technique (journal d'erreurs) non citée dans D1. Aucun profil particulier (tout utilisateur dont l'écran plante)."
+    ]
+   ]
+  },
+  "src/modules/maB3/TankBelegAkte.jsx": {
+   "lignes": 58,
+   "tranches": [
+    [
+     1,
+     58,
+     "Akte du Tankbeleg envoyé : AblehnungBlock (« Tankbeleg abgelehnt: <Grund> » + commentaire), OffenOhneBeleg, Teilbelege (TeilbelegeMa avec onTeilHinzufuegen = kf.belegTeilHinzufuegen, l.42 → geste maB3.tankTeilbelegHinzufuegen), boutons « Beleg n ansehen » (useDateiAnsicht, lecture), historique « Prüfung wieder geöffnet ». Écriture seulement déléguée (Teilbeleg) ; nurLesen = onTeilHinzufuegen absent."
+    ]
+   ]
+  },
+  "src/modules/maB3/TankBlattBeleg.jsx": {
+   "lignes": 193,
+   "tranches": [
+    [
+     1,
+     193,
+     "Feuille « Tankbeleg senden / Beleg nachreichen » : préparation des fichiers (dateienVorbereiten, prepFile), OCR erkenneDateien (simple Vorschlag), choix des Baustellen servies, km-Stand (ZahlFeld), Betrag, confirmation « Ja, 0 € senden » au premier Beleg à 0 €, verrou einmalig contre double appui. ÉCRITURES : saveFile(ids) l.114, onErgaenzen = kf.belegErgaenzen l.117 (clientRequestId ks-ergaenzen), onEinreichen = kf.belegEinreichen l.118 (clientRequestId beleg-<id>) — citées D1 (maB3.tankBelegSenden / tankBelegNachreichen). Profil mitarbeiter (feuille non ouverte en nurLesen, TankMa.beleg). Risque : l.115 lit a.transaktion.id sans garde (belegModus garantit transaktion, sinon le bouton est absent)."
+    ]
+   ]
+  },
+  "src/modules/maB3/TankBlattDetail.jsx": {
+   "lignes": 117,
+   "tranches": [
+    [
+     1,
+     117,
+     "Feuille détail d'une Anfrage (tkDet) : frise de statut, Strecke, Fahrzeug, Werkstatt/Besonderheit, montant freigegeben/abgelehnt + notizFuerMa, alerte « Tankbeleg fehlt », fente akte (TankBelegAkte). Boutons « Nachrichten zum Tankbeleg » (onTeam → fil) et « Beleg senden » (si belegModus) → onBeleg. Aucune écriture ; incohérence d'étiquette : statut abgelehnt avec betrag affiche « Abgelehnt » + montant."
+    ]
+   ]
+  },
+  "src/modules/maB3/TankBlattFil.jsx": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     31,
+     "Feuille fil de messages d'un Tankbeleg : TransaktionsChat(transaktionId, chats, chatSenden = kf.chatSenden, von 'ma') l.25 (écriture déléguée, citée D1), sinon texte « Der Nachrichtenfaden öffnet sich, sobald Kraftstoff das Geld gesendet hat. ». nurLesen transmis au chat ; boutons Zurück/Schließen."
+    ]
+   ]
+  },
+  "src/modules/maB3/TankBlattKonto.jsx": {
+   "lignes": 96,
+   "tranches": [
+    [
+     1,
+     96,
+     "Feuille « Mein Kraftstoff-Konto » : solde (signe U+2212), mention « LOHNABZUG VORGESCHLAGEN » si un lohnabzug proposé, phrase saldoSatz (hotfix 1214), Verlauf des bewegungen triés (grund lohnabzug/tankbeleg_differenz/storno_vorschuss), liens « Kraftstoff » et « Chat Kraftstoff » → onTeam('kraftstoff'). Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/TankBlattNeu.jsx": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Feuille « Neue Kraftstoff-Anfrage » / « Anfrage korrigieren » : en-tête palette + assistant KraftstoffAnfrage (l.33, seule porte d'écriture d'une Anfrage, citée D1) avec korrektur optionnelle, onFertig = fermer, onZurBestaetigung. Bouton « Abbrechen ». Pas d'écriture propre ; garde nurLesen côté TankMa."
+    ]
+   ]
+  },
+  "src/modules/maB3/TankMa.jsx": {
+   "lignes": 387,
+   "tranches": [
+    [
+     1,
+     200,
+     "Écran Tank du MA (palette) : imports (dont ceux en fin de fichier l.386-387, hissés), useKraftstoff/useFahrzeuge/useKaNummern (RPC de lecture des numéros), tankUebersicht, useMeineWoche ; t04 (kraftstoff:ma_nachtraeglich) et korr (anfrage_korrektur) coupés en nurLesen. Héros « Neue Anfrage » (!nurLesen), TankPlanVorschlag (ma:zwilling_einfach_1213), « Ohne Anfrage getankt? » (t04), tuiles in Prüfung / Belege offen / Mein Konto, carte « Tankbeleg fehlt » avec « Senden », carte Meine Woche. Aucune écriture directe ; fadenOeffnen bascule vers Team si pas de transaction."
+    ],
+    [
+     201,
+     387,
+     "Suite : MeineKraftstoffWochen, liste « Meine Anfragen » (statut, km, Vorschlag, Freigegeben, Absage, Beleg/Teile, stellvertretend, abgelehnt), carte Konto (TANK_GUTHABEN_SATZ seulement sous P : sans P un solde positif dit « Kein offener Betrag. »), en-tête optionnel, montage des feuilles : Konto, Detail + TankBelegAkte (l.362 kf.belegTeilHinzufuegen), TankMaAktionen (l.365), « Anfrage korrigieren » → TankBlattNeu korrektur, Fil (l.367 kf.chatSenden), Beleg (l.370 kf.belegEinreichen/belegErgaenzen), Notfall (l.375 TankBlattNotfall, t04), Neu (l.380). Écritures toutes déléguées ; profil mitarbeiter, garde nurLesen locale."
+    ]
+   ]
+  },
+  "src/modules/maB3/TankNachtraeglich.jsx": {
+   "lignes": 174,
+   "tranches": [
+    [
+     1,
+     174,
+     "T04 (kraftstoff:ma_nachtraeglich) : TankBlattNotfall « Notfall-Tankung » (Beleg + Betrag + Liter + Grund + Motiv Pflicht, Getankt am) — ÉCRITURES saveFile l.52 et einreichen = notfallEinreichen l.53 (clientRequestId ks-notfall:<id>) ; TankMaAktionen : « Korrigieren » → repo.anfrageKorrigieren l.115, « Zurückziehen » → anfrageZurueckziehen l.122, « Beleg verloren » → belegVerlustMelden l.128 (avec avertissement BelegVerlustWarnung sous kraftstoff:beleg_verlust_warnung_1121, case à cocher obligatoire). Profil mitarbeiter (t04 = !nurLesen). D1 cite pour le Notfall les l.169/170 (aujourd'hui l'UI de l'avertissement) et pour les trois autres une l.217 inexistante : les l.52/53 réelles ne sont citées nulle part. Remarque : korrigieren avec texte vide ferme sans rien dire."
+    ]
+   ]
+  },
+  "src/modules/maB3/TankPlanVorschlag.jsx": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Carte « Nach deinem Plan » (ma:zwilling_einfach_1213) : prochaine Fahrt planifiée, km aller-retour, « Vorschlag ca. <€> » ou « Betrag noch nicht berechenbar », bouton « Anfrage stellen » → onAnfrage (ouvre la feuille Neue Anfrage). Affichage seul, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/belegDateien.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Fonction pure belegDateien(beleg) : liste des ids de fichiers du Beleg (beleg.dateien filtré, sinon l'ancien champ dateiId). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/blattHilfe.js": {
+   "lignes": 18,
+   "tranches": [
+    [
+     1,
+     18,
+     "blattEinrichten(el, doc, schliessen) sans React : nom accessible tiré du titre .mx-sh-h b, focus sur la feuille, Échap ferme seulement si la feuille est la modale du dessus, restauration du focus au démontage. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/kopfWerte.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Valeurs de l'en-tête optionnel Tank/Material : kopfDatum (jour de Berlin « Mo., 09.11.2026 »), kopfKuerzel (initiales), kopfGlocke (compteur plafonné « 99+ »). Fonctions pures, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/materialUebergabe.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Règles pures de la feuille Übergabe : UEB_ARTEN, ZUSTAENDE, mitMaengeln, stueckEinheit, teilMax/teilOk/teilMenge/teilRest, uebGrund (motif manquant). Aucune écriture. Incohérence : pour une unité non-Stück le message dit « unter min(menge, draussen) » alors que teilOk admet n = draussen quand draussen < menge."
+    ]
+   ]
+  },
+  "src/modules/maB3/materialZiel.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "artOeffnenId(id, artikel) : l'openId d'un tap dans l'app est « id~KENNUNG » (QR en vigueur) pour éviter le faux « QR-Code ersetzt » (V-14). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/meinNetto.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "meinMaterialNetto : meinMaterial moins les Übergaben encore en route vers le MA (pastille de la barre). Pur, aucune écriture. Divergence possible avec l'écran : appelle meinMaterial(inventar, bw, maName) sans maId alors que MaterialMa utilise meinMaterialOhneUnterwegs(…, maName, maId)."
+    ]
+   ]
+  },
+  "src/modules/maB3/rueckTaste.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "rueckTasteEinrichten/useRueckTaste : une entrée d'historique (pushState/replaceState, marque maB3Vue + id par feuille) par vue ouverte, popstate ferme la vue, démontage libère l'entrée (history.back différé ou reprise). Manipule l'historique du navigateur seulement, aucune écriture persistante."
+    ]
+   ]
+  },
+  "src/modules/maB3/rueckfallFuer.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "rueckfallFuer(wo) : sous-classe de Rueckfall qui fixe le lieu (material/kraftstoff) remonté au journal. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/maB3/seedPalette.maB3.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Fragment DEV du monde palette (B3) : prix 1,85 €/l, personne MA-13 avec adresse de départ, paires de distance via planFahrten ; l.38 lance après 2 s le semis de démo maB3Palette.seedAlles (écritures de démo, technique citée D1) enregistré auprès de paletteSaatWarten. DEV seulement, aucun profil."
+    ]
+   ]
+  },
+  "src/modules/maB3/tankBeleg.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Règles de la feuille Beleg : belegModus (einreichen / nachreichen / null selon transaction, belegEinreichbar, Teile + clé mehrere_belege, Teilannahme), belegOptionen (Schichten servies), belegZahlGrund (saisie numérique refusée). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/tankPremium1214.jsx": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Hotfix hotfix:tank_ma_premium_1214 : tankPremiumAn (schalterAn), attribut data-tank-premium, tankHilfe, TANK_GUTHABEN_SATZ, composant TankLeerZeile. Affichage seul, import CSS, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/tasteKlick.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "tasteKlick(fn) : Entrée/Espace sur un élément role=button déclenchent le geste (sauf touche sur un bouton enfant). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/useBuero.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "useBuero : useSyncExternalStore sur matchMedia(min-width:1024px) pour la disposition bureau à deux colonnes. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/useKaNummern.js": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "useKaNummern : useQuery ['kraftstoff','ka-nummern'] → anfrageNummernLesen(ids) (RPC de LECTURE kraftstoff_anfrage_nummern_lesen) et mitNummern qui accroche « KA-n » aux Anfragen sans numéro. Non-écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/verlaufFenster.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Règles de « Mein Verlauf » : verlaufImFenster (7 jours calendaires de Berlin, date illisible = gardée), rueckgabeDoppelt (ligne « zurückgebracht » doublant une Rückgabe akzeptiert), gegenbuchungAblehnung, verlaufEtikett (libellés allemands). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maB3/werkstattText.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "werkstattText(a) : « Inspektion <Fahrzeug> vor Schichtbeginn/während der Schicht/nach Schichtende » depuis werkstattTermin, sinon null. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/Blatt.jsx": {
+   "lignes": 52,
+   "tranches": [
+    [
+     1,
+     52,
+     "Blatt et BlattKopf de MA-DESIGN-2 : feuille en portail vers la racine .maapp (jamais body), Échap et fond ferment via useRueckTaste, contexte BlattZu pour que la croix ferme par la même entrée d'historique. Injecte le style mq2. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/Emo.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Composant Emo : émoticône décorative dans une boîte .mx-emo (variante texte U+FE0E). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/breit.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "useBreit : useSyncExternalStore sur matchMedia(min-width:1200px) (deux colonnes au bureau). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/index.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Barrel de maDesign2 : réexporte MQ2, Stunden/MQ2_MANQUE_STUNDEN et Plan/MQ2_MANQUE_PLAN. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/mq.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "MQ2 = { stunden: true, plan: true } figé : interrupteur maquette/ancien écran lu par App.jsx. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/paletteVersen.js": {
+   "lignes": 92,
+   "tranches": [
+    [
+     1,
+     92,
+     "DEV (monde palette) : versenPlan calcule [clé, fusion] pour chaque demoStates hors VOM_LADER (state:<clé>, chat:konv:<id> pour schichtChat/abteilungChat, fusions spéciales urlaubKonto→Verwaltung et fahrgemeinschaften par id) ; paletteVersen l.88 écrit chaque clé par sSet (technique citée D1). Garde import.meta.env.DEV chez l'appelant ; aucun profil métier."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/plan/EntzogeneSchichten.jsx": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "Sous planung:bestaetigte_schicht_schutz_1119 : liste grise des Schichten confirmées (conf2) que le plan ne donne plus au MA (entzogeneSchichten/entzugZeile). AUS : rien. Affichage seul."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/plan/Plan.jsx": {
+   "lignes": 844,
+   "tranches": [
+    [
+     1,
+     150,
+     "Plan MA (maquette) : imports, MQ2_MANQUE_PLAN, icônes, avFarbe/kuerzel, kartenStatus (entzogen, storniert, abwesend, vorbei, bestätigt, neu zu bestätigen, abgelehnt, unsicher, offen), spanne, zeit. Début de Plan({k}) : états offen/notfall, deep-link de la cloche (schichtZiel → ouvre la Schicht, cible ist/psa) via setState pendant le rendu. Aucune écriture."
+    ],
+    [
+     151,
+     300,
+     "Calculs de la semaine (gesperrt : nurLesen / non freigegeben / bstBusy ; bstVon avec sperre plan/vorbei/nach_versand ; verlassen sous HF 20.11), ics() → downloadText (téléchargement local .ics, non persistant), en-tête KW avec flèches, semaine vide (7 jours + Verfügbarkeit), bandeau « N Schichten warten » avec « ✓✓ Wochenplan bestätigen » → wocheOk l.236 (cité), filtre « Nur unbestätigte zeigen », pied Wecker / Push → askNotif l.289 (cité) / Notfall. Profil mitarbeiter, garde nurLesen + wocheFreigegeben."
+    ],
+    [
+     301,
+     450,
+     "Montage des feuilles (Schicht, Notfall, Problem, LN) ; VerfKnopf → onProfil('ma-verfuegbarkeit') ; Leer/LeerKurz ; Avatare ; mitFunktionsName ; Karte : statut, Uhrzeit geändert, geändert, ajoutée après confirmation, voiture, Treffpunkt, pastille Ist, ligne LN (jour passé ou fin de Schicht, pas pour un non-Sakra) avec bouton « hochladen » ouvrant setLnForm (formulaire, pas d'écriture). Aucune écriture dans la tranche."
+    ],
+    [
+     451,
+     600,
+     "Fin de Karte : barre « ✕ Ablehnen » (ablehnen l.465) / « Noch unsicher » / « Bestätigen » (antworte l.466-467, désactivé après envoi nach_versand) — citées. useFg (lecture fahrgemeinschaftenRepository.liste), TeamPerson (chat privé), FgSektion : « Ich komme » l.513 (fgKommen), « Kann nicht mitfahren » l.514 (fgAbsagen), « Problem melden » l.517 (fgProblem) — citées, garde nurLesen. Début SchichtBlatt (l.522) : hero, diff, Fahrgemeinschaft, numéros SAP/Share/A-Nr. avec copier (presse-papiers), Treffpunkt/Route."
+    ],
+    [
+     601,
+     730,
+     "SchichtBlatt suite : Adresse/Auftraggeber, Sakra (tel:+ brut sans normTel l.606, Chat via k.onChat), Team, Material du jour, Arbeit & Sicherung, Kontakte, Hinweise, slots Unterkunft/Richtigstellung ; section Heute : présence Unterwegs/Vor Ort/Feierabend → praesenz l.675 (citée), Sakra « Team melden » anwesend/abwesend → sakraMelden l.690 (citée) ; Nach der Schicht : saisie Ist → saveIst l.712 (citée, fermeture selon zeiten:ist_offen_bis_antwort), LN « entfernen » → lnEntfernen l.721 (cité) et « hochladen ». Le bouton « entfernen » reste offert même quand lnZu (Monat abgeschlossen) — seule une ligne de Verlauf le signale ensuite."
+    ],
+    [
+     731,
+     844,
+     "Fin SchichtBlatt : LN « macht der Sakra », PSA & Sicherheit → setPsaq l.743 (state:psaq, cité), sakraTeil, liens « Problem … melden » (setProb, formulaire) / « Kann nicht » → kannNicht l.750 (cité) / Notfall ; pied Ablehnen/Unsicher/(Neu) bestätigen l.756-758 (cités). NotfallBlatt : 112, Geschäftsführung (tel normTel), « Meinen Standort senden » l.778 (cité). ProblemBlatt « Jetzt melden » → sendProblem l.802 (cité). LnBlatt : input fichier → upLn l.816 et « Datei wählen & hochladen » l.837 (cités), bornes de semaine et erreur bis<von."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/plan/istOffen.js": {
+   "lignes": 8,
+   "tranches": [
+    [
+     1,
+     8,
+     "Interrupteur zeiten:ist_offen_bis_antwort (istBisAntwort via data/backendFlag.schalterAn) : la saisie Ist ne se ferme qu'après réponse sans refus. Aucune écriture. Incohérence : pas de comparaison === true, contrairement à wochenKnopf.js."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/plan/lnDigitalAn.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Coquille M3 08.12 : useLnDigitalAn rend toujours false et lnDigitalAnSetzen ne fait rien (LN « digital » supprimé côté MA). Aucune écriture, import de lnMaDigitalErlaubt conservé inutilisé."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/plan/planGesten.js": {
+   "lignes": 175,
+   "tranches": [
+    [
+     1,
+     175,
+     "Gestes du Plan : kannNicht (setMsgs l.45, maMeldungSenden 'absage' l.51, rouvre la boîte si refus), standortSenden (verrou 60 s, setMsgs l.70, maMeldungSenden 'notfall' l.72), ablehnen (antworte 'abgelehnt' l.86), praesenz/praesenzSenden (mutiereAnwesen state:anwesen l.92, RPC statusMelden ma_checkin_status l.97, et second appel schreibe() l.99 sous ma:status_ehrlich après réponse serveur), anwesenVon, sakraMelden (mutiereAnwesen l.106 + durchfuehrungRepository.sakraMeldung l.109), lnEntfernen (dateiEntfernen l.130, annonce entfernenAnkuendigen l.131 en mémoire, setLnState l.132, logEreignis l.133 après Abschluss, dateiEntfernen différé l.135), fgKommen l.141, fgAbsagen l.149, fgProblem l.156, kopieren (presse-papiers), problemGrund. Profil mitarbeiter (gardes nurLesen côté Plan). Risques : l.93 new Date(week.monday) contourne revDate/DATUM_STRENG utilisé partout ailleurs ; lnEntfernen supprime même un mois clôturé (seulement journalisé)."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/plan/vorbei.js": {
+   "lignes": 26,
+   "tranches": [
+    [
+     1,
+     26,
+     "schichtVorbei (jour passé ET fin réelle passée, nuit comprise) et zaehltImKopf (compte de l'en-tête comme Stunden). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/plan/wochenKnopf.js": {
+   "lignes": 25,
+   "tranches": [
+    [
+     1,
+     25,
+     "ma:wochenplan_knopf_ehrlich_1121 : wochenKlickZahl (fällige + geänderte confirmables hors absence) et wochenKnopfZeigen (AUS : toujours). Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/seedPalette.chat.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "DEV : données du Team du monde palette (Schicht-Chat BS-014 trois messages datés de la veille, fil d'Abteilung Einsatzleitung lu, message Dispo lu), dates relatives à l'horloge. Données seulement, l'écriture se fait par paletteVersen."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/seedPalette.plan.js": {
+   "lignes": 128,
+   "tranches": [
+    [
+     1,
+     128,
+     "DEV : planPalette construit la KW 46 (Kästen BS-014/021/033/040, Sa ajoutée après confirmation, Do storniert), conf2 de MA-13 (versions confirmées avant changement), fahrgemeinschaften selon l'heure ; waPalette pose state:wa (Plan gesendet KW 40-47). Données seulement. Doute : monday = toISOString() d'un minuit local (veille 23:00Z) donné à weekTagFor."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/seedPalette.stunden.js": {
+   "lignes": 166,
+   "tranches": [
+    [
+     1,
+     166,
+     "DEV : stundenPalette (KW 40-45 et 47, ist, zeitbefunde avec correction d'abrechnung, fiche MA-13, urlaubKonto, antraege Urlaub/Krank, vertragsWochenstunden, ln geprüft/abgelehnt/digital), stammdatenPalette (pose vertragsWochenstunden, pausenregelAb 'aus', fusion conf2), stundenConf2 (toutes confirmées sauf KW47 Di). Données seulement. Incohérence : des LN st 'digital' sont semés alors que le digital n'existe plus (lnDigitalAn.js)."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/seedPalette.tank.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "DEV : tankPalette — deux Anfragen freigegeben (KA-118, KA-121) et leurs transactions sans Beleg, pour « Tankbeleg seit einer Woche offen ». Données seulement (state:fuelreq via paletteVersen)."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/stil.js": {
+   "lignes": 322,
+   "tranches": [
+    [
+     1,
+     160,
+     "Feuille CSS MQ2_CSS (partie 1) : jetons d'avatar, couleurs des tuiles, cibles 44 px (::after), boutons des feuilles, champs DatumFeld/ZeitFeld palette, mise en page bureau du Plan, semaine vide, vtag, Unterkunft, pied LN empilé, bande Unterwegs. Aucune écriture, pur style."
+    ],
+    [
+     161,
+     322,
+     "Feuille CSS (partie 2) : Stunden vide, Stundenkonto, « Deine Lage », « Weitere Schichten », bande Josan, Zeiterfassung Sakra dans la fiche, Team melden. avKlasse (classe de couleur par personne, doublon de avFarbe de Plan.jsx) et mq2StilEinsetzen (injecte <style id=mq2-stil> une fois dans head, DOM seulement). Aucune écriture persistante."
+    ]
+   ]
+  }
+ },
+ "manques": [
+  {
+   "ort": "src/modules/maB3/TankNachtraeglich.jsx:52",
+   "ecrit": "datei:saveFile (Tankbeleg de la Notfall-Tankung, ids gardés idsRef)",
+   "ecran": "Tank › feuille « Notfall-Tankung » (TankBlattNotfall, montée par TankMa.jsx:375)",
+   "bouton": "Senden",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (mitarbeiter) + TankMa.jsx:41 (t04 = !nurLesen && nachtraeglichAn(), clé kraftstoff:ma_nachtraeglich)",
+   "proposition": {
+    "id": "maB3.tankNotfallEinreichen",
+    "titre_de": "Notfall-Tankung melden",
+    "declencheur": "clic",
+    "technique": false
+   },
+   "note": "Le geste existe dans D1 mais cite TankNachtraeglich.jsx:169/170 (aujourd'hui l'UI BelegVerlustWarnung) : corriger les appels en l.52/53."
+  },
+  {
+   "ort": "src/modules/maB3/TankNachtraeglich.jsx:53",
+   "ecrit": "repository:notfallEinreichen (kraftstoff/maNachtraeglich.js:87 → state:fuelreq, clientRequestId ks-notfall:<id>)",
+   "ecran": "Tank › feuille « Notfall-Tankung »",
+   "bouton": "Senden",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (mitarbeiter) + TankMa.jsx:41 (t04)",
+   "proposition": {
+    "id": "maB3.tankNotfallEinreichen",
+    "titre_de": "Notfall-Tankung melden",
+    "declencheur": "clic",
+    "technique": false
+   }
+  },
+  {
+   "ort": "src/modules/maDesign2/plan/planGesten.js:99",
+   "ecrit": "kv:state:anwesen (schreibe() → mutiereAnwesen, second chemin : Feierabend sous ma:status_ehrlich, écrit APRÈS la réponse de ma_status_melden sauf refus « erst vor Ort »)",
+   "ecran": "Plan › feuille de la Schicht › Heute",
+   "bouton": "Feierabend",
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (disabled nurLesen Plan.jsx:673) + supabase/migrations/20261108208100_ma_checkin_status.sql:169",
+   "proposition": {
+    "id": "maDesign2.praesenzMelden",
+    "titre_de": "Status melden (Unterwegs / Vor Ort / Feierabend)",
+    "declencheur": "clic",
+    "technique": false
+   },
+   "note": "Ajouter la ligne 99 aux appels du geste existant maDesign2.praesenzMelden."
+  },
+  {
+   "ort": "src/modules/maB3/Rueckfall.jsx:8",
+   "ecrit": "journal:client_fehler (grenzeMelden → pushFehler, catégorie render, quelle Rueckfall:material|kraftstoff|maB3)",
+   "ecran": "Material / Tank du MA (repli sur l'ancien écran)",
+   "bouton": null,
+   "profil": "mitarbeiter",
+   "droit": "aucun (journal d'erreurs client, plafonné, src/modules/diagnose/errorLog.js:251)",
+   "proposition": {
+    "id": "maB3.rueckfallFehlerMelden",
+    "titre_de": "Darstellungsfehler protokollieren",
+    "declencheur": "evenement:plantage au rendu (componentDidCatch)",
+    "technique": true
+   }
+  }
+ ],
+ "bugs": [
+  "src/modules/maDesign2/plan/Plan.jsx:721 — « entfernen » du LN reste offert quand le mois est clôturé (lnZu affiché l.719) ; planGesten.js:128-133 supprime quand même la ligne et le fichier et ne fait que journaliser (ln_entfernt nachAbschluss) : pas de garde de Monatsabschluss côté MA.",
+  "src/modules/maDesign2/plan/planGesten.js:93 — dd = new Date(week.monday) contourne revDate/DATUM_STRENG (Plan.jsx utilise dayDate/revDate) : avec un monday au format allemand, startIso de ma_status_melden devient invalide ou faux.",
+  "src/modules/maB3/TankNachtraeglich.jsx:53 — D1 (maB3.tankNotfallEinreichen) cite l.169/170 et les gestes Korrigieren/Zurückziehen/Beleg verloren une l.217 inexistante (fichier de 174 lignes) : citations périmées, l'écriture réelle du Notfall (l.52/53) n'est citée nulle part.",
+  "src/modules/maDesign2/plan/Plan.jsx:606 — « Anrufen » du Sakra construit tel:+<tel> brut, sans normTel (contrairement à l.777) : numéro déjà préfixé « + » ou « 0… » → lien faux.",
+  "src/modules/maB3/meinNetto.js:14 — la pastille compte meinMaterial(inventar, bw, maName) sans maId alors que l'écran (MaterialMa.jsx:51) utilise meinMaterialOhneUnterwegs(…, maName, maId) : homonymes / renommage → pastille ≠ écran.",
+  "src/modules/maB3/TankMa.jsx:296 — sans la clé tank_ma_premium_1214, un solde POSITIF affiche « Kein offener Betrag. » (faux, reconnu par tankPremium1214.jsx:28).",
+  "src/modules/maB3/materialUebergabe.js:19 — message « über 0 und unter min(menge, draussen) » alors que teilOk accepte n = draussen quand draussen < menge.",
+  "src/modules/maDesign2/seedPalette.stunden.js:116 — le monde palette sème des LN st 'digital' alors que le LN digital n'existe plus côté MA (lnDigitalAn.js:14)."
+ ]
+}

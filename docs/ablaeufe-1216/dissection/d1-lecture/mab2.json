@@ -480,8 +480,192 @@
     ]
    ],
    "lignes": 11
+  },
+  "src/modules/maTeamB1/TeamChats.jsx": {
+   "tranches": [
+    [
+     1,
+     195,
+     "Liste « Chats » de Team MA sur la palette : FuerDichRechts et Willkommen (volet droit bureau, bouton « Chat Disposition »), istHeute (fil du chantier du jour en exergue), Zeile (ligne de fil, non-lus, coche « Unterweisung bestätigt » / lu par tous), TeamChats : barre AntraegeKnopf + TeamVollbildKnopf, segments Chats/Für dich, vues bell/archive, héros avec bouton « Ich bin da » / « Vor Ort gemeldet » → onCheckin (l.136, écriture de l'hôte citée dans D1, absent en nurLesen), « Chat », pied « offene Punkte », bandeau « Benachrichtigungen aus » avec « Einschalten » → onEinschalten (teamPush) et « Später », recherche locale, annuaire « Abteilungen », bouton flottant « Neue Nachricht » (absent en nurLesen). Aucune écriture directe. Nombreux libellés en dur non passés par tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten »…)."
+    ]
+   ],
+   "lignes": 195
+  },
+  "src/modules/maTeamB1/TeamFil.jsx": {
+   "tranches": [
+    [
+     1,
+     181,
+     "Fil ouvert de Team (Baustelle, Abteilung, direkt ; profil mitarbeiter) : bulle mémoïsée TeamFilNachricht (pièce jointe ChatAnhang, vocal SpracheInhalt, « Gelöscht », réactions ReaktionenUnter) ; TeamFil : nachAbschlussRest (chat:nach_abschluss), useKonversation, useReaktionen, brouillon useTeamEntwurf (konv:id+personne), quittance chatRepository.alsGelesen l.90 (jamais en nurLesen), envoi « Senden » → prepFile+saveFile l.102-104 puis konv.senden l.109 avec sendeSchluessel, hinweis archiviert/nurLesen/fehler ; vocal teamSpracheSenden l.87 ; pastilles « Privat schreiben » → onDirekt ; bouton « Alle Funktionen » → ChatFil de prod ; caméra/pièce jointe. Gardes nurLesen et archiviert. Écritures citées dans D1 (90, 104, 109, teamSprache)."
+    ]
+   ],
+   "lignes": 181
+  },
+  "src/modules/maTeamB1/TeamFuerDich.jsx": {
+   "tranches": [
+    [
+     1,
+     131,
+     "« Für dich · Offen » de Team (profil mitarbeiter) : Antwort (boutons « Annehmen/Ablehnen » ou « Zusagen/Absagen », absents en nurLesen, désactivés pendant l'envoi), en-tête TeamKopf, état « In der Ansicht nicht verfügbar » sans données, « Mein Status » (MeinStatus → statusRepository.setzen, monté par l'hôte), erreurs avec « Erneut versuchen », sections Schichttausch (onTs1), Tausch an mich (onTausch), groupes de cartes (tap → onZiel ou Checkliste locale), « Gesehen » → onGesehen (team_anforderung_antworten), Checkliste « Senden » → onCheckliste, Hinweise cliquables → onHinweis. Écritures portées par useTeamFuerDich (citées dans D1)."
+    ]
+   ],
+   "lignes": 131
+  },
+  "src/modules/maTeamB1/TeamGesendet.jsx": {
+   "tranches": [
+    [
+     1,
+     55,
+     "« Für dich · Gesendet » : en-tête TeamKopf (seg2 sent), état vide « Noch nichts gesendet », groupes par Abteilung (avatar court), entrées avec période, jours ouvrés, date d'envoi, motif, suite, étapes ; un Antrag abgelehnt est une carte grisée sans bouton, les autres ouvrent GesendetBlatt via onOeffne. Aucune écriture."
+    ]
+   ],
+   "lignes": 55
+  },
+  "src/modules/maTeamB1/TeamKopf.jsx": {
+   "tranches": [
+    [
+     1,
+     39,
+     "En-tête commun de Für dich : bouton « Zurück », titre, AntraegeKnopf + TeamVollbildKnopf, segments Chats / Für dich (onTab) et Offen · n / Gesendet · n (onSeg). Navigation seule, aucune écriture."
+    ]
+   ],
+   "lignes": 39
+  },
+  "src/modules/maTeamB1/TeamMaB1.jsx": {
+   "tranches": [
+    [
+     1,
+     120,
+     "Conteneur de l'onglet Team MA (profil mitarbeiter ; lecture seule si viewAs) : imports, Zurueck, TeamMaB1Innen : quittance maAnsichtLesequittung, cloche useNotifications, ouverture au montage d'un fil d'Abteilung/sous-écran (startAbteilung), états ansicht/aktiv/voll/unter/blatt, écoute EINREICHEN_ZURUECK_EVENT, hooks useTeamMaChats, useTeamMaHeld, usePaletteTeam, useTeamPush, useTeamFuerDich, useTeamMaGesendet, useTeamVollbild ; zurueck invalide team-alle/team-gruppen-meine (cache) ; oeffne : alle/unter/dispo/abt/bau, ce dernier appelle chatRepository.schichtKonvId l.115 (citée dans D1, peut créer le fil côté serveur)."
+    ],
+    [
+     121,
+     245,
+     "oeffneDirekt → chatRepository.direktOeffnen l.130 (« Privat schreiben », jamais en nurLesen, cité dans D1) ; ouverture d'office du fil du jour au bureau et des cibles venues du Plan/Heute/cloche ; antraege/neu (feuilles, absentes en nurLesen) ; tab ; hinweisOeffnen → glocke.markGelesen(nid) l.169 seulement si quittiert && !nurLesen (cité) puis cible ; zurAbteilung (brouillon prérempli) ; wahl (feuille MaC2EinreichenBlatt → formulaire de l'hôte, fil Dispo ou Abteilung) ; rendu TeamFil / ChatFil / DispoFaden (setMsgs state:msgs) / MaTeamUnterSchirm / AlleMitarbeiterKanal / TeamGruppen / MaAnschlaege / TeamGesendet+GesendetBlatt / TeamFuerDich / TeamChats ; TeamMaB1 enveloppe dans QueryClientProvider. Incohérence l.133 : le fil privé hérite du drapeau archiviert du fil précédemment ouvert (aktiv), pas de la Schicht."
+    ]
+   ],
+   "lignes": 245
+  },
+  "src/modules/maTeamB1/TeamVollbild.jsx": {
+   "tranches": [
+    [
+     1,
+     34,
+     "Bouton « ⤢ Vollbild » / « Zurück » du plein écran de Team au bureau : rien rendu hors bureau ; clic → setzen(!an) fourni par useTeamVollbild (sessionStorage, l.18 de useTeamVollbild citée dans D1). Aucune écriture dans ce fichier."
+    ]
+   ],
+   "lignes": 34
+  },
+  "src/modules/maTeamB1/__vorschau__/VDispoFadenPlan.jsx": {
+   "tranches": [
+    [
+     1,
+     45,
+     "Aperçu de banc : DispoFaden avec un plan de semaine fictif en texte brut (gras, italique, barré, liens de carte) et deux messages fictifs ; setMsgs et toast sont des fonctions vides, donc aucune écriture."
+    ]
+   ],
+   "lignes": 45
+  },
+  "src/modules/maTeamB1/__vorschau__/VTeamChatsSeed.jsx": {
+   "tranches": [
+    [
+     1,
+     5,
+     "Aperçu : TeamChats nourri par chatsZeilen/chatsZahlen sur le seed SEED_MA_TEAM_B1 avec bandeau pushAus. Aucune écriture."
+    ]
+   ],
+   "lignes": 5
+  },
+  "src/modules/maTeamB1/__vorschau__/VTeamMaB1.jsx": {
+   "tranches": [
+    [
+     1,
+     9,
+     "Aperçu de banc du conteneur TeamMaB1 (tap-team.cjs) : lit window.__b1 (nurLesen, id, nom), setMsgs/toast vides, einreichen écrit window.__b1Ziel, onMitteilungen écrit window.__b1Bell (prop que TeamMaB1 n'utilise plus). Un nom de personne en clair sert de valeur par défaut (à remplacer par un pseudonyme MA-n)."
+    ]
+   ],
+   "lignes": 9
+  },
+  "src/modules/maTeamB1/__vorschau__/VTeamPush.jsx": {
+   "tranches": [
+    [
+     1,
+     4,
+     "Aperçu : TeamChats sans lignes avec le bandeau « Benachrichtigungen aus » (pushAus) pour la preuve des zones tactiles de 44 px. Aucune écriture."
+    ]
+   ],
+   "lignes": 4
+  },
+  "src/modules/maTeamB1/__vorschau__/VTeamSuche.jsx": {
+   "tranches": [
+    [
+     1,
+     3,
+     "Aperçu : TeamSuche de MaTeamHeld seule (valeur x, onAendern vide) pour la preuve des 44 px. Aucune écriture."
+    ]
+   ],
+   "lignes": 3
+  },
+  "src/modules/maTeamB1/__vorschau__/VWeitereSchichten.jsx": {
+   "tranches": [
+    [
+     1,
+     12,
+     "Aperçu : WeitereSchichtenKarte avec deux Schichten fictives de la Mappe, le premier details ouvert par ref. Aucune écriture."
+    ]
+   ],
+   "lignes": 12
+  },
+  "src/modules/maTeamB1/__vorschau__/monteIn.jsx": {
+   "tranches": [
+    [
+     1,
+     6,
+     "Harnais de banc : monteIn importe dynamiquement un module d'aperçu (chemin arbitraire, @vite-ignore) et le rend avec createRoot dans un nœud. Aucune écriture de données ; outil de dev seulement."
+    ]
+   ],
+   "lignes": 6
+  },
+  "src/modules/maTeamB1/antraegeBlatt.js": {
+   "tranches": [
+    [
+     1,
+     15,
+     "Pure : blattZiel traduit une entrée de la feuille « Anträge & Belege » en cible dispo (topic), formulaire de l'hôte, ou fil d'Abteilung (einreichenZiel, vorlage) ; null en nurLesen. Aucune lecture ni écriture."
+    ]
+   ],
+   "lignes": 15
+  },
+  "src/modules/maTeamB1/antwortThema.js": {
+   "tranches": [
+    [
+     1,
+     38,
+     "Interrupteur team:antwort_im_thema_1130 : antwortThema (la réponse prend le Thema du message, Abteilung comprise sous AN ; sinon seulement un Thema sans Abteilung) et insAbteilungsFach (CH-03 : un Thema d'Abteilung part dans le fil d'Abteilung sauf réponse dans le même Thema sous AN). Pur, aucune écriture."
+    ]
+   ],
+   "lignes": 38
+  },
+  "src/modules/maTeamB1/chatsZeilen.js": {
+   "tranches": [
+    [
+     1,
+     197,
+     "Lignes de la liste Chats, pures : STELLEN_REIHE, unterweisungGlocke (cloches team_unterweisung croisées avec offen), zeitWort, vonAllenGelesen, kollegen, ikonFelder, chatsZeilen (Bau, Alle Mitarbeiter, Gruppen/Unterweisung, Abteilungen avec leer, Disposition non lus from dispo && !rm, Sakra-Kanal, Schwarzes Brett ; tri Bau d'abord puis par dernier message et rang), verzeichnisZeilen, chatsZahlen, HINWEIS_STELLE/hinweisStelle (borne Unicode), hinweisZiel (chat → liste, Stelle → écran, antr → Gesendet), mitteilungsZeilen, sucheTrifft. Aucune écriture. ABT_LABEL et STELLEN_REIHE nomment « qm » alors que hinweisStelle rend « qualitaet » (deux clés pour la même Stelle, sans effet visible)."
+    ]
+   ],
+   "lignes": 197
   }
  },
  "manques": [],
- "bugs": []
+ "bugs": [
+  "src/modules/maTeamB1/TeamMaB1.jsx:133 — oeffneDirekt pose archiviert: !!(aktiv && aktiv.archiviert) : le fil privé hérite du drapeau d'archivage du fil précédemment ouvert, et non de sa propre Schicht/conversation ; un privé ouvert depuis le Plan (aktiv null) n'est jamais jugé archivé.",
+  "src/modules/maHeute/logic.js:213 — fgDerSchicht compare les noms sans exclure le nom blanc (fgOffen l.166 le fait, rev-maheute 2) : un name composé d'espaces matche un fahrer/mitfahrer sans nom, la carte Fahrgemeinschaft de la Schicht peut s'afficher pour une autre voiture.",
+  "src/modules/maDesign2/stunden/Stunden.jsx:294 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué.",
+  "src/modules/maDesign2/stunden/Stunden.jsx:164 — l'effet qui lit state:antraege et state:buero dépend de vwMa.urlaubKonto : relectures inutiles à chaque changement du compte, et aucune relecture après un nouvel Antrag (seul meineN relit, pour MeineMeldungen).",
+  "src/modules/maDesign2/stunden/Stunden.jsx:232 — commentaires VW-18 qui renvoient à l.226/l.225 alors que le code est en l.230/l.229 (références périmées).",
+  "src/modules/maHeute/components/AutopilotTerrainKarte.jsx:28 — le bouton « Nicht ausführen » n'a aucune garde nurLesen/viewAs dans le composant : en vue empruntée il reste offert si l'hôte monte la carte (le serveur juge auth.uid()).",
+  "src/modules/maTeamB1/TeamChats.jsx:30 — libellés en dur hors tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten », « Archiviert »…), idem NeuNachrichtBlatt.jsx:24 et TeamKopf.jsx:34 : non traduits pour les MA non germanophones.",
+  "src/modules/maTeamB1/__vorschau__/VTeamMaB1.jsx:6 — un nom de personne en clair comme valeur par défaut d'aperçu (au lieu d'un pseudonyme MA-n) et prop onMitteilungen obsolète (TeamMaB1 ne la lit plus)."
+ ]
 }

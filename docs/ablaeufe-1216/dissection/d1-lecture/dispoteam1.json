@@ -355,6 +355,26 @@
      "Menus de la palette Team : Menue (positionnement menuPlatz, écran transparent qui ferme, Échap, entrées {k,i,l,tun,gefahr}), Markiert (surlignage), UmfrageNeu (« Umfrage erstellen » : question ≤200, 2-10 options, « Mehrere Antworten erlauben », « Senden » → onUmfrageNeu l. 51, cité), RechtsPanel (panneau de droite : sondage, « Nachrichten durchsuchen » avec saut au message, « Gruppeninfo/Kontaktinfo » avec « Suchen » et « Name & Bild » → onVerwalten si fourni). Aucune écriture directe : les actions sont des props de KommTeam ; garde : « Name & Bild » absent sans onVerwalten (Verwalter, pas en lecture seule)."
     ]
    ]
+  },
+  "src/modules/dispoteam/komm/KommRubriken.jsx": {
+   "lignes": 343,
+   "tranches": [
+    [
+     1,
+     128,
+     "Panneaux de gauche des rubriques de Team : imports (roles SCHREIB_BEREICHE/ALLE_PROFILE/ROLE_TOPICS/ansichtenVon, rechteSpeicher, modern, dispoRpc, kommServer, markiert, teamNamen…), Chips ; PushSchalter (interrupteur « Benachrichtigungen auf diesem Gerät » → onAktivieren/onDeaktivieren de KommTeam, gestes dispoteam.pushAktivieren/Deaktivieren ; « Vorschau: Neue Nachricht empfangen » local) ; MitteilungenPanel (filtres, ligne → onOeffnen, bouton « Alle als gelesen markieren » → glocke.markAlleGelesen() l. 56, cité) ; PostfachPanel (texte d'explication par profil via chatAbteilungenFuer/eigeneAbteilungen, groupes par Mitarbeiter, « Aktionen » → PostfachAktionen seulement si !nurLesen, ouverture d'un fil) ; AntraegePanel (droits de décision antragEntscheidetWirklich ou matrice komm DEV, « Wer entscheidet was? », nurAnsicht désactive l'ouverture). Aucune écriture directe hormis l'appel l. 56."
+    ],
+    [
+     129,
+     213,
+     "AufgabenPanel (liste useMeineTodos, filtres TEAM_AUFGABEN_FILTER, ouverture du module « todos » si darfModul, bouton « Für meine Abteilung übernehmen » → todos.todoSpeichern({...todo, ...fuerAbteilungUebernehmen}) l. 145, cité dispoteam.aufgabeUebernehmen ; masqué si nurLesen) ; MarkiertListe (markiertServer.lesen, « Markierung entfernen » → markiertEntfernen l. 174, cité) ; EinstellungenPanel (ligne profil, interrupteur push, « Chat-Hintergrund » setWand / fond par conversation setFadenWand — écrits par KommTeam, technique dispoteam.chatHintergrund — « Archivierte Chats », « Markierte Nachrichten » si !nurLesen). Bugs mineurs : l'erreur de « übernehmen » s'affiche en toast sans type \"err\" (l. 147) ; la ligne profil des Einstellungen affiche toujours « Verfügbar » (l. 199) même quand un statut est posé."
+    ],
+    [
+     214,
+     343,
+     "INFO (statuts rapides), NameZeile (« Ändern » → champ Vorname Nachname → onSpeichern), ProfilPanel : statut lu par kommServer.statusLesen (dispo_status_lesen), setzen → meinStatusSpeichern(meinStatusAufruf({… rpc: DEMO ? null : dispoRpc})) l. 247 (dispo_status_setzen, cité dispoteam.statusSetzen) ; nom → teamNamen.setzen l. 262 (team_name_setzen, profil null = moi ; codes 22023/42501) ; garde admin rechtOderStandard('sonder.vollzugriff', drole, [master, chefin]) l. 254 pour renommer les autres comptes Dispo ; affichage des droits (schreiben.anschlaege SCHREIB_BEREICHE, ROLE_TOPICS « An ALLE », schreiben.chat_anheften, todosall via ansichtenVon) ; boutons « Foto ändern/hochladen » et profil → onKonto ; formulaire « Eigener Info-Text ». ArchivZeile ; AnforderungenPanel (filtres, « Alle Überfälligen erinnern » → onErinnern(ids) de KommTeam, ligne → onVerwalten). Garde darf : !nurLesen et email (en DEMO, setDispoProfiles requis)."
+    ]
+   ]
   }
  },
  "manques": [
@@ -393,6 +413,8 @@
   "src/modules/dispoteam/components/DispoGruppe.jsx:79 — audioSenden ne vérifie ni ne pose le verrou `busy` : un envoi audio et un envoi texte peuvent partir en parallèle avec la même citation `zitat`.",
   "src/modules/dispoteam/components/DispoTeamPanel.jsx:482 — « Als Aufgabe übernehmen » : todoSpeichern (l. 482) puis aufgabeVermerken (l. 483) sans transaction ni id stable ; si la seconde écriture échoue, le bouton reste affiché et un nouveau clic crée une tâche Koordination en double.",
   "src/modules/dispoteam/components/DispoTeamPanel.jsx:652 — reaktionenGesehenMerken (écriture stockage local) appelé à l'intérieur de l'updater de setGesehen : effet de bord dans une fonction censée être pure (double exécution en StrictMode).",
-  "src/modules/dispoteam/gruppeSpeicher.js:35 — gruppeLeeren (l. 22) ne neutralise pas la lecture déjà lancée : à son retour, setzen(r) réinstalle la groupe du compte précédent après déconnexion/changement de compte (aucun jeton de génération)."
+  "src/modules/dispoteam/gruppeSpeicher.js:35 — gruppeLeeren (l. 22) ne neutralise pas la lecture déjà lancée : à son retour, setzen(r) réinstalle la groupe du compte précédent après déconnexion/changement de compte (aucun jeton de génération).",
+  "src/modules/dispoteam/komm/KommRubriken.jsx:199 — la ligne de profil des Einstellungen affiche en dur « Verfügbar », même quand l'utilisateur a posé un statut (incohérent avec ProfilPanel/Info).",
+  "src/modules/dispoteam/komm/AnfragenTeam.jsx:41 — ARTEN[z.art].einzeln sans garde : une ligne de useAnfragen avec un art inconnu fait planter toute la rubrique Anfragen (idem l. 58, 61)."
  ]
 }

@@ -325,6 +325,21 @@
      "Composant : waehlen() avec garde laeuft (un seul choix à la fois) → onWahl l.126 (citée D1 l.118/126), erreur « Die Antwort konnte nicht gespeichert werden ». Rendu : pastille « Zu entscheiden »/« Alles zusammengeführt », explication, état vide « Kein offener Konflikt », par conflit le lieu (Kasten, jour, ligne, position), « Deine Eingabe » + « Meine behalten » et « Eingabe aus einer anderen Sitzung » + « Die andere behalten », « Gespeichert ist derzeit », bouton « Schließen » bloqué tant qu'il reste un conflit. Garde : sans onWahl les boutons sont désactivés (« Diese Ansicht darf den Plan nicht schreiben. ») ; aucun profil lu ici. Pas de défaut vu."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx": {
+   "lignes": 157,
+   "tranches": [
+    [
+     1,
+     72,
+     "Ligne « Plan senden » du Planungsassistent (ordre du 24.10 : n'envoyer qu'à ceux qui n'ont pas reçu). Imports (entferntWieder, AutopilotPlanKarte, ImpaktVorschau, planGesendetMelden du Zwilling, Mitgezogen/sendungMelden, planSenden.js, useWaOhne, mae:client, hotfix chiffres, PlanSendenSipla, Schalter de hinweis, PlanUnterkunftHinweis). useSendeLage : garde darf = darfSchreiben('plan', drole, surcharges Stammdaten) l.45, relit les cloches « Aus Schicht entfernt » sous einsatzsteuerung:entfernt_wieder_senden_1121, calcule planSendenLage (state:wa, ou waSicht avec state:wa_ohne sous mae:client). PlanNichtGesendetHinweis (clé plan:nicht_gesendet_hinweis) : pastille « 📨 Plan noch nicht gesendet (n) » qui ouvre le dépliant et fait défiler vers la ligne. Aucune écriture dans cette tranche."
+    ],
+    [
+     73,
+     157,
+     "PlanSendenZeile : profil plan (master/chefin/einsatzleiter selon role_permissions schreiben.plan) ; « Senderecht fehlt » si l'hôte croit l'utilisateur écrivain mais darf=faux ; « wird geprüft » tant que les Freigaben ne sont pas lues ; compteur n / mitFiche, « Zuletzt gesendet », « Prüfung nicht möglich », « eingeplant ohne Mitarbeiter-Akte », « Änderung(en) noch nicht gesendet », « Versand unvollständig ». ÉCRITURE : bouton « Plan an alle senden » / « Nicht gesendete Schichten senden » (n) l.149-150 → planAnAlleSenden({…, nurNeue:true}) (citée D1 l.73/150 : Mitteilungen, state:wa, cloches) ; puis, si succès, sendungMelden (état mémoire Q3) et planGesendetMelden l.153 → rpc zwilling_ereignis_melden (événement planaenderung) et, sous zwilling:q5_t7_1213, planLvMelden → notificationsRepository.sendeAlle (cloche au Projektmanager) — ces deux écritures de la l.153 ne sont citées nulle part dans D1. Erreurs de l'envoi en toast ; pas d'anti double clic local (la garde est dans planAnAlleSenden ?) — doute noté."
+    ]
+   ]
   }
  },
  "manques": [
@@ -340,6 +355,34 @@
     "titre_de": "Befunde des Planungs-Assistenten an den Zwilling melden",
     "declencheur": "chargement",
     "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+   "ecrit": "rpc:zwilling_ereignis_melden (planGesendetMelden → ereignisEinmal → ereignisMelden, événement « planaenderung » aux profils)",
+   "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
+   "bouton": "Plan an alle senden",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:45 (plan, darfSchreiben) ; src/lib/roles.js:1847",
+   "proposition": {
+    "id": "zwilling.planAenderungMelden",
+    "titre_de": "Planänderung nach dem Senden an den Zwilling melden",
+    "declencheur": "evenement:plan_gesendet",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
+   "ecrit": "repository:notificationsRepository.sendeAlle (planGesendetMelden → planLvMelden, src/modules/zwillingRegler/q5t7/planLv.js:119, sous zwilling:q5_t7_1213)",
+   "ecran": "Einsatztabelle › Wochenplan › Planungsassistent › ligne « Plan senden »",
+   "bouton": "Plan an alle senden",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:45 (plan, darfSchreiben) ; src/lib/roles.js:1847",
+   "proposition": {
+    "id": "projekte.planLvGlockeSenden",
+    "titre_de": "Geplante Stunden gegen Rest-LV an den Projektmanager melden",
+    "declencheur": "evenement:plan_gesendet",
+    "technique": false
    }
   }
  ],

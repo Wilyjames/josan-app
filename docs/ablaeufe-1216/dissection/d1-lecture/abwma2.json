@@ -380,14 +380,106 @@
      "Bascule de montage MQ_EINR = {antrag: true} : App.jsx monte MaC2Antrag (palette) plutôt qu'AntragModal. Constante seule, aucune écriture, aucun profil, aucun signal."
     ]
    ]
+  },
+  "src/modules/ma-profil/ProfilMaquette.jsx": {
+   "lignes": 929,
+   "tranches": [
+    [
+     1,
+     150,
+     "En-tête (Profil MA palette, logique reprise de MaProfil/MaFahrzeugPanel/MaUnterkunftPanel/MaFahrgemeinschaftPanel, gardes nurLesen/viewAs) et ~45 imports (storage sGet/sSet, files, nachweisStand, nachweisEingangGlocke, push, nichtStoeren, notificationsRepository, fuhrpark, unterkunft, fahrgemeinschaft, profilHilfen, startpunktMeldung, meineMeldungen, profilStil…). Définit WT, tag, glockenMitStand (cloches de l'homme avec état lu, nom du type réclamé, jamais médical), VST, BUERO/NICHT_GESPEICHERT, hook useBuero (matchMedia ≥1024 px), PFS_IC, kleKey, PfIc, WARN, PROTOKOLL, Kopf, puis la signature de ProfilMaquette (l.129, citée D1) et ses premiers états (nurLesenFeld, bad/markBad/klar, sperrHinweis, qn/qd/qf, p1/p2, meineUw, vomServer, meineDok, push). Profil mitarbeiter ; aucune écriture dans la tranche."
+    ],
+    [
+     151,
+     250,
+     "États restants (ns, glocken, verwMa, nachId, gebV, ukText, anfrage, sheetFz, refs et verrous panne/anfrage/uk/fg/pw/qLaeuft), useFuhrpark, requêtes ukQ (unterkunftRepository.liste), fgQ (fahrgemeinschaften confirmées), handQ (Handweg sous fahrgemeinschaft:handfahrten_ma), fgMeldQ (ma:meine_meldungen) ; effets de LECTURE : Unterweisungen (magasin sous viewAs, sinon eigeneUnterweisungen), bulletins/meineDokumente (jamais sous viewAs), Push/Nicht stören/cloches (notificationsRepository.meldungenVomTyp + list + UNTERWEISUNG_QUELLE). l.231 : kontoOhneAkteMelden(\"ma-profil\") appelé PENDANT le rendu si !me (diagnostic pushFehler, sous auth:konto_ohne_akte_hinweis, non cité D1 à cette ligne). ÉCRITURES : updMe (l.236, mutiereStammdaten ou setStammdaten → app:stammdaten, garde nurLesen) et speichern (l.242, rueckmeldung app:stammdaten) — citées D1. Profil mitarbeiter (sa propre fiche)."
+    ],
+    [
+     251,
+     330,
+     "Gestes Stammdaten et Nachweise : startpunktMelden (l.258, cloche « Startpunkt geändert » via notificationsRepository.sendeAlle sous ma:startpunkt_meldung), saveStart/saveTel (validation 6–15 chiffres)/saveGeb/saveNotfall → speichern app:stammdaten (l.259–268) ; cycVerf → setVerf (l.276, Verfügbarkeit, persistant) ; addQuali (prepFile, anhangOderOhneNetz, setQualis → state:qualis, dateiEntfernen si refus, cloche nachweisEingangMelden → dispo:verwaltung) l.289–292 ; dateiNachreichen l.301–305 ; nachweisEntfernen avec confirmation l.307 ; angefordert, Lohnabrechnungen affichées (abrechnungenAnzeigen), maAnsehen/down (getFile/dateiLaden, téléchargement local), début d'upFoto. Toutes les écritures citées D1 ; gardes nurLesen sur chacune ; profil mitarbeiter. Signaux : cloche Verwaltung (Nachweis eingereicht/Datei nachgereicht) et Startpunkt."
+    ],
+    [
+     331,
+     400,
+     "Suite upFoto : sSet(\"foto:\"+id) (l.331 et l.334) ; fotoWeg sSet(foto, null) après confirmation (l.341) ; savePassword (garde viewAs, plancher 10 caractères, supabase.auth.updateUser l.349) ; pushUmschalten (subscribe/unsubscribeFromPush l.357–358) ; wieImHaus (setUi + lokaleAnzeigeLoeschen l.369–370) ; nsUmschalten (nichtStoerenSetzen, RPC nicht_stoeren_setzen l.374) ; Fahrzeug : meins, ruf (clientRequestId), panneMelden (frage, fotosAblegen l.389, fp.panneMelden l.390, quittance), fahrzeugAnfragen, anfrageSenden (fp.fahrzeugAnfrageStellen l.400). Toutes citées D1. Profil mitarbeiter. Incohérence : le plancher du mot de passe est fixé à 10 ici alors qu'App.jsx (PASSWORT_MIN) le fait dépendre de auth:passwort_zehn (6 sinon) ; savePassword ne garde que viewAs, pas nurLesen."
+    ],
+    [
+     401,
+     480,
+     "Fin d'anfrageSenden (toast) ; Unterkunft : heute, ukLeseFehler, uh (maUnterkunftAm par id puis nom), problemMelden → unterkunftProblemMelden (l.414, cloches UNTERKUNFT_PROBLEM_EMPFAENGER) ; Fahrgemeinschaft : ich, fgMeine (4 prochaines confirmées/Problem), fgHand, eigenerKey/eigen, fgMelden → fgProblemRepository.melden (l.434) + refetch, fgKomme → empfangBestaetigen (l.441), fgZurueck → empfangZurueckziehen (l.450), fgAbsagen → mitfahrtAbsagen (l.459) ; puis soc/oeffnen (lien externe), foto, 21 jours de Verfügbarkeit, compteurs, début de la carte sFoto (l.473). Écritures citées D1, gardes nurLesen ; profil mitarbeiter ; signaux : avis Fahrer/Einsatzleitung. Libellés de frage l.385 et l.457 non passés par tt ; identité FG par nom (clean(nm)) : homonymes confondus."
+    ],
+    [
+     481,
+     560,
+     "Rendu : carte PROFILFOTO (input « Foto ändern » → upFoto, bouton « 🗑 Foto entfernen » → fotoWeg l.489), JOSAN FOLGEN (liens sociaux), MEINE LOHNABRECHNUNGEN (liste, pastille « neu », boutons « ansehen »/« Herunterladen », lecture seule), dokBlock « Meine Dokumente » (hors viewAs), MEINE DATEN (Startpunkt/Adresse + « Speichern » → saveStart ; bouton « Änderung melden » l.556 sous ma:profil_p57a qui pose antragVorlageSetzen puis onAntrag(\"sonstige\"), cité D1 ; champ Telefon). Profil mitarbeiter, actions absentes sous nurLesen. Titres de cartes en majuscules en dur sans tt (PROFILFOTO, MEINE LOHNABRECHNUNGEN, MEINE DATEN)."
+    ],
+    [
+     561,
+     640,
+     "Fin de MEINE DATEN (« Speichern » → saveTel) ; carte MEINE NACHWEISE : cartons « Dokument angefordert » (cloches Verwaltung), liste des Nachweise avec état d'échéance, verdict du bureau (nachweisPruefung), conséquences (nachweisFolgeText), boutons « Datei nachreichen » (l.593), « ansehen », « × » → nachweisEntfernen (l.595), formulaire Bezeichnung/Ablaufdatum/Datei + « Speichern » → addQuali, input caché de nachreichen ; carte MEINE UNTERWEISUNGEN & SCHULUNGEN (lecture seule) avec ProfilTeamNachweise hors viewAs. Écritures citées D1, profil mitarbeiter. « · von der Verwaltung » (l.578) et « gültig » (l.583) non traduits."
+    ],
+    [
+     641,
+     720,
+     "Carte ANZEIGE (boutons « Hell » l.648 et « Dunkel » l.649 → setUi theme, « A−/A+ » l.655/657 → fsProzent, JosanWahl Schriftart l.662, « Wie im Haus » → wieImHaus) — préférences de l'appareil ; la ligne 649 (Dunkel) n'est PAS citée dans D1 alors que 648 l'est (nonEcriture ma-profil.anzeige) ; carte GEBURTSTAG & NOTFALLKONTAKT (DatumFeld + « Speichern » → saveGeb, Notfall Name/Telefon + « Speichern » → saveNotfall, texte NOTFALL_SICHT_TEXT) ; carte MEINE VERFÜGBARKEIT (21 cases cliquables → cycVerf, affichage seul sous nurLesen, légende) ; début de la carte BENACHRICHTIGUNGEN (hors viewAs). Profil mitarbeiter. Libellés « Hell »/« Dunkel »/« Wie im Haus » non traduits."
+    ],
+    [
+     721,
+     790,
+     "Carte BENACHRICHTIGUNGEN : interrupteur Push (→ pushUmschalten), interrupteur « 🌙 Nicht stören außerhalb meiner Schichten » (→ nsUmschalten) ; carte PASSWORT ÄNDERN (hors viewAs : deux champs, « Passwort anzeigen », « Passwort speichern » → savePassword) ; meineMeld/meineFg (lectures sous ma:meine_meldungen) ; carte MEIN FAHRZEUG : chips TÜV/ADAC, boutons « Rückgabe / Protokoll » (ouvre FahrzeugProtokollSheet), « Panne melden » → panneMelden, « Foto zur Panne » (fotosVorbereiten, préparation locale), MeineProtokolle, SchadenMelden (écritures dans son propre module). Profil mitarbeiter ; gardes nurLesen. « Push ist aktiv », « Bei mir », « Kennzeichen », « — kein Fahrzeug — » non traduits."
+    ],
+    [
+     791,
+     860,
+     "Formulaire de Fahrzeug-Anfrage (JosanWahl véhicule hors « stillgelegt » sous fuhrpark:audit_fix_1208, Grund obligatoire, « Abbrechen », « Anfrage senden » → anfrageSenden ; sinon bouton « Fahrzeug anfragen ») ; « Meine Meldungen » Fuhrpark (lecture seule), MeineAbzuege (lecture) ; carte MEINE UNTERKUNFT (Belegung, adresse, contact, Baustelle, MaUnterkunftKommendListe, textarea + « Melden » → problemMelden sous meldenZeigen) ; carte MEINE FAHRGEMEINSCHAFT : calcul par Fahrt (binFahrer, eigeneAbsage, eigenZurueck, planNeu, empfangen, statut affiché, abgesprungen sans motif d'autrui). Pas d'écriture nouvelle (déléguée aux gestes cités) ; profil mitarbeiter. Libellé « Grund (Pflicht) » et placeholders non traduits."
+    ],
+    [
+     861,
+     929,
+     "Rendu d'une Fahrgemeinschaft : en-tête, Fahrer/Mitfahrer, Abfahrt, Treffpunkt, messages d'Absage, boutons « ✓ Ich komme » (fgKomme l.871), « ↩ Doch nicht mitfahren » (fgZurueck l.872), « ✗ Kann nicht mitfahren » (fgAbsagen l.873), « Problem melden » (fgMelden) ; Handfahrten en lecture ; « Meine Meldungen » FG ; pied (« Ersteinrichtung ansehen », « 🔀 Profil wechseln », « Abmelden »/« Zurück zur Disposition ») ; aktRef (couture de banc exposant les gestes), sUnters, colonnes A/B ou BUERO_SPALTEN, DateiVorschau et FahrzeugProtokollSheet. Écritures citées D1 ; profil mitarbeiter. La couture aktionen expose les gestes au parent (aucun effet en app : App ne passe rien)."
+    ]
+   ]
   }
  },
- "manques": [],
+ "manques": [
+  {
+   "ort": "src/modules/ma-profil/ProfilMaquette.jsx:649",
+   "ecrit": "setUi theme=dunkel (préférence d'affichage locale de l'appareil, lokaleAnzeige)",
+   "ecran": "Profil MA › ANZEIGE",
+   "bouton": "Dunkel",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/ma-profil/ProfilMaquette.jsx:648 (aucune garde : préférence de l'appareil, aussi sous nurLesen)",
+   "proposition": {
+    "id": "ma-profil.anzeige",
+    "titre_de": "Anzeige: dunkles Thema",
+    "declencheur": "clic",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/ma-profil/ProfilMaquette.jsx:231",
+   "ecrit": "diagnose:pushFehler (journal local de Diagnose, warnung konto_ohne_akte)",
+   "ecran": "Profil MA (compte sans fiche)",
+   "bouton": null,
+   "profil": "mitarbeiter",
+   "droit": "src/modules/diagnose/kontoOhneAkte.js:57 (interrupteur auth:konto_ohne_akte_hinweis)",
+   "proposition": {
+    "id": "app.kontoOhneAkteMelden",
+    "titre_de": "Konto ohne Mitarbeiterakte melden",
+    "declencheur": "chargement",
+    "technique": true
+   }
+  }
+ ],
  "bugs": [
   "src/modules/ma-design/heuteBasis.js:61 — la ligne « Schichten bestätigen » reçoit due « diese Woche » par le groupe quand lage.bestaetigen est absent alors que le compte de repli peut couvrir plus que la semaine (contredit le commentaire P001-6 l.37).",
   "src/modules/ma-design/WeitereSchichten.jsx:11 — une valeur simplement absente (Treffpunkt, Kunde…) est affichée « nicht gemessen » ; la carte jumelle MaWeitereSchichten.jsx:12 dit « nicht angegeben » : deux cartes concurrentes pour la même donnée, libellés divergents.",
   "src/modules/ma-einreichen/MaC2Antrag.jsx:53 — Échap appelle onClose directement même quand le Retour téléphone (rueckAn/useRueckTaste) est actif ; onAktion l.59 passe par zuRueck : l'entrée d'historique reste orpheline après Échap.",
   "src/modules/ma-einreichen/MaC2ProblemWahl.jsx:24 — libellés « Problem melden », « Worum geht es? », « Bei Unfall bitte zusätzlich anrufen. » en dur sans tt() : non traduits pour les MA non germanophones.",
-  "src/modules/ma-einreichen/ma-c2-verdrahtung.js:107 — betragText : « 1.200 » donne 1200 mais « 1.20 » donne 1.20 et « 12.345 » donne 12345 : le point est lu tantôt comme séparateur de milliers tantôt comme décimal selon le nombre de chiffres (montant de Vorschuss ambigu)."
+  "src/modules/ma-einreichen/ma-c2-verdrahtung.js:107 — betragText : « 1.200 » donne 1200 mais « 1.20 » donne 1.20 et « 12.345 » donne 12345 : le point est lu tantôt comme séparateur de milliers tantôt comme décimal selon le nombre de chiffres (montant de Vorschuss ambigu).",
+  "src/modules/ma-profil/ProfilMaquette.jsx:346 — le changement de mot de passe exige toujours 10 caractères alors qu'App.jsx (PASSWORT_MIN, auth:passwort_zehn) accepte 6 quand l'interrupteur est éteint : règle divergente entre deux écrans ; et la garde ne teste que viewAs, pas nurLesen.",
+  "src/modules/ma-profil/ProfilMaquette.jsx:231 — kontoOhneAkteMelden (effet de bord : pushFehler/persist) est appelé pendant le rendu, pas dans un effet.",
+  "src/modules/ma-profil/ProfilMaquette.jsx:421 — l'identité Fahrgemeinschaft retombe sur la comparaison du nom (clean(nm)) et fgMeldQ/fgMelden signalent sous le nom : deux homonymes voient et déclenchent les gestes l'un de l'autre."
  ]
 }
