@@ -1,0 +1,99 @@
+// ============================================================
+//  BANC DISSECTION-1 (docs-only) — relit le code réel et vérifie que
+//  CHAQUE appel d'écriture trouvé par grep dans le périmètre D1 figure
+//  dans docs/ablaeufe-1216/dissection/D1.json. Rien ne doit manquer.
+//
+//  L'inventaire (familles de grep, périmètre, exclusions paie) est dans
+//  docs/ablaeufe-1216/dissection/d1-inventar.mjs. Les lignes sont celles
+//  du code au commit de la dissection : si src/ bouge, ce banc rougit et
+//  la dissection se refait sur la partie touchée — c'est voulu.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync, existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { inventar, dateien } from "../../docs/ablaeufe-1216/dissection/d1-inventar.mjs";
+
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const D1_PFAD = path.join(RACINE, "docs/ablaeufe-1216/dissection/D1.json");
+const D1 = JSON.parse(readFileSync(D1_PFAD, "utf8"));
+const PROFILE = new Set(["master", "chefin", "teamleiter", "einsatzleiter", "statistiker",
+  "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager",
+  "unterkunft", "fahrgemeinschaft", "qm", "mitarbeiter"]);
+
+function orte() {
+  const s = new Set();
+  for (const g of D1.gestes) { for (const a of g.appels || []) s.add(a); for (const x of g.signaux || []) if (x && x.ou) s.add(x.ou); }
+  for (const t of D1.techniques) for (const a of t.appels || []) s.add(a);
+  for (const t of D1.nonEcritures || []) for (const a of t.appels || []) s.add(a);
+  return s;
+}
+const zeilenZahl = new Map();
+const zeilen = (f) => { if (!zeilenZahl.has(f)) zeilenZahl.set(f, existsSync(path.join(RACINE, f)) ? readFileSync(path.join(RACINE, f), "utf8").split("\n").length : -1); return zeilenZahl.get(f); };
+const ortGueltig = (o) => { const m = /^(.+):(\d+)$/.exec(String(o)); return !!m && Number(m[2]) >= 1 && Number(m[2]) <= zeilen(m[1]); };
+
+describe("DISSECTION-1 · D1.json couvre le code réel", () => {
+  it("la forme : gestes, ablaeufe, techniques", () => {
+    expect(Array.isArray(D1.gestes) && D1.gestes.length > 0).toBe(true);
+    expect(Array.isArray(D1.ablaeufe) && D1.ablaeufe.length > 0).toBe(true);
+    expect(Array.isArray(D1.techniques)).toBe(true);
+  });
+
+  it("le périmètre n'est pas vide et exclut la paie", () => {
+    const f = dateien();
+    expect(f).toContain("src/legacy/App.jsx");
+    expect(f.some((x) => /AbwesenheitenView\.jsx|\/lohn/.test(x))).toBe(false);
+  });
+
+  it("CHAQUE appel d'écriture trouvé par grep figure dans D1.json", () => {
+    const da = orte();
+    const fehlt = inventar().filter((x) => !da.has(x.ort)).map((x) => `${x.ort} [${x.familien}] ${x.code}`);
+    expect(fehlt).toEqual([]);
+  });
+
+  it("chaque lieu cité existe dans le code (fichier:ligne)", () => {
+    const faux = [...orte()].filter((o) => !ortGueltig(o));
+    expect(faux).toEqual([]);
+  });
+
+  it("chaque geste a un id unique, un profil (jamais une personne) et la ligne de son droit", () => {
+    const ids = new Set(); const fehler = [];
+    for (const g of D1.gestes) {
+      if (ids.has(g.id)) fehler.push(`double ${g.id}`); ids.add(g.id);
+      if (!/^[a-zA-Z0-9-]+\.[a-zA-Z0-9_]+$/.test(g.id)) fehler.push(`id ${g.id}`);
+      if (!PROFILE.has(g.profil)) fehler.push(`${g.id} profil ${g.profil}`);
+      for (const p of g.peutAussi || []) if (!PROFILE.has(p)) fehler.push(`${g.id} peutAussi ${p}`);
+      if (!g.titre_de || !g.ecran || !g.declencheur || !(g.appels || []).length) fehler.push(`${g.id} champ manquant`);
+      const d = /([\w./-]+\.(?:js|jsx|mjs|sql)):(\d+)/.exec(String(g.droit || ""));
+      if (!d || !ortGueltig(`${d[1]}:${d[2]}`)) fehler.push(`${g.id} droit ${g.droit}`);
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  it("chaque geste métier est dans au moins un Ablauf ; chaque pas cite un geste connu", () => {
+    const ids = new Set(D1.gestes.map((g) => g.id)); const benutzt = new Set(); const fehler = [];
+    for (const a of D1.ablaeufe) {
+      for (const s of a.schritte || []) {
+        for (const id of [s.geste, ...((s.teile || []).flat())]) { if (!ids.has(id)) fehler.push(`${a.id} : ${id}`); benutzt.add(id); }
+      }
+    }
+    for (const id of ids) if (!benutzt.has(id)) fehler.push(`hors Ablauf : ${id}`);
+    expect(fehler).toEqual([]);
+  });
+
+  it("un Ablauf est tenu par UN profil (coupé quand le profil change), weiter pointe vers un Ablauf existant", () => {
+    const aIds = new Set(D1.ablaeufe.map((a) => a.id)); const fehler = [];
+    for (const a of D1.ablaeufe) {
+      const p = new Set((a.schritte || []).map((s) => s.profil));
+      if (p.size !== 1) fehler.push(`${a.id} : profils ${[...p]}`);
+      for (const w of a.weiter || []) if (!aIds.has(w)) fehler.push(`${a.id} weiter ${w}`);
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  it("aucune adresse mail ni secret dans D1.json", () => {
+    const t = readFileSync(D1_PFAD, "utf8");
+    expect(/[\w.+-]+@[\w-]+\.[\w.]+/.test(t)).toBe(false);
+    expect(/(eyJ[\w-]{20,}|sk_[a-z]+_|service_role\s*[:=])/i.test(t)).toBe(false);
+  });
+});
