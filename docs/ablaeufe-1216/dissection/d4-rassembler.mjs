@@ -23,7 +23,22 @@ for (const lot of lose) {
   const { j, fautes } = pruefen(lot);
   fautenJeLot[lot] = fautes.length;
   for (const [f, e] of Object.entries(j.fichiers || {})) registre.fichiers[f] = e;
-  for (const k of ["gestes", "ablaeufe", "techniques"]) for (const x of j[k] || []) out[k].push({ ...x, lot });
+  for (const k of ["gestes", "ablaeufe", "techniques"]) for (const x of j[k] || []) {
+    // Deux lots d'un même module (verwaltungA/B, statistikA/B) voient le même geste depuis l'écran et depuis le
+    // repository : même id → UNE entrée, lieux et suites réunis, le premier lot garde le reste, l'écart va aux doutes.
+    const da = x.id ? out[k].find((y) => y.id === x.id) : null;
+    if (!da) { out[k].push({ ...x, lot }); continue; }
+    const u = (a, b) => [...new Map([...(a || []), ...(b || [])].map((v) => [JSON.stringify(v), v])).values()];
+    for (const f of ["appels", "ecrit", "suivants", "signaux", "peutAussi", "weiter", "weiter_extern", "trous", "alt", "schutz", "signal_aus"]) if (x[f] || da[f]) da[f] = u(da[f], x[f]);
+    if (k === "ablaeufe") {
+      const schon = new Set((da.schritte || []).map((s) => s.geste));
+      for (const s of x.schritte || []) if (!schon.has(s.geste)) da.schritte.push(s);
+      if (!da.endSignal && x.endSignal) da.endSignal = x.endSignal;
+    }
+    for (const f of Object.keys(x)) if (da[f] == null) da[f] = x[f];
+    if (x.doutes && x.doutes !== da.doutes) da.doutes = [da.doutes, `[${lot}] ${x.doutes}`].filter(Boolean).join(" | ");
+    da.lot = `${da.lot}+${lot}`;
+  }
   for (const k of ["nonEcritures", "manques", "regler_ohne_wirkung", "schutz"]) for (const x of j[k] || []) out[k].push(typeof x === "object" ? { ...x, lot } : { text: x, lot });
   for (const k of ["doutes", "bugs"]) for (const x of j[k] || []) out[k].push(typeof x === "string" ? `[${lot}] ${x}` : { ...x, lot });
 }
@@ -115,6 +130,23 @@ for (const [n, s] of Object.entries(dateienAus)) {
   if (check) { if (!existsSync(p) || readFileSync(p, "utf8") !== s) { console.log(`DIFF ${n}`); diff++; } }
   else writeFileSync(p, s);
 }
-const fautesTot = Object.values(fautenJeLot).reduce((a, b) => a + b, 0);
+// Contrôles d'ensemble (après fusion des lots) : un profil par Ablauf, chaque verdict de l'ancien catalogue
+// cite des Abläufe D4 existants et un id de l'ancien catalogue, chaque ligne de l'inventaire grep est citée.
+const ganz = [];
+const abIds = new Set(out.ablaeufe.map((a) => a.id));
+for (const a of out.ablaeufe) { const pr = new Set((a.schritte || []).map((s) => s.profil)); if (pr.size !== 1) ganz.push(`Ablauf ${a.id} : profils ${[...pr]}`); }
+const altKat = new Set(JSON.parse(readFileSync(path.join(HIER, "../katalog-v2-1216.json"), "utf8")).ablaeufe.map((a) => a.id));
+for (const v of out.alt_katalog) {
+  if (!altKat.has(v.id)) ganz.push(`alt ${v.id} : inconnu de l'ancien catalogue`);
+  if (!/^(ersetzt|identisch|veraltet|ausserhalb_D4)$/.test(v.verdikt)) ganz.push(`alt ${v.id} : verdict ${v.verdikt}`);
+  for (const d of v.durch || []) if (!abIds.has(d)) ganz.push(`alt ${v.id} : Ablauf D4 inconnu ${d}`);
+}
+for (const id of Object.keys(altVonLesern)) if (!out.alt_katalog.find((v) => v.id === id)) ganz.push(`alt ${id} : noté par un lecteur, sans verdict`);
+const orte = new Set();
+for (const g of out.gestes) { for (const a of g.appels || []) orte.add(a); for (const x of g.signaux || []) if (x && x.ou) orte.add(x.ou); }
+for (const t of [...out.techniques, ...out.nonEcritures]) for (const a of t.appels || []) orte.add(a);
+for (const x of inventar()) if (!orte.has(x.ort)) ganz.push(`FEHLT ${x.ort}`);
+for (const x of ganz.slice(0, 50)) console.log("ENSEMBLE", x);
+const fautesTot = Object.values(fautenJeLot).reduce((a, b) => a + b, 0) + ganz.length;
 console.log(JSON.stringify({ ...out.zaehlung, profile: undefined, fautes_par_lot: undefined, fautes: fautesTot }));
 if (check && (diff || fautesTot)) process.exit(1);

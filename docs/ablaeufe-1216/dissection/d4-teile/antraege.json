@@ -675,6 +675,111 @@
      "Compose le PDF paysage du Verbandbuch (lib/export) et le télécharge ; aucune écriture en base."
     ]
    ]
+  },
+  "src/modules/pflichten/anker.js": {
+   "lignes": 56,
+   "tranches": [
+    [
+     1,
+     56,
+     "Seulement les ancres d'écran de la lecture Deckung (pflichten.deckung/kopf/liste/grenzen/offen/nicht-gemessen, préfixes zeile-/geste-, ancre hôte pflichten.wirt). Aucune écriture, aucun geste."
+    ]
+   ]
+  },
+  "src/modules/pflichten/index.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Point d'entrée : réexporte PflichtenDeckung et les ancres. Le calcul vit dans src/lib/pflichten/. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/pflichten/pflichtenDeckungSinn1214.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "Sens « Pflichten-Deckung » (concept:lv_waechter_1214) : agrège les lignes Nachweis fehlt/abgelaufen/abgelehnt d'UN Mitarbeiter en un constat (nombre, Frist la plus proche, sperrend → rot), inhaber verwaltung, émetteur pflichten_<hash> ; pièces médicales/sans catégorie exclues. Pur, l'envoi se fait par useSinnMelden."
+    ]
+   ]
+  },
+  "src/modules/pflichten/components/PflichtenDeckung.jsx": {
+   "lignes": 313,
+   "tranches": [
+    [
+     1,
+     100,
+     "En-tête, couleurs/pastilles/mots des limites, VERDECKT (pièce médicale invisible sous pflichten:medizin_unbewertet), signature : objekt, taetigkeit, zeitraum, quellen, nachweiseFuer, onNachweisAnlegen (geste fourni par l'hôte, absent = aucun bouton)."
+    ],
+    [
+     101,
+     175,
+     "Calcul par activité (pflichtenFuer), deckungenVon via nachweiseFuer, deckungsScore ; l.132 useSinnMelden envoie le constat Pflichten-Deckung (assistentAbgleichen → zwilling) quand la clé est AN ; pastille du haut (fix modA sous pflichten:audit_fix_modA_1208) ; limites dédoublonnées."
+    ],
+    [
+     176,
+     313,
+     "Rendu : tête avec périmètre/inconnues/blocages, « nicht gemessen », une ligne par obligation (Frist, Freigabe, sperrend, détail, exception), bouton « Nachweis hinzufügen » (l.281) qui appelle seulement onNachweisAnlegen — l'hôte VerwaltungBereich.jsx:1306 ouvre le formulaire (formSetzen), sans écrire ; décisions ouvertes du §16. Aucune écriture propre."
+    ]
+   ]
+  },
+  "src/modules/zeitMeldung/ZeitMeldung.jsx": {
+   "lignes": 87,
+   "tranches": [
+    [
+     1,
+     41,
+     "NachmeldenForm : date, Baustelle, heures, motif ; senden (l.21) → nachmeldungFehler puis onMeldung(NACHMELDUNG, payload) (l.25), c.-à-d. la porte submit de l'app MA (src/legacy/App.jsx:19658 → state:antraege, journal, cloche) ; bouton « Zur Prüfung senden » (l.37). La feuille ne se ferme que sur un oui (auditFix1208)."
+    ],
+    [
+     42,
+     87,
+     "ReklamierenForm : motif + pièce (prepFile), onMeldung(REKLAMATION, …) (l.53), « Reklamation senden » / « Zeiten bestreiten » (l.63, Ist saisie par un autre sous zeit:ist_bestreiten_1121 : cloche aussi à l'auteur) ; MeineMeldungen : liste lecture seule avec statut."
+    ]
+   ]
+  },
+  "src/modules/zeitMeldung/components/FolgeWaechter.jsx": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Sentinelle montée par AbwesenheitWaechter (shell Dispo) sous zeit:meldung_folge_1130 : toutes les 5 min, pour les suites que porte CE profil, lit state:zeitbefunde (l.32, lecture) puis folgeLauf (l.33) avec la porte zeitMeldungFolgeErledigen (marque l'Antrag erledigt) et notificationsRepository (retrait de la tâche). Tourne seulement tant que l'écran Dispo est ouvert."
+    ]
+   ]
+  },
+  "src/modules/zeitMeldung/folge.js": {
+   "lignes": 142,
+   "tranches": [
+    [
+     1,
+     80,
+     "Suite d'une Nachmeldung/Reklamation accordée (zeit:meldung_folge_1130) : FOLGE_ROLLEN (Nachmeldung → einsatzleiter/teamleiter/chefin/master ; Reklamation → lohn/chefin/master), cibles dispo:einsatzleiter / dispo:lohn, folgeOffen, folgeAufgabe (cloche « Nachmeldung genehmigt — Ist-Zeit erfassen » ou « Reklamation genehmigt — Korrektur erfassen », id fixe)."
+    ],
+    [
+     81,
+     142,
+     "folgeErfuellt (Ist présente pour Nachmeldung, correction postérieure à l'accord pour Reklamation), folgenFuer ; zeitMeldungFolgeNachEntscheid (appelé par abwesenheit/wirkung.js:306) pose la tâche à l'accord (l.119) et la retire au retrait d'accord (l.120) ; folgeLauf : erledigen (l.135) puis retrait de la cloche (l.137). Jamais d'écriture d'heure."
+    ]
+   ]
+  },
+  "src/modules/zeitMeldung/logic.js": {
+   "lignes": 164,
+   "tranches": [
+    [
+     1,
+     89,
+     "Pur : clé zeit:nachmeldung_reklamation, types nachmeldung/reklamation, cibles des cloches (dispo:einsatzleiter / dispo:lohn), décideurs, stundenMinuten, refus nachmeldungFehler / reklamationFehler (date, futur, Baustelle, heures ≤ 16, motif ≥ 5)."
+    ],
+    [
+     90,
+     164,
+     "Pur : payloads (zaehltNicht, monatAbgeschlossen, bezug de la ligne, art ist_bestreiten + glockeAuch), meineZeitMeldungen, zeitMeldungStatus (erledigt si folge.erledigtAm), fremdErfasst / bestreitenGlocken (Sakra ou Einsatzleitung) / fremdFuerZeile sous zeit:ist_bestreiten_1121. Aucune écriture."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1733,6 +1838,183 @@
     }
    ],
    "doutes": "Un seul dossier par accident (refus schon_erfasst du registre)."
+  },
+  {
+   "id": "zeitMeldung.nachmelden",
+   "titre_de": "Tag nachmelden",
+   "appels": [
+    "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
+    "src/modules/zeitMeldung/ZeitMeldung.jsx:37",
+    "src/legacy/App.jsx:19658"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:antraege (typ nachmeldung)"
+    }
+   ],
+   "ecran": "MA-App › Stunden › Tag nachmelden (src/modules/maDesign2/stunden/Stunden.jsx:385)",
+   "bouton": "Zur Prüfung senden",
+   "declencheur": "clic",
+   "suivants": [
+    "zeitMeldung.folgeAufgabe"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/legacy/App.jsx:20011 (onMeldung = submit seulement hors nurLesen) ; clé zeit:nachmeldung_reklamation src/modules/zeitMeldung/logic.js:31",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitMeldung/logic.js:43",
+     "quoi": "dispo:einsatzleiter (par la porte submit)",
+     "devrait": false
+    }
+   ],
+   "doutes": "La décision se prend dans la liste des Anträge de la Dispo (autre lot)."
+  },
+  {
+   "id": "zeitMeldung.reklamieren",
+   "titre_de": "Stunden reklamieren / Zeiten bestreiten",
+   "appels": [
+    "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
+    "src/modules/zeitMeldung/ZeitMeldung.jsx:63",
+    "src/legacy/App.jsx:19658"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:antraege (typ reklamation, pièce jointe)"
+    }
+   ],
+   "ecran": "MA-App › Stunden › Reklamieren (src/modules/maDesign2/stunden/Stunden.jsx:386)",
+   "bouton": "Reklamation senden / Zeiten bestreiten",
+   "declencheur": "clic",
+   "suivants": [
+    "zeitMeldung.folgeAufgabe"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/legacy/App.jsx:20011 (onMeldung = submit hors nurLesen) ; clé src/modules/zeitMeldung/logic.js:31",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitMeldung/logic.js:44",
+     "quoi": "dispo:lohn ; + Sakra ou Einsatzleitung (logic.js:157) sous zeit:ist_bestreiten_1121",
+     "devrait": false
+    }
+   ],
+   "doutes": "Touche la paie : décision et correction côté Lohn non disséquées."
+  },
+  {
+   "id": "zeitMeldung.folgeAufgabe",
+   "titre_de": "Folgeaufgabe nach genehmigter Nachmeldung/Reklamation",
+   "appels": [
+    "src/modules/zeitMeldung/folge.js:119",
+    "src/modules/zeitMeldung/folge.js:120",
+    "src/modules/abwesenheit/wirkung.js:306"
+   ],
+   "ecrit": [
+    {
+     "art": "glocke",
+     "cible": "notifications zeit_meldung_folge (dispo:einsatzleiter / dispo:lohn)"
+    }
+   ],
+   "ecran": "aucun (suite de la décision)",
+   "bouton": null,
+   "declencheur": "geste:décision de l'Antrag (abwesenheit/wirkung.js, autre lot)",
+   "suivants": [
+    "zeitMeldung.folgeErledigen"
+   ],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/abwesenheit/wirkung.js:306 (hérite de la décision ; clé zeit:meldung_folge_1130 src/modules/zeitMeldung/folge.js:27)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitMeldung/folge.js:119",
+     "quoi": "tâche « Ist-Zeit erfassen » / « Korrektur erfassen »",
+     "devrait": false
+    }
+   ],
+   "doutes": ""
+  },
+  {
+   "id": "zeitMeldung.folgeErledigen",
+   "titre_de": "Nachmeldung/Reklamation als erledigt markieren",
+   "appels": [
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:33",
+    "src/modules/zeitMeldung/folge.js:135",
+    "src/modules/zeitMeldung/folge.js:137",
+    "src/modules/abwesenheit/zeitMeldungFolgeTor.js:37"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:antraege (folge.erledigtAm)"
+    },
+    {
+     "art": "glocke",
+     "cible": "retrait zeit-meldung-folge:<id>"
+    }
+   ],
+   "ecran": "aucun (sentinelle du shell Dispo)",
+   "bouton": null,
+   "declencheur": "minuterie:5 min tant que l'écran Dispo du profil porteur est ouvert",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "src/modules/abwesenheit/zeitMeldungFolgeTor.js:34 (torWache('abwesenheit') ; profil porteur folge.js:104)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master",
+    "lohn"
+   ],
+   "signaux": [
+    {
+     "type": "glocke",
+     "ou": "src/modules/zeitMeldung/folge.js:137",
+     "quoi": "retrait de la tâche ; le MA voit « erledigt » (logic.js:121)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Dépend d'un écran ouvert chez un profil porteur : sans lui, l'Antrag reste « wird eingeplant »."
+  },
+  {
+   "id": "pflichten.deckungMelden",
+   "titre_de": "Pflichten-Deckung als Befund melden",
+   "appels": [
+    "src/modules/pflichten/components/PflichtenDeckung.jsx:132"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "constat de l'assistant zwilling (assistentAbgleichen, émetteur pflichten_<hash>)"
+    }
+   ],
+   "ecran": "Verwaltung › Mitarbeiter-Akte › Pflichten und Deckung (src/modules/verwaltung/components/VerwaltungBereich.jsx:1301)",
+   "bouton": null,
+   "declencheur": "ouverture du dossier (rendu, sous concept:lv_waechter_1214)",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "src/modules/pflichten/pflichtenDeckungSinn1214.js:29 (clé concept ; le dossier est un écran Verwaltung)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "befund",
+     "ou": "src/modules/pflichten/pflichtenDeckungSinn1214.js:42",
+     "quoi": "constat inhaber verwaltung, rot si sperrend",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le constat n'existe que si quelqu'un ouvre le dossier du MA : aucune veille de fond."
   }
  ],
  "ablaeufe": [
@@ -2927,6 +3209,288 @@
      }
     }
    ]
+  },
+  {
+   "id": "D4.zeitMeldung.nachmelden",
+   "titre_de": "Nicht geplanten Arbeitstag nachmelden",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le MA a travaillé un jour absent du plan",
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:385"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "aucune détection : un check-in (ma_checkin_status) ou un Ist saisi par le Sakra sans Schicht au plan devrait proposer la Nachmeldung"
+   },
+   "domaene": "plan",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien ne le démarre : geste humain seul",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "Antrag nachmeldung → dispo:einsatzleiter",
+     "ou": "src/modules/zeitMeldung/logic.js:43",
+     "soll": false
+    }
+   ],
+   "endSignal": "Antrag nachmeldung dans state:antraege",
+   "schutz": [],
+   "alt": [],
+   "trous": [
+    "Aucune détection d'un jour travaillé hors plan (check-in sans Schicht)"
+   ],
+   "weiter": [
+    "D4.zeitMeldung.folge"
+   ],
+   "weiter_extern": [
+    "Dispo › Anträge : décision (autre lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "zeitMeldung.nachmelden",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Stunden › Tag nachmelden",
+     "auto": "automatisierbar",
+     "regel": {
+      "akteur": "autopilot",
+      "daten": "check-in du jour (ma_checkin_status) sans Schicht au plan",
+      "schwelle": "présence enregistrée sans Schicht",
+      "sichtbar": "rappel au MA avec feuille préremplie",
+      "zurueck": "le MA retire sa demande (statut zurückgezogen, logic.js:125)"
+     },
+     "stufen": {
+      "1": "rappeler au MA de déclarer le jour",
+      "2": "feuille préremplie (date, Baustelle)",
+      "3": "envoi après tap",
+      "4": "jamais seul : déclaration du MA",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "src/modules/zeitMeldung/ZeitMeldung.jsx:17 (vorschlag prérempli, sans niveau)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen ; sans objet)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.zeitMeldung.reklamieren",
+   "titre_de": "Stunden reklamieren",
+   "ereignis": {
+    "art": "eingabe",
+    "quoi": "le MA conteste une ligne de ses heures",
+    "ou": "src/modules/maDesign2/stunden/Stunden.jsx:386"
+   },
+   "erkennung": {
+    "heute": null,
+    "brancher": "rien : contestation personnelle"
+   },
+   "domaene": "lohn",
+   "regler": {
+    "wo": [],
+    "granularite": "aucun"
+   },
+   "kette": "rien : la paie n'a pas de domaine",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "Antrag reklamation → dispo:lohn",
+     "ou": "src/modules/zeitMeldung/logic.js:44",
+     "soll": false
+    }
+   ],
+   "endSignal": "Antrag reklamation dans state:antraege",
+   "schutz": [],
+   "alt": [],
+   "trous": [
+    "Suite Lohn (correction) à disséquer après décision de la Chefin"
+   ],
+   "weiter": [
+    "D4.zeitMeldung.folge"
+   ],
+   "weiter_extern": [
+    "Lohn : décision et correction (paie, hors dissection)"
+   ],
+   "schritte": [
+    {
+     "geste": "zeitMeldung.reklamieren",
+     "profil": "mitarbeiter",
+     "ecran": "MA-App › Stunden › Reklamieren",
+     "auto": "Lohn — à disséquer après décision de la Chefin"
+    }
+   ]
+  },
+  {
+   "id": "D4.zeitMeldung.folge",
+   "titre_de": "Folge einer genehmigten Nachmeldung bis zur Ist-Zeit",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "Antrag nachmeldung/reklamation passé à genehmigt",
+    "ou": "src/modules/abwesenheit/wirkung.js:306"
+   },
+   "erkennung": {
+    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39 (minuterie 5 min, écran Dispo ouvert)",
+    "brancher": "déplacer la vérification Ist ↔ Antrag côté serveur (cron), pour ne plus dépendre d'un écran ouvert"
+   },
+   "domaene": "plan",
+   "regler": {
+    "wo": [
+     "src/modules/zeitMeldung/folge.js:27 (clé zeit:meldung_folge_1130)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "la tâche part seule derrière sa clé à la décision, sans niveau",
+   "signal_aus": [
+    {
+     "art": "glocke",
+     "typ": "zeit_meldung_folge (dispo:einsatzleiter / dispo:lohn)",
+     "ou": "src/modules/zeitMeldung/folge.js:119",
+     "soll": false
+    }
+   ],
+   "endSignal": "folge.erledigtAm posé sur l'Antrag et tâche retirée (src/modules/zeitMeldung/folge.js:137)",
+   "schutz": [],
+   "alt": [],
+   "trous": [
+    "Sans écran Dispo ouvert chez un profil porteur, rien ne clôt la suite",
+    "Reklamation : la correction est paie (Lohn — à disséquer après décision de la Chefin)"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Plan / Zeiterfassung : saisir la Schicht et l'Ist (autre lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "zeitMeldung.folgeAufgabe",
+     "profil": "einsatzleiter",
+     "ecran": "aucun (suite de la décision)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/zeitMeldung/folge.js:119 (à la décision, sous zeit:meldung_folge_1130)",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "statut de l'Antrag avant/après décision",
+      "schwelle": "passage à genehmigt",
+      "sichtbar": "cloche « Ist-Zeit erfassen »",
+      "zurueck": "src/modules/zeitMeldung/folge.js:120 (retrait à l'annulation de l'accord)"
+     },
+     "stufen": {
+      "1": "cloche tâche",
+      "2": "tâche avec lien vers la semaine",
+      "3": "Schicht préparée au plan, posée après Ja",
+      "4": "Schicht posée seule",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zeitMeldung/folge.js:119 (sous la clé, aucun niveau lu)",
+      "2": "src/modules/zeitMeldung/folge.js:66 (ziel durchfuehrung + weekTag)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    },
+    {
+     "geste": "zeitMeldung.folgeErledigen",
+     "profil": "einsatzleiter",
+     "ecran": "aucun (sentinelle)",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/zeitMeldung/folge.js:135 folgeLauf (FolgeWaechter.jsx:33)",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "state:zeitbefunde du jour (src/modules/zeitMeldung/folge.js:93)",
+      "schwelle": "Ist saisie (ou correction postérieure)",
+      "sichtbar": "Antrag « erledigt » chez le MA",
+      "zurueck": "fehlt (aucune porte pour retirer la marque)"
+     },
+     "stufen": {
+      "1": "signaler que l'Ist existe",
+      "2": "proposer la clôture",
+      "3": "clore après Ja",
+      "4": "clore seul (aujourd'hui)",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "Regler ohne Wirkung (nicht gelesen)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "src/modules/zeitMeldung/folge.js:135 (sous la clé, aucun niveau lu)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D4.pflichten.deckung",
+   "titre_de": "Pflichten-Deckung eines Mitarbeiters melden",
+   "ereignis": {
+    "art": "signal",
+    "quoi": "ouverture du dossier Mitarbeiter en Verwaltung",
+    "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1301"
+   },
+   "erkennung": {
+    "heute": "src/modules/pflichten/components/PflichtenDeckung.jsx:132 (au rendu du dossier)",
+    "brancher": "veille de fond (cron) sur les Nachweise expirés, sans attendre qu'un dossier soit ouvert"
+   },
+   "domaene": "verw",
+   "regler": {
+    "wo": [
+     "src/modules/pflichten/pflichtenDeckungSinn1214.js:29 (clé concept:lv_waechter_1214)"
+    ],
+    "granularite": "aucun"
+   },
+   "kette": "le constat part seul au rendu derrière sa clé, sans niveau",
+   "signal_aus": [
+    {
+     "art": "befund",
+     "typ": "pflichten_deckung (inhaber verwaltung)",
+     "ou": "src/modules/pflichten/pflichtenDeckungSinn1214.js:42",
+     "soll": false
+    }
+   ],
+   "endSignal": "constat ouvert ou fermé chez l'assistant (émetteur pflichten_<hash>)",
+   "schutz": [],
+   "alt": [],
+   "trous": [
+    "Le constat ne naît qu'à l'ouverture du dossier : un Nachweis expiré d'un MA dont personne n'ouvre le dossier reste muet"
+   ],
+   "weiter": [],
+   "weiter_extern": [
+    "Verwaltung : Nachweis hinzufügen (VerwaltungBereich.jsx:1306, autre lot)"
+   ],
+   "schritte": [
+    {
+     "geste": "pflichten.deckungMelden",
+     "profil": "verwaltung",
+     "ecran": "Verwaltung › Mitarbeiter-Akte",
+     "auto": "automatisch",
+     "auto_beleg": "src/modules/pflichten/components/PflichtenDeckung.jsx:132 useSinnMelden",
+     "regel": {
+      "akteur": "Regler",
+      "daten": "deckungenVon (src/lib/pflichten/deckung.js)",
+      "schwelle": "≥ 1 obligation non couverte",
+      "sichtbar": "constat Pflichten-Deckung, rot si sperrend",
+      "zurueck": "le serveur ferme le constat quand la liste est vide"
+     },
+     "stufen": {
+      "1": "constat à la Verwaltung",
+      "2": "proposer le type de Nachweis manquant",
+      "3": "demande de pièce au MA après Ja",
+      "4": "demande envoyée seule",
+      "5": "aucun"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/pflichten/components/PflichtenDeckung.jsx:132 (sous la clé, aucun niveau lu)",
+      "2": "Regler ohne Wirkung (nicht gelesen)",
+      "3": "Regler ohne Wirkung (nicht gelesen)",
+      "4": "Regler ohne Wirkung (nicht gelesen)",
+      "5": "Regler ohne Wirkung (nicht gelesen)"
+     }
+    }
+   ]
   }
  ],
  "techniques": [
@@ -3005,6 +3569,18 @@
     "src/modules/arbeitsunfall/components/Verbandbuch.jsx:20"
    ],
    "raison": "lectures : file locale wartende ; RPC verbandbuch_lesen"
+  },
+  {
+   "appels": [
+    "src/modules/pflichten/components/PflichtenDeckung.jsx:281"
+   ],
+   "raison": "« Nachweis hinzufügen » appelle onNachweisAnlegen : l'hôte (VerwaltungBereich.jsx:1306) ouvre le formulaire, l'écriture est un geste Verwaltung d'un autre lot"
+  },
+  {
+   "appels": [
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:32"
+   ],
+   "raison": "lecture de state:zeitbefunde"
   }
  ],
  "doutes": [
@@ -3031,6 +3607,10 @@
   {
    "ou": "src/modules/arbeitsunfall/nkAuto.js:47",
    "quoi": "La Nichtkonformität ouverte automatiquement ne prévient personne (aucune cloche à la QM)."
+  },
+  {
+   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39",
+   "quoi": "La clôture d'une Nachmeldung/Reklamation accordée n'a lieu que si un profil porteur garde l'écran Dispo ouvert."
   }
  ],
  "manques": [
@@ -3559,6 +4139,111 @@
   {
    "ablauf": "D4.arbeitsunfall.verbandbuch",
    "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.nachmelden",
+   "schritt": 1,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.nachmelden",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.nachmelden",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.nachmelden",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 1,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 2,
+   "stufe": 1,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 2,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 2,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.zeitMeldung.folge",
+   "schritt": 2,
+   "stufe": 5,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine plan sur ce pas"
+  },
+  {
+   "ablauf": "D4.pflichten.deckung",
+   "schritt": 1,
+   "stufe": 2,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.pflichten.deckung",
+   "schritt": 1,
+   "stufe": 3,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.pflichten.deckung",
+   "schritt": 1,
+   "stufe": 4,
+   "fall": "nicht gelesen",
+   "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
+  },
+  {
+   "ablauf": "D4.pflichten.deckung",
+   "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
    "brancher": "brancher le lecteur autopilotDarf du domaine verw sur ce pas"
