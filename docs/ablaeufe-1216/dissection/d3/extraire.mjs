@@ -73,7 +73,18 @@ for (const f of files) {
         let body = n.arguments[1];
         let via = null;
         if (body && body.type === "Identifier") { via = body.name; body = objDecl[body.name]; }
-        if (body && body.type === "CallExpression") { via = lit(body.callee) || "call"; body = body.arguments.find((a) => a.type === "ObjectExpression"); }
+        if (body && body.type === "CallExpression") {
+          // porte bâtie par une FABRIQUE : les portes sont les méthodes de l'objet que la fabrique RENVOIE
+          via = lit(body.callee) || "call";
+          const imp = body.callee.type === "Identifier" && imports[body.callee.name];
+          body = null;
+          if (imp && imp.src.startsWith(".")) {
+            let q = new URL(imp.src, "file:///" + f).pathname.slice(1); if (!/\.(js|jsx|mjs)$/.test(q)) q += ".js";
+            traverse(parseFile(q), { FunctionDeclaration(fp) {
+              if (fp.node.id && fp.node.id.name === imp.name) for (const st of fp.node.body.body) if (st.type === "ReturnStatement" && st.argument && st.argument.type === "ObjectExpression") body = st.argument;
+            } });
+          }
+        }
         const opts = n.arguments[2];
         const nurLesen = arr(objGet(opts, "nurLesen")); const still = arr(objGet(opts, "still"));
         const w = objGet(opts, "wache");
