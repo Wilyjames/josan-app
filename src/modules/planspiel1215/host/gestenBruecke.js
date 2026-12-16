@@ -5,6 +5,8 @@
 //  Une clé sans geste : la ville ne propose que l'essai (rien n'est enregistré). Lohn, Machbarkeit, Lexoffice : gris.
 // ============================================================
 import { geste as gesteVon, zuordnen } from "../gesten/index.js";
+import { lesungAus, zeileVon } from "../gesten/autonomie.js";
+import { STUFEN } from "../../zwillingRegler/etape7/stand.js";
 
 /** Pur : (clé de la ville, valeur) → { id, eingabe } ou null (pas de geste pour cette clé). */
 export function eingabeAus(k, v, quellen = {}) {
@@ -22,6 +24,7 @@ export function eingabeAus(k, v, quellen = {}) {
     return { id: "fristen", eingabe: { art: m[1], element: m[2], portee: "firma", wert: v == null ? null : Number(v), einheit: (da && da.einheit) || "werktage" } };
   }
   if ((m = /^profil\.([a-z]+)\.vertretung$/.exec(key))) return { id: "vertretung", eingabe: { profil: m[1], vertretung: v || null } };
+  if ((m = /^autonomie\.([A-Za-z0-9_:.-]{1,120})$/.exec(key))) return { id: "autonomie", eingabe: { id: m[1], stufe: v == null || v === "" ? null : Number(v) } };
   return null;
 }
 
@@ -31,8 +34,11 @@ function probeQuellen(id, q) {
   if (id === "selbst") return { lesen: q.selbst || null };
   if (id === "fristen") return { fristen: q.regler && Array.isArray(q.regler.fristen) ? q.regler.fristen : [] };
   if (id === "vertretung") return { matrix: q.regler && Array.isArray(q.regler.matrix) ? q.regler.matrix : [] };
+  if (id === "autonomie") return { lesen: q.autonomie || null };
   return {};
 }
+/** La lecture que le « Ja » du geste reçoit (Selbstständigkeit : zwilling_selbststaendigkeit_lesen ; ligne : zwilling_autonomie_lesen). */
+const jaLesen = (id, q) => (id === "autonomie" ? q.autonomie || null : q.selbst || null);
 
 const ok = (r) => !!r && !r.fehler;
 // Décision REPRISE/Chefin du 15.12. : tout ce qui touche la paie reste GRIS ici (Soll Lohn, Frist vorschuss_2t, Vertretung et
@@ -59,10 +65,72 @@ export function einstellenBauen({ profil, quellen = {}, rechte = {}, nachher = n
     async ja(k, v) {
       const f = fuer(k, v); if (!f) return { ok: false, satz: "Das wird in der App eingestellt." };
       let r = null;
-      try { r = await f.g.ja(f.e.eingabe, { profil, rechte, lesen: q.selbst || null }); } catch { r = { fehler: true }; }
+      try { r = await f.g.ja(f.e.eingabe, { profil, rechte, lesen: jaLesen(f.e.id, q) }); } catch { r = { fehler: true }; }
       if (!ok(r)) { let t = ""; try { t = f.g.neinText(r); } catch { t = ""; } return { ok: false, satz: t || "Nicht gespeichert — bitte erneut versuchen." }; }
       try { if (nachher) await nachher(); } catch { /* la relecture peut échouer : le geste, lui, est fait */ }
       return { ok: true, satz: "In der App gespeichert." };
     },
   };
+}
+
+// ---------- REPRISE 16.12. (Chefin) : « Wie selbstständig bei diesem Signal » sur la fiche d'un signal ou d'une ligne ----------
+export const AUTONOMIE_NAME = Object.freeze({ signal: "Wie selbstständig bei diesem Signal", zeile: "Wie selbstständig bei dieser Zeile" });
+// une ligne de paie : clé qui porte « lohn » → grise partout (LOHN_RE ici et dans einstellen/steuerung.js), jamais réglée
+const lohnZeile = (z) => !!z && (z.m === "lohn" || z.d === "lohn" || (Array.isArray(z.v) && z.v[0] === "lohn"));
+
+/**
+ * Pur : la ligne « Einstellen » (forme longue de einstellungen-*.json) du niveau d'autonomie d'une ligne du catalogue.
+ * heute = la Stufe lue (zwilling_autonomie_lesen) ; au-dessus de la Grenze lue et Stufe 5 : Schloss. Pas lue : « nicht gelesen ».
+ * Lue mais sans cette ligne : null (rien à régler). Lohn : clé « autonomie.lohn.<id> » → grise.
+ */
+export function autonomieEinstellung(katalogId, autonomie = null, { art = "signal", lohn = false } = {}) {
+  const id = String(katalogId || "");
+  if (!/^[A-Za-z0-9_:.-]{1,120}$/.test(id)) return null;
+  const l = lesungAus(autonomie);
+  const z = l ? zeileVon(l, id) : null;
+  if (l && !z) return null;
+  const grenze = z && typeof z.grenze === "number" ? z.grenze : null;
+  const paie = lohn || lohnZeile(z) || /lohn/i.test(id);
+  const start = z ? Math.min(z.art === "aktion" ? 2 : 1, grenze ?? 4) : null;   // le départ du serveur (zwilling_autonomie_stufe)
+  return {
+    key: paie ? `autonomie.lohn.${id}` : `autonomie.${id}`,
+    name: AUTONOMIE_NAME[art] || AUTONOMIE_NAME.signal,
+    art: "stufe",
+    einheit: null,
+    start,
+    heute: z && typeof z.stufe === "number" ? z.stufe : null,
+    optionen: STUFEN.map((s) => ({ w: s.n, n: s.name, zu: s.n === 5 || (grenze != null && s.n > grenze) })),
+    regeln: [grenze != null ? `Höchstens Stufe ${grenze} für diese Zeile.` : "Die Grenze dieser Zeile: nicht gelesen.", "Über Stufe 2 erst mit gemessenem Verlauf. Stufe 5 gibt es noch nicht."],
+    fenster: "",
+  };
+}
+
+/** La Stufe lue d'une clé « autonomie.<id> » (null : pas lue). */
+export function autonomieWert(key, autonomie) {
+  const m = /^autonomie\.(?!lohn\.)([A-Za-z0-9_:.-]{1,120})$/.exec(String(key || ""));
+  if (!m) return undefined;
+  const z = zeileVon(autonomie, m[1]);
+  return z && typeof z.stufe === "number" ? z.stufe : null;
+}
+
+/**
+ * Les lignes que l'app ajoute à l'onglet « Einstellen » d'un élément de la ville :
+ *  · « sig.<regel> » : la ligne du catalogue lue par le lecteur des signaux (O2, `katalogZeile`) ;
+ *  · « kat.<katalogId> » : la fiche d'une ligne du catalogue.
+ * Tout le reste : [] (la ville d'hier).
+ */
+export function einstellenZusatz(elementId, { lesen = null, autonomie = null, lohn = false } = {}) {
+  const e = String(elementId || "");
+  let m;
+  if ((m = /^sig\.(.+)$/.exec(e))) {
+    const s = lesen && lesen.signale && Array.isArray(lesen.signale.eintraege) ? lesen.signale.eintraege.find((x) => x && x.art === "signal" && x.id === m[1]) : null;
+    if (!s || !s.katalogZeile) return [];
+    const z = autonomieEinstellung(s.katalogZeile, autonomie, { art: "signal", lohn: lohn || /lohn|monat_nicht_abschliessbar/.test(m[1]) });
+    return z ? [z] : [];
+  }
+  if ((m = /^kat\.([A-Za-z0-9_:.-]{1,120})$/.exec(e))) {
+    const z = autonomieEinstellung(m[1], autonomie, { art: "zeile", lohn });
+    return z ? [z] : [];
+  }
+  return [];
 }

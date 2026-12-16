@@ -18,6 +18,7 @@ la Geschäftsführung seule. Lohn (et Machbarkeit, Lexoffice) : toujours gris, j
 | Vertretung (`vertretung`) | `reglerRegeln` | `zwilling_vertretung_setzen` — 20261213600100_n1_netz_eingaben_klar.sql:139 | `zwilling_darf_regeln` — 20261213600100_n1_netz_eingaben_klar.sql:147 | Geschäftsführung, Administrator |
 | Netz steuern (`netz`) | `netzLeitung` | `netz_steuerung_simulation_melden` — 20261201003700_netz_steuerung_5.sql:41 | `netz_steuerung_leitung` — 20261201003700_netz_steuerung_5.sql:49 | Administrator, Geschäftsführung |
 | Netz steuern (`netz`) | `netzLeitung` | `netz_steuerung_anwenden` — 20261205100800_netz_steuerung_anwenden_zu.sql:28 | `netz_steuerung_leitung` — 20261205100800_netz_steuerung_anwenden_zu.sql:36 | Administrator, Geschäftsführung |
+| Wie selbstständig bei diesem Signal (`autonomie`) | `autonomieDarf` | `zwilling_autonomie_setzen` — 20261214120200_autopilot_autonomie.sql:139 | `zwilling_regler_leitung` — 20261214120200_autopilot_autonomie.sql:148 | Geschäftsführung |
 
 Helfer :
 
@@ -41,6 +42,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Administrator (`master`) | Fristen | ja | ja | ja | Leitung und Server-Recht: zwilling_frist_setzen → zwilling_regler_leitung (20261213090000_zwilling_regler.sql:379). |
 | Administrator (`master`) | Vertretung | ja | ja | ja | Leitung und Server-Recht: zwilling_vertretung_setzen → zwilling_darf_regeln (20261213600100_n1_netz_eingaben_klar.sql:147). |
 | Administrator (`master`) | Netz steuern | ja | ja | nein | Leitung und Server-Recht: netz_steuerung_simulation_melden → netz_steuerung_leitung (20261201003700_netz_steuerung_5.sql:49). In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Netz-Steuerung). |
+| Administrator (`master`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: die Selbstständigkeit stellt nur die Geschäftsführung ein (Server zwilling_autonomie_setzen → zwilling_regler_leitung = 'chefin', 20261214120200_autopilot_autonomie.sql:148). |
 | Administrator (`master`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Administrator (`master`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Administrator (`master`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -49,6 +51,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Geschäftsführung (`chefin`) | Fristen | ja | ja | ja | Leitung und Server-Recht: zwilling_frist_setzen → zwilling_regler_leitung (20261213090000_zwilling_regler.sql:379). |
 | Geschäftsführung (`chefin`) | Vertretung | ja | ja | ja | Leitung und Server-Recht: zwilling_vertretung_setzen → zwilling_darf_regeln (20261213600100_n1_netz_eingaben_klar.sql:147). |
 | Geschäftsführung (`chefin`) | Netz steuern | ja | ja | nein | Leitung und Server-Recht: netz_steuerung_simulation_melden → netz_steuerung_leitung (20261201003700_netz_steuerung_5.sql:49). In der Stadt führt kein Schlüssel zu diesem Geste: Einstellen nur in der App (Netz-Steuerung). |
+| Geschäftsführung (`chefin`) | Wie selbstständig bei diesem Signal | ja | ja | ja | Leitung und Server-Recht: zwilling_autonomie_setzen → zwilling_regler_leitung (20261214120200_autopilot_autonomie.sql:148). |
 | Geschäftsführung (`chefin`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Geschäftsführung (`chefin`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Geschäftsführung (`chefin`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -57,6 +60,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Teamleiter (`teamleiter`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Teamleiter (`teamleiter`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Teamleiter (`teamleiter`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Teamleiter (`teamleiter`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Teamleiter (`teamleiter`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Teamleiter (`teamleiter`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Teamleiter (`teamleiter`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -65,6 +69,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Einsatzleitung (`einsatzleiter`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Einsatzleitung (`einsatzleiter`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Einsatzleitung (`einsatzleiter`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Einsatzleitung (`einsatzleiter`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Einsatzleitung (`einsatzleiter`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Einsatzleitung (`einsatzleiter`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Einsatzleitung (`einsatzleiter`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -73,6 +78,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Statistiker (`statistiker`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Statistiker (`statistiker`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Statistiker (`statistiker`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Statistiker (`statistiker`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Statistiker (`statistiker`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Statistiker (`statistiker`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Statistiker (`statistiker`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -81,6 +87,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Kraftstoff (`kraftstoff`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Kraftstoff (`kraftstoff`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Kraftstoff (`kraftstoff`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Kraftstoff (`kraftstoff`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Kraftstoff (`kraftstoff`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Kraftstoff (`kraftstoff`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Kraftstoff (`kraftstoff`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -89,6 +96,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Fuhrpark (`fuhrpark`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Fuhrpark (`fuhrpark`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Fuhrpark (`fuhrpark`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Fuhrpark (`fuhrpark`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Fuhrpark (`fuhrpark`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Fuhrpark (`fuhrpark`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Fuhrpark (`fuhrpark`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -97,6 +105,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Verwaltung (`verwaltung`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Verwaltung (`verwaltung`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Verwaltung (`verwaltung`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Verwaltung (`verwaltung`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Verwaltung (`verwaltung`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Verwaltung (`verwaltung`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Verwaltung (`verwaltung`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -105,6 +114,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Lohnbuchhaltung (`lohn`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Lohnbuchhaltung (`lohn`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Lohnbuchhaltung (`lohn`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Lohnbuchhaltung (`lohn`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Lohnbuchhaltung (`lohn`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Lohnbuchhaltung (`lohn`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Lohnbuchhaltung (`lohn`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -113,6 +123,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Materialwirtschaft (`material`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Materialwirtschaft (`material`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Materialwirtschaft (`material`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Materialwirtschaft (`material`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Materialwirtschaft (`material`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Materialwirtschaft (`material`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Materialwirtschaft (`material`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -121,6 +132,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | LN-Management (`lnb`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | LN-Management (`lnb`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | LN-Management (`lnb`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| LN-Management (`lnb`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | LN-Management (`lnb`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | LN-Management (`lnb`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | LN-Management (`lnb`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -129,6 +141,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Projektmanager (`projektmanager`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Projektmanager (`projektmanager`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Projektmanager (`projektmanager`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Projektmanager (`projektmanager`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Projektmanager (`projektmanager`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Projektmanager (`projektmanager`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Projektmanager (`projektmanager`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -137,6 +150,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Unterkunft (`unterkunft`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Unterkunft (`unterkunft`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Unterkunft (`unterkunft`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Unterkunft (`unterkunft`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Unterkunft (`unterkunft`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Unterkunft (`unterkunft`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Unterkunft (`unterkunft`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -145,6 +159,7 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Fahrgemeinschaft (`fahrgemeinschaft`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Fahrgemeinschaft (`fahrgemeinschaft`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Fahrgemeinschaft (`fahrgemeinschaft`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Fahrgemeinschaft (`fahrgemeinschaft`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Fahrgemeinschaft (`fahrgemeinschaft`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Fahrgemeinschaft (`fahrgemeinschaft`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Fahrgemeinschaft (`fahrgemeinschaft`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
@@ -153,8 +168,9 @@ depuis la ville du Planspiel (pont `host/gestenBruecke.js`), constaté sur la t�
 | Qualitätsmanagement (`qm`) | Fristen | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Qualitätsmanagement (`qm`) | Vertretung | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Qualitätsmanagement (`qm`) | Netz steuern | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
+| Qualitätsmanagement (`qm`) | Wie selbstständig bei diesem Signal | ja | nein | nein | Nur lesen: das stellen nur Geschäftsführung und Administrator ein. |
 | Qualitätsmanagement (`qm`) | Lohn | ja | nein | nein | Grau: Lohn bleibt außen, hier wird nichts eingestellt und nichts durchgespielt. |
 | Qualitätsmanagement (`qm`) | Machbarkeit | ja | nein | nein | Grau: die Machbarkeit prüft ein Mensch in der App, hier wird sie nicht durchgespielt. |
 | Qualitätsmanagement (`qm`) | Lexoffice | ja | nein | nein | Grau: Lexoffice löst ein Mensch in der App aus. |
 
-Résumé : 120 cases ; 120 « sieht = ja » ; 9 « darf einstellen = ja » (master/soll, master/fristen, master/vertretung, master/netz, chefin/soll, chefin/selbst, chefin/fristen, chefin/vertretung, chefin/netz) ; 7 « in der Stadt = ja » (master/soll, master/fristen, master/vertretung, chefin/soll, chefin/selbst, chefin/fristen, chefin/vertretung).
+Résumé : 135 cases ; 135 « sieht = ja » ; 10 « darf einstellen = ja » (master/soll, master/fristen, master/vertretung, master/netz, chefin/soll, chefin/selbst, chefin/fristen, chefin/vertretung, chefin/netz, chefin/autonomie) ; 8 « in der Stadt = ja » (master/soll, master/fristen, master/vertretung, chefin/soll, chefin/selbst, chefin/fristen, chefin/vertretung, chefin/autonomie).

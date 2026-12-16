@@ -133,12 +133,12 @@ describe("⑧ l'hôte : lectures existantes → ville, lecteurs, droits, gestes"
     await appDatenLaden(app, "chefin", async () => ({ soll: { soll: [{ ziel: "gesamt", wert: 0.9, einheit: "anteil" }], darf_regeln: true }, regler: null, selbst: { global: 2, darf: true }, meinZwilling: { schritte: [{ name: "A", nr: 1, anzahl: 3, titel: "T", frist: null }] } }));
     expect(app.werte).toEqual({ "soll.gesamt": 90, "selbst.global": 2 });
     expect(app.meineSchritte).toEqual([{ name: "A", nr: 1, anzahl: 3, titel: "T", frist: null }]);
-    expect(app.rechte).toEqual({ sollRegeln: true, reglerRegeln: false, selbstDarf: true, netzLeitung: true });
+    expect(app.rechte).toEqual({ sollRegeln: true, reglerRegeln: false, selbstDarf: true, autonomieDarf: false, netzLeitung: true });
     expect(Object.keys(app.lesen).sort()).toEqual(["ablaeufe", "geschichten", "laeuft", "regelkreis", "signale", "wasWaere"]);
     const leer = {};
     await appDatenLaden(leer, "einsatzleiter", async () => { throw new Error("aus"); });
     expect(leer.werte).toBe(null); expect(leer.meineSchritte).toBe(null);
-    expect(leer.rechte).toEqual({ sollRegeln: false, reglerRegeln: false, selbstDarf: false, netzLeitung: false });
+    expect(leer.rechte).toEqual({ sollRegeln: false, reglerRegeln: false, selbstDarf: false, autonomieDarf: false, netzLeitung: false });
   });
   it("quellenLesen : chaque lecture échoue seule (null), jamais une valeur inventée", async () => {
     const { quellenLesen } = await import("../quellen.js");
@@ -148,6 +148,27 @@ describe("⑧ l'hôte : lectures existantes → ville, lecteurs, droits, gestes"
     // les modèles des Abläufe : Leitung seulement, jamais appelés pour un autre profil
     const { LESER } = await import("../quellen.js");
     expect(LESER.modelle({ profil: "einsatzleiter" })).toBe(null);
+    // REPRISE 16.12. : la Stufe des lignes du catalogue (zwilling_autonomie_lesen) : Leitung seulement
+    for (const p of ["einsatzleiter", "teamleiter", "lohn", null]) expect(LESER.autonomie({ profil: p })).toBe(null);
+  });
+  it("REPRISE 16.12. : autonomie lue → rechte.autonomieDarf ; la ligne d'un signal suit la lecture (relue après « Ja »)", async () => {
+    const { appDatenLaden } = await import("../PlanspielTor.jsx");
+    const { REGEL_ANKER } = await import("../../../zwillingRegler/anker.js");
+    const kid = REGEL_ANKER.schicht_problem.id;
+    let stufe = 2;
+    const laden = async () => ({ autonomie: { darf_autonomie: true, zeilen: [{ id: kid, d: "planung", m: "einsatz", art: "aktion", stufe, grenze: 4, verlauf: { erlaubt: 2 } }] } });
+    const app = {};
+    await appDatenLaden(app, "chefin", laden);
+    expect(app.rechte.autonomieDarf).toBe(true);
+    const [z] = app.einstellenZusatz("sig.schicht_problem");
+    expect(z).toMatchObject({ key: `autonomie.${kid}`, name: "Wie selbstständig bei diesem Signal", heute: 2 });
+    expect(app.einstellenZusatz("org.haende")).toEqual([]);
+    expect(app.einstellenZusatz(`kat.${kid}`)[0].name).toBe("Wie selbstständig bei dieser Zeile");
+    stufe = 1; await appDatenLaden(app, "chefin", laden);   // = nachher après un « Ja »
+    expect(app.einstellenZusatz("sig.schicht_problem")[0].heute).toBe(1);
+    const tl = {}; await appDatenLaden(tl, "teamleiter", async () => ({}));
+    expect(tl.rechte.autonomieDarf).toBe(false);
+    expect(tl.einstellenZusatz("sig.schicht_problem")[0]).toMatchObject({ key: `autonomie.${kid}`, heute: null });   // pas lue : « nicht gelesen »
   });
   it("les lecteurs : interface { stand, eintraege, nichtGemessen } ; un lecteur qui jette = nicht gemessen", async () => {
     const { alleLesen } = await import("../leser.js");

@@ -154,6 +154,10 @@
 .pl-svg .bz.leise .bz-linie{stroke-width:1.5;stroke-opacity:.62;stroke-dasharray:2 7;animation:none}
 /* KORREKTUR 16.12 (audit 3 D1) : ville immobile (aucun geste depuis 12 s, onglet caché, ville quittée) → plus aucune animation */
 .pl-svg.still .puls,.pl-svg.still .dreh,.pl-svg.still .bake,.pl-svg.still .welle,.pl-svg.still .bz-linie{animation-play-state:paused}
+/* FIDÉLITÉ 16.12 : seuls battent ce qui est lu — le goulot mesuré et un dossier en cours (CSS, aucune image calculée) */
+.pl-svg .zug-puls{transform-box:fill-box;transform-origin:center;animation:pl-puls 2.4s ease-out infinite}
+.pl-svg.still .puls.echt,.pl-svg.still .zug-puls{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){.pl-svg .zug-puls,.pl-svg .puls.echt{animation:none}}
 .pl-svg .bz.leise .bz-pfeil{fill-opacity:.62}
 @keyframes pl-fluss{to{stroke-dashoffset:-16}}
 .pl-svg .bz-schild rect{fill:rgba(8,18,27,.96);stroke-width:1.2}
