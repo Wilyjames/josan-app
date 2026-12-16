@@ -43,6 +43,9 @@ for (const l of lots) {
   for (const k of ["regler_ohne_wirkung", "schutz", "stufen_befunde"]) for (const x of l[k] || []) AUTO[k].push(typeof x === "string" ? { lot: l.lot, text: x } : { ...x, lot: l.lot });
   for (const b of l.bugs || []) bugs.push({ lot: l.lot, text: String(b) });
 }
+// corrections de la coordination (d2-korrekturen.json), relues dans le code
+const KORR = JSON.parse(readFileSync(path.join(HIER, "d2-korrekturen.json"), "utf8"));
+for (const [id, k] of Object.entries(KORR.gestes || {})) { const g = G.get(id); if (!g) { doutes.push(`[korrektur] ${id} inconnu`); continue; } Object.assign(g, k); doutes.push(`[korrektur] ${id} : ${Object.keys(k).join(", ")} corrigé(s)`); }
 // suivants et pas vers des gestes inexistants : retirés et signalés
 for (const g of gestes) {
   const faux = (g.suivants || []).filter((s) => !G.has(s));
