@@ -1,10 +1,20 @@
 // V2 · L6 · Q6 aligné — essai 5 (§3.3), §15.1 « Réparer l'alignement », recettes R46 et R47. Données fictives.
 import { describe, it, expect } from "vitest";
-import { korrelation, wirkungGemessen } from "../../../zwillingRegler/q6/wirkung.js";
-import { anteileAusHistorie } from "../../../zwillingRegler/leitstand/kette.js";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { wochenPaare as raWochenPaare } from "../../l0/regeln.js";
-import { wochenPaare, zusammenhangAusgerichtet, reihenAusHistorie, wirkungAusgerichtet, wochenSchluessel, MIN_PAARE, SCHWELLE } from "../wochen.js";
-import { MIN_WOCHEN, SCHWELLE as ALT_SCHWELLE } from "../../../zwillingRegler/q6/wirkung.js";
+import { reihenAusKetteWoche } from "../../zeit/lesen/ketteWoche.js";
+import { wochenPaare, zusammenhangAusgerichtet, reihenAusHistorie, wirkungAusgerichtet, wirkungAlt, methodenVergleich, wochenSchluessel, MIN_PAARE, SCHWELLE } from "../wochen.js";
+
+// Vague 2 : AUCUN import du code de l'app (q6/wirkung.js et leitstand/kette.js tirent la paie par chaîne transitive :
+// backendFlag → … → woche.js). La concordance avec l'ancien calcul se vérifie sur le TEXTE source, lu sans l'exécuter.
+const QUELLE = readFileSync(resolve(__dirname, "../../../zwillingRegler/q6/wirkung.js"), "utf8");
+const korrelation = (a, b) => { // Pearson de référence pour les tests
+  const n = a.length, mx = a.reduce((s, v) => s + v, 0) / n, my = b.reduce((s, v) => s + v, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { sxy += (a[i] - mx) * (b[i] - my); sxx += (a[i] - mx) ** 2; syy += (b[i] - my) ** 2; }
+  return sxy / Math.sqrt(sxx * syy);
+};
 
 // Six semaines fictives (lundis ISO 2026, S1..S6), base 100 Std. (concept §15.1)
 const MO = ["2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30", "2026-12-07"];
@@ -18,12 +28,29 @@ const zeilen = () => MO.flatMap((montag, i) => [
 ]);
 
 describe("Essai 5 · l'ancien calcul Q6 donne +1, le calcul aligné −1", () => {
-  it("ancien : q6/wirkung.js (clé hotfix:wirkung_datum_1215 absente) annonce un lien positif +1 vers le maillon 5", () => {
-    const alt = wirkungGemessen(anteileAusHistorie(zeilen()), 3);
+  it("ancien : la réplique versionnée de q6/wirkung.js (clé hotfix:wirkung_datum_1215 absente) annonce +1 vers le maillon 5", () => {
+    const alt = wirkungAlt(reihenAusHistorie(zeilen()), 3);
     expect(alt.gemessen).toBe(true);
     expect(alt.wirkt).toContainEqual({ nr: 5, r: 1 });
     // les listes filtrées sans date, alignées par la fin
     expect(korrelation([75, 90, 75, 90, 75], [35, 60, 35, 60, 35])).toBeCloseTo(1, 10);
+  });
+  it("la réplique suit le texte source de q6/wirkung.js (lignes 9, 10, 18, 26, 36, 41–44)", () => {
+    expect(QUELLE).toMatch(/export const MIN_WOCHEN = 4;/);
+    expect(QUELLE).toMatch(/export const SCHWELLE = 0\.5;/);
+    expect(QUELLE).toContain("const x = a.slice(-n), y = b.slice(-n);");
+    expect(QUELLE).toContain(".map(Number).filter(Number.isFinite).slice(-12)");
+    expect(QUELLE).toContain("if (q.length < MIN_WOCHEN) return { gemessen: false, wirkt: geschrieben, grund: \"zu_wenig_verlauf\" };");
+    expect(QUELLE).toContain("const r = korrelation(q.slice(-n), z.slice(-n));");
+    expect(QUELLE).toContain("if (r != null && r >= SCHWELLE) aval.push({ nr: k, r: R2(r) });");
+    expect(MIN_PAARE).toBe(4);
+    expect(SCHWELLE).toBe(0.5);
+  });
+  it("§15.1 point 6 : comparaison des deux méthodes, le maillon 5 est listé « zu prüfen », rien n'est corrigé seul", () => {
+    const v = methodenVergleich(reihenAusHistorie(zeilen()), 3);
+    expect(v.alt.methode).not.toBe(v.neu.methode);
+    expect(v.zuPruefen).toEqual([{ nr: 5, altR: 1, neuR: -1, grund: "gegenlaeufig", text: "Glied 5: alte Methode r = 1, ausgerichtet gegenläufig (r = -1) · Vorschlag prüfen" }]);
+    expect(v.autonomErlaubt).toBe(false);
   });
   it("V2 : jointure par lundi ISO + année + périmètre → 4 paires S2–S5, r = −1, aucune suggestion positive", () => {
     const neu = wirkungAusgerichtet(reihenAusHistorie(zeilen()), 3);
@@ -40,9 +67,8 @@ describe("Essai 5 · l'ancien calcul Q6 donne +1, le calcul aligné −1", () =>
     expect(z.autonomErlaubt).toBe(false);
     expect(z.text).toMatch(/^4 gemeinsame Wochen von 6 · gegenläufig \(r = -1\) · kleine Stichprobe/);
   });
-  it("mêmes constantes que q6/wirkung.js ; le r vient de R-A (l0/regeln.js), identique à l'ancien Pearson sur les paires alignées", () => {
-    expect(MIN_PAARE).toBe(MIN_WOCHEN);
-    expect(SCHWELLE).toBe(ALT_SCHWELLE);
+  it("le r vient de R-A (l0/regeln.js), identique au Pearson sur les paires alignées ; les séries viennent du lecteur R-A", () => {
+    expect(Object.fromEntries(Object.entries(reihenAusHistorie(zeilen())).map(([k, v]) => [k, v.map(({ montag, wert }) => ({ montag, wert }))]))).toEqual(reihenAusKetteWoche(zeilen()));
     const z = zusammenhangAusgerichtet(serie(BESTAETIGT), serie(NACHGEWIESEN));
     const ra = raWochenPaare(serie(BESTAETIGT), serie(NACHGEWIESEN));
     expect(z.r).toBe(ra.r);

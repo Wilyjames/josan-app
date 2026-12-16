@@ -22,6 +22,15 @@ describe("gedaechtnis · pureté", () => {
     const ausserhalb = r.dateien.filter((f) => !f.startsWith(V2)).map((f) => f.slice(SRC.length + 1)).sort();
     expect(ausserhalb).toEqual(["modules/autopilotRessourcen/inventar.js", "modules/autopilotRessourcen/planer.js"]);
     expect(r.dateien.length).toBeGreaterThan(5);
+    // keine-lohn (REPRISE, v2/__tests__/keine-lohn.test.js) : aucun fichier de paie dans la chaîne, même transitive
+    const PAIE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$/;
+    expect(r.dateien.filter((f) => PAIE.test(f))).toEqual([]);
+  });
+  it("vague 2 : les tests du lot n'importent AUCUN module de l'app (seulement v2 et node:) — la concordance passe par le texte source", () => {
+    for (const f of alleDateien(__dirname)) {
+      const imports = [...readFileSync(f, "utf8").matchAll(/^import[^"']*["']([^"']+)["']/gm)].map((m) => m[1]);
+      for (const i of imports) if (i.startsWith(".")) expect(resolve(__dirname, i).startsWith(V2), `${f} → ${i}`).toBe(true);
+    }
   });
   it("aucun fichier hors de src/modules/v2 n'importe le lot ; le lot ne lit pas la paie", () => {
     const fremd = alleDateien(SRC).filter((f) => !f.startsWith(V2) && /v2\/gedaechtnis/.test(readFileSync(f, "utf8")));

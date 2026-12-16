@@ -1,85 +1,116 @@
 // ============================================================
-//  V2 · L6 GEDÄCHTNIS · nachspielen.js (T-D, 16.12.2026) — LE REJEU : CE QUI ÉTAIT CONNU À L'INSTANT DU CHOIX,
+//  V2 · L6 GEDÄCHTNIS · nachspielen.js (T-D, vague 2) — LE REJEU : CE QUI ÉTAIT CONNU À L'INSTANT DU CHOIX,
 //  ET CE QUE LES CORRECTIONS ONT CHANGÉ DEPUIS. Concept §13.1 (passé : les deux lectures), §13.2 (quatre dates d'un fait),
-//  §13.5 (prévision juste : cible nommée, résultats non additionnés), §16.8 (correction d'un constat : révision datée,
-//  constat connu lors de la décision conservé), recette R24.
-//  Sources réelles (lues ailleurs, jamais ici) :
-//   · zwilling_kette_woche { montag, glied, stunden, geschrieben_am } — migration 20261213140000:22 (écrite une fois) ;
+//  §15.1 (rejouer des semaines réelles avec l'alignement corrigé), §16.8 (constat connu lors de la décision conservé), R24.
+//  Vague 2 : plus de copie du ch. 13 — les quatre dates, « ce qu'on savait à un instant » et les corrections postérieures
+//  sont ceux de R-A (v2/zeit/zeitachse.js fakt, wissenAm, korrekturenNach) ; la prévision contre ses Ist nommés est
+//  prognoseGegenIst (R-A). Ce fichier n'ajoute que la TRADUCTION des lignes réelles en faits :
+//   · zwilling_kette_woche { montag, glied, stunden, geschrieben_am } — migration 20261213140000:22 ;
 //   · zwilling_kette_woche_verlauf { montag, glied, vorher, nachher, am, grund } — migration 20261213650100:147.
-//  Même idée que q2/wocheNachspielen.js:1 (« ce qui était connu alors, contre ce que l'on sait aujourd'hui ») mais à
-//  n'importe quel INSTANT (celui d'une décision), pas seulement à la clôture. Ce module ne lit rien : il reçoit les lignes.
-//  PUR.
+//  PIÈGE RÉEL (20261213650100:212) : `korrigieren` RÉÉCRIT geschrieben_am = now(). Après une correction, la date de la
+//  première réception est donc PERDUE dans la ligne. Règle : si geschrieben_am est antérieur à la première correction, c'est
+//  la réception d'origine ; sinon la réception d'origine est « nicht gemessen » et la valeur d'avant la correction est
+//  rendue avec bekannt = null (« Eingang unbekannt »), jamais présentée comme sûrement connue. Un `vorher` null est
+//  ambigu (ligne absente OU valeur non mesurée) : il reste « nicht gemessen ».
+//  Ce module ne lit rien : il reçoit les lignes. PUR : importe seulement v2/kern, v2/zeit (pur) et ./wochen.js.
 // ============================================================
+import { berlinMinuten, istIsoTag } from "../kern/zeit.js";
+import { fakt, wissenAm, korrekturenNach } from "../zeit/zeitachse.js";
+import { reihenAusHistorie, methodenVergleich } from "./wochen.js";
+
 const NICHT = "nicht gemessen";
-const iso = (v) => { const s = v == null ? "" : String(v).trim(); return s && Number.isFinite(Date.parse(s)) ? new Date(Date.parse(s)).toISOString() : null; };
+const minute = (v) => { const s = v == null ? "" : String(v).trim(); const ms = s ? Date.parse(s) : NaN; return Number.isFinite(ms) ? Math.floor(ms / 60000) : (Number.isInteger(v) ? v : null); };
 const zahl = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+const montagVon = (z) => String((z && z.montag) || "").slice(0, 10);
 
 /**
- * Les quatre dates d'un fait (§13.2). Une date absente reste « nicht gemessen », jamais devinée.
- * fakt : { wirkungAm, gemeldetAm, eingegangenAm, geprueftAm }  (alias acceptés : montag → wirkungAm, geschrieben_am → eingegangenAm)
+ * Une ligne réelle et ses corrections → faits R-A (13.2). Les corrections sont des faits qui remplacent le précédent.
+ * → { fakten, original: { wert, eingang|null }, korrekturen: [{ am, vorher, nachher, grund }], eingangUnbekannt, widerspruch }
  */
-export function vierDaten(fakt = {}) {
-  const f = fakt || {};
-  const wirkung = iso(f.wirkungAm ?? f.montag), meldung = iso(f.gemeldetAm), eingang = iso(f.eingegangenAm ?? f.geschrieben_am), pruefung = iso(f.geprueftAm);
-  const fehlend = [["wirkung", wirkung], ["meldung", meldung], ["eingang", eingang], ["pruefung", pruefung]].filter(([, v]) => !v).map(([k]) => k);
-  return {
-    wirkung: wirkung || NICHT, meldung: meldung || NICHT, eingang: eingang || NICHT, pruefung: pruefung || NICHT, fehlend,
-    // une déclaration reçue avant son effet n'est pas une erreur (une absence annoncée) ; une réception avant la déclaration l'est
-    widerspruch: !!(meldung && eingang && eingang < meldung),
-  };
+export function zeileAlsFakten(zeile = {}, korrekturen = []) {
+  const mo = montagVon(zeile);
+  const wirkung = istIsoTag(mo) ? berlinMinuten(mo, "00:00") : null;
+  const heute = zahl(zeile && zeile.stunden);
+  const geschrieben = minute(zeile && zeile.geschrieben_am);
+  const ks = (Array.isArray(korrekturen) ? korrekturen : []).map((k) => ({ am: minute(k.am), vorher: zahl(k.vorher), nachher: zahl(k.nachher), grund: k.grund == null ? null : String(k.grund) }))
+    .filter((k) => Number.isInteger(k.am)).sort((a, b) => a.am - b.am);
+  const basis = `${mo}|${zeile && zeile.glied}`;
+  const original = ks.length ? { wert: ks[0].vorher, eingang: geschrieben != null && geschrieben < ks[0].am ? geschrieben : null } : { wert: heute, eingang: geschrieben };
+  const fakten = [];
+  if (wirkung != null && original.eingang != null) fakten.push(fakt({ id: `${basis}|0`, wert: original.wert, wirkung, eingang: original.eingang }));
+  ks.forEach((k, i) => { if (wirkung != null) fakten.push(fakt({ id: `${basis}|${i + 1}`, wert: k.nachher, wirkung, eingang: k.am, ersetzt: `${basis}|${i}` })); });
+  // la dernière correction doit porter la valeur d'aujourd'hui ; sinon la ligne et son historique se contredisent
+  const widerspruch = ks.length > 0 && ks[ks.length - 1].nachher !== heute;
+  return { fakten, original, korrekturen: ks, eingangUnbekannt: ks.length > 0 && original.eingang == null, widerspruch, wirkung };
 }
 
 /**
- * La valeur d'une ligne telle qu'elle était CONNUE à l'instant `t`.
- * zeile : { stunden (valeur d'aujourd'hui), geschrieben_am } ; korrekturen : [{ am, vorher, nachher, grund }] pour CETTE ligne.
- * → { bekannt, damals: number|null|"nicht gemessen", heute, spaeter: [{ am, vorher, nachher, grund }], geaendert }
- *   bekannt false : la ligne n'existait pas encore à `t` (le responsable ne pouvait pas la connaître).
+ * La valeur d'une ligne telle qu'elle était CONNUE à l'instant `t` (ISO ou minutes).
+ * → { bekannt: true | false | null, damals, heute, spaeter: [{ am, vorher, nachher, grund }], geaendert, eingangUnbekannt?, widerspruch? }
+ *   bekannt false : la ligne n'existait pas encore à `t` ; null : reçue à une date que la base n'a pas gardée (voir en-tête).
  */
 export function wertZumZeitpunkt(zeile = {}, korrekturen = [], t) {
-  const tt = iso(t);
-  const geschrieben = iso(zeile && zeile.geschrieben_am);
+  const tt = minute(t);
   const heute = zahl(zeile && zeile.stunden);
-  const ks = (Array.isArray(korrekturen) ? korrekturen : []).map((k) => ({ am: iso(k.am), vorher: zahl(k.vorher), nachher: zahl(k.nachher), grund: k.grund == null ? null : String(k.grund) }))
-    .filter((k) => k.am).sort((a, b) => (a.am < b.am ? -1 : 1));
-  if (!tt) return { bekannt: false, damals: NICHT, heute: heute ?? NICHT, spaeter: ks, geaendert: false, grund: "zeitpunkt_unlesbar" };
-  if (!geschrieben || geschrieben > tt) return { bekannt: false, damals: NICHT, heute: heute ?? NICHT, spaeter: ks.filter((k) => !geschrieben || k.am > tt), geaendert: false };
-  const spaeter = ks.filter((k) => k.am > tt);
-  const damalsWert = spaeter.length ? spaeter[0].vorher : heute;   // la 1re correction postérieure porte la valeur d'alors
-  const damals = damalsWert ?? NICHT, h = heute ?? NICHT;
-  return { bekannt: true, damals, heute: h, spaeter, geaendert: damals !== h };
+  const h = heute ?? NICHT;
+  const z = zeileAlsFakten(zeile, korrekturen);
+  const spaeter = z.korrekturen.filter((k) => tt == null || k.am > tt);
+  if (tt == null) return { bekannt: false, damals: NICHT, heute: h, spaeter, geaendert: false, grund: "zeitpunkt_unlesbar" };
+  const extra = { ...(z.widerspruch ? { widerspruch: true } : {}) };
+  const nachKorrektur = korrekturenNach(z.fakten, tt);   // R-A : les corrections reçues après t, à part
+  if (z.korrekturen.length && tt < z.korrekturen[0].am && z.original.eingang == null) {
+    const damals = z.original.wert ?? NICHT;
+    return { bekannt: null, damals, heute: h, spaeter, geaendert: damals !== h, eingangUnbekannt: true, ...extra };
+  }
+  const wissen = wissenAm(z.fakten, tt);                  // R-A : ce que Josan savait à t
+  if (!wissen.length) return { bekannt: false, damals: NICHT, heute: h, spaeter, geaendert: false, ...extra };
+  const damals = wissen[wissen.length - 1].wert ?? NICHT;
+  return { bekannt: true, damals, heute: h, spaeter, geaendert: damals !== h, korrekturenDanach: nachKorrektur.length, ...extra };
 }
 
 /**
  * La semaine d'une décision rejouée : chaque maillon tel que connu à `t`, et tel qu'aujourd'hui, côte à côte.
- * zeilen : lignes zwilling_kette_woche d'UNE semaine ; verlauf : lignes zwilling_kette_woche_verlauf de cette semaine.
- * → { montag, zeitpunkt, glieder: [{ glied, …wertZumZeitpunkt }], korrigiert: [glied], text }
+ * → { montag, zeitpunkt, glieder: [{ glied, …wertZumZeitpunkt }], korrigiert, unsicher, text }
  */
 export function wocheZumZeitpunkt(zeilen = [], verlauf = [], t) {
   const z = (Array.isArray(zeilen) ? zeilen : []).filter((x) => x && Number.isInteger(Number(x.glied)));
-  const montag = z.length ? String(z[0].montag).slice(0, 10) : null;
-  const glieder = z.map((x) => ({ glied: Number(x.glied), ...wertZumZeitpunkt(x, (Array.isArray(verlauf) ? verlauf : []).filter((k) => Number(k.glied) === Number(x.glied) && String(k.montag).slice(0, 10) === String(x.montag).slice(0, 10)), t) }))
+  const montag = z.length ? montagVon(z[0]) : null;
+  const v = Array.isArray(verlauf) ? verlauf : [];
+  const glieder = z.map((x) => ({ glied: Number(x.glied), ...wertZumZeitpunkt(x, v.filter((k) => Number(k.glied) === Number(x.glied) && montagVon(k) === montagVon(x)), t) }))
     .sort((a, b) => a.glied - b.glied);
   const korrigiert = glieder.filter((g) => g.geaendert).map((g) => g.glied);
-  const unbekannt = glieder.filter((g) => !g.bekannt).map((g) => g.glied);
-  const teile = [];
-  teile.push(korrigiert.length ? `${korrigiert.length} ${korrigiert.length === 1 ? "Glied" : "Glieder"} später korrigiert` : "seither nicht korrigiert");
+  const unbekannt = glieder.filter((g) => g.bekannt === false).map((g) => g.glied);
+  const unsicher = glieder.filter((g) => g.bekannt === null).map((g) => g.glied);
+  const teile = [korrigiert.length ? `${korrigiert.length} ${korrigiert.length === 1 ? "Glied" : "Glieder"} später korrigiert` : "seither nicht korrigiert"];
   if (unbekannt.length) teile.push(`${unbekannt.length} damals noch nicht erfasst`);
-  return { montag, zeitpunkt: iso(t), glieder, korrigiert, text: `Stand zur Entscheidung · ${teile.join(" · ")}` };
+  if (unsicher.length) teile.push(`${unsicher.length} mit unbekanntem Eingang`);
+  const tm = minute(t);
+  return { montag, zeitpunkt: tm, glieder, korrigiert, unsicher, text: `Stand zur Entscheidung · ${teile.join(" · ")}` };
 }
 
 /**
- * §13.5 · une prévision contre ses cibles nommées. Les écarts sont rendus séparément, jamais additionnés.
- * prognose : { minuten, ausgegebenAm } ; ziele : [{ ziel: "plan"|"ausfuehrung"|"ln", minuten|null, reifAm }]
+ * §15.1 · REJOUER DES SEMAINES RÉELLES avec l'alignement corrigé, à l'instant d'une décision.
+ * Toutes les semaines lues (zwilling_kette_woche + verlauf) sont ramenées à ce qui était connu à `t` (les lignes inconnues
+ * à `t` sortent ; celles au eingang inconnu sont comptées à part et gardées avec leur valeur d'avant correction), puis
+ * l'ancienne et la nouvelle méthode Q6 sont calculées sur « damals » et sur « heute ».
+ * → { zeitpunkt, wochen, damals: methodenVergleich, heute: methodenVergleich, unsicher, korrigiert, text }
  */
-export function prognoseVergleichen(prognose = {}, ziele = [], jetzt = null) {
-  const p = zahl(prognose && prognose.minuten);
-  const j = iso(jetzt);
-  const out = (Array.isArray(ziele) ? ziele : []).map((z) => {
-    const m = zahl(z.minuten), reif = iso(z.reifAm);
-    if (p == null) return { ziel: z.ziel, abweichung: NICHT, grund: "keine_prognose" };
-    if (reif && j && j < reif) return { ziel: z.ziel, abweichung: NICHT, grund: "noch_nicht_reif", reifAm: reif };
-    if (m == null) return { ziel: z.ziel, abweichung: NICHT, grund: "ziel_nicht_gemessen" };
-    return { ziel: z.ziel, wert: m, abweichung: m - p };
-  });
-  return { prognose: p ?? NICHT, vergleiche: out, summiert: false };
+export function wochenRejeu({ zeilen = [], verlauf = [], zeitpunkt, nr, hebel = {} } = {}) {
+  const jeWoche = new Map();
+  for (const z of Array.isArray(zeilen) ? zeilen : []) { if (!z || !istIsoTag(montagVon(z))) continue; const m = montagVon(z); (jeWoche.get(m) || jeWoche.set(m, []).get(m)).push(z); }
+  const damalsZeilen = [], heuteZeilen = []; let unsicher = 0, korrigiert = 0;
+  for (const [montag, zs] of [...jeWoche].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    const w = wocheZumZeitpunkt(zs, verlauf, zeitpunkt);
+    unsicher += w.unsicher.length; korrigiert += w.korrigiert.length;
+    for (const g of w.glieder) {
+      heuteZeilen.push({ montag, glied: g.glied, stunden: g.heute === NICHT ? null : g.heute });
+      if (g.bekannt !== false) damalsZeilen.push({ montag, glied: g.glied, stunden: g.damals === NICHT ? null : g.damals });
+    }
+  }
+  const damals = methodenVergleich(reihenAusHistorie(damalsZeilen), nr, hebel);
+  const heute = methodenVergleich(reihenAusHistorie(heuteZeilen), nr, hebel);
+  const teile = [`${jeWoche.size} Wochen nachgespielt`, korrigiert ? `${korrigiert} Werte seither korrigiert` : "seither nichts korrigiert"];
+  if (unsicher) teile.push(`${unsicher} Werte mit unbekanntem Eingang`);
+  if (damals.zuPruefen.length) teile.push(`${damals.zuPruefen.length} damalige ${damals.zuPruefen.length === 1 ? "Aussage" : "Aussagen"} prüfen`);
+  return { zeitpunkt: minute(zeitpunkt), wochen: jeWoche.size, damals, heute, unsicher, korrigiert, autonomErlaubt: false, text: teile.join(" · ") };
 }

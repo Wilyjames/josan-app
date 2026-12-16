@@ -16,10 +16,11 @@
 //   · les RÉVISIONS d'une même semaine résolues (la plus haute gagne, l'autre est rendue) au lieu d'écarter la semaine ;
 //   · le lundi de chaque paire, et une version aval de wirkungGemessen (q6/wirkung.js:33) sur séries datées.
 //  N'importe PAS q6/wirkung.js (il tire backendFlag → la carte → supabase).
-//  PUR : importe seulement v2/kern et v2/l0.
+//  PUR : importe seulement v2/kern, v2/l0 et le lecteur pur v2/zeit/lesen/ketteWoche.js (R-A, vague 2).
 // ============================================================
 import { isoWoche, istIsoTag } from "../kern/zeit.js";
 import { wochenPaare as raWochenPaare, MIN_PAARE as RA_MIN_PAARE } from "../l0/regeln.js";
+import { reihenAusKetteWoche } from "../zeit/lesen/ketteWoche.js";
 
 export const MIN_PAARE = RA_MIN_PAARE;   // = 4 = q6/wirkung.js:9 MIN_WOCHEN, appliqué aux PAIRES alignées (§15.1 point 3)
 export const SCHWELLE = 0.5;             // = q6/wirkung.js:10
@@ -116,30 +117,52 @@ export function zusammenhangAusgerichtet(a = [], b = []) {
 }
 
 /**
- * Lignes zwilling_kette_woche ({ montag, glied, stunden }, migration 20261213140000:22) → séries DATÉES par maillon,
- * part du maillon 1 (comme leitstand/kette.js:311 anteileAusHistorie), mais : la semaine reste attachée à sa valeur,
- * un stunden null reste « nicht gemessen » (wert null), un 0 reste 0. Une semaine dont le maillon 1 n'est pas > 0
- * n'a pas de base : tous ses maillons y sont « nicht gemessen ».
- * → { [nr]: [{ montag, wert|null, umfang }] }
+ * Lignes zwilling_kette_woche ({ montag, glied, stunden }, migration 20261213140000:22) → séries DATÉES par maillon.
+ * Vague 2 : plus de copie locale — c'est le lecteur de R-A (v2/zeit/lesen/ketteWoche.js reihenAusKetteWoche) ; ce fichier
+ * n'y ajoute que le périmètre (umfang) de chaque point. Un stunden null reste « nicht gemessen » (wert null), un 0 reste 0 ;
+ * une semaine sans maillon 1 > 0 n'a pas de base et n'entre pas (elle ne peut donc former aucune paire).
+ * → { [nr 2..7]: [{ montag, wert|null, umfang }] }
  */
 export function reihenAusHistorie(zeilen = [], umfang = STANDARD_UMFANG) {
-  const jeWoche = new Map();
-  for (const z of Array.isArray(zeilen) ? zeilen : []) {
-    if (!z || !istIsoTag(String(z.montag || "").slice(0, 10))) continue;
-    const mo = String(z.montag).slice(0, 10);
-    const w = jeWoche.get(mo) || {};
-    w[Number(z.glied)] = zahlOderNull(z.stunden);
-    jeWoche.set(mo, w);
-  }
+  const ra = reihenAusKetteWoche((Array.isArray(zeilen) ? zeilen : []).map((z) => (z && typeof z.montag === "string" ? { ...z, montag: z.montag.slice(0, 10) } : z)));
   const out = {};
-  for (const [montag, w] of [...jeWoche].sort((x, y) => (x[0] < y[0] ? -1 : 1))) {
-    const basis = w[1];
-    for (const nr of Object.keys(w).map(Number).filter((k) => k > 1)) {
-      const wert = basis > 0 && w[nr] != null ? Math.min(1, w[nr] / basis) : null;
-      (out[nr] ||= []).push({ montag, wert, umfang });
-    }
-  }
+  for (const [nr, reihe] of Object.entries(ra)) out[nr] = reihe.map((p) => ({ ...p, umfang }));
   return out;
+}
+
+/**
+ * L'ANCIENNE méthode Q6, versionnée pour comparaison (§15.1 point 6 « garder l'ancienne méthode versionnée, lister les
+ * suggestions à réexaminer »). Réplique ligne à ligne de zwillingRegler/q6/wirkung.js quand hotfix:wirkung_datum_1215 est
+ * absente : :26 `reihe` jette la date et les valeurs non mesurées puis garde les 12 dernières, :18/:43 alignent PAR LA FIN
+ * avec slice(-n). Elle n'est jamais utilisée pour décider ; le test vérifie qu'elle suit le texte source.
+ */
+export const METHODE_ALT = "q6-wirkung-1213 (ohne Datum, Ausrichtung am Ende)";
+function korrelationAlt(a, b) {
+  const n = Math.min(a.length, b.length);
+  if (n < 2) return null;
+  const x = a.slice(-n), y = b.slice(-n);
+  const mx = x.reduce((s, v) => s + v, 0) / n, my = y.reduce((s, v) => s + v, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; }
+  if (sxx < 1e-12 || syy < 1e-12) return null;
+  return sxy / Math.sqrt(sxx * syy);
+}
+const reiheAlt = (reihen, nr) => (Array.isArray(reihen && reihen[nr]) ? reihen[nr].map((p) => (p && typeof p === "object" ? p.wert : p)).filter((v) => v != null).map(Number).filter(Number.isFinite).slice(-12) : []);
+export function wirkungAlt(reihen = {}, nr, hebel = {}) {
+  const geschrieben = (Array.isArray(hebel.wirkt) ? hebel.wirkt : [nr]).map((n) => ({ nr: n }));
+  const q = reiheAlt(reihen, nr);
+  if (q.length < MIN_PAARE) return { gemessen: false, wirkt: geschrieben, grund: "zu_wenig_verlauf", methode: METHODE_ALT };
+  if (korrelationAlt(q, q) == null) return { gemessen: false, wirkt: geschrieben, grund: "flach", methode: METHODE_ALT };
+  const aval = [];
+  for (const k of Object.keys(reihen || {}).map(Number).filter((k) => k > nr).sort((a, b) => a - b)) {
+    const z = reiheAlt(reihen, k);
+    const n = Math.min(q.length, z.length);
+    if (n < MIN_PAARE) continue;
+    const r = korrelationAlt(q.slice(-n), z.slice(-n));
+    if (r != null && r >= SCHWELLE) aval.push({ nr: k, r: Math.round(r * 100) / 100 });
+  }
+  aval.sort((a, b) => b.r - a.r || a.nr - b.nr);
+  return { gemessen: true, wirkt: [{ nr }, ...aval], methode: METHODE_ALT };
 }
 
 /**
@@ -163,4 +186,28 @@ export function wirkungAusgerichtet(reihen = {}, nr, hebel = {}) {
   wirkt.sort((u, v) => v.r - u.r || u.nr - v.nr);
   if (!geprueft) return { gemessen: false, wirkt: geschrieben, nichtMessbar, gegenlaeufig, methode: METHODE, grund: "nicht_messbar" };
   return { gemessen: true, wirkt: [{ nr }, ...wirkt], nichtMessbar, gegenlaeufig, methode: METHODE };
+}
+
+/**
+ * §15.1 point 6 : l'ancienne et la nouvelle méthode côte à côte, et la liste des suggestions à réexaminer.
+ * Un maillon est « zu prüfen » quand l'ancienne méthode l'annonçait touché (r ≥ SCHWELLE) et que la méthode alignée ne le
+ * confirme pas (lien sous le seuil, gegenläufig ou nicht messbar). Rien n'est corrigé automatiquement.
+ */
+export function methodenVergleich(reihen = {}, nr, hebel = {}) {
+  const alt = wirkungAlt(reihen, nr, hebel);
+  const neu = wirkungAusgerichtet(reihen, nr, hebel);
+  const neuWirkt = new Map(neu.gemessen ? neu.wirkt.filter((w) => w.nr !== nr).map((w) => [w.nr, w]) : []);
+  const gegen = new Map((neu.gegenlaeufig || []).map((w) => [w.nr, w]));
+  const nicht = new Map((neu.nichtMessbar || []).map((w) => [w.nr, w]));
+  const zuPruefen = [];
+  if (alt.gemessen) for (const w of alt.wirkt.filter((x) => x.nr !== nr)) {
+    if (neuWirkt.has(w.nr)) continue;
+    const g = gegen.get(w.nr), m = nicht.get(w.nr);
+    const grund = g ? "gegenlaeufig" : m ? "nicht_messbar" : "unter_schwelle";
+    const text = g ? `Glied ${w.nr}: alte Methode r = ${w.r}, ausgerichtet gegenläufig (r = ${g.r}) · Vorschlag prüfen`
+      : m ? `Glied ${w.nr}: alte Methode r = ${w.r}, ausgerichtet nicht messbar · Vorschlag prüfen`
+      : `Glied ${w.nr}: alte Methode r = ${w.r}, ausgerichtet unter der Schwelle · Vorschlag prüfen`;
+    zuPruefen.push({ nr: w.nr, altR: w.r, neuR: g ? g.r : null, grund, text });
+  }
+  return { alt, neu, zuPruefen, autonomErlaubt: false };
 }
