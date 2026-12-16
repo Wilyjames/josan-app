@@ -15,7 +15,7 @@
 import V2 from "../../modules/tagesbericht/profilVerteilungV2.json";
 import V2_1216 from "../../modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json";
 import { schalterAn } from "../schalterKarte.js";
-import { SIGNALE_V2_SCHALTER, signaleFuerProfil } from "../../modules/signale1216/signalPlan.js";
+import { SIGNALE_V2_SCHALTER, signaleFuerProfil, planspielPlan } from "../../modules/signale1216/signalPlan.js";
 
 export const JUMEAU_SCHALTER = "concept:jumeau_ablaeufe_1216";
 /** Les profils qui ne reçoivent rien dans un Mein Zwilling : `jedes` (chacun pour soi) et `lohn` (titre seul). */
@@ -134,4 +134,15 @@ export function jumeauKatalogSchritte(id, an = schalterAn) {
         schutz: Object.freeze(schutz), kette: null, ketteSchritt: null, bedingung: null, zu: null, quelle: "v2-1216" });
     });
   } catch { return []; }
+}
+
+// ---- Planspiel : la source des signaux (constat PLANSPIEL-INHALT, 16.12) ------------------------------------------------
+//  concept:signale_v2_1216 « an » : le plan de SIGNALE (planspielPlan) ; sinon : AUCUN plan → le lecteur des signaux garde
+//  ses ancres d'hier (le plan v2). Jamais `undefined` (le catalogue tiré du code n'a pas de `signale` : FORMAT.md).
+//  Rend l'objet à étaler dans les quellen du lecteur : { signalPlan } ou {}.
+export function signalPlanFuer(karte) {
+  try {
+    if (karte && typeof karte === "object" && karte[SIGNALE_V2_SCHALTER] === "an") return { signalPlan: planspielPlan() };
+  } catch { /* plan illisible : le plan d'hier */ }
+  return {};
 }

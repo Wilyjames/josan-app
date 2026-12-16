@@ -245,3 +245,16 @@ describe("⑦ lot 3 · Regler : katalogSchritte sert aussi le nouveau catalogue 
     expect(schrittSchutz({ ablaufId: a.id, nr: s.nr })).toContain("paie");
   });
 });
+
+describe("⑧ Planspiel : la source des signaux, jamais undefined (constat PLANSPIEL-INHALT)", async () => {
+  const { quellenFuer } = await import("../../../modules/planspiel1215/host/quellenLeser.js");
+  const { planspielPlan } = await import("../../../modules/signale1216/signalPlan.js");
+  it("ablaeufe_v2 AN + signale AUS : pas de clé signalPlan (le plan d'hier) ; signale AN : le plan SIGNALE ; tout AUS : comme hier", () => {
+    const nurAbl = quellenFuer({}, { karte: { "concept:ablaeufe_v2_1216": "an" } }).signale;
+    expect("signalPlan" in nurAbl).toBe(false);
+    const mitSig = quellenFuer({}, { karte: { "concept:ablaeufe_v2_1216": "an", "concept:signale_v2_1216": "an" } }).signale;
+    expect(mitSig.signalPlan).toEqual(planspielPlan());
+    expect("signalPlan" in quellenFuer({}, { karte: {} }).signale).toBe(false);
+    expect(quellenFuer({}, { karte: { "concept:signale_v2_1216": "an" } }).signale.signalPlan.length).toBeGreaterThan(0);
+  });
+});
