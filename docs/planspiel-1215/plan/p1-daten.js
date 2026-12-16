@@ -313,7 +313,7 @@ window.PL = (() => {
     for (const o of ORTE) { if (o.p && !o.name) o.name = pname(o.p); ORT.set(o.id, o); }
     for (let n = 1; n <= 7; n += 1) { const g = A.glied(n); ORT.set(`g${n}`, { id: `g${n}`, typ: "bahnhof", n, name: g.label, kurz: "", wer: "mensch", satz: BAHNHOF_SATZ[n] }); }
     A.bedingungen().forEach((b, i) => { ORT.set(`bed.${b.key}`, { id: `bed.${b.key}`, typ: "bedingung", key: b.key, name: b.label, kurz: "", wer: "beide", i }); const p = b.profil || BED_PROFIL[i]; if (!ORT.has(`prof.${p}`)) ORT.set(`prof.${p}`, { id: `prof.${p}`, typ: "profil", p, name: pname(p), kurz: BED_KURZ[p] || "", unten: true, i }); });
-    ["A", "B", "C"].forEach((b) => { const o = ORT.get(`bs.${b}`); o.name = `Baustelle ${b}`; o.kurz = "(erfunden)"; });
+    ["A", "B", "C"].forEach((b, i) => { const o = ORT.get(`bs.${b}`); if (window.PL_APP) { o.name = `Projekt der Woche ${i + 1}`; o.kurz = ""; } else { o.name = `Baustelle ${b}`; o.kurz = "(erfunden)"; } });   // HOTFIX 16.12 : dans l'app, jamais un chantier inventé (le vrai nom vient du Leitstand)
     for (const o of ORT.values()) if (o.typ === "profil" && !o.satz) { const st = A.stadt().profile[o.p]; o.satz = klar(`${st ? st.rolle : ""}${o.lohn ? " Lohn bleibt außen: sichtbar, aber nie gespielt und nie einstellbar." : ""}`); o.wer = "mensch"; }
     IDS = [...new Set([...Z.PLATZ.keys(), ...ORT.keys()])].filter((id) => gibt(id) && !(window.PL_APP && entwicklung(id)));
     // KORREKTUR 16.12 (audit 4 §3.1, 6.2) : dans l'app, le « lieu du chantier » parle en mots de la ville, sans phases ni clés

@@ -141,6 +141,13 @@
   }
   /** La fiche dans l'app : [famille, titre, court, pille, contenu] ou null (pas de fiche lue → « nicht gelesen »). */
   function blatt(id, reiter) {
+    const bs = /^bs\.([ABC])$/.exec(id);
+    if (bs) {   // HOTFIX 16.12 : un chantier = un vrai projet de la semaine (Leitstand) ; jamais « Baustelle A/B/C »
+      const P = PL.appProjekte(), pr = P ? P["ABC".indexOf(bs[1])] : null;
+      if (!pr) return { familie: "Projekt der Woche", name: P ? "Kein Projekt" : "Projekte der Woche", kurz: "", pille: null, inhalt: leer(P ? "Diese Woche ist hier kein Projekt geplant." : undefined), keine: true };
+      const zeile = (g) => [(PL.A && PL.A.glied && PL.A.glied(g.nr) ? PL.A.glied(g.nr).label : `Bahnhof ${g.nr}`), g.nr === 6 ? "Lohn · nur sichtbar" : g.gemessen && g.wirksam != null ? `${PL.zahl(g.wirksam)} Std.${g.verlust ? ` · es fehlen ${PL.zahl(g.verlust)} Std.` : ""}` : "nicht gemessen"];
+      return { familie: "Projekt der Woche", name: pr.name, kurz: "aus dem Leitstand", pille: null, inhalt: reiter === "was" ? `<div class="pl-echt">${dl(pr.glieder.map(zeile))}</div>` : leer(), keine: reiter !== "was" };
+    }
     const f = fiche(id);
     if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: leer(), keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
     const inhalt = reiter === "was" ? wasIst(f) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
@@ -206,6 +213,8 @@
   // « Was läuft? », ablaufRepository.liste) : une pastille par Ablauf actif devant le profil qui a le pas, couleur par état
   // (läuft · wartet · überfällig), et qui roule vers le profil du pas suivant. Lohn : jamais. Liste non lue → aucune pastille
   // (« nicht gelesen » dans « Was läuft? »), jamais les dossiers inventés de l'Übungswelt.
+  // HOTFIX 16.12 (Chefin) : plus aucun chantier inventé — les vrais projets de la semaine (Leitstand), null = pas lu
+  PL.appProjekte = () => { const A = APP(); return A ? (Array.isArray(A.projekte) ? A.projekte : null) : undefined; };
   PL.appLeben = () => {
     const A = APP(); if (!A || !A.lesen) return null;
     const L = A.lesen.laeuft, st = L && L.stand, hat = (p) => !!p && PL.ORT.has(`prof.${p}`);

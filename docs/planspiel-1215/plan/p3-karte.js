@@ -19,6 +19,11 @@
   const hash = (i, j, s = 0) => { let h = (Math.imul(i | 0, 374761393) + Math.imul(j | 0, 668265263) + Math.imul(s | 0, 2147483647)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return ((h >>> 0) % 100000) / 100000; };
   // KORREKTUR 16.12 (INHALT) : dans l'app, la chaîne lue du Leitstand (p1b-app.js PL.appKette) ; hors app : null (la maquette telle quelle)
   const appK = () => (PL.appKette ? PL.appKette() : null);
+  // HOTFIX 16.12 : dans l'app, un chantier n'existe que pour un vrai projet lu (false = rien à dessiner) ; hors app : undefined
+  const appBau = (o) => { if (!PL.appProjekte) return undefined; const P = PL.appProjekte(); if (P === undefined) return undefined; return !!(P && P["ABC".indexOf(o.id.slice(3))]); };
+  // HOTFIX 16.12 : dans l'app, les ponts (conditions) ne montrent jamais l'« offen » de l'Übungswelt : la file du Kompass n'est
+  // pas lue par le Planspiel → gris, « nicht gemessen »
+  const appBed = () => !!(PL.app && PL.app.an && PL.app.an());
   const MINT = "#3FE0B0", GRAU = "#8FA6BC", ROT = "#FF5A4E", GELB = "#FFB547", GOLD = "#FFD27A", GLAS = "#9FEAFF", BLAU = "#7CC0FF", STAHL = "#7FA0B8";
   const FARBE = { chefin: "#E8C468", projektmanager: "#6FB7FF", einsatzleiter: "#56C2E6", teamleiter: "#9BD46A", mitarbeiter: "#FFD27A", sakra: "#F5A66B", lnb: "#B79CFF", lohn: "#7D8590", statistiker: "#7FD0FF", verwaltung: "#FF9EB5", qm: "#C9E265", fuhrpark: "#FFB36B", fahrgemeinschaft: "#8FE0A0", unterkunft: "#D6A5E8", material: "#E3B27A", kraftstoff: "#FF8F7A", master: "#9FB4C8" };
   const rgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
@@ -94,7 +99,7 @@
       else if (o.art === "bahnhof") Object.assign(o, { aa: 40, hh: 14, farbe: MINT, n: +id.slice(1) });
       else if (o.art === "kanal") Object.assign(o, { aa: 16, hh: 118, farbe: "#BFE3F5" });
       else if (o.art === "baustelle") Object.assign(o, { aa: 44, hh: 84, farbe: "#F2A33A" });
-      else if (o.art === "bedingung") Object.assign(o, { aa: 44, hh: 26, farbe: o.offen > 0 ? GELB : MINT });
+      else if (o.art === "bedingung") Object.assign(o, { aa: 44, hh: 26, farbe: appBed() ? GRAU : o.offen > 0 ? GELB : MINT });
       else if (o.art === "aussen") Object.assign(o, { aa: 20, hh: 96, farbe: BLAU });
       else if (o.art === "boden") Object.assign(o, { aa: 78, hh: 18, farbe: STAHL });
       else Object.assign(o, { aa: 16, hh: 14, farbe: MINT });
@@ -325,7 +330,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
 <path d="M${cx - la} ${cy}L${cx} ${cy + lb}L${cx + la} ${cy}" fill="none" stroke="#F4F4F0" stroke-width="2.6" stroke-dasharray="6 6"/><path d="M${cx - la} ${cy}L${cx} ${cy + lb}L${cx + la} ${cy}" fill="none" stroke="#E0342A" stroke-width="2.6" stroke-dasharray="6 6" stroke-dashoffset="6"/>`;
   }
   function brueckeStr(o) {
-    const r = o.reihe, Q = (s, t) => (o.links ? pt(s, t) : pt(t, s)).map(f1), A1 = Q(19.7, r - 0.27), A2 = Q(23.3, r - 0.27), B2 = Q(23.3, r + 0.27), B1 = Q(19.7, r + 0.27), ok = !(o.offen > 0), f = ok ? MINT : GELB, S1 = Q(19.9, r - 0.3), S2 = Q(19.9, r + 0.3), S = Q(19.9, r);
+    const r = o.reihe, Q = (s, t) => (o.links ? pt(s, t) : pt(t, s)).map(f1), A1 = Q(19.7, r - 0.27), A2 = Q(23.3, r - 0.27), B2 = Q(23.3, r + 0.27), B1 = Q(19.7, r + 0.27), grau = appBed(), ok = grau || !(o.offen > 0), f = grau ? GRAU : ok ? MINT : GELB, S1 = Q(19.9, r - 0.3), S2 = Q(19.9, r + 0.3), S = Q(19.9, r);
     const arm = ok ? `<path d="M${S1[0]} ${S1[1] - 11}L${f1(S1[0] + (S2[0] - S1[0]) * 0.35)} ${f1(S1[1] - 34)}" stroke="#F4F8FB" stroke-width="2.6" stroke-linecap="round"/>` : `<path d="M${S1[0]} ${S1[1] - 10}L${S2[0]} ${S2[1] - 10}" stroke="#F4F8FB" stroke-width="3" stroke-linecap="round"/><path d="M${S1[0]} ${S1[1] - 10}L${S2[0]} ${S2[1] - 10}" stroke="${ROT}" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="butt"/>`;
     return `<path d="M${A1}L${A2}L${B2}L${B1}z" fill="#21404F" stroke="rgba(200,235,250,.4)" stroke-width="1"/><path d="M${A1[0]} ${A1[1] - 5}L${A2[0]} ${A2[1] - 5}M${B1[0]} ${B1[1] - 5}L${B2[0]} ${B2[1] - 5}" stroke="#9FC3D6" stroke-opacity=".8" stroke-width="1.2"/><path d="M${S1[0]} ${S1[1]}v-13" stroke="#DDE9F0" stroke-width="2.4" stroke-linecap="round"/>${arm}<circle cx="${S[0]}" cy="${S[1] - 20}" r="10" fill="${f}" fill-opacity=".2"/><circle cx="${S[0]}" cy="${S[1] - 20}" r="3.6" fill="${f}"/>`;
   }
@@ -341,12 +346,13 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (o.art === "mensch") s = `${ringe(o)}${block(o.x, o.y, o.aa, o.hh, { saat: 8, an: 0.7, t: o.farbe, tDeck: 0.96, kante: o.farbe, kanteB: 1.4 })}`;
     else if (o.art === "bahnhof") s = bahnhofStr(o);
     else if (o.art === "kanal") s = kanalStr(o);
-    else if (o.art === "baustelle") s = bauStr(o);
+    else if (o.art === "baustelle") s = appBau(o) === false ? "" : bauStr(o);   // HOTFIX 16.12 : dans l'app, un chantier seulement pour un vrai projet lu
     else if (o.art === "bedingung") s = brueckeStr(o);
     else if (o.art === "aussen") s = stoerStr(o);
     else if (o.art === "boden") s = hallStr(o);
     else if (o.art === "sammel") s = `<circle cx="${o.x}" cy="${o.y}" r="12" fill="#0A1B27" stroke="${MINT}" stroke-width="2"/><text x="${o.x}" y="${o.y + 4.6}" text-anchor="middle" font-size="13" class="chip-n">8</text>`;
     g.innerHTML = `${s}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`;
+    if (o.art === "baustelle" && appBau(o) === false) g.style.display = "none";
     bereitOrt.set(id, [g]);
   }
 
@@ -364,7 +370,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (o.art === "turm") { marke = { t: "Z" }; name = "Der Zwilling"; Z.push(["Regler · vergleicht mit dem Ziel", "z-leise"]); }
     else if (o.art === "mensch") { marke = { b: id === "prof.sakra" ? "schild" : "person" }; if (id === "prof.mitarbeiter" || weit || zw) Z.push([id === "prof.sakra" ? "meldet das Team" : i.kurz, "z-leise"]); }
     else if (o.art === "kanal") { marke = { b: "glocke" }; if (weit || zw) Z.push([i.kurz, "z-leise"]); }
+    else if (o.art === "baustelle" && PL.appProjekte && PL.appProjekte() !== undefined) { const P = PL.appProjekte(), i = "ABC".indexOf(id.slice(3)), pr = P ? P[i] : null;   // HOTFIX 16.12 : le vrai projet, ou « nicht gemessen »
+      if (!P) { if (i !== 1) return null; marke = { b: "punkt" }; name = "Projekte der Woche"; Z.push(["nicht gemessen", "z-leer"]); } else if (!pr) return null; else { marke = { t: String(i + 1) }; name = pr.name; } }
     else if (o.art === "baustelle") { const bst = id.slice(3); marke = { t: bst }; if (!weit && !zw && !zwN) { if (bst !== "B") return null; name = "Baustellen A · B · C"; } Z.push(["(erfunden)", "z-leise"]); }
+    else if (o.art === "bedingung" && appBed()) { marke = { b: "schranke" }; if (!weit && !zw && !zwN) name = ""; else Z.push(["nicht gemessen", "z-leer"]); }
     else if (o.art === "bedingung") { marke = o.offen > 0 ? { t: String(o.offen) } : { b: "schranke" }; if (!weit && !zw && !zwN) name = ""; else if ((weit && LOD !== "b") || zw) Z.push(o.offen > 0 ? [`${o.offen} offen`, "z-gelb"] : ["in Ordnung", "z-leise"]); }
     else if (o.art === "aussen") { marke = { b: "blitz" }; if (weit || zw) Z.push([i.kurz, "z-leise"]); }
     else if (o.art === "boden") { marke = { b: BILD[id] ? id : "kat" }; if (weit || zw) Z.push([PL.kurz(i.kurz, 34), "z-leise"]); }
@@ -420,7 +429,10 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     chipsMalen(); kreisBauen();
   }
   // après un réglage : les gares, la voie et les étiquettes disent le nouvel état
-  function neuZeichnen() { for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); } wegMalen(); chipsMalen(); kreisBauen(); }
+  function neuZeichnen() { for (let n = 1; n <= 7; n += 1) { const id = `g${n}`, g = bereitOrt.get(id)[0], o = ORT[id]; g.innerHTML = `${bahnhofStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; CHIP.get(id).stiel.setAttribute("stroke", o.zf); }
+    // HOTFIX 16.12 : les chantiers suivent les projets lus (un chantier par vrai projet, aucun sinon)
+    for (const id of ["bs.A", "bs.B", "bs.C"]) { const b = bereitOrt.get(id), o = ORT[id]; if (!b || !o) continue; const an = appBau(o); b[0].style.display = an === false ? "none" : ""; { const P = PL.appProjekte ? PL.appProjekte() : null, pr = P ? P["ABC".indexOf(id.slice(3))] : null; if (pr) b[0].setAttribute("aria-label", `Projekt der Woche: ${pr.name}`); } if (an !== false) b[0].innerHTML = `${bauStr(o)}<rect class="treffer" x="${f1(o.x - o.aa - 6)}" y="${f1(o.y - o.hh - 8)}" width="${o.aa * 2 + 12}" height="${f1(o.hh + o.aa / 2 + 16)}"/>`; }
+    wegMalen(); chipsMalen(); kreisBauen(); }
 
   // ---------- caméra : une seule pour la ville (canvas) et les branchements (SVG) ----------
   const frei = () => { const r = host.getBoundingClientRect(); return { w: Math.max(80, r.width - einsatz.l - einsatz.r), h: Math.max(80, r.height - einsatz.o - einsatz.u), W: r.width, H: r.height }; };

@@ -9,6 +9,7 @@ export { quellenLesen } from "./quellen.js";
 import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus } from "./quellen.js";
 import { alleLesen, ficheLeser } from "./leser.js";
+import { projekteDerWoche } from "./quellenLeser.js";
 import { einstellenBauen, eingabeAus } from "./gestenBruecke.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
@@ -35,6 +36,8 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
   app.werte = Object.keys(w).length ? w : null;
   app.meineSchritte = schritteAusLesen(lesen.ablaeufe, q.meinZwilling);
+  // HOTFIX 16.12 : les vrais projets de la semaine (au plus 3) à la place des chantiers inventés ; null = pas lu
+  try { app.projekte = projekteDerWoche(q.leitstand || null, heute); } catch { app.projekte = null; }
   app.lesen = lesen;
   // O7 : un chunk à part (fiche.js + son relevé, ≈ 140 ko gz), attendu à l'ouverture de l'onglet. KORREKTUR 16.12 (lot 3) : le
   // chargement « à la demande » du lot 1 est retiré — tant que la fiche n'était pas là, la ville retombait sur le nom de la
