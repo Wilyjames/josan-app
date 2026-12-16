@@ -31,7 +31,7 @@ import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedi
 import { messungAn } from "../messung/schalter.js";   // MESURE · lignes 32, 30
 import { aktiveProjekte, bilanzStunden } from "../leitstand/lvAbrufe.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";
-import { lvBeobachten } from "./lvBeobachter.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js";   // MESURE · ligne 20 · FIX-CHIFFRES 16.12 B4
+import { lvBeobachten } from "./lvBeobachter.js"; import { chiffres1216An } from "../../../lib/hotfixChiffres1216.js"; import { heuteFensterAn, fensterGrenzen } from "../../../lib/hotfixHeuteFenster1216.js";   // MESURE · ligne 20 · FIX-CHIFFRES 16.12 B4, G6/G11
 
 export const WAHRHEIT_SCHALTER = "fix:stundenkette_wahrheit_1213";
 export const PREMIUM_SCHALTER = "zwilling:kette_premium_1213";
@@ -334,10 +334,10 @@ export function zeitraum(heute) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(h)) return null;
   const von = berlinTagPlus(montagIso(h), -7);
   const tage = bedingungVorlauf();   // HF1 ligne 12 : la Frist « bedingung_vorlauf » (clé AUS : 28 = ZUKUNFT_TAGE)
-  const zVon = berlinTagPlus(h, 1), zBis = berlinTagPlus(h, tage);
-  const kw = kwSpanne(von, h), zkw = kwSpanne(zVon, zBis);
+  const fg = heuteFensterAn() ? fensterGrenzen(h) : null; const hb = fg ? fg.bis : h;   /* FIX-CHIFFRES 16.12 G6/G11 (hotfix:heute_fenster_1216) : passé = jours clos, à venir = dès aujourd'hui, comme la Lage ; AUS : hb = h */ const zVon = fg ? fg.zukunftVon : berlinTagPlus(h, 1), zBis = berlinTagPlus(h, tage);
+  const kw = kwSpanne(von, hb), zkw = kwSpanne(zVon, zBis);
   return {
-    von, bis: h, kw, text: `${kw} · ${dm(von)}–${dmy(h)}`,
+    von, bis: hb, kw, text: `${kw} · ${dm(von)}–${dmy(hb)}`,
     zukunft: { von: zVon, bis: zBis, kw: zkw, tage, text: `${zkw} · ${dm(zVon)}–${dmy(zBis)}` },
   };
 }
@@ -421,9 +421,9 @@ export function ketteBerechnen(daten, faelle, heute) {
   const z = zeitraum(heute);
   const q = { durch: istObjekt(daten.durch) ? daten.durch : null, ist: istObjekt(daten.ist) ? daten.ist : null,
     anwesen: istObjekt(daten.anwesen) ? daten.anwesen : null, ln: istObjekt(daten.lnState) ? daten.lnState : null };
-  const mess = ketteWahrMessen(daten.weeks, { von: z ? z.von : null, bis: heute || null, ...q,
+  const mess = ketteWahrMessen(daten.weeks, { von: z ? z.von : null, bis: (z && heuteFensterAn() ? z.bis : heute) || null, ...q,   /* G6 : clé AUS = heute */
     abschluss: istObjekt(daten.abschluss) ? daten.abschluss : null, mitFreigabe: true });   // ligne 31 : le maillon 6 lu, comme le Leitstand
-  if (z && messungAn() && Array.isArray(daten.projekte)) bilanzEinrechnen(mess, daten.weeks, daten.projekte, { von: z.von, bis: heute, q });   // MESURE · ligne 32
+  if (z && messungAn() && Array.isArray(daten.projekte)) bilanzEinrechnen(mess, daten.weeks, daten.projekte, { von: z.von, bis: heuteFensterAn() ? z.bis : heute, q });   // MESURE · ligne 32
   const zuk = z && Array.isArray(daten.zukunft) ? zukunftSchichten(daten.zukunft, z.zukunft) : null;
   const vertrag = z && Array.isArray(daten.projekte) ? vertragFenster(daten.weeks, daten.projekte, { von: z.von, bis: z.bis }) : null;   // ligne 26
   // MESURE · 44-bis (demande de la propriétaire ; clé zwilling:messung_alles_1213) : le maillon 1 = le plan des Einsätze pour
