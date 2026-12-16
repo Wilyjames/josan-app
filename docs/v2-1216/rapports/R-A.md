@@ -10,11 +10,14 @@ Le document complet, chapitre par chapitre, est `docs/v2-1216/ADAPTATION.md` (po
 | Ce que dit le concept | Ce que l'app a vraiment | Ce qu'on fait |
 |---|---|---|
 | L0 : unités, sources, fenêtres, états de lecture (17.1) | Pas d'état commun ; chaque écran a son « nicht gemessen » (`hotfixLesbar1215.js`, `hotfixPruefenStattVerlust1215.js`, `kettePremium/wahrheit.js:69`) | `v2/l0/messung.js` : `messwert`, `summe` (jamais de faux 0, unités jamais mêlées), `anteil` (ohne Bezug / nicht gemessen), `quelle` (6 états → 2 pour le Verdikt), `fenster`, `abweichungen` (jamais sommées). |
-| Six essais (03.3) | **Les six ont déjà un hotfix 1215 livré AUS** : `machbarkeit_paar_1215` (1, 3, 6), `neue_baustelle_paar_1215` (2), `stunden_einmal_1215` (4), `wirkung_datum_1215` (5) | On ne les réécrit pas. Les six essais sont rejoués sur le VRAI code (clé AUS → défaut prouvé, ligne citée) puis sur la règle L0 commune au format du contrat (verdict exigé). |
+| Six essais (03.3) | **Les six ont déjà un hotfix 1215, livré AUS dans le code mais AN en prod** (carte de prod 16.12 00:37Z, relevée par REPRISE ; seul `entlasten_1215` reste aus) : `machbarkeit_paar_1215` (1, 3, 6), `neue_baustelle_paar_1215` (2), `stunden_einmal_1215` (4), `wirkung_datum_1215` (5) | On ne les réécrit pas. Les six essais sont rejoués sur le VRAI code (clé AUS → défaut prouvé, ligne citée) puis sur la règle L0 commune au format du contrat (verdict exigé). |
 | Intervalles [début, fin), nuits, changement d'heure (07.4, 13.2, R05) | Minutes locales par jour (`lib/arbzg.js:122`) ; Berlin seulement dans `hotfixRuheWochengrenze1215.js` | `v2/kern/zeit.js` : minutes epoch, Berlin par `Intl`, heure sautée → +1 h, heure doublée → `wahl`. |
 | Verdict avec id commun Lage/Wochenplan/Vergleich (17.2.5) | Aucun ; clé déterministe seulement dans `autopilotRessourcen/planer.js` | `v2/kern/verdikt.js` : `stabileId` = FNV-1a 64 bits de `engagementId|von|bis|domaine`. |
 
-### Où naît chaque limite (base 691b4d58fe, clés AUS)
+### Où naît chaque limite (base 691b4d58fe, clés forcées AUS dans le banc)
+
+État de prod : **correctif actif** (clés AN). Les bancs AUS ne prouvent que le défaut d'origine ; la règle L0 est la forme commune de la V2, alignée sur ce que les correctifs actifs font déjà.
+
 
 | Essai | Fichier:ligne | Banc |
 |---|---|---|
@@ -45,7 +48,7 @@ Le document complet, chapitre par chapitre, est `docs/v2-1216/ADAPTATION.md` (po
 | `v2/kern/__tests__/kern.test.js` | 20/20 | 20/20 |
 | `v2/l0/__tests__/sechs-versuche.test.js` (six essais, AUS puis L0 ; R01, R06, R10, R37–R48) | vert | vert |
 | `v2/l0/__tests__/messung.test.js` (R51, R52, R54, R55, pureté l0) | vert | vert |
-| Total `src/modules/v2` | 53/53 | 53/53 |
+| Total `src/modules/v2` (dont ③ état prod, clés AN : a, c, d, f rejoignent L0) | 57/57 | 57/57 |
 | Bancs qui parcourent le dépôt (30 fichiers, 379 tests) | — | 379/379 |
 
 Suite complète (Europe/Berlin), lancée à part : 3 échecs vus, **hérités de la base**, sans lien avec V2 — `tagesbericht/__tests__/erfassungs-stand.test.jsx`, `tagesbericht/__tests__/app-kopplung.test.js`, `todo/__tests__/tb-ersatz-bericht-tag.test.jsx` (état de patch d'App.jsx / enteteModell « ni offen ni gesetzt »). Le diff R-A ne touche aucun fichier existant (14 fichiers nouveaux sous `src/modules/v2/` et `docs/v2-1216/`). À voir par REPRISE sur le socle.
@@ -75,4 +78,4 @@ Contrôles : `messung-schalter-manifest --pruefen` aktuell ; `zwilling-fichen-in
 - R04 (repos dimanche–lundi) et R07 (90 nuits) non rejoués ici : repos = R-B, nuits longues = R-C.
 - Données absentes (aucune migration demandée) : prix de location de véhicule (aucune table), prix de renfort hors `auftrag.fremdPreise`, caractère fractionnable d'un service.
 - Fiche `docs/schalter/concept-v2-l0-1216.md` à créer quand un écran lira la clé.
-- Les hotfix 1215 restent les correctifs des écrans actuels ; leur allumage est une décision REPRISE, indépendante de la V2.
+- Les hotfix 1215 sont AN en prod et restent les correctifs des écrans actuels ; `hotfix:entlasten_1215` reste aus (décision de la Chefin). Correction d'ADAPTATION §0 faite sur demande de REPRISE.

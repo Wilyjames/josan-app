@@ -1,8 +1,10 @@
 // ============================================================
 //  V2 · L0 (R-A, 16.12.2026) — LES SIX ESSAIS DU CONCEPT (ch. 03.3), REJOUÉS SUR DONNÉES FICTIVES.
 //  Pour chaque essai :
-//   ① AUS — le VRAI code d'aujourd'hui (clés hotfix 1215 éteintes, l'état livré) montre la limite ; la ligne d'origine est citée ;
-//   ② V2/L0 — la règle commune (src/modules/v2/l0) rend le verdict exigé par le concept.
+//   ① AUS — le VRAI code avec les clés hotfix 1215 éteintes : le défaut d'ORIGINE, ligne citée. Ce n'est PAS l'état de prod :
+//      en prod (carte du 16.12 00:37Z) ces clés sont AN, correctif actif ;
+//   ② V2/L0 — la règle commune (src/modules/v2/l0) rend le verdict exigé par le concept ;
+//   ③ PROD — les mêmes portes, clés AN : le correctif actif donne le même compte que L0.
 //  Aucun nom réel (« X », « Y », « Person A (erfunden) »), aucune écriture, aucun réseau. TZ=UTC et TZ=Europe/Berlin.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
@@ -24,6 +26,8 @@ import { postenEinmal, gemeinsameTage, naechteDecken, stundenEinmal, wochenPaare
 import { personalVerdikt, bettVerdikt, artikelVerdikt } from "../verdikte.js";
 
 const AUS = () => { schalterLeserSetzen(() => ({})); _readFromFuerBank({}); };
+const PROD = { "hotfix:machbarkeit_paar_1215": "an", "hotfix:neue_baustelle_paar_1215": "an", "hotfix:stunden_einmal_1215": "an", "hotfix:wirkung_datum_1215": "an", "hotfix:pruefen_statt_verlust_1215": "an" };
+const AN = () => { schalterLeserSetzen(() => ({ ...PROD })); _readFromFuerBank({ ...PROD }); };
 afterEach(() => { schalterLeserSetzen(null); _readFromFuerBank({}); });
 
 // ---- une semaine fictive, à la manière du banc hotfix-machbarkeit-paar-1215 ----
@@ -244,5 +248,32 @@ describe("f · doppelter Bestand (R48)", () => {
     expect(bestandEinmal([a], [{ artikel: "Funkgerät", ort: "Lager", menge: 2 }], [anderswo])[0].fehlt).toBe(1);
     const spaeter = { ...anderswo, segment: schichtSegment("2026-10-13", "08:00", "16:00") };
     expect(bestandEinmal([a], [{ artikel: "Funkgerät", ort: "Lager", menge: 2 }], [spaeter])[0].fehlt).toBe(0);
+  });
+});
+
+// ============================================================
+describe("③ état prod (clés hotfix 1215 AN) : le correctif actif rejoint L0", () => {
+  it("a : wochePruefen → 1 Lücke, comme postenEinmal", () => {
+    AN();
+    const r = wochePruefen(woche([kasten("A", 0, "22:00-06:00", ["100 SI"]), kasten("B", 0, "22:00-06:00", ["100 SI"])]));
+    expect(r.luecken).toBe(postenEinmal([post("A1", "A", "SI"), post("B1", "B", "SI")], [{ id: "X", funktionen: ["SI"] }]).fehlen);
+  });
+  it("c : 1 nuit sur 5 n'est plus « gebucht »", () => {
+    AN();
+    const x = musterstadt();
+    x.unterkuenfte.entscheidungen[0] = { ...x.unterkuenfte.entscheidungen[0], schritt: "gebucht", von: "2026-10-12", bis: "2026-10-12" };
+    expect(machbarkeit(x).zeilen.find((z) => z.art === "unterkunft").status).not.toBe(ZEILEN_STAND.GEDECKT);
+  });
+  it("d : la tuile « Bedingungen » dit 8 h, comme stundenEinmal", () => {
+    AN();
+    const S1 = { sid: "sid-1", baustelle: "Baustelle Nord", iso: "2026-12-16", e: { id: "e1", name: "Person A (erfunden)" }, stunden: 8, geplant: true };
+    const f = (id, regel, view) => ({ id, regel, sid: "sid-1", text: regel, aktion: { view } });
+    const k = zustandKacheln({ kette: { luecke: 0, engpass: null, glieder: [] }, bed: bedingungenMessen([f("f-u", "unterkunft_fehlt", "unterkunft"), f("f-m", "material_nicht_bereit", "material")], [S1]), aus: [] }).find((x) => x.key === "bedingungen");
+    expect(k.wert).toBe(stundenEinmal([{ id: "p", segment: schichtSegment("2026-12-16", "22:00", "06:00") }], [{ postenId: "p", ursache: "u" }, { postenId: "p", ursache: "m" }]).minutenBedroht / 60);
+  });
+  it("f : Funkgerät 2 + 2 pour 2 en stock n'est plus couvert", () => {
+    AN();
+    const x = musterstadt(); x.weeks[0].blocks[0].mat = []; x.auftrag.material = [{ name: "Funkgerät", menge: 2 }, { name: "Funkgerät", menge: 2 }];
+    expect(machbarkeit(x).zeilen.find((z) => z.art === "material").status).not.toBe(ZEILEN_STAND.GEDECKT);
   });
 });
