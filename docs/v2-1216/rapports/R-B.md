@@ -75,3 +75,43 @@ Variantes SI/SA du ch. 09 couvertes : essai 1, R37, R38, R39, tableau 7.6, P0/P1
 7. **Lecture minimale du Wochenplan** : trois règles de `woche.js` recopiées (effektiveZelle, niemandVorOrt, lecture de la cellule) faute de module sans paie qui les porte. Si REPRISE veut une seule source, il faudrait les déplacer dans un module sans paie (hors de mon dossier, donc non fait).
 
 Aucune migration, aucune écriture en staging ni en prod, aucun nom réel, aucun secret, pas de PR.
+
+---
+
+# Vague 2 — banc scénario (§7.7, §7.9, §9.1–9.6, §11.1–11.3)
+
+Clé `concept:v2_szenario_1216`, livrée **AUS** (fiche `docs/schalter/concept-v2-szenario-1216.md`). Code : `src/modules/v2/szenario/`. **Aucune UI.**
+Branche fusionnée, dans l'ordre : `reprise/v2-r-a-1216` @434302b130, `reprise/v2-r-c-1216` @706bc5338d, puis `reprise/v2-t-c-1216` @134bab32db (résilience, pour l'épreuve de résistance : le vrai module, pas un stub).
+Couverture lue : `docs/v2-1216/COUVERTURE.md` (socle 7c2990486a), lignes 7.7, 7.9, 9.1–9.6, 11.1–11.3.
+
+## Section → fichier → test
+
+| § | Ce qui est programmé | Fichier | Test |
+|---|---|---|---|
+| 7.7 | Une seule passe sur le même calendrier : personnel (moteur R-B) puis véhicule, lit, matériel (moteurs R-C) ; le conducteur vient de l'équipe affectée ; les occupants du lit sont l'équipe affectée | `gesamt.js` (`gesamtPruefen`, `variante`) | `szenario.test.js` « ch. 09 sans renfort… », « le conducteur vient de l'équipe… » |
+| 7.7 | Nouveau chantier : une colonne par date de départ, jours-personnes théoriques ≠ dates possibles, premier manque, engagements existants dégradés ; séjour de plusieurs jours indissociable | `neueBaustelle.js` (`termineAusFenster`, `neueBaustellePruefen`) | « termineAusFenster… », « R40… », « R41… », « les engagements protégés sont recalculés… » |
+| 7.7 | Comparaison A/B : différences d'affectation, de ressources, d'heures ; deux variantes identiques = « keine echte Alternative » | `neueBaustelle.js` (`vergleichAB`) | « A/B : P1 (E-A) contre P2 (E-B)… » |
+| 7.9 | Justificatif pour la Disposition : pourquoi (codes), avec qui (identifiants de ressources, jamais de noms), degré de certitude, réserve par fonction, conditions, première échéance à risque, conflit et alternative chiffrée en heures | `nachweis.js` (`machbarkeitsNachweis`) | « dit pourquoi, avec qui… » |
+| 7.9 | Empreinte (FNV-64 du kern) : toute modification d'un élément utilisé rend le justificatif « Nachweis neu prüfen » et dit quoi | `nachweis.js` (`fingerabdruck`, `nachweisVeraltet`) | « toute modification d'un élément utilisé… » |
+| 9.1–9.2 | État de départ et ce que comprend le moteur : 32 Std. fermes, 48 étudiées, 5 affectations individuelles mais 2 équipes seulement | `krise.js` (`kriseVerstehen`) | `krise.test.js` « 32 Std. fermes, 48 Std. étudiées… » |
+| 9.3 | Trois plans : le moins cher qui couvre la cible (énumération des options, coûts de T-C `kosten.summe`) ; 320 / 465 (+145) / 545 (+225) ; équipes, véhicules, volume, risques nommés | `krise.js` (`guenstigsterPlan`, `planBild`, `planeVergleichen`) | « P0 320 €, P1 465 €… », « équipes et véhicules du tableau 9.3… » |
+| 9.4 | Épreuve de résistance sur les vrais moteurs : E-A se retire (400 €, P2 +145), V-L disparaît, S1 indisponible (720 / 865), V-R indisponible, lit + équipement (16 Std. exposées une fois), refus de C (T-C `ablehnen`, `teilErgebnis`) | `krise.js` (`stresstest`, `expositionPruefen`) | les six tests « §9.4 » |
+| 9.5 | Chronologie : décisions, confirmations, échecs, offre client, état partiel visible, aucune double location | `krise.js` (`chronik`, T-C `kostenNachBuchung`) | « 16 h 25 : état partiel visible… », « 17 h prêt ; mardi : 32 Std. prouvées sur 48… » |
+| 9.6 | Données de l'écran 16 h 40 : plan à 480 € (+160 / +15), mandat 470 dépassé de 10 €, repli 320 / 410, évitable 160 / 70, Storno inconnu → `null`, `schreibt: false` | `krise.js` (`entscheidungsBild`) | « 16 h 40 : P1 à 480 €… », « sans prix dans l'app… » |
+| 11.1 | Responsabilité par résultat portée par un PROFIL : pilote (sans droit en plus), contributeurs, profil habilité par décision ; « gelesen » séparé, « erledigt » seulement sur attestation du profil métier (ou de son suppléant habilité) ; le cockpit ne reçoit que des statuts ; ch. 09 : fuhrpark → V-R, einsatzleiter → équipe, unterkunft → lit, projektmanager → décision | `profile.js` (`ergebnisVerantwortung`, `ergebnisseAusGesamt`, `aufgabeStand`) | `profile.test.js` « §11.1 » (3 tests) |
+| 11.2 | Jumeau du bureau, quatre listes : dues, reprises (titulaire restant ou relais habilité avec capacité), capacité insuffisante ou inconnue, sans destinataire + première échéance ; durée jamais déduite du catalogue (« nur Katalogzeile bekannt ») ; Träger non lus → « nicht gemessen » | `profile.js` (`bueroZwilling`) | « §11.2 » (3 tests) |
+| 11.3 | Passation : début, fin, domaine, droits (hors domaine refusés), dossiers transférables / exclus, délais ; accès coupé à l'échéance par tous les canaux (écran, ancien lien, assistant) ; retour : décisions et points ouverts ; changement de titulaire : le pas reste au profil | `profile.js` (`passationAnlegen`, `zugriff`, `rueckkehr`, `traegerWechsel`) | « §11.3 » (4 tests) |
+| — | Clé AUS : les 21 entrées rendent `null` | `index.js`, `schalter.js` | `schalter.test.js` |
+| — | Pureté : aucun fichier n'atteint la paie, même transitivement ; ni supabase ni réseau | tout `szenario/` | `reinheit.test.js` |
+
+Tests : `TZ=UTC npx vitest run src/modules/v2` → **272 passés / 272** ; `TZ=Europe/Berlin` → **272 / 272** (22 fichiers ; dont 41 du lot scénario).
+
+## Choix notés (sans question)
+
+- **Lit couvert = aucune nuit manquante.** Le verdict lit de R-C met dans `fehlend` les places libres non encore confirmées (`personenNaechte.kapazitaet`). Pour le scénario, un lit est un **vrai manque** seulement si `personenNaechte.fehlt > 0` ; une place libre est « à confirmer ». `gesamt.js` expose `luecken` (vrais manques) à côté de `fehlend` (brut) ; les heures « betroffen » et la couverture d'un plan suivent `luecken`.
+- **Résilience T-C** : seuls `resilienz/kosten.js` et `resilienz/anwendung.js` sont importés. **`resilienz/index.js` et `resilienz/buero.js` atteignent la paie** (traegerAm → tagesbericht/logic → lib/feiertageLand → lib/lohnEinstellungenWirkung) : ils ne sont pas importés, et le banc de pureté le vérifie. Signalé à REPRISE. Le jumeau du bureau (§11.2) est donc une implémentation propre à R-B.
+- **Catalogue des Abläufe** : la branche `reprise/ablaeufe-audit-1216` @5cb85c0b92 n'est **pas fusionnée** (137 fichiers, hors périmètre). Je lis sa forme (`katalog-v2-1216.json`) et sa sémantique (`verantwortung.js` : Vertretung réglée si elle a le droit, sinon le suppléant du catalogue ; Träger non lus → `null`). Banc sur un **extrait réel** du catalogue (`__tests__/_katalog.json`, 5 Abläufe). Rattachement ch. 09 (`ERGEBNIS_SCHRITT`, modifiable) : équipe → `abwesenheit_ersatz#1` (einsatzleiter), véhicule → `fahrzeug_schaden#1` partie fuhrpark, lit → `unterkunft#3`, matériel → `wochenbedarf#1` partie material, décision → `angebot_auftrag#5` partie projektmanager. Les pas du bereich **lohn** sont exclus (la paie n'est pas lue).
+- **Aucun nom** : les comptes arrivent en identifiants (l'hôte retire les noms) et ne sortent jamais — seulement des nombres de comptes. Les ressources sont des identifiants de travail.
+- **Prix** : uniquement « Testdaten » dans le monde fictif du ch. 09 ; sans prix lu dans l'app, `null` / « nicht gemessen » (banc dédié). Rien n'est inventé.
+- **Pilote d'un dossier** : par défaut le profil qui décide (angebot_auftrag#5 → projektmanager), surchargeable ; il ne reçoit **aucun** droit (`rechteZusaetzlich: []`).
+- **Capacité du relais** (§11.2) : minutes disponibles sur la période, fournies par l'appelant (plages de travail) ; consommées dans l'ordre des échéances. Capacité ou durée inconnue → liste « Kapazität », jamais « übernommen ».
