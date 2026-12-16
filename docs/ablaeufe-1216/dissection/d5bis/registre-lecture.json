@@ -1460,7 +1460,7 @@
     [
      1,
      79,
-     "GESTEN-Tabelle der Planspiel-Einstellungen: soll (zwilling_leitstand_soll_setzen), selbst (zwilling_selbststaendigkeit_setzen, Stufe 1-5 global/Bereich, nur Geschaeftsfuehrung), fristen (zwilling_frist_setzen), vertretung (zwilling_vertretung_setzen), netz (netz_steuerung_simulation_melden + netz_steuerung_anwenden). GRAU: Lohn, Machbarkeit (Mensch entscheidet), Lexoffice (nie automatisch) nie einstellbar (127-136); zuordnen bildet Maquette-Schluessel auf Gesten ab, lohn/paie/glied.6 grau, autopilot.domaene.geld -> Lexoffice grau (149)."
+     "GESTEN-Tabelle der Planspiel-Einstellungen: soll (zwilling_leitstand_soll_setzen), selbst (zwilling_selbststaendigkeit_setzen, Stufe 1-5 global/Bereich, nur Geschaeftsfuehrung), fristen (zwilling_frist_setzen), vertretung (zwilling_vertretung_setzen), netz (netz_steuerung_simulation_melden + netz_steuerung_anwenden). GRAU: Lohn, Machbarkeit (Mensch entscheidet), Lexoffice (nie automatisch) nie einstellbar (Zeile 50-59); zuordnen (68) bildet Maquette-Schluessel auf Gesten ab, lohn/paie/glied.6 grau (73), autopilot.domaene.geld -> Lexoffice grau (72)."
     ]
    ]
   },
@@ -1500,7 +1500,7 @@
     [
      1,
      86,
-     "Planspiel-Geste Ziel der Stunden: GESPERRT glied:1 (Vertrag) und glied:6 (Freigabe-Status, Lohn bleibt aussen, Zeile 79-80); pruefen Wertebereich 0<w<=1; zeilenNach/probe berechnen sollJeGliederVoll vorher/nachher fuer Bahnhof 2-7 ohne 6; ja nur Leitung mit sollRegeln, ruft leitstandPorten().sollSetzen -> RPC zwilling_leitstand_soll_setzen (Zeile 141). Zielwerte, keine Autonomiestufe."
+     "Planspiel-Geste Ziel der Stunden: GESPERRT glied:1 (Vertrag) und glied:6 (Freigabe-Status, Lohn bleibt aussen, Zeile 20-21); pruefen Wertebereich 0<w<=1; zeilenNach/probe berechnen sollJeGliederVoll vorher/nachher fuer Bahnhof 2-7 ohne 6 (Zeile 61); ja (76) nur Leitung mit sollRegeln, ruft leitstandPorten().sollSetzen -> RPC zwilling_leitstand_soll_setzen (Zeile 82). Zielwerte, keine Autonomiestufe."
     ]
    ]
   },
@@ -1544,13 +1544,13 @@
    "tranches": [
     [
      1,
-     134,
-     "Einstellen-Reiter einer Fiche (Anzeige): Farbstile, Zeile (grau = Lohn/Machbarkeit/Lexoffice nicht klickbar, Schloss), Regler-Komponente mit -/+ fuer Zahl oder Optionsknoepfe fuer stufe/wahl/schalter, gesperrte Optionen mit Schloss. Keine eigene Schreiblogik."
+     74,
+     "Einstellen-Reiter einer Fiche (Anzeige): Farbstile, Zeile (grau = Lohn/Machbarkeit/Lexoffice nicht klickbar, Schloss), Regler-Komponente (Zeile 52) mit -/+ fuer Zahl oder Optionsknoepfe fuer stufe/wahl/schalter, gesperrte Optionen mit Schloss. Keine eigene Schreiblogik."
     ],
     [
-     135,
+     75,
      190,
-     "Einstellen-Hauptkomponente: zeilenFuer, Probe (probeMachen) fuer Admin/GF auch ohne gelesenes Recht, Ja nur bei z.darf === true und erfolgreicher Probe (Zeile 161, 192) mit Bestaetigungsdialog, jaMachen schreibt ueber den Gesten-Adapter, Verlauf lokal mit Zuruecknehmen (zuruecknehmen). Menschliche Eingabe der Leitung; der Stufenregler selbst wird hier gesetzt."
+     "Einstellen-Hauptkomponente (76): zeilenFuer, Probe (probeMachen) fuer Admin/GF auch ohne gelesenes Recht, Ja nur bei z.darf === true und erfolgreicher Probe (Zeile 101, 132) mit Bestaetigungsdialog, jaMachen (103) schreibt ueber den Gesten-Adapter, Verlauf lokal mit Zuruecknehmen (111). Menschliche Eingabe der Leitung; der Stufenregler selbst wird hier gesetzt."
     ]
    ]
   },

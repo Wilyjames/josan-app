@@ -17,6 +17,18 @@ const STUFEN = [
 ];
 const LOHN = /(^|\/)lohn[^/]*$|lohnsaetze|src\/lib\/lohn|src\/modules\/lohn\/|AbwesenheitenView\.jsx|(^|\/)woche\.js$|vertretungQuelle\.js|lohnPruefung\.js/;
 
+const PROFILE = ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm", "mitarbeiter", "jedes", "system"];
+// Un profil par pas (FORMAT.md) : le texte libre d'un lecteur est ramené à un profil, l'original reste dans profil_text.
+function profilNorm(p) {
+  const x = String(p || "system").trim();
+  if (PROFILE.includes(x)) return { profil: x };
+  const k = x.toLowerCase();
+  let profil = /^system/.test(k) ? "system" : null;
+  if (!profil) { const t = PROFILE.map((q) => [q, k.search(new RegExp(`\\b${q}\\b`))]).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1]); if (t.length) profil = t[0][0]; }
+  if (!profil && /leitung/.test(k)) profil = "chefin";
+  if (!profil && /trigger|cron|definer|serveur|server/.test(k)) profil = "system";
+  return { profil: profil || "jedes", profil_text: x };
+}
 const lots = fs.readdirSync(HIER).filter((f) => /^lot-\d\d\.liste$/.test(f)).map((f) => f.slice(4, 6)).sort();
 const lesen = (f) => JSON.parse(fs.readFileSync(path.join(HIER, f), "utf8"));
 const da = (f) => fs.existsSync(path.join(HIER, f));
@@ -79,7 +91,7 @@ function gesteDazu(id, s, quelle) {
   if (gIds.has(id)) return;
   const wo = [s.beleg].filter((x) => belegOk(String(x || "").split(/\s/)[0])).map((x) => x.split(/\s/)[0]);
   const recht = belegOk(String(s.rechtZeile || "").split(/\s/)[0]) ? s.rechtZeile : (wo[0] ? `${wo[0]} (kein eigenes Recht im Code: Profil des Aufrufers)` : null);
-  gestes.push({ id, titel: s.titel_de || id, schreibt: s.schreibt || "—", ecran: s.schirm || null, ausloeser: "lecture", profil: s.profil || "system",
+  gestes.push({ id, titel: s.titel_de || id, schreibt: s.schreibt || "—", ecran: s.schirm || null, ausloeser: "lecture", ...profilNorm(s.profil),
     recht: recht || "—", peutAussi: s.auch || [], folge: [], signale: [], fuer: null, notiz: `D5bis, ${quelle}`, aktiv: true, wo });
   gIds.add(id);
 }
@@ -107,7 +119,7 @@ const liste = [...ablaeufe.values()].sort((x, y) => x.id.localeCompare(y.id)).ma
   return {
     id: a.id, titre_de: a.titel_de, lot: a.lot,
     ereignis: a.ereignis, erkennung: a.erkennung, signal: a.signal, endSignal: a.endSignal,
-    schritte: (a.schritte || []).map((s, i) => ({ geste: s.geste, profil: s.profil || "system", ecran: s.schirm || null,
+    schritte: (a.schritte || []).map((s, i) => ({ geste: s.geste, ...profilNorm(s.profil), ecran: s.schirm || null,
       nr: i + 1, titel_de: s.titel_de, beleg: s.beleg, schreibt: s.schreibt, auch: s.auch || [], rechtZeile: s.rechtZeile,
       stufen: s.stufen, ausfuehrung: s.ausfuehrung, regler: s.regler, schutz: s.schutz || null })),
     weiter, ...(weiterOffen.length ? { weiterOffen } : {}), weiter_soll: a.weiter_soll || [], von,
