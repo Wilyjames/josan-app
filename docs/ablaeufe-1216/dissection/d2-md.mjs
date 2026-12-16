@@ -63,6 +63,30 @@ for (const mod of module) {
 const rest = D2.ablaeufe.filter((a) => !module.some((mod) => abl(mod).includes(a)));
 if (rest.length) { L.push("## Abläufe transverses", ""); for (const a of rest) { L.push(`- **${a.id}** — ${esc(a.titre_de)} : ${(a.schritte || []).map((s) => `\`${s.geste}\` (${s.profil})`).join(" → ")}${(a.weiter || []).length ? ` → weiter ${a.weiter.join(", ")}` : ""}`); } L.push(""); }
 
+// B1 (17.12) — autonomie (D2bis) : classes, chaîne de chaque Ablauf, trous, Regler ohne Wirkung, Schutz, constats par domaine, anciens ids
+const REF = JSON.parse(readFileSync(path.join(HIER, "d2-stufen-referenz.json"), "utf8"));
+const ALT = JSON.parse(readFileSync(path.join(HIER, "d2-alt-zuordnung.json"), "utf8"));
+L.push("## Autonomie (jumeau) — synthèse", "");
+L.push(`- Classes des gestes : ${Object.entries(m.decompte_klassen || {}).map(([k, n]) => `${esc(k)} **${n}**`).join(" · ")}.`);
+L.push(`- Trous (suite sans déclencheur) : **${m.n_trous}** · Regler ohne Wirkung (racine) : **${m.n_regler_ohne_wirkung}** · plafonds (Schutz) : **${(D2.schutz || []).length}** · constats de niveau : **${(D2.stufen_befunde || []).length}**.`);
+L.push("- Référence commune des niveaux : `d2-stufen-referenz.json` (domaines " + Object.keys(REF.domaenen).join(", ") + ").", "");
+L.push("### Chaîne de chaque Ablauf", "", "| Ablauf | Événement | Signal de fin | Suite | Niveau (stufe_kette) | Trous |", "|---|---|---|---|---|---:|");
+for (const a of D2.ablaeufe) {
+  const suite = (a.weiter_ausloesung || []).map((w) => `${w.ablauf} (${esc(w.wie)})`).join("<br>") || (a.weiter || []).join(", ");
+  L.push(`| \`${a.id}\` | ${esc(a.ereignis && a.ereignis.was)} | ${esc(a.endSignal && a.endSignal.was)} | ${esc(suite)} | ${esc(a.stufe_kette && a.stufe_kette.regler)} | ${(a.trous || []).length} |`);
+}
+L.push("", "### Trous", "");
+for (const a of D2.ablaeufe) for (const t of a.trous || []) L.push(`- \`${a.id}\` : ${esc(typeof t === "string" ? t : t.was || JSON.stringify(t))}`);
+L.push("", "### Constats de niveau par domaine (référence)", "");
+for (const [d, l] of Object.entries(REF.stufen_befunde || {})) { L.push(`#### ${d} (${l.length})`, ""); for (const b of l) L.push(`- [${b.lot}] ${esc(b.text)}`); L.push(""); }
+L.push(`Le Netz a deux échelles : ${esc(REF.netz_skalen && REF.netz_skalen.befund)}`, "");
+L.push("### Regler ohne Wirkung", "");
+for (const r of D2.regler_ohne_wirkung || []) L.push(`- [${r.lot}] ${esc(r.text || r.was || JSON.stringify(r))}`);
+L.push("", "### Plafonds (Schutz)", "");
+for (const r of D2.schutz || []) L.push(`- [${r.lot}] ${esc(r.text || r.was || JSON.stringify(r))}`);
+L.push("", "## Anciens Abläufe → D2 (`d2-alt-zuordnung.json`)", "", "| Ancien id | Verdict | Par | Raison |", "|---|---|---|---|");
+for (const v of ALT.verdikte) L.push(`| \`${v.id}\` | ${v.verdikt}${v.dissection ? ` (${v.dissection})` : ""} | ${v.durch.join(", ")}${v.spuren ? `${v.durch.length ? "<br>" : ""}${v.spuren.length} fichier(s) à effacer` : ""} | ${esc(v.grund)} |`);
+L.push("");
 L.push("## Signaux qui manquent (le code devrait prévenir et ne le fait pas)", "");
 for (const g of D2.gestes) for (const s of g.signaux || []) if (s.devrait) L.push(`- \`${g.id}\` (${g.profil}) : ${esc(s.quoi)}`);
 L.push("");

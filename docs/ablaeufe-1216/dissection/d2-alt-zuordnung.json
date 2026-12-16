@@ -1,0 +1,283 @@
+{
+ "_regel": "B1 (17.12) — Verdict D2 sur chaque ancien Ablauf (ids de docs/ablaeufe-1216/katalog-v2-1216.json, src/lib/zwilling/katalogModelle.gen.json, src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json, src/modules/tagesbericht/profilVerteilungV2.json et V3) dont le code tombe dans le périmètre D2. ersetzt = remplacé par les Abläufe D2 cités (tirés du code, ids de D2.json) ; veraltet = aucun geste métier ne le porte : il ne vit plus que comme modèle générique du Netz (semis SQL, ancre zwillingRegler/anker.js, câblage QE, étiquettes Schutz, fichiers .gen) ; `spuren` (écrit par d2-alt-spuren.mjs) liste exactement les fichiers qui le portent encore = liste d'effacement ; ausserhalb_D2 = le code est hors du périmètre D2, la dissection citée tranche. Le banc tests/ablaeufe-1216/d2-alt-zuordnung.test.mjs vérifie chaque id cité.",
+ "quellen": [
+  "docs/ablaeufe-1216/katalog-v2-1216.json",
+  "src/lib/zwilling/katalogModelle.gen.json",
+  "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
+  "src/modules/tagesbericht/profilVerteilungV2.json",
+  "src/modules/tagesbericht/profilVerteilungV3.json"
+ ],
+ "verdikte": [
+  {
+   "id": "ausschreibung_angebot",
+   "verdikt": "veraltet",
+   "durch": [],
+   "grund": "aucun geste métier : ni écran ni écriture d'Ausschreibung ; il ne vit que comme modèle du Netz (ancre src/modules/zwillingRegler/anker.js:73, départ à la main QE7 src/modules/tagesbericht/zwillingVerteilungNetz.js:24, EXTRA_ABLAEUFE zwillingLernenKomplett.js:42, semis et Schutz SQL, étiquettes katalog.js:193-194).",
+   "spuren": [
+    "src/lib/zwilling/katalog.js",
+    "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/lesen/fiche.gen.json",
+    "src/modules/tagesbericht/profilVerteilungV2.json",
+    "src/modules/tagesbericht/zwillingLernenKomplett.js",
+    "src/modules/tagesbericht/zwillingVerteilungNetz.js",
+    "src/modules/zwillingRegler/anker.js",
+    "supabase/migrations/20261202000100_netz_qe_saisie.sql",
+    "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
+    "supabase/migrations/20261202000520_netz_echt_alles.sql",
+    "supabase/migrations/20261204100010_netz_reglage_schutz_2.sql",
+    "supabase/migrations/20261204100020_netz_reglage_schutz_3.sql",
+    "supabase/migrations/20261204100030_netz_reglage_schutz_4.sql",
+    "supabase/migrations/20261204100040_netz_reglage_schutz_5.sql",
+    "supabase/migrations/20261204200300_netz_paie_schritt.sql",
+    "supabase/migrations/20261204201910_netz_eskalation_ablauf.sql",
+    "supabase/migrations/20261204201950_netz_verantwortung_motor.sql",
+    "supabase/migrations/20261206110300_netz_kunde_stufe3_rechnung.sql",
+    "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
+    "supabase/migrations/20261208021000_netz_frist_mindest.sql",
+    "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/rollback/20261202000520_netz_echt_alles_inverse.sql",
+    "supabase/rollback/20261204100020_netz_reglage_schutz_3_inverse.sql",
+    "supabase/rollback/20261204100030_netz_reglage_schutz_4_inverse.sql",
+    "supabase/rollback/20261204100040_netz_reglage_schutz_5_inverse.sql",
+    "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql",
+    "supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql",
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+   ]
+  },
+  {
+   "id": "altfall_klaerung",
+   "verdikt": "veraltet",
+   "durch": [],
+   "grund": "aucun geste métier : modèle du Netz seulement (ancre anker.js:69, départ à la main QE9 zwillingVerteilungNetz.js:26, proposition F24 drahtVorschlaege.js:267, étiquettes katalog.js:197, semis SQL).",
+   "spuren": [
+    "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/katalog.js",
+    "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/lesen/fiche.gen.json",
+    "src/modules/tagesbericht/profilVerteilungV2.json",
+    "src/modules/tagesbericht/zwillingVerteilungNetz.js",
+    "src/modules/zwillingRegler/anker.js",
+    "supabase/migrations/20261202000100_netz_qe_saisie.sql",
+    "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
+    "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
+    "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+   ]
+  },
+  {
+   "id": "projekt_wochenstatus",
+   "verdikt": "veraltet",
+   "durch": [],
+   "grund": "aucun geste métier : modèle du Netz seulement (ancre anker.js:99, propositions S99/F23 drahtVorschlaege.js:264-266, étiquettes katalog.js:198, semis SQL) ; le Soll/Ist projet vit dans projekte.ablauf.lvVerbrauchAlarm.",
+   "spuren": [
+    "src/lib/zwilling/drahtVorschlaege.js",
+    "src/lib/zwilling/katalog.js",
+    "src/lib/zwilling/katalogModelle-1204.gen.json",
+    "src/modules/planspiel1215/host/planspiel.gen.js",
+    "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json",
+    "src/modules/planspiel1215/lesen/fiche.gen.json",
+    "src/modules/tagesbericht/profilVerteilungV2.json",
+    "src/modules/zwillingRegler/anker.js",
+    "supabase/migrations/20261202000100_netz_qe_saisie.sql",
+    "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",
+    "supabase/migrations/20261207120700_netz_profil_verteilung.sql",
+    "supabase/migrations/20261213030000_zwilling_katalog_verteilung.sql",
+    "supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql"
+   ]
+  },
+  {
+   "id": "fall_dossier",
+   "verdikt": "ausserhalb_D2",
+   "durch": [],
+   "dissection": "D4",
+   "grund": "CORRECTION de D2bis, qui le proposait veraltet : le code existe hors D2, src/modules/smart/dossierRepository.js:112 (dossierAnlegen) ; D4 tranche « ersetzt » par D4.smart.dossierFall, D4.smart.dossierAbgleich, D4.chat.faktFaden (d4-alt.json). Il n'est donc PAS périmé."
+  },
+  {
+   "id": "nachtrag",
+   "verdikt": "ersetzt",
+   "durch": [
+    "projekte.ablauf.mehrleistungMelden",
+    "projekte.ablauf.mehrleistungTerrain",
+    "projekte.ablauf.mehrleistungBestaetigen",
+    "projekte.ablauf.nachtragKreislauf",
+    "projekte.ablauf.nachtragBeantragen",
+    "projekte.ablauf.nachweisTerrain",
+    "projekte.ablauf.nachtragNachweisTerrain",
+    "projekte.ablauf.nachtragEntscheidungGF",
+    "projekte.ablauf.nachtragEntscheiden",
+    "projekte.ablauf.nachtragAbrechnen",
+    "projekte.ablauf.nachtragZahlung",
+    "D2.ln.nachtragAbrechnen"
+   ],
+   "grund": "les 6 pas anciens (Mehrleistung melden → erfassen → LN beifügen → vorlegen → entscheiden → nachhalten) sont portés par le module projekte et l'écran LN ; l'ancien « nachhalten » est sans geste (trou D2 : aucune détection de la réponse du client)."
+  },
+  {
+   "id": "ln_anforderung",
+   "verdikt": "ersetzt",
+   "durch": [
+    "D2.ln.anfordern",
+    "D2.ln.mahnen",
+    "D2.ln.einreichung",
+    "D2.ln.unterschrift"
+   ],
+   "grund": "Anforderung bis Eingang : D2.ln.anfordern (jusqu'au Eingang), relance D2.ln.mahnen ; D4 cite en plus le dépôt Sakra et le LN-Postfach (d4-alt.json)."
+  },
+  {
+   "id": "einsatz_zur_rechnung",
+   "verdikt": "ersetzt",
+   "durch": [
+    "D2.ln.einreichung",
+    "D2.ln.pruefung",
+    "D2.ln.rechnung",
+    "D2.ln.rechnungBestaetigen",
+    "D2.ln.erloes",
+    "D2.ln.zahlungseingang"
+   ],
+   "grund": "de l'Einsatz à la LN abrechenbar puis à la Rechnung et au Zahlungseingang : chaîne LN réelle ; D4 cite le LN Büro et le Versand (d4-alt.json)."
+  },
+  {
+   "id": "tagesbericht",
+   "verdikt": "ersetzt",
+   "durch": [
+    "D2.tagesbericht.tagesberichtSchreiben",
+    "D2.tagesbericht.dialogGF",
+    "D2.tagesbericht.dialogAntworten",
+    "D2.tagesbericht.hinweisBestaetigen",
+    "D2.tagesbericht.erinnerungNachziehen"
+   ],
+   "grund": "« Tagesberichte lesen und Hinweise bestätigen » : écrire, lire/répondre côté GF, confirmer les Hinweise, relance QM."
+  },
+  {
+   "id": "ziele_gespraech",
+   "verdikt": "ersetzt",
+   "durch": [
+    "D2.tagesbericht.zieleFuehren",
+    "D2.tagesbericht.zielStandMelden",
+    "D2.tagesbericht.zielgespraech",
+    "D2.tagesbericht.zielgespraechPerson"
+   ],
+   "grund": "Wochenziele setzen (zieleFuehren, zielStandMelden) et Zielgespräch (planen, Protokoll) ; aucun déclencheur hebdomadaire réel (trou D2)."
+  },
+  {
+   "id": "vertretung",
+   "verdikt": "ersetzt",
+   "durch": [
+    "D2.tagesbericht.vertretungRegeln",
+    "D2.tagesbericht.uebergabe",
+    "D2.tagesbericht.uebergabeAbwesenheit",
+    "D2.tagesbericht.uebergabeUebernehmen",
+    "D2.tagesbericht.vertretungAbsagen",
+    "D2.tagesbericht.vertretungRangPflegen"
+   ],
+   "grund": "Abwesenheit eines Büro-Profils : la Vertretung et l'Übergabe sont réelles dans tagesbericht ; la source paie vertretungQuelle.js n'est pas comptée ici (lue par D-LOHN)."
+  },
+  {
+   "id": "aufgabe_delegieren",
+   "verdikt": "ersetzt",
+   "durch": [
+    "D2.tagesbericht.auftragGeben",
+    "D2.tagesbericht.auftragAnnehmen",
+    "D2.tagesbericht.auftragAbteilung",
+    "D2.tagesbericht.weitergabe"
+   ],
+   "grund": "Auftrag senden, quittieren, Abteilung, Weitergabe d'une tâche ; D4 cite en plus le Todo (d4-alt.json)."
+  },
+  {
+   "id": "sicherungsplan",
+   "verdikt": "ersetzt",
+   "durch": [
+    "D2.projektierung.tafelAufgaben",
+    "D2.projektierung.planLesen",
+    "D2.projektierung.pruefung",
+    "D2.projektierung.dossierAblegen",
+    "D2.projektierung.planErneuern"
+   ],
+   "grund": "Planung, Vier-Augen-Prüfung, ablage du Dossier et renouvellement : module projektierung."
+  },
+  {
+   "id": "angebot_auftrag",
+   "verdikt": "ersetzt",
+   "durch": [
+    "projekte.ablauf.projektAnlegenMachbarkeit",
+    "projekte.ablauf.projektAufsetzen",
+    "projekte.ablauf.machbarkeitGF",
+    "projekte.ablauf.machbarkeitAnnehmen"
+   ],
+   "grund": "de la Machbarkeit à la Zusage : anlegen avec variante, acceptation sous conditions par la GF ; la partie Ausschreibung n'a pas de code (voir ausschreibung_angebot)."
+  },
+  {
+   "id": "projekt_controlling",
+   "verdikt": "ersetzt",
+   "durch": [
+    "projekte.ablauf.lvLoseFuehren",
+    "projekte.ablauf.lvVerbrauchAlarm"
+   ],
+   "grund": "Budget et Soll/Ist par LV/Lose et cloche de consommation ; D4 cite la Kostenzuordnung et les Wirtschafts-Alarme (d4-alt.json)."
+  },
+  {
+   "id": "qualitaet_baustelle",
+   "verdikt": "ersetzt",
+   "durch": [
+    "projekte.ablauf.qmFreigabe",
+    "projekte.ablauf.kontrolleVorbereiten",
+    "projekte.ablauf.kontrolleErfassen",
+    "projekte.ablauf.checkliste"
+   ],
+   "grund": "Kontrollbogen (QM-Freigabe, vorbereiten, erfassen → Nichtkonformitäten) et Checkliste ; D4 cite phasec.kontrolle (d4-alt.json)."
+  },
+  {
+   "id": "neue_baustelle",
+   "verdikt": "ersetzt",
+   "durch": [
+    "projekte.ablauf.akteAnlegen",
+    "D2.projektierung.planLesen",
+    "D2.projektierung.wochenplan",
+    "D2.projektierung.schichtAusPlan",
+    "D2.projektierung.besetzung",
+    "projekte.ablauf.checkliste",
+    "projekte.ablauf.kontrolleErfassen"
+   ],
+   "grund": "Baustellenstart : Akte, Sicherungsplan, Schichten et Besetzung, Checkliste, Erstkontrolle ; le pas « Bedarf decken (Fahrzeuge, Unterkunft, Material) » est hors D2 (D3), l'adresse de chantier est D4.stammdaten.baustellenAdressen."
+  },
+  {
+   "id": "aushang",
+   "verdikt": "ersetzt",
+   "durch": [
+    "D2.anschlaege.aushangVeroeffentlichen",
+    "D2.anschlaege.lesebestaetigung",
+    "D2.anschlaege.erinnern"
+   ],
+   "grund": "Aushang erstellen/ändern/abnehmen, Lesebestätigung et relance : module anschlaege."
+  },
+  {
+   "id": "bautagebuch",
+   "verdikt": "ersetzt",
+   "durch": [
+    "D2.bautagebuch.eintrag",
+    "D2.bautagebuch.freigabe"
+   ],
+   "grund": "Eintrag de la Schicht et Freigabe au Auftraggeber : module bautagebuch."
+  },
+  {
+   "id": "bewertung_stellungnahme",
+   "verdikt": "ersetzt",
+   "durch": [
+    "D2.notation.puenktlichkeitVorschlag",
+    "D2.notation.vorschlagEntscheiden",
+    "D2.notation.stellungnahmeAnfordern",
+    "D2.notation.stellungnahmeBeantworten",
+    "D2.notation.schuldfrage"
+   ],
+   "grund": "Ereignis/Pünktlichkeit erfassen → Vorschlag entscheiden → Stellungnahme : module notation ; la Schuldfrage reste humaine (décision de la propriétaire, voir D2bis)."
+  },
+  {
+   "id": "wochenplan_bestaetigung",
+   "verdikt": "ausserhalb_D2",
+   "durch": [],
+   "dissection": "D1",
+   "grund": "Wochenplan senden et Check-in sont dans wochenplan (D1) ; D2 n'y apporte que la création de Schichten depuis la Projektierung (D2.projektierung.wochenplan)."
+  }
+ ]
+}

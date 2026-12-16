@@ -41,7 +41,7 @@ for (const l of lots) {
   for (const a of l.ablaeufe || []) { let id = a.id; let k = 2; while (A.has(id)) id = `${a.id}.${k++}`; A.add(id); ablaeufe.push({ ...a, id, lot: l.lot }); }
   for (const d of l.doutes || []) doutes.push(`[${l.lot}] ${d}`);
   for (const k of ["regler_ohne_wirkung", "schutz", "stufen_befunde"]) for (const x of l[k] || []) AUTO[k].push(typeof x === "string" ? { lot: l.lot, text: x } : { ...x, lot: l.lot });
-  for (const b of l.bugs || []) bugs.push({ lot: l.lot, text: String(b) });
+  for (const b of l.bugs || []) bugs.push({ lot: l.lot, text: typeof b === "string" ? b : [b.was, b.ou].filter(Boolean).join(" — ") || JSON.stringify(b) });
 }
 // corrections de la coordination (d2-korrekturen.json), relues dans le code
 const KORR = JSON.parse(readFileSync(path.join(HIER, "d2-korrekturen.json"), "utf8"));
@@ -59,6 +59,13 @@ for (const a of ablaeufe) {
   a.weiter = (a.weiter || []).filter((w) => A.has(w));
 }
 for (let i = ablaeufe.length - 1; i >= 0; i--) if (!ablaeufe[i].schritte.length) { doutes.push(`[assemblage] ${ablaeufe[i].id} vide après contrôle — retiré`); ablaeufe.splice(i, 1); }
+// rattachements de la coordination (d2-korrekturen.json « rattachements ») : un geste orphelin devient un pas d'un Ablauf existant
+for (const r of KORR.rattachements || []) {
+  const a = ablaeufe.find((x) => x.id === r.ablauf); const g = G.get(r.geste);
+  if (!a || !g) { doutes.push(`[korrektur] rattachement ${r.geste} → ${r.ablauf} impossible (inconnu)`); continue; }
+  if (!a.schritte.some((s) => s.geste === r.geste)) a.schritte.push({ geste: g.id, profil: g.profil, ecran: g.ecran });
+  doutes.push(`[korrektur] ${r.geste} rattaché à ${r.ablauf} : ${r.grund}`);
+}
 // tout geste dans au moins un Ablauf
 const imAblauf = new Set(ablaeufe.flatMap((a) => a.schritte.flatMap((s) => [s.geste, ...(s.teile || []).flat()])));
 for (const g of gestes) if (!imAblauf.has(g.id)) {

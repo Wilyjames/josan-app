@@ -24,7 +24,7 @@
   ],
   "paie": "hors dissection (lohn* non lus) ; ABL garde les titres existants",
   "n_gestes": 241,
-  "n_ablaeufe": 112,
+  "n_ablaeufe": 111,
   "n_techniques": 48,
   "n_lectures": 145,
   "decompte_profils": {
@@ -42,7 +42,7 @@
    "mitarbeiter": 20,
    "einsatzleiter": 23,
    "verwaltung": 2,
-   "chefin": 28,
+   "chefin": 27,
    "lohn": 1,
    "lnb": 21,
    "qm": 3
@@ -24357,6 +24357,11 @@
      "geste": "tagesbericht.lernenAblehnen",
      "profil": "chefin",
      "ecran": "Tagesberichte · Lernen"
+    },
+    {
+     "geste": "tagesbericht.fristUmziehen",
+     "profil": "chefin",
+     "ecran": "StammEditor src/modules/tagesbericht/components/StammEditor.jsx:175 ; FristNachholen src/modules/tagesbericht/components/Fristen.jsx:217"
     }
    ],
    "ereignis": {
@@ -25130,19 +25135,6 @@
     "Aucune cloche aux porteurs dont les étapes passent à Stufe 3 (le Netz agira seul chez eux) : brancher notification_upsert dans netz_stufe3_vorschlag_uebernehmen."
    ],
    "lot": "tagesbericht4"
-  },
-  {
-   "id": "D2.tagesbericht.fristUmziehen",
-   "titre_de": "Frist nach dem Umbenennen einer Aufgabe übertragen",
-   "schritte": [
-    {
-     "geste": "tagesbericht.fristUmziehen",
-     "profil": "chefin",
-     "ecran": "StammEditor src/modules/tagesbericht/components/StammEditor.jsx:175 ; FristNachholen src/modules/tagesbericht/components/Fristen.jsx:217"
-    }
-   ],
-   "weiter": [],
-   "lot": "tagesbericht3"
   }
  ],
  "techniques": [
@@ -26759,7 +26751,7 @@
   "[assemblage] ln.klaerungFragen : suivant(s) inconnu(s) durchfuehrung.klaerungAntworten — retirés (geste d'un autre périmètre ou nom non rendu)",
   "[assemblage] tagesbericht.zielAnlegen : suivant(s) inconnu(s) tagesbericht.messpunktSchreiben — retirés (geste d'un autre périmètre ou nom non rendu)",
   "[assemblage] tagesbericht.zielgespraechBestaetigen : suivant(s) inconnu(s) tagesbericht.zieleSchreiben — retirés (geste d'un autre périmètre ou nom non rendu)",
-  "[assemblage] tagesbericht.fristUmziehen n'était dans aucun Ablauf — Ablauf d'un pas créé"
+  "[korrektur] tagesbericht.fristUmziehen rattaché à D2.tagesbericht.fristenPflegen : B1 (17.12) : le report de Frist après un renommage daté (StammEditor.jsx:175 → fristenRepository.js:186-198) écrit la même règle que fristSchreiben (tagesbericht_frist_schreiben, Leitung seule 20261126120000:500) ; même profil chefin ; il reste un pas de « Fristen pflegen » et non un Ablauf à lui (banc D2 rouge levé)."
  ],
  "bugs": [
   {
@@ -26804,7 +26796,7 @@
   },
   {
    "lot": "projekte1",
-   "text": "[object Object]"
+   "text": "Le premier PDF du NT-Antrag, même ouvert pour relire, fige antragDatum (E11) : la date ne dit pas l'envoi au client. — src/modules/projekte/export.js:165-167"
   },
   {
    "lot": "projekte2",
