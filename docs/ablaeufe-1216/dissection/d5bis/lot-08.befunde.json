@@ -1,0 +1,1471 @@
+{
+ "lot": 8,
+ "ablaeufe": [
+  {
+   "id": "D5.ln.unterschriftAnfordern",
+   "titel_de": "Fehlende Unterschrift am LN: Zwilling fordert sie bei den Empfängern an (Bandaktion)",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Fall ln_unterschrift_fehlt der Bande auf dem LN-Schirm (Unterschrift oder Seite fehlt)",
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:23"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen, nur bei geöffnetem LN-Schirm mit Resolver bandKontext)",
+    "fehlt_de": "Keine Server-Erkennung: läuft nur, wenn der LN-Schirm offen ist und der Aufrufer uebung=false übergibt; ein Server-Trigger/Cron auf fehlende Unterschrift fehlt."
+   },
+   "signal": {
+    "name": "ln_unterschrift_fehlt",
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:23"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": null,
+     "schutz": "S.band.nieLohnAbwesenheit",
+     "geste": "ln.unterschriftAnfordern",
+     "titel_de": "Unterschrift bei den Empfängern anfordern (Glocken)",
+     "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:47",
+     "schreibt": "notifications (Glocken ln_unterschrift_angefordert, deterministische IDs) + Verlauf zwilling_band_gehandelt",
+     "profil": "Profil mit Recht 'Korrektur anfordern' auf dem LnPostfach (Resolver bandKontext, Recht nicht in diesem Lot geprüft)",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:46",
+     "stufen": {
+      "1": "Bande zeigt den Fall, die Aktion bleibt ein Klick (Pforte grund 'stufe', HAND_WORT.wartet)",
+      "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Pforte unterscheidet 1 und 2 nicht",
+      "3": "Aktion läuft allein, einmal je Fall, mit Verlaufseintrag und Rückgängig (zieht Glocken zurück) — Stufe 3 wird als Selbstausführung gelesen, ohne zusätzliches Ja",
+      "4": "wie Stufe 3 (kein Unterschied, kein Widerspruchsfenster)",
+      "5": "wie Stufe 3 (keine Schwellenanpassung)"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
+      "2": null,
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
+     },
+     "regler": {
+      "wo": "Regler",
+      "ebene": "schritt",
+      "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:105"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "zwilling_band_gehandelt (Verlauf)",
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.ln.lnAnfordern",
+     "anschluss_de": "Nach Eingang der Unterschrift den LN-Status prüfen und die Glocke automatisch zurückziehen"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "eigen",
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:107"
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.ln.lnAnfordern",
+   "titel_de": "LN fehlt: Zwilling fordert den Leistungsnachweis erstmals an (Bandaktion)",
+   "ereignis": {
+    "art": "signal",
+    "text_de": "Fall ln_fehlt der Bande auf dem LN-Schirm (kein Leistungsnachweis für die Box)",
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:94"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (nur bei geöffnetem LN-Schirm, Resolver aus useLnManagement)",
+    "fehlt_de": "Keine Server-Erkennung; nur bei offenem Schirm. Mahnung (zweite Anforderung) läuft nie allein."
+   },
+   "signal": {
+    "name": "ln_fehlt",
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:94"
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": null,
+     "schutz": "S.ln.nurErsteAnforderung",
+     "geste": "ln.lnAnfordern",
+     "titel_de": "LN anfordern (erste Anforderung)",
+     "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
+     "schreibt": "lnAnfrageRepository.anfordern (LN-Anforderung + Glocken an Verantwortliche der Box) + Verlauf zwilling_band_gehandelt; Rückweg lnAnfrageRepository.erledigen",
+     "profil": "Profil des LN-Management-Schirms (mgmt.lnAnfordern; Recht nicht in diesem Lot)",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:104",
+     "stufen": {
+      "1": "Bande zeigt den Fall, Anforderung bleibt Klick",
+      "2": "Regler ohne Wirkung: identisch zu Stufe 1",
+      "3": "Erste Anforderung läuft allein, Rückgängig schließt sie (erledigen)",
+      "4": "wie Stufe 3",
+      "5": "wie Stufe 3"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
+      "2": null,
+      "3": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
+      "4": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154",
+      "5": "src/modules/zwillingRegler/verhalten/bandHandeln.js:154"
+     },
+     "regler": {
+      "wo": "Regler",
+      "ebene": "schritt",
+      "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:105"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": "zwilling_band_gehandelt (Verlauf)",
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157"
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Mahnung nach Frist",
+     "anschluss_de": "Mahnung zur Frist als Vorschlag (Stufe 2) statt nie, da Zähler nicht umkehrbar"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "eigen",
+    "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:107"
+   },
+   "katalog_alt": [
+    "ln_anforderung"
+   ]
+  },
+  {
+   "id": "D5.datencenter.anfrageErledigen",
+   "titel_de": "Eingegangenes Dokument schließt die offene Dokument-Anfrage",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Neues Dokument (Stand neu) eines Mitarbeiters gleichen Typs nach einer Glocke dokument-angefordert/unterlage-angefordert",
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:164"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:189 (datencenterBefund beim Rendern des Datencenters)",
+    "fehlt_de": "Erkennung nur beim Öffnen des Datencenters; Trigger auf Dokument-Eingang fehlt."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:63",
+     "schutz": null,
+     "geste": "datencenter.anfrageErledigen",
+     "titel_de": "Stand bearbeitet setzen und Anfrage-Glocke zurückziehen",
+     "beleg": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:57",
+     "schreibt": "Dokument-Stand bearbeitet (dz.bearbStatusSetzen, Verlauf) + notificationsRepository.zurueckziehenAlle",
+     "profil": "Profil mit Schreibrecht dateien",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:51",
+     "stufen": {
+      "1": "Regler ohne Wirkung: die Geste ist fest ein Klick; keine Stufe wird gelesen, der Zwilling zeigt nur den Befund",
+      "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Befund mit Knopf, kein Stufenregler",
+      "3": "Ausführung nach Klick (Rückfrage/Knopf) — der Mensch sagt Ja; festverdrahtet, nicht vom Regler abhängig",
+      "4": "Regler ohne Wirkung: keine Selbstausführung: kein Code liest eine Stufe für diese Geste",
+      "5": "Regler ohne Wirkung: kein Lernen/keine Schwellenanpassung für diese Geste"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:234",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:51"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Nachweis gültig → Planbarkeit",
+     "anschluss_de": "Nach Erledigen die Planbarkeit (maPlanbar) neu prüfen und die Ersatzsuche schließen"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.verhalten.abwesenheitErsatz",
+   "titel_de": "Abwesenheit macht Schichten frei: Ersatz vorschlagen mit Wirkung",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Genehmigte Abwesenheit trifft eine geplante Schicht der nächsten 14 Tage",
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:336"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:313 (ersatzBefund beim Rendern der Bestätigung) und appZwilling.js:93 (ausfallZellen im Plan)",
+    "fehlt_de": "Kein Trigger beim Genehmigen der Abwesenheit; nur Anzeige auf Bestätigung/Plan/Cockpit für einsatzleiter."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": "src/modules/zwillingRegler/verhalten/ErsatzNachWirkung.jsx:20",
+     "schutz": null,
+     "geste": "verhalten.ersatzVorschlagen",
+     "titel_de": "Ersatzkandidaten (Client) und drei Servervorschläge nach Wochenlast zeigen",
+     "beleg": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js:36",
+     "schreibt": "nichts (RPC zwilling_ersatz_optionen nur lesend)",
+     "profil": "einsatzleiter (Panel), Büro (Server 42501)",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:91",
+     "stufen": {
+      "1": "Schichten ohne Besetzung mit Wirkung (Stunden, LN, Fahrt, Bett) melden",
+      "2": "Ersatz gleicher Funktion vorschlagen (Client) und Server-Reihung nach Wirkung zeigen; eingesetzt wird im Wochenplan",
+      "3": "Regler ohne Wirkung: Übernahme bleibt Geste des Wirtsschirms, nicht vom Zwilling ausgeführt",
+      "4": "Regler ohne Wirkung: keine Selbstausführung codiert",
+      "5": "Regler ohne Wirkung: kein Lernen codiert"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:365",
+      "2": "src/modules/zwillingRegler/verhalten/ErsatzNachWirkung.jsx:21",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:91"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.fahrgemeinschaft.neuZusammensetzen",
+     "anschluss_de": "Nach Einsetzen des Ersatzes Fahrgemeinschaft und Bett neu ordnen"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "abwesenheit_ersatz"
+   ]
+  },
+  {
+   "id": "D5.verhalten.arbeitsunfallAnGf",
+   "titel_de": "Arbeitsunfall gemeldet: Geschäftsführung sieht Tag und Baustelle",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Verlaufseintrag arbeitsunfall_gemeldet",
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:387"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:98 (Verlauf gezielt gelesen im GF-Cockpit)",
+    "fehlt_de": "Kein Push/Signal; nur Anzeige im GF-Cockpit."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:101",
+     "schutz": "S.unfall.keineVerletzungsdaten",
+     "geste": "verhalten.unfallAnzeigen",
+     "titel_de": "Unfälle 14 Tage für die GF anzeigen",
+     "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397",
+     "schreibt": "nichts",
+     "profil": "chefin",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:104",
+     "stufen": {
+      "1": "Unfälle der letzten 14 Tage mit Tag und Baustelle anzeigen (keine Verletzungsdaten)",
+      "2": "Regler ohne Wirkung: kein Vorschlag mit Geste; identisch zu Stufe 1",
+      "3": "Regler ohne Wirkung: keine Ausführung codiert",
+      "4": "Regler ohne Wirkung: keine Selbstausführung codiert",
+      "5": "Regler ohne Wirkung: kein Lernen codiert"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:104"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Verbandbuch, Sicherung, QM",
+     "anschluss_de": "Folgeschritte (Verbandbuch, Einsatzprüfung) als Aufgaben anlegen"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "arbeitsunfall"
+   ]
+  },
+  {
+   "id": "D5.koordination.anfrageAlsAufgabe",
+   "titel_de": "Offene Mitarbeiter-Anfrage wird Aufgabe an ihrer Schicht",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Nachricht eines Mitarbeiters ohne Antwort im Thema",
+    "beleg": "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:78"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:103 (anfrageAufgabenBefund im Schirm msgs)",
+    "fehlt_de": "Nur auf dem Mitteilungsschirm; kein Signal bei neuer Nachricht."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:76",
+     "schutz": null,
+     "geste": "koordination.todoSpeichern",
+     "titel_de": "Aufgabe 'Anfrage von … zur Schicht …' anlegen",
+     "beleg": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:118",
+     "schreibt": "Koordination-Aufgabe (koordinationRepository.todoSpeichern, Journal aufgabe_angelegt, clientRequestId)",
+     "profil": "KOORD_ROLLEN mit darfSchreiben koordination",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:114",
+     "stufen": {
+      "1": "Regler ohne Wirkung: die Geste ist fest ein Klick; keine Stufe wird gelesen, der Zwilling zeigt nur den Befund",
+      "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Befund mit Knopf, kein Stufenregler",
+      "3": "Ausführung nach Klick (Rückfrage/Knopf) — der Mensch sagt Ja; festverdrahtet, nicht vom Regler abhängig",
+      "4": "Regler ohne Wirkung: keine Selbstausführung: kein Code liest eine Stufe für diese Geste",
+      "5": "Regler ohne Wirkung: kein Lernen/keine Schwellenanpassung für diese Geste"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:118",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:114"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.fuhrpark.fahrzeugVorschlagUebernehmen",
+   "titel_de": "Schaden/TÜV/Führerschein vor der Fahrt: freies Fahrzeug vorschlagen und zuordnen",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Offener Schaden, TÜV-, Führerschein- oder Versicherungsablauf vor einer geplanten Fahrt in 8 Wochen",
+    "beleg": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:57"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:57 (fuhrparkLage beim Rendern der Fuhrpark-Views)",
+    "fehlt_de": "Kein Cron; Erkennung nur bei geöffnetem Fuhrpark."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:128",
+     "schutz": null,
+     "geste": "fuhrpark.zuordnenPeriode",
+     "titel_de": "Fahrzeugvorschlag übernehmen (Zuordnung für den Zeitraum)",
+     "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+     "schreibt": "Fahrzeugzuordnung (fp.zuordnenPeriode mit akteur, ggf. Grund)",
+     "profil": "Fuhrpark-Profil ohne nurLesen",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26",
+     "stufen": {
+      "1": "Regler ohne Wirkung: die Geste ist fest ein Klick; keine Stufe wird gelesen, der Zwilling zeigt nur den Befund",
+      "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Befund mit Knopf, kein Stufenregler",
+      "3": "Ausführung nach Klick (Rückfrage/Knopf) — der Mensch sagt Ja; festverdrahtet, nicht vom Regler abhängig",
+      "4": "Regler ohne Wirkung: keine Selbstausführung: kein Code liest eine Stufe für diese Geste",
+      "5": "Regler ohne Wirkung: kein Lernen/keine Schwellenanpassung für diese Geste"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "Fahrgemeinschaft neu",
+     "anschluss_de": "Nach Zuordnung Fahrgemeinschaften des Tages neu rechnen"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "fahrzeug_schaden",
+    "fuehrerschein_kontrolle"
+   ]
+  },
+  {
+   "id": "D5.durchfuehrung.gesammeltFeststellen",
+   "titel_de": "Plan gegen Ist: übereinstimmende Schichten gesammelt feststellen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Beendete Schichten mit Präsenz und Ist-Zeit (±15 Min.) übereinstimmend",
+    "beleg": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:55"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:55 (durchfuehrungAbgleich beim Rendern)",
+    "fehlt_de": "Kein Trigger nach Schichtende."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:88",
+     "schutz": null,
+     "geste": "durchfuehrung.alleDurchgefuehrt",
+     "titel_de": "Durchführung gesammelt feststellen",
+     "beleg": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:71",
+     "schreibt": "Durchführung (df.alleDurchgefuehrt, abgeschlossene Monate übersprungen)",
+     "profil": "Profil mit Schreibrecht Durchführung (darf vom Host)",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:60",
+     "stufen": {
+      "1": "Regler ohne Wirkung: die Geste ist fest ein Klick; keine Stufe wird gelesen, der Zwilling zeigt nur den Befund",
+      "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Befund mit Knopf, kein Stufenregler",
+      "3": "Ausführung nach Klick (Rückfrage/Knopf) — der Mensch sagt Ja; festverdrahtet, nicht vom Regler abhängig",
+      "4": "Regler ohne Wirkung: keine Selbstausführung: kein Code liest eine Stufe für diese Geste",
+      "5": "Regler ohne Wirkung: kein Lernen/keine Schwellenanpassung für diese Geste"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:71",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:60"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "D5.zeitbefund.gesammeltFreigeben",
+     "anschluss_de": "Festgestellte Schichten an den Zeitbefund weiterreichen (Lohn — D-LOHN)"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.zeitbefund.gesammeltFreigeben",
+   "titel_de": "Übereinstimmende Ist-Zeiten gesammelt freigeben (Lohnnähe)",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Ist-Zeiten stimmen mit Plan, Präsenz, Check-in und LN überein",
+    "beleg": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:119"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:119 (zeitbefundAbgleich, Sicht durchfuehrung)",
+    "fehlt_de": "Kein Trigger; Lohn-Grenze — D-LOHN."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:149",
+     "schutz": "S.lohn.selbstNie",
+     "geste": "zeitbefund.istFreigeben",
+     "titel_de": "Ist-Zeiten einzeln nacheinander freigeben",
+     "beleg": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133",
+     "schreibt": "Ist-Freigabe der Zeiterfassung (onFreigeben = istFreigeben des Hosts) — Lohn — D-LOHN",
+     "profil": "Profil mit Freigaberecht (darf/refus vom Host)",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:123",
+     "stufen": {
+      "1": "Regler ohne Wirkung: die Geste ist fest ein Klick; keine Stufe wird gelesen, der Zwilling zeigt nur den Befund",
+      "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Befund mit Knopf, kein Stufenregler",
+      "3": "Ausführung nach Klick (Rückfrage/Knopf) — der Mensch sagt Ja; festverdrahtet, nicht vom Regler abhängig",
+      "4": "Regler ohne Wirkung: keine Selbstausführung: kein Code liest eine Stufe für diese Geste",
+      "5": "Regler ohne Wirkung: kein Lernen/keine Schwellenanpassung für diese Geste"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:123"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.verlauf.rueckweg",
+   "titel_de": "Löschung oder Entscheidung im Verlauf rückgängig machen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Verlaufseintrag einer Löschung oder entscheidung_*",
+    "beleg": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:81"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:81 (rueckwegKandidaten beim Rendern des Verlaufs)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:123",
+     "schutz": null,
+     "geste": "verlauf.rueckweg",
+     "titel_de": "Papierkorb wiederherstellen oder Entscheidung/Vertagung zurücknehmen (mit Grund)",
+     "beleg": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:61",
+     "schreibt": "papierkorbWiederherstellen + Verlauf; koordinationRepository.entscheidungZuruecknehmen / entscheidungAufschubZuruecknehmen",
+     "profil": "darfPapierkorbWiederherstellen bzw. Ansicht entscheidungen",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:52",
+     "stufen": {
+      "1": "Regler ohne Wirkung: die Geste ist fest ein Klick; keine Stufe wird gelesen, der Zwilling zeigt nur den Befund",
+      "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Befund mit Knopf, kein Stufenregler",
+      "3": "Ausführung nach Klick (Rückfrage/Knopf) — der Mensch sagt Ja; festverdrahtet, nicht vom Regler abhängig",
+      "4": "Regler ohne Wirkung: keine Selbstausführung: kein Code liest eine Stufe für diese Geste",
+      "5": "Regler ohne Wirkung: kein Lernen/keine Schwellenanpassung für diese Geste"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:73",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:52"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.diagnose.vorhersageFesthalten",
+   "titel_de": "Wochenvorhersage festhalten und später gegen Ist legen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Klick 'Vorhersage festhalten' im Diagnose-Schirm",
+    "beleg": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:53"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Kein Wochen-Cron, der die Vorhersage automatisch festhält."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": null,
+     "schutz": null,
+     "geste": "diagnose.vorhersageFesthalten",
+     "titel_de": "Vorhersage festhalten",
+     "beleg": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32",
+     "schreibt": "state:zwilling-vorhersage (vorhersageRepository.festhalten mit wer/rolle)",
+     "profil": "laut vorhersageRepository (nicht in diesem Lot)",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:34",
+     "stufen": {
+      "1": "Regler ohne Wirkung: die Geste ist fest ein Klick; keine Stufe wird gelesen, der Zwilling zeigt nur den Befund",
+      "2": "Regler ohne Wirkung: identisch zu Stufe 1 — Befund mit Knopf, kein Stufenregler",
+      "3": "Ausführung nach Klick (Rückfrage/Knopf) — der Mensch sagt Ja; festverdrahtet, nicht vom Regler abhängig",
+      "4": "Regler ohne Wirkung: keine Selbstausführung: kein Code liest eine Stufe für diese Geste",
+      "5": "Regler ohne Wirkung: kein Lernen/keine Schwellenanpassung für diese Geste"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:54",
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "frist_cron Sonntag",
+     "anschluss_de": "Wöchentlicher Server-Cron hält die Vorhersage fest (Stufe 4)"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.bestaetigung.erinnerungUndRisiko",
+   "titel_de": "Unbestätigte Schichten: Risiko und richtiger Erinnerungszeitpunkt",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Schicht ohne Zusage vor Beginn (offen/pendeln/geändert), Antwortgewohnheit 8 Wochen",
+    "beleg": "src/modules/zwillingRegler/verhalten/erinnerungZeitpunkt.js:27"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js:114 und erinnerungZeitpunkt.js:27 (beim Rendern Bestätigung/WhatsApp)",
+    "fehlt_de": "Kein Cron, der zum berechneten Zeitpunkt erinnert; Versand bleibt Knopf des WhatsApp-Schirms."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:40",
+     "schutz": null,
+     "geste": "bestaetigung.erinnerungsPlan",
+     "titel_de": "Wann erinnern? und 'Vor Montag melden' anzeigen",
+     "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
+     "schreibt": "nichts",
+     "profil": "Bestätigung/WhatsApp-Schirm (Host)",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:29",
+     "stufen": {
+      "1": "Erinnerungszeitpunkt je Person und Risiko anzeigen, nichts senden",
+      "2": "Regler ohne Wirkung: kein Vorschlag mit Geste; identisch zu Stufe 1",
+      "3": "Regler ohne Wirkung: keine Ausführung codiert",
+      "4": "Regler ohne Wirkung: keine Selbstausführung codiert",
+      "5": "Regler ohne Wirkung: kein Lernen codiert"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:29"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [
+    {
+     "nach": "WhatsApp-Erinnerung",
+     "anschluss_de": "Zum berechneten Zeitpunkt Erinnerung vorschlagen (Stufe 2) bzw. senden (Stufe 4); Unbestätigte erinnern ist laut bandHandeln.js:74 nicht umkehrbar"
+    }
+   ],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "wochenplan_bestaetigung"
+   ]
+  },
+  {
+   "id": "D5.fahrgemeinschaft.neuZusammensetzen",
+   "titel_de": "Absage oder Planänderung: Fahrgemeinschaft neu zusammensetzen",
+   "ereignis": {
+    "art": "db_schreiben",
+    "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
+    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:35"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25 (beim Rendern Fahrgemeinschaft)",
+    "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": null,
+     "schutz": null,
+     "geste": "fahrgemeinschaft.befund",
+     "titel_de": "Gruppe neu, zu informierende Mitfahrer, bester km-Vorschlag",
+     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:49",
+     "schreibt": "nichts",
+     "profil": "Fahrgemeinschaft-Schirm (Host)",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx:12",
+     "stufen": {
+      "1": "Gruppen nennen, die neu gebildet werden müssen, und wen das betrifft",
+      "2": "Vorschlag gleicher Tag/Baustelle mit km-Ersparnis an die Spitze; Aktion öffnet nur die Vorschläge",
+      "3": "Regler ohne Wirkung: Übernahme bleibt Geste des Wirtsschirms, nicht vom Zwilling ausgeführt",
+      "4": "Regler ohne Wirkung: keine Selbstausführung codiert",
+      "5": "Regler ohne Wirkung: kein Lernen codiert"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:49",
+      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:59",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx:12"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "fahrgemeinschaft_ausfall"
+   ]
+  },
+  {
+   "id": "D5.antraege.tauschPruefen",
+   "titel_de": "Tausch- und Vorschussantrag vor der Entscheidung prüfen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Antrag Tausch oder Vorschuss wartet auf Entscheidung",
+    "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:172"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:170 (antrBefund im Schirm antr)",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": null,
+     "schutz": "S.vorschuss.keinBetrag",
+     "geste": "antraege.antrBefund",
+     "titel_de": "Qualifikation, Einweisung, Wirkung des Tauschs; Vorschuss nur Weg zum Profil",
+     "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:170",
+     "schreibt": "nichts",
+     "profil": "Profil des Antragsschirms (antraegeFuer)",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/appZwilling.js:227",
+     "stufen": {
+      "1": "Hindernisse vor der Entscheidung anzeigen; Vorschuss nur entscheidendes Profil, nie Betrag",
+      "2": "Regler ohne Wirkung: kein Vorschlag mit Geste; identisch zu Stufe 1",
+      "3": "Regler ohne Wirkung: keine Ausführung codiert",
+      "4": "Regler ohne Wirkung: keine Selbstausführung codiert",
+      "5": "Regler ohne Wirkung: kein Lernen codiert"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/verhalten/appZwilling.js:170",
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:227"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": [
+    "schicht_tausch",
+    "vorschuss"
+   ]
+  },
+  {
+   "id": "D5.tagesbericht.vorbelegen",
+   "titel_de": "Tagesbericht mit dem Gemessenen des Tages vorbelegen",
+   "ereignis": {
+    "art": "app_eingabe",
+    "text_de": "Formular 'Bericht an die Leitung' Periode Tag geöffnet",
+    "beleg": "src/modules/zwillingRegler/verhalten/TagesberichtZwilling.jsx:47"
+   },
+   "erkennung": {
+    "heute": "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:235",
+    "fehlt_de": null
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": null,
+     "schutz": null,
+     "geste": "tagesbericht.uebernehmen",
+     "titel_de": "Text 'Aus dem Tag' ins Feld übernehmen",
+     "beleg": "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:256",
+     "schreibt": "nur Formularfeld (patch), nichts gesendet",
+     "profil": "Profil der TodoEcke; Check-in nur mit schreiben.plan",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/TagesberichtZwilling.jsx:38",
+     "stufen": {
+      "1": "Fakten des Tages zeigen",
+      "2": "Berichtstext vorschlagen; Übernahme in das Feld per Klick",
+      "3": "Regler ohne Wirkung: Übernahme bleibt Geste des Wirtsschirms, nicht vom Zwilling ausgeführt",
+      "4": "Regler ohne Wirkung: keine Selbstausführung codiert",
+      "5": "Regler ohne Wirkung: kein Lernen codiert"
+     },
+     "ausfuehrung": {
+      "1": "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:239",
+      "2": "src/modules/zwillingRegler/verhalten/TagesberichtZwilling.jsx:41",
+      "3": null,
+      "4": null,
+      "5": null
+     },
+     "regler": {
+      "wo": "keiner",
+      "ebene": "keine",
+      "beleg": "src/modules/zwillingRegler/verhalten/TagesberichtZwilling.jsx:47"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "keine",
+    "beleg": null
+   },
+   "katalog_alt": []
+  },
+  {
+   "id": "D5.regler.stufe5Schwellen",
+   "titel_de": "Stufe 5: Zwilling passt eigene Schwellen innerhalb der Grenzen an",
+   "ereignis": {
+    "art": "frist_cron",
+    "text_de": "Gemessene Fälle (Median 4 Wochen) einer Schwellenzeile (relance aufgabe_eskalation/nachtrag, vorwarnung nachweis)",
+    "beleg": "src/modules/zwillingRegler/stufe5/stand.js:76"
+   },
+   "erkennung": {
+    "heute": null,
+    "fehlt_de": "Die Anpassung selbst geschieht serverseitig (nicht in diesem Lot); hier nur Grenzen setzen/zurücknehmen."
+   },
+   "signal": {
+    "name": null,
+    "beleg": null
+   },
+   "schritte": [
+    {
+     "nr": 1,
+     "auch": [],
+     "schirm": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:82",
+     "schutz": "S.stufe5.grenzen",
+     "geste": "regler.stufe5Grenzen",
+     "titel_de": "Grenzen Minimum/Maximum setzen (Stufe 5 aktivieren) oder Anpassung zurücknehmen",
+     "beleg": "src/modules/zwillingRegler/stufe5/stand.js:52",
+     "schreibt": "RPC zwilling_stufe5_setzen / zwilling_stufe5_rueckgaengig + Client-Journal",
+     "profil": "Geschäftsführung (darf_setzen), Leitung (darf_zurueck)",
+     "rechtZeile": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:60",
+     "stufen": {
+      "1": "Regler ohne Wirkung: Stufe 5 nur für Zeilen mit Schwelle, Stufen 1–3 hier ohne Wirkung",
+      "2": "Regler ohne Wirkung: wie 1",
+      "3": "Regler ohne Wirkung: wie 1",
+      "4": "Voraussetzung: Zeile auf Stufe 4 mit verlauf.erlaubt ≥4, dann Grenzen wählbar",
+      "5": "Grenzen aktiv: Server passt Schwelle höchstens einmal täglich innerhalb Min/Max an; Rückgängig möglich"
+     },
+     "ausfuehrung": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "src/modules/zwillingRegler/stufe5/useStufe5.js:26",
+      "5": "src/modules/zwillingRegler/stufe5/stand.js:52"
+     },
+     "regler": {
+      "wo": "Regler",
+      "ebene": "schritt",
+      "beleg": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:67"
+     }
+    }
+   ],
+   "endSignal": {
+    "name": null,
+    "beleg": null
+   },
+   "weiter": [],
+   "weiter_soll": [],
+   "verkettung_stufe": {
+    "art": "eigen",
+    "beleg": "src/modules/zwillingRegler/stufe5/useStufe5.js:26"
+   },
+   "katalog_alt": []
+  }
+ ],
+ "regler_ohne_wirkung": [
+  {
+   "id": "R.selbststaendigkeit.verhalten",
+   "art": "nie_gelesen",
+   "regler": "zwilling_selbststaendigkeit_setzen (global und je Bereich, SelbstWahl)",
+   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:69",
+   "anschluss_de": "Kein Verhalten dieses Lots (ZwillingBefund-Aktionen, 40+ Panels) liest die Stufe; die Aktion des Befunds müsste die Bereichsstufe lesen (z. B. Stufe 1 = Knopf ausblenden, 4 = selbst ausführen)."
+  },
+  {
+   "id": "R.band.stufe4und5",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Katalogzeile-Stufe der Bandaktion (hand.band[regel].stufe)",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
+   "anschluss_de": "Stufen 3, 4 und 5 führen identisch aus; Stufe 3 sollte auf ein Ja warten, 4 mit Widerspruchsfrist ausführen, 5 Schwellen lernen."
+  },
+  {
+   "id": "R.band.stufe1und2",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Katalogzeile-Stufe der Bandaktion",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:134",
+   "anschluss_de": "Stufe 1 und 2 ergeben beide grund 'stufe'; Stufe 2 sollte den Vorschlag mit Ja-Knopf zeigen, Stufe 1 nur informieren."
+  },
+  {
+   "id": "R.premium.naechsteStufe5",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Stufe 5 in der Premium-Selbstständigkeit (naechsteStufe)",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/modell.js:203",
+   "anschluss_de": "Anzeige sagt 'Stufe 5 kommt später', obwohl stufe5 (zwilling_stufe5_setzen) existiert; an stufe5Frei koppeln."
+  },
+  {
+   "id": "R.verhalten.befundAktion",
+   "art": "nie_gelesen",
+   "regler": "Autonomie-Stufe allgemein (STUFEN 1–5)",
+   "beleg": "src/modules/zwillingRegler/verhalten/ZwillingBefund.jsx:84",
+   "anschluss_de": "Gemeinsame Aktion aller Befunde ruft a.los() nur auf Klick; kein Stufenparameter — Befund-Aktion sollte die Stufe der Katalogzeile übernehmen."
+  },
+  {
+   "id": "R.selbst.stufe5Knopf",
+   "art": "gelesen_ohne_wirkung",
+   "regler": "Globale Stufe 5 in SelbstWahl",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:50",
+   "anschluss_de": "Stufe 5 global wählbar sobald stufe5An, wirkt aber nur auf Zeilen mit Schwelle und Grenzen (stufe5Frei); dem Nutzer sagen oder je Zeile verlangen."
+  }
+ ],
+ "schutz": [
+  {
+   "id": "S.band.nieLohnAbwesenheit",
+   "art": "garde_2",
+   "deckel": 2,
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:81",
+   "text_de": "Bandaktion läuft nie allein bei Lohn-, Abwesenheits-, Urlaubs-, Krank-, Gesundheits-, Unfall-Views/Regeln oder schutz 'lohn' (bleibt Klick).",
+   "als_regler_de": "Schutzstufe je Bereich als Regler mit Obergrenze (Standard heute: max. Stufe 2 = Klick); nicht über 2 einstellbar für Lohn."
+  },
+  {
+   "id": "S.datencenter.auLohn",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:131",
+   "text_de": "Dokumente der Kategorien au und lohn erscheinen nie im Datencenter-Panel.",
+   "als_regler_de": "Fest (Deckel 0) — kein Regler."
+  },
+  {
+   "id": "S.datencenter.medizinisch",
+   "art": "gesundheit_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:171",
+   "text_de": "Medizinische Dokumenttypen werden keiner Anfrage zugeordnet.",
+   "als_regler_de": "Fest (Deckel 0)."
+  },
+  {
+   "id": "S.glocke.kritisch",
+   "art": "garde_empfaenger",
+   "deckel": null,
+   "beleg": "src/modules/zwillingRegler/ueberall.js:87",
+   "text_de": "Kritische Glocke verliert beim Umleiten nie einen Empfänger (nur ergänzen).",
+   "als_regler_de": "Rückbau-Regler (zwilling:alt_rueckbau_1213) gilt nicht für kritisch — als feste Ausnahme lassen."
+  },
+  {
+   "id": "S.geld.ohneLohn",
+   "art": "lohn_0",
+   "deckel": 0,
+   "beleg": "src/modules/zwillingRegler/verhalten/geldZwilling.js:19",
+   "text_de": "Kostenpositionen der Kategorie lohn/gehalt/paie werden aus allen Geld-Befunden entfernt.",
+   "als_regler_de": "Fest (Deckel 0)."
+  },
+  {
+   "id": "S.vorschuss.keinBetrag",
+   "art": "lohn_1",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:232",
+   "text_de": "Vorschuss: nur das entscheidende Profil, nie Betrag oder Rechnung.",
+   "als_regler_de": "Fest Stufe 1 (Information)."
+  },
+  {
+   "id": "S.selbst.lohnStufe1",
+   "art": "lohn_1",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:136",
+   "text_de": "Selbstständigkeit: Lohn immer Stufe 1 (im Client nur als Text, kein Bereich lohn wählbar).",
+   "als_regler_de": "Als gesperrte Zeile 'Lohn — Stufe 1' im Regler zeigen; Server muss erzwingen (hier nicht belegt)."
+  },
+  {
+   "id": "S.stufe5.grenzen",
+   "art": "grenze",
+   "deckel": null,
+   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:83",
+   "text_de": "Stufe-5-Grenzen ganzzahlig, Minimum ≥1, Maximum ≤90 Tage bzw. 720 Stunden; Hinweis 'nie Lohn oder Geld' nur Text (Stufe5Zeile.jsx:108).",
+   "als_regler_de": "Kappen als einstellbare Obergrenzen; Lohn/Geld-Ausschluss serverseitig prüfen."
+  },
+  {
+   "id": "S.ln.nurErsteAnforderung",
+   "art": "garde_nicht_umkehrbar",
+   "deckel": 2,
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:108",
+   "text_de": "LN-Mahnung (zweite Anforderung) läuft nie allein, weil der Mahnungszähler nicht zurückgeht.",
+   "als_regler_de": "Mahnung als Vorschlag (Stufe 2) mit eigenem Regler, Standard heute = nie allein."
+  },
+  {
+   "id": "S.kraftstoff.nachfassen",
+   "art": "lohn_klick",
+   "deckel": 2,
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:75",
+   "text_de": "Kraftstoff nachfassen / Beleg erinnern bleibt Klick, weil es zu Lohnverrechnung führt.",
+   "als_regler_de": "Fest Klick (Lohn — D-LOHN)."
+  },
+  {
+   "id": "S.lohn.selbstNie",
+   "art": "lohn_klick",
+   "deckel": 3,
+   "beleg": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:126",
+   "text_de": "Freigabe von Ist-Zeiten nur nach Rückfrage durch Menschen mit Freigaberecht.",
+   "als_regler_de": "Fest Stufe 3 (Klick), Lohn — D-LOHN."
+  },
+  {
+   "id": "S.unfall.keineVerletzungsdaten",
+   "art": "gesundheit_0",
+   "deckel": 1,
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:390",
+   "text_de": "Aus dem Unfall-Eintrag wird nur die Baustelle gelesen, keine Person, keine Verletzung.",
+   "als_regler_de": "Fest."
+  }
+ ],
+ "lohn_einstiege": [
+  {
+   "beleg": "src/modules/zwillingRegler/stundenKette.js:22",
+   "text_de": "Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/AppZwilling.jsx:12",
+   "text_de": "Import weekIndexForDate aus src/lib/woche.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkGeldZwilling.jsx:9",
+   "text_de": "Import allEinsaetze aus src/lib/woche.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/GeldZwilling.jsx:9",
+   "text_de": "Import allEinsaetze aus src/lib/woche.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/PersonalZwilling.jsx:12",
+   "text_de": "Import weekEinsaetze aus src/lib/woche.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/UnterkunftZwilling.jsx:7",
+   "text_de": "Import weekEinsaetze aus src/lib/woche.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:19",
+   "text_de": "Import zusatzZusammenfassen/weekEinsaetze aus src/lib/woche.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:24",
+   "text_de": "Import weekEinsaetze/NICHT_DURCHGEFUEHRT aus src/lib/woche.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/aushangVorSchicht.js:17",
+   "text_de": "Import nextShifts aus src/lib/woche.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/dispoNachStunden.js:17",
+   "text_de": "Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/AushangVorSchicht.jsx:14",
+   "text_de": "Import isSakraFn aus src/lib/lohn.js",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:151",
+   "text_de": "istMinuten liest r.abrechnung.minuten (Abrechnung des Lohn-Managers) für den Tagesbericht",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:103",
+   "text_de": "Liest state:monatsabschluss (auf Status reduziert) für die Kette der Stunde",
+   "marke": "Lohn — D-LOHN"
+  },
+  {
+   "beleg": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133",
+   "text_de": "Gesammelte Ist-Zeit-Freigabe über onFreigeben (istFreigeben der Zeiterfassung)",
+   "marke": "Lohn — D-LOHN"
+  }
+ ],
+ "katalog_alt": [
+  {
+   "id": "ln_anforderung",
+   "urteil": "ersetzt",
+   "durch": "D5.ln.lnAnfordern",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105"
+  },
+  {
+   "id": "abwesenheit_ersatz",
+   "urteil": "ersetzt",
+   "durch": "D5.verhalten.abwesenheitErsatz",
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:313"
+  },
+  {
+   "id": "arbeitsunfall",
+   "urteil": "veraltet",
+   "durch": "D5.verhalten.arbeitsunfallAnGf",
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397"
+  },
+  {
+   "id": "fahrzeug_schaden",
+   "urteil": "ersetzt",
+   "durch": "D5.fuhrpark.fahrzeugVorschlagUebernehmen",
+   "beleg": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:36"
+  },
+  {
+   "id": "fuehrerschein_kontrolle",
+   "urteil": "ersetzt",
+   "durch": "D5.fuhrpark.fahrzeugVorschlagUebernehmen",
+   "beleg": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:88"
+  },
+  {
+   "id": "wochenplan_bestaetigung",
+   "urteil": "veraltet",
+   "durch": "D5.bestaetigung.erinnerungUndRisiko",
+   "beleg": "src/modules/zwillingRegler/verhalten/bestaetigungRisiko.js:114"
+  },
+  {
+   "id": "fahrgemeinschaft_ausfall",
+   "urteil": "ersetzt",
+   "durch": "D5.fahrgemeinschaft.neuZusammensetzen",
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:25"
+  },
+  {
+   "id": "schicht_tausch",
+   "urteil": "veraltet",
+   "durch": "D5.antraege.tauschPruefen",
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:170"
+  },
+  {
+   "id": "vorschuss",
+   "urteil": "veraltet",
+   "durch": "D5.antraege.tauschPruefen",
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:226"
+  }
+ ],
+ "schreibgesten": [
+  {
+   "id": "ln.unterschriftAnfordern",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:47",
+   "schreibt": "notifications (Glocken) + Verlauf zwilling_band_gehandelt",
+   "profil": "LnPostfach mit Recht Korrektur anfordern",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:46"
+  },
+  {
+   "id": "ln.unterschriftZurueck",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:71",
+   "schreibt": "notificationsRepository.zurueckziehenAlle + Verlauf zwilling_band_rueckgaengig",
+   "profil": "wie Auslöser",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:160"
+  },
+  {
+   "id": "ln.lnAnfordern",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:109",
+   "schreibt": "lnAnfrageRepository.anfordern (über mgmt.lnAnfordern)",
+   "profil": "LN-Management",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:104"
+  },
+  {
+   "id": "ln.lnAnfordernZurueck",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:119",
+   "schreibt": "lnAnfrageRepository.erledigen",
+   "profil": "wie Auslöser",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:117"
+  },
+  {
+   "id": "zwilling.bandVerlauf",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157",
+   "schreibt": "Verlauf zwilling_band_gehandelt (akteur Zwilling)",
+   "profil": "system/Zwilling im Namen des Nutzers",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandeln.js:147"
+  },
+  {
+   "id": "datencenter.anfrageErledigen",
+   "beleg": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:58",
+   "schreibt": "Dokument-Stand bearbeitet + Glocke zurückziehen",
+   "profil": "dateien",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:51"
+  },
+  {
+   "id": "koordination.todoSpeichern",
+   "beleg": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:118",
+   "schreibt": "Koordination-Aufgabe",
+   "profil": "KOORD_ROLLEN + koordination",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:114"
+  },
+  {
+   "id": "fuhrpark.zuordnenPeriode",
+   "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+   "schreibt": "Fahrzeugzuordnung",
+   "profil": "Fuhrpark ohne nurLesen",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:26"
+  },
+  {
+   "id": "durchfuehrung.alleDurchgefuehrt",
+   "beleg": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:71",
+   "schreibt": "Durchführung",
+   "profil": "Durchführung schreiben",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:60"
+  },
+  {
+   "id": "zeitbefund.istFreigeben",
+   "beleg": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133",
+   "schreibt": "Ist-Freigabe (Lohn — D-LOHN)",
+   "profil": "Freigaberecht",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:123"
+  },
+  {
+   "id": "papierkorb.wiederherstellen",
+   "beleg": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:38",
+   "schreibt": "Papierkorb-Wiederherstellung + Verlauf",
+   "profil": "darfPapierkorbWiederherstellen",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:57"
+  },
+  {
+   "id": "koordination.entscheidungZuruecknehmen",
+   "beleg": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:46",
+   "schreibt": "Entscheidung/Vertagung zurückgenommen mit Grund",
+   "profil": "Ansicht entscheidungen",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:56"
+  },
+  {
+   "id": "diagnose.vorhersageFesthalten",
+   "beleg": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:34",
+   "schreibt": "state:zwilling-vorhersage",
+   "profil": "laut vorhersageRepository",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:34"
+  },
+  {
+   "id": "ln.anmahnen",
+   "beleg": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18",
+   "schreibt": "LN-Mahnung (mgmt.anmahnen des Hosts)",
+   "profil": "LN-Management (darf vom Host)",
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18"
+  },
+  {
+   "id": "regler.selbststaendigkeitSetzen",
+   "beleg": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108",
+   "schreibt": "RPC zwilling_selbststaendigkeit_setzen (global/bereich)",
+   "profil": "Geschäftsführung (d.darf)",
+   "rechtZeile": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:98"
+  },
+  {
+   "id": "regler.stufe5Setzen",
+   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:52",
+   "schreibt": "RPC zwilling_stufe5_setzen + Journal",
+   "profil": "Geschäftsführung (darf_setzen)",
+   "rechtZeile": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:60"
+  },
+  {
+   "id": "regler.stufe5Rueckgaengig",
+   "beleg": "src/modules/zwillingRegler/stufe5/stand.js:57",
+   "schreibt": "RPC zwilling_stufe5_rueckgaengig + Journal",
+   "profil": "Leitung (darf_zurueck)",
+   "rechtZeile": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:61"
+  },
+  {
+   "id": "regler.sollSetzen",
+   "beleg": "src/modules/zwillingRegler/stundenKetteLaden.js:35",
+   "schreibt": "RPC zwilling_soll_setzen + Journal zwilling_soll",
+   "profil": "Geschäftsführung/Administrator (42501)",
+   "rechtZeile": "src/modules/zwillingRegler/stundenKetteLaden.js:14"
+  },
+  {
+   "id": "regler.traegerSetzen",
+   "beleg": "src/modules/zwillingRegler/traeger.js:32",
+   "schreibt": "RPC zwilling_profil_traeger_setzen + Journal",
+   "profil": "Inhaberin (darf_regeln)",
+   "rechtZeile": "src/modules/zwillingRegler/traeger.js:25"
+  },
+  {
+   "id": "regler.fristUebernehmen",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67",
+   "schreibt": "P.speichern + P.annehmen (Fristen der Ablaufschritte)",
+   "profil": "Leitung (darf_regeln)",
+   "rechtZeile": "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx:68"
+  },
+  {
+   "id": "glocke.katalogUmleiten",
+   "beleg": "src/modules/zwillingRegler/ueberall.js:169",
+   "schreibt": "notifications mit umgeleiteten Adressen (konto:/dispo:)",
+   "profil": "Absender der Glocke",
+   "rechtZeile": "src/modules/zwillingRegler/ueberall.js:150"
+  }
+ ],
+ "zweifel": [
+  "Stufe 3 heißt laut STUFEN 'Nach Ja ausführen', bandHandeln.js:134 führt ab Stufe 3 ohne Ja aus (das Ja ist die Regler-Einstellung der GF); Konflikt mit der Stufendefinition.",
+  "bandHandelnPruefen verlangt uebung===false (bandHandeln.js:122); wer das übergibt (ZwillingModulBand) liegt nicht in diesem Lot — ob die Bandaktion in Produktion je läuft, ist hier nicht belegt.",
+  "Profil der Bandaktionen hängt am Resolver bandKontext, der im LN-Schirm gesetzt wird (nicht in diesem Lot gelesen).",
+  "Lohn immer Stufe 1 (SelbstWahl.jsx:136) und 'nie bei Lohn oder Geld' (Stufe5Zeile.jsx:108) sind im Client nur Text; Server-Erzwingung nicht in diesem Lot.",
+  "katalog_alt-Urteile 'ersetzt' gelten nur für die vom Zwilling getragenen Schritte: ln_anforderung (nur Schritt 1), abwesenheit_ersatz (ohne Schritt personal_lohn), fahrzeug_schaden (nur Fahrzeugtausch, ohne Kosten/Buchhaltung).",
+  "Viele Abläufe dieses Lots haben kein Ereignis-Signal: Erkennung geschieht nur beim Rendern eines Schirms (ZwillingBefund), ohne Server-Trigger oder Cron.",
+  "AutonomiePremium.jsx, SzenarienPremium.jsx, KettenZielBand.jsx und register.js werden importiert, liegen aber nicht in diesem Lot.",
+  "Datei-Registry selbstSchalterRegistrieren lädt per import.meta.glob alle */autopilot*/selbst.js (SelbstWahl.jsx:13) — welche Fenster-Schalter existieren, ist hier nicht belegt."
+ ]
+}

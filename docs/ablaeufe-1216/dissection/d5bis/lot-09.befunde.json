@@ -1,0 +1,356 @@
+{
+  "lot": 9,
+  "ablaeufe": [
+    {
+      "id": "D5.zustand.ausfallSchichtOffen",
+      "titel_de": "Genehmigte Abwesenheit trifft bestätigte Schicht → Ausfall-Fakt an die Einsatzleitung",
+      "ereignis": { "art": "db_schreiben", "text_de": "Eine genehmigte Abwesenheit liegt auf einer bestätigten Schicht; die Abstimmung abwesenheitAbgleichen liefert faelle.", "beleg": "src/modules/zwillingZustand/ausfall.js:56" },
+      "erkennung": { "heute": "repo.abwesenheitAbgleichen, umhüllt von ausfallBrueckeSetzen — läuft nur beim Öffnen des Wochenplans im Browser src/modules/zwillingZustand/ausfall.js:55", "fehlt_de": "Serverseitige Erkennung (Trigger auf genehmigte Abwesenheit oder Cron); heute meldet nur ein geöffneter Wochenplan." },
+      "signal": { "name": "zwilling_ausfall_melden", "beleg": "src/modules/zwillingZustand/laden.js:67" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "zustand.ausfallMelden", "titel_de": "Ausfall (gehashte Schicht, Tag, handelt einsatzleiter) in die Warteschlange melden",
+          "beleg": "src/modules/zwillingZustand/ausfall.js:44", "schreibt": "RPC zwilling_ausfall_melden", "profil": "einsatzleiter", "auch": ["chefin"],
+          "rechtZeile": "src/modules/zwillingZustand/ausfall.js:30", "schirm": null,
+          "stufen": { "1": "Meldet den Ausfall-Fakt an Einsatzleitung (und GF laut Kopf) ohne Motiv.", "2": "Regler ohne Wirkung: kein Ersatzvorschlag in diesem Code.", "3": "Regler ohne Wirkung: keine Ausführung nach Ja.", "4": "Regler ohne Wirkung: keine Neubesetzung in Grenzen.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/ausfall.js:60", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/ausfall.js:58" },
+          "schutz": "abwesenheit_ohne_motiv"
+        }
+      ],
+      "endSignal": { "name": "Fakt geschlossen durch Server bei Datumswechsel (laut Kommentar)", "beleg": null },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "Ersatz nach Wirkung (ersatzNachWirkung / abwesenheit_ersatz)", "anschluss_de": "Nach dem Ausfall-Fakt die drei Ersatzvorschläge des Servers als Schritt 2 anhängen; Stufe 3/4 besetzt nach Ja bzw. selbst." }],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": ["abwesenheit_ersatz"]
+    },
+    {
+      "id": "D5.zustand.planAenderung",
+      "titel_de": "Plan gesendet → Ereignis Planänderung",
+      "ereignis": { "art": "app_eingabe", "text_de": "Erfolgreiches Senden des Wochenplans (PlanSendenKnopf).", "beleg": "src/modules/zwillingZustand/planAenderung.js:87" },
+      "erkennung": { "heute": "planGesendetMelden nach dem Senden src/modules/zwillingZustand/planAenderung.js:87", "fehlt_de": null },
+      "signal": { "name": "zwilling_ereignis_melden (art planaenderung)", "beleg": "src/modules/zwillingZustand/laden.js:56" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "zustand.planAenderungMelden", "titel_de": "Ereignis planaenderung (gehashte Woche + Empfänger, Frist Montag) melden",
+          "beleg": "src/modules/zwillingZustand/planAenderung.js:89", "schreibt": "RPC zwilling_ereignis_melden", "profil": "einsatzleiter", "auch": [],
+          "rechtZeile": "src/modules/zwillingZustand/laden.js:54", "schirm": null,
+          "stufen": { "1": "Meldet die Planänderung an alle Profile des Ereignisses.", "2": "Regler ohne Wirkung: kein Folgevorschlag.", "3": "Regler ohne Wirkung: keine Ausführung.", "4": "Regler ohne Wirkung: keine Ausführung.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/planAenderung.js:90", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/planAenderung.js:87" },
+          "schutz": null
+        },
+        {
+          "nr": 2, "geste": "q5t7.planLvMelden", "titel_de": "Geplante Stunden gegen LV-Rest an den Projektmanager (Schalter zwilling:q5_t7_1213)",
+          "beleg": "src/modules/zwillingZustand/planAenderung.js:88", "schreibt": "unbekannt (planLv.js nicht im Lot)", "profil": "projektmanager", "auch": [],
+          "rechtZeile": "src/modules/zwillingZustand/planAenderung.js:76", "schirm": null,
+          "stufen": { "1": "Meldung Plan-Stunden ↔ LV-Rest.", "2": "Regler ohne Wirkung: kein Nachtragsvorschlag hier.", "3": "Regler ohne Wirkung: keine Ausführung.", "4": "Regler ohne Wirkung: keine Ausführung.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/planAenderung.js:88", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/planAenderung.js:76" },
+          "schutz": null
+        }
+      ],
+      "endSignal": { "name": "keins", "beleg": null },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "Unterkunft, Material, Fahrgemeinschaft, Fuhrpark, Projektmanager (Kapitel 13)", "anschluss_de": "Server-Ablauf für planaenderung anlegen; laut n3Emittenten hat Planänderung kein Ablauf." }],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.zustand.neuerAuftrag",
+      "titel_de": "Projekt angelegt → Ereignis neuer_auftrag",
+      "ereignis": { "art": "app_eingabe", "text_de": "Ein Projekt wird angelegt (projekte/repository.js anlegen).", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:136" },
+      "erkennung": { "heute": "projektEreignis + n3Emittieren beim Anlegen src/modules/zwillingZustand/n3Emittenten1213.js:176", "fehlt_de": null },
+      "signal": { "name": "zwilling_ereignis_melden (art neuer_auftrag)", "beleg": "src/modules/zwillingZustand/laden.js:56" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "zustand.ereignisMelden", "titel_de": "neuer_auftrag mit gehashter Projekt-Referenz melden (Schalter n3:q2_reste_1213)",
+          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:138", "schreibt": "RPC zwilling_ereignis_melden", "profil": "projektmanager", "auch": ["chefin"],
+          "rechtZeile": "src/modules/zwillingZustand/laden.js:53", "schirm": null,
+          "stufen": { "1": "Startet das Server-Ablauf neuer_auftrag (Migration 20261213661000 laut Kopf).", "2": "Regler ohne Wirkung: im Client keine Stufe gelesen.", "3": "Regler ohne Wirkung: im Client keine Stufe gelesen.", "4": "Regler ohne Wirkung: im Client keine Stufe gelesen.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:181", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:122" },
+          "schutz": null
+        }
+      ],
+      "endSignal": { "name": "unbekannt (Server-Ablauf nicht im Lot)", "beleg": null },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "D5.zustand.baustellenende", "anschluss_de": "Projektende führt in Baustellenende." }],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": ["neue_baustelle"]
+    },
+    {
+      "id": "D5.zustand.baustellenende",
+      "titel_de": "Baustelle archiviert → Ereignis baustellenende",
+      "ereignis": { "art": "app_eingabe", "text_de": "Geste Archivieren im BaustellenAdressenPanel.", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:142" },
+      "erkennung": { "heute": "baustelleEreignis + n3Emittieren src/modules/zwillingZustand/n3Emittenten1213.js:176", "fehlt_de": "Erkennung des Baustellenendes aus dem Plan (letzte Schicht vorbei) statt nur durch Archivieren." },
+      "signal": { "name": "zwilling_ereignis_melden (art baustellenende)", "beleg": "src/modules/zwillingZustand/laden.js:56" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "zustand.ereignisMelden", "titel_de": "baustellenende mit gehashtem Baustellennamen melden",
+          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:145", "schreibt": "RPC zwilling_ereignis_melden", "profil": "einsatzleiter", "auch": ["material", "unterkunft", "fuhrpark"],
+          "rechtZeile": "src/modules/zwillingZustand/laden.js:53", "schirm": null,
+          "stufen": { "1": "Startet das Server-Ablauf baustellenende.", "2": "Regler ohne Wirkung: Material-Rückgaben werden nur angezeigt (materialZwilling), nicht ausgelöst.", "3": "Regler ohne Wirkung: keine Ausführung.", "4": "Regler ohne Wirkung: keine Ausführung.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:181", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:122" },
+          "schutz": null
+        }
+      ],
+      "endSignal": { "name": "unbekannt (Server-Ablauf nicht im Lot)", "beleg": null },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "Material-Rückgabe, Unterkunft-Auszug", "anschluss_de": "Überfällige Rückgaben (materialZwilling.js:77) und Buchung beenden (unterkunftZwilling.js:162) als Schritte anhängen." }],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": ["baustellenende"]
+    },
+    {
+      "id": "D5.zustand.aufnahme",
+      "titel_de": "Mitarbeiter-Akte angelegt → Ereignis aufnahme",
+      "ereignis": { "art": "app_eingabe", "text_de": "Eine Mitarbeiter-Akte wird angelegt (neuerMitarbeiterMitSpur).", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:149" },
+      "erkennung": { "heute": "ficheEreignis + n3Emittieren src/modules/zwillingZustand/n3Emittenten1213.js:176", "fehlt_de": null },
+      "signal": { "name": "zwilling_ereignis_melden (art aufnahme)", "beleg": "src/modules/zwillingZustand/laden.js:56" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "zustand.ereignisMelden", "titel_de": "aufnahme mit gehashter Person melden",
+          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:151", "schreibt": "RPC zwilling_ereignis_melden", "profil": "verwaltung", "auch": [],
+          "rechtZeile": "src/modules/zwillingZustand/laden.js:53", "schirm": null,
+          "stufen": { "1": "Startet das Server-Ablauf aufnahme; offene Onboarding-Schritte zeigt stammBefund.", "2": "Regler ohne Wirkung: keine Vorschläge im Client.", "3": "Regler ohne Wirkung: Einladung (admin-accounts invite) bleibt Handgeste.", "4": "Regler ohne Wirkung: keine Ausführung.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:181", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:122" },
+          "schutz": null
+        }
+      ],
+      "endSignal": { "name": "unbekannt (Server-Ablauf nicht im Lot)", "beleg": null },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "admin-accounts invite", "anschluss_de": "Einladung als Schritt mit Stufe 3 (nach Ja) anbinden." }],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": ["neueinstellung"]
+    },
+    {
+      "id": "D5.zustand.nachweisAblauf",
+      "titel_de": "Nachweis läuft ab → Ereignis nachweis_ablauf",
+      "ereignis": { "art": "frist_cron", "text_de": "Gültig-bis eines Nachweises einer Person (frist = gueltigBis).", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:166" },
+      "erkennung": { "heute": "useNachweisEreignisse beim Rendern der Nachweis-Vorschau (VerwaltungBereich) src/modules/zwillingZustand/n3Emittenten1213.js:186", "fehlt_de": "Täglicher Server-Cron über Ablaufdaten; heute nur wenn jemand die Vorschau öffnet." },
+      "signal": { "name": "zwilling_ereignis_melden (art nachweis_ablauf)", "beleg": "src/modules/zwillingZustand/laden.js:56" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "zustand.ereignisMelden", "titel_de": "nachweis_ablauf je Dossier mit Frist melden",
+          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:191", "schreibt": "RPC zwilling_ereignis_melden", "profil": "verwaltung", "auch": ["einsatzleiter"],
+          "rechtZeile": "src/modules/zwillingZustand/laden.js:53", "schirm": null,
+          "stufen": { "1": "Startet das Server-Ablauf; nachweisBefund zeigt die betroffenen Schichten.", "2": "Regler ohne Wirkung: keine Vorschläge im Client.", "3": "Regler ohne Wirkung: keine Ausführung.", "4": "Regler ohne Wirkung: keine Sperre der Schicht.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:191", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:122" },
+          "schutz": null
+        }
+      ],
+      "endSignal": { "name": "unbekannt (Server-Ablauf nicht im Lot)", "beleg": null },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "personalZwilling.nachweisBefund", "anschluss_de": "Betroffene Schichten (nachweisZeilen) als Schritt Ersatz/Umplanung anhängen." }],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": ["nachweis_ablauf"]
+    },
+    {
+      "id": "D5.zustand.lnAbgelehnt",
+      "titel_de": "LN abgelehnt → Ereignis ln_abgelehnt",
+      "ereignis": { "art": "db_schreiben", "text_de": "Ein LN der Liste steht auf abgelehnt.", "beleg": "src/modules/zwillingZustand/assistenten.js:88" },
+      "erkennung": { "heute": "lnAbgelehntEreignisse über useEreignisseMelden beim Rendern src/modules/zwillingZustand/assistenten.js:59", "fehlt_de": "Trigger auf leistungsnachweise.status = abgelehnt." },
+      "signal": { "name": "zwilling_ereignis_melden (art ln_abgelehnt)", "beleg": "src/modules/zwillingZustand/laden.js:56" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "zustand.ereignisMelden", "titel_de": "ln_abgelehnt mit gehashtem LN-Schlüssel melden",
+          "beleg": "src/modules/zwillingZustand/assistenten.js:89", "schreibt": "RPC zwilling_ereignis_melden", "profil": "lnb", "auch": [],
+          "rechtZeile": "src/modules/zwillingZustand/laden.js:53", "schirm": null,
+          "stufen": { "1": "Meldet den abgelehnten LN; lnBefund zeigt ihn rot.", "2": "Regler ohne Wirkung: kein Neu-Einreichen vorgeschlagen.", "3": "Regler ohne Wirkung: keine Ausführung.", "4": "Regler ohne Wirkung: keine Ausführung.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/assistenten.js:64", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/assistenten.js:60" },
+          "schutz": null
+        }
+      ],
+      "endSignal": { "name": "keins", "beleg": null },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "D5.zustand.lnPlanUpload", "anschluss_de": "Neuer Upload schliesst den Fakt." }],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.zustand.lnPlanUpload",
+      "titel_de": "LN aus dem Mitarbeiter-Plan hochgeladen → Glocke ln_eingereicht und Anforderung schliessen",
+      "ereignis": { "art": "app_eingabe", "text_de": "Erfolgreicher LN-Upload im Mitarbeiter-Plan (MaPlan upLn).", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:130" },
+      "erkennung": { "heute": "lnPlanVerbinden nach ok && !wartet src/modules/zwillingZustand/uploadsVerbunden1214.js:130", "fehlt_de": null },
+      "signal": { "name": "ln-eingereicht:<key> (meldeEingereicht)", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:136" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "ln.meldeEingereicht", "titel_de": "Glocke ln_eingereicht an das LN-Management",
+          "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:136", "schreibt": "Glocke über ln/repository.js meldeEingereicht", "profil": "mitarbeiter", "auch": [],
+          "rechtZeile": "src/modules/zwillingZustand/uploadsVerbunden1214.js:112", "schirm": null,
+          "stufen": { "1": "Glocke an LN-Management.", "2": "Regler ohne Wirkung: keine Stufe.", "3": "Regler ohne Wirkung: keine Stufe.", "4": "Regler ohne Wirkung: keine Stufe.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/uploadsVerbunden1214.js:136", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:115" },
+          "schutz": null
+        },
+        {
+          "nr": 2, "geste": "ln.anforderungSchliessen", "titel_de": "Anforderung 'Leistungsnachweis senden' schliessen (Schalter ln:anforderung_schliessen)",
+          "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:137", "schreibt": "lnAnforderungSchliessen (ln/anforderungSchliessen.js)", "profil": "mitarbeiter", "auch": [],
+          "rechtZeile": "src/modules/zwillingZustand/uploadsVerbunden1214.js:112", "schirm": null,
+          "stufen": { "1": "Regler ohne Wirkung: Schliessen läuft immer, wenn der Schalter an ist.", "2": "Regler ohne Wirkung: keine Stufe.", "3": "Regler ohne Wirkung: keine Stufe.", "4": "Schliesst die Anforderung selbst (unabhängig von jeder Stufe).", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": null, "2": null, "3": null, "4": "src/modules/zwillingZustand/uploadsVerbunden1214.js:137", "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:115" },
+          "schutz": null
+        }
+      ],
+      "endSignal": { "name": "Anforderung geschlossen", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:138" },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "lnZwilling.lnBefund (Rücklauf)", "anschluss_de": "Eingang des LN beendet das Nachfassen." }],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": ["ln_anforderung"]
+    },
+    {
+      "id": "D5.zustand.sinneFaktenMelden",
+      "titel_de": "Sinne und Kompass melden gemessene Fakten in die gemeinsame Warteschlange",
+      "ereignis": { "art": "signal", "text_de": "Ein Assistent oder der Kompass misst eine Abweichung (Unterkunft fehlt, Leerstand, Material unter Minimum, Statistik-Maßnahme fällig, Notation offen, Besetzung weicht ab, Planung Sakra/Funktion offen, Kraftstoff unplausibel, Fahrgemeinschaft).", "beleg": "src/modules/zwillingZustand/assistenten.js:409" },
+      "erkennung": { "heute": "useSinnMelden/useAssistentMelden beim Rendern der Schirme src/modules/zwillingZustand/assistenten.js:409; zustandBeobachten im Browser src/modules/zwillingZustand/zustand.js:135", "fehlt_de": "Serverseitige Messung ohne geöffnete App (Cron), heute nur wenn ein Schirm offen ist." },
+      "signal": { "name": "zwilling_fakten_melden", "beleg": "src/modules/zwillingZustand/laden.js:48" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "zustand.faktenMelden", "titel_de": "Konstate mit katalog_id, Frist, Inhaber und Stunden publizieren",
+          "beleg": "src/modules/zwillingZustand/assistenten.js:24", "schreibt": "RPC zwilling_fakten_melden", "profil": "einsatzleiter", "auch": ["unterkunft", "verwaltung", "material", "statistiker", "projektmanager", "kraftstoff", "fahrgemeinschaft", "lnb", "qm"],
+          "rechtZeile": "src/modules/zwillingZustand/laden.js:41", "schirm": null,
+          "stufen": { "1": "Fakt erscheint in der Warteschlange der Inhaber-Profile.", "2": "Regler ohne Wirkung: Vorschläge nur über Band-Aktion (D5.band.bandHandeln).", "3": "Regler ohne Wirkung: hier keine Ausführung.", "4": "Regler ohne Wirkung: hier keine Ausführung.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/laden.js:48", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/assistenten.js:128" },
+          "schutz": "geschuetzte_regeln_lohn"
+        }
+      ],
+      "endSignal": { "name": "Fakt schliesst, wenn Server ihn nicht mehr gemeldet bekommt (Gruppe)", "beleg": "src/modules/zwillingZustand/assistenten.js:343" },
+      "weiter": ["D5.band.bandHandeln"],
+      "weiter_soll": [],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.band.bandHandeln",
+      "titel_de": "Beste Aktion der Bande läuft selbst (Fähigkeit 9 Handeln)",
+      "ereignis": { "art": "signal", "text_de": "Ein Fakt der Warteschlange steht als beste Aktion in der Modul-Bande und hat eine Modul-Schreibung mit Rückweg.", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:52" },
+      "erkennung": { "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:57", "fehlt_de": "Ausführung ohne offenen Schirm (Server-Worker); heute handelt der Zwilling nur, wenn ein Mensch den Modul-Schirm öffnet." },
+      "signal": { "name": "Fakt der Bande (zwilling_fakten_lesen)", "beleg": "src/modules/zwillingZustand/laden.js:25" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "band.handeln", "titel_de": "Modul-Schreibung einmal ausführen, im Verlauf mit Rückgängig",
+          "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "schreibt": "Modul-Schreibung der Handlung + Verlauf (logEreignis)", "profil": "einsatzleiter", "auch": [],
+          "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "schirm": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:null",
+          "stufen": { "1": "Nichts läuft selbst; Fakt nur angezeigt (Stufe < 3 → grund 'stufe').", "2": "Nichts läuft selbst; Aktion bleibt Knopf.", "3": "Aktion läuft einmal selbst beim Anzeigen der Bande, mit Rückgängig.", "4": "Wie Stufe 3 (keine eigene Grenze, Schwelle >= 3).", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": null, "2": null, "3": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "4": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "5": null },
+          "regler": { "wo": "Regler", "ebene": "ablauf", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:44" },
+          "schutz": "band_verbotene_bereiche"
+        }
+      ],
+      "endSignal": { "name": "Verlauf band_handeln gehandelt", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:28" },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "alle Fakt-Abläufe dieses Lots", "anschluss_de": "Server-seitige Ausführung bei Stufe 3/4, damit der Zwilling ohne geöffneten Schirm handelt." }],
+      "verkettung_stufe": { "art": "eigen", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45" },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.kraftstoff.schaetzWaechter",
+      "titel_de": "Kraftstoff über der Wochenschätzung → Glocke vom Server",
+      "ereignis": { "art": "frist_cron", "text_de": "Wöchentlicher Kraftstoff-Verbrauch über der Schätzung.", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:104" },
+      "erkennung": { "heute": "Edge-Funktion ks-schaetz-waechter nur bei Aufruf mit Service-Key supabase/functions/ks-schaetz-waechter/index.ts:25", "fehlt_de": "pg_cron + HMAC (Etappe 6, nicht begonnen); planung=tables-Quelle nicht angeschlossen." },
+      "signal": { "name": "ks_schaetz_glocken_fuehren", "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "kraftstoff.schaetzGlockeFuehren", "titel_de": "Glocken je Woche einmal schreiben",
+          "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:106", "schreibt": "RPC ks_schaetz_glocken_fuehren", "profil": "system", "auch": ["kraftstoff"],
+          "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:25", "schirm": null,
+          "stufen": { "1": "Glocke an Kraftstoff, wenn Schalter kraftstoff:alarm_server an.", "2": "Regler ohne Wirkung: keine Stufe gelesen.", "3": "Regler ohne Wirkung: keine Stufe gelesen.", "4": "Regler ohne Wirkung: keine Stufe gelesen.", "5": "Regler ohne Wirkung: kein Lernen." },
+          "ausfuehrung": { "1": "supabase/functions/ks-schaetz-waechter/kern.js:106", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "global", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:96" },
+          "schutz": null
+        }
+      ],
+      "endSignal": { "name": "keins", "beleg": null },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "kraftstoffZwilling.kraftstoffBefund", "anschluss_de": "Glocke mit Anfrage/Tankbeleg-Abgleich verketten." }],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": []
+    },
+    {
+      "id": "D5.diagnose.vorhersageFesthalten",
+      "titel_de": "Wochen-Vorhersage festhalten und nach Sonntag gegen Ist legen",
+      "ereignis": { "art": "app_eingabe", "text_de": "Klick 'Vorhersage festhalten' im Diagnose-Panel.", "beleg": "src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:126" },
+      "erkennung": { "heute": "festzuhalten (laufende und nächste Woche) src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:65", "fehlt_de": "Automatisches Festhalten am Wochenbeginn (Cron); heute nur Klick." },
+      "signal": { "name": "zwilling_vorhersage_festgehalten (Verlauf)", "beleg": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:129" },
+      "schritte": [
+        {
+          "nr": 1, "geste": "diagnose.vorhersageFesthalten", "titel_de": "Vorhersage je Woche in state:zwilling-vorhersage schreiben (erste gewinnt)",
+          "beleg": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:128", "schreibt": "KV state:zwilling-vorhersage + Verlauf", "profil": "master", "auch": ["chefin"],
+          "rechtZeile": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:112", "schirm": null,
+          "stufen": { "1": "Zeigt nicht festgehaltene Wochen.", "2": "Schlägt 'Vorhersage festhalten' als Knopf vor.", "3": "Regler ohne Wirkung: Ausführung nur per Klick, keine Stufe gelesen.", "4": "Regler ohne Wirkung: kein automatisches Festhalten.", "5": "Regler ohne Wirkung: Abweichung wird nicht zum Lernen genutzt." },
+          "ausfuehrung": { "1": "src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:109", "2": "src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:126", "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:126" },
+          "schutz": null
+        }
+      ],
+      "endSignal": { "name": "Vergleich Vorhersage gegen Ist", "beleg": "src/modules/zwillingRegler/verhalten/vorhersageZwilling.js:101" },
+      "weiter": [],
+      "weiter_soll": [{ "nach": "Stufe 5 Lernt selbst", "anschluss_de": "Mittlere Abweichung als Lernsignal für Schwellen nutzen." }],
+      "verkettung_stufe": { "art": "keine", "beleg": null },
+      "katalog_alt": []
+    }
+  ],
+  "regler_ohne_wirkung": [
+    { "id": "row.lot09.ereignisStufe", "art": "nie_gelesen", "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)", "beleg": "src/modules/zwillingZustand/laden.js:53", "anschluss_de": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen." },
+    { "id": "row.lot09.bandStufe4", "art": "gelesen_ohne_wirkung", "regler": "Stufe 4 'Selbst in Grenzen' der Bande", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45", "anschluss_de": "Band-Schwelle ist >= 3; Stufe 4 verhält sich wie 3. Grenze (z. B. Stunden, Betrag) für Stufe 4 einführen bzw. HAND_NOETIG_ALLEIN nutzen." },
+    { "id": "row.lot09.bandStufe5", "art": "nie_gelesen", "regler": "Stufe 5 'Lernt selbst' der Bande", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "anschluss_de": "Rückgängig-Quote und Verlauf als Lernsignal auswerten." },
+    { "id": "row.lot09.modulVerhalten", "art": "nie_gelesen", "regler": "Stufe für die Modul-Verhalten (zwilling:modul_verhalten_1213: LN, Material, Unterkunft, Personal, QM, Projekte, Kraftstoff)", "beleg": "src/modules/zwillingRegler/verhalten/schalter.js:126", "anschluss_de": "Nur An/Aus; Vorschläge wie 'Buchung beenden?', 'Aufgabe anlegen?', 'Nachtrag vorbereiten', 'LN anmahnen' an eine Stufe binden." },
+    { "id": "row.lot09.ksWaechter", "art": "server_ignoriert", "regler": "Stufe für die Kraftstoff-Glocke des Servers", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:96", "anschluss_de": "Nur Schalter kraftstoff:alarm_server; Stufe aus autopilot_stufen_lesen lesen." }
+  ],
+  "schutz": [
+    { "id": "geschuetzte_regeln_lohn", "art": "lohn_0", "deckel": 0, "beleg": "src/modules/zwillingZustand/zustand.js:19", "text_de": "Regeln lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, lohn_pruefung, krankmeldung gehen nur an ihre Inhaber und tragen keine katalog_id (laden.js:46).", "als_regler_de": "Als Regler 'geschützte Regeln' mit Deckel 0 (Standard = heute), nur Leitung kann einsehen, nie erhöhen." },
+    { "id": "band_verbotene_bereiche", "art": "garde_1", "deckel": 2, "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:41", "text_de": "Band-Aktion läuft nie bei Lohn, Abwesenheit, Gesundheit, Unfall, Übung (Prüfung 'geschuetzt' vor jedem Netzaufruf).", "als_regler_de": "Bereichsregler mit Deckel 2 (Vorschlagen) für diese Bereiche, Standard wie heute." },
+    { "id": "band_uebung", "art": "garde_1", "deckel": 1, "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:23", "text_de": "In Demo, Übung, Demo-Welt oder Harnisch läuft nichts selbst; im Zweifel blockiert.", "als_regler_de": "Globaler Regler 'Übungsmodus' mit Deckel 1 (Informieren)." },
+    { "id": "abwesenheit_ohne_motiv", "art": "garde_1", "deckel": 1, "beleg": "src/modules/zwillingZustand/ausfall.js:30", "text_de": "Ausfall-Fakt trägt nur gehashte Schicht, Tag und handelndes Profil, nie Motiv, Typ oder Namen.", "als_regler_de": "Feste Datenschutz-Garde, nicht regelbar; Stufe des Ausfall-Ablaufs darf darüber liegen, ohne Motiv." },
+    { "id": "lohn_pruefung_nicht_angeschlossen", "art": "lohn_0", "deckel": 0, "beleg": "src/modules/zwillingZustand/assistenten.js:389", "text_de": "lohnPruefKonstate ist gebaut, aber nicht angeschlossen; nur Code und Rolle würden gesendet.", "als_regler_de": "Lohn — D-LOHN: Deckel 0, bleibt beim Lohn-Entscheid." }
+  ],
+  "lohn_einstiege": [
+    { "beleg": "src/modules/zwillingRegler/verhalten/msgsZwilling.js:15", "text_de": "Import weekEinsaetze/geplanteSchicht aus lib/woche.js.", "marke": "Lohn — D-LOHN" },
+    { "beleg": "src/modules/zwillingRegler/verhalten/periodeZwilling.js:10", "text_de": "Import weekEinsaetze aus lib/woche.js.", "marke": "Lohn — D-LOHN" },
+    { "beleg": "src/modules/zwillingRegler/verhalten/planZwilling.js:24", "text_de": "Import weekEinsaetze, geplanteSchicht, zeileUnvollstaendig aus lib/woche.js.", "marke": "Lohn — D-LOHN" },
+    { "beleg": "src/modules/zwillingRegler/verhalten/projekteLvZuordnung.js:21", "text_de": "Import geplanteSchicht aus lib/woche.js.", "marke": "Lohn — D-LOHN" },
+    { "beleg": "src/modules/zwillingRegler/verhalten/projekteZwilling.js:61", "text_de": "Import weekEinsaetze aus lib/woche.js.", "marke": "Lohn — D-LOHN" },
+    { "beleg": "src/modules/zwillingRegler/verhalten/uhrzeitOffen1215.js:11", "text_de": "Import weekEinsaetze aus lib/woche.js.", "marke": "Lohn — D-LOHN" },
+    { "beleg": "src/modules/zwillingRegler/verhalten/uhrzeitOffen1215.js:13", "text_de": "Import statusWirkung aus lib/lohn.js (bezahlt/unbezahlt eines Status).", "marke": "Lohn — D-LOHN" },
+    { "beleg": "src/modules/zwillingRegler/verhalten/planIstAbgleich.js:99", "text_de": "Freigabe-Vorschlag vergleicht ist.abgleich mit istOk (Marke aus abrechnung.js IST_MARKE_OK).", "marke": "Lohn — D-LOHN" },
+    { "beleg": "src/modules/zwillingRegler/verhalten/register.js:144", "text_de": "Lohn-Schirme lohn/lohnauto/lohnmonat/loehne nur mit Verhalten 'band'.", "marke": "Lohn — D-LOHN" },
+    { "beleg": "src/modules/zwillingZustand/assistenten.js:389", "text_de": "lohnPruefKonstate (Lohn-Prüfassistent) nicht angeschlossen.", "marke": "Lohn — D-LOHN" },
+    { "beleg": "supabase/functions/backfill/index.ts:785", "text_de": "Backfill Phase 2b fügt ma_konto_bewegungen (Aufrechnung/Lohnabzug) ein, ausser bei edge_backfill_streng.", "marke": "Lohn — D-LOHN" },
+    { "beleg": "supabase/functions/admin-accounts/index.ts:296", "text_de": "Passwort von Lohn-Konten nur mit rechte.write (Schalter admin.passwort_nur_rechte).", "marke": "Lohn — D-LOHN" }
+  ],
+  "katalog_alt": [
+    { "id": "abwesenheit_ersatz", "urteil": "ersetzt", "durch": "D5.zustand.ausfallSchichtOffen", "beleg": "src/modules/zwillingZustand/ausfall.js:30" },
+    { "id": "neue_baustelle", "urteil": "ersetzt", "durch": "D5.zustand.neuerAuftrag", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:138" },
+    { "id": "baustellenende", "urteil": "ersetzt", "durch": "D5.zustand.baustellenende", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:145" },
+    { "id": "neueinstellung", "urteil": "ersetzt", "durch": "D5.zustand.aufnahme", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:151" },
+    { "id": "nachweis_ablauf", "urteil": "identisch", "durch": "D5.zustand.nachweisAblauf", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:166" },
+    { "id": "ln_anforderung", "urteil": "ersetzt", "durch": "D5.zustand.lnPlanUpload", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:137" }
+  ],
+  "schreibgesten": [
+    { "id": "zustand.faktenMelden", "beleg": "src/modules/zwillingZustand/laden.js:48", "schreibt": "RPC zwilling_fakten_melden (p_quelle assistent)", "profil": "angemeldetes Dispositions-Profil", "rechtZeile": "src/modules/zwillingZustand/laden.js:41" },
+    { "id": "zustand.kompassMelden", "beleg": "src/modules/zwillingZustand/zustand.js:156", "schreibt": "RPC zwilling_fakten_melden (p_quelle kompass)", "profil": "angemeldetes Dispositions-Profil", "rechtZeile": "src/modules/zwillingZustand/zustand.js:151" },
+    { "id": "zustand.ereignisMelden", "beleg": "src/modules/zwillingZustand/laden.js:56", "schreibt": "RPC zwilling_ereignis_melden", "profil": "angemeldetes Profil", "rechtZeile": "src/modules/zwillingZustand/laden.js:54" },
+    { "id": "zustand.ausfallMelden", "beleg": "src/modules/zwillingZustand/laden.js:67", "schreibt": "RPC zwilling_ausfall_melden", "profil": "einsatzleiter", "rechtZeile": "src/modules/zwillingZustand/laden.js:65" },
+    { "id": "ln.planUploadVerbinden", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:136", "schreibt": "Glocke ln_eingereicht + Anforderung schliessen", "profil": "mitarbeiter", "rechtZeile": "src/modules/zwillingZustand/uploadsVerbunden1214.js:131" },
+    { "id": "nk.fotoAblegen", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:158", "schreibt": "Dateispeicher (saveFile, nkf-Id)", "profil": "mitarbeiter", "rechtZeile": "src/modules/zwillingZustand/uploadsVerbunden1214.js:156" },
+    { "id": "band.handeln", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "schreibt": "Modul-Schreibung + Verlauf mit Rückgängig", "profil": "Profil des Schirms", "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46" },
+    { "id": "diagnose.vorhersageFesthalten", "beleg": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:128", "schreibt": "KV state:zwilling-vorhersage + Verlauf", "profil": "master", "rechtZeile": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:112" },
+    { "id": "kraftstoff.schaetzGlockeFuehren", "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49", "schreibt": "RPC ks_schaetz_glocken_fuehren", "profil": "system", "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:25" },
+    { "id": "konten.verwalten", "beleg": "supabase/functions/admin-accounts/index.ts:790", "schreibt": "profiles, auth.users, event_log (verlauf_anhaengen)", "profil": "chefin", "rechtZeile": "supabase/functions/admin-accounts/index.ts:410" },
+    { "id": "backfill.phasen", "beleg": "supabase/functions/backfill/index.ts:558", "schreibt": "schichten, zuweisungen, fahrzeuge, kraftstoff_*, ma_konto_bewegungen, notifications, nachrichten, leistungsnachweise", "profil": "chefin", "rechtZeile": "supabase/functions/backfill/index.ts:163" },
+    { "id": "konfig.setzen", "beleg": "supabase/functions/konfig/index.ts:257", "schreibt": "app_config read_from (RPC konfig_read_from_setzen), profiles.rolle", "profil": "chefin", "rechtZeile": "supabase/functions/konfig/index.ts:121" }
+  ],
+  "zweifel": [
+    "Die Server-Abläufe der Ereignisse (Migration 20261213661000) liegen nicht in diesem Lot; ob dort eine Stufe gelesen wird, ist hier nicht belegt.",
+    "bandHandeln.js (Schwelle BAND_HANDELN_STUFE, verbotene Bereiche) liegt nicht im Lot; Stufen-Aussagen der Bande stützen sich auf useBandHandeln.js und einen Blick auf bandHandeln.js:132-134.",
+    "Das Profil, das RPC zwilling_fakten_melden/zwilling_ereignis_melden schreiben darf, prüft der Server; im Client steht nur der Schalter.",
+    "Viele Verhalten-Dateien (lnZwilling, materialZwilling, unterkunftZwilling, qmZwilling, projekteZwilling) versprechen im Kopf Auslösen/Vorschlagen, schreiben aber nichts; sie sind reine Anzeige und daher keine Abläufe.",
+    "SINN_FRIST_TAGE = 7 ist laut Kommentar 'réglable plus tard', im Code eine Konstante (assistenten.js:134)."
+  ]
+}
