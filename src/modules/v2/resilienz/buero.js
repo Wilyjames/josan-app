@@ -11,9 +11,9 @@
 //   CAPACITÉ : plages de travail disponibles (minutes par jour et par profil, donnée fournie) contre durées connues des
 //   tâches. Une durée ne se déduit JAMAIS d'un nombre de règles ou de lignes du catalogue (R29) : une tâche sans durée,
 //   ou une simple ligne de catalogue, rend la capacité « unbekannt » (liste ③), jamais un faux calcul.
-//  PUR : kern + tagesbericht/traegerAm.js (chaîne pure vérifiée par le test de pureté).
+//  PUR : kern seul. La règle `traegerAm` est INJECTÉE (o.traeger) par le lecteur : son module atteint la paie
+//  (tagesbericht/logic → lib/feiertageLand → lib/lohnEinstellungenWirkung), la V2 ne l'importe donc pas.
 // ============================================================
-import { traegerAm } from "../../tagesbericht/traegerAm.js";
 import { stundenText } from "../kern/index.js";
 
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -23,16 +23,18 @@ const ganz = (n) => Number.isInteger(n) && n >= 0;
 
 /**
  * @param o.aufgaben  [{ id, titel, funktion_id, frist: "YYYY-MM-DD"[THH:MM], dauerMin?, baustelle?, nurKatalog?, recht? }]
+ * @param o.traeger   (funktionId, tag, welt) → { art, traeger, rang, konflikt, werktag } : la règle traegerAm, injectée
  * @param o.welt      le monde de traegerAm (zuordnungen, fenster, tage, raenge, kannNicht, funktionen, inaktiv)
  * @param o.abwesend  [profil_id] — un titulaire, ou tous ceux du profil (R29 « profil complet »)
  * @param o.von, o.bis  la période d'absence (jours ISO inclus)
  * @param o.kapazitaet  { [profil_id]: minutes disponibles par jour pour reprendre } — absent : capacité inconnue
  * @param o.rechte      { [profil_id]: [recht] } — facultatif ; si une tâche exige un droit que le porteur n'a pas → ④
  */
-export function bueroAbwesenheit({ aufgaben = [], welt = {}, abwesend = [], von, bis, kapazitaet = null, rechte = null } = {}) {
+export function bueroAbwesenheit({ aufgaben = [], traeger = null, welt = {}, abwesend = [], von, bis, kapazitaet = null, rechte = null } = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(txt(von)) || !/^\d{4}-\d{2}-\d{2}$/.test(txt(bis))) {
     return { fehler: true, text: "Daten fehlen: Zeitraum der Abwesenheit" };
   }
+  if (typeof traeger !== "function") return { fehler: true, text: "Daten fehlen: Vertretungsregel nicht gelesen" };
   const kopie = { ...welt, fenster: [...liste(welt.fenster), ...liste(abwesend).map((p, i) => ({ id: `sim-${i}`, profil_id: p, von, bis }))] };
   const faellig = liste(aufgaben).filter((a) => a && tagVonFrist(a.frist) >= von && tagVonFrist(a.frist) <= bis)
     .sort((a, b) => txt(a.frist).localeCompare(txt(b.frist)) || txt(a.id).localeCompare(txt(b.id)));
@@ -40,7 +42,7 @@ export function bueroAbwesenheit({ aufgaben = [], welt = {}, abwesend = [], von,
   const last = new Map();                                    // `${profil}|${tag}` → minutes déjà reprises
   for (const a of faellig) {
     const tag = tagVonFrist(a.frist);
-    const t = traegerAm(a.funktion_id, tag, kopie);
+    const t = traeger(a.funktion_id, tag, kopie);
     const zeile = { id: a.id, titel: a.titel || a.id, frist: a.frist, baustelle: a.baustelle || null, funktion_id: a.funktion_id };
     if (!t || t.art === "ungedeckt" || !t.traeger) {
       ohneEmpfaenger.push({ ...zeile, grund: !t ? "Funktion unbekannt" : t.konflikt ? "Zwei Hauptverantwortliche ohne geteilte Funktion" : !t.werktag ? "Kein Werktag: niemand wird gerufen" : "Niemand vertritt" });

@@ -1,6 +1,21 @@
 // V2 · T-C · Suppléance de bureau : quatre listes (11.2), R29 (un titulaire, puis le profil complet ; aucune durée tirée d'un nombre de règles).
 import { describe, it, expect } from "vitest";
-import { bueroAbwesenheit } from "../index.js";
+import { bueroAbwesenheit as rohAbwesenheit } from "../index.js";
+
+// Règle de suppléance minimale pour le banc (la vraie, traegerAm, est injectée par le lecteur : elle atteint la paie).
+function traegerStub(fid, tag, w) {
+  if (!(w.funktionen || []).some((f) => f.id === fid)) return null;
+  const abw = (p) => (w.fenster || []).some((f) => f.profil_id === p && f.von <= tag && tag <= f.bis);
+  const wd = [1, 2, 3, 4, 5].includes(new Date(`${tag}T12:00:00Z`).getUTCDay());
+  if (!wd) return { art: "ungedeckt", werktag: false };
+  const z = (w.zuordnungen || []).filter((x) => x.funktion_id === fid);
+  const h = z.filter((x) => x.art === "haupt" && !abw(x.profil_id));
+  if (h.length) return { art: "haupt", traeger: h[0].profil_id, werktag: true };
+  const v = z.filter((x) => x.art === "vertretung" && !abw(x.profil_id)).sort((a, b) => a.rang - b.rang);
+  if (v.length) return { art: "vertretung", traeger: v[0].profil_id, rang: v[0].rang, werktag: true };
+  return { art: "ungedeckt", werktag: true };
+}
+const bueroAbwesenheit = (o) => rohAbwesenheit({ traeger: traegerStub, ...o });
 
 const welt = {
   funktionen: [{ id: "einsatzleitung", geteilt: true }, { id: "fuhrpark" }],
@@ -58,5 +73,6 @@ describe("R29 — une durée ne se déduit pas d'un nombre de règles", () => {
     expect(r.faellig.every((a) => a.dauer === "nicht gemessen")).toBe(true);
     expect(r.hinweis).toBe("Nur Katalogzeilen bekannt: daraus wird keine Dauer abgeleitet.");
   });
+  it("règle de suppléance absente : Daten fehlen, jamais une reprise supposée", () => expect(rohAbwesenheit({ aufgaben, von: "2026-12-14", bis: "2026-12-18" })).toEqual({ fehler: true, text: "Daten fehlen: Vertretungsregel nicht gelesen" }));
   it("période absente : Daten fehlen", () => expect(bueroAbwesenheit({ aufgaben })).toEqual({ fehler: true, text: "Daten fehlen: Zeitraum der Abwesenheit" }));
 });
