@@ -3345,7 +3345,9 @@
    "fuer": null,
    "notiz": "D5bis, Lot 1",
    "aktiv": true,
-   "wo": []
+   "wo": [
+    "src/lib/ketten/eineHand.js:104"
+   ]
   },
   {
    "id": "netz.vorschlagZeileSchreiben",
@@ -3448,14 +3450,16 @@
    "ausloeser": "lecture",
    "profil": "master",
    "profil_text": "master|chefin (config.write)",
-   "recht": "—",
+   "recht": "src/modules/diagnose/divergenzAufheben.js:34",
    "peutAussi": [],
    "folge": [],
    "signale": [],
    "fuer": null,
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
-   "wo": []
+   "wo": [
+    "src/modules/diagnose/divergenzAufheben.js:33"
+   ]
   },
   {
    "id": "diagnose.lesequelleSetzen",
@@ -3647,14 +3651,16 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "jedes angemeldete Konto",
-   "recht": "—",
+   "recht": "src/modules/diagnose/kontoOhneAkte.js:56",
    "peutAussi": [],
    "folge": [],
    "signale": [],
    "fuer": null,
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
-   "wo": []
+   "wo": [
+    "src/modules/diagnose/kontoOhneAkte.js:62"
+   ]
   },
   {
    "id": "diagnose.wiederherstellen",
@@ -3931,7 +3937,9 @@
    "fuer": null,
    "notiz": "D5bis, Lot 4",
    "aktiv": true,
-   "wo": []
+   "wo": [
+    "src/modules/zwillingRegler/eineSeite/sollZiele.js:26"
+   ]
   },
   {
    "id": "zwillingRegler.bedingungSollSetzen",
@@ -3947,7 +3955,9 @@
    "fuer": null,
    "notiz": "D5bis, Lot 4",
    "aktiv": true,
-   "wo": []
+   "wo": [
+    "src/modules/zwillingRegler/eineSeite/sollZiele.js:28"
+   ]
   },
   {
    "id": "zwillingRegler.stoerungMelden",
@@ -4265,7 +4275,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "jedes Büro-Profil",
-   "recht": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:161 (kein eigenes Recht im Code: Profil des Aufrufers)",
+   "recht": "src/modules/zwillingRegler/etape5/gesten.js:67",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5072,7 +5082,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "mitarbeiter",
-   "recht": "src/modules/zwillingZustand/uploadsVerbunden1214.js:42 (kein eigenes Recht im Code: Profil des Aufrufers)",
+   "recht": "src/modules/zwillingZustand/uploadsVerbunden1214.js:39",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5090,14 +5100,16 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "mitarbeiter",
-   "recht": "—",
+   "recht": "src/modules/zwillingZustand/uploadsVerbunden1214.js:61",
    "peutAussi": [],
    "folge": [],
    "signale": [],
    "fuer": null,
    "notiz": "D5bis, Lot 9",
    "aktiv": true,
-   "wo": []
+   "wo": [
+    "src/modules/zwillingZustand/uploadsVerbunden1214.js:64"
+   ]
   },
   {
    "id": "band.handeln",
@@ -9374,8 +9386,8 @@
      "auch": [],
      "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47",
      "stufen": {
-      "1": "Nichts läuft selbst; Fakt nur angezeigt (Stufe < 3 → grund 'stufe').",
-      "2": "Nichts läuft selbst; Aktion bleibt Knopf.",
+      "1": "Regler ohne Wirkung: Nichts läuft selbst; Fakt nur angezeigt (Stufe < 3 → grund 'stufe').",
+      "2": "Regler ohne Wirkung: Nichts läuft selbst; Aktion bleibt Knopf.",
       "3": "Aktion läuft einmal selbst beim Anzeigen der Bande, mit Rückgängig.",
       "4": "Wie Stufe 3 (keine eigene Grenze, Schwelle >= 3).",
       "5": "Regler ohne Wirkung: kein Lernen."

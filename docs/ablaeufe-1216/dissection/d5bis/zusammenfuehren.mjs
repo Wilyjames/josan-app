@@ -156,7 +156,9 @@ const liste = [...ablaeufe.values()].sort((x, y) => x.id.localeCompare(y.id)).ma
     ereignis: a.ereignis, erkennung: a.erkennung, signal: a.signal, endSignal: a.endSignal,
     schritte: (a.schritte || []).map((s, i) => ({ geste: s.geste, ...profilNorm(s.profil), ecran: s.schirm || null,
       nr: i + 1, titel_de: s.titel_de, beleg: s.beleg, schreibt: s.schreibt, auch: s.auch || [], rechtZeile: s.rechtZeile,
-      stufen: s.stufen, ausfuehrung: s.ausfuehrung, regler: s.regler, schutz: s.schutz || null })),
+      stufen: Object.fromEntries(["1", "2", "3", "4", "5"].map((k) => { const v = String(s.stufen?.[k] ?? "—");
+        return [k, !(s.ausfuehrung?.[k]) && !/^Regler ohne Wirkung/.test(v) ? `Regler ohne Wirkung: ${v}` : v]; })),
+      ausfuehrung: Object.fromEntries(["1", "2", "3", "4", "5"].map((k) => [k, s.ausfuehrung?.[k] || null])), regler: s.regler, schutz: s.schutz || null })),
     weiter, weiter_beleg: weiter.map((w) => linkBeleg.get(`${a.id}>${w}`) || { im_lot: true }), ...(weiterOffen.length ? { weiterOffen } : {}), ...(a.fusioniert ? { fusioniert: a.fusioniert } : {}), weiter_soll: a.weiter_soll || [], von,
     verkettung_stufe: a.verkettung_stufe, katalog_alt: a.katalog_alt || [],
   };

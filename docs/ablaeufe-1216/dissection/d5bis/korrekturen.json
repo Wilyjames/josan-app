@@ -56,6 +56,19 @@
   "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:235": "supabase/migrations/20261107135100_a6_austritt_nur_mitarbeiter.sql:62",
   "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:256": "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:21",
   "supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:217": "supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36",
-  "supabase/migrations/20261130170210_psa_ausgabe_cron.sql:242": "supabase/migrations/20261130170210_psa_ausgabe_cron.sql:20"
+  "supabase/migrations/20261130170210_psa_ausgabe_cron.sql:242": "supabase/migrations/20261130170210_psa_ausgabe_cron.sql:20",
+  "src/lib/ketten/eineHand.js:168": "src/lib/ketten/eineHand.js:104",
+  "src/modules/diagnose/divergenzAufheben.js:72": "src/modules/diagnose/divergenzAufheben.js:33",
+  "src/modules/diagnose/divergenzAufheben.js:73": "src/modules/diagnose/divergenzAufheben.js:34",
+  "src/modules/diagnose/kontoOhneAkte.js:159": "src/modules/diagnose/kontoOhneAkte.js:56",
+  "src/modules/diagnose/kontoOhneAkte.js:164": "src/modules/diagnose/kontoOhneAkte.js:62",
+  "src/modules/zwillingRegler/eineSeite/sollZiele.js:93": "src/modules/zwillingRegler/eineSeite/sollZiele.js:26",
+  "src/modules/zwillingRegler/eineSeite/sollZiele.js:95": "src/modules/zwillingRegler/eineSeite/sollZiele.js:28",
+  "src/modules/zwillingRegler/etape5/gesten.js:118": "src/modules/zwillingRegler/etape5/gesten.js:67",
+  "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:112": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:27",
+  "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:128": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:44",
+  "src/modules/zwillingZustand/uploadsVerbunden1214.js:131": "src/modules/zwillingZustand/uploadsVerbunden1214.js:39",
+  "src/modules/zwillingZustand/uploadsVerbunden1214.js:156": "src/modules/zwillingZustand/uploadsVerbunden1214.js:61",
+  "src/modules/zwillingZustand/uploadsVerbunden1214.js:158": "src/modules/zwillingZustand/uploadsVerbunden1214.js:64"
  }
 }
