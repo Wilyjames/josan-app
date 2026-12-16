@@ -199,7 +199,9 @@ function bahnhofKreis(Q, n, nicht) {
   const ziel = !Q.sollListe ? NICHT_GELESEN : s && s.einheit === "anteil" && typeof s.wert === "number" ? `${zahl(Math.round(s.wert * 1000) / 10)} %` : s && typeof s.wert === "number" ? `${zahl(s.wert)}` : "noch keins eingestellt";
   if (!Q.sollListe) nicht.push(`g${n}:ziel`);
   const g = Q.ketteListe ? Q.ketteListe.find((x) => x.nr === n) : null;
-  const gemessen = g && g.gemessen !== false && typeof g.ist === "number" ? std(g.ist) : NICHT_GEMESSEN;
+  // KORREKTUR 16.12 (INHALT) : l'Ist du Leitstand (gliedAnzeige, leitstand/kette.js) — g.ist quand des heures sont offen, sinon g.wirksam
+  const istWert = g && g.gemessen === true ? (g.offen > 0 ? g.ist : g.wirksam) : null;
+  const gemessen = typeof istWert === "number" && Number.isFinite(istWert) ? std(istWert) : NICHT_GEMESSEN;
   if (gemessen === NICHT_GEMESSEN) nicht.push(`g${n}:gemessen`);
   return { ziel, gemessen, abstand: gemessen === NICHT_GEMESSEN ? NICHT_GEMESSEN : null, werHandelt: b.halter.map((p) => nameProfil(Q, p) || NICHT_GELESEN).join(", "), schutz: null };
 }

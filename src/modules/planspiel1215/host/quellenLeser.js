@@ -134,7 +134,9 @@ export function quellenFuer(q = {}, { heute = "", karte = null, versuche = [], p
     wasWaere: { code: { sollJeGliederVoll, anteileAusHistorie, GLIEDER, fristGefunden, SELBST_BEREICHE, SELBST_STUFEN, vorschauSatz, HEBEL, zieleDefinition }, leitstand: d, gemessen: v ? [...v.gemessen] : null, sollOptionen, regler: q.regler || null, fristen: d && arr(d.fristen) ? { fristen: d.fristen } : null, selbst: q.selbst || null,
       netzVerlauf: q.netzVerlauf || null, versuche: Array.isArray(versuche) ? versuche : [], messung: d && d.messung ? d.messung : null },
     fiche: { katalog: q.katalog && Array.isArray(q.katalog.zeilen) ? q.katalog.zeilen : null, signalRegeln: REGEL_LISTE(), geschuetzt: ZWILLING_GESCHUETZT, dispoAllow: ansichtenAlle(),
-      profilNamen: DROLE_LABEL, ablaufModelle: modelleFuerFiche(q, KAT), soll: q.soll ? { soll: (q.soll.soll || []).filter((z) => z && z.ziel !== "glied:6") } : null, kette: null,
+      profilNamen: DROLE_LABEL, ablaufModelle: modelleFuerFiche(q, KAT), soll: q.soll ? { soll: (q.soll.soll || []).filter((z) => z && z.ziel !== "glied:6") } : null,
+      // KORREKTUR 16.12 (INHALT) : la chaîne du Leitstand (ketteAus, même semaine et même source que le Regelkreis) — plus de kette:null
+      kette: v && v.kette && Array.isArray(v.kette.glieder) ? v.kette : null,
       profilRegelkreise: PROFIL_REGELKREISE, hebel: HEBEL, startAnsicht: DROLE_START, kompassSchwerpunkt: KOMPASS_SCHWERPUNKT, woProfil: WO_PROFIL, vertretungVorschlag: VERTRETUNG_VORSCHLAG,
       vertretungGesetzt: vertretungAus(q.regler),
       // traeger (noms de personnes) : PAS passé — aucun nom dans le Planspiel (« Getragen von » reste dans l'app)

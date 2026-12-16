@@ -199,7 +199,9 @@ export function ablaufModelle(v2, { teileAn = true, modelle = null } = {}) {
       const m = srv ? srv.find((x) => istObj(x) && s.namen.includes(txt(x.titel))) || null : null;
       const teile = s.teile && teileAn ? s.teile.map((t) => ({ profil: txt(t.profil), titel: txt(t.titel), frist: Number.isFinite(t.frist_werktage) ? t.frist_werktage : null })) : null;
       const traeger = teile ? "teile" : s.profil ? "profil" : "funktion";
-      return { nr: i + 1, titel: m ? txt(m.titel) : s.titel, traeger, profile: teile ? [...new Set(teile.map((t) => t.profil))] : s.profil ? [s.profil] : [], teile,
+      // KORREKTUR 16.12 (INHALT) : nr = la place à l'écran (1..N) ; kat = le numéro du pas DANS LE CATALOGUE, seul utilisé pour apparier
+      // les Drähte et les événements (un catalogue à trous ou avec des pas ajoutés ne décale plus rien)
+      return { nr: i + 1, kat: Number.isFinite(s.nr) ? s.nr : null, titel: m ? txt(m.titel) : s.titel, traeger, profile: teile ? [...new Set(teile.map((t) => t.profil))] : s.profil ? [s.profil] : [], teile,
         funktion_id: (m && txt(m.funktion_id)) || s.funktion_id || null,
         frist: s.frist != null ? s.frist : m && Number.isFinite(m.frist_werktage) ? m.frist_werktage : null,
         grund: s.grund || null, ...(s.fristStd != null ? { fristStd: s.fristStd } : {}), ...(s.grundText ? { grundText: s.grundText } : {}),
@@ -227,6 +229,8 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
   const modelle = ablaufModelle(v2, { teileAn: verteilungAn === false ? false : teileAn, modelle: Array.isArray(q.modelle) ? q.modelle : null });
   const ablaufVon = new Map(modelle.map((a) => [a.id, a]));
   const ablaufName = (id) => (ablaufVon.get(id) ? ablaufVon.get(id).name : null);
+  /** Le pas d'un Ablauf par son numéro de catalogue (jamais par sa place). */
+  const schrittKat = (aid, n) => { const a = ablaufVon.get(aid); return a && Number.isFinite(n) ? a.schritte.find((s) => s.kat === n) || null : null; };
   if (!Array.isArray(q.modelle)) ng("fristen", "Die Fristen der Schritte wurden nicht gelesen (die Ablauf-Vorlagen liest nur die Leitung).");
 
   /** Qui porte un pas d'Ablauf → { art, profile, funktion_id }. Profil-Verteilung aus : le détenteur de la fonction. */
@@ -247,11 +251,11 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
     // les contrôles de verdrahtungKern.js#verdrahten (source connue, cible connue), sur les Abläufe de la v2
     const quelleOk = d.quelle === QUELLE.REGEL ? regelTypen.has(d.typ)
       : d.quelle === QUELLE.ENDE ? ablaufVon.has(d.typ)
-        : d.quelle === QUELLE.SCHRITT ? (() => { const [a, n] = d.typ.split("#"); return !!ablaufVon.get(a) && ablaufVon.get(a).schritte.some((s) => s.nr === Number(n)); })()
+        : d.quelle === QUELLE.SCHRITT ? (() => { const [a, n] = d.typ.split("#"); return !!schrittKat(a, Number(n)); })()
           : d.quelle === QUELLE.KALENDER ? KALENDER.includes(d.typ)
             : [QUELLE.GLOCKE, QUELLE.EREIGNIS, QUELLE.FRIST, QUELLE.KETTE].includes(d.quelle) && /^[a-z0-9_:]+$/.test(d.typ);
     const a = ablaufVon.get(d.nach);
-    const zielOk = !!a && (d.wirkung !== WIRKUNG.MELDET ? d.nr == null : a.schritte.some((s) => s.nr === d.nr));
+    const zielOk = !!a && (d.wirkung !== WIRKUNG.MELDET ? d.nr == null : !!schrittKat(d.nach, d.nr));
     if (!quelleOk || !zielOk) { drahtVerworfen.push(d.id); continue; }
     const paie = d.quelle === QUELLE.REGEL && regelTypen.get(d.typ).stand === "paie";
     draehte.push({ ...d, schutz: paie ? [...new Set([...d.schutz, "paie"])] : d.schutz });
@@ -303,8 +307,8 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
     const out = [];
     for (const s of a.schritte) {
       const wer = werVon(s), du = istIch(wer);
-      const meldet = draehte.filter((d) => d.wirkung === WIRKUNG.MELDET && d.nach === aid && d.nr === s.nr && !d.schutz.includes("paie"));
-      const startet = draehte.filter((d) => d.quelle === QUELLE.SCHRITT && d.typ === `${aid}#${s.nr}` && d.wirkung === WIRKUNG.STARTET && !d.schutz.includes("paie"));
+      const meldet = draehte.filter((d) => d.wirkung === WIRKUNG.MELDET && d.nach === aid && s.kat != null && d.nr === s.kat && !d.schutz.includes("paie"));
+      const startet = draehte.filter((d) => d.quelle === QUELLE.SCHRITT && s.kat != null && d.typ === `${aid}#${s.kat}` && d.wirkung === WIRKUNG.STARTET && !d.schutz.includes("paie"));
       const zus = `${meldet.length ? ` Erledigt erkennt die App selbst: ${meldet.map((d) => `„${faktName(d)}“`).join(", ")}.` : ""}${startet.length ? ` Dieser Schritt kann auch starten: ${startet.map((d) => `„${ablaufName(d.nach)}“`).join(", ")}.` : ""}`;
       const teileText = s.teile ? ` In Teilen: ${s.teile.map((t) => `${t.profil === ich ? "du" : pName(t.profil)}: ${t.titel}`).join(" · ")}.` : "";
       let text;
@@ -336,7 +340,7 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
     if (d.schutz.includes("paie")) { out.push({ titel: "Lohn bleibt außen", text: "Dieser Fall gehört zum Lohn. Der Zwilling zeigt ihn grau und handelt hier nie.", wer: { art: "funktion", profile: [] }, du: false, grau: true }); return; }
     const e = entscheidung ? entscheidung.get(d.id) : null;
     const frei = e ? (txt(e.entscheidung) === "ja" ? " Die Geschäftsführung hat diese Verbindung freigegeben." : " Diese Verbindung ist noch nicht freigegeben.") : "";
-    out.push({ titel: "Der Zwilling erkennt es", text: `Die Sinne melden „${name}“ an den Regler.${d.wirkung === WIRKUNG.STARTET ? ` Er wählt den passenden Ablauf: „${an2}“.` : d.wirkung === WIRKUNG.MELDET ? ` Er erkennt: das gehört zum laufenden Ablauf „${an2}“, Schritt ${d.nr}.` : ` Er erkennt: der Ablauf „${an2}“ ist damit zu Ende.`}${frei}`,
+    out.push({ titel: "Der Zwilling erkennt es", text: `Die Sinne melden „${name}“ an den Regler.${d.wirkung === WIRKUNG.STARTET ? ` Er wählt den passenden Ablauf: „${an2}“.` : d.wirkung === WIRKUNG.MELDET ? ` Er erkennt: das gehört zum laufenden Ablauf „${an2}“, Schritt ${(schrittKat(d.nach, d.nr) || { nr: d.nr }).nr}.` : ` Er erkennt: der Ablauf „${an2}“ ist damit zu Ende.`}${frei}`,
       wer: { art: "zwilling", profile: [] }, du: false, grau: false });
     if (d.wirkung === WIRKUNG.STARTET) {
       const sa = startSatz(d), idx = out.length;
@@ -344,8 +348,8 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
       out.push(...ablaufTeil(d.nach, idx));
       out.push({ titel: "Ohne Start", text: "Der Ablauf startet nicht. Der Vorschlag bleibt offen und steht weiter in der Liste, bis jemand ihn aufnimmt.", wer: { art: "niemand", profile: [] }, du: false, grau: false, wennNein: idx });
     } else if (d.wirkung === WIRKUNG.MELDET) {
-      const s = ablaufVon.get(d.nach).schritte[d.nr - 1], wer = werVon(s);
-      out.push({ titel: `Schritt ${d.nr} ist erledigt`, text: `Der Zwilling hakt Schritt ${d.nr} von „${an2}“ ab${istIch(wer) ? ", deinen Schritt" : ""}. Niemand muss es eintragen: die App hat es selbst erkannt. Das Dossier fährt weiter.`, wer: { art: "zwilling", profile: [] }, du: false, grau: !!s.grau });
+      const s = schrittKat(d.nach, d.nr), wer = werVon(s);
+      out.push({ titel: `Schritt ${s.nr} ist erledigt`, text: `Der Zwilling hakt Schritt ${s.nr} von „${an2}“ ab${istIch(wer) ? ", deinen Schritt" : ""}. Niemand muss es eintragen: die App hat es selbst erkannt. Das Dossier fährt weiter.`, wer: { art: "zwilling", profile: [] }, du: false, grau: !!s.grau });
     } else out.push({ titel: "Der Ablauf endet", text: `Der Zwilling schließt das Dossier „${an2}“. Es bleibt im Verlauf.`, wer: { art: "zwilling", profile: [] }, du: false, grau: false });
   }
   function drahtGeschichte(d) {
@@ -465,7 +469,7 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
     out.push({ titel: `Störung: ${e.name}`, text: `${e.id === "krankmeldung" ? "Der Mitarbeiter meldet sich krank. Der Server meldet nur „Ausfall“: eine Schicht ohne Besetzung, ohne Grund und ohne Art." : e.id === "arbeitsunfall" ? "Ein Arbeitsunfall wird gemeldet." : `${e.name}.`}`, wer: { art: "niemand", profile: [] }, du: false, grau: false });
     if (e.id === "arbeitsunfall") out.push({ titel: "Alarm direkt an die Geschäftsführung", text: `Ein Arbeitsunfall geht ohne Stufen und ohne Umweg direkt an die Geschäftsführung, mit Glocke.${ich === "chefin" ? " Das bist du." : ""}`, wer: { art: "profil", profile: ["chefin"] }, du: ich === "chefin", grau: false });
     if (!buero) out.push({ titel: "Wer es erfährt: nicht gelesen", text: "Wer dieses Ereignis bekommt, wurde nicht gelesen.", wer: { art: "nicht_gelesen", profile: [] }, du: false, grau: false });
-    else out.push({ titel: `${buero.length} ${buero.length === 1 ? "Profil erfährt" : "Profile erfahren"} es zugleich`, text: `Der Zwilling schickt jedem seine Karte: ${und(ohneLohn.map((p) => (p === ich ? "dir" : pName(p))))}. Jeder bekommt nur seinen Teil.${buero.includes(LOHN) ? " Die Lohnbuchhaltung sieht es, bleibt aber außen." : ""}${empf.includes("sakra") ? " Auch der Sakra vor Ort bekommt es." : ""}`,
+    else out.push({ titel: `${buero.length} ${buero.length === 1 ? "Profil erfährt" : "Profile erfahren"} es zugleich`, text: `Der Zwilling schickt jedem seine Karte: ${und(ohneLohn.map((p) => (p === ich ? "dir" : pName(p))))}. Jeder bekommt nur seinen Teil.${buero.includes(LOHN) ? " Die Lohnbuchhaltung sieht es, bleibt aber außen." : ""}`,
       wer: { art: buero.length > 1 ? "teile" : "profil", profile: buero }, du: !!ich && buero.includes(ich) && ich !== LOHN, grau: false });
     if (e.kette && ketten && ketten[e.kette]) out.push(...ketteTeil(e.kette));
     const z = START_ZIEL[e.fakt];
@@ -478,11 +482,11 @@ export function lesenGeschichten(quellen, { profil = null, heute = null } = {}) 
         wer: { art: "niemand", profile: [] }, du: false, grau: false, folge: gl.map((d) => `dr:${d.id}`) });
     }
     else if (z.tun === "melden") {
-      const s = ablaufVon.get(z.ablauf).schritte[z.nr - 1];
-      out.push({ titel: `Schritt ${z.nr} wird gemeldet`, text: `Es startet kein neuer Ablauf. Der Zwilling meldet Schritt ${z.nr} von „${ablaufName(z.ablauf)}“: ${s ? s.titel : NICHT_GELESEN}.`, wer: s ? werVon(s) : { art: "nicht_gelesen", profile: [] }, du: s ? istIch(werVon(s)) : false, grau: !!(s && s.grau) });
+      const s = schrittKat(z.ablauf, z.nr), sNr = s ? s.nr : z.nr;
+      out.push({ titel: `Schritt ${sNr} wird gemeldet`, text: `Es startet kein neuer Ablauf. Der Zwilling meldet Schritt ${sNr} von „${ablaufName(z.ablauf)}“: ${s ? s.titel : NICHT_GELESEN}.`, wer: s ? werVon(s) : { art: "nicht_gelesen", profile: [] }, du: s ? istIch(werVon(s)) : false, grau: !!(s && s.grau) });
     } else {
-      const s1 = ablaufVon.get(z.ablauf).schritte[z.nr - 1], idx = out.length, lohn = !!(s1 && s1.grau);
-      out.push({ titel: `Ablauf starten: ${ablaufName(z.ablauf)}`, text: lohn ? `Der erste Schritt gehört zum Lohn: der Zwilling startet hier nie von selbst, nur mit einem Ja.` : `Der Zwilling startet „${ablaufName(z.ablauf)}“ ab Schritt ${z.nr}.`,
+      const s1 = schrittKat(z.ablauf, z.nr), idx = out.length, lohn = !!(s1 && s1.grau);
+      out.push({ titel: `Ablauf starten: ${ablaufName(z.ablauf)}`, text: lohn ? `Der erste Schritt gehört zum Lohn: der Zwilling startet hier nie von selbst, nur mit einem Ja.` : `Der Zwilling startet „${ablaufName(z.ablauf)}“ ab Schritt ${s1 ? s1.nr : z.nr}.`,
         wer: { art: lohn ? "mensch" : "zwilling", profile: [] }, du: false, grau: false, entscheidung: { art: lohn ? "schutz" : "ja", ja: "Ja, starten", nein: "Nicht starten" } });
       out.push(...ablaufTeil(z.ablauf, idx));
       out.push({ titel: "Ohne Start", text: "Der Ablauf startet nicht. Das Ereignis bleibt in der Liste, bis jemand es aufnimmt.", wer: { art: "niemand", profile: [] }, du: false, grau: false, wennNein: idx });
