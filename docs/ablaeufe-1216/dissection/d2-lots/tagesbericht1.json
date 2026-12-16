@@ -630,6 +630,76 @@
      "Matrice personne × mois du cockpit (tage : Erfasst/Soll/Offen/Quote ; stunden : Gesamt/Ø/Einsatztage) + variante design3c (tableau unique, liste au téléphone, Offen ≥ 5 en warn, aucune couleur de performance par personne). Composant pur alimenté par teamKennzahlen : clic = onMonatOeffnen, aucune écriture ni signal."
     ]
    ]
+  },
+  "src/modules/tagesbericht/components/NetzCockpit.jsx": {
+   "lignes": 716,
+   "tranches": [
+    [
+     1,
+     240,
+     "En-tête et état : Cockpit de la Leitung sous netz:cockpit_1202 ; « Was ist das hier? » mémorisé dans localStorage ; UNE lecture groupée (151-156 : vorschläge, leitung, echtStatus, versionen, einstufung, automatik ; 167 messung après coup) ; verrou synchrone nach() ; motor() = leitungRepo.entscheiden (217) ; ja() = annehmen pour une proposition, sinon motor ja ; « Alle vermerken » un par un, arrêt au premier refus."
+    ],
+    [
+     240,
+     479,
+     "Gestes : nein() = verwerfen ou motor nein ; problem() → gesten.leitungWeitergeben (249), Details ou « nicht mehr verfolgen » confirmé ; pausieren = steuerungRepo.zurueck(version pauseZiel) (267), 55000 → simulation exigée, renvoi à la Steuerung ; fortsetzen = netz_echt_fortsetzen (285, clé netz:echt_fortsetzen_1202), 42501 hors Leitung. Rendu : bannière, trois nombres, Wartet auf dich (Ja/Nein, Nachtragen), Läuft gerade (barre n/m), Probleme (un bouton), Steuern (⏸ ▶ Alles prüfen Expertenansicht)."
+    ],
+    [
+     479,
+     716,
+     "Niveaux en petit (STUFEN, Lohn dit une fois), MessungKarte, LernKarte, Was-wäre (au clic : lastRepo.lesen 583 = Höchstlast lue mais seulement pour la simulation, steuerungRepo.verlauf(28) 591), cartes expertes sous clés (Funktion, Entlastung, RegelTest, Fusion, Eskalation, Stufe 3, Kanal), confirmations Bestaetigen, HilfeBlatt, NetzPauseFragtKarte, CockpitFuenf, AutopilotKarte. Aucune cloche émise d'ici."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/NetzCockpitLesen.jsx": {
+   "lignes": 111,
+   "tranches": [
+    [
+     1,
+     111,
+     "« Cockpit für alle » (netz:cockpit_alle_1204) pour un Büro hors Leitung : une lecture parallèle cockpitAlleRepository.teil() + Stamm, 42501 → rien, autre panne → « nicht gelesen ». Phrase d'état, trois nombres, Probleme, Läuft gerade, propositions qui attendent la GF. Aucun bouton, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/NetzLeitstand.jsx": {
+   "lignes": 101,
+   "tranches": [
+    [
+     1,
+     101,
+     "« Leitstand des Netzes » : repo.leitstand() filtré au serveur (GF tout, Einsatzleitung planning, Abteilung ses fonctions) ; 55000/42501 → rien, autre panne → « nicht gelesen » ; Netz, Gründe, Betrieb, Abteilungen/Funktionen/Abläufe avec Details, Kennzahlen 90 j, Engpässe, Dauer. Lecture seule, bouton « Neu laden »."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/NetzLeitung.jsx": {
+   "lignes": 157,
+   "tranches": [
+    [
+     1,
+     157,
+     "« Entscheidungen des Motors » (netz:leitung_bildschirm_1201), replié, Leitung seule : lit à l'ouverture (repo.lesen), chaque proposition décidée seule : Ausführen (ja, gelé en Testmodus), Ablehnen (nein), « Nicht mehr verfolgen » confirmé — même RPC netz_leitung_entscheiden que le Cockpit (ligne 56). Aucune décision groupée, aucune cloche."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "« La vraie pause » (netz:pause_fragt_1204) : repo.status() ; pausierbar → ⏸ (tout à « fragt vorher », réseau reste réel) via repo.setzen(), pausiert → ▶ repo.fortsetzen() (le plafond d'avant) ; confirmation, verrou, relecture puis onFertig. 42501/55000 → rien. RPC hors lignes d'extracteur."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/NetzQvLesen.jsx": {
+   "lignes": 84,
+   "tranches": [
+    [
+     1,
+     84,
+     "« Mein Teil des Netzes » (QV-2) : repo.leitstand() + Stamm en parallèle, 42501 → rien ; phrase, Laufend/Verspätet/Blockiert, Probleme, Läuft gerade, propositions en attente de la GF. Lecture seule, aucun bouton, aucun signal."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -1522,6 +1592,233 @@
     "ref": "keiner",
     "regler": "aucun"
    }
+  },
+  {
+   "id": "tagesbericht.netzMotorEntscheiden",
+   "titre_de": "Vorschlag des Netz-Motors ausführen, ablehnen oder nicht mehr verfolgen",
+   "fichier_ligne": "src/modules/tagesbericht/components/NetzCockpit.jsx:216",
+   "appels": [
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:217"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/components/NetzLeitung.jsx:56",
+    "src/modules/tagesbericht/netzVorschlaege.js:523",
+    "supabase/migrations/20261202000310_netz_perf_lesen.sql:567"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_leitung_entscheiden → netz_motor_entscheiden (journal netz_motor_aktionen, exécution de l'action ja)"
+    }
+   ],
+   "ecran": "Cockpit des Abläufe-Tabs, « Wartet auf dich » et « Probleme » ; NetzLeitung « Entscheidungen des Motors »",
+   "bouton": "Ja, machen / Nein / Nicht mehr verfolgen",
+   "declencheur": "carte du moteur dans « Wartet auf dich » (action proposée au niveau 1–2)",
+   "suivants": [
+    "tagesbericht.ablaufSchrittWeitergeben"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261201004200_netz_leitung_entscheid.sql:72 (netz_motor_leitung : 42501 hors Leitung, 55000 clé AUS)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "aucun",
+     "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:209",
+     "quoi": "message à l'écran seulement ; aucune cloche quand une proposition attend",
+     "devrait": true
+    }
+   ],
+   "doutes": "Ja gelé en Testmodus (NetzLeitung.jsx:105) ; « kein_empfaenger » / « hinfaellig » rendus comme texte, sans suite.",
+   "ereignis": {
+    "art": "signal",
+    "was": "action du moteur en état « vorgeschlagen » (netz_motor_aktionen non simulée) au niveau < 3",
+    "erkannt": "supabase/migrations/20261214120100_autopilot_netz.sql:266",
+    "brancher": ""
+   },
+   "signal_aus": "zustand rendu (ausgefuehrt / abgelehnt) ; l'action exécutée produit son propre effet (tâche, relais) ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "netz-motor",
+     "liest": [
+      "supabase/migrations/20261214120100_autopilot_netz.sql:266 (netz_motor_stufe)",
+      "supabase/migrations/20261202000310_netz_perf_lesen.sql:586 (netz_motor_aktionen)"
+     ],
+     "schwelle": "niveau calculé ≥ 3 et schutz ∉ {paie, neu} → le moteur exécute sans Ja ; unumkehrbar/kunde → niveau 2 avec délai d'Einspruch",
+     "sichtbar": "« Heute erledigt » et « Das Netz verfolgt gerade selbst » dans le Cockpit (NetzCockpit.jsx:424)",
+     "zurueck": "« Nein » / nicht_mehr_verfolgen sur l'action ; ⏸ pausieren ramène tout à « fragt vorher »",
+     "brancher": "planifier netz_motor_ticken (pg_cron non versionné, 20261201001100_netz_motor_lauf.sql:10)"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "propose, la Leitung clique Ja",
+     "pfad": "src/modules/tagesbericht/components/NetzCockpit.jsx:217"
+    },
+    "2": {
+     "tut": "agit après délai d'Einspruch si unumkehrbar/kunde",
+     "pfad": "supabase/migrations/20261214120100_autopilot_netz.sql:268"
+    },
+    "3": {
+     "tut": "le moteur exécute seul",
+     "pfad": "supabase/migrations/20261214120100_autopilot_netz.sql:268 (exécution liée à netz_motor_ticken non planifié)"
+    },
+    "4": {
+     "tut": "comme 3 (plafond least(v_gewollt, v_max, 3))",
+     "pfad": "Regler ohne Wirkung (nicht gelesen) — plafonné à 3, 20261214120100_autopilot_netz.sql:268"
+    },
+    "5": {
+     "tut": "apprentissage",
+     "pfad": "Regler ohne Wirkung (nicht gelesen) — stand.js:100"
+    },
+    "ref": "netz",
+    "regler": "selbststaendigkeit_bereich « ablaeufe » via netz_motor_stufe ; granularité : Ablauf / étape / signal (netz_motor_stufen)"
+   }
+  },
+  {
+   "id": "tagesbericht.netzPausieren",
+   "titre_de": "Netz-Automatik pausieren (zurück auf die Testversion)",
+   "fichier_ligne": "src/modules/tagesbericht/components/NetzCockpit.jsx:263",
+   "appels": [
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:267"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/netzVorschlaege.js:457",
+    "supabase/migrations/20261205101100_netz_steuerung_zurueck_garde_bis.sql:23",
+    "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_steuerung_zurueck → insert netz_steuerung_versionen (art zurueck)"
+    }
+   ],
+   "ecran": "Cockpit, carte « Steuern », bouton ⏸ après Bestaetigen",
+   "bouton": "Automatik pausieren",
+   "declencheur": "décision de la Leitung (problèmes, doute)",
+   "suivants": [
+    "tagesbericht.netzFortsetzen"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261205101100_netz_steuerung_zurueck_garde_bis.sql:31 (netz_steuerung_leitung : 42501 / 55000)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "aucun",
+     "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:276",
+     "quoi": "message pause_fertig à l'écran seulement",
+     "devrait": false
+    }
+   ],
+   "doutes": "Retour qui remonte un niveau → 55000, simulation exigée, renvoi à la Steuerung (NetzCockpit.jsx:271).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic ⏸ de la Leitung ; état détectable : hausse des Probleme / refus du moteur",
+    "erkannt": null,
+    "brancher": "règle sur le compte des Probleme du Cockpit (cockpitSicht) ou des refus de netz_motor_aktionen sur 24 h"
+   },
+   "signal_aus": "nouvelle version de la Steuerung ; bannière du Cockpit passe à « Test » ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "src/modules/tagesbericht/components/NetzCockpit.jsx:188 (cockpitSicht : zahlen.probleme)",
+      "supabase/migrations/20261202000310_netz_perf_lesen.sql:586 (netz_motor_aktionen)"
+     ],
+     "schwelle": "plus de N actions refusées ou en erreur sur 24 h (N à fixer par la Chefin) → pause automatique vers la dernière version de test",
+     "sichtbar": "bannière du Cockpit « pausiert » + message dans « Steuern »",
+     "zurueck": "▶ fortsetzen (netz_echt_fortsetzen)",
+     "brancher": "job serveur lisant netz_motor_aktionen et appelant netz_steuerung_zurueck"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung pause à la main",
+     "pfad": "src/modules/tagesbericht/components/NetzCockpit.jsx:267"
+    },
+    "2": {
+     "tut": "non prévu",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "non prévu",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "ref": "netz",
+    "regler": "aucun réglage de niveau propre : geste de la Leitung seulement ; granularité : réseau entier"
+   }
+  },
+  {
+   "id": "tagesbericht.netzFortsetzen",
+   "titre_de": "Netz-Automatik fortsetzen (Entscheidung der Eigentümerin wieder anwenden)",
+   "fichier_ligne": "src/modules/tagesbericht/components/NetzCockpit.jsx:282",
+   "appels": [
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:285"
+   ],
+   "autres_lieux": [
+    "src/modules/tagesbericht/netzVorschlaege.js:462",
+    "supabase/migrations/20261202000800_netz_echt_fortsetzen.sql:122"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "netz_echt_fortsetzen → nouvelle version netz_steuerung_versionen (instantané de la décision)"
+    }
+   ],
+   "ecran": "Cockpit, carte « Steuern », bouton ▶ après Bestaetigen (clé netz:echt_fortsetzen_1202 ; AUS : ouvre la Steuerung)",
+   "bouton": "Automatik fortsetzen",
+   "declencheur": "état « test » ou « pausiert » du réseau",
+   "suivants": [
+    "tagesbericht.netzMotorEntscheiden"
+   ],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261202000800_netz_echt_fortsetzen.sql:157 (netz_steuerung_leitung : 42501 hors Leitung)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "aucun",
+     "ou": "src/modules/tagesbericht/components/NetzCockpit.jsx:293",
+     "quoi": "message weiter_fertig + lignes nées après la décision restent « fragt vorher »",
+     "devrait": false
+    }
+   ],
+   "doutes": "Refusé (55000) si motor, stufen, testmodus ou schutz_erweitert éteints (20261202000800_netz_echt_fortsetzen.sql:170-182).",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "clic ▶ de la Leitung ; état détectable : version courante = pause, aucun problème depuis X jours",
+    "erkannt": null,
+    "brancher": "règle lisant la version courante de netz_steuerung_versionen et les Probleme du Cockpit"
+   },
+   "signal_aus": "nouvelle version réelle ; bannière « auto » ; aucune cloche",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "supabase/migrations/20261202000800_netz_echt_fortsetzen.sql:170 (décision de la propriétaire)",
+      "src/modules/tagesbericht/components/NetzCockpit.jsx:188 (zahlen.probleme)"
+     ],
+     "schwelle": "pause automatique depuis ≥ 1 jour et 0 problème ouvert → reprise de l'instantané de la décision",
+     "sichtbar": "bannière du Cockpit et texte nichtExaktText",
+     "zurueck": "⏸ pausieren (netz_steuerung_zurueck)",
+     "brancher": "job serveur appelant netz_echt_fortsetzen avec la garde 55000 intacte"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "la Leitung reprend à la main",
+     "pfad": "src/modules/tagesbericht/components/NetzCockpit.jsx:285"
+    },
+    "ref": "netz",
+    "regler": "aucun réglage propre ; reprend l'instantané de la décision (netz:echt_alles_1202) ; granularité : réseau entier"
+   }
   }
  ],
  "techniques": [
@@ -1641,15 +1938,257 @@
     "src/modules/tagesbericht/components/MeinZwilling.jsx:74"
    ],
    "raison": "tagesberichtRepository.meinZwillingLesen : lecture filtrée au serveur"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:151",
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:152",
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:153",
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:154",
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:155",
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:156"
+   ],
+   "raison": "Lecture groupée du Cockpit au montage (propositions, décisions du moteur, état réel, versions de la Steuerung, Einstufung, ce que le réseau fait seul) — chacune derrière la clé de son bloc."
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:167"
+   ],
+   "raison": "Mesures du réseau sur 30 jours, lues après la lecture groupée (carte Messung, Das Netz lernt, Entlastung)."
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:583"
+   ],
+   "raison": "Höchstlast par fonction lue au clic « Durchspielen » de Was wäre : simulation seulement, aucun effet sur le moteur (voir regler_ohne_wirkung)."
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/components/NetzCockpit.jsx:591"
+   ],
+   "raison": "Verlauf du moteur sur 28 jours lu au premier scénario Ausfall de Was wäre komplett ; rien n'est écrit."
   }
  ],
- "ablaeufe": [],
+ "ablaeufe": [
+  {
+   "id": "D2.tagesbericht.ablaufEinrichten",
+   "titre_de": "Ablauf anlegen und starten",
+   "schritte": [
+    {
+     "geste": "tagesbericht.ablaufVorlageSpeichern",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.qeAnlegen",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.ablaufStarten",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.folgeSchrittAusfuehren",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "la Leitung crée un modèle d'Ablauf puis le démarre pour un Anlass (ou un Netz-Vorschlag « Ja »)"
+   },
+   "endSignal": {
+    "was": "tâche de la première étape posée chez le porteur de la fonction (state:koordination)",
+    "beleg": "src/lib/ketten/repository.js:920"
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufSchritt"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufSchritt",
+     "wie": "tâche kette:<dossier>:folge_1 dans state:koordination",
+     "beleg": "src/modules/tagesbericht/ablaufKette.js:155"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « ablaeufe » (netz_motor_stufe)",
+    "erbt": "chaque étape hérite du niveau du domaine Abläufe, plafonné par schutz (paie/neu ≤ 1)"
+   },
+   "trous": [
+    "Cloche « Aufgabe zugewiesen » seulement pour une tâche à profil (src/modules/koordination/repository.js:420) : un porteur nommé n'est pas averti.",
+    "Porteur absent ou non couvert → refus sans cloche à la Leitung."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.ablaufSchritt",
+   "titre_de": "Ablauf-Schritt erledigen und weitergeben",
+   "schritte": [
+    {
+     "geste": "tagesbericht.anhangHochladen",
+     "profil": "mitarbeiter"
+    },
+    {
+     "geste": "tagesbericht.anhangEntfernen",
+     "profil": "mitarbeiter"
+    },
+    {
+     "geste": "tagesbericht.ablaufSchrittWeitergeben",
+     "profil": "mitarbeiter"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "tâche de l'étape reçue dans Meine Ablauf-Schritte"
+   },
+   "endSignal": {
+    "was": "étape suivante « offen » chez son porteur, ou dossier fertig à la dernière étape",
+    "beleg": "src/modules/tagesbericht/ablaufRepository.js:208"
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufEinrichten",
+    "D2.tagesbericht.ablaufFuehren"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufEinrichten",
+     "wie": "le oui de l'étape relance folgeSchrittAusfuehren pour l'étape n+1",
+     "beleg": "src/modules/tagesbericht/ablaufKette.js:181"
+    },
+    {
+     "ablauf": "D2.tagesbericht.ablaufFuehren",
+     "wie": "étape bloquée / en retard → carte « Probleme » ou proposition du moteur dans le Cockpit",
+     "beleg": "src/modules/tagesbericht/components/NetzCockpit.jsx:249"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « ablaeufe »",
+    "erbt": "le relais hérite du niveau de l'étape (action weitergeben du moteur)"
+   },
+   "trous": [
+    "Le relais n'est déclenché que par le clic : statut erledigt de la tâche sans trigger (voir geste ablaufSchrittWeitergeben)."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.ablaufFuehren",
+   "titre_de": "Abläufe führen: Dossier steuern und Netz-Motor entscheiden",
+   "schritte": [
+    {
+     "geste": "tagesbericht.ablaufDossierLeitung",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.netzMotorEntscheiden",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.netzPausieren",
+     "profil": "chefin"
+    },
+    {
+     "geste": "tagesbericht.netzFortsetzen",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "carte « Wartet auf dich » ou « Probleme » dans le Cockpit (proposition du moteur, étape bloquée)"
+   },
+   "endSignal": {
+    "was": "carte traitée (ausgefuehrt / abgelehnt / weitergegeben) et relue",
+    "beleg": "src/modules/tagesbericht/components/NetzCockpit.jsx:207"
+   },
+   "weiter": [
+    "D2.tagesbericht.ablaufSchritt"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.ablaufSchritt",
+     "wie": "leitungWeitergeben / action ja du moteur pose la tâche de l'étape suivante",
+     "beleg": "src/modules/tagesbericht/components/NetzCockpit.jsx:249"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "selbststaendigkeit_bereich « ablaeufe » (netz_motor_stufe) ; ⏸ ramène tout à « fragt vorher »",
+    "erbt": "les décisions du moteur héritent du niveau calculé par Ablauf / étape / signal"
+   },
+   "trous": [
+    "pg_cron de netz_motor_ticken et netz_vorschlaege_folgen non versionné (20261201001100_netz_motor_lauf.sql:10 ; 20261202000900_netz_vorschlaege_folgen.sql:25) : le niveau 3+ peut ne jamais s'exécuter.",
+    "Aucune cloche quand une proposition attend la Leitung : visible seulement en ouvrant le Cockpit."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.auftragGeben",
+   "titre_de": "Auftrag an eine Person senden",
+   "schritte": [
+    {
+     "geste": "tagesbericht.auftragSenden",
+     "profil": "chefin"
+    }
+   ],
+   "ereignis": {
+    "art": "eingabe",
+    "was": "la Leitung écrit un Auftrag dans le Tagesbericht d'une personne"
+   },
+   "endSignal": {
+    "was": "Auftrag visible dans « Aufträge » de la personne",
+    "beleg": "src/modules/tagesbericht/auftragDienst.js:38"
+   },
+   "weiter": [
+    "D2.tagesbericht.auftragAnnehmen"
+   ],
+   "weiter_ausloesung": [
+    {
+     "ablauf": "D2.tagesbericht.auftragAnnehmen",
+     "wie": "Auftrag ouvert lu dans AuftraegeBlock / MeinZwilling de la personne",
+     "beleg": "src/modules/tagesbericht/auftragDienst.js:37"
+    }
+   ],
+   "stufe_kette": {
+    "regler": "aucun (geste manuel de la Leitung)",
+    "erbt": "rien : pas de niveau sur l'Auftrag"
+   },
+   "trous": [
+    "Aucune Frist ni rappel si l'Auftrag n'est pas quittiert."
+   ]
+  },
+  {
+   "id": "D2.tagesbericht.auftragAnnehmen",
+   "titre_de": "Auftrag quittieren oder in die eigenen Aufgaben übernehmen",
+   "schritte": [
+    {
+     "geste": "tagesbericht.auftragQuittieren",
+     "profil": "mitarbeiter"
+    },
+    {
+     "geste": "tagesbericht.meinZwillingAuftragUebernehmen",
+     "profil": "mitarbeiter"
+    }
+   ],
+   "ereignis": {
+    "art": "signal",
+    "was": "Auftrag ouvert affiché à la personne"
+   },
+   "endSignal": {
+    "was": "Auftrag quittiert (Auskunft : quittances tba-…)"
+   },
+   "weiter": [],
+   "weiter_ausloesung": [],
+   "stufe_kette": {
+    "regler": "aucun",
+    "erbt": "rien"
+   },
+   "trous": [
+    "La quittance ne renvoie aucun signal à la Leitung.",
+    "Übernehmen dans MeinZwilling n'écrit pas de tâche (bug MeinZwilling.jsx:122)."
+   ]
+  }
+ ],
  "doutes": [
   "netz_motor_ticken et netz_vorschlaege_folgen sont écrits pour pg_cron mais leur planification n'est pas versionnée (20261201001100_netz_motor_lauf.sql:10, 20261202000900_netz_vorschlaege_folgen.sql:25) : le niveau 4 du Netz ne s'exécute que si M3 a posé le cron à la main.",
   "Les Aufträge non quittancés deviennent visibles à la Vertretung après 4 h seulement à la lecture (tagesbericht_auftrag_sicht) : aucun cron ni cloche ne le signale.",
   "Les gestes du dialogue (schreiben, punktSetzen, weitergabeAnbieten, gelesen, punktErledigen, weitergabeEntscheiden) et Erinnern / Datenschutz-Bestätigung sont exécutés par hooks.js / dialogRepository.js (lot voisin) : ce lot n'en voit que les écrans.",
   "« Ich bin abwesend » (MeineVertretung.jsx:283) et « Kann nicht vertreten » (MeineVertretung.jsx:291) déclenchent le passage au remplaçant suivant (règle D1 côté serveur) ; ce lot ne voit pas si une cloche part vers ce remplaçant : à vérifier dans le lot de hooks.js / vertretung.",
-  "MeineZiele.jsx:38/:47/:91 : le Stand, un Meilenstein et un Messpunkt s'écrivent via hooks.js (hors lot, sans ligne d'extracteur ici) ; aucun signal vers la GF n'est visible : un Messpunkt sous le seuil d'un Funktionsziel ne déclenche rien côté tagesbericht (à vérifier dans le lot ziele)."
+  "MeineZiele.jsx:38/:47/:91 : le Stand, un Meilenstein et un Messpunkt s'écrivent via hooks.js (hors lot, sans ligne d'extracteur ici) ; aucun signal vers la GF n'est visible : un Messpunkt sous le seuil d'un Funktionsziel ne déclenche rien côté tagesbericht (à vérifier dans le lot ziele).",
+  "NetzPauseFragtKarte.jsx:66 : la « vraie pause » (repo.setzen / repo.fortsetzen, RPC netz_pause_fragt) n'a pas de ligne d'extracteur ; même événement que netzPausieren / netzFortsetzen, noté en autres_lieux."
  ],
  "bugs": [
   "src/modules/koordination/repository.js:420 — une tâche de chaîne adressée à une PERSONNE (besitzerId, porteur de la fonction) ne déclenche aucune cloche « Aufgabe zugewiesen » : le porteur suivant n'est pas prévenu (seules les tâches à besitzerRolle sonnent).",
