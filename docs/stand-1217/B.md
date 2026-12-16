@@ -37,3 +37,30 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - `monatsabschluss_lohn` : ersetzt, par DL.lohn.monatAbschluss.
 - Banc `tests/ablaeufe-1216/dlohn-banc.test.mjs` : **8/8** en UTC et en Europe/Berlin.
 - Aucun fichier de `src/` ni de `supabase/` n'est modifié. La paie a seulement été lue.
+
+## B3 — Catalogue unique (`docs/ablaeufe-1217/`)
+
+- **Un seul fichier** : `KATALOG.json`, avec son rendu `KATALOG.md`. Il est généré par `katalog-bauen.mjs` à partir des six dissections : D1, D2 (B1), D3, D4, D5 et D-LOHN (B2).
+- **728 Abläufe bruts → 700 dans le catalogue**, 1 559 pas. Après fusion : D1 171, D2 107, D3 65, D4 168, D5 123, LOHN 66.
+  - **28 doublons fusionnés**, chacun motivé dans `b3-zusammenlegung.json` :
+    - les 44 recouvrements entre dissections (même geste ou même ligne d'écriture) ont été relevés par script, puis tranchés à la main : 21 fusions et 18 liens « verwandt » (devenus des suites) ; les 5 autres sont des lignes partagées sans lien de processus ;
+    - le banc de cohérence a trouvé 4 doublons de plus à l'intérieur de D2 ;
+    - D1 portait un id en double (`D1.app.wocheKopieren`).
+- **Chaque Ablauf** a son événement, ses pas (geste et profil), son signal de fin et sa suite. Quand il n'y a pas de suite, le trou est noté.
+  - 324 Abläufe ont une suite, 376 n'ont qu'un trou noté, 266 sont isolés. 763 trous au total.
+  - D1 et D3 n'avaient pas de champs d'événement : 311 Abläufe portent un événement ou un signal de fin « abgeleitet » (tiré du premier ou du dernier geste).
+  - 14 événements D2 sans ligne qui les détecte sont marqués « trou de détection ».
+  - 72 Abläufe touchent la paie.
+- **Table « ancien id → nouveau ou périmé »** : les 67 anciens ids des cinq sources, tous tranchés : **53 ersetzt, 14 veraltet**, 0 ouvert.
+  - 2 divergences sont résolues : `vorschuss` et `monatsabschluss_lohn` étaient « veraltet » pour D5, « ersetzt » pour D-LOHN ; tranché ersetzt.
+  - La session B a tranché elle-même 22 ids, notés dans `b3-alt-urteile.json`.
+- **Liste exacte des anciens Abläufe à effacer complètement** (`loeschen`), avec les fichiers qui les portent encore, recalculés par git grep : auslagen, ausschreibung_angebot, altfall_klaerung, projekt_wochenstatus, strafzettel, inventur, qm_jahresbewertung, prozess_verbesserung, eingangsrechnung, jahresabschluss, rechnung_verfolgung, storno_ausgangsrechnung, ust_bwa, steuer_finanzamt.
+  - 2 listes « nicht anfassen » : `strafzettel` n'apparaît que comme mot d'une liste « Geld », `jahresabschluss` comme thème de démo.
+  - `fall_dossier` n'est PAS périmé.
+- **Gestes sans Ablauf** : D5 213, LOHN 16 (surtout des réglages). Ils sont gardés pour B4 ③.
+- Banc `tests/ablaeufe-1216/katalog-banc.test.mjs` : **8/8** en UTC et en Europe/Berlin. Bancs de la session : 30/30.
+- **D1, collision levée, et manque découvert** :
+  - le registre de D1 s'écrit désormais dans `registre-lecture-d1.json` (avant, D1 et D2 écrasaient le même fichier) ;
+  - le banc D1 montre alors que **la lecture de D1 n'est pas intégrale sur le code actuel** : 82 fichiers absents (11 261 lignes : abwesenheit, bestaetigung, durchfuehrung, ma-*), `App.jsx` 3050–3131 et 6746–14248 sautés, et 2 défauts de données déjà relevés en B1 ;
+  - ce n'est pas un lot de B : signalé à la coordination ;
+  - le catalogue reprend D1 tel qu'il a été livré.

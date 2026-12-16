@@ -1,8 +1,8 @@
 // DISSECTION-1 · assemble le registre de LECTURE INTÉGRALE (docs/LECTURE-INTEGRALE.md).
 // Entrée : d1-lecture/<lot>.json (un par agent de lecture). Sortie :
-//   - registre-lecture.json  ({ fichiers: { chemin: { lignes, tranches } } }, App.jsx réuni)
+//   - registre-lecture-d1.json  ({ fichiers: { chemin: { lignes, tranches } } }, App.jsx réuni)
 //   - perimetre-d1.txt        (la liste exacte des fichiers du périmètre, pour le contrôle)
-// Contrôle : node scripts/lecture/registre-pruefen.mjs docs/ablaeufe-1216/dissection/registre-lecture.json $(cat docs/ablaeufe-1216/dissection/perimetre-d1.txt)
+// Contrôle : node scripts/lecture/registre-pruefen.mjs docs/ablaeufe-1216/dissection/registre-lecture-d1.json $(cat docs/ablaeufe-1216/dissection/perimetre-d1.txt)
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,7 +20,7 @@ for (const l of lose) for (const [f, e] of Object.entries(l.fichiers || {})) {
 for (const z of Object.values(fichiers)) z.tranches.sort((a, b) => a[0] - b[0]);
 const perimetre = dateien();
 const sortiert = Object.fromEntries(Object.keys(fichiers).sort().map((k) => [k, fichiers[k]]));
-writeFileSync(path.join(HIER, "registre-lecture.json"), JSON.stringify({
+writeFileSync(path.join(HIER, "registre-lecture-d1.json"), JSON.stringify({
   perimetre: "DISSECTION-1 — voir perimetre-d1.txt (fichiers non-tests ; paie exclue : lohn*, AbwesenheitenView.jsx — exclues (paie), non ouvertes)",
   fichiers: sortiert,
 }, null, 1) + "\n");

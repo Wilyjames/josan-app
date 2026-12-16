@@ -100,7 +100,7 @@ describe("DISSECTION-1 · D1.json couvre le code réel", () => {
 
 describe("DISSECTION-1 · lecture intégrale prouvée (docs/LECTURE-INTEGRALE.md)", () => {
   it("le registre couvre chaque fichier du périmètre de la ligne 1 à la dernière, avec un constat réel par tranche", () => {
-    const R = JSON.parse(readFileSync(path.join(RACINE, "docs/ablaeufe-1216/dissection/registre-lecture.json"), "utf8")).fichiers;
+    const R = JSON.parse(readFileSync(path.join(RACINE, "docs/ablaeufe-1216/dissection/registre-lecture-d1.json"), "utf8")).fichiers;
     const fautes = [];
     for (const f of dateien()) {
       const s = readFileSync(path.join(RACINE, f), "utf8"); const n = s.split("\n").length - (s.endsWith("\n") ? 1 : 0);
