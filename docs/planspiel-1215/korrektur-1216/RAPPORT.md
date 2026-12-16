@@ -9,7 +9,7 @@ Paie ni lue ni touchée. Aucune lecture ni écriture en staging ou en prod (« n
 
 ## 0. Périmètre lu en entier (LECTURE INTÉGRALE)
 
-21 fichiers, 4 593 lignes — registre `docs/planspiel-1215/korrektur-1216/registre.json` :
+21 fichiers, 4 658 lignes (relus après la fusion de pose-1216-b : PlanspielTor.jsx, appDaten.jsx, quellenLeser.js, geschichten.js, p1b-app.js l.102-151) — registre `docs/planspiel-1215/korrektur-1216/registre.json` :
 
 - sources de la ville : `docs/planspiel-1215/plan/p1-daten.js`, `p1a-korrektur.js`, `p1b-app.js`, `p2-motor.js`, `p3-karte.js`, `p4-blatt.js` ;
 - hôte et lecteurs : `src/modules/planspiel1215/host/quellenLeser.js`, `host/appDaten.jsx`, `host/PlanspielTor.jsx`, `host/leser.js`,
@@ -24,7 +24,7 @@ et la régénération est prouvée identique à l'octet au commit 1).
 
 ```
 $ node scripts/lecture/registre-pruefen.mjs docs/planspiel-1215/korrektur-1216/registre.json <les 21 fichiers>
-périmètre : 21 fichiers, 4593 lignes ; registre : 21 fichiers
+périmètre : 21 fichiers, 4658 lignes ; registre : 21 fichiers
 LECTURE INTÉGRALE PROUVÉE
 ```
 
@@ -150,3 +150,15 @@ O11 avec `--basis` (DOM AUS ligne à ligne contre la prod f1677c774b).
 - `planspiel-1215-sicherheit.test.js` : **8/8 en TZ=UTC et 8/8 en TZ=Europe/Berlin** (7 profils + Mitarbeiter sans Planspiel) ;
   les autres fichiers vitest du Planspiel verts dans les deux fuseaux.
 - « Übungswelt » reste dans les données de la maquette : c'est la marque par laquelle l'écran retire toute phrase inventée.
+
+## Constats de la relecture après fusion (non corrigés ici, signalés)
+
+- `quellenLeser.js` : avec `concept:ablaeufe_v2_1216` actif et `concept:signale_v2_1216` inactif, `signalPlan` vaut `undefined`
+  (`V2_1216.signale` n'existe pas dans le catalogue) — laissé à l'intégration ADAPT-JUMEAU comme demandé.
+- `quellenLeser.js` : la fiche reçoit `kette: null` → l'Ist des gares n'y est jamais mesuré (« nicht gemessen » à l'écran, pas de faux 0).
+- `p1b-app.js` : fiche lue mais sans nom → `f.name || id` (l'identifiant passe ensuite par le filtre de texte de l'app).
+- `geschichten.js` : renumérotation 1..N des pas alors que les appariements se font par numéro ; replis `|| id` possibles
+  (profil sans nom, `SCHUTZ_WORT`, `regelName`) ; phrase « Auch der Sakra vor Ort bekommt es. » à aligner sur le libellé
+  retenu par le banc de sécurité.
+- `PlanspielTor.jsx` / `appDaten.jsx` : en quittant l'onglet, le conteneur est détaché ; la carte 2D s'arrête seule (conteneur
+  non affiché). La racine `<Einstellen/>` n'est pas démontée ; la ville ne démarre qu'une fois par session.
