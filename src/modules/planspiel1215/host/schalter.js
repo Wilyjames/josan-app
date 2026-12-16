@@ -15,3 +15,16 @@ export const PLANSPIEL_LEITUNG = Object.freeze(["chefin", "master"]);
 export function planspielAn(an = schalterAn) {
   try { return an(PLANSPIEL_SCHALTER) === true; } catch { return false; }
 }
+
+// ============================================================
+//  ABLÄUFE V2-1216 (concept:ablaeufe_v2_1216) — le catalogue retravaillé (ABL-AUDIT, docs/ablaeufe-1216/PROPOSITION.md) :
+//  seulement ce qui se fait dans l'app, découpé par geste et par profil, Fristen et signaux corrigés.
+//  Clé absente ou ≠ "an" = AUS : le Planspiel lit la v2 d'aujourd'hui, à l'octet. Fiche : docs/schalter/concept-ablaeufe-v2-1216.md.
+//  Aucune lecture de plus : le catalogue est un fichier statique (lesen/ablaeufeV2_1216.gen.json, généré par script).
+// ============================================================
+export const ABLAEUFE_V2_SCHALTER = "concept:ablaeufe_v2_1216";
+
+/** La clé, lue dans la carte read_from déjà lue par l'hôte (aucune lecture de plus). Seul « an » allume. */
+export function ablaeufeV2An(karte) {
+  try { return !!karte && typeof karte === "object" && karte[ABLAEUFE_V2_SCHALTER] === "an"; } catch { return false; }
+}

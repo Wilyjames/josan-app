@@ -1,0 +1,126 @@
+{
+  "fichiers": {
+    "src/lib/zwilling/reglerSimulation.js": {
+      "lignes": 1118,
+      "tranches": [
+        [1, 66, "En-tête du jumeau (M9 01.12) : rejoue 4 semaines de netz_motor_verlauf avec 2 réglages, un passage toutes les takt=15 min « comme pg_cron » (le jumeau SUPPOSE un cron du moteur, il n'en pose aucun) ; règles de niveau (0 paie, garde-fous ≤1, défaut global ≤1 sauf schalter.standard_frei, clé netz:stufen_1201, netz:geld_stufe1_1204), escalade ⓕ par paliers en jours ouvrés RP après max(échéance, début), un palier par étape et par jour, plafonds max_aktionen_pro_lauf / max_glocken_pro_lauf / max_glocken_pro_empfaenger_tag (3), palier 4 = une unité, arriéré lissé floor(rang/N)."],
+        [67, 111, "Commentaires netz-steuerung-4/6 et simulationsbericht (cloches par jour et par rôle traeger/vertretung/leitung/gf, jamais une personne) ; constantes AKTIONEN, PALIER_NAMEN [erinnerung, vertretung, leitung, gf], SCHUTZ_FOLGE ; STANDARD ligne 108 : paliers {erinnerung:1, vertretung:2, leitung:3, gf:5} jours ouvrés UNIFORMES pour toute étape, testmodus true, einspruch_stunden 24, leitung_funktion einsatzleitung, max 25 gestes / 10 cloches par passage."],
+        [112, 200, "ZUSTAENDE, GLOCKE = starten/weitergeben/erinnern (les trois gestes qui sonnent) ; werteVon fusionne défaut et réglage (paliers fusionnés un niveau) ; allesFrei lit verlauf.schalter.alles ; geldStufe1Von / kundeGeldVon (clé serveur netz:geld_stufe1_1204, netz:kunde_stufe3_1204) ; geldGeste plafonne l'argent ; schwellenVon (clé zwilling:signal_schwelle_1204) ; kettenVon lit verlauf.eskalation (clé zwilling:eskalation_1204) en [{p 1–4, wt}] ; naechsteStufe = premier palier de la chaîne ≥ palier demandé."],
+        [201, 310, "verantwortungVon / leitungZiel (clé zwilling:eskalation_verantwortung_1204) : palier 3 = Träger de la fonction responsable, ou « gf » si R = fonction de l'étape ; schwelleHaelt retient un départ automatique tant que la proposition est plus jeune que N h ; signalWegNachStart (zwilling:gleichlauf_signal_weg_1204) ; schrittEndeVon (zwilling:schritt_ende_1204) ; schutzVon classe paie/extra/neu/... ; stufeVon calcule le niveau effectif (0 si une ligne 0, plafond stufe_max, paie 0 ou 1 sous echt_alles, garde-fou ≤1, argent ≤1)."],
+        [311, 400, "einstellungVon plafonne les lignes de niveau posées sur un garde-fou ; calendrier de Berlin (berlinTeile, berlinTag mémoïsé par heure, tagPlus) ; verlaufAbdeckung (clé zwilling:verlauf_ehrlich_1213) dit combien de semaines pleines le verlauf couvre ; berlinMitternacht ; kalender(feiertage) : werktag = lun–ven hors fériés FOURNIS par le verlauf, plus = netz_motor_werktage_plus, seit = jours ouvrés dans ]von ; bis]."],
+        [401, 500, "historieSchritte (générateur, yield toutes les 250 lignes, clé zwilling:rejeu_global_1204) : vorschlagWeg (première fermeture par proposition), schliessenListe sans les lignes halt: ni erledigt:, halts de nicht_mehr_verfolgen, décisions humaines par clé logique (sim: retiré, échelle du rappel retirée), schritte (funktion, frist_werktage, défaut 0), dossiers, funktionen (ohne_traeger / ohne_vertretung par jour), gfAnzahl ; début de rejoue : plafonds maxA 25, maxG 10, maxE 3 (1–50), einspruch 24 h (1–168), test si réglage ou echtbetrieb_freigabe false."],
+        [501, 600, "fin() rend la fin observée d'une étape ; oeffnen n'ouvre jamais une étape de paie (sauf echt_alles) ; l'arriéré ouvert avant le départ est suivi dès startMs ; empfaengerDa : palier 1 = Träger, 2 = Vertretung, 3 = Leitung (fonction responsable ou GF si T17, sinon leitung_funktion), 4 = GF si gf_anzahl>0 ; empfaengerZahl palier 4 = nombre de GF ; anlegen crée le geste (niveau 0 refusé, 1 vorgeschlagen, 2 wartet einspruch_stunden, 3 immédiat ; mode test = simuliert) ; aBlanc : fermeture à blanc, relais simulé, wuerde_laeuten compté par jour et rôle."],
+        [601, 700, "ausfuehren : fermeture déclenche le relais weitergeben vers l'étape nr+1 si fait observé ; starten ouvre l'étape 1 avec frist = jours ouvrés + frist_werktage du modèle ; erinnern sonne si l'étape est ouverte ; sans destinataire → kein_empfaenger ; cloche comptée par jour et rôle (plafond C) ; boucle des passages : décisions humaines (halt → hinfaellig, erledigt, ja / Einspruch / refus ; en test aucun humain ne décide), fermetures humaines, ⓑ ouverture des étapes observées dans les dossiers (frist = heute + frist du modèle)."],
+        [701, 800, "ⓒ fermeture proposée sur fait observé (reproposée seulement sur fait nouveau, clé :n) ; ⓓ fermeture signal_weg d'une proposition, ⓔ départ automatique si niveau starten ≥ 2 et Schwelle passée ; ⓕ ESCALADE : ab = max(frist, von), arriéré lissé de floor(rang/maxE) jours ouvrés ; rappel en attente/Einspruch bloque ; palier = max fait + 1 ou chaîne G2 ; un palier par jour ; seuil = chaîne.wt sinon w.paliers (1/2/3/5) ; kal.seit(ab, heute) < seuil → rien ; plafond par destinataire simulé ; ⓖ exécution 2 tours, palier 4 = 1 unité, plafond maxG et maxE ; hypothèse « alle » = ja une minute après."],
+        [801, 900, "aktionAus exporte geste, palier, rôle qui sonne ; summierenSchritte compte gestes, vorgeschlagen (niveau 1 créés par un passage), wuerde_laeuten, gelaeutet (destinataires), glocken par palier / art / fonction, régime de la GF par jour (palier 4 ou palier 3 rendu à la GF), étapes ouvertes, en retard au stichtag (kal.seit(frist) > 0), durées moyennes ; lohn_nur_gezaehlt ; differenz récursive ; stufenWechsel liste hoch / runter / geschuetzt entre deux réglages."],
+        [901, 1000, "simuliereEinstellung (stichtag obligatoire) : deux rejeux alt / neu, gestes changés, differenz, stufenWechsel, berichtVergleich ; beobachtungen (générateur) : observations de fermeture triées par vorgang ; lohnGezaehlt compte les lignes de paie rendues en nombre seulement (jamais rejouées) ; reihe : ordre ⓖ à égalité (échéance nulls last, Ablauf, nr, anlass sans uuid, aktion, palier) ; ohneKennung retire uuid et jetons pt_ ; début de ohneUuid."],
+        [1001, 1118, "Fin de ohneUuid (ordre Postgres, null en dernier) ; echtbetriebVerweigert lit schalter.echtbetrieb_freigabe (read_from netz:echtbetrieb_freigabe) : false = rejeu en test ; glockenBericht : cloches par jour de Berlin × rôle, uuid remplacé par « ? », limit = maxE ; rolleTeile classe traeger / vertretung / leitung / gf ; berichtVergleich alt/neu ; annahme keine/alle ; jederVorschlagJa (20 rondes) ; simuliereEchtbetrieb rejoue en réel sous les deux hypothèses ; _intern réexporté pour reglerSimulationSchnell.js."]
+      ]
+    },
+    "src/lib/zwilling/drahtVorschlaege.js": {
+      "lignes": 384,
+      "tranches": [
+        [1, 115, "Catalogue des liens PROPOSÉS (§12) : règles (un fait = un déclencheur, paie schutz → niveau 0) ; START S01–S97 : kalender, regel, glocke, kette, ereignis → Ablauf ; S05 krank, S08 Urlaub, S09 Vorschuss (schutz geld) sur glocke:antrag_neu serverPruefbar false ; S06 krank_aus_durchfuehrung schutz paie ; S18 unterweisung 14/3/0 j avant ; S24 notfall sofort ; S43 rechnung überfällig (clé tagesbericht:netz_rechnung_ueberfaellig) ; S47 monatsabschluss_lohn (schutz paie retiré) ; S50/S96 TÜV (tagesbericht:netz_tuev) ; S64/S65 Kraftstoff / Beleg ; S91 Unterkunft 60 j avant."],
+        [116, 216, "UNTER U01–U17 (une étape ouvre un sous-Ablauf) ; FOLGE F01–F21 (fin d'Ablauf → suivant ; F19 monatsabschluss_lohn → ust_bwa schutz paie) ; MELDET R01–R38 (renseignent une étape : R14 tankbeleg_mahnung 3/7/14 jours serveur, R33 bestaetigung_offen J+1/J+3, R37 au_eingegangen) ; ENDE B01–B08 (le fait disparu clôt : B05 urlaub_storniert, B08 rechnung bezahlt clé tagesbericht:netz_rechnung_bezahlt)."],
+        [217, 304, "DRAHT_VORSCHLAEGE assemblé ; NACH_D1 = S96, S97 restent offen sans décision ; FEHLENDE_SIGNALE : faits à créer, avec migration D2 et clé tagesbericht:netz_* ou « ausserhalb » (Auslagen, Eingangsrechnung hors app) ; DRAHT_QE_1202 (clé client netz:draht_qe_1202) S98, S99, F22–F24 au niveau 1 ; DRAHT_T45_1204 S100 ADAC (fuhrpark:adac_frist_1204), S101 Mietmaterial, S102 bestand_niedrig, schutz geld ≤1 ; drahtKatalog ajoute ces liens selon les clés."],
+        [305, 384, "Lot T2 : quatre clés serveur read_from netz:antrag_art_1204, netz:urlaub_storno_ende_1204, netz:kette_start_d2_1204, netz:regel_server_1204 ; T2_REGELN inclut nk_frist_ueberschritten et nk_wirksamkeit_offen (liens S110/S111 de drahtNkVerw1214.js, non lu ici) ; T2_STARTER registre des démarreurs serveur (S05 krank et S08 urlaub schutz paie, S09 geld) ; t2Schalter : seul « an » allume ; antragArtKatalog retire serverPruefbar ; FZ_PROTOKOLL_ART route R17/R18 selon le type du protocole."]
+      ]
+    },
+    "src/lib/zwilling/netzBasis.js": {
+      "lignes": 110,
+      "tranches": [
+        [1, 110, "Base du réseau sans aucun import (chargeable en edge Deno, sans module de paie) : NETZ_QUELLEN, KNOTEN, KANTE (traegt, fuehrt, schritt, startet, meldet, ergaenzt) ; normalisation des fonctions, Aufgaben (inactives si archivées ou hors gueltig_ab/bis au stichtag passé), Abläufe (frist_werktage entier ≥ 0, défaut 0), règles, Ketten, liens ; netzBauen rend nœuds, arêtes et sources non lues ; n'émet aucun signal ni cloche, ne lit aucune horloge."]
+      ]
+    },
+    "src/lib/zwilling/verdrahtungKern.js": {
+      "lignes": 435,
+      "tranches": [
+        [1, 136, "Noyau du câblage (importe seulement netzBasis.js) : STUFE 0–3, STUFE_FREIGEGEBEN = 1 (aucun lien ne démarre seul), SCHUTZ paie 0, person 2, geld/kunde/unumkehrbar 1 ; QUELLE (regel, glocke, ereignis, frist, kalender, kette, ende, schritt) ; WIRKUNG startet/meldet/beendet ; DRAHT_BEFUND (constats) ; ancrage d'une étape à une Aufgabe : fest par id, titel exact, vorschlag par ressemblance cosinus ≥ 0,5 (0,75 hors fonction)."],
+        [137, 300, "verdrahten : Aufgabe partagée (porteur = table des signaux, sinon ordre du Stamm, tous voient) ; signal de paie rendu sans fonction ; signal suit la fonction qui porte son Aufgabe aujourd'hui (signal_umgezogen) ; étapes ancrées ; meldet dérivé (signal → étape de même Aufgabe, sichtbarFuer) ; liens validés (source et cible connues, règle de paie → schutz paie) ; constats schritt_ohne_signal, ablauf_ohne_start, draht_kreis ; empreinte FNV-1a."],
+        [301, 435, "abdruck FNV ; verdrahtungDiff (signaux et étapes déplacés, meldet gagnés/perdus, constats) ; stufeVon du lien : réglage plafonné par schutz puis par STUFE_FREIGEGEBEN (nicht_freigegeben) ; reaktion(fakt) n'écrit rien : melden pour l'étape de même Aufgabe, starten/beenden au niveau effectif, filtre art, un seul Ablauf par objet ; draehteMitEntscheidung : un lien vaut si décidé « ja » (table tagesbericht_draht_entscheidungen), verwaist dit, non lu = rien."]
+      ]
+    },
+    "src/modules/tagesbericht/signale.js": {
+      "lignes": 172,
+      "tranches": [
+        [1, 102, "Référentiel « Signale » de la GF (clé tagesbericht:signale) : SIGNALE_C2 et SIGNAL_VORSCHLAEGE = VORRAT_STANDARD sans code de paie (istLohnRegel) ; aktiveFunktionen ; signalAufgaben (non archivées, en vigueur au jour, une par titre) ; signaleTabelle : ligne posée par la GF sinon proposition, avertissements funktion_fehlt / aufgabe_fehlt / aufgabe_archiviert ; rien n'est écrit par ce calcul."],
+        [103, 172, "signalOp construit l'op « signal » de tagesbericht_stamm_schreiben (jamais un code de paie) ; signalGeaendert ; vorschlaegeOps « Alle Vorschläge übernehmen » ; wirksameSignale = lignes actives de la GF puis VORRAT_STANDARD vers une fonction vivante ; besetzt (titulaire haupt au jour) ; faelleJeFunktion : tuile GF des faits ouverts par fonction via wochenvorrat, « nicht gemessen » jamais zéro, aucune personne ; aucun envoi de cloche."]
+      ]
+    },
+    "src/modules/tagesbericht/signalKanal.js": {
+      "lignes": 295,
+      "tranches": [
+        [1, 74, "Canal et heures calmes (clé netz:signal_kanal_1204, serveur 20261204200800) : canaux glocke (sofort), digest (Sammelmeldung, Übersicht par personne et par jour à partir de 7 h), still ; heures calmes de Berlin von→bis ; décision M10 : une escalade erinnern palier ≥ 3 (Leitung/GF) sonne TOUJOURS ; plafonds inchangés (3 cloches par personne et par jour, 10 par passage), un Hinweis digest/still compte comme une cloche ; textes de l'écran ; kanalWorte."],
+        [75, 163, "Miroir serveur : berlin() heure et jour ISO ; berlinStunde (heure d'hiver si ambiguë) ; ruheEnde (fenêtre pouvant passer minuit, jamais une fin dans le passé) ; ruheBis : week-end calme → lundi 0 h si wochenende ; kanalZeile défaut « * » = glocke, ruhe keine, digest_stunde 7 ; kanalVon : digest non prêt → glocke ; kanalGeste : erinnern palier ≥ 3 forcé glocke, glocke retenue jusqu'à la fin du calme ; kanalForm valide la forme fermée."],
+        [164, 295, "kanalSignale : types qui ont sonné (gestes durch_motor) et déjà réglés ; kanalAenderung refuse digest si le lot de délivrance n'est pas prêt ; kanaeleMit ; kanalVergleich rejoue 4 semaines de gestes exécutés avec destinataires (max 5000) : sofort / verschoben (médiane h) / digest / still, alt contre neu ; textes de différence, codes d'erreur 42501 (seule la GF change), PT409, 55000, 22023 ; historique des versions ; rien n'est écrit."]
+      ]
+    },
+    "src/modules/tagesbericht/signalRegler.js": {
+      "lignes": 223,
+      "tranches": [
+        [1, 99, "Seuils en jours et priorité (lot T6a, clé zwilling:signal_regler_1204, catalogue serveur netz_signal_regler_katalog) : paliers « vor » décroissants ou « nach » croissants, priorité niedrig/normal/hoch décale info<wichtig<kritisch d'un cran ; échéance dépassée toujours kritisch ; noms TÜV, Führerschein, Tankbeleg (beleg_fehlt), Material-Rückgabe ; gesperrt : kraftstoff_geld reste 3/7/14 j, material faelle_nicht_gelesen ; texte : les gardiens serveur TÜV et Führerschein lisent le réglage, le Fuhrpark navigateur garde les valeurs standard."],
+        [100, 223, "reglerAenderung (mêmes refus que netz_signal_regler_anwenden : catalogue, einstellbar, bornes min/max, ordre strict) ; stufeVor ; zaehlen : objets en avertissement aujourd'hui, avertissements nés sur 28 j passés et à venir, cloches par priorité ; reglerVergleich seulement pour « vor » ; textes et lignes de différence ; codes d'erreur (seule la GF) ; historique des versions ; calcul pur, rien n'est écrit ni appelé."]
+      ]
+    },
+    "src/modules/tagesbericht/signalSchwelle.js": {
+      "lignes": 231,
+      "tranches": [
+        [1, 100, "Schwelle d'un signal (clé zwilling:signal_schwelle_1204, serveur 20261204100000) : 0–168 h d'attente avant un départ AUTOMATIQUE (niveau ≥ 2) d'un glocke:/ereignis:, le signal parti → fermeture signal_weg ; ne touche ni ja de la Leitung, ni niveau 1, ni fermetures, ni rappels ; schwelleSignale, geltendeSchwelle, schwelleAenderung (refus pseudonyme, hors 0–168, identique)."],
+        [101, 231, "schwelleVergleich : rejoue les propositions starten de 4 semaines (max 5000), départ au passage de 15 min, sort gestartet/weg/hand/wartet sous alt et neu ; propositions de niveau < 2 (paie ou geld ≤ 1) comptées ohne_automatik ; starts, évités, retardés (médiane h), charge par fonction de l'étape 1 ; textes, erreurs (seule la GF), historique ; schwelleTag ; aucune écriture."]
+      ]
+    },
+    "src/modules/tagesbericht/fristen.js": {
+      "lignes": 177,
+      "tranches": [
+        [1, 110, "Fristen récurrentes par tâche (D5, jumelle de tagesbericht_frist_regel / _werktag / _termine) : FRIST_VORLAUF_TAGE = 7 (une échéance se montre 7 j avant) ; Pâques Meeus/Jones/Butcher, feiertageRP (11 fériés légaux de Rhénanie-Palatinat, 1900–2200) calculés ici sans importer feiertageLand/feiertagListe (qui tirent des modules de paie) ; istWerktagRP ; werktagVor ramène au Werktag PRÉCÉDENT ; regelNorm liste fermée."],
+        [111, 177, "fristTermine : dates nominales (jour trop grand → dernier jour du mois) ramenées au Werktag précédent, fenêtre ≤ 800 j ; naechsteTermine ; fristDatumKurz ; regelText ; fristZustand erledigt / ueberfaellig (faellig_am < heute) / offen ; fristenFuerThema ; wochenAnfang ; aucune cloche émise, aucun escalade : affichage et calcul de dates."]
+      ]
+    },
+    "src/modules/tagesbericht/erinnerung.js": {
+      "lignes": 97,
+      "tranches": [
+        [1, 97, "Rappel Tagesbericht (A12) : le QM voit qui est en retard et envoie un rappel via Dispo-Team ; erinnerungText identique au serveur (10 jours max, puis « und n weitere Tage ») ; zeitraumFuer woche/monat/dreissig, sous clés tagesbericht:stand_letzte_7_tage_1201 (7 j glissants) et tagesbericht:stand_monat_erster_1201 (mois d'hier le 1er) ; standListe trie retard d'abord ; heute_erinnert ; importe lib/dates.js et lib/roles.js (aucun module de paie)."]
+      ]
+    },
+    "src/modules/tagesbericht/eskalationKette.js": {
+      "lignes": 241,
+      "tranches": [
+        [1, 121, "Chaînes d'escalade (lot G2, clé zwilling:eskalation_1204, moteur 20261204100050 ⓕ) : 1 à 4 paliers ordonnés Erinnerung → Vertretung → Leitung → GF, « nach N Werktagen » 1–60 strictement croissants ; chaîne de l'étape sinon de l'Ablauf, sinon l'échelle d'hier ; ne fait que sonner (erinnern) ; étape non « frei » (paie, geld, kunde, extra, neu, unbekannt) : seuls erinnerung et leitung permis (KETTE_SCHUTZ_ERLAUBT), juge illisible = protégé ; ketteNormal / ketteFehler / ketteAenderung refusent Vertretung et GF sur pas protégé."],
+        [122, 241, "kettenFuer pose la chaîne proposée par étape et filtre les paliers interdits sur étape protégée ; verlaufMitKette ; kettenSchluessel ; kettePlanSchritte prépare deux rejeux alt/neu sur l'Ablauf ; proPalier compte les rappels par palier ; ketteErgebnis ; ketteWorte « Erinnerung nach 1 Werktag → Leitung nach 3 Werktagen » ; erreurs (seule la GF ; 22023 Nicht freigegeben) ; historique des versions."]
+      ]
+    },
+    "src/modules/tagesbericht/eskalationVerantwortung.js": {
+      "lignes": 181,
+      "tranches": [
+        [1, 90, "Fonction responsable par Ablauf (lot T17, clé zwilling:eskalation_verantwortung_1204) : palier Leitung (3) = leitung_funktion globale (einsatzleitung) sans réglage ; R ≠ F → Träger du jour de R ; R = F → Geschäftsführung ; geste erinnern seulement ; liste blanche du serveur (netz_verantwortung_lesen().erlaubt) ; verantwortungAenderung (motorFehlt si le moteur ne lit pas encore) ; verlaufMitVerantwortung pose @verantwortung."],
+        [91, 181, "verantwortungPlanSchritte deux rejeux alt/neu ; leitungGlocken compte les rappels palier 3 par rôle (traeger:<f> ou gf) ; verantwortungErgebnis (leitung_alt / leitung_neu) ; mots de l'écran (rolleWort « Träger von … » / Geschäftsführung) ; erreurs 42501 (seule la GF), 55000 Motor, 22023 Nicht freigegeben ; historique des versions ; aucune écriture."]
+      ]
+    },
+    "src/modules/tagesbericht/meineSchritteV2.js": {
+      "lignes": 177,
+      "tranches": [
+        [1, 111, "Hotfix 15.12 (clé client hotfix:meine_schritte_v2_1215, AUS par défaut) : compte les étapes par PROFIL selon profilVerteilungV2.json (clés netz:profil_verteilung_1207, netz:profil_empfang_1206) ; les étapes nicht_anwendbar (7 Lohn, 2 Vier-Augen) n'ont aucun profil fixe et sont servies par le serveur à la personne qui porte la fonction ce jour (ueber_funktion), comptées à part ; AFFICHAGE SEUL, aucun routage changé ; schrittProfile, ueberFunktion, profilSchritte, profilTabelle."],
+        [112, 177, "meineSchritteSicht : chefin (GF) ne porte aucune étape, voit la répartition et la ligne « an die Person, die die Funktion heute trägt » ; autres profils : leurs étapes ; leitstandProfile recompte les étapes en cours (laufend, verspaetet, kein_traeger, wartet_mensch, wartet_fakt) par profil v2, étape sans profil sur la ligne « Über die Funktion » ; couleur rot/orange/gruen ; leitstandTitel ; leitstandVerteilung ; aucune cloche."]
+      ]
+    },
+    "src/modules/tagesbericht/profilEmpfang.js": {
+      "lignes": 48,
+      "tranches": [
+        [1, 48, "Destinataires par profil Cockpit (clé netz:profil_empfang_1206, serveur 20261206120500) : une étape portant un profil va à TOUS les comptes actifs de ce profil (besitzerRolle), le premier qui la fait la clôt ; profil sans membre actif → LEITUNG_ROLLE = « chefin » (ligne 25) ; ABLAUF_PROFILE liste fermée de 14 profils dont lohn ; rollenVon ; lot 2 parties parallèles (netz:profil_teile_1206, 2 à 4 parties, exige aussi la clé du lot 1)."]
+      ]
+    },
+    "src/modules/tagesbericht/vorrat.js": {
+      "lignes": 236,
+      "tranches": [
+        [1, 131, "Réserve de la KW (C1-b, clé tagesbericht:vorrat) : entrées vorrat (porteurs et signale), bericht, file des décisions (entscheidungenFuer), todos ; VORRAT_LOHN_REGELN et VORRAT_LOHN_WORTTEILE excluent toute règle de paie ; VORRAT_STANDARD 38 règles signal → fonction → tâche (ex. beleg_fehlt et kraftstoff_offen → tank_ln, fahrzeug_tuev_laeuft_ab → lager_fuhrpark, material_rueckgabe_ueberfaellig → material_logistik, nk_* → qm, tausch_offen → einsatzleitung) ; istLohnRegel ; vorratKw ; themaFuer ; aufgabeKurz."],
+        [132, 236, "wochenvorrat : KW en cours seulement, porteurs haupt avant vertretung, un signal par fonction portée, dédoublonnage par id du fait puis par tâche puis contre les Aufgaben (Aufgabe läuft), nicht gemessen jamais zéro, rien écrit ; geplantZeile ligne texte (3 objets max, KW) ; uebernahmeTage (jours portés ≤ aujourd'hui) ; geplantMitZeile ajoute sans écraser ; aucune cloche ni rappel émis."]
+      ]
+    },
+    "src/lib/autopilot/autopilot.js": {
+      "lignes": 72,
+      "tranches": [
+        [1, 72, "Lecteur de l'autopilote (AUTO-1214) : clé maîtresse zwilling:autopilot_1214, domaines netz, plan, terrain, ln, geld, res, verw, komm (clés autopilot:<d>_1214) ; autopilotAn(netz) = maîtresse SEULE (ligne 27) ; les autres = maîtresse ET domaine ; lohn / paie n'ont aucun domaine → toujours faux ; niveaux 1–5 (≤2 propose, 3 prépare et attend un Ja, ≥4 agit seul) lus par autopilot_stufen_lesen une fois à l'allumage de la maîtresse ; autopilotDarf."]
+      ]
+    }
+  }
+}

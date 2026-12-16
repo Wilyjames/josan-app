@@ -7,18 +7,22 @@
 //  par les mêmes portes filtrées qu'avant. Le signal ne porte rien : aucune donnée ne passe par lui.
 //  Les minuteries restent le filet (canal refusé, hors ligne, démo). Clé éteinte : aucun abonnement.
 // ============================================================
+import { echoStillAn, signalDrossel } from "./echoStill.js";   // FIX-SERVEUR 16.12 : clé zwilling:echo_still_1216 (AUS : l'abonné d'hier)
+
 export const ZWILLING_THEMA = "zwilling";
 
 /**
  * S'abonne au signal du serveur ; `beiSignal` est appelé une fois par rafale. Rend la fonction de désabonnement.
  * `abonnieren` : subscribeBroadcast (data/broadcast.js), passé par les bancs.
  */
-export function zwillingEchtzeit(beiSignal, { an = () => false, abonnieren = null } = {}) {
+export function zwillingEchtzeit(beiSignal, { an = () => false, abonnieren = null, still = echoStillAn } = {}) {
   if (!an() || typeof beiSignal !== "function") return () => {};
   let weg = () => {};
   let aus = false;
-  const los = (abo) => { if (!aus) weg = abo(ZWILLING_THEMA, [[ZWILLING_THEMA]], { beiNachricht: beiSignal }) || (() => {}); };
+  const drossel = still() ? signalDrossel(beiSignal) : null;   // FIX-SERVEUR 16.12 : une relecture au plus toutes les 2 s (AUS : null)
+  const ruf = drossel ? drossel.signal : beiSignal;
+  const los = (abo) => { if (!aus) weg = abo(ZWILLING_THEMA, [[ZWILLING_THEMA]], { beiNachricht: ruf }) || (() => {}); };
   if (abonnieren) los(abonnieren);
   else import("../../data/broadcast.js").then((m) => los(m.subscribeBroadcast)).catch(() => { /* le filet des minuteries reste */ });
-  return () => { aus = true; try { weg(); } catch { /* rien */ } };
+  return () => { aus = true; if (drossel) drossel.stop(); try { weg(); } catch { /* rien */ } };
 }

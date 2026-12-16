@@ -321,6 +321,51 @@ function ereignisEintrag(e, q, profil) {
   };
 }
 
+// --- le plan des signaux v2-1216 (concept:ablaeufe_v2_1216) -------------------------------------------------------
+// L'hôte ne passe `signalPlan` que clé « an » (quellenLeser.js) : la répartition retravaillée (docs/ablaeufe-1216/PROPOSITION.md §3),
+// un signal = un fait, au porteur du pas. « mitarbeiter » / « traeger » / « auftraggeber » ne sont pas des profils du bureau.
+const KANAL_WORT = Object.freeze({ sofort: "sofort", digest: "einmal am Tag gesammelt", still: "ohne Ton, nur in der App" });
+const SONDER_WORT = Object.freeze({ mitarbeiter: "den Mitarbeiter", traeger: "wer den Schritt trägt", auftraggeber: "wer die Aufgabe gestellt hat" });
+
+/** Les profils qui portent le pas « id#nr » du catalogue (profil ou teile) ; [] si inconnu ou porté par la fonction. */
+function traegerVon(pv, ref) {
+  const [id, nr] = String(ref || "").split("#");
+  const a = ablaufVon(pv, id);
+  const st = a && Array.isArray(a.schritte) ? a.schritte.find((x) => x && Number(x.nr) === Number(nr)) : null;
+  if (!st) return [];
+  return Array.isArray(st.teile) && st.teile.length ? [...new Set(st.teile.map((t) => t && t.profil).filter(Boolean))] : st.profil ? [st.profil] : [];
+}
+
+function planEintrag(z, q, profil) {
+  const pv = q.quellen.profilVerteilung;
+  const sonder = z.profile.filter((x) => SONDER_WORT[x]);
+  const buero = z.profile.filter((x) => BUERO.includes(x));
+  const traeger = z.profile.includes("traeger") && z.ablauf && z.ablauf !== "*" ? traegerVon(pv, z.ablauf) : [];
+  const an = [...new Set([...buero, ...traeger])].sort((x, y) => BUERO.indexOf(x) - BUERO.indexOf(y));
+  const fuerMich = !!profil && (an.includes(profil) || (z.profile.includes("traeger") && z.ablauf === "*"));
+  const [aid, nr] = String(z.ablauf || "").split("#");
+  const a = z.ablauf && z.ablauf !== "*" ? ablaufVon(pv, aid) : null;
+  const wer = [...an.map((x) => labelVon(q.quellen, x)), ...sonder.filter((x) => x !== "traeger" || !traeger.length).map((x) => SONDER_WORT[x])];
+  const wo = z.ablauf === "*" ? " Gilt für jeden Schritt eines Ablaufs." : a ? ` Gehört zu „${a.name}“, Schritt ${nr}.` : " Gehört zu keinem Ablauf (außerhalb des Planspiels).";
+  return {
+    art: "signal",
+    id: z.typ,
+    name: typeof z.name === "string" && z.name ? z.name : z.typ,
+    katalogZeile: null,
+    geschuetzt: false,
+    weg: "v2_1216",
+    an,
+    anzahl: an.length,
+    inLage: [],
+    fuerMich,
+    kanal: z.kanal,
+    wann: z.wann,
+    ablauf: z.ablauf || null,
+    satz: `${fuerMich ? "Kommt zu dir" : `Geht an ${liste(wer)}`} · ${KANAL_WORT[z.kanal] || z.kanal}. ${z.wann}.${wo}`,
+    quelle: "Katalog v2-1216 (concept:ablaeufe_v2_1216, docs/ablaeufe-1216/PROPOSITION.md)",
+  };
+}
+
 // --- le lecteur -----------------------------------------------------------------------------------------------------
 
 export function lesenSignale(quellen, { profil, heute } = {}) {
@@ -348,7 +393,8 @@ export function lesenSignale(quellen, { profil, heute } = {}) {
   if (!karte) nichtGemessen.push({ id: "schalter", satz: "Die Schalter-Karte ist nicht gelesen: alle Schalter gelten als aus." });
   if (q.verteilungEin && !stand) nichtGemessen.push({ id: "verteilungStand", satz: "Die Verteilung des Katalogs ist nicht gelesen: die Signale folgen dem Zielschirm." });
 
-  const signale = Object.keys(REGEL_ANKER).map((r) => signalEintrag(r, q, p));
+  const plan = Array.isArray(qs.signalPlan) && qs.signalPlan.length ? qs.signalPlan.filter((z) => z && typeof z.typ === "string" && Array.isArray(z.profile)) : null;
+  const signale = plan ? plan.map((z) => planEintrag(z, q, p)) : Object.keys(REGEL_ANKER).map((r) => signalEintrag(r, q, p));
   const ereignisse = EREIGNISSE.map((e) => ereignisEintrag(e, q, p)).filter(Boolean);
   for (const x of [...signale, ...ereignisse]) {
     if (x.an === null) nichtGemessen.push({ id: `${x.art}:${x.id}`, satz: `${x.name}: wer das bekommt, ist nicht gemessen.` });
