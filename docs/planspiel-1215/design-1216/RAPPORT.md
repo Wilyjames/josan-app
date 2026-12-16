@@ -30,6 +30,8 @@ une nouvelle génération. Hors de `.ps1215` (onglets `.seg2`, reste de l'app) :
 | 10 | 390 : titre coupé (« Dein Betrieb als St… ») | Titre entier sur deux lignes au besoin |
 | 11 | 390 : « So geht's » caché sous la barre des questions (boutons coupés) | Carte posée au-dessus de la barre (4.5rem) |
 | 12 | 390 : libellés de la barre trop gros | `--fs-xs`, comme l'Entwurf |
+| 14 | Cadre extérieur crème autour de la ville (onglets « Mein Zwilling / Planspiel » compris) en thème clair | Onglet Planspiel ouvert : tout le bloc (onglets + ville) est un panneau de nuit ; onglets `.seg2` en nuit, l'actif clair `#E9FBFF`. Onglet « Mein Zwilling » : inchangé |
+| 15 | « Vollbild » en pastille claire, seul bouton clair de la barre | Bouton de nuit comme « Ganze Stadt » (icône cyan) ; le clair reste réservé au bouton principal et à la question active |
 | 13 | 1440, fiche ouverte : la barre des questions passait sur « Zeichen » | « Zeichen » remonte au-dessus de la barre tant que la fiche est ouverte |
 
 Mesures (Chromium, scène du banc, profil chefin) : 1440 et 390, clair et sombre — aucun défilement horizontal, aucun texte en
@@ -42,6 +44,8 @@ ellipse dans `.ps1215`, aucune erreur de page.
 ## Écarts restants (hors style ou voulus)
 - L'en-tête de l'app (« Mein Zwilling · Planspiel / Dein Betrieb als Stadt », Vollbild) remplace celui de l'Entwurf (« Der Zwilling
   als Stadt », « Ich bin ») : voulu (profil de la connexion, O11).
+- Densité/taille des étiquettes de la ville : la scène et ses étiquettes sont celles de l'Entwurf, inchangées (mêmes règles) ; l'écart
+  vient du cadrage (la scène de l'app est plus basse que la page plein écran de l'Entwurf). Le zoom initial relève du script de la ville.
 - Contenus des étiquettes (« Ist nicht gelesen », chiffres) : domaine PLANSPIEL-INHALT.
 - « Was läuft? » en 390 : le libellé répété à droite de chaque ligne (« Ausfall … | Ausfall … ») : contenu, PLANSPIEL-INHALT.
 
