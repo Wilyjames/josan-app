@@ -12,17 +12,17 @@
 //  illisible) : chaque fonction rend la valeur d'aujourd'hui (`alt`) ou null — l'app de 6346443653, à l'octet.
 //  Pur : aucun React, aucun DOM, aucune I/O ; ne lève jamais.
 // ============================================================
-import V2 from "./profilVerteilungV2.json";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
+import { katalogFuer, katalogTabelle, jumeauAn } from "../../lib/zwilling/katalogTor.js";   // ADAPT JUMEAU 16.12 : la porte du catalogue (concept:jumeau_ablaeufe_1216 ; AUS : profilVerteilungV2.json, le même objet)
 
 export const MS2_SCHALTER = "hotfix:meine_schritte_v2_1215";
-const V2_ABLAEUFE = V2 && V2.ablaeufe, V2_NICHT = V2 && V2.nicht_anwendbar;
-export const MS2_VERSION = V2 && V2.version;
+export const MS2_VERSION = katalogFuer({}).version;
 
-/** La clé est-elle allumée ? Seule la valeur exacte « an » ; sans carte ou carte illisible : éteinte. */
+/** La clé est-elle allumée ? Seule la valeur exacte « an » ; sans carte ou carte illisible : éteinte.
+ *  ADAPT JUMEAU 16.12 : concept:jumeau_ablaeufe_1216 « an » montre aussi le bloc (chaque profil voit ses pas). */
 export function ms2An() {
-  try { return schalterAn(MS2_SCHALTER) === true; } catch { return false; }
+  try { return schalterAn(MS2_SCHALTER) === true || jumeauAn(); } catch { return false; }
 }
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -34,30 +34,9 @@ export const profilName = (p) => DROLE_LABEL[txt(p)] || txt(p);
 /** L'ordre des profils : celui de DROLE_LABEL (le même que partout dans l'app). */
 const ORDNUNG = Object.keys(DROLE_LABEL);
 
-// ---- la table, construite une fois -----------------------------------------------------------------------------------
-let TABELLE = null;
-function tabelle() {
-  if (TABELLE) return TABELLE;
-  const ablaufName = new Map(liste(V2_ABLAEUFE).map((a) => [txt(a.id), txt(a.name) || txt(a.id)]));
-  const schritte = new Map();   // "ablauf#nr" → { ablauf_id, ablauf, nr, titel, profile: [{ profil, teil }], quelle }
-  for (const a of liste(V2_ABLAEUFE)) {
-    for (const s of liste(a && a.schritte)) {
-      const profile = typeof s.profil === "string" && s.profil ? [{ profil: s.profil, teil: null }]
-        : liste(s.teile).filter((t) => t && t.profil).map((t) => ({ profil: t.profil, teil: txt(t.titel) || null }));
-      schritte.set(schluessel(a.id, s.nr), { ablauf_id: txt(a.id), ablauf: ablaufName.get(txt(a.id)), nr: zahl(s.nr), titel: txt(s.titel), profile, quelle: "v2" });
-    }
-  }
-  const ueberFunktion = { lohn: 0, vier_augen: 0, sonst: 0, gesamt: 0 };   // laissées où elles sont : à la personne qui porte la fonction ce jour
-  for (const e of liste(V2_NICHT)) {
-    const k = schluessel(e.ablauf_id, e.nr);
-    if (schritte.has(k)) continue;
-    schritte.set(k, { ablauf_id: txt(e.ablauf_id), ablauf: ablaufName.get(txt(e.ablauf_id)) || txt(e.ablauf_id), nr: zahl(e.nr), titel: txt(e.titel), profile: [], quelle: "funktion" });
-    const g = txt(e.grund);
-    ueberFunktion[g === "lohn" || g === "vier_augen" ? g : "sonst"] += 1; ueberFunktion.gesamt += 1;
-  }
-  TABELLE = { schritte, ueberFunktion };
-  return TABELLE;
-}
+// ---- la table : celle de la porte (une par catalogue, construite une fois) -------------------------------------------
+//  AUS : la table de profilVerteilungV2.json, à l'octet (mêmes entrées, même ueberFunktion) ; AN : celle du catalogue tiré du code.
+function tabelle() { return katalogTabelle(katalogFuer().verteilung); }
 
 /**
  * Les profils qui portent l'étape `nr` de l'Ablauf `ablaufId` selon la v2 (dédoublonnés, dans l'ordre des teile).
@@ -118,12 +97,19 @@ export const zaehlSatz = (z) => `${zahl(z && z.schritte)} ${zahl(z && z.schritte
 export function meineSchritteSicht(drole) {
   try {
     if (!ms2An()) return null;
+    if (Array.isArray(drole)) return meineSchritteSichtKonto(drole);
     const p = txt(drole);
     if (p === "chefin") {
       const t = profilTabelle();
       const u = ueberFunktion();
-      return { gf: true, satz: `Die Geschäftsführung trägt selbst keinen Schritt. Im Netz: ${t.gesamt} Schritte, davon ${t.gesamt - u.gesamt} auf ${t.zeilen.length} Profile verteilt.`,
-        zeilen: [...t.zeilen.map((z) => ({ key: z.profil, text: `${z.name}: ${zaehlSatz(z)}` })), { key: "ueber_funktion", text: ueberFunktionSatz() }] };
+      const netz = `Im Netz: ${t.gesamt} Schritte, davon ${t.gesamt - u.gesamt} auf ${t.zeilen.length} Profile verteilt.`;
+      const eigen = jumeauAn() ? profilSchritte("chefin") : null;   // ADAPT JUMEAU : im Katalog aus dem Code trägt die GF eigene Schritte (Entscheidungen)
+      const profilZeilen = [...t.zeilen.map((z) => ({ key: z.profil, text: `${z.name}: ${zaehlSatz(z)}` })), { key: "ueber_funktion", text: ueberFunktionSatz() }];
+      if (eigen && eigen.schritte) {
+        return { gf: true, satz: `Als ${eigen.name} trägst du ${zaehlSatz(eigen)}. ${netz}`,
+          zeilen: [...eigen.eintraege.map((e) => ({ key: `eigen:${e.key}`, text: `${e.ablauf} · Schritt ${e.nr}: ${e.titel}` })), ...profilZeilen] };
+      }
+      return { gf: true, satz: `Die Geschäftsführung trägt selbst keinen Schritt. ${netz}`, zeilen: profilZeilen };
     }
     if (!DROLE_LABEL[p]) return null;
     const z = profilSchritte(p);
@@ -131,6 +117,25 @@ export function meineSchritteSicht(drole) {
     return { profil: p, name: z.name, satz: `Als ${z.name} trägst du ${zaehlSatz(z)}.`,
       eintraege: [...z.eintraege.map((e) => ({ key: e.key, text: `${e.ablauf} · Schritt ${e.nr}: ${e.teil ? `${e.teil} (Teil)` : e.titel}` })), { key: "ueber_funktion", text: `Nicht mitgezählt: ${ueberFunktionSatz()}.` }] };
   } catch { return null; }
+}
+
+/**
+ * ADAPT JUMEAU 16.12 : un compte à plusieurs profils (drole + droles) voit les pas de CHACUN de ses profils.
+ * Un seul profil : la vue d'un profil (même forme qu'hier). Plusieurs : { profile: [vue…], satz, eintraege } (concaténés).
+ */
+function meineSchritteSichtKonto(profile) {
+  const ps = [...new Set(profile.map(txt).filter(Boolean))];
+  if (ps.length <= 1) return meineSchritteSicht(ps[0] || "");
+  const sichten = ps.map((p) => meineSchritteSicht(p)).filter((x) => x && !x.gf);
+  const gf = ps.includes("chefin") ? meineSchritteSicht("chefin") : null;
+  if (!sichten.length) return gf;
+  if (sichten.length === 1 && !gf) return sichten[0];
+  if (gf) return { ...gf, satz: [gf.satz, ...sichten.map((x) => x.satz)].join(" "),   // GF + autres profils : la vue GF garde ses lignes, les pas des autres profils s'y ajoutent
+    zeilen: [...sichten.flatMap((x) => x.eintraege.filter((e) => e.key !== "ueber_funktion").map((e) => ({ key: `${x.profil}:${e.key}`, text: `${x.name} · ${e.text}` }))), ...gf.zeilen] };
+  return { profil: sichten.map((x) => x.profil).join(","), name: sichten.map((x) => x.name).join(", "), profile: sichten,
+    satz: sichten.map((x) => x.satz).join(" "),
+    eintraege: sichten.flatMap((x) => x.eintraege.filter((e) => e.key !== "ueber_funktion").map((e) => ({ key: `${x.profil}:${e.key}`, text: `${x.name} · ${e.text}` })))
+      .concat([{ key: "ueber_funktion", text: `Nicht mitgezählt: ${ueberFunktionSatz()}.` }]) };
 }
 
 // ---- Leitstand des Netzes --------------------------------------------------------------------------------------------
@@ -166,7 +171,7 @@ export function leitstandProfile(alt, r, zaehlText) {
 }
 
 /** Le titre de la liste du Leitstand : AUS `alt` (« Abteilungen ») ; AN « Profile (Verteilung v2) ». */
-export function leitstandTitel(alt) { return ms2An() ? "Profile (Verteilung v2)" : alt; }
+export function leitstandTitel(alt) { return !ms2An() ? alt : jumeauAn() ? "Profile (Abläufe aus dem Code)" : "Profile (Verteilung v2)"; }
 
 /** La liste fixe « Schritte je Profil » du Leitstand (ce que chaque profil porte au total) : AUS null ; AN [{ key, text }]. */
 export function leitstandVerteilung() {

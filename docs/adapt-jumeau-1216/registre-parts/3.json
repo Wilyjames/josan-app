@@ -1,0 +1,259 @@
+{
+ "fichiers": {
+  "src/modules/tagesbericht/wasWaere.js": {
+   "lignes": 260,
+   "tranches": [
+    [
+     1,
+     200,
+     "En-tête : carte « Was wäre, wenn? » du Cockpit, clé client zwilling:was_waere_1203. Imports werktagePlus (ablauf.js), netzBauen/simuliereSignal/ausfallWirkung (lib/zwilling/ablaufNetz.js), DRAHT_VORSCHLAEGE + T2_STARTER (drahtVorschlaege.js : ancien câblage par ids d'Ablauf, von 'ende:<ablauf>'/'schritt:<ablauf>#<nr>', nach = ablauf_id). Plafonds 60 j/500 étapes/50 Abläufe/Frist 365. WAS_WAERE_TEXT (textes allemands). vertretungZahl compte les zuordnungen art=vertretung d'une funktion_id. planDossier rejoue la lage d'une Kette (champs nr, titel, funktion_id, frist_werktage, stand, aufgabe.deadline). ausfallSzenario (fonction absente : étapes touchées, fin repoussée, modelleMit via ausfallWirkung sur modelle[].schritte). T2_KETTE_VON (kette:aufnahme/erneuerung_nachweis). ereignisListe filtre les fils wirkung=startet vers un modèle actif (m.id, m.name), écarte schutz 'paie'. simNetz construit le réseau (arêtes startet/meldet, sous-Abläufe schritt: sous `unter`). Début ereignisSzenario."
+    ],
+    [
+     201,
+     260,
+     "Fin ereignisSzenario : simuliereSignal(simNetz(...), signal draht:<id>, maxZeilen 500), charge par funktion_id, date de fin, phrase « Wenn am … passiert » ; lignes datées avec aname(modelle, z.ablauf). offeneJeFunktion compte les étapes non erledigt/storniert des dossiers en cours (lage[].funktion_id). mehrSzenario : N Abläufe de plus d'un modèle (m.schritte[].funktion_id), goulot = fonction la plus chargée. Pur, aucune écriture, aucun RPC ; lit modelle (ablauf id/name/schritte nr/funktion_id/frist_werktage/archiviert), aucun profil."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/wasWaereKomplett.js": {
+   "lignes": 535,
+   "tranches": [
+    [
+     1,
+     200,
+     "Clé zwilling:was_waere_komplett_1204 (+ tagesbericht:netz via tagesberichtNetzAn). komplettDraehte = drahtKatalog(qe) avec netz:draht_qe_1202 (DRAHT_QE_SCHALTER) : ancien câblage par ids d'Ablauf. DAUER_MODI frist/gemessen, KOMPLETT_TEXT. besetzungPruefer : juge une étape par funktion_id selon zuordnungen (art|rolle haupt/vertretung, gueltig_ab/bis), funktionen archivées → funktion_fehlt, ausfall gedeckt ou attente après `bis`. dauerQuelle : médiane netz_messung.schritte (clé ablauf_id#nr, n ≥ LERN_MIN_FAELLE, Number.isInteger(x.nr) strict : un nr chaîne serait ignoré) sinon frist_werktage bornée. GRUND_TEXT ; auswerten() résume une cascade simuliereSignal (geplant/blockiert/wartet, last par funktion_id, lignes datées)."
+    ],
+    [
+     201,
+     400,
+     "Fin auswerten (lignes bloquées, besetzung non lue). blockiertSatz, ausfallLesen (von/bis/vertretung). ereignisKomplett : fait du câblage + absence optionnelle, simNetz(..., {unter:true, ketteStart}), verfuegbar=besetzungPruefer, folgeBlockiert, kapazitaet optionnelle, endeOhne. mehrKomplett : cascade d'un modèle (signal mehr:<m.id>) — simNetz appelé SANS ketteStart (incohérence avec ereignisKomplett), facteur N, charge heute+dazu. motorLaeufe : verlauf.vorgaenge (netz_zwilling_verlauf déjà lu, champs ablauf_id, nr, anlass, funktion_id, frist, herkunft≠dossier) rattachés aux modelle[].schritte (nr ≥ v.nr). platzGeber : file par funktion_id selon kapazitaet."
+    ],
+    [
+     401,
+     535,
+     "Fin platzGeber. planKomplett rejoue la lage d'un dossier avec le juge (blockiert/wartet/vertreten, dauer par ablaufId#nr). ausfallKomplett : dossiers laufend + étapes du moteur (motorLaeufe), deux plans (avec/sans absence), compte dauerhaft/zeitweise/wartend, ausfallWirkung sur modelle bornés (copie de modelleBegrenzt), phrases allemandes, listes betroffen/blockiert/ausserdem. Lit kette.kontext.folge.modell.{id,name}. Pur ; aucun RPC, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingLernen.js": {
+   "lignes": 255,
+   "tranches": [
+    [
+     1,
+     200,
+     "Lot L « Das Netz lernt », clé zwilling:lernen_1203 + tagesbericht:netz ; garde rôle wasWaereDarf. Importe katalogSchritte (lib/zwilling/katalog.js → katalogModelle*.gen.json + ketten) : schrittSchutz lit katalogSchritte(ablaufId).find(seite==='modell' && nr===nr).schutz (ANCIEN CATALOGUE) + funktion_id contenant 'lohn' + regex LOHN_WORT/GELD_WORT/PLAN_WORT sur nom d'Ablauf, ablaufId, titre. ketteAusMessung (clé zwilling:eskalation_1204 via zwillingEskalationAn) : paliers depuis médiane−frist. VON_FUNKTION einsatzleitung, ZIEL_FUNKTIONEN sicherung/fuhrpark_uebergabe (ids codés en dur). messungLesbar (netz_messung tage/schritte). fristVorschlaege (médiane ≥5 cas, bornée FRIST_WERKTAGE_MAX, entwurfNeu art frist), eskalationVorschlaege (<80 % im_soll, Lohn/Geld 1er palier), verschiebbareSchritte (étape Einsatzleitung sans schutz → cible par mot ou voisin, entwurf traeger)."
+    ],
+    [
+     201,
+     255,
+     "lernSicht (les trois listes mémoïsables). Textes d'écran : PALIER_WORT, LERN_TEXT (titel « Das Netz lernt », boutons « Simulieren », « Als Entwurf öffnen »), fristZeile, eskalationZeile (chaîne réelle G2 ou paliers), wandernZeile, weitereText. Aucune écriture : les entwurf partent vers le lot R (zwillingEntwurf). Lit modelle id/name/schritte(nr,titel,funktion_id,frist_werktage) et messung.schritte/funktionen."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingLernenKomplett.js": {
+   "lignes": 498,
+   "tranches": [
+    [
+     1,
+     200,
+     "Lot T10, clé zwilling:lernen_komplett_1204 (+ lot L). Importe katalogSchritte (ancien catalogue). EXTRA_ABLAEUFE (jahresabschluss, steuer_finanzamt, ust_bwa, rechnung_verfolgung, ausschreibung_angebot) et LOHN_GELD_FUNKTIONEN codés en dur ; FUNKTION_ABTEILUNG = COPIE FIGÉE du 28.11 de katalogModelle.gen.json (funktion → Abteilung) — lecteur caché de l'ancien catalogue ; ZIEL_EXTRA einsatzleitung→fuhrpark_uebergabe ; zielFunktionen. normText (normalisation du serveur), wortliste (liste de mots netz_schutz_wortliste : paie>plan>person>signatur>kunde>geld>irreversibel), lohnwort, wortUrteil (verdict le plus strict, 'zweifel'). ablaufPaie : mots sur id/nom/étapes, katalogSchritte(modell.id).schutz 'paie', funktion 'lohn', schrittSchutz. Début einstufungIndex."
+    ],
+    [
+     201,
+     400,
+     "einstufungIndex (netz_schutz_einstufung : offen[] kategorie frei, art ablauf|schritt, element). traegerUrteil : refuse si nr hors 1..8 (borne codée en dur : un Ablauf du nouveau catalogue à plus de 8 teile serait refusé), ziel inconnu, Ablauf paie avant/après, fonction Lohn/Geld, EXTRA, pas 'frei', schutz, mots. fristenKomplett/ketteFrei/eskalationKomplett (Erinnerung seule si pas ketteFrei, entwurf refait), ueberlastet (messung.funktionen ueberfaellig, engpaesse), ZIEL_WORT, zielFuer (mot, voisin, même Abteilung ; juge), wandernKomplett, début engpassVorschlaege (3 premiers engpaesse, candidats par funktion_id ≥5 cas, Frist si médiane>délai)."
+    ],
+    [
+     401,
+     498,
+     "Fin engpassVorschlaege : autre porteur via zielFuer, sinon Vertretung (VERTRETUNG_KETTE) sur étape ketteFrei, sinon grund geschuetzt/einstufung_nicht_gelesen. lernSichtKomplett (toutes les listes). entlastungKomplett (filtre les candidats d'entlastungSzenario par traegerUrteil). Textes KOMPLETT_TEXT, ENTLASTUNG_KOMPLETT_TEXT, GRUND_TEXT, engpassZeile, wandernKomplettZeile (lesbarerName de netzCockpit), seiteText, export SEITE=LERN_MAX. Pur, aucune écriture ni RPC."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/zwillingVerteilungNetz.js": {
+   "lignes": 135,
+   "tranches": [
+    [
+     1,
+     135,
+     "Lot T16 « Verteilung übernehmen » : effet réseau avant/après d'une répartition cochée. Lit DRAHT_VORSCHLAEGE + DRAHT_QE_1202 (ancien câblage), draht-entscheidungen-20261128.json (D1, décisions ja) via draehteMitEntscheidung, netzSignalRegeln (signalRegister), QE_HAND avec ablauf ids codés en dur (ausschreibung_angebot, steuer_finanzamt, altfall_klaerung). Dates figées VERTEILUNG_AM 2026-12-07, fenêtre EL 07–18.12. kanten() : von.split sans garde (un fil sans von planterait). kaskaden/simuliereFenster/fensterWirkung/ausfall (ausfallWirkung). verteilungNetzMessen(modelle [{id, schritte nr/funktion_id/frist_werktage}]) → chiffres EL (last, blockiert, 2 semaines, wirkung) ; name = id. verteilungNetzWirkung vorher/nachher. Pur."
+    ]
+   ]
+  },
+  "src/modules/todo/components/TodoEcke.jsx": {
+   "lignes": 974,
+   "tranches": [
+    [
+     1,
+     200,
+     "Coin todo de chaque profil. Imports : BerichtKennzahlenBand (koordination:bericht_kennzahlen), tagesberichtAn/TAGESBERICHT_ANSICHT, TagesberichtVorschlag (zwillingRegler/verhalten, clé zwilling:modul_verhalten_1213), vorratRuheVorschlaege (tagesbericht:vorrat_ruhe), todoAblaufZeigen (ablaufSicht.js, module qui porte WO_PROFIL) + tagesberichtAblaufAn (tagesbericht:ablauf_sicht_1207), MeineAblaufSchritte chargé à la demande (faul). useBerichtErsatz : lecture tagesberichtRepository.lesen (RPC tagesbericht_lesen) pour remplacer la période Tag. BerichtBox : useKoordination, berichtSpeichern (periode tag/woche, montagVon, clientRequestId, baustelle, sid, anlagen, kennzahlen), liste « Meine Berichte » (3 derniers), berichtAnlageEntfernen ; data-anker einsatzleiter-todos-ziele-bericht."
+    ],
+    [
+     201,
+     400,
+     "BerichtFormular : pièce jointe prepFile/saveFile (anlagen), choix Tagesbericht/Wochenbericht, DatumFeld, Titel, Text, Baustelle (data-anker bericht-form-baustelle), SID (bericht-form-schicht), bouton Senden/Abbrechen, renvoi « Zu Mein Tagesbericht ». useVorschlaege : useLeitstand (Kraftstoff anfragen), useVerwaltung (maDokumente), useUnbestaetigt → autoTodos (LN offen, Belege, Dokumente, Rechnung, Kostenanomalie ≤ −20, Schichten non confirmées datées) → vorratRuheVorschlaege → vorschlaegeFuer(drole). Début Nachrichten. Aucun accès au catalogue des Abläufe ici."
+    ],
+    [
+     401,
+     600,
+     "Nachrichten : fil de messages (data-anker todo.koordination.todo-nachricht / -senden), champ vidé seulement si succès. aufgabeLoeschenMitFrage : frage() avec motif obligatoire avant todoLoeschen. AufgabeDetail : Beschreibung, Zugewiesen von, Zuständig, Priorität, Status, Frist, Organisation (organisationDeadline acceptée), Nachbesserung, Mitwirkende, Quelle/vorschlagKey, Teilaufgaben en lecture. AufgabeKarte : resynchronise la date d'organisation pendant le rendu, en-tête dépliable."
+    ],
+    [
+     601,
+     800,
+     "Suite AufgabeKarte : chips priorité/statut/überfällig, hint Nachzubessern / Blockiert weil, consigne d'organisation, todoOrganisation (data-anker todo.koordination.todo-organisation[-frist]), boutons In Arbeit / Erledigt (rolle, konto, nurDiePerson) / Wieder öffnen / Nachrichten / corbeille (todo.koordination.todo-loeschen, selbst seulement). SelbstFormular (Priorität, Deadline, Titel, Beschreibung, Anhang via files.js). TodoEcke : useMeineTodos, bereich meine/tag/fristen, ansicht kalender/liste, compteurs bereichZaehler/meinArbeitstag/offeneFristen recalculés à chaque rendu, liste filtrée par deadlineTag, save avec selbstTodo + clientRequestId."
+    ],
+    [
+     801,
+     974,
+     "save refuse une date illisible ; uebernehmen (vorschlagUebernehmen). Rendu : data-anker todos ; si ablaufHier (todoAblaufZeigen sous tagesberichtAblaufAn) monte <MeineAblaufSchritte nurSchritte/> (étapes de chaîne de l'utilisateur, lectures dans le composant lazy) ; onglets Meine Aufgaben/Mein Arbeitstag/Fristen avec compteurs, tuiles offen/überfällig/kritisch/erledigt, Kalender, System-Vorschläge (Übernehmen, Frist geschätzt), MeineZiele, BerichtBox sous contextes, zones aufgabenZonen (heute, mit Frist, ohne Frist, erledigt, storniert/verworfen)."
+    ]
+   ]
+  },
+  "src/modules/zwillingMa/ZwillingMaAnsicht.jsx": {
+   "lignes": 188,
+   "tranches": [
+    [
+     1,
+     188,
+     "Vue du jumeau étendu du Mitarbeiter (clé zwilling:ma_erweitert_1208 ; ma:mein_zwilling_sichtbar_1214 via maZwillingSichtbarAn/maKetteOhneLohnwort ; hotfix:chiffres_zwilling_1215 via maLaedt/maChip). CSS zwma- par jetons. geheZu pousse une adresse (/ma/<tab> ou vue) + popstate. FadenZeile/BereichKarte (fils offen/erledigt, lesbar, Am Zug, seit, Einbehalt, Blockiert, bouton geste). ZwillingMaDarstellung : chips bei dir/beim Büro/blockiert/nicht lesbar/Kettenbrüche, section Kettenbrüche (rot/orange) en vue buero ; data-anker zwilling-ma.mein-stand / zwilling-ma.fiche. MeinStand (sicht ma) et ZwillingMaFiche (buero) : useZwillingQuellen + ketteBauen (zwillingMa/kette.js, la chaîne Modul→MA, pas le catalogue des Abläufe). useKonten : Edge Function admin-accounts action list (cache kontenCache 60 s). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/eineSeiteRueckbau/Erweitert.jsx": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "Section repliée « Erweitert » de l'Übersicht du Regler (clé zwilling:eine_seite_rueckbau_1213, cartes par erweitertKarten(drole)). QUELLEN : ablaufRepository.lesen() = RPC tagesbericht_ablaeufe_lesen (modèles d'Abläufe SERVEUR, ancien format modelle id/name/schritte), tagesberichtRepository.stammLesen() = RPC tagesbericht_stamm_lesen (funktionen, zuordnungen), ablaufGesten.liste() (dossiers state:ketten). Lecture seulement à l'ouverture (data-geste erweitert-umschalten), relire (erweitert-erneut). Monte NetzPauseFragtKarte, NetzSteuerung(modelle, funktionen), NetzVerbindungen(modelle), FunktionReglerKarte(modelle, funktionen, laufend, zuordnungen, steuerungRepository), SignalKanalKarte. data-anker zwilling.regler.erweitert."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx": {
+   "lignes": 245,
+   "tranches": [
+    [
+     1,
+     200,
+     "Carte « Vorausblick » de la Lage (clé zwilling:ablauf_kontrolle_1213 via kontrolleAn ; zwilling:alle_sinne_1213 vbSinneAn ; zwilling:premium_ueberall_1213 ; n3:q2_reste_1213 prognoseIstAn ; zwilling:q2_konzept_1213 q2An ; q3An). 'ablauf' ici = expiration de pièces (vorschauAblauf.js), PAS le catalogue des Abläufe. vorausblickRechnen : bedarfsprognose (couverture 4 KW), ablaufVorschau (Nachweise qui expirent avant une Schicht), lvTracker/lvCockpitLesen (LV-Budget), abwesenheitPrognose, O2 machbarkeit/kraftstoff, ungewoehnlich(planReihe). Calcul après premier dessin puis toutes les 5 min ; vorausblickMelden (bande). Rendu : KW-Kacheln Abdeckung, liste Nachweise."
+    ],
+    [
+     201,
+     245,
+     "Suite rendu : hinweis absences (ABW_HINWEIS), section LV-Budget bis Projektende (alarme, geschätzt), section Ungewöhnlich im Wochenplan (ausreisser, médiane), VorausO2. Data-anker zwilling.vorausblick, data-teil abdeckung/ablauf/abwesenheit/lv/ungewoehnlich. Aucune lecture du catalogue d'Abläufe, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/laden.js": {
+   "lignes": 136,
+   "tranches": [
+    [
+     1,
+     136,
+     "Lecture du catalogue SERVEUR zwilling (clé zwilling:katalog_verteilung_1213 via verteilungAn). verteilungLesen : RPC zwilling_katalog_stand → {zeilen, vertreten, gelesen_am, meine} posé dans stand.js. verteilungNeuLesen (dédoublonné). zwilling:verteilung_sofort_1213 : RPC zwilling_verteilung_stempel toutes les 30 s. useZwillingVerteilung : relecture 5 min, visibilité, zwillingEchtzeit (zwilling:ein_zustand_1213). REFUS 55000/42501/22023. katalogLesen (RPC zwilling_katalog_lesen), zeileSetzen (RPC zwilling_katalog_setzen p_id/p_profile/p_grund + logEreignis), vertretungSetzen (RPC zwilling_vertretung_setzen), meineAblaeufeLesen (RPC zwilling_meine_ablaeufe : étapes ouvertes des Abläufe dont la ligne du catalogue nomme mes profils). Ce 'catalogue' = lignes REGEL_ANKER/profils, pas les Abläufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/Leitstand.jsx": {
+   "lignes": 350,
+   "tranches": [
+    [
+     1,
+     200,
+     "Leitstand complet (clé zwilling:leitstand_voll_1213 ; premium_ueberall, leitstand_premium_1213, q1_konzept, q2, q6, fix:stundenkette_wahrheit_1213, hotfix lesbar). Importe katalogProfileFuerRegel (stand.js, catalogue serveur zwilling_katalog_stand) passé à ausnahmen() pour les profils de chaque règle. LeitstandAnsicht : ketteVoll (Stundenkette 7 maillons), q1Rechnen, bedingungenMessen, sollJeGliederVoll, ausnahmen, profilSollAusGesamt, zustandKacheln ; curseur de temps ZEITRAEUME (data-zeitraum), geste() → P.sollSetzen (RPC zwilling_leitstand_soll_setzen), option() → P.autonomieMelden (RPC zwilling_autonomie_melden, id REGEL_ANKER) puis onGehZu. Tuiles d'état data-kachel."
+    ],
+    [
+     201,
+     350,
+     "Rendu : tuiles, BilanzSchluss/RegelSchleife (Q1), 7 maillons (data-glied, Engpass, Soll, nie erreicht), détail (Verlust je Projekt/Profil/Ursache, Soll, sollDatum, hauptursache), gestes data-geste soll-enger/soll-bestaetigen/soll-zuruecksetzen/soll-ersetzen, Ausnahmen (leitstand-option, AusnahmeAlter), Gewicht der Profile, Bedingungen. Bug possible l.260 : SOLL_QUELLEN.find(q => q.key === selSoll.quelle).label plante si la source (ex. q1 fristen/gesamt) n'est pas listée. Leitstand monté : useLeitstandDaten, PlanspielAusnahmen (planspiel1215 vues), VorwocheUebungTor, TempoKarte. Aucun Ablauf lu."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/kette.js": {
+   "lignes": 461,
+   "tranches": [
+    [
+     1,
+     200,
+     "Chaîne des heures (Stundenkette, 7 maillons Beauftragt→Bilanz), pas une Kette d'Ablauf. projektSoll (sollLvGruppen1212, sollStunden), wochenAnteil (trackerParameter), wocheMessenVoll : weekEinsaetze, gehoertZuProjekt, lnState (st akzeptiert/unterschrieben/abgeleitet), istState (statut 'ok' seul), schichtWeg/freigabeStufe sous wahr (fix:stundenkette_wahrheit_1213), messungAn (zwilling:messung_alles_1213) pour huelle et maillon 7 (bilanzStunden lvAbrufe). Aucune lecture de catalogue d'Abläufe, aucun RPC."
+    ],
+    [
+     201,
+     400,
+     "wochenMessenVoll (somme par projet), PROFIL_DER_REGEL depuis BEDINGUNGEN (stundenKette.js), faelleDerSchicht, verlusteJeGlied (pertes par profil/règle), offenAnhaengen, gliedAnzeige, ketteVoll (ketteSchaetzen sur historie), anteileAusHistorie (zwilling_kette_woche, wocheMerken), sollJeGliederVoll (sources leitung/vertrag/fristen/gesamt/historie/start, plafond cumulatif sous q1), sollBewertung (erreichbar, gehalten, nieErreicht, vorschlag)."
+    ],
+    [
+     401,
+     461,
+     "Fin profilSollAusGesamt : poids de chaque profil (verlust + blockiert au-delà du Soll Leitung bedingungSollKarte sous eineSeiteSollAn), budget_h sous q1KonzeptAn (verlustBudget). messbareGlieder, wochenZeile (ligne d'historique, offen exclu). Pur, sans catalogue d'Abläufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/laden.js": {
+   "lignes": 314,
+   "tranches": [
+    [
+     1,
+     200,
+     "Lectures du Leitstand (clés leitstand_voll_1213, fristen_wirken_1213, q1, messung, q6, hotfix periode_jeton_1215). leitstandPorten : RPC zwilling_kette_woche_lesen/_spanne, zwilling_hebel_rejeu, zwilling_ersatz_offene, zwilling_vorausblick_fakten, zwilling_vorwarnung_melden, zwilling_q6_titulare, zwilling_kette_woche_schreiben, zwilling_leitstand_soll_setzen (+logEreignis), zwilling_autonomie_melden, zwilling_autonomie_einheitlich, zwilling_fristen_wirksam, zwilling_prognose_schreiben, zwilling_lernen_lesen. wochenLesen (planungRepository), nurFreigabeStatus, nurIstErfasst, wahrLesenLeitstand (state:durchfuehrung/ist/anwesen/monatsabschluss), ohneBetrag, f2bQuellenLesen (client_fehler_uebersicht, fichenIndex, kontoOhneAkte, state:fuhrpark, unterkunft, material, fahrgemeinschaften). leitstandLesen : state:ln, state:ist, lvCockpitLesen, sollLesen, profil 'lohn' → sonstigeAntraegeRepository.uebersicht (antraege, montant retiré), ln_mail_einstellungen."
+    ],
+    [
+     201,
+     314,
+     "Suite leitstandLesen : lnVersand, messungLesen (zwilling:messung_alles_1213), lvAlarmeTracker, objet rendu (weeks, lnState, istState, wahr, projekte, soll, historie, fristen, quellen, ersatz, vorausblick, messung). vorwocheSichern (écrit zwilling_kette_woche_schreiben une fois), geteilteLesung (une lecture en vol), prognoseSichern (zwilling_prognose_schreiben), leitstandLeserSetzen, useLeitstandDaten (jeton de période R28). Aucune lecture du catalogue d'Abläufe."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/premium/MeinZwillingD1.jsx": {
+   "lignes": 146,
+   "tranches": [
+    [
+     1,
+     146,
+     "« Mein digitaler Zwilling » premium (zwilling:premium_ueberall_1213 ; lesbar 1215). Importe ERLEDIGT_LABEL et weitergebenText de tagesbericht/ablauf.js, viaText (meinZwillingTag). Affiche la réponse du RPC tagesbericht_mein_zwilling_lesen (ou zwilling_mein_zwilling_profil_lesen) : funktionen (funktion_id, name, als), schritte (aufgabe_id, titel, name d'Ablauf, nr, anzahl, funktion, frist, naechster{funktion_id,name}), auftraege (empfang, nur_traeger), signale (typ), vertretung ich_vertrete/mich_vertreten. Gestes data-geste weitergeben/erledigt (melden(z, bool)) et uebernehmen (quittieren). Chiffres Schritte/Aufträge offen/Signale/Ich vertrete. Le champ nr/anzahl vient du serveur (ancien modèle d'Ablauf)."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2/meinZwillingProfil.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Porte de lecture « Mein digitaler Zwilling » par profil (clés zwilling:q2_konzept_1213 + zwilling:ein_zustand_1213). meinZwillingProfilLesen : repo.meinZwillingProfilLesen (RPC zwilling_mein_zwilling_profil_lesen), repli sur repo.meinZwillingLesen (RPC tagesbericht_mein_zwilling_lesen) si code 55000/42883/PGRST202. profilVertretung convertit vertretung art=profil en cartes ich_vertrete/mich_vertreten avec funktion_id 'profil:<p>' et DROLE_LABEL. Pur hors appel au dépôt ; aucune lecture de catalogue local."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/raccord7/MaZwilling.jsx": {
+   "lignes": 168,
+   "tranches": [
+    [
+     1,
+     168,
+     "Bande et tiroir « Mein Zwilling » de l'app Mitarbeiter (clé zwilling:raccord_7_1213 ; premium_ueberall ; ma:zwilling_einfach_1213 masque tout). CSS mzw-. MaTiroir : Meine Schicht (nextShifts), Meine Aufgaben, Was mich betrifft, nicht lesbar ; data-anker zwilling.ma-tiroir[.zu/.schicht/.aufgaben/.betrifft]. Bande data-anker zwilling.ma-band, gestes data-geste ma-naechste et ma-tiroir. MitQuellen : useZwillingQuellen + ketteBauen (zwillingMa/kette.js) filtrés par maStand ; naechsteSchicht. Aucun catalogue d'Abläufe, aucune écriture, jamais sous nurLesen."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx": {
+   "lignes": 130,
+   "tranches": [
+    [
+     1,
+     130,
+     "Onglet « Selbstständigkeit » premium (clé zwilling:regler_premium_1213 ; zwilling:stufe5_1213 ; hotfix:chiffres_regler_1215 ; leitstand_voll pour useNetzStufen). Lit P.autonomieLesen (RPC zwilling_autonomie_lesen) : zeilen du catalogue serveur {id, e, b, m, stufe, grenze, verlauf ausgefuehrt/korrigiert/fehler/erlaubt}, darf_autonomie. Écrit P.autonomieSetzen (RPC zwilling_autonomie_setzen p_id/p_stufe + logEreignis). Échelle 5 marches (Leiter), répartition stufenVerteilung, filtres alle/bereit/1-5, recherche, pagination 30, Stufe5Zeile. data-anker zwilling.regler.premium.autonomie. Pas d'Ablauf lu."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/stand.js": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     103,
+     "État lu du catalogue SERVEUR (zwilling_katalog_stand) et règle de distribution (clé zwilling:katalog_verteilung_1213 ; zwilling:eine_verteilung_1213 pour `meine`). BUERO_PROFILE (15), TERRAIN_PROFILE, COCKPIT déplié. verteilungStandSetzen : Map id→profils, vertreten (profil, durch), meine ; version + abonnés (useSyncExternalStore). katalogVerteilung, katalogProfileFuerRegel(regel) via REGEL_ANKER[regel].id, empfangsProfile (Vertretung, meine), katalogGibt. Lu par la file src/lib/entscheidungen.js et le Leitstand. Catalogue de règles/profils, pas les Abläufe."
+    ]
+   ]
+  }
+ }
+}

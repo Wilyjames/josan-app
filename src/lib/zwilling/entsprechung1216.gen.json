@@ -1,0 +1,4568 @@
+{
+ "_quelle": "node scripts/adapt-jumeau-1216/entsprechung.mjs — ne pas modifier à la main",
+ "alt": "v2-1207",
+ "neu": "dissection-1216 (format 1, D1+D3)",
+ "zaehlung": {
+  "lohn": 22,
+  "repris": 121,
+  "retire": 66,
+  "offen": 34,
+  "fondu": 8
+ },
+ "gesamt": 251,
+ "zeilen": [
+  {
+   "alt": "abwesenheit_ersatz#1",
+   "altAblauf": "Krankmeldung oder Absage: Ersatz und Folgen (Ergänzung zur Kette)",
+   "titel": "Krankmeldung des Mitarbeiters erfassen und AU-Bescheinigung anfordern",
+   "profile": [
+    "teamleiter",
+    "verwaltung",
+    "einsatzleiter"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "abwesenheit_ersatz#2",
+   "altAblauf": "Krankmeldung oder Absage: Ersatz und Folgen (Ergänzung zur Kette)",
+   "titel": "Nachweise des Ersatzes prüfen (Führerschein, Schulungen)",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 6,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:774",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "abwesenheit_ersatz#3",
+   "altAblauf": "Krankmeldung oder Absage: Ersatz und Folgen (Ergänzung zur Kette)",
+   "titel": "Kunden über den Personalwechsel informieren",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "KUNDE",
+   "grund": "Contact client (appel, courrier) : aucun canal client dans l'app."
+  },
+  {
+   "alt": "abwesenheit_ersatz#4",
+   "altAblauf": "Krankmeldung oder Absage: Ersatz und Folgen (Ergänzung zur Kette)",
+   "titel": "Abwesenheit für die Stundenprüfung vermerken",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "altfall_klaerung#1",
+   "altAblauf": "Altfall: Klärung eines offenen Altfalls",
+   "titel": "Altfälle-Liste führen und nachverfolgen: Altfall aufnehmen, Unterlagen sammeln und Ursache klären",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "fantome",
+   "code": "PHANTOM",
+   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas de liste Altfälle ; remplacé par fall_dossier (smart/dossierRepository.js))"
+  },
+  {
+   "alt": "altfall_klaerung#2",
+   "altAblauf": "Altfall: Klärung eines offenen Altfalls",
+   "titel": "Erarbeitung und Umsetzung von Lösungsmaßnahmen: Lösung der Geschäftsführung zur Entscheidung vorlegen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "fantome",
+   "code": "PHANTOM",
+   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (remplacé par fall_dossier#2)"
+  },
+  {
+   "alt": "altfall_klaerung#3",
+   "altAblauf": "Altfall: Klärung eines offenen Altfalls",
+   "titel": "Erarbeitung und Umsetzung von Lösungsmaßnahmen: beschlossene Maßnahme umsetzen und Altfall abschließen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "fantome",
+   "code": "PHANTOM",
+   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (remplacé par fall_dossier#3)"
+  },
+  {
+   "alt": "arbeitsunfall#1",
+   "altAblauf": "Arbeitsunfall eines Mitarbeiters",
+   "titel": "Unfallmeldung aufnehmen, Baustelle und Ersatz sichern",
+   "profile": [
+    "teamleiter",
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_abwesenheit_au_nachreichen",
+     "nr": 1,
+     "gesteId": "abwesenheit.auNachreichen",
+     "profil": "mitarbeiter"
+    }
+   ]
+  },
+  {
+   "alt": "arbeitsunfall#2",
+   "altAblauf": "Arbeitsunfall eines Mitarbeiters",
+   "titel": "Baustelle koordinieren: Unfallort prüfen und Sicherung anpassen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ORT",
+   "grund": "Geste sur place (Unfallort, Sicherung) : l'app ne le voit pas et ne le rend pas possible."
+  },
+  {
+   "alt": "arbeitsunfall#3",
+   "altAblauf": "Arbeitsunfall eines Mitarbeiters",
+   "titel": "Arbeitsunfall: Verbandbuch prüfen und Unfallanzeige an die BG senden",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/arbeitsunfall/y.js:47",
+    "src/modules/arbeitsunfall/repository.js:48",
+    "src/modules/arbeitsunfall/repository.js:76"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "arbeitsunfall#4",
+   "altAblauf": "Arbeitsunfall eines Mitarbeiters",
+   "titel": "Unfall als Nichtkonformität bewerten und Maßnahme festlegen",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "lib_nkroh",
+     "nr": 1,
+     "gesteId": "scan.src/lib/audit/nichtkonformitaeten.js:519",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "arbeitsunfall#5",
+   "altAblauf": "Arbeitsunfall eines Mitarbeiters",
+   "titel": "Ausfallzeit für die Lohnabrechnung vermerken",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "audit_probe#1",
+   "altAblauf": "Audit-Probe und Nachweis-Paket (Ergänzung zur Kette)",
+   "titel": "Fehlende LN zur Audit-Probe nachreichen",
+   "profile": [
+    "lnb",
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "data_roh",
+     "nr": 1,
+     "gesteId": "scan.src/data/repositories/auditMappe.js:180",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "auslagen#1",
+   "altAblauf": "Auslagenerstattung eines Mitarbeiters",
+   "titel": "Antrag und Beleg des Mitarbeiters aufnehmen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "antraege_kv__2",
+     "nr": 1,
+     "gesteId": "scan.src/modules/antraege/repository.js:503",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "antraege_kv__2",
+     "nr": 3,
+     "gesteId": "scan.src/modules/antraege/repository.js:969",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "auslagen#2",
+   "altAblauf": "Auslagenerstattung eines Mitarbeiters",
+   "titel": "Auslage dem Einsatz zuordnen und bestätigen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "retire",
+   "art": "fantome",
+   "code": "PHANTOM",
+   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas d'objet Auslage rattaché à un Einsatz)"
+  },
+  {
+   "alt": "auslagen#3",
+   "altAblauf": "Auslagenerstattung eines Mitarbeiters",
+   "titel": "Auslagenerstattung prüfen und mit der Lohnabrechnung erstatten",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "auslagen#4",
+   "altAblauf": "Auslagenerstattung eines Mitarbeiters",
+   "titel": "Beleg in Lexoffice zuordnen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "auslagen#5",
+   "altAblauf": "Auslagenerstattung eines Mitarbeiters",
+   "titel": "Zahlung erfassen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "ausschreibung_angebot#1",
+   "altAblauf": "Ausschreibung: von der Bekanntmachung bis zur Angebotsabgabe",
+   "titel": "Vergabeportale und Ausschreibungen sichten: Vergabeunterlagen anfordern, Fristen erfassen, Teilnahme vorschlagen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "EXTERN",
+   "grund": "Portail externe sans lien (Vergabeportale, dépôt de l'offre)."
+  },
+  {
+   "alt": "ausschreibung_angebot#2",
+   "altAblauf": "Ausschreibung: von der Bekanntmachung bis zur Angebotsabgabe",
+   "titel": "Machbarkeit neuer Aufträge prüfen (Personal, Fahrzeuge, Zeitraum der Ausschreibung)",
+   "profile": [
+    "projektmanager",
+    "einsatzleiter",
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projekte_projekterepositoryroh",
+     "nr": 3,
+     "gesteId": "scan.src/modules/projekte/repository.js:511",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "ausschreibung_angebot#3",
+   "altAblauf": "Ausschreibung: von der Bekanntmachung bis zur Angebotsabgabe",
+   "titel": "Sicherungspläne erstellen: Sicherungskonzept für das Angebot skizzieren",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projektierung/repository.js:311",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 5,
+     "gesteId": "scan.src/modules/projektierung/repository.js:367",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "ausschreibung_angebot#4",
+   "altAblauf": "Ausschreibung: von der Bekanntmachung bis zur Angebotsabgabe",
+   "titel": "Angebot erstellen: Leistungsverzeichnis kalkulieren und Preise festlegen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projekte_projekterepositoryroh__3",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projekte/repository.js:618",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "ausschreibung_angebot#5",
+   "altAblauf": "Ausschreibung: von der Bekanntmachung bis zur Angebotsabgabe",
+   "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Nachweise beifügen, zur Freigabe vorlegen",
+   "profile": [
+    "qm"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/projekte/repository.js:143",
+    "src/modules/projekte/repository.js:174"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "ausschreibung_angebot#6",
+   "altAblauf": "Ausschreibung: von der Bekanntmachung bis zur Angebotsabgabe",
+   "titel": "Angebotsunterlagen zusammenstellen und Abgabefristen überwachen: Angebot nach Freigabe der GF fristgerecht abgeben",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "EXTERN",
+   "grund": "Portail externe sans lien (Vergabeportale, dépôt de l'offre)."
+  },
+  {
+   "alt": "austritt#1",
+   "altAblauf": "Austritt eines Mitarbeiters",
+   "titel": "Personalwesen: Kündigung und Austrittsdatum erfassen",
+   "profile": [
+    "lohn",
+    "verwaltung"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "austritt#2",
+   "altAblauf": "Austritt eines Mitarbeiters",
+   "titel": "Mitarbeiter aus der Einsatzplanung nehmen und Ersatz einplanen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/lib/befehle.metier.js:48"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "austritt#3",
+   "altAblauf": "Austritt eines Mitarbeiters",
+   "titel": "Fahrzeugrückgabe prüfen (Rückgabeprotokoll)",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 11,
+     "gesteId": "fuhrpark.protokollWiderrufen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "austritt#4",
+   "altAblauf": "Austritt eines Mitarbeiters",
+   "titel": "Material und PSA zurücknehmen",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_rueckgabe_pruefung",
+     "nr": 1,
+     "gesteId": "material.rueckgabeEntscheiden",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_verlust",
+     "nr": 1,
+     "gesteId": "material.verlustMaEntscheiden",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_verlust",
+     "nr": 2,
+     "gesteId": "material.verlustFeststellen",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "austritt#5",
+   "altAblauf": "Austritt eines Mitarbeiters",
+   "titel": "Auszug aus der Unterkunft abwickeln",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 2,
+     "gesteId": "unterkunft.unterkunft.anlegen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 5,
+     "gesteId": "unterkunft.unterkunft.aendern",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_belegung",
+     "nr": 3,
+     "gesteId": "unterkunft.belegungAendern",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "austritt#6",
+   "altAblauf": "Austritt eines Mitarbeiters",
+   "titel": "Offene Tankbelege und Rückzahlungen klären",
+   "profile": [
+    "kraftstoff"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "austritt#7",
+   "altAblauf": "Austritt eines Mitarbeiters",
+   "titel": "Austritt: Sozialversicherung abmelden und Personalakte archivieren",
+   "profile": [],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "austritt#8",
+   "altAblauf": "Austritt eines Mitarbeiters",
+   "titel": "Austritt: Endabrechnung und Arbeitspapiere",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "baustellenende#1",
+   "altAblauf": "Baustellenende: Abschluss einer Baustelle (Ergänzung zur Kette)",
+   "titel": "Baustellenende in der Einsatztabelle eintragen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projekte_projekterepositoryroh",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projekte/repository.js:328",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projekte_projekterepositoryroh",
+     "nr": 2,
+     "gesteId": "scan.src/modules/projekte/repository.js:381",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projekte_projekterepositoryroh__3",
+     "nr": 3,
+     "gesteId": "scan.src/modules/projekte/repository.js:430",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "baustellenende#2",
+   "altAblauf": "Baustellenende: Abschluss einer Baustelle (Ergänzung zur Kette)",
+   "titel": "Fahrzeugrückgabe der Baustelle prüfen (Protokoll)",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 11,
+     "gesteId": "fuhrpark.protokollWiderrufen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "baustellenende#3",
+   "altAblauf": "Baustellenende: Abschluss einer Baustelle (Ergänzung zur Kette)",
+   "titel": "Schlussrechnung der Baustelle vorbereiten und schreiben",
+   "profile": [
+    "lnb",
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "RE",
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+  },
+  {
+   "alt": "baustellenende#4",
+   "altAblauf": "Baustellenende: Abschluss einer Baustelle (Ergänzung zur Kette)",
+   "titel": "Baustellendokumentation prüfen und archivieren",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "dateien_dateienrepositoryroh",
+     "nr": 1,
+     "gesteId": "scan.src/modules/dateien/repository.js:128",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "dateien_dateienrepositoryroh",
+     "nr": 3,
+     "gesteId": "scan.src/modules/dateien/repository.js:374",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "dateien_dateienrepositoryroh",
+     "nr": 6,
+     "gesteId": "scan.src/modules/dateien/repository.js:665",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "eingangsrechnung#1",
+   "altAblauf": "Eingangsrechnung bis Zahlung",
+   "titel": "Rechnungsprüfung, Eingangsrechnung in Lexoffice zuordnen und Partner pflegen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "eingangsrechnung#2",
+   "altAblauf": "Eingangsrechnung bis Zahlung",
+   "titel": "Rechnungsprüfung und Angaben in der Eingangsrechnungs-Übersicht",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "fantome",
+   "code": "PHANTOM",
+   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas d'objet Eingangsrechnung)"
+  },
+  {
+   "alt": "eingangsrechnung#3",
+   "altAblauf": "Eingangsrechnung bis Zahlung",
+   "titel": "Zahlung in der Eingangs- und Ausgangsrechnungs-Tabelle erfassen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "einsatz_zur_rechnung#1",
+   "altAblauf": "Vom Einsatz zur Rechnung",
+   "titel": "Einsatz abgeschlossen: Einsatztabelle aktualisieren",
+   "profile": [
+    "einsatzleiter",
+    "lnb"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_befehle_durchfuehrung",
+     "nr": 1,
+     "gesteId": "befehle.durchfuehrungAbschliessen",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "alt": "einsatz_zur_rechnung#2",
+   "altAblauf": "Vom Einsatz zur Rechnung",
+   "titel": "Schichtverfolgung abschließen und LN pflegen",
+   "profile": [
+    "lnb"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_befehle_durchfuehrung",
+     "nr": 1,
+     "gesteId": "befehle.durchfuehrungAbschliessen",
+     "profil": "einsatzleiter"
+    },
+    {
+     "ablauf": "d1_durchfuehrung_feststellen",
+     "nr": 3,
+     "gesteId": "durchfuehrung.alleDurchgefuehrt",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "alt": "einsatz_zur_rechnung#3",
+   "altAblauf": "Vom Einsatz zur Rechnung",
+   "titel": "Aktuelle Leistungsnachweise verarbeiten und Eingang in der Einsatztabelle eintragen",
+   "profile": [
+    "lnb"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "ln_kv",
+     "nr": 1,
+     "gesteId": "scan.src/modules/ln/repository.js:71",
+     "profil": "lnb"
+    }
+   ]
+  },
+  {
+   "alt": "einsatz_zur_rechnung#4",
+   "altAblauf": "Vom Einsatz zur Rechnung",
+   "titel": "Rechnung vorbereiten und schreiben",
+   "profile": [
+    "lnb",
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "RE",
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+  },
+  {
+   "alt": "einsatz_zur_rechnung#5",
+   "altAblauf": "Vom Einsatz zur Rechnung",
+   "titel": "Ausgangsrechnungs-Tabelle pflegen",
+   "profile": [
+    "lnb"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "RE",
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+  },
+  {
+   "alt": "einsatz_zur_rechnung#6",
+   "altAblauf": "Vom Einsatz zur Rechnung",
+   "titel": "Rechnung der Baustelle im Plan bestätigen (RE-Haken)",
+   "profile": [
+    "lnb"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "ln_kv",
+     "nr": 2,
+     "gesteId": "scan.src/modules/ln/repository.js:190",
+     "profil": "lnb"
+    }
+   ]
+  },
+  {
+   "alt": "einsatz_zur_rechnung#7",
+   "altAblauf": "Vom Einsatz zur Rechnung",
+   "titel": "Ausgangsrechnung in Lexoffice zuordnen (DB, Raten) und Zahlung verfolgen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "einsatz_zur_rechnung#8",
+   "altAblauf": "Vom Einsatz zur Rechnung",
+   "titel": "Steuerberater: Rechnungen übermitteln",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "fahrgemeinschaft_ausfall#1",
+   "altAblauf": "Fahrer einer Fahrgemeinschaft fällt aus",
+   "titel": "Fahrgemeinschaften einteilen: neuen Fahrer bestimmen und Mitfahrer informieren",
+   "profile": [
+    "fahrgemeinschaft",
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fahrgemeinschaft_ablauf_pflege",
+     "nr": 2,
+     "gesteId": "fahrgemeinschaft.fahrerWechseln",
+     "profil": "fahrgemeinschaft"
+    },
+    {
+     "ablauf": "fahrgemeinschaft_ablauf_fahrten",
+     "nr": 2,
+     "gesteId": "fahrgemeinschaft.einsteigen",
+     "profil": "fahrgemeinschaft"
+    },
+    {
+     "ablauf": "d1_befehle_fahrgemeinschaft",
+     "nr": 1,
+     "gesteId": "befehle.fahrgemeinschaftBestaetigen",
+     "profil": "fahrgemeinschaft"
+    }
+   ]
+  },
+  {
+   "alt": "fahrgemeinschaft_ausfall#2",
+   "altAblauf": "Fahrer einer Fahrgemeinschaft fällt aus",
+   "titel": "Fahrzeug an den neuen Fahrer übergeben (Übernahmeprotokoll)",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 11,
+     "gesteId": "fuhrpark.protokollWiderrufen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrgemeinschaft_ausfall#3",
+   "altAblauf": "Fahrer einer Fahrgemeinschaft fällt aus",
+   "titel": "Tankfreigabe auf den neuen Fahrer umstellen",
+   "profile": [
+    "kraftstoff"
+   ],
+   "status": "retire",
+   "art": "fantome",
+   "code": "PHANTOM",
+   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas d'objet Tankfreigabe permanente Fahrer↔Fahrzeug)"
+  },
+  {
+   "alt": "fahrzeug#1",
+   "altAblauf": "Fahrzeug: Anmeldung, TÜV, Wartung, Versicherung",
+   "titel": "Fuhrpark: Anmeldung, TÜV oder Wartung terminieren",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 1,
+     "gesteId": "fuhrpark.ereignisSpeichern",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 5,
+     "gesteId": "fuhrpark.ereignisLoeschen",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_einstellungen",
+     "nr": 2,
+     "gesteId": "fuhrpark.versicherungSpeichern",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug#2",
+   "altAblauf": "Fahrzeug: Anmeldung, TÜV, Wartung, Versicherung",
+   "titel": "Autoversicherung prüfen und aktualisieren",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 1,
+     "gesteId": "fuhrpark.ereignisSpeichern",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 5,
+     "gesteId": "fuhrpark.ereignisLoeschen",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_einstellungen",
+     "nr": 2,
+     "gesteId": "fuhrpark.versicherungSpeichern",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug#3",
+   "altAblauf": "Fahrzeug: Anmeldung, TÜV, Wartung, Versicherung",
+   "titel": "Fahrten des Fahrzeugs bis zum TÜV absichern",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "kraftstoff_ablauf_leitstand_entscheidung",
+     "nr": 1,
+     "gesteId": "kraftstoff.annehmen",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_leitstand_entscheidung",
+     "nr": 2,
+     "gesteId": "kraftstoff.ablehnen",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_leitstand_entscheidung",
+     "nr": 4,
+     "gesteId": "kraftstoff.freigabeKorrigieren",
+     "profil": "kraftstoff"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug#4",
+   "altAblauf": "Fahrzeug: Anmeldung, TÜV, Wartung, Versicherung",
+   "titel": "Kfz-Kosten des Fahrzeugs erfassen",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_einstellungen",
+     "nr": 4,
+     "gesteId": "fuhrpark.kfzKostenSpeichern",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 1,
+     "gesteId": "fuhrpark.ereignisSpeichern",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 5,
+     "gesteId": "fuhrpark.ereignisLoeschen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug#5",
+   "altAblauf": "Fahrzeug: Anmeldung, TÜV, Wartung, Versicherung",
+   "titel": "Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "fahrzeug#6",
+   "altAblauf": "Fahrzeug: Anmeldung, TÜV, Wartung, Versicherung",
+   "titel": "Zahlung erfassen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "fahrzeug_nehmen#1",
+   "altAblauf": "Fahrzeug nehmen: Übernahme durch einen Mitarbeiter",
+   "titel": "Fahrzeuganfrage des Mitarbeiters bearbeiten und Fahrzeug zuordnen",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 5,
+     "gesteId": "fuhrpark.zuordnungPeriodeBearbeiten",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_anfrage",
+     "nr": 2,
+     "gesteId": "fuhrpark.fahrzeugAnfrageErledigen",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 3,
+     "gesteId": "fuhrpark.zuordnen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug_nehmen#2",
+   "altAblauf": "Fahrzeug nehmen: Übernahme durch einen Mitarbeiter",
+   "titel": "Fahrzeugübernahme prüfen (Protokoll, km, Tank, Fotos, Vorschäden)",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 11,
+     "gesteId": "fuhrpark.protokollWiderrufen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug_nehmen#3",
+   "altAblauf": "Fahrzeug nehmen: Übernahme durch einen Mitarbeiter",
+   "titel": "Fahrzeug in der Einsatzplanung vermerken",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_anfrage",
+     "nr": 2,
+     "gesteId": "fuhrpark.fahrzeugAnfrageErledigen",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 3,
+     "gesteId": "fuhrpark.zuordnen",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 4,
+     "gesteId": "fuhrpark.zuordnungPeriodeSpeichern",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug_nehmen#4",
+   "altAblauf": "Fahrzeug nehmen: Übernahme durch einen Mitarbeiter",
+   "titel": "Tankkarte und Tankfreigabe für Fahrer und Fahrzeug einrichten",
+   "profile": [
+    "kraftstoff"
+   ],
+   "status": "retire",
+   "art": "fantome",
+   "code": "PHANTOM",
+   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas d'objet Tankkarte ; la Freigabe se fait par Anfrage)"
+  },
+  {
+   "alt": "fahrzeug_rueckgabe#1",
+   "altAblauf": "Fahrzeug zurückgeben: Rückgabe durch einen Mitarbeiter",
+   "titel": "Fahrzeugrückgabe prüfen (Protokoll, km, Schäden, Fotos)",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 11,
+     "gesteId": "fuhrpark.protokollWiderrufen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug_rueckgabe#2",
+   "altAblauf": "Fahrzeug zurückgeben: Rückgabe durch einen Mitarbeiter",
+   "titel": "Tankstand und Tankverlauf bei der Rückgabe abgleichen",
+   "profile": [
+    "kraftstoff"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "fahrzeug_rueckgabe#3",
+   "altAblauf": "Fahrzeug zurückgeben: Rückgabe durch einen Mitarbeiter",
+   "titel": "Fahrzeug in der Einsatzplanung wieder freigeben",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_anfrage",
+     "nr": 2,
+     "gesteId": "fuhrpark.fahrzeugAnfrageErledigen",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 3,
+     "gesteId": "fuhrpark.zuordnen",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 4,
+     "gesteId": "fuhrpark.zuordnungPeriodeSpeichern",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug_schaden#1",
+   "altAblauf": "Panne, Schaden oder Unfall mit einem Fahrzeug",
+   "titel": "Panne oder Schaden aufnehmen und Ersatzfahrzeug stellen",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 2,
+     "gesteId": "fuhrpark.panneStatusSetzen",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 3,
+     "gesteId": "fuhrpark.abzugVorschlagen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug_schaden#2",
+   "altAblauf": "Panne, Schaden oder Unfall mit einem Fahrzeug",
+   "titel": "Fahrzeugausfall in der Einsatzplanung berücksichtigen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "data_kv",
+     "nr": 1,
+     "gesteId": "scan.src/data/repositories/planung.js:193",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug_schaden#3",
+   "altAblauf": "Panne, Schaden oder Unfall mit einem Fahrzeug",
+   "titel": "Autoversicherung: Schaden melden und Werkstatt beauftragen",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 1,
+     "gesteId": "fuhrpark.ereignisSpeichern",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 5,
+     "gesteId": "fuhrpark.ereignisLoeschen",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_einstellungen",
+     "nr": 2,
+     "gesteId": "fuhrpark.versicherungSpeichern",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug_schaden#4",
+   "altAblauf": "Panne, Schaden oder Unfall mit einem Fahrzeug",
+   "titel": "Schuldfrage klären und Kfz-Kosten erfassen",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_einstellungen",
+     "nr": 4,
+     "gesteId": "fuhrpark.kfzKostenSpeichern",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 1,
+     "gesteId": "fuhrpark.ereignisSpeichern",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_schaden",
+     "nr": 5,
+     "gesteId": "fuhrpark.ereignisLoeschen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fahrzeug_schaden#5",
+   "altAblauf": "Panne, Schaden oder Unfall mit einem Fahrzeug",
+   "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "fahrzeug_schaden#6",
+   "altAblauf": "Panne, Schaden oder Unfall mit einem Fahrzeug",
+   "titel": "Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "fahrzeug_schaden#7",
+   "altAblauf": "Panne, Schaden oder Unfall mit einem Fahrzeug",
+   "titel": "Zahlung erfassen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "fuehrerschein_kontrolle#1",
+   "altAblauf": "Führerschein: Kontrolle und Erneuerung",
+   "titel": "Führerscheine der Fahrer kontrollieren (Ablauf, Klasse)",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 1,
+     "gesteId": "fuhrpark.fuehrerscheinSetzen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "fuehrerschein_kontrolle#2",
+   "altAblauf": "Führerschein: Kontrolle und Erneuerung",
+   "titel": "Führerschein & Schulung: Nachweis in der Personalakte erneuern",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 6,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:774",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "fuehrerschein_kontrolle#3",
+   "altAblauf": "Führerschein: Kontrolle und Erneuerung",
+   "titel": "Fahrer für die betroffenen Schichten absichern",
+   "profile": [
+    "fuhrpark",
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "jahresabschluss#1",
+   "altAblauf": "Jahresabschluss und Bilanz",
+   "titel": "Inventur: Lagerbestand erfassen",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 1,
+     "gesteId": "material.inventarSpeichern",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 7,
+     "gesteId": "material.inventarFeld",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 8,
+     "gesteId": "material.inventarLoeschen",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "jahresabschluss#2",
+   "altAblauf": "Jahresabschluss und Bilanz",
+   "titel": "Inventur: Fahrzeuge und Anlagen erfassen",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 2,
+     "gesteId": "fuhrpark.speichern",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 12,
+     "gesteId": "fuhrpark.loeschen",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "jahresabschluss#3",
+   "altAblauf": "Jahresabschluss und Bilanz",
+   "titel": "Bilanz – Vorbereitung: Inventarliste und Unterlagen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "jahresabschluss#4",
+   "altAblauf": "Jahresabschluss und Bilanz",
+   "titel": "Konten abstimmen und offene Posten klären (Steuerberater)",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "jahresabschluss#5",
+   "altAblauf": "Jahresabschluss und Bilanz",
+   "titel": "Bilanz vorbereiten und mit dem Steuerberater abgeben (Jahresabschluss)",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "jahresabschluss#6",
+   "altAblauf": "Jahresabschluss und Bilanz",
+   "titel": "Koordination der Umsatzsteuer, Körperschaftsteuer und Gewerbesteuer: Jahreserklärungen mit dem Steuerberater abstimmen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "ln_anforderung#1",
+   "altAblauf": "Leistungsnachweis: Anforderung bis Eingang",
+   "titel": "LN-Anforderungen an die Baustelle senden (Baustelle, Mitarbeiter)",
+   "profile": [
+    "lnb"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "ln_kv",
+     "nr": 1,
+     "gesteId": "scan.src/modules/ln/repository.js:71",
+     "profil": "lnb"
+    }
+   ]
+  },
+  {
+   "alt": "ln_anforderung#2",
+   "altAblauf": "Leistungsnachweis: Anforderung bis Eingang",
+   "titel": "LN anmahnen und Unterschrift des Kunden einholen",
+   "profile": [
+    "lnb"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "ln_kv",
+     "nr": 1,
+     "gesteId": "scan.src/modules/ln/repository.js:71",
+     "profil": "lnb"
+    }
+   ]
+  },
+  {
+   "alt": "ln_anforderung#3",
+   "altAblauf": "Leistungsnachweis: Anforderung bis Eingang",
+   "titel": "Eingegangenen LN verarbeiten und Einsatztabelle mit dem Eingang aktualisieren",
+   "profile": [
+    "lnb"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "ln_kv",
+     "nr": 1,
+     "gesteId": "scan.src/modules/ln/repository.js:71",
+     "profil": "lnb"
+    }
+   ]
+  },
+  {
+   "alt": "ln_anforderung#4",
+   "altAblauf": "Leistungsnachweis: Anforderung bis Eingang",
+   "titel": "Abweichungen zwischen LN und Einsatztabelle klären",
+   "profile": [
+    "lnb",
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/ln/repository.js:177",
+    "src/modules/ln/repository.js:245",
+    "src/modules/ln/repository.js:294"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "ln_anforderung#5",
+   "altAblauf": "Leistungsnachweis: Anforderung bis Eingang",
+   "titel": "Alte Leistungsnachweise nachsuchen und ablegen",
+   "profile": [
+    "lnb"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/dokumentation/repository.js:1135",
+    "src/modules/dokumentation/repository.js:1526",
+    "src/modules/ln/repository.js:177"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "material_qr#1",
+   "altAblauf": "Material per QR-Code nehmen und zurückgeben",
+   "titel": "QR-Ausgabe des Mitarbeiters prüfen und Bestand buchen",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_ausgabe",
+     "nr": 2,
+     "gesteId": "material.bewegungBuchen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_ausgabe",
+     "nr": 3,
+     "gesteId": "material.transferBuchen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_uebergabe_nachsorge",
+     "nr": 4,
+     "gesteId": "material.ausgabeStornieren",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "material_qr#2",
+   "altAblauf": "Material per QR-Code nehmen und zurückgeben",
+   "titel": "QR-Rückgabe des Mitarbeiters prüfen und entscheiden (Zustand, Menge)",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_rueckgabe_pruefung",
+     "nr": 1,
+     "gesteId": "material.rueckgabeEntscheiden",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_verlust",
+     "nr": 1,
+     "gesteId": "material.verlustMaEntscheiden",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_verlust",
+     "nr": 2,
+     "gesteId": "material.verlustFeststellen",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "material_qr#3",
+   "altAblauf": "Material per QR-Code nehmen und zurückgeben",
+   "titel": "Lagerbestand verfolgen und Nachbestellung melden",
+   "profile": [
+    "material"
+   ],
+   "status": "fondu",
+   "art": "doublon",
+   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = materialbestellung#1 (Lagerbestand prüfen)",
+   "nach": "materialbestellung#1"
+  },
+  {
+   "alt": "material_verlust#1",
+   "altAblauf": "Material nicht erhalten, verloren oder defekt",
+   "titel": "Nicht erhalten, Verlust und Defekt bearbeiten: Meldung prüfen",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_uebergabe_nachsorge",
+     "nr": 2,
+     "gesteId": "material.fehlschlagVerbuchen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_verlust",
+     "nr": 3,
+     "gesteId": "material.verlustBuchen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_rueckgabe_pruefung",
+     "nr": 3,
+     "gesteId": "material.defektErledigen",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "material_verlust#2",
+   "altAblauf": "Material nicht erhalten, verloren oder defekt",
+   "titel": "Ersatzmaterial für die Baustelle sicherstellen",
+   "profile": [
+    "einsatzleiter",
+    "material"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "material_verlust#3",
+   "altAblauf": "Material nicht erhalten, verloren oder defekt",
+   "titel": "Verlust buchen oder Defekt erledigen (Reparatur, Ersatz)",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_verlust",
+     "nr": 3,
+     "gesteId": "material.verlustBuchen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_rueckgabe_pruefung",
+     "nr": 3,
+     "gesteId": "material.defektErledigen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_verlust",
+     "nr": 1,
+     "gesteId": "material.verlustMaEntscheiden",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "material_verlust#4",
+   "altAblauf": "Material nicht erhalten, verloren oder defekt",
+   "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "material_verlust#5",
+   "altAblauf": "Material nicht erhalten, verloren oder defekt",
+   "titel": "Materialbestellung für den Ersatz auslösen",
+   "profile": [
+    "material"
+   ],
+   "status": "fondu",
+   "art": "doublon",
+   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = materialbestellung (le Zwilling la démarre)",
+   "nach": "materialbestellung"
+  },
+  {
+   "alt": "materialbestellung#1",
+   "altAblauf": "Material- und PSA-Bestellung",
+   "titel": "Lagerbestand prüfen und Bedarf melden",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 1,
+     "gesteId": "material.inventarSpeichern",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 7,
+     "gesteId": "material.inventarFeld",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 8,
+     "gesteId": "material.inventarLoeschen",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "materialbestellung#2",
+   "altAblauf": "Material- und PSA-Bestellung",
+   "titel": "Materialbestellung auslösen",
+   "profile": [
+    "material",
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 26,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:3180",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 27,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:3221",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 23,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:3069",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "materialbestellung#3",
+   "altAblauf": "Material- und PSA-Bestellung",
+   "titel": "Wareneingang prüfen und Lagerbestand verfolgen",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 1,
+     "gesteId": "material.inventarSpeichern",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 7,
+     "gesteId": "material.inventarFeld",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 8,
+     "gesteId": "material.inventarLoeschen",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "materialbestellung#4",
+   "altAblauf": "Material- und PSA-Bestellung",
+   "titel": "Lieferantenrechnung in Lexoffice zuordnen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "materialbestellung#5",
+   "altAblauf": "Material- und PSA-Bestellung",
+   "titel": "Rechnungsprüfung",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "fantome",
+   "code": "PHANTOM",
+   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (pas d'objet Eingangsrechnung)"
+  },
+  {
+   "alt": "materialbestellung#6",
+   "altAblauf": "Material- und PSA-Bestellung",
+   "titel": "Zahlung erfassen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "mietmaterial#1",
+   "altAblauf": "Mietmaterial: Anmietung bis Rückgabe",
+   "titel": "Bedarf an Mietmaterial melden (Baustelle, Zeitraum)",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "mietmaterial#2",
+   "altAblauf": "Mietmaterial: Anmietung bis Rückgabe",
+   "titel": "Mietmaterial: anmieten, Preis und Kaution erfassen",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 1,
+     "gesteId": "material.inventarSpeichern",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 7,
+     "gesteId": "material.inventarFeld",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 8,
+     "gesteId": "material.inventarLoeschen",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "mietmaterial#3",
+   "altAblauf": "Mietmaterial: Anmietung bis Rückgabe",
+   "titel": "Ausgabe & Rücknahme Baustellen: Mietmaterial zum Nutzungsende an den Vermieter zurückgeben",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_ausgabe",
+     "nr": 2,
+     "gesteId": "material.bewegungBuchen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_ausgabe",
+     "nr": 3,
+     "gesteId": "material.transferBuchen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_uebergabe_nachsorge",
+     "nr": 4,
+     "gesteId": "material.ausgabeStornieren",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "mietmaterial#4",
+   "altAblauf": "Mietmaterial: Anmietung bis Rückgabe",
+   "titel": "Mietmaterial: Rückgabe bestätigen und Kosten verfolgen",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 1,
+     "gesteId": "material.inventarSpeichern",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 7,
+     "gesteId": "material.inventarFeld",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_katalog",
+     "nr": 8,
+     "gesteId": "material.inventarLoeschen",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "mietmaterial#5",
+   "altAblauf": "Mietmaterial: Anmietung bis Rückgabe",
+   "titel": "Mietrechnung in Lexoffice zuordnen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "mietmaterial#6",
+   "altAblauf": "Mietmaterial: Anmietung bis Rückgabe",
+   "titel": "Kosten der Baustelle zuordnen und Zahlung erfassen",
+   "profile": [
+    "statistiker",
+    "master"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_befehle_kosten",
+     "nr": 1,
+     "gesteId": "befehle.kostenZuordnen",
+     "profil": "statistiker"
+    },
+    {
+     "ablauf": "statistik_kv",
+     "nr": 4,
+     "gesteId": "scan.src/modules/statistik/repository.js:584",
+     "profil": "statistiker"
+    },
+    {
+     "ablauf": "statistik_kv",
+     "nr": 5,
+     "gesteId": "scan.src/modules/statistik/repository.js:683",
+     "profil": "statistiker"
+    }
+   ]
+  },
+  {
+   "alt": "mitarbeitergespraech#1",
+   "altAblauf": "Mitarbeitergespräch oder sonstiger Antrag",
+   "titel": "Antrag aufnehmen und Termin mit der Geschäftsführung vereinbaren",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "antraege_kv__2",
+     "nr": 1,
+     "gesteId": "scan.src/modules/antraege/repository.js:503",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "antraege_kv__2",
+     "nr": 3,
+     "gesteId": "scan.src/modules/antraege/repository.js:969",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "mitarbeitergespraech#2",
+   "altAblauf": "Mitarbeitergespräch oder sonstiger Antrag",
+   "titel": "Termin mit dem Einsatz abstimmen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "mitarbeitergespraech#3",
+   "altAblauf": "Mitarbeitergespräch oder sonstiger Antrag",
+   "titel": "Ergebnis in der Personalakte dokumentieren und dem Mitarbeiter antworten",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 6,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:774",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "monatsabschluss_lohn#1",
+   "altAblauf": "Monatsabschluss Stunden und Lohn",
+   "titel": "Einsatztabelle des Monats abschließen",
+   "profile": [
+    "lohn",
+    "einsatzleiter",
+    "lnb"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "monatsabschluss_lohn#2",
+   "altAblauf": "Monatsabschluss Stunden und Lohn",
+   "titel": "Schichtverfolgung und LN des Monats abgleichen (Einsatz-T. – Pflege)",
+   "profile": [
+    "lnb"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_durchfuehrung_feststellen",
+     "nr": 3,
+     "gesteId": "durchfuehrung.alleDurchgefuehrt",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "alt": "monatsabschluss_lohn#3",
+   "altAblauf": "Monatsabschluss Stunden und Lohn",
+   "titel": "Rückzahlungen und Lohnabzüge aus Tank des Monats melden",
+   "profile": [
+    "kraftstoff"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "kraftstoff_ablauf_rueckforderung",
+     "nr": 1,
+     "gesteId": "kraftstoff.rueckzahlungAnfordern",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_rueckforderung",
+     "nr": 2,
+     "gesteId": "kraftstoff.rueckzahlungErledigen",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_rueckforderung",
+     "nr": 5,
+     "gesteId": "kraftstoff.rueckzahlungWiederOeffnen",
+     "profil": "kraftstoff"
+    }
+   ]
+  },
+  {
+   "alt": "monatsabschluss_lohn#4",
+   "altAblauf": "Monatsabschluss Stunden und Lohn",
+   "titel": "Stundenprüfung mit den Mitarbeitern",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "monatsabschluss_lohn#5",
+   "altAblauf": "Monatsabschluss Stunden und Lohn",
+   "titel": "Lohnabrechnung erstellen und Monatsabschluss schließen",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "monatsabschluss_lohn#6",
+   "altAblauf": "Monatsabschluss Stunden und Lohn",
+   "titel": "Kontoführung: Lohnzahlungen anweisen und abgleichen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "monatsabschluss_lohn#7",
+   "altAblauf": "Monatsabschluss Stunden und Lohn",
+   "titel": "Steuerberater: Lohnjournal übermitteln",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "nachtrag#1",
+   "altAblauf": "Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung",
+   "titel": "Mehrleistung auf der Baustelle melden (Menge, Fotos, LN)",
+   "profile": [
+    "einsatzleiter",
+    "lnb"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "dateien_dateienrepositoryroh",
+     "nr": 1,
+     "gesteId": "scan.src/modules/dateien/repository.js:128",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "dateien_dateienrepositoryroh",
+     "nr": 3,
+     "gesteId": "scan.src/modules/dateien/repository.js:374",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "dateien_dateienrepositoryroh",
+     "nr": 6,
+     "gesteId": "scan.src/modules/dateien/repository.js:665",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "nachtrag#2",
+   "altAblauf": "Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung",
+   "titel": "Nachträge erfassen und prüfen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_befehle_nachtrag_einreichen",
+     "nr": 1,
+     "gesteId": "befehle.nachtragEinreichen",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projekte_projekterepositoryroh__3",
+     "nr": 2,
+     "gesteId": "scan.src/modules/projekte/repository.js:690",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "nachtrag#3",
+   "altAblauf": "Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung",
+   "titel": "Brücke Einsatzleitung–Rechnungswesen: LN und Nachweise der Mehrleistung beifügen",
+   "profile": [
+    "lnb",
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/projekte/repository.js:46",
+    "src/modules/projekte/repository.js:67",
+    "src/modules/projekte/repository.js:90"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "nachtrag#4",
+   "altAblauf": "Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung",
+   "titel": "Nachtrag beim Kunden einreichen und der Geschäftsführung zur Entscheidung vorlegen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_befehle_nachtrag_einreichen",
+     "nr": 1,
+     "gesteId": "befehle.nachtragEinreichen",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projekte_projekterepositoryroh__3",
+     "nr": 2,
+     "gesteId": "scan.src/modules/projekte/repository.js:690",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "nachtrag#5",
+   "altAblauf": "Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung",
+   "titel": "Verfolgung Nachträge: Entscheidung nachhalten und abrechnen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_befehle_nachtrag_einreichen",
+     "nr": 1,
+     "gesteId": "befehle.nachtragEinreichen",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projekte_projekterepositoryroh__3",
+     "nr": 2,
+     "gesteId": "scan.src/modules/projekte/repository.js:690",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "nachtrag#6",
+   "altAblauf": "Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung",
+   "titel": "Ausgangsrechnungs-Tabelle pflegen",
+   "profile": [
+    "lnb"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "RE",
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+  },
+  {
+   "alt": "nachtrag#7",
+   "altAblauf": "Nachtrag bei einem Projekt: vom Erkennen bis zur Abrechnung",
+   "titel": "Nachtragsrechnung in Lexoffice zuordnen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "nachweis_ablauf#1",
+   "altAblauf": "Ablauf eines Nachweises: Erneuerung",
+   "titel": "Ablauf von Nachweisen überwachen: Dokument beim Mitarbeiter anfordern",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 6,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:774",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "nachweis_ablauf#2",
+   "altAblauf": "Ablauf eines Nachweises: Erneuerung",
+   "titel": "Betroffene Schichten bis zur Erneuerung absichern",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "nachweis_ablauf#3",
+   "altAblauf": "Ablauf eines Nachweises: Erneuerung",
+   "titel": "Eingereichtes Dokument prüfen und freigeben",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "lib_ablageroh__7",
+     "nr": 4,
+     "gesteId": "scan.src/lib/dokument/ablage.js:1003",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 6,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:774",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "lib_ablageroh",
+     "nr": 1,
+     "gesteId": "scan.src/lib/dokument/ablage.js:720",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "nachweis_ablauf#4",
+   "altAblauf": "Ablauf eines Nachweises: Erneuerung",
+   "titel": "Nachweis für Audit und Ecota ablegen",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "data_roh",
+     "nr": 1,
+     "gesteId": "scan.src/data/repositories/auditMappe.js:180",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "neue_baustelle#1",
+   "altAblauf": "Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette)",
+   "titel": "Angebot erstellen, Machbarkeit prüfen und Auftrag bestätigen",
+   "profile": [
+    "projektmanager",
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projekte_projekterepositoryroh",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projekte/repository.js:328",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projekte_projekterepositoryroh",
+     "nr": 2,
+     "gesteId": "scan.src/modules/projekte/repository.js:381",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projekte_projekterepositoryroh__3",
+     "nr": 3,
+     "gesteId": "scan.src/modules/projekte/repository.js:430",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "neue_baustelle#2",
+   "altAblauf": "Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette)",
+   "titel": "Sicherungspläne erstellen und Baustelle koordinieren",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projektierung/repository.js:311",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 5,
+     "gesteId": "scan.src/modules/projektierung/repository.js:367",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "neue_baustelle#3",
+   "altAblauf": "Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette)",
+   "titel": "Fahrzeugbedarf der neuen Baustelle decken",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 3,
+     "gesteId": "fuhrpark.zuordnen",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 4,
+     "gesteId": "fuhrpark.zuordnungPeriodeSpeichern",
+     "profil": "fuhrpark"
+    },
+    {
+     "ablauf": "fuhrpark_ablauf_flotte",
+     "nr": 5,
+     "gesteId": "fuhrpark.zuordnungPeriodeBearbeiten",
+     "profil": "fuhrpark"
+    }
+   ]
+  },
+  {
+   "alt": "neue_baustelle#4",
+   "altAblauf": "Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette)",
+   "titel": "Unterkunftsbedarf der neuen Baustelle prüfen und Unterkünfte buchen",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 2,
+     "gesteId": "unterkunft.unterkunft.anlegen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 4,
+     "gesteId": "unterkunft.unterkunftVertrag.anlegen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_zuordnung",
+     "nr": 1,
+     "gesteId": "unterkunft.unterkunftZuordnung.anlegen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "neue_baustelle#5",
+   "altAblauf": "Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette)",
+   "titel": "Baustellencheckliste und Qualitätsvorgaben prüfen",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projekte_aktenrepository",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projekte/repository.js:208",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "neue_baustelle#6",
+   "altAblauf": "Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette)",
+   "titel": "Baustellenstart bestätigen und Baustelle verfolgen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "neue_baustelle#7",
+   "altAblauf": "Neuer Auftrag: vom Angebot bis zum Baustellenstart (Ergänzung zur Kette)",
+   "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Erstkontrolle nach dem Baustellenstart",
+   "profile": [
+    "qm"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "neueinstellung#1",
+   "altAblauf": "Neueinstellung eines Mitarbeiters (Ergänzung zur Kette)",
+   "titel": "Personalwesen: Vertrag erstellen",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "neueinstellung#2",
+   "altAblauf": "Neueinstellung eines Mitarbeiters (Ergänzung zur Kette)",
+   "titel": "Stammdaten anlegen und Sozialversicherung anmelden",
+   "profile": [],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "neueinstellung#3",
+   "altAblauf": "Neueinstellung eines Mitarbeiters (Ergänzung zur Kette)",
+   "titel": "PSA & Materialbestellung: PSA bestellen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 26,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:3180",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 27,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:3221",
+     "profil": "verwaltung"
+    },
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 23,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:3069",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "neueinstellung#4",
+   "altAblauf": "Neueinstellung eines Mitarbeiters (Ergänzung zur Kette)",
+   "titel": "PSA und Arbeitsmaterial ausgeben",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_ausgabe",
+     "nr": 2,
+     "gesteId": "material.bewegungBuchen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_ausgabe",
+     "nr": 3,
+     "gesteId": "material.transferBuchen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_uebergabe_nachsorge",
+     "nr": 4,
+     "gesteId": "material.ausgabeStornieren",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "neueinstellung#5",
+   "altAblauf": "Neueinstellung eines Mitarbeiters (Ergänzung zur Kette)",
+   "titel": "Unterkunft organisieren, falls nötig",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "titel",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_wochenplan_bedarf",
+     "nr": 1,
+     "gesteId": "unterkunft.elMarkeSchalten",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "nichtkonformitaet#1",
+   "altAblauf": "Nichtkonformität: Bewertung bis Abschluss",
+   "titel": "Nichtkonformitäten bewerten und Maßnahmen festlegen",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "lib_nkroh",
+     "nr": 1,
+     "gesteId": "scan.src/lib/audit/nichtkonformitaeten.js:519",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "nichtkonformitaet#2",
+   "altAblauf": "Nichtkonformität: Bewertung bis Abschluss",
+   "titel": "Maßnahme auf der Baustelle umsetzen und melden",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "nichtkonformitaet#3",
+   "altAblauf": "Nichtkonformität: Bewertung bis Abschluss",
+   "titel": "Baustellencheck: Wirksamkeit der Maßnahme prüfen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "nichtkonformitaet#4",
+   "altAblauf": "Nichtkonformität: Bewertung bis Abschluss",
+   "titel": "Nichtkonformität zum Abschluss vorlegen und dokumentieren",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "lib_nkroh",
+     "nr": 1,
+     "gesteId": "scan.src/lib/audit/nichtkonformitaeten.js:519",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "nichtkonformitaet#5",
+   "altAblauf": "Nichtkonformität: Bewertung bis Abschluss",
+   "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Kundenbezug prüfen, Meldung vorbereiten",
+   "profile": [
+    "qm"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "problem_baustelle#1",
+   "altAblauf": "Problem auf der Baustelle (Meldung eines Mitarbeiters)",
+   "titel": "Problemmeldung des Mitarbeiters aufnehmen und klären",
+   "profile": [
+    "teamleiter",
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "chat_kv",
+     "nr": 1,
+     "gesteId": "scan.src/modules/chat/repository.js:406",
+     "profil": "jedes"
+    },
+    {
+     "ablauf": "chat_tables",
+     "nr": 1,
+     "gesteId": "scan.src/modules/chat/repository.js:728",
+     "profil": "jedes"
+    },
+    {
+     "ablauf": "chat_kv__2",
+     "nr": 1,
+     "gesteId": "scan.src/modules/chat/repository.js:490",
+     "profil": "mitarbeiter"
+    }
+   ]
+  },
+  {
+   "alt": "problem_baustelle#2",
+   "altAblauf": "Problem auf der Baustelle (Meldung eines Mitarbeiters)",
+   "titel": "Baustelle koordinieren: vor Ort klären und Sicherung anpassen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ORT",
+   "grund": "Geste sur place (Unfallort, Sicherung) : l'app ne le voit pas et ne le rend pas possible."
+  },
+  {
+   "alt": "problem_baustelle#3",
+   "altAblauf": "Problem auf der Baustelle (Meldung eines Mitarbeiters)",
+   "titel": "Lösung umsetzen und dem Mitarbeiter antworten",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "chat_kv",
+     "nr": 1,
+     "gesteId": "scan.src/modules/chat/repository.js:406",
+     "profil": "jedes"
+    },
+    {
+     "ablauf": "chat_tables",
+     "nr": 1,
+     "gesteId": "scan.src/modules/chat/repository.js:728",
+     "profil": "jedes"
+    },
+    {
+     "ablauf": "chat_kv__2",
+     "nr": 1,
+     "gesteId": "scan.src/modules/chat/repository.js:490",
+     "profil": "mitarbeiter"
+    }
+   ]
+  },
+  {
+   "alt": "projekt_controlling#1",
+   "altAblauf": "Projekt-Controlling: Budget, Soll/Ist und Rentabilität",
+   "titel": "Projekt-Budget und Soll/Ist pflegen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/projekte/repository.js:159",
+    "src/modules/projekte/repository.js:257"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "projekt_controlling#2",
+   "altAblauf": "Projekt-Controlling: Budget, Soll/Ist und Rentabilität",
+   "titel": "Ist-Stunden und Einsätze je Projekt bestätigen",
+   "profile": [
+    "lohn",
+    "einsatzleiter"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "projekt_controlling#3",
+   "altAblauf": "Projekt-Controlling: Budget, Soll/Ist und Rentabilität",
+   "titel": "Kosten- und Erlös-Zuordnung je Baustelle prüfen",
+   "profile": [
+    "statistiker"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_befehle_kosten",
+     "nr": 1,
+     "gesteId": "befehle.kostenZuordnen",
+     "profil": "statistiker"
+    },
+    {
+     "ablauf": "statistik_kv",
+     "nr": 3,
+     "gesteId": "scan.src/modules/statistik/repository.js:264",
+     "profil": "statistiker"
+    },
+    {
+     "ablauf": "statistik_kv",
+     "nr": 4,
+     "gesteId": "scan.src/modules/statistik/repository.js:584",
+     "profil": "statistiker"
+    }
+   ]
+  },
+  {
+   "alt": "projekt_controlling#4",
+   "altAblauf": "Projekt-Controlling: Budget, Soll/Ist und Rentabilität",
+   "titel": "Abweichungen Soll/Ist und mögliche Nachträge erkennen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/projekte/repository.js:159",
+    "src/modules/projekte/repository.js:257",
+    "src/modules/statistik/repository.js:127"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "projekt_controlling#5",
+   "altAblauf": "Projekt-Controlling: Budget, Soll/Ist und Rentabilität",
+   "titel": "Statistik: Rentabilität an die Geschäftsführung berichten",
+   "profile": [
+    "statistiker"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_befehle_entscheidung",
+     "nr": 1,
+     "gesteId": "befehle.entscheidungUmsetzen",
+     "profil": "teamleiter"
+    },
+    {
+     "ablauf": "d1_koordination_bericht_hochmelden",
+     "nr": 1,
+     "gesteId": "koordination.berichtSpeichern",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "d1_koordination_ziel_setzen_und_pruefen",
+     "nr": 9,
+     "gesteId": "koordination.zielAdressGlockenZurueckziehen",
+     "profil": "teamleiter"
+    }
+   ]
+  },
+  {
+   "alt": "projekt_wochenstatus#1",
+   "altAblauf": "Großprojekt: Wochenstand und Steuerung",
+   "titel": "Koordination und Überwachung der Projektabwicklung: Wochenstand erheben (Termine, Mengen, offene Punkte)",
+   "profile": [
+    "projektmanager",
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "projekt_wochenstatus#2",
+   "altAblauf": "Großprojekt: Wochenstand und Steuerung",
+   "titel": "Projekt-Budget und Soll/Ist pflegen: Stand des Projekts liefern",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/projekte/repository.js:159",
+    "src/modules/projekte/repository.js:257"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "projekt_wochenstatus#3",
+   "altAblauf": "Großprojekt: Wochenstand und Steuerung",
+   "titel": "Projekt-Statusbericht an die Geschäftsführung: Risiken und mögliche Nachträge benennen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_koordination_bericht_hochmelden",
+     "nr": 1,
+     "gesteId": "koordination.berichtSpeichern",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "d1_koordination_ziel_setzen_und_pruefen",
+     "nr": 9,
+     "gesteId": "koordination.zielAdressGlockenZurueckziehen",
+     "profil": "teamleiter"
+    },
+    {
+     "ablauf": "d1_koordination_bericht_lesen_und_bearbeiten",
+     "nr": 2,
+     "gesteId": "koordination.berichtStatusSetzen",
+     "profil": "teamleiter"
+    }
+   ]
+  },
+  {
+   "alt": "prozess_verbesserung#1",
+   "altAblauf": "Prozess verbessern (App, Tabellen, Vorlagen)",
+   "titel": "Prozessautomatisierung: Verbesserung beschreiben",
+   "profile": [
+    "qm"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "APP",
+   "grund": "Améliorer l'app et les tableurs : travail hors de l'app."
+  },
+  {
+   "alt": "prozess_verbesserung#2",
+   "altAblauf": "Prozess verbessern (App, Tabellen, Vorlagen)",
+   "titel": "Optimierung der App und der Excel-Tabellen umsetzen (Verwaltungs-Cockpit)",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "APP",
+   "grund": "Améliorer l'app et les tableurs : travail hors de l'app."
+  },
+  {
+   "alt": "prozess_verbesserung#3",
+   "altAblauf": "Prozess verbessern (App, Tabellen, Vorlagen)",
+   "titel": "QM-Freigabe der Vorlagen, neuen Ablauf einführen und alle Beteiligten schulen",
+   "profile": [
+    "qm"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "APP",
+   "grund": "Améliorer l'app et les tableurs : travail hors de l'app."
+  },
+  {
+   "alt": "qm_jahresbewertung#1",
+   "altAblauf": "QM-Jahresbewertung: Kennzahlen, Qualitätsziele und Maßnahmen",
+   "titel": "Jährliche QM-Bewertung (Management-Review): Kennzahlen sammeln (Nichtkonformitäten, Audits, Reklamationen)",
+   "profile": [
+    "qm"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "qm_jahresbewertung#2",
+   "altAblauf": "QM-Jahresbewertung: Kennzahlen, Qualitätsziele und Maßnahmen",
+   "titel": "Nichtkonformitäten bewerten und Maßnahmen verfolgen: Jahresauswertung und offene Maßnahmen liefern",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "lib_nkroh",
+     "nr": 1,
+     "gesteId": "scan.src/lib/audit/nichtkonformitaeten.js:519",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "qm_jahresbewertung#3",
+   "altAblauf": "QM-Jahresbewertung: Kennzahlen, Qualitätsziele und Maßnahmen",
+   "titel": "Umsetzung von Qualitätsverbesserungsmaßnahmen: Ziele und Maßnahmen der Geschäftsführung vorschlagen",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_koordination_aufgabe_pflegen",
+     "nr": 5,
+     "gesteId": "koordination.aufgabeUrteilGlockeZurueckziehen",
+     "profil": "teamleiter"
+    },
+    {
+     "ablauf": "d1_koordination_aufgabe_pflegen",
+     "nr": 6,
+     "gesteId": "koordination.aufgabeErinnerungZurueckziehen",
+     "profil": "teamleiter"
+    },
+    {
+     "ablauf": "d1_koordination_ziel_rueckmelden",
+     "nr": 1,
+     "gesteId": "koordination.zielRueckmelden",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "alt": "qm_jahresbewertung#4",
+   "altAblauf": "QM-Jahresbewertung: Kennzahlen, Qualitätsziele und Maßnahmen",
+   "titel": "QM-Freigabe der Vorlagen: beschlossene Änderungen freigeben und Beteiligte informieren",
+   "profile": [
+    "qm"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/projekte/repository.js:143",
+    "src/modules/projekte/repository.js:174"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "qualitaet_baustelle#1",
+   "altAblauf": "Qualitätsprüfung und Ecota-Nachweis",
+   "titel": "Baustellencheck planen (Ecota, Nachhaltigkeit)",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "data_roh",
+     "nr": 1,
+     "gesteId": "scan.src/data/repositories/auditMappe.js:180",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "qualitaet_baustelle#2",
+   "altAblauf": "Qualitätsprüfung und Ecota-Nachweis",
+   "titel": "Baustellencheck mit der Baustellencheckliste durchführen",
+   "profile": [
+    "einsatzleiter",
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projekte_aktenrepository",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projekte/repository.js:208",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "qualitaet_baustelle#3",
+   "altAblauf": "Qualitätsprüfung und Ecota-Nachweis",
+   "titel": "Mängel aus dem Baustellencheck beheben",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "qualitaet_baustelle#4",
+   "altAblauf": "Qualitätsprüfung und Ecota-Nachweis",
+   "titel": "Schulungsnachweise der Mitarbeiter prüfen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 12,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:1790",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "qualitaet_baustelle#5",
+   "altAblauf": "Qualitätsprüfung und Ecota-Nachweis",
+   "titel": "Ergebnis dokumentieren und Ecota-Zertifikat pflegen",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "data_roh",
+     "nr": 1,
+     "gesteId": "scan.src/data/repositories/auditMappe.js:180",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "rechnung_verfolgung#1",
+   "altAblauf": "Offene Ausgangsrechnung: Verfolgung und Mahnung",
+   "titel": "Verfolgung Ausgangsrechnungen: offene Posten feststellen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "rechnung_verfolgung#2",
+   "altAblauf": "Offene Ausgangsrechnung: Verfolgung und Mahnung",
+   "titel": "Ansprechpartner: Kunden wegen der offenen Rechnung kontaktieren",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "KUNDE",
+   "grund": "Contact client (appel, courrier) : aucun canal client dans l'app."
+  },
+  {
+   "alt": "rechnung_verfolgung#3",
+   "altAblauf": "Offene Ausgangsrechnung: Verfolgung und Mahnung",
+   "titel": "Brücke Einsatzleitung–Rechnungswesen: fehlende LN oder Unterschrift nachreichen",
+   "profile": [
+    "lnb",
+    "einsatzleiter"
+   ],
+   "status": "fondu",
+   "art": "doublon",
+   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = ln_anforderung#2 (LN anmahnen)",
+   "nach": "ln_anforderung#2"
+  },
+  {
+   "alt": "rechnung_verfolgung#4",
+   "altAblauf": "Offene Ausgangsrechnung: Verfolgung und Mahnung",
+   "titel": "Zahlung erfassen oder Mahnung vorbereiten und berichten",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "schicht_tausch#1",
+   "altAblauf": "Schicht-Tausch zwischen zwei Mitarbeitern",
+   "titel": "Tausch prüfen (Qualifikation, Fahrzeug, Unterkunft) und im Plan umsetzen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "data_kv",
+     "nr": 1,
+     "gesteId": "scan.src/data/repositories/planung.js:193",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "alt": "schicht_tausch#2",
+   "altAblauf": "Schicht-Tausch zwischen zwei Mitarbeitern",
+   "titel": "Fahrzeugzuordnung nach dem Tausch anpassen",
+   "profile": [
+    "fuhrpark",
+    "fahrgemeinschaft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fahrgemeinschaft_ablauf_vorschlag",
+     "nr": 3,
+     "gesteId": "fahrgemeinschaft.entfernen",
+     "profil": "fahrgemeinschaft"
+    },
+    {
+     "ablauf": "d1_befehle_fahrgemeinschaft",
+     "nr": 1,
+     "gesteId": "befehle.fahrgemeinschaftBestaetigen",
+     "profil": "fahrgemeinschaft"
+    },
+    {
+     "ablauf": "d1_befehle_fahrgemeinschaft",
+     "nr": 2,
+     "gesteId": "befehle.fahrgemeinschaftAblehnen",
+     "profil": "fahrgemeinschaft"
+    }
+   ]
+  },
+  {
+   "alt": "schicht_tausch#3",
+   "altAblauf": "Schicht-Tausch zwischen zwei Mitarbeitern",
+   "titel": "Belegung der Unterkunft nach dem Tausch anpassen",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_belegung",
+     "nr": 3,
+     "gesteId": "unterkunft.belegungAendern",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 2,
+     "gesteId": "unterkunft.unterkunft.anlegen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 5,
+     "gesteId": "unterkunft.unterkunft.aendern",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "schicht_tausch#4",
+   "altAblauf": "Schicht-Tausch zwischen zwei Mitarbeitern",
+   "titel": "Schichtverfolgung und LN-Zuordnung nach dem Tausch anpassen",
+   "profile": [
+    "lnb"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "sicherungsplan#1",
+   "altAblauf": "Sicherungsplan: Planung, Vier-Augen-Prüfung und Betra",
+   "titel": "Sicherungspläne erstellen und das Dossier zur Prüfung geben",
+   "profile": [],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projektierung/repository.js:311",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 5,
+     "gesteId": "scan.src/modules/projektierung/repository.js:367",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "sicherungsplan#2",
+   "altAblauf": "Sicherungsplan: Planung, Vier-Augen-Prüfung und Betra",
+   "titel": "Planprüfung der Sicherungspläne (Vier-Augen)",
+   "profile": [],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projektierung/repository.js:311",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 5,
+     "gesteId": "scan.src/modules/projektierung/repository.js:367",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "sicherungsplan#3",
+   "altAblauf": "Sicherungsplan: Planung, Vier-Augen-Prüfung und Betra",
+   "titel": "Betra-Antrag stellen und verfolgen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projektierung/repository.js:311",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 5,
+     "gesteId": "scan.src/modules/projektierung/repository.js:367",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "sicherungsplan#4",
+   "altAblauf": "Sicherungsplan: Planung, Vier-Augen-Prüfung und Betra",
+   "titel": "Einweisung der Mitarbeiter für die Baustelle vorbereiten",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 1,
+     "gesteId": "scan.src/modules/projektierung/repository.js:311",
+     "profil": "projektmanager"
+    },
+    {
+     "ablauf": "projektierung_roh",
+     "nr": 5,
+     "gesteId": "scan.src/modules/projektierung/repository.js:367",
+     "profil": "projektmanager"
+    }
+   ]
+  },
+  {
+   "alt": "sicherungsplan#5",
+   "altAblauf": "Sicherungsplan: Planung, Vier-Augen-Prüfung und Betra",
+   "titel": "Geprüften Sicherungsplan im Nachweis-Paket ablegen",
+   "profile": [
+    "qm"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "data_roh",
+     "nr": 1,
+     "gesteId": "scan.src/data/repositories/auditMappe.js:180",
+     "profil": "qm"
+    }
+   ]
+  },
+  {
+   "alt": "steuer_finanzamt#1",
+   "altAblauf": "Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung",
+   "titel": "Steuerbescheide prüfen und Einspruchsfristen überwachen: Schreiben des Finanzamts aufnehmen, Frist erfassen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "steuer_finanzamt#2",
+   "altAblauf": "Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung",
+   "titel": "Steuerberater — allgemeine Fragen: Buchungsunterlagen zum Bescheid bereitstellen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "steuer_finanzamt#3",
+   "altAblauf": "Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung",
+   "titel": "Steuerangelegenheiten – Kommunikation mit Finanzamt und Steuerberater: Bescheid prüfen, Vorschlag an die GF",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "steuer_finanzamt#4",
+   "altAblauf": "Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung",
+   "titel": "Steuerbescheide prüfen und Einspruchsfristen überwachen: Entscheidung umsetzen (Einspruch oder Zahlung)",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "steuer_finanzamt#5",
+   "altAblauf": "Schreiben oder Bescheid des Finanzamts: Prüfung bis Erledigung",
+   "titel": "Kontoführung: Steuerzahlung erfassen und abgleichen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "storno_ausgangsrechnung#1",
+   "altAblauf": "Storno einer Ausgangsrechnung",
+   "titel": "Storno prüfen und erstellen",
+   "profile": [
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "RE",
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+  },
+  {
+   "alt": "storno_ausgangsrechnung#2",
+   "altAblauf": "Storno einer Ausgangsrechnung",
+   "titel": "Bearbeitung Storno in der Ausgangsrechnungs-Tabelle",
+   "profile": [
+    "lnb"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "RE",
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+  },
+  {
+   "alt": "storno_ausgangsrechnung#3",
+   "altAblauf": "Storno einer Ausgangsrechnung",
+   "titel": "LN und Einsatztabelle anpassen",
+   "profile": [
+    "lnb",
+    "einsatzleiter"
+   ],
+   "status": "fondu",
+   "art": "doublon",
+   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = ln_anforderung#4 (Abweichungen LN / Einsatztabelle)",
+   "nach": "ln_anforderung#4"
+  },
+  {
+   "alt": "storno_ausgangsrechnung#4",
+   "altAblauf": "Storno einer Ausgangsrechnung",
+   "titel": "Korrigierte Rechnung vorbereiten, schreiben und in der Ausgangsrechnungs-Tabelle eintragen",
+   "profile": [
+    "lnb",
+    "projektmanager"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "RE",
+   "grund": "Ausgangsrechnung schreiben, Tabelle, Storno : pas dans l'app (ln/rechnungRepository.js ne fait que le rapprochement Rechnung↔LN)."
+  },
+  {
+   "alt": "storno_ausgangsrechnung#5",
+   "altAblauf": "Storno einer Ausgangsrechnung",
+   "titel": "Storno in Lexoffice zuordnen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "storno_ausgangsrechnung#6",
+   "altAblauf": "Storno einer Ausgangsrechnung",
+   "titel": "Steuerberater informieren",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "strafzettel#1",
+   "altAblauf": "Strafzettel bearbeiten",
+   "titel": "Strafzettelbrief scannen und erfassen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "offen",
+   "art": "geste_ohne_schritt",
+   "gesten": [
+    "src/modules/datencenter/repository.js:227",
+    "src/modules/datencenter/repository.js:303",
+    "src/modules/datencenter/repository.js:354"
+   ],
+   "grund": "Geste in der App (Anhang A), noch kein Schritt im neuen Katalog (D2, D4, D5 : Lot ABL)."
+  },
+  {
+   "alt": "strafzettel#2",
+   "altAblauf": "Strafzettel bearbeiten",
+   "titel": "Fahrer zur Tatzeit aus Zuordnung und Protokollen ermitteln",
+   "profile": [
+    "fuhrpark"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "strafzettel#3",
+   "altAblauf": "Strafzettel bearbeiten",
+   "titel": "Fahrer am Tattag in der Einsatztabelle bestätigen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "strafzettel#4",
+   "altAblauf": "Strafzettel bearbeiten",
+   "titel": "Anhörungsbogen beantworten",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "PAPIER",
+   "grund": "Courrier papier (Anhörungsbogen) : aucun objet dans l'app."
+  },
+  {
+   "alt": "strafzettel#5",
+   "altAblauf": "Strafzettel bearbeiten",
+   "titel": "Lohnabzüge prüfen: Bußgeld erstatten oder abziehen",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "strafzettel#6",
+   "altAblauf": "Strafzettel bearbeiten",
+   "titel": "Zahlung erfassen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "tank_beleg_fehlt#1",
+   "altAblauf": "Tankbeleg fehlt: Rückfrage, Belegverlust und Rückzahlung",
+   "titel": "Fehlenden Tankbeleg beim Mitarbeiter anmahnen",
+   "profile": [
+    "kraftstoff"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "kraftstoff_ablauf_leitstand_belegverfolgung",
+     "nr": 1,
+     "gesteId": "kraftstoff.erinnern",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_leitstand_belegverfolgung",
+     "nr": 2,
+     "gesteId": "kraftstoff.chatSenden",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_leitstand_belegverfolgung",
+     "nr": 8,
+     "gesteId": "kraftstoff.belegverlustErfassen",
+     "profil": "kraftstoff"
+    }
+   ]
+  },
+  {
+   "alt": "tank_beleg_fehlt#2",
+   "altAblauf": "Tankbeleg fehlt: Rückfrage, Belegverlust und Rückzahlung",
+   "titel": "Fahrten und Einsatz am Tanktag bestätigen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "tank_beleg_fehlt#3",
+   "altAblauf": "Tankbeleg fehlt: Rückfrage, Belegverlust und Rückzahlung",
+   "titel": "Belegverlust erfassen oder Rückzahlung und Lohnabzug vorschlagen",
+   "profile": [],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "tank_beleg_fehlt#4",
+   "altAblauf": "Tankbeleg fehlt: Rückfrage, Belegverlust und Rückzahlung",
+   "titel": "Lohnabzüge prüfen: vorgeschlagenen Tank-Abzug entscheiden",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "tank_beleg_fehlt#5",
+   "altAblauf": "Tankbeleg fehlt: Rückfrage, Belegverlust und Rückzahlung",
+   "titel": "Rückzahlung oder Abzug in der Kontoführung abgleichen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "tank_kontrolle#1",
+   "altAblauf": "Monatliche Tankkontrolle: Verbrauch und Fahrtkosten",
+   "titel": "Tankverlauf und Verbrauch je Fahrzeug kontrollieren",
+   "profile": [
+    "kraftstoff"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "kraftstoff_ablauf_einstellungen",
+     "nr": 1,
+     "gesteId": "kraftstoff.verbrauchRegelnSpeichern",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_einstellungen",
+     "nr": 2,
+     "gesteId": "kraftstoff.wegToleranzSpeichern",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_einstellungen",
+     "nr": 3,
+     "gesteId": "kraftstoff.wochenBegruendungSpeichern",
+     "profil": "kraftstoff"
+    }
+   ]
+  },
+  {
+   "alt": "tank_kontrolle#2",
+   "altAblauf": "Monatliche Tankkontrolle: Verbrauch und Fahrtkosten",
+   "titel": "Kilometerstände der Übergabeprotokolle abgleichen",
+   "profile": [
+    "kraftstoff",
+    "fuhrpark"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "tank_kontrolle#3",
+   "altAblauf": "Monatliche Tankkontrolle: Verbrauch und Fahrtkosten",
+   "titel": "Tankgeld oder Unterkunft: Fahrtkosten mit der Einsatzleitung abwägen",
+   "profile": [
+    "kraftstoff",
+    "unterkunft",
+    "einsatzleiter"
+   ],
+   "status": "fondu",
+   "art": "doublon",
+   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = unterkunft#2 (Tankgeld oder Unterkunft)",
+   "nach": "unterkunft#2"
+  },
+  {
+   "alt": "tank_kontrolle#4",
+   "altAblauf": "Monatliche Tankkontrolle: Verbrauch und Fahrtkosten",
+   "titel": "Einsatzplanung nach den Fahrtkosten anpassen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "retire",
+   "art": "fantome",
+   "code": "PHANTOM",
+   "grund": "Aucun écran ni geste derrière ce pas (inventaire des gestes, tableau C). (seulement un écran générique, aucun geste)"
+  },
+  {
+   "alt": "tank_kontrolle#5",
+   "altAblauf": "Monatliche Tankkontrolle: Verbrauch und Fahrtkosten",
+   "titel": "Statistik: Tankkosten je Baustelle prüfen",
+   "profile": [
+    "statistiker"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "statistik_kv",
+     "nr": 3,
+     "gesteId": "scan.src/modules/statistik/repository.js:264",
+     "profil": "statistiker"
+    },
+    {
+     "ablauf": "statistik_kv",
+     "nr": 4,
+     "gesteId": "scan.src/modules/statistik/repository.js:584",
+     "profil": "statistiker"
+    },
+    {
+     "ablauf": "statistik_kv",
+     "nr": 5,
+     "gesteId": "scan.src/modules/statistik/repository.js:683",
+     "profil": "statistiker"
+    }
+   ]
+  },
+  {
+   "alt": "tankbeleg#1",
+   "altAblauf": "Tankanfrage eines Mitarbeiters bis zur Buchung",
+   "titel": "Tankanfragen der Mitarbeiter prüfen und freigeben",
+   "profile": [
+    "kraftstoff"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "kraftstoff_ablauf_leitstand_entscheidung",
+     "nr": 1,
+     "gesteId": "kraftstoff.annehmen",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_leitstand_entscheidung",
+     "nr": 2,
+     "gesteId": "kraftstoff.ablehnen",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_leitstand_entscheidung",
+     "nr": 4,
+     "gesteId": "kraftstoff.freigabeKorrigieren",
+     "profil": "kraftstoff"
+    }
+   ]
+  },
+  {
+   "alt": "tankbeleg#2",
+   "altAblauf": "Tankanfrage eines Mitarbeiters bis zur Buchung",
+   "titel": "Tankbeleg prüfen (Betrag, OCR, Doppelbeleg) und für Lexoffice bereitstellen",
+   "profile": [
+    "kraftstoff"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "kraftstoff_ablauf_leitstand_belegverfolgung",
+     "nr": 5,
+     "gesteId": "kraftstoff.doppelVersuchVorab",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_lexoffice",
+     "nr": 1,
+     "gesteId": "kraftstoff.lexofficeAbgleichen",
+     "profil": "kraftstoff"
+    },
+    {
+     "ablauf": "kraftstoff_ablauf_lexoffice",
+     "nr": 8,
+     "gesteId": "kraftstoff.lexofficeBearbeiten",
+     "profil": "kraftstoff"
+    }
+   ]
+  },
+  {
+   "alt": "tankbeleg#3",
+   "altAblauf": "Tankanfrage eines Mitarbeiters bis zur Buchung",
+   "titel": "Tankrechnung in Lexoffice zuordnen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "tankbeleg#4",
+   "altAblauf": "Tankanfrage eines Mitarbeiters bis zur Buchung",
+   "titel": "Kontoführung: Zahlung abgleichen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "unterkunft#1",
+   "altAblauf": "Unterkunft für eine Baustelle",
+   "titel": "Bedarf melden: Baustelle, Zeitraum, Anzahl Personen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 3,
+     "gesteId": "unterkunft.planen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 2,
+     "gesteId": "unterkunft.planAbgleichen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft#2",
+   "altAblauf": "Unterkunft für eine Baustelle",
+   "titel": "Tankgeld oder Unterkunft: Fahrtkosten abwägen",
+   "profile": [
+    "kraftstoff",
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 4,
+     "gesteId": "unterkunft.erfassen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 7,
+     "gesteId": "unterkunft.klaerung",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 8,
+     "gesteId": "unterkunft.korrigieren",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft#3",
+   "altAblauf": "Unterkunft für eine Baustelle",
+   "titel": "Unterkünfte suchen und buchen",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 2,
+     "gesteId": "unterkunft.unterkunft.anlegen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 4,
+     "gesteId": "unterkunft.unterkunftVertrag.anlegen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_zuordnung",
+     "nr": 1,
+     "gesteId": "unterkunft.unterkunftZuordnung.anlegen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft#4",
+   "altAblauf": "Unterkunft für eine Baustelle",
+   "titel": "Mietverträge, Kaution und Unterlagen ablegen",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 2,
+     "gesteId": "unterkunft.unterkunft.anlegen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 4,
+     "gesteId": "unterkunft.unterkunftVertrag.anlegen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_zuordnung",
+     "nr": 1,
+     "gesteId": "unterkunft.unterkunftZuordnung.anlegen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft#5",
+   "altAblauf": "Unterkunft für eine Baustelle",
+   "titel": "Mitarbeiter einer Unterkunft zuweisen (Belegung)",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "fondu",
+   "art": "doublon",
+   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = unterkunft_einzug#1",
+   "nach": "unterkunft_einzug#1"
+  },
+  {
+   "alt": "unterkunft#6",
+   "altAblauf": "Unterkunft für eine Baustelle",
+   "titel": "Mitarbeitern die Unterkunft mitteilen",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "fondu",
+   "art": "doublon",
+   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = unterkunft_einzug#2",
+   "nach": "unterkunft_einzug#2"
+  },
+  {
+   "alt": "unterkunft#7",
+   "altAblauf": "Unterkunft für eine Baustelle",
+   "titel": "Rechnung der Unterkunft in Lexoffice zuordnen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "unterkunft#8",
+   "altAblauf": "Unterkunft für eine Baustelle",
+   "titel": "Zahlung erfassen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "unterkunft_auszug#1",
+   "altAblauf": "Auszug aus einer Unterkunft und Kündigung",
+   "titel": "Belegung beenden, Auszug terminieren und Leerstand prüfen",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_belegung",
+     "nr": 6,
+     "gesteId": "unterkunft.freigeben",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 11,
+     "gesteId": "unterkunft.unterkunftVertrag.beenden",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_zuordnung",
+     "nr": 3,
+     "gesteId": "unterkunft.unterkunftZuordnung.beenden",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft_auszug#2",
+   "altAblauf": "Auszug aus einer Unterkunft und Kündigung",
+   "titel": "Auszug, Schlüssel und Schäden abwickeln",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_kaution_schluessel",
+     "nr": 2,
+     "gesteId": "unterkunft.schluesselAusgeben",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_kaution_schluessel",
+     "nr": 4,
+     "gesteId": "unterkunft.schluesselZurueck",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_kaution_schluessel",
+     "nr": 3,
+     "gesteId": "unterkunft.protokollAnlegen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft_auszug#3",
+   "altAblauf": "Auszug aus einer Unterkunft und Kündigung",
+   "titel": "Unterkunft: Kündigung des Mietvertrags und Rückzahlung der Kaution",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 2,
+     "gesteId": "unterkunft.unterkunft.anlegen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_haus",
+     "nr": 5,
+     "gesteId": "unterkunft.unterkunft.aendern",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_kaution_schluessel",
+     "nr": 1,
+     "gesteId": "unterkunft.kautionBuchen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft_auszug#4",
+   "altAblauf": "Auszug aus einer Unterkunft und Kündigung",
+   "titel": "Schlussrechnung der Unterkunft in Lexoffice zuordnen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "unterkunft_auszug#5",
+   "altAblauf": "Auszug aus einer Unterkunft und Kündigung",
+   "titel": "Kaution und Zahlungen in der Kontoführung abgleichen",
+   "profile": [
+    "master"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_kaution_schluessel",
+     "nr": 1,
+     "gesteId": "unterkunft.kautionBuchen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 5,
+     "gesteId": "unterkunft.zahlungErfassen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 6,
+     "gesteId": "unterkunft.zahlungLoeschen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft_einzug#1",
+   "altAblauf": "Einzug eines Mitarbeiters in eine Unterkunft",
+   "titel": "Freies Bett suchen und Mitarbeiter zuweisen (Belegung)",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_belegung",
+     "nr": 3,
+     "gesteId": "unterkunft.belegungAendern",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_belegung",
+     "nr": 6,
+     "gesteId": "unterkunft.freigeben",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_belegung",
+     "nr": 5,
+     "gesteId": "unterkunft.nachfassBestaetigen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft_einzug#2",
+   "altAblauf": "Einzug eines Mitarbeiters in eine Unterkunft",
+   "titel": "Adresse, Schlüssel und Hausregeln an den Mitarbeiter senden",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_kaution_schluessel",
+     "nr": 2,
+     "gesteId": "unterkunft.schluesselAusgeben",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_kaution_schluessel",
+     "nr": 4,
+     "gesteId": "unterkunft.schluesselZurueck",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 5,
+     "gesteId": "unterkunft.zahlungErfassen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft_einzug#3",
+   "altAblauf": "Einzug eines Mitarbeiters in eine Unterkunft",
+   "titel": "Fahrgemeinschaft ab der Unterkunft einteilen",
+   "profile": [
+    "fahrgemeinschaft",
+    "fuhrpark"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_befehle_fahrgemeinschaft",
+     "nr": 1,
+     "gesteId": "befehle.fahrgemeinschaftBestaetigen",
+     "profil": "fahrgemeinschaft"
+    },
+    {
+     "ablauf": "d1_befehle_fahrgemeinschaft",
+     "nr": 2,
+     "gesteId": "befehle.fahrgemeinschaftAblehnen",
+     "profil": "fahrgemeinschaft"
+    },
+    {
+     "ablauf": "fahrgemeinschaft_ablauf_fahrten",
+     "nr": 1,
+     "gesteId": "fahrgemeinschaft.anlegen",
+     "profil": "fahrgemeinschaft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft_problem#1",
+   "altAblauf": "Problem in der Unterkunft (Meldung eines Mitarbeiters)",
+   "titel": "Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_problem_buero",
+     "nr": 1,
+     "gesteId": "unterkunft.problemUebernehmen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_problem_buero",
+     "nr": 2,
+     "gesteId": "unterkunft.problemErledigen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft_problem#2",
+   "altAblauf": "Problem in der Unterkunft (Meldung eines Mitarbeiters)",
+   "titel": "Einsatz der betroffenen Mitarbeiter prüfen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "unterkunft_problem#3",
+   "altAblauf": "Problem in der Unterkunft (Meldung eines Mitarbeiters)",
+   "titel": "Schaden oder Mangel dokumentieren",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_problem_ma",
+     "nr": 1,
+     "gesteId": "unterkunft.problemMelden",
+     "profil": "mitarbeiter"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_problem_buero",
+     "nr": 1,
+     "gesteId": "unterkunft.problemUebernehmen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_problem_buero",
+     "nr": 2,
+     "gesteId": "unterkunft.problemErledigen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft_problem#4",
+   "altAblauf": "Problem in der Unterkunft (Meldung eines Mitarbeiters)",
+   "titel": "Problem erledigen und dem Mitarbeiter antworten",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_problem_buero",
+     "nr": 1,
+     "gesteId": "unterkunft.problemUebernehmen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_problem_buero",
+     "nr": 2,
+     "gesteId": "unterkunft.problemErledigen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "unterkunft_problem#5",
+   "altAblauf": "Problem in der Unterkunft (Meldung eines Mitarbeiters)",
+   "titel": "Lohnabzüge prüfen: Kostenbeteiligung bei verursachtem Schaden",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "unterweisung_schulung#1",
+   "altAblauf": "Unterweisung und Schulung",
+   "titel": "Schulungsbedarf feststellen (Ecota, Nachhaltigkeit)",
+   "profile": [
+    "qm"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "unterweisung_schulung#2",
+   "altAblauf": "Unterweisung und Schulung",
+   "titel": "Unterweisungen und Schulungen planen und ankündigen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 12,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:1790",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "unterweisung_schulung#3",
+   "altAblauf": "Unterweisung und Schulung",
+   "titel": "Teilnehmer in der Einsatzplanung freistellen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "data_kv",
+     "nr": 1,
+     "gesteId": "scan.src/data/repositories/planung.js:193",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "alt": "unterweisung_schulung#4",
+   "altAblauf": "Unterweisung und Schulung",
+   "titel": "Teilnahme und Zertifikat in der Personalakte ablegen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 12,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:1790",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "unterweisung_schulung#5",
+   "altAblauf": "Unterweisung und Schulung",
+   "titel": "Wirksamkeit dokumentieren und Ecota-Nachweis pflegen",
+   "profile": [
+    "qm"
+   ],
+   "status": "offen",
+   "grund": "Geste noch in keiner gelieferten Zerlegung (D2, D4, D5 : Lot ABL) — wird beim nächsten Lauf des Rassemblers aufgelöst."
+  },
+  {
+   "alt": "urlaub_antrag#1",
+   "altAblauf": "Urlaubsantrag eines Mitarbeiters",
+   "titel": "Anträge der Mitarbeiter bearbeiten: Urlaubsantrag prüfen und zur Entscheidung vorlegen",
+   "profile": [
+    "verwaltung",
+    "teamleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 17,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:2510",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "urlaub_antrag#2",
+   "altAblauf": "Urlaubsantrag eines Mitarbeiters",
+   "titel": "Urlaub mit dem Wochenplan abgleichen und Ersatz einplanen",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_bestaetigung_abwesenheit_konflikt",
+     "nr": 1,
+     "gesteId": "bestaetigung.abwesenheitAbgleichen",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "alt": "urlaub_antrag#3",
+   "altAblauf": "Urlaubsantrag eines Mitarbeiters",
+   "titel": "Entscheidung im Antrag eintragen und den Mitarbeiter informieren",
+   "profile": [
+    "verwaltung",
+    "teamleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "verwaltung_kv",
+     "nr": 17,
+     "gesteId": "scan.src/modules/verwaltung/repository.js:2510",
+     "profil": "verwaltung"
+    }
+   ]
+  },
+  {
+   "alt": "urlaub_antrag#4",
+   "altAblauf": "Urlaubsantrag eines Mitarbeiters",
+   "titel": "Urlaub für die Lohnabrechnung vermerken",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "ust_bwa#1",
+   "altAblauf": "Monatliche Umsatzsteuer und BWA",
+   "titel": "Tankbelege des Monats für Lexoffice bereitstellen",
+   "profile": [
+    "kraftstoff"
+   ],
+   "status": "fondu",
+   "art": "doublon",
+   "grund": "Doublon : le même geste est déjà un pas d'un autre Ablauf. = tankbeleg#2 (Tankbeleg für Lexoffice vorlegen)",
+   "nach": "tankbeleg#2"
+  },
+  {
+   "alt": "ust_bwa#2",
+   "altAblauf": "Monatliche Umsatzsteuer und BWA",
+   "titel": "Eingangsrechnungen des Monats vollständig zuordnen und Umsatzsteuer-Voranmeldung vorprüfen",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "ust_bwa#3",
+   "altAblauf": "Monatliche Umsatzsteuer und BWA",
+   "titel": "Ausgangsrechnungen des Monats in Lexoffice zuordnen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "LEX",
+   "grund": "Buchung in Lexoffice : se fait dans Lexoffice, pas dans l'app (seuls les Tankbelege ont un pont, et il reste manuel)."
+  },
+  {
+   "alt": "ust_bwa#4",
+   "altAblauf": "Monatliche Umsatzsteuer und BWA",
+   "titel": "Prüfung der Umsatzsteuer-Voranmeldung und BWA anfordern",
+   "profile": [
+    "verwaltung"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "STB",
+   "grund": "Steuerberater, Finanzamt, Bilanz : hors de l'app."
+  },
+  {
+   "alt": "vorschuss#1",
+   "altAblauf": "Vorschussantrag eines Mitarbeiters",
+   "titel": "Vorschussanträge bearbeiten: prüfen und entscheiden",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "vorschuss#2",
+   "altAblauf": "Vorschussantrag eines Mitarbeiters",
+   "titel": "Kontoführung: Vorschuss auszahlen und erfassen",
+   "profile": [
+    "master"
+   ],
+   "status": "retire",
+   "art": "hors_app",
+   "code": "ZAHL",
+   "grund": "Zahlung / Kontoführung : aucun écran ni geste dans l'app (modules/konto n'écrit rien)."
+  },
+  {
+   "alt": "vorschuss#3",
+   "altAblauf": "Vorschussantrag eines Mitarbeiters",
+   "titel": "Vorschuss in der Lohnabrechnung verrechnen",
+   "profile": [
+    "lohn"
+   ],
+   "status": "lohn",
+   "grund": "Lohn: nur der Titel, nie gespielt (beide Kataloge)."
+  },
+  {
+   "alt": "wochenplan_bestaetigung#1",
+   "altAblauf": "Wochenplan senden und Bestätigungen der Mitarbeiter",
+   "titel": "Wochenplan senden und Bestätigungen nachhalten (Absagen, offene Antworten)",
+   "profile": [
+    "einsatzleiter"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "data_kv",
+     "nr": 1,
+     "gesteId": "scan.src/data/repositories/planung.js:193",
+     "profil": "einsatzleiter"
+    }
+   ]
+  },
+  {
+   "alt": "wochenplan_bestaetigung#2",
+   "altAblauf": "Wochenplan senden und Bestätigungen der Mitarbeiter",
+   "titel": "Fahrzeugbedarf aus dem Wochenplan decken (Spalte Auto)",
+   "profile": [
+    "fuhrpark",
+    "fahrgemeinschaft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "fahrgemeinschaft_ablauf_fahrten",
+     "nr": 1,
+     "gesteId": "fahrgemeinschaft.anlegen",
+     "profil": "fahrgemeinschaft"
+    },
+    {
+     "ablauf": "fahrgemeinschaft_ablauf_pflege",
+     "nr": 1,
+     "gesteId": "fahrgemeinschaft.fahrgemeinschaften.aendern",
+     "profil": "fahrgemeinschaft"
+    },
+    {
+     "ablauf": "fahrgemeinschaft_ablauf_fahrten",
+     "nr": 4,
+     "gesteId": "fahrgemeinschaft.fahrgemeinschaft.aendern",
+     "profil": "fahrgemeinschaft"
+    }
+   ]
+  },
+  {
+   "alt": "wochenplan_bestaetigung#3",
+   "altAblauf": "Wochenplan senden und Bestätigungen der Mitarbeiter",
+   "titel": "Unterkunftsbedarf aus dem Wochenplan prüfen und Mitarbeiter zuweisen",
+   "profile": [
+    "unterkunft"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 3,
+     "gesteId": "unterkunft.planen",
+     "profil": "unterkunft"
+    },
+    {
+     "ablauf": "unterkunft_ablauf_vertrag_zahlung",
+     "nr": 2,
+     "gesteId": "unterkunft.planAbgleichen",
+     "profil": "unterkunft"
+    }
+   ]
+  },
+  {
+   "alt": "wochenplan_bestaetigung#4",
+   "altAblauf": "Wochenplan senden und Bestätigungen der Mitarbeiter",
+   "titel": "Materialvorbereitung der Woche je Baustelle",
+   "profile": [
+    "material"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "material_ablauf_baustellen_qr",
+     "nr": 1,
+     "gesteId": "material.baustellenQrErzeugen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_ausgabe",
+     "nr": 2,
+     "gesteId": "material.bewegungBuchen",
+     "profil": "material"
+    },
+    {
+     "ablauf": "material_ablauf_ausgabe",
+     "nr": 3,
+     "gesteId": "material.transferBuchen",
+     "profil": "material"
+    }
+   ]
+  },
+  {
+   "alt": "wochenplan_bestaetigung#5",
+   "altAblauf": "Wochenplan senden und Bestätigungen der Mitarbeiter",
+   "titel": "Schichtverfolgung: jeden Morgen Anruf und Ankunft prüfen",
+   "profile": [
+    "lnb"
+   ],
+   "status": "repris",
+   "art": "geste",
+   "nach": [
+    {
+     "ablauf": "d1_befehle_durchfuehrung",
+     "nr": 1,
+     "gesteId": "befehle.durchfuehrungAbschliessen",
+     "profil": "einsatzleiter"
+    },
+    {
+     "ablauf": "antraege_kv__5",
+     "nr": 1,
+     "gesteId": "scan.src/modules/antraege/repository.js:1564",
+     "profil": "mitarbeiter"
+    },
+    {
+     "ablauf": "d1_durchfuehrung_feststellen",
+     "nr": 3,
+     "gesteId": "durchfuehrung.alleDurchgefuehrt",
+     "profil": "einsatzleiter"
+    }
+   ]
+  }
+ ]
+}
