@@ -36,6 +36,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     let att = 1;
     for (const [d, fin, c] of [...(e.tranches || [])].sort((a, b) => a[0] - b[0])) {
       if (d > att) fautes.push(`LECTURE ${f} : ${att}-${d - 1} sautées`);
+      if (fin - d + 1 > 300) fautes.push(`LECTURE ${f} : tranche ${d}-${fin} de ${fin - d + 1} lignes (300 au plus)`);
       if (!c || String(c).trim().length < 12 || /^(ok|rien|idem|r\.a\.s\.?|-)$/i.test(String(c).trim())) fautes.push(`LECTURE ${f} : tranche ${d}-${fin} sans constat réel`);
       att = Math.max(att, fin + 1);
     }

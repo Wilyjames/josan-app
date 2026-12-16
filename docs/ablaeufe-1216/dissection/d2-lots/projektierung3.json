@@ -61,8 +61,13 @@
    "tranches": [
     [
      1,
-     302,
+     300,
      "Lesebericht pur : par rubrique du Vordruck 132.0118V10 (Kopf, Abschnitt 1, Abschnitte 2/3/5, voies), l'état sicher/unsicher/nicht gefunden/korrigiert/erfasst/ohne Fundstelle/entfällt avec raison ; les rubriques qui pilotent le calcul sont marquées steuert ; offeneRubriken() liste ce que la KI peut proposer. Aucune écriture : c'est la donnée que lirait une règle autopilot « Lesung ohne unklare Kästchen » (zaehler.unsicher / unklar)."
+    ],
+    [
+     301,
+     302,
+     "Relu par la coordination (tranche > 300 coupée) : offeneRubriken — les lignes korrigierbar à l'état UNSICHER ou FEHLT de toutes les sections. Pur, aucune écriture ni signal."
     ]
    ]
   },

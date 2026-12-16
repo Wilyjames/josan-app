@@ -636,8 +636,13 @@
     ],
     [
      300,
-     600,
+     599,
      "lnTagGedeckt (croix, rec accepté, box, LN dérivé du document), dossierStatusMitBox, lnDossier (Baustelle + Leistungszeitraum via lnwPerioden, Kunde, Muster, destinataire = Sakra via weekEinsaetze/isSakraFn, Frist seulement si fristTage connu, checklist d'erreurs sperrt/hinweis, versions), dossierDarfRaus, rechnungAbgleich (stand offen/teilweise/zugeordnet, Gutschriften à part, montant absent ≠ 0, Teilrechnungen contiguës couvrent)."
+    ],
+    [
+     600,
+     600,
+     "Relu par la coordination (tranche > 300 coupée) : l.600 ferme l'objet rendu (Betrag unbekannt / Rechnung deckt nicht den Leistungszeitraum). Pur, aucune écriture."
     ],
     [
      600,
@@ -681,8 +686,13 @@
     ],
     [
      300,
-     628,
+     599,
      "Identité de Baustelle (nom + A-Nr., sinon repère de projet sous 1212, sinon clé de position et identGenau false) ; regroupements Baustelle→période et période→Baustelle via nachZeitraum ; recherche étendue (personne, fichier, date, KW) ; luecken : seule une Erwartung CONFIRMÉE non couverte est une lacune, pas de quote inventée ; eingangsTafel en un objet. Aucune écriture."
+    ],
+    [
+     600,
+     628,
+     "Relu par la coordination (tranche > 300 coupée) : eingangsTafel — la lecture unique de l'écran Eingang (filtre, listes par état, groupes Baustelle/Woche, compteurs, kwAuswahl, Lücken) ; lecture absente → gemessen false, « nicht gemessen ». Pur, aucune écriture ni signal."
     ]
    ]
   },

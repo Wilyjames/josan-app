@@ -76,8 +76,13 @@
    "tranches": [
     [
      1,
-     308,
+     300,
      "Passerelle pure du flux classique state:ln vers le Postfach (§12) : table KLASSISCH_LESUNG (hochgeladen/digital = reçu à contrôler, geprueft = contrôlé, whatsapp/excel = canal sans acceptation, abgelehnt = refus historique), TAFEL_AKZEPTIERT (R35 PF1) ; kaestenAusWochen tire les Kästen du plan ; klassischSchluessel écarte les clés « …|box » ; ausKlassisch rapproche par union-find les entrées qui partagent une pièce (REV-LN D6), saute les coquilles (lnRecLeer, lnRecZaehltNicht M3 08.12), prend l'état le plus récent et laisse la Tafel trancher. Aucune écriture, aucun signal."
+    ],
+    [
+     301,
+     308,
+     "Relu par la coordination (tranche > 300 coupée) : fin de l'adaptateur du Postfach — entrée enrichie de tafelVon/tafelAm si la Tafel dit akzeptiert, jours et numéros triés, clés triées ; rend { eintraege, gelesen, planGelesen, boxen, unlesbar }. Pur, aucune écriture."
     ]
    ]
   },

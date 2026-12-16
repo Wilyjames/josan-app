@@ -76,8 +76,13 @@
     ],
     [
      601,
-     953,
+     900,
      "Rendu : Schichten (60 lignes max, coupe dite), documents ordonnés KW/Typ avec ouverture, Kontrollen, LN (komplett/ohneLn/ohneRe), Material, Offene Entscheidungen, Audit-Probe (tableau + Mängel), chaîne KETTE_AUDIT_PROBE (AufgabenKetteBlock, chaque étape attend son Ja), Verbunden, Abschluss (ErsatzKetteHost KETTE_BAUSTELLENENDE), chaîne KETTE_NEUER_AUFTRAG + VorplanNeueBaustelle (clé zwilling:concept_reste_1213), boutons Checkliste / Kontrolle vorbereiten. Aucune écriture directe : les écritures sont dans les chaînes (lots ketten) ; les Ketten sont des Abläufe à Ja par étape, aucun niveau lu ici."
+    ],
+    [
+     901,
+     953,
+     "Relu par la coordination (tranche > 300 coupée) : bloc « Neue Baustelle aus dem Auftrag » (AufgabenKetteBlock KETTE_NEUER_AUFTRAG avec anr/baustelle/projekt, VorplanNeueBaustelle sous zwilling:concept_reste_1213), boutons Checkliste et Kontrolle vorbereiten (navigation seule), nombre de checklisten et version gelée, drapeau Akte inconnue, erreur de lecture dite. Aucune écriture dans ces lignes."
     ]
    ]
   },
@@ -91,8 +96,13 @@
     ],
     [
      300,
-     600,
+     599,
      "Kontrolltabelle (tables A/B avec colonne OK), composant Checkliste : abgleich (checklisteAbgleich), bund (postfachDerGruppe), entwurf (checklisteEntwurf avec verbrauchIndex). Mehrdeutig : bouton par Akte confirmé par second clic → onAkteWaehlen ; ohne Akte → onAkteAnlegen(gruppe) « Akte anlegen und Entwurf erzeugen » ; sections A (JOSAN) / B (Fremdfirma) selon l'Auftrag du Baustellenkasten ; IST vide tant qu'aucun Verbrauch confirmé. Gestes tous délégués à PhaseCSchirme (lot phasec)."
+    ],
+    [
+     600,
+     600,
+     "Relu par la coordination (tranche > 300 coupée) : l.600 ferme la ligne d'en-tête du tableau (colonnes Anz., Status). Rendu seul, aucune écriture."
     ],
     [
      600,

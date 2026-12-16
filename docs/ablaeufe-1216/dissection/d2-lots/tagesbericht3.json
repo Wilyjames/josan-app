@@ -486,8 +486,13 @@
    "tranches": [
     [
      1,
-     312,
+     300,
      "Calcul pur du rejeu global (générateurs par tranches FEIN=200, GESTEN_TRANCHE=250, aussi dans un Web Worker) : « avant » recalculé (verlaufBasisAlleSchritte l.36, mémoire WeakMap l.76), « après » (verlaufMitSchritte l.56), différence complète (rejeuGlobalErgebnisSchritte l.135 : gestes par sorte, Abläufe directs / effets de bord, retards par rappels, cloches par fonction et par rôle, plafonds partagés recalculés, lohn_nur_gezaehlt l.227 = la paie seulement comptée). Textes allemands (globalZeilen, grenzenZeilen, rollenZeilen). Aucune I/O, aucun geste."
+    ],
+    [
+     301,
+     312,
+     "Relu par la coordination (tranche > 300 coupée) : rollenZeilen — charge de cloches par destinataire (GF, Leitung, fonction Träger/Vertretung) seulement pour les rôles qui changent, jours à la limite. Pur, aucune écriture."
     ]
    ]
   },
