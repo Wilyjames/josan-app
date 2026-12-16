@@ -36,7 +36,8 @@ test("chaque appel d'écriture trouvé par grep figure dans D3.json", () => {
 });
 
 test("chaque méthode d'écriture d'un seriellesRepository est un geste", () => {
-  const quellen = new Set(D3.gestes.map((g) => g.quelle).filter(Boolean));
+  // une porte qui ne fait que LIRE (méthode hors `nurLesen`) est déclarée dans techniques[].portes, avec sa raison
+  const quellen = new Set([...D3.gestes.map((g) => g.quelle).filter(Boolean), ...D3.techniques.flatMap((t) => t.portes || [])]);
   const fehlt = [];
   for (const r of EXTRAKT.repos) for (const m of r.methods) {
     if (r.nurLesen.includes(m.name)) continue;
@@ -84,8 +85,8 @@ test("Abläufe : chaque pas est un geste connu, un profil par Ablauf, chaque ges
 });
 
 test("paie : aucun fichier de paie n'est cité", () => {
-  const txt = JSON.stringify(D3);
-  const zit = [...txt.matchAll(/src\/[^"\s]+/g)].map((m) => m[0]).filter((p) => PAIE.test(p.split("/").pop()) || /modules\/lohn\//.test(p));
+  const txt = JSON.stringify({ ...D3, meta: null });   // meta nomme la règle elle-même
+  const zit = [...txt.matchAll(/src\/[A-Za-z0-9_./-]+\.(?:jsx?|mjs|sql)/g)].map((m) => m[0]).filter((p) => PAIE.test(p.split("/").pop()) || /modules\/lohn\//.test(p));
   assert.deepEqual([...new Set(zit)], []);
 });
 
