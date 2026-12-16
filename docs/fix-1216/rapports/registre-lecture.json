@@ -435,23 +435,18 @@
    "tranches": [
     [
      1,
-     30,
-     "En-tête clé hotfix:chiffres_zwilling_1215 (affichage seul, AUS à l'octet), czAn, czWert (AUS alt, AN neu ou neu()), zahlDe, rund2 et stdWieCockpit « 279,25 Std. » (même arrondi 2 déc. que stundenText mais sans séparateur de milliers : « 1316,5 Std. » vs stundenSumme « 1.316,5 Std. » — deux formats pour le même total)."
-    ],
-    [
-     31,
      56,
-     "Z-01 kalenderStunden : AN, ohne>0 et mit=0 → null, sinon stdWieCockpit avec « mindestens » si jours sans heure ; BUG identique à teamStunden : mit = 0 et ohne = 0 → « 0 Std. » faux 0. Z-02 quoteLabel : « Erfassungsquote · x von y Soll-Tagen » si soll > 0 (sous chiffres_1216 y exclut aujourd'hui non saisi)."
+     "En-tete hotfix:chiffres_zwilling_1215 (affichage seul, AUS rend alt) ; czAn et czWert avec repli sur alt en cas d'erreur ; stdWieCockpit ecrit 279,25 Std. ; kalenderStunden (Z-01, null si aucune heure, mindestens si jours sans Zeit) et quoteLabel (Z-02, N von M Soll-Tagen)."
     ],
     [
      57,
      99,
-     "Z-04 fokusWoche (czWert), Z-05 ruheTitel/ruheSatz (« N Schritt(e) bleibt/bleiben bei dir », phrase Lohn/Geld réécrite par regex sur le texte d'hier ; si le texte ne commence pas par les motifs, il est collé tel quel après « Sonst »-absent), schritteLabel, Z-06 offenWert (« mind. N » si une lecture manque), Z-07 maLaedt (domaines non lus) et maChip (« bei dir: wird gelesen » au lieu d'un 0 non lu)."
+     "fokusWoche (Z-04) ; ruheTitel et ruheSatz (Z-05) disant N Schritt(e) bleibt/bleiben bei dir et Lohn und Geld laufen nicht automatisch ; schritteLabel ; offenWert (Z-06) prefixe mind. quand une lecture manque ; maLaedt compte les domaines nicht gelesen et maChip (Z-07) rend label: wird gelesen pendant la lecture."
     ],
     [
      100,
      139,
-     "Z-08 vorhersageWas (« 1 Schicht », « davon N vergangen ohne Status — nicht in den Stunden »), Z-09/10 stundenVollstaendig (faux dès qu'un fait d'une règle à heures n'a pas d'heure) et stundenOderNull (somme partielle → null sous clé), Z-11 vorhersageZahl (« 1.239,5 »), Z-12 bedarfFuss (remplace le nombre final par « N Schicht(en) » ; regex [-\\d.,]+$ réécrit aussi un pied finissant par un point)."
+     "vorhersageWas (Z-08) corrige 1 Schichten et ajoute les Schichten passees sans statut ; stundenVollstaendig et stundenOderNull (Z-09/Z-10) cachent une somme d'heures partielle ; vorhersageZahl (Z-11) separateur de milliers allemand ; bedarfFuss (Z-12) ajoute l'unite Schicht/Schichten."
     ]
    ]
   },
@@ -1357,6 +1352,96 @@
      1,
      75,
      "Fichier écrit dans cette session et relu en entier : banc G9/G10 : poids 48/58 AUS, 0 AN (66,3 Std. admises en 29 jours), fonctions pures, période jointe aux lnFakten sous la clé (ketteBerechnen simulé)."
+    ]
+   ]
+  },
+  "src/modules/zwillingMa/ZwillingMaAnsicht.jsx": {
+   "lignes": 188,
+   "tranches": [
+    [
+     1,
+     64,
+     "En-tete M3 (vue du jumeau etendu, deux portes MeinStand/ZwillingMaFiche), imports dont la ligne 17 modifiee qui ajoute maMindestensAn, maGefallen, mindWert de hotfixMaMindestens1216 a cote de maLaedt/maChip ; feuille CSS locale zwma- en jetons et zwmaStilEinsetzen qui pose le <style id=zwma-stil> une seule fois."
+    ],
+    [
+     65,
+     139,
+     "geheZu pousse l'adresse (/ma/<tab> ou vue bureau) puis emet popstate ; FadenZeile et BereichKarte rendent fils, Am Zug, Einbehalt, Blockiert, details Erledigt ; ZwillingMaDarstellung filtre la chaine (maKetteOhneLohnwort) et lignes 120-121 modifiees : sous la cle, vue ma, filtre actif, aucune lecture en cours et maGefallen(roh)>0, pastilles bei dir / beim Buero en mindWert(n,true) ; sinon maChip d'avant, donc cle AUS = rendu d'hier ; puis Kettenbrueche et raster."
+    ],
+    [
+     140,
+     188,
+     "MeinStand assemble la chaine sicht ma via useZwillingQuellen et ketteBauen et ferme le tiroir avant geheZu ; useKonten lit le cache 60 s ou invoque admin-accounts list avec message d'erreur ; ZwillingMaFiche monte la vue bureau avec titre Zwilling · nom ; export par defaut MeinStand."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/components/MeinZwillingFokus.jsx": {
+   "lignes": 375,
+   "tranches": [
+    [
+     1,
+     41,
+     "En-tete du Fokus (cle zwilling:mein_fokus_1208, pleine largeur, tuiles qui comptent ce qui est liste), imports dont la ligne 26 modifiee ajoutant maMindestensAn et mindWert a offenWert/ruheTitel/ruheSatz ; SCHWERE, REFUS des codes 55000/42501/22023 et constantes des titres calmes et Nicht alles gelesen."
+    ],
+    [
+     42,
+     112,
+     "Chaine CSS tb-mzf- complete : en-tete, grille de tuiles 2 puis 4 colonnes par requete de conteneur, tons gefahr/warn, raster de cartes 1 a 4 colonnes, badges de Frist, boutons, menu secondaire, blocs Signale/Vertretung, etat calme et ajustements tactiles et telephone."
+    ],
+    [
+     113,
+     176,
+     "Fortschritt dessine Schritt n/a et 12 segments au plus ; le composant lit les etapes du Netz (undefined en lecture, null illisible, [] sur 42501), netzErledigt avec verrou et messages REFUS, puis calcule eintraege, zahlen, gruppen, signale, Vertretung, quittiert, datumText et le compte gemeinsam du zustand."
+    ],
+    [
+     177,
+     206,
+     "En-tete : titre, phrase, date et fonctions du jour ; tuiles Offen via offenWert (ligne 199) puis lignes 200-202 modifiees Ueberfaellig, Heute faellig, Diese Woche en mindWert(n, maMindestensAn() && lecture manquante : netz null/undefined, schritte_gelesen false, katalog laedt/fehler) ; cle AUS le second argument vaut false, donc le chiffre d'avant. Relu après correction : L199 sous hotfix:ma_mindestens_1216, « Offen » passe aussi par mindWert (même condition de lecture manquante), offenWert sinon — plus de mélange de clés."
+    ],
+    [
+     207,
+     288,
+     "wurzel enveloppe le module (style, kopf, vorne, zusatz, breitStil) ; etats Wird geladen et fehlerKnoten ; hinweise pour meldung, netzMeldung, Ablaeufe nicht gelesen et Netz en lecture ; aktion choisit Erledigt, Zur Kenntnis, Uebernehmen ou menu weitergeben ; blocs Vertretung et Signale."
+    ],
+    [
+     289,
+     375,
+     "Sans entree : attente silencieuse pendant la lecture, Nicht alles gelesen si une lecture est tombee, sinon etat calme premium (FokusRuhe) ou classique avec ruheTitel/ruheSatz ; avec entrees : FokusStufen premium ou grille de cartes par Vorgang triees par gravite avec badge de Frist ; katalogAllein en fin de fichier."
+    ]
+   ]
+  },
+  "src/modules/zwillingMa/maWortfilter.js": {
+   "lignes": 42,
+   "tranches": [
+    [
+     1,
+     20,
+     "En-tete de la cle ma:mein_zwilling_sichtbar_1214 (affichage seul, vue ma) et table ERSATZ des remplacements : vom Lohn einbehalten devient einbehalten, Lohnbuchhaltung devient Buero, Lohnabzug Abzug, Lohnabrechnung et Lohn deviennent Abrechnung."
+    ],
+    [
+     21,
+     42,
+     "ohneLohnwort applique ERSATZ aux chaines contenant lohn ; fadenOhne nettoie titel/detail/zustand/grund/wer et le texte du geste ; maKetteOhneLohnwort, cle AN et vue ma seulement, ecarte les domaines illisibles, vide teil et nichtLesbar et rend un nouvel objet (sinon le meme objet, d'ou le test kette !== roh)."
+    ]
+   ]
+  },
+  "src/lib/hotfixMaMindestens1216.js": {
+   "lignes": 29,
+   "tranches": [
+    [
+     1,
+     29,
+     "Fichier écrit dans cette session et relu en entier : clé hotfix:ma_mindestens_1216, maGefallen (sources tombées hors « nicht gelesen » et refus voulus 42501), mindWert (« mind. N » si incomplet, sinon la valeur telle quelle)."
+    ]
+   ]
+  },
+  "src/__tests__/fix-chiffres-1216/ma-mindestens-1216.test.jsx": {
+   "lignes": 81,
+   "tranches": [
+    [
+     1,
+     81,
+     "Banc G15/G16 écrit et relu : maGefallen, rendu MA AUS « 0 bei dir » / AN « mind. 0 bei dir », refus voulu sans « mind. », Fokus : quatre tuiles « mind. N » sous la clé, Offen aligné même sans la clé 1215."
     ]
    ]
   }

@@ -23,7 +23,7 @@ import { liste, iso, kurz, BADGE, fokusEintraege, fokusZahlen, fokusGruppen } fr
 import { meineNetzSchritte, schrittErledigt, zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";
 import { breitAttr, breitStil } from "../bueroBreite.jsx";
 import { fokusPremiumAn } from "../schalter.js";   // Z1 HOTFIX 2 (13.12) : clé zwilling:fokus_premium_1213 (AUS : rien ne change)
-import { FokusStufen, FokusRuhe } from "./FokusPremium.jsx"; import { offenWert, ruheTitel, ruheSatz } from "../../../lib/hotfixChiffresZwilling1215.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-05, Z-06 ; AUS : les valeurs d'hier)
+import { FokusStufen, FokusRuhe } from "./FokusPremium.jsx"; import { offenWert, ruheTitel, ruheSatz } from "../../../lib/hotfixChiffresZwilling1215.js"; import { maMindestensAn, mindWert } from "../../../lib/hotfixMaMindestens1216.js";   // REPRISE 15.12 hotfix:chiffres_zwilling_1215 (Z-05, Z-06 ; AUS : les valeurs d'hier)
 
 const SCHWERE = ["ueberfaellig", "heute", "woche", "spaeter", "ohne"];
 
@@ -196,10 +196,10 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       </div>
       {d && eintraege.length ? (
         <ul className="tb-mzf-zahlen" aria-label={tt("Überblick")} data-anker="mein-zwilling.zahlen">
-          <li className="tb-mzf-zahl" data-zahl="offen"><strong>{offenWert(zahlen.offen, netz == null || d.schritte_gelesen === false || katalogStand === "laedt" || katalogStand === "fehler")}</strong><span>{tt("Offen")}</span></li>
-          <li className="tb-mzf-zahl" data-zahl="ueberfaellig" {...(zahlen.ueberfaellig ? { "data-ton": "gefahr" } : {})}><strong>{zahlen.ueberfaellig}</strong><span>{tt("Überfällig")}</span></li>
-          <li className="tb-mzf-zahl" data-zahl="heute" {...(zahlen.heute ? { "data-ton": "warn" } : {})}><strong>{zahlen.heute}</strong><span>{tt("Heute fällig")}</span></li>
-          <li className="tb-mzf-zahl" data-zahl="woche"><strong>{zahlen.woche}</strong><span>{tt("Diese Woche")}</span></li>
+          <li className="tb-mzf-zahl" data-zahl="offen"><strong>{maMindestensAn() ? mindWert(zahlen.offen, netz == null || d.schritte_gelesen === false || katalogStand === "laedt" || katalogStand === "fehler") : offenWert(zahlen.offen, netz == null || d.schritte_gelesen === false || katalogStand === "laedt" || katalogStand === "fehler")}</strong><span>{tt("Offen")}</span></li>
+          <li className="tb-mzf-zahl" data-zahl="ueberfaellig" {...(zahlen.ueberfaellig ? { "data-ton": "gefahr" } : {})}><strong>{mindWert(zahlen.ueberfaellig, (maMindestensAn() && (netz == null || d.schritte_gelesen === false || katalogStand === "laedt" || katalogStand === "fehler")))}</strong><span>{tt("Überfällig")}</span></li>
+          <li className="tb-mzf-zahl" data-zahl="heute" {...(zahlen.heute ? { "data-ton": "warn" } : {})}><strong>{mindWert(zahlen.heute, (maMindestensAn() && (netz == null || d.schritte_gelesen === false || katalogStand === "laedt" || katalogStand === "fehler")))}</strong><span>{tt("Heute fällig")}</span></li>
+          <li className="tb-mzf-zahl" data-zahl="woche"><strong>{mindWert(zahlen.woche, (maMindestensAn() && (netz == null || d.schritte_gelesen === false || katalogStand === "laedt" || katalogStand === "fehler")))}</strong><span>{tt("Diese Woche")}</span></li>
         </ul>
       ) : null}
     </header>
