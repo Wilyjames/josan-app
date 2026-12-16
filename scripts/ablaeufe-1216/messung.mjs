@@ -48,6 +48,18 @@ export const ABFRAGEN = {
     from public.tagesbericht_signale group by 1 order by 1`,
   zustellung: `select kanal, entfallen, count(*)::int n, count(*) filter (where zugestellt_am is null)::int offen
     from public.netz_signal_kanal_zustellung group by 1, 2 order by 1, 2`,
+  // CHARGE (complément REPRISE 16.12) : tâches planifiées, leurs passages sur 24 Std., et les appels des fonctions de signaux
+  cron_jobs: `select jobname, schedule, active from cron.job order by jobname`,
+  cron_24h: `select j.jobname, count(*)::int laeufe_24h, count(*) filter (where d.status <> 'succeeded')::int fehler_24h,
+      round(avg(extract(epoch from (d.end_time - d.start_time)) * 1000))::int mittel_ms
+    from cron.job_run_details d join cron.job j on j.jobid = d.jobid
+   where d.start_time > now() - interval '24 hours' group by 1 order by 2 desc`,
+  rpc_last: `select coalesce(substring(query from '(?:public[.])?([a-z_]*(?:signal|frist|erinner|eskal|netz_|zwilling_|tagesbericht_|notification|motor|autopilot)[a-z_0-9]*)[[:space:]]*[(]'), '?') funktion,
+      sum(calls)::bigint aufrufe, round(sum(total_exec_time))::bigint ms_gesamt, round((sum(total_exec_time) / greatest(sum(calls), 1))::numeric, 1) ms_mittel
+    from extensions.pg_stat_statements
+   where query ~* '(signal|frist|erinner|eskal|netz_|zwilling_|tagesbericht_|notification|motor|autopilot)[a-z_0-9]*[[:space:]]*[(]'
+   group by 1 order by 2 desc limit 60`,
+  rpc_stats_seit: `select stats_reset from extensions.pg_stat_statements_info`,
   schalter: `select key, case when value::text ~* '"?(an|true|on)"?' then 'an' else 'aus/anders' end stand
     from public.app_config where key like 'concept:ablaeufe%' or key like 'autopilot:%' or key like 'netz:profil_%'
        or key like 'concept:planspiel%' order by 1`,
