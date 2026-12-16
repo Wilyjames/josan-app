@@ -104,3 +104,36 @@ $ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/registre-lecture.json 
 périmètre : 5 fichiers, 655 lignes ; registre : 21 fichiers
 LECTURE INTÉGRALE PROUVÉE
 ```
+
+## LOT 4 — A4 : Regler et autonomie font moins de travail (clé `zwilling:regler_schnell_1216`, AUS)
+
+Périmètre (`docs/fix-1216/perimetre-lot4.txt`) : migration `20261216100200_zwilling_regler_schnell.sql`, son inverse,
+son banc, `20261213140000_zwilling_leitstand_voll.sql`, `20261213600300_n1_zwilling_lesen_schneller.sql`.
+
+**Mesure avant (prod, pg_stat_statements, lecture seule)** : `zwilling_regler_lesen` 2 216 ms en moyenne (max 7 356,
+91 appels), `zwilling_autonomie_lesen` 2 121 ms (47), `zwilling_autonomie_einheitlich` 4 524 ms (22) ; 57014 au-delà de
+2,2 s. Plan interne en prod : **nicht gemessen** (le rôle lecture seule n'a pas le droit d'exécuter ces fonctions,
+42501 ; `track_functions = none`). Décomposition au banc PGlite avec les 143 clés de prod (an/aus) :
+`zwilling_autonomie_stufe` ×1 535 ≈ 640 ms, `zwilling_autonomie_grenze` ≈ 145, verlauf ≈ 37, `zwilling_netz_stufe`
+≈ 210 (un EXECUTE dynamique par appel), matrix du Regler ≈ 1 200, corps d'autonomie_lesen ≈ 760, corps d'einheitlich
+≈ 1 900 (netz_stufe jusqu'à 3 fois par ligne, `zwilling_autonomie` lue 2 fois). En prod : `netz_motor_stufen` 0 ligne,
+`zwilling_autonomie` 0, `zwilling_autonomie_messung` 0.
+
+**Correction** : `zwilling_netz_stufe` en requête statique ; `zwilling_autonomie_einheitlich` calcule netz_stufe, la
+Stufe posée et son existence UNE fois par ligne (sous-requête `offset 0`). Même sortie, ligne par ligne (banc ①).
+AUS : corps d'hier mot pour mot. Inverse : corps de 140000 remis, fonction de clé retirée.
+
+**Gain chiffré** : au banc, einheitlich 1 482 ms AUS → 577 ms AN (− 61 %). En prod après pose : **nicht gemessen**.
+
+Reste (nommé, non traité, trop large pour un correctif sûr aujourd'hui) : `zwilling_regler_lesen` et
+`zwilling_autonomie_lesen` restent dominés par `zwilling_autonomie_stufe` ×1 535 et la matrix (≈ 1,2 s) : il faudrait
+précalculer la Stufe par tic de l'autopilote (table d'état) — à décider par REPRISE.
+
+Bancs : `regler-schnell-1216-pglite.test.js` 3/3 (UTC, Europe/Berlin) ; `m2-t12/t12-etat-cible` 6/6.
+
+## Lecture intégrale prouvée (lot 4)
+```
+$ node scripts/lecture/registre-pruefen.mjs docs/fix-1216/registre-lecture.json $(cat docs/fix-1216/perimetre-lot4.txt)
+périmètre : 5 fichiers, 518 lignes ; registre : 38 fichiers
+LECTURE INTÉGRALE PROUVÉE
+```
