@@ -1,0 +1,2659 @@
+{
+ "teil": "app4",
+ "gestes": [
+  {
+   "id": "app.kraftstoffWochenBerechnen",
+   "titre_de": "Kraftstoff der Wochen berechnen",
+   "appels": [
+    "src/legacy/App.jsx:17026"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:fuelwk"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (hint Kraftstoff)",
+   "bouton": "Jetzt berechnen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/legacy/App.jsx:17025 (darfSchreiben kraftstoff) ; serveur supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:183 (state:fuelwk)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Le droit kraftstoff (master, chefin, kraftstoff) croise la vue finanzen (master, chefin, teamleiter, statistiker) : seuls master/chefin passent → chefin. Le profil kraftstoff a le droit mais pas l'écran."
+  },
+  {
+   "id": "app.rechnungsNrAmKastenSetzen",
+   "titre_de": "Rechnungs-Nr. am Kasten eintragen / entfernen",
+   "appels": [
+    "src/legacy/App.jsx:17349",
+    "src/legacy/App.jsx:17326",
+    "src/legacy/App.jsx:17068",
+    "src/legacy/App.jsx:17071"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek → plan:week blocks[bi].rechnr, days[d].re)"
+    },
+    {
+     "art": "repository",
+     "cible": "rechnungRepository.bestaetigen / rechnungRepository.aufheben (state:rechnungzuordnung)"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (« 1 · Automatisch: Rechnungs-Nr. (Kasten) »)",
+   "bouton": "Rechnungs-Nr. (Kasten)",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/legacy/App.jsx:5894 (updateWeek seulement si darfSchreiben plan|ln) ; serveur supabase/migrations/20261113433610_a16_plan_nur_schreiben_plan.sql:74 (plan_woche_schreiben) et 20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:467 (state:rechnungzuordnung → dateien|ln)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/rechnungRepository.js:66",
+     "quoi": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin, dispo:projektmanager",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/ln/rechnungRepository.js:224",
+     "quoi": "logEreignis rechnung_zuordnung (bestaetigen) / aufgehoben",
+     "devrait": false
+    }
+   ],
+   "doutes": "Écrans × droits : la vue finanzen (teamleiter, statistiker) ne donne ni plan ni ln ; einsatzleiter (plan) et lnb (ln) ont le droit mais pas la vue → chefin. Refus si la semaine est abgerechnet (17347) ou la facture stornée (17348)."
+  },
+  {
+   "id": "app.rechnungsVorschlagUebernehmen",
+   "titre_de": "Vorgeschlagene Rechnung übernehmen und übertragen",
+   "appels": [
+    "src/legacy/App.jsx:17473",
+    "src/legacy/App.jsx:17349",
+    "src/legacy/App.jsx:17147",
+    "src/legacy/App.jsx:17068"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "planungRepository (updateWeek, plusieurs Kästen : propagateNr)"
+    },
+    {
+     "art": "repository",
+     "cible": "rechnungRepository.bestaetigen (state:rechnungzuordnung)"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
+   "bouton": "Vorschlag: Nr. … übernehmen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/legacy/App.jsx:5894 (updateWeek si plan|ln) ; serveur 20261113433610_a16_plan_nur_schreiben_plan.sql:74",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/ln/rechnungRepository.js:66",
+     "quoi": "Rechnung zugeordnet an chefin/projektmanager, une par Kasten",
+     "devrait": false
+    }
+   ],
+   "doutes": "propagateNr saute les semaines abgerechnet (17145)."
+  },
+  {
+   "id": "app.leistungszeitraumSetzen",
+   "titre_de": "Leistungszeitraum der Rechnung korrigieren",
+   "appels": [
+    "src/legacy/App.jsx:17465",
+    "src/legacy/App.jsx:17469"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:finanzen (regZeit)"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (📅 Leistungszeitraum)",
+   "bouton": null,
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425 (state:finanzen → bereich plan) ; aucune garde locale",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Aucune garde à l'écran : teamleiter/statistiker voient le champ, le serveur (bereich plan) refuse → chefin."
+  },
+  {
+   "id": "app.leistungszeitraumZuruecksetzen",
+   "titre_de": "Leistungszeitraum zurücksetzen",
+   "appels": [
+    "src/legacy/App.jsx:17470"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:finanzen (regZeit)"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
+   "bouton": "zurücksetzen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425 (state:finanzen → plan)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.manuelleRechnungBezahltUmschalten",
+   "titre_de": "Erfasste Rechnung bezahlt/offen setzen",
+   "appels": [
+    "src/legacy/App.jsx:17483"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:finanzen (rechnungen[].bezahlt)"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (« Manuell erfasst »)",
+   "bouton": "→ bezahlt / → offen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425 (state:finanzen → plan)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": null,
+     "quoi": "le passage bezahlt/offen (de l'argent encaissé) n'est pas journalisé",
+     "devrait": true
+    }
+   ]
+  },
+  {
+   "id": "app.manuelleRechnungEntfernen",
+   "titre_de": "Erfasste Rechnung entfernen",
+   "appels": [
+    "src/legacy/App.jsx:17486",
+    "src/legacy/App.jsx:17326",
+    "src/legacy/App.jsx:17122",
+    "src/legacy/App.jsx:17123"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:finanzen (rechnungen)"
+    },
+    {
+     "art": "repository",
+     "cible": "planungRepository (reSync days[d].re)"
+    },
+    {
+     "art": "repository",
+     "cible": "rechnungRepository.aufheben (state:rechnungzuordnung)"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (« Manuell erfasst »)",
+   "bouton": "×",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425 (state:finanzen → plan)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:17123",
+     "quoi": "logEreignis ln/rechnung_manuell_entfernt (ou aufheben → rechnung_zuordnung_aufgehoben)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Question « Erfasste Rechnung entfernen? » seulement sous app:fix_tranche4_1208 (17484)."
+  },
+  {
+   "id": "app.rechnungsausgangImportieren",
+   "titre_de": "Rechnungsausgang (Excel) hochladen",
+   "appels": [
+    "src/legacy/App.jsx:17227"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:rechnreg"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten) — « RECHNUNGSAUSGANG — STILLE DATENBANK »",
+   "bouton": "Rechnungsausgang (.xlsx) wählen",
+   "declencheur": "saisie",
+   "suivants": [
+    "app.rechnungsNrAmKastenSetzen"
+   ],
+   "profil": "statistiker",
+   "droit": "supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:182 (state:rechnreg : ansicht.finanzen|rechnung.register.import|schreiben.ln|…)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": null,
+     "quoi": "le remplacement du registre entier (montants de toute la maison) n'est pas journalisé",
+     "devrait": true
+    }
+   ],
+   "doutes": "Aucune garde locale ; le droit serveur vient de ansicht.finanzen (vue). Question de remplacement registerErsatzFrage (17226)."
+  },
+  {
+   "id": "app.rechnungsausgangEntfernen",
+   "titre_de": "Rechnungsausgang-Datenbank entfernen",
+   "appels": [
+    "src/legacy/App.jsx:17580"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:rechnreg"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
+   "bouton": "🗑 Entfernen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "statistiker",
+   "droit": "supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:182 (state:rechnreg)",
+   "peutAussi": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": null,
+     "quoi": "effacement irréversible (mot LÖSCHEN) sans trace",
+     "devrait": true
+    }
+   ]
+  },
+  {
+   "id": "app.pauschaleAnlegen",
+   "titre_de": "Pauschale anlegen",
+   "appels": [
+    "src/legacy/App.jsx:17218"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:finanzen (kostenmodell)"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten) — « Kostenmodell — Pauschalen je Funktion »",
+   "bouton": "+ Pauschale",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425 (state:finanzen → plan) ; aucune garde locale",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "statistiker/teamleiter voient le formulaire ; seul le serveur refuse (bereich plan ; sous e20, rentabilitaet.select en plus, s1:436)."
+  },
+  {
+   "id": "app.pauschaleEntfernen",
+   "titre_de": "Pauschale entfernen",
+   "appels": [
+    "src/legacy/App.jsx:17601"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:finanzen (kostenmodell)"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
+   "bouton": "×",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425 (state:finanzen → plan)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.margeZielSetzen",
+   "titre_de": "Marge-Ziel festlegen",
+   "appels": [
+    "src/legacy/App.jsx:17627"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:finanzen (margeZiel)"
+    }
+   ],
+   "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten) — « Ausgaben (real) »",
+   "bouton": "Marge-Ziel %",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425 (state:finanzen → plan)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [],
+   "doutes": "Écrit à chaque frappe (onChange)."
+  },
+  {
+   "id": "app.nachweisLoeschen",
+   "titre_de": "Nachweis eines Mitarbeiters löschen",
+   "appels": [
+    "src/legacy/App.jsx:17664"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:qualis"
+    }
+   ],
+   "ecran": "ZertPflege — src/legacy/App.jsx:17637, monté src/modules/stammdaten/StammdatenSchirm.jsx:1284 (view stamm, « NACHWEISE & ZERTIFIKATE JE MITARBEITER »)",
+   "bouton": "×",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "verwaltung",
+   "droit": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:466 (state:qualis → verwaltung ; aussi abwesenheit, einsatz_freigabe, meldungen l.463-465)",
+   "peutAussi": [
+    "chefin",
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:17664",
+     "quoi": "logEreignis stammdaten/nachweis_entfernt",
+     "devrait": false
+    }
+   ],
+   "doutes": "Aucune garde locale : la vue stamm (master, chefin, teamleiter, einsatzleiter, verwaltung) ; le serveur tranche."
+  },
+  {
+   "id": "app.kontoInfoSpeichern",
+   "titre_de": "Eigene Konto-Infos speichern",
+   "appels": [
+    "src/legacy/App.jsx:17775"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:dispoprofiles (sa propre entrée)"
+    }
+   ],
+   "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « Mein Zugang »",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261111111500_lot_l_dispoprofile_fremde_eintraege_fest.sql (app_state_eigen : chacun son entrée de state:dispoprofiles)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager"
+   ],
+   "signaux": [],
+   "doutes": "Geste de chaque profil Dispo pour lui-même : aucun profil métier n'est plus spécifique, einsatzleiter retenu comme représentant."
+  },
+  {
+   "id": "app.dispoProfilfotoHochladen",
+   "titre_de": "Eigenes Profilfoto hochladen",
+   "appels": [
+    "src/legacy/App.jsx:17778"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "foto:<dpAvatarId>"
+    }
+   ],
+   "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), « Mein Zugang »",
+   "bouton": "Foto",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:169 (foto:* — la sienne par chacun) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1014",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager"
+   ],
+   "signaux": [],
+   "doutes": "Même remarque que app.kontoInfoSpeichern (geste personnel de tout profil Dispo)."
+  },
+  {
+   "id": "app.dispoProfilfotoEntfernen",
+   "titre_de": "Eigenes Profilfoto entfernen",
+   "appels": [
+    "src/legacy/App.jsx:17786"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "foto:<dpAvatarId>"
+    }
+   ],
+   "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), « Mein Zugang »",
+   "bouton": "🗑 entfernen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "einsatzleiter",
+   "droit": "supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:169 (foto:*)",
+   "peutAussi": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager"
+   ],
+   "signaux": []
+  },
+  {
+   "id": "app.zugangEinladen",
+   "titre_de": "Dispositions-Zugang per E-Mail einladen",
+   "appels": [
+    "src/legacy/App.jsx:17817",
+    "src/legacy/App.jsx:17796"
+   ],
+   "ecrit": [
+    {
+     "art": "auth",
+     "cible": "edge function admin-accounts (action invite)"
+    }
+   ],
+   "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+   "bouton": "Einladen",
+   "declencheur": "clic",
+   "suivants": [
+    "app.rollenSpeichern"
+   ],
+   "profil": "chefin",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; serveur supabase/functions/admin-accounts/index.ts:112 (kontoTor ; EINLADE_ROLLEN l.409)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "mail",
+     "ou": "src/legacy/App.jsx:17796",
+     "quoi": "E-Mail d'invitation (Auth/SMTP) à l'adresse",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "supabase/functions/admin-accounts/index.ts:112",
+     "quoi": "trace côté serveur (verlauf_anhaengen, AUD-D01-G1-009)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le serveur admet aussi verwaltung (EINLADE_ROLLEN), l'écran non (isAdmin seul)."
+  },
+  {
+   "id": "app.zugangAktivUmschalten",
+   "titre_de": "Zugang deaktivieren / aktivieren",
+   "appels": [
+    "src/legacy/App.jsx:17858",
+    "src/legacy/App.jsx:17796"
+   ],
+   "ecrit": [
+    {
+     "art": "auth",
+     "cible": "edge function admin-accounts (action setActive)"
+    }
+   ],
+   "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+   "bouton": "Deaktivieren / Aktivieren",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:17751",
+     "quoi": "meldeZugangEntzug → konto:<id>, « Dein Zugang wurde deaktiviert » (seulement à la désactivation, 17864)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.zugangLoeschen",
+   "titre_de": "Zugang endgültig löschen",
+   "appels": [
+    "src/legacy/App.jsx:17870",
+    "src/legacy/App.jsx:17796"
+   ],
+   "ecrit": [
+    {
+     "art": "auth",
+     "cible": "edge function admin-accounts (action delete)"
+    }
+   ],
+   "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+   "bouton": "Löschen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:17751",
+     "quoi": "meldeZugangEntzug(geloescht) → konto:<id> (17874)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.passwortZuruecksetzen",
+   "titre_de": "Passwort eines Zugangs zurücksetzen",
+   "appels": [
+    "src/legacy/App.jsx:17885",
+    "src/legacy/App.jsx:17796"
+   ],
+   "ecrit": [
+    {
+     "art": "auth",
+     "cible": "edge function admin-accounts (action resetPassword)"
+    }
+   ],
+   "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+   "bouton": "Reset",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:297 (passwortTor : chefin/lohn réservés à l'Administrator)",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "la personne dont le mot de passe tombe n'est pas prévenue (seul l'admin voit le mot temporaire)",
+     "devrait": true
+    }
+   ]
+  },
+  {
+   "id": "app.rollenSpeichern",
+   "titre_de": "Rollen eines Zugangs speichern",
+   "appels": [
+    "src/legacy/App.jsx:17926",
+    "src/legacy/App.jsx:17796"
+   ],
+   "ecrit": [
+    {
+     "art": "auth",
+     "cible": "edge function admin-accounts (action setDroles)"
+    }
+   ],
+   "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN » (boîte « Rollen / Profile »)",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "chefin",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "peutAussi": [
+    "master"
+   ],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:17970",
+     "quoi": "rechtEntzogenNotif → konto:<id>, une cloche par profil retiré",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.schreibrechtUmschalten",
+   "titre_de": "Schreibrecht einer Rolle an-/abhaken",
+   "appels": [
+    "src/legacy/App.jsx:18487"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "rechte_setzen (schreibListeSetzen, lib/rechte.js:194, via StammdatenSchirm.jsx:292)"
+    },
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (schreibrechte, repli sans table)"
+    }
+   ],
+   "ecran": "Stammdaten › « SCHREIBRECHTE » — src/modules/stammdaten/StammdatenSchirm.jsx:1092 (fabrique rechteGesten App.jsx:18484)",
+   "bouton": "case à cocher Rolle × Bereich",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "master",
+   "droit": "src/lib/roles.js:1754 (DARF_RECHTE_AENDERN=[\"master\"]) ; serveur supabase/migrations/20261113433270_a14_rechte_setzen_rollenname.sql (rechte_setzen)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:226",
+     "quoi": "rechteSpur → logEreignis stammdaten/schreibrechte_geaendert (+ cloche S83)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Seul master : aucun profil métier ; la règle « chefin si seuls » ne s'applique pas (chefin n'a pas ce droit)."
+  },
+  {
+   "id": "app.schreibrechteStandard",
+   "titre_de": "Schreibrechte eines Bereichs auf Standard zurücksetzen",
+   "appels": [
+    "src/legacy/App.jsx:18491",
+    "src/legacy/App.jsx:18492"
+   ],
+   "ecrit": [
+    {
+     "art": "rpc",
+     "cible": "rechte_setzen (schreibListeSetzen)"
+    },
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (schreibrechte, repli)"
+    }
+   ],
+   "ecran": "Stammdaten › « SCHREIBRECHTE » — src/modules/stammdaten/StammdatenSchirm.jsx:1114",
+   "bouton": "Standard",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "master",
+   "droit": "src/lib/roles.js:1754 (DARF_RECHTE_AENDERN)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": "src/modules/stammdaten/StammdatenSchirm.jsx:226",
+     "quoi": "rechteSpur (schreibrechte_geaendert)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.urlaubBeantragen",
+   "titre_de": "Urlaub beantragen",
+   "appels": [
+    "src/legacy/App.jsx:19685",
+    "src/legacy/App.jsx:19721",
+    "src/legacy/App.jsx:19728",
+    "src/legacy/App.jsx:19731",
+    "src/legacy/App.jsx:19763"
+   ],
+   "ecrit": [
+    {
+     "art": "datei",
+     "cible": "saveFile / anhangOderOhneNetz (pièce jointe, lib/files.js)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:antraege (abwesenheitTor.erfassen, schreibe=setAntraege)"
+    },
+    {
+     "art": "rpc",
+     "cible": "team_eingang_melden (teamServer.eingangMelden)"
+    }
+   ],
+   "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ urlaub)",
+   "bouton": "Urlaub beantragen",
+   "declencheur": "clic",
+   "suivants": [
+    "abwesenheit.antragEntscheiden",
+    "app.antragZurueckziehen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; serveur state:antraege : lignes propres du MA (supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:19763",
+     "quoi": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:verwaltung, lohn, teamleiter, chefin (+ antragGlockenEmpfaenger)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:19731",
+     "quoi": "logEreignis antraege/antrag_eingereicht",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": "src/legacy/App.jsx:19728",
+     "quoi": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
+     "devrait": false
+    }
+   ],
+   "doutes": "app.antragZurueckziehen vit dans AbwesenheitWaechter.Zurueckziehen (module abwesenheit) : id deviné."
+  },
+  {
+   "id": "app.krankMelden",
+   "titre_de": "Krankmeldung senden",
+   "appels": [
+    "src/legacy/App.jsx:19685",
+    "src/legacy/App.jsx:19721",
+    "src/legacy/App.jsx:19728",
+    "src/legacy/App.jsx:19731",
+    "src/legacy/App.jsx:19763"
+   ],
+   "ecrit": [
+    {
+     "art": "datei",
+     "cible": "saveFile / anhangOderOhneNetz (pièce jointe, lib/files.js)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:antraege (abwesenheitTor.erfassen, schreibe=setAntraege)"
+    },
+    {
+     "art": "rpc",
+     "cible": "team_eingang_melden (teamServer.eingangMelden)"
+    }
+   ],
+   "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ krank)",
+   "bouton": "Krankmeldung senden",
+   "declencheur": "clic",
+   "suivants": [
+    "abwesenheit.antragEntscheiden",
+    "abwesenheit.auNachreichen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; serveur state:antraege : lignes propres du MA (supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:19763",
+     "quoi": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, kritisch) an dispo:einsatzleiter (+ antragGlockenEmpfaenger)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:19731",
+     "quoi": "logEreignis antraege/antrag_eingereicht",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": "src/legacy/App.jsx:19728",
+     "quoi": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Hors réseau la Krankmeldung part sans la photo AU et le dit (KRANK_AU_OHNE_NETZ, 19685/19763)."
+  },
+  {
+   "id": "app.gespraechAnfragen",
+   "titre_de": "Mitarbeitergespräch anfragen",
+   "appels": [
+    "src/legacy/App.jsx:19685",
+    "src/legacy/App.jsx:19721",
+    "src/legacy/App.jsx:19728",
+    "src/legacy/App.jsx:19731",
+    "src/legacy/App.jsx:19763"
+   ],
+   "ecrit": [
+    {
+     "art": "datei",
+     "cible": "saveFile / anhangOderOhneNetz (pièce jointe, lib/files.js)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:antraege (abwesenheitTor.erfassen, schreibe=setAntraege)"
+    },
+    {
+     "art": "rpc",
+     "cible": "team_eingang_melden (teamServer.eingangMelden)"
+    }
+   ],
+   "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ gespraech)",
+   "bouton": "Gespräch anfragen",
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.antragEntscheiden"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; serveur state:antraege : lignes propres du MA (supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:19763",
+     "quoi": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:teamleiter, chefin (clé LU GESPRAECH_GLOCKE ; AUS → verwaltung) (+ antragGlockenEmpfaenger)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:19731",
+     "quoi": "logEreignis antraege/antrag_eingereicht",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": "src/legacy/App.jsx:19728",
+     "quoi": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.sonstigenAntragStellen",
+   "titre_de": "Sonstigen Antrag senden",
+   "appels": [
+    "src/legacy/App.jsx:19685",
+    "src/legacy/App.jsx:19721",
+    "src/legacy/App.jsx:19728",
+    "src/legacy/App.jsx:19731",
+    "src/legacy/App.jsx:19763"
+   ],
+   "ecrit": [
+    {
+     "art": "datei",
+     "cible": "saveFile / anhangOderOhneNetz (pièce jointe, lib/files.js)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:antraege (abwesenheitTor.erfassen, schreibe=setAntraege)"
+    },
+    {
+     "art": "rpc",
+     "cible": "team_eingang_melden (teamServer.eingangMelden)"
+    }
+   ],
+   "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ sonstige)",
+   "bouton": "Antrag senden",
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.antragEntscheiden"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; serveur state:antraege : lignes propres du MA (supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:19763",
+     "quoi": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:teamleiter (+ antragGlockenEmpfaenger)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:19731",
+     "quoi": "logEreignis antraege/antrag_eingereicht",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": "src/legacy/App.jsx:19728",
+     "quoi": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.vorschussBeantragen",
+   "titre_de": "Vorschuss beantragen (Formular)",
+   "appels": [
+    "src/legacy/App.jsx:19685",
+    "src/legacy/App.jsx:19721",
+    "src/legacy/App.jsx:19728",
+    "src/legacy/App.jsx:19731",
+    "src/legacy/App.jsx:19763"
+   ],
+   "ecrit": [
+    {
+     "art": "datei",
+     "cible": "saveFile / anhangOderOhneNetz (pièce jointe, lib/files.js)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:antraege (abwesenheitTor.erfassen, schreibe=setAntraege)"
+    },
+    {
+     "art": "rpc",
+     "cible": "team_eingang_melden (teamServer.eingangMelden)"
+    }
+   ],
+   "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ vorschuss — atteint par ziel.modal / antragTuer ; le bouton « Vorschuss » de MaAntraege ouvre MaSonstigeAntraege)",
+   "bouton": "Vorschuss beantragen",
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.antragEntscheiden"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; serveur state:antraege : lignes propres du MA (supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:19763",
+     "quoi": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:verwaltung, lohn, teamleiter, chefin (+ antragGlockenEmpfaenger)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:19731",
+     "quoi": "logEreignis antraege/antrag_eingereicht",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": "src/legacy/App.jsx:19728",
+     "quoi": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le refus « 2e Vorschuss du jour » vient de la porte (19726). Le chemin principal du Vorschuss est MaSonstigeAntraege (autre module)."
+  },
+  {
+   "id": "app.schichttauschAnfragen",
+   "titre_de": "Schichttausch anfragen (Formular)",
+   "appels": [
+    "src/legacy/App.jsx:19685",
+    "src/legacy/App.jsx:19721",
+    "src/legacy/App.jsx:19728",
+    "src/legacy/App.jsx:19731",
+    "src/legacy/App.jsx:19763"
+   ],
+   "ecrit": [
+    {
+     "art": "datei",
+     "cible": "saveFile / anhangOderOhneNetz (pièce jointe, lib/files.js)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:antraege (abwesenheitTor.erfassen, schreibe=setAntraege)"
+    },
+    {
+     "art": "rpc",
+     "cible": "team_eingang_melden (teamServer.eingangMelden)"
+    }
+   ],
+   "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ tausch — atteint par ziel.modal)",
+   "bouton": "Tausch anfragen",
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.antragEntscheiden"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; serveur state:antraege : lignes propres du MA (supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:19763",
+     "quoi": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:einsatzleiter (+ antragGlockenEmpfaenger)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:19731",
+     "quoi": "logEreignis antraege/antrag_eingereicht",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": "src/legacy/App.jsx:19728",
+     "quoi": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.zeitMeldungEinreichen",
+   "titre_de": "Tag nachmelden / Stunden reklamieren",
+   "appels": [
+    "src/legacy/App.jsx:19685",
+    "src/legacy/App.jsx:19721",
+    "src/legacy/App.jsx:19728",
+    "src/legacy/App.jsx:19731",
+    "src/legacy/App.jsx:19763"
+   ],
+   "ecrit": [
+    {
+     "art": "datei",
+     "cible": "saveFile / anhangOderOhneNetz (pièce jointe, lib/files.js)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:antraege (abwesenheitTor.erfassen, schreibe=setAntraege)"
+    },
+    {
+     "art": "rpc",
+     "cible": "team_eingang_melden (teamServer.eingangMelden)"
+    }
+   ],
+   "ecran": "Stunden (onglet Stunden, MQ2.stunden) — src/legacy/App.jsx:20011 (onMeldung=submit)",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [
+    "antraege.antragEntscheiden"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; serveur state:antraege : lignes propres du MA (supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:19763",
+     "quoi": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:einsatzleiter (nachmeldung) / dispo:lohn (reklamation) (+ antragGlockenEmpfaenger)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/legacy/App.jsx:19731",
+     "quoi": "logEreignis antraege/antrag_eingereicht",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": "src/legacy/App.jsx:19728",
+     "quoi": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le bouton vit dans le composant Stunden (autre module) ; seul submit est ici."
+  },
+  {
+   "id": "app.schichtBestaetigenAusGlocke",
+   "titre_de": "Schicht aus der Glocke bestätigen",
+   "appels": [
+    "src/legacy/App.jsx:19882"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "bestaetigungRepository.antwort (state:conf2)"
+    }
+   ],
+   "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292), NotificationBell (App.jsx:19833)",
+   "bouton": "Bestätigen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; règle selbstAntwortErlaubt App.jsx:19861 ; serveur state:conf2 supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:151",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/bestaetigung/repository.js:401",
+     "quoi": "zuweisungStatusNotif vers la Disposition",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.schichtAblehnenAusGlocke",
+   "titre_de": "Schicht aus der Glocke ablehnen (mit Grund)",
+   "appels": [
+    "src/legacy/App.jsx:19882",
+    "src/legacy/App.jsx:19887",
+    "src/legacy/App.jsx:19778"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "bestaetigungRepository.antwort (state:conf2, status abgelehnt)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:msgs (abgelehntZeile, si refusGlockeMsgsAn)"
+    }
+   ],
+   "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292), NotificationBell (App.jsx:19833)",
+   "bouton": "Ablehnen",
+   "declencheur": "clic",
+   "suivants": [
+    "einsatz.ersatzEinplanen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; App.jsx:19861 (selbstAntwortErlaubt)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/bestaetigung/repository.js:401",
+     "quoi": "zuweisungStatusNotif (abgelehnt + Grund) vers l'Einsatzplanung",
+     "devrait": false
+    },
+    {
+     "type": "nachricht",
+     "ou": "src/legacy/App.jsx:19887",
+     "quoi": "ligne « abgelehnt » dans le fil Disposition (state:msgs)",
+     "devrait": false
+    }
+   ],
+   "doutes": "einsatz.ersatzEinplanen : id deviné pour le geste de l'Einsatzleitung qui remplace (part einsatz)."
+  },
+  {
+   "id": "app.materialNichtErhaltenMelden",
+   "titre_de": "Material nicht erhalten melden",
+   "appels": [
+    "src/legacy/App.jsx:19976"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "materialRepository.nichtErhaltenMelden (state:material)"
+    }
+   ],
+   "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292), onglet Heute, SakraMappe (App.jsx:19964)",
+   "bouton": null,
+   "declencheur": "clic",
+   "suivants": [
+    "material.nichtErhaltenBearbeiten"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/material/repository.js:597",
+     "quoi": "an dispo:material (mat-nicht-erhalten)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/material/repository.js:587",
+     "quoi": "logEreignis material_nicht_erhalten_gemeldet",
+     "devrait": false
+    }
+   ],
+   "doutes": "Le bouton est dans SakraMappe (autre composant) ; libellé non lu ici."
+  },
+  {
+   "id": "app.unterkunftProblemMelden",
+   "titre_de": "Problem in der Unterkunft melden",
+   "appels": [
+    "src/legacy/App.jsx:20125"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:unterkunft_probleme (unterkunftProblemMelden → ukFallAnlegen, unterkunft/repository.js:2700)"
+    }
+   ],
+   "ecran": "MaUnterkunftPanel — src/legacy/App.jsx:20087, monté App.jsx:20053",
+   "bouton": "Problem melden",
+   "declencheur": "clic",
+   "suivants": [
+    "unterkunft.problemErledigen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; porte src/modules/unterkunft/repository.js:2580",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/unterkunft/repository.js:2589",
+     "quoi": "an dispo:unterkunft, verwaltung, einsatzleiter (unterkunft_problem)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/unterkunft/repository.js:2584",
+     "quoi": "logEreignis unterkunft/problem_gemeldet",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.fgProblemMelden",
+   "titre_de": "Problem mit der Fahrgemeinschaft melden",
+   "appels": [
+    "src/legacy/App.jsx:20207"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "fgProblemRepository.melden (state:fahrgemeinschaft_probleme)"
+    }
+   ],
+   "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)",
+   "bouton": "Problem melden",
+   "declencheur": "clic",
+   "suivants": [
+    "fahrgemeinschaft.problemKlaeren"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; serveur supabase/migrations/20261106120000_droits_fuites_b1_ma_eigene_zeilen.sql",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1602",
+     "quoi": "an dispo:fahrgemeinschaft, einsatzleiter",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.fgEmpfangBestaetigen",
+   "titre_de": "Mitfahrt zusagen („Ich komme“)",
+   "appels": [
+    "src/legacy/App.jsx:20280"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "fahrgemeinschaftenRepository.empfangBestaetigen (state:fahrgemeinschaften)"
+    }
+   ],
+   "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)",
+   "bouton": "Ich komme",
+   "declencheur": "clic",
+   "suivants": [
+    "app.fgZusageZurueckziehen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1268",
+     "quoi": "an ma:<Fahrer> (fg-empfang)",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1259",
+     "quoi": "empfang_bestaetigt",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.fgZusageZurueckziehen",
+   "titre_de": "Zusage zurückziehen („Doch nicht mitfahren“)",
+   "appels": [
+    "src/legacy/App.jsx:20309"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "fahrgemeinschaftenRepository.empfangZurueckziehen (state:fahrgemeinschaften)"
+    }
+   ],
+   "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)",
+   "bouton": "Doch nicht mitfahren",
+   "declencheur": "clic",
+   "suivants": [
+    "fahrgemeinschaft.neuOrganisieren"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1316",
+     "quoi": "meldeTeilnehmer « Zusage zurückgezogen » à l'équipage",
+     "devrait": false
+    },
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "la Disposition (Einsatzleitung/Fahrgemeinschaft) n'est pas prévenue alors que l'écran dit « Die Einsatzleitung organisiert neu »",
+     "devrait": true
+    }
+   ]
+  },
+  {
+   "id": "app.fgMitfahrtAbsagen",
+   "titre_de": "Mitfahrt absagen („Kann nicht mitfahren“)",
+   "appels": [
+    "src/legacy/App.jsx:20324"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "fahrgemeinschaftenRepository.mitfahrtAbsagen (state:fahrgemeinschaften + state:fahrgemeinschaft_probleme)"
+    }
+   ],
+   "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)",
+   "bouton": "Kann nicht mitfahren",
+   "declencheur": "clic",
+   "suivants": [
+    "fahrgemeinschaft.problemKlaeren"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1371",
+     "quoi": "fgProblemRepository.melden(passagier_offen) → cloche Dispo",
+     "devrait": false
+    },
+    {
+     "type": "verlauf",
+     "ou": "src/modules/fahrgemeinschaft/repository.js:1368",
+     "quoi": "mitfahrt_abgesagt",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.panneMelden",
+   "titre_de": "Panne am eigenen Fahrzeug melden",
+   "appels": [
+    "src/legacy/App.jsx:20385"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "fuhrparkRepository.panneMelden (state:fuhrpark)"
+    }
+   ],
+   "ecran": "MaFahrzeugPanel — src/legacy/App.jsx:20339, monté App.jsx:20049",
+   "bouton": "Panne melden",
+   "declencheur": "clic",
+   "suivants": [
+    "fuhrpark.panneStatusSetzen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/fuhrpark/repository.js:1543",
+     "quoi": "an dispo:fuhrpark (fz_panne, hoch)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.fahrzeugAnfragen",
+   "titre_de": "Fahrzeug beim Fuhrpark anfragen",
+   "appels": [
+    "src/legacy/App.jsx:20421"
+   ],
+   "ecrit": [
+    {
+     "art": "repository",
+     "cible": "fuhrparkRepository.fahrzeugAnfrageStellen (state:fuhrpark)"
+    }
+   ],
+   "ecran": "MaFahrzeugPanel — src/legacy/App.jsx:20339, monté App.jsx:20049 (boîte « Fahrzeug anfragen »)",
+   "bouton": "Anfrage senden",
+   "declencheur": "clic",
+   "suivants": [
+    "fuhrpark.fahrzeugAnfrageBeantworten"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/modules/fuhrpark/repository.js:1253",
+     "quoi": "an dispo:fuhrpark (fz_anfrage, hoch)",
+     "devrait": false
+    }
+   ]
+  },
+  {
+   "id": "app.dispoMitteilungenGelesen",
+   "titre_de": "Mitteilungen der Disposition als gelesen markieren",
+   "appels": [
+    "src/legacy/App.jsx:21403"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs (rm:true)"
+    }
+   ],
+   "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+   "bouton": null,
+   "declencheur": "evenement:ouverture du segment Disposition",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js (maAnsichtLesequittung, App.jsx:21394) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:990",
+   "peutAussi": [],
+   "signaux": []
+  },
+  {
+   "id": "app.dispoNachrichtSenden",
+   "titre_de": "Nachricht an die Disposition senden",
+   "appels": [
+    "src/legacy/App.jsx:21407",
+    "src/legacy/App.jsx:21419",
+    "src/legacy/App.jsx:19778"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs"
+    }
+   ],
+   "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+   "bouton": "Senden",
+   "declencheur": "clic",
+   "suivants": [
+    "app.maNachrichtBeantworten"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:990 (state:msgs)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "aucune cloche à la Stelle du thème (Lohn/Kraftstoff/Material/Einsatzleitung) alors que le toast dit « die zuständige Stelle sieht es sofort »",
+     "devrait": true
+    }
+   ],
+   "doutes": "19778 setMsgsSicht ajoute le vœu d'anniversaire au premier geste sur la boîte. app.maNachrichtBeantworten : id deviné du côté Dispo (vue msgs, autre part)."
+  },
+  {
+   "id": "app.dispoNachrichtBearbeiten",
+   "titre_de": "Eigene Nachricht bearbeiten (30 Min.)",
+   "appels": [
+    "src/legacy/App.jsx:21440"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs"
+    }
+   ],
+   "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+   "bouton": "OK",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen)",
+   "peutAussi": [],
+   "signaux": []
+  },
+  {
+   "id": "app.dispoNachrichtLoeschen",
+   "titre_de": "Eigene Nachricht löschen (30 Min.)",
+   "appels": [
+    "src/legacy/App.jsx:21445"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:msgs"
+    }
+   ],
+   "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+   "bouton": "🗑",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen)",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "La limite de 30 min n'est vérifiée qu'à l'affichage du bouton (frisch, 21436), pas au clic après la question."
+  },
+  {
+   "id": "app.startpunktAendern",
+   "titre_de": "Startpunkt / Adresse ändern",
+   "appels": [
+    "src/legacy/App.jsx:21750",
+    "src/legacy/App.jsx:21577"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (mitarbeiter[].start)"
+    }
+   ],
+   "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE DATEN »",
+   "bouton": "Startpunkt / Adresse",
+   "declencheur": "saisie",
+   "suivants": [
+    "kraftstoff.startpunktPruefen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1023 (app:stammdaten, sa fiche)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/legacy/App.jsx:21750",
+     "quoi": "startpunktGeaendertNotif → Kraftstoff + Dispo (sous ma:startpunkt_meldung, éteint)",
+     "devrait": false
+    }
+   ],
+   "doutes": "La cloche est derrière un interrupteur éteint par défaut ; kraftstoff.startpunktPruefen deviné."
+  },
+  {
+   "id": "app.telefonAendern",
+   "titre_de": "Telefonnummer ändern",
+   "appels": [
+    "src/legacy/App.jsx:21753",
+    "src/legacy/App.jsx:21577"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (mitarbeiter[].tel)"
+    }
+   ],
+   "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE DATEN »",
+   "bouton": "Telefon",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1023",
+   "peutAussi": [],
+   "signaux": []
+  },
+  {
+   "id": "app.verfuegbarkeitUmschalten",
+   "titre_de": "Verfügbarkeit eines Tages umschalten",
+   "appels": [
+    "src/legacy/App.jsx:21582"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:verf"
+    }
+   ],
+   "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN »",
+   "bouton": "Tag (✓ / ✚ / ✕)",
+   "declencheur": "clic",
+   "suivants": [
+    "einsatz.schichtZuweisen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:996 (state:verf)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": "src/lib/assistent/verfuegbarkeitAntwort.js:70",
+     "quoi": "retire la cloche « Verfügbarkeit-Anfrage » du jour (zurueckziehen), sous interrupteur",
+     "devrait": false
+    }
+   ],
+   "doutes": "einsatz.schichtZuweisen : id deviné (la Dispo lit state:verf « live bei der Planung »)."
+  },
+  {
+   "id": "app.nachweisHinterlegen",
+   "titre_de": "Eigenen Nachweis hinterlegen",
+   "appels": [
+    "src/legacy/App.jsx:21622",
+    "src/legacy/App.jsx:21623"
+   ],
+   "ecrit": [
+    {
+     "art": "datei",
+     "cible": "saveFile (lib/files.js)"
+    },
+    {
+     "art": "kv",
+     "cible": "state:qualis"
+    }
+   ],
+   "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE NACHWEISE »",
+   "bouton": "Speichern",
+   "declencheur": "clic",
+   "suivants": [
+    "verwaltung.nachweisUebernehmen"
+   ],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:993 (state:qualis)",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "cloche",
+     "ou": null,
+     "quoi": "la Verwaltung doit « übernehmen » (« Eingereichte Nachweise ») et n'est pas prévenue",
+     "devrait": true
+    }
+   ],
+   "doutes": "verwaltung.nachweisUebernehmen : id deviné (commentaire 17644)."
+  },
+  {
+   "id": "app.eigenenNachweisEntfernen",
+   "titre_de": "Eigenen Nachweis entfernen",
+   "appels": [
+    "src/legacy/App.jsx:21762"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "state:qualis"
+    }
+   ],
+   "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE NACHWEISE »",
+   "bouton": "×",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:993",
+   "peutAussi": [],
+   "signaux": [
+    {
+     "type": "verlauf",
+     "ou": null,
+     "quoi": "aucune question ni trace (contrairement à ZertPflege 17664)",
+     "devrait": true
+    }
+   ]
+  },
+  {
+   "id": "app.maProfilfotoAendern",
+   "titre_de": "Eigenes Profilfoto ändern",
+   "appels": [
+    "src/legacy/App.jsx:21645"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "foto:<maId>"
+    }
+   ],
+   "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « PROFILFOTO »",
+   "bouton": "Foto ändern",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1014 (foto:*)",
+   "peutAussi": [],
+   "signaux": []
+  },
+  {
+   "id": "app.maProfilfotoEntfernen",
+   "titre_de": "Eigenes Profilfoto entfernen",
+   "appels": [
+    "src/legacy/App.jsx:21667"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "foto:<maId>"
+    }
+   ],
+   "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « PROFILFOTO »",
+   "bouton": "🗑 Foto entfernen",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1014",
+   "peutAussi": [],
+   "signaux": []
+  },
+  {
+   "id": "app.maPasswortAendern",
+   "titre_de": "Eigenes Passwort ändern",
+   "appels": [
+    "src/legacy/App.jsx:21653"
+   ],
+   "ecrit": [
+    {
+     "art": "auth",
+     "cible": "supabase.auth.updateUser (password)"
+    }
+   ],
+   "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « Passwort ändern » (pas en viewAs)",
+   "bouton": "Passwort speichern",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "App.jsx:21858 (!viewAs) ; Supabase Auth (sa session)",
+   "peutAussi": [],
+   "signaux": []
+  },
+  {
+   "id": "app.geburtstagSetzen",
+   "titre_de": "Geburtstag eintragen",
+   "appels": [
+    "src/legacy/App.jsx:21830",
+    "src/legacy/App.jsx:21577"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (mitarbeiter[].geburtstag)"
+    }
+   ],
+   "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « GEBURTSTAG & NOTFALLKONTAKT »",
+   "bouton": "Geburtstag",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1023",
+   "peutAussi": [],
+   "signaux": []
+  },
+  {
+   "id": "app.notfallkontaktSetzen",
+   "titre_de": "Notfallkontakt eintragen",
+   "appels": [
+    "src/legacy/App.jsx:21832",
+    "src/legacy/App.jsx:21834",
+    "src/legacy/App.jsx:21577"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (notfallName, notfallTel)"
+    }
+   ],
+   "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « GEBURTSTAG & NOTFALLKONTAKT »",
+   "bouton": "Notfallkontakt — Name / Telefon",
+   "declencheur": "saisie",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1023",
+   "peutAussi": [],
+   "signaux": []
+  },
+  {
+   "id": "app.ersteinrichtungAbschliessen",
+   "titre_de": "Ersteinrichtung abschließen",
+   "appels": [
+    "src/legacy/App.jsx:21876",
+    "src/legacy/App.jsx:21874"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (notfall*, geburtstag, setupOk)"
+    }
+   ],
+   "ecran": "FirstLogin — src/legacy/App.jsx:21869, monté App.jsx:20071 (me sans setupOk, pas en viewAs)",
+   "bouton": "🚀 Los geht's!",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; App.jsx:20071 ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1023",
+   "peutAussi": [],
+   "signaux": []
+  },
+  {
+   "id": "app.ersteinrichtungUeberspringen",
+   "titre_de": "Ersteinrichtung später",
+   "appels": [
+    "src/legacy/App.jsx:21905",
+    "src/legacy/App.jsx:21874"
+   ],
+   "ecrit": [
+    {
+     "art": "kv",
+     "cible": "app:stammdaten (setupOk)"
+    }
+   ],
+   "ecran": "FirstLogin — src/legacy/App.jsx:21869",
+   "bouton": "Später einrichten — direkt zur App",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "mitarbeiter",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1023",
+   "peutAussi": [],
+   "signaux": [],
+   "doutes": "Pose setupOk:true sans données : l'assistant ne revient plus (« später » = jamais)."
+  }
+ ],
+ "ablaeufe": [
+  {
+   "id": "D1.app.kraftstoffWoche",
+   "titre_de": "Kraftstoff der Wochen nachrechnen",
+   "schritte": [
+    {
+     "geste": "app.kraftstoffWochenBerechnen",
+     "profil": "chefin",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (hint Kraftstoff)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.rechnungRegister",
+   "titre_de": "Rechnungsausgang laden oder entfernen",
+   "schritte": [
+    {
+     "geste": "app.rechnungsausgangImportieren",
+     "profil": "statistiker",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)"
+    },
+    {
+     "geste": "app.rechnungsausgangEntfernen",
+     "profil": "statistiker",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)"
+    }
+   ],
+   "weiter": [
+    "D1.app.erloesZuordnen"
+   ]
+  },
+  {
+   "id": "D1.app.erloesZuordnen",
+   "titre_de": "Erlös einer Baustelle zuordnen",
+   "schritte": [
+    {
+     "geste": "app.rechnungsNrAmKastenSetzen",
+     "profil": "chefin",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
+     "teile": [
+      [
+       "app.rechnungsNrAmKastenSetzen"
+      ],
+      [
+       "app.rechnungsVorschlagUebernehmen"
+      ]
+     ]
+    },
+    {
+     "geste": "app.rechnungsVorschlagUebernehmen",
+     "profil": "chefin",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle"
+    },
+    {
+     "geste": "app.leistungszeitraumSetzen",
+     "profil": "chefin",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
+     "teile": [
+      [
+       "app.leistungszeitraumSetzen"
+      ],
+      [
+       "app.leistungszeitraumZuruecksetzen"
+      ]
+     ]
+    },
+    {
+     "geste": "app.leistungszeitraumZuruecksetzen",
+     "profil": "chefin",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.manuelleRechnung",
+   "titre_de": "Manuell erfasste Rechnung pflegen",
+   "schritte": [
+    {
+     "geste": "app.manuelleRechnungBezahltUmschalten",
+     "profil": "chefin",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle"
+    },
+    {
+     "geste": "app.manuelleRechnungEntfernen",
+     "profil": "chefin",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.kostenmodell",
+   "titre_de": "Kostenmodell und Marge-Ziel pflegen",
+   "schritte": [
+    {
+     "geste": "app.pauschaleAnlegen",
+     "profil": "chefin",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)"
+    },
+    {
+     "geste": "app.pauschaleEntfernen",
+     "profil": "chefin",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)"
+    },
+    {
+     "geste": "app.margeZielSetzen",
+     "profil": "chefin",
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.nachweisVerwaltung",
+   "titre_de": "Nachweis eines Mitarbeiters löschen",
+   "schritte": [
+    {
+     "geste": "app.nachweisLoeschen",
+     "profil": "verwaltung",
+     "ecran": "ZertPflege — src/legacy/App.jsx:17637, monté src/modules/stammdaten/StammdatenSchirm.jsx:1284 (view stamm, « NACHWEISE & ZERTIFIKATE JE MITARBEITER »)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.meinZugang",
+   "titre_de": "Eigenen Zugang pflegen (Disposition)",
+   "schritte": [
+    {
+     "geste": "app.kontoInfoSpeichern",
+     "profil": "einsatzleiter",
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto)"
+    },
+    {
+     "geste": "app.dispoProfilfotoHochladen",
+     "profil": "einsatzleiter",
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto)"
+    },
+    {
+     "geste": "app.dispoProfilfotoEntfernen",
+     "profil": "einsatzleiter",
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto)"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.zugangVergeben",
+   "titre_de": "Dispositions-Zugang einladen und Rollen vergeben",
+   "schritte": [
+    {
+     "geste": "app.zugangEinladen",
+     "profil": "chefin",
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »"
+    },
+    {
+     "geste": "app.rollenSpeichern",
+     "profil": "chefin",
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »"
+    },
+    {
+     "geste": "app.passwortZuruecksetzen",
+     "profil": "chefin",
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »"
+    }
+   ],
+   "weiter": [
+    "D1.app.meinZugang"
+   ]
+  },
+  {
+   "id": "D1.app.zugangEntziehen",
+   "titre_de": "Zugang deaktivieren oder löschen",
+   "schritte": [
+    {
+     "geste": "app.zugangAktivUmschalten",
+     "profil": "chefin",
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »"
+    },
+    {
+     "geste": "app.zugangLoeschen",
+     "profil": "chefin",
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.schreibrechte",
+   "titre_de": "Schreibrechte je Bereich festlegen",
+   "schritte": [
+    {
+     "geste": "app.schreibrechtUmschalten",
+     "profil": "master",
+     "ecran": "Stammdaten › « SCHREIBRECHTE » — src/modules/stammdaten/StammdatenSchirm.jsx:1092 (fabrique rechteGesten App.jsx:18484)"
+    },
+    {
+     "geste": "app.schreibrechteStandard",
+     "profil": "master",
+     "ecran": "Stammdaten › « SCHREIBRECHTE » — src/modules/stammdaten/StammdatenSchirm.jsx:1114"
+    }
+   ],
+   "weiter": []
+  },
+  {
+   "id": "D1.app.maUrlaub",
+   "titre_de": "Urlaub beantragen (Mitarbeiter)",
+   "schritte": [
+    {
+     "geste": "app.urlaubBeantragen",
+     "profil": "mitarbeiter",
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)"
+    }
+   ],
+   "weiter": [
+    "D1.abwesenheit.entscheiden"
+   ]
+  },
+  {
+   "id": "D1.app.maKrank",
+   "titre_de": "Krankmeldung (Mitarbeiter)",
+   "schritte": [
+    {
+     "geste": "app.krankMelden",
+     "profil": "mitarbeiter",
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)"
+    }
+   ],
+   "weiter": [
+    "D1.abwesenheit.entscheiden"
+   ]
+  },
+  {
+   "id": "D1.app.maAntragSonstige",
+   "titre_de": "Gespräch, Vorschuss, Tausch oder sonstiger Antrag (Formular)",
+   "schritte": [
+    {
+     "geste": "app.gespraechAnfragen",
+     "profil": "mitarbeiter",
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
+     "teile": [
+      [
+       "app.gespraechAnfragen"
+      ],
+      [
+       "app.sonstigenAntragStellen"
+      ],
+      [
+       "app.vorschussBeantragen"
+      ],
+      [
+       "app.schichttauschAnfragen"
+      ]
+     ]
+    },
+    {
+     "geste": "app.sonstigenAntragStellen",
+     "profil": "mitarbeiter",
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)"
+    },
+    {
+     "geste": "app.vorschussBeantragen",
+     "profil": "mitarbeiter",
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)"
+    },
+    {
+     "geste": "app.schichttauschAnfragen",
+     "profil": "mitarbeiter",
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)"
+    }
+   ],
+   "weiter": [
+    "D1.antraege.entscheiden"
+   ]
+  },
+  {
+   "id": "D1.app.maZeitMeldung",
+   "titre_de": "Tag nachmelden / Stunden reklamieren",
+   "schritte": [
+    {
+     "geste": "app.zeitMeldungEinreichen",
+     "profil": "mitarbeiter",
+     "ecran": "Stunden (onglet Stunden, MQ2.stunden) — src/legacy/App.jsx:20011 (onMeldung=submit)"
+    }
+   ],
+   "weiter": [
+    "D1.antraege.entscheiden"
+   ]
+  },
+  {
+   "id": "D1.app.maSchichtAntwort",
+   "titre_de": "Schicht aus der Glocke beantworten",
+   "schritte": [
+    {
+     "geste": "app.schichtBestaetigenAusGlocke",
+     "profil": "mitarbeiter",
+     "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292)",
+     "teile": [
+      [
+       "app.schichtBestaetigenAusGlocke"
+      ],
+      [
+       "app.schichtAblehnenAusGlocke"
+      ]
+     ],
+     "frist": "nur bis Schichtende — App.jsx:19861 (selbstAntwortErlaubt) ; danach nur die Einsatzleitung"
+    },
+    {
+     "geste": "app.schichtAblehnenAusGlocke",
+     "profil": "mitarbeiter",
+     "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292)",
+     "frist": "bis Schichtende — App.jsx:19861"
+    }
+   ],
+   "weiter": [
+    "D1.einsatz.ersatz"
+   ]
+  },
+  {
+   "id": "D1.app.maMaterialNichtErhalten",
+   "titre_de": "Material nicht erhalten melden",
+   "schritte": [
+    {
+     "geste": "app.materialNichtErhaltenMelden",
+     "profil": "mitarbeiter",
+     "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292)"
+    }
+   ],
+   "weiter": [
+    "D1.material.nichtErhalten"
+   ]
+  },
+  {
+   "id": "D1.app.maUnterkunftProblem",
+   "titre_de": "Unterkunft-Problem melden",
+   "schritte": [
+    {
+     "geste": "app.unterkunftProblemMelden",
+     "profil": "mitarbeiter",
+     "ecran": "MaUnterkunftPanel — src/legacy/App.jsx:20087, monté App.jsx:20053"
+    }
+   ],
+   "weiter": [
+    "D1.unterkunft.problem"
+   ]
+  },
+  {
+   "id": "D1.app.maFahrgemeinschaft",
+   "titre_de": "Fahrgemeinschaft zusagen, absagen, Problem melden",
+   "schritte": [
+    {
+     "geste": "app.fgEmpfangBestaetigen",
+     "profil": "mitarbeiter",
+     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)"
+    },
+    {
+     "geste": "app.fgZusageZurueckziehen",
+     "profil": "mitarbeiter",
+     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)"
+    },
+    {
+     "geste": "app.fgMitfahrtAbsagen",
+     "profil": "mitarbeiter",
+     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)",
+     "teile": [
+      [
+       "app.fgMitfahrtAbsagen"
+      ],
+      [
+       "app.fgProblemMelden"
+      ]
+     ]
+    },
+    {
+     "geste": "app.fgProblemMelden",
+     "profil": "mitarbeiter",
+     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)"
+    }
+   ],
+   "weiter": [
+    "D1.fahrgemeinschaft.problem"
+   ]
+  },
+  {
+   "id": "D1.app.maFahrzeug",
+   "titre_de": "Panne melden / Fahrzeug anfragen",
+   "schritte": [
+    {
+     "geste": "app.panneMelden",
+     "profil": "mitarbeiter",
+     "ecran": "MaFahrzeugPanel — src/legacy/App.jsx:20339, monté App.jsx:20049",
+     "teile": [
+      [
+       "app.panneMelden"
+      ],
+      [
+       "app.fahrzeugAnfragen"
+      ]
+     ]
+    },
+    {
+     "geste": "app.fahrzeugAnfragen",
+     "profil": "mitarbeiter",
+     "ecran": "MaFahrzeugPanel — src/legacy/App.jsx:20339, monté App.jsx:20049"
+    }
+   ],
+   "weiter": [
+    "D1.fuhrpark.panne",
+    "D1.fuhrpark.anfrage"
+   ]
+  },
+  {
+   "id": "D1.app.maDispoChat",
+   "titre_de": "Mit der Disposition schreiben",
+   "schritte": [
+    {
+     "geste": "app.dispoMitteilungenGelesen",
+     "profil": "mitarbeiter",
+     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())"
+    },
+    {
+     "geste": "app.dispoNachrichtSenden",
+     "profil": "mitarbeiter",
+     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())"
+    },
+    {
+     "geste": "app.dispoNachrichtBearbeiten",
+     "profil": "mitarbeiter",
+     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+     "frist": "30 Minuten — App.jsx:21440 / 21436"
+    },
+    {
+     "geste": "app.dispoNachrichtLoeschen",
+     "profil": "mitarbeiter",
+     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+     "frist": "30 Minuten — App.jsx:21436"
+    }
+   ],
+   "weiter": [
+    "D1.app.dispoAntwort"
+   ]
+  },
+  {
+   "id": "D1.app.maErsteinrichtung",
+   "titre_de": "Erste Anmeldung des Mitarbeiters",
+   "schritte": [
+    {
+     "geste": "app.ersteinrichtungAbschliessen",
+     "profil": "mitarbeiter",
+     "ecran": "FirstLogin — src/legacy/App.jsx:21869, monté App.jsx:20071 (me sans setupOk, pas en viewAs)",
+     "teile": [
+      [
+       "app.ersteinrichtungAbschliessen"
+      ],
+      [
+       "app.ersteinrichtungUeberspringen"
+      ]
+     ]
+    },
+    {
+     "geste": "app.ersteinrichtungUeberspringen",
+     "profil": "mitarbeiter",
+     "ecran": "FirstLogin — src/legacy/App.jsx:21869"
+    }
+   ],
+   "weiter": [
+    "D1.app.maProfilPflegen"
+   ]
+  },
+  {
+   "id": "D1.app.maProfilPflegen",
+   "titre_de": "Eigenes Profil pflegen (Mitarbeiter)",
+   "schritte": [
+    {
+     "geste": "app.startpunktAendern",
+     "profil": "mitarbeiter",
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)"
+    },
+    {
+     "geste": "app.telefonAendern",
+     "profil": "mitarbeiter",
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)"
+    },
+    {
+     "geste": "app.geburtstagSetzen",
+     "profil": "mitarbeiter",
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)"
+    },
+    {
+     "geste": "app.notfallkontaktSetzen",
+     "profil": "mitarbeiter",
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)"
+    },
+    {
+     "geste": "app.maProfilfotoAendern",
+     "profil": "mitarbeiter",
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)"
+    },
+    {
+     "geste": "app.maProfilfotoEntfernen",
+     "profil": "mitarbeiter",
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)"
+    },
+    {
+     "geste": "app.maPasswortAendern",
+     "profil": "mitarbeiter",
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)"
+    }
+   ],
+   "weiter": [
+    "D1.kraftstoff.startpunkt"
+   ]
+  },
+  {
+   "id": "D1.app.maVerfuegbarkeit",
+   "titre_de": "Verfügbarkeit melden",
+   "schritte": [
+    {
+     "geste": "app.verfuegbarkeitUmschalten",
+     "profil": "mitarbeiter",
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "frist": "nächste 21 Tage — App.jsx:21844"
+    }
+   ],
+   "weiter": [
+    "D1.einsatz.planung"
+   ]
+  },
+  {
+   "id": "D1.app.maNachweise",
+   "titre_de": "Eigene Nachweise hinterlegen",
+   "schritte": [
+    {
+     "geste": "app.nachweisHinterlegen",
+     "profil": "mitarbeiter",
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)"
+    },
+    {
+     "geste": "app.eigenenNachweisEntfernen",
+     "profil": "mitarbeiter",
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)"
+    }
+   ],
+   "weiter": [
+    "D1.verwaltung.nachweisUebernehmen",
+    "D1.app.nachweisVerwaltung"
+   ]
+  }
+ ],
+ "techniques": [
+  {
+   "id": "app.heuteKarteSchreiben",
+   "appels": [
+    "src/legacy/App.jsx:19591"
+   ],
+   "raison": "Carte « Heute » écrite dans le localStorage de l'appareil (widget/coque), interrupteur ma:heute_karte éteint — cache local."
+  },
+  {
+   "id": "app.kontoOhneAkteMelden",
+   "appels": [
+    "src/legacy/App.jsx:21616"
+   ],
+   "raison": "Diagnostic : un compte sans fiche se signale à la Diagnose (pushFehler), derrière auth:konto_ohne_akte_hinweis."
+  },
+  {
+   "id": "app.lnSync",
+   "appels": [
+    "src/legacy/App.jsx:21492"
+   ],
+   "raison": "Resynchronisation : relit state:ln et le repose dans l'état legacy après une écriture du module LN (setLnState persistant, même valeur)."
+  },
+  {
+   "id": "app.maAnzeigeLokal",
+   "appels": [
+    "src/legacy/App.jsx:21806",
+    "src/legacy/App.jsx:21812",
+    "src/legacy/App.jsx:21816",
+    "src/legacy/App.jsx:21823"
+   ],
+   "raison": "Préférence d'affichage du Mitarbeiter (thème, taille, police) sur CET appareil (lokaleAnzeigeSchreiben)."
+  },
+  {
+   "id": "app.anzeigeStandardSetzen",
+   "appels": [
+    "src/legacy/App.jsx:18048",
+    "src/legacy/App.jsx:18053"
+   ],
+   "raison": "Préférence d'affichage de la maison (app:ui, authorize anzeige.write, master) — réglage d'affichage, hors catalogue métier."
+  },
+  {
+   "id": "app.demoKonten",
+   "appels": [
+    "src/legacy/App.jsx:17696",
+    "src/legacy/App.jsx:17708",
+    "src/legacy/App.jsx:17709",
+    "src/legacy/App.jsx:17710",
+    "src/legacy/App.jsx:17711"
+   ],
+   "raison": "Simulation des comptes en mode démo (demoAdmin), aucun vrai compte."
+  },
+  {
+   "id": "app.verlaufAustrittBehalten",
+   "appels": [
+    "src/legacy/App.jsx:22285"
+   ],
+   "raison": "Journalisation (logEreignis plan/aus_schicht_behalten) appelée par le geste Austritt d'une autre part (austrittGesperrteMelden)."
+  },
+  {
+   "id": "app.verlaufPlanHalbGespeichert",
+   "appels": [
+    "src/legacy/App.jsx:22461"
+   ],
+   "raison": "Journalisation (plan_halb_gespeichert) appelée par l'enregistrement du plan d'une autre part (planHinweiseMelden)."
+  },
+  {
+   "id": "app.auditManuellErfasst",
+   "appels": [
+    "src/legacy/App.jsx:17108"
+   ],
+   "raison": "Journal du geste « Rechnung manuell erfassen » (auditManuell) appelé par BstManuell de la part app3 — rattaché à ce geste-là."
+  }
+ ],
+ "nonEcritures": [
+  {
+   "appels": [
+    "src/legacy/App.jsx:19614",
+    "src/legacy/App.jsx:19620"
+   ],
+   "raison": "URLSearchParams.delete : nettoyage de l'adresse après un lien QR (?mat, ?fz), aucune donnée écrite."
+  },
+  {
+   "appels": [
+    "src/legacy/App.jsx:18154",
+    "src/legacy/App.jsx:18157",
+    "src/legacy/App.jsx:18164",
+    "src/legacy/App.jsx:18165",
+    "src/legacy/App.jsx:18167",
+    "src/legacy/App.jsx:18172",
+    "src/legacy/App.jsx:18203"
+   ],
+   "raison": "ShowroomView (App.jsx:18135) n'est plus monté (eslint no-unused-vars, « 07.11 team-chat : plus monté ») : écritures mortes de state:showroom / state:dispomsgs."
+  },
+  {
+   "appels": [
+    "src/legacy/App.jsx:17119"
+   ],
+   "raison": "rechnungRepository.list() : lecture."
+  },
+  {
+   "appels": [
+    "src/legacy/App.jsx:22139",
+    "src/legacy/App.jsx:22202",
+    "src/legacy/App.jsx:22257",
+    "src/legacy/App.jsx:22415"
+   ],
+   "raison": "abschlussRepository.istGeschlossen : lecture de la clôture."
+  }
+ ],
+ "ecrans": [
+  {
+   "ecran": "FinanzenView (Kosten & Erlöse)",
+   "ou": "src/legacy/App.jsx:17008",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "statistiker"
+   ]
+  },
+  {
+   "ecran": "ZertPflege (Stammdaten › Nachweise)",
+   "ou": "src/legacy/App.jsx:17637",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "verwaltung"
+   ]
+  },
+  {
+   "ecran": "KontoView (Mein Konto)",
+   "ou": "src/legacy/App.jsx:17758",
+   "profils_vue": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager"
+   ]
+  },
+  {
+   "ecran": "ShowroomView (non monté)",
+   "ou": "src/legacy/App.jsx:18135",
+   "profils_vue": []
+  },
+  {
+   "ecran": "Stammdaten › Schreibrechte (rechteGesten)",
+   "ou": "src/legacy/App.jsx:18484",
+   "profils_vue": [
+    "master"
+   ]
+  },
+  {
+   "ecran": "Portail Mitarbeiter (MA)",
+   "ou": "src/legacy/App.jsx:19530",
+   "profils_vue": [
+    "mitarbeiter"
+   ]
+  },
+  {
+   "ecran": "MaUnterkunftPanel",
+   "ou": "src/legacy/App.jsx:20087",
+   "profils_vue": [
+    "mitarbeiter"
+   ]
+  },
+  {
+   "ecran": "MaFahrgemeinschaftPanel",
+   "ou": "src/legacy/App.jsx:20184",
+   "profils_vue": [
+    "mitarbeiter"
+   ]
+  },
+  {
+   "ecran": "MaFahrzeugPanel",
+   "ou": "src/legacy/App.jsx:20339",
+   "profils_vue": [
+    "mitarbeiter"
+   ]
+  },
+  {
+   "ecran": "MaStunden",
+   "ou": "src/legacy/App.jsx:21221",
+   "profils_vue": [
+    "mitarbeiter"
+   ]
+  },
+  {
+   "ecran": "MaChat",
+   "ou": "src/legacy/App.jsx:21385",
+   "profils_vue": [
+    "mitarbeiter"
+   ]
+  },
+  {
+   "ecran": "MaAntraege",
+   "ou": "src/legacy/App.jsx:21467",
+   "profils_vue": [
+    "mitarbeiter"
+   ]
+  },
+  {
+   "ecran": "MaProfil",
+   "ou": "src/legacy/App.jsx:21562",
+   "profils_vue": [
+    "mitarbeiter"
+   ]
+  },
+  {
+   "ecran": "FirstLogin",
+   "ou": "src/legacy/App.jsx:21869",
+   "profils_vue": [
+    "mitarbeiter"
+   ]
+  },
+  {
+   "ecran": "AntragModal",
+   "ou": "src/legacy/App.jsx:21911",
+   "profils_vue": [
+    "mitarbeiter"
+   ]
+  }
+ ],
+ "doutes": [
+  "FinanzenView n'a AUCUNE garde locale pour state:finanzen / state:rechnreg : teamleiter et statistiker voient tous les champs ; le serveur (state:finanzen → bereich plan, 20261016090000:425) refuse sauf master/chefin(/einsatzleiter sans la vue). Profil retenu chefin ; à trancher si la Statistik doit écrire.",
+  "Kraftstoff-Woche (17025) : droit kraftstoff, mais le profil kraftstoff n'a pas la vue finanzen — seuls master/chefin peuvent effectivement le faire.",
+  "Gestes personnels de Mein Konto (infos, photo) : tout profil Dispo, einsatzleiter retenu comme représentant.",
+  "Schreibrechte : seul master (DARF_RECHTE_AENDERN) — profil master gardé (chefin n'a pas ce droit).",
+  "ShowroomView est du code mort (non monté) : ses écritures sont rangées en nonEcritures.",
+  "Signaux manquants : message MA→Dispo sans cloche à la Stelle du thème ; Nachweis du MA sans cloche à la Verwaltung ; reset de mot de passe sans avis à la personne ; Zusage FG retirée sans avis à la Dispo ; import/suppression du Rechnungsausgang sans Verlauf.",
+  "AntragModal sert huit types ; l'id de geste a été découpé par type (destinataires différents, ANTRAG_ZIELE 19742). Vorschuss/Tausch passent surtout par MaSonstigeAntraege (autre module).",
+  "BstManuell (saisie manuelle d'une facture, l.~16990-17006) appartient à app3 ; ses aides auditManuell/propagateNr sont définies ici (17102, 17143).",
+  "Les composants enfants montés depuis MA (MaPlan, SakraLnBereich, KraftstoffEinstieg, MaSonstigeAntraege, MaAuNachreichen, AbwesenheitWaechter, MaAbweichungMelden, MaAnschlaege, TeamMaB1, MaChatSchichten, FahrzeugProtokollSheet, MaterialMaEinstieg) écrivent dans leurs propres modules : hors de cette part."
+ ]
+}

@@ -1,0 +1,795 @@
+{
+  "teil": "app3",
+  "gestes": [
+    {
+      "id": "app.planKonfliktEntscheiden",
+      "titre_de": "Planungskonflikt entscheiden (meine / andere Eingabe behalten)",
+      "appels": ["src/legacy/App.jsx:12178", "src/legacy/App.jsx:12179"],
+      "ecrit": [
+        {"art": "repository", "cible": "planungRepository.planKonfliktWahlSetzen"},
+        {"art": "kv", "cible": "plan:week:<tag> (writeWeekZusammengefuehrt, src/data/repositories/planung.js:1026)"},
+        {"art": "repository", "cible": "updateWeek (semaine du plan)"}
+      ],
+      "ecran": "PlanEdit › PlanKonflikte (src/legacy/App.jsx:12176 ; src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:118)",
+      "bouton": "Meine behalten / Die andere behalten",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:922 (plan, DISPO_PLAN_SCHREIBT ; domaine plan l.1096)",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/data/repositories/planung.js:1015", "quoi": "plan_konflikt_geloest (wahl server)", "devrait": false},
+        {"type": "verlauf", "ou": "src/data/repositories/planung.js:1035", "quoi": "plan_konflikt_geloest (wahl meins)", "devrait": false},
+        {"type": "notification", "ou": null, "quoi": "l'autre planificateur dont l'Eingabe est écartée n'est pas prévenu", "devrait": true}
+      ],
+      "doutes": "Aucune garde de droit locale à l'appel (la PlanKonflikte affiche « Diese Ansicht darf den Plan nicht schreiben. ») : profil déduit de la porte plan."
+    },
+    {
+      "id": "app.ersatzSchichtUebernehmen",
+      "titre_de": "Ersatz aus der Ersatzkette in den Plan übernehmen",
+      "appels": ["src/legacy/App.jsx:12232"],
+      "ecrit": [{"art": "repository", "cible": "updateWeek (case {block,tag,pi} via planErsatz.ersatzZelleUebernehmen)"}],
+      "ecran": "PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:214)",
+      "bouton": null,
+      "declencheur": "geste:ketten.ersatzBestaetigen",
+      "suivants": [],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1721 (kette) + src/lib/roles.js:922 (plan)",
+      "peutAussi": ["master", "chefin", "teamleiter"],
+      "signaux": [],
+      "doutes": "Le geste humain est dans ErsatzKetteHost (module ketten, hors parts) ; ici seulement la reprise de la semaine rendue par la porte. teamleiter a `kette` mais pas `plan` : updateWeek serait refusé pour lui."
+    },
+    {
+      "id": "app.waPlanAnAlleSenden",
+      "titre_de": "Plan an alle senden (WhatsApp-Seite)",
+      "appels": ["src/legacy/App.jsx:12868"],
+      "ecrit": [
+        {"art": "kv", "cible": "state:msgs"},
+        {"art": "kv", "cible": "state:wa"},
+        {"art": "repository", "cible": "notificationsRepository.sendeAlle"}
+      ],
+      "ecran": "WhatsAppExport (src/legacy/App.jsx:12799)",
+      "bouton": "Plan an alle senden",
+      "declencheur": "clic",
+      "suivants": ["einsatzsteuerung.planAnAlleSenden", "ma.planBestaetigen"],
+      "profil": "einsatzleiter",
+      "droit": "src/legacy/App.jsx:12800 (sonder.wa_bestaetigen, standard master/chefin/einsatzleiter)",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "nachricht", "ou": "src/modules/einsatzsteuerung/planSenden.js:896", "quoi": "Plan-Nachricht par Mitarbeiter (setMsgs)", "devrait": false},
+        {"type": "notification", "ou": "src/modules/einsatzsteuerung/planSenden.js:848", "quoi": "cloches aux Mitarbeiter (sendeAlle)", "devrait": false}
+      ],
+      "doutes": "Corps du geste dans planSenden.js (part einsatz) : doublon probable avec einsatzsteuerung.planAnAlleSenden ; lignes de planSenden.js approximées (setMsgs ~l.896, sendeAlle ~l.848). Délai : BESTAETIGUNG_FRIST_H = 24 h (src/modules/bestaetigung/rueck.js:27) démarre à l'heure d'envoi posée dans state:wa."
+    },
+    {
+      "id": "app.waSendezeitSetzen",
+      "titre_de": "Einzelversand per WhatsApp (Text oder Bild) als gesendet markieren",
+      "appels": ["src/legacy/App.jsx:13024"],
+      "ecrit": [{"art": "kv", "cible": "state:wa"}],
+      "ecran": "WhatsAppExport (src/legacy/App.jsx:12799)",
+      "bouton": "WhatsApp / Als Bild senden",
+      "declencheur": "clic",
+      "suivants": ["ma.planBestaetigen"],
+      "profil": "einsatzleiter",
+      "droit": "src/legacy/App.jsx:13024 (darfConf ou darfSchreiben bestaetigung|plan|verwaltung) ; serveur supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:152",
+      "peutAussi": ["master", "chefin", "verwaltung"],
+      "signaux": [],
+      "doutes": "L'envoi réel part hors app (wa.me / presse-papiers) : seule l'heure d'envoi est écrite. Sous mae:client passe par waGesendet (planSenden.js:784)."
+    },
+    {
+      "id": "app.waBestaetigungZuruecknehmen",
+      "titre_de": "Wochen-Bestätigung eines Mitarbeiters zurücknehmen",
+      "appels": ["src/legacy/App.jsx:12825", "src/legacy/App.jsx:12826"],
+      "ecrit": [
+        {"art": "repository", "cible": "bestaetigungRepository.zuruecknehmen"},
+        {"art": "kv", "cible": "state:conf2"},
+        {"art": "kv", "cible": "state:conf"}
+      ],
+      "ecran": "WhatsAppExport (src/legacy/App.jsx:13104)",
+      "bouton": "↩ zurücknehmen",
+      "declencheur": "clic",
+      "suivants": ["ma.planBestaetigen"],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1101 (bestaetigung) ; garde locale App.jsx:12901 + mois clos App.jsx:12814",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/bestaetigung/repository.js:466", "quoi": "trace du retrait (logEreignis)", "devrait": false},
+        {"type": "notification", "ou": null, "quoi": "le Mitarbeiter doit re-confirmer sa semaine mais aucune cloche ne part (le retrait par jour, lui, sonne)", "devrait": true}
+      ],
+      "doutes": "Motif obligatoire (frage pflicht)."
+    },
+    {
+      "id": "app.waTagBestaetigungZuruecknehmen",
+      "titre_de": "Bestätigung eines einzelnen Tages zurücknehmen",
+      "appels": ["src/legacy/App.jsx:12920"],
+      "ecrit": [
+        {"art": "repository", "cible": "bestaetigungRepository.antwort (status offen)"},
+        {"art": "kv", "cible": "state:conf2"}
+      ],
+      "ecran": "WhatsAppExport (src/legacy/App.jsx:13129)",
+      "bouton": "↩ Tag zurücknehmen",
+      "declencheur": "clic",
+      "suivants": ["ma.planBestaetigen"],
+      "profil": "einsatzleiter",
+      "droit": "src/lib/roles.js:1101 (bestaetigung) ; garde App.jsx:12910",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "notification", "ou": "src/legacy/App.jsx:12924", "quoi": "bestaetigung_zurueckgenommen → ma:<id>", "devrait": false},
+        {"type": "verlauf", "ou": "src/modules/bestaetigung/repository.js:167", "quoi": "schicht_offen (antwort)", "devrait": false}
+      ]
+    },
+    {
+      "id": "app.abwesenheitTelefonischErfassen",
+      "titre_de": "Telefonisch gemeldete Abwesenheit erfassen",
+      "appels": ["src/legacy/App.jsx:13314", "src/legacy/App.jsx:13321", "src/legacy/App.jsx:13324", "src/legacy/App.jsx:13179"],
+      "ecrit": [
+        {"art": "repository", "cible": "abwesenheitTor.erfassen"},
+        {"art": "kv", "cible": "state:antraege"},
+        {"art": "repository", "cible": "abwesenheitWirkung (verwaltungRepository.urlaubVerbuchen, einsatzFreigabeAnfordern)"}
+      ],
+      "ecran": "Antraege › TELEFONISCH GEMELDET (src/legacy/App.jsx:13504)",
+      "bouton": "☎ Erfassen",
+      "declencheur": "clic",
+      "suivants": ["app.antragInPruefung", "app.antragGenehmigen", "app.krankmeldungBestaetigen", "verwaltung.einsatzFreigabe"],
+      "profil": "verwaltung",
+      "droit": "src/lib/roles.js:1543 (abwesenheit) ; garde App.jsx:13504",
+      "peutAussi": ["master", "chefin", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "lohn"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:13321", "quoi": "antrag_telefonisch", "devrait": false},
+        {"type": "nachricht", "ou": "src/modules/abwesenheit/wirkung.js:317", "quoi": "message + cloche antrag_entschieden au Mitarbeiter", "devrait": false},
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:112", "quoi": "urlaub_freigabe → dispo:einsatzleiter (Urlaub accordé sur-le-champ)", "devrait": false},
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:157", "quoi": "antrag_neu → dispo:einsatzleiter (Krank)", "devrait": false}
+      ],
+      "doutes": "Vaut « genehmigt » tout de suite si darfEntscheiden(typ) (App.jsx:13300), sinon « eingereicht ». unterkunft/fahrgemeinschaft ont le droit mais pas la vue antr (DISPO_ALLOW)."
+    },
+    {
+      "id": "app.antragInPruefung",
+      "titre_de": "Antrag in Prüfung nehmen",
+      "appels": ["src/legacy/App.jsx:13409", "src/legacy/App.jsx:13437", "src/legacy/App.jsx:13447"],
+      "ecrit": [{"art": "repository", "cible": "abwesenheitTor.entscheiden"}, {"art": "kv", "cible": "state:antraege"}],
+      "ecran": "Antraege (src/legacy/App.jsx:13591)",
+      "bouton": "→ in Prüfung",
+      "declencheur": "clic",
+      "suivants": ["app.antragGenehmigen", "app.antragAblehnen"],
+      "profil": "verwaltung",
+      "droit": "src/legacy/App.jsx:13167 (darfEntscheiden : abwesenheit roles.js:1543 ∩ sonder.antrag_urlaub App.jsx:13170)",
+      "peutAussi": ["master", "chefin", "lohn", "einsatzleiter"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:13447", "quoi": "antrag_in_pruefung", "devrait": false},
+        {"type": "nachricht", "ou": "src/modules/abwesenheit/wirkung.js:317", "quoi": "message au Mitarbeiter (statut)", "devrait": false}
+      ]
+    },
+    {
+      "id": "app.antragGenehmigen",
+      "titre_de": "Antrag genehmigen",
+      "appels": ["src/legacy/App.jsx:13595", "src/legacy/App.jsx:13409", "src/legacy/App.jsx:13437", "src/legacy/App.jsx:13447", "src/legacy/App.jsx:13179"],
+      "ecrit": [
+        {"art": "repository", "cible": "abwesenheitTor.entscheiden"},
+        {"art": "kv", "cible": "state:antraege"},
+        {"art": "repository", "cible": "verwaltungRepository.urlaubVerbuchen (via abwesenheitWirkung)"},
+        {"art": "repository", "cible": "verwaltungRepository.einsatzFreigabeAnfordern (via abwesenheitWirkung)"}
+      ],
+      "ecran": "Antraege (src/legacy/App.jsx:13595 ; 13615)",
+      "bouton": "Genehmigen / → genehmigen",
+      "declencheur": "clic",
+      "suivants": ["app.antragStornieren", "app.antragWiederOeffnen", "verwaltung.einsatzFreigabe"],
+      "profil": "verwaltung",
+      "droit": "src/legacy/App.jsx:13170 (sonder.antrag_urlaub) ∩ src/lib/roles.js:1543 (abwesenheit)",
+      "peutAussi": ["master", "chefin", "lohn"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:13447", "quoi": "antrag_genehmigt", "devrait": false},
+        {"type": "nachricht", "ou": "src/modules/abwesenheit/wirkung.js:317", "quoi": "message + cloche au Mitarbeiter", "devrait": false},
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:112", "quoi": "urlaub_freigabe → dispo:einsatzleiter si des Schichten sont touchées", "devrait": false}
+      ],
+      "doutes": "Pour un Antrag « sonstige/gespraech » le droit est sonder.antrag_sonstige [chefin, teamleiter, master] (App.jsx:13171), mais teamleiter n'a plus `abwesenheit` → profil effectif chefin. Tausch/Vorschuss sortis de cette liste (module P5). Chevauchement → retombe en « rueckfrage » (App.jsx:13400/13414)."
+    },
+    {
+      "id": "app.krankmeldungBestaetigen",
+      "titre_de": "Krankmeldung bestätigen",
+      "appels": ["src/legacy/App.jsx:13595", "src/legacy/App.jsx:13409", "src/legacy/App.jsx:13437", "src/legacy/App.jsx:13447"],
+      "ecrit": [
+        {"art": "kv", "cible": "state:antraege"},
+        {"art": "kv", "cible": "state:ist (krankIstZuruecksetzen via setIst)"}
+      ],
+      "ecran": "Antraege (src/legacy/App.jsx:13595)",
+      "bouton": "Bestätigen",
+      "declencheur": "clic",
+      "suivants": ["app.antragStornieren"],
+      "profil": "einsatzleiter",
+      "droit": "src/legacy/App.jsx:13168 (sonder.antrag_krank) ∩ src/lib/roles.js:1543 (abwesenheit)",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:13447", "quoi": "antrag_genehmigt (krank)", "devrait": false},
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:139", "quoi": "krank_im_urlaub → Verwaltung/Lohn", "devrait": false},
+        {"type": "nachricht", "ou": "src/modules/abwesenheit/wirkung.js:317", "quoi": "message + cloche au Mitarbeiter", "devrait": false}
+      ],
+      "doutes": "Les Ist déjà saisis ces jours-là repassent à « offen » (setIst, état relu par sGet avant)."
+    },
+    {
+      "id": "app.antragAblehnen",
+      "titre_de": "Antrag ablehnen (mit Grund)",
+      "appels": ["src/legacy/App.jsx:13409", "src/legacy/App.jsx:13447", "src/legacy/App.jsx:13458"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}, {"art": "kv", "cible": "state:msgs"}],
+      "ecran": "Antraege (src/legacy/App.jsx:13596 ; 13616)",
+      "bouton": "Ablehnen / → ablehnen",
+      "declencheur": "clic",
+      "suivants": ["app.antragWiederOeffnen"],
+      "profil": "verwaltung",
+      "droit": "src/legacy/App.jsx:13167 (darfEntscheiden selon le type)",
+      "peutAussi": ["master", "chefin", "lohn", "einsatzleiter"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:13447", "quoi": "antrag_abgelehnt + grund", "devrait": false},
+        {"type": "nachricht", "ou": "src/legacy/App.jsx:13458", "quoi": "message ❌ au demandeur dans sa langue", "devrait": false},
+        {"type": "notification", "ou": "src/legacy/App.jsx:13458", "quoi": "antrag_entschieden → ma:<id>", "devrait": false}
+      ]
+    },
+    {
+      "id": "app.antragStornieren",
+      "titre_de": "Genehmigten Antrag stornieren",
+      "appels": ["src/legacy/App.jsx:13409", "src/legacy/App.jsx:13437", "src/legacy/App.jsx:13447"],
+      "ecrit": [
+        {"art": "kv", "cible": "state:antraege"},
+        {"art": "repository", "cible": "verwaltungRepository.urlaubStornieren (via abwesenheitWirkung)"}
+      ],
+      "ecran": "Antraege (src/legacy/App.jsx:13621)",
+      "bouton": "→ stornieren",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "verwaltung",
+      "droit": "src/legacy/App.jsx:13167 (darfEntscheiden)",
+      "peutAussi": ["master", "chefin", "lohn", "einsatzleiter"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:13447", "quoi": "antrag_storniert + grund", "devrait": false},
+        {"type": "nachricht", "ou": "src/modules/abwesenheit/wirkung.js:317", "quoi": "message au Mitarbeiter avec le motif", "devrait": false},
+        {"type": "notification", "ou": null, "quoi": "l'Einsatzleitung qui avait libéré des Schichten n'est pas prévenue que le congé tombe", "devrait": true}
+      ]
+    },
+    {
+      "id": "app.antragWiederOeffnen",
+      "titre_de": "Entscheidung zurücknehmen (Antrag wieder offen)",
+      "appels": ["src/legacy/App.jsx:13409", "src/legacy/App.jsx:13437", "src/legacy/App.jsx:13447"],
+      "ecrit": [{"art": "kv", "cible": "state:antraege"}],
+      "ecran": "Antraege (src/legacy/App.jsx:13637)",
+      "bouton": "→ offen",
+      "declencheur": "clic",
+      "suivants": ["app.antragGenehmigen", "app.antragAblehnen"],
+      "profil": "verwaltung",
+      "droit": "src/legacy/App.jsx:13167 (darfEntscheiden)",
+      "peutAussi": ["master", "chefin", "lohn", "einsatzleiter"],
+      "signaux": [{"type": "verlauf", "ou": "src/legacy/App.jsx:13447", "quoi": "antrag_eingereicht + grund", "devrait": false}]
+    },
+    {
+      "id": "app.lnPerWhatsappErhalten",
+      "titre_de": "LN als per WhatsApp erhalten markieren",
+      "appels": ["src/legacy/App.jsx:14379", "src/legacy/App.jsx:14391"],
+      "ecrit": [{"art": "kv", "cible": "state:ln"}, {"art": "repository", "cible": "updateWeek (days[d].ln = X)"}],
+      "ecran": "LNView Klassisch (src/legacy/App.jsx:14669)",
+      "bouton": "📱 per WhatsApp erhalten ✓",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1159 (ln) ; garde App.jsx:14414",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "nachricht", "ou": "src/legacy/App.jsx:14387", "quoi": "message ✅ au déposant (lnNotify)", "devrait": false},
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:14445", "quoi": "ln_erhalten", "devrait": false}
+      ],
+      "doutes": "INATTEIGNABLE en production : la seule monture passe nurLesen (App.jsx:5928) → nurLesenStop refuse. Le geste vivant est dans LnManagementView (module ln)."
+    },
+    {
+      "id": "app.lnStatusSetzen",
+      "titre_de": "LN-Status per Auswahl setzen",
+      "appels": ["src/legacy/App.jsx:14379", "src/legacy/App.jsx:14436", "src/legacy/App.jsx:14533", "src/legacy/App.jsx:14534", "src/legacy/App.jsx:14540"],
+      "ecrit": [{"art": "kv", "cible": "state:ln"}, {"art": "repository", "cible": "updateWeek (days[d].ln)"}],
+      "ecran": "LNView Klassisch (src/legacy/App.jsx:14661)",
+      "bouton": "Status wählen",
+      "declencheur": "saisie",
+      "suivants": ["app.lnAkzeptanzZuruecknehmen", "app.lnAblehnen"],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1159 (ln)",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "nachricht", "ou": "src/legacy/App.jsx:14387", "quoi": "message au déposant (geprueft/whatsapp)", "devrait": false},
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:14445", "quoi": "ln_entfernt / ln_akzeptiert / ln_erhalten", "devrait": false}
+      ],
+      "doutes": "Inatteignable (nurLesen, App.jsx:5928). Sortir de « geprüft » renvoie vers akzeptanzZurueck ; « abgelehnt » vers ablehnen."
+    },
+    {
+      "id": "app.lnGeprueft",
+      "titre_de": "LN als geprüft akzeptieren",
+      "appels": ["src/legacy/App.jsx:14379", "src/legacy/App.jsx:14548"],
+      "ecrit": [{"art": "kv", "cible": "state:ln"}, {"art": "repository", "cible": "updateWeek (days[d].ln = X)"}],
+      "ecran": "LNView Klassisch (src/legacy/App.jsx:14686)",
+      "bouton": "✓ geprüft",
+      "declencheur": "clic",
+      "suivants": ["app.reHakenSetzen"],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1159 (ln)",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "nachricht", "ou": "src/legacy/App.jsx:14387", "quoi": "message ✅ au déposant", "devrait": false},
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:14445", "quoi": "ln_akzeptiert", "devrait": false}
+      ],
+      "doutes": "Inatteignable (nurLesen, App.jsx:5928)."
+    },
+    {
+      "id": "app.lnAblehnen",
+      "titre_de": "Leistungsnachweis ablehnen (mit Grund)",
+      "appels": ["src/legacy/App.jsx:14379", "src/legacy/App.jsx:14576"],
+      "ecrit": [{"art": "kv", "cible": "state:ln"}, {"art": "repository", "cible": "updateWeek (days[d].ln = \"\")"}, {"art": "repository", "cible": "koordinationRepository.todoSpeichern (via lnAblehnungEskalieren)"}],
+      "ecran": "LNView Klassisch (src/legacy/App.jsx:14690)",
+      "bouton": "ablehnen",
+      "declencheur": "clic",
+      "suivants": ["ma.lnHochladen", "koordination.todoErledigen"],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1159 (ln)",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "nachricht", "ou": "src/legacy/App.jsx:14387", "quoi": "message ❌ + motif au déposant", "devrait": false},
+        {"type": "notification", "ou": "src/legacy/App.jsx:14419", "quoi": "ln_eskalation → dispo:teamleiter dès 2 refus", "devrait": false},
+        {"type": "notification", "ou": "src/legacy/App.jsx:14430", "quoi": "lnAblehnungEskalieren : cloches einsatzleiter + projektmanager, entrée Koordination", "devrait": false},
+        {"type": "verlauf", "ou": "src/legacy/App.jsx:14445", "quoi": "ln_abgelehnt + motif", "devrait": false},
+        {"type": "push", "ou": null, "quoi": "le déposant doit re-téléverser mais ne reçoit qu'un message (pas de cloche/push)", "devrait": true}
+      ],
+      "doutes": "Inatteignable (nurLesen, App.jsx:5928)."
+    },
+    {
+      "id": "app.lnAkzeptanzZuruecknehmen",
+      "titre_de": "Akzeptanz eines LN zurücknehmen",
+      "appels": ["src/legacy/App.jsx:14486", "src/legacy/App.jsx:14491", "src/legacy/App.jsx:14493"],
+      "ecrit": [{"art": "repository", "cible": "lnManagementRepository.akzeptanzZuruecknehmen"}, {"art": "kv", "cible": "state:ln"}, {"art": "repository", "cible": "updateWeek (days[d].ln = \"\")"}],
+      "ecran": "LNView Klassisch (via Status-Auswahl, src/legacy/App.jsx:14503)",
+      "bouton": "Zurücknehmen",
+      "declencheur": "geste:app.lnStatusSetzen",
+      "suivants": ["app.lnGeprueft"],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1294",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/ln/managementRepository.js:401", "quoi": "ln_akzeptanz_zurueckgenommen", "devrait": false},
+        {"type": "notification", "ou": "src/modules/ln/managementRepository.js:408", "quoi": "ln_akzeptanz_zurueck → ma:<id>", "devrait": false}
+      ],
+      "doutes": "Inatteignable ici (le setStatus appelant est bloqué par nurLesen) ; même porte vivante dans LnManagementView."
+    },
+    {
+      "id": "app.lnSakraAnschreiben",
+      "titre_de": "Sakra / Team wegen fehlendem LN anschreiben",
+      "appels": ["src/legacy/App.jsx:14400"],
+      "ecrit": [{"art": "kv", "cible": "state:msgs"}],
+      "ecran": "LNView Klassisch (src/legacy/App.jsx:14688 ; 14708)",
+      "bouton": "📨 Sakra anschreiben / Team anschreiben",
+      "declencheur": "clic",
+      "suivants": ["ma.lnHochladen"],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1556 (nachrichten, ALLE_PROFILE) ; vue ln DISPO_ALLOW src/lib/roles.js:356",
+      "peutAussi": ["master", "chefin", "teamleiter"],
+      "signaux": [
+        {"type": "nachricht", "ou": "src/legacy/App.jsx:14400", "quoi": "« LN fehlt » au Sakra ou à l'équipe", "devrait": false},
+        {"type": "cloche", "ou": null, "quoi": "aucune cloche (mitteilungNotif) contrairement à MatTeamMsg", "devrait": true}
+      ],
+      "doutes": "Seul geste du Klassisch encore possible sous nurLesen tant que le Schalter ln anschreiben_sperre est AUS (src/modules/ln/anschreibenSperre.js:29). Aucun droit explicite : déduit de la vue."
+    },
+    {
+      "id": "app.lnFehlendeAnmahnen",
+      "titre_de": "Fehlende LN anmahnen (Sammel-Erinnerung)",
+      "appels": ["src/legacy/App.jsx:14603"],
+      "ecrit": [{"art": "kv", "cible": "state:msgs"}],
+      "ecran": "LNView Klassisch (src/legacy/App.jsx:14634)",
+      "bouton": "⏰ Fehlende anmahnen",
+      "declencheur": "clic",
+      "suivants": ["ma.lnHochladen"],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1556 (nachrichten) ; vue ln src/lib/roles.js:356",
+      "peutAussi": ["master", "chefin", "teamleiter"],
+      "signaux": [
+        {"type": "nachricht", "ou": "src/legacy/App.jsx:14603", "quoi": "rappels « LN fehlt » (msgsErinnerungErneuern)", "devrait": false},
+        {"type": "cloche", "ou": null, "quoi": "aucune cloche aux destinataires", "devrait": true}
+      ],
+      "doutes": "Inatteignable sous nurLesen (App.jsx:14591)."
+    },
+    {
+      "id": "app.lnHakenSetzen",
+      "titre_de": "LN-Haken des Tages setzen",
+      "appels": ["src/legacy/App.jsx:14627"],
+      "ecrit": [{"art": "repository", "cible": "updateWeek (days[d].ln = X)"}],
+      "ecran": "LNView Klassisch › OHNE LN (src/legacy/App.jsx:14712)",
+      "bouton": "LN setzen ✓",
+      "declencheur": "clic",
+      "suivants": ["app.reHakenSetzen"],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1159 (ln) ; garde App.jsx:14710",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [{"type": "verlauf", "ou": null, "quoi": "aucune trace : le haken change sans Verlauf", "devrait": true}],
+      "doutes": "Inatteignable (nurLesen). Écrit le plan : côté serveur plan:week exige `plan`, que lnb n'a pas."
+    },
+    {
+      "id": "app.reHakenSetzen",
+      "titre_de": "RE-Haken (Rechnungsfreigabe) des Tages setzen",
+      "appels": ["src/legacy/App.jsx:14627"],
+      "ecrit": [{"art": "repository", "cible": "updateWeek (days[d].re = X)"}],
+      "ecran": "LNView Klassisch › OHNE RE (src/legacy/App.jsx:14721)",
+      "bouton": "RE setzen ✓",
+      "declencheur": "clic",
+      "suivants": ["app.rechnungManuellErfassen"],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1159 (ln) — aucune garde lnDarf sur ce bouton, seulement nurLesen + reOhneLnGrund (App.jsx:14719)",
+      "peutAussi": ["master", "chefin", "teamleiter"],
+      "signaux": [{"type": "notification", "ou": null, "quoi": "la facturation (chefin/Finanzen) n'est pas prévenue d'un RE posé", "devrait": true}],
+      "doutes": "Inatteignable (nurLesen). Profil déduit de la vue ln ; pas de garde de domaine explicite."
+    },
+    {
+      "id": "app.lnDossierPhaseSetzen",
+      "titre_de": "Phase im LN-Dossier setzen",
+      "appels": ["src/legacy/App.jsx:14832"],
+      "ecrit": [{"art": "repository", "cible": "lnDossierRepository.phaseSetzen"}, {"art": "kv", "cible": "state:ln"}],
+      "ecran": "LnDossierMontage › LnDossier (src/legacy/App.jsx:14781)",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": ["app.lnDossierPhaseZuruecknehmen"],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/dossierRepository.js:256",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [
+        {"type": "verlauf", "ou": "src/modules/ln/dossierRepository.js:193", "quoi": "changement de phase (vorher → nachher, frist)", "devrait": false},
+        {"type": "notification", "ou": "src/modules/ln/dossierRepository.js:201", "quoi": "ln_phase → dispo:lnb", "devrait": false}
+      ],
+      "doutes": "Le bouton vit dans le module ln (LnDossier, hors parts) ; frist optionnelle portée par le geste (korrekturFrist, dossierRepository.js:190)."
+    },
+    {
+      "id": "app.lnDossierPhaseZuruecknehmen",
+      "titre_de": "Phase im LN-Dossier zurücknehmen",
+      "appels": ["src/legacy/App.jsx:14833"],
+      "ecrit": [{"art": "repository", "cible": "lnDossierRepository.phaseZuruecknehmen"}, {"art": "kv", "cible": "state:ln"}],
+      "ecran": "LnDossierMontage › LnDossier (src/legacy/App.jsx:14781)",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": ["app.lnDossierPhaseSetzen"],
+      "profil": "lnb",
+      "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/dossierRepository.js:256",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [{"type": "verlauf", "ou": "src/modules/ln/dossierRepository.js:240", "quoi": "retour de phase avec motif", "devrait": false}]
+    },
+    {
+      "id": "app.kraftstoffParameterSetzen",
+      "titre_de": "Kraftstoff-Parameter einstellen (Verbrauch, Preis, Monats-Budget)",
+      "appels": ["src/legacy/App.jsx:12469", "src/legacy/App.jsx:12471", "src/legacy/App.jsx:12473", "src/legacy/App.jsx:15315"],
+      "ecrit": [{"art": "kv", "cible": "app:stammdaten (verbrauch, verbrauchBus, preis, fuelBudget)"}],
+      "ecran": "FuelSec (src/legacy/App.jsx:12467) et KraftstoffView › Verlauf (src/legacy/App.jsx:15313)",
+      "bouton": "Verbrauch l/100 km / Verbrauch Bus l/100 km / Kraftstoffpreis €/l / Monats-Budget €",
+      "declencheur": "saisie",
+      "suivants": ["app.kraftstoffWocheBerechnen"],
+      "profil": "kraftstoff",
+      "droit": "src/lib/roles.js:966 (stammGruppeDarf kraftstoff → kraftstoff.bearbeiten) ; serveur supabase/migrations/20261028020400_r32_feldprojektion_stammdaten.sql:102",
+      "peutAussi": ["master", "chefin"],
+      "signaux": []
+    },
+    {
+      "id": "app.kraftstoffWocheBerechnen",
+      "titre_de": "Kraftstoff-Woche berechnen",
+      "appels": ["src/legacy/App.jsx:15136"],
+      "ecrit": [{"art": "kv", "cible": "state:fuelwk (calcFuelWeek → setFuelwk, src/lib/geld.js:626)"}],
+      "ecran": "KraftstoffView › Verlauf & Bericht (src/legacy/App.jsx:15291)",
+      "bouton": "berechnen / ↻ neu",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "kraftstoff",
+      "droit": "src/lib/roles.js:1255 (kraftstoff) ; garde App.jsx:15135 ; serveur supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:183",
+      "peutAussi": ["master", "chefin"],
+      "signaux": [],
+      "doutes": "Le rapport à la Chefin (📲 Bericht) part par wa.me, hors app, sans écriture : pas un signal."
+    },
+    {
+      "id": "app.baustellenAdresseSetzen",
+      "titre_de": "Baustellen-Adresse erfassen",
+      "appels": ["src/legacy/App.jsx:15133"],
+      "ecrit": [{"art": "kv", "cible": "app:stammdaten (baustellenAdr)"}],
+      "ecran": "KraftstoffView › Adressen (src/legacy/App.jsx:15325)",
+      "bouton": null,
+      "declencheur": "saisie",
+      "suivants": ["app.kraftstoffWocheBerechnen"],
+      "profil": "teamleiter",
+      "droit": "src/modules/stammdaten/baustellenAdressen.js:23 (baustellen.adresse_bearbeiten) ; serveur supabase/migrations/20261031146100_k1_baustellen_adresse_recht.sql:43",
+      "peutAussi": ["master", "chefin", "einsatzleiter", "verwaltung", "unterkunft"],
+      "signaux": [],
+      "doutes": "Le profil kraftstoff a la vue fuel mais PAS ce droit (champ verrouillé) ; parmi les porteurs du droit seul teamleiter a aussi la vue fuel. Saisie sur blur."
+    },
+    {
+      "id": "app.tankbelegZuordnen",
+      "titre_de": "Tankbeleg einer Baustelle zuordnen",
+      "appels": ["src/legacy/App.jsx:15020"],
+      "ecrit": [{"art": "repository", "cible": "lnManagementRepository.tankbelegZuordnen"}, {"art": "kv", "cible": "state:tankbelegzuordnung"}],
+      "ecran": "KraftstoffFuelView › KraftstoffLeitstand (src/legacy/App.jsx:15066)",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": ["app.tankbelegZuordnungAufheben"],
+      "profil": "kraftstoff",
+      "droit": "src/lib/roles.js:1304 (tankbeleg_zuordnung) ∩ src/lib/roles.js:1338 (dateien) ; App.jsx:14985",
+      "peutAussi": ["master", "chefin", "lnb"],
+      "signaux": [{"type": "verlauf", "ou": "src/modules/ln/managementRepository.js:1213", "quoi": "tankbeleg_zugeordnet", "devrait": false}],
+      "doutes": "Bouton dans KraftstoffLeitstand (module kraftstoff, hors parts)."
+    },
+    {
+      "id": "app.tankbelegZuordnungAufheben",
+      "titre_de": "Zuordnung eines Tankbelegs aufheben",
+      "appels": ["src/legacy/App.jsx:15034"],
+      "ecrit": [{"art": "repository", "cible": "lnManagementRepository.tankbelegAufheben"}, {"art": "kv", "cible": "state:tankbelegzuordnung"}],
+      "ecran": "KraftstoffFuelView › KraftstoffLeitstand (src/legacy/App.jsx:15066)",
+      "bouton": "Zuordnung aufheben",
+      "declencheur": "clic",
+      "suivants": ["app.tankbelegZuordnen"],
+      "profil": "kraftstoff",
+      "droit": "src/lib/roles.js:1304 (tankbeleg_zuordnung) ∩ src/lib/roles.js:1338 (dateien)",
+      "peutAussi": ["master", "chefin", "lnb"],
+      "signaux": [{"type": "verlauf", "ou": "src/modules/ln/managementRepository.js:1265", "quoi": "tankbeleg_aufgehoben + grund", "devrait": false}]
+    },
+    {
+      "id": "app.materialPositionAendern",
+      "titre_de": "Material-Position der Woche bearbeiten (Tag, Name, Menge, Box, Status, Standort)",
+      "appels": ["src/legacy/App.jsx:15587", "src/legacy/App.jsx:15588", "src/legacy/App.jsx:15659"],
+      "ecrit": [{"art": "repository", "cible": "updateWeek (blocks[bi].mat[mi])"}],
+      "ecran": "MaterialView › Woche (bearbeiten) (src/legacy/App.jsx:15658)",
+      "bouton": null,
+      "declencheur": "saisie",
+      "suivants": ["app.materialPositionLoeschen"],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (MATERIAL_SCHREIBT ; domaine material l.1097) ; garde App.jsx:15430",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": [],
+      "doutes": "setPlanMaterial passe par mutStumm : un mois clos refuse EN SILENCE (App.jsx:15587)."
+    },
+    {
+      "id": "app.materialPositionHinzufuegen",
+      "titre_de": "Material-Position hinzufügen",
+      "appels": ["src/legacy/App.jsx:15698", "src/legacy/App.jsx:15587"],
+      "ecrit": [{"art": "repository", "cible": "updateWeek (mat.push)"}],
+      "ecran": "MaterialView › Woche (src/legacy/App.jsx:15698)",
+      "bouton": "+ Material",
+      "declencheur": "clic",
+      "suivants": ["app.materialPositionAendern"],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (material)",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": []
+    },
+    {
+      "id": "app.materialBedarfUebernehmen",
+      "titre_de": "Material-Vorschlag aus der Historie übernehmen",
+      "appels": ["src/legacy/App.jsx:15714", "src/legacy/App.jsx:15726"],
+      "ecrit": [{"art": "repository", "cible": "updateWeek (mat.push)"}],
+      "ecran": "MaterialView › Woche › Bedarf aus der Historie (src/legacy/App.jsx:15704)",
+      "bouton": "alle übernehmen / + übernehmen",
+      "declencheur": "clic",
+      "suivants": ["app.materialPositionAendern"],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (material)",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": []
+    },
+    {
+      "id": "app.materialPositionLoeschen",
+      "titre_de": "Material-Position löschen",
+      "appels": ["src/legacy/App.jsx:15695"],
+      "ecrit": [{"art": "repository", "cible": "updateWeek (mat.splice)"}],
+      "ecran": "MaterialView › Woche (src/legacy/App.jsx:15690)",
+      "bouton": "×",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (material)",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": []
+    },
+    {
+      "id": "app.materialTagesNachrichtSenden",
+      "titre_de": "Material-Nachricht an das Team des Tages senden",
+      "appels": ["src/legacy/App.jsx:15368"],
+      "ecrit": [{"art": "kv", "cible": "state:msgs"}, {"art": "repository", "cible": "notificationsRepository.sendeAlle"}],
+      "ecran": "MaterialView › Woche › MatTeamMsg (src/legacy/App.jsx:15354)",
+      "bouton": "Senden",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "material",
+      "droit": "src/lib/roles.js:1556 (nachrichten) ; bascule material_tagesnachricht_schreibrecht App.jsx:15730 → material roles.js:930",
+      "peutAussi": ["master", "chefin", "einsatzleiter", "teamleiter"],
+      "signaux": [
+        {"type": "nachricht", "ou": "src/legacy/App.jsx:15368", "quoi": "📦 MATERIAL au team du jour", "devrait": false},
+        {"type": "cloche", "ou": "src/legacy/App.jsx:15377", "quoi": "mitteilungNotif par destinataire (sendeAlle)", "devrait": false}
+      ]
+    },
+    {
+      "id": "app.inventarArtikelSpeichern",
+      "titre_de": "Lager-Artikel anlegen oder bearbeiten",
+      "appels": ["src/legacy/App.jsx:15548"],
+      "ecrit": [{"art": "repository", "cible": "materialRepository.inventarSpeichern"}, {"art": "kv", "cible": "state:material"}],
+      "ecran": "MaterialView › Bestand & Radar (src/legacy/App.jsx:15863)",
+      "bouton": "Speichern",
+      "declencheur": "clic",
+      "suivants": ["app.verbrauchsartSetzen"],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (material) ; garde App.jsx:15831",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": [{"type": "verlauf", "ou": "src/modules/material/repository.js:776", "quoi": "journal audit du module", "devrait": false}],
+      "doutes": "Ligne de signal = début de la porte (audit interne), non vérifiée en détail."
+    },
+    {
+      "id": "app.inventarArtikelLoeschen",
+      "titre_de": "Lager-Artikel aus dem Inventar entfernen (mit Grund)",
+      "appels": ["src/legacy/App.jsx:15579"],
+      "ecrit": [{"art": "repository", "cible": "materialRepository.inventarLoeschen"}, {"art": "kv", "cible": "state:material"}],
+      "ecran": "MaterialView › Bestand & Radar (src/legacy/App.jsx:15898)",
+      "bouton": "🗑",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (material)",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": [{"type": "verlauf", "ou": "src/modules/material/repository.js:869", "quoi": "suppression protocolée avec motif", "devrait": false}]
+    },
+    {
+      "id": "app.verbrauchsartSetzen",
+      "titre_de": "Verbrauchsart eines Artikels festlegen",
+      "appels": ["src/legacy/App.jsx:15871"],
+      "ecrit": [{"art": "repository", "cible": "materialRepository.verbrauchsartSetzen"}, {"art": "kv", "cible": "state:material"}],
+      "ecran": "MaterialView › Bestand › MaterialVerbrauchsart (src/legacy/App.jsx:15871)",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": ["app.materialVerbrauchBuchen"],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (material)",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": []
+    },
+    {
+      "id": "app.materialVerbrauchBuchen",
+      "titre_de": "Materialverbrauch einer Schicht bestätigen",
+      "appels": ["src/legacy/App.jsx:15810"],
+      "ecrit": [{"art": "repository", "cible": "materialRepository.verbrauchBuchen"}, {"art": "kv", "cible": "state:material (verbrauch)"}],
+      "ecran": "MaterialView › Material-Lage mit Verbrauch (src/legacy/App.jsx:15796)",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": ["app.materialVerbrauchZuruecknehmen"],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (material) ; sperrGrund App.jsx:15804",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": []
+    },
+    {
+      "id": "app.materialVerbrauchZuruecknehmen",
+      "titre_de": "Gebuchten Materialverbrauch zurücknehmen",
+      "appels": ["src/legacy/App.jsx:15814"],
+      "ecrit": [{"art": "repository", "cible": "materialRepository.verbrauchZuruecknehmen"}, {"art": "kv", "cible": "state:material (verbrauch)"}],
+      "ecran": "MaterialView › Material-Lage mit Verbrauch (src/legacy/App.jsx:15796)",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (material)",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": []
+    },
+    {
+      "id": "app.stornoMaterialPositionEntfernen",
+      "titre_de": "Material-Position einer stornierten Schicht entfernen",
+      "appels": ["src/legacy/App.jsx:15945"],
+      "ecrit": [{"art": "repository", "cible": "updateWeek (mat.splice)"}],
+      "ecran": "MaterialView › Bestand › MATERIAL-AUSGANG ANNULLIERT (src/legacy/App.jsx:15943)",
+      "bouton": "Position entfernen",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (material) — AUCUNE garde kannMaterial sur ce bouton (seulement le mois clos)",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": [],
+      "doutes": "Bouton offert à quiconque voit l'onglet Bestand, sans kannMaterial (App.jsx:15942) : profil déduit."
+    },
+    {
+      "id": "app.materialPlanMengeAendern",
+      "titre_de": "Plan-Menge aus der QR-Verfolgung anpassen",
+      "appels": ["src/legacy/App.jsx:15409", "src/legacy/App.jsx:15761"],
+      "ecrit": [{"art": "repository", "cible": "updateWeek (mat[mi].menge)"}],
+      "ecran": "MatVerfolgungStandalone (src/legacy/App.jsx:15395) / MaterialView › QR-Verfolgung (src/legacy/App.jsx:15758)",
+      "bouton": null,
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "material",
+      "droit": "src/lib/roles.js:930 (material) — aucune garde locale sur onPlanMengeAendern",
+      "peutAussi": ["master", "chefin", "einsatzleiter"],
+      "signaux": [],
+      "doutes": "Déclenché depuis MaterialVerfolgung (module material, hors parts)."
+    },
+    {
+      "id": "app.rechnungManuellErfassen",
+      "titre_de": "Rechnungsbetrag für Einsatzzeitraum manuell erfassen",
+      "appels": ["src/legacy/App.jsx:16983"],
+      "ecrit": [{"art": "kv", "cible": "state:finanzen (rechnungen)"}],
+      "ecran": "FinanzenView › BstManuell (src/legacy/App.jsx:16976 ; monté l.17478)",
+      "bouton": "speichern ✓",
+      "declencheur": "clic",
+      "suivants": [],
+      "profil": "chefin",
+      "droit": "serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425 (state:finanzen → plan) ∩ vue finanzen src/lib/roles.js:198 (DISPO_ALLOW)",
+      "peutAussi": ["master"],
+      "signaux": [{"type": "verlauf", "ou": null, "quoi": "propagateNr / auditManuell (définis en app4, FinanzenView) tracent l'acte", "devrait": false}],
+      "doutes": "Aucune garde locale ; teamleiter et statistiker voient la vue finanzen mais n'ont pas `plan`. reSync/propagateNr/auditManuell vivent en app4 (l. >17008)."
+    }
+  ],
+  "ablaeufe": [
+    {"id": "D1.app.planKonflikt", "titre_de": "Gleichzeitige Planänderungen auflösen", "schritte": [{"geste": "app.planKonfliktEntscheiden", "profil": "einsatzleiter", "ecran": "PlanEdit › PlanKonflikte"}], "weiter": []},
+    {"id": "D1.app.ersatzKette", "titre_de": "Ersatz über die Ersatzkette einplanen", "schritte": [{"geste": "ketten.ersatzBestaetigen", "profil": "einsatzleiter", "ecran": "ErsatzKetteHost"}, {"geste": "app.ersatzSchichtUebernehmen", "profil": "einsatzleiter", "ecran": "PlanEdit › Ersatzkette"}], "weiter": []},
+    {"id": "D1.app.planVersand", "titre_de": "Wochenplan an die Mitarbeiter senden", "schritte": [{"geste": "app.waPlanAnAlleSenden", "profil": "einsatzleiter", "ecran": "WhatsAppExport", "frist": "BESTAETIGUNG_FRIST_H = 24 h (src/modules/bestaetigung/rueck.js:27)"}, {"geste": "app.waSendezeitSetzen", "profil": "einsatzleiter", "ecran": "WhatsAppExport"}], "weiter": ["D1.ma.planBestaetigen"]},
+    {"id": "D1.app.bestaetigungRuecknahme", "titre_de": "Bestätigung zurücknehmen (Woche oder Tag)", "schritte": [{"geste": "app.waBestaetigungZuruecknehmen", "profil": "einsatzleiter", "ecran": "WhatsAppExport", "teile": [["app.waBestaetigungZuruecknehmen"], ["app.waTagBestaetigungZuruecknehmen"]]}], "weiter": ["D1.ma.planBestaetigen"]},
+    {"id": "D1.app.abwesenheitTelefon", "titre_de": "Telefonisch gemeldete Abwesenheit erfassen", "schritte": [{"geste": "app.abwesenheitTelefonischErfassen", "profil": "verwaltung", "ecran": "Antraege › TELEFONISCH GEMELDET"}], "weiter": ["D1.app.antragEntscheidung", "D1.app.krankmeldung"]},
+    {"id": "D1.app.antragEntscheidung", "titre_de": "Urlaubs- und sonstige Anträge entscheiden", "schritte": [
+      {"geste": "app.antragInPruefung", "profil": "verwaltung", "ecran": "Antraege"},
+      {"geste": "app.antragGenehmigen", "profil": "verwaltung", "ecran": "Antraege", "teile": [["app.antragGenehmigen"], ["app.antragAblehnen"]]},
+      {"geste": "app.antragStornieren", "profil": "verwaltung", "ecran": "Antraege", "teile": [["app.antragStornieren"], ["app.antragWiederOeffnen"]]}
+    ], "weiter": ["D1.verwaltung.einsatzFreigabe", "D1.ma.antragStatusLesen"]},
+    {"id": "D1.app.krankmeldung", "titre_de": "Krankmeldung bestätigen", "schritte": [{"geste": "app.krankmeldungBestaetigen", "profil": "einsatzleiter", "ecran": "Antraege"}], "weiter": ["D1.app.antragEntscheidung"]},
+    {"id": "D1.app.lnKlassisch", "titre_de": "Leistungsnachweise klassisch prüfen (Lesemodus)", "schritte": [
+      {"geste": "app.lnSakraAnschreiben", "profil": "lnb", "ecran": "LNView Klassisch", "teile": [["app.lnSakraAnschreiben"], ["app.lnFehlendeAnmahnen"]]},
+      {"geste": "app.lnGeprueft", "profil": "lnb", "ecran": "LNView Klassisch", "teile": [["app.lnGeprueft"], ["app.lnPerWhatsappErhalten"], ["app.lnAblehnen"], ["app.lnStatusSetzen"]]},
+      {"geste": "app.lnAkzeptanzZuruecknehmen", "profil": "lnb", "ecran": "LNView Klassisch"},
+      {"geste": "app.lnHakenSetzen", "profil": "lnb", "ecran": "LNView Klassisch › OHNE LN", "teile": [["app.lnHakenSetzen"], ["app.reHakenSetzen"]]}
+    ], "weiter": ["D1.app.lnEskalation", "D1.ma.lnHochladen", "D1.app.rechnungManuell"]},
+    {"id": "D1.app.lnEskalation", "titre_de": "Abgelehnten LN in der Koordination aufnehmen", "schritte": [{"geste": "koordination.todoErledigen", "profil": "einsatzleiter", "ecran": "Koordination"}], "weiter": []},
+    {"id": "D1.app.lnDossier", "titre_de": "LN-Dossier durch die Phasen führen", "schritte": [{"geste": "app.lnDossierPhaseSetzen", "profil": "lnb", "ecran": "LnDossier"}, {"geste": "app.lnDossierPhaseZuruecknehmen", "profil": "lnb", "ecran": "LnDossier"}], "weiter": []},
+    {"id": "D1.app.baustellenAdressen", "titre_de": "Baustellen-Adressen für die km-Berechnung pflegen", "schritte": [{"geste": "app.baustellenAdresseSetzen", "profil": "teamleiter", "ecran": "KraftstoffView › Adressen"}], "weiter": ["D1.app.kraftstoffAuswertung"]},
+    {"id": "D1.app.kraftstoffAuswertung", "titre_de": "Kraftstoff auswerten und Tankbelege zuordnen", "schritte": [
+      {"geste": "app.kraftstoffParameterSetzen", "profil": "kraftstoff", "ecran": "FuelSec / KraftstoffView"},
+      {"geste": "app.kraftstoffWocheBerechnen", "profil": "kraftstoff", "ecran": "KraftstoffView › Verlauf"},
+      {"geste": "app.tankbelegZuordnen", "profil": "kraftstoff", "ecran": "KraftstoffLeitstand"},
+      {"geste": "app.tankbelegZuordnungAufheben", "profil": "kraftstoff", "ecran": "KraftstoffLeitstand"}
+    ], "weiter": []},
+    {"id": "D1.app.materialWoche", "titre_de": "Material der Woche planen", "schritte": [
+      {"geste": "app.materialPositionHinzufuegen", "profil": "material", "ecran": "MaterialView › Woche", "teile": [["app.materialPositionHinzufuegen"], ["app.materialBedarfUebernehmen"]]},
+      {"geste": "app.materialPositionAendern", "profil": "material", "ecran": "MaterialView › Woche"},
+      {"geste": "app.materialPositionLoeschen", "profil": "material", "ecran": "MaterialView › Woche"},
+      {"geste": "app.materialTagesNachrichtSenden", "profil": "material", "ecran": "MatTeamMsg"}
+    ], "weiter": []},
+    {"id": "D1.app.materialLager", "titre_de": "Lager-Inventar und Verbrauch führen", "schritte": [
+      {"geste": "app.inventarArtikelSpeichern", "profil": "material", "ecran": "MaterialView › Bestand"},
+      {"geste": "app.verbrauchsartSetzen", "profil": "material", "ecran": "MaterialView › Bestand"},
+      {"geste": "app.materialVerbrauchBuchen", "profil": "material", "ecran": "MaterialView › Verbrauch"},
+      {"geste": "app.materialVerbrauchZuruecknehmen", "profil": "material", "ecran": "MaterialView › Verbrauch"},
+      {"geste": "app.stornoMaterialPositionEntfernen", "profil": "material", "ecran": "MaterialView › Bestand", "teile": [["app.stornoMaterialPositionEntfernen"], ["app.materialPlanMengeAendern"], ["app.inventarArtikelLoeschen"]]}
+    ], "weiter": []},
+    {"id": "D1.app.rechnungManuell", "titre_de": "Rechnung manuell für einen Einsatzzeitraum erfassen", "schritte": [{"geste": "app.rechnungManuellErfassen", "profil": "chefin", "ecran": "FinanzenView › BstManuell"}], "weiter": []}
+  ],
+  "techniques": [
+    {"id": "app.umbasierteKonflikteVerwerfen", "appels": ["src/legacy/App.jsx:12182"], "raison": "fermeture du panneau PlanKonflikte : vide un cache mémoire (Map.delete, src/lib/planAntwortUebernehmen.js:65), rien de persistant"}
+  ],
+  "nonEcritures": [
+    {"appels": ["src/legacy/App.jsx:12885"], "raison": "commentaire (mention de bestaetigungRepository.zuruecknehmen)"},
+    {"appels": ["src/legacy/App.jsx:12728"], "raison": "archivAbrufen : lecture de l'archive des semaines (src/lib/archivAbruf.js), pas une écriture"},
+    {"appels": ["src/legacy/App.jsx:13858", "src/legacy/App.jsx:13860", "src/legacy/App.jsx:13865", "src/legacy/App.jsx:13871", "src/legacy/App.jsx:13879"], "raison": "paie — hors dissection (ABL garde les titres existants) : LohnView, dépôt/retrait des Lohnabrechnungen (setLohn, saveFile, dateiEntfernen, cloche lohn_abrechnung)"},
+    {"appels": ["src/legacy/App.jsx:14006", "src/legacy/App.jsx:14010", "src/legacy/App.jsx:14014", "src/legacy/App.jsx:14016", "src/legacy/App.jsx:14023", "src/legacy/App.jsx:14060", "src/legacy/App.jsx:13998", "src/legacy/App.jsx:14052", "src/legacy/App.jsx:14068"], "raison": "paie — hors dissection (ABL garde les titres existants) : LohnSaetze (sd.loehne, funktionsZusaetze, vertragStunden, journal lohn)"},
+    {"appels": ["src/legacy/App.jsx:15984", "src/legacy/App.jsx:15995", "src/legacy/App.jsx:15999", "src/legacy/App.jsx:16009", "src/legacy/App.jsx:16014", "src/legacy/App.jsx:16017", "src/legacy/App.jsx:15974"], "raison": "paie — hors dissection (ABL garde les titres existants) : ZuschlagConfig (zuschlaege.regeln / feiertage) ; 15995 est en outre un Set.delete local"},
+    {"appels": ["src/legacy/App.jsx:16856", "src/legacy/App.jsx:16488"], "raison": "paie — hors dissection (ABL garde les titres existants) : LohnMonatView (LO setzen, lohnabschluss)"},
+    {"appels": ["src/legacy/App.jsx:16138"], "raison": "commentaire (« insertion ») dans printLohnabrechnung"}
+  ],
+  "ecrans": [
+    {"ecran": "PlanEdit (fin : Bögen, Konflikte, Ersatzkette, Schicht-Details)", "ou": "src/legacy/App.jsx:6934", "profils_vue": ["master", "chefin", "einsatzleiter", "teamleiter"]},
+    {"ecran": "Bilanz / FuelSec", "ou": "src/legacy/App.jsx:12334", "profils_vue": ["selon bilanzAbschnitte(drole)"]},
+    {"ecran": "MonatView / QuartalView", "ou": "src/legacy/App.jsx:12527", "profils_vue": ["lecture seule"]},
+    {"ecran": "WhatsAppExport", "ou": "src/legacy/App.jsx:12799", "profils_vue": ["master", "chefin", "teamleiter", "einsatzleiter"]},
+    {"ecran": "Antraege", "ou": "src/legacy/App.jsx:13162", "profils_vue": ["master", "chefin", "teamleiter", "einsatzleiter", "verwaltung", "lohn"]},
+    {"ecran": "LNView (Klassisch, monté nurLesen)", "ou": "src/legacy/App.jsx:14304", "profils_vue": ["master", "chefin", "teamleiter", "lnb"]},
+    {"ecran": "LnDossierMontage", "ou": "src/legacy/App.jsx:14781", "profils_vue": ["master", "chefin", "teamleiter", "lnb"]},
+    {"ecran": "KraftstoffFuelView / KraftstoffView", "ou": "src/legacy/App.jsx:14983", "profils_vue": ["master", "chefin", "teamleiter", "kraftstoff", "lohn"]},
+    {"ecran": "MaterialView / MatTeamMsg", "ou": "src/legacy/App.jsx:15411", "profils_vue": ["master", "chefin", "teamleiter", "einsatzleiter", "material"]},
+    {"ecran": "MatVerfolgungStandalone", "ou": "src/legacy/App.jsx:15395", "profils_vue": ["matverfolgung (DISPO_ALLOW)"]},
+    {"ecran": "BstManuell (dans FinanzenView)", "ou": "src/legacy/App.jsx:16976", "profils_vue": ["master", "chefin", "teamleiter", "statistiker"]}
+  ],
+  "doutes": [
+    "LNView (Klassisch) n'est monté qu'avec nurLesen (App.jsx:5928) : tous ses gestes d'écriture (statut, geprüft, ablehnen, WhatsApp, LN/RE setzen, anmahnen, Akzeptanz zurücknehmen) sont bloqués par nurLesenStop ; seul « Sakra anschreiben » reste possible tant que le Schalter anschreiben_sperre est AUS. Les gestes sont listés mais morts en production ; les vivants sont dans LnManagementView (module ln, hors parts).",
+    "Boutons de ma plage dont l'écriture est définie en app2 (non dissqués ici pour éviter le doublon) : « Schichten anlegen » 12008 → spurenAusfuehren (8324), « Übertragen » 12088 → uebAusfuehren (8190), « Duplizieren » 12150 → dupAusfuehren (8236), « Rückgängig » 12013 → dupRueckgaengig (8302), « OK, Schicht löschen » 12159 → delSchichtAusfuehren (8377), SchichtDetail onAendern 12268 → setZusatz (9179), onKopieren 12269 → zusatzKopieren (9199), onAnrAendern/onKundeAendern 12309/12312 → setDay (9299), onNachweisAendern 12325 → setNachweis (9240), onPersonAendern 12326 → setPersonLnw (9289). La part app2 doit les porter.",
+    "Antraege : le Teamleiter a perdu `abwesenheit` (roles.js:1543) ; darfEntscheiden exige ce domaine sauf pour tausch/vorschuss, donc les « sonstige/gespraech » que sonder.antrag_sonstige lui donne ne sont décidables que par chefin/master. Profil Urlaub choisi : verwaltung ; Krank : einsatzleiter.",
+    "Écritures de plan depuis des profils sans `plan` : lnb (LN/RE setzen) et material (positions mat[] via updateWeek) passent par plan:week ; le serveur doit accepter material pour mat[] (non vérifié dans les migrations).",
+    "Modules non couverts par une part mais branchés ici : ketten (ErsatzKetteHost), material (MaterialVerfolgung, MaterialMiete, LagerAbgleich, MaterialLageVerbrauch), kraftstoff (KraftstoffLeitstand), dateien (BaustellenPostfach 12195, reçoit setLnState/updateWeek), LnDateiVorschau (14742, reçoit setLnState). Leurs écritures internes ne sont pas dissquées.",
+    "Retrait de la confirmation d'une SEMAINE (rueckName) : aucune cloche au Mitarbeiter, alors que le retrait d'un JOUR en envoie une (12924) — signal manquant.",
+    "Messages LN (lnNotify, sakraAn, anmahnen) écrits dans state:msgs sans cloche/push, contrairement à MatTeamMsg (15377) qui appelle mitteilungNotif.",
+    "Bouton « Position entfernen » (15943) et onPlanMengeAendern (15409/15761) sans garde kannMaterial — seule la serrure du mois.",
+    "rechnungManuellErfassen : aucune garde locale ; teamleiter/statistiker voient l'écran mais le serveur exige `plan` pour state:finanzen.",
+    "Lignes des modules citées dans signaux (planSenden.js, repository.js de bestaetigung/material, dossierRepository.js:240) sont approchées (début de fonction ou bloc), non relues ligne à ligne."
+  ]
+}
