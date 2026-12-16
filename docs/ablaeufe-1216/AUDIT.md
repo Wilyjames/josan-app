@@ -7,16 +7,16 @@ Les mesures de prod ont été prises le 16.12. en lecture seule : chaque requêt
 Annexes :
 - [Annexe A, gestes](ANNEXE-A-GESTES.md) : inventaire complet des gestes d'écriture.
 - [Annexe B, signaux](ANNEXE-B-SIGNAUX.md) : inventaire complet des signaux, avec trois corrections tirées de la prod en tête.
-- [Proposition](PROPOSITION.md) et [tableaux générés](PROPOSITION-TABELLEN.md).
+- [Catalogue tiré du code](CATALOGUE-CODE.md) (livré sous la clé) ; [Proposition](PROPOSITION.md), remplacée.
 
 Règle de la Chefin, appliquée partout : **ce qui se fait HORS de l'application reste HORS du Planspiel.** Seul y entre ce qui se fait dans l'app ou ce qu'elle rend possible.
 
 ## 0. Chiffres clés
 
-| mesure | avant | après la proposition |
+| mesure | avant | après la proposition (remplacée) |
 |---|---|---|
 | Abläufe | 53 | 58 : 7 retirés (dont altfall_klaerung, remplacé par fall_dossier), 2 issus de coupes (austritt_lohn, wochenbedarf), 10 neufs |
-| pas | 251 (242 de la v2, 9 « nicht_anwendbar », 1 « neu » ; l'en-tête du code dit 252) | 182 (7 corrections de responsable, §8) |
+| pas | 251 (242 de la v2, 9 « nicht_anwendbar », 1 « neu » ; l'en-tête du code dit 252) | 182 — **remplacé** : le catalogue livré est tiré du code, 135 Abläufe et 455 Schritte ([CATALOGUE-CODE.md](CATALOGUE-CODE.md)) |
 | pas retirés | — | 74 : 57 hors app, 9 fantômes, 8 doublons |
 | gestes métier de l'app portés par un Ablauf | 328 / 383 = **85,6 %** (strict : 83,3 %) | 383 / 383 (les 55 sans Ablauf sont couverts par les Abläufe neufs) |
 | modules métier couverts | 28 / 33 (sans : anschlaege, bautagebuch, smart, tagesbericht, todo) | 33 / 33 |
@@ -144,7 +144,7 @@ Ces pas se passent au téléphone, sur papier, dans Lexoffice, à la banque, che
 - `ausschreibung_angebot#1` (profilVerteilungV2.json:324) « Vergabeportale und Ausschreibungen sichten: Vergabeunterlagen anfordern, Fristen erfassen, Teilnahme vorschlagen »
 - `ausschreibung_angebot#6` (profilVerteilungV2.json:329) « Angebotsunterlagen zusammenstellen und Abgabefristen überwachen: Angebot nach Freigabe der GF fristgerecht abgeben »
 
-**Fantômes (9) et doublons (8)** : la liste et la raison de chacun figurent dans [PROPOSITION-TABELLEN.md §2](PROPOSITION-TABELLEN.md).
+**Fantômes (9) et doublons (8)** : la liste et la raison de chacun figuraient dans les tableaux de la proposition remplacée (historique git, commit e75ece0a05).
 
 **Pas gardés mais dont le titre décrivait un geste hors app** (on garde le geste de l'app, on retire le reste) :
 
@@ -333,7 +333,7 @@ Plusieurs de ces Abläufe ont pourtant des gestes très fréquents en prod (`url
 
 Signaux du moteur par famille (`netz_motor_aktionen.signal`) : glocke:tankbeleg_eingereicht 21, sans signal 20, ereignis:plan 11, glocke:tankbeleg_mahnung 11, kalender:* 27, ereignis:fuhrpark 8, autres ≤ 3.
 
-Sur 102 types de Glocke vus en prod, 79 sont actifs sur 30 jours. Le tableau §4 des [tableaux générés](PROPOSITION-TABELLEN.md) donne l'avant par profil pour chaque signal proposé.
+Sur 102 types de Glocke vus en prod, 79 sont actifs sur 30 jours. L'avant par profil de chaque signal figurait dans les tableaux de la proposition remplacée (historique git) ; les signaux sont maintenant à la session SIGNALE.
 
 ## 7. Charge (complément REPRISE : le serveur doit rester rapide)
 
@@ -370,7 +370,7 @@ Sur 102 types de Glocke vus en prod, 79 sont actifs sur 30 jours. Le tableau §4
 | mesure | avant | après | comment |
 |---|---|---|---|
 | **le Planspiel sous `concept:ablaeufe_v2_1216`** | — | **0 requête de plus par écran** | le catalogue v2-1216 est un fichier statique lu par `quellenFuer` à la place de la v2 ; aucune lecture, aucun intervalle, aucun RPC neuf (prouvé par banc, phase 2) |
-| un signal = un fait | 4 voies TÜV, 3 voies LN | 1 voie | `signale-spec.mjs` : une ligne par fait, un canal (`sofort`, `digest` ou `still`) |
+| un signal = un fait | 4 voies TÜV, 3 voies LN | 1 voie | proposition (remplacée ; les signaux sont à la session SIGNALE) : une ligne par fait, un canal (`sofort`, `digest` ou `still`) |
 | Glocken « suivi » (`zuweisung_status`, `ist_abweichung`, `kraftstoff_freigabe`, `dokument_ablauf`, …) | 6 376 / 30 j. (+ 171 qui ne sonneront plus : `still`) | ≤ 1 digest par profil et par jour | `kanal: digest` |
 | copies GF / Admin | ≈ 4 600 / 30 j. | escalade seulement (3e palier) | `PALIERS` |
 | tâches Fuhrpark | 12 passages / jour | 2 (une tâche, deux heures pour l'heure d'été) | **migration : à faire avec REPRISE** |
@@ -380,252 +380,8 @@ Sur 102 types de Glocke vus en prod, 79 sont actifs sur 30 jours. Le tableau §4
 
 Les lignes « migration » ne sont **pas** appliquées, puisqu'aucune migration ne se fait sans REPRISE. Elles sont décrites dans PROPOSITION.md §5 avec le gain attendu : ≈ 30 % de passages en moins pour les tâches de signaux (966 → ≈ 650 / jour) et ≈ 160 s de calcul de moins par jour sur les seuls moteurs Netz.
 
-## 8. Le responsable de chaque Schritt (complément REPRISE, 16.12)
+## 8. Le responsable de chaque Schritt — REMPLACÉ (REPRISE, 16.12, 3e message)
 
-Pour chaque Schritt, et pour chaque partie « teile », il y a **un** responsable :
-- **Profil** : celui qui peut vraiment faire le geste. Le droit est vérifié dans `SCHREIB_BEREICHE` (`src/lib/roles.js`), la liste que `darfSchreiben()` juge et que le serveur reproduit. Le générateur refuse un profil sans le droit, et un banc le revérifie.
-- **Compte** : les Träger du profil lus au serveur (`zwilling_traeger_lesen` : les comptes choisis, sinon les comptes actifs du profil principal). Dans le code, on ne manipule que des identifiants ; ici, on ne donne que des comptes. 0 compte → « kein Verantwortlicher », dit en clair : le Schritt passe au suppléant, il n'est jamais envoyé en silence.
-- **Suppléant** : la Vertretung réglée, si elle a le même droit ; sinon la proposition du code (`VERTRETUNG_VORSCHLAG`), si elle a le droit ; sinon le premier profil du domaine qui a le droit ; sinon la direction.
-- **Signal** : le signal d'un Schritt va à son responsable. L'escalade va au suppléant (+1 jour ouvré, ou +4 Std. pour l'urgent), puis à la Geschäftsführung (+3 jours ouvrés, ou +8 Std.). Le générateur refuse un signal adressé à un profil qui ne porte pas le pas.
+La première version de cette section résolvait le responsable par des **comptes** (Träger, titulaire, suppléant, « kein Verantwortlicher »). La Chefin a jugé ce travail bâclé ; il est **supprimé** (`lesen/verantwortung.js`, la lecture `zwilling_traeger_lesen` de l'hôte, `scripts/ablaeufe-1216/spec.mjs` et le catalogue tiré de textes).
 
-**Mesure prod** (comptes seulement) :
-- La table des Vertretungen est **vide** : aucun suppléant n'est réglé. Le suppléant du catalogue sert donc partout ; à faire régler dans le Regler.
-- Kraftstoff, Fuhrpark, Unterkunft, Fahrgemeinschaft et Statistiker n'ont aucun compte principal actif : ils ne tiennent que par des Träger choisis à la main.
-- Les mauvais destinataires mesurés (§4 et §6) sont corrigés dans le plan des signaux : 60 actions sans destinataire, Kraftstoff, Fuhrpark et Unterkunft qui ne recevaient rien, Lohn avec 6 flux hors paie, GF et EL noyés.
-
-<!-- VERANTWORTUNG:BEGIN (généré par scripts/ablaeufe-1216/katalog-bauen.mjs) -->
-Profils sans compte en prod : aucun. Vertretung réglée en prod : 0 profil(s) sur 15. Porteurs (pas + parties) : 218, dont 0 « kein Verantwortlicher ». Corrections de responsable : 7.
-
-| Schritt | profil responsable | droit vérifié (domaine) | comptes (prod) | suppléant (source, comptes) |
-|---|---|---|---|---|
-| abwesenheit_ersatz#1 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| abwesenheit_ersatz#2 | Funktion (lohn) | — (porté par la fonction ce jour-là) | — | — |
-| abwesenheit_ersatz#3 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| abwesenheit_ersatz#4 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| arbeitsunfall#1 (Teil) | Teamleiter | ja — durchfuehrung | 1 | Einsatzleitung (Vorschlag, 2 Kontoen) |
-| arbeitsunfall#1 (Teil) | Einsatzleitung | ja — durchfuehrung | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| arbeitsunfall#2 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| arbeitsunfall#3 | Qualitätsmanagement | ja — nichtkonformitaet | 2 | Teamleiter (Bereich, 1 Konto) |
-| arbeitsunfall#4 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| audit_probe#1 (Teil) | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| audit_probe#1 (Teil) | Qualitätsmanagement | ja — audit_mappe | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| auslagen#1 | Verwaltung | ja — antraege | 3 | Teamleiter (Bereich, 1 Konto) |
-| auslagen#2 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| austritt#1 | Funktion (lohn) | — (porté par la fonction ce jour-là) | — | — |
-| austritt#2 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| austritt#3 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| austritt#3 (Teil) | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| austritt#3 (Teil) | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| austritt#3 (Teil) | Kraftstoff | ja — kraftstoff | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| austritt_lohn#1 | Funktion (lohn) | — (porté par la fonction ce jour-là) | — | — |
-| austritt_lohn#2 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| baustellenende#1 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| baustellenende#2 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| baustellenende#2 (Teil) | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| baustellenende#2 (Teil) | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| baustellenende#3 | Qualitätsmanagement | ja — audit_mappe | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| einsatz_zur_rechnung#1 (Teil) | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| einsatz_zur_rechnung#1 (Teil) | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| einsatz_zur_rechnung#2 | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| einsatz_zur_rechnung#3 | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| einsatz_zur_rechnung#4 | LN-Management | ja — erloes_zuordnung | 3 | Statistiker (Bereich, 1 Konto) |
-| fahrgemeinschaft_ausfall#1 (Teil) | Fahrgemeinschaft | ja — fahrgemeinschaft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| fahrgemeinschaft_ausfall#1 (Teil) | Fuhrpark | ja — fahrgemeinschaft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| fahrgemeinschaft_ausfall#2 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug#1 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug#2 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug#3 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug#4 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug_nehmen#1 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug_nehmen#2 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug_rueckgabe#1 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug_rueckgabe#1 (Teil) | Kraftstoff | ja — kraftstoff | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug_schaden#1 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug_schaden#1 (Teil) | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug_schaden#2 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug_schaden#3 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fahrzeug_schaden#4 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| fuehrerschein_kontrolle#1 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fuehrerschein_kontrolle#2 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fuehrerschein_kontrolle#3 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| fuehrerschein_kontrolle#3 (Teil) | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| inventur#1 (Teil) | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| inventur#1 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| ln_anforderung#1 | LN-Management | ja — ln_anforderung | 3 | Teamleiter (Bereich, 1 Konto) |
-| ln_anforderung#2 | LN-Management | ja — ln_anforderung | 3 | Teamleiter (Bereich, 1 Konto) |
-| ln_anforderung#3 | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| ln_anforderung#4 (Teil) | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| ln_anforderung#4 (Teil) | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| ln_anforderung#5 | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| material_qr#1 | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| material_qr#2 | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| material_verlust#1 | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| material_verlust#2 (Teil) | Einsatzleitung | ja — material | 2 | Materialwirtschaft (Bereich, 2 Kontoen) |
-| material_verlust#2 (Teil) | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| material_verlust#3 | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| material_verlust#4 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| materialbestellung#1 | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| materialbestellung#2 | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| materialbestellung#3 | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| mietmaterial#1 | Einsatzleitung | ja — material | 2 | Materialwirtschaft (Bereich, 2 Kontoen) |
-| mietmaterial#2 | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| mietmaterial#3 | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| mietmaterial#4 | Statistiker | ja — kosten | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| mitarbeitergespraech#1 | Verwaltung | ja — antraege | 3 | Teamleiter (Bereich, 1 Konto) |
-| mitarbeitergespraech#2 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| mitarbeitergespraech#3 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| monatsabschluss_lohn#1 | Funktion (lohn) | — (porté par la fonction ce jour-là) | — | — |
-| monatsabschluss_lohn#2 | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| monatsabschluss_lohn#3 | Kraftstoff | ja — kraftstoff | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| monatsabschluss_lohn#4 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| monatsabschluss_lohn#5 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| nachtrag#1 (Teil) | Einsatzleitung | ja — dokumentation | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| nachtrag#1 (Teil) | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| nachtrag#2 | Projektmanager | ja — nachtrag | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| nachtrag#3 (Teil) | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| nachtrag#3 (Teil) | Einsatzleitung | ja — dokumentation | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| nachtrag#4 | Projektmanager | ja — nachtrag | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| nachtrag#5 | Geschäftsführung | ja — nachtrag_entscheiden | 3 | Administrator (Leitung, 2 Kontoen) |
-| nachtrag#6 | Projektmanager | ja — nachtrag | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| nachweis_ablauf#1 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| nachweis_ablauf#2 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| nachweis_ablauf#3 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| nachweis_ablauf#4 | Qualitätsmanagement | ja — audit_mappe | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| angebot_auftrag#1 (Teil) | Projektmanager | ja — projekte | 1 | Statistiker (Bereich, 1 Konto) |
-| angebot_auftrag#1 (Teil) | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| angebot_auftrag#1 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| angebot_auftrag#2 | Einsatzleitung | ja — dokumentation | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| angebot_auftrag#3 | Projektmanager | ja — projekte | 1 | Statistiker (Bereich, 1 Konto) |
-| angebot_auftrag#4 | Qualitätsmanagement | ja — checkliste_abzeichnen | 2 | Statistiker (Bereich, 1 Konto) |
-| angebot_auftrag#5 (Teil) | Projektmanager | ja — projekte | 1 | Statistiker (Bereich, 1 Konto) |
-| angebot_auftrag#5 (Teil) | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| neue_baustelle#1 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| neue_baustelle#2 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| neue_baustelle#2 (Teil) | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| neue_baustelle#2 (Teil) | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| neue_baustelle#2 (Teil) | Qualitätsmanagement | ja — checkliste_abzeichnen | 2 | Statistiker (Bereich, 1 Konto) |
-| neue_baustelle#3 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| neue_baustelle#4 | Qualitätsmanagement | ja — checkliste_abzeichnen | 2 | Statistiker (Bereich, 1 Konto) |
-| neueinstellung#1 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| neueinstellung#2 | Funktion (lohn) | — (porté par la fonction ce jour-là) | — | — |
-| neueinstellung#3 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| neueinstellung#4 | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| neueinstellung#5 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| neueinstellung#6 | Administrator | ja — verwaltung | 2 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| nichtkonformitaet#1 | Qualitätsmanagement | ja — nichtkonformitaet | 2 | Teamleiter (Bereich, 1 Konto) |
-| nichtkonformitaet#2 | Einsatzleitung | ja — nichtkonformitaet_massnahme | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| nichtkonformitaet#3 | Einsatzleitung | ja — nichtkonformitaet_massnahme | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| nichtkonformitaet#4 | Qualitätsmanagement | ja — nichtkonformitaet | 2 | Teamleiter (Bereich, 1 Konto) |
-| nichtkonformitaet#5 | Teamleiter | ja — nichtkonformitaet_abschluss | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| problem_baustelle#1 (Teil) | Teamleiter | ja — durchfuehrung | 1 | Einsatzleitung (Vorschlag, 2 Kontoen) |
-| problem_baustelle#1 (Teil) | Einsatzleitung | ja — durchfuehrung | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| problem_baustelle#2 | Einsatzleitung | ja — durchfuehrung | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| projekt_controlling#1 | Projektmanager | ja — projekte | 1 | Statistiker (Bereich, 1 Konto) |
-| projekt_controlling#2 | Funktion (lohn) | — (porté par la fonction ce jour-là) | — | — |
-| projekt_controlling#3 | Statistiker | ja — kosten | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| projekt_controlling#4 | Projektmanager | ja — projekte | 1 | Statistiker (Bereich, 1 Konto) |
-| projekt_controlling#5 | Statistiker | ja — dokumentation | 1 | Projektmanager (Vorschlag, 1 Konto) |
-| qualitaet_baustelle#1 | Qualitätsmanagement | ja — checkliste_abzeichnen | 2 | Statistiker (Bereich, 1 Konto) |
-| qualitaet_baustelle#2 (Teil) | Einsatzleitung | ja — checkliste_abzeichnen | 2 | Statistiker (Bereich, 1 Konto) |
-| qualitaet_baustelle#2 (Teil) | Qualitätsmanagement | ja — checkliste_abzeichnen | 2 | Statistiker (Bereich, 1 Konto) |
-| qualitaet_baustelle#3 | Einsatzleitung | ja — nichtkonformitaet_massnahme | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| qualitaet_baustelle#4 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| qualitaet_baustelle#5 | Qualitätsmanagement | ja — audit_mappe | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| schicht_tausch#1 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| schicht_tausch#2 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| schicht_tausch#2 (Teil) | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| schicht_tausch#2 (Teil) | LN-Management | ja — ln | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| sicherungsplan#1 | Funktion (vier_augen) | — (porté par la fonction ce jour-là) | — | — |
-| sicherungsplan#2 | Funktion (vier_augen) | — (porté par la fonction ce jour-là) | — | — |
-| sicherungsplan#3 | Einsatzleitung | ja — dokumentation | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| sicherungsplan#4 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| sicherungsplan#5 | Qualitätsmanagement | ja — audit_mappe | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| strafzettel#1 | Verwaltung | ja — dateien | 3 | Teamleiter (Bereich, 1 Konto) |
-| strafzettel#2 | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| strafzettel#3 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| strafzettel#4 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| tank_beleg_fehlt#1 | Kraftstoff | ja — kraftstoff | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| tank_beleg_fehlt#2 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| tank_beleg_fehlt#3 | Funktion (lohn) | — (porté par la fonction ce jour-là) | — | — |
-| tank_beleg_fehlt#4 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| tank_kontrolle#1 | Kraftstoff | ja — kraftstoff | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| tank_kontrolle#2 (Teil) | Kraftstoff | ja — kraftstoff | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| tank_kontrolle#2 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| tank_kontrolle#3 | Statistiker | ja — kosten | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| tankbeleg#1 | Kraftstoff | ja — kraftstoff | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| tankbeleg#2 | Kraftstoff | ja — kraftstoff | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| tankbeleg#3 | Kraftstoff | ja — kraftstoff | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| unterkunft#1 | Einsatzleitung | ja — unterkunft | 2 | Verwaltung (Bereich, 3 Kontoen) |
-| unterkunft#2 (Teil) | Kraftstoff | ja — kraftstoff | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| unterkunft#2 (Teil) | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft#3 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft#4 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_auszug#1 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_auszug#2 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_auszug#3 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_auszug#4 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_einzug#1 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_einzug#2 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_einzug#3 (Teil) | Fahrgemeinschaft | ja — fahrgemeinschaft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_einzug#3 (Teil) | Fuhrpark | ja — fahrgemeinschaft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_problem#1 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_problem#2 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| unterkunft_problem#3 | Verwaltung | ja — unterkunft | 3 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_problem#4 | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| unterkunft_problem#5 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| unterweisung_schulung#1 | Qualitätsmanagement | ja — koordination | 2 | Verwaltung (Vorschlag, 3 Kontoen) |
-| unterweisung_schulung#2 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| unterweisung_schulung#3 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| unterweisung_schulung#4 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| unterweisung_schulung#5 | Qualitätsmanagement | ja — audit_mappe | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| urlaub_antrag#1 (Teil) | Verwaltung | ja — antraege | 3 | Teamleiter (Bereich, 1 Konto) |
-| urlaub_antrag#1 (Teil) | Teamleiter | ja — antraege | 1 | Einsatzleitung (Vorschlag, 2 Kontoen) |
-| urlaub_antrag#2 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| urlaub_antrag#3 (Teil) | Verwaltung | ja — antraege | 3 | Teamleiter (Bereich, 1 Konto) |
-| urlaub_antrag#3 (Teil) | Teamleiter | ja — antraege | 1 | Einsatzleitung (Vorschlag, 2 Kontoen) |
-| urlaub_antrag#4 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| vorschuss#1 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| vorschuss#2 | Lohnbuchhaltung | ja — lohn | 1 | Geschäftsführung (Vorschlag, 3 Kontoen) |
-| wochenplan_bestaetigung#1 | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| wochenplan_bestaetigung#2 | Einsatzleitung | ja — durchfuehrung | 2 | Teamleiter (Vorschlag, 1 Konto) |
-| wochenbedarf#1 (Teil) | Fuhrpark | ja — fuhrpark | 1 | Geschäftsführung (Leitung, 3 Kontoen) |
-| wochenbedarf#1 (Teil) | Fahrgemeinschaft | ja — fahrgemeinschaft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| wochenbedarf#1 (Teil) | Unterkunft | ja — unterkunft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| wochenbedarf#1 (Teil) | Materialwirtschaft | ja — material | 2 | Einsatzleitung (Bereich, 2 Kontoen) |
-| qm_jahresbewertung#1 | Qualitätsmanagement | ja — nichtkonformitaet | 2 | Teamleiter (Bereich, 1 Konto) |
-| qm_jahresbewertung#2 | Qualitätsmanagement | ja — qm_freigabe | 2 | Teamleiter (Bereich, 1 Konto) |
-| projekt_wochenstatus#1 (Teil) | Projektmanager | ja — projekte | 1 | Statistiker (Bereich, 1 Konto) |
-| projekt_wochenstatus#1 (Teil) | Einsatzleitung | ja — plan | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| projekt_wochenstatus#2 | Projektmanager | ja — projekte | 1 | Statistiker (Bereich, 1 Konto) |
-| fall_dossier#1 | Projektmanager | ja — dossier | 1 | LN-Management (Vorschlag, 3 Kontoen) |
-| fall_dossier#2 | Geschäftsführung | ja — dossier | 3 | Teamleiter (Vorschlag, 1 Konto) |
-| fall_dossier#3 | Projektmanager | ja — dossier | 1 | LN-Management (Vorschlag, 3 Kontoen) |
-| aufgabe_delegieren#1 | Funktion (empfaenger) | — (porté par la fonction ce jour-là) | — | — |
-| aufgabe_delegieren#2 | Funktion (empfaenger) | — (porté par la fonction ce jour-là) | — | — |
-| aufgabe_delegieren#3 | Funktion (auftraggeber) | — (porté par la fonction ce jour-là) | — | — |
-| tagesbericht#1 | Funktion (jedes_profil) | — (porté par la fonction ce jour-là) | — | — |
-| tagesbericht#2 | Geschäftsführung | ja — koordination | 3 | Teamleiter (Vorschlag, 1 Konto) |
-| ziele_gespraech#1 | Geschäftsführung | ja — ziele | 3 | Teamleiter (Vorschlag, 1 Konto) |
-| ziele_gespraech#2 | Geschäftsführung | ja — ziele | 3 | Teamleiter (Vorschlag, 1 Konto) |
-| vertretung#1 | Funktion (empfaenger) | — (porté par la fonction ce jour-là) | — | — |
-| bewertung_stellungnahme#1 | Einsatzleitung | ja — notation | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| bewertung_stellungnahme#2 | Geschäftsführung | ja — notation | 3 | Einsatzleitung (Bereich, 2 Kontoen) |
-| bewertung_stellungnahme#3 | Einsatzleitung | ja — notation | 2 | Geschäftsführung (Leitung, 3 Kontoen) |
-| aushang#1 | Verwaltung | ja — anschlaege | 3 | Teamleiter (Bereich, 1 Konto) |
-| einstufung_funktionen#1 | Verwaltung | ja — verwaltung | 3 | Geschäftsführung (Leitung, 3 Kontoen) |
-| einstufung_funktionen#2 | Geschäftsführung | ja — verwaltung | 3 | Verwaltung (Bereich, 3 Kontoen) |
-| fahrgemeinschaft_problem#1 | Fahrgemeinschaft | ja — fahrgemeinschaft | 1 | Einsatzleitung (Bereich, 2 Kontoen) |
-| bautagebuch#1 | Teamleiter | ja — dokumentation | 1 | Einsatzleitung (Vorschlag, 2 Kontoen) |
-
-**Corrections**
-
-| Schritt | avant | après | raison |
-|---|---|---|---|
-| materialbestellung#2 | Materialwirtschaft + Verwaltung (teile) | Materialwirtschaft | La Verwaltung n'a pas le droit d'écrire « Material » (SCHREIB_BEREICHE.material). |
-| tankbeleg#3 | Verwaltung | Kraftstoff | La Freigabe Lexoffice d'un Tankbeleg exige le droit « Kraftstoff » (kraftstoff/lexofficeStatus.js:110) : la Verwaltung ne l'a pas. |
-| nichtkonformitaet#4 | QM : dokumentieren UND abschließen | QM : dokumentieren ; nouveau #5 Teamleiter : abschließen | « Nichtkonformität abschließen » est réservé à master, chefin, teamleiter (SCHREIB_BEREICHE.nichtkonformitaet_abschluss) : le QM ne peut pas clore. |
-| nachtrag#5 | aucun pas : la décision n'avait pas de responsable | Geschäftsführung : Nachtrag entscheiden | « Nachträge entscheiden » = master, chefin (SCHREIB_BEREICHE.nachtrag_entscheiden) ; entre « vorlegen » et « nachhalten », personne ne décidait. |
-| wochenplan_bestaetigung#2 | LN-Management | Einsatzleitung | Le contrôle d'arrivée (check-in) se fait en « Durchführung », que le LN-Management n'a pas le droit d'écrire. |
-| unterkunft_auszug#4 | Administrator | Unterkunft | Le dépôt de garantie est dans le domaine « Unterkunft », que le profil Unterkunft écrit : l'Administrator n'a pas à porter le pas. |
-| einstufung_funktionen#1 | Einsatzleitung : Einstufung wechseln | retiré | Le changement de classement (einsatzsteuerung) n'a aucune ligne dans la matrice des droits : le droit de l'Einsatzleitung n'est pas vérifiable, donc le pas ne lui est pas donné. |
-<!-- VERANTWORTUNG:END -->
+Le catalogue est maintenant **tiré du code** : **[CATALOGUE-CODE.md](CATALOGUE-CODE.md)**, généré par `scripts/ablaeufe-1216/code-scannen.mjs`. Chaque Schritt y est un geste qui écrit (fichier:ligne), atteint depuis un écran (fichier:ligne), et attribué à un **profil** : celui dont le droit permet le geste dans le code (`SCHREIB_BEREICHE`, `darfSchreiben`, `rechtOderStandard`), avec la ligne de ce droit. Jamais une personne, jamais un compte.

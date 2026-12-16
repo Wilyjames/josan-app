@@ -1,5 +1,7 @@
 # Proposition : catalogue des Abläufe et des signaux v2-1216 (ABL-AUDIT, 16.12.2026)
 
+> **REMPLACÉE (REPRISE, 16.12, 3e message).** Le catalogue décrit ici venait de textes et d'une liste écrite à la main (`spec.mjs`, supprimé). Le catalogue livré sous `concept:ablaeufe_v2_1216` est maintenant **tiré du code** : voir [CATALOGUE-CODE.md](CATALOGUE-CODE.md). Les signaux appartiennent à la session SIGNALE. Ce texte reste comme trace de l'audit.
+
 Constat de la Chefin : il faut plus d'Abläufe, mieux découpés, mieux partagés par profil. Toute l'app doit s'y retrouver, et rien de ce qui se fait hors de l'app. L'audit chiffré est dans [AUDIT.md](AUDIT.md).
 
 **Une seule source** : `scripts/ablaeufe-1216/spec.mjs` (Abläufe et pas) et `scripts/ablaeufe-1216/signale-spec.mjs` (signaux). Le script `scripts/ablaeufe-1216/katalog-bauen.mjs` en tire :
