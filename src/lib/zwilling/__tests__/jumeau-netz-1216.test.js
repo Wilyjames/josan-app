@@ -122,3 +122,50 @@ describe("⑬ lot 5 · la borne nr", () => {
     for (const a of NEU.ablaeufe) { expect(nrMax(a.id, AUS)).toBe(8); expect(nrMax(a.id, AN)).toBe(NR_MAX_NEU); expect(nrMax(a.id, true)).toBe(NR_MAX_NEU); }
   });
 });
+
+// ---- lot 5 · Was wäre / Regler : la borne nr passe par la porte (ancien id ⇒ même résultat AN et AUS) -------------------------
+import { rejoue } from "../reglerSimulation.js";
+import { verlaufBasis } from "../../../modules/tagesbericht/rejeuReglage.js";
+import { VERLAUF } from "../../../modules/tagesbericht/__tests__/_rejeu-global-daten.js";
+import { traegerUrteil } from "../../../modules/tagesbericht/zwillingLernenKomplett.js";
+import { schrittAenderung } from "../../../modules/tagesbericht/schrittSteuerung.js";
+import { ketteAenderung, KETTE_TEXT } from "../../../modules/tagesbericht/eskalationKette.js";
+
+const LANG = NEU.ablaeufe.find((a) => a.schritte.length > 12);
+const langModell = { id: LANG.id, schritte: LANG.schritte.map((s) => ({ nr: s.nr, funktion_id: "einsatzleitung", titel: s.titel, frist_werktage: 1 })) };
+const alleFrei = (modelle) => ({ offen: modelle.flatMap((m) => [{ art: "ablauf", element: m.id, kategorie: "frei" },
+  ...m.schritte.map((s) => ({ art: "schritt", element: `${m.id}#${s.nr}`, kategorie: "frei" }))]) });
+const FN = FIDS.map((id) => ({ id, name: id }));
+
+describe("⑭ lot 5 · Was wäre / Regler : ancien id ⇒ même résultat AN et AUS", () => {
+  it("rejoue (moteur du Regler, relais compris) : le Verlauf de banc, à l'octet", () => {
+    const o = { stichtag: VERLAUF.stichtag, takt: 15 };
+    karte(AUS); const a = rejoue(verlaufBasis(VERLAUF, null), { werte: VERLAUF.einstellungen.werte, stufen: VERLAUF.stufen }, o);
+    karte(AN_SIG); const b = rejoue(verlaufBasis(VERLAUF, null), { werte: VERLAUF.einstellungen.werte, stufen: VERLAUF.stufen }, o);
+    expect(JSON.stringify(b)).toBe(JSON.stringify(a));
+  });
+  it("traegerUrteil, Schritt steuern (ordnung), Eskalation : chaque ancien Ablauf, nr 0–10, identiques", () => {
+    const modelle = GEN.modelle.map((m) => ({ ...m, name: m.id }));
+    const einstufung = alleFrei(modelle);
+    const verlauf = { ablaeufe: modelle, einstellungen: { werte: {} } };
+    const antwort = { ketten: [], schutz: Object.fromEntries(modelle.flatMap((m) => m.schritte.map((s) => [`${m.id}#${s.nr}`, null]))) };
+    const lauf = () => modelle.flatMap((m) => Array.from({ length: 11 }, (_, nr) => [
+      traegerUrteil({ modell: m, schritt: { nr, funktion_id: m.schritte[0].funktion_id }, nach: "einsatzleitung", funktionen: FN, einstufung }),
+      schrittAenderung({ art: "ordnung", ablaufId: m.id, nr, wert: 1 }, { verlauf, modelle }),
+      ketteAenderung({ art: "eskalation", ablaufId: m.id, nr, wert: null }, verlauf, antwort),
+    ]));
+    karte(AUS); const a = JSON.stringify(lauf());
+    karte(AN); const b = JSON.stringify(lauf());
+    expect(b).toBe(a);
+  });
+  it("un Ablauf du nouveau catalogue au-delà de 8 pas : AUS refusé (comme hier), AN jugé", () => {
+    const einstufung = alleFrei([langModell]);
+    const u = () => traegerUrteil({ modell: langModell, schritt: { nr: 10, funktion_id: "einsatzleitung" }, nach: "disposition_el", funktionen: [...FN, { id: "disposition_el", name: "x" }], einstufung });
+    karte(AUS); expect(u().grund).toBe("ziel_unbekannt");
+    karte(AN); expect(u().grund).not.toBe("ziel_unbekannt");
+    const verlauf = { ablaeufe: [langModell], einstellungen: { werte: {} } };
+    const antwort = { ketten: [], schutz: { [`${LANG.id}#10`]: null } };
+    karte(AUS); expect(ketteAenderung({ art: "eskalation", ablaufId: LANG.id, nr: 10, wert: null }, verlauf, antwort).fehler).toBe(KETTE_TEXT.unbekannt);
+    karte(AN); expect(ketteAenderung({ art: "eskalation", ablaufId: LANG.id, nr: 10, wert: null }, verlauf, antwort).fehler).not.toBe(KETTE_TEXT.unbekannt);
+  });
+});

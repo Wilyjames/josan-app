@@ -21,7 +21,7 @@
 //  PUR : ni React, ni I/O, ni horloge. Des ids, des titres d'étapes, des nombres ; aucun nom de personne, aucune donnée de paie.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { katalogSchritte } from "../../lib/zwilling/katalog.js";
+import { katalogSchritte } from "../../lib/zwilling/katalog.js"; import { nrMax } from "../../lib/zwilling/katalogTor.js";   // ADAPT-JUMEAU-2 lot 5
 import { FRIST_WERKTAGE_MAX } from "./ablauf.js";
 import { lernenAn, lernenDarf, schrittSchutz, fristVorschlaege, eskalationVorschlaege, messungLesbar, LERN_MIN_FAELLE, LERN_MAX, LERN_MAX_MESSUNG, ESKALATION_SCHUTZ } from "./zwillingLernen.js";
 import { entwurfNeu } from "./zwillingEntwurf.js";
@@ -213,7 +213,7 @@ export function traegerUrteil({ modell, schritt, nach, funktionen = [], einstufu
   const idx = einstufung && einstufung.frei instanceof Set ? einstufung : einstufungIndex(einstufung);
   if (!idx) return { ok: false, grund: "einstufung_nicht_gelesen" };
   const von = txt(schritt && schritt.funktion_id); const ziel = txt(nach); const nr = Number(schritt && schritt.nr);
-  if (!istObj(modell) || !Number.isInteger(nr) || nr < 1 || nr > 8) return { ok: false, grund: "ziel_unbekannt" };
+  if (!istObj(modell) || !Number.isInteger(nr) || nr < 1 || nr > nrMax(modell.id)) return { ok: false, grund: "ziel_unbekannt" };
   if (!ziel || ziel === von) return { ok: false, grund: "gleich" };
   if (!fnAktiv(funktionen, ziel) || !/^[a-z0-9_]{1,120}$/.test(ziel)) return { ok: false, grund: "ziel_unbekannt" };
   if (ablaufPaie(modell, funktionen)) return { ok: false, grund: "paie" };

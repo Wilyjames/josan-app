@@ -98,6 +98,7 @@
 //  PUR : ni React, ni I/O, ni horloge (le `stichtag` est passé ; les jours de Berlin par Intl). Ids, dates, nombres.
 // ============================================================
 
+import { nrMax, jumeauAn } from "./katalogTor.js";   // ADAPT-JUMEAU-2 lot 5
 export const AKTIONEN = Object.freeze(["starten", "schliessen", "weitergeben", "erinnern"]);
 export const PALIER_NAMEN = Object.freeze(["erinnerung", "vertretung", "leitung", "gf"]);
 export const SCHUTZ_FOLGE = Object.freeze(["extra", "paie", "plan", "person", "signatur", "kunde", "geld", "irreversibel", "neu"]);   // M9 (02.12) netz-echt-anwenden F2 : « neu » (non classé, 20261202000480 sous la clé AN) en DERNIER — un sujet classé paie ou garde-fou l'emporte, comme netz_schutz_klasse_von (hier : sans « neu », indexOf −1 le faisait passer avant la paie)
@@ -458,6 +459,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const ein = einstellungVon(verlauf, einstellungRoh);
   const w = ein.werte;
   const hist = historie(verlauf);
+  const jumeau = jumeauAn();   // ADAPT-JUMEAU-2 lot 5 : la borne du relais (ancien id : 8, comme hier ; nouveau catalogue clé AN : NR_MAX_NEU)
   const kal = kalender(verlauf && verlauf.feiertage);
   const von = String((verlauf && verlauf.von) || tagPlus(stichtag, -28));
   const startMs = berlinMitternacht(von);
@@ -573,7 +575,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       if (!st || !st.offen) return;
       st.offen = false; st.geschlossenAm = T; st.geschlossenVon = "motor";
       const folge = schritt(st.ablauf, st.nr + 1);
-      if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < 8 && folge) {   // M9 (01.12) gleichlauf motor-3 B : « or r.herkunft = 'motor' » comme 001600 ⓒ (hier : née après le départ seulement)
+      if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < nrMax(st.ablauf, jumeau) && folge) {   // M9 (01.12) gleichlauf motor-3 B : « or r.herkunft = 'motor' » comme 001600 ⓒ (hier : née après le départ seulement)
         const r = anlegen(`weitergeben:${st.id}`, "weitergeben", { ablauf: st.ablauf, nr: st.nr + 1, anlass: st.anlass, signal: st.signal,
           vorgangKey: null, vorschlagId: st.vorschlagId, von: st.key }, T);
         if (r) a.relais = true;
@@ -603,7 +605,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       if (!st || !st.offen) erg = "hinfaellig";
       else {
         st.offen = false; st.geschlossenAm = T; st.geschlossenVon = "motor";
-        if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < 8) {   // M9 (01.12) gleichlauf motor-3 B : « or v.herkunft = 'motor' » comme 001600 ausfuehren (hier : née après le départ seulement)
+        if (["erledigt", "fakt_da"].includes(a.grund) && ((!st.vorStart && st.eroeffnet >= startMs) || st.herkunft === "motor") && st.nr < nrMax(st.ablauf, jumeau)) {   // M9 (01.12) gleichlauf motor-3 B : « or v.herkunft = 'motor' » comme 001600 ausfuehren (hier : née après le départ seulement)
           const r = anlegen(`weitergeben:${st.id}`, "weitergeben", { ablauf: st.ablauf, nr: st.nr + 1, anlass: st.anlass, signal: st.signal,
             vorgangKey: null, vorschlagId: st.vorschlagId, von: st.key }, T);
           if (r && wer !== "motor") r.vonMensch = true;   // M9 (01.12) netz-steuerung-4 (8a) : né d'un « ja » humain, hors passage — aucun passage du moteur ne le compte dans vorgeschlagen (hier : compté)
