@@ -313,7 +313,7 @@ ${glas(x2, y2, a2, h2, 31)}${[46, 84, 116].map((k) => `<path d="M${x + 6} ${y + 
     const n = o.n, p = n < 4 ? 1.3 : n > 4 ? 0.62 : 0.95, q = n < 4 ? 0.62 : n > 4 ? 1.3 : 0.95, ak = appK(), k = ak || (PL.kette ? PL.kette() : null), g = ak ? { ...A.glied(n), ...ak.glieder[n - 1] } : A.glied(n), eng = (k ? k.engpass : A.kette().engpass) === n;
     const f = n === 6 ? "#7D8590" : !g.gemessen ? GRAU : eng ? ROT : g.verlust > 0 ? GELB : MINT; o.zf = f; o.eng = eng; const matt = n === 6 || !g.gemessen, x = o.x, y = o.y, pp = p + 0.14, qq = q + 0.14, hd = 15.5;
     const D = [[x - (pp + qq) * a, y + (qq - pp) * b - hd], [x + (qq - pp) * a, y - (pp + qq) * b - hd], [x + (pp + qq) * a, y + (pp - qq) * b - hd], [x + (pp - qq) * a, y + (pp + qq) * b - hd]].map((c) => c.map(f1));
-    return `${eng ? `<ellipse class="puls" cx="${x}" cy="${y}" rx="58" ry="29" fill="none" stroke="${ROT}" stroke-width="2.6"/>` : ""}<ellipse cx="${x}" cy="${y}" rx="64" ry="32" fill="none" stroke="${f}" stroke-opacity=".22" stroke-width="1.5"/><ellipse cx="${x + 4}" cy="${y + 4}" rx="50" ry="25" fill="#02080D" fill-opacity=".45"/>${quader(x, y, p, q, 12, { saat: n, an: 0.75, l: "#22404F", r: "#152C3A", t: "#1A3443" })}<path d="M${D[0]}L${D[3]}L${D[2]}v2.4L${D[3][0]} ${D[3][1] + 2.4}L${D[0][0]} ${D[0][1] + 2.4}z" fill="#0A1B27" fill-opacity=".75"/><path d="M${D[0]}L${D[1]}L${D[2]}L${D[3]}z" fill="${f}" fill-opacity="${matt ? 0.45 : 0.94}"${matt ? "" : ' filter="url(#k-glut)"'}/>`;
+    return `${eng ? `<ellipse class="puls${ak ? " echt" : ""}" cx="${x}" cy="${y}" rx="58" ry="29" fill="none" stroke="${ROT}" stroke-width="2.6"/>` : ""}<ellipse cx="${x}" cy="${y}" rx="64" ry="32" fill="none" stroke="${f}" stroke-opacity=".22" stroke-width="1.5"/><ellipse cx="${x + 4}" cy="${y + 4}" rx="50" ry="25" fill="#02080D" fill-opacity=".45"/>${quader(x, y, p, q, 12, { saat: n, an: 0.75, l: "#22404F", r: "#152C3A", t: "#1A3443" })}<path d="M${D[0]}L${D[3]}L${D[2]}v2.4L${D[3][0]} ${D[3][1] + 2.4}L${D[0][0]} ${D[0][1] + 2.4}z" fill="#0A1B27" fill-opacity=".75"/><path d="M${D[0]}L${D[1]}L${D[2]}L${D[3]}z" fill="${f}" fill-opacity="${matt ? 0.45 : 0.94}"${matt ? "" : ' filter="url(#k-glut)"'}/>`;
   }
   function kanalStr(o) {
     const x = o.x, y = o.y, h = o.hh; let s = `${ringe(o)}${block(x, y, 15, 12, { saat: 3, an: 0.85, t: "#2F5870" })}<path d="M${x - 8} ${y - 12}L${x} ${y - h}L${x + 8} ${y - 12}" fill="none" stroke="#BFD8E6" stroke-width="1.6" stroke-linejoin="round"/>`;
@@ -546,7 +546,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     if (!gZuege) return; gZuege.textContent = ""; const je = {};
     (liste || []).forEach((d) => { const o = ORT[ortVon(d.ort) || "netz"]; if (!o) return; const n = (je[o.id] = (je[o.id] || 0) + 1) - 1, x = f1(o.x + o.aa + 20 + n * 30), y = f1(o.y + 8 + n * 15), f = d.zustand === "eng" || /blockiert/.test(d.text || "") ? ROT : d.zustand === "zb" || /versp/.test(d.text || "") ? GELB : MINT;
       const g = el("g", { class: "o zug-o", tabindex: 0, role: "button", "aria-label": `Dossier: ${d.name} · ${d.text || ""}` }, gZuege); g.dataset.o = d.id; el("title", {}, g).textContent = `${d.name} · ${d.text || ""}`;
-      g.innerHTML = `<ellipse cx="${x + 2}" cy="${y + 3}" rx="17" ry="8" fill="#02080D" fill-opacity=".5"/>${quader(x, y, 0.5, 0.2, 7.5, { saat: n + 3, an: 1, l: "#DCE7EE", r: "#9FB6C6", t: f, licht: "#0A1B27", licht2: "#0A1B27" })}<rect class="treffer" x="${x - 20}" y="${y - 18}" width="40" height="32"/>`; });
+      g.innerHTML = `<ellipse cx="${x + 2}" cy="${y + 3}" rx="17" ry="8" fill="#02080D" fill-opacity=".5"/>${PL.appLeben && PL.appLeben() ? `<ellipse class="zug-puls" cx="${x}" cy="${y - 4}" rx="20" ry="10" fill="none" stroke="${f}" stroke-width="2"/>` : ""}${quader(x, y, 0.5, 0.2, 7.5, { saat: n + 3, an: 1, l: "#DCE7EE", r: "#9FB6C6", t: f, licht: "#0A1B27", licht2: "#0A1B27" })}<rect class="treffer" x="${x - 20}" y="${y - 18}" width="40" height="32"/>`; });
   }
 
   // ---------- les signes en mouvement (la grammaire) ----------
@@ -573,7 +573,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   function kreisBauen() {   // la lumière qui fait le tour du Regelkreis : la gare où ça coince → Sinne → autour de l'anneau → Stimme → le profil qui tient la gare → la gare
     const ak = appK(), eng = (ak ? ak.engpass || 1 : (PL.kette ? PL.kette().engpass : A.kette().engpass) || 3), e = ORT[`g${eng}`], si = ORT["org.sinne"], st = ORT["org.stimme"], h = A.glied(eng) ? A.glied(eng).profil : null, hp = h && ORT[`prof.${h}`] ? `prof.${h}` : "prof.einsatzleiter", w = gleisWeg("org.stimme", hp), p = ORT[hp];
     const d = `${bogen({ x: e.x, y: e.y - 16 }, { x: si.x, y: si.y - si.hh }, 150)} L${si.x} ${si.y} A${RING.rx} ${RING.ry} 0 1 1 ${st.x} ${st.y} ${w ? w.replace(/^M[^L]*L/, "L") : ""} ${bogen({ x: p.x, y: p.y - p.hh }, { x: e.x, y: e.y - 16 }, 40).replace(/^M/, "L")}`;
-    gKreis.textContent = ""; kreisP = el("path", { d, fill: "none", stroke: "none" }, gKreis); kreisL = kreisP.getTotalLength(); kreisG = el("g", { class: "kreis-licht" }, gKreis); el("circle", { r: 17, class: "fx-hof" }, kreisG); el("circle", { r: 5.5, class: "kreis-p" }, kreisG);
+    gKreis.textContent = ""; kreisP = el("path", { d, fill: "none", stroke: "none" }, gKreis); kreisL = kreisP.getTotalLength(); kreisG = el("g", { class: "kreis-licht" }, gKreis); el("circle", { r: 17, class: "fx-hof" }, kreisG); el("circle", { r: 5.5, class: "kreis-p" }, kreisG); if (appK()) kreisG.style.display = "none";   // FIDÉLITÉ 16.12 : la lumière qui tourne n'est pas un fait lu
   }
   // KORREKTUR 16.12 (audit 3 D1) : l'horloge ne tourne que s'il y a quelque chose à bouger. Elle s'arrête d'elle-même quand
   // la ville est quittée (hôte détaché ou caché), quand l'onglet est caché, et quand plus rien ne bouge : une caméra posée,
@@ -583,17 +583,16 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   // HOTFIX 16.12 (Chefin) : dans l'app, la ville VIT tant qu'elle est à l'écran (onglet visible, ville affichée, sans
   // prefers-reduced-motion) : décor continu à 20 images/s, les dossiers lus roulent, l'autopilot allumé se voit agir.
   // Elle s'arrête toujours quand l'onglet est caché, quand on quitte la ville, et avec prefers-reduced-motion (état fixe lisible).
-  const stillNach = () => (PL.appLeben && PL.appLeben() ? Infinity : STILL_NACH);
-  let lebenT = 0, lebenI = 0, handT = 0;
+  const stillNach = () => (PL.appLeben && PL.appLeben() ? 0 : STILL_NACH);   // FIDÉLITÉ 16.12 : dans l'app, aucun décor en boucle
   const ZUSTAND_FARBE = () => ({ ok: MINT, zb: GELB, eng: ROT });
-  function lebenTakt(dt) {
-    const L = PL.appLeben ? PL.appLeben() : null; if (!L) return;
-    lebenT += dt; handT += dt;
-    if (L.zuege.length && lebenT >= Math.max(1.1, 3.2 / Math.min(4, L.zuege.length))) { lebenT = 0; const d = L.zuege[lebenI++ % L.zuege.length], f = ZUSTAND_FARBE()[d.zustand] || MINT, von = `prof.${d.von}`, nach = d.nach ? `prof.${d.nach}` : "netz";
-      const weg = gleisWeg(von, nach); const p = wo(von), q = wo(nach);
-      if (p && q && (weg || p !== q)) lauf(weg || bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }, 60), (g) => { el("circle", { r: 16, class: "fx-hof" }, g); el("circle", { r: 7.5, fill: f, stroke: "#06141D", "stroke-width": 2 }, g); }, { cls: "sp-gleis", dauer: 2.6 }); }
-    if (L.autopilot === true && handT >= 7) { handT = 0; const p = wo("org.haende"); if (p) { const hx = p.x + p.w / 2 - 2, hy = p.y - p.h / 2 + 4, g = el("g", { class: "fx-hand", transform: `translate(${hx} ${hy})` }, gFx); el("circle", { r: 19 }, g); bild(g, "hand", 0, 0, 24); let t = 0;
-      fxDazu((dt) => { t += dt; g.style.opacity = t < 0.4 ? t / 0.4 : t > 2.6 ? Math.max(0, (3.2 - t) / 0.6) : 1; g.setAttribute("transform", `translate(${hx} ${hy - Math.sin(Math.min(1, t / 1.6) * Math.PI) * 8})`); if (t > 3.2) { g.remove(); return false; } return true; }); } }   // l'autopilot allumé (lu) : la main dorée agit
+  // FIDÉLITÉ 16.12 : un fait observé (p1b-app.js PL.appFakten) → une pastille glisse UNE fois du profil d'avant au profil qui a
+  // le pas, et l'heure reste affichée quelques secondes. Rien d'autre ne bouge.
+  function fakt(f) {
+    const nach = f.nach ? `prof.${f.nach}` : "org.gedaechtnis", von = f.von ? `prof.${f.von}` : "org.haende", p = wo(von), q = wo(nach); if (!q) return;
+    const farbe = ZUSTAND_FARBE()[(f.z && f.z.zustand) || "ok"] || MINT, weg = p && p !== q ? gleisWeg(von, nach) || bogen({ x: p.x, y: p.y - p.h / 2 }, { x: q.x, y: q.y - q.h / 2 }, 60) : null;
+    if (weg) lauf(weg, (g) => { el("circle", { r: 16, class: "fx-hof" }, g); el("circle", { r: 7.5, fill: farbe, stroke: "#06141D", "stroke-width": 2 }, g); }, { cls: "sp-gleis", dauer: 2.4 });
+    const s = String(f.text || ""), w = breite(s, 13) + 20, g = el("g", { class: "fx-frist fakt" }, gFx); el("rect", { x: q.x + q.w / 2 - 6, y: q.y - q.h / 2 - 30, width: w, height: 22, rx: 11 }, g); tx(g, q.x + q.w / 2 + 4, q.y - q.h / 2 - 14.5, s, "t-zst", 13);
+    setTimeout(() => { g.style.transition = "opacity .8s"; g.style.opacity = 0; setTimeout(() => g.remove(), 900); }, 9000);   // l'heure reste lisible 9 s, sans image calculée
   }
   let laeuft = false, wach = 0, dekorDt = 0;
   function wecken() { wach = 0; if (laeuft || !host) return; laeuft = true; letzt = 0; requestAnimationFrame(takt); }
@@ -607,7 +606,6 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     FX = FX.filter((f) => { try { return f(dt) !== false; } catch (er) { return false; } });
     ruf("takt", dt);
     const dekor = !PL.ruhig() && !pausiert && wach < stillNach(); still(!dekor);
-    if (dekor) lebenTakt(dt);
     if (dekor) { wach += dt; zeit += dt; dekorDt += dt; }
     if (dekor && dekorDt >= 0.05) { const dt = dekorDt; dekorDt = 0;   // le décor : 20 images par seconde suffisent (moitié moins de peinture)
       for (const l of LICHTER) { const p = SEGP[l.seg]; if (!p) continue; const L = p.__L || (p.__L = p.getTotalLength()); l.t += dt * l.v * (l.wartet ? 0.5 : 1); let q = l.t % 1; if (l.wartet) q = Math.min(q, 0.74 + (LICHTER.indexOf(l) % 5) * 0.035); const c = p.getPointAtLength(L * q); l.c.setAttribute("cx", c.x.toFixed(1)); l.c.setAttribute("cy", c.y.toFixed(1)); }
@@ -631,7 +629,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
   PL.karte = { W, H, BAND, POS, ORT, BILD, FARBE, bauen, malen, neuZeichnen, an, pos, wo, ortVon, fliegen, ganz, istGanz, anfang, rahmen, zeigen, zoom: (f) => fliegen({ k: cam.k * f }, 220), kamera: () => cam, zuSchirm, zuWelt,
     einsatz: (e) => { const f0 = frei(), x0 = einsatz.l + f0.w / 2, y0 = einsatz.o + f0.h / 2; einsatz = Object.assign({ l: 0, r: 0, o: 0, u: 0 }, e); const fn = frei(), x1 = einsatz.l + fn.w / 2, y1 = einsatz.o + fn.h / 2; if (x0 === x1 && y0 === y1) return;
       const dx = (x1 - x0) / cam.k, dy = (y1 - y0) / cam.k; cam = { x: cam.x + dx, y: cam.y + dy, k: cam.k }; if (ziel) { ziel.von = { x: ziel.von.x + dx, y: ziel.von.y + dy, k: ziel.von.k }; ziel.nach = grenzen(ziel.nach); } setzen(); },
-    fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, wecken: () => wecken(), gewaehlt: () => gewaehlt,
+    fokus, waehlen, zustand, marke, karteProbe, probeZeilen, bezuege, zuege, fakt, wecken: () => wecken(), gewaehlt: () => gewaehlt,
     fxLeeren, fxSignal, fxKarte, fxHand, fxBlitz, fxZug, fxAlarm, fxFrist, gleisWeg, lauf, zugBau, ebeneFx: () => gFx, pause: (p) => { pausiert = !!p; wecken(); }, wecken,
     haus: (id) => HAUS.get(id) || null, hausName, zeileVon, viertel: (ort) => VIERTEL.get(ort) || { n: 0, fehlt: 0 }, haeuser: () => ZELLEN, frei: () => FREI, freiJe: () => FREI_Z,
     hausZeile: (n) => ZHAUS.get(n) || null,

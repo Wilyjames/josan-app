@@ -7,7 +7,7 @@
 import { neuMalen } from "./neuMalen.js";
 export { quellenLesen } from "./quellen.js";
 import { werteAus } from "./werte.js";
-import { quellenLesen, rechteAus, schritteAus } from "./quellen.js";
+import { quellenLesen, rechteAus, schritteAus, LESER } from "./quellen.js";
 import { alleLesen, ficheLeser } from "./leser.js";
 import { projekteDerWoche } from "./quellenLeser.js";
 import { einstellenBauen, eingabeAus } from "./gestenBruecke.js";
@@ -45,6 +45,18 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   let lesenFiche = null; try { ({ lesenFiche } = await import("../lesen/fiche.js")); } catch { lesenFiche = null; }
   app.fiche = ficheLeser(lesenFiche, q, { profil, heute });
   app.rechte = rechte;
+  // FIDÉLITÉ 16.12 : la relecture des dossiers en cours (la même lecture, ablaufRepository.liste) toutes les 60 s, seulement
+  // quand la ville est à l'écran et l'onglet visible ; elle s'arrête d'elle-même quand la ville n'existe plus. Aucun canal neuf.
+  app._q = q; app._profil = profil; app._heute = heute;
+  if (!app._relesen && typeof window !== "undefined") {
+    const tick = async () => {
+      if (!document.querySelector(".ps1215")) { app._relesen = null; return; }
+      app._relesen = setTimeout(tick, 60000);
+      if (document.hidden || !document.querySelector(".ps1215 .pl-svg")) return;
+      try { const d = await LESER.dossiers({ profil: app._profil, heute: app._heute }); if (d && !d.fehler) { app._q = { ...app._q, dossiers: d }; app.lesen = alleLesen(app._q, { profil: app._profil, heute: app._heute }); neuMalen(); } } catch { /* lecture tombée : rien ne bouge */ }
+    };
+    app._relesen = setTimeout(tick, 60000);
+  }
   const nachher = () => appDatenLaden(app, profil, laden).then(neuMalen);
   app.einstellen = einstellenBauen({ profil, quellen: q, rechte, nachher });
   // O5 : la ville pose un conteneur dans l'onglet « Einstellen » d'une fiche ; l'hôte y monte <Einstellen/> (un seul à la fois)
