@@ -310,6 +310,21 @@
      "Pastilles « Wer plant gerade » (W2) : à partir de praesenzLesen(tag) déjà mesuré (moi exclu), filtre par Kasten, montre jusqu'à max pastilles nom + heure (« bearbeitet diesen Kasten » / « plant gerade <Kasten> » sans filtre, fix S125-4) et « +N ». null = rien affiché. Aucune écriture (le battement de présence est écrit ailleurs), aucun profil, aucun signal ; pas de défaut vu."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx": {
+   "lignes": 224,
+   "tranches": [
+    [
+     1,
+     117,
+     "En-tête de PlanKonflikte (W2 : conflits que la fusion à trois voies planMerge ne tranche pas ; « jamais un choix muet », l'enregistré reste en place) ; n'écrit rien, rend onWahl(pfad, wahl, grund) à la porte planKonfliktWahlSetzen. Charge planungLesbar.css ; définit TAGE, FELD_LABEL (Uhrzeit, Kunde, Auftragsnummer, Gemeldet als, Abgerechnet als…), ART_LABEL, kastenName, wertText (« nicht gesetzt », « (leer) », « N Einträge »), urheber (n'attribue plus la valeur à une présence, fix S125-3), uhr. Aucune écriture dans cette tranche."
+    ],
+    [
+     118,
+     224,
+     "Composant : waehlen() avec garde laeuft (un seul choix à la fois) → onWahl l.126 (citée D1 l.118/126), erreur « Die Antwort konnte nicht gespeichert werden ». Rendu : pastille « Zu entscheiden »/« Alles zusammengeführt », explication, état vide « Kein offener Konflikt », par conflit le lieu (Kasten, jour, ligne, position), « Deine Eingabe » + « Meine behalten » et « Eingabe aus einer anderen Sitzung » + « Die andere behalten », « Gespeichert ist derzeit », bouton « Schließen » bloqué tant qu'il reste un conflit. Garde : sans onWahl les boutons sont désactivés (« Diese Ansicht darf den Plan nicht schreiben. ») ; aucun profil lu ici. Pas de défaut vu."
+    ]
+   ]
   }
  },
  "manques": [

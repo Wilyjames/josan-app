@@ -133,6 +133,16 @@
      2551,
      2630,
      "Fin de lohnAbrechnungUngesehen (zeitbefundAus sur les semaines décomptées → entscheidungsQuelleAbrechnung) et lohnIstAbweichung (l.2564, semaines portant une Ist confirmée « ok », istAbweichungFuerLohn avec tolérance stammdaten.istToleranz, défaut 15) — lecture pure. Garde n°131 et addWeek (l.2598) : lundi normalisé, refus « ungueltig » ou « jahr » hors 2000-2099, sous plan:woche_jahr_garde=ein question frage « Woche mehr als 12 Monate entfernt » (bouton « Ja, Woche anlegen ») puis rappel récursif ; nouvelle semaine ajoutée dans setData et persistAll(nd,{tags:[tag],stammdaten:!d?.stammdaten}) (l.2614, plan:index vereinigen + plan:week:<tag> + app:stammdaten si vide), toast d'échec, rend ok/existiert — cité D1 app.wocheAnlegen. leerStarten (l.2622) : semaine courante + stammdatenLesen puis persistAll(nd) COMPLET (writeIndex sans vereinigen) et toast « Woche angelegt — die Planung kann direkt in der App beginnen. » — cité D1. Écritures lancées dans le updater de setData (addWeek). Risque : leerStarten réécrit plan:index entier avec une seule semaine ; si l'index n'a pas pu être lu au boot (l.1502, « Keine Verbindung zum Server »), le bouton « Direkt in der App starten » (l.3090) peut écraser l'index existant."
+    ],
+    [
+     2631,
+     2710,
+     "Commentaires Q54/Q55/A13 et décision des 245 sur la copie de semaine. copyWeek (l.2666) dans un updater setData : semaine cible +7 j, refus d'année hors 2000-2099 (toast « Nur Jahre von 2000 bis 2099… »), refus si la cible existe (« Zielwoche existiert bereits »), identifiants de lignes (zeilenIdsVergeben, reihenfolgeFuerKopie), copie profonde des blocs en vidant rechnr, status, kritisch, ln, lo, re, shareId ; chaque nom reporté passe la porte tuerFuerNamen (kopieDurchDieTuer, darfEingeplantWerden du PlanEdit) au jour cible, les refus sont collectés avec sperrText ; nouveaux sid par wocheMitNeuenSids ; refus kontingentWocheSperre. Écriture et journal suivent l.2713-2718 (cités D1). Profil : Einsatzleitung (droit plan, DISPO_PLAN_SCHREIBT l.922) — aucune garde locale dans copyWeek, la porte planung juge."
+    ],
+    [
+     2711,
+     2770,
+     "Fin de copyWeek : garde kopierRef (une seule écriture par cible, libérée après écriture sous app:fix_tranche1_1208), persistAll(nd,{tags:[src?,cible]}) (l.2713, plan:index vereinigen + plan:week), toast d'échec, logEreignis plan/woche_kopiert avec la liste des abgewiesen (l.2715), setWi, toast « Woche kopiert → <tag> » (+ refus en warn) — cités D1. Écriture et logEreignis lancés à l'intérieur du updater de setData (même défaut que addWeek ; garde kopierRef seulement contre le rejeu synchrone). loadFile (l.2722) : FileReader, import dynamique lib/excel.js, reconnaissance du classeur de Dispo (dispoErkennen) avant tout, fenêtre = semaine sélectionnée, setDispoVorschau laedt puis dispoLesen (pure) → aperçu ou fehler. Aucune écriture tant que l'aperçu n'est pas confirmé."
     ]
    ]
   }
