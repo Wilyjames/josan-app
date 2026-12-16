@@ -30,7 +30,9 @@ const oeffnen = async ({ an = false, p = "einsatzleiter", breite = 1440, dark = 
   await page.waitForSelector('[data-anker="mein-zwilling"]', { timeout: 90000 });
   return { page, fehler };
 };
-const planspiel = async (page) => { await page.click('[data-geste="planspiel-reiter-planspiel"]'); await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }); await page.waitForTimeout(600); };
+const planspiel = async (page) => { await page.click('[data-geste="planspiel-reiter-planspiel"]'); await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 });
+  // les lectures arrivent après la ville (spaet.js, chargé à part) : on attend qu'elles soient posées
+  await page.waitForFunction(() => !!(window.PL_APP && window.PL_APP.einstellen), null, { timeout: 90000 }); await page.waitForTimeout(600); };
 
 describe("Planspiel 1215 · Chromium", () => {
   it("① AUS : Mein Zwilling d'hier, rien d'autre", async () => {

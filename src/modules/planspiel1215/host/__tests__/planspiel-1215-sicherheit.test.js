@@ -16,7 +16,8 @@ import { fileURLToPath } from "node:url";
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(HIER, "../../../../..");
 const SEITE = "/src/modules/planspiel1215/host/__tests__/browser/planspiel.html";
-const VERBOTEN = JSON.parse(fs.readFileSync(path.join(HIER, "fixtures/verboten-1215.json"), "utf8")).eintraege;
+// une entrée « aufgehoben » (avec sa raison) ne compte plus : décision écrite de REPRISE
+const VERBOTEN = JSON.parse(fs.readFileSync(path.join(HIER, "fixtures/verboten-1215.json"), "utf8")).eintraege.filter((e) => !e.aufgehoben);
 const IMMER = [{ id: "uebungswelt", muster: "Übungswelt" }, { id: "erfunden", muster: "\\(erfunden\\)" }, { id: "baustelle-erfunden", muster: "Baustelle [ABC] \\(erfunden\\)" }];
 let server, browser, basis;
 beforeAll(async () => {

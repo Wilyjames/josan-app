@@ -70,7 +70,9 @@ const AUS = { ...KNOPF, color: "var(--tx-muted)", fontWeight: 500 };
 //  · l'or en TEXTE sur fond clair : --akzent-tx (l'or des fonds, --akzent, ne fait que 2,4 : 1 sur blanc) ;
 //  · « Der Weg der Stunde » sur la nuit : 4,1 → 4,9 : 1 ;
 //  · 390 : le titre entier, la carte d'accueil sur deux boutons côte à côte, les onglets de la fiche visibles, la fiche plus haute.
+//  · la couche « téléphone premium » (html[data-tel-premium]) ne touche pas le Planspiel : sa marge de défilement sur [id] est remise à 0.
 export const FINITION_CSS = `.ps1215-platz{display:block;min-width:0}
+.ps1215-tor .ps1215 [id]{scroll-margin-top:0}
 .ps1215-tor .ps1215 .pl-in-app .pl-dran h4 em,.ps1215-tor .ps1215 .pl-in-app .pl-pille.wartet{color:var(--akzent-tx)}
 .ps1215-tor .ps1215 .pl-svg .t-boden{fill-opacity:.62}
 @media (max-width:30rem){.ps1215-tor .ps1215 .pl-in-app .pl-titel b{font-size:var(--fs-2xl)}

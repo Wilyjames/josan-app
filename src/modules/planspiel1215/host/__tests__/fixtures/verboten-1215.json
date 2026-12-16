@@ -475,7 +475,8 @@
    "profil": "projektmanager",
    "fundstelle": [
     "stadt.json"
-   ]
+   ],
+   "aufgehoben": "O11 (REPRISE, 16.12.) : la phrase de l'app (profilRegelkreis.js) passe par le vocabulaire du Planspiel et se lit « Ziel, Ist, Nachtrag » dans le Planspiel seulement — voulu ; l'app hors Planspiel garde « Soll »."
   },
   {
    "id": "sakra-vor-ort",
