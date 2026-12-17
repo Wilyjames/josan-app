@@ -41,6 +41,7 @@ const LADER = Object.freeze({
   verw: domaeneLaden("verw"),
   plan: domaeneLaden("plan"),   // V6.plan
   terrain: domaeneLaden("terrain"),   // V6.terrain
+  res: domaeneLaden("res"),   // V6.res
 });
 const geladen = new Set();
 /** Charge les fichiers des domaines allumés (une fois chacun). → la liste des domaines chargés. */

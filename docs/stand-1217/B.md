@@ -569,3 +569,17 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Choix noté** : la dissection propose de remplacer l'interrupteur `dokument:nachfuehren_auf_kommando` de `checklisteNachfuehren` par le niveau terrain, côté serveur. C'est une décision et une migration ; je laisse l'interrupteur tel quel (geste à 1 avec cette raison).
 - **Bilan terrain** : 45 Abläufe, 78 gestes, clé AUS.
 - **Bancs** : `wirkung-terrain.test.js` 2 : avec la clé AUS, terrain n'est pas chargé même avec verw et plan AN ; une fois chargé, il ajoute exactement 78 gestes (aucun id commun avec un autre domaine) ; couverture exacte contre VERNETZUNG-ZUORDNUNG et KATALOG. `src/lib/vernetzung` : 186/186 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 95,7 kB), `dist/` factice.
+
+## LOT 26 · V6.res.1–3 — domaine res complet : Fahrgemeinschaft, Fuhrpark, Kraftstoff, Material, Unterkunft (65 Abläufe)
+
+- **Nouveau domaine** : `src/lib/vernetzung/wirkung/res.js`, sous `vernetzung:wirkung_res_1217`, déclaré dans `wirkung/index.js` et `lauf.js` (même morceau `wirkung`).
+- **164 pas, 162 gestes** (deux pas reviennent dans leur Ablauf), **tous à 1 avec leur raison ; aucun déclencheur, aucun exécuteur.**
+  - argent (Lexoffice, Rückzahlung, Aufrechnung, Kaution, Miete, Kfz-Kosten, Versicherung, Zahlungen de l'Unterkunft) ;
+  - Lohnabzug (Fuhrpark et Kraftstoff), ainsi que la relance du Tankbeleg manquant, qui mène par étapes à la coupure sur salaire : paie, rien n'est écrit ;
+  - règles et paramètres, décisions (prüfen, freigeben, annehmen, entscheiden, zuordnen), motifs (löschen, stornieren, beenden), faits physiques (Schaden, Panne, Verlust, Defekt) : humains ;
+  - gestes du Mitarbeiter ; automatismes déjà en place (Wächter, Analyse, Mahnungen, cascades de l'Austritt, lectures, Demo) : rien de plus.
+- **`wirkung/zeilen.js` complété** :
+  - les Abläufe de module (`fuhrpark.ablauf.flotte`) n'ont pas de préfixe « Dn. » ; le paramètre `standard` (« D1. » par défaut, « » pour res) le règle ;
+  - deux pas de modules différents mais de même nom dans un Ablauf (`unterkunft.unterkunftZuordnen` et `befehle.unterkunftZuordnen`) : le second garde son module dans l'id. Les ids de terrain sont inchangés (banc).
+- **Choix** : les libellés allemands viennent du nom du pas, avec les umlauts rétablis ; une centaine ont été reformulés à la main pour dire leur objet (« Fahrt anlegen », « Zahlung klären »…).
+- **Bancs** : `wirkung-res.test.js` 2 : avec la clé AUS, res n'est pas chargé même avec les trois autres domaines AN ; une fois chargé, +162 gestes exactement ; couverture exacte. `wirkung-terrain` reste vert. `src/lib/vernetzung` : 188/188 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 111,9 kB), `dist/` factice.
