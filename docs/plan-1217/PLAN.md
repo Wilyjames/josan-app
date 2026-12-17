@@ -109,3 +109,8 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 | B2 | 845810acf7 | D-LOHN fini ; vorschuss et monatsabschluss_lohn NE SONT PAS périmés |
 | B3 | af80c068cc | KATALOG.json : 700 Abläufe, 763 trous, 14 anciens périmés (liste d'effacement) |
 | B4 | 817e659728 | VERNETZUNG.md : 53 lots, clés AUS …_1217 ; 3 décisions paie → Chefin |
+| INCIDENT 02:40 | — | « Der Regler konnte nicht gelesen werden » : clé zwilling:freigabe_vorab_1216 remise AUS en prod (freigabe1216.js prend maId pour une session MA ; App.jsx:1350 pose maId sur les comptes de bureau). Correction confiée à C (lot C2b) |
+| K5 PROD | front 94828dd43d (index-AcqVjDpk, version 6b2074c7) | A2 + A3 + A4 + C1 + C2 ; bancs touchés 32/32 UTC+Berlin, sécurité 8/8 ; clés planspiel:soll_gesten_1217 et planspiel:autopilot_netz_1217 AN (staging + prod) |
+| C1 | 546fbaa6cd | 4 migrations 20261214120800–121100 remises dans le dépôt (déjà en prod) |
+| C2 | ef08af7b43 | TEL-PREMIUM T1/T2 rejoués |
+| B6 (V2) | 15c149b2ec | lecteurs passés par vernetzung, migration 20261217120100 écrite — prochaine pose |
