@@ -99,3 +99,78 @@ Le couplage `zuteilung.js` (copie de `paar1215.zuteilen`) reste dans le lot : le
   8. Büro : **capacité du relais** (durée de traitement) et Vertretungsplan au-delà de 62 jours ;
   9. Les **prix** de location et de lit hors Entscheidung : aucun montant n'est produit par R-C.
 - **Non fait (volontairement).** Aucune UI (attente de la maquette R-D). Aucun branchement dans `machbarkeit` ni dans `wochePruefen`. Aucun geste Autopilot.
+
+---
+
+# Vague 2 — propagation (§12), droits (§16.5), banc de recette commun (§3.3, §3.4, §18)
+
+Branche `reprise/v2-r-c-1216`. J'ai fusionné `reprise/v2-r-a-1216` (@434302b130) et `reprise/v2-socle-1216` (@7c2990486a, `COUVERTURE.md`). Nouvelle clé : `concept:v2_propagation_1216`, livrée **AUS**, fiche `docs/schalter/concept-v2-propagation-1216.md`, manifeste régénéré par script. Aucune UI, aucune écriture, aucun envoi.
+
+## ADAPTATION (vague 2)
+
+| Ce que dit le concept | Ce que l'app a vraiment (fichier:ligne) | Ce qu'on fait |
+|---|---|---|
+| §12.1 Événements entre modules | Porte serveur `zwilling_ereignis_melden` (`supabase/migrations/20261213730700_n4_zwilling_ereignis_n3_material.sql:23`). Profils qui réagissent : `zwilling_ereignis_profile` (`…/20261213170000_zwilling_concept_reste.sql`, 11 `art`). Émetteurs côté écran : `n3Emittenten1213.js` (neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf), `planAenderung.js:21`, `assistenten.js:89` (ln_abgelehnt). Absence : `zwilling_ausfall_melden` (`laden.js:67`, sans motif). `panne` et `sperrpause` sont acceptés par le serveur, mais **aucun écran ne les émet**. | Catalogue des 17 lignes du §12.1 avec leur état réel : 8 « server+emitter », 2 « server_ohne_emitter », 5 « befund » (un module calcule déjà le constat), 2 « v2 » (rien dans l'app). Les profils qui réagissent sont **recopiés du serveur** ; un test relit la migration et vérifie la copie. Quand l'app n'émet rien, l'événement naît du verdict V2 (`ereignisseAusVerdikten` : panne, conducteur, lit, matériel, fonction ungedeckt). |
+| §12.2 Un dossier par incident | Le serveur déduplique déjà un fait par `ereignis:<art>:<objektArt>:<objektRef>`. | Même règle d'identité : un fait arrivé par deux canaux compte une fois, et ses canaux sont gardés. Un incident correspond à un objet source. La propagation suit les Zuteilungen, marque les objets visités et garde les chemins. Deux incidents sur une même vacation restent deux causes, et leurs heures sont calculées sur l'union (`kern.minutenEinmal`). Un rapprochement par texte seul reste une proposition « zu_bestaetigen ». |
+| §12.3 Notifications | SIGNALE (`concept:signale_v2_1216`) distribue. **La branche `reprise/signale-fix-1216` n'existe pas sur le dépôt distant** (vérifié par `git ls-remote`). | R-C fournit les signaux et n'envoie rien. Le destinataire est un profil, jamais une personne, et le lieu est `mein_zwilling`. L'escalade (vers `chefin`) n'a lieu qu'à l'échéance, si le résultat n'est pas vérifié. La forme est exportée dans `SIGNAL_FORM` pour le raccord ; REPRISE l'adapte si SIGNALE diffère. |
+| §16.5 Droits, confidentialité, audit | Liste protégée du serveur : `GESCHUETZT` (`zwillingZustand/zustand.js:19`). Le serveur filtre les faits par profil (RLS). | On réduit ce qu'un verdict montre, sans créer de droit. Un site invisible donne « Auf diesem Zeitfenster nicht verfügbar ». Les arts protégés sont invisibles, même dans leur existence. Aucun motif de santé ou de paie ne sort. Les identifiants de personnes ne vont qu'à la Leitung. Aucun montant ne figure dans un verdict ; une somme n'est donnée que si elle porte sur au moins 3 éléments, et seulement aux profils Geld. La vue, l'export et l'assistant passent par une seule porte. L'audit ne contient ni nom ni contenu. |
+| §3.3, §3.4, §18 Recette | Six essais rejoués par R-A (`l0/__tests__/sechs-versuche.test.js`). Les moteurs des autres agents sont sur leurs branches. | Catalogue commun de 68 cas : E1–E6, H1–H2, R01–R60. Chaque cas désigne son moteur (agent, module) et son test. Son état est **calculé** d'après les fichiers présents ; aucun cas n'est retiré. |
+
+## Ce qui est fait (vague 2)
+
+- `src/modules/v2/propagation/ereignisse.js` — `EREIGNISSE`, `SERVER_PROFILE`, `GESUNDHEIT_ARTEN`, `ereignisNormalisieren`, `ereignisseAusVerdikten`.
+- `src/modules/v2/propagation/dossier.js` — `ereignisseEinmal`, `textVorschlaege`, `ausbreiten`, `dossiersBilden`.
+- `src/modules/v2/propagation/benachrichtigung.js` — `signaleBilden`, `buendeln`, `signalZustand` (lu, pris en charge, exécuté et vérifié sont quatre états, et seul le dernier ferme), `meinZwillingStand`, `SIGNAL_FORM`.
+- `src/modules/v2/propagation/sichtbarkeit.js` — `verdiktFuer`, `fuerKanal`, `zugriff` (suppléance expirée), `aggregat` (au moins 3 éléments), `auditEintrag`.
+- `src/modules/v2/propagation/index.js` — clé `concept:v2_propagation_1216`.
+- `src/modules/v2/recette/katalog.js` — `SECHS_VERSUCHE`, `HISTORISCH`, `FAELLE` (R01–R60), `LIEFERUNG` (§18.5, L0 à L7), `PROTOKOLL_FELDER`, `stand`, `lieferNachweis`.
+
+## Section → fichier → test
+
+| § | Fichier(s) | Test(s) |
+|---|---|---|
+| 3.3 (6 essais) | `recette/katalog.js` ; moteurs `l0/*` (R-A), `ressourcen/betten.js`, `ressourcen/material.js` | `l0/__tests__/sechs-versuche.test.js` (E1–E6, R-A) ; `recette/__tests__/recette.test.js` (E3, E6 rejoués) |
+| 3.4 (2 historiques) | `recette/katalog.js` ; `ressourcen/betten.js` | `recette.test.js` H2 (90 nuits toutes vérifiées, aucun prix inventé) ; H1 « en attente R-B » |
+| 12.1 | `propagation/ereignisse.js` | `propagation/__tests__/propagation.test.js` « §12.1 » (17 lignes, profils = migration, fichiers cités existants, santé, identité, événements V2) |
+| 12.2 | `propagation/dossier.js` | `propagation.test.js` « §12.2 » ; `recette.test.js` R22 |
+| 12.3 | `propagation/benachrichtigung.js` | `propagation.test.js` « §12.3 » ; `recette.test.js` R26 |
+| 16.5 | `propagation/sichtbarkeit.js` | `propagation.test.js` « §16.5 » ; `recette.test.js` R30, R31, R32, R33, site invisible |
+| 18.1 | `recette/katalog.js` + moteurs | `recette.test.js` R02, R06, R07, R08, R09 ; R05 (`kern.test.js`), R10 (`sechs-versuche`) |
+| 18.2 | idem | `recette.test.js` R22 ; R23 (`l0/messung.test.js`) ; les autres « en attente T-A / T-B / T-D » |
+| 18.3 | idem | `recette.test.js` R26, R29, R30–R33 ; R27 (`messung.test.js`) ; R34 « en attente R-D » ; R35 « moteur livré — à rejouer » (REPRISE) |
+| 18.4 | idem | `recette.test.js` R42, R43, R48, R49 ; R44–R47, R51–R52, R54–R55 (R-A) ; R37–R41, R50 « en attente R-B » ; R56–R59 « en attente T-A / T-D » |
+| 18.5 | `recette/katalog.js` (`LIEFERUNG`, `PROTOKOLL_FELDER`, `lieferNachweis`) | `recette.test.js` « §18.5 » |
+
+**État du banc commun sur cette branche** (calculé par `stand` ; aucun cas retiré) :
+
+| Catégorie | Nombre | Cas |
+|---|---|---|
+| Belegt (moteur et test présents) | 33 | E1–E6, H2, R05–R10, R22, R23, R26, R27, R30–R33, R42–R49, R51, R52, R54, R55 |
+| Exécutés par le banc commun (marqués « ausgeführt » à l'exécution) | 19 | E3, E6, H2, R02, R06–R09, R22, R26, R29–R33, R42, R43, R48, R49 |
+| En attente R-B | 13 | H1, R01–R04, R14, R29, R37–R41, R50 |
+| En attente T-A | 6 | R11, R15–R18, R57 |
+| En attente T-B | 6 | R12, R13, R19, R28, R36, R60 |
+| En attente T-D | 7 | R20, R21, R24, R25, R56, R58, R59 |
+| En attente R-D | 1 | R34 |
+| Moteur livré, à rejouer | 2 | R35 (REPRISE), R53 (R-A, sans test cité) |
+
+Les deux premières catégories se recouvrent. R01, R02, R29 et R37–R41 ont déjà une partie prouvée par R-A ou R-C ; ils restent « en attente R-B » tant que `src/modules/v2/personal` n'est pas fusionné. À l'intégration, les états changent d'eux-mêmes dès que les dossiers des autres agents sont présents. Chaque agent complète `test` dans `katalog.js` pour ses cas.
+
+## Tests (vague 2)
+
+| Commande | Résultat |
+|---|---|
+| `TZ=UTC npx vitest run src/modules/v2` | 8 fichiers, 158/158 verts (kern et L0 de R-A, ressourcen, propagation, recette) |
+| `TZ=Europe/Berlin npx vitest run src/modules/v2` | 158/158 verts |
+| `npx eslint src/modules/v2` | propre |
+| `node scripts/messung-schalter-manifest.mjs` | régénéré (+1 clé) |
+
+**Pureté.** `propagation/*` et `recette/katalog.js` passent l'aide `kern/__tests__/reinheit.js` (R-A), avec la liste interdite : `lohn*`, `lohnsaetze`, `src/lib/lohn*`, `src/modules/lohn/**`, `AbwesenheitenView`, `woche.js` et `supabase.js`. Seuls les **tests** lisent les sources du dépôt (migrations, fichiers cités) : c'est une lecture réelle, en agrégats, sans aucun nom.
+
+## Données manquantes et points ouverts (vague 2)
+
+1. **SIGNALE** : la branche `reprise/signale-fix-1216` est introuvable. L'interface `SIGNAL_FORM` est à confronter à SIGNALE à l'intégration.
+2. **Émetteurs absents** : `panne` (serveur prêt, aucun écran : `fuhrpark/hooks.js:112` écrit la panne sans émettre l'événement) et `sperrpause`. Pour l'instant, c'est le verdict V2 qui fait naître l'événement.
+3. **Aucun événement dans l'app** pour la fin de vacation, la facture ou l'avoir, l'hébergement annulé (la suppression d'un Aufenthalt ne laisse pas de trace d'événement) et le changement de commande hors Sperrpause.
+4. **Profil d'escalade** : `chefin` est un choix R-C, faute de règle écrite. À confirmer par REPRISE et SIGNALE.
+5. **Seuil d'agrégat** : 3 est un choix R-C pour R32. À confirmer.
