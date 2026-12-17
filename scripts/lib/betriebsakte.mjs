@@ -19,6 +19,10 @@
 //    contrainte de netz_schritt_steuerung_versionen passent à 1–40. La prod l'a fait AVANT 20261217410100 : le corps renommé
 //    zwilling_ablauf_kontrolle_c14roh porte déjà 1–40 au relevé. La clé concept:jumeau_ablaeufe_1216 est allumée le temps
 //    du geste puis retirée (app_config n'est pas dans le manifeste).
+//  ③ konto_gueltig_sperre_nachziehen() — rejouée à la main par la coordination, en staging et en prod, le 17.12 après le
+//    constat C17 : 6 tables nées après Q7 (geld_autopilot_verlauf, geld_lexoffice_einspruch/_frist/_hinweis,
+//    kraftstoff_lexoffice_kategorien, n3_prognose_ist) reçoivent la policy. Joué avant 20261217420000 (C19), qui rend
+//    ce rejeu automatique sous sa clé.
 // Un acte dont la fonction manque (monde partiel) est sauté sans erreur : la comparaison montre alors l'écart, honnêtement.
 // =============================================================================
 
@@ -38,6 +42,12 @@ export const BETRIEBSAKTE = Object.freeze([
              on conflict (key) do update set value = public.app_config.value || excluded.value`,
       "select public.jumeau_nr_filter_setzen(true)",
       "update public.app_config set value = value - 'concept:jumeau_ablaeufe_1216' where key = 'read_from'"],
+  }),
+  Object.freeze({
+    name: "konto_gueltig_sperre_nachziehen() (C17 → C19)",
+    vor: "20261217420000",
+    braucht: "public.konto_gueltig_sperre_nachziehen()",
+    sql: ["select public.konto_gueltig_sperre_nachziehen()"],
   }),
 ]);
 

@@ -30,7 +30,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "./lib/migrations-bootstrap.mjs";
-import { MANIFEST_SQL, BASELINE, ABWEICHUNGEN, akzeptierteAbweichungen, vergleichen } from "./db-manifest.mjs";
+import { MANIFEST_SQL, BASELINE, ABWEICHUNGEN, akzeptierteAbweichungen, vergleichen } from "./db-manifest.mjs"; import { betriebsakteVor } from "./lib/betriebsakte.mjs";   // C19 : les actes d'exploitation de la prod, comme vergleich (C17)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MIGRATIONS = path.join(ROOT, "supabase", "migrations");
@@ -81,7 +81,7 @@ async function schritteLesen(offeneVersionen) {
   const versionen = []; const schritte = [];
   let vorher = null;
   for (const f of await migrationsReihenfolge(MIGRATIONS)) {
-    const version = f.split("_")[0];
+    const version = f.split("_")[0]; if ((await betriebsakteVor(db, f)).length) vorher = null;   // C19 : un acte joué n'est l'auteur d'aucune migration
     const offen = offeneVersionen.has(version);
     if (offen && !vorher) vorher = flach((await db.query(MANIFEST_SQL)).rows);
     try { await db.exec(ohneSupabaseExtension(await readFile(path.join(MIGRATIONS, f), "utf8"))); }

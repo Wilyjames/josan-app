@@ -11665,9 +11665,13 @@
    "fuhrpark_kv_eintraege.fuhrpark_kv_eintraege_lesen": "SELECT PERMISSIVE authenticated using=app_state_lesbar(quelle) check=",
    "fuhrpark_kv_eintraege.konto_gueltig_sperre": "ALL RESTRICTIVE authenticated using=( SELECT konto_gueltig() AS konto_gueltig) check=( SELECT konto_gueltig() AS konto_gueltig)",
    "geld_autopilot_verlauf.geld_autopilot_verlauf_lesen": "SELECT PERMISSIVE authenticated using=(( SELECT authorize('kraftstoff.bearbeiten'::text) AS w) OR ( SELECT authorize('sonder.vollzugriff'::text) AS w)) check=",
+   "geld_autopilot_verlauf.konto_gueltig_sperre": "ALL RESTRICTIVE authenticated using=( SELECT konto_gueltig() AS konto_gueltig) check=( SELECT konto_gueltig() AS konto_gueltig)",
    "geld_lexoffice_einspruch.geld_lexoffice_einspruch_lesen": "SELECT PERMISSIVE authenticated using=(( SELECT authorize('kraftstoff.bearbeiten'::text) AS w) OR ( SELECT authorize('sonder.vollzugriff'::text) AS w)) check=",
+   "geld_lexoffice_einspruch.konto_gueltig_sperre": "ALL RESTRICTIVE authenticated using=( SELECT konto_gueltig() AS konto_gueltig) check=( SELECT konto_gueltig() AS konto_gueltig)",
    "geld_lexoffice_frist.geld_lexoffice_frist_lesen": "SELECT PERMISSIVE authenticated using=(( SELECT authorize('kraftstoff.bearbeiten'::text) AS w) OR ( SELECT authorize('sonder.vollzugriff'::text) AS w)) check=",
+   "geld_lexoffice_frist.konto_gueltig_sperre": "ALL RESTRICTIVE authenticated using=( SELECT konto_gueltig() AS konto_gueltig) check=( SELECT konto_gueltig() AS konto_gueltig)",
    "geld_lexoffice_hinweis.geld_lexoffice_hinweis_lesen": "SELECT PERMISSIVE authenticated using=(( SELECT authorize('kraftstoff.bearbeiten'::text) AS w) OR ( SELECT authorize('sonder.vollzugriff'::text) AS w)) check=",
+   "geld_lexoffice_hinweis.konto_gueltig_sperre": "ALL RESTRICTIVE authenticated using=( SELECT konto_gueltig() AS konto_gueltig) check=( SELECT konto_gueltig() AS konto_gueltig)",
    "interne_post.interne_post_insert": "INSERT PERMISSIVE authenticated using= check=( SELECT authorize('interne_post.write'::text) AS authorize)",
    "interne_post.interne_post_select": "SELECT PERMISSIVE authenticated using=((('konto:'::text || COALESCE(von_email, ''::text)) = ANY (( SELECT eigene_meldungs_kanaele() AS k)::text[])) OR interne_post_ist_empfaenger(id) OR ( SELECT hat_recht('sonder.vollzugriff'::text) AS hat_recht)) check=",
    "interne_post.konto_gueltig_sperre": "ALL RESTRICTIVE authenticated using=( SELECT konto_gueltig() AS konto_gueltig) check=( SELECT konto_gueltig() AS konto_gueltig)",
@@ -11720,6 +11724,7 @@
    "kraftstoff_kv_eintraege.kraftstoff_kv_eintraege_lesen": "SELECT PERMISSIVE authenticated using=app_state_lesbar(quelle) check=",
    "kraftstoff_lexoffice_belege.konto_gueltig_sperre": "ALL RESTRICTIVE authenticated using=( SELECT konto_gueltig() AS konto_gueltig) check=( SELECT konto_gueltig() AS konto_gueltig)",
    "kraftstoff_lexoffice_belege.kraftstoff_lexoffice_belege_lesen": "SELECT PERMISSIVE authenticated using=(( SELECT authorize('kraftstoff.bearbeiten'::text) AS authorize) OR ( SELECT authorize('lohn.select'::text) AS authorize)) check=",
+   "kraftstoff_lexoffice_kategorien.konto_gueltig_sperre": "ALL RESTRICTIVE authenticated using=( SELECT konto_gueltig() AS konto_gueltig) check=( SELECT konto_gueltig() AS konto_gueltig)",
    "kraftstoff_lexoffice_kategorien.kraftstoff_lexoffice_kategorien_lesen": "SELECT PERMISSIVE authenticated using=(( SELECT authorize('kraftstoff.bearbeiten'::text) AS w) OR ( SELECT authorize('sonder.vollzugriff'::text) AS w)) check=",
    "kraftstoff_lohnabzuege.kraftstoff_lohnabzuege_schreiben": "ALL PERMISSIVE authenticated using=(( SELECT authorize('kraftstoff.bearbeiten'::text) AS authorize) OR (( SELECT authorize('lohn.select'::text) AS authorize) AND ( SELECT authorize('lohn.betraege_lesen'::text) AS authorize))) check=(( SELECT authorize('kraftstoff.bearbeiten'::text) AS authorize) OR (( SELECT authorize('lohn.select'::text) AS authorize) AND ( SELECT authorize('lohn.betraege_lesen'::text) AS authorize)))",
    "kraftstoff_lohnabzuege.kraftstoff_lohnabzuege_select": "SELECT PERMISSIVE authenticated using=(( SELECT authorize('kraftstoff.select'::text) AS authorize) OR (( SELECT authorize('lohn.select'::text) AS authorize) AND ( SELECT authorize('lohn.betraege_lesen'::text) AS authorize)) OR (mitarbeiter_id = ( SELECT eigene_mitarbeiter_id() AS eigene_mitarbeiter_id))) check=",
@@ -11958,6 +11963,7 @@
    "monatsabschluss_verlauf.monatsabschluss_verlauf_nur_anfuegen": "UPDATE RESTRICTIVE authenticated using=(NOT ( SELECT abschluss_journal_nur_anfuegen_an() AS abschluss_journal_nur_anfuegen_an)) check=",
    "monatsabschluss_verlauf.monatsabschluss_verlauf_schreiben": "ALL PERMISSIVE authenticated using=( SELECT authorize('abschluss.write'::text) AS authorize) check=( SELECT authorize('abschluss.write'::text) AS authorize)",
    "monatsabschluss_verlauf.monatsabschluss_verlauf_select": "SELECT PERMISSIVE authenticated using=( SELECT authorize('abschluss.select'::text) AS authorize) check=",
+   "n3_prognose_ist.konto_gueltig_sperre": "ALL RESTRICTIVE authenticated using=( SELECT konto_gueltig() AS konto_gueltig) check=( SELECT konto_gueltig() AS konto_gueltig)",
    "n3_prognose_ist.n3_prognose_ist_lesen": "SELECT PERMISSIVE authenticated using=n3_prognose_ist_darf() check=",
    "nachricht_lesungen.konto_gueltig_sperre": "ALL RESTRICTIVE authenticated using=( SELECT konto_gueltig() AS konto_gueltig) check=( SELECT konto_gueltig() AS konto_gueltig)",
    "nachricht_lesungen.nachricht_lesungen_eigene": "ALL PERMISSIVE authenticated using=((('ma:'::text || leser_id) = ANY (( SELECT eigene_meldungs_kanaele() AS k)::text[])) OR (('dispo:'::text || leser_id) = ANY (( SELECT eigene_meldungs_kanaele() AS k)::text[]))) check=((('ma:'::text || leser_id) = ANY (( SELECT eigene_meldungs_kanaele() AS k)::text[])) OR (('dispo:'::text || leser_id) = ANY (( SELECT eigene_meldungs_kanaele() AS k)::text[])))",
@@ -21096,5 +21102,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-12-17T07:38:40.761Z"
+ "gelesen_am": "2026-12-17T08:11:08.495Z"
 }
