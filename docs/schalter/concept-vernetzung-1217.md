@@ -18,3 +18,5 @@
 **Bancs** (UTC et Europe/Berlin) : `src/lib/vernetzung/__tests__/stufe-v1.test.js` (client) et `stufe-v1-pglite.test.js` (monde PGlite, toutes les migrations) rejouent les mêmes 17 cas (`_faelle-v1.js`) : serveur = client = attendu.
 
 **Lot V3 (17.12.2026)** : les Schutz deviennent des Regler, sous `vernetzung:schutz_regler_1217` (fiche `docs/schalter/vernetzung-schutz-regler-1217.md`). La table `zwilling_schutz_regler` porte 388 lignes d'inventaire et 6 plafonds lus.
+
+**Lot V4 (17.12.2026)** : héritage le long des chaînes (88 chaînes), sous `vernetzung:kette_1217` (fiche `docs/schalter/vernetzung-kette-1217.md`).

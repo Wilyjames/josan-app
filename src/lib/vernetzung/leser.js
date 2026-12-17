@@ -18,6 +18,7 @@ import { VERNETZUNG_SCHALTER, QUELLE_TEXT, STUFE_MAX, stufeFuer, netzDeckel } fr
 
 export const LESER_SCHALTER = "vernetzung:leser_1217";
 export const SCHUTZ_SCHALTER = "vernetzung:schutz_regler_1217";   // V3
+export const KETTE_SCHALTER = "vernetzung:kette_1217";   // V4
 
 let karte = (k) => schalterAn(k);
 /** Bancs seulement : remplace le lecteur de la carte (null = le vrai). */
@@ -54,10 +55,53 @@ export async function schutzReglerLaden(rpc = null) {
   } catch { schutzReglerSetzen(null); }
   return schutzWerte;
 }
+// ------------------------------------------------------------
+//  V4 (17.12) — LES NIVEAUX PROPRES DES ABLÄUFE ET DES CHAÎNES (zwilling_ablauf_stufe). Lus quand la maîtresse ET
+//  vernetzung:kette_1217 sont « an » ; clé AUS : ni ligne propre, ni héritage (vernetzungQuellen().kette === false).
+// ------------------------------------------------------------
+let ablaufWerte = null;
+/** Vrai si la maîtresse ET la clé V4 sont « an ». */
+export function ketteAn() { return an(VERNETZUNG_SCHALTER) && an(KETTE_SCHALTER); }
+/** Bancs et lecture : pose les niveaux { ablauf: { stufe, quelle } } (null = non lus). */
+export function ablaufStufenSetzen(w) {
+  if (!w || typeof w !== "object" || Array.isArray(w)) { ablaufWerte = null; return; }
+  const out = {};
+  for (const [k, v] of Object.entries(w)) if (v && Number.isInteger(v.stufe) && v.stufe >= 0 && v.stufe <= 5) out[k] = { stufe: v.stufe, quelle: v.quelle === "eigen" ? "eigen" : "kette" };
+  ablaufWerte = out;
+}
+/** Les niveaux en vigueur : null sous clé AUS ou non lus. */
+export function ablaufStufen() { return ketteAn() ? ablaufWerte : null; }
+/** Lit les niveaux au serveur. Échec → null. */
+export async function ablaufStufenLaden(rpc = null) {
+  try {
+    const call = rpc || (async (n, a) => { const { supabase } = await import("../../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; });
+    const d = await call("zwilling_ablauf_stufen_lesen", {});
+    ablaufStufenSetzen(d && d.stufen && typeof d.stufen === "object" ? d.stufen : null);
+  } catch { ablaufStufenSetzen(null); }
+  return ablaufWerte;
+}
+let karteKette = false;
+/** Comme vernetzungKarteGekommen, pour V4 : une lecture au passage à AN, relue à chaque carte si V2 est AN ; AUS : oubliés. */
+export function ketteKarteGekommen(karte, laden = ablaufStufenLaden) {
+  const jetzt = !!karte && typeof karte === "object" && karte[VERNETZUNG_SCHALTER] === "an" && karte[KETTE_SCHALTER] === "an";
+  if (!jetzt) { if (karteKette) ablaufStufenSetzen(null); karteKette = false; return null; }
+  const erstes = !karteKette;
+  karteKette = true;
+  if (!erstes && karte[LESER_SCHALTER] !== "an") return null;
+  if (typeof window === "undefined" && laden === ablaufStufenLaden) return null;
+  return laden();
+}
+/** Les sources du lecteur unique telles que l'app les connaît maintenant (V3 plafonds, V4 niveaux propres et héritage). */
+export function vernetzungQuellen(extra = {}) {
+  const st = ablaufStufen();
+  return { ...extra, schutzRegler: schutzRegler(), kette: ketteAn(), ...(st ? { ablauf: Object.fromEntries(Object.entries(st).map(([k, v]) => [k, v.stufe])) } : {}) };
+}
+
 let karteSchutz = false;
 /** Appelé à chaque carte des clés (backendFlag.konfigSetzen). Clé V3 AUS : rien lu, valeurs oubliées. Passage à AN : une
  *  lecture ; ensuite relue à chaque carte seulement si V2 (vernetzung:leser_1217) est AN aussi. Hors navigateur : rien. */
 export function vernetzungKarteGekommen(karte, laden = schutzReglerLaden) {
+  ketteKarteGekommen(karte);   // V4 : ses propres règles (hors navigateur : rien)
   const jetzt = !!karte && typeof karte === "object" && karte[VERNETZUNG_SCHALTER] === "an" && karte[SCHUTZ_SCHALTER] === "an";
   if (!jetzt) { if (karteSchutz) schutzReglerSetzen(null); karteSchutz = false; return null; }
   const erstes = !karteSchutz;

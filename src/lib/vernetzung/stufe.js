@@ -44,7 +44,7 @@ function netzZeile(quellen, art, element) {
  * @param {{ ablauf?: string|null, schritt?: string|null, katalogId?: string|null, domaene?: string|null, ausgeloestVon?: string|null }} ziel
  * @param {{ netz?: Object<string, number|{stufe:number, schutz?:string|null}>, katalog?: Object<string, {stufe?:number|null, deckel?:number|null}>,
  *           ablauf?: Object<string, number>, domaenen?: Object<string, number>, ablaufDomaene?: Object<string, string>, standard?: number,
- *           schutzRegler?: Object<string, number> }} quellen   (schutzRegler : V3, plafonds réglés de zwilling_schutz_regler)
+ *           schutzRegler?: Object<string, number>, kette?: boolean }} quellen   (schutzRegler : V3 ; kette false : V4 AUS, pas d'héritage)
  * @returns {{ stufe:number, quelle:string, deckel:number, deckelQuelle:string, wirksam:number, ohneEinspruch:boolean, grund:string }}
  */
 export function stufeFuer(ziel = {}, quellen = {}, _tiefe = 0) {
@@ -66,7 +66,8 @@ export function stufeFuer(ziel = {}, quellen = {}, _tiefe = 0) {
     else if (za) { stufe = za.stufe; ohneEinspruch = za.ohneEinspruch; quelle = "ablauf"; if (deckel == null) { deckel = za.deckel; deckelQuelle = "ablauf"; } }
   }
   // 4 · la chaîne : le niveau du déclencheur, s'il ne vient pas lui-même du domaine ou du défaut
-  if (stufe == null && ausgeloestVon && _tiefe < KETTE_TIEFE && ausgeloestVon !== ablauf) {
+  //     V4 (17.12) : `quellen.kette === false` (clé vernetzung:kette_1217 AUS, posé par leser.js) → aucun héritage
+  if (stufe == null && ausgeloestVon && q.kette !== false && _tiefe < KETTE_TIEFE && ausgeloestVon !== ablauf) {
     const erb = stufeFuer({ ablauf: ausgeloestVon }, q, _tiefe + 1);
     if (erb.quelle !== "domaene" && erb.quelle !== "standard") { stufe = erb.stufe; ohneEinspruch = erb.ohneEinspruch; quelle = "kette"; }
   }

@@ -32,6 +32,10 @@ beforeAll(async () => {
       if (k.stufe != null) await q("insert into public.zwilling_autonomie (katalog_id, stufe) values ($1, $2)", [k.id, k.stufe]);
     }
   }
+  // V4 (17.12) : l'héritage de chaîne (cas 10) et la ligne propre d'un Ablauf n'agissent que sous vernetzung:kette_1217 —
+  // les cas communs décrivent le lecteur entier, la clé est donc posée ici (sans ligne zwilling_ablauf_stufe : rien d'autre ne change).
+  await q(`insert into public.app_config (key, value) values ('read_from', '{"concept:vernetzung_1217": "an", "vernetzung:kette_1217": "an"}'::jsonb)
+    on conflict (key) do update set value = public.app_config.value || excluded.value`);
 }, 1_800_000);
 afterAll(async () => { if (db) await db.close(); });
 

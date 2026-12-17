@@ -145,3 +145,24 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Correction de V2 (lot 6)** : le banc g6 (`g6-inverse-gardes-1204-pglite`) était rouge depuis V2. Ce banc défait toutes les migrations qui s'appuient sur l'autopilote, et V2 redéfinit des fonctions de 120400 et 090000. Correction : V2 et V3 sont ajoutés à `SANS_AUCH` (ajout de liste, comme pour 121500). g6 : 10/10.
 - **Contrôles** : `ETAT-CIBLE` +1 entrée ; `manifest-abweichungen` +27 (table, colonnes, 4 fonctions et 2 corps redéfinis) ; `db-manifest` : 0 écart ; build : 139 assets.
 - **Bancs** : `schutz-v3.test.jsx` (13) et `schutz-v3-pglite.test.js` (5). Avec les lecteurs voisins, V1, V2, g6, t12 et `src/data` : **1038/1038** en UTC et en Europe/Berlin. m2-s-droits : 21/21.
+
+## B5 · V4 — Héritage le long d'une chaîne (clé `vernetzung:kette_1217`, AUS)
+
+- **Chaînes** : composantes connexes du graphe `weiter` de KATALOG.json, soit **88** chaînes et **434** membres (266 Abläufe seuls). Id d'une chaîne : `kette:<plus petit id>`.
+  - Générées par `scripts/vernetzung/ketten-bauen.mjs` (`--check`) : `src/lib/vernetzung/ketten.gen.js` (titres allemands, paie, prédécesseurs), plus la migration et son inverse.
+- **Serveur** : migration ÉCRITE et GÉNÉRÉE `20261217120300_vernetzung_kette.sql`.
+  - Tables `zwilling_ablauf_kette` (700 lignes) et `zwilling_ablauf_stufe` (`eigen` / `kette`).
+  - `vernetzung_stufe` est redéfinie sur le corps de V3. Sous la clé : ligne propre de l'Ablauf, puis héritage du déclencheur. Clé AUS : ni l'une ni l'autre.
+  - Setters de chaîne et d'Ablauf : Geschäftsführung, Grund, Verlauf. La paie n'est jamais réglée : membres sautés, 0A000 pour un Ablauf de paie.
+- **Client** :
+  - `leser.js` : `ketteAn`, `ablaufStufen`, `vernetzungQuellen` (les sources du lecteur unique telles que l'app les connaît : plafonds V3, lignes V4, drapeau d'héritage) ;
+  - `stufeFuer` respecte `kette: false` ;
+  - écran « Ketten » dans l'onglet Autonomie.
+- **Choix notés** :
+  1. Pour une ligne posée par la chaîne, `vernetzung_stufe` rend `quelle = 'ablauf'`, comme pour une ligne propre : c'est la ligne de l'Ablauf qui a gagné. `kette` reste la source quand le niveau est **hérité d'un déclencheur** sans ligne.
+  2. Pas d'effacement d'une ligne propre (aucun DELETE). Pour revenir à la chaîne, on pose la même valeur.
+  3. `ausgeloest_von` n'est transmis par personne avant V7 : l'héritage agit pour les appels qui le passent.
+  4. Le banc commun V1 (PGlite) pose la clé V4 pour décrire le lecteur entier (cas 10, héritage).
+  5. g6 : V4 entre dans `SANS_AUCH` avec V2 et V3 (ajout de liste).
+- **Contrôles** : `ETAT-CIBLE` +1 ; `manifest-abweichungen` +32 ; `db-manifest` : 0 écart ; build : 139 assets (ketten.gen dans un morceau partagé tardif, pas dans l'entrée).
+- **Bancs** : `kette-v4.test.jsx` (8) et `kette-v4-pglite.test.js` (5). Ensemble des bancs voisins : **1051/1051** en UTC. En Europe/Berlin, 1050/1051 au premier passage : le banc de vitesse `reseau-n1-langsam-gleich` a échoué pendant un build lancé en parallèle ; relancé seul, il passe (3/3 en UTC et en Berlin).
