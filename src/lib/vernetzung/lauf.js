@@ -45,6 +45,9 @@ const LADER = Object.freeze({
   komm: domaeneLaden("komm"),   // V6.komm
   netz: domaeneLaden("netz"),   // V6.netz
   geld: domaeneLaden("geld"),   // V6.geld
+  ln: domaeneLaden("ln"),   // V6.ln
+  projekte: domaeneLaden("projekte"),   // V6.projekte
+  notation: domaeneLaden("notation"),   // V6.notation
 });
 const geladen = new Set();
 /** Charge les fichiers des domaines allumés (une fois chacun). → la liste des domaines chargés. */

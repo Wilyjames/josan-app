@@ -38,6 +38,7 @@
 - **V6.komm.1–3** (`komm.js`, clé `vernetzung:wirkung_komm_1217`) : Glocken, Chat, Mitteilungen, Todo et Dispo-Team, soit 52 Abläufe et 139 gestes, tous à 1, sans déclencheur. Le Zwilling n'écrit à la place de personne.
 - **V6.netz.1** (`netz.js`, clé `vernetzung:wirkung_netz_1217`) : le Josan-Assistent, soit 8 Abläufe et 15 gestes, tous à 1 : un Auftrag part d'une phrase humaine et attend le Ja.
 - **V6.geld** (`geld.js`, clé `vernetzung:wirkung_geld_1217`) : Statistik et Smart, soit 18 Abläufe et 40 gestes, tous à 1 : argent et décisions humains ; le geld-Autopilot existant n'est pas modifié.
+- **V6.ln** (`ln.js`, clé `vernetzung:wirkung_ln_1217`), **V6.projekte** (`projekte.js`, clé `vernetzung:wirkung_projekte_1217`), **V6.notation** (`notation.js`, clé `vernetzung:wirkung_notation_1217`) : les Abläufe que nomment ces Regler sans Ablauf propre, soit 47, 29 et 7 gestes, tous à 1. Leistungsnachweis et factures, Projektierung, évaluation de personnes : humains.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;

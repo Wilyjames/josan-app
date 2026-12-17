@@ -606,3 +606,19 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - geld : Kostenzuordnung, eigene Kosten, Leistungszeitraum, DATEV, Wirtschafts-Regeln (l'argent) ; Entscheidungen, Befunde, Dossiers, Wörterbuch (des décisions) ; modèle KI (la Chefin) ; relais (des questions de personnes) : humains. L'abgleich des Dossiers et le Wochenbild sont déjà automatiques. Le geld-Autopilot existant (Freigabe au niveau 4) n'est pas modifié.
 - **Restent pour V6** (Regler sans Ablauf au catalogue) : V6.ln, V6.projekte, V6.notation, V6.netz.2 et V6.netz.3, ainsi que les lignes sans Ablauf de netz.1. Leur branchement touche des modules et des migrations existants ; un sous-lot à part.
 - **Bancs** : `wirkung-netz-geld.test.js` 3 : avec chaque clé AUS, le domaine n'est pas chargé même avec les cinq autres AN ; +15 puis +40 gestes exactement ; couverture exacte des deux domaines. `src/lib/vernetzung` : 193/193 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 131,1 kB), `dist/` factice.
+
+## LOT 29 · V6.ln, V6.projekte, V6.notation — les trois domaines aux Regler sans Ablauf propre
+
+- **Lecture** : les lignes de ces lots n'ont pas d'Ablauf ; elles nomment, dans leur champ `gestes`, les Abläufe D2 (et un Ablauf de module) que leur Regler devrait régler. Ces Abläufe reçoivent leurs gestes, comme pour les autres domaines.
+- **Trois nouveaux domaines**, déclarés dans `wirkung/index.js` et `lauf.js` (même morceau) ; les dix domaines de `WIRKUNG_DOMAENEN` sont maintenant chargeables :
+  - `wirkung/ln.js` (`vernetzung:wirkung_ln_1217`) : 17 Abläufe D2.ln, 47 gestes ;
+  - `wirkung/projekte.js` (`vernetzung:wirkung_projekte_1217`) : 17 Abläufe D2 (Aushänge, Bautagebuch, Dokumentation, Projektierung) et `projekte.ablauf.nachtragKreislauf`, soit 18 Abläufe et 29 gestes ;
+  - `wirkung/notation.js` (`vernetzung:wirkung_notation_1217`) : 3 Abläufe, 7 gestes.
+- **Tout à 1, raison dite ; aucun déclencheur, aucun exécuteur.**
+  - LN : il mène à la facture (Erlös, RE, Zahlungseingang, Nachtrag) ; prüfung, Klärung et Postfach sont au LNB ; écrire au Sakra ou demander une signature : un humain ; les Tankbelege suivent déjà le geld-Autopilot (inchangé).
+  - Le Wächter LN que la dissection propose (autopilot « ln » aux niveaux 3–4) n'est pas posé : les faits ne donnent pas de règle sûre.
+  - Projektierung et Vier-Augen-Prüfung, livrables au Auftraggeber, Nachtrag (argent), Monatsarchiv (Monatsabschluss) : humains.
+  - Notation : évaluation de personnes ; la dissection l'exclut elle-même (« bewusst ohne Stufe 4 »).
+  - Piste notée : la relance d'un Aushang non confirmé pourrait suivre le modèle du rappel d'Anforderung, après Ja. Elle n'est pas posée ici.
+- **`zeilen.js`** : un Ablauf de module (`<module>.ablauf.<nom>`) ne reçoit jamais le préfixe par défaut. Les ids de terrain et de res sont inchangés (bancs).
+- **Bancs** : `wirkung-ln-projekte-notation.test.js` 4 : chaque clé AUS, le domaine n'est pas chargé même avec les sept autres AN ; +47, +29, +7 gestes exactement ; couverture exacte contre le champ `gestes` des Regler et le KATALOG. `src/lib/vernetzung` : 197/197 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 139,7 kB), `dist/` factice.

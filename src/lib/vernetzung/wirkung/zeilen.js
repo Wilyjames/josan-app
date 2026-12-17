@@ -8,7 +8,7 @@
 export function zeilenGesten(praefix, zeilen, sonder = {}, standard = "D1.") {
   const vergeben = new Set();
   return Object.freeze(zeilen.map(([ablauf, schritt, text, grund]) => {
-    const voll = /^D\d\./.test(ablauf) ? ablauf : `${standard}${ablauf}`;
+    const voll = /^D\d\./.test(ablauf) || ablauf.includes(".ablauf.") ? ablauf : `${standard}${ablauf}`;   // « <module>.ablauf.<nom> » : Ablauf de module, sans préfixe
     const kurz = `${praefix}.${voll.replace(/^D\d\./, "")}`;
     // deux pas de modules différents au même nom dans un Ablauf (unterkunft.x / befehle.x) : le second garde son module
     let id = `${kurz}.${schritt.slice(schritt.indexOf(".") + 1)}`;
