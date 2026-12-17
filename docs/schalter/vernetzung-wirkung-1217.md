@@ -69,7 +69,7 @@
 
 **Banc** (UTC et Europe/Berlin) : `src/modules/zwillingRegler/__tests__/autonomie-beleg-1217.test.js`.
 
-## V6.reprise : le plafond d'un pas = ce que le code permet (LOT 36 verw, LOTS 37–38 plan, LOT 39 terrain, LOT 40 res, LOT 41 komm)
+## V6.reprise : le plafond d'un pas = ce que le code permet (LOT 36 verw, LOTS 37–38 plan, LOT 39 terrain, LOT 40 res, LOT 41 komm, LOT 42 netz)
 
 Pas de nouvelle clé : chaque domaine reste sous sa clé `vernetzung:wirkung_<dom>_1217`. Comme verw est AN en prod, le LOT 36 entre en service avec sa mise en prod. Plan est AUS tant que la coordination ne le pose pas.
 
@@ -81,6 +81,7 @@ Pas de nouvelle clé : chaque domaine reste sous sa clé `vernetzung:wirkung_<do
 - terrain (LOT 39) : 2 à 4, 3 à 3, 1 à 2.
 - res (LOT 40) : 14 à 4, 54 à 3, 26 à 2.
 - komm (LOT 41) : 15 à 4, 23 à 3, 26 à 2.
+- netz (LOT 42) : tous à 1, avec une raison structurelle (les commandes du Zwilling restent au Mensch).
 - Les plafonds restants ont une raison technique (Schreiber ou setters de la fenêtre, App.jsx ; pas de canal) ou légale (Art. 9 ; fait constaté sur place).
 
 **AUS** : rien n'est chargé, comme avant.

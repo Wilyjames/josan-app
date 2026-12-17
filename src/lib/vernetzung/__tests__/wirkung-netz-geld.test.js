@@ -54,6 +54,6 @@ describe("V6.netz.1 · V6.geld · ② ③ gestes, plafonds, couverture", () => {
     expect(soll.filter((k) => !haben.has(k))).toEqual([]);
     expect([...haben].filter((k) => !soll.includes(k))).toEqual([]);
   });
-  fall("netz", NETZ_GESTEN, NETZ_AUSLOESER, /^V6\.netz\./, 25, 10, "nz.assistent.auftragMitJa.auftragAusfuehren", "Beim Assistenten fragt und bestätigt ein Mensch: höchstens Stufe 1");
+  fall("netz", NETZ_GESTEN, NETZ_AUSLOESER, /^V6\.netz\./, 25, 10, "nz.assistent.auftragMitJa.auftragAusfuehren", "Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja: höchstens Stufe 1");   // V6.reprise : raison structurelle (netzReprise.js)
   fall("geld", GELD_GESTEN, GELD_AUSLOESER, /^V6\.geld$/, 40, 18, "gd.statistik.kostenZuordnung.kostenZuordnen", "Geld und Buchhaltung: nur von Hand: höchstens Stufe 1");
 });

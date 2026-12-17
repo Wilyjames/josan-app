@@ -1001,3 +1001,16 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `src/lib/vernetzung` : 238/238 en UTC et en Europe/Berlin.
 - **Build factice** : 139 assets, reel 0 ; le code est dans `geteilt-spaet`.
 - Aucune migration.
+
+## LOT 42 · V6.reprise · netz
+
+- **25 gestes, tous à 1, sans exécuteur** : c'est voulu, et la raison est structurelle.
+- Le domaine netz rassemble les commandes du Zwilling lui-même : le Josan-Assistent (la porte par laquelle un humain demande et dit Ja), les Daueraufträge et l'apprentissage (ce que le Zwilling a le droit de faire seul), le Netz-Motor (pause, reprise, décision de la direction) et les Regler du Netz (Eskalation, Verantwortung, Funktionslast).
+- Le recadrage pose que la prudence est le niveau réglé du Regler. Si le Zwilling actionnait ses propres commandes, ce niveau ne freinerait plus rien. Ces commandes restent donc réglables, par un humain.
+- **Fichier neuf** `wirkung/netzReprise.js`, avec deux raisons nommées : Assistent (8 gestes) et Regler (16 gestes). Une étape tourne déjà seule.
+- **Bancs** :
+  - `wirkung-netz-reprise` : 1 test ;
+  - `wirkung-netz-geld` : raison ajustée ;
+  - `src/lib/vernetzung` : 239/239 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.

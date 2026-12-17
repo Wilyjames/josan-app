@@ -10,6 +10,7 @@
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
+import { NETZ_REPRISE } from "./netzReprise.js";
 
 export const D = "netz";
 const SELBST = "Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an";
@@ -49,7 +50,7 @@ const ZEILEN = [
   ["D2.tagesbericht.netzEskalationEinstellen", "tagesbericht.funktionLastZuruecksetzen", "Höchstlast je Funktion zurücksetzen", REGLER],
 ];
 
-export const NETZ_GESTEN = zeilenGesten("nz", ZEILEN);
+export const NETZ_GESTEN = zeilenGesten("nz", ZEILEN, NETZ_REPRISE);   // V6.reprise : raison structurelle nommée (netzReprise.js)
 export const NETZ_AUSLOESER = Object.freeze([]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
