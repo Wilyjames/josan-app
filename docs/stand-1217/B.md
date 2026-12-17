@@ -429,7 +429,7 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 ## LOT 17 · V6.verw.3a — Verwaltung : Dokumente et Nachweise (8 Abläufe)
 
 - **Fichier** : `src/lib/vernetzung/wirkung/verwVerwaltungDok.js`, enregistré par `verw.js`, même morceau `wirkung`.
-- **Abläufe** : dokumentAblauf, dokumentRegister, personalakteDokument, funktionenZuordnen, austrittDokumente, neueinstellung, dokumentTypen, nachweisAblauf. 45 pas, 45 gestes ; ids `vw.<Ablauf>.<pas>`, uniques même quand un pas revient dans plusieurs Abläufe.
+- **Abläufe** : dokumentAblauf, dokumentRegister, personalakteDokument, funktionenZuordnen, austrittDokumente, neueinstellung, dokumentTypen, nachweisAblauf. 45 pas, 45 gestes (46 depuis LOT 19 : un pas manquait à la dissection) ; ids `vw.<Ablauf>.<pas>`, uniques même quand un pas revient dans plusieurs Abläufe.
 - **Un fait, un dossier** : un même geste de l'écran (dokumentPruefen, dokumentAnfordern, dokumentLoeschen, dokumentTypLoeschen…) figure dans plusieurs Abläufe. Le déclencheur n'est posé qu'une fois, dans l'Ablauf qui porte la règle (nachweisAblauf, dokumentTypen). Ailleurs, le pas reste à 1 avec « Wie im Ablauf … ».
 - **5 déclencheurs, tous plafonnés à 3** (Ja obligatoire) :
 
@@ -469,3 +469,20 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Choix** : le pas 4 de la dissection « rendre seul après un storno » reste à 3, faute de retour.
 - **Données de personnes** : un brouillon porte des ids d'article et de remise, et des quantités ; jamais un nom.
 - **Bancs** : `wirkung-verw-3b.test.js` 4 ; `wirkung-verw-3a.test.js` 6 ; `wirkung-verw-1a` passe à 172 gestes et 37 déclencheurs ; `src/lib/vernetzung`, `src/lib/autopilot` et `src/modules/verwaltung` : 1 956/1 956 en UTC et en Europe/Berlin.
+
+## LOT 19 · V6.verw.3c — les sept derniers Abläufe ; banc de couverture ; V6.verw complet
+
+- **Fichier** : `src/lib/vernetzung/wirkung/verwVerwaltungRest.js`, enregistré par `verw.js`. 7 Abläufe, 7 pas, 7 gestes ; aucun déclencheur, aucun exécuteur.
+- **Les 7 pas, tous à 1, raison dite** :
+  - sicherheitsrisikoMelden : l'alarme §12 part toujours, hors niveaux ;
+  - kundenStammSetzen : « un client non réglé n'est jamais supposé » ;
+  - mitarbeiterEntfernt : même fait que st.entfernen (Vorschlag de 2c), un fait = un dossier ;
+  - verlauf.richtigstellen : une Richtigstellung ne se corrige pas ;
+  - sperrregelWechseln : passer en « auch_fehlend » bloque des personnes dans le plan (l'écran la marque `gefahr`) ;
+  - schreibrechteSetzen : un droit ne change que par un humain (comme 2b) ;
+  - vorschauHorizontSetzen : réglage de la maison ; le débordement de la file Vorschau n'est pas mesuré.
+- **Banc de couverture** (`wirkung-verw-3c.test.js`) : chaque pas de chaque Ablauf confié à V6.verw.1–3 par `VERNETZUNG-ZUORDNUNG.json` a son geste, même Ablauf et même pas qu'au `KATALOG.json`. Aucun geste n'est hors catalogue, et les ids sont uniques dans tout le domaine.
+  - Ce banc a trouvé un pas oublié en 3a : le catalogue donne **5** pas à `D4.verwaltung.dokumentAblauf` (`verwaltung.dokumentAblaufMelden` **et** `app.dokumentAblaufMelden`), la dissection n'en comptait que 4. Le 5e geste a été ajouté (à 1, automatisme déjà en place) ; 3a compte donc **46** gestes.
+  - Les 32 autres pas « verw » sans geste appartiennent à des Abläufe qui n'ont aucun Regler à brancher : automatismes serveur de D5 (sauvegardes, purges, diagnose, Fristen-Takt…), plus `D4.dateien.baustelleArchiv` et `D4.rueckgaengig.schichtAvis`. Ils sont prévus pour les lots V8 (Lücken), pas pour V6.
+- **Bilan V6.verw** : V6.verw.1, 2 et 3 (25, 25 et 24 Abläufe selon `VERNETZUNG-ZUORDNUNG.json`, 74 en tout), soit 180 gestes et 37 déclencheurs, tous sous `vernetzung:wirkung_verw_1217` (AUS).
+- **Bancs** : `wirkung-verw-3c.test.js` 2 ; 3a 6 ; 1a passe à 180 gestes et 37 déclencheurs ; `src/lib/vernetzung`, `src/lib/autopilot` et `src/modules/verwaltung` : 1 958/1 958 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 57,2 kB), `dist/` factice.

@@ -1,6 +1,6 @@
 // ============================================================
 //  VERNETZUNG V6.verw.3a (17.12.2026) — Verwaltung, Dokumente et Nachweise (wirkung/verwVerwaltungDok.js) :
-//   ① 45 gestes (45 pas de la dissection, 8 Abläufe), 5 déclencheurs ; 40 à 1, 5 à 3 ; ids uniques
+//   ① 46 gestes (46 pas du catalogue, 8 Abläufe), 5 déclencheurs ; 41 à 1, 5 à 3 ; ids uniques
 //   ② échéance franchie sans demande ouverte → anfordern ; pièce neuve sans écart → geprüft ; le médical jamais touché
 //   ③ exemplaire remplacé par un geprüft → archive (Rückgängig) ; type inutilisé → corbeille ; corbeille > 90 jours → purge
 //   ④ données de personnes : aucun brouillon ne porte un nom ni une note
@@ -66,14 +66,14 @@ beforeEach(() => { R.stamm = { mitarbeiter: [MA("m1"), MA("m2"), MA("m3", { aust
 afterEach(() => { vi.useRealTimers(); karte([]); vernetzungLeserKarteSetzen(null); wirkungKarteSetzen(null); autopilotLeserSetzen(null); autopilotStufenSetzen(null); });
 
 describe("V6.verw.3a · ① gestes et plafonds", () => {
-  it("45 gestes sur 8 Abläufe, ids uniques ; 5 déclencheurs ; 40 à 1, 5 à 3", async () => {
+  it("46 gestes sur 8 Abläufe, ids uniques ; 5 déclencheurs ; 41 à 1, 5 à 3", async () => {
     karte(ALLE); await wirkungLaden();
-    expect(VERW_VERWALTUNG_DOK_GESTEN.length).toBe(45);
-    expect(new Set(VERW_VERWALTUNG_DOK_GESTEN.map((g) => g.id)).size).toBe(45);
+    expect(VERW_VERWALTUNG_DOK_GESTEN.length).toBe(46);
+    expect(new Set(VERW_VERWALTUNG_DOK_GESTEN.map((g) => g.id)).size).toBe(46);
     expect(new Set(VERW_VERWALTUNG_DOK_GESTEN.map((g) => g.ablauf)).size).toBe(8);
     expect(ausloeserAlle().filter((a) => VERW_VERWALTUNG_DOK_AUSLOESER.some((b) => b.id === a.id)).length).toBe(5);
     const d = VERW_VERWALTUNG_DOK_GESTEN.map((g) => gesteDeckel(gesteVon(g.id), {}));
-    expect([d.filter((x) => x === 1).length, d.filter((x) => x === 3).length]).toEqual([40, 5]);
+    expect([d.filter((x) => x === 1).length, d.filter((x) => x === 3).length]).toEqual([41, 5]);
     expect(gesteGrenzeText(gesteVon("vw.nachweisAblauf.medizinischOeffnen"))).toBe("Gesundheitsdaten (Art. 9 DSGVO): nur von Hand: höchstens Stufe 1");
     expect(gesteGrenzeText(gesteVon("vw.dokumentTypen.dokumentTypLoeschen"))).toBe("Ein Dokumenttyp trägt eine Sperrregel: nie allein: höchstens Stufe 3");
   });

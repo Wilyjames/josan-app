@@ -1,5 +1,5 @@
 // ============================================================
-//  VERNETZUNG V6.verw.3a (17.12.2026, B5) — DOMAINE verw : LA VERWALTUNG, DOKUMENTE ET NACHWEISE (8 Abläufe, 45 pas).
+//  VERNETZUNG V6.verw.3a (17.12.2026, B5) — DOMAINE verw : LA VERWALTUNG, DOKUMENTE ET NACHWEISE (8 Abläufe, 46 pas).
 //  Même clé que V6.verw.1 (vernetzung:wirkung_verw_1217) ; enregistré par verw.js, même morceau wirkung.
 //  Les portes sont celles de verwaltungRepository (magasin sériel state:verwaltung, garde torWache, refus nommés).
 //  Données de personnes : un brouillon porte des ids (fiche, type, pièce) et un palier, jamais un nom ni un document médical
@@ -64,8 +64,9 @@ const TYP_PURGE = { id: "vw.dokumentTypen.dokumentTypEndgueltigLoeschen", ablauf
   ausfuehren: async (e) => { pruefen(await vw.dokumentTypEndgueltigLoeschen({ id: e.typ, grund: `Seit ${e.seit} im Papierkorb, ohne Dokument (Vorschlag des Zwillings)`, akteur: null, drole: drole() })); return { typ: e.typ }; } };
 
 export const VERW_VERWALTUNG_DOK_GESTEN = Object.freeze([
-  // dokumentAblauf (4)
+  // dokumentAblauf (5)
   nur("dokumentAblauf", "dokumentAblaufMelden", "Ablauf-Warnungen senden", SELBST),
+  { ...nur("dokumentAblauf", "appDokumentAblaufMelden", "Ablauf-Warnungen in der App anzeigen", SELBST), schritt: "app.dokumentAblaufMelden" },   // 5e pas du catalogue (la dissection en comptait 4)
   nur("dokumentAblauf", "dokumentAnfordern", "Ablaufendes Dokument anfordern", "Wie im Ablauf „Nachweis-Ablauf“ (ein Fall, ein Vorgang)"),
   nur("dokumentAblauf", "nachweisUebernehmen", "Eingereichten Nachweis übernehmen", DATEN),
   nur("dokumentAblauf", "dokumentPruefen", "Dokument kontrollieren", "Wie im Ablauf „Nachweis-Ablauf“ (ein Fall, ein Vorgang)"),
