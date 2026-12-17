@@ -7206,7 +7206,7 @@
    "notiz": "D5bis, D5.ketten.neuerAuftrag",
    "aktiv": true,
    "wo": [
-    "src/lib/ketten/neuerAuftrag.js:150"
+    "src/lib/ketten/neuerAuftrag.js:56"
    ]
   },
   {
@@ -13735,7 +13735,7 @@
      "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "nr": 1,
      "titel_de": "Baustelle im Wochenplan anlegen (einsatzleiter, Kern)",
-     "beleg": "src/lib/ketten/neuerAuftrag.js:150",
+     "beleg": "src/lib/ketten/neuerAuftrag.js:56",
      "schreibt": "KV state:koordination via todoRepository.todoSpeichern (+ state:ketten)",
      "auch": [],
      "rechtZeile": "src/lib/roles.js:1567",

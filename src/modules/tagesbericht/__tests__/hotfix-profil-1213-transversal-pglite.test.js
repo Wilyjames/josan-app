@@ -91,15 +91,19 @@ const KONTO_PROFILE_ERLAUBT = {
 const KONTO_PROFILE_DATEI = {
   "20261217410100_c14_krank_datum.sql · zwilling_ablauf_kontrolle": "C14 ② : filtre de sortie du corps renommé ; garde de droit (retire des causes, n'en ajoute aucune)",
 };
-const filtreC14Zeuge = (body) => {
+// C8 (rouges pose 1217) : depuis C14 37e3fff1a0 le filtre lit les profils de l'appelant comme le corps, par
+// zwilling_verteil_profile(auth.uid()) (fix:nur_hauptprofil_1213 AN : le principal ; AUS : zwilling_konto_profile, l'union) —
+// toujours l'appelant seul ; les deux formes exactes sont admises, commentaires SQL retirés avant le compte.
+const filtreC14Zeuge = (roh) => {
+  const body = roh.replace(/--[^\n]*/g, "");
   const f = [];
   if (!/:=\s*public\.zwilling_ablauf_kontrolle_c14roh\(\)/.test(body)) f.push("n'appelle plus le corps renommé");
   if (/\b(insert|update|delete)\b/i.test(body)) f.push("écrit");
   const nutz = [...body.matchAll(/v_meine/g)].length;
-  const erlaubt = [...body.matchAll(/v_meine\s*:=\s*coalesce\(public\.zwilling_konto_profile\(auth\.uid\(\)\), '\{\}'::text\[\]\)/g)].length
+  const erlaubt = [...body.matchAll(/v_meine\s*:=\s*coalesce\(public\.zwilling_(konto|verteil)_profile\(auth\.uid\(\)\), '\{\}'::text\[\]\)/g)].length
     + [...body.matchAll(/=\s*any\s*\(v_meine\)/g)].length + [...body.matchAll(/\bv_meine\s+text\[\];/g)].length;
   if (nutz !== erlaubt) f.push("les profils du compte servent à autre chose qu'une garde « = any (v_meine) »");
-  if ([...body.matchAll(/zwilling_konto_profile\(/g)].length !== 1) f.push("lit les profils d'un autre compte que l'appelant");
+  if ([...body.matchAll(/zwilling_(konto|verteil)_profile\(/g)].length !== 1 || [...body.matchAll(/zwilling_(konto|verteil)_profile\(auth\.uid\(\)\)/g)].length !== 1) f.push("lit les profils d'un autre compte que l'appelant");
   return f;
 };
 // instantané client revu le 13.12 : chaque fichier lit `droles` pour un DROIT, une session, une trace ou une démo — aucune
@@ -220,7 +224,9 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
     expect(filtreC14Zeuge(gut)).toEqual([]);
     expect(filtreC14Zeuge(gut + " insert into public.t values (1);")).toEqual(["écrit"]);
     expect(filtreC14Zeuge(gut + " return v_meine;")).toEqual(["les profils du compte servent à autre chose qu'une garde « = any (v_meine) »"]);
-    expect(filtreC14Zeuge(gut.replace("auth.uid()", "p_uid"))).toEqual(["les profils du compte servent à autre chose qu'une garde « = any (v_meine) »"]);   // un autre compte que l'appelant
+    expect(filtreC14Zeuge(gut.replace("auth.uid()", "p_uid"))).toEqual(["les profils du compte servent à autre chose qu'une garde « = any (v_meine) »", "lit les profils d'un autre compte que l'appelant"]);   // un autre compte que l'appelant
+    expect(filtreC14Zeuge(gut.replace("zwilling_konto_profile", "zwilling_verteil_profile"))).toEqual([]);   // C14 37e3fff1a0 : la forme du corps
+    expect(filtreC14Zeuge(gut + " -- zwilling_konto_profile(p_autre) en commentaire")).toEqual([]);
     expect(filtreC14Zeuge(gut + " y := public.zwilling_konto_profile(p_autre);")).toEqual(["lit les profils d'un autre compte que l'appelant"]);
   });
   it("le profil principal SANS le Träger choisi (zwilling_hp_hauptprofil) : seulement où il est juste (revu) — un profil sans titulaire principal resterait sans personne", () => {

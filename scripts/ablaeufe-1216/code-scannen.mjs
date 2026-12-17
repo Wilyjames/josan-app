@@ -39,7 +39,7 @@ const ROLLEN_ZEILE = (b) => { const i = ROLLEN_TEXT.findIndex((l, j) => j > ROLL
 const LOHN_BEREICHE = Object.keys(SCHREIB_BEREICHE).filter((k) => /lohn|^abschluss$|^buero$/.test(k));
 
 // ---- 1. les fichiers (jamais un fichier de paie, jamais un banc, jamais un fichier généré) --------------------------------
-const VERBOTEN = (p) => /lohn/i.test(p) || /AbwesenheitenView\.jsx$/.test(p);
+const VERBOTEN = (p) => /lohn/i.test(p) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/.test(p);   // C8 17.12 : toute la liste de la paie
 function dateien(dir, out = []) {
   for (const n of readdirSync(dir)) {
     const f = path.join(dir, n), r = rel(f);

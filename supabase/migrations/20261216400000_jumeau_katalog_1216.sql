@@ -1,7 +1,7 @@
 -- =============================================================================
 -- ADAPT-JUMEAU-2 (16.12.2026) — le catalogue des Abläufe tiré du code, côté serveur (clé concept:jumeau_ablaeufe_1216).
 -- GÉNÉRÉ par node scripts/adapt-jumeau-1216/katalog-sql.mjs — ne pas modifier à la main.
--- Source : src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json (dissection-1216, 535 Abläufe, 1378 Schritte hors paie).
+-- Source : src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json (dissection-1216, 534 Abläufe, 1376 Schritte hors paie).
 -- AUS (clé absente ou autre valeur) : chaque lecteur rend la réponse d'hier (8, null) ; rien d'autre ne lit cette table.
 -- Paie : aucun pas de paie n'est écrit (titre seul côté client, jamais joué). Inverse : supabase/rollback/20261216400000_jumeau_katalog_1216_inverse.sql
 -- =============================================================================
@@ -971,8 +971,6 @@ insert into public.jumeau_katalog_1216 (ablauf_id, ablauf_name, nr, titel, profi
   ('d4_verwaltung_neueinstellung', 'Neueinstellung: Fiche, Funktionen, Nachweise', 1, 'Neuen Mitarbeiter anlegen (+ Mitarbeiter)', 'verwaltung', array['teamleiter', 'einsatzleiter', 'chefin', 'master']::text[], null),
   ('d4_verwaltung_neueinstellung', 'Neueinstellung: Fiche, Funktionen, Nachweise', 2, 'Urlaubsanspruch aus der Fiche ins Urlaubskonto übernehmen', 'verwaltung', array['chefin', 'master']::text[], null),
   ('d4_verwaltung_dokument_typen', 'Dokumenttypen und Sperrregel pflegen', 1, 'Sperrregel für die Planung ändern', 'verwaltung', array['chefin', 'master', 'teamleiter']::text[], null),
-  ('d4_verwaltung_einsatz_freigabe', 'Einsatz-Freigabe für Urlaub entscheiden', 1, 'Einsatz-Freigabe erteilen oder ablehnen', 'einsatzleiter', array['chefin', 'master']::text[], null),
-  ('d4_verwaltung_einsatz_freigabe', 'Einsatz-Freigabe für Urlaub entscheiden', 2, 'Einsatz-Freigabe-Entscheidung zurücknehmen', 'einsatzleiter', array['chefin', 'master']::text[], null),
   ('d4_verwaltung_psa_ausgabe_unterschrift', 'PSA-Erhalt unterschreiben', 1, 'PSA-Ausgabe quittieren (Unterschrift)', 'mitarbeiter', '{}'::text[], null),
   ('d4_verwaltung_austritt', 'Austritt: Mitarbeiter entfernen und Kaskade', 1, 'Austritt: Mitarbeiter entfernen und alles Zugehörige archivieren (Kaskade)', 'verwaltung', array['teamleiter', 'einsatzleiter', 'chefin', 'master']::text[], null),
   ('d4_statistik_kosten_zuordnung', 'Kosten-Zuordnung: Kostenmodell einstellen und Vorschläge entscheiden', 1, 'Kostenmodell einer Kategorie ändern', 'statistiker', array['chefin', 'master']::text[], null),
