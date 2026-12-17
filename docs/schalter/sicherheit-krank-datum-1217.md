@@ -12,7 +12,8 @@ approuvée (arrêt maladie compris) ou une fenêtre du Tagesbericht rendait, à 
 cause « Träger abwesend » **avec sa date de début**. Sous la clé :
 - la date de début (`am` de la cause « abwesend ») n'est rendue à **personne** ; le motif ne l'a jamais été ;
 - « abwesend » n'est montré qu'à la **Leitung** (chefin, master), au **porteur** lui-même et au compte qui porte la
-  **Vertretung** nommée ;
+  **Vertretung** nommée. Les profils de l'appelant sont lus comme le corps les lit (`zwilling_verteil_profile`) : sous
+  `fix:nur_hauptprofil_1213` AN, seul le profil principal compte ; AUS, l'union des profils (banc ⑥) ;
 - tout autre compte qui voit l'étape ne reçoit ni l'absence, ni la Vertretung, ni le constat « ohne_vertretung » (qui
   n'existe que par l'absence). Ses autres constats restent intacts (Frist, étape d'avant, début de l'Ablauf).
 
