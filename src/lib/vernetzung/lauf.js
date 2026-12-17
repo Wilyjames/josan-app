@@ -14,6 +14,7 @@ import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
 import { stufeFuer } from "./stufe.js";
 import { ABLAUF_DOMAENE } from "./domaenen.gen.js";
 import { autopilotStufe, AUTOPILOT_DOMAENEN } from "../autopilot/autopilot.js";
+import { DOMAENE as WIRKUNG_DOMAENE } from "./wirkung/index.js";
 
 export const WIRKUNG_DOMAENEN = Object.freeze(["verw", "plan", "terrain", "ln", "projekte", "res", "komm", "netz", "geld", "notation"]);
 export const wirkungSchalter = (domaene) => `vernetzung:wirkung_${domaene}_1217`;
@@ -36,7 +37,7 @@ export function laufQuellen() {
 }
 
 /** Les fichiers de branchement, chargés seulement sous leur clé. */
-const domaeneLaden = (d) => () => import("./wirkung/index.js").then((m) => m.DOMAENE[d]);
+const domaeneLaden = (d) => () => Promise.resolve(WIRKUNG_DOMAENE[d]);   // pose 1217 : import statique (modules sans effet de bord) — le morceau à part faisait 141 assets > 140 ; rien n'est APPELÉ sans la clé
 const LADER = Object.freeze({
   verw: domaeneLaden("verw"),
   plan: domaeneLaden("plan"),   // V6.plan
