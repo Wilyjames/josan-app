@@ -34,7 +34,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
-import process from "node:process";
+import process from "node:process"; import { auswahlWerte } from "./_katalogAuswahlWerte.mjs";
 
 export const MIGRATIONEN = path.resolve(process.cwd(), "supabase", "migrations");
 
@@ -193,7 +193,7 @@ export function migrationsBild() {
       //  seule cette forme exacte est déballée, tout autre bloc « do » vers le catalogue lève toujours (hier : levait).
       //  (anweisungen() ne connaît que « $$ » : un bloc « $kl$ » arrive coupé au premier « ; », l'insert en est la fin)
       const gekapselt = /^do \$[a-z_]+\$ begin if to_regclass\('public\.tabellen_klassen'\) is not null then (insert into public\.tabellen_klassen\b[\s\S]*)$/i.exec(norm);
-      const ins = /^insert\s+into\s+public\.tabellen_klassen\s*\(([^)]*)\)\s*values\s*(.*)$/i.exec(gekapselt ? gekapselt[1] : norm);
+      const ins = /^insert\s+into\s+public\.tabellen_klassen\s*\(([^)]*)\)\s*values\s*(.*)$/i.exec(gekapselt ? gekapselt[1] : norm) || auswahlWerte(norm);   // C24b : + la forme « select … from (values …) v(…) where to_regclass » de 20261217200600
       if (ins) {
         const cols = ins[1].split(",").map((s) => s.trim().toLowerCase());
         const corps = ins[2].replace(/on\s+conflict[\s\S]*$/i, "");
