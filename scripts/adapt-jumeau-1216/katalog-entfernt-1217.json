@@ -1,0 +1,1654 @@
+[
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"material",
+"unterkunft",
+"projektmanager"
+],
+"titel": "anschlaege Repository Roh: Aendern",
+"profil": "verwaltung",
+"ablauf_id": "anschlaege_anschlaegerepositoryroh",
+"ablauf_name": "anschlaege Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"material",
+"unterkunft",
+"projektmanager"
+],
+"titel": "anschlaege Repository Roh: Lesung Zuruecknehmen",
+"profil": "verwaltung",
+"ablauf_id": "anschlaege_anschlaegerepositoryroh",
+"ablauf_name": "anschlaege Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"material",
+"unterkunft",
+"projektmanager"
+],
+"titel": "anschlaege Repository Roh: Als Gelesen",
+"profil": "verwaltung",
+"ablauf_id": "anschlaege_anschlaegerepositoryroh",
+"ablauf_name": "anschlaege Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 4,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"material",
+"unterkunft",
+"projektmanager"
+],
+"titel": "anschlaege Repository Roh: Migriere Vom Legacy",
+"profil": "verwaltung",
+"ablauf_id": "anschlaege_anschlaegerepositoryroh",
+"ablauf_name": "anschlaege Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 5,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"material",
+"unterkunft",
+"projektmanager"
+],
+"titel": "anschlaege Repository Roh: Loeschen",
+"profil": "verwaltung",
+"ablauf_id": "anschlaege_anschlaegerepositoryroh",
+"ablauf_name": "anschlaege Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Checkin Status: Status Melden",
+"profil": "mitarbeiter",
+"ablauf_id": "antraege_checkinstatus",
+"ablauf_name": "Checkin Status",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kv: Antrag Stellen",
+"profil": "mitarbeiter",
+"ablauf_id": "antraege_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Kv: Tausch Kollege Antwort",
+"profil": "mitarbeiter",
+"ablauf_id": "antraege_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter"
+],
+"titel": "Kv: Antrag Bearbeiten",
+"profil": "verwaltung",
+"ablauf_id": "antraege_kv__2",
+"ablauf_name": "Kv (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"teamleiter",
+"einsatzleiter"
+],
+"titel": "Kv: Tausch Umsetzen",
+"profil": "verwaltung",
+"ablauf_id": "antraege_kv__2",
+"ablauf_name": "Kv (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [
+"teamleiter",
+"einsatzleiter"
+],
+"titel": "Kv: Genehmigung Zuruecknehmen",
+"profil": "verwaltung",
+"ablauf_id": "antraege_kv__2",
+"ablauf_name": "Kv (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kv: Tausch Zurueckziehen",
+"profil": "mitarbeiter",
+"ablauf_id": "antraege_kv__3",
+"ablauf_name": "Kv (Teil 3)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter"
+],
+"titel": "Kv: Abzug Stornieren",
+"profil": "verwaltung",
+"ablauf_id": "antraege_kv__4",
+"ablauf_name": "Kv (Teil 4)",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"teamleiter",
+"einsatzleiter"
+],
+"titel": "Kv: Antrag Loeschen",
+"profil": "verwaltung",
+"ablauf_id": "antraege_kv__4",
+"ablauf_name": "Kv (Teil 4)",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [
+"teamleiter",
+"einsatzleiter"
+],
+"titel": "Kv: Antrag Wiederherstellen",
+"profil": "verwaltung",
+"ablauf_id": "antraege_kv__4",
+"ablauf_name": "Kv (Teil 4)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kv: Checkin Buchen",
+"profil": "mitarbeiter",
+"ablauf_id": "antraege_kv__5",
+"ablauf_name": "Kv (Teil 5)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter"
+],
+"titel": "Antraege: Seede Demo Sonstige Antraege",
+"profil": "verwaltung",
+"ablauf_id": "antraege_repository",
+"ablauf_name": "Antraege",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "roh: Nachfassen",
+"profil": "qm",
+"ablauf_id": "audit_roh",
+"ablauf_name": "roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Alle Profil: Setzen",
+"profil": "jedes",
+"ablauf_id": "chat_alleprofilrepository",
+"ablauf_name": "Alle Profil",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "chat Repository Roh: Reaktivieren",
+"profil": "jedes",
+"ablauf_id": "chat_chatrepositoryroh",
+"ablauf_name": "chat Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "chat Repository Roh: Parse",
+"profil": "jedes",
+"ablauf_id": "chat_chatrepositoryroh",
+"ablauf_name": "chat Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [],
+"titel": "chat Repository Roh: Archivieren",
+"profil": "jedes",
+"ablauf_id": "chat_chatrepositoryroh",
+"ablauf_name": "chat Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kv: Senden",
+"profil": "jedes",
+"ablauf_id": "chat_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Kv: Als Gelesen",
+"profil": "jedes",
+"ablauf_id": "chat_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kv: Nachricht Bearbeiten",
+"profil": "mitarbeiter",
+"ablauf_id": "chat_kv__2",
+"ablauf_name": "Kv (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Kv: Nachricht Zuruecknehmen",
+"profil": "mitarbeiter",
+"ablauf_id": "chat_kv__2",
+"ablauf_name": "Kv (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [],
+"titel": "Kv: Lesung Zuruecknehmen",
+"profil": "mitarbeiter",
+"ablauf_id": "chat_kv__2",
+"ablauf_name": "Kv (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Tables: Senden",
+"profil": "jedes",
+"ablauf_id": "chat_tables",
+"ablauf_name": "Tables",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Tables: Nachricht Bearbeiten",
+"profil": "mitarbeiter",
+"ablauf_id": "chat_tables__2",
+"ablauf_name": "Tables (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Tables: Nachricht Zuruecknehmen",
+"profil": "mitarbeiter",
+"ablauf_id": "chat_tables__2",
+"ablauf_name": "Tables (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Tables: Als Gelesen",
+"profil": "jedes",
+"ablauf_id": "chat_tables__3",
+"ablauf_name": "Tables (Teil 3)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Tables: Direkt Oeffnen",
+"profil": "mitarbeiter",
+"ablauf_id": "chat_tables__4",
+"ablauf_name": "Tables (Teil 4)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Team Server: Alle Entfernen",
+"profil": "jedes",
+"ablauf_id": "chat_teamserver",
+"ablauf_name": "Team Server",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "roh: Anlegen",
+"profil": "qm",
+"ablauf_id": "data_roh",
+"ablauf_name": "roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "dateien Repository Roh: Status Setzen",
+"profil": "verwaltung",
+"ablauf_id": "dateien_dateienrepositoryroh",
+"ablauf_name": "dateien Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "dateien Repository Roh: Status Entfernen",
+"profil": "verwaltung",
+"ablauf_id": "dateien_dateienrepositoryroh",
+"ablauf_name": "dateien Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "dateien Repository Roh: Foto Hinzufuegen",
+"profil": "verwaltung",
+"ablauf_id": "dateien_dateienrepositoryroh",
+"ablauf_name": "dateien Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 4,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "dateien Repository Roh: Foto Loeschen",
+"profil": "verwaltung",
+"ablauf_id": "dateien_dateienrepositoryroh",
+"ablauf_name": "dateien Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 5,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "dateien Repository Roh: Foto Wiederherstellen",
+"profil": "verwaltung",
+"ablauf_id": "dateien_dateienrepositoryroh",
+"ablauf_name": "dateien Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 6,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "dateien Repository Roh: Foto Verschieben",
+"profil": "verwaltung",
+"ablauf_id": "dateien_dateienrepositoryroh",
+"ablauf_name": "dateien Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "Dateien: Seede Demo Dateien",
+"profil": "verwaltung",
+"ablauf_id": "dateien_repository",
+"ablauf_name": "Dateien",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "katalog Roh: Katalog Beobachten",
+"profil": "verwaltung",
+"ablauf_id": "datencenter_katalogroh",
+"ablauf_name": "katalog Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "register Roh: Ablegen",
+"profil": "verwaltung",
+"ablauf_id": "datencenter_registerroh",
+"ablauf_name": "register Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "register Zeiger Roh: Zeiger Setzen",
+"profil": "verwaltung",
+"ablauf_id": "datencenter_registerzeigerroh",
+"ablauf_name": "register Zeiger Roh",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "register Zeiger Roh: Zeiger Wieder Oeffnen",
+"profil": "verwaltung",
+"ablauf_id": "datencenter_registerzeigerroh",
+"ablauf_name": "register Zeiger Roh",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "register Zeiger Roh: Vorschlag Bestaetigen",
+"profil": "verwaltung",
+"ablauf_id": "datencenter_registerzeigerroh",
+"ablauf_name": "register Zeiger Roh",
+"frist_werktage": null
+},
+{
+"nr": 4,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "register Zeiger Roh: Zeiger Setzen Viele",
+"profil": "verwaltung",
+"ablauf_id": "datencenter_registerzeigerroh",
+"ablauf_name": "register Zeiger Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "Zurueck: Zurueckstellen",
+"profil": "verwaltung",
+"ablauf_id": "datencenter_zurueckrepository",
+"ablauf_name": "Zurueck",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"lnb",
+"kraftstoff",
+"fuhrpark"
+],
+"titel": "Zurueck: Zurueckholen",
+"profil": "verwaltung",
+"ablauf_id": "datencenter_zurueckrepository",
+"ablauf_name": "Zurueck",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Global: Global Demo Deaktivieren",
+"profil": "master",
+"ablauf_id": "demo_global",
+"ablauf_name": "Global",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Global: Werks Reset",
+"profil": "master",
+"ablauf_id": "demo_global",
+"ablauf_name": "Global",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "dokumentation Repository Roh: Regeln Speichern",
+"profil": "jedes",
+"ablauf_id": "dokumentation_dokumentationrepositoryroh",
+"ablauf_name": "dokumentation Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter"
+],
+"titel": "nk Roh: Liste",
+"profil": "qm",
+"ablauf_id": "lib_nkroh",
+"ablauf_name": "nk Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "kanal Repository Roh: Als Gelesen",
+"profil": "mitarbeiter",
+"ablauf_id": "ln_kanalrepositoryroh",
+"ablauf_name": "kanal Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "kanal Repository Roh: Zuruecknehmen",
+"profil": "lnb",
+"ablauf_id": "ln_kanalrepositoryroh__2",
+"ablauf_name": "kanal Repository Roh (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kv: Einreichen",
+"profil": "lnb",
+"ablauf_id": "ln_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Kv: Entfernen",
+"profil": "lnb",
+"ablauf_id": "ln_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "ln Postfach Repository Roh: Kw Schliessen",
+"profil": "lnb",
+"ablauf_id": "ln_lnpostfachrepositoryroh",
+"ablauf_name": "ln Postfach Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "ln Postfach Repository Roh: Kw Oeffnen",
+"profil": "lnb",
+"ablauf_id": "ln_lnpostfachrepositoryroh",
+"ablauf_name": "ln Postfach Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [],
+"titel": "ln Postfach Repository Roh: Erwartung Bestaetigen",
+"profil": "lnb",
+"ablauf_id": "ln_lnpostfachrepositoryroh",
+"ablauf_name": "ln Postfach Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 4,
+"auch": [],
+"titel": "ln Postfach Repository Roh: Erwartung Zuruecknehmen",
+"profil": "lnb",
+"ablauf_id": "ln_lnpostfachrepositoryroh",
+"ablauf_name": "ln Postfach Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 5,
+"auch": [],
+"titel": "ln Postfach Repository Roh: Ausnahme Setzen",
+"profil": "lnb",
+"ablauf_id": "ln_lnpostfachrepositoryroh",
+"ablauf_name": "ln Postfach Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 6,
+"auch": [],
+"titel": "ln Postfach Repository Roh: Ausnahme Zuruecknehmen",
+"profil": "lnb",
+"ablauf_id": "ln_lnpostfachrepositoryroh",
+"ablauf_name": "ln Postfach Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 7,
+"auch": [],
+"titel": "ln Postfach Repository Roh: Prioritaet Setzen",
+"profil": "lnb",
+"ablauf_id": "ln_lnpostfachrepositoryroh",
+"ablauf_name": "ln Postfach Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Management: T",
+"profil": "lnb",
+"ablauf_id": "ln_managementrepository",
+"ablauf_name": "Management",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Management: Ln Art Setzen",
+"profil": "lnb",
+"ablauf_id": "ln_managementrepository",
+"ablauf_name": "Management",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "rechnung Repository Roh: Zeitraum Zuordnen",
+"profil": "lnb",
+"ablauf_id": "ln_rechnungrepositoryroh",
+"ablauf_name": "rechnung Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "rechnung Repository Roh: Aufheben",
+"profil": "einsatzleiter",
+"ablauf_id": "ln_rechnungrepositoryroh__2",
+"ablauf_name": "rechnung Repository Roh (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "rechnung Repository Roh: Bestaetigen",
+"profil": "lnb",
+"ablauf_id": "ln_rechnungrepositoryroh__3",
+"ablauf_name": "rechnung Repository Roh (Teil 3)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"einsatzleiter",
+"material",
+"unterkunft",
+"projektmanager"
+],
+"titel": "rechnung Repository Roh: Ablehnen",
+"profil": "verwaltung",
+"ablauf_id": "ln_rechnungrepositoryroh__4",
+"ablauf_name": "rechnung Repository Roh (Teil 4)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Ln: Spiegle Ln Rec",
+"profil": "lnb",
+"ablauf_id": "ln_repository",
+"ablauf_name": "Ln",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Ln: Tag Von",
+"profil": "lnb",
+"ablauf_id": "ln_repository",
+"ablauf_name": "Ln",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kv: Regeln Speichern",
+"profil": "einsatzleiter",
+"ablauf_id": "notation_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Kv: Regeln Zuruecksetzen",
+"profil": "einsatzleiter",
+"ablauf_id": "notation_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [],
+"titel": "Kv: Bewertung Hinzufuegen",
+"profil": "einsatzleiter",
+"ablauf_id": "notation_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 4,
+"auch": [],
+"titel": "Kv: Puenktlichkeit Stornieren",
+"profil": "einsatzleiter",
+"ablauf_id": "notation_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kv: Puenktlichkeit Buchen",
+"profil": "mitarbeiter",
+"ablauf_id": "notation_kv__2",
+"ablauf_name": "Kv (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kv: Letzte Lesemarkierung Zuruecknehmen",
+"profil": "jedes",
+"ablauf_id": "notifications_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Kv: Schreiben",
+"profil": "jedes",
+"ablauf_id": "notifications_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [],
+"titel": "Kv: Schreiben",
+"profil": "jedes",
+"ablauf_id": "notifications_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 4,
+"auch": [],
+"titel": "Kv: Schreiben",
+"profil": "jedes",
+"ablauf_id": "notifications_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 5,
+"auch": [],
+"titel": "Kv: Entfernen",
+"profil": "jedes",
+"ablauf_id": "notifications_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Nicht Stoeren: Nicht Stoeren Setzen",
+"profil": "mitarbeiter",
+"ablauf_id": "notifications_nichtstoeren",
+"ablauf_name": "Nicht Stoeren",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Notifications: Glocken Nachholen",
+"profil": "jedes",
+"ablauf_id": "notifications_repository",
+"ablauf_name": "Notifications",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Notifications: Seede Demo Notifications",
+"profil": "jedes",
+"ablauf_id": "notifications_repository",
+"ablauf_name": "Notifications",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Tables: Letzte Lesemarkierung Zuruecknehmen",
+"profil": "jedes",
+"ablauf_id": "notifications_tables",
+"ablauf_name": "Tables",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Tables: Push Geraet Abgleichen",
+"profil": "jedes",
+"ablauf_id": "notifications_tables",
+"ablauf_name": "Tables",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [],
+"titel": "Tables: Push Probe Anfordern",
+"profil": "jedes",
+"ablauf_id": "notifications_tables",
+"ablauf_name": "Tables",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Papierkorb: Papierkorb Wiederherstellen",
+"profil": "master",
+"ablauf_id": "papierkorb_repository",
+"ablauf_name": "Papierkorb",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"statistiker",
+"projektmanager",
+"einsatzleiter",
+"material"
+],
+"titel": "Akten: Punkt Geprueft",
+"profil": "qm",
+"ablauf_id": "projekte_aktenrepository",
+"ablauf_name": "Akten",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"statistiker"
+],
+"titel": "Ln Versand Daten: Absender Anlegen",
+"profil": "projektmanager",
+"ablauf_id": "projekte_lnversanddaten",
+"ablauf_name": "Ln Versand Daten",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"statistiker"
+],
+"titel": "Ln Versand Daten: Absender Aendern",
+"profil": "projektmanager",
+"ablauf_id": "projekte_lnversanddaten",
+"ablauf_name": "Ln Versand Daten",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [
+"statistiker"
+],
+"titel": "Ln Versand Daten: Eingang Erledigen",
+"profil": "projektmanager",
+"ablauf_id": "projekte_lnversanddaten",
+"ablauf_name": "Ln Versand Daten",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"statistiker"
+],
+"titel": "Nachtrag Terrain: Mehrleistung Melden",
+"profil": "projektmanager",
+"ablauf_id": "projekte_nachtragterrainrepository",
+"ablauf_name": "Nachtrag Terrain",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"statistiker"
+],
+"titel": "Nachtrag Terrain: Mehrleistung Uebernehmen",
+"profil": "projektmanager",
+"ablauf_id": "projekte_nachtragterrainrepository",
+"ablauf_name": "Nachtrag Terrain",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [
+"statistiker"
+],
+"titel": "Nachtrag Terrain: Nachtrag Nachweis Ergaenzen",
+"profil": "projektmanager",
+"ablauf_id": "projekte_nachtragterrainrepository",
+"ablauf_name": "Nachtrag Terrain",
+"frist_werktage": null
+},
+{
+"nr": 4,
+"auch": [
+"statistiker"
+],
+"titel": "Nachtrag Terrain: Mehrleistung Bestaetigen",
+"profil": "projektmanager",
+"ablauf_id": "projekte_nachtragterrainrepository",
+"ablauf_name": "Nachtrag Terrain",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "projekte Repository Roh: Variante Annehmen",
+"profil": "chefin",
+"ablauf_id": "projekte_projekterepositoryroh__2",
+"ablauf_name": "projekte Repository Roh (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "projekte Repository Roh: Variante Verwerfen",
+"profil": "chefin",
+"ablauf_id": "projekte_projekterepositoryroh__2",
+"ablauf_name": "projekte Repository Roh (Teil 2)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"statistiker"
+],
+"titel": "projekte Repository Roh: Katalog Setzen",
+"profil": "projektmanager",
+"ablauf_id": "projekte_projekterepositoryroh__3",
+"ablauf_name": "projekte Repository Roh (Teil 3)",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"statistiker"
+],
+"titel": "projekte Repository Roh: Nachtrag Status",
+"profil": "projektmanager",
+"ablauf_id": "projekte_projekterepositoryroh__3",
+"ablauf_name": "projekte Repository Roh (Teil 3)",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [
+"statistiker"
+],
+"titel": "projekte Repository Roh: Loeschen",
+"profil": "projektmanager",
+"ablauf_id": "projekte_projekterepositoryroh__3",
+"ablauf_name": "projekte Repository Roh (Teil 3)",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"statistiker"
+],
+"titel": "qm Freigabe Roh: Freigabe Erteilen",
+"profil": "projektmanager",
+"ablauf_id": "projekte_qmfreigaberoh",
+"ablauf_name": "qm Freigabe Roh",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"statistiker"
+],
+"titel": "qm Freigabe Roh: Freigabe Zurueckziehen",
+"profil": "projektmanager",
+"ablauf_id": "projekte_qmfreigaberoh",
+"ablauf_name": "qm Freigabe Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"statistiker"
+],
+"titel": "Roh: Speichern",
+"profil": "projektmanager",
+"ablauf_id": "projektierung_roh",
+"ablauf_name": "Roh",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"statistiker"
+],
+"titel": "Roh: Index Neu Aufbauen",
+"profil": "projektmanager",
+"ablauf_id": "projektierung_roh",
+"ablauf_name": "Roh",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [
+"statistiker"
+],
+"titel": "Roh: Regelwerk Speichern",
+"profil": "projektmanager",
+"ablauf_id": "projektierung_roh",
+"ablauf_name": "Roh",
+"frist_werktage": null
+},
+{
+"nr": 4,
+"auch": [
+"statistiker"
+],
+"titel": "Roh: Regelwerk Zuruecksetzen",
+"profil": "projektmanager",
+"ablauf_id": "projektierung_roh",
+"ablauf_name": "Roh",
+"frist_werktage": null
+},
+{
+"nr": 5,
+"auch": [
+"statistiker"
+],
+"titel": "Roh: Loeschen",
+"profil": "projektmanager",
+"ablauf_id": "projektierung_roh",
+"ablauf_name": "Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Roh: Vorschlagen",
+"profil": "jedes",
+"ablauf_id": "smart_roh",
+"ablauf_name": "Roh",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Roh: Annehmen",
+"profil": "jedes",
+"ablauf_id": "smart_roh",
+"ablauf_name": "Roh",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [],
+"titel": "Roh: Ablehnen",
+"profil": "jedes",
+"ablauf_id": "smart_roh",
+"ablauf_name": "Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Stammdaten Schirm: Konto Hierher",
+"profil": "verwaltung",
+"ablauf_id": "stammdaten_stammdatenschirm",
+"ablauf_name": "Stammdaten Schirm",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kv: Kostenmodell Setzen",
+"profil": "statistiker",
+"ablauf_id": "statistik_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Kv: Kostenmodell Zuruecksetzen",
+"profil": "statistiker",
+"ablauf_id": "statistik_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [],
+"titel": "Kv: Zuordnung Setzen",
+"profil": "statistiker",
+"ablauf_id": "statistik_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 4,
+"auch": [],
+"titel": "Kv: Eigene Kosten Speichern",
+"profil": "statistiker",
+"ablauf_id": "statistik_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 5,
+"auch": [],
+"titel": "Kv: Eigene Kosten Loeschen",
+"profil": "statistiker",
+"ablauf_id": "statistik_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 6,
+"auch": [],
+"titel": "Kv: Eigene Kosten Wiederherstellen",
+"profil": "statistiker",
+"ablauf_id": "statistik_kv",
+"ablauf_name": "Kv",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "regeln: Setzen",
+"profil": "statistiker",
+"ablauf_id": "statistik_regeln",
+"ablauf_name": "regeln",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "regeln: Zuruecksetzen",
+"profil": "statistiker",
+"ablauf_id": "statistik_regeln",
+"ablauf_name": "regeln",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Statistik: Datev Einstellungen Setzen",
+"profil": "statistiker",
+"ablauf_id": "statistik_repository",
+"ablauf_name": "Statistik",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Ablauf: Schreiben",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_ablaufrepository",
+"ablauf_name": "Ablauf",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Anhang: Archivieren",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_anhangrepository",
+"ablauf_name": "Anhang",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Dialog: Lesen",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_dialogrepository",
+"ablauf_name": "Dialog",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Dialog: Punkte Offen",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_dialogrepository",
+"ablauf_name": "Dialog",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Einstufung: Einstufen",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_einstufungrepository",
+"ablauf_name": "Einstufung",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Fristen: Schreiben",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_fristenrepository",
+"ablauf_name": "Fristen",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Fristen: Erledigen",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_fristenrepository",
+"ablauf_name": "Fristen",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Funktion Last: Anwenden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_funktionlastrepository",
+"ablauf_name": "Funktion Last",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Funktion Last: Zurueck",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_funktionlastrepository",
+"ablauf_name": "Funktion Last",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kanal: Anwenden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_kanalrepository",
+"ablauf_name": "Kanal",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Kanal: Zurueck",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_kanalrepository",
+"ablauf_name": "Kanal",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Kette: Anwenden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_ketterepository",
+"ablauf_name": "Kette",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Kette: Zurueck",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_ketterepository",
+"ablauf_name": "Kette",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Leitung: Entscheiden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_leitungrepository",
+"ablauf_name": "Leitung",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Lernen: Annehmen",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_lernenrepository",
+"ablauf_name": "Lernen",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Lernen: Ablehnen",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_lernenrepository",
+"ablauf_name": "Lernen",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Netz: Entscheiden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_netzrepository",
+"ablauf_name": "Netz",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Quittung: Quittieren",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_quittungrepository",
+"ablauf_name": "Quittung",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Reglage: Anwenden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_reglagerepository",
+"ablauf_name": "Reglage",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Reglage: Zurueck",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_reglagerepository",
+"ablauf_name": "Reglage",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Regler: Anwenden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_reglerrepository",
+"ablauf_name": "Regler",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Regler: Zurueck",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_reglerrepository",
+"ablauf_name": "Regler",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Rueckgabe: Schreiben",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_rueckgaberepository",
+"ablauf_name": "Rueckgabe",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Schritt: Anwenden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_schrittrepository",
+"ablauf_name": "Schritt",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Schritt: Ende",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_schrittrepository",
+"ablauf_name": "Schritt",
+"frist_werktage": null
+},
+{
+"nr": 3,
+"auch": [],
+"titel": "Schritt: Zurueck",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_schrittrepository",
+"ablauf_name": "Schritt",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Schwelle: Anwenden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_schwellerepository",
+"ablauf_name": "Schwelle",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Schwelle: Zurueck",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_schwellerepository",
+"ablauf_name": "Schwelle",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Stufe3: Uebernehmen",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_stufe3repository",
+"ablauf_name": "Stufe3",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Stufe3: Zuruecksetzen",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_stufe3repository",
+"ablauf_name": "Stufe3",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Uebergabe: Schreiben",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_uebergaberepository",
+"ablauf_name": "Uebergabe",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Verantwortung: Anwenden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_verantwortungrepository",
+"ablauf_name": "Verantwortung",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "Verantwortung: Zurueck",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_verantwortungrepository",
+"ablauf_name": "Verantwortung",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Verbindungen: Entscheiden",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_verbindungenrepository",
+"ablauf_name": "Verbindungen",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Zielgespraech Termin: Termin Vorschlagen",
+"profil": "jedes",
+"ablauf_id": "tagesbericht_zielgespraechtermin",
+"ablauf_name": "Zielgespraech Termin",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "funktionen Repository Roh: Funktionen Bestaetigen",
+"profil": "verwaltung",
+"ablauf_id": "verwaltung_funktionenrepositoryroh",
+"ablauf_name": "funktionen Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [],
+"titel": "funktionen Repository Roh: Funktionen Zuruecknehmen",
+"profil": "verwaltung",
+"ablauf_id": "verwaltung_funktionenrepositoryroh",
+"ablauf_name": "funktionen Repository Roh",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [],
+"titel": "Psa Ausgabe Bestand: Psa Artikel Ausgabe Buchen Kv",
+"profil": "verwaltung",
+"ablauf_id": "verwaltung_psaausgabebestand",
+"ablauf_name": "Psa Ausgabe Bestand",
+"frist_werktage": null
+},
+{
+"nr": 1,
+"auch": [
+"teamleiter",
+"lnb"
+],
+"titel": "roh: Umhaengen",
+"profil": "einsatzleiter",
+"ablauf_id": "zeitbefund_roh",
+"ablauf_name": "roh",
+"frist_werktage": null
+},
+{
+"nr": 2,
+"auch": [
+"teamleiter",
+"lnb"
+],
+"titel": "roh: Abwesenheit Zuruecknehmen",
+"profil": "einsatzleiter",
+"ablauf_id": "zeitbefund_roh",
+"ablauf_name": "roh",
+"frist_werktage": null
+}
+]
