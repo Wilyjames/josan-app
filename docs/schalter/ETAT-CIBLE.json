@@ -3752,6 +3752,116 @@
    "fiche": "docs/schalter/zwilling-einheitlich-ensemble-1217.md",
    "migration": "20261217100000_zwilling_einheitlich_ensemble.sql",
    "bemerkung": "17.12 (C6, FIX-SERVEUR ②) : garde lue par 20261217100000_zwilling_einheitlich_ensemble.sql (zwilling_einheitlich_ensemble_an) ; l'autonomie unifiée lit Stufe et plafond dans zwilling_autonomie_stufen(). null = clé absente = AUS. Migration écrite, non appliquée ; une bascule par REPRISE = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:ereignis_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-ereignis-1217.md",
+   "migration": "20261217120600_vernetzung_ereignis.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V7) : garde lue par 20261217120600_vernetzung_ereignis.sql (public.vernetzung_ereignis_an, EN PLUS de concept:vernetzung_1217 et vernetzung:ausfuehrer_1217) : journal des signaux de fin (vernetzung_ereignis_melden) ; et par le client (src/lib/vernetzung/ereignis.js) : le signal de fin d'un Ablauf lance ses suites par l'exécuteur commun. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:luecken_verw_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-luecken-1217.md",
+   "migration": "20261217120700_vernetzung_luecken.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine verw, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:luecken_plan_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-luecken-1217.md",
+   "migration": "20261217120700_vernetzung_luecken.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine plan, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:luecken_terrain_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-luecken-1217.md",
+   "migration": "20261217120700_vernetzung_luecken.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine terrain, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:luecken_ln_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-luecken-1217.md",
+   "migration": "20261217120700_vernetzung_luecken.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine ln, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:luecken_projekte_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-luecken-1217.md",
+   "migration": "20261217120700_vernetzung_luecken.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine projekte, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:luecken_res_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-luecken-1217.md",
+   "migration": "20261217120700_vernetzung_luecken.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine res, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:luecken_komm_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-luecken-1217.md",
+   "migration": "20261217120700_vernetzung_luecken.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine komm, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:luecken_netz_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-luecken-1217.md",
+   "migration": "20261217120700_vernetzung_luecken.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine netz, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:luecken_geld_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-luecken-1217.md",
+   "migration": "20261217120700_vernetzung_luecken.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine geld, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:luecken_notation_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-luecken-1217.md",
+   "migration": "20261217120700_vernetzung_luecken.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine notation, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }

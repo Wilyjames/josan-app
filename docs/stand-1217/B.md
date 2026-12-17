@@ -725,3 +725,58 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - ligne 1 (projekte sans lecteur de niveau) : couverte par V6.projekte (LOT 29), gestes à 1 ; K.
   - ligne 50 (Bandaktion niveaux 3, 4 et 5 identiques) : le niveau 3 « exécute après accord » est une décision écrite (Z1, confirmée par C, en-tête de `bandHandeln.js`) ; E.
 - **Bilan du classement** : S 24 restantes (une faite), M 19, E 14, K 13 ; total 71 avec la ligne faite.
+
+## LOT 32 · V6.netz.3 « ROW.leitstand.autonomieMelden » et « autonomie.verlauf » — le clic qui navigue n'est plus une exécution
+
+- **Constat** : dans `Leitstand.jsx` et `LeitstandPremium.jsx`, le clic sur une option d'exception ne fait que NAVIGUER (`onGehZu`), mais il était déclaré « ausgefuehrt » / « korrigiert » à `zwilling_autonomie_melden` (sauf sous `hotfix:lesbar_1215`). Ce verlauf débloque les niveaux au-dessus de 2 (`ReglerSeite.jsx`) sans qu'aucune exécution ait eu lieu.
+- **Branché**, sous la clé neuve `vernetzung:autonomie_beleg_1217` (AUS : la règle d'avant, `!lesbarAn()`) :
+  - nouveau `zwillingRegler/leitstand/autonomieBeleg.js#autonomieKlickMelden()` ;
+  - dans les deux composants, la condition de la déclaration est changée sur place. L'import est posé sur une ligne d'import existante, sans aucune ligne ajoutée : la garde `kette-kopf-1215` ⑥ épingle `LeitstandPremium.jsx` à 236 lignes. Dans `Leitstand.jsx`, il prend la place de l'import de `lesbarAn`, devenu inutilisé (lint).
+- **Choix** : les deux lignes de la dissection se contredisent : « autonomie.verlauf » demande de déclarer même sous lesbar, et « autonomieMelden » demande de ne compter qu'une exécution réelle. Je retiens la seconde. Une navigation n'est pas une exécution ; tant qu'aucune exécution réelle n'est déclarée là où elle a lieu, les niveaux au-dessus de 2 restent fermés, ce qui est le sens prudent. Déclarer l'exécution réelle (preuve au Verlauf, comme `hebelBelegLesen`) demande une lecture serveur : M.
+- **Bancs** : `zwillingRegler/__tests__/autonomie-beleg-1217.test.js` 3 : AUS = `!lesbarAn()`, AN = jamais déclaré, garde de source sur les deux composants. Voisins (les bancs qui rendent les deux Leitstand, et les gardes qui citent `Leitstand.jsx` : design, entlasten, engpass, porte3, a11y sombre, vues du Planspiel) : 26 fichiers, 300/300 en UTC et en Europe/Berlin. Un premier passage a trouvé la garde des 236 lignes ; corrigé. Build : 139, `dist/` factice.
+
+## LOT 33 · V7 — l'événement de fin devient un départ (clé `vernetzung:ereignis_1217`)
+
+- **Registre** (généré, `scripts/vernetzung/ereignisse-bauen.mjs --check`) : 419 suites du catalogue unique, depuis 324 Abläufe vers 257.
+  - `src/lib/vernetzung/ereignisse.gen.js` : dernier pas de chaque Ablauf (ENDE) ; pour chaque suite, son premier pas et sa marque paie (FOLGEN_ROH, en tableaux : 58 kB, 10,5 kB gzip). Les prédécesseurs (« EREIGNISSE » de la spécification) se relisent par `ereignisseFuer`. Les textes des signaux de fin restent au serveur.
+- **Client** (`src/lib/vernetzung/ereignis.js`, réexporté par `wirkung/index.js` : il vit dans le morceau `wirkung`, sans aucun asset de plus) :
+  - `ereignisMelden({ art, ref, ablauf, ausgeloestVon })` : chaque suite passe par l'exécuteur commun `stufeHandeln` (V5), avec `ausgeloestVon` = l'Ablauf qui finit, donc l'héritage de V4 s'applique. ≥ 4 démarré (ordre avec délai d'Einspruch, Rückgängig), 3 demandé, 2 proposé, 1 signal, 0 rien. Paie : jamais (V11). Domaine non branché : « ohne_geste ».
+  - `ablaufEndeMelden(ordre)` : appelé par `ausfuehren.js#auftragAusfuehren` après un ordre exécuté, sans attendre et sans changer le résultat ; il ne signale que si le pas était le dernier de son Ablauf. Clé AUS : aucun import, aucun appel.
+  - `leser.js` : `EREIGNIS_SCHALTER`, `ereignisAn()` (exécuteurs V5 et clé V7).
+- **Serveur** : migration ÉCRITE et générée `20261217120600_vernetzung_ereignis.sql` et son inverse ; **pas appliquée**.
+  - `vernetzung_folgen` (419 suites, avec le signal de fin) ;
+  - journal `vernetzung_ereignis` (une ligne par Ablauf, référence et suite) ;
+  - `vernetzung_ereignis_an()` ;
+  - `vernetzung_ereignis_melden(art, ref, ablauf, ausgeloest_von)` : Geschäftsführung ; niveau hérité par `vernetzung_stufe` ; clé AUS → `{ aus: true }`, rien n'est écrit.
+  - ETAT-CIBLE.json : l'entrée de la clé (null) ; manifeste : 34 écarts rangés sous « ausstehend » par `scripts/db-manifest-ausstehend.mjs --schreiben` ; `vertretung-pglite` : la migration ajoutée à la liste épinglée.
+- **Choix** :
+  - Nom de la RPC : la spécification disait `zwilling_ereignis_melden(text, text, text, text)`. Ce nom existe déjà (20261213661000, `(text, text, text, text, date default null)`), et un appel à quatre textes serait ambigu. D'où `vernetzung_ereignis_melden`.
+  - « Le moteur du Netz lance le Vorgang suivant » : les Abläufe du catalogue n'ont pas d'id dans le moteur du Netz (`tagesbericht_ablaeufe`) ; le moteur des Abläufe du catalogue, ce sont les exécuteurs communs de V5. Le départ passe donc par `zwilling_auftrag_anlegen`, qui revérifie le niveau et la clé du domaine.
+  - Le serveur journalise et calcule ce que chaque suite commande ; le départ réel reste celui de l'exécuteur, qui plafonne par le geste. La plupart des gestes du catalogue sont à 1 (V6) : leurs suites donnent un signal, rien de plus, tant qu'un lot ne leur donne pas un exécuteur et un Rückgängig.
+  - Seule la fin d'un Ablauf exécutée par un ordre du Zwilling est observée. Une fin faite à la main sera branchée par les lots V8 (E1).
+- **Bancs** :
+  - `ereignis-v7.test.js` 6 : registre généré et conforme au catalogue (419) ; clé AUS : aucun appel ; niveaux 2, 3, 4 → proposé, demandé, démarré, et 1 → signal ; rejeu : un seul ordre ; paie jamais ; journal absent sans effet ; seul le dernier pas d'un ordre exécuté lance la suite.
+  - `ereignis-v7-pglite.test.js` 4 : table = registre ; clé AUS ; niveaux 2, 3, 4 hérités (ligne propre de la suite) ; paie ; rejeu ; Mitarbeiter 42501 ; garde t12 ; aucun DELETE ; inverse.
+  - Les deux en UTC et en Europe/Berlin.
+- **Vérifications** : `src/lib/vernetzung` et `vertretung-pglite`, 31 fichiers, 231/231 en UTC et en Europe/Berlin ; importeurs de `ausfuehren.js` (Mein Zwilling) 47/47 dans les deux fuseaux ; `node scripts/db-manifest.mjs vergleich` : 0 écart non accepté. Build : 139 assets (`wirkung` : 200,8 kB, chargé à la demande sous clé), `dist/` factice.
+- **Suite complète** : le passage par quarts (UTC) a été arrêté par la limite de 2 h de la tâche avant la fin du quart 1. Aucun verdict de suite complète ne peut donc être rendu d'ici ; les vérifications sont ciblées (bancs du lot, voisins, importeurs).
+
+## LOT 34 · V8 · socle — les trous qui sont des données ; plafond « kreis » pour V7
+
+- **Correctif de V7, trouvé en préparant V8** : le catalogue contient 20 composantes cycliques (24 boucles à deux, comme « Nachtrag einreichen ↔ entscheiden »). Au niveau 4, avec des exécuteurs, le Melder de V7 tournerait sans fin dans ces boucles.
+  - `ereignisse.gen.js` : chaque suite qui revient vers son déclencheur est marquée « kreis » (54 suites). La migration V7 (20261217120600), déjà annoncée, reste identique octet pour octet ; le générateur le vérifie.
+  - `ereignis.js` : une suite « kreis » est plafonnée à 3 (`KREIS_DECKEL`), jamais seule ; un Ja humain casse la boucle.
+  - `ausfuehren.js#stufeHandeln` accepte un plafond de l'appelant (`deckel`, optionnel ; sans lui, rien ne change).
+  - Côté serveur, le même plafond est posé par la migration V8 (colonne `kreis`).
+- **Socle V8** (`scripts/vernetzung/luecken-bauen.mjs --check`, une clé par domaine `vernetzung:luecken_<domaine>_1217`, toutes AUS) :
+  - 681 trous hors paie. Sont des données : **18 suites ajoutées** (E1 avec cible) et **134 fins de chaîne confirmées** (E4 sans suite au catalogue).
+  - Écartés (18 trous, 10 couples), raison dite dans `docs/ablaeufe-1217/V8-LUECKEN.md` : déjà au catalogue (7), A = B, paie (V11), échange de service (`TAUSCH_AUTO_FREIGEGEBEN = false`, décision de la propriétaire), et les paires qui referment une boucle (`lehreFesthalten` ↔ `baustellenende`, `ersatzVorbereiten` → `ersatzAbgelehnt`).
+  - **Restent 503 trous de code**, listés un par un et par lot dans `V8-LUECKEN.md` : E1 sans cible 255, E2 (tic serveur) 112, E3 (cloche) 136.
+  - Client : `luecken.gen.js` (9 kB) ; `ereignis.js#folgenVon` y ajoute les suites V8 sous la clé du domaine du trou ; `kettenende(ablauf)` ; `istEnde` connaît le dernier pas d'un Ablauf qui n'a de suite que par V8. `leser.js` : `lueckenSchalter`, `lueckenAn`.
+  - Serveur : migration ÉCRITE `20261217120700_vernetzung_luecken.sql` et son inverse, **pas appliquée**, à appliquer **après** 20261217120600. Elle pose `vernetzung_folgen.luecke` et `.kreis`, la table `vernetzung_kettenende` et `vernetzung_luecken_an` ; `vernetzung_ereignis_melden` est redéfinie (garde de la clé, plafond « kreis »).
+  - ETAT-CIBLE.json : 10 entrées (null) ; manifeste : 12 écarts rangés par le script, `vergleich` à 0 ; `vertretung-pglite` : migration ajoutée à la liste.
+- **Bancs** :
+  - `luecken-v8.test.js` 3 : socle généré conforme (trou d'origine, hors catalogue, hors paie et échange, aucune boucle ; E4 sans suite) ; clés par domaine (AUS rien, AN ce domaine seulement, sans V7 rien) ; une suite ajoutée part comme une suite du catalogue.
+  - `luecken-v8-pglite.test.js` 3 : données = générés ; clé du domaine ; plafond « kreis » au niveau 4 ; garde t12 des 10 clés ; aucun DELETE ; inverse.
+  - `ereignis-v7.test.js` 7 (+1 : « kreis » plafonné à 3, et le marquage vérifié pour les 419 suites) ; `ereignis-v7-pglite.test.js` 4 : il compte les seules suites du catalogue.
+- **Vérifications** : `src/lib/vernetzung`, `vertretung-pglite` et les importeurs de Mein Zwilling, 35 fichiers, 285/285 en UTC et en Europe/Berlin ; `db-manifest vergleich` : 0 écart non accepté. Build : 139 assets (`wirkung` : 209,7 kB), `dist/` factice.

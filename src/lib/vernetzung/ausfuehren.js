@@ -9,7 +9,7 @@
 //  Clé AUS : stufeHandeln ne lit rien, n'appelle rien et rend { lief: false, grund: "aus" } — l'appelant fait comme hier.
 // ============================================================
 import { stufeFuer } from "./stufe.js";
-import { ausfuehrerAn, vernetzungQuellen } from "./leser.js";
+import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
 import { gesteVon, gesteDeckel } from "./gesten.js";
 
 async function rpc(name, args) {
@@ -38,13 +38,13 @@ const flach = (o) => (o && typeof o === "object" && !Array.isArray(o)
  * Agit pour un geste, au niveau réglé. Jamais d'exception.
  * @returns {Promise<{ lief: boolean, grund?: string, stufe?: number, effekt?: string, auftrag?: object, deckel?: number, code?: string }>}
  */
-export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausgeloestVon = null, ctx = {}, schluessel = "" } = {}, quellen = null, porten = AUFTRAG_PORTEN) {
+export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausgeloestVon = null, ctx = {}, schluessel = "", deckel: extraDeckel = null } = {}, quellen = null, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   const g = gesteVon(geste);
   if (!g) return { lief: false, grund: "ohne_geste" };
   const a = ablauf || g.ablauf; const s = schritt || g.schritt;
   const r = stufeFuer({ ablauf: a, schritt: s, ausgeloestVon }, quellen || vernetzungQuellen());
-  const deckel = gesteDeckel(g, ctx);
+  const deckel = Math.min(gesteDeckel(g, ctx), Number.isInteger(extraDeckel) && extraDeckel >= 0 ? extraDeckel : 4);   // V7 : plafond de l'appelant (suite « kreis » : 3)
   const stufe = Math.min(r.wirksam, deckel, 4);
   if (stufe <= 0) return { lief: true, stufe: 0, effekt: "nichts", deckel, grund: r.grund };
   if (stufe === 1) return { lief: true, stufe: 1, effekt: "signal", deckel, grund: r.grund };
@@ -67,7 +67,14 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   try { ergebnis = await g.ausfuehren(auftrag.entwurf || {}, ctx); }
   catch { await porten.erledigt({ p_id: auftrag.id, p_ok: false, p_ergebnis: { fehler: "ausfuehren" } }); return { lief: false, grund: "fehler" }; }
   const r = await porten.erledigt({ p_id: auftrag.id, p_ok: true, p_ergebnis: flach(ergebnis) });
+  if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
+}
+/** V7 (17.12) : le pas exécuté était-il le dernier de son Ablauf ? Alors son signal de fin lance les suites (ereignis.js,
+ *  dans le morceau wirkung déjà chargé par lauf.js). Sans attendre, sans changer le résultat ; clé AUS : rien, aucun import. */
+function endeMelden(auftrag, porten) {
+  if (!ereignisAn()) return;
+  import("./wirkung/index.js").then((m) => m.ablaufEndeMelden(auftrag, porten)).catch(() => {});
 }
 /** « Ja » sur un ordre de niveau 3 : le serveur le rend « faellig », puis le geste s'exécute. */
 export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
