@@ -1,0 +1,55 @@
+// ============================================================
+//  VERNETZUNG V5 (17.12.2026) — « Aufträge des Zwillings » : la carte des ordres (niveaux 2, 3, 4) dans « Mein Zwilling »
+//  (MeinZwillingD1), sous la clé vernetzung:ausfuehrer_1217 (avec la maîtresse). Clé AUS : non montée.
+//  À l'ouverture : les ordres « faellig » (délai d'Einspruch passé, ou Ja donné) s'exécutent (faelligeAusfuehren), puis la
+//  liste est lue. Gestes : Vorschlag → Verwerfen ; nach Ja → Ja, ausführen / Nein ; Einspruchsfrist → Einspruch ;
+//  ausgeführt → Rückgängig (si le geste le permet). Heures affichées en heure de Berlin. Textes allemands, aucun nom.
+// ============================================================
+import { useEffect, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung } from "../premium/Teile.jsx";
+import { gesteVon, gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
+import { AUFTRAG_PORTEN, faelligeAusfuehren, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
+import { AUFTRAG_STATUS_TEXT, uhrzeitBerlin } from "./auftragText.js";
+
+const OFFEN = ["vorschlag", "wartet_ja", "einspruch_frist", "faellig", "ausgefuehrt", "fehler"];
+
+/** `porten` : bancs ; sinon le vrai serveur. */
+export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
+  const [liste, setListe] = useState(null);
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? l : { fehler: true }); };
+  useEffect(() => { let weg = false; (async () => { await faelligeAusfuehren({}, porten); const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); })(); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  const tun = async (f, gut) => {
+    setLaeuft(true);
+    try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: "fehler", text: "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }
+  };
+  if (!liste) return <ZpKarte anker="zwilling-auftraege"><ZpKopf titel={tt("Aufträge des Zwillings")} /><ZpLeer titel={tt("Wird geladen …")} neutral /></ZpKarte>;
+  if (liste.fehler) return <ZpKarte anker="zwilling-auftraege"><ZpFehler titel={tt("Aufträge nicht gelesen")} onErneut={lesen} /></ZpKarte>;
+  return (
+    <ZpKarte anker="zwilling-auftraege" label={tt("Aufträge des Zwillings")}>
+      <ZpKopf titel={tt("Aufträge des Zwillings")} satz={tt("Was der Zwilling vorschlägt, nach deinem Ja tut oder nach der Einspruchsfrist selbst erledigt.")} zahl={liste.length} />
+      {meldung ? <ZpMeldung fehler={meldung.ton === "fehler"}>{tt(meldung.text)}</ZpMeldung> : null}
+      {!liste.length ? <ZpLeer titel={tt("Keine offenen Aufträge")} neutral /> : (
+        <ZpListe>
+          {liste.map((a) => {
+            const g = gesteVon(a.geste);
+            const werte = Object.entries(a.entwurf || {}).map(([k, v]) => `${k}: ${v}`).join(" · ");
+            const meta = [tt(AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", werte, g ? tt(gesteGrenzeText(g)) : tt("Geste unbekannt")].filter(Boolean).join(" — ");
+            return (
+              <ZpZeile key={a.id} titel={g ? tt(g.text) : a.geste} meta={meta} data-auftrag={a.id} data-status={a.status}
+                rechts={(
+                  <>
+                    {a.status === "wartet_ja" ? <ZpAktion disabled={laeuft} onClick={() => tun(() => jaSagen(a, {}, porten), "Ausgeführt.")}>{tt("Ja, ausführen")}</ZpAktion> : null}
+                    {["vorschlag", "wartet_ja", "einspruch_frist"].includes(a.status) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => neinSagen(a, "", porten), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}>{tt(a.status === "einspruch_frist" ? "Einspruch" : a.status === "vorschlag" ? "Verwerfen" : "Nein")}</ZpAktion> : null}
+                    {a.status === "ausgefuehrt" && g && g.rueckgaengig ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => rueckgaengigMachen(a, {}, porten), "Rückgängig gemacht.")}>{tt("Rückgängig")}</ZpAktion> : null}
+                  </>
+                )} />
+            );
+          })}
+        </ZpListe>
+      )}
+    </ZpKarte>
+  );
+}

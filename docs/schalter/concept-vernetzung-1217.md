@@ -20,3 +20,5 @@
 **Lot V3 (17.12.2026)** : les Schutz deviennent des Regler, sous `vernetzung:schutz_regler_1217` (fiche `docs/schalter/vernetzung-schutz-regler-1217.md`). La table `zwilling_schutz_regler` porte 388 lignes d'inventaire et 6 plafonds lus.
 
 **Lot V4 (17.12.2026)** : héritage le long des chaînes (88 chaînes), sous `vernetzung:kette_1217` (fiche `docs/schalter/vernetzung-kette-1217.md`).
+
+**Lot V5 (17.12.2026)** : exécuteurs communs des niveaux 2, 3 et 4 (ordres, Ja, Einspruch, Rückgängig, tic), sous `vernetzung:ausfuehrer_1217` (fiche `docs/schalter/vernetzung-ausfuehrer-1217.md`).

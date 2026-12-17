@@ -1,0 +1,46 @@
+// ============================================================
+//  VERNETZUNG V5 (17.12.2026, B5) — LE REGISTRE DES GESTES EXÉCUTABLES.
+//  Un geste = ce qu'un pas d'Ablauf fait quand le Zwilling agit pour lui. Les lots V6.* les enregistrent un par un :
+//    { id, ablauf, schritt?, text (allemand), entwurf(ctx) → objet (le brouillon chiffré, sans nom de personne),
+//      ausfuehren?(entwurf, ctx) → Promise (appelle LA fonction de dépôt déjà citée par la dissection, aucune logique neuve),
+//      rueckgaengig?(entwurf, ctx, ergebnis) → Promise (défait l'écriture), einspruchStunden? (1–168, défaut 24) }
+//  Plafond dit, jamais silencieux : sans `ausfuehren` → au plus 2 (Vorschlag) ; sans `rueckgaengig` → au plus 3 (nach Ja) :
+//  le niveau 4 agit seul et doit pouvoir être défait. Stufe 5 : V12 seulement.
+//  Fichier PUR : un registre en mémoire, ni I/O, ni horloge.
+// ============================================================
+export const GESTE_TEXT = Object.freeze({
+  ohneAusfuehrer: "Kein Ausführer: höchstens Stufe 2 (Vorschlag)",
+  ohneRueckweg: "Kein Rückgängig: höchstens Stufe 3 (nach Ja)",
+});
+const registre = new Map();
+const txt = (v) => (v == null ? "" : String(v).trim());
+
+/** Enregistre un geste. → le geste gelé, ou null (forme invalide : id, text et entwurf exigés). Un id déjà pris est remplacé. */
+export function gesteRegistrieren(g) {
+  if (!g || !txt(g.id) || !txt(g.text) || typeof g.entwurf !== "function") return null;
+  if (g.ausfuehren != null && typeof g.ausfuehren !== "function") return null;
+  if (g.rueckgaengig != null && typeof g.rueckgaengig !== "function") return null;
+  const h = Number.isInteger(g.einspruchStunden) && g.einspruchStunden >= 1 && g.einspruchStunden <= 168 ? g.einspruchStunden : 24;
+  const f = Object.freeze({ id: txt(g.id), ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null, text: txt(g.text),
+    entwurf: g.entwurf, ausfuehren: g.ausfuehren || null, rueckgaengig: g.rueckgaengig || null, einspruchStunden: h });
+  registre.set(f.id, f);
+  return f;
+}
+/** Le geste enregistré, ou null. */
+export const gesteVon = (id) => registre.get(txt(id)) || null;
+/** Tous les gestes (pour le Regler). */
+export const gestenAlle = () => [...registre.values()];
+/** Le plafond d'un geste : 2 sans ausfuehren, 3 sans rueckgaengig, sinon 4 (5 : V12). Geste inconnu → 1 (signal seul). */
+export function gesteDeckel(g) {
+  if (!g) return 1;
+  if (!g.ausfuehren) return 2;
+  if (!g.rueckgaengig) return 3;
+  return 4;
+}
+/** La phrase du plafond d'un geste (allemand), ou "". */
+export function gesteGrenzeText(g) {
+  const d = gesteDeckel(g);
+  return d === 2 ? GESTE_TEXT.ohneAusfuehrer : d === 3 ? GESTE_TEXT.ohneRueckweg : "";
+}
+/** Bancs seulement. */
+export function _bancGestenLeeren() { registre.clear(); }

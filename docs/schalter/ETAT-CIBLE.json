@@ -3583,6 +3583,16 @@
    "fiche": "docs/schalter/vernetzung-kette-1217.md",
    "migration": "20261217120300_vernetzung_kette.sql",
    "bemerkung": "17.12 (B5, VERNETZUNG V4) : garde lue par 20261217120300_vernetzung_kette.sql (public.vernetzung_kette_an, EN PLUS de concept:vernetzung_1217) : ligne propre d'un Ablauf et héritage le long d'une chaîne dans vernetzung_stufe ; setters de chaîne et d'Ablauf (Geschäftsführung). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:ausfuehrer_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-ausfuehrer-1217.md",
+   "migration": "20261217120400_vernetzung_auftraege.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V5) : garde lue par 20261217120400_vernetzung_auftraege.sql (public.vernetzung_ausfuehrer_an, EN PLUS de concept:vernetzung_1217) : ordres du Zwilling aux niveaux 2/3/4 (zwilling_auftraege), Ja, Einspruch, Rückgängig, tic vernetzung_tick (job pg_cron écrit sous garde). Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
 ]
 }

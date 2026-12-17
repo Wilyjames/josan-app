@@ -166,3 +166,21 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   5. g6 : V4 entre dans `SANS_AUCH` avec V2 et V3 (ajout de liste).
 - **Contrôles** : `ETAT-CIBLE` +1 ; `manifest-abweichungen` +32 ; `db-manifest` : 0 écart ; build : 139 assets (ketten.gen dans un morceau partagé tardif, pas dans l'entrée).
 - **Bancs** : `kette-v4.test.jsx` (8) et `kette-v4-pglite.test.js` (5). Ensemble des bancs voisins : **1051/1051** en UTC. En Europe/Berlin, 1050/1051 au premier passage : le banc de vitesse `reseau-n1-langsam-gleich` a échoué pendant un build lancé en parallèle ; relancé seul, il passe (3/3 en UTC et en Berlin).
+
+## B5 · V5 — Les exécuteurs communs des niveaux 2, 3 et 4 (clé `vernetzung:ausfuehrer_1217`, AUS)
+
+- **Client** :
+  - `src/lib/vernetzung/gesten.js` : registre des gestes, plafond dit (sans exécuteur ≤ 2, sans Rückgängig ≤ 3) ;
+  - `src/lib/vernetzung/ausfuehren.js` : `stufeHandeln` (0 rien · 1 signal · 2 brouillon · 3 après le Ja · 4 après le délai d'Einspruch, avec Rückgängig), plus `jaSagen`, `neinSagen`, `rueckgaengigMachen` et `faelligeAusfuehren` ;
+  - carte « Aufträge des Zwillings » dans « Mein Zwilling » (MeinZwillingD1, montée sous la clé).
+- **Serveur** : migration ÉCRITE `20261217120400_vernetzung_auftraege.sql`, avec son inverse.
+  - Table `zwilling_auftraege` et 6 RPC réservées au Büro.
+  - Le niveau est revérifié par `vernetzung_stufe`. Une clé d'unicité par fait.
+  - `vernetzung_tick()`, avec un job pg_cron de 15 min écrit sous garde (sans pg_cron : avis, rien posé).
+- **Choix notés** :
+  1. Un ordre échu est exécuté par le client à l'ouverture de « Mein Zwilling » : un geste est une fonction de dépôt client. Le serveur garde l'ordre, le délai et l'état.
+  2. Le niveau 4 exige un Rückgängig, sinon le geste est plafonné à 3. Le niveau 5 est plafonné à 4 jusqu'à V12.
+  3. Le brouillon et le résultat sont aplatis : seulement des nombres, textes et booléens, aucun objet, donc aucune fiche de personne.
+  4. La carte est montée dans MeinZwillingD1, la vue Büro « Mein digitaler Zwilling ». Les autres variantes de Mein Zwilling suivront avec le premier lot V6 qui y produit des ordres.
+- **Contrôles** : `ETAT-CIBLE` +1 ; `manifest-abweichungen` +48 ; `db-manifest` : 0 écart.
+- **Bancs** : `ausfuehrer-v5.test.jsx` (11, geste témoin) et `ausfuehrer-v5-pglite.test.js` (4). Ensemble des bancs voisins (lecteurs, Regler, premium, V1–V5, g6, t12, src/data, m2-s-droits) : **1104/1104** en UTC et en Europe/Berlin. Bancs Mein Zwilling : 58/58. Build : 139 assets.
