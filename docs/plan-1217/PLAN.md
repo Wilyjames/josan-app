@@ -158,3 +158,11 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 - Clés AN prod + staging : sicherheit:f2b_nur_service_1217, sicherheit:krank_datum_1217, sicherheit:eine_hand_beweis_1217.
 - Restent AUS : vernetzung:ereignis_1217, luecken_*, wirkung_<9 domaines>, frist_einheit, autonomie_beleg (en attente de V6.reprise).
 - En cours : B V6.reprise (plafonds = ce que le code permet) ; C16–C18 ; V2 : 43 rouges.
+
+## Pose 1217-e — EN PROD (17.12, 11:40)
+- Front : reprise/pose-1216-e @ 92570e91c6 → index-Bgbeuv5j.js (staging + produktion).
+- Tests : 52 fichiers UTC + Berlin verts ; banc Planspiel 8/8 UTC + 8/8 Berlin.
+- Migrations prod : 20261217201200, 201300, 420000, 420100. Event trigger c19 = 1 ; anon sans execute sur signale_v2_an.
+- Clé prod AN : sicherheit:sperre_folgt_1217. Smoke (smoke.sql, smoke3.sql) : 8/8 ok.
+- Pose 1217-f ouverte : reprise/pose-1217-f @ 4ba4e0e177 (C22+C23 2ec5962336, V2 K1+K2 fb15653fe1, K3 4c5eb7ce01). Migrations à poser : 201400, 201500.
+- Décision Chefin : Tagesbericht = profils du bureau seulement (pas les Mitarbeiter) → lot V2 K4 (201600).
