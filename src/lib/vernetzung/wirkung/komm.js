@@ -12,6 +12,7 @@
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
+import { KOMM_REPRISE } from "./kommReprise.js";
 
 export const D = "komm";
 const MA = "Handlung des Mitarbeiters selbst";
@@ -169,7 +170,7 @@ const ZEILEN = [
   ["dispoteam.umfrage", "dispoteam.terminZusagen", "Termin zusagen", UMFRAGE],
 ];
 
-export const KOMM_GESTEN = zeilenGesten("km", ZEILEN);
+export const KOMM_GESTEN = zeilenGesten("km", ZEILEN, KOMM_REPRISE);   // V6.reprise : portes → exécuteurs (kommReprise.js)
 export const KOMM_AUSLOESER = Object.freeze([]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */

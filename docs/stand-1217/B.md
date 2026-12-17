@@ -966,3 +966,38 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `src/lib/vernetzung` : 235/235 en UTC et en Europe/Berlin.
 - **Build factice** : 139 assets, reel 0 ; le code est dans `geteilt-spaet`.
 - Aucune migration.
+
+## LOT 41 · V6.reprise · komm (Chat, Team, Mitteilungen, Aufgaben, Glocke)
+
+- **Plafonds** : 1 : 139 → 75 · 2 : 0 → 26 · 3 : 0 → 23 · 4 : 0 → 15.
+- **Fichier neuf** `wirkung/kommReprise.js`, avec 100 surcharges. komm.js passe la table à `zeilenGesten` (1 import, 1 ligne).
+- **Messages : brouillon au 2, envoi au 4** (recadrage).
+  - « An alle » et Gratulation : `kommServer.alleSenden`, retirés par `teamServer.alleZurueckziehen` ;
+  - Gruppe et Unterweisung : `gruppenServer.senden`, retirés par `zurueckziehen`.
+  - L'id de la Nachricht est tirée une fois dans le brouillon (`neueAlleId`, `neueGruppenNachrichtId`) : un rejeu ne double rien. Texte vide : refus.
+- **Ordnen à 4 (an ↔ aus)** : Chat archivieren, merken, stumm, anheften, Mitglieder d'une Gruppe (ajoutés ↔ retirés), Reaktion (emoji ↔ aucun).
+- **Aufgaben** (portes de la Koordination) :
+  - à 4 : selbst ou zugewiesen anlegen (défaite par `todoLoeschen`), prüfen ↔ aufheben, Organisation ↔ zurückziehen ;
+  - à 3 : starten et erledigt melden.
+- **À 3 (Ja)** : löschen, entfernen, archivieren (Postfach), erledigt (Erinnerung), Umfrage anlegen (au moins deux réponses) et beenden, Gruppe anlegen et verlassen, Schulung archivieren, Anforderungen erinnern.
+- **À 2, raison technique** :
+  - la porte exige l'identité du compte qui écrit (`ich`, `meinIch`, un `msg` objet) : DM, Postfach-Antwort, Fakt-Faden, weiterleiten, Team-Gruppe (dispoGruppe), Showroom-Übernahme ;
+  - ou elle prend un objet de la vue : Profil, Vorschlag, Markierung, Schulung zuweisen, Aufräumen.
+- **Restent à 1, avec leur raison** :
+  - « gelesen » (le fait de lire) ;
+  - Sprachnachricht (micro) ;
+  - Push (l'autorisation de l'appareil) ;
+  - indications personnelles : Status, Name, Stimme, Zusage, Bestätigung d'une Unterweisung ;
+  - Mitteilungen : `setMsgs` de la fenêtre ;
+  - Glocke : `NotificationBell` avec les données de la fenêtre ;
+  - Fäden verschieben : PlanEdit ;
+  - Check-in : fait constaté sur place ;
+  - Bericht an die Leitung : l'acte de l'Abteilung ;
+  - Demo.
+- **Décision E pour la coordination, avec recommandation** : donner au Zwilling l'identité du compte de session (`ich`) par une porte de lecture. Les 13 pas « identité » pourraient alors envoyer et monter à 3 ou à 4. Recommandation : avec le lot V9 du brouillon structuré.
+- **Bancs** :
+  - `wirkung-komm-reprise` : 3 tests ;
+  - `wirkung-komm` : ajusté ;
+  - `src/lib/vernetzung` : 238/238 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0 ; le code est dans `geteilt-spaet`.
+- Aucune migration.

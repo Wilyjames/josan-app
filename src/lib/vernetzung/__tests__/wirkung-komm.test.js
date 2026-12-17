@@ -36,13 +36,15 @@ describe("V6.komm · ① la clé du domaine", () => {
 });
 
 describe("V6.komm · ② ③ gestes, plafonds, couverture", () => {
-  it("139 gestes, 52 Abläufe, tous à 1 avec raison ; aucun pas oublié, aucun hors catalogue", () => {
+  it("139 gestes, 52 Abläufe ; plafonds 75×1, 26×2, 23×3, 15×4 (V6.reprise), raison sous 4 ; aucun pas oublié, aucun hors catalogue", () => {
     expect(G.length).toBe(139);
     expect(new Set(G.map((g) => g.id)).size).toBe(139);
     expect(new Set(G.map((g) => g.ablauf)).size).toBe(52);
     expect(A).toEqual([]);
-    expect(G.every((g) => !g.ausfuehren && gesteDeckel(g, {}) === 1 && g.deckelGrund)).toBe(true);
-    expect(gesteGrenzeText(G.find((g) => g.id === "km.dispoteam.direktnachricht.direktnachrichtSenden"))).toBe("Eine Nachricht schreibt nur ein Mensch: höchstens Stufe 1");
+    const stufen = {}; for (const g of G) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
+    expect(stufen).toEqual({ 1: 75, 2: 26, 3: 23, 4: 15 });   // V6.reprise : voir wirkung-komm-reprise.test.js
+    expect(G.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
+    expect(gesteGrenzeText(G.find((g) => g.id === "km.dispoteam.direktnachricht.direktnachrichtSenden"))).toBe("Die Porte braucht die Identität des schreibenden Kontos aus der Ansicht (ich, Nachricht als Objekt): der Zwilling legt einen Entwurf vor: höchstens Stufe 2");
     const lot = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => e.ablauf && /^V6\.komm\./.test(String(e.lot || ""))).map((e) => e.ablauf));
     const haben = new Set(G.map((g) => `${g.ablauf}|${g.schritt}`));
     const soll = KATALOG.ablaeufe.filter((a) => lot.has(a.id)).flatMap((a) => a.schritte.map((s) => `${a.id}|${s.geste}`));
