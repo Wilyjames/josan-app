@@ -676,7 +676,7 @@
   },
   "D1.dispoteam.schulung": {
    "domaene": "komm",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -1448,7 +1448,7 @@
   },
   "D4.chat.alleProfil": {
    "domaene": "komm",
-   "deckel": 2,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
@@ -1692,7 +1692,7 @@
   },
   "D4.notifications.glockeDispoBearbeiten": {
    "domaene": "komm",
-   "deckel": 2,
+   "deckel": 3,
    "gesten": 6,
    "paie": false
   },
@@ -2031,7 +2031,7 @@
   },
   "D4.todo.vorschlagUebernehmen": {
    "domaene": "komm",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },

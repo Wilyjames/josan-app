@@ -3871,7 +3871,7 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/vernetzung-auto-max-1217.md",
    "migration": "20261217202000_auto_max.sql",
-   "bemerkung": "17.12 (B, LOT 51 AUTO-MAX) : lue par 20261217202000_auto_max.sql (public.vernetzung_auto_max_an : au passage, chaque Ablauf hors paie au plafond du code ; trigger qui rabat au plafond). Poser la clé PUIS appliquer ou rejouer la migration. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+   "bemerkung": "17.12 (B, LOT 51 AUTO-MAX) : lue par 20261217202000_auto_max.sql (public.vernetzung_auto_max_an : au passage, chaque Ablauf hors paie au plafond du code ; trigger qui rabat au plafond) et par 20261217202100_auto_max_katalog.sql (catalogue du Zwilling hors paie à sa grenze). Poser la clé PUIS appliquer ou rejouer 202000 puis 202100. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }

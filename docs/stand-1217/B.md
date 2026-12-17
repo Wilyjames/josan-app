@@ -1226,3 +1226,21 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `src/lib/vernetzung` : 275/275 dans les deux fuseaux.
 - **Build factice** : 139 assets, reel 0.
 - **Constat hors lot** : `wache1-jede-tabelle-sagt-ihre-klasse` est déjà rouge dans pose-i, à cause de la forme de 20261217200600, pas de ce lot.
+
+## LOT 51b · AUTO-MAX, décisions de la coordination
+
+- **① Clé** `vernetzung:auto_max_1217` validée : poser la clé, puis 202000, puis 202100.
+- **② Décision du 17.12** (la Chefin, relayée par la coordination) : elle REMPLACE les décisions d'avant (Projekte gardait son niveau, les lignes de la Leitung étaient gardées).
+  - Nouvelle migration `20261217202100_auto_max_katalog.sql` et son inverse, générées par le même script, sous la même clé, rejouables. La sauvegarde est dans `zwilling_auto_max_katalog_vorher`.
+  - Chaque ligne du catalogue du Zwilling hors paie prend sa grenze dans `zwilling_autonomie`, Projekte et lignes de la Leitung comprises.
+  - Paie exclue : module ou domaine lohn, ancres de paie.
+  - NB : cette écriture directe passe outre l'exigence « historique mesuré » du setter (23P01).
+- **Bancs AUTO-1214** (`autopilot-1214-pglite`) : deux notes nomment la décision du 17.12 qui remplace « Projekte reste 2 » et « lignes de la propriétaire intouchées ». Ce banc garde l'autopilote SEUL, clé auto_max AUS. Aucun test retiré, aucune assertion changée.
+- **③** Un plafond 1 reste « Standard ».
+- **④** Le LOT 50 (ef72c8b123) est fusionné dans la branche, `--deckel` est rejoué, 202000 régénérée. komm passe à 24/7/8/13 (plafonds 1/2/3/4) ; 168 Abläufe sont toujours posés : 34 à 2, 64 à 3, 70 à 4.
+- **Chiffres du catalogue** (banc, carte des clés de la prod) : 1483 lignes posées sur 1535 (1480 à 4, 3 à 5) ; les lignes de paie sont intouchées. Par domaine : ablaeufe 215, kommunikation 231, konformitaet 178, planung 178, leistung 162, ressourcen 162, terrain 160, zentral 113, geld 84.
+- **Bancs** :
+  - `auto-max-pglite` : 5/5 en UTC et en Europe/Berlin. Clé AUS : les deux migrations n'écrivent rien. Clé AN : plafonds, catalogue à la grenze (Projekte et Leitung comprises), paie intouchée, rien au-dessus de la grenze. Rejouable. Inverses 202100 puis 202000 = état prod exact.
+  - 10 suites voisines : 89/90. Seul T12 est rouge, et il l'était avant ce lot : il manque 13 gardes d'autres lots ; `auto_max` n'est pas en cause.
+  - `src/lib/vernetzung` : 278/278 dans les deux fuseaux. Le chemin du JSON est découpé dans le banc pglite, pour la liste fermée de stufe-v1.
+- **Build factice** : 139 assets, reel 0.

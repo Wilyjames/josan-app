@@ -12,8 +12,7 @@
 --     une ligne déjà au-dessus de son plafond est rabattue. Clé AUS au passage : AUCUNE donnée écrite (rejouer la migration
 --     après avoir posé la clé).
 --  ④ PAIE : AUCUNE ligne touchée (11 Abläufe : drapeau paie du catalogue ou pas sur une porte de paie). Le code des calculs
---     de paie n'est pas touché. Le catalogue du Zwilling (zwilling_autonomie) n'est PAS écrit ici : l'autopilote (AUTO-1214,
---     sa clé) le monte déjà à ≥ 4 hors paie en gardant les décisions de la propriétaire (lignes Projekte, lignes posées par elle).
+--     de paie n'est pas touché. Le catalogue du Zwilling (zwilling_autonomie) : 20261217202100_auto_max_katalog (même clé).
 --  SAUVEGARDE : public.zwilling_auto_max_vorher garde chaque ligne telle qu'avant le PREMIER passage AN (rejouable : un second
 --  passage ne la réécrit pas). Inverse exact : supabase/rollback/20261217202000_auto_max_inverse.sql.
 -- ============================================================
@@ -155,7 +154,7 @@ select v.id, v.deckel, v.domaene from (values
   ('D1.dispoteam.mitarbeiterFaden', 2, 'komm'),
   ('D1.dispoteam.namenVerwalten', 1, 'komm'),
   ('D1.dispoteam.profil', 1, 'komm'),
-  ('D1.dispoteam.schulung', 3, 'komm'),
+  ('D1.dispoteam.schulung', 4, 'komm'),
   ('D1.dispoteam.showroomUebernahme', 2, 'komm'),
   ('D1.dispoteam.teamGruppe', 4, 'komm'),
   ('D1.dispoteam.umfrage', 3, 'komm'),
@@ -279,7 +278,7 @@ select v.id, v.deckel, v.domaene from (values
   ('D4.chat.abteilungPostfach', 3, 'komm'),
   ('D4.chat.alleKanal', 1, 'komm'),
   ('D4.chat.alleModeration', 3, 'komm'),
-  ('D4.chat.alleProfil', 2, 'komm'),
+  ('D4.chat.alleProfil', 4, 'komm'),
   ('D4.chat.dispoAntwortet', 2, 'komm'),
   ('D4.chat.faedenVerschieben', 1, 'komm'),
   ('D4.chat.faktFaden', 2, 'komm'),
@@ -318,7 +317,7 @@ select v.id, v.deckel, v.domaene from (values
   ('D4.mitteilungen.maNachrichtBeantworten', 1, 'komm'),
   ('D4.notifications.austrittGlocken', 1, 'komm'),
   ('D4.notifications.demoSeed', 1, 'komm'),
-  ('D4.notifications.glockeDispoBearbeiten', 2, 'komm'),
+  ('D4.notifications.glockeDispoBearbeiten', 3, 'komm'),
   ('D4.notifications.glockeMaQuittieren', 1, 'komm'),
   ('D4.notifications.meldungAnDispo', 1, 'komm'),
   ('D4.notifications.pushEinrichten', 1, 'komm'),
@@ -373,7 +372,7 @@ select v.id, v.deckel, v.domaene from (values
   ('D4.todo.aufgabeZuweisen', 4, 'komm'),
   ('D4.todo.berichtAnDieLeitung', 1, 'komm'),
   ('D4.todo.selbstAufgabe', 4, 'komm'),
-  ('D4.todo.vorschlagUebernehmen', 3, 'komm'),
+  ('D4.todo.vorschlagUebernehmen', 4, 'komm'),
   ('D4.todo.zugewieseneAufgabeBearbeiten', 4, 'komm'),
   ('D4.verlauf.richtigstellen', 1, 'verw'),
   ('D4.verwaltung.austritt', 1, 'verw'),
