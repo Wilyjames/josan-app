@@ -50,3 +50,8 @@ COUVERTURE TOTALE (ordre de la Chefin : « tout le concept en entier doit être 
 - Lis docs/v2-1216/COUVERTURE.md (branche reprise/v2-socle-1216). Chaque section du concept y a un propriétaire.
 - En plus de ce qui est écrit ci-dessus, chaque agent couvre AUSSI ses lignes de la matrice : T-A §14.3, §14.4, §14.6 (portes) et §14.7 ; T-B §8.1, §8.2, §8.5 et la partie perf de §16.4 ; T-C §8.3 et §8.4 ; T-D §14.5, §15.1, §15.2, §15.3 (logique seulement) et §18.6.
 - Dans le rapport, ajoute un tableau « section → fichier → test » pour chacune de tes sections. Une section sans test n'est pas couverte.
+
+LECTURE INTÉGRALE PROUVÉE (ordre de la Chefin : « tout le code doit être lu et diagnostiqué ; sauter des lignes est inacceptable ») :
+- git fetch origin reprise/lecture-integrale-1216, puis git checkout FETCH_HEAD -- scripts/lecture/registre-pruefen.mjs docs/LECTURE-INTEGRALE.md.
+- Chaque agent lit EN ENTIER, ligne par ligne, tout le code qu'il branche ou qu'il lit (les lecteurs, les modules sources, les tables touchées). Il tient docs/v2-1216/rapports/registre-T-<x>.json avec un constat réel par tranche.
+- Avant « V2 PRÊT », il lance node scripts/lecture/registre-pruefen.mjs <registre> <périmètre…>, qui doit afficher « LECTURE INTÉGRALE PROUVÉE ». La sortie est collée dans le rapport. Sans cette preuve, le lot est refusé.
