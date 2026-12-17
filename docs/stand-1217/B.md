@@ -1014,3 +1014,30 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `src/lib/vernetzung` : 239/239 en UTC et en Europe/Berlin.
 - **Build factice** : 139 assets, reel 0.
 - Aucune migration.
+
+## LOT 43 · V6.reprise · geld (Statistik, Smart)
+
+- **Plafonds** : 1 : 40 → 9 · 2 : 0 → 7 · 3 : 0 → 10 · 4 : 0 → 14.
+- **Fichier neuf** `wirkung/geldReprise.js`. geld.js passe la table à `zeilenGesten` (1 import, 1 ligne). L'argent n'est plus une raison de plafond.
+- **À 4 (paires inverses)** :
+  - Kostenmodell setzen ↔ zurücksetzen (×2) ;
+  - Kosten zuordnen ↔ Zuordnung zurücksetzen (écran et befehl) ;
+  - eigene Kosten löschen ↔ wiederherstellen ;
+  - Leistungszeitraum setzen et übernehmen ↔ zurücksetzen ;
+  - Wirtschafts-Regel : un champ, relu avant ; la valeur d'avant revient ;
+  - Befund : Aufgabe verknüpfen ↔ trennen, abschließen ↔ wieder öffnen ;
+  - Dossier : aufschieben, entscheiden (texte obligatoire, ×2) et Lösung bestätigen ↔ wieder öffnen.
+- **À 3 (Ja)** : Zuordnungen zurücksetzen (au moins une id), Leistungszeitraum zurücksetzen, Entscheidung Status et umsetzen, Wirkung erfassen, Befund zurücknehmen, Dossier wieder öffnen, Wörterbuch annehmen (×2).
+- **À 2** : la porte prend un objet de la vue (eigene Kosten, Datev, Entscheidung vorschlagen et korrigieren, Befund anlegen, Dossier anlegen ×2).
+- **Restent à 1, avec leur raison** :
+  - KI-Schalter et Relais stellen : commandes du Zwilling (comme netz) ;
+  - Relais beantworten : la question est posée à un humain ;
+  - Audit-Probe : fait constaté sur place ;
+  - Momentaufnahme et alarmes : calculées par le Cockpit ouvert ;
+  - ce qui tourne déjà seul.
+- **Bancs** :
+  - `wirkung-geld-reprise` : 3 tests, dont 9 paires et la Regel relue ;
+  - `wirkung-netz-geld` : comptes de geld ;
+  - `src/lib/vernetzung` : 242/242 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0.
+- Aucune migration.

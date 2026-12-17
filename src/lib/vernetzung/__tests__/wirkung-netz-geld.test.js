@@ -39,10 +39,13 @@ describe("V6.netz.1 · V6.geld · ① les clés", () => {
 });
 
 describe("V6.netz.1 · V6.geld · ② ③ gestes, plafonds, couverture", () => {
-  const fall = (name, G, A, lotRe, n, abl, id, grenze) => it(`${name} : ${n} gestes, ${abl} Abläufe, tous à 1 ; couverture exacte`, () => {
+  const fall = (name, G, A, lotRe, n, abl, id, grenze, stufenSoll = null) => it(`${name} : ${n} gestes, ${abl} Abläufe, ${stufenSoll ? "plafonds de la reprise" : "tous à 1"} ; couverture exacte`, () => {
     expect(G.length).toBe(n); expect(new Set(G.map((g) => g.id)).size).toBe(n); expect(new Set(G.map((g) => g.ablauf)).size).toBe(abl);
     expect(A).toEqual([]);
-    expect(G.every((g) => !g.ausfuehren && gesteDeckel(g, {}) === 1 && g.deckelGrund)).toBe(true);
+    if (stufenSoll) {   // V6.reprise : les portes ont leur exécuteur (voir wirkung-geld-reprise.test.js)
+      const stufen = {}; for (const g of G) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
+      expect(stufen).toEqual(stufenSoll); expect(G.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
+    } else expect(G.every((g) => !g.ausfuehren && gesteDeckel(g, {}) === 1 && g.deckelGrund)).toBe(true);
     expect(gesteGrenzeText(G.find((g) => g.id === id))).toBe(grenze);
     // l'Ablauf d'une ligne, et les Abläufe du catalogue que nomme son champ gestes (netz : ablaufFuehren, netzEskalationEinstellen)
     const ids = new Set(KATALOG.ablaeufe.map((a) => a.id));
@@ -55,5 +58,5 @@ describe("V6.netz.1 · V6.geld · ② ③ gestes, plafonds, couverture", () => {
     expect([...haben].filter((k) => !soll.includes(k))).toEqual([]);
   });
   fall("netz", NETZ_GESTEN, NETZ_AUSLOESER, /^V6\.netz\./, 25, 10, "nz.assistent.auftragMitJa.auftragAusfuehren", "Der Assistent ist die Tür, durch die ein Mensch fragt und Ja sagt: der Zwilling ruft sich nicht selbst auf und sagt nicht selbst Ja: höchstens Stufe 1");   // V6.reprise : raison structurelle (netzReprise.js)
-  fall("geld", GELD_GESTEN, GELD_AUSLOESER, /^V6\.geld$/, 40, 18, "gd.statistik.kostenZuordnung.kostenZuordnen", "Geld und Buchhaltung: nur von Hand: höchstens Stufe 1");
+  fall("geld", GELD_GESTEN, GELD_AUSLOESER, /^V6\.geld$/, 40, 18, "gd.smart.kiSchalter.kiSetzen", "Steuert den Zwilling selbst (KI-Schalter, Relais des Assistenten): das stellt nur ein Mensch ein — sonst bremst der Regler nicht mehr: höchstens Stufe 1", { 1: 9, 2: 7, 3: 10, 4: 14 });
 });

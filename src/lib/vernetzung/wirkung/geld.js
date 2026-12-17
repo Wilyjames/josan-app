@@ -9,6 +9,7 @@
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
+import { GELD_REPRISE } from "./geldReprise.js";
 
 export const D = "geld";
 const SELBST = "Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an";
@@ -59,7 +60,7 @@ const ZEILEN = [
   ["D4.smart.woerterbuch", "app.woerterbuchAnnehmen", "Wörterbuch-Vorschlag annehmen (Plan)", ENTSCHEID],
 ];
 
-export const GELD_GESTEN = zeilenGesten("gd", ZEILEN);
+export const GELD_GESTEN = zeilenGesten("gd", ZEILEN, GELD_REPRISE);   // V6.reprise : portes → exécuteurs (geldReprise.js)
 export const GELD_AUSLOESER = Object.freeze([]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
