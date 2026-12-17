@@ -19,7 +19,9 @@
 -- AUS : zwilling_ablauf_kontrolle() rend la sortie du corps renommé, telle quelle (mêmes erreurs, mêmes codes) — banc ②.
 -- Le client (kontrolle.js l.58, modifiée sur place) dit « Träger abwesend » quand la date manque ; AUS : la date est toujours
 --   là, le texte d'hier.
--- 080000 absente (mondes de banc qui l'écartent) : rien n'est fait. Rejouable (le corps n'est renommé qu'une fois).
+-- 080000 absente (mondes de banc qui l'écartent) : rien n'est fait. Rejouable (le corps n'est renommé qu'une fois, le filtre est
+--   un create or replace) — y compris sur une base qui porte l'ANCIENNE 410100 (staging, union des profils) : après rejeu,
+--   l'état est exactement celui de la nouvelle (banc ⑦) ; l'inverse vaut depuis les deux états.
 -- ADDITIF : une fonction de clé, une fonction neuve (le filtre, sous le nom d'hier) ; aucune table, aucune donnée, aucun
 --   DELETE, aucune paie lue (AbwesenheitenView.jsx, woche.js, lohn* : jamais ouverts — le chemin n'y passe pas).
 -- INVERSE : supabase/rollback/20261217410100_c14_krank_datum_inverse.sql (le filtre retiré, le corps renommé reprend son nom

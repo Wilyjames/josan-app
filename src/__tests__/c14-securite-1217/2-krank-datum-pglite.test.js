@@ -180,4 +180,32 @@ describe("sicherheit:krank_datum_1217", () => {
       expect(J(mit.chefin)).toContain(T.tag(-4));
     } finally { await erledigt(); }
   });
+
+  it("⑦ rejeu sur une base qui porte l'ANCIENNE 410100 (staging) : l'état de la nouvelle, exactement ; l'inverse depuis les deux états", async () => {
+    const ALT = fs.readFileSync("src/__tests__/c14-securite-1217/fixtures/20261217410100_c14_krank_datum.alt-a5c69e20c6.sql", "utf8");
+    expect(ALT).toContain("public.zwilling_konto_profile(auth.uid())");   // l'ancienne : l'union des profils
+    const stand = async () => (await q(`select p.oid::regprocedure::text sig, md5(p.prosrc) h, p.prosecdef sd, coalesce(array_to_string(p.proconfig, ','), '') cfg,
+        coalesce(p.proacl::text, '') acl from pg_proc p where p.pronamespace = 'public'::regnamespace
+        and p.proname in ('zwilling_ablauf_kontrolle', 'zwilling_ablauf_kontrolle_c14roh', 'c14_krank_datum_an') order by 1`));
+    const neu = await stand();                       // la nouvelle, posée
+    expect(neu).toHaveLength(3);
+    await W.exec(INV);
+    const ur = await stand();                        // le corps d'hier sous son nom, sans fonction de clé
+    expect(ur.map((x) => x.sig)).toEqual(["zwilling_ablauf_kontrolle()"]);
+    // l'ancienne posée (état de staging), puis la nouvelle rejouée par-dessus
+    await W.exec(ALT);
+    const alt = await stand();
+    expect(alt.find((x) => x.sig === "zwilling_ablauf_kontrolle()").h).not.toBe(neu.find((x) => x.sig === "zwilling_ablauf_kontrolle()").h);
+    await W.exec(INV);                               // (b) l'inverse depuis l'état ANCIEN
+    expect(await stand()).toEqual(ur);
+    await W.exec(ALT);
+    await W.exec(MIG);                               // (a) rejeu de la nouvelle sur l'ancienne : aucun échec au RENAME
+    expect(await stand()).toEqual(neu);
+    await W.exec(MIG);                               // et encore une fois
+    expect(await stand()).toEqual(neu);
+    await W.exec(INV);                               // (b) l'inverse depuis l'état NOUVEAU
+    expect(await stand()).toEqual(ur);
+    await W.exec(MIG);
+    expect(await stand()).toEqual(neu);
+  });
 });
