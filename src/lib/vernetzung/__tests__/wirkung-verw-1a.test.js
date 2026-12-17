@@ -73,7 +73,7 @@ describe("V6.verw.1a · ② gestes et plafonds", () => {
     karte(ALLE);
     expect(await wirkungLaden()).toEqual(["verw"]);
     expect(VERW_GESTEN.length).toBe(11); expect(VERW_AUSLOESER.length).toBe(8);
-    expect(gestenAlle().length).toBe(137); expect(ausloeserAlle().length).toBe(35);
+    expect(gestenAlle().length).toBe(172); expect(ausloeserAlle().length).toBe(37);
     expect(new Set(VERW_GESTEN.map((g) => g.ablauf)).size).toBe(6);
     for (const a of ausloeserAlle()) { expect(a.domaene).toBe("verw"); expect(gesteVon(a.geste)).toBeTruthy(); }
   });

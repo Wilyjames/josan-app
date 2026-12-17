@@ -107,11 +107,12 @@ describe("V6.verw.3a · ② ③ les déclencheurs", () => {
     expect(await finden("vw.nachweisAblauf.dokumentLoeschen")).toEqual([{ schluessel: "vw.dokumentLoeschen:d1", ctx: { dok: "d1", neuer: "d2" } }]);
   });
   it("types : inutilisé et non Pflicht → corbeille ; en corbeille depuis plus de 90 jours sans pièce → purge", async () => {
-    R.vw = { dokumentTypen: [TYP("t1"), TYP("t2"), TYP("t3", { pflicht: true }), TYP("t4", { deletedAt: "2026-09-01T10:00:00Z" }),
-      TYP("t5", { deletedAt: "2026-10-01T10:00:00Z" }), TYP("t6", { deletedAt: "2026-08-01T10:00:00Z" })],
+    R.vw = { dokumentTypen: [TYP("t1"), TYP("t2"), TYP("t3", { pflicht: true })],
+      dokumentTypenPapierkorb: [TYP("t4", { geloescht: true, deletedAt: "2026-09-17T21:30:00Z" }), TYP("t5", { geloescht: true, deletedAt: "2026-10-01T10:00:00Z" }),
+        TYP("t6", { geloescht: true, deletedAt: "2026-08-01T10:00:00Z" }), TYP("t7", { geloescht: true, deletedAt: "2026-09-17T22:30:00Z" })],
       maDokumente: [DOK("d1"), DOK("d6", { typId: "t6", deletedAt: "2026-08-01" })] };
     expect((await finden("vw.dokumentTypen.dokumentTypLoeschen")).map((x) => x.ctx.typ)).toEqual(["t2"]);
-    expect(await finden("vw.dokumentTypen.dokumentTypEndgueltigLoeschen")).toEqual([{ schluessel: "vw.dokumentTypEndgueltigLoeschen:t4", ctx: { typ: "t4", seit: "2026-09-01" } }]);
+    expect(await finden("vw.dokumentTypen.dokumentTypEndgueltigLoeschen")).toEqual([{ schluessel: "vw.dokumentTypEndgueltigLoeschen:t4", ctx: { typ: "t4", seit: "2026-09-17" } }]);   // t7 : 18.09 à Berlin, pas encore 90 jours
   });
 });
 

@@ -439,9 +439,33 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   | dokumentPruefen → geprüft | pièce vivante, avec fichier (`dateiId`), « ungeprueft » (`dokumentPruefung`), sans `dokumentFehler`, type non médical | aucun (3, naturel) |
   | dokumentLoeschen (archive) | un exemplaire plus récent du même type, déjà geprüft ; jamais le médical | `dokumentWiederherstellen` ; 3 posé : une pièce ne quitte jamais l'Akte seule |
   | dokumentTypLoeschen | type vivant, non Pflicht, sans aucune pièce vivante | `dokumentTypWiederherstellen` ; 3 posé : un type porte une Sperrregel |
-  | dokumentTypEndgueltigLoeschen | type en corbeille depuis plus de 90 jours (jour de Berlin), sans aucune pièce, même supprimée | aucun : irréversible (3) |
+  | dokumentTypEndgueltigLoeschen | type dans `dokumentTypenPapierkorb` depuis plus de 90 jours (jour de Berlin), sans aucune pièce, même supprimée | aucun : irréversible (3) |
 
 - **À 1, raison dite** : motif humain (Wiederherstellen, Zurücknehmen) ; saisie de dates (dokumentSpeichern, nachweisUebernehmen) ; règles de planification (Pflicht, Plansperre, Sperrregel) ; purge des pièces (irréversible) ; `medizinischOeffnen` (Art. 9 DSGVO) ; automatismes déjà en place (Standardtypen, Dubletten, Personalakte trennen, Ablauf-Warnungen, Urlaubsanspruch) ; embauche non saisie ; Funktionen (proposées par la seule vue).
 - **Choix** : les pas 4 de la dissection qui disaient « seul » (anfordern, prüfen, Typ endgültig löschen) restent à 3. Ils n'ont pas de retour, et une pièce de l'Akte relève d'un humain.
 - **Données de personnes** : un brouillon porte les ids (fiche, type, pièce) et le palier ; jamais un nom, un nom de type, une note ni un fichier.
 - **Bancs** : `wirkung-verw-3a.test.js` 5 ; `wirkung-verw-1a` passe à 137 gestes et 35 déclencheurs ; `src/lib/vernetzung`, `src/lib/autopilot` et `src/modules/verwaltung` : 1 952/1 952 en UTC et en Europe/Berlin. Build : 139 assets (`wirkung` : 49,9 kB), `dist/` rebâti avec les adresses factices.
+
+## LOT 18 · V6.verw.3b — Urlaub, Schulung, Kosten, Medizinisch, PSA (9 Abläufe) ; correction de 3a
+
+- **Correction de 3a** : un type supprimé n'est pas gardé dans `dokumentTypen` avec `deletedAt` ; il passe dans `dokumentTypenPapierkorb` (repository.js, dokumentTypLoeschen). Le déclencheur de purge lisait la mauvaise liste et ne trouvait donc jamais rien. Il lit maintenant le Papierkorb, avec le jour de Berlin. Le banc 3a teste la frontière à minuit (6 cas).
+- **Fichier** : `src/lib/vernetzung/wirkung/verwVerwaltungKonten.js`, enregistré par `verw.js`, même morceau `wirkung` (55,7 kB ; build : **139**, `dist/` factice).
+- **Abläufe** : schulung, urlaubKonto, uebertragVerfall, urlaubAntragWirkung, kosten, medizinisch, psaBestand, psaAusgabe, psaAusgabeUnterschrift. 35 pas, 35 gestes.
+- **2 déclencheurs** :
+
+  | Geste | Déclencheur | Plafond, retour |
+  |---|---|---|
+  | psaBestellungSpeichern | article sous son Mindestbestand (`psaUnterMindest`), aucune commande « offen » ni « bestellt » de l'article → commande « offen » de la quantité manquante, sans montant ni fournisseur | **4** : Rückgängig `psaBestellungLoeschen`, seulement si la commande est encore « offen » (bestellt ou geliefert : un humain l'a reprise, on n'y touche pas). Clé `vw.psaBestellung:<article>:<nombre de commandes>` : un refus n'est pas reproposé tant que rien ne change ; `clientRequestId` rend la porte idempotente |
+  | psaBestandZurueckbuchen | remise stornée avec article dont la sortie de stock n'est pas revenue (`zurueckOffen`) | 3 (aucun retour). Rien n'est lu sans la clé `psa:ausgabe_storno_bestand_1201` (la porte refuse sinon) |
+
+- **À 1, raison dite** :
+  - argent : Kosten, Verpflegung, Schulung angelegt ou bezahlt (aucun lien entre une Schulung et une facture n'est enregistré : « facture saisie » ne se lit pas) ;
+  - Urlaubskonto : correction sur procès-verbal, Vorlage, changement d'unité, levée du Verfall sur accord écrit ;
+  - Art. 9 : les trois pas médicaux ;
+  - fait physique : remise, livraison, inventaire ;
+  - signature : ne se délègue jamais ;
+  - motif humain : Löschen, Wiederherstellen, Storno ;
+  - automatismes déjà en place : passage d'année, Verfall du 01.04, abbuchen et stornieren d'un congé accordé, Einsatz-Freigabe.
+- **Choix** : le pas 4 de la dissection « rendre seul après un storno » reste à 3, faute de retour.
+- **Données de personnes** : un brouillon porte des ids d'article et de remise, et des quantités ; jamais un nom.
+- **Bancs** : `wirkung-verw-3b.test.js` 4 ; `wirkung-verw-3a.test.js` 6 ; `wirkung-verw-1a` passe à 172 gestes et 37 déclencheurs ; `src/lib/vernetzung`, `src/lib/autopilot` et `src/modules/verwaltung` : 1 956/1 956 en UTC et en Europe/Berlin.

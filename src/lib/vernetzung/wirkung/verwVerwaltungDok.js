@@ -13,7 +13,8 @@
 //    nachweisAblauf.dokumentPruefen    pièce neuve non contrôlée, sans écart (dokumentFehler), non médicale → « geprüft »
 //    nachweisAblauf.dokumentLoeschen   exemplaire remplacé par un plus récent DÉJÀ geprüft du même type → archive (motif)
 //    dokumentTypen.dokumentTypLoeschen type sans aucune pièce vivante et non Pflicht → corbeille (motif)
-//    dokumentTypen.dokumentTypEndgueltigLoeschen  type en corbeille depuis plus de 90 jours, sans pièce → purge (irréversible)
+//    dokumentTypen.dokumentTypEndgueltigLoeschen  type dans dokumentTypenPapierkorb depuis plus de 90 jours (jour de Berlin),
+//                                      sans aucune pièce, même archivée → purge (irréversible)
 //  Tout le reste : ≤ 1, avec sa raison (motif humain, saisie de dates, règle de planification, automatisme déjà en place).
 // ============================================================
 import { verwaltungRepository as vw } from "../../../modules/verwaltung/repository.js";
@@ -169,7 +170,7 @@ export const VERW_VERWALTUNG_DOK_AUSLOESER = Object.freeze([
     const S = await lesen(cache); if (!S) return [];
     const grenze = tagMinus(berlinTag(jetzt), TYP_PURGE_TAGE);
     const benutzt = new Set(liste(S.maDokumente).map((d) => d && d.typId));
-    return liste(S.dokumentTypen).filter((t) => t && txt(t.id) && t.deletedAt && txt(t.deletedAt).slice(0, 10) < grenze && !benutzt.has(t.id))
-      .map((t) => ({ schluessel: `vw.dokumentTypEndgueltigLoeschen:${t.id}`, ctx: { typ: txt(t.id), seit: txt(t.deletedAt).slice(0, 10) } }));
+    return liste(S.dokumentTypenPapierkorb).filter((t) => t && txt(t.id) && txt(t.deletedAt) && berlinTag(t.deletedAt) < grenze && !benutzt.has(t.id))
+      .map((t) => ({ schluessel: `vw.dokumentTypEndgueltigLoeschen:${t.id}`, ctx: { typ: txt(t.id), seit: berlinTag(t.deletedAt) } }));
   } },
 ]);
