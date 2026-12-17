@@ -1,0 +1,174 @@
+{
+ "fichiers": {
+  "src/modules/tagesbericht/components/MeinZwilling.jsx": {
+   "lignes": 266,
+   "tranches": [
+    [
+     1,
+     31,
+     "en-tête et imports : lecture serveur filtrée tagesbericht_mein_zwilling_lesen ; import ReglerKarte (étape 7) et VerteilungKarte+LEITUNG ; FIX-PROFILS : import reglerKarteSichtbar sur la ligne 29 existante"
+    ],
+    [
+     32,
+     87,
+     "constantes de texte, ichVon() lit verlaufAkteur (drole actif seulement), Karte/Leer ; laden/holen : lecture file profil ou meinZwillingLesen, « nicht gelesen » sans liste inventée"
+    ],
+    [
+     88,
+     110,
+     "G1 CONFIRMÉ : l.105 VerteilungKarte gardée par LEITUNG.includes(drole), l.106 ReglerKarte montée pour tout le bureau sous zwilling:regler_1213 → corrigé : && reglerKarteSichtbar() (AUS : vrai)"
+    ],
+    [
+     111,
+     166,
+     "gestes melden (weitergeben) et quittieren (auftragUebernehmen) ; variantes Fokus (l.152, AN en prod, reçoit katProps.zusatz donc la garde s'applique), D1, Premium (C8 : perd Regler/Verteilung, latent)"
+    ],
+    [
+     167,
+     266,
+     "rendu classique : Schritte, Aufträge (nur_traeger), Signale, Vertretung (ich_vertrete / mich_vertreten, nom du titulaire seul) ; aucune écriture hors gestes serveur, aucune donnée de paie"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/etape6/components/Vorausblick.jsx": {
+   "lignes": 245,
+   "tranches": [
+    [
+     1,
+     26,
+     "en-tête : Vorausblick dans la Lage (clé zwilling:ablauf_kontrolle_1213), sources de l'hôte App.jsx sans lecture neuve ; imports q2 abwesenheitPrognose, LV (vbSinneAn) ; FIX-PROFILS : import vorausblickSicht l.10"
+    ],
+    [
+     27,
+     60,
+     "CSS en jetons de la maison (aucun #000, px de mise en page dans le CSS existant non touché) ; kurzTag"
+    ],
+    [
+     61,
+     101,
+     "vorausblickRechnen : abdeckung, ablauf (Nachweise), lv si fabrique LV (zwilling:alle_sinne_1213), abwesenheit si q2An (G2 : tous profils), o2, ungewöhnlich ; echteFabriken lit lvCockpitLesen"
+    ],
+    [
+     102,
+     136,
+     "composant : calcul après premier dessin puis toutes les 5 min ; l.121 résultat posé à l'écran ET déposé pour la bande (vorausblickMelden) → corrigé : vorausblickSicht avant les deux (AUS : même objet) ; PrognoseIst garde son propre calcul (photographie, non affichée telle quelle)"
+    ],
+    [
+     137,
+     245,
+     "rendu : Abdeckung je KW, Nachweise vor Einsatz, Abwesenheiten je KW (sans motif, G2), LV-Budget (alarmes erschöpft/Prognose), ungewöhnlich ; « nicht gemessen » pour source non lue"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2rest/EreignisStartKarte.jsx": {
+   "lignes": 92,
+   "tranches": [
+    [
+     1,
+     13,
+     "en-tête (lignes physiques 1-8 du commentaire) et imports ; carte visible de chefin/master/einsatzleiter (profil principal) ; FIX-PROFILS : import vorschlaegeKnopfSichtbar l.13"
+    ],
+    [
+     14,
+     57,
+     "CSS (jetons), Blitz, Start : ligne par départ avec stand/engpass, aucun mot de santé"
+    ],
+    [
+     58,
+     92,
+     "composant : darf = ES_LESER ; zuVorschlaegen → zuSchirm('tagesberichte_team','ablauf') ; G10 CONFIRMÉ : la vue n'est au menu que de la Leitung (schalter.js tagesberichtMenue istLeitung) et le Ja/Nein des tagesbericht_netz_vorschlaege est Leitung → bouton gardé par vorschlaegeKnopfSichtbar, phrase pour l'Einsatzleitung"
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/q2rest/ereignisStart.js": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     31,
+     "clé n3:q2_reste_1213, ES_LESER chefin/master/einsatzleiter (profil principal), ereignisStartsLesen : null sans appel hors liste, RPC n3_ereignis_starts_lesen (serveur : même liste, 20261213661000:174)"
+    ],
+    [
+     32,
+     75,
+     "EREIGNIS_WORT sans santé, startStand/startMeta/startSatz purs : « Wartet auf Ja », Stufe 0 Lohn/Abwesenheit jamais automatique"
+    ]
+   ]
+  },
+  "supabase/migrations/20261213600300_n1_zwilling_lesen_schneller.sql": {
+   "lignes": 60,
+   "tranches": [
+    [
+     1,
+     25,
+     "en-tête N1 et début de zwilling_regler_lesen : garde zwilling_regler_garde = tout profil Büro (G1 serveur CONFIRMÉ)"
+    ],
+    [
+     26,
+     51,
+     "sortie : ziele, matrix avec abwesend par profil (l.34), fristen, szenarien entwurf de tous + les miens (l.45), verlauf avec grund libre (l.47), darf_regeln/darf_autonomie = zwilling_regler_leitung (union)"
+    ],
+    [
+     52,
+     60,
+     "fin du corps, index zwilling_autonomie_messung (katalog_id, am) ; dernière définition de zwilling_regler_lesen (seuls 090000 et 600300 la définissent)"
+    ]
+   ]
+  },
+  "supabase/migrations/20261216110000_fix_profile_sicht.sql": {
+   "lignes": 68,
+   "tranches": [
+    [
+     1,
+     24,
+     "en-tête et fix_profile_sicht_1216_an() : read_from = 'an', coalesce false ; grant authenticated/service_role"
+    ],
+    [
+     25,
+     68,
+     "zwilling_regler_lesen = corps 600300 + v_eng (clé AN et zwilling_regler_leitung null) : abwesend null, szenarien des autres retirés, grund null ; AUS v_eng faux = sortie d'hier (banc ①)"
+    ]
+   ]
+  },
+  "supabase/rollback/20261216110000_fix_profile_sicht_inverse.sql": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "inverse : corps de 600300 à l'octet dans le même bloc do ; fonction de clé laissée (aucun DROP, aucune donnée effacée)"
+    ]
+   ]
+  },
+  "src/lib/fixProfileSicht1216.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "module pur de la clé : meineProfile = union verlaufAkteur().droles, reglerKarteSichtbar (chefin/master), vorausblickSicht (retire abwesenheit/lv hors master/chefin/einsatzleiter, même objet si AUS), vorschlaegeKnopfSichtbar (istAdmin du profil actif) ; try/catch, ne lève jamais"
+    ]
+   ]
+  },
+  "src/__tests__/fix-profils-1216/1-sicht.test.jsx": {
+   "lignes": 86,
+   "tranches": [
+    [
+     1,
+     86,
+     "banc client : AUS 4 valeurs à l'octet (carte rendue identique), G1/G2/G10 AN avec union, aucun select/date/time"
+    ]
+   ]
+  },
+  "src/__tests__/fix-profils-1216/1-regler-lesen-pglite.test.js": {
+   "lignes": 75,
+   "tranches": [
+    [
+     1,
+     75,
+     "banc PGlite arbre entier : AUS = sortie du corps d'avant (inverse rejoué) pour 6 profils, AN masqué hors Leitung, Leitung entière, inverse"
+    ]
+   ]
+  }
+ }
+}

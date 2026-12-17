@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { zuSchirm } from "../../suche/ziel.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpFehler, ZpFuss } from "../premium/Teile.jsx";
-import { ereignisStartsLesen, ereignisStartDarf, startStand, startMeta, startSatz } from "./ereignisStart.js";
+import { ereignisStartsLesen, ereignisStartDarf, startStand, startMeta, startSatz } from "./ereignisStart.js"; import { vorschlaegeKnopfSichtbar, VORSCHLAEGE_HINWEIS } from "../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G10 (fix:profile_sicht_1216 ; AUS : le bouton d'hier)
 
 const ZEIGEN = 6;
 const CSS = `
@@ -81,7 +81,7 @@ export default function EreignisStartKarte({ lesen = ereignisStartsLesen, start 
           <ZpFuss>
             <span className="n3es-fuss">
               <span>{tt("Jedes Ereignis stößt seinen Ablauf genau einmal an. Ohne Ja startet nur, was die Stufen des Netzes erlauben — Lohn und Abwesenheit nie.")}</span>
-              <ZpAktion art="sek" data-geste="zu-vorschlaegen" onClick={zuVorschlaegen}>{tt("Zu den Vorschlägen")}</ZpAktion>
+              {vorschlaegeKnopfSichtbar(rolle) ? <ZpAktion art="sek" data-geste="zu-vorschlaegen" onClick={zuVorschlaegen}>{tt("Zu den Vorschlägen")}</ZpAktion> : <span data-anker="zwilling.ereignis_start.ja-bei-leitung">{tt(VORSCHLAEGE_HINWEIS)}</span>}
             </span>
           </ZpFuss>
         ) : null}
