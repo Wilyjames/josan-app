@@ -89,10 +89,15 @@ ${zur.map((r) => `    ${tupel(r)}`).join(",\n")}
 const istHaupt = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
 if (istHaupt) {
   const paare = [[ZIEL, migration()], [INVERS, invers()]];
-  if (process.argv.includes("--check")) {
+  if (process.argv.includes("--check")) {   // ne vaut que pour une base neuve : figée depuis la pose 1217-d
     const falsch = paare.filter(([f, t]) => !fs.existsSync(f) || fs.readFileSync(f, "utf8") !== t).map(([f]) => path.relative(WURZEL, f));
     if (falsch.length) { console.error(`katalog-angleich : périmé : ${falsch.join(", ")}`); process.exit(1); }
     console.log("katalog-angleich : à jour");
+  } else if (fs.existsSync(ZIEL) && !process.argv.includes("--neu-schreiben")) {
+    // FIGÉE : 20261217201000 est appliquée en prod et en staging (pose 1217-d, 17.12) ; la récrire changerait une migration
+    // posée. Le catalogue du code a bougé depuis (pose 1217 : d4_verwaltung_einsatz_freigabe retiré, il citait un fichier de
+    // la paie) : ses lignes restent en base, inertes, comme les autres lignes d'Abläufe absents du code.
+    console.log("katalog-angleich : figée (appliquée en prod) — rien n'est récrit ; --neu-schreiben pour une base qui ne l'a pas");
   } else {
     for (const [f, t] of paare) fs.writeFileSync(f, t);
     const b = bilanz();

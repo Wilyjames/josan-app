@@ -21900,7 +21900,7 @@
       "lnb"
      ],
      "gesteId": "projekte.kontrolleNachfuehrenAuto",
-     "geste": null,
+     "geste": "src/modules/projekte/components/KontrolleVorbereiten.jsx:156",
      "schirm": "src/modules/projekte/components/KontrolleVorbereiten.jsx:146",
      "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:105",
      "ausloeser": {
@@ -21954,7 +21954,7 @@
       "verwaltung"
      ],
      "gesteId": "projekte.kontrolleErfassungSpeichern",
-     "geste": null,
+     "geste": "src/modules/projekte/kontrolleErfassungSpeichern.js:35",
      "schirm": "src/modules/projekte/components/KontrolleErfassung.jsx:226",
      "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:1027",
      "ausloeser": {
@@ -21992,7 +21992,7 @@
       "chefin"
      ],
      "gesteId": "projekte.auditProbeAblegen",
-     "geste": null,
+     "geste": "src/modules/projekte/components/AkteAnsicht.jsx:262",
      "schirm": "src/modules/projekte/components/AkteAnsicht.jsx:744",
      "rechtZeile": "src/modules/smart/radarRepository.js:51",
      "ausloeser": {
@@ -22781,7 +22781,7 @@
       "chefin"
      ],
      "gesteId": "projektierung.pdfAblegen",
-     "geste": null,
+     "geste": "src/modules/projektierung/ablage.js:233",
      "schirm": "src/modules/projektierung/components/DossierPdfKnopf.jsx:40",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
@@ -23767,7 +23767,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.vorratAlsAufgabe",
-     "geste": null,
+     "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:117",
      "schirm": "src/modules/tagesbericht/components/WochenVorrat.jsx:164",
      "rechtZeile": "src/modules/koordination/repository.js:250",
      "ausloeser": {
@@ -25167,7 +25167,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.signalZuordnungSpeichern",
-     "geste": null,
+     "geste": "src/modules/tagesbericht/components/Signale.jsx:99",
      "schirm": "src/modules/tagesbericht/components/Signale.jsx:109",
      "rechtZeile": "supabase/migrations/20261125210000_tagesbericht_vorrat.sql:268",
      "ausloeser": {
@@ -25588,7 +25588,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.fristUmziehen",
-     "geste": null,
+     "geste": "src/modules/tagesbericht/fristenRepository.js:198",
      "schirm": "src/modules/tagesbericht/components/StammEditor.jsx:175",
      "rechtZeile": "supabase/migrations/20261126120000_tagesbericht_fristen.sql:500",
      "ausloeser": {
@@ -37663,103 +37663,6 @@
      "nach_nr": 0,
      "schritt": "d4_verwaltung_dokument_register#8"
     }
-   ]
-  },
-  {
-   "id": "d4_verwaltung_einsatz_freigabe",
-   "name": "Einsatz-Freigabe für Urlaub entscheiden",
-   "profil": "einsatzleiter",
-   "ausloeser": "Klick auf „Freigeben / Ablehnen“ im Schirm AbwesenheitenView",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Einsatz-Freigabe erteilen oder ablehnen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Einsatz-Freigabe erteilen oder ablehnen"
-      }
-     ],
-     "profil": "einsatzleiter",
-     "auch": [
-      "chefin",
-      "master"
-     ],
-     "gesteId": "verwaltung.einsatzFreigabeEntscheiden",
-     "geste": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:140",
-     "schirm": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:140",
-     "rechtZeile": "src/modules/verwaltung/repository.js:263",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "meldet": [
-      {
-       "art": "glocke",
-       "typ": "einsatz-freigabe:<antrag> verdict → dispo:verwaltung",
-       "an": [],
-       "beleg": "src/modules/verwaltung/repository.js:2355"
-      },
-      {
-       "art": "glocke",
-       "typ": "einsatzfreigabe-ma:<antrag> → ma:<id>",
-       "an": [],
-       "beleg": "src/modules/verwaltung/repository.js:2361"
-      },
-      {
-       "art": "verlauf",
-       "typ": "einsatz_freigabe_freigegeben/abgelehnt",
-       "an": [],
-       "beleg": "src/modules/verwaltung/repository.js:2346"
-      }
-     ],
-     "quelle": "D4"
-    },
-    {
-     "nr": 2,
-     "titel": "Einsatz-Freigabe-Entscheidung zurücknehmen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Einsatz-Freigabe-Entscheidung zurücknehmen"
-      }
-     ],
-     "profil": "einsatzleiter",
-     "auch": [
-      "chefin",
-      "master"
-     ],
-     "gesteId": "verwaltung.einsatzFreigabeZurueckziehen",
-     "geste": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:169",
-     "schirm": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:169",
-     "rechtZeile": "src/modules/verwaltung/repository.js:2400",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "meldet": [
-      {
-       "art": "glocke",
-       "typ": "einsatzfreigabe-zurueck → ma:<id>",
-       "an": [],
-       "beleg": "src/modules/verwaltung/repository.js:2432"
-      },
-      {
-       "art": "glocke",
-       "typ": "einsatzfreigabe-zurueck-vw → dispo:verwaltung",
-       "an": [],
-       "beleg": "src/modules/verwaltung/repository.js:2438"
-      },
-      {
-       "art": "glocke",
-       "typ": "nouvelle saisine einsatz-freigabe → dispo:einsatzleiter",
-       "an": [],
-       "beleg": "src/modules/verwaltung/repository.js:2443"
-      }
-     ],
-     "quelle": "D4"
-    }
-   ],
-   "weiterOffen": [
-    "Verwaltung et MA avertis (repository.js:2355, 2361)"
    ]
   },
   {
@@ -50369,7 +50272,7 @@
      ],
      "profil": "jedes",
      "gesteId": "bestaetigung.erinnerungsPlan",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
      "schirm": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:40",
      "rechtZeile": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:29",
      "ausloeser": {
@@ -50396,7 +50299,7 @@
      ],
      "profil": "chefin",
      "gesteId": "leitstand.bilanzAnzeigen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
      "schirm": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:37",
      "rechtZeile": "src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45",
      "ausloeser": {
@@ -50423,7 +50326,7 @@
      ],
      "profil": "jedes",
      "gesteId": "diagnose.fehlerJournal",
-     "geste": null,
+     "geste": "src/modules/diagnose/errorLog.js:79",
      "schirm": "src/modules/diagnose/components/DiagnoseView.jsx:1180",
      "rechtZeile": "src/modules/diagnose/errorLog.js:36",
      "ausloeser": {
@@ -50450,7 +50353,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.probe_ziehen",
-     "geste": null,
+     "geste": "src/lib/ketten/auditProbe.js:50",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50469,7 +50372,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.luecken_schliessen",
-     "geste": null,
+     "geste": "src/lib/ketten/auditProbe.js:52",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50488,7 +50391,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.nachweis_paket_erstellen",
-     "geste": null,
+     "geste": "src/lib/ketten/auditProbe.js:54",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50507,7 +50410,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.meldung_vorbereiten",
-     "geste": null,
+     "geste": "src/lib/ketten/auditProbe.js:56",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50534,7 +50437,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.stammdaten_anlegen",
-     "geste": null,
+     "geste": "src/lib/ketten/aufnahme.js:51",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50553,7 +50456,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.pflichtdokumente_einholen",
-     "geste": null,
+     "geste": "src/lib/ketten/aufnahme.js:53",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50572,7 +50475,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.unterweisungen_zuweisen",
-     "geste": null,
+     "geste": "src/lib/ketten/aufnahme.js:55",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50591,7 +50494,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.konto_einladen",
-     "geste": null,
+     "geste": "src/lib/ketten/aufnahme.js:60",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50610,7 +50513,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.planbar_pruefen",
-     "geste": null,
+     "geste": "src/lib/ketten/aufnahme.js:63",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50640,7 +50543,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.ln_abschliessen",
-     "geste": null,
+     "geste": "src/lib/ketten/baustellenende.js:56",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50659,7 +50562,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.material_zuruecknehmen",
-     "geste": null,
+     "geste": "src/lib/ketten/baustellenende.js:57",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50678,7 +50581,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.unterkunft_beenden",
-     "geste": null,
+     "geste": "src/lib/ketten/baustellenende.js:58",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50697,7 +50600,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.unterlagen_nachfordern",
-     "geste": null,
+     "geste": "src/lib/ketten/baustellenende.js:59",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50716,7 +50619,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.abschluss_vorbereiten",
-     "geste": null,
+     "geste": "src/lib/ketten/baustellenende.js:60",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50735,7 +50638,7 @@
      ],
      "profil": "teamleiter",
      "gesteId": "ketten.lektion_beachten",
-     "geste": null,
+     "geste": "src/lib/ketten/repository.js:1224",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50765,7 +50668,7 @@
      ],
      "profil": "jedes",
      "gesteId": "ketten.lektionBeachten",
-     "geste": null,
+     "geste": "src/modules/erfahrung/verbundenLehren.js:111",
      "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:193",
      "rechtZeile": "src/modules/erfahrung/verbundenLehren.js:116",
      "ausloeser": {
@@ -50792,7 +50695,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.fuehrerschein_erneuern",
-     "geste": null,
+     "geste": "src/lib/ketten/erneuerung.js:66",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50811,7 +50714,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.fuehrerschein_einsaetze_sichern",
-     "geste": null,
+     "geste": "src/lib/ketten/erneuerung.js:57",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50841,7 +50744,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.materialrueckgabe_erneuern",
-     "geste": null,
+     "geste": "src/lib/ketten/erneuerung.js:68",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50860,7 +50763,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.materialrueckgabe_einsaetze_sichern",
-     "geste": null,
+     "geste": "src/lib/ketten/erneuerung.js:57",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50890,7 +50793,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.nachweis_erneuern",
-     "geste": null,
+     "geste": "src/lib/ketten/erneuerung.js:62",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50909,7 +50812,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.nachweis_einsaetze_sichern",
-     "geste": null,
+     "geste": "src/lib/ketten/erneuerung.js:57",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50942,7 +50845,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.tuev_erneuern",
-     "geste": null,
+     "geste": "src/lib/ketten/erneuerung.js:64",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50961,7 +50864,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.tuev_einsaetze_sichern",
-     "geste": null,
+     "geste": "src/lib/ketten/erneuerung.js:57",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -50991,7 +50894,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.ersatz_schichten_suchen",
-     "geste": null,
+     "geste": "src/lib/ketten/erneuerung.js:73",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51010,7 +50913,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.ersatz_nachweis_pruefen",
-     "geste": null,
+     "geste": "src/lib/ketten/erneuerung.js:75",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51041,7 +50944,7 @@
       "fahrgemeinschaft"
      ],
      "gesteId": "ketten.unterkunft_fahrt",
-     "geste": null,
+     "geste": "src/lib/ketten/repository.js:581",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51063,7 +50966,7 @@
       "teamleiter"
      ],
      "gesteId": "ketten.kundeninformation",
-     "geste": null,
+     "geste": "src/lib/ketten/repository.js:599",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1594",
      "ausloeser": {
@@ -51090,7 +50993,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.baustelle_anlegen",
-     "geste": null,
+     "geste": "src/lib/ketten/neuerAuftrag.js:56",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51109,7 +51012,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.machbarkeit_entscheiden",
-     "geste": null,
+     "geste": "src/lib/ketten/neuerAuftrag.js:152",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51128,7 +51031,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.posten_eroeffnen",
-     "geste": null,
+     "geste": "src/lib/ketten/neuerAuftrag.js:154",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51147,7 +51050,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.material_planen",
-     "geste": null,
+     "geste": "src/lib/ketten/neuerAuftrag.js:156",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51166,7 +51069,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.unterkunft_pruefen",
-     "geste": null,
+     "geste": "src/lib/ketten/neuerAuftrag.js:158",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51185,7 +51088,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "ketten.einweisung_vorbereiten",
-     "geste": null,
+     "geste": "src/lib/ketten/neuerAuftrag.js:160",
      "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
      "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
@@ -51215,7 +51118,7 @@
       "master"
      ],
      "gesteId": "leitstand.ausnahmeOptionWaehlen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:176",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:295",
      "rechtZeile": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:342",
      "ausloeser": {
@@ -51242,7 +51145,7 @@
      ],
      "profil": "chefin",
      "gesteId": "leitstand.hebelVorschlagen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:21",
      "schirm": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:60",
      "rechtZeile": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:104",
      "ausloeser": {
@@ -51261,7 +51164,7 @@
      ],
      "profil": "chefin",
      "gesteId": "leitstand.hebelStarten",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:54",
      "schirm": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:66",
      "rechtZeile": "src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:66",
      "ausloeser": {
@@ -51291,7 +51194,7 @@
       "master"
      ],
      "gesteId": "leitstand.vorwocheSichern",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/leitstand/laden.js:245",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
      "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:303",
      "ausloeser": {
@@ -51313,7 +51216,7 @@
       "master"
      ],
      "gesteId": "leitstand.prognoseSichern",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/leitstand/laden.js:273",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
      "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:304",
      "ausloeser": {
@@ -51335,7 +51238,7 @@
       "master"
      ],
      "gesteId": "leitstand.gesamtSollAusLernen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/leitstand/lernen.js:58",
      "schirm": "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:86",
      "rechtZeile": "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:110",
      "ausloeser": {
@@ -51362,7 +51265,7 @@
      ],
      "profil": "master",
      "gesteId": "master.kontoAnlegenOeffnen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:127",
      "schirm": "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx:182",
      "rechtZeile": "src/modules/zwillingRegler/q1Konzept/q1Konzept.js:125",
      "ausloeser": {
@@ -51392,7 +51295,7 @@
       "chefin"
      ],
      "gesteId": "planung.ersatzRangliste",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:46",
      "schirm": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:62",
      "rechtZeile": "src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:46",
      "ausloeser": {
@@ -51419,7 +51322,7 @@
      ],
      "profil": "chefin",
      "gesteId": "regler.stufe5Grenzen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/stufe5/stand.js:52",
      "schirm": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:82",
      "rechtZeile": "src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:60",
      "ausloeser": {
@@ -51446,7 +51349,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "verhalten.ersatzVorschlagen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js:36",
      "schirm": "src/modules/zwillingRegler/verhalten/ErsatzNachWirkung.jsx:20",
      "rechtZeile": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:91",
      "ausloeser": {
@@ -51473,7 +51376,7 @@
      ],
      "profil": "chefin",
      "gesteId": "verhalten.unfallAnzeigen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397",
      "schirm": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:101",
      "rechtZeile": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:104",
      "ausloeser": {
@@ -51500,7 +51403,7 @@
      ],
      "profil": "jedes",
      "gesteId": "verlauf.rueckweg",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:61",
      "schirm": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:123",
      "rechtZeile": "src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:52",
      "ausloeser": {
@@ -51530,7 +51433,7 @@
       "verwaltung"
      ],
      "gesteId": "vorausblick.anzeigen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:76",
      "schirm": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:71",
      "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:45",
      "ausloeser": {
@@ -51557,7 +51460,7 @@
      ],
      "profil": "jedes",
      "gesteId": "zwillingMa.bruecheZeigen",
-     "geste": null,
+     "geste": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:127",
      "schirm": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:127",
      "rechtZeile": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:6",
      "ausloeser": {
@@ -51587,7 +51490,7 @@
       "master"
      ],
      "gesteId": "zwillingRegler.ablaufKontrolleZeigen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/etape6/components/AblaufKontrolle.jsx:82",
      "schirm": "src/modules/zwillingRegler/etape6/components/AblaufKontrolle.jsx:100",
      "rechtZeile": "src/modules/zwillingRegler/etape6/kontrolle.js:24",
      "ausloeser": {
@@ -51614,7 +51517,7 @@
      ],
      "profil": "chefin",
      "gesteId": "q6.ausfallUebernehmen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
      "schirm": "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:64",
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
      "ausloeser": {
@@ -51645,7 +51548,7 @@
       "einsatzleiter"
      ],
      "gesteId": "n3.ereignisStartsLesen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/q2rest/ereignisStart.js:25",
      "schirm": "src/modules/zwillingRegler/q2rest/EreignisStartKarte.jsx:40",
      "rechtZeile": "supabase/migrations/20261213661000_n3_ereignis_start.sql:163",
      "ausloeser": {
@@ -51672,7 +51575,7 @@
      ],
      "profil": "chefin",
      "gesteId": "q6.fgFragen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
      "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
      "ausloeser": {
@@ -51699,7 +51602,7 @@
      ],
      "profil": "chefin",
      "gesteId": "leitstand.gesamtSollSetzen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84",
      "schirm": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:153",
      "rechtZeile": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:138",
      "ausloeser": {
@@ -51726,7 +51629,7 @@
      ],
      "profil": "einsatzleiter",
      "gesteId": "q3.vorschlaegeNachziehen",
-     "geste": null,
+     "geste": "src/modules/zwillingRegler/q3/nachziehen.js:23",
      "schirm": "src/modules/zwillingRegler/q3/Mitgezogen.jsx:55",
      "rechtZeile": "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:153",
      "ausloeser": {
@@ -53383,858 +53286,1001 @@
   {
    "gesteId": "abwesenheit.auFehltGlocke",
    "titel": "Glocke au_fehlt (Stufen aus _au_fehlt_soll)",
+   "geste": "supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:138",
    "ablauf": "d5_abwesenheit_au_fehlt",
    "quelle": "D5"
   },
   {
    "gesteId": "assistent.vorbereiten",
    "titel": "assistent.vorbereiten",
+   "geste": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:261",
    "ablauf": "d5_assistent_dauerauftrag_vorbereiten",
    "quelle": "D5"
   },
   {
    "gesteId": "aufbewahrung.purgen",
    "titel": "aufbewahrung.purgen",
+   "geste": "supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:157",
    "ablauf": "d5_aufbewahrung_s2_purge",
    "quelle": "D5"
   },
   {
    "gesteId": "papierkorb.fristLeeren",
    "titel": "papierkorb.fristLeeren",
+   "geste": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:130",
    "ablauf": "d5_aufbewahrung_s2_purge",
    "quelle": "D5"
   },
   {
    "gesteId": "system.aufbewahrungPurgen",
    "titel": "event_log-Partitionen, notifications und datierte Sicherungen älter als 6 Monate löschen",
+   "geste": "supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:109",
    "ablauf": "d5_aufbewahrung_s2_purge",
    "quelle": "D5"
   },
   {
    "gesteId": "tagesbericht.anhangLoeschen",
    "titel": "tagesbericht.anhangLoeschen",
+   "geste": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:74",
    "ablauf": "d5_aufbewahrung_s2_purge",
    "quelle": "D5"
   },
   {
    "gesteId": "bestaetigung.maErinnern",
    "titel": "Erinnerung an den Mitarbeiter (Stufe 1 ab J+1, Stufe 2 ab J+3)",
+   "geste": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:192",
    "ablauf": "d5_bestaetigung_wochenplan_bestaetigung_erinnern",
    "quelle": "D5"
   },
   {
    "gesteId": "bestaetigung.einsatzplanungErinnern",
    "titel": "Erinnerung an die Einsatzplanung je Woche und Person",
+   "geste": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:303",
    "ablauf": "d5_bestaetigung_wochenplan_bestaetigung_erinnern",
    "quelle": "D5"
   },
   {
    "gesteId": "push.zustellen",
    "titel": "Push zur geplanten Minute",
+   "geste": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:315",
    "ablauf": "d5_dispo_wiedervorlage_zur_minute",
    "quelle": "D5"
   },
   {
    "gesteId": "dokumente.ablaufWarnen",
    "titel": "Glocke an Verwaltung und Einsatzleiter, Erinnerung mit Eskalation teamleiter",
+   "geste": "supabase/migrations/20261130030000_perf_timeouts.sql:98",
    "ablauf": "d5_dokumente_ablauf_pruefen",
    "quelle": "D5"
   },
   {
    "gesteId": "dokumente.planbarSetzen",
    "titel": "dokumente.planbarSetzen",
+   "geste": "supabase/migrations/20261130030000_perf_timeouts.sql:123",
    "ablauf": "d5_dokumente_ablauf_pruefen",
    "quelle": "D5"
   },
   {
    "gesteId": "erinnerungen.eskalieren",
    "titel": "Erinnerungen eskalieren (Stufe 1 Empfänger/Einsatzplaner, Stufe 2 Eskalationsrolle)",
+   "geste": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:571",
    "ablauf": "d5_dokumente_ablauf_pruefen",
    "quelle": "D5"
   },
   {
    "gesteId": "mitarbeiter.planbarSperren",
    "titel": "mitarbeiter.planbarSperren",
+   "geste": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:236",
    "ablauf": "d5_dokumente_ablauf_pruefen",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.adacGlocke",
    "titel": "Glocke an Tageszustaendig lager_fuhrpark (netz_motor_zustaendig) sonst dispo:fuhrpark; ein Fakt eine Glocke; Ausgang unter glocke_lot2",
+   "geste": "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:78",
    "ablauf": "d5_fuhrpark_adac_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.netzFakten",
    "titel": "Fakten-Liste fuer den Netz-Motor (wartung, versicherung, bussgeld, tuev, rueckgabe_mangel, adac)",
+   "geste": "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:192",
    "ablauf": "d5_fuhrpark_adac_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.fuehrerscheinGlocke",
    "titel": "Glocke an Fuhrpark und Fahrer",
+   "geste": "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:156",
    "ablauf": "d5_fuhrpark_fuehrerschein_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.fs60Glocke",
    "titel": "60-Tage-Glocke an dispo:fuhrpark und ma:<id> (ohne Konto -> dispo:verwaltung), alte Fiche als Ersatz (D10)",
+   "geste": "supabase/migrations/20261205100920_fuhrpark_glocke_lot2_d10.sql:82",
    "ablauf": "d5_fuhrpark_fuehrerschein_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.fsFristGlocke",
    "titel": "30/7/abgelaufen-Glocken (_fz_fs_soll), D10-Ersatz unter glocke_lot3",
+   "geste": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:89",
    "ablauf": "d5_fuhrpark_fuehrerschein_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.panneErinnerung",
    "titel": "Erinnerung an die Leitung, Rueckzug wenn nicht mehr an_leitung",
+   "geste": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:122",
    "ablauf": "d5_fuhrpark_panne_leitung_erinnerung",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.tuevGlocke",
    "titel": "TÜV-Glocke an Fuhrpark, Leitung und Fahrer",
+   "geste": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:246",
    "ablauf": "d5_fuhrpark_tuev_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.bedarfAufraeumen",
    "titel": "fz_bedarf vergangener Wochen zurückziehen",
+   "geste": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:259",
    "ablauf": "d5_fuhrpark_tuev_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.tuev60Glocke",
    "titel": "Glocke 'TUeV-Termin planen' an dispo:fuhrpark, dispo:chefin, Fahrer; MA ohne Konto -> dispo:verwaltung (D7)",
+   "geste": "supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:68",
    "ablauf": "d5_fuhrpark_tuev_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.tuevSortie",
    "titel": "Glocken erneuerter/stillgelegter/entfernter Fahrzeuge zurueckziehen",
+   "geste": "supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:48",
    "ablauf": "d5_fuhrpark_tuev_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.versicherungGlocke",
    "titel": "Glocke laut _fz_vers_soll (Schalter versicherung_frist_glocke_1130)",
+   "geste": "supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:107",
    "ablauf": "d5_fuhrpark_versicherung_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "geld.abgleichAufrufen",
    "titel": "Edge-Funktion abgleichen (nur Lesen), Spur je Tag",
+   "geste": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:229",
    "ablauf": "d5_geld_lexoffice_abgleich",
    "quelle": "D5"
   },
   {
    "gesteId": "geld.lexofficeBereitGlocke",
    "titel": "Eine Tagesglocke 'Tankbelege warten auf deine Freigabe' an dispo:kraftstoff (sonst chefin)",
+   "geste": "supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:54",
    "ablauf": "d5_geld_lexoffice_freigabe",
    "quelle": "D5"
   },
   {
    "gesteId": "hygiene.inventarisieren",
    "titel": "hygiene.inventarisieren",
+   "geste": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:99",
    "ablauf": "d5_hygiene_aufbewahrung_inventar",
    "quelle": "D5"
   },
   {
    "gesteId": "komm.uebergabeGlocke",
    "titel": "Eigene Glocke 'Uebergabe offen' werktags 7-19 Uhr, einmal taeglich erneut, Rueckzug wenn erledigt",
+   "geste": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:378",
    "ablauf": "d5_komm_uebergabe_offen",
    "quelle": "D5"
   },
   {
    "gesteId": "komm.vertretungGlocke",
    "titel": "tagesbericht_uebergabe_glocken ausfuehren, Spur",
+   "geste": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:146",
    "ablauf": "d5_komm_vertretung_glocke",
    "quelle": "D5"
   },
   {
    "gesteId": "komm.weitergabeErinnern",
    "titel": "Erinnerung je 24-Std.-Stufe, Deckel 3/Tag",
+   "geste": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:253",
    "ablauf": "d5_komm_weitergabe_entscheiden",
    "quelle": "D5"
   },
   {
    "gesteId": "komm.weitergabeEntscheiden",
    "titel": "komm.weitergabeEntscheiden",
+   "geste": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:278",
    "ablauf": "d5_komm_weitergabe_entscheiden",
    "quelle": "D5"
   },
   {
    "gesteId": "komm.weitergabeGlockeErloeschen",
    "titel": "Glocken entschiedener/vergangener Weitergaben zurueckziehen",
+   "geste": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:171",
    "ablauf": "d5_komm_weitergabe_entscheiden",
    "quelle": "D5"
   },
   {
    "gesteId": "kraftstoff.schaetzGlocke",
    "titel": "Glocke kraftstoff_ueber_schaetzung",
+   "geste": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:231",
    "ablauf": "d5_kraftstoff_schaetz_alarm",
    "quelle": "D5"
   },
   {
    "gesteId": "kraftstoff.schaetzGlockeFuehren",
    "titel": "kraftstoff.schaetzGlockeFuehren",
+   "geste": "supabase/functions/ks-schaetz-waechter/index.ts:49",
    "ablauf": "d5_kraftstoff_schaetz_waechter",
    "quelle": "D5"
   },
   {
    "gesteId": "kraftstoff.lexofficeVoucherSenden",
    "titel": "kraftstoff.lexofficeVoucherSenden",
+   "geste": "supabase/functions/lexoffice-tankbeleg/index.ts:249",
    "ablauf": "d5_kraftstoff_tankbeleg_lexoffice",
    "quelle": "D5"
   },
   {
    "gesteId": "kraftstoff.lexofficeTicken",
    "titel": "Edge aufrufen; bei nur Testlaeufen hoechstens stuendlich (tick_trocken_1206)",
+   "geste": "supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql:73",
    "ablauf": "d5_kraftstoff_tankbeleg_lexoffice",
    "quelle": "D5"
   },
   {
    "gesteId": "kv.spiegelFehlerMelden",
    "titel": "aggregierte Glocke 'KV-Spiegel: n Fehler'",
+   "geste": "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:154",
    "ablauf": "d5_kv_spiegel_fehler_alarm",
    "quelle": "D5"
   },
   {
    "gesteId": "leitstand.nachmessen",
    "titel": "Nachmessen: wirkt / wirkt nicht nach zwei Messungen -> naechster Hebel / geschlossen",
+   "geste": "src/modules/zwillingRegler/q1Konzept/regelschleife.js:63",
    "ablauf": "d5_leitstand_engpass_regelschleife",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.klaerungErinnern",
    "titel": "Glocke ln_klaerung_ueberfaellig",
+   "geste": "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181",
    "ablauf": "d5_ln_klaerung_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.kwFehltBuero",
    "titel": "Buero-Projekte (infrago_buero): Glocke an dispo:lnb und dispo:chefin, 7 KW rueckwirkend, Abgedecktes zurueckgezogen",
+   "geste": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:250",
    "ablauf": "d5_ln_kw_fehlt",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.kwFehltAlle",
    "titel": "Alle anderen Modi (LN-Kreuz, state:ln, Dokument-sid): gleiche Glocke",
+   "geste": "supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:98",
    "ablauf": "d5_ln_kw_fehlt",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.mailVersenden",
    "titel": "ln.mailVersenden",
+   "geste": "supabase/functions/ln-mail/index.ts:153",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.versandNachholenGlocke",
    "titel": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
+   "geste": "supabase/functions/ln-mail/index.ts:261",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.unterschriftErinnern",
    "titel": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
+   "geste": "supabase/functions/ln-mail/index.ts:302",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.eingangAblegen",
    "titel": "ln.eingangAblegen",
+   "geste": "supabase/functions/ln-mail/index.ts:350",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.mailTicken",
    "titel": "Takt ruft Edge-Funktion (nur Schalter ln:mail_ms_1203, Sperre 8 Min)",
+   "geste": "supabase/migrations/20261203001200_ln_mail.sql:593",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.versandBeginnen",
    "titel": "ln.versandBeginnen",
+   "geste": "supabase/migrations/20261203001200_ln_mail.sql:360",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.freigabePruefen",
    "titel": "Unmittelbar vor Graph-Versand Freigabe erneut pruefen, sonst fehler nicht_mehr_freigegeben",
+   "geste": "supabase/migrations/20261203001200_ln_mail.sql:447",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.mailGlocke",
    "titel": "ln.mailGlocke",
+   "geste": "supabase/migrations/20261203001200_ln_mail.sql:709",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.ruecklaufGlocke",
    "titel": "Glocke 'Ruecklauf eingegangen — zuordnen' an dispo:lnb",
+   "geste": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:120",
    "ablauf": "d5_ln_ruecklauf_signal",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.ruecklaufBestaetigtFakt",
    "titel": "Fakt ln_ruecklauf_bestaetigt (ln-ruecklauf-ok:<LN>) und Rueckzug der Eingangsglocke",
+   "geste": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:133",
    "ablauf": "d5_ln_ruecklauf_signal",
    "quelle": "D5"
   },
   {
    "gesteId": "material.bestandGlocke",
    "titel": "Glocke an dispo:material (D4) bzw. Tageszustaendig, Prio-Anstieg oeffnet neu, Nachtruhe 20-6 Uhr (sichtbar_ab), Ausgang",
+   "geste": "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:99",
    "ablauf": "d5_material_bestand_niedrig",
    "quelle": "D5"
   },
   {
    "gesteId": "material.mieteEndeGlocke",
    "titel": "Glocke an Tageszustaendig material_logistik sonst dispo:material, ohne Betraege; Ausgang unter glocke_lot2",
+   "geste": "supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:179",
    "ablauf": "d5_material_miete_ende",
    "quelle": "D5"
   },
   {
    "gesteId": "material.mieteGlocke",
    "titel": "Glocke an dispo:material",
+   "geste": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:332",
    "ablauf": "d5_material_miete_ende",
    "quelle": "D5"
   },
   {
    "gesteId": "material.rueckgabeGlocke",
    "titel": "Glocke Material-Rückgabe fällig",
+   "geste": "supabase/migrations/20261130194100_material_rueckgabe_server.sql:468",
    "ablauf": "d5_material_rueckgabe_faellig",
    "quelle": "D5"
   },
   {
    "gesteId": "mitarbeiter.fristenTakt",
    "titel": "Drei Glockenläufe nacheinander, je mit eigenem Fehlerblock",
+   "geste": "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:26",
    "ablauf": "d5_mitarbeiter_fristen_glocken_takt",
    "quelle": "D5"
   },
   {
    "gesteId": "netz.starten",
    "titel": "Ablauf aus Vorschlag starten (Schritt 1 öffnen, Zuständige läuten)",
+   "geste": "supabase/migrations/20261202000400_netz_perf_lauf.sql:654",
    "ablauf": "d5_netz_motor_tick",
    "quelle": "D5"
   },
   {
    "gesteId": "netz.schliessen",
    "titel": "verfolgten Schritt schließen bei erledigt/fakt_da/abgebrochen/signal_weg",
+   "geste": "supabase/migrations/20261202000400_netz_perf_lauf.sql:587",
    "ablauf": "d5_netz_motor_tick",
    "quelle": "D5"
   },
   {
    "gesteId": "netz.weitergeben",
    "titel": "Relais: nächsten Schritt öffnen und Zuständige läuten",
+   "geste": "supabase/migrations/20261202000400_netz_perf_lauf.sql:256",
    "ablauf": "d5_netz_motor_tick",
    "quelle": "D5"
   },
   {
    "gesteId": "netz.erinnern",
    "titel": "Eskalationsleiter (Zuständige, Vertretung, Leitung, GF)",
+   "geste": "supabase/migrations/20261202000400_netz_perf_lauf.sql:732",
    "ablauf": "d5_netz_motor_tick",
    "quelle": "D5"
   },
   {
    "gesteId": "notation.stellungnahmeMaErinnern",
    "titel": "Erinnerung an den MA",
+   "geste": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:231",
    "ablauf": "d5_notation_stellungnahme_erinnern",
    "quelle": "D5"
   },
   {
    "gesteId": "notation.stellungnahmeDispoMelden",
    "titel": "Meldung an den Ersteller",
+   "geste": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:238",
    "ablauf": "d5_notation_stellungnahme_erinnern",
    "quelle": "D5"
   },
   {
    "gesteId": "notify.taeglichErinnern",
    "titel": "eine Glocke je Objekt und Tag",
+   "geste": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:153",
    "ablauf": "d5_notify_auto_taeglich",
    "quelle": "D5"
   },
   {
    "gesteId": "push.dispatch",
    "titel": "push.dispatch",
+   "geste": "supabase/functions/push-dispatch/index.ts:432",
    "ablauf": "d5_notify_glocke_zustellen",
    "quelle": "D5"
   },
   {
    "gesteId": "plan.ohneErsatzMelden",
    "titel": "Glocke 'Abgelehnt, noch ohne Ersatz' an die Einsatzplanung",
+   "geste": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:151",
    "ablauf": "d5_plan_abgelehnt_ohne_ersatz",
    "quelle": "D5"
   },
   {
    "gesteId": "plan.ohneErsatzEskalieren",
    "titel": "Eskalation J-1 an die Teamleitung",
+   "geste": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:163",
    "ablauf": "d5_plan_abgelehnt_ohne_ersatz",
    "quelle": "D5"
   },
   {
    "gesteId": "plan.planungsfallGlocke",
    "titel": "Tagesglocke an dispo:einsatzleiter, 7-21 Uhr, Vortage zurueck; Spur autopilot_planung_spur",
+   "geste": "supabase/migrations/20261214130000_autopilot_planung.sql:172",
    "ablauf": "d5_plan_planungsfall_erinnerung",
    "quelle": "D5"
   },
   {
    "gesteId": "plan.planungsfallErinnern",
    "titel": "Tagesglocke 'Planungsfall offen'",
+   "geste": "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:116",
    "ablauf": "d5_plan_planungsfall_erinnerung",
    "quelle": "D5"
   },
   {
    "gesteId": "plan.zuweisungMelden",
    "titel": "MA über neue/geänderte Schicht informieren und Erinnerung setzen",
+   "geste": "supabase/migrations/20260717100002_p2_notification_triggers.sql:118",
    "ablauf": "d5_plan_zuweisung_bestaetigung",
    "quelle": "D5"
   },
   {
    "gesteId": "plan.antwortMelden",
    "titel": "Antwort des MA an Einsatzleiter und Einsatzplaner melden, Erinnerung beenden",
+   "geste": "supabase/migrations/20260717100002_p2_notification_triggers.sql:155",
    "ablauf": "d5_plan_zuweisung_bestaetigung",
    "quelle": "D5"
   },
   {
    "gesteId": "erinnerung.eskalieren",
    "titel": "Unbeantwortet: Erinnerung (Stufe 2), dann Eskalation kritisch an eskalation_rolle",
+   "geste": "supabase/migrations/20260717100002_p2_notification_triggers.sql:292",
    "ablauf": "d5_plan_zuweisung_bestaetigung",
    "quelle": "D5"
   },
   {
    "gesteId": "psa.unterschriftErinnern",
    "titel": "Glocke 'PSA erhalten — bitte unterschreiben'",
+   "geste": "supabase/migrations/20261130235200_psa_ausgabe_storno.sql:182",
    "ablauf": "d5_psa_ausgabe_unterschrift",
    "quelle": "D5"
   },
   {
    "gesteId": "push.aboFehltGlocke",
    "titel": "Glocke 'Benachrichtigungen fehlen auf deinem Handy' (nie gepusht)",
+   "geste": "supabase/migrations/20261106150351_rappels_push_aktivitaet.sql:150",
    "ablauf": "d5_push_abo_fehlt_erinnern",
    "quelle": "D5"
   },
   {
    "gesteId": "system.waisenBerechnen",
    "titel": "Waisen markieren/entmarkieren",
+   "geste": "supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:71",
    "ablauf": "d5_system_datei_waisen",
    "quelle": "D5"
   },
   {
    "gesteId": "app_state.waisenBerechnen",
    "titel": "Waisen markieren / demarkieren",
+   "geste": "supabase/migrations/20261130030000_perf_timeouts.sql:295",
    "ablauf": "d5_system_datei_waisen",
    "quelle": "D5"
   },
   {
    "gesteId": "system.sicherungSchreiben",
    "titel": "Sicherung ohne event_log im 256-MB-Budget, lohn_freigaben immer",
+   "geste": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:55",
    "ablauf": "d5_system_sicherung_taeglich",
    "quelle": "D5"
   },
   {
    "gesteId": "system.sicherungRotieren",
    "titel": "Leeren schlanker Sicherungen ausserhalb 7 Tage/2 Monate per UPDATE",
+   "geste": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:121",
    "ablauf": "d5_system_sicherung_taeglich",
    "quelle": "D5"
   },
   {
    "gesteId": "tagesbericht.erinnern",
    "titel": "Glocke 'Tagesbericht ausfüllen' mit offenen Daten",
+   "geste": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:191",
    "ablauf": "d5_tagesbericht_auto_erinnerung",
    "quelle": "D5"
   },
   {
    "gesteId": "terrain.anforderungAbsenderGlocke",
    "titel": "Einmalige Info an das Absender-Profil, Journal erledigt, Deckel Netz",
+   "geste": "supabase/migrations/20261214140000_autopilot_terrain.sql:191",
    "ablauf": "d5_terrain_anforderung_absender",
    "quelle": "D5"
   },
   {
    "gesteId": "terrain.anforderungMaErinnern",
    "titel": "Erinnerung 2 Std. vor und nach Frist an Empfaenger, Verlauf auto_vor/nach_frist",
+   "geste": "supabase/migrations/20261214140000_autopilot_terrain.sql:354",
    "ablauf": "d5_terrain_anforderung_frist_erinnerung",
    "quelle": "D5"
   },
   {
    "gesteId": "team.anforderungErinnern",
    "titel": "Erinnerung je Empfänger und Stufe einmalig",
+   "geste": "supabase/migrations/20261214140000_autopilot_terrain.sql:361",
    "ablauf": "d5_terrain_anforderung_frist_erinnerung",
    "quelle": "D5"
   },
   {
    "gesteId": "terrain.anforderungSchliessenAnkuendigen",
    "titel": "Journal einspruch + Ankuendigungsglocke an Absender",
+   "geste": "supabase/migrations/20261214140000_autopilot_terrain.sql:225",
    "ablauf": "d5_terrain_anforderung_schliessen",
    "quelle": "D5"
   },
   {
    "gesteId": "terrain.anforderungZurueckziehen",
    "titel": "Nach Fristablauf Anforderung zurueckziehen, Glocken zurueck, Verlauf",
+   "geste": "supabase/migrations/20261214140000_autopilot_terrain.sql:155",
    "ablauf": "d5_terrain_anforderung_schliessen",
    "quelle": "D5"
   },
   {
    "gesteId": "unterkunft.fristenGlocke",
    "titel": "unterkunft.fristenGlocke",
+   "geste": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:320",
    "ablauf": "d5_unterkunft_fristen_glocken",
    "quelle": "D5"
   },
   {
    "gesteId": "unterkunft.fristGlocke",
    "titel": "Glocke uk-zahlung/uk-vertrag",
+   "geste": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:136",
    "ablauf": "d5_unterkunft_fristen_glocken",
    "quelle": "D5"
   },
   {
    "gesteId": "verlauf.archivieren",
    "titel": "verlauf.archivieren",
+   "geste": "supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:76",
    "ablauf": "d5_verlauf_archiv_kopie_taeglich",
    "quelle": "D5"
   },
   {
    "gesteId": "verwaltung.bgFristGlocke",
    "titel": "Glocke an dispo:verwaltung, ab Tag+3 kritisch auch dispo:chefin, ohne medizinische Details",
+   "geste": "supabase/migrations/20261213200200_n3_bg_frist.sql:47",
    "ablauf": "d5_verwaltung_bg_unfallanzeige_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "zugaenge.profilDeaktivieren",
    "titel": "zugaenge.profilDeaktivieren",
+   "geste": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:84",
    "ablauf": "d5_zugaenge_austritt_konto_deaktivieren",
    "quelle": "D5"
   },
   {
    "gesteId": "netz.vorschlag",
    "titel": "Ablauf fuehrerschein_kontrolle vorschlagen/melden",
+   "geste": "src/lib/zwilling/drahtT15.js:36",
    "ablauf": "d5_zwilling_fuehrerschein_d2",
    "quelle": "D5"
   },
   {
    "gesteId": "zwilling.ketteWocheGlocke",
    "titel": "Glocke an dispo:chefin und dispo:master, Rueckzug wenn gesichert",
+   "geste": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:49",
    "ablauf": "d5_zwilling_kette_woche_mahnen",
    "quelle": "D5"
   },
   {
    "gesteId": "netz.vorschlagZeileSchreiben",
    "titel": "netz.vorschlagZeileSchreiben",
+   "geste": "src/lib/zwilling/netzLauf.js:291",
    "ablauf": "d5_zwilling_netz_vorschlag_rechnen",
    "quelle": "D5"
   },
   {
    "gesteId": "netz.vorschlaegeSchreiben",
    "titel": "netz.vorschlaegeSchreiben",
+   "geste": "supabase/functions/netz-vorschlaege/index.ts:101",
    "ablauf": "d5_zwilling_netz_vorschlag_rechnen",
    "quelle": "D5"
   },
   {
    "gesteId": "zwillingRegler.verteilungNeuLesen",
    "titel": "Verteilung auf allen Arbeitsplätzen neu lesen",
+   "geste": "src/modules/zwillingRegler/laden.js:58",
    "ablauf": "d5_zwilling_regler_katalog_verteilung_sofort",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.au-fehlt-server",
    "titel": "Zeitplan au-fehlt-server (7 4,5 * * *)",
+   "geste": "supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36",
    "ablauf": "d5_server_cron_au_fehlt_server",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.aufbewahrung-inventar",
    "titel": "Zeitplan aufbewahrung-inventar (17 4 3 * *)",
+   "geste": "supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:174",
    "ablauf": "d5_server_cron_aufbewahrung_inventar",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.bestaetigung-ep-erinnern",
    "titel": "Zeitplan bestaetigung-ep-erinnern (41 6 * * *)",
+   "geste": "supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql:154",
    "ablauf": "d5_server_cron_bestaetigung_ep_erinnern",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.dokumente-ablauf",
    "titel": "Zeitplan dokumente-ablauf (0 6 * * *)",
+   "geste": "supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:647",
    "ablauf": "d5_server_cron_dokumente_ablauf",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.dokumente-blob-nachzug",
    "titel": "Zeitplan dokumente-blob-nachzug (* * * * *)",
+   "geste": "supabase/migrations/20261103171300_lotb_dokumente_blob_nachzug_ein.sql:49",
    "ablauf": "d5_server_cron_dokumente_blob_nachzug",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.erinnerungen-verarbeiten",
    "titel": "Zeitplan erinnerungen-verarbeiten (*/5 * * * *)",
+   "geste": "supabase/migrations/20260717100002_p2_notification_triggers.sql:342",
    "ablauf": "d5_server_cron_erinnerungen_verarbeiten",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.event-log-partitionen",
    "titel": "Zeitplan event-log-partitionen (0 3 1 * *)",
+   "geste": "supabase/migrations/20260717000003_event_log.sql:253",
    "ablauf": "d5_server_cron_event_log_partitionen",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.fuhrpark-adac",
    "titel": "Zeitplan fuhrpark-adac (39 4,5 * * *)",
+   "geste": "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:327",
    "ablauf": "d5_server_cron_fuhrpark_adac",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.fuhrpark-fristen",
    "titel": "Zeitplan fuhrpark-fristen (9 4,5 * * *)",
+   "geste": "supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:176",
    "ablauf": "d5_server_cron_fuhrpark_fristen",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.fuhrpark-fs-60",
    "titel": "Zeitplan fuhrpark-fs-60 (27 4,5 * * *)",
+   "geste": "supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql:172",
    "ablauf": "d5_server_cron_fuhrpark_fs_60",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.fuhrpark-glocken",
    "titel": "Zeitplan fuhrpark-glocken (0 4,5 * * *)",
+   "geste": "supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:286",
    "ablauf": "d5_server_cron_fuhrpark_glocken",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.fuhrpark-tuev-60",
    "titel": "Zeitplan fuhrpark-tuev-60 (19 4,5 * * *)",
+   "geste": "supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql:180",
    "ablauf": "d5_server_cron_fuhrpark_tuev_60",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.g6-event-log-pflege",
    "titel": "Zeitplan g6-event-log-pflege (37 4 * * *)",
+   "geste": "supabase/migrations/20261104030600_audit_g6_warnlisten_und_pflege.sql:242",
    "ablauf": "d5_server_cron_g6_event_log_pflege",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.geld-lexoffice-auto-abgleich",
    "titel": "Zeitplan geld-lexoffice-auto-abgleich (52 4 * * *)",
+   "geste": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:250",
    "ablauf": "d5_server_cron_geld_lexoffice_auto_abgleich",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.geld-lexoffice-auto-freigabe",
    "titel": "Zeitplan geld-lexoffice-auto-freigabe (4,19,34,49 * * * *)",
+   "geste": "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:494",
    "ablauf": "d5_server_cron_geld_lexoffice_auto_freigabe",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.komm-autopilot-1214",
    "titel": "Zeitplan komm-autopilot-1214 (11,41 * * * *)",
+   "geste": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:523",
    "ablauf": "d5_server_cron_komm_autopilot_1214",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.kraftstoff-lexoffice",
    "titel": "Zeitplan kraftstoff-lexoffice (*/5 * * * *)",
+   "geste": "supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:20",
    "ablauf": "d5_server_cron_kraftstoff_lexoffice",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.kv-spiegel-fehler-alarm",
    "titel": "Zeitplan kv-spiegel-fehler-alarm (17 * * * *)",
+   "geste": "supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:180",
    "ablauf": "d5_server_cron_kv_spiegel_fehler_alarm",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.l1-abgelehnt-ohne-ersatz",
    "titel": "Zeitplan l1-abgelehnt-ohne-ersatz (17 * * * *)",
+   "geste": "supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:192",
    "ablauf": "d5_server_cron_l1_abgelehnt_ohne_ersatz",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.l2-fristen-glocken",
    "titel": "Zeitplan l2-fristen-glocken (41 * * * *)",
+   "geste": "supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:364",
    "ablauf": "d5_server_cron_l2_fristen_glocken",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.l3-klaerung-fristen",
    "titel": "Zeitplan l3-klaerung-fristen (47 * * * *)",
+   "geste": "supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207",
    "ablauf": "d5_server_cron_l3_klaerung_fristen",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.ln-mail",
    "titel": "Zeitplan ln-mail (3,13,23,33,43,53 * * * *)",
+   "geste": "supabase/migrations/20261203001200_ln_mail.sql:774",
    "ablauf": "d5_server_cron_ln_mail",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.ln-offenbach-ln-fehlt",
    "titel": "Zeitplan ln-offenbach-ln-fehlt (30 5 * * 1)",
+   "geste": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:344",
    "ablauf": "d5_server_cron_ln_offenbach_ln_fehlt",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.ma-fristen-glocken",
    "titel": "Zeitplan ma-fristen-glocken (23 6 * * *)",
+   "geste": "supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:41",
    "ablauf": "d5_server_cron_ma_fristen_glocken",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.material-bestand",
    "titel": "Zeitplan material-bestand (47 * * * *)",
+   "geste": "supabase/migrations/20261204200140_material_bestand_niedrig_server.sql:324",
    "ablauf": "d5_server_cron_material_bestand",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.material-miete-ende",
    "titel": "Zeitplan material-miete-ende (49 4,5 * * *)",
+   "geste": "supabase/migrations/20261204200130_material_miete_ende_server.sql:187",
    "ablauf": "d5_server_cron_material_miete_ende",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.n3-bg-frist",
    "titel": "Zeitplan n3-bg-frist (17 6 * * *)",
+   "geste": "supabase/migrations/20261213200200_n3_bg_frist.sql:87",
    "ablauf": "d5_server_cron_n3_bg_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.n3-fz-tuev-sortie",
    "titel": "Zeitplan n3-fz-tuev-sortie (20 4,5 * * *)",
+   "geste": "supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:62",
    "ablauf": "d5_server_cron_n3_fz_tuev_sortie",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.n3-ln-kw-fehlt-alle",
    "titel": "Zeitplan n3-ln-kw-fehlt-alle (35 5 * * 1)",
+   "geste": "supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:177",
    "ablauf": "d5_server_cron_n3_ln_kw_fehlt_alle",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.n3-lv-verbrauch",
    "titel": "Zeitplan n3-lv-verbrauch (23 5 * * *)",
+   "geste": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:206",
    "ablauf": "d5_server_cron_n3_lv_verbrauch",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.netz-perf-weiter",
    "titel": "Zeitplan netz-perf-weiter (* * * * *)",
+   "geste": "supabase/migrations/20261202000400_netz_perf_lauf.sql:48",
    "ablauf": "d5_server_cron_netz_perf_weiter",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.notify-auto-taeglich",
    "titel": "Zeitplan notify-auto-taeglich (41 6 * * *)",
+   "geste": "supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:170",
    "ablauf": "d5_server_cron_notify_auto_taeglich",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.papierkorb-frist",
    "titel": "Zeitplan papierkorb-frist (41 2 * * *)",
+   "geste": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160",
    "ablauf": "d5_server_cron_papierkorb_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.planungsfall-offen-erinnern",
    "titel": "Zeitplan planungsfall-offen-erinnern (13 * * * *)",
+   "geste": "supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:165",
    "ablauf": "d5_server_cron_planungsfall_offen_erinnern",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.psa-ausgabe-erinnern",
    "titel": "Zeitplan psa-ausgabe-erinnern (23 6 * * *)",
+   "geste": "supabase/migrations/20261130170210_psa_ausgabe_cron.sql:20",
    "ablauf": "d5_server_cron_psa_ausgabe_erinnern",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.push-abo-erinnerung",
    "titel": "Zeitplan push-abo-erinnerung (37 7 * * *)",
+   "geste": "supabase/migrations/20261106150350_rappels_push_abdeckung.sql:177",
    "ablauf": "d5_server_cron_push_abo_erinnerung",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.push-uhr",
    "titel": "Zeitplan push-uhr (* * * * *)",
+   "geste": "supabase/migrations/20260925090100_push_kette_die_uhr.sql:37",
    "ablauf": "d5_server_cron_push_uhr",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.push-uhr-kehraus",
    "titel": "Zeitplan push-uhr-kehraus (17 3 * * *)",
+   "geste": "supabase/migrations/20260925090100_push_kette_die_uhr.sql:40",
    "ablauf": "d5_server_cron_push_uhr_kehraus",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.s2-aufbewahrung",
    "titel": "Zeitplan s2-aufbewahrung (23 3 2 * *)",
+   "geste": "supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:164",
    "ablauf": "d5_server_cron_s2_aufbewahrung",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.s2-profil-austritt",
    "titel": "Zeitplan s2-profil-austritt (7 1 * * *)",
+   "geste": "supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:124",
    "ablauf": "d5_server_cron_s2_profil_austritt",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.sicherung-taeglich",
    "titel": "Zeitplan sicherung-taeglich (17 1 * * *)",
+   "geste": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:347",
    "ablauf": "d5_server_cron_sicherung_taeglich",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.smart-dauerauftraege",
    "titel": "Zeitplan smart-dauerauftraege (*/15 * * * *)",
+   "geste": "supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:329",
    "ablauf": "d5_server_cron_smart_dauerauftraege",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.tagesbericht-auto-erinnerung-morgen",
    "titel": "Zeitplan tagesbericht-auto-erinnerung-morgen (30 6,7 * * 1-5)",
+   "geste": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:310",
    "ablauf": "d5_server_cron_tagesbericht_auto_erinnerung_morgen",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.tagesbericht-auto-erinnerung-nachmittag",
    "titel": "Zeitplan tagesbericht-auto-erinnerung-nachmittag (0 14,15 * * 1-5)",
+   "geste": "supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:308",
    "ablauf": "d5_server_cron_tagesbericht_auto_erinnerung_nachmittag",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.team-anforderung-auto-erinnern",
    "titel": "Zeitplan team-anforderung-auto-erinnern (*/15 * * * *)",
+   "geste": "supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:19",
    "ablauf": "d5_server_cron_team_anforderung_auto_erinnern",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.unterkunft-fristen-glocken",
    "titel": "Zeitplan unterkunft-fristen-glocken (47 5 * * *)",
+   "geste": "supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:367",
    "ablauf": "d5_server_cron_unterkunft_fristen_glocken",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.verlauf-archiv-tage",
    "titel": "Zeitplan verlauf-archiv-tage (23 4 * * *)",
+   "geste": "supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165",
    "ablauf": "d5_server_cron_verlauf_archiv_tage",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.waechter-uhr",
    "titel": "Zeitplan waechter-uhr (*/5 * * * *)",
+   "geste": "supabase/migrations/20261031122000_w1k2_waechter_uhr.sql:226",
    "ablauf": "d5_server_cron_waechter_uhr",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.waisen-berechnen-stuendlich",
    "titel": "Zeitplan waisen-berechnen-stuendlich (23 * * * *)",
+   "geste": "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:21",
    "ablauf": "d5_server_cron_waisen_berechnen_stuendlich",
    "quelle": "D5"
   },
   {
    "gesteId": "server.cron.zwilling-kette-woche-mahnen",
    "titel": "Zeitplan zwilling-kette-woche-mahnen (23 6 * * 1-5)",
+   "geste": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:80",
    "ablauf": "d5_server_cron_zwilling_kette_woche_mahnen",
    "quelle": "D5"
   },
@@ -54277,120 +54323,140 @@
   {
    "gesteId": "zwilling.bandVerlauf",
    "titel": "zwilling.bandVerlauf",
+   "geste": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157",
    "ablauf": "d5_zwilling_band_verlauf",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.glocke",
    "titel": "ln.glocke",
+   "geste": "supabase/functions/ln-mail/index.ts:134",
    "ablauf": "d5_ln_glocke",
    "quelle": "D5"
   },
   {
    "gesteId": "netz.ausfuehren",
    "titel": "netz.ausfuehren",
+   "geste": "supabase/migrations/20261202000400_netz_perf_lauf.sql:199",
    "ablauf": "d5_netz_ausfuehren",
    "quelle": "D5"
   },
   {
    "gesteId": "netz.aktionAnlegen",
    "titel": "netz.aktionAnlegen",
+   "geste": "supabase/migrations/20261202000400_netz_perf_lauf.sql:146",
    "ablauf": "d5_netz_aktion_anlegen",
    "quelle": "D5"
   },
   {
    "gesteId": "netz.vorgangOeffnen",
    "titel": "netz.vorgangOeffnen",
+   "geste": "supabase/migrations/20261202000400_netz_perf_lauf.sql:183",
    "ablauf": "d5_netz_vorgang_oeffnen",
    "quelle": "D5"
   },
   {
    "gesteId": "glocke.e6Setzen",
    "titel": "glocke.e6Setzen",
+   "geste": "supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:68",
    "ablauf": "d5_glocke_e6_setzen",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.versandErgebnis",
    "titel": "ln.versandErgebnis",
+   "geste": "supabase/migrations/20261203001200_ln_mail.sql:426",
    "ablauf": "d5_ln_versand_ergebnis",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.offenbachGlocke",
    "titel": "ln.offenbachGlocke",
+   "geste": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:65",
    "ablauf": "d5_ln_offenbach_glocke",
    "quelle": "D5"
   },
   {
    "gesteId": "fuhrpark.glockenTicks",
    "titel": "fuhrpark.glockenTicks",
+   "geste": "supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:75",
    "ablauf": "d5_fuhrpark_glocken_ticks",
    "quelle": "D5"
   },
   {
    "gesteId": "material.glockenTicks",
    "titel": "material.glockenTicks",
+   "geste": "supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:129",
    "ablauf": "d5_material_glocken_ticks",
    "quelle": "D5"
   },
   {
    "gesteId": "projekte.lvAlarm",
    "titel": "projekte.lvAlarm",
+   "geste": "supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:178",
    "ablauf": "d5_projekte_lv_alarm",
    "quelle": "D5"
   },
   {
    "gesteId": "verwaltung.bgFrist",
    "titel": "verwaltung.bgFrist",
+   "geste": "supabase/migrations/20261213200200_n3_bg_frist.sql:65",
    "ablauf": "d5_verwaltung_bg_frist",
    "quelle": "D5"
   },
   {
    "gesteId": "zwilling.ketteWocheMahnen",
    "titel": "zwilling.ketteWocheMahnen",
+   "geste": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
    "ablauf": "d5_zwilling_kette_woche_mahnen",
    "quelle": "D5"
   },
   {
    "gesteId": "system.sicherungTaeglich",
    "titel": "system.sicherungTaeglich",
+   "geste": "supabase/migrations/20261213500100_n5_sicherung_schlank.sql:167",
    "ablauf": "d5_system_sicherung_taeglich",
    "quelle": "D5"
   },
   {
    "gesteId": "system.waisen",
    "titel": "system.waisen",
+   "geste": "supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:180",
    "ablauf": "d5_system_waisen",
    "quelle": "D5"
   },
   {
    "gesteId": "plan.spur",
    "titel": "plan.spur",
+   "geste": "supabase/migrations/20261214130000_autopilot_planung.sql:212",
    "ablauf": "d5_plan_spur",
    "quelle": "D5"
   },
   {
    "gesteId": "terrain.zurueckziehen",
    "titel": "terrain.zurueckziehen",
+   "geste": "supabase/migrations/20261214140000_autopilot_terrain.sql:155",
    "ablauf": "d5_terrain_zurueckziehen",
    "quelle": "D5"
   },
   {
    "gesteId": "geld.fristFolgen",
    "titel": "geld.fristFolgen",
+   "geste": "supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:199",
    "ablauf": "d5_geld_frist_folgen",
    "quelle": "D5"
   },
   {
    "gesteId": "geld.abgleich",
    "titel": "geld.abgleich",
+   "geste": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:233",
    "ablauf": "d5_geld_abgleich",
    "quelle": "D5"
   },
   {
    "gesteId": "komm.spur",
    "titel": "komm.spur",
+   "geste": "supabase/migrations/20261214190000_komm_autopilot_1214.sql:90",
    "ablauf": "d5_komm_spur",
    "quelle": "D5"
   }

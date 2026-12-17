@@ -61,8 +61,11 @@ const liste = (v) => (Array.isArray(v) ? v : v == null || v === "" ? [] : [v]);
 const flach = (v) => liste(v).flatMap((x) => (Array.isArray(x) ? flach(x) : [x]));
 const ORT_RE = /((?:src|supabase)\/[\w/.\-[\]]+?\.(?:jsx|js|mjs|cjs|ts|tsx|sql)):(\d+)/g;
 const zeilenCache = new Map();
+// C8 (17.12) : la paie intouchable et NON LUE, toute la liste (lohn*, AbwesenheitenView.jsx, woche.js, vertretungQuelle.js) —
+// hier seul « lohn » était écarté : AbwesenheitenView.jsx était ouvert (compte des lignes) et cité comme geste et écran
+const PAIE = (f) => LOHN.test(f) || /(^|\/)(AbwesenheitenView\.jsx|woche\.js|vertretungQuelle\.js)$/.test(f);
 function zeilenVon(f) {
-  if (LOHN.test(f)) return null;   // la paie ne s'ouvre jamais
+  if (PAIE(f)) return null;   // la paie ne s'ouvre jamais
   if (!zeilenCache.has(f)) { const p = path.join(ROOT, f); zeilenCache.set(f, existsSync(p) ? readFileSync(p, "utf8").split("\n") : null); }
   return zeilenCache.get(f);
 }
@@ -114,7 +117,10 @@ export function dissectionLesen(d) {
     const jsx = (l) => l.find((o) => /\.jsx:\d+$/.test(o)) || null;
     return {
       id: txt(g.id), quelle: d.id, titel: sauber(g.titre_de || g.titel_de || g.titel) || wort(txt(g.id).split(".").pop()),
-      geste: definition || appels[0] || fund[0] || null, orte: alle,
+      // C8 (17.12) : D2 cite sa ligne dans « fichier_ligne », D5 dans « wo » — l'adaptateur ne les lisait pas (64 Schritte sans
+      // geste dans la pose 1217). REPLI seulement, pour le champ geste : ni l'ordre des lignes d'hier ni l'appariement avec le scan
+      // (orte) ne changent, donc aucun Schritt, aucun Ablauf, aucun numéro ne bouge.
+      geste: definition || appels[0] || fund[0] || orte(g.fichier_ligne, g.wo)[0] || null, orte: alle,
       schirm: jsx(orte(eText)) || jsx(orte(g.ecrans_weitere)) || jsx(alle) || null,
       knopf: sauber(g.bouton || (g.ecran && g.ecran.knopf_de)) || null, ecran: eText,
       schirmName: (txt(g.ecran && typeof g.ecran === "object" ? g.ecran.komponente : g.ecran).match(/^([A-ZÄÖÜ][\wÄÖÜäöüß]*)/) || [])[1] || null,

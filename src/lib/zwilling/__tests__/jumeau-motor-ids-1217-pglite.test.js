@@ -33,6 +33,10 @@ const PAARE = [...MIG.matchAll(/\('([a-z0-9_]+)', '([a-z0-9_]+)'\)/g)].filter((m
 const LANG = PAARE.map((p) => p[0]);
 // les 8 ids longs que la prod porte (relevé) ; les 10 autres n'existent que dans le code de la pose
 const LANG_PROD = [...new Set(PROD_ZEILEN.map((r) => r.ablauf_id).filter((x) => x.length > 40))].sort();
+// C8 (rouges pose 1217) : 201000 est FIGÉE (déjà en prod). Elle a posé les 2 pas d4_verwaltung_einsatz_freigabe, que le catalogue
+// corrigé ne porte plus (ils citaient AbwesenheitenView.jsx, fichier de paie : retirés par le rassembleur). Au serveur : 2 lignes
+// inertes de plus que le client, gardées (aucun DELETE) ; exactement celles-ci, nommées.
+const AUS_DEM_KATALOG = ["d4_verwaltung_einsatz_freigabe#1", "d4_verwaltung_einsatz_freigabe#2"];
 const [A_SCHICHT, A_AUFGABE, A_KRAFT] = ["d1_einsatzsteuerung_schicht_detail_pflegen", "d1_koordination_aufgabe_zuweisen_und_pruefen", "kraftstoff_ablauf_leitstand_belegverfolgung"];
 const ZEILE = (r) => `(${[r.ablauf_id, r.ablauf_name].map((x) => `'${x.replace(/'/g, "''")}'`).join(", ")}, ${r.nr}, '${r.titel.replace(/'/g, "''")}', '${r.profil}', array[${r.auch.map((x) => `'${x}'`).join(", ")}]::text[], ${r.frist_werktage == null ? "null" : r.frist_werktage})`;
 const sortiert = (xs) => xs.slice().sort((a, b) => (a.ablauf_id < b.ablauf_id ? -1 : a.ablauf_id > b.ablauf_id ? 1 : a.nr - b.nr));
@@ -129,7 +133,10 @@ describe("ids moteur en prod (200800), catalogue aligné (201000), commentaire (
     const s = new Map(nach.katalog.map((r) => [`${r.ablauf_id}#${r.nr}`, r]));
     for (const r of client) expect(s.get(`${r.ablauf_id}#${r.nr}`), `${r.ablauf_id}#${r.nr}`).toEqual(r);
     const b = bilanz();
-    expect(nach.katalog.length).toBe(client.length + b.verwaist.length);
+    const ck = new Set(client.map((r) => `${r.ablauf_id}#${r.nr}`));
+    expect(AUS_DEM_KATALOG.every((k) => s.has(k) && !ck.has(k) && !b.verwaist.some((r) => `${r.ablauf_id}#${r.nr}` === k))).toBe(true);
+    for (const k of AUS_DEM_KATALOG) expect(ANG).toContain(`('${k.split("#")[0]}', `);
+    expect(nach.katalog.length).toBe(client.length + b.verwaist.length + AUS_DEM_KATALOG.length);
     expect(b.geaendert).toEqual([]);
     expect(b.neu.length).toBe(client.length - 717);
     expect(nach.katalog.filter((r) => r.ablauf_id.length > 40)).toEqual([]);
@@ -171,7 +178,7 @@ describe("ids moteur en prod (200800), catalogue aligné (201000), commentaire (
     const zur = await bild();
     const pk = new Set(prod.katalog.map((r) => `${r.ablauf_id}#${r.nr}`));
     expect(zur.katalog.filter((r) => pk.has(`${r.ablauf_id}#${r.nr}`))).toEqual(prod.katalog);
-    expect(zur.katalog.length).toBe(prod.katalog.length + bilanz().neu.length);   // aucun DELETE
+    expect(zur.katalog.length).toBe(prod.katalog.length + bilanz().neu.length + AUS_DEM_KATALOG.length);   // aucun DELETE
     expect(zur.plan).toEqual(prod.plan);
     expect(zur.stufen).toEqual(prod.stufen);
     await W.exec(MIG);

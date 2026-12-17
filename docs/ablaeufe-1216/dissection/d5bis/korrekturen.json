@@ -1,6 +1,7 @@
 {
  "_was": "Lignes citées par les lecteurs qui ne tombaient sur aucune ligne du fichier (hors du fichier) : corrigées à la main sur le code (16.12). Appliquées par zusammenfuehren.mjs à tous les champs des befunde.",
  "belege": {
+  "src/lib/ketten/neuerAuftrag.js:150": "src/lib/ketten/neuerAuftrag.js:56",
   "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:255": "supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:21",
   "src/lib/ketten/aufnahme.js:122": "src/lib/ketten/aufnahme.js:22",
   "src/lib/ketten/aufnahme.js:126": "src/lib/ketten/aufnahme.js:51",

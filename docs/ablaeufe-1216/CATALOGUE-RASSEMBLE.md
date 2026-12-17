@@ -9,13 +9,13 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 |  | nombre |
 |---|---|
 | gestes des dissections (ids uniques) | 1794 |
-| Schritte du catalogue (un geste = un Schritt) | 1378 |
-| … dont tirés d'une dissection | 1332 |
+| Schritte du catalogue (un geste = un Schritt) | 1376 |
+| … dont tirés d'une dissection | 1330 |
 | … dont tirés du scan | 46 |
 | Schritte de paie (titre seul, gris) | 16 |
-| Abläufe (un profil chacun) | 535 |
+| Abläufe (un profil chacun) | 534 |
 | gestes du système (pas un Schritt) | 193 |
-| gestes sans écran de l'app (pas un Schritt) | 252 |
+| gestes sans écran de l'app (pas un Schritt) | 254 |
 | préférences d'appareil (techniques, pas un Schritt) | 1 |
 | reprises d'un geste par un second Ablauf (citées, pas recopiées) | 176 |
 
@@ -26,7 +26,7 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 | master | 17 | 9 |
 | chefin | 137 | 69 |
 | teamleiter | 74 | 29 |
-| einsatzleiter | 372 | 146 |
+| einsatzleiter | 370 | 145 |
 | statistiker | 27 | 9 |
 | kraftstoff | 55 | 12 |
 | fuhrpark | 25 | 5 |
@@ -48,7 +48,7 @@ Dissections rassemblées : **D1, D2, D3, D4, D5**. Pas encore livrées : aucune 
 | D1 | 459 |
 | D2 | 224 |
 | D3 | 212 |
-| D4 | 380 |
+| D4 | 378 |
 | D5 | 57 |
 | scanner | 46 |
 
@@ -506,8 +506,8 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | dokumentation.erstellen | `src/modules/dokumentation/components/DokumentationBereich.jsx:152` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | dokumentation.fuerAuftraggeber | `src/modules/dokumentation/components/DokumentationBereich.jsx:183` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | dokumentation.senden | `src/modules/dokumentation/components/DokumentationBereich.jsx:199` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| anschlaege.anforderungBeantworten | — | D2 | aucune ligne citée valide | liste à part |
-| dokumentation.monatArchivieren | — | D2 | aucune ligne citée valide | Schritt |
+| anschlaege.anforderungBeantworten | `src/modules/anschlaege/anforderungSchliessen.js:44` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| dokumentation.monatArchivieren | `src/modules/dokumentation/repository.js:1249` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | ln.klaerungFragen | `src/modules/ln/components/EintragKarte.jsx:287` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | ln.klaerungAbschliessen | `src/modules/ln/components/EintragKarte.jsx:267` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | ln.nachtragAbrechnen | `src/modules/ln/components/NachtraegeAbrechenbar.jsx:38` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -582,15 +582,15 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | projekte.lnVersandEinstellungenSpeichern | `src/modules/projekte/lnVersand/lnVersandDaten.js:76` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | projekte.lnVersandSenden | `src/modules/projekte/lnVersand/lnVersandDaten.js:94` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | projekte.lnVersandTestmail | `src/modules/projekte/lnVersand/lnVersandDaten.js:94` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| projekte.auditProbeAblegen | — | D2 | aucune ligne citée valide | Schritt |
-| projekte.kontrolleErfassungSpeichern | — | D2 | aucune ligne citée valide | Schritt |
-| projekte.kontrolleNachfuehrenAuto | — | D2 | aucune ligne citée valide | Schritt |
+| projekte.auditProbeAblegen | `src/modules/projekte/components/AkteAnsicht.jsx:262` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| projekte.kontrolleErfassungSpeichern | `src/modules/projekte/kontrolleErfassungSpeichern.js:35` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| projekte.kontrolleNachfuehrenAuto | `src/modules/projekte/components/KontrolleVorbereiten.jsx:156` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | projekte.ntAntragDatumFestschreiben | `src/modules/projekte/repository.js:859` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | projekte.lvVerbrauchGlocke | `src/modules/projekte/lvVerbrauchLauf1213.js:19` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | projekte.aktenRegisterSetzen | `src/modules/projekte/repository.js:162` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | projektierung.schichtAusPlanAnlegen | `src/modules/projektierung/components/PlanungAusSipla.jsx:67` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | projektierung.positionenAnlegen | `src/modules/projektierung/components/BesetzungVorschlag.jsx:59` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| projektierung.pdfAblegen | — | D2 | aucune ligne citée valide | Schritt |
+| projektierung.pdfAblegen | `src/modules/projektierung/ablage.js:233` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | projektierung.dossierSpeichern | `src/modules/projektierung/components/ProjektierungBereich.jsx:290` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | projektierung.dossierLoeschen | `src/modules/projektierung/components/ProjektierungBereich.jsx:716` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | projektierung.hausregelnAendern | `src/modules/projektierung/components/ProjektierungBereich.jsx:729` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -619,12 +619,12 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | tagesbericht.netzSchrittErledigt | `src/modules/tagesbericht/zwillingSchrittEnde.js:71` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.leitungSchwaerzen | `src/modules/tagesbericht/repository.js:330` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.profilVerteilungUebernehmen | `src/modules/tagesbericht/profilVerteilung.js:115` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| tagesbericht.signalZuordnungSpeichern | — | D2 | aucune ligne citée valide | Schritt |
+| tagesbericht.signalZuordnungSpeichern | `src/modules/tagesbericht/components/Signale.jsx:99` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.tagSpeichern | `src/modules/tagesbericht/repository.js:222` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.vertretungHeuteEintragen | `src/modules/tagesbericht/repository.js:527` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.vorschlagHerkunftSetzen | `src/modules/tagesbericht/repository.js:395` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.vorschlagAbschalten | `src/modules/tagesbericht/repository.js:401` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| tagesbericht.vorratAlsAufgabe | — | D2 | aucune ligne citée valide | Schritt |
+| tagesbericht.vorratAlsAufgabe | `src/modules/tagesbericht/components/WochenVorrat.jsx:117` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.zielbezugSetzen | `src/modules/tagesbericht/repository.js:665` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | tagesbericht.zielAnlegen | `src/modules/tagesbericht/repository.js:650` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.zielFortschreiben | `src/modules/tagesbericht/repository.js:655` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
@@ -640,7 +640,7 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | tagesbericht.stufenSchwaerzen | `src/modules/tagesbericht/repository.js:700` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.netzPauseFragtSetzen | `src/modules/tagesbericht/pauseFragt.js:100` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.netzPauseFragtFortsetzen | `src/modules/tagesbericht/pauseFragt.js:101` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| tagesbericht.fristUmziehen | — | D2 | aucune ligne citée valide | Schritt |
+| tagesbericht.fristUmziehen | `src/modules/tagesbericht/fristenRepository.js:198` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.verteilungUebernehmen | `src/modules/tagesbericht/verteilungDienst.js:43` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | tagesbericht.verteilungZuruecksetzen | `src/modules/tagesbericht/verteilungDienst.js:49` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | tagesbericht.zielgespraechVorbereiten | `src/modules/tagesbericht/zielgespraechRepository.js:171` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -761,8 +761,8 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | verwaltung.urlaubAnspruchAusFiche | `src/modules/stammdaten/StammdatenSchirm.jsx:1173` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | verwaltung.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:91` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | verwaltung.einsatzFreigabeAnfordern | `src/modules/abwesenheit/wirkung.js:105` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| verwaltung.einsatzFreigabeEntscheiden | `src/modules/abwesenheit/components/AbwesenheitenView.jsx:140` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| verwaltung.einsatzFreigabeZurueckziehen | `src/modules/abwesenheit/components/AbwesenheitenView.jsx:169` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| verwaltung.einsatzFreigabeEntscheiden | `src/modules/verwaltung/repository.js:2345` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| verwaltung.einsatzFreigabeZurueckziehen | `src/modules/verwaltung/repository.js:2421` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | verwaltung.urlaubStornieren | `src/modules/abwesenheit/wirkung.js:192` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | verwaltung.dokumentRegelSetzen | `src/modules/stammdaten/StammdatenSchirm.jsx:1042` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | statistik.alleVorschlaegeAnnehmen | `src/modules/statistik/components/StatistikBereich.jsx:469` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -1011,123 +1011,123 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | phasec.dokumentRueckgabe | `src/modules/phasec/PhaseCSchirme.jsx:913` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | phasec.dokumentNeueVersion | `src/modules/phasec/PhaseCSchirme.jsx:914` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | phasec.dokumentArchivieren | `src/modules/phasec/PhaseCSchirme.jsx:915` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zwillingRegler.katalog_zeile_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.vertretung_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.traeger_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.frist_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.regler_soll_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.leitstand_soll_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.stundenkette_soll_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.profilziel_soll_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.autonomie_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.selbststaendigkeit_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.selbst_zusatz_kippen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.stufe5_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.stufe5_rueckgaengig | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.szenario_ueben | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.szenario_entwurf | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.szenario_annehmen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.szenario_uebernehmen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.plan_aktionen_anwenden | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.szenario_angewendet | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.szenario_verwerfen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.fg_vorschlaege_speichern | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.vorwarnung_melden | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.kette_woche_schreiben | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.prognose_schreiben | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.autonomie_melden | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.messung_geste_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.messung_stunden_setzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.prognose_ist_merken | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.plan_lv_melden | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.notation_fakt_vorschlagen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.datencenter_anfrage_schliessen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.anforderung_erfuellt | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.vorhersage_festhalten | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.entscheidung_zuruecknehmen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.papierkorb_wiederherstellen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.natur_alle_bestaetigen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.band_unterschrift_anfordern | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.band_ln_anfordern | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingZustand.fakten_lesen_klingel | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingZustand.assistent_melden | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingZustand.kompass_melden | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingZustand.ereignis_melden | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingZustand.ausfall_melden | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingZustand.ln_plan_verbinden | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingZustand.abweichung_foto_ablegen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.vorbereiten | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.starten | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.freigeben | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schritt_ausfuehren | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schritt.plan_ersetzen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schritt.bestaetigung_anfordern | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schritt.informationen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schritt.dokumente_pruefen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schritt.aufgabe | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schritt_zurueckziehen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.abbrechen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schritt_wiederholen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.ersatz_abgelehnt_weiter | — | D5 | aucune ligne citée valide | liste à part |
-| erfahrung.lehre_schreiben | — | D5 | aucune ligne citée valide | liste à part |
-| erfahrung.lehre_schliessen | — | D5 | aucune ligne citée valide | liste à part |
-| erfahrung.lehre_wiederoeffnen | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.divergenz_aufheben | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.meldungen_zurueckziehen | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.backfill | — | D5 | aucune ligne citée valide | liste à part |
-| autopilotPlanung.tausch_auto_umsetzen | — | D5 | aucune ligne citée valide | liste à part |
-| planspiel1215.einstellen_ja | — | D5 | aucune ligne citée valide | liste à part |
-| planspiel1215.netz_steuern | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.au-fehlt-server | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.aufbewahrung-inventar | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.bestaetigung-ep-erinnern | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.dokumente-ablauf | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.dokumente-blob-nachzug | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.erinnerungen-verarbeiten | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.event-log-partitionen | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.fuhrpark-adac | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.fuhrpark-fristen | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.fuhrpark-fs-60 | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.fuhrpark-glocken | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.fuhrpark-tuev-60 | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.g6-event-log-pflege | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.geld-lexoffice-auto-abgleich | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.geld-lexoffice-auto-freigabe | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.komm-autopilot-1214 | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.kraftstoff-lexoffice | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.kv-spiegel-fehler-alarm | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.l1-abgelehnt-ohne-ersatz | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.l2-fristen-glocken | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.l3-klaerung-fristen | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.ln-mail | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.ln-offenbach-ln-fehlt | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.ma-fristen-glocken | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.material-bestand | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.material-miete-ende | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.n3-bg-frist | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.n3-fz-tuev-sortie | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.n3-ln-kw-fehlt-alle | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.n3-lv-verbrauch | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.netz-perf-weiter | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.notify-auto-taeglich | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.papierkorb-frist | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.planungsfall-offen-erinnern | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.psa-ausgabe-erinnern | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.push-abo-erinnerung | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.push-uhr | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.push-uhr-kehraus | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.s2-aufbewahrung | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.s2-profil-austritt | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.sicherung-taeglich | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.smart-dauerauftraege | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.tagesbericht-auto-erinnerung-morgen | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.tagesbericht-auto-erinnerung-nachmittag | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.team-anforderung-auto-erinnern | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.unterkunft-fristen-glocken | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.verlauf-archiv-tage | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.waechter-uhr | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.waisen-berechnen-stuendlich | — | D5 | aucune ligne citée valide | liste à part |
-| server.cron.zwilling-kette-woche-mahnen | — | D5 | aucune ligne citée valide | liste à part |
+| zwillingRegler.katalog_zeile_setzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:274` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.vertretung_setzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:369` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.traeger_setzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:505` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.frist_setzen | `src/modules/zwillingRegler/etape7/stand.js:42` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.regler_soll_setzen | `src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.leitstand_soll_setzen | `src/modules/zwillingRegler/eineSeite/SollZiele.jsx:99` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.stundenkette_soll_setzen | `src/modules/zwillingRegler/stundenKetteLaden.js:35` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.profilziel_soll_setzen | `src/modules/zwillingRegler/eineSeite/SollZiele.jsx:93` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.autonomie_setzen | `src/modules/zwillingRegler/etape7/ReglerSeite.jsx:430` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.selbststaendigkeit_setzen | `src/modules/planspiel1215/gesten/selbst.js:56` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.selbst_zusatz_kippen | `src/modules/zwillingRegler/selbst/SelbstWahl.jsx:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.stufe5_setzen | `src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.stufe5_rueckgaengig | `src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:75` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.szenario_ueben | `src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.szenario_entwurf | `src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.szenario_annehmen | `src/modules/zwillingRegler/etape7/ReglerSeite.jsx:261` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.szenario_uebernehmen | `src/modules/zwillingRegler/etape7/stand.js:81` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.plan_aktionen_anwenden | `src/modules/zwillingRegler/q6/planUebernehmen.js:30` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.szenario_angewendet | `src/modules/zwillingRegler/etape7/stand.js:85` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.szenario_verwerfen | `src/modules/zwillingRegler/etape7/ReglerSeite.jsx:399` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.fg_vorschlaege_speichern | `src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:35` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.vorwarnung_melden | `src/modules/zwillingRegler/leitstand/laden.js:48` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.kette_woche_schreiben | `src/modules/zwillingRegler/leitstand/laden.js:50` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.prognose_schreiben | `src/modules/zwillingRegler/leitstand/laden.js:60` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.autonomie_melden | `src/modules/zwillingRegler/leitstand/Leitstand.jsx:178` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.messung_geste_setzen | `src/modules/zwillingRegler/messung/MessungGesten.jsx:35` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.messung_stunden_setzen | `src/modules/zwillingRegler/messung/laden.js:33` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.prognose_ist_merken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.plan_lv_melden | `src/modules/zwillingRegler/q5t7/planLv.js:112` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.notation_fakt_vorschlagen | `src/modules/zwillingRegler/q2/NotationFakten.jsx:43` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.datencenter_anfrage_schliessen | `src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.anforderung_erfuellt | `src/modules/zwillingRegler/q2/anforderungErfuellt.js:40` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.vorhersage_festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:34` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.entscheidung_zuruecknehmen | `src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:45` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.papierkorb_wiederherstellen | `src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:39` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.natur_alle_bestaetigen | `src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.band_unterschrift_anfordern | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:61` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.band_ln_anfordern | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:109` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingZustand.fakten_lesen_klingel | `src/modules/zwillingZustand/laden.js:25` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingZustand.assistent_melden | `src/modules/zwillingZustand/laden.js:48` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingZustand.kompass_melden | `src/modules/zwillingZustand/zustand.js:156` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingZustand.ereignis_melden | `src/modules/zwillingZustand/laden.js:56` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingZustand.ausfall_melden | `src/modules/zwillingZustand/laden.js:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingZustand.ln_plan_verbinden | `src/modules/zwillingZustand/uploadsVerbunden1214.js:39` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingZustand.abweichung_foto_ablegen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ketten.vorbereiten | `src/lib/ketten/repository.js:175` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:255` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ketten.freigeben | `src/lib/ketten/repository.js:566` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.schritt_ausfuehren | `src/lib/ketten/eineHand.js:104` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ketten.schritt.plan_ersetzen | `src/lib/ketten/repository.js:351` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.schritt.bestaetigung_anfordern | `src/lib/ketten/repository.js:399` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.schritt.informationen | `src/lib/ketten/repository.js:438` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.schritt.dokumente_pruefen | `src/lib/ketten/repository.js:465` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.schritt.aufgabe | `src/lib/ketten/repository.js:511` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.schritt_zurueckziehen | `src/lib/ketten/ersatzAbgelehnt.js:115` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ketten.abbrechen | `src/lib/ketten/repository.js:1106` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.schritt_wiederholen | `src/modules/ketten/steuerung.js:66` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ketten.ersatz_abgelehnt_weiter | `src/lib/ketten/ersatzAbgelehnt.js:96` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| erfahrung.lehre_schreiben | `src/lib/erfahrung/repository.js:61` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| erfahrung.lehre_schliessen | `src/lib/erfahrung/repository.js:92` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| erfahrung.lehre_wiederoeffnen | `src/lib/erfahrung/repository.js:92` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| diagnose.divergenz_aufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.meldungen_zurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.backfill | `src/modules/diagnose/components/DiagnoseView.jsx:609` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| autopilotPlanung.tausch_auto_umsetzen | `src/modules/autopilotPlanung/tauschAuto.js:39` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planspiel1215.einstellen_ja | `src/modules/planspiel1215/host/einstellen/steuerung.js:198` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planspiel1215.netz_steuern | `src/modules/planspiel1215/gesten/netzSteuerung.js:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.au-fehlt-server | `supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.aufbewahrung-inventar | `supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:174` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.bestaetigung-ep-erinnern | `supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql:154` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.dokumente-ablauf | `supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:647` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.dokumente-blob-nachzug | `supabase/migrations/20261103171300_lotb_dokumente_blob_nachzug_ein.sql:49` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.erinnerungen-verarbeiten | `supabase/migrations/20260717100002_p2_notification_triggers.sql:342` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.event-log-partitionen | `supabase/migrations/20260717000003_event_log.sql:253` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.fuhrpark-adac | `supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:327` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.fuhrpark-fristen | `supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:176` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.fuhrpark-fs-60 | `supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql:172` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.fuhrpark-glocken | `supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:286` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.fuhrpark-tuev-60 | `supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql:180` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.g6-event-log-pflege | `supabase/migrations/20261104030600_audit_g6_warnlisten_und_pflege.sql:242` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.geld-lexoffice-auto-abgleich | `supabase/migrations/20261214160100_geld_autopilot_lot2.sql:250` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.geld-lexoffice-auto-freigabe | `supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:494` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.komm-autopilot-1214 | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:523` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.kraftstoff-lexoffice | `supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:20` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.kv-spiegel-fehler-alarm | `supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:180` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.l1-abgelehnt-ohne-ersatz | `supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:192` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.l2-fristen-glocken | `supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:364` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.l3-klaerung-fristen | `supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.ln-mail | `supabase/migrations/20261203001200_ln_mail.sql:774` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.ln-offenbach-ln-fehlt | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:344` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.ma-fristen-glocken | `supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:41` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.material-bestand | `supabase/migrations/20261204200140_material_bestand_niedrig_server.sql:324` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.material-miete-ende | `supabase/migrations/20261204200130_material_miete_ende_server.sql:187` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.n3-bg-frist | `supabase/migrations/20261213200200_n3_bg_frist.sql:87` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.n3-fz-tuev-sortie | `supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:62` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.n3-ln-kw-fehlt-alle | `supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:177` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.n3-lv-verbrauch | `supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:206` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.netz-perf-weiter | `supabase/migrations/20261202000400_netz_perf_lauf.sql:48` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.notify-auto-taeglich | `supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:170` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.papierkorb-frist | `supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.planungsfall-offen-erinnern | `supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:165` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.psa-ausgabe-erinnern | `supabase/migrations/20261130170210_psa_ausgabe_cron.sql:20` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.push-abo-erinnerung | `supabase/migrations/20261106150350_rappels_push_abdeckung.sql:177` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.push-uhr | `supabase/migrations/20260925090100_push_kette_die_uhr.sql:37` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.push-uhr-kehraus | `supabase/migrations/20260925090100_push_kette_die_uhr.sql:40` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.s2-aufbewahrung | `supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:164` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.s2-profil-austritt | `supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:124` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.sicherung-taeglich | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:347` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.smart-dauerauftraege | `supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:329` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.tagesbericht-auto-erinnerung-morgen | `supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:310` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.tagesbericht-auto-erinnerung-nachmittag | `supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:308` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.team-anforderung-auto-erinnern | `supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:19` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.unterkunft-fristen-glocken | `supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:367` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.verlauf-archiv-tage | `supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.waechter-uhr | `supabase/migrations/20261031122000_w1k2_waechter_uhr.sql:226` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.waisen-berechnen-stuendlich | `supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:21` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| server.cron.zwilling-kette-woche-mahnen | `supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:80` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | server.edge.admin-accounts | — | D5 | aucune ligne citée valide | liste à part |
 | server.edge.assistent-ki | — | D5 | aucune ligne citée valide | liste à part |
 | server.edge.backfill | — | D5 | aucune ligne citée valide | liste à part |
@@ -1140,314 +1140,314 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | server.edge.notify | — | D5 | aucune ligne citée valide | liste à part |
 | server.edge.push-dispatch | — | D5 | aucune ligne citée valide | liste à part |
 | server.edge.tagesbericht-anhang-loeschen | — | D5 | aucune ligne citée valide | liste à part |
-| erfahrung.lehreSchreiben | — | D5 | aucune ligne citée valide | liste à part |
-| erfahrung.lehreSchliessen | — | D5 | aucune ligne citée valide | liste à part |
-| erfahrung.lehreWiederoeffnen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schrittAusfuehren | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schrittZurueckziehen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.plan_ersetzen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.bestaetigung_anfordern | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.informationen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.dokumente_pruefen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.aufgabe | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.ersatzAbgelehntWeiter | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.eineHandMessen | — | D5 | aucune ligne citée valide | liste à part |
-| netz.vorschlagZeileSchreiben | — | D5 | aucune ligne citée valide | liste à part |
-| glocke.geschwisterQuittieren | — | D5 | aucune ligne citée valide | liste à part |
-| planung.tauschUmsetzen | — | D5 | aucune ligne citée valide | liste à part |
-| autopilot.planungMelden | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.meldungenZurueckziehen | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.divergenzAufheben | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.lesequelleSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.rollenV2Setzen | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.clientFehlerServer | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.warteschlangeRejeu | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.dashboardsZuruecksetzen | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.protokolleLeeren | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.baustellenWaisenBereinigen | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.globaleDemo | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.werksReset | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.backupWiederherstellen | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.kontoOhneAkteMelden | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.wiederherstellen | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.schrittWiederholen | — | D5 | aucune ligne citée valide | liste à part |
-| planspiel.fristen | — | D5 | aucune ligne citée valide | liste à part |
-| planspiel.selbst | — | D5 | aucune ligne citée valide | liste à part |
-| planspiel.soll | — | D5 | aucune ligne citée valide | liste à part |
-| planspiel.vertretung | — | D5 | aucune ligne citée valide | liste à part |
-| planspiel.netz | — | D5 | aucune ligne citée valide | liste à part |
-| planspiel.einstellen.ja | — | D5 | aucune ligne citée valide | liste à part |
-| planspiel.stadt.ja | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.sollSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.zeileSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.vertretungSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.traegerSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.reglerSollSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.profilzielSollSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.bedingungSollSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingRegler.stoerungMelden | — | D5 | aucune ligne citée valide | liste à part |
-| tagesbericht.naturAlleTun | — | D5 | aucune ligne citée valide | liste à part |
-| regler.fristSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.sollSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.autonomieSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.szenarioSpeichern | — | D5 | aucune ligne citée valide | liste à part |
-| regler.szenarioAnnehmen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.szenarioUebernehmen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.szenarioVerwerfen | — | D5 | aucune ligne citée valide | liste à part |
-| kette.sollSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| kettePremium.sollSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.sollSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.autonomieMelden | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.historieSchreiben | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.prognoseSchreiben | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.vorwarnungMelden | — | D5 | aucune ligne citée valide | liste à part |
-| band.simAbsicht | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.sollSetzenD1 | — | D5 | aucune ligne citée valide | liste à part |
-| messung.gesteSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| messung.stundenSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| verwaltung.anforderungErfuellen | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.schleifeSchreiben | — | D5 | aucune ligne citée valide | liste à part |
-| kette.schrittMelden | — | D5 | aucune ligne citée valide | liste à part |
-| kette.auftragQuittieren | — | D5 | aucune ligne citée valide | liste à part |
-| planung.einplanen | — | D5 | aucune ligne citée valide | liste à part |
-| tagesbericht.zielInGeplant | — | D5 | aucune ligne citée valide | liste à part |
-| dispoteam.nachrichtZurAufgabe | — | D5 | aucune ligne citée valide | liste à part |
-| regler.schwelleUebernehmen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.vertretungSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.szenarioAngewendet | — | D5 | aucune ligne citée valide | liste à part |
-| q6.aktionenAnwenden | — | D5 | aucune ligne citée valide | liste à part |
-| fahrgemeinschaft.vorschlaegeSpeichern | — | D5 | aucune ligne citée valide | liste à part |
-| n3.prognoseIstMerken | — | D5 | aucune ligne citée valide | liste à part |
-| q5t7.planLvMelden | — | D5 | aucune ligne citée valide | liste à part |
-| ln.unterschriftZurueck | — | D5 | aucune ligne citée valide | liste à part |
-| ln.lnAnfordernZurueck | — | D5 | aucune ligne citée valide | liste à part |
-| zwilling.bandVerlauf | — | D5 | aucune ligne citée valide | liste à part |
-| datencenter.anfrageErledigen | — | D5 | aucune ligne citée valide | liste à part |
-| koordination.todoSpeichern | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.zuordnenPeriode | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.vorhersageFesthalten | — | D5 | aucune ligne citée valide | liste à part |
-| regler.selbststaendigkeitSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.stufe5Setzen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.stufe5Rueckgaengig | — | D5 | aucune ligne citée valide | liste à part |
-| regler.traegerSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.fristUebernehmen | — | D5 | aucune ligne citée valide | liste à part |
-| glocke.katalogUmleiten | — | D5 | aucune ligne citée valide | liste à part |
-| zustand.faktenMelden | — | D5 | aucune ligne citée valide | liste à part |
-| zustand.kompassMelden | — | D5 | aucune ligne citée valide | liste à part |
-| zustand.ereignisMelden | — | D5 | aucune ligne citée valide | liste à part |
-| zustand.ausfallMelden | — | D5 | aucune ligne citée valide | liste à part |
-| ln.planUploadVerbinden | — | D5 | aucune ligne citée valide | liste à part |
-| nk.fotoAblegen | — | D5 | aucune ligne citée valide | liste à part |
-| band.handeln | — | D5 | aucune ligne citée valide | liste à part |
-| kraftstoff.schaetzGlockeFuehren | — | D5 | aucune ligne citée valide | liste à part |
-| konten.verwalten | — | D5 | aucune ligne citée valide | liste à part |
-| backfill.phasen | — | D5 | aucune ligne citée valide | liste à part |
-| konfig.setzen | — | D5 | aucune ligne citée valide | liste à part |
-| kraftstoff.lexofficeVoucherSenden | — | D5 | aucune ligne citée valide | liste à part |
-| kraftstoff.lexofficeAbgleich | — | D5 | aucune ligne citée valide | liste à part |
-| ln.mailVersenden | — | D5 | aucune ligne citée valide | liste à part |
-| ln.glocke | — | D5 | aucune ligne citée valide | liste à part |
-| ln.testmailErgebnis | — | D5 | aucune ligne citée valide | liste à part |
-| ln.eingangAblegen | — | D5 | aucune ligne citée valide | liste à part |
-| netz.vorschlaegeSchreiben | — | D5 | aucune ligne citée valide | liste à part |
-| notify.senden | — | D5 | aucune ligne citée valide | liste à part |
-| notify.zurueckziehen | — | D5 | aucune ligne citée valide | liste à part |
-| push.dispatch | — | D5 | aucune ligne citée valide | liste à part |
-| tagesbericht.anhangLoeschen | — | D5 | aucune ligne citée valide | liste à part |
-| mitarbeiter.planbarSperren | — | D5 | aucune ligne citée valide | liste à part |
-| zugaenge.profilDeaktivieren | — | D5 | aucune ligne citée valide | liste à part |
-| unterkunft.fristenGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| papierkorb.fristLeeren | — | D5 | aucune ligne citée valide | liste à part |
-| bewertung.verursacherDelta | — | D5 | aucune ligne citée valide | liste à part |
-| psa.ausgabeStornieren | — | D5 | aucune ligne citée valide | liste à part |
-| assistent.dauerauftragSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| assistent.vorbereiten | — | D5 | aucune ligne citée valide | liste à part |
-| netz.ausfuehren | — | D5 | aucune ligne citée valide | liste à part |
-| netz.aktionAnlegen | — | D5 | aucune ligne citée valide | liste à part |
-| netz.vorgangOeffnen | — | D5 | aucune ligne citée valide | liste à part |
-| verlauf.auslagern | — | D5 | aucune ligne citée valide | liste à part |
-| verlauf.archivieren | — | D5 | aucune ligne citée valide | liste à part |
-| hygiene.inventarisieren | — | D5 | aucune ligne citée valide | liste à part |
-| push.geplantUpsert | — | D5 | aucune ligne citée valide | liste à part |
-| aufbewahrung.purgen | — | D5 | aucune ligne citée valide | liste à part |
-| dokumente.planbarSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| glocke.e6Setzen | — | D5 | aucune ligne citée valide | liste à part |
-| ln.versandBeginnen | — | D5 | aucune ligne citée valide | liste à part |
-| ln.versandErgebnis | — | D5 | aucune ligne citée valide | liste à part |
-| ln.eingangErledigen | — | D5 | aucune ligne citée valide | liste à part |
-| ln.einstellungenAendern | — | D5 | aucune ligne citée valide | liste à part |
-| ln.mailGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| ln.offenbachGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.glockenTicks | — | D5 | aucune ligne citée valide | liste à part |
-| material.glockenTicks | — | D5 | aucune ligne citée valide | liste à part |
-| projekte.lvAlarm | — | D5 | aucune ligne citée valide | liste à part |
-| verwaltung.bgFrist | — | D5 | aucune ligne citée valide | liste à part |
-| zwilling.ketteWocheMahnen | — | D5 | aucune ligne citée valide | liste à part |
-| system.sicherungTaeglich | — | D5 | aucune ligne citée valide | liste à part |
-| system.wiederherstellung | — | D5 | aucune ligne citée valide | liste à part |
-| system.waisen | — | D5 | aucune ligne citée valide | liste à part |
-| plan.spur | — | D5 | aucune ligne citée valide | liste à part |
-| terrain.zurueckziehen | — | D5 | aucune ligne citée valide | liste à part |
-| terrain.einspruch | — | D5 | aucune ligne citée valide | liste à part |
-| geld.einspruchSetzen | — | D5 | aucune ligne citée valide | liste à part |
-| geld.fristFolgen | — | D5 | aucune ligne citée valide | liste à part |
-| geld.vormerken | — | D5 | aucune ligne citée valide | liste à part |
-| geld.erledigt | — | D5 | aucune ligne citée valide | liste à part |
-| geld.abgleich | — | D5 | aucune ligne citée valide | liste à part |
-| komm.weitergabeEntscheiden | — | D5 | aucune ligne citée valide | liste à part |
-| komm.spur | — | D5 | aucune ligne citée valide | liste à part |
-| abwesenheit.auFehltGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| antraege.antrBefund | — | D5 | aucune ligne citée valide | liste à part |
-| system.aufbewahrungPurgen | — | D5 | aucune ligne citée valide | liste à part |
-| bestaetigung.erinnerungsPlan | — | D5 | aucune ligne citée valide | Schritt |
-| bestaetigung.maErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| bestaetigung.einsatzplanungErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.bilanzAnzeigen | — | D5 | aucune ligne citée valide | Schritt |
-| chat.problemAlsFall | — | D5 | aucune ligne citée valide | liste à part |
-| diagnose.fehlerJournal | — | D5 | aucune ligne citée valide | Schritt |
-| push.zustellen | — | D5 | aucune ligne citée valide | liste à part |
-| dokumente.ablaufWarnen | — | D5 | aucune ligne citée valide | liste à part |
-| erinnerungen.eskalieren | — | D5 | aucune ligne citée valide | liste à part |
-| fahrgemeinschaft.befund | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.adacGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.netzFakten | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.fuehrerscheinGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.fs60Glocke | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.fsFristGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.panneErinnerung | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.tuevGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.bedarfAufraeumen | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.tuev60Glocke | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.tuevSortie | — | D5 | aucune ligne citée valide | liste à part |
-| fuhrpark.versicherungGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| geld.abgleichAufrufen | — | D5 | aucune ligne citée valide | liste à part |
-| geld.lexofficeBereitGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| ketten.probe_ziehen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.luecken_schliessen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.nachweis_paket_erstellen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.meldung_vorbereiten | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.stammdaten_anlegen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.pflichtdokumente_einholen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.unterweisungen_zuweisen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.konto_einladen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.planbar_pruefen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.ln_abschliessen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.material_zuruecknehmen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.unterkunft_beenden | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.unterlagen_nachfordern | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.abschluss_vorbereiten | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.lektion_beachten | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.lektionBeachten | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.fuehrerschein_erneuern | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.fuehrerschein_einsaetze_sichern | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.materialrueckgabe_erneuern | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.materialrueckgabe_einsaetze_sichern | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.nachweis_erneuern | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.nachweis_einsaetze_sichern | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.tuev_erneuern | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.tuev_einsaetze_sichern | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.ersatz_schichten_suchen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.ersatz_nachweis_pruefen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.unterkunft_fahrt | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.kundeninformation | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.baustelle_anlegen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.machbarkeit_entscheiden | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.posten_eroeffnen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.material_planen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.unterkunft_pruefen | — | D5 | aucune ligne citée valide | Schritt |
-| ketten.einweisung_vorbereiten | — | D5 | aucune ligne citée valide | Schritt |
-| komm.uebergabeGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| komm.vertretungGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| komm.weitergabeErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| komm.weitergabeGlockeErloeschen | — | D5 | aucune ligne citée valide | liste à part |
-| kraftstoff.schaetzGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| kraftstoff.lexofficeTicken | — | D5 | aucune ligne citée valide | liste à part |
-| kv.spiegelFehlerMelden | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.ausnahmeOptionWaehlen | — | D5 | aucune ligne citée valide | Schritt |
-| leitstand.hebelVorschlagen | — | D5 | aucune ligne citée valide | Schritt |
-| leitstand.hebelStarten | — | D5 | aucune ligne citée valide | Schritt |
-| leitstand.nachmessen | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.vorwocheSichern | — | D5 | aucune ligne citée valide | Schritt |
-| leitstand.prognoseSichern | — | D5 | aucune ligne citée valide | Schritt |
-| leitstand.gesamtSollAusLernen | — | D5 | aucune ligne citée valide | Schritt |
-| ln.klaerungErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| ln.kwFehltBuero | — | D5 | aucune ligne citée valide | liste à part |
-| ln.kwFehltAlle | — | D5 | aucune ligne citée valide | liste à part |
-| ln.versandNachholenGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| ln.unterschriftErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| ln.mailTicken | — | D5 | aucune ligne citée valide | liste à part |
-| ln.freigabePruefen | — | D5 | aucune ligne citée valide | liste à part |
-| ln.ruecklaufGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| ln.ruecklaufBestaetigtFakt | — | D5 | aucune ligne citée valide | liste à part |
-| material.bestandGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| material.mieteEndeGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| material.mieteGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| material.rueckgabeGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| mitarbeiter.fristenTakt | — | D5 | aucune ligne citée valide | liste à part |
-| netz.starten | — | D5 | aucune ligne citée valide | liste à part |
-| netz.schliessen | — | D5 | aucune ligne citée valide | liste à part |
-| netz.weitergeben | — | D5 | aucune ligne citée valide | liste à part |
-| netz.erinnern | — | D5 | aucune ligne citée valide | liste à part |
-| notation.stellungnahmeMaErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| notation.stellungnahmeDispoMelden | — | D5 | aucune ligne citée valide | liste à part |
-| notify.taeglichErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| plan.ohneErsatzMelden | — | D5 | aucune ligne citée valide | liste à part |
-| plan.ohneErsatzEskalieren | — | D5 | aucune ligne citée valide | liste à part |
-| plan.planungsfallGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| plan.planungsfallErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| plan.zuweisungMelden | — | D5 | aucune ligne citée valide | liste à part |
-| plan.antwortMelden | — | D5 | aucune ligne citée valide | liste à part |
-| erinnerung.eskalieren | — | D5 | aucune ligne citée valide | liste à part |
-| psa.unterschriftErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| push.aboFehltGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| master.kontoAnlegenOeffnen | — | D5 | aucune ligne citée valide | Schritt |
-| planung.ersatzRangliste | — | D5 | aucune ligne citée valide | Schritt |
-| aushang.risikoZeigen | — | D5 | aucune ligne citée valide | liste à part |
-| regler.stufe5Grenzen | — | D5 | aucune ligne citée valide | Schritt |
-| system.waisenBerechnen | — | D5 | aucune ligne citée valide | liste à part |
-| app_state.waisenBerechnen | — | D5 | aucune ligne citée valide | liste à part |
-| system.sicherungSchreiben | — | D5 | aucune ligne citée valide | liste à part |
-| system.sicherungRotieren | — | D5 | aucune ligne citée valide | liste à part |
-| system.wiederherstellen | — | D5 | aucune ligne citée valide | liste à part |
-| tagesbericht.erinnern | — | D5 | aucune ligne citée valide | liste à part |
-| tagesbericht.uebernehmen | — | D5 | aucune ligne citée valide | liste à part |
-| terrain.anforderungAbsenderGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| terrain.anforderungMaErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| team.anforderungErinnern | — | D5 | aucune ligne citée valide | liste à part |
-| terrain.anforderungSchliessenAnkuendigen | — | D5 | aucune ligne citée valide | liste à part |
-| terrain.anforderungZurueckziehen | — | D5 | aucune ligne citée valide | liste à part |
-| unterkunft.fristGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| verhalten.ersatzVorschlagen | — | D5 | aucune ligne citée valide | Schritt |
-| verhalten.unfallAnzeigen | — | D5 | aucune ligne citée valide | Schritt |
-| verlauf.rueckweg | — | D5 | aucune ligne citée valide | Schritt |
-| verwaltung.anforderungSchliessen | — | D5 | aucune ligne citée valide | liste à part |
-| verwaltung.anforderungVerlauf | — | D5 | aucune ligne citée valide | liste à part |
-| verwaltung.bgFristGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| vorausblick.anzeigen | — | D5 | aucune ligne citée valide | Schritt |
-| ln.meldeEingereicht | — | D5 | aucune ligne citée valide | liste à part |
-| ln.anforderungSchliessen | — | D5 | aucune ligne citée valide | liste à part |
-| netz.vorschlag | — | D5 | aucune ligne citée valide | liste à part |
-| zwilling.ketteWocheGlocke | — | D5 | aucune ligne citée valide | liste à part |
-| zwilling.machbarkeit | — | D5 | aucune ligne citée valide | liste à part |
-| zwillingMa.bruecheZeigen | — | D5 | aucune ligne citée valide | Schritt |
-| zwillingRegler.ablaufKontrolleZeigen | — | D5 | aucune ligne citée valide | Schritt |
-| q6.ausfallUebernehmen | — | D5 | aucune ligne citée valide | Schritt |
-| n3.ereignisStartsLesen | — | D5 | aucune ligne citée valide | Schritt |
-| q6.fgFragen | — | D5 | aucune ligne citée valide | Schritt |
-| zwillingRegler.verteilungNeuLesen | — | D5 | aucune ligne citée valide | liste à part |
-| leitstand.gesamtSollSetzen | — | D5 | aucune ligne citée valide | Schritt |
-| q3.vorschlaegeNachziehen | — | D5 | aucune ligne citée valide | Schritt |
-| zustand.planAenderungMelden | — | D5 | aucune ligne citée valide | liste à part |
+| erfahrung.lehreSchreiben | `src/lib/erfahrung/repository.js:133` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| erfahrung.lehreSchliessen | `src/lib/erfahrung/repository.js:182` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| erfahrung.lehreWiederoeffnen | `src/lib/erfahrung/repository.js:212` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.schrittAusfuehren | `src/lib/ketten/repository.js:860` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.schrittZurueckziehen | `src/lib/ketten/repository.js:980` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.plan_ersetzen | `src/lib/ketten/repository.js:342` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.bestaetigung_anfordern | `src/lib/ketten/repository.js:391` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.informationen | `src/lib/ketten/repository.js:419` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.dokumente_pruefen | `src/lib/ketten/repository.js:443` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.aufgabe | `src/lib/ketten/repository.js:504` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| ketten.ersatzAbgelehntWeiter | `src/lib/ketten/ersatzAbgelehnt.js:96` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ketten.eineHandMessen | `src/lib/ketten/eineHand.js:104` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.vorschlagZeileSchreiben | `src/lib/zwilling/netzLauf.js:291` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| glocke.geschwisterQuittieren | `src/lib/zwilling/signalEinmal.js:316` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:49` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:40` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.meldungenZurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.divergenzAufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.lesequelleSetzen | `src/modules/diagnose/components/DiagnoseView.jsx:688` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.rollenV2Setzen | `src/modules/diagnose/components/DiagnoseView.jsx:660` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.clientFehlerServer | `src/modules/diagnose/errorLog.js:221` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.warteschlangeRejeu | `src/modules/diagnose/components/WarteschlangeTafel.jsx:42` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.dashboardsZuruecksetzen | `src/modules/diagnose/components/DiagnoseView.jsx:825` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.protokolleLeeren | `src/modules/diagnose/components/DiagnoseView.jsx:944` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.baustellenWaisenBereinigen | `src/modules/diagnose/components/DiagnoseView.jsx:988` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.globaleDemo | `src/modules/diagnose/components/DiagnoseView.jsx:1031` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.werksReset | `src/modules/diagnose/components/DiagnoseView.jsx:1091` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.backupWiederherstellen | `src/modules/diagnose/components/DiagnoseView.jsx:780` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.kontoOhneAkteMelden | `src/modules/diagnose/kontoOhneAkte.js:62` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.wiederherstellen | `src/modules/diagnose/wiederherstellungRueckfrage.js:25` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ketten.schrittWiederholen | `src/modules/ketten/steuerung.js:72` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planspiel.fristen | `src/modules/planspiel1215/gesten/fristen.js:74` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planspiel.selbst | `src/modules/planspiel1215/gesten/selbst.js:56` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planspiel.soll | `src/modules/planspiel1215/gesten/soll.js:82` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planspiel.vertretung | `src/modules/planspiel1215/gesten/vertretung.js:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planspiel.netz | `src/modules/planspiel1215/gesten/netzSteuerung.js:72` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planspiel.einstellen.ja | `src/modules/planspiel1215/host/einstellen/steuerung.js:198` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planspiel.stadt.ja | `src/modules/planspiel1215/host/gestenBruecke.js:62` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.sollSetzen | `src/modules/zwillingRegler/components/StundenKette.jsx:135` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.zeileSetzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:274` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.vertretungSetzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:380` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.traegerSetzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:505` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.reglerSollSetzen | `src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.profilzielSollSetzen | `src/modules/zwillingRegler/eineSeite/sollZiele.js:26` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.bedingungSollSetzen | `src/modules/zwillingRegler/eineSeite/sollZiele.js:28` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingRegler.stoerungMelden | `src/modules/zwillingRegler/conceptReste/reglerReste.js:84` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| tagesbericht.naturAlleTun | `src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.fristSetzen | `src/modules/zwillingRegler/etape7/stand.js:53` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.sollSetzen | `src/modules/zwillingRegler/etape7/stand.js:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.autonomieSetzen | `src/modules/zwillingRegler/etape7/stand.js:63` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.szenarioSpeichern | `src/modules/zwillingRegler/etape7/stand.js:69` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.szenarioAnnehmen | `src/modules/zwillingRegler/etape7/stand.js:74` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.szenarioUebernehmen | `src/modules/zwillingRegler/etape7/stand.js:80` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.szenarioVerwerfen | `src/modules/zwillingRegler/etape7/stand.js:86` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kette.sollSetzen | `src/modules/zwillingRegler/etape7/KettenZiele.jsx:57` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kettePremium.sollSetzen | `src/modules/zwillingRegler/kettePremium/KettePremium.jsx:284` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.sollSetzen | `src/modules/zwillingRegler/leitstand/laden.js:51` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.autonomieMelden | `src/modules/zwillingRegler/leitstand/laden.js:56` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.historieSchreiben | `src/modules/zwillingRegler/leitstand/laden.js:50` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.prognoseSchreiben | `src/modules/zwillingRegler/leitstand/laden.js:60` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.vorwarnungMelden | `src/modules/zwillingRegler/leitstand/laden.js:48` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| band.simAbsicht | `src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:161` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.sollSetzenD1 | `src/modules/zwillingRegler/premium/LeitstandPremium.jsx:55` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| messung.gesteSetzen | `src/modules/zwillingRegler/messung/MessungGesten.jsx:35` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| messung.stundenSetzen | `src/modules/zwillingRegler/messung/stundenAbgleich.js:43` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| verwaltung.anforderungErfuellen | `src/modules/zwillingRegler/q2/anforderungErfuellt.js:40` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.schleifeSchreiben | `src/modules/zwillingRegler/q1Konzept/regelschleife.js:95` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kette.schrittMelden | `src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:75` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kette.auftragQuittieren | `src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:107` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| planung.einplanen | `src/modules/zwillingRegler/premium/WirkungPremium.jsx:37` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| tagesbericht.zielInGeplant | `src/modules/zwillingRegler/q2/ZieleDesTages.jsx:34` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| dispoteam.nachrichtZurAufgabe | `src/modules/zwillingRegler/q2/nachrichtAufgabe.js:34` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.schwelleUebernehmen | `src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.vertretungSetzen | `src/modules/zwillingRegler/q6/Einstellen.jsx:55` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.szenarioAngewendet | `src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| q6.aktionenAnwenden | `src/modules/zwillingRegler/q6/planUebernehmen.js:35` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fahrgemeinschaft.vorschlaegeSpeichern | `src/modules/zwillingRegler/q6/fgUebernehmen.js:64` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| n3.prognoseIstMerken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| q5t7.planLvMelden | `src/modules/zwillingRegler/q5t7/planLv.js:119` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.unterschriftZurueck | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:71` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.lnAnfordernZurueck | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:119` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwilling.bandVerlauf | `src/modules/zwillingRegler/verhalten/bandHandeln.js:157` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| datencenter.anfrageErledigen | `src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| koordination.todoSpeichern | `src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:118` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.zuordnenPeriode | `src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.vorhersageFesthalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:34` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.selbststaendigkeitSetzen | `src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.stufe5Setzen | `src/modules/zwillingRegler/stufe5/stand.js:52` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.stufe5Rueckgaengig | `src/modules/zwillingRegler/stufe5/stand.js:57` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.traegerSetzen | `src/modules/zwillingRegler/traeger.js:32` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.fristUebernehmen | `src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| glocke.katalogUmleiten | `src/modules/zwillingRegler/ueberall.js:169` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zustand.faktenMelden | `src/modules/zwillingZustand/laden.js:48` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zustand.kompassMelden | `src/modules/zwillingZustand/zustand.js:156` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zustand.ereignisMelden | `src/modules/zwillingZustand/laden.js:56` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zustand.ausfallMelden | `src/modules/zwillingZustand/laden.js:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.planUploadVerbinden | `src/modules/zwillingZustand/uploadsVerbunden1214.js:42` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| nk.fotoAblegen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:64` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| band.handeln | `src/modules/zwillingRegler/verhalten/useBandHandeln.js:47` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kraftstoff.schaetzGlockeFuehren | `supabase/functions/ks-schaetz-waechter/index.ts:49` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| konten.verwalten | `supabase/functions/admin-accounts/index.ts:790` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| backfill.phasen | `supabase/functions/backfill/index.ts:558` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| konfig.setzen | `supabase/functions/konfig/index.ts:257` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kraftstoff.lexofficeVoucherSenden | `supabase/functions/lexoffice-tankbeleg/index.ts:249` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kraftstoff.lexofficeAbgleich | `supabase/functions/lexoffice-tankbeleg/index.ts:92` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.mailVersenden | `supabase/functions/ln-mail/index.ts:153` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.glocke | `supabase/functions/ln-mail/index.ts:134` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.testmailErgebnis | `supabase/functions/ln-mail/index.ts:435` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.eingangAblegen | `supabase/functions/ln-mail/index.ts:350` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.vorschlaegeSchreiben | `supabase/functions/netz-vorschlaege/index.ts:101` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| notify.senden | `supabase/functions/notify/index.ts:548` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| notify.zurueckziehen | `supabase/functions/notify/index.ts:355` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| push.dispatch | `supabase/functions/push-dispatch/index.ts:432` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| tagesbericht.anhangLoeschen | `supabase/functions/tagesbericht-anhang-loeschen/index.ts:74` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| mitarbeiter.planbarSperren | `supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:236` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zugaenge.profilDeaktivieren | `supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:84` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| unterkunft.fristenGlocke | `supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:320` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| papierkorb.fristLeeren | `supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:130` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| bewertung.verursacherDelta | `supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:468` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| psa.ausgabeStornieren | `supabase/migrations/20261130235200_psa_ausgabe_storno.sql:98` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| assistent.dauerauftragSetzen | `supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:224` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| assistent.vorbereiten | `supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:261` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.ausfuehren | `supabase/migrations/20261202000400_netz_perf_lauf.sql:199` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.aktionAnlegen | `supabase/migrations/20261202000400_netz_perf_lauf.sql:146` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.vorgangOeffnen | `supabase/migrations/20261202000400_netz_perf_lauf.sql:183` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| verlauf.auslagern | `supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:140` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| verlauf.archivieren | `supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:76` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| hygiene.inventarisieren | `supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:99` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| push.geplantUpsert | `supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:112` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| aufbewahrung.purgen | `supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:157` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| dokumente.planbarSetzen | `supabase/migrations/20261130030000_perf_timeouts.sql:123` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| glocke.e6Setzen | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:68` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.versandBeginnen | `supabase/migrations/20261203001200_ln_mail.sql:360` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.versandErgebnis | `supabase/migrations/20261203001200_ln_mail.sql:426` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.eingangErledigen | `supabase/migrations/20261203001200_ln_mail.sql:561` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.einstellungenAendern | `supabase/migrations/20261203001200_ln_mail.sql:256` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.mailGlocke | `supabase/migrations/20261203001200_ln_mail.sql:709` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.offenbachGlocke | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:65` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.glockenTicks | `supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:75` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| material.glockenTicks | `supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:129` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| projekte.lvAlarm | `supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:178` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| verwaltung.bgFrist | `supabase/migrations/20261213200200_n3_bg_frist.sql:65` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwilling.ketteWocheMahnen | `supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| system.sicherungTaeglich | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:167` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| system.wiederherstellung | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:252` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| system.waisen | `supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:180` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| plan.spur | `supabase/migrations/20261214130000_autopilot_planung.sql:212` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| terrain.zurueckziehen | `supabase/migrations/20261214140000_autopilot_terrain.sql:155` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| terrain.einspruch | `supabase/migrations/20261214140000_autopilot_terrain.sql:264` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| geld.einspruchSetzen | `supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:438` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| geld.fristFolgen | `supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:199` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| geld.vormerken | `supabase/migrations/20261214160100_geld_autopilot_lot2.sql:115` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| geld.erledigt | `supabase/migrations/20261214160100_geld_autopilot_lot2.sql:172` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| geld.abgleich | `supabase/migrations/20261214160100_geld_autopilot_lot2.sql:233` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| komm.weitergabeEntscheiden | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:278` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| komm.spur | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:90` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| abwesenheit.auFehltGlocke | `supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:138` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| antraege.antrBefund | `src/modules/zwillingRegler/verhalten/appZwilling.js:170` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| system.aufbewahrungPurgen | `supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:109` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| bestaetigung.erinnerungsPlan | `src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| bestaetigung.maErinnern | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:192` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| bestaetigung.einsatzplanungErinnern | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:303` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.bilanzAnzeigen | `src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:45` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| chat.problemAlsFall | `src/modules/zwillingRegler/q2/chatProblem.js:43` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| diagnose.fehlerJournal | `src/modules/diagnose/errorLog.js:79` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| push.zustellen | `supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:315` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| dokumente.ablaufWarnen | `supabase/migrations/20261130030000_perf_timeouts.sql:98` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| erinnerungen.eskalieren | `supabase/migrations/20261130194100_material_rueckgabe_server.sql:571` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fahrgemeinschaft.befund | `src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:49` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.adacGlocke | `supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:78` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.netzFakten | `supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:192` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.fuehrerscheinGlocke | `supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:156` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.fs60Glocke | `supabase/migrations/20261205100920_fuhrpark_glocke_lot2_d10.sql:82` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.fsFristGlocke | `supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:89` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.panneErinnerung | `supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:122` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.tuevGlocke | `supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:246` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.bedarfAufraeumen | `supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:259` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.tuev60Glocke | `supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:68` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.tuevSortie | `supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:48` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| fuhrpark.versicherungGlocke | `supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:107` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| geld.abgleichAufrufen | `supabase/migrations/20261214160100_geld_autopilot_lot2.sql:229` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| geld.lexofficeBereitGlocke | `supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:54` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ketten.probe_ziehen | `src/lib/ketten/auditProbe.js:50` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.luecken_schliessen | `src/lib/ketten/auditProbe.js:52` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.nachweis_paket_erstellen | `src/lib/ketten/auditProbe.js:54` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.meldung_vorbereiten | `src/lib/ketten/auditProbe.js:56` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.stammdaten_anlegen | `src/lib/ketten/aufnahme.js:51` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.pflichtdokumente_einholen | `src/lib/ketten/aufnahme.js:53` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.unterweisungen_zuweisen | `src/lib/ketten/aufnahme.js:55` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.konto_einladen | `src/lib/ketten/aufnahme.js:60` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.planbar_pruefen | `src/lib/ketten/aufnahme.js:63` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.ln_abschliessen | `src/lib/ketten/baustellenende.js:56` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.material_zuruecknehmen | `src/lib/ketten/baustellenende.js:57` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.unterkunft_beenden | `src/lib/ketten/baustellenende.js:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.unterlagen_nachfordern | `src/lib/ketten/baustellenende.js:59` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.abschluss_vorbereiten | `src/lib/ketten/baustellenende.js:60` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.lektion_beachten | `src/lib/ketten/repository.js:1224` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| ketten.lektionBeachten | `src/modules/erfahrung/verbundenLehren.js:111` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.fuehrerschein_erneuern | `src/lib/ketten/erneuerung.js:66` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.fuehrerschein_einsaetze_sichern | `src/lib/ketten/erneuerung.js:57` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.materialrueckgabe_erneuern | `src/lib/ketten/erneuerung.js:68` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.materialrueckgabe_einsaetze_sichern | `src/lib/ketten/erneuerung.js:57` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.nachweis_erneuern | `src/lib/ketten/erneuerung.js:62` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.nachweis_einsaetze_sichern | `src/lib/ketten/erneuerung.js:57` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.tuev_erneuern | `src/lib/ketten/erneuerung.js:64` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.tuev_einsaetze_sichern | `src/lib/ketten/erneuerung.js:57` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.ersatz_schichten_suchen | `src/lib/ketten/erneuerung.js:73` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.ersatz_nachweis_pruefen | `src/lib/ketten/erneuerung.js:75` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.unterkunft_fahrt | `src/lib/ketten/repository.js:581` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| ketten.kundeninformation | `src/lib/ketten/repository.js:599` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| ketten.baustelle_anlegen | `src/lib/ketten/neuerAuftrag.js:56` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.machbarkeit_entscheiden | `src/lib/ketten/neuerAuftrag.js:152` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.posten_eroeffnen | `src/lib/ketten/neuerAuftrag.js:154` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.material_planen | `src/lib/ketten/neuerAuftrag.js:156` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.unterkunft_pruefen | `src/lib/ketten/neuerAuftrag.js:158` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ketten.einweisung_vorbereiten | `src/lib/ketten/neuerAuftrag.js:160` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| komm.uebergabeGlocke | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:378` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| komm.vertretungGlocke | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:146` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| komm.weitergabeErinnern | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:253` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| komm.weitergabeGlockeErloeschen | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:171` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kraftstoff.schaetzGlocke | `supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:231` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kraftstoff.lexofficeTicken | `supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql:73` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| kv.spiegelFehlerMelden | `supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:154` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.ausnahmeOptionWaehlen | `src/modules/zwillingRegler/leitstand/Leitstand.jsx:176` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| leitstand.hebelVorschlagen | `src/modules/zwillingRegler/q1Konzept/regelschleife.js:21` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| leitstand.hebelStarten | `src/modules/zwillingRegler/q1Konzept/RegelSchleife.jsx:54` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| leitstand.nachmessen | `src/modules/zwillingRegler/q1Konzept/regelschleife.js:63` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.vorwocheSichern | `src/modules/zwillingRegler/leitstand/laden.js:245` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| leitstand.prognoseSichern | `src/modules/zwillingRegler/leitstand/laden.js:273` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| leitstand.gesamtSollAusLernen | `src/modules/zwillingRegler/leitstand/lernen.js:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ln.klaerungErinnern | `supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.kwFehltBuero | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:250` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.kwFehltAlle | `supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:98` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.versandNachholenGlocke | `supabase/functions/ln-mail/index.ts:261` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.unterschriftErinnern | `supabase/functions/ln-mail/index.ts:302` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.mailTicken | `supabase/migrations/20261203001200_ln_mail.sql:593` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.freigabePruefen | `supabase/migrations/20261203001200_ln_mail.sql:447` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.ruecklaufGlocke | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:120` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.ruecklaufBestaetigtFakt | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:133` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| material.bestandGlocke | `supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:99` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| material.mieteEndeGlocke | `supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:179` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| material.mieteGlocke | `supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:332` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| material.rueckgabeGlocke | `supabase/migrations/20261130194100_material_rueckgabe_server.sql:468` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| mitarbeiter.fristenTakt | `supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:26` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.starten | `supabase/migrations/20261202000400_netz_perf_lauf.sql:654` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.schliessen | `supabase/migrations/20261202000400_netz_perf_lauf.sql:587` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.weitergeben | `supabase/migrations/20261202000400_netz_perf_lauf.sql:256` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.erinnern | `supabase/migrations/20261202000400_netz_perf_lauf.sql:732` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| notation.stellungnahmeMaErinnern | `supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:231` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| notation.stellungnahmeDispoMelden | `supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:238` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| notify.taeglichErinnern | `supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:153` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| plan.ohneErsatzMelden | `supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:151` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| plan.ohneErsatzEskalieren | `supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:163` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| plan.planungsfallGlocke | `supabase/migrations/20261214130000_autopilot_planung.sql:172` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| plan.planungsfallErinnern | `supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:116` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| plan.zuweisungMelden | `supabase/migrations/20260717100002_p2_notification_triggers.sql:118` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| plan.antwortMelden | `supabase/migrations/20260717100002_p2_notification_triggers.sql:155` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| erinnerung.eskalieren | `supabase/migrations/20260717100002_p2_notification_triggers.sql:292` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| psa.unterschriftErinnern | `supabase/migrations/20261130235200_psa_ausgabe_storno.sql:182` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| push.aboFehltGlocke | `supabase/migrations/20261106150351_rappels_push_aktivitaet.sql:150` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| master.kontoAnlegenOeffnen | `src/modules/zwillingRegler/q1Konzept/q1Konzept.js:127` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| planung.ersatzRangliste | `src/modules/zwillingRegler/q2/AbwesenheitErsatz.jsx:46` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| aushang.risikoZeigen | `src/modules/zwillingRegler/q2/aushangRisiko.js:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| regler.stufe5Grenzen | `src/modules/zwillingRegler/stufe5/stand.js:52` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| system.waisenBerechnen | `supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:71` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| app_state.waisenBerechnen | `supabase/migrations/20261130030000_perf_timeouts.sql:295` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| system.sicherungSchreiben | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:55` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| system.sicherungRotieren | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:121` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| system.wiederherstellen | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:194` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| tagesbericht.erinnern | `supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:191` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| tagesbericht.uebernehmen | `src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:256` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| terrain.anforderungAbsenderGlocke | `supabase/migrations/20261214140000_autopilot_terrain.sql:191` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| terrain.anforderungMaErinnern | `supabase/migrations/20261214140000_autopilot_terrain.sql:354` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| team.anforderungErinnern | `supabase/migrations/20261214140000_autopilot_terrain.sql:361` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| terrain.anforderungSchliessenAnkuendigen | `supabase/migrations/20261214140000_autopilot_terrain.sql:225` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| terrain.anforderungZurueckziehen | `supabase/migrations/20261214140000_autopilot_terrain.sql:155` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| unterkunft.fristGlocke | `supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:136` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| verhalten.ersatzVorschlagen | `src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js:36` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| verhalten.unfallAnzeigen | `src/modules/zwillingRegler/verhalten/alarmZwilling.js:397` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| verlauf.rueckweg | `src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:61` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| verwaltung.anforderungSchliessen | `src/modules/zwillingRegler/q2/anforderungErfuellt.js:40` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| verwaltung.anforderungVerlauf | `src/modules/zwillingRegler/q2/anforderungErfuellt.js:42` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| verwaltung.bgFristGlocke | `supabase/migrations/20261213200200_n3_bg_frist.sql:47` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| vorausblick.anzeigen | `src/modules/zwillingRegler/premium/VorausblickPremium.jsx:76` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| ln.meldeEingereicht | `src/modules/zwillingZustand/uploadsVerbunden1214.js:42` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ln.anforderungSchliessen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:43` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| netz.vorschlag | `src/lib/zwilling/drahtT15.js:36` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwilling.ketteWocheGlocke | `supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:49` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwilling.machbarkeit | `src/lib/zwilling/machbarkeit.js:328` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| zwillingMa.bruecheZeigen | `src/modules/zwillingMa/ZwillingMaAnsicht.jsx:127` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zwillingRegler.ablaufKontrolleZeigen | `src/modules/zwillingRegler/etape6/components/AblaufKontrolle.jsx:82` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| q6.ausfallUebernehmen | `src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| n3.ereignisStartsLesen | `src/modules/zwillingRegler/q2rest/ereignisStart.js:25` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| q6.fgFragen | `src/modules/zwillingRegler/q6/fgUebernehmen.js:42` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zwillingRegler.verteilungNeuLesen | `src/modules/zwillingRegler/laden.js:58` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| leitstand.gesamtSollSetzen | `src/modules/zwillingRegler/q5t7/TempoKarte.jsx:84` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| q3.vorschlaegeNachziehen | `src/modules/zwillingRegler/q3/nachziehen.js:23` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zustand.planAenderungMelden | `src/modules/zwillingZustand/planAenderung.js:28` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 
 ## Choix du rassemblement
 
 - **Gestes du système** (193, profil « system » d'une dissection) : aucune personne ne les fait ; ils sont listés dans `automatisch` du catalogue, hors Schritte.
-- **Gestes sans écran** (252) : ni la dissection ni le scan ne trouvent un écran `.jsx` qui les déclenche (porte sans appelant, commande jamais appelée, suite d'un autre geste sans écran propre) ; hors Schritte, listés ci-dessous.
+- **Gestes sans écran** (254) : ni la dissection ni le scan ne trouvent un écran `.jsx` qui les déclenche (porte sans appelant, commande jamais appelée, suite d'un autre geste sans écran propre) ; hors Schritte, listés ci-dessous.
 - **Préférences d'appareil** (1) : un geste qui n'écrit que dans le navigateur (localStorage) est technique (règle 4 des consignes) : hors catalogue (koordination.leserBreiteMerken).
 - **Reprises** (176) : un geste qu'un second Ablauf de dissection reprend n'y est pas recopié ; l'Ablauf le cite dans `geteilt` (`ablaufId#nr`).
 - **Profil corrigé** (0) : quand le pas d'un Ablauf de dissection donne un autre profil que le geste, le profil du geste (son droit) l'emporte.
 - **Renvois inconnus** (1) : un pas qui cite un geste absent des dissections est écarté.
-- **weiter non résolus** (164) : un renvoi vers un Ablauf d'une dissection pas encore livrée reste dans `weiterOffen` ; il se résout au lot de cette dissection.
+- **weiter non résolus** (163) : un renvoi vers un Ablauf d'une dissection pas encore livrée reste dans `weiterOffen` ; il se résout au lot de cette dissection.
 - **Frist** : un nombre n'est repris (`frist_werktage`, `frist_std`) que si la dissection écrit « n Werktage » ou « n Std. » ; sinon le texte reste dans `frist_beleg` et les lecteurs disent « nicht gemessen ».
 
 ### Gestes sans écran
@@ -1475,7 +1475,7 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | maHeute.terrainEskalationGfSetzen | `src/modules/maHeute/autopilotTerrain.js:65` | D1 | AUTO · Selbstständigkeit (selbstSchalterRegistrieren) — src/modules/maHeute/autopilotTerrain/selbst.js:7 |
 | durchfuehrung.fahrerAusfallKaskade | `src/modules/durchfuehrung/repository.js:102` | D1 | DurchfuehrungBoard / PraesenzKontrolle (cascade du constat négatif, via setzen l.438) |
 | maTeamB1.pushProbeSenden | `src/modules/maTeamB1/teamPush.js:36` | D1 | Team MA — bandeau « Benachrichtigungen aus » |
-| anschlaege.anforderungBeantworten | — | D2 | aucun (tâche de fond après alsGelesen) |
+| anschlaege.anforderungBeantworten | `src/modules/anschlaege/anforderungSchliessen.js:44` | D2 | aucun (tâche de fond après alsGelesen) |
 | bautagebuch.ausstehendeSenden | `src/modules/bautagebuch/repository.js:120` | D2 | aucun (BautagebuchKnopf.jsx:35 / BautagebuchEintrag.jsx:59 arment wacheStarten) |
 | ln.lnAnfordern | `src/modules/ln/anfrageRepository.js:88` | D2 | LnManagementView, carte de Baustellenbox |
 | ln.anfrageErledigen | `src/modules/ln/anfrageRepository.js:135` | D2 | aucun (suite du dépôt dans LnManagementView) |
@@ -1500,212 +1500,214 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | verwaltung.urlaubVerbuchen | `src/modules/abwesenheit/wirkung.js:91` | D4 | aucun écran propre : effet de l'approbation d'un Antrag (urlaubGenehmigtWirkung, src/modules/abwesenheit/wirkung.js:81) |
 | verwaltung.einsatzFreigabeAnfordern | `src/modules/abwesenheit/wirkung.js:105` | D4 | aucun écran propre : effet de l'approbation (src/modules/abwesenheit/wirkung.js:105) |
 | verwaltung.urlaubStornieren | `src/modules/abwesenheit/wirkung.js:192` | D4 | aucun écran propre : effet du storno d'un Antrag (urlaubStornoWirkung, src/modules/abwesenheit/wirkung.js:187) |
+| verwaltung.einsatzFreigabeEntscheiden | `src/modules/verwaltung/repository.js:2345` | D4 | AbwesenheitenView › Einsatz-Freigaben (src/modules/abwesenheit/components/AbwesenheitenView.jsx:140 — écran non lu, exclu) |
+| verwaltung.einsatzFreigabeZurueckziehen | `src/modules/verwaltung/repository.js:2421` | D4 | AbwesenheitenView › entschieden (src/modules/abwesenheit/components/AbwesenheitenView.jsx:169 — non lu) |
 | notifications.schichtGlockenErledigen | `src/modules/bestaetigung/repository.js:407` | D4 | aucun (arrière-plan après confirmation) |
 | dateien.baustelleArchivieren | `src/modules/dateien/repository.js:349` | D4 | Suppression d'une Baustelle (cascade src/lib/baustelleCascade.js:2473) |
 | zeitMeldung.folgeAufgabe | `src/modules/zeitMeldung/folge.js:119` | D4 | aucun (suite de la décision) |
 | assistent.jaMessen | `src/modules/assistent/vollHandelnTueren.js:40` | D4 | arrière-plan du livre des ordres (aucun écran) |
 | assistent.dauerauftraegeSichern | `src/modules/assistent/dauerauftragServer.js:33` | D4 | Heute › Vom Server vorbereitet (VorbereitungenServer.jsx:41) |
-| antraege.antrBefund | — | D5 |  |
-| assistent.dauerauftragSetzen | — | D5 |  |
-| planung.tauschUmsetzen | — | D5 |  |
-| autopilot.planungMelden | — | D5 |  |
-| band.handeln | — | D5 |  |
-| chat.problemAlsFall | — | D5 |  |
-| datencenter.anfrageErledigen | — | D5 |  |
-| diagnose.clientFehlerServer | — | D5 |  |
-| diagnose.meldungenZurueckziehen | — | D5 |  |
-| diagnose.vorhersageFesthalten | — | D5 |  |
-| erfahrung.lehreSchreiben | — | D5 |  |
-| erfahrung.lehreSchliessen | — | D5 |  |
-| erfahrung.lehreWiederoeffnen | — | D5 |  |
-| fahrgemeinschaft.befund | — | D5 |  |
-| fuhrpark.zuordnenPeriode | — | D5 |  |
-| geld.einspruchSetzen | — | D5 |  |
-| geld.vormerken | — | D5 |  |
-| geld.erledigt | — | D5 |  |
-| ketten.vorbereiten | — | D5 | Ersatz-/Aufgabenkette (modules/ketten/components/ErsatzKetteHost.jsx « Kette öffnen » / « Ersatz wählen »), depuis Wochenplan, Akte, Verwaltung, Erneuerung |
-| ketten.freigeben | — | D5 | ErsatzKetteHost.jsx (« Ja » d'une étape) |
-| ketten.ersatzAbgelehntWeiter | — | D5 |  |
-| ketten.plan_ersetzen | — | D5 |  |
-| ketten.bestaetigung_anfordern | — | D5 |  |
-| ketten.informationen | — | D5 |  |
-| ketten.dokumente_pruefen | — | D5 |  |
-| ketten.starten | — | D5 | ErsatzKetteHost.jsx (« Starten ») |
-| ketten.schrittAusfuehren | — | D5 |  |
-| ketten.schrittZurueckziehen | — | D5 |  |
-| ketten.abbrechen | — | D5 | ErsatzKetteHost.jsx (« Kette abbrechen ») |
-| ketten.schrittWiederholen | — | D5 |  |
-| koordination.todoSpeichern | — | D5 |  |
-| kraftstoff.lexofficeAbgleich | — | D5 |  |
-| leitstand.vorwarnungMelden | — | D5 |  |
-| ln.eingangErledigen | — | D5 |  |
-| messung.stundenSetzen | — | D5 |  |
-| notify.senden | — | D5 |  |
-| psa.ausgabeStornieren | — | D5 |  |
-| aushang.risikoZeigen | — | D5 |  |
-| bewertung.verursacherDelta | — | D5 |  |
-| regler.szenarioSpeichern | — | D5 |  |
-| regler.szenarioAnnehmen | — | D5 |  |
-| system.wiederherstellen | — | D5 |  |
-| tagesbericht.naturAlleTun | — | D5 |  |
-| tagesbericht.uebernehmen | — | D5 |  |
-| terrain.einspruch | — | D5 |  |
-| verlauf.auslagern | — | D5 |  |
-| verwaltung.anforderungSchliessen | — | D5 |  |
-| verwaltung.anforderungVerlauf | — | D5 |  |
-| zustand.ereignisMelden | — | D5 |  |
-| zustand.ausfallMelden | — | D5 |  |
-| ln.meldeEingereicht | — | D5 |  |
-| ln.anforderungSchliessen | — | D5 |  |
-| zustand.faktenMelden | — | D5 |  |
-| zwilling.machbarkeit | — | D5 | src/lib/zwilling/anker.js:16 |
-| fahrgemeinschaft.vorschlaegeSpeichern | — | D5 |  |
-| zwillingRegler.zeileSetzen | — | D5 |  |
-| zwillingRegler.vertretungSetzen | — | D5 |  |
-| q5t7.planLvMelden | — | D5 |  |
-| zustand.planAenderungMelden | — | D5 |  |
-| n3.prognoseIstMerken | — | D5 |  |
-| regler.schwelleUebernehmen | — | D5 |  |
-| zwillingRegler.stoerungMelden | — | D5 |  |
-| regler.szenarioUebernehmen | — | D5 |  |
-| q6.aktionenAnwenden | — | D5 |  |
-| regler.szenarioAngewendet | — | D5 |  |
-| zwillingRegler.katalog_zeile_setzen | — | D5 | Zwilling › Regler › Verteilung (VerteilungRegler.jsx, « Speichern » d'une ligne) |
-| zwillingRegler.vertretung_setzen | — | D5 | Regler › Verteilung (VerteilungRegler.jsx « Alle Vorschläge » / Vertretung), Eine Seite (EineSeite.jsx), Einstellen (q6/Einstellen.jsx), Planspiel (geste vertr… |
-| zwillingRegler.traeger_setzen | — | D5 | Regler › Verteilung › Zuständige (VerteilungRegler.jsx zustaendigTab « Speichern » / « Wahl aufheben »), Eine Seite |
-| zwillingRegler.frist_setzen | — | D5 | Regler › Fristen (leitstand/ReglerVoll.jsx, reglerPremium/FristenPremium.jsx), Planspiel (geste fristen) |
-| zwillingRegler.regler_soll_setzen | — | D5 | Regler › Ziel (etape7/ReglerSeite.jsx, reglerPremium/ZielDetailPremium.jsx), Eine Seite (EineSeite.jsx) |
-| zwillingRegler.leitstand_soll_setzen | — | D5 | Leitstand (Leitstand.jsx, LeitstandPremium ×2, ReglerF2b.jsx), Tempo (q5t7/TempoKarte.jsx), Einstellen (q6/Einstellen.jsx), Soll-Ziele (eineSeite/SollZiele.jsx… |
-| zwillingRegler.stundenkette_soll_setzen | — | D5 | Regler › Kettenziele (etape7/KettenZiele.jsx, components/StundenKette.jsx) |
-| zwillingRegler.profilziel_soll_setzen | — | D5 | Soll-Ziele (eineSeite/SollZiele.jsx, ligne d'un profil) |
-| zwillingRegler.autonomie_setzen | — | D5 | Regler › Autonomie (etape7/ReglerSeite.jsx, reglerPremium/AutonomiePremium.jsx, boutons Stufe n) |
-| zwillingRegler.selbststaendigkeit_setzen | — | D5 | Regler › Selbstständigkeit (selbst/SelbstWahl.jsx, boutons 1–5 et par Bereich), Planspiel (geste selbst) |
-| zwillingRegler.selbst_zusatz_kippen | — | D5 | Regler › Selbstständigkeit (SelbstWahl.jsx, Zusatz) |
-| zwillingRegler.stufe5_setzen | — | D5 | Regler › Stufe 5 (stufe5/Stufe5Zeile.jsx) |
-| zwillingRegler.stufe5_rueckgaengig | — | D5 | Regler › Stufe 5 (Stufe5Zeile.jsx « Zurücknehmen ») |
-| zwillingRegler.szenario_ueben | — | D5 | Regler › Szenarien / Ziel / Simulator (« Als Übung speichern » : ReglerSeite, ZielDetailPremium, SzenarienPremium, ReglerF2b, Übungswelt) |
-| zwillingRegler.szenario_entwurf | — | D5 | Regler › Szenarien, Vergleich (reglerPremium/VergleichPremium.jsx), Ausfall übernehmen (q6/AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (q6/fgUebernehm… |
-| zwillingRegler.szenario_annehmen | — | D5 | Regler › Ziel (ReglerSeite.jsx, ZielDetailPremium.jsx « Übernehmen »), Szenarienliste |
-| zwillingRegler.szenario_uebernehmen | — | D5 | Regler › Szenarien (SzenarienPremium.jsx), Ausfall übernehmen (AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (FgSzenarioUebernehmen.jsx) |
-| zwillingRegler.plan_aktionen_anwenden | — | D5 | Regler › Szenarien (SzenarienPremium.jsx, après le Ja) |
-| zwillingRegler.szenario_angewendet | — | D5 | Regler › Szenarien, Fahrgemeinschaft übernehmen |
-| zwillingRegler.szenario_verwerfen | — | D5 | Regler › Szenarien (ReglerSeite.jsx, SzenarienPremium.jsx « Verwerfen ») ; Ausfall/Fahrgemeinschaft (abandon) |
-| zwillingRegler.fg_vorschlaege_speichern | — | D5 | Fahrgemeinschaft übernehmen (q6/FgSzenarioUebernehmen.jsx : Fragen, puis Ja) |
-| zwillingRegler.vorwarnung_melden | — | D5 | Leitstand (ouverture : leitstandLesen) |
-| zwillingRegler.kette_woche_schreiben | — | D5 | Leitstand (ouverture : vorwocheSichern, le premier compte qui ouvre) |
-| zwillingRegler.prognose_schreiben | — | D5 | Leitstand (ouverture : prognoseSichern) |
-| zwillingRegler.autonomie_melden | — | D5 | Leitstand / Profilziele (Leitstand.jsx, ProfilZieleVoll.jsx, LeitstandPremium ×2 : première action de la liste exécutée) |
-| zwillingRegler.messung_geste_setzen | — | D5 | Messung (messung/MessungGesten.jsx) |
-| zwillingRegler.messung_stunden_setzen | — | D5 | Bande du Zwilling (conceptReste/bandReste.js → useStundenAbgleich) |
-| zwillingRegler.prognose_ist_merken | — | D5 | Vorausblick (q2rest/prognoseIstLaden.js, une fois par jour) |
-| zwillingRegler.plan_lv_melden | — | D5 | Wochenplan (PlanSendenKnopf → planGesendetMelden) |
-| zwillingRegler.notation_fakt_vorschlagen | — | D5 | Notation › Fakten (q2/NotationFakten.jsx « Vorschlagen ») |
-| zwillingRegler.datencenter_anfrage_schliessen | — | D5 | Zwilling · Datencenter (verhalten/AlarmZwilling.jsx) |
-| zwillingRegler.anforderung_erfuellt | — | D5 | Verwaltung (verwaltung/repository.js, après l'enregistrement d'un document) |
-| zwillingRegler.vorhersage_festhalten | — | D5 | Zwilling · Diagnose (verhalten/DiagnoseZwilling.jsx « Vorhersage festhalten ») |
-| zwillingRegler.entscheidung_zuruecknehmen | — | D5 | Zwilling · Gedächtnis › Rückweg (verhalten/GedaechtnisZwilling.jsx) |
-| zwillingRegler.papierkorb_wiederherstellen | — | D5 | Zwilling · Gedächtnis › Rückweg (verhalten/GedaechtnisZwilling.jsx) |
-| zwillingRegler.natur_alle_bestaetigen | — | D5 | Netz-Cockpit (tagesbericht/NetzCockpit.jsx « Alle bestätigen ») |
-| zwillingRegler.band_unterschrift_anfordern | — | D5 | LN-Postfach, bande du Zwilling (etape5/ZwillingModulBand.jsx → useBandHandeln) |
-| zwillingRegler.band_ln_anfordern | — | D5 | LN-Management › Zeitraum, bande du Zwilling |
-| zwillingZustand.fakten_lesen_klingel | — | D5 | toute vue avec la coque du Zwilling (useZwillingZustand) |
-| zwillingZustand.assistent_melden | — | D5 | écrans des assistants (LnPostfach, LnPruefPanel, MaterialWaechter, LvWaechter, VerwaltungBereich… via useAssistentMelden) |
-| zwillingZustand.kompass_melden | — | D5 | toute vue (lib/entscheidungen.js → zustandBeobachten) |
-| zwillingZustand.ereignis_melden | — | D5 | Plan senden (planAenderung.js), Projekte anlegen (n3Emittenten1213.js), assistants (ereignisEinmal) |
-| zwillingZustand.ausfall_melden | — | D5 | Bestätigung (rueckRepository.abwesenheitAbgleichen → pont ausfall.js) |
-| zwillingZustand.ln_plan_verbinden | — | D5 | App Mitarbeiter › Plan (ma/MaPlan.jsx, dépôt d'un LN) |
-| zwillingZustand.abweichung_foto_ablegen | — | D5 | App Mitarbeiter › Abweichung melden (audit/MaAbweichungMelden.jsx) |
-| ketten.schritt_ausfuehren | — | D5 | ErsatzKetteHost.jsx (« Ausführen ») |
-| ketten.schritt.plan_ersetzen | — | D5 | ErsatzKetteHost.jsx (étape 1 de l'absence) |
-| ketten.schritt.bestaetigung_anfordern | — | D5 | ErsatzKetteHost.jsx (étape 2) |
-| ketten.schritt.informationen | — | D5 | ErsatzKetteHost.jsx (étape 3) |
-| ketten.schritt.dokumente_pruefen | — | D5 | ErsatzKetteHost.jsx (étape 4) |
-| ketten.schritt.aufgabe | — | D5 | ErsatzKetteHost.jsx / AufgabenKetteBlock.jsx (étapes à tâche : absence 5–6, Baustellenende, neuer Auftrag, Aufnahme, Audit-Probe, Erneuerung) |
-| ketten.schritt_zurueckziehen | — | D5 | ErsatzKetteHost.jsx (« Zurückziehen »), ersatzAbgelehnt.js |
-| ketten.schritt_wiederholen | — | D5 | ErsatzKetteHost.jsx (« Wiederholen ») |
-| ketten.ersatz_abgelehnt_weiter | — | D5 | ErsatzKetteHost.jsx (ErsatzAbgelehnt) |
-| erfahrung.lehre_schreiben | — | D5 | ErfahrungAbschnitt (LN, Material, Unterkunft : « + Lehre festhalten ») |
-| erfahrung.lehre_schliessen | — | D5 | ErfahrungAbschnitt (« Schließen ») |
-| erfahrung.lehre_wiederoeffnen | — | D5 | ErfahrungAbschnitt (« Wieder öffnen ») |
-| diagnose.divergenz_aufheben | — | D5 | Diagnose (DivergenzAufheben.jsx) |
-| diagnose.meldungen_zurueckziehen | — | D5 | Diagnose › Reparatur (DiagnoseView.jsx) |
-| diagnose.backfill | — | D5 | Diagnose (DiagnoseView.jsx « Backfill ») |
-| autopilotPlanung.tausch_auto_umsetzen | — | D5 | Anträge › Tausch (useTauschAutoUmsetzen) |
-| planspiel1215.einstellen_ja | — | D5 | Planspiel › Einstellen (host/einstellen/steuerung.js, gestenBruecke.js) |
-| planspiel1215.netz_steuern | — | D5 | Planspiel › Einstellen (geste netzSteuerung) |
+| antraege.antrBefund | `src/modules/zwillingRegler/verhalten/appZwilling.js:170` | D5 |  |
+| assistent.dauerauftragSetzen | `supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:224` | D5 |  |
+| planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:49` | D5 |  |
+| autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:40` | D5 |  |
+| band.handeln | `src/modules/zwillingRegler/verhalten/useBandHandeln.js:47` | D5 |  |
+| chat.problemAlsFall | `src/modules/zwillingRegler/q2/chatProblem.js:43` | D5 |  |
+| datencenter.anfrageErledigen | `src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:58` | D5 |  |
+| diagnose.clientFehlerServer | `src/modules/diagnose/errorLog.js:221` | D5 |  |
+| diagnose.meldungenZurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 |  |
+| diagnose.vorhersageFesthalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:34` | D5 |  |
+| erfahrung.lehreSchreiben | `src/lib/erfahrung/repository.js:133` | D5 |  |
+| erfahrung.lehreSchliessen | `src/lib/erfahrung/repository.js:182` | D5 |  |
+| erfahrung.lehreWiederoeffnen | `src/lib/erfahrung/repository.js:212` | D5 |  |
+| fahrgemeinschaft.befund | `src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:49` | D5 |  |
+| fuhrpark.zuordnenPeriode | `src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32` | D5 |  |
+| geld.einspruchSetzen | `supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:438` | D5 |  |
+| geld.vormerken | `supabase/migrations/20261214160100_geld_autopilot_lot2.sql:115` | D5 |  |
+| geld.erledigt | `supabase/migrations/20261214160100_geld_autopilot_lot2.sql:172` | D5 |  |
+| ketten.vorbereiten | `src/lib/ketten/repository.js:175` | D5 | Ersatz-/Aufgabenkette (modules/ketten/components/ErsatzKetteHost.jsx « Kette öffnen » / « Ersatz wählen »), depuis Wochenplan, Akte, Verwaltung, Erneuerung |
+| ketten.freigeben | `src/lib/ketten/repository.js:566` | D5 | ErsatzKetteHost.jsx (« Ja » d'une étape) |
+| ketten.ersatzAbgelehntWeiter | `src/lib/ketten/ersatzAbgelehnt.js:96` | D5 |  |
+| ketten.plan_ersetzen | `src/lib/ketten/repository.js:342` | D5 |  |
+| ketten.bestaetigung_anfordern | `src/lib/ketten/repository.js:391` | D5 |  |
+| ketten.informationen | `src/lib/ketten/repository.js:419` | D5 |  |
+| ketten.dokumente_pruefen | `src/lib/ketten/repository.js:443` | D5 |  |
+| ketten.starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:255` | D5 | ErsatzKetteHost.jsx (« Starten ») |
+| ketten.schrittAusfuehren | `src/lib/ketten/repository.js:860` | D5 |  |
+| ketten.schrittZurueckziehen | `src/lib/ketten/repository.js:980` | D5 |  |
+| ketten.abbrechen | `src/lib/ketten/repository.js:1106` | D5 | ErsatzKetteHost.jsx (« Kette abbrechen ») |
+| ketten.schrittWiederholen | `src/modules/ketten/steuerung.js:72` | D5 |  |
+| koordination.todoSpeichern | `src/modules/zwillingRegler/verhalten/AufgabenZwilling.jsx:118` | D5 |  |
+| kraftstoff.lexofficeAbgleich | `supabase/functions/lexoffice-tankbeleg/index.ts:92` | D5 |  |
+| leitstand.vorwarnungMelden | `src/modules/zwillingRegler/leitstand/laden.js:48` | D5 |  |
+| ln.eingangErledigen | `supabase/migrations/20261203001200_ln_mail.sql:561` | D5 |  |
+| messung.stundenSetzen | `src/modules/zwillingRegler/messung/stundenAbgleich.js:43` | D5 |  |
+| notify.senden | `supabase/functions/notify/index.ts:548` | D5 |  |
+| psa.ausgabeStornieren | `supabase/migrations/20261130235200_psa_ausgabe_storno.sql:98` | D5 |  |
+| aushang.risikoZeigen | `src/modules/zwillingRegler/q2/aushangRisiko.js:58` | D5 |  |
+| bewertung.verursacherDelta | `supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:468` | D5 |  |
+| regler.szenarioSpeichern | `src/modules/zwillingRegler/etape7/stand.js:69` | D5 |  |
+| regler.szenarioAnnehmen | `src/modules/zwillingRegler/etape7/stand.js:74` | D5 |  |
+| system.wiederherstellen | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:194` | D5 |  |
+| tagesbericht.naturAlleTun | `src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125` | D5 |  |
+| tagesbericht.uebernehmen | `src/modules/zwillingRegler/verhalten/aufgabenZwilling.js:256` | D5 |  |
+| terrain.einspruch | `supabase/migrations/20261214140000_autopilot_terrain.sql:264` | D5 |  |
+| verlauf.auslagern | `supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:140` | D5 |  |
+| verwaltung.anforderungSchliessen | `src/modules/zwillingRegler/q2/anforderungErfuellt.js:40` | D5 |  |
+| verwaltung.anforderungVerlauf | `src/modules/zwillingRegler/q2/anforderungErfuellt.js:42` | D5 |  |
+| zustand.ereignisMelden | `src/modules/zwillingZustand/laden.js:56` | D5 |  |
+| zustand.ausfallMelden | `src/modules/zwillingZustand/laden.js:67` | D5 |  |
+| ln.meldeEingereicht | `src/modules/zwillingZustand/uploadsVerbunden1214.js:42` | D5 |  |
+| ln.anforderungSchliessen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:43` | D5 |  |
+| zustand.faktenMelden | `src/modules/zwillingZustand/laden.js:48` | D5 |  |
+| zwilling.machbarkeit | `src/lib/zwilling/machbarkeit.js:328` | D5 | src/lib/zwilling/anker.js:16 |
+| fahrgemeinschaft.vorschlaegeSpeichern | `src/modules/zwillingRegler/q6/fgUebernehmen.js:64` | D5 |  |
+| zwillingRegler.zeileSetzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:274` | D5 |  |
+| zwillingRegler.vertretungSetzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:380` | D5 |  |
+| q5t7.planLvMelden | `src/modules/zwillingRegler/q5t7/planLv.js:119` | D5 |  |
+| zustand.planAenderungMelden | `src/modules/zwillingZustand/planAenderung.js:28` | D5 |  |
+| n3.prognoseIstMerken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54` | D5 |  |
+| regler.schwelleUebernehmen | `src/modules/zwillingRegler/q2rest/schwellenVorschlag.js:129` | D5 |  |
+| zwillingRegler.stoerungMelden | `src/modules/zwillingRegler/conceptReste/reglerReste.js:84` | D5 |  |
+| regler.szenarioUebernehmen | `src/modules/zwillingRegler/etape7/stand.js:80` | D5 |  |
+| q6.aktionenAnwenden | `src/modules/zwillingRegler/q6/planUebernehmen.js:35` | D5 |  |
+| regler.szenarioAngewendet | `src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:104` | D5 |  |
+| zwillingRegler.katalog_zeile_setzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:274` | D5 | Zwilling › Regler › Verteilung (VerteilungRegler.jsx, « Speichern » d'une ligne) |
+| zwillingRegler.vertretung_setzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:369` | D5 | Regler › Verteilung (VerteilungRegler.jsx « Alle Vorschläge » / Vertretung), Eine Seite (EineSeite.jsx), Einstellen (q6/Einstellen.jsx), Planspiel (geste vertr… |
+| zwillingRegler.traeger_setzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:505` | D5 | Regler › Verteilung › Zuständige (VerteilungRegler.jsx zustaendigTab « Speichern » / « Wahl aufheben »), Eine Seite |
+| zwillingRegler.frist_setzen | `src/modules/zwillingRegler/etape7/stand.js:42` | D5 | Regler › Fristen (leitstand/ReglerVoll.jsx, reglerPremium/FristenPremium.jsx), Planspiel (geste fristen) |
+| zwillingRegler.regler_soll_setzen | `src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94` | D5 | Regler › Ziel (etape7/ReglerSeite.jsx, reglerPremium/ZielDetailPremium.jsx), Eine Seite (EineSeite.jsx) |
+| zwillingRegler.leitstand_soll_setzen | `src/modules/zwillingRegler/eineSeite/SollZiele.jsx:99` | D5 | Leitstand (Leitstand.jsx, LeitstandPremium ×2, ReglerF2b.jsx), Tempo (q5t7/TempoKarte.jsx), Einstellen (q6/Einstellen.jsx), Soll-Ziele (eineSeite/SollZiele.jsx… |
+| zwillingRegler.stundenkette_soll_setzen | `src/modules/zwillingRegler/stundenKetteLaden.js:35` | D5 | Regler › Kettenziele (etape7/KettenZiele.jsx, components/StundenKette.jsx) |
+| zwillingRegler.profilziel_soll_setzen | `src/modules/zwillingRegler/eineSeite/SollZiele.jsx:93` | D5 | Soll-Ziele (eineSeite/SollZiele.jsx, ligne d'un profil) |
+| zwillingRegler.autonomie_setzen | `src/modules/zwillingRegler/etape7/ReglerSeite.jsx:430` | D5 | Regler › Autonomie (etape7/ReglerSeite.jsx, reglerPremium/AutonomiePremium.jsx, boutons Stufe n) |
+| zwillingRegler.selbststaendigkeit_setzen | `src/modules/planspiel1215/gesten/selbst.js:56` | D5 | Regler › Selbstständigkeit (selbst/SelbstWahl.jsx, boutons 1–5 et par Bereich), Planspiel (geste selbst) |
+| zwillingRegler.selbst_zusatz_kippen | `src/modules/zwillingRegler/selbst/SelbstWahl.jsx:67` | D5 | Regler › Selbstständigkeit (SelbstWahl.jsx, Zusatz) |
+| zwillingRegler.stufe5_setzen | `src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:67` | D5 | Regler › Stufe 5 (stufe5/Stufe5Zeile.jsx) |
+| zwillingRegler.stufe5_rueckgaengig | `src/modules/zwillingRegler/stufe5/Stufe5Zeile.jsx:75` | D5 | Regler › Stufe 5 (Stufe5Zeile.jsx « Zurücknehmen ») |
+| zwillingRegler.szenario_ueben | `src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258` | D5 | Regler › Szenarien / Ziel / Simulator (« Als Übung speichern » : ReglerSeite, ZielDetailPremium, SzenarienPremium, ReglerF2b, Übungswelt) |
+| zwillingRegler.szenario_entwurf | `src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258` | D5 | Regler › Szenarien, Vergleich (reglerPremium/VergleichPremium.jsx), Ausfall übernehmen (q6/AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (q6/fgUebernehm… |
+| zwillingRegler.szenario_annehmen | `src/modules/zwillingRegler/etape7/ReglerSeite.jsx:261` | D5 | Regler › Ziel (ReglerSeite.jsx, ZielDetailPremium.jsx « Übernehmen »), Szenarienliste |
+| zwillingRegler.szenario_uebernehmen | `src/modules/zwillingRegler/etape7/stand.js:81` | D5 | Regler › Szenarien (SzenarienPremium.jsx), Ausfall übernehmen (AusfallUebernehmen.jsx), Fahrgemeinschaft übernehmen (FgSzenarioUebernehmen.jsx) |
+| zwillingRegler.plan_aktionen_anwenden | `src/modules/zwillingRegler/q6/planUebernehmen.js:30` | D5 | Regler › Szenarien (SzenarienPremium.jsx, après le Ja) |
+| zwillingRegler.szenario_angewendet | `src/modules/zwillingRegler/etape7/stand.js:85` | D5 | Regler › Szenarien, Fahrgemeinschaft übernehmen |
+| zwillingRegler.szenario_verwerfen | `src/modules/zwillingRegler/etape7/ReglerSeite.jsx:399` | D5 | Regler › Szenarien (ReglerSeite.jsx, SzenarienPremium.jsx « Verwerfen ») ; Ausfall/Fahrgemeinschaft (abandon) |
+| zwillingRegler.fg_vorschlaege_speichern | `src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:35` | D5 | Fahrgemeinschaft übernehmen (q6/FgSzenarioUebernehmen.jsx : Fragen, puis Ja) |
+| zwillingRegler.vorwarnung_melden | `src/modules/zwillingRegler/leitstand/laden.js:48` | D5 | Leitstand (ouverture : leitstandLesen) |
+| zwillingRegler.kette_woche_schreiben | `src/modules/zwillingRegler/leitstand/laden.js:50` | D5 | Leitstand (ouverture : vorwocheSichern, le premier compte qui ouvre) |
+| zwillingRegler.prognose_schreiben | `src/modules/zwillingRegler/leitstand/laden.js:60` | D5 | Leitstand (ouverture : prognoseSichern) |
+| zwillingRegler.autonomie_melden | `src/modules/zwillingRegler/leitstand/Leitstand.jsx:178` | D5 | Leitstand / Profilziele (Leitstand.jsx, ProfilZieleVoll.jsx, LeitstandPremium ×2 : première action de la liste exécutée) |
+| zwillingRegler.messung_geste_setzen | `src/modules/zwillingRegler/messung/MessungGesten.jsx:35` | D5 | Messung (messung/MessungGesten.jsx) |
+| zwillingRegler.messung_stunden_setzen | `src/modules/zwillingRegler/messung/laden.js:33` | D5 | Bande du Zwilling (conceptReste/bandReste.js → useStundenAbgleich) |
+| zwillingRegler.prognose_ist_merken | `src/modules/zwillingRegler/q2rest/prognoseIstLaden.js:54` | D5 | Vorausblick (q2rest/prognoseIstLaden.js, une fois par jour) |
+| zwillingRegler.plan_lv_melden | `src/modules/zwillingRegler/q5t7/planLv.js:112` | D5 | Wochenplan (PlanSendenKnopf → planGesendetMelden) |
+| zwillingRegler.notation_fakt_vorschlagen | `src/modules/zwillingRegler/q2/NotationFakten.jsx:43` | D5 | Notation › Fakten (q2/NotationFakten.jsx « Vorschlagen ») |
+| zwillingRegler.datencenter_anfrage_schliessen | `src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:58` | D5 | Zwilling · Datencenter (verhalten/AlarmZwilling.jsx) |
+| zwillingRegler.anforderung_erfuellt | `src/modules/zwillingRegler/q2/anforderungErfuellt.js:40` | D5 | Verwaltung (verwaltung/repository.js, après l'enregistrement d'un document) |
+| zwillingRegler.vorhersage_festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:34` | D5 | Zwilling · Diagnose (verhalten/DiagnoseZwilling.jsx « Vorhersage festhalten ») |
+| zwillingRegler.entscheidung_zuruecknehmen | `src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:45` | D5 | Zwilling · Gedächtnis › Rückweg (verhalten/GedaechtnisZwilling.jsx) |
+| zwillingRegler.papierkorb_wiederherstellen | `src/modules/zwillingRegler/verhalten/GedaechtnisZwilling.jsx:39` | D5 | Zwilling · Gedächtnis › Rückweg (verhalten/GedaechtnisZwilling.jsx) |
+| zwillingRegler.natur_alle_bestaetigen | `src/modules/zwillingRegler/ablaeufeNeu/schalter.js:125` | D5 | Netz-Cockpit (tagesbericht/NetzCockpit.jsx « Alle bestätigen ») |
+| zwillingRegler.band_unterschrift_anfordern | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:61` | D5 | LN-Postfach, bande du Zwilling (etape5/ZwillingModulBand.jsx → useBandHandeln) |
+| zwillingRegler.band_ln_anfordern | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:109` | D5 | LN-Management › Zeitraum, bande du Zwilling |
+| zwillingZustand.fakten_lesen_klingel | `src/modules/zwillingZustand/laden.js:25` | D5 | toute vue avec la coque du Zwilling (useZwillingZustand) |
+| zwillingZustand.assistent_melden | `src/modules/zwillingZustand/laden.js:48` | D5 | écrans des assistants (LnPostfach, LnPruefPanel, MaterialWaechter, LvWaechter, VerwaltungBereich… via useAssistentMelden) |
+| zwillingZustand.kompass_melden | `src/modules/zwillingZustand/zustand.js:156` | D5 | toute vue (lib/entscheidungen.js → zustandBeobachten) |
+| zwillingZustand.ereignis_melden | `src/modules/zwillingZustand/laden.js:56` | D5 | Plan senden (planAenderung.js), Projekte anlegen (n3Emittenten1213.js), assistants (ereignisEinmal) |
+| zwillingZustand.ausfall_melden | `src/modules/zwillingZustand/laden.js:67` | D5 | Bestätigung (rueckRepository.abwesenheitAbgleichen → pont ausfall.js) |
+| zwillingZustand.ln_plan_verbinden | `src/modules/zwillingZustand/uploadsVerbunden1214.js:39` | D5 | App Mitarbeiter › Plan (ma/MaPlan.jsx, dépôt d'un LN) |
+| zwillingZustand.abweichung_foto_ablegen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:67` | D5 | App Mitarbeiter › Abweichung melden (audit/MaAbweichungMelden.jsx) |
+| ketten.schritt_ausfuehren | `src/lib/ketten/eineHand.js:104` | D5 | ErsatzKetteHost.jsx (« Ausführen ») |
+| ketten.schritt.plan_ersetzen | `src/lib/ketten/repository.js:351` | D5 | ErsatzKetteHost.jsx (étape 1 de l'absence) |
+| ketten.schritt.bestaetigung_anfordern | `src/lib/ketten/repository.js:399` | D5 | ErsatzKetteHost.jsx (étape 2) |
+| ketten.schritt.informationen | `src/lib/ketten/repository.js:438` | D5 | ErsatzKetteHost.jsx (étape 3) |
+| ketten.schritt.dokumente_pruefen | `src/lib/ketten/repository.js:465` | D5 | ErsatzKetteHost.jsx (étape 4) |
+| ketten.schritt.aufgabe | `src/lib/ketten/repository.js:511` | D5 | ErsatzKetteHost.jsx / AufgabenKetteBlock.jsx (étapes à tâche : absence 5–6, Baustellenende, neuer Auftrag, Aufnahme, Audit-Probe, Erneuerung) |
+| ketten.schritt_zurueckziehen | `src/lib/ketten/ersatzAbgelehnt.js:115` | D5 | ErsatzKetteHost.jsx (« Zurückziehen »), ersatzAbgelehnt.js |
+| ketten.schritt_wiederholen | `src/modules/ketten/steuerung.js:66` | D5 | ErsatzKetteHost.jsx (« Wiederholen ») |
+| ketten.ersatz_abgelehnt_weiter | `src/lib/ketten/ersatzAbgelehnt.js:96` | D5 | ErsatzKetteHost.jsx (ErsatzAbgelehnt) |
+| erfahrung.lehre_schreiben | `src/lib/erfahrung/repository.js:61` | D5 | ErfahrungAbschnitt (LN, Material, Unterkunft : « + Lehre festhalten ») |
+| erfahrung.lehre_schliessen | `src/lib/erfahrung/repository.js:92` | D5 | ErfahrungAbschnitt (« Schließen ») |
+| erfahrung.lehre_wiederoeffnen | `src/lib/erfahrung/repository.js:92` | D5 | ErfahrungAbschnitt (« Wieder öffnen ») |
+| diagnose.divergenz_aufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 | Diagnose (DivergenzAufheben.jsx) |
+| diagnose.meldungen_zurueckziehen | `src/modules/diagnose/components/DiagnoseView.jsx:198` | D5 | Diagnose › Reparatur (DiagnoseView.jsx) |
+| diagnose.backfill | `src/modules/diagnose/components/DiagnoseView.jsx:609` | D5 | Diagnose (DiagnoseView.jsx « Backfill ») |
+| autopilotPlanung.tausch_auto_umsetzen | `src/modules/autopilotPlanung/tauschAuto.js:39` | D5 | Anträge › Tausch (useTauschAutoUmsetzen) |
+| planspiel1215.einstellen_ja | `src/modules/planspiel1215/host/einstellen/steuerung.js:198` | D5 | Planspiel › Einstellen (host/einstellen/steuerung.js, gestenBruecke.js) |
+| planspiel1215.netz_steuern | `src/modules/planspiel1215/gesten/netzSteuerung.js:67` | D5 | Planspiel › Einstellen (geste netzSteuerung) |
 | server.edge.admin-accounts | — | D5 | Stammdaten › Konto, Diagnose (liste) |
 | server.edge.backfill | — | D5 | Diagnose (DiagnoseView.jsx) |
 | server.edge.konfig | — | D5 | data/backendFlag.js (réglages) |
 | server.edge.lexoffice-tankbeleg | — | D5 | kraftstoff/lexofficeStatus.js + migration 20261201005100 (net.http_post) |
 | server.edge.ln-mail | — | D5 | projekte/lnVersand/lnVersandDaten.js + cron ln-mail |
 | server.edge.notify | — | D5 | notifications/repository.js, notifyForm.js |
-| ketten.aufgabe | — | D5 |  |
-| ketten.eineHandMessen | — | D5 |  |
-| glocke.geschwisterQuittieren | — | D5 |  |
-| diagnose.divergenzAufheben | — | D5 |  |
-| diagnose.lesequelleSetzen | — | D5 |  |
-| diagnose.rollenV2Setzen | — | D5 |  |
-| diagnose.warteschlangeRejeu | — | D5 |  |
-| diagnose.dashboardsZuruecksetzen | — | D5 |  |
-| diagnose.protokolleLeeren | — | D5 |  |
-| diagnose.baustellenWaisenBereinigen | — | D5 |  |
-| diagnose.globaleDemo | — | D5 |  |
-| diagnose.werksReset | — | D5 |  |
-| diagnose.backupWiederherstellen | — | D5 |  |
-| diagnose.kontoOhneAkteMelden | — | D5 |  |
-| diagnose.wiederherstellen | — | D5 |  |
-| planspiel.fristen | — | D5 |  |
-| planspiel.selbst | — | D5 |  |
-| planspiel.soll | — | D5 |  |
-| planspiel.vertretung | — | D5 |  |
-| planspiel.netz | — | D5 |  |
-| planspiel.einstellen.ja | — | D5 |  |
-| planspiel.stadt.ja | — | D5 |  |
-| zwillingRegler.sollSetzen | — | D5 |  |
-| zwillingRegler.traegerSetzen | — | D5 |  |
-| zwillingRegler.reglerSollSetzen | — | D5 |  |
-| zwillingRegler.profilzielSollSetzen | — | D5 |  |
-| zwillingRegler.bedingungSollSetzen | — | D5 |  |
-| regler.fristSetzen | — | D5 |  |
-| regler.sollSetzen | — | D5 |  |
-| regler.autonomieSetzen | — | D5 |  |
-| regler.szenarioVerwerfen | — | D5 |  |
-| kette.sollSetzen | — | D5 |  |
-| kettePremium.sollSetzen | — | D5 |  |
-| leitstand.sollSetzen | — | D5 |  |
-| leitstand.autonomieMelden | — | D5 |  |
-| leitstand.historieSchreiben | — | D5 |  |
-| leitstand.prognoseSchreiben | — | D5 |  |
-| band.simAbsicht | — | D5 |  |
-| leitstand.sollSetzenD1 | — | D5 |  |
-| messung.gesteSetzen | — | D5 |  |
-| verwaltung.anforderungErfuellen | — | D5 |  |
-| leitstand.schleifeSchreiben | — | D5 |  |
-| kette.schrittMelden | — | D5 |  |
-| kette.auftragQuittieren | — | D5 |  |
-| planung.einplanen | — | D5 |  |
-| tagesbericht.zielInGeplant | — | D5 |  |
-| dispoteam.nachrichtZurAufgabe | — | D5 |  |
-| regler.vertretungSetzen | — | D5 |  |
-| ln.unterschriftZurueck | — | D5 |  |
-| ln.lnAnfordernZurueck | — | D5 |  |
-| regler.selbststaendigkeitSetzen | — | D5 |  |
-| regler.stufe5Setzen | — | D5 |  |
-| regler.stufe5Rueckgaengig | — | D5 |  |
-| regler.traegerSetzen | — | D5 |  |
-| regler.fristUebernehmen | — | D5 |  |
-| glocke.katalogUmleiten | — | D5 |  |
-| zustand.kompassMelden | — | D5 |  |
-| ln.planUploadVerbinden | — | D5 |  |
-| nk.fotoAblegen | — | D5 |  |
-| konten.verwalten | — | D5 |  |
-| backfill.phasen | — | D5 |  |
-| konfig.setzen | — | D5 |  |
-| ln.testmailErgebnis | — | D5 |  |
-| notify.zurueckziehen | — | D5 |  |
-| push.geplantUpsert | — | D5 |  |
-| ln.einstellungenAendern | — | D5 |  |
-| system.wiederherstellung | — | D5 |  |
+| ketten.aufgabe | `src/lib/ketten/repository.js:504` | D5 |  |
+| ketten.eineHandMessen | `src/lib/ketten/eineHand.js:104` | D5 |  |
+| glocke.geschwisterQuittieren | `src/lib/zwilling/signalEinmal.js:316` | D5 |  |
+| diagnose.divergenzAufheben | `src/modules/diagnose/divergenzAufheben.js:33` | D5 |  |
+| diagnose.lesequelleSetzen | `src/modules/diagnose/components/DiagnoseView.jsx:688` | D5 |  |
+| diagnose.rollenV2Setzen | `src/modules/diagnose/components/DiagnoseView.jsx:660` | D5 |  |
+| diagnose.warteschlangeRejeu | `src/modules/diagnose/components/WarteschlangeTafel.jsx:42` | D5 |  |
+| diagnose.dashboardsZuruecksetzen | `src/modules/diagnose/components/DiagnoseView.jsx:825` | D5 |  |
+| diagnose.protokolleLeeren | `src/modules/diagnose/components/DiagnoseView.jsx:944` | D5 |  |
+| diagnose.baustellenWaisenBereinigen | `src/modules/diagnose/components/DiagnoseView.jsx:988` | D5 |  |
+| diagnose.globaleDemo | `src/modules/diagnose/components/DiagnoseView.jsx:1031` | D5 |  |
+| diagnose.werksReset | `src/modules/diagnose/components/DiagnoseView.jsx:1091` | D5 |  |
+| diagnose.backupWiederherstellen | `src/modules/diagnose/components/DiagnoseView.jsx:780` | D5 |  |
+| diagnose.kontoOhneAkteMelden | `src/modules/diagnose/kontoOhneAkte.js:62` | D5 |  |
+| diagnose.wiederherstellen | `src/modules/diagnose/wiederherstellungRueckfrage.js:25` | D5 |  |
+| planspiel.fristen | `src/modules/planspiel1215/gesten/fristen.js:74` | D5 |  |
+| planspiel.selbst | `src/modules/planspiel1215/gesten/selbst.js:56` | D5 |  |
+| planspiel.soll | `src/modules/planspiel1215/gesten/soll.js:82` | D5 |  |
+| planspiel.vertretung | `src/modules/planspiel1215/gesten/vertretung.js:58` | D5 |  |
+| planspiel.netz | `src/modules/planspiel1215/gesten/netzSteuerung.js:72` | D5 |  |
+| planspiel.einstellen.ja | `src/modules/planspiel1215/host/einstellen/steuerung.js:198` | D5 |  |
+| planspiel.stadt.ja | `src/modules/planspiel1215/host/gestenBruecke.js:62` | D5 |  |
+| zwillingRegler.sollSetzen | `src/modules/zwillingRegler/components/StundenKette.jsx:135` | D5 |  |
+| zwillingRegler.traegerSetzen | `src/modules/zwillingRegler/components/VerteilungRegler.jsx:505` | D5 |  |
+| zwillingRegler.reglerSollSetzen | `src/modules/zwillingRegler/eineSeite/EineSeite.jsx:94` | D5 |  |
+| zwillingRegler.profilzielSollSetzen | `src/modules/zwillingRegler/eineSeite/sollZiele.js:26` | D5 |  |
+| zwillingRegler.bedingungSollSetzen | `src/modules/zwillingRegler/eineSeite/sollZiele.js:28` | D5 |  |
+| regler.fristSetzen | `src/modules/zwillingRegler/etape7/stand.js:53` | D5 |  |
+| regler.sollSetzen | `src/modules/zwillingRegler/etape7/stand.js:58` | D5 |  |
+| regler.autonomieSetzen | `src/modules/zwillingRegler/etape7/stand.js:63` | D5 |  |
+| regler.szenarioVerwerfen | `src/modules/zwillingRegler/etape7/stand.js:86` | D5 |  |
+| kette.sollSetzen | `src/modules/zwillingRegler/etape7/KettenZiele.jsx:57` | D5 |  |
+| kettePremium.sollSetzen | `src/modules/zwillingRegler/kettePremium/KettePremium.jsx:284` | D5 |  |
+| leitstand.sollSetzen | `src/modules/zwillingRegler/leitstand/laden.js:51` | D5 |  |
+| leitstand.autonomieMelden | `src/modules/zwillingRegler/leitstand/laden.js:56` | D5 |  |
+| leitstand.historieSchreiben | `src/modules/zwillingRegler/leitstand/laden.js:50` | D5 |  |
+| leitstand.prognoseSchreiben | `src/modules/zwillingRegler/leitstand/laden.js:60` | D5 |  |
+| band.simAbsicht | `src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:161` | D5 |  |
+| leitstand.sollSetzenD1 | `src/modules/zwillingRegler/premium/LeitstandPremium.jsx:55` | D5 |  |
+| messung.gesteSetzen | `src/modules/zwillingRegler/messung/MessungGesten.jsx:35` | D5 |  |
+| verwaltung.anforderungErfuellen | `src/modules/zwillingRegler/q2/anforderungErfuellt.js:40` | D5 |  |
+| leitstand.schleifeSchreiben | `src/modules/zwillingRegler/q1Konzept/regelschleife.js:95` | D5 |  |
+| kette.schrittMelden | `src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:75` | D5 |  |
+| kette.auftragQuittieren | `src/modules/zwillingRegler/premium/MeinZwillingD1.jsx:107` | D5 |  |
+| planung.einplanen | `src/modules/zwillingRegler/premium/WirkungPremium.jsx:37` | D5 |  |
+| tagesbericht.zielInGeplant | `src/modules/zwillingRegler/q2/ZieleDesTages.jsx:34` | D5 |  |
+| dispoteam.nachrichtZurAufgabe | `src/modules/zwillingRegler/q2/nachrichtAufgabe.js:34` | D5 |  |
+| regler.vertretungSetzen | `src/modules/zwillingRegler/q6/Einstellen.jsx:55` | D5 |  |
+| ln.unterschriftZurueck | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:71` | D5 |  |
+| ln.lnAnfordernZurueck | `src/modules/zwillingRegler/verhalten/bandHandlungLn.js:119` | D5 |  |
+| regler.selbststaendigkeitSetzen | `src/modules/zwillingRegler/selbst/SelbstWahl.jsx:108` | D5 |  |
+| regler.stufe5Setzen | `src/modules/zwillingRegler/stufe5/stand.js:52` | D5 |  |
+| regler.stufe5Rueckgaengig | `src/modules/zwillingRegler/stufe5/stand.js:57` | D5 |  |
+| regler.traegerSetzen | `src/modules/zwillingRegler/traeger.js:32` | D5 |  |
+| regler.fristUebernehmen | `src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:67` | D5 |  |
+| glocke.katalogUmleiten | `src/modules/zwillingRegler/ueberall.js:169` | D5 |  |
+| zustand.kompassMelden | `src/modules/zwillingZustand/zustand.js:156` | D5 |  |
+| ln.planUploadVerbinden | `src/modules/zwillingZustand/uploadsVerbunden1214.js:42` | D5 |  |
+| nk.fotoAblegen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:64` | D5 |  |
+| konten.verwalten | `supabase/functions/admin-accounts/index.ts:790` | D5 |  |
+| backfill.phasen | `supabase/functions/backfill/index.ts:558` | D5 |  |
+| konfig.setzen | `supabase/functions/konfig/index.ts:257` | D5 |  |
+| ln.testmailErgebnis | `supabase/functions/ln-mail/index.ts:435` | D5 |  |
+| notify.zurueckziehen | `supabase/functions/notify/index.ts:355` | D5 |  |
+| push.geplantUpsert | `supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:112` | D5 |  |
+| ln.einstellungenAendern | `supabase/migrations/20261203001200_ln_mail.sql:256` | D5 |  |
+| system.wiederherstellung | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:252` | D5 |  |
 
 ### Gestes du système
 
@@ -1735,175 +1737,175 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | fahrgemeinschaft.aktualitaetPruefen | `src/modules/fahrgemeinschaft/repository.js:1435` | D3 | system |
 | fahrgemeinschaft.kraftstoffKonfliktMelden | `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:17` | D3 | system |
 | fahrgemeinschaft.demoSaeen | `src/modules/fahrgemeinschaft/repository.js:529` | D3 | system |
-| abwesenheit.auFehltGlocke | — | D5 | system |
-| assistent.vorbereiten | — | D5 | system |
-| aufbewahrung.purgen | — | D5 | system |
-| papierkorb.fristLeeren | — | D5 | system |
-| system.aufbewahrungPurgen | — | D5 | system |
-| tagesbericht.anhangLoeschen | — | D5 | system |
-| bestaetigung.maErinnern | — | D5 | system |
-| bestaetigung.einsatzplanungErinnern | — | D5 | system |
-| push.zustellen | — | D5 | system |
-| dokumente.ablaufWarnen | — | D5 | system |
-| dokumente.planbarSetzen | — | D5 | system |
-| erinnerungen.eskalieren | — | D5 | system |
-| mitarbeiter.planbarSperren | — | D5 | system |
-| fuhrpark.adacGlocke | — | D5 | system |
-| fuhrpark.netzFakten | — | D5 | system |
-| fuhrpark.fuehrerscheinGlocke | — | D5 | system |
-| fuhrpark.fs60Glocke | — | D5 | system |
-| fuhrpark.fsFristGlocke | — | D5 | system |
-| fuhrpark.panneErinnerung | — | D5 | system |
-| fuhrpark.tuevGlocke | — | D5 | system |
-| fuhrpark.bedarfAufraeumen | — | D5 | system |
-| fuhrpark.tuev60Glocke | — | D5 | system |
-| fuhrpark.tuevSortie | — | D5 | system |
-| fuhrpark.versicherungGlocke | — | D5 | system |
-| geld.abgleichAufrufen | — | D5 | system |
-| geld.lexofficeBereitGlocke | — | D5 | system |
-| hygiene.inventarisieren | — | D5 | system |
-| komm.uebergabeGlocke | — | D5 | system |
-| komm.vertretungGlocke | — | D5 | system |
-| komm.weitergabeErinnern | — | D5 | system |
-| komm.weitergabeEntscheiden | — | D5 | system |
-| komm.weitergabeGlockeErloeschen | — | D5 | system |
-| kraftstoff.schaetzGlocke | — | D5 | system |
-| kraftstoff.schaetzGlockeFuehren | — | D5 | system |
-| kraftstoff.lexofficeVoucherSenden | — | D5 | system |
-| kraftstoff.lexofficeTicken | — | D5 | system |
-| kv.spiegelFehlerMelden | — | D5 | system |
-| leitstand.nachmessen | — | D5 | system |
-| ln.klaerungErinnern | — | D5 | system |
-| ln.kwFehltBuero | — | D5 | system |
-| ln.kwFehltAlle | — | D5 | system |
-| ln.mailVersenden | — | D5 | system |
-| ln.versandNachholenGlocke | — | D5 | system |
-| ln.unterschriftErinnern | — | D5 | system |
-| ln.eingangAblegen | — | D5 | system |
-| ln.mailTicken | — | D5 | system |
-| ln.versandBeginnen | — | D5 | system |
-| ln.freigabePruefen | — | D5 | system |
-| ln.mailGlocke | — | D5 | system |
-| ln.ruecklaufGlocke | — | D5 | system |
-| ln.ruecklaufBestaetigtFakt | — | D5 | system |
-| material.bestandGlocke | — | D5 | system |
-| material.mieteEndeGlocke | — | D5 | system |
-| material.mieteGlocke | — | D5 | system |
-| material.rueckgabeGlocke | — | D5 | system |
-| mitarbeiter.fristenTakt | — | D5 | system |
-| netz.starten | — | D5 | system |
-| netz.schliessen | — | D5 | system |
-| netz.weitergeben | — | D5 | system |
-| netz.erinnern | — | D5 | system |
-| notation.stellungnahmeMaErinnern | — | D5 | system |
-| notation.stellungnahmeDispoMelden | — | D5 | system |
-| notify.taeglichErinnern | — | D5 | system |
-| push.dispatch | — | D5 | system |
-| plan.ohneErsatzMelden | — | D5 | system |
-| plan.ohneErsatzEskalieren | — | D5 | system |
-| plan.planungsfallGlocke | — | D5 | system |
-| plan.planungsfallErinnern | — | D5 | system |
-| plan.zuweisungMelden | — | D5 | system |
-| plan.antwortMelden | — | D5 | system |
-| erinnerung.eskalieren | — | D5 | system |
-| psa.unterschriftErinnern | — | D5 | system |
-| push.aboFehltGlocke | — | D5 | system |
-| system.waisenBerechnen | — | D5 | system |
-| app_state.waisenBerechnen | — | D5 | system |
-| system.sicherungSchreiben | — | D5 | system |
-| system.sicherungRotieren | — | D5 | system |
-| tagesbericht.erinnern | — | D5 | system |
-| terrain.anforderungAbsenderGlocke | — | D5 | system |
-| terrain.anforderungMaErinnern | — | D5 | system |
-| team.anforderungErinnern | — | D5 | system |
-| terrain.anforderungSchliessenAnkuendigen | — | D5 | system |
-| terrain.anforderungZurueckziehen | — | D5 | system |
-| unterkunft.fristenGlocke | — | D5 | system |
-| unterkunft.fristGlocke | — | D5 | system |
-| verlauf.archivieren | — | D5 | system |
-| verwaltung.bgFristGlocke | — | D5 | system |
-| zugaenge.profilDeaktivieren | — | D5 | system |
-| netz.vorschlag | — | D5 | system |
-| zwilling.ketteWocheGlocke | — | D5 | system |
-| netz.vorschlagZeileSchreiben | — | D5 | system |
-| netz.vorschlaegeSchreiben | — | D5 | system |
-| zwillingRegler.verteilungNeuLesen | — | D5 | system |
-| server.cron.au-fehlt-server | — | D5 | system |
-| server.cron.aufbewahrung-inventar | — | D5 | system |
-| server.cron.bestaetigung-ep-erinnern | — | D5 | system |
-| server.cron.dokumente-ablauf | — | D5 | system |
-| server.cron.dokumente-blob-nachzug | — | D5 | system |
-| server.cron.erinnerungen-verarbeiten | — | D5 | system |
-| server.cron.event-log-partitionen | — | D5 | system |
-| server.cron.fuhrpark-adac | — | D5 | system |
-| server.cron.fuhrpark-fristen | — | D5 | system |
-| server.cron.fuhrpark-fs-60 | — | D5 | system |
-| server.cron.fuhrpark-glocken | — | D5 | system |
-| server.cron.fuhrpark-tuev-60 | — | D5 | system |
-| server.cron.g6-event-log-pflege | — | D5 | system |
-| server.cron.geld-lexoffice-auto-abgleich | — | D5 | system |
-| server.cron.geld-lexoffice-auto-freigabe | — | D5 | system |
-| server.cron.komm-autopilot-1214 | — | D5 | system |
-| server.cron.kraftstoff-lexoffice | — | D5 | system |
-| server.cron.kv-spiegel-fehler-alarm | — | D5 | system |
-| server.cron.l1-abgelehnt-ohne-ersatz | — | D5 | system |
-| server.cron.l2-fristen-glocken | — | D5 | system |
-| server.cron.l3-klaerung-fristen | — | D5 | system |
-| server.cron.ln-mail | — | D5 | system |
-| server.cron.ln-offenbach-ln-fehlt | — | D5 | system |
-| server.cron.ma-fristen-glocken | — | D5 | system |
-| server.cron.material-bestand | — | D5 | system |
-| server.cron.material-miete-ende | — | D5 | system |
-| server.cron.n3-bg-frist | — | D5 | system |
-| server.cron.n3-fz-tuev-sortie | — | D5 | system |
-| server.cron.n3-ln-kw-fehlt-alle | — | D5 | system |
-| server.cron.n3-lv-verbrauch | — | D5 | system |
-| server.cron.netz-perf-weiter | — | D5 | system |
-| server.cron.notify-auto-taeglich | — | D5 | system |
-| server.cron.papierkorb-frist | — | D5 | system |
-| server.cron.planungsfall-offen-erinnern | — | D5 | system |
-| server.cron.psa-ausgabe-erinnern | — | D5 | system |
-| server.cron.push-abo-erinnerung | — | D5 | system |
-| server.cron.push-uhr | — | D5 | system |
-| server.cron.push-uhr-kehraus | — | D5 | system |
-| server.cron.s2-aufbewahrung | — | D5 | system |
-| server.cron.s2-profil-austritt | — | D5 | system |
-| server.cron.sicherung-taeglich | — | D5 | system |
-| server.cron.smart-dauerauftraege | — | D5 | system |
-| server.cron.tagesbericht-auto-erinnerung-morgen | — | D5 | system |
-| server.cron.tagesbericht-auto-erinnerung-nachmittag | — | D5 | system |
-| server.cron.team-anforderung-auto-erinnern | — | D5 | system |
-| server.cron.unterkunft-fristen-glocken | — | D5 | system |
-| server.cron.verlauf-archiv-tage | — | D5 | system |
-| server.cron.waechter-uhr | — | D5 | system |
-| server.cron.waisen-berechnen-stuendlich | — | D5 | system |
-| server.cron.zwilling-kette-woche-mahnen | — | D5 | system |
+| abwesenheit.auFehltGlocke | `supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:138` | D5 | system |
+| assistent.vorbereiten | `supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:261` | D5 | system |
+| aufbewahrung.purgen | `supabase/migrations/20261113433130_t38r16_s2_purge_siegel.sql:157` | D5 | system |
+| papierkorb.fristLeeren | `supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:130` | D5 | system |
+| system.aufbewahrungPurgen | `supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:109` | D5 | system |
+| tagesbericht.anhangLoeschen | `supabase/functions/tagesbericht-anhang-loeschen/index.ts:74` | D5 | system |
+| bestaetigung.maErinnern | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:192` | D5 | system |
+| bestaetigung.einsatzplanungErinnern | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:303` | D5 | system |
+| push.zustellen | `supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:315` | D5 | system |
+| dokumente.ablaufWarnen | `supabase/migrations/20261130030000_perf_timeouts.sql:98` | D5 | system |
+| dokumente.planbarSetzen | `supabase/migrations/20261130030000_perf_timeouts.sql:123` | D5 | system |
+| erinnerungen.eskalieren | `supabase/migrations/20261130194100_material_rueckgabe_server.sql:571` | D5 | system |
+| mitarbeiter.planbarSperren | `supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:236` | D5 | system |
+| fuhrpark.adacGlocke | `supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:78` | D5 | system |
+| fuhrpark.netzFakten | `supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:192` | D5 | system |
+| fuhrpark.fuehrerscheinGlocke | `supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:156` | D5 | system |
+| fuhrpark.fs60Glocke | `supabase/migrations/20261205100920_fuhrpark_glocke_lot2_d10.sql:82` | D5 | system |
+| fuhrpark.fsFristGlocke | `supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:89` | D5 | system |
+| fuhrpark.panneErinnerung | `supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:122` | D5 | system |
+| fuhrpark.tuevGlocke | `supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:246` | D5 | system |
+| fuhrpark.bedarfAufraeumen | `supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:259` | D5 | system |
+| fuhrpark.tuev60Glocke | `supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:68` | D5 | system |
+| fuhrpark.tuevSortie | `supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:48` | D5 | system |
+| fuhrpark.versicherungGlocke | `supabase/migrations/20261205100930_fuhrpark_fristen_lot3_d10.sql:107` | D5 | system |
+| geld.abgleichAufrufen | `supabase/migrations/20261214160100_geld_autopilot_lot2.sql:229` | D5 | system |
+| geld.lexofficeBereitGlocke | `supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql:54` | D5 | system |
+| hygiene.inventarisieren | `supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:99` | D5 | system |
+| komm.uebergabeGlocke | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:378` | D5 | system |
+| komm.vertretungGlocke | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:146` | D5 | system |
+| komm.weitergabeErinnern | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:253` | D5 | system |
+| komm.weitergabeEntscheiden | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:278` | D5 | system |
+| komm.weitergabeGlockeErloeschen | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:171` | D5 | system |
+| kraftstoff.schaetzGlocke | `supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:231` | D5 | system |
+| kraftstoff.schaetzGlockeFuehren | `supabase/functions/ks-schaetz-waechter/index.ts:49` | D5 | system |
+| kraftstoff.lexofficeVoucherSenden | `supabase/functions/lexoffice-tankbeleg/index.ts:249` | D5 | system |
+| kraftstoff.lexofficeTicken | `supabase/migrations/20261206100700_kraftstoff_lexoffice_tick_trocken.sql:73` | D5 | system |
+| kv.spiegelFehlerMelden | `supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:154` | D5 | system |
+| leitstand.nachmessen | `src/modules/zwillingRegler/q1Konzept/regelschleife.js:63` | D5 | system |
+| ln.klaerungErinnern | `supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:181` | D5 | system |
+| ln.kwFehltBuero | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:250` | D5 | system |
+| ln.kwFehltAlle | `supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:98` | D5 | system |
+| ln.mailVersenden | `supabase/functions/ln-mail/index.ts:153` | D5 | system |
+| ln.versandNachholenGlocke | `supabase/functions/ln-mail/index.ts:261` | D5 | system |
+| ln.unterschriftErinnern | `supabase/functions/ln-mail/index.ts:302` | D5 | system |
+| ln.eingangAblegen | `supabase/functions/ln-mail/index.ts:350` | D5 | system |
+| ln.mailTicken | `supabase/migrations/20261203001200_ln_mail.sql:593` | D5 | system |
+| ln.versandBeginnen | `supabase/migrations/20261203001200_ln_mail.sql:360` | D5 | system |
+| ln.freigabePruefen | `supabase/migrations/20261203001200_ln_mail.sql:447` | D5 | system |
+| ln.mailGlocke | `supabase/migrations/20261203001200_ln_mail.sql:709` | D5 | system |
+| ln.ruecklaufGlocke | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:120` | D5 | system |
+| ln.ruecklaufBestaetigtFakt | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:133` | D5 | system |
+| material.bestandGlocke | `supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:99` | D5 | system |
+| material.mieteEndeGlocke | `supabase/migrations/20261205100100_fuhrpark_adac_miete_sortie.sql:179` | D5 | system |
+| material.mieteGlocke | `supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:332` | D5 | system |
+| material.rueckgabeGlocke | `supabase/migrations/20261130194100_material_rueckgabe_server.sql:468` | D5 | system |
+| mitarbeiter.fristenTakt | `supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:26` | D5 | system |
+| netz.starten | `supabase/migrations/20261202000400_netz_perf_lauf.sql:654` | D5 | system |
+| netz.schliessen | `supabase/migrations/20261202000400_netz_perf_lauf.sql:587` | D5 | system |
+| netz.weitergeben | `supabase/migrations/20261202000400_netz_perf_lauf.sql:256` | D5 | system |
+| netz.erinnern | `supabase/migrations/20261202000400_netz_perf_lauf.sql:732` | D5 | system |
+| notation.stellungnahmeMaErinnern | `supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:231` | D5 | system |
+| notation.stellungnahmeDispoMelden | `supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:238` | D5 | system |
+| notify.taeglichErinnern | `supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:153` | D5 | system |
+| push.dispatch | `supabase/functions/push-dispatch/index.ts:432` | D5 | system |
+| plan.ohneErsatzMelden | `supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:151` | D5 | system |
+| plan.ohneErsatzEskalieren | `supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:163` | D5 | system |
+| plan.planungsfallGlocke | `supabase/migrations/20261214130000_autopilot_planung.sql:172` | D5 | system |
+| plan.planungsfallErinnern | `supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:116` | D5 | system |
+| plan.zuweisungMelden | `supabase/migrations/20260717100002_p2_notification_triggers.sql:118` | D5 | system |
+| plan.antwortMelden | `supabase/migrations/20260717100002_p2_notification_triggers.sql:155` | D5 | system |
+| erinnerung.eskalieren | `supabase/migrations/20260717100002_p2_notification_triggers.sql:292` | D5 | system |
+| psa.unterschriftErinnern | `supabase/migrations/20261130235200_psa_ausgabe_storno.sql:182` | D5 | system |
+| push.aboFehltGlocke | `supabase/migrations/20261106150351_rappels_push_aktivitaet.sql:150` | D5 | system |
+| system.waisenBerechnen | `supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:71` | D5 | system |
+| app_state.waisenBerechnen | `supabase/migrations/20261130030000_perf_timeouts.sql:295` | D5 | system |
+| system.sicherungSchreiben | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:55` | D5 | system |
+| system.sicherungRotieren | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:121` | D5 | system |
+| tagesbericht.erinnern | `supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:191` | D5 | system |
+| terrain.anforderungAbsenderGlocke | `supabase/migrations/20261214140000_autopilot_terrain.sql:191` | D5 | system |
+| terrain.anforderungMaErinnern | `supabase/migrations/20261214140000_autopilot_terrain.sql:354` | D5 | system |
+| team.anforderungErinnern | `supabase/migrations/20261214140000_autopilot_terrain.sql:361` | D5 | system |
+| terrain.anforderungSchliessenAnkuendigen | `supabase/migrations/20261214140000_autopilot_terrain.sql:225` | D5 | system |
+| terrain.anforderungZurueckziehen | `supabase/migrations/20261214140000_autopilot_terrain.sql:155` | D5 | system |
+| unterkunft.fristenGlocke | `supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:320` | D5 | system |
+| unterkunft.fristGlocke | `supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:136` | D5 | system |
+| verlauf.archivieren | `supabase/migrations/20261106150310_hygiene_h6_eventlog_kv_tage_archivieren.sql:76` | D5 | system |
+| verwaltung.bgFristGlocke | `supabase/migrations/20261213200200_n3_bg_frist.sql:47` | D5 | system |
+| zugaenge.profilDeaktivieren | `supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:84` | D5 | system |
+| netz.vorschlag | `src/lib/zwilling/drahtT15.js:36` | D5 | system |
+| zwilling.ketteWocheGlocke | `supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:49` | D5 | system |
+| netz.vorschlagZeileSchreiben | `src/lib/zwilling/netzLauf.js:291` | D5 | system |
+| netz.vorschlaegeSchreiben | `supabase/functions/netz-vorschlaege/index.ts:101` | D5 | system |
+| zwillingRegler.verteilungNeuLesen | `src/modules/zwillingRegler/laden.js:58` | D5 | system |
+| server.cron.au-fehlt-server | `supabase/migrations/20261130170100_abwesenheit_au_fehlt_cron.sql:36` | D5 | system |
+| server.cron.aufbewahrung-inventar | `supabase/migrations/20261106150300_hygiene_h6_aufbewahrung_register.sql:174` | D5 | system |
+| server.cron.bestaetigung-ep-erinnern | `supabase/migrations/20261107180100_ps03_einsatzplanung_bestaetigung_erinnerung.sql:154` | D5 | system |
+| server.cron.dokumente-ablauf | `supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:647` | D5 | system |
+| server.cron.dokumente-blob-nachzug | `supabase/migrations/20261103171300_lotb_dokumente_blob_nachzug_ein.sql:49` | D5 | system |
+| server.cron.erinnerungen-verarbeiten | `supabase/migrations/20260717100002_p2_notification_triggers.sql:342` | D5 | system |
+| server.cron.event-log-partitionen | `supabase/migrations/20260717000003_event_log.sql:253` | D5 | system |
+| server.cron.fuhrpark-adac | `supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:327` | D5 | system |
+| server.cron.fuhrpark-fristen | `supabase/migrations/20261130160100_fuhrpark_fuehrerschein_server_tick.sql:176` | D5 | system |
+| server.cron.fuhrpark-fs-60 | `supabase/migrations/20261204200110_fuhrpark_fuehrerschein_60_server.sql:172` | D5 | system |
+| server.cron.fuhrpark-glocken | `supabase/migrations/20261130020000_fuhrpark_tuev_server_tick.sql:286` | D5 | system |
+| server.cron.fuhrpark-tuev-60 | `supabase/migrations/20261204200100_fuhrpark_tuev_60_server.sql:180` | D5 | system |
+| server.cron.g6-event-log-pflege | `supabase/migrations/20261104030600_audit_g6_warnlisten_und_pflege.sql:242` | D5 | system |
+| server.cron.geld-lexoffice-auto-abgleich | `supabase/migrations/20261214160100_geld_autopilot_lot2.sql:250` | D5 | system |
+| server.cron.geld-lexoffice-auto-freigabe | `supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:494` | D5 | system |
+| server.cron.komm-autopilot-1214 | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:523` | D5 | system |
+| server.cron.kraftstoff-lexoffice | `supabase/migrations/20261201005110_kraftstoff_lexoffice_cron.sql:20` | D5 | system |
+| server.cron.kv-spiegel-fehler-alarm | `supabase/migrations/20261113433230_g42_kv_spiegel_fehler_alarm.sql:180` | D5 | system |
+| server.cron.l1-abgelehnt-ohne-ersatz | `supabase/migrations/20261130101000_l1_abgelehnt_ohne_ersatz.sql:192` | D5 | system |
+| server.cron.l2-fristen-glocken | `supabase/migrations/20261130110000_l2_fristen_glocken_server.sql:364` | D5 | system |
+| server.cron.l3-klaerung-fristen | `supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207` | D5 | system |
+| server.cron.ln-mail | `supabase/migrations/20261203001200_ln_mail.sql:774` | D5 | system |
+| server.cron.ln-offenbach-ln-fehlt | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:344` | D5 | system |
+| server.cron.ma-fristen-glocken | `supabase/migrations/20261105040300_audit_e6_ma_fristen_takt.sql:41` | D5 | system |
+| server.cron.material-bestand | `supabase/migrations/20261204200140_material_bestand_niedrig_server.sql:324` | D5 | system |
+| server.cron.material-miete-ende | `supabase/migrations/20261204200130_material_miete_ende_server.sql:187` | D5 | system |
+| server.cron.n3-bg-frist | `supabase/migrations/20261213200200_n3_bg_frist.sql:87` | D5 | system |
+| server.cron.n3-fz-tuev-sortie | `supabase/migrations/20261213200400_n3_fz_tuev_sortie.sql:62` | D5 | system |
+| server.cron.n3-ln-kw-fehlt-alle | `supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql:177` | D5 | system |
+| server.cron.n3-lv-verbrauch | `supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:206` | D5 | system |
+| server.cron.netz-perf-weiter | `supabase/migrations/20261202000400_netz_perf_lauf.sql:48` | D5 | system |
+| server.cron.notify-auto-taeglich | `supabase/migrations/20261112402130_t44_notify_auto_taeglich.sql:170` | D5 | system |
+| server.cron.papierkorb-frist | `supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160` | D5 | system |
+| server.cron.planungsfall-offen-erinnern | `supabase/migrations/20261130197000_planungsfall_offen_erinnerung.sql:165` | D5 | system |
+| server.cron.psa-ausgabe-erinnern | `supabase/migrations/20261130170210_psa_ausgabe_cron.sql:20` | D5 | system |
+| server.cron.push-abo-erinnerung | `supabase/migrations/20261106150350_rappels_push_abdeckung.sql:177` | D5 | system |
+| server.cron.push-uhr | `supabase/migrations/20260925090100_push_kette_die_uhr.sql:37` | D5 | system |
+| server.cron.push-uhr-kehraus | `supabase/migrations/20260925090100_push_kette_die_uhr.sql:40` | D5 | system |
+| server.cron.s2-aufbewahrung | `supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:164` | D5 | system |
+| server.cron.s2-profil-austritt | `supabase/migrations/20261103180310_s2_profil_folgt_austritt.sql:124` | D5 | system |
+| server.cron.sicherung-taeglich | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:347` | D5 | system |
+| server.cron.smart-dauerauftraege | `supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:329` | D5 | system |
+| server.cron.tagesbericht-auto-erinnerung-morgen | `supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:310` | D5 | system |
+| server.cron.tagesbericht-auto-erinnerung-nachmittag | `supabase/migrations/20261128430000_tagesbericht_auto_erinnerung.sql:308` | D5 | system |
+| server.cron.team-anforderung-auto-erinnern | `supabase/migrations/20261108203050_team_anforderungen_auto_erinnern_takt.sql:19` | D5 | system |
+| server.cron.unterkunft-fristen-glocken | `supabase/migrations/20261105010200_audit_e3_unterkunft_fristen_glocken.sql:367` | D5 | system |
+| server.cron.verlauf-archiv-tage | `supabase/migrations/20261112402120_t20_verlauf_archiv_tabelle.sql:165` | D5 | system |
+| server.cron.waechter-uhr | `supabase/migrations/20261031122000_w1k2_waechter_uhr.sql:226` | D5 | system |
+| server.cron.waisen-berechnen-stuendlich | `supabase/migrations/20261113433160_waisen_berechnen_stuendlich.sql:21` | D5 | system |
+| server.cron.zwilling-kette-woche-mahnen | `supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:80` | D5 | system |
 | server.edge.assistent-ki | — | D5 | system |
 | server.edge.kartenlink | — | D5 | system |
 | server.edge.ks-schaetz-waechter | — | D5 | system |
 | server.edge.netz-vorschlaege | — | D5 | system |
 | server.edge.push-dispatch | — | D5 | system |
 | server.edge.tagesbericht-anhang-loeschen | — | D5 | system |
-| zwilling.bandVerlauf | — | D5 | system |
-| ln.glocke | — | D5 | system |
-| netz.ausfuehren | — | D5 | system |
-| netz.aktionAnlegen | — | D5 | system |
-| netz.vorgangOeffnen | — | D5 | system |
-| glocke.e6Setzen | — | D5 | system |
-| ln.versandErgebnis | — | D5 | system |
-| ln.offenbachGlocke | — | D5 | system |
-| fuhrpark.glockenTicks | — | D5 | system |
-| material.glockenTicks | — | D5 | system |
-| projekte.lvAlarm | — | D5 | system |
-| verwaltung.bgFrist | — | D5 | system |
-| zwilling.ketteWocheMahnen | — | D5 | system |
-| system.sicherungTaeglich | — | D5 | system |
-| system.waisen | — | D5 | system |
-| plan.spur | — | D5 | system |
-| terrain.zurueckziehen | — | D5 | system |
-| geld.fristFolgen | — | D5 | system |
-| geld.abgleich | — | D5 | system |
-| komm.spur | — | D5 | system |
+| zwilling.bandVerlauf | `src/modules/zwillingRegler/verhalten/bandHandeln.js:157` | D5 | system |
+| ln.glocke | `supabase/functions/ln-mail/index.ts:134` | D5 | system |
+| netz.ausfuehren | `supabase/migrations/20261202000400_netz_perf_lauf.sql:199` | D5 | system |
+| netz.aktionAnlegen | `supabase/migrations/20261202000400_netz_perf_lauf.sql:146` | D5 | system |
+| netz.vorgangOeffnen | `supabase/migrations/20261202000400_netz_perf_lauf.sql:183` | D5 | system |
+| glocke.e6Setzen | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:68` | D5 | system |
+| ln.versandErgebnis | `supabase/migrations/20261203001200_ln_mail.sql:426` | D5 | system |
+| ln.offenbachGlocke | `supabase/migrations/20261208003400_ln_offenbach_signal.sql:65` | D5 | system |
+| fuhrpark.glockenTicks | `supabase/migrations/20261205100900_fuhrpark_glocke_lot2_d7.sql:75` | D5 | system |
+| material.glockenTicks | `supabase/migrations/20261205100500_material_bestand_nachtruhe.sql:129` | D5 | system |
+| projekte.lvAlarm | `supabase/migrations/20261213200000_n3_lv_verbrauch_server.sql:178` | D5 | system |
+| verwaltung.bgFrist | `supabase/migrations/20261213200200_n3_bg_frist.sql:65` | D5 | system |
+| zwilling.ketteWocheMahnen | `supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54` | D5 | system |
+| system.sicherungTaeglich | `supabase/migrations/20261213500100_n5_sicherung_schlank.sql:167` | D5 | system |
+| system.waisen | `supabase/migrations/20261213500300_n5_waisen_vorfilter.sql:180` | D5 | system |
+| plan.spur | `supabase/migrations/20261214130000_autopilot_planung.sql:212` | D5 | system |
+| terrain.zurueckziehen | `supabase/migrations/20261214140000_autopilot_terrain.sql:155` | D5 | system |
+| geld.fristFolgen | `supabase/migrations/20261214160000_geld_autopilot_lexoffice.sql:199` | D5 | system |
+| geld.abgleich | `supabase/migrations/20261214160100_geld_autopilot_lot2.sql:233` | D5 | system |
+| komm.spur | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:90` | D5 | system |
 
 ### Profils corrigés, renvois inconnus, weiter non résolus
 
@@ -1965,7 +1967,6 @@ Le scan voit 455 gestes. **373** sont repris par une dissection (une ligne de le
 | weiter | d4_verwaltung_sicherheitsrisiko | GfCockpit › SicherheitsAlarm (chefin) — hors lot (src/modules/koordination/components/GfCockpit.jsx:507) | weiterOffen |
 | weiter | d4_verwaltung_kunden_stamm | Leistungsnachweis : composition selon le LNW-Typ — hors lot | weiterOffen |
 | weiter | d4_verwaltung_neueinstellung | Lohn — à disséquer après décision de la Chefin : la fiche nourrit la paie (Stammdaten) | weiterOffen |
-| weiter | d4_verwaltung_einsatz_freigabe | Verwaltung et MA avertis (repository.js:2355, 2361) | weiterOffen |
 | weiter | d4_verwaltung_austritt | Lohn — à disséquer après décision de la Chefin : Austritt → papiers et dernier salaire | weiterOffen |
 | weiter | d4_verwaltung_austritt | branches Fuhrpark, Fahrgemeinschaft, Unterkunft, Material (hors lot) | weiterOffen |
 | weiter | d4_statistik_kosten_zuordnung | Rentabilität je Baustelle relit les décisions (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — écran Rentabilität/Wirtschaft (lot statistikA) | weiterOffen |

@@ -119,8 +119,14 @@ describe("③ chaque Schritt = un profil qui a le droit dans le code", () => {
     }
   });
   it("aucune personne, aucun compte : ni Träger, ni titulaire, ni « kein Verantwortlicher »", () => {
-    const t = JSON.stringify(KAT);
+    // revue C8 (17.12, pose 1217) : deux IDENTIFIANTS d'Ablauf de D4 nomment l'objet géré (l'administration des comptes :
+    // « Konto prüfen: verwaist », « Konto der Mitarbeiter pflegen ») — aucune donnée de compte, aucune résolution par comptes.
+    // Seuls ces deux ids exacts (et leurs renvois « id#n ») sont retirés avant la recherche ; tout autre « konten » rougit.
+    const IDS_GEPRUEFT = ["d4_stammdaten_konten_pruefen", "d4_stammdaten_konten_pflegen"];
+    for (const id of IDS_GEPRUEFT) expect(KAT.ablaeufe.some((a) => a.id === id), id).toBe(true);
+    const t = JSON.stringify(KAT).replace(new RegExp(`"(${IDS_GEPRUEFT.join("|")})(#\\d+)?"`, "g"), '"<id>"');
     expect(t).not.toMatch(/@|Träger|traeger|kein Verantwortlicher|konten/);
+    expect(JSON.stringify({ x: "d4_stammdaten_konten_pruefen_neu" }).replace(new RegExp(`"(${IDS_GEPRUEFT.join("|")})(#\\d+)?"`, "g"), '"<id>"')).toMatch(/konten/);   // témoin : un id voisin n'est pas retiré
     expect(existsSync(new URL("src/modules/planspiel1215/lesen/verantwortung.js", ROOT))).toBe(false);
   });
 });

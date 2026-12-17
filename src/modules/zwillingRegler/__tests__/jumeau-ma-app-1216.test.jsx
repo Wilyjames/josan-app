@@ -1,7 +1,7 @@
 // ADAPT-JUMEAU-2 (16.12) — banc du lot 6 : l'App Mitarbeiter, « Mein Zwilling » (tiroir d'hier et Premium), clé
 // concept:jumeau_ablaeufe_1216 (livrée AUS). Données du catalogue tiré du code ; aucune personne, aucun montant, aucune paie.
 //  ⑱ AUS : maKatalog null ; le tiroir (deux rendus) au caractère près, avec et sans la clé (rien n'est chargé au rendu) ;
-//  ⑲ AN : les pas « mitarbeiter » du catalogue (168), groupés par Ablauf, jamais un pas d'un autre profil ; SIGNALE seulement
+//  ⑲ AN : les pas « mitarbeiter » du catalogue (168 ; 252 depuis la pose 1217, 535 Abläufe — recompté pas par pas ci-dessous), groupés par Ablauf, jamais un pas d'un autre profil ; SIGNALE seulement
 //     sous les deux clés ; le rendu : allemand, aucun <select>, ancres neuves, aucun mot de paie.
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -9,6 +9,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { JUMEAU_SCHALTER } from "../../../lib/zwilling/katalogTor.js";
+import { motorId } from "../../../lib/zwilling/motorId1217.js";   // C8 (17.12) : la porte rend l'id moteur (≤ 40) d'un id long du code
 import { maKatalog } from "../raccord7/maJumeau.js";
 import { MaJumeauTeile, MA_JUMEAU_SCHALTER, useMaJumeau } from "../raccord7/MaJumeauTeil.jsx";
 import { MaTiroir } from "../raccord7/MaZwilling.jsx";
@@ -39,11 +40,11 @@ describe("⑱ AUS : le tiroir d'hier", () => {
 });
 
 describe("⑲ AN : ce que le catalogue confie au Mitarbeiter", () => {
-  it("les 168 pas « mitarbeiter », par Ablauf, rien d'un autre profil ; signaux seulement sous les deux clés", () => {
+  it("les 252 pas « mitarbeiter », par Ablauf, rien d'un autre profil ; signaux seulement sous les deux clés", () => {
     const k = maKatalog(AN);
-    const soll = NEU.ablaeufe.map((a) => [a.id, a.schritte.filter((s) => s.profil === "mitarbeiter").map((s) => s.titel)]).filter(([, x]) => x.length);
+    const soll = NEU.ablaeufe.map((a) => [motorId(a.id), a.schritte.filter((s) => s.profil === "mitarbeiter").map((s) => s.titel)]).filter(([, x]) => x.length);
     expect(k.gesten.map((g) => [g.id, g.schritte])).toEqual(soll);
-    expect(k.gesten.reduce((n, g) => n + g.schritte.length, 0)).toBe(168);
+    expect(k.gesten.reduce((n, g) => n + g.schritte.length, 0)).toBe(252);
     expect(k.signale).toBe(null);
     const ks = maKatalog(AN_SIG);
     expect(ks.signale.length).toBeGreaterThan(0);
