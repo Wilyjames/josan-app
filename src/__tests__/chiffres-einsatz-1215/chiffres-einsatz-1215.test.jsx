@@ -389,8 +389,7 @@ describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
       expect(lies(f), f).toBe(soll);
     };
     for (const f of [`${VZ}/planZwilling.js`, `${VZ}/abdeckungBefund1214.js`, `${VZ}/appZwilling.js`, `${VZ}/ZwillingBefund.jsx`, "src/styles.js", "src/modules/assistent/components/AssistentFrage.jsx",
-      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
-      "src/modules/abwesenheit/components/AbwesenheitenView.jsx"]) gleich(f);
+      "src/modules/tagesbericht/components/NetzCockpit.jsx", "src/modules/dispoteam/komm/KommTeam.jsx", "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx"]) gleich(f);
     const zeilen = (f) => lies(f).split("\n").length;
     for (const [f, n] of [["src/legacy/App.jsx", 22520], ["src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx", 236], [`${VZ}/AppZwilling.jsx`, 202], ["src/modules/zwillingRegler/premium/BandPremium.jsx", 91]]) {
       expect(zeilen(f), f).toBe(basis(f).split("\n").length); expect(wcL(f), f).toBe(n);
@@ -402,6 +401,10 @@ describe("⑤ lignes complétées, épinglages, interface, fiche", () => {
     // la paie n'est pas touchée — C23 : le code seulement (src/, supabase/, scripts/), décision de la coordination ; témoin paie-code-temoin.test.js
     const geaendert = execFileSync("git", ["diff", "--name-only", BASIS_SHA], { cwd: WURZEL }).toString().split("\n").filter(Boolean);
     expect(geaendert.filter(istPaieCode)).toEqual([]);
+    // C8 K3 (17.12) : AbwesenheitenView.jsx est un fichier de PAIE, que ce banc ne lit plus (ni texte d'hier par git show, ni
+    // texte d'aujourd'hui) : la même garantie — rien n'a changé depuis la prod du 15.12 — par le seul NOM dans le diff de git.
+    const PAIE_UNBERUEHRT = ["src/modules/abwesenheit/components/AbwesenheitenView.jsx"];
+    expect(geaendert.filter((f) => PAIE_UNBERUEHRT.includes(f))).toEqual([]);
   });
 
   it("interface : pas de px hors 1px, pas de #000, « Std. » jamais « h », pas de nom", () => {
