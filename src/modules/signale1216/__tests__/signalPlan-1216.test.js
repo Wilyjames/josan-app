@@ -101,9 +101,11 @@ describe("③ le profil porteur du pas, jamais une personne", () => {
   it("GF et Admin : seulement leur propre décision au 1er palier", () => {
     for (const s of SIGNALE.filter((x) => x.an.includes("chefin") || x.an.includes("master"))) expect([s.typ, s.eigene]).toEqual([s.typ, true]);
   });
-  it("Lohn ne reçoit aucun signal", () => {
-    for (const s of SIGNALE) { expect(s.an).not.toContain("lohn"); expect(s.nachfasser || "").not.toBe("lohn"); }
-    expect(signaleFuerProfil("lohn", AN)).toEqual([]);
+  // décision du 17.12 (C8 K4) : Lohn écrit son Tagesbericht et en est relancé — ce seul signal, rien de la paie
+  const LOHN_ERLAUBT = ["tagesbericht_erinnerung"];
+  it("Lohn ne reçoit aucun signal, sauf la relance de son propre Tagesbericht", () => {
+    for (const s of SIGNALE) { if (!LOHN_ERLAUBT.includes(s.typ)) expect([s.typ, s.an.includes("lohn")]).toEqual([s.typ, false]); expect(s.nachfasser || "").not.toBe("lohn"); }
+    expect(signaleFuerProfil("lohn", AN).map((s) => s.typ)).toEqual(LOHN_ERLAUBT);
   });
   it("Kraftstoff, Fuhrpark, Unterkunft, Statistiker reçoivent enfin leurs signaux", () => {
     for (const p of ["kraftstoff", "fuhrpark", "unterkunft", "statistiker", "fahrgemeinschaft"]) expect([p, signaleFuerProfil(p, AN).length > 0]).toEqual([p, true]);
@@ -231,7 +233,7 @@ describe("⑧ le Planspiel lit la source sous la clé, AUS à l'octet", async ()
     const meine = l.eintraege.filter((e) => e.art === "signal" && e.fuerMich).map((e) => e.id).sort();
     expect(meine).toEqual(signaleFuerProfil("kraftstoff", karte).map((s) => s.typ).sort());
     const lohn = lesenSignale(r.signale, { profil: "lohn", heute: "2026-12-16" });
-    expect(lohn.eintraege.filter((e) => e.art === "signal" && e.fuerMich).length).toBe(0);
+    expect(lohn.eintraege.filter((e) => e.art === "signal" && e.fuerMich).map((e) => e.id)).toEqual(["tagesbericht_erinnerung"]);   // C8 K4 : sa seule relance
   });
   it("aucune lecture de plus (la source est un module statique)", () => {
     expect(Object.keys(H.LESER_PLUS).sort()).toEqual(["draehte", "ereignisStarts", "eskalation", "katalog", "leitstand", "netzVerlauf", "verteilung", "verteilungLesung"]);

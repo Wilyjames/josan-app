@@ -63,7 +63,7 @@ describe("201500 : tagesbericht_erinnerung à la personne seule, ln_freigabe_ohn
       const frisch = (await neu.query("select typ, neu_typ, profile, kanal, ablauf, frist_std::text, frist_wt from public.signale_v2_plan order by 1")).rows;
       // une base neuve passe aussi par 20261217201600 (C8 K4) : les profils du bureau sur ce seul signal, le reste identique
       const k4 = frisch.find((r) => r.typ === "tagesbericht_erinnerung");
-      expect(k4.profile).toEqual(["teamleiter", "master", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "projektmanager", "qm"]);
+      expect(k4.profile).toEqual(["teamleiter", "master", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "projektmanager", "qm", "lohn"]);
       expect(frisch.map((r) => (r === k4 ? { ...r, profile: [] } : r))).toEqual(nach);
     } finally { await neu.close(); }
     expect(await rest()).toEqual(restVorher);
