@@ -73,7 +73,7 @@ async function zustand(db, n, Z) {   // le MÊME état, posé dans un monde
 
 const STAENDE = [];
 beforeAll(async () => {
-  HIER = await weltAufbauen({ ohne: [MIG] });
+  HIER = await weltAufbauen({ ohne: [MIG, "20261217200000_fix_profile_sicht.sql"] });   // C7 (17.12) : FIX-PROFILS lot 1 repart du corps de 120800 ; HIER = l'arbre sans 120800 ni ce qui s'y pose (clé AUS : même sortie, banc fix-profils ①)
   HEUTE = await weltAufbauen({});
   const dbA = HIER.db || HIER, dbB = HEUTE.db || HEUTE;
   const Z = await zeilenWahl(helfer(dbB).q);

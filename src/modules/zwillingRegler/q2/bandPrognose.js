@@ -12,13 +12,14 @@
 //  Jamais de nom de personne, jamais de motif d'absence : des nombres et des KW.
 // ============================================================
 import { useEffect, useState } from "react";
-import { q2An } from "./schalter.js"; import { chiffresEinsatzAn, prognoseAbdeckung, planAbdeckungLetzte, planAbdeckungAbonnieren } from "../../../lib/hotfixChiffresEinsatz1215.js";   // hotfix:chiffres_einsatz_1215 (AUS : rien)
+import { q2An } from "./schalter.js"; import { vorausblickSicht } from "../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS G2 : dans la bande aussi (AUS : le même objet)
+ import { chiffresEinsatzAn, prognoseAbdeckung, planAbdeckungLetzte, planAbdeckungAbonnieren } from "../../../lib/hotfixChiffresEinsatz1215.js";   // hotfix:chiffres_einsatz_1215 (AUS : rien)
 
 // --- le dépôt : le dernier résultat du Vorausblick (ce navigateur) -------------------------------------------------
 let LETZTER = null;
 const HOERER = new Set();
 export function vorausblickMelden(r, am = Date.now()) {
-  LETZTER = r && typeof r === "object" && !r.fehler ? Object.freeze({ r, am }) : null;
+  LETZTER = r && typeof r === "object" && !r.fehler ? Object.freeze({ r: vorausblickSicht(r), am }) : null;
   for (const f of [...HOERER]) { try { f(); } catch { /* rien */ } }
 }
 export const vorausblickLetzter = () => LETZTER;

@@ -1,0 +1,470 @@
+// ============================================================
+//  V2 · R-B — LE MOTEUR DE FAISABILITÉ DU PERSONNEL (L1 + L2). Concept V2 ch. 07.2, 07.6, 07.7, 09, 17.2.
+//  Clé : `concept:v2_personal_1216` (AUS) — le moteur lui-même ne lit aucune clé : il est PUR (aucun import hors
+//  de ce dossier, ni React, ni I/O, ni horloge, ni supabase, ni paie). La porte est `index.js`.
+//
+//  CE QU'IL FAIT QUE `machbarkeit` (lib/zwilling/machbarkeit.js) NE FAIT PAS :
+//   · une AFFECTATION COMMUNE : tous les engagements de la demande sont résolus ensemble ; une personne × un segment
+//     ne va qu'à UN engagement, toutes sources réunies (machbarkeit couple une seule Baustelle, nuit par nuit) ;
+//   · des segments réels (minutes depuis epoch) : deux engagements qui ne se chevauchent pas mais se suivent à
+//     moins de 11 Std. se disputent aussi la personne (repos) ;
+//   · l'ÉQUIPE INDIVISIBLE : s'il manque le SI, toute l'équipe est empêchée et ses heures sont exposées une fois ;
+//   · le RETOUR SUR UN CHOIX (ch. 7.6) : recherche exhaustive bornée, l'ordre des entrées ne change rien (R02, R38).
+//  Ce qu'il REPREND : la même méthode que `koppeln` (une place par personne, la personne polyvalente va là où elle
+//  manque), les mêmes motifs (absence/Schulung, Schein, repos, « anderweitig eingeplant », Verfügbarkeit « nein »
+//  ou non déclarée), la même règle des trois états (une source non lue n'autorise jamais « bereit »), la règle des
+//  11 Std. de la maison (`ARBZG_MINUTEN.ruhe`, passée par le lecteur).
+//
+//  ENTRÉE (formes du CONTRAT §2, kern/vertrag.js de R-A) :
+//   bedarfe     : Bedarf[] — + `geschuetzt` (engagement ferme à protéger), `team` par poste (absent : l'engagement
+//                 entier est UNE équipe indivisible) ; `teilbar: true` (kern) : chaque poste compte seul.
+//   ressourcen  : Ressource[] typ "person" ; eigenschaften :
+//                   funktionen  { [funktion]: { gueltig: Segment[], offen?: Segment[], abgelaufen?: Segment[],
+//                                 gesperrt?: Segment[] (dossier personnel `maPlanbar` : non einsetzbar) } }
+//                               | null (registre non lu → candidat « zu bestätigen ») ;
+//                   sperren     Segment[]  (absence/Schulung : l'EXISTENCE seule, jamais le motif) ;
+//                   nein        Segment[]  (Verfügbarkeit « nein ») ;
+//                   unsicher    Segment[]  (Verfügbarkeit non déclarée ou non lue) ;
+//                   baustellen  string[]?  (si présent : seules ces Baustellen) ;
+//                   fiktiv      bool       (renfort simulé : jamais sûr) ;
+//                   anzeige     string?    (libellé interne, jamais un nom réel dans les bancs).
+//                 Les jours (sperren, nein, unsicher) se jugent au DÉBUT du segment (règle de la maison :
+//                 `abwesenheitAm(…, nacht.iso)`) ; la qualification doit couvrir TOUT le segment (ch. 7.6).
+//   zuteilungen : Zuteilung[] du plan réel — sur un engagement de la demande : poste déjà tenu (protégé) ; ailleurs :
+//                 la personne est occupée. `zweitfunktion: true` : la même personne tient un 2e poste du même
+//                 engagement (Doppelfunktion de la maison, ex. SA/BAE).
+//   quellen     : { [nom]: "gelesen"|"nicht gelesen" } ; pflichtQuellen : noms obligatoires (défaut : toutes).
+//   regeln      : { ruheMinuten = 660 } ; grenzeKnoten : borne de la recherche (défaut 200 000).
+// ============================================================
+import { istSegment, ueberlappt, enthaelt, minutenEinmal, stundenText, verdikt, datenFehlen, ZUSTAENDE } from "../kern/index.js";
+
+/** Les trois états du contrat (kern/vertrag.js `ZUSTAENDE`), nommés. */
+export const ZUSTAND = Object.freeze({ BEREIT: ZUSTAENDE[0], ZU_BESTAETIGEN: ZUSTAENDE[1], NICHT_MOEGLICH: ZUSTAENDE[2] });
+const NICHT_GELESEN = "nicht gelesen";
+const segmentGueltig = istSegment;
+const std = stundenText;
+const abgedeckt = (seg, liste) => enthaelt(liste, seg);
+/** Les minutes entre deux segments disjoints (0 s'ils se touchent ou se chevauchent). */
+const abstand = (a, b) => Math.max(0, a.von <= b.von ? b.von - a.bis : a.von - b.bis);
+
+export const DOMAENE = "personal";
+export const RUHE_STANDARD = 660;   // = ARBZG_MINUTEN.ruhe (lib/arbzg.js) ; le lecteur passe la constante de la maison
+export const GRENZE_KNOTEN = 200000;
+
+/** Les motifs d'un candidat, en allemand (« Std. », jamais « h » ; aucun motif d'absence). */
+export const GRUND = Object.freeze({
+  FUNKTION_FEHLT: "FUNKTION_FEHLT",
+  SCHEIN_ABGELAUFEN: "SCHEIN_ABGELAUFEN",
+  DOSSIER_GESPERRT: "DOSSIER_GESPERRT",
+  SCHEIN_NICHT_GELESEN: "SCHEIN_NICHT_GELESEN",
+  NACHWEIS_OFFEN: "NACHWEIS_OFFEN",
+  GESPERRT: "GESPERRT",
+  NICHT_VERFUEGBAR: "NICHT_VERFUEGBAR",
+  VERFUEGBARKEIT_OFFEN: "VERFUEGBARKEIT_OFFEN",
+  AUSSERHALB_VERFUEGBARKEIT: "AUSSERHALB_VERFUEGBARKEIT",
+  ANDERWEITIG_EINGEPLANT: "ANDERWEITIG_EINGEPLANT",
+  RUHE: "RUHE",
+  BAUSTELLE_NICHT_ZUGELASSEN: "BAUSTELLE_NICHT_ZUGELASSEN",
+  VERSTAERKUNG_FIKTIV: "VERSTAERKUNG_FIKTIV",
+  IN_LOESUNG_ANDERSWO: "IN_LOESUNG_ANDERSWO",
+});
+
+const GRUND_TEXT = {
+  FUNKTION_FEHLT: (f) => `hat keinen Nachweis für ${f}`,
+  SCHEIN_ABGELAUFEN: (f) => `Nachweis für ${f} ist zur Schicht nicht mehr gültig`,
+  DOSSIER_GESPERRT: (f) => `laut Personalakte für ${f} nicht einsetzbar`,
+  SCHEIN_NICHT_GELESEN: () => "Qualifikationen nicht gelesen",
+  NACHWEIS_OFFEN: (f) => `Nachweis für ${f} noch nicht geprüft`,
+  GESPERRT: () => "in diesem Zeitraum nicht einsetzbar",
+  NICHT_VERFUEGBAR: () => "hat für diesen Tag „nein“ erklärt",
+  VERFUEGBARKEIT_OFFEN: () => "Verfügbarkeit nicht erklärt",
+  AUSSERHALB_VERFUEGBARKEIT: () => "nur zu anderen Zeiten verfügbar",
+  ANDERWEITIG_EINGEPLANT: () => "zur selben Zeit schon anderswo eingeplant",
+  RUHE: (f, r) => `weniger als ${std(r)} Ruhe zur nächsten Schicht`,
+  BAUSTELLE_NICHT_ZUGELASSEN: () => "für diese Baustelle nicht vorgesehen",
+  VERSTAERKUNG_FIKTIV: () => "fiktiver Verstärker: Zusage fehlt",
+  IN_LOESUNG_ANDERSWO: () => "in dieser Lösung an anderer Stelle eingeteilt",
+};
+export const grundText = (code, funktion = "", ruhe = RUHE_STANDARD) => (GRUND_TEXT[code] ? GRUND_TEXT[code](funktion, ruhe) : code);
+
+/** Les motifs qui ne rejettent pas : le candidat est admissible « sous réserve ». */
+const UNSICHER = new Set([GRUND.SCHEIN_NICHT_GELESEN, GRUND.NACHWEIS_OFFEN, GRUND.VERFUEGBARKEIT_OFFEN, GRUND.VERSTAERKUNG_FIKTIV]);
+
+const istArr = Array.isArray;
+const segs = (x) => (istArr(x) ? x.filter(segmentGueltig) : []);
+const enthaeltPunkt = (liste, t) => segs(liste).some((s) => s.von <= t && t < s.bis);
+const name = (r) => (r && r.eigenschaften && r.eigenschaften.anzeige) || (r && r.id) || "?";
+const vergleiche = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Deux segments demandent-ils la même personne ? Chevauchement, ou repos plus court que la règle. */
+function konflikt(a, b, ruhe) {
+  if (ueberlappt(a, b)) return GRUND.ANDERWEITIG_EINGEPLANT;
+  if (abstand(a, b) < ruhe) return GRUND.RUHE;
+  return null;
+}
+
+// ------------------------------------------------------------
+//  ① NORMALISER : doublons détectés, jamais comptés deux fois.
+// ------------------------------------------------------------
+function normalisieren({ bedarfe, ressourcen, zuteilungen }) {
+  const hinweise = [];
+  // Bedarf : un engagement × un segment n'est compté qu'une fois (règle 4 du contrat).
+  const bedarfMap = new Map();
+  for (const b of istArr(bedarfe) ? bedarfe : []) {
+    if (!b || !b.engagementId || !segmentGueltig(b.segment)) {
+      hinweise.push({ code: "BEDARF_UNLESBAR", text: "Ein Bedarf ohne Engagement oder ohne gültige Zeit wurde nicht geprüft.", quelle: "Bedarf" });
+      continue;
+    }
+    const k = `${b.engagementId}|${b.segment.von}-${b.segment.bis}`;
+    if (bedarfMap.has(k)) {
+      hinweise.push({ code: "BEDARF_DOPPELT", text: `Bedarf ${b.engagementId} wurde doppelt gemeldet und einmal gezählt.`, quelle: "Bedarf", engagementId: b.engagementId });
+      continue;
+    }
+    bedarfMap.set(k, b);
+  }
+  const liste = [...bedarfMap.values()].sort((x, y) => vergleiche(String(x.engagementId), String(y.engagementId)) || x.segment.von - y.segment.von);
+
+  // Personne : un identifiant = une personne. Le même identifiant deux fois = un agent compté deux fois.
+  const personen = new Map();
+  const doppelt = [];
+  for (const r of istArr(ressourcen) ? ressourcen : []) {
+    if (!r || r.typ !== "person" || !r.id) continue;
+    if (personen.has(r.id)) { doppelt.push(r.id); continue; }
+    personen.set(r.id, r);
+  }
+  for (const id of [...new Set(doppelt)].sort()) {
+    hinweise.push({ code: "PERSON_DOPPELT", text: `${name(personen.get(id))} ist zweimal gemeldet und zählt nur einmal.`, quelle: "Personal", ressourceId: id });
+  }
+
+  // Le plan réel : une personne sur deux postes simultanés d'engagements différents est un double compte.
+  const zt = (istArr(zuteilungen) ? zuteilungen : []).filter((z) => z && z.ressourceId && z.engagementId && segmentGueltig(z.segment));
+  const doppelBelegt = new Set();
+  const konflikte = [];
+  const proPerson = new Map();
+  for (const z of zt) { const l = proPerson.get(z.ressourceId) || []; l.push(z); proPerson.set(z.ressourceId, l); }
+  for (const [rid, l] of [...proPerson].sort((a, b) => vergleiche(a[0], b[0]))) {
+    for (let i = 0; i < l.length; i++) {
+      for (let j = i + 1; j < l.length; j++) {
+        const a = l[i], b = l[j];
+        if (a.engagementId === b.engagementId) continue;   // même engagement : poste ET Doppelfunktion, jugé plus bas
+        if (!ueberlappt(a.segment, b.segment)) continue;
+        doppelBelegt.add(a); doppelBelegt.add(b);
+        const ids = [a.engagementId, b.engagementId].sort();
+        konflikte.push({ code: "DOPPELT_EINGEPLANT", ressourceId: rid, engagementIds: ids, segment: { von: Math.max(a.segment.von, b.segment.von), bis: Math.min(a.segment.bis, b.segment.bis) },
+          text: `${name(personen.get(rid))} ist im Plan zur selben Zeit zweimal eingeteilt (${ids.join(" und ")}). Nur eine Einteilung kann gelten.` });
+      }
+    }
+  }
+  return { bedarfe: liste, personen, zuteilungen: zt, doppelBelegt, konflikte, hinweise };
+}
+
+// ------------------------------------------------------------
+//  ② LE JUGE D'UNE PERSONNE POUR UN POSTE (sans les autres postes de la demande).
+// ------------------------------------------------------------
+function kandidatPruefen(person, slot, beschaeftigt, ruhe) {
+  const e = person.eigenschaften || {};
+  const seg = slot.segment;
+  const nein = [];
+  const vorbehalt = [];
+  // Qualification sur TOUT le segment.
+  if (e.funktionen == null) vorbehalt.push(GRUND.SCHEIN_NICHT_GELESEN);
+  else {
+    const q = e.funktionen[slot.funktion];
+    if (!q) nein.push(GRUND.FUNKTION_FEHLT);
+    else if (segs(q.gesperrt).some((x) => ueberlappt(x, seg))) nein.push(GRUND.DOSSIER_GESPERRT);
+    else if (abgedeckt(seg, segs(q.gueltig))) { /* gültig */ }
+    else if (abgedeckt(seg, [...segs(q.gueltig), ...segs(q.offen)])) vorbehalt.push(GRUND.NACHWEIS_OFFEN);
+    else if (segs(q.abgelaufen).some((s) => ueberlappt(s, seg)) || segs(q.gueltig).some((s) => ueberlappt(s, seg))) nein.push(GRUND.SCHEIN_ABGELAUFEN);
+    else nein.push(GRUND.FUNKTION_FEHLT);
+  }
+  // Jours : jugés au début du segment (règle de la maison). Le motif n'est jamais lu.
+  if (enthaeltPunkt(e.sperren, seg.von)) nein.push(GRUND.GESPERRT);
+  if (enthaeltPunkt(e.nein, seg.von)) nein.push(GRUND.NICHT_VERFUEGBAR);
+  else if (enthaeltPunkt(e.unsicher, seg.von)) vorbehalt.push(GRUND.VERFUEGBARKEIT_OFFEN);
+  const verf = segs(person.verfuegbar);
+  if (verf.length && !abgedeckt(seg, verf)) nein.push(GRUND.AUSSERHALB_VERFUEGBARKEIT);
+  if (istArr(e.baustellen) && slot.baustelle && !e.baustellen.includes(slot.baustelle)) nein.push(GRUND.BAUSTELLE_NICHT_ZUGELASSEN);
+  // Le reste du plan (hors demande) : chevauchement et repos.
+  for (const b of beschaeftigt || []) {
+    const k = konflikt(seg, b.segment, ruhe);
+    if (k && !nein.includes(k)) nein.push(k);
+  }
+  if (e.fiktiv) vorbehalt.push(GRUND.VERSTAERKUNG_FIKTIV);
+  return { ok: nein.length === 0, sicher: nein.length === 0 && vorbehalt.length === 0, nein, vorbehalt: vorbehalt.filter((g) => UNSICHER.has(g)) };
+}
+
+// ------------------------------------------------------------
+//  ③ LA RECHERCHE COMMUNE : séparation et évaluation, avec retour sur les choix.
+//  Objectif, dans l'ordre (ch. 8.2) : équipes protégées complètes, équipes complètes, postes tenus, postes sûrs.
+// ------------------------------------------------------------
+function besser(a, b) {
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i];
+  return false;
+}
+
+function suchen({ slots, teams, fest, kandidaten, ruhe, grenze }) {
+  const offen = slots.filter((s) => !fest.has(s.key));
+  // Les postes les plus rares d'abord (ch. 7.2 ⑥) ; ordre stable.
+  offen.sort((a, b) => kandidaten.get(a.key).length - kandidaten.get(b.key).length || vergleiche(a.key, b.key));
+  const belegung = new Map(fest);                 // slot.key → { rid, sicher }
+  const personSegs = new Map();                   // rid → [{ segment, engagementId, zweit }]
+  for (const s of slots) {
+    const f = fest.get(s.key);
+    if (!f) continue;
+    const l = personSegs.get(f.rid) || []; l.push({ segment: s.segment, engagementId: s.engagementId }); personSegs.set(f.rid, l);
+  }
+  const leerProTeam = new Map(teams.map((t) => [t.key, 0]));
+  const teamVon = new Map(slots.map((s) => [s.key, s.teamKey]));
+  let knoten = 0;
+  let abgebrochen = false;
+  let best = null;
+  let bestScore = null;
+
+  const score = (gefuellt, sicher) => {
+    let gesch = 0, voll = 0;
+    for (const t of teams) {
+      if (leerProTeam.get(t.key) === 0) { voll++; if (t.geschuetzt) gesch++; }
+    }
+    return [gesch, voll, gefuellt, sicher];
+  };
+  const obergrenze = (gefuellt, sicher, rest) => {
+    const s = score(0, 0);   // équipes encore possibles : aucun poste laissé vide
+    return [s[0], s[1], gefuellt + rest, sicher + rest];
+  };
+  let gefuellt0 = 0, sicher0 = 0;
+  for (const v of fest.values()) { gefuellt0++; if (v.sicher) sicher0++; }
+
+  const passt = (rid, slot) => {
+    for (const x of personSegs.get(rid) || []) if (konflikt(slot.segment, x.segment, ruhe)) return false;
+    return true;
+  };
+  const tiefe = (i, gefuellt, sicher) => {
+    if (abgebrochen) return;
+    if (++knoten > grenze) { abgebrochen = true; return; }
+    if (i === offen.length) {
+      const sc = score(gefuellt, sicher);
+      if (!bestScore || besser(sc, bestScore)) { bestScore = sc; best = new Map(belegung); }
+      return;
+    }
+    if (bestScore && !besser(obergrenze(gefuellt, sicher, offen.length - i), bestScore)) return;
+    const slot = offen[i];
+    for (const k of kandidaten.get(slot.key)) {
+      if (!passt(k.rid, slot)) continue;
+      belegung.set(slot.key, { rid: k.rid, sicher: k.sicher });
+      const l = personSegs.get(k.rid) || []; l.push({ segment: slot.segment, engagementId: slot.engagementId }); personSegs.set(k.rid, l);
+      tiefe(i + 1, gefuellt + 1, sicher + (k.sicher ? 1 : 0));
+      l.pop(); belegung.delete(slot.key);
+      if (abgebrochen) return;
+    }
+    const t = teamVon.get(slot.key);
+    leerProTeam.set(t, leerProTeam.get(t) + 1);
+    tiefe(i + 1, gefuellt, sicher);
+    leerProTeam.set(t, leerProTeam.get(t) - 1);
+  };
+  tiefe(0, gefuellt0, sicher0);
+  return { belegung: best || new Map(fest), vollstaendig: !abgebrochen, knoten };
+}
+
+// ------------------------------------------------------------
+//  ④ LE MOTEUR.
+// ------------------------------------------------------------
+export function personalPruefen({
+  bedarfe = [], ressourcen = [], zuteilungen = [], quellen = {}, pflichtQuellen = null,
+  regeln = {}, grenzeKnoten = GRENZE_KNOTEN,
+} = {}) {
+  const ruhe = Number.isFinite(regeln && regeln.ruheMinuten) ? regeln.ruheMinuten : RUHE_STANDARD;
+  const n = normalisieren({ bedarfe, ressourcen, zuteilungen });
+  const qMap = quellen && typeof quellen === "object" ? { ...quellen } : {};
+  const pflicht = istArr(pflichtQuellen) ? pflichtQuellen : Object.keys(qMap);
+  const fehlendeQuellen = pflicht.filter((q) => qMap[q] !== "gelesen").sort();
+  for (const q of pflicht) if (!(q in qMap)) qMap[q] = NICHT_GELESEN;
+
+  // Les postes : un poste = une place à tenir par UNE personne.
+  const slots = [];
+  const teams = new Map();
+  const imAuftrag = new Set(n.bedarfe.map((b) => b.engagementId));
+  for (const b of n.bedarfe) {
+    const zaehler = new Map();
+    for (const p of istArr(b.posten) ? b.posten : []) {
+      const f = String((p && p.funktion) || "").trim();
+      const anz = Math.trunc(Number(p && p.anzahl));
+      if (!f || !Number.isFinite(anz) || anz <= 0) continue;
+      for (let i = 0; i < anz; i++) {
+        const nr = zaehler.get(f) || 0; zaehler.set(f, nr + 1);
+        // `teilbar` (kern) : chaque poste est sa propre équipe ; sinon l'équipe nommée, ou l'engagement entier.
+        const team = b.teilbar === true ? `${f}#${nr}` : p.team == null ? "" : String(p.team);
+        const teamKey = `${b.engagementId}#${team}`;
+        if (!teams.has(teamKey)) teams.set(teamKey, { key: teamKey, engagementId: b.engagementId, team, geschuetzt: !!b.geschuetzt, slots: [] });
+        const s = { key: `${b.engagementId}|${f}#${nr}`, engagementId: b.engagementId, baustelle: b.baustelle || "", segment: b.segment, funktion: f, teamKey, pflicht: p.pflicht !== false };
+        slots.push(s); teams.get(teamKey).slots.push(s);
+      }
+    }
+  }
+  const teamListe = [...teams.values()].sort((a, b) => vergleiche(a.key, b.key));
+
+  // Ce que chaque personne fait déjà HORS de la demande (le plan protégé).
+  const beschaeftigt = new Map();
+  for (const z of n.zuteilungen) {
+    if (imAuftrag.has(z.engagementId)) continue;
+    const l = beschaeftigt.get(z.ressourceId) || []; l.push(z); beschaeftigt.set(z.ressourceId, l);
+  }
+  const personenSortiert = [...n.personen.values()].sort((a, b) => vergleiche(a.id, b.id));
+
+  // Le juge, poste par poste ; chaque refus garde son motif.
+  const urteil = new Map();   // slot.key → Map(rid → urteil)
+  const kandidaten = new Map();
+  for (const s of slots) {
+    const m = new Map();
+    for (const p of personenSortiert) m.set(p.id, kandidatPruefen(p, s, beschaeftigt.get(p.id), ruhe));
+    urteil.set(s.key, m);
+    const ok = personenSortiert.filter((p) => m.get(p.id).ok).map((p) => ({ rid: p.id, sicher: m.get(p.id).sicher }));
+    ok.sort((a, b) => (a.sicher === b.sicher ? vergleiche(a.rid, b.rid) : a.sicher ? -1 : 1));
+    kandidaten.set(s.key, ok);
+  }
+
+  // Le plan réel sur la demande : les postes déjà tenus restent tenus (protégés) — sauf si la personne n'est plus
+  // admissible (on rouvre ce seul poste, ch. 7.2 ④) ou si le plan l'a mise deux fois au même instant.
+  const fest = new Map();
+  const hinweise = [...n.hinweise];
+  const wiedereroeffnet = [];
+  const festProPerson = new Map();
+  for (const z of n.zuteilungen) {
+    if (!imAuftrag.has(z.engagementId) || n.doppelBelegt.has(z)) continue;
+    const frei = slots.find((s) => s.engagementId === z.engagementId && s.funktion === String(z.rolle || "") && !fest.has(s.key));
+    if (!frei) continue;
+    const u = urteil.get(frei.key).get(z.ressourceId);
+    const fruehere = festProPerson.get(z.ressourceId) || [];
+    const kollidiert = fruehere.some((x) => !(x.engagementId === frei.engagementId && z.zweitfunktion) && konflikt(frei.segment, x.segment, ruhe));
+    if (!u || !u.ok || kollidiert) {
+      wiedereroeffnet.push({ slot: frei, ressourceId: z.ressourceId, gruende: u ? u.nein : [] });
+      continue;
+    }
+    fest.set(frei.key, { rid: z.ressourceId, sicher: u.sicher, fest: true });
+    if (!z.zweitfunktion) { fruehere.push(frei); festProPerson.set(z.ressourceId, fruehere); }
+  }
+
+  const { belegung, vollstaendig, knoten } = suchen({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten });
+
+  // ⑤ LES VERDICTS, un par engagement.
+  const zuteilungenAus = [];
+  for (const s of slots) {
+    const b = belegung.get(s.key);
+    if (b) zuteilungenAus.push({ ressourceId: b.rid, engagementId: s.engagementId, segment: { ...s.segment }, rolle: s.funktion, fest: !!fest.get(s.key), sicher: b.sicher });
+  }
+  const engagementVon = (rid) => zuteilungenAus.filter((z) => z.ressourceId === rid);
+  const verdikte = [];
+  let stundenGefordert = 0, stundenBesetzbar = 0, stundenBereit = 0;
+  const betroffen = new Map();   // slot.key → segment : chaque poste une fois (union, jamais la somme des causes)
+  let postenFehlend = 0, bloeckeImDefizit = 0, teamsVoll = 0;
+
+  for (const b of n.bedarfe) {
+    const meineTeams = teamListe.filter((t) => t.engagementId === b.engagementId);
+    const meineSlots = slots.filter((s) => s.engagementId === b.engagementId);
+    const gruende = [];
+    const fehlend = [];
+    const quellenStand = { ...qMap };
+    let unmoeglich = false, vorbehalt = false;
+    const dauerMin = b.segment.bis - b.segment.von;
+    stundenGefordert += dauerMin * meineSlots.length;
+    let fehltHier = 0;
+    const teamDetail = [];
+    for (const t of meineTeams) {
+      const leer = t.slots.filter((s) => !belegung.get(s.key));
+      const voll = leer.length === 0;
+      stundenBesetzbar += dauerMin * (t.slots.length - leer.length);
+      if (voll) teamsVoll++;
+      const unsichereSlots = t.slots.filter((s) => belegung.get(s.key) && !belegung.get(s.key).sicher);
+      if (voll && !unsichereSlots.length) stundenBereit += dauerMin * t.slots.length;
+      if (!voll) {
+        fehltHier += leer.length;
+        for (const s of t.slots) betroffen.set(s.key, s.segment);
+        const proFunktion = new Map();
+        for (const s of leer) proFunktion.set(s.funktion, (proFunktion.get(s.funktion) || 0) + 1);
+        const teil = [...proFunktion].map(([f, a]) => `${a} × ${f}`).join(", ");
+        for (const [f, a] of proFunktion) fehlend.push({ funktion: f, segment: { ...b.segment }, anzahl: a });
+        const teamStd = std(dauerMin * t.slots.length);
+        if (vollstaendig) {
+          unmoeglich = true;
+          gruende.push(t.slots.length > 1
+            ? { code: "TEAM_UNVOLLSTAENDIG", text: `Team nicht vollständig: ${teil} fehlt. Ohne diese Funktion kann das ganze Team nicht arbeiten (${teamStd} betroffen).`, quelle: "Personal" }
+            : { code: "FEHLT", text: `${teil} fehlt (${teamStd} betroffen).`, quelle: "Personal" });
+        } else {
+          vorbehalt = true;
+          gruende.push({ code: "SUCHE_ABGEBROCHEN", text: `Keine vollständige Besetzung gefunden (${teil} offen, ${teamStd} betroffen). Die Suche wurde abgebrochen; eine andere Lösung ist möglich.`, quelle: "Personal" });
+        }
+        // Les ressources disputées : admissibles ici, mais tenues ailleurs dans la solution commune.
+        for (const s of leer) {
+          for (const k of kandidaten.get(s.key)) {
+            const woanders = engagementVon(k.rid).filter((z) => z.engagementId !== b.engagementId);
+            if (!woanders.length) continue;
+            const ziel = woanders.map((z) => z.engagementId).join(", ");
+            gruende.push({ code: "RESSOURCE_GETEILT", text: `${name(n.personen.get(k.rid))} könnte ${s.funktion} übernehmen, ist aber in der gemeinsamen Lösung bei ${ziel} eingeteilt und kann nur an einer Stelle arbeiten.`, quelle: "Personal", ressourceId: k.rid });
+          }
+          if (!kandidaten.get(s.key).length) gruende.push({ code: "KEIN_KANDIDAT", text: `Für ${s.funktion} gibt es niemanden, der zu dieser Zeit zulässig ist.`, quelle: "Personal" });
+        }
+      } else if (unsichereSlots.length) {
+        vorbehalt = true;
+        const wer = unsichereSlots.map((s) => {
+          const u = urteil.get(s.key).get(belegung.get(s.key).rid);
+          return `${name(n.personen.get(belegung.get(s.key).rid))} (${s.funktion}: ${u.vorbehalt.map((g) => grundText(g, s.funktion, ruhe)).join(", ")})`;
+        }).join("; ");
+        gruende.push({ code: "BESTAETIGUNG_OFFEN", text: `Team besetzbar, aber noch zu bestätigen: ${wer}.`, quelle: "Personal" });
+      }
+      teamDetail.push({
+        team: t.team, vollstaendig: voll,
+        posten: t.slots.map((s) => {
+          const bel = belegung.get(s.key);
+          return {
+            funktion: s.funktion, ressourceId: bel ? bel.rid : null, sicher: bel ? bel.sicher : false, fest: !!fest.get(s.key),
+            kandidaten: personenSortiert.map((p) => {
+              const u = urteil.get(s.key).get(p.id);
+              const anderswo = u.ok && !(bel && bel.rid === p.id) && engagementVon(p.id).some((z) => z.engagementId !== b.engagementId || z.rolle !== s.funktion);
+              return { ressourceId: p.id, zulaessig: u.ok, sicher: u.sicher, gruende: anderswo ? [...u.vorbehalt, GRUND.IN_LOESUNG_ANDERSWO] : u.ok ? u.vorbehalt : u.nein,
+                text: (anderswo ? [...u.vorbehalt, GRUND.IN_LOESUNG_ANDERSWO] : u.ok ? u.vorbehalt : u.nein).map((g) => grundText(g, s.funktion, ruhe)).join("; ") };
+            }),
+          };
+        }),
+      });
+    }
+    if (fehltHier) { postenFehlend += fehltHier; bloeckeImDefizit++; }
+    for (const w of wiedereroeffnet.filter((x) => x.slot.engagementId === b.engagementId)) {
+      gruende.push({ code: "PLAN_POSTEN_WIEDER_OFFEN", text: `${name(n.personen.get(w.ressourceId))} steht im Plan auf ${w.slot.funktion}, ist aber nicht mehr zulässig (${w.gruende.map((g) => grundText(g, w.slot.funktion, ruhe)).join(", ") || "zur selben Zeit doppelt"}). Der Posten wurde neu geprüft.`, quelle: "Wochenplan", ressourceId: w.ressourceId });
+    }
+    for (const k of n.konflikte.filter((x) => x.engagementIds.includes(b.engagementId))) gruende.push({ code: k.code, text: k.text, quelle: "Wochenplan", ressourceId: k.ressourceId });
+    for (const h of hinweise.filter((x) => x.engagementId === b.engagementId)) gruende.push({ code: h.code, text: h.text, quelle: h.quelle });
+    if (!meineSlots.length) { vorbehalt = true; gruende.push({ code: "KEIN_POSTEN", text: "Für dieses Engagement ist keine Funktion angegeben.", quelle: "Bedarf" }); }
+    if (fehlendeQuellen.length) {
+      vorbehalt = true;
+      gruende.push(datenFehlen(fehlendeQuellen.map((q) => `${q} nicht gelesen`), fehlendeQuellen.join(", ")));
+    }
+    gruende.push({ code: "NUR_PERSONAL", text: "Nur Personal geprüft: Fahrzeug, Unterkunft und Material sind in diesem Verdikt nicht enthalten.", quelle: "Personal" });
+    const zustand = unmoeglich ? ZUSTAND.NICHT_MOEGLICH : vorbehalt ? ZUSTAND.ZU_BESTAETIGEN : ZUSTAND.BEREIT;
+    // Le verdict est construit par le kern (id stable, règle 1, validation) ; le détail du lot s'y ajoute.
+    const kernV = verdikt({ engagementId: b.engagementId, segment: b.segment, domaene: DOMAENE, zustand, gruende, fehlend, quellen: quellenStand });
+    verdikte.push({
+      ...kernV,
+      engagementId: b.engagementId, baustelle: b.baustelle || "", segment: { von: b.segment.von, bis: b.segment.bis }, geschuetzt: !!b.geschuetzt,
+      detail: { teams: teamDetail },
+    });
+  }
+  if (fehlendeQuellen.length) stundenBereit = 0;   // règle 1 : rien n'est « bereit » tant qu'une source obligatoire manque
+  const stundenBetroffen = [...betroffen.values()].reduce((s, seg) => s + (seg.bis - seg.von), 0);
+  return {
+    kopie: true, schreibt: false,
+    verdikte,
+    zuteilungen: zuteilungenAus,
+    konflikte: n.konflikte,
+    hinweise,
+    suche: { vollstaendig, knoten },
+    summe: {
+      postenGesamt: slots.length, postenBesetzt: slots.length - postenFehlend, postenFehlend,
+      teamsGesamt: teamListe.length, teamsVollstaendig: teamsVoll, bloeckeImDefizit,
+      minutenGefordert: stundenGefordert, minutenBesetzbar: stundenBesetzbar, minutenBereit: stundenBereit, minutenBetroffen: stundenBetroffen,
+      text: `${std(stundenBereit)} von ${std(stundenGefordert)} bereit · ${postenFehlend} ${postenFehlend === 1 ? "Posten fehlt" : "Posten fehlen"} in ${bloeckeImDefizit} ${bloeckeImDefizit === 1 ? "Block" : "Blöcken"}`,
+    },
+    quellen: qMap,
+  };
+}
+
+/** Minutes distinctes d'une liste de segments (union, kern). */
+export { minutenEinmal };

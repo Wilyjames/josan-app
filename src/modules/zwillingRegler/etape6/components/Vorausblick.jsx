@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
-import { kontrolleAn } from "../kontrolle.js";
+import { kontrolleAn } from "../kontrolle.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
 import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
 import { schalterAn } from "../../../../data/backendFlag.js";
@@ -104,7 +104,7 @@ async function echteFabriken() {
 const fabrikenStandard = mitO2(echteFabriken);   // Q3 · O2 : AUS, echteFabriken telle quelle
 export default function Vorausblick({ quellen = null, start = null, fabriken = fabrikenStandard, prognoseIstPorte = null } = {}) {
   const an = kontrolleAn();
-  const [d, setD] = useState(start);
+  const [dRoh, setD] = useState(start); const d = vorausblickSicht(dRoh);   // FIX-PROFILS G2 : à l'écran (AUS : le même objet)
   const piAn = prognoseIstAn();   // N3 point 4 : AUS → false, rien de ce qui suit ne s'exécute
   const [vg, setVg] = useState(undefined);
   // l'hôte passe une flèche neuve à chaque rendu (la Lage se repeint chaque minute) : la dernière est gardée, le calcul
