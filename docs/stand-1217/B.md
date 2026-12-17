@@ -622,3 +622,93 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - Piste notée : la relance d'un Aushang non confirmé pourrait suivre le modèle du rappel d'Anforderung, après Ja. Elle n'est pas posée ici.
 - **`zeilen.js`** : un Ablauf de module (`<module>.ablauf.<nom>`) ne reçoit jamais le préfixe par défaut. Les ids de terrain et de res sont inchangés (bancs).
 - **Bancs** : `wirkung-ln-projekte-notation.test.js` 4 : chaque clé AUS, le domaine n'est pas chargé même avec les sept autres AN ; +47, +29, +7 gestes exactement ; couverture exacte contre le champ `gestes` des Regler et le KATALOG. `src/lib/vernetzung` : 197/197 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 139,7 kB), `dist/` factice.
+
+## LOT 30 · V6.netz.2 et V6.netz.3 — 71 Regler du Netz sans Ablauf : deux Abläufe branchés, le reste classé
+
+- **Branché** (`wirkung/netz.js`, même clé `vernetzung:wirkung_netz_1217`) : les deux Abläufe du catalogue nommés dans le champ `gestes` des lignes netz.
+  - `D2.tagesbericht.netzEskalationEinstellen` (6 pas, ligne netz.3 `zwillingFunktionRegler.js:54`) ;
+  - `D2.tagesbericht.ablaufFuehren` (4 pas, ligne netz.1 `wasWaereKomplett.js:18`, trouvée par le banc de couverture) ;
+  - 10 gestes à 1, raison dite : la Chefin règle et conduit le Netz ; le Zwilling ne règle pas ses propres freins et n'arrête ni ne relance le moteur. Le domaine netz compte 25 gestes et 10 Abläufe.
+- **Classement des 71 lignes** (31 netz.2, 40 netz.3) :
+  - **S**, 30 lignes : branchable sans migration, côté navigateur, sous une clé AUS ; un lot par module ensuite ;
+  - **M**, 19 lignes : il faut une migration (fonction serveur, cron, Edge-Funktion) ; elle sera écrite, jamais appliquée, dans son lot ;
+  - **E**, 13 lignes : décision de la propriétaire, parce que la ligne touche l'argent, l'envoi au client, l'évaluation de personnes, ou lève un plafond posé exprès (§16, STUFE_FREIGEGEBEN, standard_frei) ;
+  - **K**, 9 lignes : rien à faire ; un Schutz voulu, un affichage voulu, un dépôt mort, ou une règle qui l'interdit (santé, paie V11).
+- **Choix** :
+  - Une ligne qui mêle S et E (comme « Stufe durchreichen, ab 4 selbst ausführen ») est classée S ; sa part au niveau 4 reste E, notée dans la colonne.
+  - Les migrations M ne sont pas écrites dans ce lot : chacune touche une fonction serveur existante, qu'il faut lire avant ; elles viendront une par lot.
+- **Bancs** : `wirkung-netz-geld.test.js` 3, avec la couverture qui lit aussi les Abläufe du catalogue nommés dans le champ `gestes` ; +25 puis +40 gestes exactement. `src/lib/vernetzung` : 197/197 en UTC et en Europe/Berlin. Build : 139 (`wirkung` : 141,0 kB), `dist/` factice.
+
+| # | Lot | Ref | Fall | Classe | Note |
+|---|---|---|---|---|---|
+| 1 | netz.3 | `supabase/migrations/20261214120200_autopilot_autonomie.sql:62` | gelesen ohne Wirkung | S | gedeckt : V6.projekte lit la Stufe (gestes à 1) |
+| 2 | netz.3 | `supabase/migrations/20261214120200_autopilot_autonomie.sql:177` | gelesen ohne Wirkung | E | envoi de LN au client au Termin |
+| 3 | netz.2 | `supabase/migrations/20261214120200_autopilot_autonomie.sql:117-124` | gelesen ohne Wirkung | K | Geld nur von Hand (V6.geld, à 1) |
+| 4 | netz.3 | `src/modules/tagesbericht/components/SignalReglerTeil.jsx:91 (netz_sign` | gelesen ohne Wirkung | S | le navigateur lit netz_signal_regler (RPC existante) |
+| 5 | netz.3 | `« Die Höchstlast bremst das Netz heute nicht » : seul le jumeau la com` | gelesen ohne Wirkung | M | netz_motor lit netz_funktion_last_wert |
+| 6 | netz.3 | `src/modules/tagesbericht/signalRegler.js:48` | gelesen ohne Wirkung | S | comme la ligne SignalReglerTeil |
+| 7 | netz.2 | `src/modules/tagesbericht/signalRegler.js:40` | nicht gelesen | E | lever gesperrt_grund kraftstoff_geld touche l'argent |
+| 8 | netz.3 | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:110-111 (ko` | gelesen ohne Wirkung | E | accusé et texte de Rückgabe restent humains (migration 1214) |
+| 9 | netz.3 | `src/modules/tagesbericht/verteilungDienst.js:43` | nur Schirm | K | carte déjà retirée ; dépôt mort, aucun comportement |
+| 10 | netz.3 | `src/modules/tagesbericht/zwillingFunktionRegler.js:54 (netz_funktion_l` | gelesen ohne Wirkung | M | netz_motor lit la Höchstlast avant d'ouvrir une étape |
+| 11 | netz.2 | `RW1` | gelesen_ohne_wirkung | M | exécution serveur au niveau 4/5 |
+| 12 | netz.2 | `RW2` | gelesen_ohne_wirkung | S | handDeckt : griser kern/zugewiesen |
+| 13 | netz.2 | `RW4` | gelesen_ohne_wirkung | S | relire les Stufen après un Ja du Regler |
+| 14 | netz.3 | `RW5` | gelesen_ohne_wirkung | S | NIVEAU_MAX aligné sur STUFEN 1–5 |
+| 15 | netz.2 | `RW6` | nie_gelesen | E | §16 : SAMMEL_JA_ERLAUBT reste false |
+| 16 | netz.3 | `R.draht.stufe_entscheidung` | gelesen_ohne_wirkung | E | plafond STUFE_FREIGEGEBEN=1 ; le lever est une décision |
+| 17 | netz.3 | `R.netzmotor.stufen_standard` | gelesen_ohne_wirkung | E | schalter.standard_frei |
+| 18 | netz.2 | `ROW.planspiel.maquetteOhneGeste` | nie_gelesen | S | Maquette → gestes existants |
+| 19 | netz.2 | `ROW.planspiel.katalogZeileEinstellen` | nie_gelesen | S | adaptateur sur zwilling_katalog_verteilung |
+| 20 | netz.2 | `ROW.planspiel.stellschraubeOhneKnopf` | nie_gelesen | S | gestes manquants sur RPC existantes |
+| 21 | netz.2 | `ROW.planspiel.netzInStadt` | gelesen_ohne_wirkung | S | netz dans gestenBruecke.eingabeAus |
+| 22 | netz.2 | `ROW.ketten.bereichsstufe` | gelesen_ohne_wirkung | S | Stufe passée à vorschau ; exécution seule au niveau 4 : E |
+| 23 | netz.3 | `RoW.kette.sollGlied` | gelesen_ohne_wirkung | S | fait au Halter quand l'Ampel est rouge |
+| 24 | netz.3 | `RoW.profilziel.soll` | gelesen_ohne_wirkung | S | écart → cloche |
+| 25 | netz.3 | `RoW.bedingung.soll` | gelesen_ohne_wirkung | S | dépassement → alarme au Halter |
+| 26 | netz.3 | `RoW.ablauf.fristgerecht` | gelesen_ohne_wirkung | S | resserrer les Fristen |
+| 27 | netz.3 | `frist.einheit` | gelesen_ohne_wirkung | S | unité de la Frist alignée sur le catalogue |
+| 28 | netz.3 | `frist.mitarbeiterwelt` | nie_gelesen | M | Fristen évaluées côté serveur |
+| 29 | netz.3 | `autonomie.verlauf` | gelesen_ohne_wirkung | S | envoyer la Meldung hors hotfix Lesbar |
+| 30 | netz.3 | `autonomie.stufe.leitstand` | nie_gelesen | S | lire la Stufe avant option() |
+| 31 | netz.3 | `ROW.regelschleife.stufe` | nie_gelesen | S | schleifeSchritt lit la Stufe |
+| 32 | netz.3 | `ROW.anforderungErfuellt.stufe` | nie_gelesen | S | Regler, standard = 4 d'aujourd'hui |
+| 33 | netz.3 | `ROW.stundenAbgleich.stufe` | nie_gelesen | K | mesure des heures : V11, rien n'est écrit |
+| 34 | netz.3 | `ROW.abwesenheitErsatz.stufe` | nie_gelesen | S | Stufe 3 : Einplanen proposé |
+| 35 | netz.3 | `ROW.notationFakten.stufe` | nie_gelesen | K | Schutz bewusst, plafond 3 (notation à 1 dans V6.notation) |
+| 36 | netz.3 | `ROW.notationImRang.plus` | gelesen_ohne_wirkung | E | poids PLUS de la Notation : évaluation de personnes |
+| 37 | netz.3 | `ROW.leitstand.autonomieMelden` | gelesen_ohne_wirkung | S | compter après exécution réelle |
+| 38 | netz.3 | `ROW.monatsLernen` | nie_gelesen | E | Soll mensuel fixé seul au niveau 4 |
+| 39 | netz.3 | `ROW.planLvGlocke` | nie_gelesen | S | 1 Glocke, 2 Vorschlag ; plus haut non (Geld) |
+| 40 | netz.3 | `ROW.nachziehen` | nie_gelesen | S | Regler « Planänderung zieht Module nach », standard automatique |
+| 41 | netz.3 | `ROW.szenarioUebernahme` | nie_gelesen | K | documenter : reste à 3 |
+| 42 | netz.3 | `ROW.prognoseFoto` | nie_gelesen | M | cron (n3:q2_reste_1213) |
+| 43 | netz.3 | `ROW.einstellenStufe` | gelesen_ohne_wirkung | K | bewusst : affichage seul |
+| 44 | netz.3 | `R.selbststaendigkeit.verhalten` | nie_gelesen | S | Befund-Aktion lit la Bereichsstufe |
+| 45 | netz.3 | `R.band.stufe4und5` | gelesen_ohne_wirkung | S | niveau 3 attend le Ja ; 4 et 5 : E |
+| 46 | netz.3 | `R.band.stufe1und2` | gelesen_ohne_wirkung | S | niveau 2 avec bouton Ja, 1 informe |
+| 47 | netz.3 | `R.verhalten.befundAktion` | nie_gelesen | S | Befund-Aktion reçoit la Stufe |
+| 48 | netz.3 | `row.lot09.ereignisStufe` | nie_gelesen | M | Stufe lue dans les Abläufe serveur d'événement |
+| 49 | netz.3 | `row.lot09.bandStufe4` | gelesen_ohne_wirkung | E | limite (heures, montant) du niveau 4 |
+| 50 | netz.3 | `row.lot09.modulVerhalten` | nie_gelesen | S | Modul-Vorschläge liés à une Stufe |
+| 51 | netz.2 | `row.lot09.ksWaechter` | server_ignoriert | M | Kraftstoff-Glocke serveur lit autopilot_stufen_lesen |
+| 52 | netz.3 | `waechter_uhr.uebernommen` | gelesen_ohne_wirkung | M | waechter_uhr_ticken appelle les familles uebernommen |
+| 53 | netz.2 | `read_from.planung=tables (ks-schaetz-waechter)` | server_ignoriert | M | plan_wochen_lesen pour read_from.planung=tables |
+| 54 | netz.2 | `row.ln.mail` | nie_gelesen | E | envoi de LN au client |
+| 55 | netz.2 | `row.ln.offenbach` | nie_gelesen | E | Rücklauf vers einsatz_zur_rechnung : facture |
+| 56 | netz.2 | `row.ln.kwFehlt` | nie_gelesen | S | niveau 3 : brouillon de LN ; niveau 4 : E |
+| 57 | netz.2 | `row.fuhrpark.fristen` | nie_gelesen | M | ticks Fuhrpark liés à autopilot_darf |
+| 58 | netz.2 | `row.material` | nie_gelesen | M | Mietende/Mindestbestand serveur (PSA : fait en V6.verw.3b) |
+| 59 | netz.2 | `row.projekte.lv` | nie_gelesen | E | Nachtrag : argent |
+| 60 | netz.2 | `row.verwaltung.bg` | nie_gelesen | K | BG-Anzeige : données de santé, jamais dans un brouillon |
+| 61 | netz.2 | `row.zwilling.kette` | nie_gelesen | M | Edge-Funktion de la Kette |
+| 62 | netz.2 | `row.plan.stufe1` | gelesen_ohne_wirkung | M | autopilot_darf('plan', 1) informe |
+| 63 | netz.2 | `row.terrain.a1` | gelesen_ohne_wirkung | M | échelonner la cloche terrain |
+| 64 | netz.2 | `row.terrain.a2Vollzug` | server_ignoriert | M | revérifier _darf(4) au Vollzug |
+| 65 | netz.2 | `row.terrain.ohneLeser` | server_ignoriert | M | _darf rend false sans lecteur, comme geld |
+| 66 | netz.2 | `row.terrain.stufe3` | gelesen_ohne_wirkung | M | chemin Ja pour anforderung_schliessen |
+| 67 | netz.2 | `row.geld.lexoffice45` | nie_gelesen | K | Schutz : plafond visible par gesteGrenzeText |
+| 68 | netz.2 | `row.geld.abgleich` | nie_gelesen | E | Abgleich Geld |
+| 69 | netz.2 | `row.geld.erledigt` | server_ignoriert | M | geld_autopilot_darf(4) dans geld_autopilot_erledigt |
+| 70 | netz.2 | `row.komm.stufe5` | gelesen_ohne_wirkung | K | aucune règle ne demande 1 ou 5 |
+| 71 | netz.2 | `row.komm.abwesendStufe3` | gelesen_ohne_wirkung | M | rappel à l'Anbieter en cas d'absence |
