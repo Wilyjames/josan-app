@@ -178,7 +178,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
     <header className="tb-mzf-kopf" data-anker="mein-zwilling.kopf">
       <div className="tb-mzf-titelblock">
         <h2>{tt(titel)}</h2>
-        <p className="tb-mzf-satz">{tt(satz)}</p>
+        <p className="tb-mzf-satz">{tt(satz)}{profileZeile() || null}</p>
         {datumText || funktionen.length ? (
           <div className="tb-mzf-zeile">
             {datumText ? <time className="tb-mzf-datum" dateTime={iso(tag)}>{datumText}</time> : null}
@@ -371,5 +371,5 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
 }
 // Z1 · étape 8 (13.12) : « Meine Schritte » lit zwilling_meine_ablaeufe seul quand zwilling:alt_rueckbau_1213 et le catalogue sont AN.
 import { rueckbauAn } from "../../zwillingRegler/etape8/schalter.js";
-import { verteilungAn as katalogVerteilungAn } from "../../zwillingRegler/stand.js";
+import { verteilungAn as katalogVerteilungAn } from "../../zwillingRegler/stand.js"; import { profileZeile } from "../../../lib/fixProfileAlle1217.js";   // C7 17.12 : fix:profile_alle_1217 (AUS : "")
 function katalogAllein() { return rueckbauAn() && katalogVerteilungAn(); }

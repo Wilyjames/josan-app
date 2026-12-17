@@ -8,7 +8,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../../tagesbericht/ablauf.js";
-import { viaText } from "../../tagesbericht/meinZwillingTag.js"; import { lesbarAn } from "../../../lib/lesbarErledigt1215.js";
+import { viaText } from "../../tagesbericht/meinZwillingTag.js"; import { lesbarAn } from "../../../lib/lesbarErledigt1215.js"; import { profileZeile } from "../../../lib/fixProfileAlle1217.js";   // C7 17.12 : fix:profile_alle_1217 (AUS : "")
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZpAbschnitt, ZpLeer, ZpFehler, ZpMeldung, ZpChips, ZpChip, ZpFuss } from "./Teile.jsx";
 
 const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
@@ -18,7 +18,7 @@ const fristStand = (frist, heute) => (!frist ? "offen" : frist < heute ? "gefahr
 function Kopf({ titel, satz, funktionen = [], zahl = null }) {
   return (
     <>
-      <ZpKopf marke={tt(titel === "Mein digitaler Zwilling" ? "Zwilling · deine Funktionen heute" : "Mein digitaler Zwilling")} titel={tt(titel)} satz={tt(satz)} zahl={zahl} />
+      <ZpKopf marke={tt(titel === "Mein digitaler Zwilling" ? "Zwilling · deine Funktionen heute" : "Mein digitaler Zwilling")} titel={tt(titel)} satz={tt(satz) + profileZeile()} zahl={zahl} />
       {funktionen.length ? (
         <ZpChips label={tt("Meine Funktionen heute")}>
           {funktionen.map((f) => <ZpChip key={f.funktion_id} ton={f.als === "vertretung" ? "akzent" : undefined} data-funktion={f.funktion_id}>{f.name}{f.als === "vertretung" ? ` · ${tt("Vertretung")}` : ""}</ZpChip>)}

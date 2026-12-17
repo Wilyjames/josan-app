@@ -13,7 +13,7 @@
 import { tt } from "../../../i18n.js"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js"; import { MzZahl } from "../../zwillingRegler/premium/kachelKnopf1214.jsx";
 import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js"; import { lesbarAn, MZ_OFFEN_TITEL, MZ_OFFEN_SATZ } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "../../smart/components/StartIcon.jsx";
-import { tagLang, viaText } from "../meinZwillingTag.js";
+import { tagLang, viaText } from "../meinZwillingTag.js"; import { profileZeile } from "../../../lib/fixProfileAlle1217.js";   // C7 17.12 : fix:profile_alle_1217 (AUS : "")
 
 export const MZP_RUHE_TITEL = "Heute liegt nichts bei dir";
 export const MZP_RUHE_SATZ = "Keine offenen Schritte, Aufträge oder Signale für deine Funktionen.";
@@ -35,7 +35,7 @@ function Kopf({ funktionen, heute, titel, satz }) {
   return (
     <header className="tb-mzp-kopf" data-anker="mein-zwilling.kopf">
       <h2>{tt(titel)}</h2>
-      <p className="tb-mzp-satz">{tt(satz)}</p>
+      <p className="tb-mzp-satz">{tt(satz)}{profileZeile() || null}</p>
       {tag || (funktionen && funktionen.length) ? (
         <div className="tb-mzp-kopfzeile">
           {tag ? <time className="tb-mzp-datum" dateTime={String(heute).slice(0, 10)}>{tag}</time> : null}
