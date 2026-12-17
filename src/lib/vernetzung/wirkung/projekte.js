@@ -8,6 +8,9 @@
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
+import { wirkungKarteLesen } from "../lauf.js";
+import { ichTuerGesten } from "./ichTuer.js";   // V9c : les pas IDENTITAET par la porte ich, sous sa clé (AUS)
+import { ICH_SCHALTER } from "../ich.js";
 import { PROJEKTE_REPRISE } from "./projekteReprise.js";   // V6.reprise (LOT 45) : le plafond = ce que la porte permet
 
 export const D = "projekte";
@@ -56,4 +59,5 @@ export const PROJEKTE_AUSLOESER = Object.freeze([]);
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
   for (const g of PROJEKTE_GESTEN) gesteRegistrieren(g);
+  if (wirkungKarteLesen(ICH_SCHALTER)) for (const g of ichTuerGesten(PROJEKTE_GESTEN)) gesteRegistrieren(g);   // V9c : par-dessus, même id
 }
