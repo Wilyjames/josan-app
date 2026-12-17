@@ -1,7 +1,7 @@
 # État de la fenêtre B (SESSION B, colonne B, lots B5+) — mis à jour toutes les 10 min
 
-**Mise à jour** : 17.12.2026, 12:03 UTC.
-**Branche** : `reprise/ablaeufe-katalog-1217`. Dernier lot poussé : `71e8a14e54` (LOT 47, V9a). ls-remote = local : OUI.
+**Mise à jour** : 17.12.2026, 12:08 UTC.
+**Branche** : `reprise/ablaeufe-katalog-1217`. Dernier lot poussé : `9a4e6eacde` (LOT 48, V9c). ls-remote = local : OUI.
 
 ## Lots faits (V6.reprise : le plafond = ce que le code permet)
 | LOT | sha | domaine | plafonds (1/2/3/4) |
@@ -18,19 +18,12 @@
 | 45 | 70ba1b4c53 | projekte | 8/14/3/4 |
 | 46 | d36d872554 | notation | 4/0/1/2 (Art. 22 DSGVO garde les décisions) |
 | 47 | 71e8a14e54 | V9a admin-accounts | aktiv 4, Rollen 4, einladen 3, löschen 3, Passwort 1 (clé vernetzung:admin_tuer_1217) |
+| 48 | 9a4e6eacde | V9c ich | Kanal senden 4, Hausregel 4, Dossier löschen 3, Kanal zurücknehmen 3, Doku erstellen 3, Aushang 2 (clé vernetzung:ich_1217) |
 V6.reprise est TERMINÉE pour les 10 domaines. Vernetzung : 253/253 tests en UTC et en Berlin. Build factice : 139 assets, reel 0.
 Le détail de chaque lot est dans docs/stand-1217/B.md ; les comptes et les bancs dans docs/schalter/vernetzung-wirkung-1217.md.
 
-## Lot en cours : V9c (LOT 48), conception, aucun fichier modifié
-- La porte `ich` sera écrite dans `src/lib/vernetzung/ich.js` : elle lit `akteurKarte.verlaufAkteur()` (name, drole, droles, email, maId), sous la clé `vernetzung:ich_1217` (AUS, client seulement, pas d'entrée ETAT-CIBLE). Les gestes seront enregistrés par-dessus, comme pour V9a.
-- Pas relevés sous la clé :
-  - projekte dossierLoeschen → 3 (`projektierungRepository.loeschen`, akteur `{id: nom, name}` comme ProjektierungBereich) ;
-  - Hausregeln → 4 (un champ ; le retour est un regelwerkSpeichern des valeurs d'avant) ;
-  - Dokumentation erstellen → 3 ;
-  - ln kanalSenden → 4 si zuruecknehmenAn, sinon 3 (vonId = « drole:<drole> », le repli du code) ;
-  - kanalZuruecknehmen → 3.
-- L'Aushang reste à 2 : la cloche a besoin des destinataires, qui vivent dans le Hook de la vue.
-- Réponse d'allumage envoyée à la coordination : OUI pour frist_einheit et autonomie_beleg ; OUI sous condition des migrations 120500, 120600 et 120700 pour wirkung_*, ereignis et luecken_*.
+## Lot en cours : V9b (LOT 49), début ; aucun fichier modifié
+Le brouillon structuré : l'entwurf porte un champ `json` (texte JSON) que l'exécuteur relit et que la porte valide. Ce sera la clé `vernetzung:entwurf_objekt_1217` (AUS) ; les gestes seront enregistrés par-dessus, comme V9a et V9c. Les pas OBJEKT des domaines res, komm, ln et projekte montent à 3 ou 4 selon leur rückweg. Il faut d'abord voir comment `flach` aplatit l'entwurf (gesten.js et ausfuehren.js).
 
 ## Ensuite
 - (V9a faite, LOT 47.) V9b : brouillon structuré (objet JSON validé par la porte), sous une clé AUS ; les pas « OBJEKT » (res, komm, ln, projekte) montent à 3 ou 4 selon leur rückweg.
@@ -51,7 +44,8 @@ Aucune écrite.
 
 ## Clés à allumer (toutes AUS aujourd'hui)
 - `vernetzung:wirkung_<domaine>_1217` (10 domaines) ;
-- `vernetzung:admin_tuer_1217` (V9a, faite ; client seulement, pas d'entrée ETAT-CIBLE).
+- `vernetzung:admin_tuer_1217` (V9a, faite ; client seulement, pas d'entrée ETAT-CIBLE) ;
+- `vernetzung:ich_1217` (V9c, faite ; client seulement).
 
 ## Blocages
 Aucun. Constat hors lot : `t12-etat-cible-pglite` est déjà rouge. Il manque à ETAT-CIBLE 13 gardes de migrations d'autres lots : fix:*_1216/1217, hotfix:*_1216, sicherheit:*_1217. `/scratchpad.log` est toujours à la racine : signalé, pas supprimé.
