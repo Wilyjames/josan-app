@@ -38,3 +38,21 @@ aucun pas de paie joué ni lu (titres seuls), `jedes` distribué à personne.
 `node scripts/adapt-jumeau-1216/katalog-sql.mjs`), `20261216400100` (borne nr), `20261216400200` (`zwilling_meine_ablaeufe`).
 Clé AUS : `jumeau_nr_max` = 8, `jumeau_katalog_profile` = null, donc chaque fonction répond comme hier.
 **Retour serveur** : `supabase/rollback/20261216400200…`, puis `…400100…`, puis `…400000…_inverse.sql`, dans cet ordre.
+
+## C8 (17.12.2026) — les 8 ids de plus de 40 caractères
+
+Le moteur serveur n'accepte que `^[a-z0-9_]{2,40}$` (32 fonctions, 23 contraintes, en prod). Plutôt qu'élargir le moteur, chaque
+id du catalogue tiré du code de plus de 40 caractères reçoit un **id moteur** court et déterministe (`src/lib/zwilling/motorId1217.js` :
+31 premiers caractères + « _ » + FNV-1a de l'id, 40 caractères), aux deux seules portes : `katalogTor.js` (client ; `code_id` garde
+l'id du code, et `nrMax` / `jumeauKatalogSchritte` / `jumeauVerlauf` reconnaissent les deux) et `scripts/adapt-jumeau-1216/katalog-sql.mjs`
+(serveur, migration 20261216400000 régénérée : 58 lignes). Les 327 autres ids ne changent pas. Clé AUS : rien n'est lu.
+Banc : `src/lib/zwilling/__tests__/motor-id-1217.test.js`.
+**En prod** (400000 appliquée le 17.12 ~01h, clé AN) : `20261217200800` fait passer les données serveur aux ids moteur — les
+58 lignes de `jumeau_katalog_1216`, les 9 renvois de `signale_v2_plan.ablauf` (aufgabe_*, todo_*, bericht_gemeldet,
+kraftstoff_nachricht, tankbeleg_doppelt) et les niveaux du moteur `netz_motor_stufen.element` (seul écrivain sans borne à 40 :
+netz_motor_stufe_setzen) — LISTE EXPLICITE (lot 5b : la recherche générique faisait 57014 sur `sicherung_tabellen` en prod),
+UPDATE par égalité / clé primaire, jamais de regex ; sauvegardes, journaux, app_state et paie jamais lus ni réécrits. Les autres
+colonnes d'Ablauf refusent un id de plus de 40 caractères à l'écriture (zwilling_regler_soll, zwilling_frist, netz_schutz_klassen,
+netz_eskalation_*, netz_motor_vorgaenge…). Idempotente, inverse fournie. Comptage lecture seule avant/après, MÊME liste :
+`scripts/adapt-jumeau-1216/ids-lang-zaehlen.sql`.
+Banc : `src/lib/zwilling/__tests__/jumeau-motor-ids-1217-pglite.test.js` (part de l'état prod).

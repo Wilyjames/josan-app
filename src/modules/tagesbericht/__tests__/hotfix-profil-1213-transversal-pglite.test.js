@@ -67,6 +67,11 @@ const DROLE_GLEICH_ERLAUBT = {
   zwilling_hauptprofil_konten: "branche AUS (corps de 110000, drole seul) ; AN : zwilling_hp_konten",
   // Z1 N3 (13.12, accord Z1 15:01) : les quatre portes N3 lisent drole SEULEMENT pour le droit de l'appelant — témoin ci-dessous
   ...Object.fromEntries(N3_APPELANT.map((n) => [n, "garde de droit : l'appelant par son profil principal (p.id = auth.uid()), aucune distribution"])),
+  // revue C8 lot 6 (17.12, REPRISE) : SIGNALE v2 (300000, clé concept:signale_v2_1216) — `.drole =` n'AJOUTE aucun destinataire :
+  // les destinataires viennent de glocke_empfaenger (qui suit la clé zwilling_nur_hauptprofil_an : zwilling_hp_konten) ; `.drole`
+  // ne fait que RETIRER une copie en double, et seulement si un AUTRE compte de ce même ensemble résolu porte le profil en principal
+  // (jamais de signal perdu, jamais de compte ajouté) — témoin ci-dessous
+  signale_v2_vor_einfuegen: "SIGNALE v2 (300000) : dédoublonnage dans l'ensemble résolu par glocke_empfaenger, retire une copie, n'en ajoute aucune",
 };
 // les profils d'un compte, seulement en GARDE DE DROIT (« a-t-il un profil du bureau », « est-il chefin / Leitung »)
 const GARDE = [
@@ -92,6 +97,13 @@ const CLIENT_DROLES = [
   "src/modules/verwaltung/akteNoetig.js", "src/modules/zwillingRegler/ueberall.js",
   "src/modules/zwillingRegler/freigabe1216.js",   // exception ÉTROITE (FIX-SERVEUR 16.12, B1, clé zwilling:freigabe_vorab_1216) : PRÉDIT seulement si le serveur ouvrira une porte du jumeau (zwilling_konto_profile = un profil du bureau parmi drole + droles, la règle du serveur), pour éviter un 42501 — aucune distribution
   "src/lib/fixProfileSicht1216.js",   // exception ÉTROITE (FIX-PROFILS 16.12, revue C7 17.12, clé fix:profile_sicht_1216) : VISIBILITÉ seulement (G1, G2 : la carte Regler et les absences/LV du Vorausblick suivent l'union des profils, la règle du serveur zwilling_regler_leitung) — aucune distribution
+  // revue C8 lot 6 (17.12, REPRISE) — ADAPT JUMEAU 16.12, clés concept:jumeau_ablaeufe_1216 (+ concept:signale_v2_1216) : AFFICHAGE
+  // seulement, « ce que portent tes profils » selon le catalogue du code (l'union, comme ablaufSicht.js / MeineAblaufSchritte.jsx déjà
+  // revus) — aucune distribution (aucune écriture, aucun appel serveur ; les étapes et les signaux restent distribués au serveur)
+  "src/lib/zwilling/katalogTor.js",   // kontoProfile(drole, droles) : la liste dédoublonnée, fonction pure, aucune lecture
+  "src/modules/tagesbericht/components/MeineSchritteV2.jsx",   // « Deine Schritte nach Profil » : les profils de la session (verlaufAkteur), affichage
+  "src/modules/tagesbericht/meineSchritteV2.js",   // commentaire seulement : la vue reçoit la liste de profils de MeineSchritteV2.jsx
+  "src/modules/tagesbericht/meinZwillingJumeau.js",   // « Meine Signale » : le libellé des signaux de chaque profil (catalogue SIGNALE), affichage ; la Glocke reste au serveur
 ];
 function clientDateien(dir = path.join(CWD, "src"), out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -154,6 +166,21 @@ describe("① garde statique : aucune distribution neuve par l'addition des drol
     const unter = "select 1 from public.profiles p where p.id = auth.uid() and exists (select 1 from public.profiles q, public.profiles p where p.drole = 'lohn')";
     expect(appelantFehler("unter", unter)).toEqual(["unter : p.drole lu sans p.id = auth.uid() dans la même requête"]);
     expect(appelantFehler("fremd", "ich uuid := p_uid; select 1 from public.profiles p where p.id = ich and p.drole = 'chefin'")).toEqual(["fremd : p.drole lu sans p.id = auth.uid() dans la même requête"]);
+  });
+  // témoin SIGNALE v2 (C8 lot 6) : chaque `X.drole =` de signale_v2_vor_einfuegen lit un compte DÉJÀ dans l'ensemble résolu
+  // (`glocke_empfaenger(…) e join public.profiles X on X.id = e where … X.drole =`, sans autre select entre les deux)
+  const signaleFehler = (body) => {
+    const alle = [...body.matchAll(/(\w+)\.drole\s*=/g)];
+    const gedeckt = [...body.matchAll(/glocke_empfaenger\([^()]*(?:\([^()]*\))?[^()]*\)\s+(\w+)\s+join\s+public\.profiles\s+(\w+)\s+on\s+\2\.id\s*=\s*\1\s+where\b((?:(?!\bselect\b|\bfrom\b)[^;])*?)\2\.drole\s*=/gi)];
+    return alle.length ? (gedeckt.length === alle.length ? [] : [`${alle.length - gedeckt.length} lecture(s) de .drole hors de l'ensemble résolu`]) : ["plus aucune lecture (motif à revoir)"];
+  };
+  it("témoin SIGNALE v2 : signale_v2_vor_einfuegen ne lit `.drole =` que sur un compte déjà rendu par glocke_empfaenger", () => {
+    const f = F.filter((x) => x.name === "signale_v2_vor_einfuegen").pop();
+    expect(f, "signale_v2_vor_einfuegen introuvable").toBeTruthy();
+    expect(signaleFehler(f.body)).toEqual([]);
+    expect(signaleFehler("select 1 from public.glocke_empfaenger(v_an) e join public.profiles pr on pr.id = e where pr.drole = 'x'")).toEqual([]);
+    expect(signaleFehler("select 1 from public.profiles pr where pr.drole = 'x'")).toEqual(["1 lecture(s) de .drole hors de l'ensemble résolu"]);
+    expect(signaleFehler("select 1 from public.glocke_empfaenger(v_an) e join public.profiles pr on pr.id = e where exists (select 1 from public.profiles pr where pr.drole = 'x')")).toEqual(["1 lecture(s) de .drole hors de l'ensemble résolu"]);
   });
   it("les profils d'un compte (zwilling_konto_profile) : en garde de droit, sinon revus et sous la clé", () => {
     const fehler = [];
