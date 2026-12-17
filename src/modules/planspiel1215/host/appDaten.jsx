@@ -10,7 +10,10 @@ import { werteAus } from "./werte.js";
 import { quellenLesen, rechteAus, schritteAus, LESER } from "./quellen.js";
 import { alleLesen, ficheLeser } from "./leser.js";
 import { projekteDerWoche } from "./quellenLeser.js";
-import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert } from "./gestenBruecke.js";
+import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusatz, sollGestenAn, sollGestenWert } from "./gestenBruecke.js";
+import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
+import { tor } from "../../zwillingRegler/leitstand/laden.js";
+import { PLANSPIEL_LEITUNG } from "./schalter.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 
@@ -31,6 +34,8 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   const heute = heuteIso();
   let quellen = null; try { quellen = await laden({ profil, heute }); } catch { quellen = null; }
   const q = quellen || {};
+  // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien n'est lu) : les niveaux de l'Autopilot, Leitung seulement
+  if (autopilotNetzAn(q.karte) && PLANSPIEL_LEITUNG.includes(profil)) { try { const s = await tor("autopilot_stufen_lesen", {}); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }
   const lesen = alleLesen(q, { profil, heute });
   const rechte = rechteAus(q, profil);
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });
@@ -69,16 +74,25 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
       get autonomie() { return (app._q && app._q.autonomie) || null; } },
     eingabeAus: (k, v) => eingabeAus(k, v, app._q || q),
     // la valeur d'aujourd'hui : relue à chaque rendu (après « Ja », la Stufe lue de nouveau s'affiche)
-    wert: (k) => { const a = autonomieWert(k, app._q && app._q.autonomie); if (a !== undefined) return a; return app.werte && Object.prototype.hasOwnProperty.call(app.werte, k) ? app.werte[k] : undefined; },
+    wert: (k) => { const a = autonomieWert(k, app._q && app._q.autonomie); if (a !== undefined) return a; const s = sollGestenAn(q.karte) ? sollGestenWert(k, app._q || q) : undefined; if (s !== undefined) return s; const a3 = autopilotNetzAn(q.karte) ? a3Wert(k, { stufen: (app._q || q).autopilotStufen, verlauf: (app._q || q).netzVerlauf }) : undefined; if (a3 !== undefined) return a3; return app.werte && Object.prototype.hasOwnProperty.call(app.werte, k) ? app.werte[k] : undefined; },
     nachher,
   };
   // REPRISE 16.12. (Chefin) : sur la fiche d'un signal (« sig.<regel> ») ou d'une ligne du catalogue (« kat.<id> »), la ligne
   // « Wie selbstständig bei diesem Signal » (geste autonomie). Les autres éléments : rien de plus.
-  app.einstellenZusatz = (id, o = {}) => { try { return einstellenZusatz(id, { lesen: app.lesen, autonomie: app._q && app._q.autonomie, lohn: !!(o && o.lohn) }); } catch { return []; } };
+  app.einstellenZusatz = (id, o = {}) => {
+    let z; try { z = einstellenZusatz(id, { lesen: app.lesen, autonomie: app._q && app._q.autonomie, lohn: !!(o && o.lohn) }); } catch { return []; }
+    // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien) : « Netz-Stufe bei diesem Signal » sur la fiche sig.*
+    if (autopilotNetzAn(q.karte) && !(o && o.lohn)) { try { const n = netzZusatz(id, { verlauf: (app._q || q).netzVerlauf, an: true }); if (n.length) z = [...z, ...n]; } catch { /* rien de plus */ } }
+    return z;
+  };
   app.einstellenMontieren = (el, element) => {
     try { if (app._o5) { app._o5.unmount(); app._o5 = null; } } catch { app._o5 = null; }
     if (!el) return;
-    const zusatz = app.einstellenZusatz(element && element.id, { lohn: element && element.lohn });
+    let zusatz = app.einstellenZusatz(element && element.id, { lohn: element && element.lohn });
+    // PLANSPIEL A2 17.12. (clé planspiel:soll_gesten_1217, AUS : []) : bestätigen / zurück / alle sur les Bahnhöfe
+    try { const s = sollZusatz(element, app._q || q, { an: sollGestenAn(q.karte) }); if (s.length) zusatz = [...zusatz, ...s]; } catch { /* rien de plus */ }
+    // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : []) : « Autopilot · <Domaine> · Stufe »
+    try { const a = autopilotZusatz(element, { stufen: (app._q || q).autopilotStufen, an: autopilotNetzAn(q.karte) }); if (a.length) zusatz = [...zusatz, ...a]; } catch { /* rien de plus */ }
     const el2 = zusatz.length ? { ...element, einstellungen: [...((element && element.einstellungen) || []), ...zusatz] } : element;
     try { app._o5 = createRoot(el); app._o5.render(<Einstellen element={el2} profil={profil} rechte={rechte} porten={porten} />); } catch (e) { console.error(e); }
   };
