@@ -10,11 +10,11 @@ import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { PROFIL_REGELKREISE } from "../etape4/profilRegelkreis.js";
 import { BEDINGUNGEN } from "../stundenKette.js";
-import { sollZielePorten, profilSollKarte, bedingungSollKarte, faelleLesen, stundenLesen, profilSollNeu } from "./sollZiele.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */
+import { sollZielePorten, profilSollKarte, bedingungSollKarte, faelleLesen, stundenLesen, profilSollNeu } from "./sollZiele.js"; import { duSatz, glossarWort } from "../../../lib/kohaerenz1216.js"; /* C4 (hotfix:du_std_1216, hotfix:glossar_1216) ; AUS : tel quel */ import { chiffresC1217An, deZahl } from "../../../lib/hotfixChiffresC1217.js";
 
 const zahl = (x) => String(Math.round(Number(x) * 10) / 10).replace(".", ",");
 const faelleText = (n) => (Number(n) === 0 ? tt("kein offener Fall") : `${n} ${tt(Number(n) === 1 ? "offener Fall" : "offene Fälle")}`);
-const bedText = (wert, einheit) => (einheit === "faelle" ? faelleText(wert) : Number(wert) === 0 ? tt("keine blockierte Stunde") : `${zahl(wert)} ${tt(duSatz("h blockiert je Woche"))}`);
+const bedText = (wert, einheit) => (einheit === "faelle" ? faelleText(wert) : Number(wert) === 0 ? tt("keine blockierte Stunde") : (chiffresC1217An() ? `${deZahl(wert, 1)} ${tt("Std. blockiert je Woche")}` : `${zahl(wert)} ${tt(duSatz("h blockiert je Woche"))}`));   // C8 17.12 C3 (hotfix:chiffres_c_1217) : « Std. », séparateur de milliers ; AUS : hier
 
 const CSS = `
 .zsz{display:flex;flex-direction:column;gap:var(--tbd-s4);margin-top:var(--tbd-s5);padding:var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-l);background:var(--tbd-card);min-width:0}

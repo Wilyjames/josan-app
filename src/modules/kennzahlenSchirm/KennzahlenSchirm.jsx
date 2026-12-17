@@ -10,9 +10,9 @@ import { tt } from "../../i18n.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { useAbweichungenWelt } from "../audit/hooks.js";
 import { darfKennzahlenSchirm, kennzahlenSeite, nkFuerKennzahlen } from "./logik.js";
-import { kennzahlenSchirmAn } from "./schalter.js";
+import { kennzahlenSchirmAn } from "./schalter.js"; import { chiffresC1217An, deZahl } from "../../lib/hotfixChiffresC1217.js";
 
-const zahl = (v) => (v === null || v === undefined ? "—" : String(v));
+const zahl = (v) => (v === null || v === undefined ? "—" : chiffresC1217An() && typeof v === "number" && Number.isFinite(v) ? deZahl(v, 2) : String(v));   // C8 17.12 C8 (hotfix:chiffres_c_1217) : « 2,5 Tage » ; AUS : String(v)
 const EINHEIT = { tage: "Tage", anzahl: "" };
 
 /** La vue pure (bancs). */

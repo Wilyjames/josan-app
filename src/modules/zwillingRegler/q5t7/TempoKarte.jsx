@@ -13,7 +13,7 @@ import { schalterAn } from "../../../data/backendFlag.js";
 import { ketteVoll, anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
 import { zeitraumFenster } from "../leitstand/ausnahmen.js";
 import { leitstandPorten, refusText } from "../leitstand/laden.js";
-import { Q5_T7_SCHALTER, monatsTempo, sollKaskade, monatsLernen } from "./tempo.js"; import { eineQuelleAn } from "../quelle/zahlenQuelle1216.js";
+import { Q5_T7_SCHALTER, monatsTempo, sollKaskade, monatsLernen } from "./tempo.js"; import { eineQuelleAn, engpassEinheitlich, ENGPASS_REGEL } from "../quelle/zahlenQuelle1216.js"; import { chiffresC1217An } from "../../../lib/hotfixChiffresC1217.js";
 
 export const q5t7An = () => { try { return schalterAn(Q5_T7_SCHALTER) === true; } catch { return false; } };
 
@@ -63,18 +63,19 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
     const serverSoll = daten.soll ? daten.soll.soll : [];
     const g = (serverSoll || []).find((s) => s && s.ziel === "gesamt" && s.einheit === "anteil");
     const gesamt = g ? { wert: Number(g.wert), quelle: "leitung" } : null;
-    let einsaetze = [], gemessen = null;
+    let einsaetze = [], gemessen = null, kette = null;
     if (Array.isArray(daten.weeks)) {
       const f = zeitraumFenster("woche", heute);
       const v = ketteVoll(daten.weeks.filter((w) => isoVonWoche(w) === f.montag), { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: f.bis, stand: daten.stand, vorschau: false, ...(eineQuelleAn() ? { wahr: daten.wahr || null, historie: daten.historie } : {}) });   /* FIX-CHIFFRES 16.12 (audit 4, 1.2) : la même mesure que le Leitstand ; AUS : comme hier */
-      einsaetze = v.einsaetze || []; gemessen = v.gemessen || null;
+      einsaetze = v.einsaetze || []; gemessen = v.gemessen || null; kette = v.kette || null;
     }
     const soll = sollJeGliederVoll(serverSoll, anteileAusHistorie(zeilen), { gemessen });
     const jetzt = tempo.find((m) => !m.abgeschlossen) || null;
-    return { tempo, kaskade: sollKaskade({ gesamt, monat: jetzt, soll, einsaetze, heute }), lernen: monatsLernen(zeilen, { gesamt, heute }) };
+    const eU = chiffresC1217An() ? engpassEinheitlich(kette, soll) : undefined;   // C8 17.12 (hotfix:chiffres_c_1217) : LE goulot du Leitstand (lot 10) ; AUS : absent, la ligne d'hier
+    return { tempo, kaskade: sollKaskade({ gesamt, monat: jetzt, soll, einsaetze, heute }), lernen: monatsLernen(zeilen, { gesamt, heute }), ...(eU !== undefined ? { engpassU: eU } : {}) };
   }, [daten, heute]);
   if (!x) return null;
-  const { tempo, kaskade: k, lernen: l } = x;
+  const { tempo, kaskade: k, lernen: l, engpassU: eU } = x;
   const monate = tempo.slice(-3);
 
   const uebernehmen = async () => {
@@ -143,7 +144,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
                 ))}
                 <li data-stufe="schwelle"><span>{tt("Erreichbar heute")}</span><b>{pz(l.schwelle)}</b><small>{tt("Mitte der vier besten der letzten zwölf Wochen")}</small></li>
               </ul>
-              {l.engpass ? <p className="zq7-klein" data-engpass={l.engpass.nr}>{`${tt("Am meisten verliert")} „${tt(l.engpass.label)}“ (${std(l.engpass.verlust_h)}) · ${tt(DROLE_LABEL[l.engpass.profil] || l.engpass.profil)}`}</p> : null}
+              {eU !== undefined ? (eU ? <p className="zq7-klein" data-engpass={eU.nr} data-regel={eU.regel}>{`${tt("Engpass")}: „${tt(eU.label)}“ ${tt(ENGPASS_REGEL[eU.regel])} · ${std(eU.stunden)} · ${tt(DROLE_LABEL[eU.profil] || eU.profil)}`}</p> : null) : l.engpass ? <p className="zq7-klein" data-engpass={l.engpass.nr}>{`${tt("Am meisten verliert")} „${tt(l.engpass.label)}“ (${std(l.engpass.verlust_h)}) · ${tt(DROLE_LABEL[l.engpass.profil] || l.engpass.profil)}`}</p> : null}
               {l.vorschlag ? (
                 <div className="zq7-vorschlag" data-vorschlag={l.vorschlag.art}>
                   <span className="zq7-klein">{tt(ART[l.vorschlag.art])}</span>

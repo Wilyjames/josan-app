@@ -38,7 +38,7 @@
 import { vorschlagFuer, offeneVorschlaege, VERTRETUNG_VORSCHLAG } from "../../zwillingRegler/vertretungVorschlag.js";
 import { entwurfAuswerten, ergebnisKurz } from "../../tagesbericht/netzSteuerung.js";
 import { simuliereEinstellung, elementSchutz } from "../../../lib/zwilling/reglerSimulation.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { chiffresC1217An, zeitraumKurz } from "../../../lib/hotfixChiffresC1217.js";   // C8 17.12 C6 (hotfix:chiffres_c_1217) : « 18.11.–16.12. » ; AUS : les dates ISO
 import { zielHebel } from "../../zwillingRegler/q1Konzept/aktoren.js";
 import { extraZiele } from "../../zwillingRegler/messung/ziele.js";
 // 15.12 (REPRISE, garde H4 ④) : un lecteur ne tire jamais supabase, même transitivement. Les tables et fonctions de l'app que ce
@@ -214,7 +214,7 @@ function netzEintrag(i, e, quellen, heute, ng) {
     z("Mittlere Dauer", (s) => s.mittel_stunden, " Std."),
   ];
   for (const x of zeilen) if (x.vorher === NICHT_GEMESSEN || x.nachher === NICHT_GEMESSEN) ng.push({ id: `${id}:${x.text}`, was: x.text, grund: NICHT_GEMESSEN });
-  const satz = `Vier Wochen nachgespielt (${k.von} bis ${k.stichtag}), ${a.anzahl} ${a.anzahl === 1 ? "Änderung" : "Änderungen"}: `
+  const satz = `Vier Wochen nachgespielt (${chiffresC1217An() && zeitraumKurz(k.von, k.stichtag) ? zeitraumKurz(k.von, k.stichtag) : `${k.von} bis ${k.stichtag}`}), ${a.anzahl} ${a.anzahl === 1 ? "Änderung" : "Änderungen"}: `
     + `${k.geaendert} ${k.geaendert === 1 ? "Schritt läuft" : "Schritte laufen"} anders · ${k.hoch} höher · ${k.runter} niedriger · ${k.geschuetzt} geschützt.`;
   return { id, art: "netz", titel, satz, zeilen, grau: false, stellt: LEITUNG, quelle: "entwurfAuswerten + simuliereEinstellung (lib/zwilling/reglerSimulation.js)" };
 }

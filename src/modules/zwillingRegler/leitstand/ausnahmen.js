@@ -8,7 +8,7 @@
 //   · Les QUATRE TUILES : Lücke (heures), Engpass (maillon), Bedingungen bloquées (heures), Ausnahmen (heures en jeu).
 //   · Le CURSEUR : Vorwoche (rejouée), diese Woche (jours échus), nächste Woche (prévision : plan, Bestätigung).
 // ============================================================
-import { BEDINGUNGEN, GLIEDER } from "../stundenKette.js";
+import { BEDINGUNGEN, GLIEDER } from "../stundenKette.js"; import { chiffresC1217An, berlinTagAus } from "../../../lib/hotfixChiffresC1217.js";
 import { hotfixAnzeigeAn } from "../../../lib/hotfixAnzeige1214.js"; import { stundenVoll } from "./ziele.js"; import { freieWoche, freiesFenster } from "../q2/wocheNachspielen.js";   // Z1 Q2 ligne 80   // HOTFIX 14.12 ③
 import { stundenEinmalAn, ausnahmeDazu, bedingungenEinmal, bedingungenEinmalText, ausnahmenEinmal } from "./stundenEinmal.js"; import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 
@@ -133,7 +133,7 @@ export function zustandKacheln({ kette = null, bed = [], aus = [], faelleGelesen
 // ------------------------------------------------------------
 //  LE CURSEUR DE TEMPS
 // ------------------------------------------------------------
-const isoTag = (s) => { const t = txt(s).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : null; };
+const isoTag = (s) => { if (chiffresC1217An()) return berlinTagAus(txt(s)); const t = txt(s).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : null; };   // C8 17.12 C11 (hotfix:chiffres_c_1217) : le jour de Berlin ; AUS : slice(0,10)
 /** Le jour d'un fait (la Schicht touchée, sinon son début, sa Frist, son ouverture) ; null : sans date. */
 export function fallTag(a) { return a ? (isoTag(a.tag) || isoTag(a.beginn) || isoTag(a.frist) || isoTag(a.seit)) : null; }
 /** { montag, bis } → (fait) → vrai si son jour est dans [montag, bis] (bis null : la semaine entière) ; null sans fenêtre. */
