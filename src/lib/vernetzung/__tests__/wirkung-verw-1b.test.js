@@ -27,6 +27,7 @@ vi.mock("../../../modules/kraftstoff/repository.js", () => ({ kraftstoffReposito
 vi.mock("../../../modules/audit/nachfassenRepository.js", () => ({
   nachfassenRepository: { regardJe: async () => R.regards, nachfassen: async (a) => { R.aufrufe.push(["nachfassen", a]); return { meldung: { refId: a.refId }, nachgefasstAm: "x" }; } },
   nachfassGlockeLaeuten: async (r) => { R.aufrufe.push(["glocke", r.meldung.refId]); return true; } }));
+vi.mock("../../../modules/arbeitsunfall/repository.js", () => ({ arbeitsunfallRepository: { eigene: async () => [], verbandbuch: async () => [] } }));   // V6.verw.1c : vide ici
 import { VERNETZUNG_SCHALTER } from "../stufe.js";
 import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "../leser.js";
 import { wirkungKarteSetzen, wirkungLaden, vernetzungLauf, wirkungSchalter, ausloeserAlle, _bancLaufLeeren } from "../lauf.js";

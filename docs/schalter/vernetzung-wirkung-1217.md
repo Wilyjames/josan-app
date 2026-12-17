@@ -1,6 +1,6 @@
 # vernetzung:wirkung_<domaine>_1217
 
-**Clés** (une par domaine) : `read_from["vernetzung:wirkung_verw_1217"]`, `…_plan_…`, `…_terrain_…`, `…_ln_…`, `…_projekte_…`, `…_res_…`, `…_komm_…`, `…_netz_…`, `…_geld_…` et `…_notation_…` = "an".
+**Clés** (une par domaine, chacune = "an" dans `read_from`) : `vernetzung:wirkung_verw_1217`, `vernetzung:wirkung_plan_1217`, `vernetzung:wirkung_terrain_1217`, `vernetzung:wirkung_ln_1217`, `vernetzung:wirkung_projekte_1217`, `vernetzung:wirkung_res_1217`, `vernetzung:wirkung_komm_1217`, `vernetzung:wirkung_netz_1217`, `vernetzung:wirkung_geld_1217` et `vernetzung:wirkung_notation_1217`.
 - Chacune agit **avec** la maîtresse `concept:vernetzung_1217` et la clé des exécuteurs `vernetzung:ausfuehrer_1217` (V5).
 - Toutes sont AUS par défaut.
 - La paie n'a pas de clé ici : son lot est V11.
@@ -20,6 +20,7 @@
 **Branchements livrés** :
 - **V6.verw.1a** (`src/lib/vernetzung/wirkung/verw.js`) : les Abweichungen (registre `nichtkonformitaeten.js`), soit 6 Abläufe, 11 gestes (un par pas de la dissection) et 8 déclencheurs. Le tableau des plafonds est en tête du fichier. Ce qui reste humain par nature (Erklärung, Meldung du Mitarbeiter) est plafonné à 1, et c'est dit.
 - **V6.verw.1b** (`src/lib/vernetzung/wirkung/verwAudit.js`, enregistré par `verw.js`) : l'Audit-Mappe et le Nachfassen du QM, soit 2 Abläufe, 8 gestes et 5 déclencheurs. Au plus « nach Ja » : Korrektur zuweisen, erledigt melden, Mappe zurückziehen, Nachfassen. Anlegen, Umfang et Befund sont plafonnés à 1, avec leur raison dite.
+- **V6.verw.1c** (`src/lib/vernetzung/wirkung/verwUnfall.js`) : l'Arbeitsunfall, soit 2 Abläufe, 4 gestes et 3 déclencheurs. Aucune donnée de santé dans un brouillon. Après le Ja : Verbandbuch « bearbeitet » et Abweichung eröffnen. La décision BG n'est jamais posée par le Zwilling.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;

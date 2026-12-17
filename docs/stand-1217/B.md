@@ -262,3 +262,45 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   2. Les Urlaubsanträge du Nachfassen restent hors de ce lot : leur file voisine la paie (AbwesenheitenView). Ils viendront avec V11.
   3. Retirer une Mappe reste à « nach Ja » (dissection : 4 = aucun). Le déclencheur exige qu'il n'y ait eu aucune activité après la période, pour ne pas proposer le retrait d'un audit mené.
 - **Bancs** : `wirkung-verw-1b.test.js` (9) ; `wirkung-verw-1a.test.js` (15), qui compte maintenant 19 gestes et 13 déclencheurs pour verw. Avec les bancs voisins (V1–V6, g6, t12, src/data, m2-s-droits, src/lib/audit, src/modules/audit, Mein Zwilling) : **1660/1660** en UTC et en Europe/Berlin. Bancs qui lisent le code des portes Nachfassen, Mappe, Kraftstoff et antwortLage : 1120/1120.
+
+## LOT 12 · V6.verw.1c — Arbeitsunfall
+
+- **Fichier** : `src/lib/vernetzung/wirkung/verwUnfall.js`, enregistré par `verw.js`.
+  - Même clé et même morceau `wirkung` : **140 assets**.
+  - Aucune migration : les deux Abläufe sont déjà rattachés à `verw`.
+- **Données de santé (Art. 9 DSGVO)** :
+  - aucun brouillon ni aucune clé de dossier ne porte un nom, un Hergang, un Körperteil ou l'Arbeitsunfähigkeit : seulement l'id de la déclaration et un jour ;
+  - les lectures passent par les RPC du module (`arbeitsunfaelle_eigene`, `verbandbuch_lesen`), qui refusent à qui n'a pas le droit ; un refus ne donne aucun fait.
+- **2 Abläufe, 4 gestes, 3 déclencheurs** :
+
+  | Pas | Plafond | Raison |
+  |---|---|---|
+  | unfallMelden | ≤ 1 | déclaration légale personnelle ; de plus, la Krankmeldung n'écrit aucune marque « Arbeitsunfall » (le lien vit au Verbandbuch), donc aucun fait à reconnaître |
+  | krankVerknuepfen | ≤ 2 | le lien naît à l'envoi de la Krankmeldung, dont l'id n'existe pas avant |
+  | verbandbuchBearbeiten | ≤ 3 ; ≤ 2 si la ligne est déjà bearbeitet | la BG-Anzeige est un acte légal hors app |
+  | nkErfassen | ≤ 3 | pas de retour |
+
+  - **krankVerknuepfen** : signalé quand il y a une seule déclaration des 3 derniers jours, sans Krankmeldung liée.
+  - **verbandbuchBearbeiten** :
+    - déclenché par AU = ja, sans décision BG, à J+3 (la règle de `n3_bg_frist`) ;
+    - après le Ja : `bearbeiten(id)`, puis `nkNachBearbeitung`, la suite du module sous SA clé.
+  - **nkErfassen** :
+    - déclenché par une ligne traitée, avec AU ou BG erstattet, sans dossier `arbeitsunfall:<id>` ;
+    - la phrase est celle de `nkAusUnfall` : Baustelle et jour, rien de médical ;
+    - si `arbeitsunfall:nk_auto_1130` est AN, le dossier existe déjà et il n'y a aucun fait.
+- **Choix notés** :
+  1. Pour le lien Krankmeldung, la dissection autorise un 4 (« lien seul »). Le Zwilling n'a pas l'id de la Krankmeldung, et deviner qu'une maladie vient d'un accident serait une affirmation de santé. Le pas reste donc un Vorschlag.
+  2. Le Zwilling ne pose jamais la décision BG (erstattet ou nicht nötig) : il marque « bearbeitet » après le Ja, et la cloche BG-Frist du serveur continue tant que la décision manque.
+- **Réparations de bancs (rouges depuis les lots V1–V6, absents de mes jeux voisins)** :
+  - `vertretung-pglite.test.js` tient la liste fermée des migrations postérieures à D1. J'y ajoute les noms de 120000–120500, ajout de liste seulement, comme le banc le prévoit.
+  - `messung-alles-1213` vérifie que `schalterManifest.json` est à jour.
+    - Le manifeste est régénéré par `node scripts/messung-schalter-manifest.mjs`.
+    - La fiche `vernetzung-wirkung-1217.md` nomme maintenant les 10 clés en toutes lettres : avant, 9 n'avaient pas de fiche.
+    - Il reste 61 clés sans fiche, toutes antérieures à B.
+  - J'ai cherché les autres listes fermées de migrations (bancs qui citent les dernières migrations antérieures) : 29/29.
+- **Bancs** :
+  - `wirkung-verw-1c.test.js` : 7 ;
+  - 1a, mis à 23 gestes et 16 déclencheurs : 15 ;
+  - 1b : 9 ;
+  - bancs voisins : 1667/1667 en Europe/Berlin. En UTC, le seul rouge est le banc de vitesse `reseau-n1-langsam-gleich`, qui tombe sous charge et passe seul ;
+  - 116 bancs qui citent l'Arbeitsunfall ou le Verbandbuch, après les deux réparations : verts. `t4-fachbereiche-chromium` est un rendu Chromium qui tombe sous charge et passe seul.

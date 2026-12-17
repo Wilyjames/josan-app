@@ -19,6 +19,7 @@ vi.mock("../../audit/nichtkonformitaeten.js", async (orig) => {
 vi.mock("../../../data/repositories/auditMappe.js", () => ({ auditMappeRepository: { liste: async () => [] } }));
 vi.mock("../../../modules/kraftstoff/repository.js", () => ({ kraftstoffRepository: { leitstand: async () => ({ anfragen: [] }) } }));
 vi.mock("../../../modules/audit/nachfassenRepository.js", () => ({ nachfassenRepository: { regardJe: async () => ({}) }, nachfassGlockeLaeuten: async () => false }));
+vi.mock("../../../modules/arbeitsunfall/repository.js", () => ({ arbeitsunfallRepository: { eigene: async () => [], verbandbuch: async () => [] } }));   // V6.verw.1c : vide ici
 import { VERNETZUNG_SCHALTER } from "../stufe.js";
 import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "../leser.js";
 import { wirkungKarteSetzen, wirkungLaden, vernetzungLauf, wirkungAn, wirkungSchalter, ausloeserAlle, _bancLaufLeeren } from "../lauf.js";
@@ -68,11 +69,11 @@ describe("V6.verw.1a · ① clés AUS", () => {
 });
 
 describe("V6.verw.1a · ② gestes et plafonds", () => {
-  it("11 gestes (11 pas de la dissection), 8 déclencheurs, chargés seulement sous la clé (+ 8 et 5 de V6.verw.1b)", async () => {
+  it("11 gestes (11 pas de la dissection), 8 déclencheurs, chargés seulement sous la clé (+ 8 et 5 de V6.verw.1b, 4 et 3 de V6.verw.1c)", async () => {
     karte(ALLE);
     expect(await wirkungLaden()).toEqual(["verw"]);
     expect(VERW_GESTEN.length).toBe(11); expect(VERW_AUSLOESER.length).toBe(8);
-    expect(gestenAlle().length).toBe(19); expect(ausloeserAlle().length).toBe(13);
+    expect(gestenAlle().length).toBe(23); expect(ausloeserAlle().length).toBe(16);
     expect(new Set(VERW_GESTEN.map((g) => g.ablauf)).size).toBe(6);
     for (const a of ausloeserAlle()) { expect(a.domaene).toBe("verw"); expect(gesteVon(a.geste)).toBeTruthy(); }
   });
