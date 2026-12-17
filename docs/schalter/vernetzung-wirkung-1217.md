@@ -25,6 +25,7 @@
 - **V6.verw.1e** (`verwDatencenter.js`) : le Datencenter, soit 3 Abläufe, 6 gestes et 2 déclencheurs. Après le Ja : Zeiger vers un objet disparu, sur un index lu en entier. Jusqu'au niveau 4 : report échu. V6.verw.1 est complet (25 Abläufe).
 - **V6.verw.2a** (`verwRegister.js`, plus `registerNachfuehrung.js`) : l'inscription au registre lit le niveau réglé ; un niveau jamais réglé ne change rien. Sous 4, la pièce attend le Ja. Une proposition à deux indices au moins est confirmée jusqu'à 4. Lecteur commun : `lauf.js automatikStufe`.
 - **V6.verw.2b–2c** (`verwStamm.js`) : Papierkorb, Rückgängig, Pflichten, Rechte, Demo et Stammdaten, soit 18 Abläufe, 29 gestes et 3 déclencheurs, sans aucun exécuteur. Trois Vorschläge : Pflichtangaben manquantes, sortie atteinte, salarié sans contrat. Tout le reste est à 1, avec sa raison.
+- **V6.verw.3a** (`verwVerwaltungDok.js`) : Dokumente et Nachweise de la Verwaltung, soit 8 Abläufe, 45 gestes et 5 déclencheurs. Après le Ja (3 au plus) : demander une pièce dont l'échéance a franchi un palier ; marquer geprüft une pièce neuve sans écart ; archiver un exemplaire remplacé par un geprüft (Rückgängig) ; mettre à la corbeille un type inutilisé, purger un type en corbeille depuis plus de 90 jours. Le médical n'est jamais touché ; tout le reste est à 1, avec sa raison.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;

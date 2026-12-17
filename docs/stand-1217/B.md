@@ -425,3 +425,23 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
     - cascade du geste « Entfernen ».
 - **Données de personnes** : un brouillon porte l'id de la fiche et le libellé des champs, jamais un nom, un e-mail ni une valeur.
 - **Bancs** : `wirkung-verw-2bc.test.js` 4 ; `src/lib/vernetzung` 168/168 en UTC et en Europe/Berlin.
+
+## LOT 17 · V6.verw.3a — Verwaltung : Dokumente et Nachweise (8 Abläufe)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/verwVerwaltungDok.js`, enregistré par `verw.js`, même morceau `wirkung`.
+- **Abläufe** : dokumentAblauf, dokumentRegister, personalakteDokument, funktionenZuordnen, austrittDokumente, neueinstellung, dokumentTypen, nachweisAblauf. 45 pas, 45 gestes ; ids `vw.<Ablauf>.<pas>`, uniques même quand un pas revient dans plusieurs Abläufe.
+- **Un fait, un dossier** : un même geste de l'écran (dokumentPruefen, dokumentAnfordern, dokumentLoeschen, dokumentTypLoeschen…) figure dans plusieurs Abläufe. Le déclencheur n'est posé qu'une fois, dans l'Ablauf qui porte la règle (nachweisAblauf, dokumentTypen). Ailleurs, le pas reste à 1 avec « Wie im Ablauf … ».
+- **5 déclencheurs, tous plafonnés à 3** (Ja obligatoire) :
+
+  | Geste | Déclencheur | Retour |
+  |---|---|---|
+  | dokumentAnfordern | pièce la plus récente de (personne, type) dont l'échéance a franchi un palier (`warnStufe`), fiche active, aucune cloche `dokument-angefordert:<ma>:<typ>` ouverte ; cloches illisibles → rien | aucun (3, naturel) |
+  | dokumentPruefen → geprüft | pièce vivante, avec fichier (`dateiId`), « ungeprueft » (`dokumentPruefung`), sans `dokumentFehler`, type non médical | aucun (3, naturel) |
+  | dokumentLoeschen (archive) | un exemplaire plus récent du même type, déjà geprüft ; jamais le médical | `dokumentWiederherstellen` ; 3 posé : une pièce ne quitte jamais l'Akte seule |
+  | dokumentTypLoeschen | type vivant, non Pflicht, sans aucune pièce vivante | `dokumentTypWiederherstellen` ; 3 posé : un type porte une Sperrregel |
+  | dokumentTypEndgueltigLoeschen | type en corbeille depuis plus de 90 jours (jour de Berlin), sans aucune pièce, même supprimée | aucun : irréversible (3) |
+
+- **À 1, raison dite** : motif humain (Wiederherstellen, Zurücknehmen) ; saisie de dates (dokumentSpeichern, nachweisUebernehmen) ; règles de planification (Pflicht, Plansperre, Sperrregel) ; purge des pièces (irréversible) ; `medizinischOeffnen` (Art. 9 DSGVO) ; automatismes déjà en place (Standardtypen, Dubletten, Personalakte trennen, Ablauf-Warnungen, Urlaubsanspruch) ; embauche non saisie ; Funktionen (proposées par la seule vue).
+- **Choix** : les pas 4 de la dissection qui disaient « seul » (anfordern, prüfen, Typ endgültig löschen) restent à 3. Ils n'ont pas de retour, et une pièce de l'Akte relève d'un humain.
+- **Données de personnes** : un brouillon porte les ids (fiche, type, pièce) et le palier ; jamais un nom, un nom de type, une note ni un fichier.
+- **Bancs** : `wirkung-verw-3a.test.js` 5 ; `wirkung-verw-1a` passe à 137 gestes et 35 déclencheurs ; `src/lib/vernetzung`, `src/lib/autopilot` et `src/modules/verwaltung` : 1 952/1 952 en UTC et en Europe/Berlin. Build : 139 assets (`wirkung` : 49,9 kB), `dist/` rebâti avec les adresses factices.

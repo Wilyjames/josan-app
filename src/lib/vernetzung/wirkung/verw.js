@@ -35,6 +35,7 @@ import { VERW_DOKUMENTE_GESTEN, VERW_DOKUMENTE_AUSLOESER } from "./verwDokumente
 import { VERW_DATENCENTER_GESTEN, VERW_DATENCENTER_AUSLOESER } from "./verwDatencenter.js";   // V6.verw.1e : Datencenter
 import { VERW_REGISTER_GESTEN, VERW_REGISTER_AUSLOESER } from "./verwRegister.js";   // V6.verw.2a : registre du Datencenter
 import { VERW_STAMM_GESTEN, VERW_STAMM_AUSLOESER } from "./verwStamm.js";   // V6.verw.2b + 2c : Papierkorb … Demo, Stammdaten
+import { VERW_VERWALTUNG_DOK_GESTEN, VERW_VERWALTUNG_DOK_AUSLOESER } from "./verwVerwaltungDok.js";   // V6.verw.3a : Verwaltung, Dokumente et Nachweise
 
 const D = "verw";
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -157,9 +158,9 @@ export const VERW_AUSLOESER = Object.freeze([
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
-  const gesten = [...VERW_GESTEN, ...VERW_AUDIT_GESTEN, ...VERW_UNFALL_GESTEN, ...VERW_DATEIEN_GESTEN, ...VERW_DOKUMENTE_GESTEN, ...VERW_DATENCENTER_GESTEN, ...VERW_REGISTER_GESTEN, ...VERW_STAMM_GESTEN];
+  const gesten = [...VERW_GESTEN, ...VERW_AUDIT_GESTEN, ...VERW_UNFALL_GESTEN, ...VERW_DATEIEN_GESTEN, ...VERW_DOKUMENTE_GESTEN, ...VERW_DATENCENTER_GESTEN, ...VERW_REGISTER_GESTEN, ...VERW_STAMM_GESTEN, ...VERW_VERWALTUNG_DOK_GESTEN];
   for (const g of gesten) gesteRegistrieren(g);
-  for (const a of [...VERW_AUSLOESER, ...VERW_AUDIT_AUSLOESER, ...VERW_UNFALL_AUSLOESER, ...VERW_DATEIEN_AUSLOESER, ...VERW_DOKUMENTE_AUSLOESER, ...VERW_DATENCENTER_AUSLOESER, ...VERW_REGISTER_AUSLOESER, ...VERW_STAMM_AUSLOESER]) {
+  for (const a of [...VERW_AUSLOESER, ...VERW_AUDIT_AUSLOESER, ...VERW_UNFALL_AUSLOESER, ...VERW_DATEIEN_AUSLOESER, ...VERW_DOKUMENTE_AUSLOESER, ...VERW_DATENCENTER_AUSLOESER, ...VERW_REGISTER_AUSLOESER, ...VERW_STAMM_AUSLOESER, ...VERW_VERWALTUNG_DOK_AUSLOESER]) {
     const g = gesten.find((x) => x.id === a.geste);
     ausloeserRegistrieren({ ...a, domaene: D, ablauf: g.ablauf, schritt: g.schritt });
   }
