@@ -1,0 +1,261 @@
+{
+ "quelle": "Auszug aus docs/ablaeufe-1216/katalog-v2-1216.json (reprise/ablaeufe-audit-1216 @5cb85c0b92)",
+ "ablaeufe": [
+  {
+   "id": "abwesenheit_ersatz",
+   "name": "Krankmeldung oder Absage: Ersatz und Folgen",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Ersatz für die offene Schicht einplanen",
+     "profil": "einsatzleiter",
+     "bereich": "plan",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
+     "frist_werktage": 0,
+     "frist_std": 4
+    },
+    {
+     "nr": 4,
+     "titel": "Abwesenheit für die Stundenprüfung vermerken",
+     "profil": "lohn",
+     "bereich": "lohn",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "lohn"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "vorschlag"
+     },
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "fahrzeug_schaden",
+   "name": "Panne, Schaden oder Unfall mit einem Fahrzeug",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Panne aufnehmen, Ersatzfahrzeug stellen und Plan anpassen",
+     "teile": [
+      {
+       "profil": "fuhrpark",
+       "titel": "Panne oder Schaden aufnehmen und Ersatzfahrzeug stellen",
+       "frist_werktage": 0,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Fahrzeugausfall in der Einsatzplanung berücksichtigen",
+       "frist_werktage": 0,
+       "bereich": "plan",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
+      }
+     ],
+     "frist_werktage": 0,
+     "frist_std": 4
+    },
+    {
+     "nr": 2,
+     "titel": "Autoversicherung: Schaden melden und Werkstatt beauftragen",
+     "profil": "fuhrpark",
+     "bereich": "fuhrpark",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "fuhrpark"
+     ],
+     "vertreter": {
+      "profil": "chefin",
+      "quelle": "leitung"
+     },
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "angebot_auftrag",
+   "name": "Angebot und Auftrag: von der Machbarkeit bis zur Zusage",
+   "schritte": [
+    {
+     "nr": 5,
+     "titel": "Auftrag bestätigen und Baustelle anlegen",
+     "teile": [
+      {
+       "profil": "projektmanager",
+       "titel": "Angebot erstellen und Auftrag bestätigen",
+       "frist_werktage": 2,
+       "bereich": "projekte",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "statistiker",
+        "projektmanager"
+       ],
+       "vertreter": {
+        "profil": "statistiker",
+        "quelle": "bereich"
+       }
+      },
+      {
+       "profil": "einsatzleiter",
+       "titel": "Machbarkeit: Personal",
+       "frist_werktage": 2,
+       "bereich": "plan",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
+      }
+     ],
+     "frist_werktage": 2
+    }
+   ]
+  },
+  {
+   "id": "unterkunft",
+   "name": "Unterkunft für eine Baustelle buchen",
+   "schritte": [
+    {
+     "nr": 3,
+     "titel": "Unterkünfte suchen und buchen",
+     "profil": "unterkunft",
+     "bereich": "unterkunft",
+     "berechtigt": [
+      "master",
+      "chefin",
+      "einsatzleiter",
+      "verwaltung",
+      "unterkunft"
+     ],
+     "vertreter": {
+      "profil": "einsatzleiter",
+      "quelle": "bereich"
+     },
+     "frist_werktage": 3
+    }
+   ]
+  },
+  {
+   "id": "wochenbedarf",
+   "name": "Wochenbedarf decken: Fahrzeuge, Unterkunft, Material",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Bedarf der Woche decken",
+     "teile": [
+      {
+       "profil": "fuhrpark",
+       "titel": "Fahrzeugbedarf aus dem Wochenplan decken (Spalte Auto)",
+       "frist_werktage": 1,
+       "bereich": "fuhrpark",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "fuhrpark"
+       ],
+       "vertreter": {
+        "profil": "chefin",
+        "quelle": "leitung"
+       }
+      },
+      {
+       "profil": "fahrgemeinschaft",
+       "titel": "Fahrgemeinschaften der Woche einteilen",
+       "frist_werktage": 1,
+       "bereich": "fahrgemeinschaft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "fuhrpark",
+        "fahrgemeinschaft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
+      },
+      {
+       "profil": "unterkunft",
+       "titel": "Unterkunftsbedarf prüfen und Mitarbeiter zuweisen",
+       "frist_werktage": 1,
+       "bereich": "unterkunft",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "verwaltung",
+        "unterkunft"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
+      },
+      {
+       "profil": "material",
+       "titel": "Materialvorbereitung der Woche je Baustelle",
+       "frist_werktage": 1,
+       "bereich": "material",
+       "berechtigt": [
+        "master",
+        "chefin",
+        "einsatzleiter",
+        "material"
+       ],
+       "vertreter": {
+        "profil": "einsatzleiter",
+        "quelle": "bereich"
+       }
+      }
+     ],
+     "frist_werktage": 1
+    }
+   ]
+  }
+ ],
+ "nicht_anwendbar": [
+  {
+   "id": "schritt:abwesenheit_ersatz#2",
+   "ablauf_id": "abwesenheit_ersatz",
+   "nr": 2,
+   "titel": "Krankmeldung des Mitarbeiters erfassen und AU-Bescheinigung anfordern",
+   "grund": "lohn",
+   "text": "Lohn-Schritt: Teamleiter, Verwaltung, Einsatzleitung stehen nicht auf der festen Liste der Lohn-Wache — was zum Lohn geht, bleibt beim Lohn.",
+   "frist_werktage": 1
+  }
+ ]
+}
