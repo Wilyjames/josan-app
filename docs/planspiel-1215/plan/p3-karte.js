@@ -23,7 +23,9 @@
   const appBau = (o) => { if (!PL.appProjekte) return undefined; const P = PL.appProjekte(); if (P === undefined) return undefined; return !!(P && P["ABC".indexOf(o.id.slice(3))]); };
   // HOTFIX 16.12 : dans l'app, les ponts (conditions) ne montrent jamais l'« offen » de l'Übungswelt : la file du Kompass n'est
   // pas lue par le Planspiel → gris, « nicht gemessen »
-  const appBed = () => !!(PL.app && PL.app.an && PL.app.an());
+  // A5 17.12. : dans l'app, un pont est gris (« nicht gemessen ») sauf s'il est lu dans la file (PL.appBruecke, clé planspiel:spiegel_1217)
+  const appBed = (o) => !!(PL.app && PL.app.an && PL.app.an()) && !(o && PL.appBruecke && PL.appBruecke(o.id));
+  const bedOffen = (o) => { const b = PL.appBruecke ? PL.appBruecke(o.id) : null; return b ? b.offen : o.offen; };
   const MINT = "#3FE0B0", GRAU = "#8FA6BC", ROT = "#FF5A4E", GELB = "#FFB547", GOLD = "#FFD27A", GLAS = "#9FEAFF", BLAU = "#7CC0FF", STAHL = "#7FA0B8";
   const FARBE = { chefin: "#E8C468", projektmanager: "#6FB7FF", einsatzleiter: "#56C2E6", teamleiter: "#9BD46A", mitarbeiter: "#FFD27A", sakra: "#F5A66B", lnb: "#B79CFF", lohn: "#7D8590", statistiker: "#7FD0FF", verwaltung: "#FF9EB5", qm: "#C9E265", fuhrpark: "#FFB36B", fahrgemeinschaft: "#8FE0A0", unterkunft: "#D6A5E8", material: "#E3B27A", kraftstoff: "#FF8F7A", master: "#9FB4C8" };
   const rgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
@@ -99,7 +101,7 @@
       else if (o.art === "bahnhof") Object.assign(o, { aa: 40, hh: 14, farbe: MINT, n: +id.slice(1) });
       else if (o.art === "kanal") Object.assign(o, { aa: 16, hh: 118, farbe: "#BFE3F5" });
       else if (o.art === "baustelle") Object.assign(o, { aa: 44, hh: 84, farbe: "#F2A33A" });
-      else if (o.art === "bedingung") Object.assign(o, { aa: 44, hh: 26, farbe: appBed() ? GRAU : o.offen > 0 ? GELB : MINT });
+      else if (o.art === "bedingung") Object.assign(o, { aa: 44, hh: 26, farbe: appBed(o) ? GRAU : bedOffen(o) > 0 ? GELB : MINT });
       else if (o.art === "aussen") Object.assign(o, { aa: 20, hh: 96, farbe: BLAU });
       else if (o.art === "boden") Object.assign(o, { aa: 78, hh: 18, farbe: STAHL });
       else Object.assign(o, { aa: 16, hh: 14, farbe: MINT });
@@ -330,7 +332,7 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
 <path d="M${cx - la} ${cy}L${cx} ${cy + lb}L${cx + la} ${cy}" fill="none" stroke="#F4F4F0" stroke-width="2.6" stroke-dasharray="6 6"/><path d="M${cx - la} ${cy}L${cx} ${cy + lb}L${cx + la} ${cy}" fill="none" stroke="#E0342A" stroke-width="2.6" stroke-dasharray="6 6" stroke-dashoffset="6"/>`;
   }
   function brueckeStr(o) {
-    const r = o.reihe, Q = (s, t) => (o.links ? pt(s, t) : pt(t, s)).map(f1), A1 = Q(19.7, r - 0.27), A2 = Q(23.3, r - 0.27), B2 = Q(23.3, r + 0.27), B1 = Q(19.7, r + 0.27), grau = appBed(), ok = grau || !(o.offen > 0), f = grau ? GRAU : ok ? MINT : GELB, S1 = Q(19.9, r - 0.3), S2 = Q(19.9, r + 0.3), S = Q(19.9, r);
+    const r = o.reihe, Q = (s, t) => (o.links ? pt(s, t) : pt(t, s)).map(f1), A1 = Q(19.7, r - 0.27), A2 = Q(23.3, r - 0.27), B2 = Q(23.3, r + 0.27), B1 = Q(19.7, r + 0.27), grau = appBed(o), ok = grau || !(bedOffen(o) > 0), f = grau ? GRAU : ok ? MINT : GELB, S1 = Q(19.9, r - 0.3), S2 = Q(19.9, r + 0.3), S = Q(19.9, r);
     const arm = ok ? `<path d="M${S1[0]} ${S1[1] - 11}L${f1(S1[0] + (S2[0] - S1[0]) * 0.35)} ${f1(S1[1] - 34)}" stroke="#F4F8FB" stroke-width="2.6" stroke-linecap="round"/>` : `<path d="M${S1[0]} ${S1[1] - 10}L${S2[0]} ${S2[1] - 10}" stroke="#F4F8FB" stroke-width="3" stroke-linecap="round"/><path d="M${S1[0]} ${S1[1] - 10}L${S2[0]} ${S2[1] - 10}" stroke="${ROT}" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="butt"/>`;
     return `<path d="M${A1}L${A2}L${B2}L${B1}z" fill="#21404F" stroke="rgba(200,235,250,.4)" stroke-width="1"/><path d="M${A1[0]} ${A1[1] - 5}L${A2[0]} ${A2[1] - 5}M${B1[0]} ${B1[1] - 5}L${B2[0]} ${B2[1] - 5}" stroke="#9FC3D6" stroke-opacity=".8" stroke-width="1.2"/><path d="M${S1[0]} ${S1[1]}v-13" stroke="#DDE9F0" stroke-width="2.4" stroke-linecap="round"/>${arm}<circle cx="${S[0]}" cy="${S[1] - 20}" r="10" fill="${f}" fill-opacity=".2"/><circle cx="${S[0]}" cy="${S[1] - 20}" r="3.6" fill="${f}"/>`;
   }
@@ -373,8 +375,8 @@ ${block(cx + 20, cy - 3, 10, 8, { fenster: false, l: "#D9772B", r: "#A9571A", t:
     else if (o.art === "baustelle" && PL.appProjekte && PL.appProjekte() !== undefined) { const P = PL.appProjekte(), i = "ABC".indexOf(id.slice(3)), pr = P ? P[i] : null;   // HOTFIX 16.12 : le vrai projet, ou « nicht gemessen »
       if (!P) { if (i !== 1) return null; marke = { b: "punkt" }; name = "Projekte der Woche"; Z.push(["nicht gemessen", "z-leer"]); } else if (!pr) return null; else { marke = { t: String(i + 1) }; name = pr.name; } }
     else if (o.art === "baustelle") { const bst = id.slice(3); marke = { t: bst }; if (!weit && !zw && !zwN) { if (bst !== "B") return null; name = "Baustellen A · B · C"; } Z.push(["(erfunden)", "z-leise"]); }
-    else if (o.art === "bedingung" && appBed()) { marke = { b: "schranke" }; if (!weit && !zw && !zwN) name = ""; else Z.push(["nicht gemessen", "z-leer"]); }
-    else if (o.art === "bedingung") { marke = o.offen > 0 ? { t: String(o.offen) } : { b: "schranke" }; if (!weit && !zw && !zwN) name = ""; else if ((weit && LOD !== "b") || zw) Z.push(o.offen > 0 ? [`${o.offen} offen`, "z-gelb"] : ["in Ordnung", "z-leise"]); }
+    else if (o.art === "bedingung" && appBed(o)) { marke = { b: "schranke" }; if (!weit && !zw && !zwN) name = ""; else Z.push(["nicht gemessen", "z-leer"]); }
+    else if (o.art === "bedingung") { const of = bedOffen(o); marke = of > 0 ? { t: String(of) } : { b: "schranke" }; if (!weit && !zw && !zwN) name = ""; else if ((weit && LOD !== "b") || zw) Z.push(of > 0 ? [`${of} offen`, "z-gelb"] : ["in Ordnung", "z-leise"]); }
     else if (o.art === "aussen") { marke = { b: "blitz" }; if (weit || zw) Z.push([i.kurz, "z-leise"]); }
     else if (o.art === "boden") { marke = { b: BILD[id] ? id : "kat" }; if (weit || zw) Z.push([PL.kurz(i.kurz, 34), "z-leise"]); }
     else if (o.art === "sammel") { if (!zw && !zwN) return null; marke = { t: "8" }; name = "Die 8 Bedingungen"; Z.push(["geprüft für die nächsten 28 Tage", "z-leise"]); }

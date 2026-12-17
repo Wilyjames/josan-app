@@ -115,6 +115,14 @@
   // la fiche lue (O7), passée au crible : sans phrase d'Übungswelt, avec les mots de l'app
   const sauber = (x) => (typeof x === "string" ? ohneVerboten(worte(ohneUebung(x))) : Array.isArray(x) ? x.map(sauber) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "ziel" || k === "id" || k === "element" || k === "ort" ? v : sauber(v)])) : x);
   function fiche(id) { const A = APP(); if (!A || typeof A.fiche !== "function") return null; try { const f = A.fiche(id); return f ? sauber(f) : null; } catch { return null; } }
+  // PLANSPIEL A5 17.12. : le miroir lu par l'hôte (clé planspiel:spiegel_1217) — envois d'un signal, faits ouverts de la file.
+  // Sans miroir (clé AUS) : rien, la fiche d'hier.
+  function spiegel(id) {
+    const A = APP(); if (!A || typeof A.spiegelZeilen !== "function") return "";
+    let z = null; try { z = A.spiegelZeilen(id); } catch { z = null; }
+    if (z === null) return `<h4 class="pl-h4">Aus der App gelesen</h4>${dl([["Gesendet und offen", "nicht gemessen"]])}`;
+    return z.length ? `<h4 class="pl-h4">Aus der App gelesen</h4>${dl(z)}` : "";
+  }
   function wasIst(f) {
     const w = (f.reiter && f.reiter.was) || {}, T = [];
     T.push(`<p class="pl-satz">${esc(w.satz || NG)}</p>`);
@@ -153,7 +161,7 @@
     }
     const f = fiche(id);
     if (!f) { const n = sauber(String((PL.info && PL.info(id) && PL.info(id).name) || "")); return { familie: "", name: n && n !== NG ? n : NG, kurz: "", pille: null, inhalt: leer(), keine: true }; }   // KORREKTUR 16.12 (lot 3) : sans fiche lue, même le nom passe au crible (jamais un nom de la maquette)
-    const inhalt = reiter === "was" ? wasIst(f) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
+    const inhalt = reiter === "was" ? wasIst(f) + spiegel(id) : reiter === "passiert" ? passiert(f) : reiter === "wenn" ? wennListe() : null;
     return { familie: f.familie || "", name: f.name || id, kurz: f.kurz || "", pille: f.pille || null, lohn: !!f.lohn, inhalt };
   }
 
@@ -243,6 +251,8 @@
     }
     ZUVOR = jetzt; return F;
   };
+  // PLANSPIEL A5 17.12. : un pont (Bedingung) mesuré dans la file du Kompass ; null = pas lu (le pont reste gris « nicht gemessen »)
+  PL.appBruecke = (id) => { const A = APP(), B = A && A.bruecken, m = /^bed\.(.+)$/.exec(String(id || "")), b = B && m ? B[m[1]] : null; return b && Number.isInteger(b.offen) ? b : null; };
   PL.sauber = (el) => { if (APP() && el) textSauber(el); };   // le même nettoyage, tout de suite (fiche, question, visite)
   PL.app = { an: () => !!APP(), blatt, frage, fiche, chip, ohneZahl, stOhneZahl, textOhneZahl, wortSauber, textSauber, NG };
 })();

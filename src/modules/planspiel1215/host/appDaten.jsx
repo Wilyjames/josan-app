@@ -14,6 +14,8 @@ import { einstellenBauen, eingabeAus, einstellenZusatz, autonomieWert, sollZusat
 import { autopilotNetzAn, autopilotZusatz, netzZusatz, a3Wert } from "./gestenBruecke.js";
 import { tor } from "../../zwillingRegler/leitstand/laden.js";
 import { PLANSPIEL_LEITUNG } from "./schalter.js";
+import { spiegelAn, spiegelAus, brueckenAus, spiegelZeilen } from "./spiegel.js";
+import { zustandStand } from "../../zwillingZustand/zustand.js";
 import { createRoot } from "react-dom/client";
 import Einstellen from "./einstellen/Einstellen.jsx";   // O5 : l'onglet « Einstellen » d'une fiche (étape 2)
 
@@ -36,6 +38,14 @@ export async function appDatenLaden(app, profil, laden = quellenLesen) {
   const q = quellen || {};
   // PLANSPIEL A3 17.12. (clé planspiel:autopilot_netz_1217, AUS : rien n'est lu) : les niveaux de l'Autopilot, Leitung seulement
   if (autopilotNetzAn(q.karte) && PLANSPIEL_LEITUNG.includes(profil)) { try { const s = await tor("autopilot_stufen_lesen", {}); q.autopilotStufen = s && !s.fehler ? s : null; } catch { q.autopilotStufen = null; } }
+  // PLANSPIEL A5 17.12. (clé planspiel:spiegel_1217, AUS : rien n'est posé) : envois de signaux (Verlauf du Netz, déjà lu) et
+  //  file du Kompass (état unique déjà tenu, zustandStand) en lecture seule, Leitung seulement — aucune lecture neuve ; relu à
+  //  chaque accès (la file change sans que la ville relise) → les ponts et la fiche d'un signal ou d'un pont
+  if (spiegelAn(q.karte)) {
+    const sp = () => (PLANSPIEL_LEITUNG.includes(profil) ? spiegelAus({ stand: zustandStand(), verlauf: (app._q || q).netzVerlauf || null, jetzt: Date.now() }) : null);
+    Object.defineProperty(app, "bruecken", { configurable: true, enumerable: true, get: () => { try { return brueckenAus(sp()); } catch { return null; } } });
+    app.spiegelZeilen = (id) => { try { return spiegelZeilen(id, sp()); } catch { return null; } };
+  }
   const lesen = alleLesen(q, { profil, heute });
   const rechte = rechteAus(q, profil);
   const w = werteAus({ soll: q.soll, regler: q.regler, selbst: q.selbst });

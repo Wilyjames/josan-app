@@ -10,7 +10,7 @@ Branche : `reprise/planspiel-korrektur-1216` (départ f9a1588ada). Plan : `docs/
 | A2 | 951f18e21b | Soll dans la ville, clé `planspiel:soll_gesten_1217` (AUS) |
 | A3 | ac00e67da0 | Autopilot par domaine et Netz-Stufe 0–3 depuis la ville, clé `planspiel:autopilot_netz_1217` (AUS) |
 | A4 | 2366700639 | banc de fidélité PGlite « N faits → N animations, 0 sans fait » (aucun code de l'app changé) |
-| A5 | — | attend B4 (VERNETZUNG), comme le dit le plan |
+| A5 | (voir commit) | après B4 (817e659728) : la ville lit les envois de signaux et la file du Kompass (miroir en lecture seule, clé `planspiel:spiegel_1217`, AUS) ; les ponts deviennent réels ; AUCUNE migration (lectures déjà là : Verlauf du Netz, état unique de la file) |
 
 ## Choix tranchés (sans question, notés ici)
 
@@ -22,7 +22,11 @@ Branche : `reprise/planspiel-korrektur-1216` (départ f9a1588ada). Plan : `docs/
 - **A3, Netz 0–3** : une Stufe par signal (ligne `signal|<regel>|alle`), sur la fiche `sig.<regel>`, seulement pour un signal que le Netz connaît, et plafonnée par son Schutz. Le cycle de l'écran est conservé : Grund → Simulieren → Übernehmen, une version de plus. Le pont de la ville (`PL_APP.einstellen`) ne change pas : la matrice O10 dit toujours « Netz : in der Stadt nein » pour les clés `netz.steuerung.*`.
 - **A4** : les dossiers sont des lignes `app_state` de PGlite, lues par les portes injectées de `ablaufGesten` (`_bancToreSetzen`). La ville réelle (`p1b-app.js`) est chargée telle quelle. Une « animation » = un appel à `karte.fakt` (une pastille glisse une fois, l'heure s'affiche). `neuMalen` borne à 8 animations par relecture : le banc le fige.
 
+- **A5, source** : un premier jet écrivait une lecture serveur neuve (`planspiel_spiegel_lesen`) ; garde-serveur le refuse (« le Planspiel n'ajoute aucune fonction serveur ») : retirée avant tout push. Le miroir se nourrit de ce qui est déjà lu : les envois = les Vorgänge du Verlauf du Netz (`q.netzVerlauf`, 7 jours, « glocke:<typ> » lu comme `sig.<typ>`) ; la file = l'état unique déjà tenu par le navigateur (`zustandStand()`), sans le relire (`zwilling_fakten_lesen` écrit des sonnettes). Limite assumée : la file est celle du compte connecté (Leitung), pas toute la maison ; Verlauf ou file pas lus → « nicht gemessen ». Paie, absence et faits protégés jamais.
+- **A5, ponts** : un pont = une Bedingung (`BEDINGUNGEN`, stundenKette.js) ; il est ouvert tant que la file a un fait ouvert dans l'une de ses règles. « System » n'a pas de règle : il reste « nicht gemessen ». La ville (p1b-app.js, p3-karte.js) ne change que si l'hôte pose `bruecken` (clé AN) ; elle est régénérée par `app-bauen.mjs`.
+- **A5, manifeste** : sans migration, `supabase/baseline/manifest-abweichungen.json` n'a rien à recevoir.
+
 ## Ce qui reste (hors de ces lots)
 
 - La pose `reprise/pose-1216-e` porte sans doute le même catalogue périmé : `node scripts/ablaeufe-1216/rassembler.mjs` (coordination, K1).
-- A5 : la ville lit les envois de signaux et la file du Kompass. Ce lot attend B4.
+- Créer les clés AUS `planspiel:soll_gesten_1217`, `planspiel:autopilot_netz_1217`, `planspiel:spiegel_1217`.
