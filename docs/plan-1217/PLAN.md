@@ -166,3 +166,12 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 - Clé prod AN : sicherheit:sperre_folgt_1217. Smoke (smoke.sql, smoke3.sql) : 8/8 ok.
 - Pose 1217-f ouverte : reprise/pose-1217-f @ 4ba4e0e177 (C22+C23 2ec5962336, V2 K1+K2 fb15653fe1, K3 4c5eb7ce01). Migrations à poser : 201400, 201500.
 - Décision Chefin : Tagesbericht = profils du bureau seulement (pas les Mitarbeiter) → lot V2 K4 (201600).
+
+## Pose 1217-f — EN PROD (17.12, 12:35)
+- Front : reprise/pose-1217-f @ f911167e91 → index-CUYYmkib.js. C22+C23, V2 K1+K2+K3.
+- Tests : 59 fichiers UTC + Berlin verts ; banc Planspiel 8/8 UTC + Berlin. Build 139, 0 hôte prod.
+- chiffres-einsatz ⑤ : version C23 (fichiers épinglés à l'octet ; C22 a déplacé Std./wahrerSatz/schnell dans planZwillingStd.js, netzCockpit.js, zwillingStand.js) + garde paie K3.
+- Migrations prod : 20261217201400, 201500. Catalogue prod = code (1 376 lignes). Smoke 8/8.
+- Pose 1217-g ouverte : reprise/pose-1217-g (B lots 36–40 : V6.reprise verw, plan.r1, plan.r2, terrain, res, komm ; aucune migration).
+- Décisions E de B tranchées : demo.reset 1 ; rg.annehmen 3 dès porte serveur ; dc.wiederherstellen 3 ; st.arbzg plafond 4, niveau réglé inchangé.
+- En cours : C25 hotfix CSS « Anträge & Belege » (clé hotfix:antraege_css_1217) ; V2 K4 (Tagesbericht bureau seulement) ; C24 (tous les tests) en pause.
