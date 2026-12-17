@@ -18,6 +18,14 @@ export function zwillingMelden(x) {
   stand = x && typeof x === "object" ? x : null;
   for (const f of [...hoerer]) { try { f(); } catch { /* un lecteur ne casse pas les autres */ } }
 }
+/** FIX-VITESSE 1216 (perf:zwilling_schnell_1216) : dépose seulement si un champ a changé (par référence) — un dépôt identique ne
+ *  réveille aucun lecteur (l'aperçu d'impact de chaque case du Wochenplan en est un). */
+export function zwillingMeldenWennNeu(x) {
+  const a = stand, b = x && typeof x === "object" ? x : null;
+  if (a && b && Object.keys(a).length === Object.keys(b).length && Object.keys(b).every((k) => a[k] === b[k])) return false;
+  zwillingMelden(b);
+  return true;
+}
 export const zwillingStandJetzt = () => stand;
 function abonnieren(f) { hoerer.add(f); return () => { hoerer.delete(f); }; }
 /** Le stand courant, relu à chaque dépôt. */

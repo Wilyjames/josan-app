@@ -47,7 +47,7 @@ export default function LeitstandPremium({ s }) {
   const f = frische(daten.stand, jetzt);
   const sel = offen ? kette.glieder[offen - 1] : null;
   const selSoll = offen ? soll[offen] : null;
-  const verl = offen ? verlusteJeGlied(offen, einsaetze, faelle, gemessen) : null;
+  const verl = offen ? (s.verl1216 !== undefined ? s.verl1216 : verlusteJeGlied(offen, einsaetze, faelle, gemessen)) : null;   // FIX-VITESSE 1216 : mémoïsé par LeitstandAnsicht sous perf:zwilling_schnell_1216 ; AUS : absent, le calcul d'hier
   const ZR = zrHotfix(ZEITRAEUME.find((z) => z.key === zeitraum) || freiZeitraum(zeitraum, heute) || ZEITRAEUME[1]);   // HOTFIX 14.12 ③
   const geste = async (ziel, g, wert) => {
     setLaeuft(true); setMeldung(null);

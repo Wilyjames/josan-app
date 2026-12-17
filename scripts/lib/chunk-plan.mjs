@@ -81,6 +81,12 @@ export const FAUL_KLEIN = [
 /** Stil-Tokens : von `main.jsx` UND `styles.js` gebraucht — im stabilen Chunk, damit `stil` nicht `index` importiert. */
 export const STIL_TOKENS = /\/src\/styles\/tokens\.js$/;
 export const STIL = /\/src\/(styles\.js|styles\/tablet\.js)$/;
+/** FIX-VITESSE 1216 : les bibliothèques d export (Excel, PDF) qui ne servent qu à la demande. */
+export const VENDOR_EXPORT = /node_modules\/(xlsx|pdf-lib|@pdf-lib\/[^/]+|pako)\//;
+/** C3 (17.12) : sous AN, les modules à la demande qui n'existent que pour ces bibliothèques rejoignent vendor-export (leur morceau propre disparaît : pas d'asset de plus). */
+export const VENDOR_EXPORT_MIT = ["/src/lib/excel.js", "/src/lib/dokument/original/index.js", "/src/lib/dokument/original/checkliste.js", "/src/lib/dokument/original/kontrolle.js", "/src/lib/dokument/original/lnw.js", "/src/lib/dokument/original/werkzeug.js", "/src/lib/dokument/original/laden.js"];
+/** FIX-VITESSE 1216 : sous AN, l'import « xlsx » de registerV5.js (démarrage) va vers les adresses de cellules recopiées. */
+export const VENDOR_EXPORT_UMLEITUNG = { von: "/src/modules/ln/registerV5.js", nach: "/src/lib/xlsxZellen.js" };
 const NM = /node_modules|^\0@oxc-project\+runtime@/;   // HF-IOS 30.11 : les aides de compilation (build.target safari14) comptent comme node_modules — aucun morceau de plus
 const SRC = /\/src\//;
 const norm = (id) => String(id).split("\\").join("/");
@@ -131,6 +137,7 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
 /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
 export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
   let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set() };
+  const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
   const plugin = {
     name: "k4-chunk-plan",
     apply: "build",
@@ -140,7 +147,14 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
       plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen);
     },
   };
+  // FIX-VITESSE 1216 (audit 3 C1 ①, point 3) — interrupteur de BUILD `perf:vendor_export_1216`, AUS par défaut :
+  // VITE_PERF_VENDOR_EXPORT_1216=an au build (« an » seul ; build-schalter.json ou l'environnement). Sous AN, xlsx et
+  // pdf-lib (+ @pdf-lib/*, pako) quittent `vendor`, que App importe au démarrage, pour un morceau `vendor-export` que
+  // seuls leurs import() (lib/excel.js, lib/dokument/original/*, projektierung, dateiDrehen, belegZuschnitt) chargent ;
+  // registerV5.js (démarrage) prend ses deux adresses de cellules dans lib/xlsxZellen.js (resolveId plus haut). AUS : la liste d'avant, le même découpage, octet pour octet. Lu ICI (pas au chargement
+  // du module) : build-schalter.json est posé par vite.config.js avant chunkPlan(). Fiche : docs/schalter/perf-vendor-export-1216.md
   const gruppen = [
+    ...(exportAn ? [{ name: "vendor-export", test: VENDOR_EXPORT, priority: 21 }] : []),
     { name: "vendor-start", test: (id) => plan.start.has(id) && (NM.test(id) || STIL_TOKENS.test(norm(id))), priority: 40 },
     { name: "stil", test: (id) => STIL.test(norm(id)), priority: 35 },
     { name: "start", test: (id) => plan.start.has(id), priority: 30 },
@@ -154,8 +168,16 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },   { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
     { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 14 petits morceaux à la demande en un fichier (14 → 1), APRÈS demodata : il ne prend que les restes
+    ...(exportAn ? [{ name: "vendor-export", test: (id) => VENDOR_EXPORT_MIT.some((k) => norm(id).endsWith(k)), priority: 3 }] : []),   // C3 (17.12) : AN, les modules à la demande des seules bibliothèques d'export, EN DERNIER (ils ne prennent que les restes) : leur morceau propre disparaît
   ];
-  return { plugin, gruppen, plan: () => plan };
+  // FIX-VITESSE 1216 (AN seulement) : registerV5.js, du démarrage, ne prend de xlsx que deux adresses de cellules.
+  // Un 2e plugin, `enforce: "pre"` (sinon la résolution node de Vite passe avant) ; AUS : le plugin seul, comme avant.
+  const umleitung = { name: "fix-vitesse-1216-xlsx-zellen", apply: "build", enforce: "pre",
+    resolveId(source, importer) {
+      if (source === "xlsx" && importer && norm(importer).endsWith(VENDOR_EXPORT_UMLEITUNG.von)) return this.resolve("." + VENDOR_EXPORT_UMLEITUNG.nach, process.cwd() + "/index.html", { skipSelf: true });
+      return null;
+    } };
+  return { plugin: exportAn ? [plugin, umleitung] : plugin, gruppen, plan: () => plan };
 }
 
 /** Die Grenze des Service Workers (`public/sw.js`, MAX_ASSETS) aus seinem Text. */

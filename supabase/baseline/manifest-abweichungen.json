@@ -5763,6 +5763,15 @@
     "20261214121000": [
       "funktion:schutz_urteil_kern_1214(p_ablauf text, p_nr integer, p_signal text)",
       "koerper:schutz_urteil_kern_1214(p_ablauf text, p_nr integer, p_signal text)"
+    ],
+    "20261216100900": [
+      "funktion:dokument_lesen(p_id text, p_demo boolean)",
+      "funktion:dokument_setzen(p_key text, p_dok text, p_version bigint)",
+      "funktion:dokument_version_archivieren(p_key text, p_id text, p_version bigint)",
+      "funktion:dokumente_ketten_der_ids(p_ids text[])",
+      "funktion:dokumente_ketten_lesen(p_wurzeln text[])",
+      "funktion:dokumente_ma_koepfe_lesen()",
+      "funktion:dokumente_zeilen_setzen(p_key text, p_aenderungen jsonb)"
     ]
   },
   "jamais": {

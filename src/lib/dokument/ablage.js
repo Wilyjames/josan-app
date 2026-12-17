@@ -70,7 +70,7 @@ import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } 
 // peut quitter la clé chaude » et les deux portes serveur vivent dans
 // versionenArchiv.js ; ce fichier ne fait que les appeler, derrière
 // read_from["dokumente:archiv"] (Standard AUS : rien ne change).
-import { archivAktiv, archivKette, ketteVereinen, haltegrundVon, auslagerPlan, archivFehlerSpur, archivNachholen, ARCHIV_NACHHOLEN_GRUENDE, ARCHIV_NACHHOLEN_SCHALTER } from "./versionenArchiv.js"; import { schalterAn } from "../schalterKarte.js";
+import { archivAktiv, archivKette, ketteVereinen, haltegrundVon, auslagerPlan, archivFehlerSpur, archivNachholen, ARCHIV_NACHHOLEN_GRUENDE, ARCHIV_NACHHOLEN_SCHALTER } from "./versionenArchiv.js"; import { schalterAn } from "../schalterKarte.js"; import { auslagernHinten } from "./archivHinten1216.js";   /* FIX-VITESSE 1216 */
 import {
   zonenVon, papierPflichten,
   unterschreiben as unterschreibenAufObjekt,
@@ -710,7 +710,7 @@ const _ablageRoh = {
     schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);
     dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) }, ohneGeste ? { akteur: "Wochenplan (automatisch)", rolle: null } : null);   // l-revue-b (11.11.2026), sœur de P020-F2 : une VERSION née sans geste est signée de la machine, pas de la personne connectée
-    await vorgaengerAuslagern(letzte, setze(liste, neu));   // DOK-SCHLANK A : la dépassée s'en va si elle le peut (schalter AUS = rien)
+    await auslagernHinten(() => vorgaengerAuslagern(letzte, setze(liste, neu)));   // FIX-VITESSE 1216 (perf:dokumente_archiv_hinten_1216 ; AUS : attendu comme hier) · DOK-SCHLANK A : la dépassée s'en va si elle le peut (schalter AUS = rien)
     if (c1Neu && typeof c1Args.lnNummerZuordnen === "function") { const z = c1Args.lnNummerZuordnen; void Promise.resolve().then(() => z(neu)).catch(() => {}); } return { art: "neue_version", dokument: neu };   // M3 AUDIT C1 : le numéro tiré s'inscrit au journal, sans l'attendre
   },
 
@@ -1716,7 +1716,7 @@ const _ablageRoh = {
     await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_version", r.dokument, { vorgaenger: alt.id, vorgaengerVersion: alt.version, grund: grund || null });
-    await vorgaengerAuslagern(alt, setze(liste, r.dokument));   // DOK-SCHLANK A : idem, par le MÊME chemin
+    await auslagernHinten(() => vorgaengerAuslagern(alt, setze(liste, r.dokument)));   // FIX-VITESSE 1216 (AUS : attendu) · DOK-SCHLANK A : idem, par le MÊME chemin
     return r;
   },
 

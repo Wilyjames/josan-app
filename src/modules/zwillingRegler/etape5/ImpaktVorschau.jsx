@@ -9,7 +9,7 @@
 //  Rien n'est écrit : l'enregistrement reste le bouton du formulaire, avec sa question habituelle.
 //  Styles propres (préfixe ziv-, jetons de l'app), clair et sombre, 390 px à 1440 px.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { wochenplanImpakt1216An, fileGemerkt } from "../vorSpeichern/impaktSchnell1216.js";   // FIX-VITESSE 1216 (perf:wochenplan_impakt_1216 ; AUS : rien)
 import { tt } from "../../../i18n.js";
 import { modulBandAn } from "./schalter.js";
 import { useZwillingStand } from "./zwillingStand.js";
@@ -102,7 +102,7 @@ function Karte({ i, lektionen }) {
   const gestuft = new Set(i.optionen.map((o) => `${o.offeneStunden ?? "?"}|${o.rot || 0}`)).size > 1;
   return (
     <details className="ziv no-print" data-anker="zwilling.impakt" data-geste={i.geste}>
-      <style>{CSS}</style>
+      {wochenplanImpakt1216An() ? <style href="fix1216-ziv" precedence="fix1216">{CSS}</style> : <style>{CSS}</style>}{/* FIX-VITESSE 1216 : AN, un seul <style> pour toutes les cases */}
       <summary className="ziv-sum">
         <span className="ziv-marke"><Ikon />{tt("Vorschau")}</span>
         <span className="ziv-satz">{impaktSatz(i)}{i.folgen && folgenPruefen(i.folgen) ? <> · {zahl(folgenPruefen(i.folgen), "Folge prüfen", "Folgen prüfen")}</> : null}</span>
@@ -174,7 +174,7 @@ function MitErfahrung({ i }) {
 export default function ImpaktVorschau({ geste = "", f = null, antrag = null, lage = null, einsaetze = null, an = undefined, welt = undefined, profil = undefined, lektionen = undefined, schicht = null, weeks = null, daten = null, q2an = undefined, folgenDaten = undefined } = {}) {   // N3 Q2 6.P1 : `q2an`, `folgenDaten` — bancs et scènes ; J2 : `daten`
   const ein = an === undefined ? (IMPAKT_MEHR_GESTEN.includes(geste) ? impaktMehrAn() : R7_GESTEN.includes(geste) ? raccord7An() || (geste === "schicht_besetzung" && autopilotPlanungAn()) : modulBandAn()) : !!an;   // AUTO-PLAN (14.12) : la Vorschau de la cellule du Wochenplan aussi sous autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : la clé R7 seule, d'hier)   // J2 (tableau C l. 201) : trois formulaires de plus, clé zwilling:impakt_mehr_1213   // R7 : « schicht_besetzung » et « urlaub » suivent leur propre clé
   const stand = useZwillingStand();
-  const w = welt !== undefined ? welt : (stand && stand.welt) || null;
+  const schnell = wochenplanImpakt1216An(); const w = welt !== undefined ? welt : (stand && stand.welt) || null;   // FIX-VITESSE 1216 (perf:wochenplan_impakt_1216) : AN, la file une fois par monde (fileGemerkt)
   const p = profil !== undefined ? profil : (stand && stand.profil) || "";
   // L'empreinte de ce qui compte : un tableau recréé à chaque rendu par l'hôte ne relance pas le calcul.
   const sig = JSON.stringify([geste, f, antrag, lage && lage.zuSenden, lage && Array.isArray(lage.einsaetze) ? lage.einsaetze.length : null,
@@ -182,7 +182,7 @@ export default function ImpaktVorschau({ geste = "", f = null, antrag = null, la
   const i = useMemo(() => {
     if (!ein) return null;
     let faelle = [];
-    try { faelle = w && p ? entscheidungenFuerOhneVeroeffentlichung(p, w) : []; } catch { faelle = []; }
+    try { faelle = w && p ? (schnell ? fileGemerkt(w, p, () => entscheidungenFuerOhneVeroeffentlichung(p, w)) : entscheidungenFuerOhneVeroeffentlichung(p, w)) : []; } catch { faelle = []; }   // FIX-VITESSE 1216 : AN, une fois par (monde, profil) pour toutes les cases
     if (IMPAKT_MEHR_GESTEN.includes(geste)) return impaktMehr(geste, daten || {}, faelle); if (geste === "freigabe") return freigabeImpakt({ f, faelle });
     if (geste === "tausch") return tauschImpakt({ antrag, welt: w, faelle });
     if (geste === "plan_senden") return planSendenImpakt({ lage, welt: w, faelle });
@@ -191,7 +191,7 @@ export default function ImpaktVorschau({ geste = "", f = null, antrag = null, la
     if (geste === "urlaub") return urlaubImpakt({ antrag, faelle, einsaetze: Array.isArray(einsaetze) ? einsaetze
       : einsaetzeImZeitraum(weeks, { name: antrag && antrag.name, maId: antrag && antrag.maId, von: antrag && antrag.von, bis: antrag && (antrag.bis || antrag.von) }) });
     return null;
-  }, [ein, sig, w, p, weeks]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ein, sig, w, p, weeks, schnell]);   // eslint-disable-line react-hooks/exhaustive-deps
   const q2 = !!i && (q2an === undefined ? q2ImpaktAn() : !!q2an);   // N3 Q2 6.P1 : AUS → aucune lecture, `i` d'hier
   const folgen = useImpaktFolgen({ geste, antrag, lage, einsaetze }, q2, folgenDaten);
   const iq = folgen ? { ...i, folgen } : i;
