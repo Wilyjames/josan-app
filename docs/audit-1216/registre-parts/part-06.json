@@ -1,0 +1,24 @@
+{
+ "fichiers": {
+  "src/modules/tagesbericht/components/TagesberichteTeam.jsx": {
+   "lignes": 573,
+   "tranches": [
+    [
+     1,
+     250,
+     "En-tête et imports de l'écran leitung « Tagesberichte · Team » ; listes d'onglets figées (Cockpit, Kalender, Lesen, Stamm, Stand, Vorschläge, Vertretung, Ziele, Aufträge, Abläufe) selon les clés tagesbericht:*. periode(art, anker) calcule von/bis : Jahr = 01-01..12-31, Monat = 1er..dernier jour (Date.UTC), KW = lundi..dimanche via wochentag UTC et l'année de la KW prise sur le jeudi (correct ISO). verschieben décale d'un an/mois/7 jours. namenAus fabrique les noms depuis les comptes puis l'adresse. Aucun chiffre ni écriture en base."
+    ],
+    [
+     251,
+     420,
+     "nachDesign/nachZwilling réordonnent et renomment les onglets (Übersicht, Berichte, Offene Berichte…). Le composant prend heute = heuteIso() (jour de Berlin), période par défaut « monat » ancrée sur heute ; lit dispoKontenLesen, useTeam(p.von, p.bis) (RPC tagesbericht_team, lecture), kontenNamenLesen sous design, et une 2e lecture useTeam(heute, heute) pour la carte Heute. stammKonten marque inaktiv et schreibt:false pour la GF. Barre de période Jahr/Monat/KW. Aucune écriture : seulement des lectures RPC."
+    ],
+    [
+     421,
+     573,
+     "Rendu : sous la clé digzw_premium, gesamt = cockpitDaten({team, von, bis, heute, namen}).gesamt alimente UebersichtLage et kalenderLage (quote et offene Tage du Cockpit, donc G1/G2 hérités de logic.js), berichteLage reçoit personen.length ; sinon les onglets d'hier (TeamCockpit, TeamKalender, PersonLeser, StammEditor, ErfassungsStand, Aufträge, Vertretung, Ziele, Abläufe). CockpitKacheln replie Ungedeckt/Fristen si useCockpitBefund dit false (sans Befund) et les garde visibles si inconnu (null). Écran en lecture seule, aucune écriture."
+    ]
+   ]
+  }
+ }
+}
