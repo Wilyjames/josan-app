@@ -5783,6 +5783,19 @@
       "funktion:zwilling_traeger_ohne_profil_lesen()",
       "koerper:fix_traeger_1217_an()",
       "koerper:zwilling_traeger_ohne_profil_lesen()"
+    ],
+    "20261217200300": [
+      "funktion:fix_unterkunft_1217_an()",
+      "funktion:fix_unterkunft_1217_gesperrt()",
+      "koerper:fix_unterkunft_1217_an()",
+      "koerper:fix_unterkunft_1217_gesperrt()",
+      "policy:unterkuenfte.fix_g7_lesen",
+      "policy:unterkunft_belegungen.fix_g7_lesen",
+      "policy:unterkunft_betten.fix_g7_lesen",
+      "policy:unterkunft_vertraege.fix_g7_lesen",
+      "policy:unterkunft_zahlungen.fix_g7_lesen",
+      "policy:unterkunft_zahlungseingaenge.fix_g7_lesen",
+      "policy:unterkunft_zuordnungen.fix_g7_lesen"
     ]
   },
   "jamais": {
