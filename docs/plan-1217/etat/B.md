@@ -1,6 +1,6 @@
 # État de la fenêtre B (SESSION B, colonne B, lots B5+) — mis à jour toutes les 10 min
 
-**Mise à jour** : 17.12.2026, 12:01 UTC.
+**Mise à jour** : 17.12.2026, 12:03 UTC.
 **Branche** : `reprise/ablaeufe-katalog-1217`. Dernier lot poussé : `71e8a14e54` (LOT 47, V9a). ls-remote = local : OUI.
 
 ## Lots faits (V6.reprise : le plafond = ce que le code permet)
@@ -21,8 +21,16 @@
 V6.reprise est TERMINÉE pour les 10 domaines. Vernetzung : 253/253 tests en UTC et en Berlin. Build factice : 139 assets, reel 0.
 Le détail de chaque lot est dans docs/stand-1217/B.md ; les comptes et les bancs dans docs/schalter/vernetzung-wirkung-1217.md.
 
-## Lot en cours : V9b et V9c (LOT 48), début
-V9a est faite et poussée. Aucun fichier en cours de modification. Étape suivante : concevoir le brouillon structuré de V9b (objet JSON validé par la porte, sous une clé AUS) et la lecture de l'identité de session de V9c (ich), sous une clé AUS. V9c relève les pas IDENTITAET ; V9b relève les pas OBJEKT, à 3 ou 4 selon leur rückweg.
+## Lot en cours : V9c (LOT 48), conception, aucun fichier modifié
+- La porte `ich` sera écrite dans `src/lib/vernetzung/ich.js` : elle lit `akteurKarte.verlaufAkteur()` (name, drole, droles, email, maId), sous la clé `vernetzung:ich_1217` (AUS, client seulement, pas d'entrée ETAT-CIBLE). Les gestes seront enregistrés par-dessus, comme pour V9a.
+- Pas relevés sous la clé :
+  - projekte dossierLoeschen → 3 (`projektierungRepository.loeschen`, akteur `{id: nom, name}` comme ProjektierungBereich) ;
+  - Hausregeln → 4 (un champ ; le retour est un regelwerkSpeichern des valeurs d'avant) ;
+  - Dokumentation erstellen → 3 ;
+  - ln kanalSenden → 4 si zuruecknehmenAn, sinon 3 (vonId = « drole:<drole> », le repli du code) ;
+  - kanalZuruecknehmen → 3.
+- L'Aushang reste à 2 : la cloche a besoin des destinataires, qui vivent dans le Hook de la vue.
+- Réponse d'allumage envoyée à la coordination : OUI pour frist_einheit et autonomie_beleg ; OUI sous condition des migrations 120500, 120600 et 120700 pour wirkung_*, ereignis et luecken_*.
 
 ## Ensuite
 - (V9a faite, LOT 47.) V9b : brouillon structuré (objet JSON validé par la porte), sous une clé AUS ; les pas « OBJEKT » (res, komm, ln, projekte) montent à 3 ou 4 selon leur rückweg.
