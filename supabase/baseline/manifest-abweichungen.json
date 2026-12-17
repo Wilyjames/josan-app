@@ -5764,6 +5764,35 @@
     "20261217120100": [
       "funktion:vernetzung_leser_an()",
       "koerper:vernetzung_leser_an()"
+    ],
+    "20261217120200": [
+      "constraint:zwilling_schutz_regler.zwilling_schutz_regler_art_check",
+      "constraint:zwilling_schutz_regler.zwilling_schutz_regler_pkey",
+      "funktion:vernetzung_schutz_an()",
+      "funktion:vernetzung_schutz_wert(p_id text, p_standard integer)",
+      "funktion:zwilling_schutz_regler_lesen()",
+      "funktion:zwilling_schutz_regler_setzen(p_id text, p_wert integer, p_grund text)",
+      "index:zwilling_schutz_regler_pkey",
+      "koerper:vernetzung_schutz_an()",
+      "koerper:vernetzung_schutz_wert(p_id text, p_standard integer)",
+      "koerper:zwilling_schutz_regler_lesen()",
+      "koerper:zwilling_schutz_regler_setzen(p_id text, p_wert integer, p_grund text)",
+      "recht:zwilling_schutz_regler anon",
+      "recht:zwilling_schutz_regler authenticated",
+      "recht:zwilling_schutz_regler service_role",
+      "spalte:zwilling_schutz_regler.art",
+      "spalte:zwilling_schutz_regler.beleg",
+      "spalte:zwilling_schutz_regler.gesetzt_am",
+      "spalte:zwilling_schutz_regler.gesetzt_von",
+      "spalte:zwilling_schutz_regler.grund",
+      "spalte:zwilling_schutz_regler.id",
+      "spalte:zwilling_schutz_regler.leser",
+      "spalte:zwilling_schutz_regler.paie",
+      "spalte:zwilling_schutz_regler.quelle",
+      "spalte:zwilling_schutz_regler.standard",
+      "spalte:zwilling_schutz_regler.was",
+      "spalte:zwilling_schutz_regler.wert",
+      "tabelle:zwilling_schutz_regler"
     ]
   },
   "jamais": {

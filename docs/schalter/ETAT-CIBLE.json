@@ -3563,6 +3563,16 @@
    "fiche": "docs/schalter/vernetzung-leser-1217.md",
    "migration": "20261217120100_vernetzung_leser.sql",
    "bemerkung": "17.12 (B5, VERNETZUNG V2) : garde lue par 20261217120100_vernetzung_leser.sql (public.vernetzung_leser_an, EN PLUS de concept:vernetzung_1217) : zwilling_autonomie_darf et autopilot_darf passent par vernetzung_stufe. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:schutz_regler_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-schutz-regler-1217.md",
+   "migration": "20261217120200_vernetzung_schutz_regler.sql",
+   "bemerkung": "17.12 (B5, VERNETZUNG V3) : garde lue par 20261217120200_vernetzung_schutz_regler.sql (public.vernetzung_schutz_an, EN PLUS de concept:vernetzung_1217) : les plafonds de zwilling_schutz_regler remplacent les constantes de zwilling_autonomie_grenze et vernetzung_stufe ; setter Geschäftsführung. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
 ]
 }

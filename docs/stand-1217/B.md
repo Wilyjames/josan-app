@@ -126,3 +126,22 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `leser-v2.test.js` (12) et `leser-v2-pglite.test.js` (4) : AUS = instantané et corps d'avant (rejoués par l'inverse) ; une seule clé = AUS ; AN = `stufeFuer` / `vernetzung_stufe`.
   - Lecteurs voisins, Regler, selbst, V1, t12 : **523/523** en UTC et en Europe/Berlin.
   - Build : 139 assets (≤ 140).
+
+## B5 · V3 — Chaque Schutz devient un Regler (clé `vernetzung:schutz_regler_1217`, AUS)
+
+- **Serveur** : migration ÉCRITE et GÉNÉRÉE `20261217120200_vernetzung_schutz_regler.sql`, avec son inverse. Script : `scripts/vernetzung/schutz-regler-bauen.mjs` (`--check`).
+  - Table `zwilling_schutz_regler` : **388** lignes d'inventaire (247 plafonds, 141 « grenze » seulement affichées) et **6** plafonds lus par les lecteurs. Standard = wert = aujourd'hui.
+  - `vernetzung_schutz_wert(id, constante)` : `zwilling_autonomie_grenze` et `vernetzung_stufe` sont recopiés de leur dernière migration ; seules leurs constantes de plafond y passent.
+  - Setter : Geschäftsführung seule ; Grund de 3 à 300 caractères ; Grenze refusée (0A000) ; Verlauf écrit ; plafond 0–5, paie comprise.
+- **Client** :
+  - les plafonds sont lus à la carte des clés (`backendFlag.konfigSetzen` → `vernetzungKarteGekommen`, appel ajouté sur la même ligne, aucune ligne ajoutée) ;
+  - `netzDeckel`, `stufenGrenze` et `niveauMax` les utilisent sous V2 ;
+  - écran « Schutz als Regler » dans l'onglet Autonomie : 6 plafonds nommés en allemand, inventaire replié et marqué « Noch ohne Wirkung ».
+- **Choix notés** :
+  1. Les 247 plafonds d'inventaire n'ont pas encore de lecteur. Leurs valeurs (tirées de la dissection) sont gardées telles quelles. Seuls les 6 plafonds lus s'offrent au réglage dans l'écran ; les autres deviennent effectifs lot par lot (V6.*).
+  2. Le Verlauf passe par l'art `autonomie`, avec le ziel `schutz:<id>`. Aucune contrainte touchée.
+  3. Les plafonds « frei » ne sont pas réglables : au-dessus, c'est la Stufe 5, qui a sa propre clé.
+  4. Le trigger Netz (`netz_motor_stufen_schutz`) ramène toujours une écriture de paie à 0 et un élément protégé à 1. Un plafond Netz monté change ce que le client offre et `vernetzung_stufe`, pas encore l'écriture : V11 (paie), V5/V6.
+- **Correction de V2 (lot 6)** : le banc g6 (`g6-inverse-gardes-1204-pglite`) était rouge depuis V2. Ce banc défait toutes les migrations qui s'appuient sur l'autopilote, et V2 redéfinit des fonctions de 120400 et 090000. Correction : V2 et V3 sont ajoutés à `SANS_AUCH` (ajout de liste, comme pour 121500). g6 : 10/10.
+- **Contrôles** : `ETAT-CIBLE` +1 entrée ; `manifest-abweichungen` +27 (table, colonnes, 4 fonctions et 2 corps redéfinis) ; `db-manifest` : 0 écart ; build : 139 assets.
+- **Bancs** : `schutz-v3.test.jsx` (13) et `schutz-v3-pglite.test.js` (5). Avec les lecteurs voisins, V1, V2, g6, t12 et `src/data` : **1038/1038** en UTC et en Europe/Berlin. m2-s-droits : 21/21.

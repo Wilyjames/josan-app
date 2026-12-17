@@ -16,3 +16,5 @@
 **Retour en arrière** : clé absente → rien ne change. La migration s'enlève par son inverse (deux `drop function`).
 
 **Bancs** (UTC et Europe/Berlin) : `src/lib/vernetzung/__tests__/stufe-v1.test.js` (client) et `stufe-v1-pglite.test.js` (monde PGlite, toutes les migrations) rejouent les mêmes 17 cas (`_faelle-v1.js`) : serveur = client = attendu.
+
+**Lot V3 (17.12.2026)** : les Schutz deviennent des Regler, sous `vernetzung:schutz_regler_1217` (fiche `docs/schalter/vernetzung-schutz-regler-1217.md`). La table `zwilling_schutz_regler` porte 388 lignes d'inventaire et 6 plafonds lus.

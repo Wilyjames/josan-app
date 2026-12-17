@@ -22,8 +22,13 @@ const KETTE_TIEFE = 10;
 const ganz = (n, lo, hi) => (Number.isInteger(n) && n >= lo && n <= hi ? n : null);
 /** Niveau d'une valeur Netz 0–3, ou null. */
 export function netzZuStufe(netz) { const n = ganz(netz, 0, 3); return n == null ? null : NETZ_ZU_STUFE[n]; }
-/** Plafond d'une ligne Netz selon son Schutz (stufenGrenze de netzSteuerung.js, ramené à 0–5) : paie 0, autre Schutz 2, sinon 4. */
-export function netzDeckel(schutz) { return schutz === "paie" ? 0 : schutz ? NETZ_ZU_STUFE[1] : NETZ_ZU_STUFE[3]; }
+/** Plafond d'une ligne Netz selon son Schutz (stufenGrenze de netzSteuerung.js, ramené à 0–5) : paie 0, autre Schutz 2, sinon 4.
+ *  V3 (17.12) : `regler` = les valeurs de zwilling_schutz_regler ({ "V3.netz.paie": n, "V3.netz.schutz": n }) quand la clé
+ *  vernetzung:schutz_regler_1217 est AN ; absent ou illisible → la constante d'aujourd'hui. */
+export function netzDeckel(schutz, regler = null) {
+  const r = (id, std) => (regler && ganz(regler[id], 0, 5) != null ? regler[id] : std);
+  return schutz === "paie" ? r("V3.netz.paie", 0) : schutz ? r("V3.netz.schutz", NETZ_ZU_STUFE[1]) : NETZ_ZU_STUFE[3];
+}
 
 function netzZeile(quellen, art, element) {
   if (!element || !quellen || !quellen.netz) return null;
@@ -31,14 +36,15 @@ function netzZeile(quellen, art, element) {
   if (z == null) return null;
   const roh = typeof z === "object" ? z.stufe : z;
   const stufe = netzZuStufe(roh);
-  return stufe == null ? null : { stufe, ohneEinspruch: roh === 3, deckel: netzDeckel(typeof z === "object" ? z.schutz || null : null) };
+  return stufe == null ? null : { stufe, ohneEinspruch: roh === 3, deckel: netzDeckel(typeof z === "object" ? z.schutz || null : null, quellen.schutzRegler || null) };
 }
 
 /**
  * Le niveau d'un pas, d'un Ablauf ou d'une ligne du catalogue.
  * @param {{ ablauf?: string|null, schritt?: string|null, katalogId?: string|null, domaene?: string|null, ausgeloestVon?: string|null }} ziel
  * @param {{ netz?: Object<string, number|{stufe:number, schutz?:string|null}>, katalog?: Object<string, {stufe?:number|null, deckel?:number|null}>,
- *           ablauf?: Object<string, number>, domaenen?: Object<string, number>, ablaufDomaene?: Object<string, string>, standard?: number }} quellen
+ *           ablauf?: Object<string, number>, domaenen?: Object<string, number>, ablaufDomaene?: Object<string, string>, standard?: number,
+ *           schutzRegler?: Object<string, number> }} quellen   (schutzRegler : V3, plafonds réglés de zwilling_schutz_regler)
  * @returns {{ stufe:number, quelle:string, deckel:number, deckelQuelle:string, wirksam:number, ohneEinspruch:boolean, grund:string }}
  */
 export function stufeFuer(ziel = {}, quellen = {}, _tiefe = 0) {

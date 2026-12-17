@@ -71,8 +71,9 @@ export function stufenGrenze(schutz) {
 /** VERNETZUNG V2 (17.12) : le plafond vient de src/lib/vernetzung (V3 le rendra réglable) ; le texte suit la valeur. */
 function stufenGrenzeVernetzt(schutz) {
   const max = netzGrenzeMax(schutz);
-  if (max === 0) return { max, text: `${schutz === "paie" ? "Lohn" : `Schutz${SCHUTZ_TEXT[schutz] ? `: ${SCHUTZ_TEXT[schutz]}` : ""}`}: Stufe 0 (Schutz)` };
-  if (max < 3) return { max, text: `max. Stufe ${max} (Schutz${SCHUTZ_TEXT[schutz] ? `: ${SCHUTZ_TEXT[schutz]}` : ""})` };
+  if (max === 0 && schutz === "paie") return { max, text: "Lohn: Stufe 0 (Schutz)" };
+  if (max === 0) return { max, text: `max. Stufe 0 (Schutz${SCHUTZ_TEXT[schutz] ? `: ${SCHUTZ_TEXT[schutz]}` : ""})` };
+  if (max < 3) return { max, text: `max. Stufe ${max} (Schutz${SCHUTZ_TEXT[schutz] ? `: ${SCHUTZ_TEXT[schutz]}` : ""})` };   // V3 : un plafond réglé garde sa phrase
   return { max, text: "" };
 }
 /** Les choix offerts pour un élément : "" (Standard) seulement tant qu'aucune ligne n'existe ; jamais au-dessus du plafond. */
