@@ -22,7 +22,7 @@ describe("gedaechtnis · pureté", () => {
     const ausserhalb = r.dateien.filter((f) => !f.startsWith(V2)).map((f) => f.slice(SRC.length + 1)).sort();
     expect(ausserhalb).toEqual(["modules/autopilotRessourcen/inventar.js", "modules/autopilotRessourcen/planer.js"]);
     expect(r.dateien.length).toBeGreaterThan(5);
-    // keine-lohn (REPRISE, v2/__tests__/keine-lohn.test.js) : aucun fichier de paie dans la chaîne, même transitive
+    // keine-lohn (REPRISE, v2/__tests__/keine-paie.test.js) : aucun fichier de paie dans la chaîne, même transitive
     const PAIE = /(^|\/)(lohn[^/]*|lohnsaetze[^/]*)\.(m?jsx?)$|\/src\/lib\/lohn|\/src\/modules\/lohn\/|AbwesenheitenView\.jsx$|\/woche\.js$|vertretungQuelle\.js$/;
     expect(r.dateien.filter((f) => PAIE.test(f))).toEqual([]);
   });
