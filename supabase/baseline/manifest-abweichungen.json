@@ -5877,6 +5877,18 @@
       "spalte:zwilling_auftraege.status",
       "spalte:zwilling_auftraege.stufe",
       "tabelle:zwilling_auftraege"
+    ],
+    "20261217120500": [
+      "constraint:zwilling_ablauf_domaene.zwilling_ablauf_domaene_pkey",
+      "funktion:vernetzung_wirkung_an(p_domaene text)",
+      "index:zwilling_ablauf_domaene_pkey",
+      "koerper:vernetzung_wirkung_an(p_domaene text)",
+      "recht:zwilling_ablauf_domaene anon",
+      "recht:zwilling_ablauf_domaene authenticated",
+      "recht:zwilling_ablauf_domaene service_role",
+      "spalte:zwilling_ablauf_domaene.ablauf_id",
+      "spalte:zwilling_ablauf_domaene.domaene",
+      "tabelle:zwilling_ablauf_domaene"
     ]
   },
   "jamais": {

@@ -1,0 +1,94 @@
+// ============================================================
+//  VERNETZUNG V6 (17.12.2026, B5) — LE LANCEUR COMMUN DES BRANCHEMENTS PAR DOMAINE.
+//  Un « Auslöser » (déclencheur) réutilise la fonction de reconnaissance DÉJÀ écrite par le module (celle que la dissection
+//  cite : nkOffeneSchritte, nkStatus, …) et rend les faits à traiter : [{ schluessel, ctx }]. Le lanceur passe chaque fait à
+//  stufeHandeln (V5), qui agit selon le niveau réglé. Aucun effet de bord dans les fonctions de lecture des modules.
+//  Clé par domaine : vernetzung:wirkung_<domaine>_1217, avec la maîtresse ET la clé des exécuteurs (V5). Clé AUS : le
+//  fichier du domaine n'est même pas chargé (import dynamique), rien n'est lu.
+//  Le lanceur passe à l'ouverture de « Mein Zwilling » (ZwillingAuftraege), avant l'exécution des ordres échus.
+// ============================================================
+import { schalterAn } from "../schalterKarte.js";
+import { VERNETZUNG_SCHALTER } from "./stufe.js";
+import { ausfuehrerAn, vernetzungQuellen } from "./leser.js";
+import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
+import { ABLAUF_DOMAENE } from "./domaenen.gen.js";
+import { autopilotStufe, AUTOPILOT_DOMAENEN } from "../autopilot/autopilot.js";
+
+export const WIRKUNG_DOMAENEN = Object.freeze(["verw", "plan", "terrain", "ln", "projekte", "res", "komm", "netz", "geld", "notation"]);
+export const wirkungSchalter = (domaene) => `vernetzung:wirkung_${domaene}_1217`;
+let karte = (k) => schalterAn(k);
+/** Bancs seulement : remplace le lecteur de la carte (null = le vrai). */
+export function wirkungKarteSetzen(f) { karte = typeof f === "function" ? f : (k) => schalterAn(k); }
+const an = (k) => { try { return karte(k) === true; } catch { return false; } };
+/** Vrai si la maîtresse, les exécuteurs (V5) ET la clé du domaine sont « an ». La paie n'a pas de domaine ici (V11). */
+export function wirkungAn(domaene) {
+  return WIRKUNG_DOMAENEN.includes(domaene) && an(VERNETZUNG_SCHALTER) && ausfuehrerAn() && an(wirkungSchalter(domaene));
+}
+
+/** Les sources du passage : celles de l'app (V3 plafonds, V4 lignes et héritage), plus le domaine de chaque Ablauf et le
+ *  niveau des domaines de l'autopilote tel que le client le connaît (null tant que l'autopilote est AUS : défaut). Le serveur
+ *  revérifie avec ses propres lectures (zwilling_auftrag_anlegen, migration 20261217120500). */
+export function laufQuellen() {
+  const domaenen = {};
+  for (const d of AUTOPILOT_DOMAENEN) { const n = autopilotStufe(d); if (n != null) domaenen[d] = n; }
+  return vernetzungQuellen({ ablaufDomaene: ABLAUF_DOMAENE, domaenen });
+}
+
+/** Les fichiers de branchement, chargés seulement sous leur clé. */
+const domaeneLaden = (d) => () => import("./wirkung/index.js").then((m) => m.DOMAENE[d]);
+const LADER = Object.freeze({
+  verw: domaeneLaden("verw"),
+});
+const geladen = new Set();
+/** Charge les fichiers des domaines allumés (une fois chacun). → la liste des domaines chargés. */
+export async function wirkungLaden(lader = LADER) {
+  for (const [d, laden] of Object.entries(lader)) {
+    if (!wirkungAn(d) || geladen.has(d)) continue;
+    try { const m = await laden(); if (m && typeof m.registrieren === "function") m.registrieren(); geladen.add(d); } catch { /* domaine illisible : rien */ }
+  }
+  return [...geladen];
+}
+
+const ausloeser = new Map();
+const txt = (v) => (v == null ? "" : String(v).trim());
+/** Enregistre un déclencheur { id, domaene, ablauf, schritt?, geste, finden(cache) → Promise<[{ schluessel, ctx }]> }. */
+export function ausloeserRegistrieren(a) {
+  if (!a || !txt(a.id) || !WIRKUNG_DOMAENEN.includes(a.domaene) || !txt(a.geste) || typeof a.finden !== "function") return null;
+  const f = Object.freeze({ id: txt(a.id), domaene: a.domaene, ablauf: txt(a.ablauf) || null, schritt: txt(a.schritt) || null, geste: txt(a.geste), finden: a.finden });
+  ausloeser.set(f.id, f);
+  return f;
+}
+export const ausloeserAlle = () => [...ausloeser.values()];
+
+let laeuft = null;
+/**
+ * Un passage : pour chaque déclencheur d'un domaine allumé, ses faits → stufeHandeln. Jamais d'exception ; un seul passage
+ * à la fois (un second appel pendant le premier rend le même résultat).
+ * → { gelesen, faelle, ergebnisse: { [effekt]: n }, fehler }
+ */
+export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
+  if (laeuft) return laeuft;
+  laeuft = (async () => {
+    const out = { gelesen: 0, faelle: 0, ergebnisse: {}, fehler: 0 };
+    if (!ausfuehrerAn()) return out;
+    const cache = new Map();
+    const quellen = laufQuellen();
+    for (const a of ausloeser.values()) {
+      if (!wirkungAn(a.domaene)) continue;
+      let faelle;
+      try { faelle = await a.finden(cache); } catch { out.fehler += 1; continue; }
+      out.gelesen += 1;
+      for (const f of Array.isArray(faelle) ? faelle : []) {
+        if (!f || !txt(f.schluessel)) continue;
+        out.faelle += 1;
+        const r = await stufeHandeln({ geste: a.geste, ablauf: a.ablauf, schritt: a.schritt, schluessel: f.schluessel, ctx: f.ctx || {} }, quellen, porten);
+        const k = r.lief ? r.effekt : `nicht:${r.grund}`;
+        out.ergebnisse[k] = (out.ergebnisse[k] || 0) + 1;
+      }
+    }
+    return out;
+  })();
+  return laeuft.finally(() => { laeuft = null; });
+}
+/** Bancs seulement. */
+export function _bancLaufLeeren() { ausloeser.clear(); geladen.clear(); laeuft = null; }

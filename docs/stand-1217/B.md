@@ -184,3 +184,40 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   4. La carte est montée dans MeinZwillingD1, la vue Büro « Mein digitaler Zwilling ». Les autres variantes de Mein Zwilling suivront avec le premier lot V6 qui y produit des ordres.
 - **Contrôles** : `ETAT-CIBLE` +1 ; `manifest-abweichungen` +48 ; `db-manifest` : 0 écart.
 - **Bancs** : `ausfuehrer-v5.test.jsx` (11, geste témoin) et `ausfuehrer-v5-pglite.test.js` (4). Ensemble des bancs voisins (lecteurs, Regler, premium, V1–V5, g6, t12, src/data, m2-s-droits) : **1104/1104** en UTC et en Europe/Berlin. Bancs Mein Zwilling : 58/58. Build : 139 assets.
+
+## B5 · V6 — Socle des branchements par domaine, puis V6.verw.1a : les Abweichungen (clé `vernetzung:wirkung_verw_1217`, AUS)
+
+- **Découpage** : V6.verw.1 compte 25 Abläufe dans 5 modules. Il est livré en sous-lots, un par module :
+  - 1a Abweichungen (6 Abläufe) ;
+  - 1b Audit-Mappe et QM (2) ;
+  - 1c Arbeitsunfall (2) ;
+  - 1d Dateien (12) ;
+  - 1e Datencenter (3).
+- **Socle client** : `src/lib/vernetzung/lauf.js`.
+  - Un « Auslöser » réutilise la reconnaissance déjà écrite par le module et rend des faits ; chaque fait passe par `stufeHandeln`. Aucun effet de bord n'est ajouté dans les fonctions de lecture des modules.
+  - Les branchements sont réunis dans **un seul** morceau chargé à la demande (`wirkung/index.js`), et seulement sous la clé de leur domaine.
+  - Le passage se fait à l'ouverture de « Mein Zwilling ».
+  - Sources : le domaine de chaque Ablauf et le niveau de l'autopilote.
+- **Socle serveur** : migration ÉCRITE et GÉNÉRÉE `20261217120500_vernetzung_wirkung.sql`, avec son inverse.
+  - Table `zwilling_ablauf_domaene` (700 lignes) et `vernetzung_wirkung_an(domaine)` : 10 clés en toutes lettres, pour t12.
+  - `zwilling_auftrag_anlegen` exige la clé du domaine et revérifie le niveau **avec** le domaine.
+  - Correction de V5 : sans le domaine, le serveur aurait refusé tout ordre dont le niveau vient de la Selbstständigkeit du domaine.
+- **`gesten.js`** reçoit `deckel` et `deckelGrund` (acte humain par nature) ainsi que `deckelFuer(ctx)` (plafond selon le fait).
+- **V6.verw.1a** (`wirkung/verw.js`) : 6 Abläufe, 11 gestes (un par pas de la dissection) et 8 déclencheurs, sur le registre `nichtkonformitaeten.js`.
+  - **Exécuteurs** (les portes du registre, avec leur garde de droits) :
+    - schliessen, avec Rückgängig = wiedereroeffnen ;
+    - wiedereroeffnen ;
+    - bewerten, avec le jugement d'un cas antérieur du même fait ;
+    - massnahmeHinzufuegen, qui reprend la mesure d'un cas antérieur et pose une Frist à +3 Werktage ; Rückgängig = massnahmeZurueckziehen.
+  - **Plafonds selon la dissection** :
+    - clôture seule seulement pour « gering, nicht wesentlich », sinon après le Ja ;
+    - réouverture : ≤ 3 ;
+    - Ursache, Sofortmaßnahme, Korrektur, Wirksamkeit : ≤ 2 (Vorschlag) ;
+    - Erklärung, Meldung du Mitarbeiter, Erfassen depuis les sources : ≤ 1, avec la raison dite (pour Erfassen, le déclencheur des sources viendra avec V8).
+  - **Brouillons** : des ids et des mots-clés, jamais un nom. La mesure reprise est relue au registre au moment d'agir.
+- **Choix notés** :
+  1. Un acte exécuté par le Zwilling passe par la porte du registre **avec les droits du compte qui a ouvert « Mein Zwilling »**. Si ce compte n'a pas le droit, le registre refuse et l'ordre passe à « fehler » ; rien n'est forcé.
+  2. Les dissections proposent parfois un niveau 4 sans retour possible (« zurück: fehlt »). La règle commune l'emporte : sans Rückgängig, au plus 3.
+  3. **Build** : 140 assets, la limite est atteinte. Le morceau `wirkung` est unique ; les domaines suivants s'y ajoutent sans nouveau fichier.
+- **Contrôles** : `ETAT-CIBLE` +10 ; `manifest-abweichungen` +10 ; `db-manifest` : 0 écart.
+- **Bancs** : `wirkung-verw-1a.test.js` (15) et `wirkung-v6-pglite.test.js` (4). Avec les bancs voisins (V1–V5, g6, t12, src/data, m2-s-droits, src/lib/audit, Mein Zwilling) : **1446/1446** en UTC et en Europe/Berlin.

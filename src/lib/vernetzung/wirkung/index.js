@@ -1,0 +1,6 @@
+// VERNETZUNG V6 (17.12.2026) — les fichiers de branchement par domaine, réunis en UN seul morceau chargé à la demande
+// (lauf.js, import dynamique, seulement quand une clé vernetzung:wirkung_<domaine>_1217 est AN) : un domaine de plus
+// n'ajoute aucun fichier au build (plafond de 140 assets).
+import * as verw from "./verw.js";
+
+export const DOMAENE = Object.freeze({ verw });

@@ -6,6 +6,8 @@
 //      rueckgaengig?(entwurf, ctx, ergebnis) → Promise (défait l'écriture), einspruchStunden? (1–168, défaut 24) }
 //  Plafond dit, jamais silencieux : sans `ausfuehren` → au plus 2 (Vorschlag) ; sans `rueckgaengig` → au plus 3 (nach Ja) :
 //  le niveau 4 agit seul et doit pouvoir être défait. Stufe 5 : V12 seulement.
+//  V6 (17.12) : `deckel` (0–4) + `deckelGrund` (allemand) pour un acte qui reste humain par nature (signature, parole du
+//  Mitarbeiter, acte légal) ; `deckelFuer(ctx)` → 0–4 pour un plafond qui dépend du fait (p. ex. « seul pour un cas gering »).
 //  Fichier PUR : un registre en mémoire, ni I/O, ni horloge.
 // ============================================================
 export const GESTE_TEXT = Object.freeze({
@@ -21,8 +23,11 @@ export function gesteRegistrieren(g) {
   if (g.ausfuehren != null && typeof g.ausfuehren !== "function") return null;
   if (g.rueckgaengig != null && typeof g.rueckgaengig !== "function") return null;
   const h = Number.isInteger(g.einspruchStunden) && g.einspruchStunden >= 1 && g.einspruchStunden <= 168 ? g.einspruchStunden : 24;
+  if (g.deckelFuer != null && typeof g.deckelFuer !== "function") return null;
+  const deckel = Number.isInteger(g.deckel) && g.deckel >= 0 && g.deckel <= 4 ? g.deckel : null;
   const f = Object.freeze({ id: txt(g.id), ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null, text: txt(g.text),
-    entwurf: g.entwurf, ausfuehren: g.ausfuehren || null, rueckgaengig: g.rueckgaengig || null, einspruchStunden: h });
+    entwurf: g.entwurf, ausfuehren: g.ausfuehren || null, rueckgaengig: g.rueckgaengig || null, einspruchStunden: h,
+    deckel, deckelGrund: deckel != null ? txt(g.deckelGrund) || null : null, deckelFuer: g.deckelFuer || null });
   registre.set(f.id, f);
   return f;
 }
@@ -30,15 +35,21 @@ export function gesteRegistrieren(g) {
 export const gesteVon = (id) => registre.get(txt(id)) || null;
 /** Tous les gestes (pour le Regler). */
 export const gestenAlle = () => [...registre.values()];
-/** Le plafond d'un geste : 2 sans ausfuehren, 3 sans rueckgaengig, sinon 4 (5 : V12). Geste inconnu → 1 (signal seul). */
-export function gesteDeckel(g) {
+/** Le plafond d'un geste : 2 sans ausfuehren, 3 sans rueckgaengig, sinon 4 (5 : V12) ; puis son `deckel` fixe et, pour un
+ *  fait donné (`ctx`), son `deckelFuer(ctx)`. Geste inconnu → 1 (signal seul). */
+export function gesteDeckel(g, ctx = undefined) {
   if (!g) return 1;
-  if (!g.ausfuehren) return 2;
-  if (!g.rueckgaengig) return 3;
-  return 4;
+  let d = !g.ausfuehren ? 2 : !g.rueckgaengig ? 3 : 4;
+  if (g.deckel != null) d = Math.min(d, g.deckel);
+  if (ctx !== undefined && typeof g.deckelFuer === "function") {
+    let f; try { f = g.deckelFuer(ctx); } catch { f = 0; }
+    d = Math.min(d, Number.isInteger(f) && f >= 0 && f <= 4 ? f : 0);
+  }
+  return d;
 }
 /** La phrase du plafond d'un geste (allemand), ou "". */
 export function gesteGrenzeText(g) {
+  if (g && g.deckel != null && g.deckelGrund) return `${g.deckelGrund}: höchstens Stufe ${g.deckel}`;
   const d = gesteDeckel(g);
   return d === 2 ? GESTE_TEXT.ohneAusfuehrer : d === 3 ? GESTE_TEXT.ohneRueckweg : "";
 }

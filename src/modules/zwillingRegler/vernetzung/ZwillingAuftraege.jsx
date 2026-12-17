@@ -1,8 +1,8 @@
 // ============================================================
 //  VERNETZUNG V5 (17.12.2026) — « Aufträge des Zwillings » : la carte des ordres (niveaux 2, 3, 4) dans « Mein Zwilling »
 //  (MeinZwillingD1), sous la clé vernetzung:ausfuehrer_1217 (avec la maîtresse). Clé AUS : non montée.
-//  À l'ouverture : les ordres « faellig » (délai d'Einspruch passé, ou Ja donné) s'exécutent (faelligeAusfuehren), puis la
-//  liste est lue. Gestes : Vorschlag → Verwerfen ; nach Ja → Ja, ausführen / Nein ; Einspruchsfrist → Einspruch ;
+//  À l'ouverture : V6 — les branchements des domaines allumés sont chargés et leurs déclencheurs passent (lauf.js) ; puis les
+//  ordres « faellig » (délai d'Einspruch passé, ou Ja donné) s'exécutent (faelligeAusfuehren) ; puis la liste est lue. Gestes : Vorschlag → Verwerfen ; nach Ja → Ja, ausführen / Nein ; Einspruchsfrist → Einspruch ;
 //  ausgeführt → Rückgängig (si le geste le permet). Heures affichées en heure de Berlin. Textes allemands, aucun nom.
 // ============================================================
 import { useEffect, useState } from "react";
@@ -11,6 +11,7 @@ import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldun
 import { gesteVon, gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, faelligeAusfuehren, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
 import { AUFTRAG_STATUS_TEXT, uhrzeitBerlin } from "./auftragText.js";
+import { wirkungLaden, vernetzungLauf } from "../../../lib/vernetzung/lauf.js";
 
 const OFFEN = ["vorschlag", "wartet_ja", "einspruch_frist", "faellig", "ausgefuehrt", "fehler"];
 
@@ -20,7 +21,7 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN }) {
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const lesen = async () => { const l = await porten.lesen({ p_status: OFFEN }); setListe(Array.isArray(l) ? l : { fehler: true }); };
-  useEffect(() => { let weg = false; (async () => { await faelligeAusfuehren({}, porten); const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); })(); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { let weg = false; (async () => { await wirkungLaden(); await vernetzungLauf(porten); await faelligeAusfuehren({}, porten); const l = await porten.lesen({ p_status: OFFEN }); if (!weg) setListe(Array.isArray(l) ? l : { fehler: true }); })(); return () => { weg = true; }; }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
     try { const r = await f(); setMeldung(r && r.lief ? { ton: "ok", text: gut } : { ton: "fehler", text: "Nicht ausgeführt — bitte erneut versuchen." }); await lesen(); } finally { setLaeuft(false); }

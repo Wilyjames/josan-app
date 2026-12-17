@@ -44,7 +44,7 @@ export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausge
   if (!g) return { lief: false, grund: "ohne_geste" };
   const a = ablauf || g.ablauf; const s = schritt || g.schritt;
   const r = stufeFuer({ ablauf: a, schritt: s, ausgeloestVon }, quellen || vernetzungQuellen());
-  const deckel = gesteDeckel(g);
+  const deckel = gesteDeckel(g, ctx);
   const stufe = Math.min(r.wirksam, deckel, 4);
   if (stufe <= 0) return { lief: true, stufe: 0, effekt: "nichts", deckel, grund: r.grund };
   if (stufe === 1) return { lief: true, stufe: 1, effekt: "signal", deckel, grund: r.grund };
