@@ -13,7 +13,8 @@
 //  Pur : aucun React, aucune I/O, aucune lecture serveur ; ne lève jamais.
 // ============================================================
 import V2 from "../../modules/tagesbericht/profilVerteilungV2.json";
-import V2_1216 from "../../modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json";
+import V2_1216_ROH from "../../modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json"; import { motorKatalog, motorSchritt, motorId } from "./motorId1217.js";
+const V2_1216 = motorKatalog(V2_1216_ROH);   // C8 17.12 : les 8 ids de plus de 40 caractères → id moteur (motorId1217.js) ; les autres, inchangés
 import { schalterAn } from "../schalterKarte.js";
 import { SIGNALE_V2_SCHALTER, SIGNALE, signaleFuerProfil, planspielPlan } from "../../modules/signale1216/signalPlan.js";
 
@@ -120,7 +121,7 @@ for (const e of liste(V2_1216 && V2_1216.nicht_anwendbar)) { const k = txt(e.abl
 export function jumeauKatalogSchritte(id, an = schalterAn) {
   try {
     if (!jumeauAn(an)) return [];
-    const a = NEU_NACH_ID.get(txt(id));
+    const a = NEU_NACH_ID.get(motorId(txt(id)));   // C8 17.12 : l'id du code ou l'id moteur
     if (!a) return [];
     const da = new Set(liste(a.schritte).map((s) => zahl(s.nr)));
     const st = [...liste(a.schritte), ...liste(NEU_LOHN_JE.get(txt(a.id))).filter((x) => !da.has(x.nr))].sort((x, y) => zahl(x.nr) - zahl(y.nr));
@@ -171,7 +172,7 @@ function netzNeu() {
 function netzSignale() {
   const regeln = []; const startet = [];
   for (const s of SIGNALE) {
-    const [aid, nr] = txt(s.ablauf).split("#");
+    const [aid, nr] = motorSchritt(txt(s.ablauf)).split("#");   // C8 17.12 : l'id moteur (≤ 40)
     if (!NEU_NACH_ID.has(aid)) continue;
     const erster = liste(s.an).find((p) => p !== "lohn");
     regeln.push({ typ: s.typ, funktion_id: erster ? PROFIL_PRAEFIX + erster : null, aufgabe: null, quelle: "signale_v2_1216" });
@@ -209,7 +210,7 @@ export const NR_MAX_NEU = 40;
 export function nrMax(ablaufId, an = schalterAn) {
   try {
     const ein = typeof an === "boolean" ? an : jumeauAn(an);
-    return ein && NEU_NACH_ID.has(txt(ablaufId)) ? NR_MAX_NEU : NR_MAX_ALT;
+    return ein && NEU_NACH_ID.has(motorId(txt(ablaufId))) ? NR_MAX_NEU : NR_MAX_ALT;   // C8 17.12 : l'id du code ou l'id moteur
   } catch { return NR_MAX_ALT; }
 }
 /** Le Verlauf du moteur (netz_zwilling_verlauf) pour le jumeau : AUS → le même objet ; AN → `nr_max` (ablauf → NR_MAX_NEU) pour
@@ -217,7 +218,7 @@ export function nrMax(ablaufId, an = schalterAn) {
 export function jumeauVerlauf(verlauf, an = schalterAn) {
   try {
     if (!jumeauAn(an) || !verlauf || typeof verlauf !== "object" || !Array.isArray(verlauf.ablaeufe)) return verlauf;
-    const ids = verlauf.ablaeufe.map((a) => txt(a && a.id)).filter((id) => NEU_NACH_ID.has(id));
+    const ids = verlauf.ablaeufe.map((a) => txt(a && a.id)).filter((id) => NEU_NACH_ID.has(motorId(id)));   // C8 17.12 : l'id du code ou l'id moteur
     if (!ids.length) return verlauf;
     return { ...verlauf, nr_max: { ...(verlauf.nr_max && typeof verlauf.nr_max === "object" ? verlauf.nr_max : {}), ...Object.fromEntries(ids.map((id) => [id, NR_MAX_NEU])) } };
   } catch { return verlauf; }

@@ -17,7 +17,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const WURZEL = process.cwd();
-const NEU = JSON.parse(fs.readFileSync(path.join(WURZEL, "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json"), "utf8"));
+import { motorKatalog } from "../../src/lib/zwilling/motorId1217.js";
+const NEU = motorKatalog(JSON.parse(fs.readFileSync(path.join(WURZEL, "src/modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json"), "utf8")));   // C8 17.12 : ids moteur (≤ 40) pour les 8 ids longs
 const NAME = "20261216400000_jumeau_katalog_1216";
 const ZIEL = path.join(WURZEL, "supabase/migrations", `${NAME}.sql`);
 const INVERS = path.join(WURZEL, "supabase/rollback", `${NAME}_inverse.sql`);

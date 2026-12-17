@@ -38,3 +38,13 @@ aucun pas de paie joué ni lu (titres seuls), `jedes` distribué à personne.
 `node scripts/adapt-jumeau-1216/katalog-sql.mjs`), `20261216400100` (borne nr), `20261216400200` (`zwilling_meine_ablaeufe`).
 Clé AUS : `jumeau_nr_max` = 8, `jumeau_katalog_profile` = null, donc chaque fonction répond comme hier.
 **Retour serveur** : `supabase/rollback/20261216400200…`, puis `…400100…`, puis `…400000…_inverse.sql`, dans cet ordre.
+
+## C8 (17.12.2026) — les 8 ids de plus de 40 caractères
+
+Le moteur serveur n'accepte que `^[a-z0-9_]{2,40}$` (32 fonctions, 23 contraintes, en prod). Plutôt qu'élargir le moteur, chaque
+id du catalogue tiré du code de plus de 40 caractères reçoit un **id moteur** court et déterministe (`src/lib/zwilling/motorId1217.js` :
+31 premiers caractères + « _ » + FNV-1a de l'id, 40 caractères), aux deux seules portes : `katalogTor.js` (client ; `code_id` garde
+l'id du code, et `nrMax` / `jumeauKatalogSchritte` / `jumeauVerlauf` reconnaissent les deux) et `scripts/adapt-jumeau-1216/katalog-sql.mjs`
+(serveur, migration 20261216400000 régénérée : 58 lignes). Les 327 autres ids ne changent pas. Clé AUS : rien n'est lu.
+Banc : `src/lib/zwilling/__tests__/motor-id-1217.test.js`. Reste noté : `signale_v2_plan.ablauf` (migration 20261216300000) garde
+l'id du code dans 3 lignes (bericht_gemeldet, kraftstoff_nachricht, tankbeleg_doppelt) ; côté client, la porte le traduit (motorSchritt).
