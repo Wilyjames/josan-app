@@ -23683,7 +23683,8 @@
       "material",
       "lnb",
       "projektmanager",
-      "qm"
+      "qm",
+      "lohn"
      ],
      "gesteId": "tagesbericht.tagSpeichern",
      "geste": "src/modules/tagesbericht/repository.js:222",
@@ -23737,7 +23738,8 @@
       "material",
       "lnb",
       "projektmanager",
-      "qm"
+      "qm",
+      "lohn"
      ],
      "gesteId": "tagesbericht.vorschlagHerkunftSetzen",
      "geste": "src/modules/tagesbericht/repository.js:395",
@@ -23779,7 +23781,8 @@
       "material",
       "lnb",
       "projektmanager",
-      "qm"
+      "qm",
+      "lohn"
      ],
      "gesteId": "tagesbericht.vorschlagAbschalten",
      "geste": "src/modules/tagesbericht/repository.js:401",
@@ -23820,7 +23823,8 @@
       "material",
       "lnb",
       "projektmanager",
-      "qm"
+      "qm",
+      "lohn"
      ],
      "gesteId": "tagesbericht.vorratAlsAufgabe",
      "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:117",
@@ -23861,7 +23865,8 @@
       "material",
       "lnb",
       "projektmanager",
-      "qm"
+      "qm",
+      "lohn"
      ],
      "gesteId": "tagesbericht.gfPunktSetzen",
      "geste": "src/modules/tagesbericht/dialogRepository.js:79",
@@ -23902,7 +23907,8 @@
       "material",
       "lnb",
       "projektmanager",
-      "qm"
+      "qm",
+      "lohn"
      ],
      "gesteId": "tagesbericht.gfPunktZurueckziehen",
      "geste": "src/modules/tagesbericht/dialogRepository.js:85",

@@ -2,7 +2,7 @@
 -- 20261217201600 · C8 K4 (REPRISE, 17.12.2026) — Chefin : « seuls les profils du bureau donnent les Tagesberichte ».
 -- Le signal tagesbericht_erinnerung porte les profils du bureau qui ont la page « Mein Tagesbericht » (src/modules/tagesbericht/
 -- schalter.js tagesberichtMenue : profil principal d'un compte disposition ; serveur tagesbericht_konto, 20261124210000:284),
--- sans la Geschäftsführung (20261127110000 tagesbericht_schreibt) et sans Lohn (paie : aucun signal) ; pas du catalogue
+-- sans la Geschäftsführung (20261127110000 tagesbericht_schreibt), avec Lohn (décision du 17.12 ; le catalogue l'écarte : paie) ; pas du catalogue
 -- d2_tagesbericht_tagesbericht_schreiben#1 (profil teamleiter + 12 en « auch », régénéré par script depuis d2-korrekturen.json).
 -- Effet sur l'envoi : AUCUN — la cloche du serveur (tagesbericht_auto_glocke_1128 → notification_upsert) est adressée
 -- « konto:<id> » à la personne qui doit écrire, jamais « dispo:<profil> » ; la liste des profils ne sert qu'aux cloches de
@@ -16,7 +16,7 @@
 do $tbbuero$
 begin
   if to_regclass('public.signale_v2_plan') is not null then
-    update public.signale_v2_plan as p set profile = array['teamleiter', 'master', 'einsatzleiter', 'unterkunft', 'fahrgemeinschaft', 'statistiker', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'lnb', 'projektmanager', 'qm']::text[]
+    update public.signale_v2_plan as p set profile = array['teamleiter', 'master', 'einsatzleiter', 'unterkunft', 'fahrgemeinschaft', 'statistiker', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'lnb', 'projektmanager', 'qm', 'lohn']::text[]
      where p.typ = 'tagesbericht_erinnerung' and p.profile = '{}'::text[];
   end if;
   if to_regclass('public.jumeau_katalog_1216') is not null then

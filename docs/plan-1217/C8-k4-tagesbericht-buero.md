@@ -31,3 +31,12 @@ Rien à couper derrière une clé.
   EIGENER_BERICHT (destinataires = exactement porteur ∪ auch) ; jumeau-ma-app 252 → 246 (recompté) ; K1, K2, motor-ids : les
   6 lignes / la ligne de plan nommées avant 201600 ; chiffres-einsatz : version C23 du coordinateur reprise à la fusion de f911167e91 (C22 a rendu les fichiers à
   l'octet — rouge préexistant sur pose-1217-f).
+
+## Lohn (décision de l'utilisateur, 17.12) : « il doit » être relancé
+- Le serveur le relançait déjà (compte disposition, hors GF) : seules nos données l'écartaient.
+- Signal tagesbericht_erinnerung : 14 profils (les 13 + lohn) ; 300000 régénérée ; 201600 (pas encore posée) porte la liste à 14.
+- d2-korrekturen.json : lohn en « auch » des 7 gestes → gen.json ; le catalogue SQL (400000, 201600) l'écarte toujours
+  (katalog-sql : règle paie), il n'y a donc pas de ligne de catalogue pour Lohn.
+- Client : `signaleFuerProfil("lohn")` rendait toujours [] ; il rend maintenant les seuls signaux qui nomment Lohn
+  (la relance de son Tagesbericht), jamais « * ». Bancs : exception nommée LOHN_ERLAUBT (signalPlan), anbindung.
+- Aucun fichier de paie lu ni touché.

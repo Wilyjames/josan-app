@@ -7,7 +7,7 @@
 //      base neuve ; rien d'autre ne bouge ;
 //   ③ la cloche reste à la personne : une cloche « konto:<id> » d'un compte bureau passe telle quelle ;
 //   ④ rejouée : rien ; valeur réglée autrement gardée ; l'inverse rend l'état d'avant ; re-aller = après ;
-//   ⑤ le client : aucun Mitarbeiter, ni GF, ni Lohn ; la page du bureau seulement.
+//   ⑤ le client : aucun Mitarbeiter, ni GF ; Lohn relancé (décision du 17.12) ; la page du bureau seulement.
 // ============================================================
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -24,6 +24,8 @@ const VOR = ["20261217201400_jumeau_katalog_waisen.sql", "20261217201500_signale
 const PLAN_ALT = fs.readFileSync("supabase/rollback/20261217201200_signale_v2_plan_ablauf_inverse.sql", "utf8");
 const AB = "d2_tagesbericht_tagesbericht_schreiben";
 const BUERO = ["teamleiter", "master", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "projektmanager", "qm"];
+// le signal : les mêmes + Lohn (décision du 17.12) ; le catalogue SQL écarte Lohn (katalog-sql : paie)
+const AN = [...BUERO, "lohn"];
 const lit = (x) => `'${String(x).replace(/'/g, "''")}'`;
 const ZEILE = (r) => `(${lit(r.ablauf_id)}, ${lit(r.ablauf_name)}, ${r.nr}, ${lit(r.titel)}, ${lit(r.profil)}, ${r.auch.length ? `array[${r.auch.map(lit).join(", ")}]::text[]` : "'{}'::text[]"}, ${r.frist_werktage ?? "null"})`;
 let W;
@@ -57,7 +59,7 @@ describe("201600 : la relance du Tagesbericht va aux profils du bureau, chacun p
 
   it("② 201600 : 13 profils du bureau ; le pas au bureau ; plan et catalogue = ceux d'une base neuve ; rien d'autre", async () => {
     await W.exec(MIG);
-    expect(await tb()).toEqual({ profile: BUERO, ablauf: `${AB}#1` });
+    expect(await tb()).toEqual({ profile: AN, ablauf: `${AB}#1` });
     for (const r of await schritte()) expect([r.nr, r.profil, r.auch]).toEqual([r.nr, "teamleiter", BUERO.slice(1)]);
     nach = await bild();
     const typ = (b) => b.plan.map((r) => JSON.stringify(r));
@@ -105,11 +107,11 @@ describe("201600 : la relance du Tagesbericht va aux profils du bureau, chacun p
     expect(await bild()).toEqual(nach);
   });
 
-  it("⑤ le client : bureau seulement — ni Mitarbeiter, ni GF, ni Lohn ; texte de la migration", () => {
+  it("⑤ le client : bureau seulement (Lohn compris) — ni Mitarbeiter, ni GF ; texte de la migration", () => {
     const s = SIGNALE.find((x) => x.typ === "tagesbericht_erinnerung");
-    expect(s).toMatchObject({ an: BUERO, ablauf: `${AB}#1`, eigene: true });
+    expect(s).toMatchObject({ an: AN, ablauf: `${AB}#1`, eigene: true });
     expect(s.an).not.toContain("mitarbeiter");
-    expect(new Set(s.an)).toEqual(new Set(ALLE_PROFILE.filter((p) => p !== "chefin" && p !== "lohn")));
+    expect(new Set(s.an)).toEqual(new Set(ALLE_PROFILE.filter((p) => p !== "chefin")));
     const k = zeilen().filter((r) => r.ablauf_id === AB);
     expect(k.map((r) => [r.nr, r.profil, r.auch])).toEqual([1, 2, 3, 4, 5, 6].map((n) => [n, "teamleiter", BUERO.slice(1)]));
     const sql = MIG.replace(/^\s*--.*$/gm, "");

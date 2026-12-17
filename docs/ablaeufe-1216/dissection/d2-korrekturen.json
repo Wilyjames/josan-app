@@ -16,7 +16,7 @@
    ]
   },
   "tagesbericht.tagSpeichern": {
-   "droit": "supabase/migrations/20261126100000_tagesbericht_kompakt.sql:335 (seulement son propre Tagesbericht, 42501) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi mais reste hors catalogue et hors signaux (paie)",
+   "droit": "supabase/migrations/20261126100000_tagesbericht_kompakt.sql:335 (seulement son propre Tagesbericht, 42501) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
    "profil": "teamleiter",
    "peutAussi": [
     "master",
@@ -30,11 +30,12 @@
     "material",
     "lnb",
     "projektmanager",
-    "qm"
+    "qm",
+    "lohn"
    ]
   },
   "tagesbericht.vorschlagHerkunftSetzen": {
-   "droit": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:296 (soi-même seulement, son jour) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi mais reste hors catalogue et hors signaux (paie)",
+   "droit": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:296 (soi-même seulement, son jour) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
    "profil": "teamleiter",
    "peutAussi": [
     "master",
@@ -48,11 +49,12 @@
     "material",
     "lnb",
     "projektmanager",
-    "qm"
+    "qm",
+    "lohn"
    ]
   },
   "tagesbericht.vorschlagAbschalten": {
-   "droit": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:353 (soi-même ; upsert sur son profil) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi mais reste hors catalogue et hors signaux (paie)",
+   "droit": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:353 (soi-même ; upsert sur son profil) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
    "profil": "teamleiter",
    "peutAussi": [
     "master",
@@ -66,11 +68,12 @@
     "material",
     "lnb",
     "projektmanager",
-    "qm"
+    "qm",
+    "lohn"
    ]
   },
   "tagesbericht.zielbezugSetzen": {
-   "droit": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:682 (son jour ; entrée existante exigée ; Hindernis exige le texte) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi mais reste hors catalogue et hors signaux (paie)",
+   "droit": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:682 (son jour ; entrée existante exigée ; Hindernis exige le texte) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
    "profil": "teamleiter",
    "peutAussi": [
     "master",
@@ -84,11 +87,12 @@
     "material",
     "lnb",
     "projektmanager",
-    "qm"
+    "qm",
+    "lohn"
    ]
   },
   "tagesbericht.vorratAlsAufgabe": {
-   "droit": "src/modules/koordination/repository.js:250 (garde côté koordination ; écran monté hors nurLesen pour soi) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi mais reste hors catalogue et hors signaux (paie)",
+   "droit": "src/modules/koordination/repository.js:250 (garde côté koordination ; écran monté hors nurLesen pour soi) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
    "profil": "teamleiter",
    "peutAussi": [
     "master",
@@ -102,11 +106,12 @@
     "material",
     "lnb",
     "projektmanager",
-    "qm"
+    "qm",
+    "lohn"
    ]
   },
   "tagesbericht.gfPunktSetzen": {
-   "droit": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:784 (tagesbericht_dialog_konto : son propre rapport, clé dialog, sinon 42501) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi mais reste hors catalogue et hors signaux (paie)",
+   "droit": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:784 (tagesbericht_dialog_konto : son propre rapport, clé dialog, sinon 42501) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
    "profil": "teamleiter",
    "peutAussi": [
     "master",
@@ -120,11 +125,12 @@
     "material",
     "lnb",
     "projektmanager",
-    "qm"
+    "qm",
+    "lohn"
    ]
   },
   "tagesbericht.gfPunktZurueckziehen": {
-   "droit": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:860 (seul son propre point, 42501) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi mais reste hors catalogue et hors signaux (paie)",
+   "droit": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:860 (seul son propre point, 42501) ; C8 K4 (17.12, Chefin : « seuls les profils du bureau donnent les Tagesberichte ») — rédacteur = tout compte bureau (supabase/migrations/20261124210000_tagesbericht_basis.sql:284 tagesbericht_konto : role disposition, sinon 42501 ; Leitung par sonder.vollzugriff), page « Mein Tagesbericht » au seul profil principal d’un compte disposition (src/modules/tagesbericht/schalter.js:334 tagesberichtMenue, :320 istHauptprofil), jamais la Geschäftsführung (20261127110000_tagesbericht_ohne_gf.sql:58 tagesbericht_schreibt ; schalter.js:334 hotfix:anzeige_1214) ; Lohn écrit aussi (compte disposition) et est relancé (décision du 17.12) ; le catalogue SQL l’écarte toujours (katalog-sql : paie)",
    "profil": "teamleiter",
    "peutAussi": [
     "master",
@@ -138,7 +144,8 @@
     "material",
     "lnb",
     "projektmanager",
-    "qm"
+    "qm",
+    "lohn"
    ]
   }
  },

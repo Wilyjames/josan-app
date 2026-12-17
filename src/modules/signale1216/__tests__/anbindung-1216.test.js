@@ -64,11 +64,11 @@ describe("Mein Zwilling", () => {
     const f = { fehler: "x" };
     expect(meinZwillingSignale(f, "kraftstoff", true)).toBe(f);
   });
-  it("AN : les signaux de MON profil, le reste intact ; Lohn : aucun", () => {
+  it("AN : les signaux de MON profil, le reste intact ; Lohn : sa seule relance du Tagesbericht", () => {
     const r = meinZwillingSignale(R, "kraftstoff", true);
     expect(r.schritte).toBe(R.schritte);
     expect(r.signale.map((s) => s.typ)).toEqual(signaleFuerProfil("kraftstoff", { [SIGNALE_V2_SCHALTER]: "an" }).map((s) => s.typ));
     expect(r.signale.every((s) => s.signalName && s.funktion)).toBe(true);
-    expect(meinZwillingSignale(R, "lohn", true).signale).toEqual([]);
+    expect(meinZwillingSignale(R, "lohn", true).signale.map((s) => s.typ)).toEqual(["tagesbericht_erinnerung"]);   // C8 K4 (décision du 17.12) : sa seule relance
   });
 });

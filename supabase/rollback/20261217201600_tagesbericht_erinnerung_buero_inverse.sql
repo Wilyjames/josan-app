@@ -3,7 +3,7 @@ do $tbbuero$
 begin
   if to_regclass('public.signale_v2_plan') is not null then
     update public.signale_v2_plan as p set profile = '{}'::text[]
-     where p.typ = 'tagesbericht_erinnerung' and p.profile = array['teamleiter', 'master', 'einsatzleiter', 'unterkunft', 'fahrgemeinschaft', 'statistiker', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'lnb', 'projektmanager', 'qm']::text[];
+     where p.typ = 'tagesbericht_erinnerung' and p.profile = array['teamleiter', 'master', 'einsatzleiter', 'unterkunft', 'fahrgemeinschaft', 'statistiker', 'kraftstoff', 'fuhrpark', 'verwaltung', 'material', 'lnb', 'projektmanager', 'qm', 'lohn']::text[];
   end if;
   if to_regclass('public.jumeau_katalog_1216') is not null then
     update public.jumeau_katalog_1216 as k set profil = 'mitarbeiter', auch = '{}'::text[]
