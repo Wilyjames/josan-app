@@ -9,6 +9,7 @@ import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { QUELLE } from "../traeger.js";
 import { TORE, profilStand, traegerKonten, vertretungKandidaten, sollLesen, objektivVon } from "./eineSeite.js";
+import { traegerKonten as traegerNurEigene, traegerWahlGesperrt, TRAEGER_LOHN_HINWEIS } from "../../../lib/fixTraegerProfil1217.js";   // FIX-PROFILS lot 3 (fix:traeger_profil_1217, serveur ; AUS : la liste d'hier)
 
 const zahl = (x) => (x == null || !Number.isFinite(Number(x)) ? "–" : String(Math.round(Number(x) * 10) / 10).replace(".", ","));
 
@@ -120,11 +121,12 @@ export default function EineSeite({ daten, P, melden = () => {}, neu = async () 
             <>
               <p className="zes-wert">{s.traeger.length ? <b>{s.traeger.map((k) => k.name).join(", ")}</b> : tt("Niemand trägt dieses Profil.")}</p>
               {s.quelle ? <span className="zes-leise">{tt(QUELLE[s.quelle] || s.quelle)}</span> : null}
-              {darf && traegerWahl == null ? <div className="zes-reihe"><button type="button" className="zes-knopf" data-geste="es-traeger-waehlen" onClick={() => setTraegerWahl([...s.gewaehlt])}>{tt("Träger wählen")}</button></div> : null}
+              {darf && traegerWahl == null && traegerWahlGesperrt(traeger, s.profil) ? <p className="zes-leise" data-anker="zwilling.traeger.lohn">{tt(TRAEGER_LOHN_HINWEIS)}</p> : null}
+              {darf && traegerWahl == null && !traegerWahlGesperrt(traeger, s.profil) ? <div className="zes-reihe"><button type="button" className="zes-knopf" data-geste="es-traeger-waehlen" onClick={() => setTraegerWahl([...s.gewaehlt])}>{tt("Träger wählen")}</button></div> : null}
               {darf && traegerWahl != null ? (
                 <>
                   <ul className="zes-chips" aria-label={tt("Konten")}>
-                    {konten.map((k) => (
+                    {(traeger && traeger.nur_eigene === true ? traegerNurEigene({ ...traeger, konten }, s.profil) : konten).map((k) => (
                       <li key={k.id}><button type="button" className="zes-chip" aria-pressed={traegerWahl.includes(k.id)} data-es-konto={k.id} disabled={laeuft}
                         onClick={() => setTraegerWahl(traegerWahl.includes(k.id) ? traegerWahl.filter((x) => x !== k.id) : [...traegerWahl, k.id])}>{k.name || tt("Konto")}</button></li>
                     ))}

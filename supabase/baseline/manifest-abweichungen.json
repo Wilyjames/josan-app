@@ -5777,6 +5777,12 @@
       "koerper:zwilling_einzeltraeger_lesen()",
       "koerper:zwilling_vertretung_vorschlag()",
       "koerper:zwilling_vertretung_vorschlag_anwenden()"
+    ],
+    "20261217200200": [
+      "funktion:fix_traeger_1217_an()",
+      "funktion:zwilling_traeger_ohne_profil_lesen()",
+      "koerper:fix_traeger_1217_an()",
+      "koerper:zwilling_traeger_ohne_profil_lesen()"
     ]
   },
   "jamais": {

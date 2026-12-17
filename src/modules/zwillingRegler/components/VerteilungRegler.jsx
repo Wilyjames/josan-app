@@ -22,6 +22,7 @@ import { nurHauptprofilAn, traegerLesen, traegerSetzen, traegerOrdnung, QUELLE }
 import { premiumUeberallAn } from "../premium/schalter.js"; import { VerteilungKartePremium, VerteilungZahlenPremium, VertretungGruppen } from "../premium/VerteilungPremium.jsx";   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 (AUS : rien d'ici)
 import { ueberallAn } from "../ueberall.js";   // correctif audit 13.12 (zwilling:katalog_ueberall_1213) : la Vertretung proposée
 import { vorschlagFuer, offeneVorschlaege } from "../vertretungVorschlag.js";
+import { traegerKonten, traegerWahlGesperrt, TRAEGER_LOHN_HINWEIS, TRAEGER_KEIN_KONTO } from "../../../lib/fixTraegerProfil1217.js";   // FIX-PROFILS lot 3 (fix:traeger_profil_1217, serveur ; AUS : la liste d'hier)
 
 export const VR_TITEL = "Verteilung nach Katalog";
 export const VR_SATZ = "Wer welche Entscheidung, Aktion und Meldung der App bekommt — eine Tabelle für alle Module.";
@@ -542,12 +543,13 @@ export function TraegerTab({ lesen = traegerLesen, setzen = traegerSetzen, melde
               offen === p.profil ? (
                 <div className="zvr-editor">
                   <ul className="zvr-chips" aria-label={tt("Träger wählen")}>
-                    {daten.konten.map((k) => (
+                    {traegerKonten(daten, p.profil).map((k) => (
                       <li key={k.id}><button type="button" className="zvr-chip" aria-pressed={wahl.has(k.id)} disabled={laeuft}
                         onClick={() => { const n = new Set(wahl); if (n.has(k.id)) n.delete(k.id); else n.add(k.id); setWahl(n); }}>
                         {k.name || tt("Konto")} <small>{tt(profilName(k.drole))}</small></button></li>
                     ))}
                   </ul>
+                  {daten.nur_eigene === true && !traegerKonten(daten, p.profil).length ? <p className="zvr-v-wahl">{tt(TRAEGER_KEIN_KONTO)}</p> : null}
                   <div className="zvr-reihe">
                     <button type="button" className="zvr-knopf" disabled={laeuft} onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>
                     {p.gewaehlt.length ? <button type="button" className="zvr-knopf" disabled={laeuft} data-geste="traeger-aufheben" onClick={() => speichern(p.profil, [])}>{tt("Wahl aufheben")}</button> : null}
@@ -555,7 +557,7 @@ export function TraegerTab({ lesen = traegerLesen, setzen = traegerSetzen, melde
                       title={!wahl.size ? tt("Mindestens ein Konto wählen.") : undefined} onClick={() => speichern(p.profil, [...wahl])}>{tt(laeuft ? "Wird gespeichert …" : "Speichern")}</button>
                   </div>
                 </div>
-              ) : (
+              ) : traegerWahlGesperrt(daten, p.profil) ? <p className="zvr-mehr" data-anker="zwilling.traeger.lohn">{tt(TRAEGER_LOHN_HINWEIS)}</p> : (
                 <div className="zvr-reihe" style={{ justifyContent: "flex-start" }}>
                   <button type="button" className="zvr-knopf" {...(p.quelle === "ohne" ? { "data-haupt": "" } : {})} data-geste="traeger-waehlen" onClick={() => oeffnen(p)}>{tt("Träger wählen")}</button>
                 </div>

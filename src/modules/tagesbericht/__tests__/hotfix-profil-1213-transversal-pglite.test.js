@@ -54,6 +54,8 @@ const DROLES_ERLAUBT = {
   zwilling_profil_konten: "branche AUS (corps d'hier) ; AN : zwilling_hp_konten",
   glocke_empfaenger: "branche AUS (corps d'hier) ; AN : zwilling_hp_konten pour « dispo:<profil du bureau> »",
   eigene_meldungs_kanaele: "branche AUS, profils hors bureau ou résolus à personne (comme hier) ; AN : zwilling_hp_konto_profile",
+  zwilling_profil_traeger_setzen: "FIX-PROFILS lot 3 (C7 17.12, G4, clé fix:traeger_profil_1217) : GARDE DE DROIT — le Träger choisi doit porter le profil (drole ou droles) ; aucune distribution",
+  zwilling_traeger_ohne_profil_lesen: "FIX-PROFILS lot 3 (C7 17.12, G4) : compte (agrégats, service_role) des Träger choisis qui ne portent pas le profil ; aucune distribution",
   smart_relais_meine_profile: "N1 696200 (A6) : branche AUS = corps de 20261113432290 (drole + droles, comme hier) ; AN (netz:eskalation_katalog_1213 + catalogue + eine_verteilung) : zwilling_verteil_profile + Vertretung, la règle unique",
 };
 const N3_APPELANT = ["n3_prognose_ist_darf", "n3_traeger_ohne_recht", "n3_engpass_traeger", "n3_ereignis_starts_lesen"];
