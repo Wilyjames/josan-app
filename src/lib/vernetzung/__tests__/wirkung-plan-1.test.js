@@ -37,12 +37,12 @@ describe("V6.plan.1 · ② ③ gestes, plafonds, couverture", () => {
     expect(new Set(PLAN_GESTEN.map((g) => g.id)).size).toBe(271);
     expect(new Set(PLAN_GESTEN.map((g) => g.ablauf)).size).toBe(131);
     expect(PLAN_AUSLOESER.map((a) => a.id)).toEqual(["pl.anforderungen.anforderungStellen.anforderungErinnern"]);
-    // V6.reprise plan.r1 : les pas à porte de module montent à ce que le code permet (8 à 2, 18 à 3, 13 à 4) ; voir wirkung-plan-reprise.test.js
+    // V6.reprise plan.r1 : les pas à porte de module montent à ce que le code permet (r1 + r2 : 10 à 2, 23 à 3, 17 à 4) ; voir wirkung-plan-reprise.test.js
     const stufen = {}; for (const g of PLAN_GESTEN) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
-    expect(stufen).toEqual({ 1: 232, 2: 8, 3: 18, 4: 13 });
+    expect(stufen).toEqual({ 1: 221, 2: 10, 3: 23, 4: 17 });
     expect(PLAN_GESTEN.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
-    expect(gesteGrenzeText(PLAN_GESTEN.find((g) => g.id === "pl.app.lnKlassisch.lnGeprueft"))).toBe("Den Leistungsnachweis prüft und führt nur ein Mensch: höchstens Stufe 1");
-    expect(gesteGrenzeText(PLAN_GESTEN.find((g) => g.id === "pl.app.istZeitEntscheiden.istZeitBestaetigen"))).toBe("Berührt Stunden und Lohn: der Zwilling schreibt hier nichts: höchstens Stufe 1");
+    expect(gesteGrenzeText(PLAN_GESTEN.find((g) => g.id === "pl.app.lnKlassisch.lnGeprueft"))).toBe("Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1");   // V6.reprise plan.r2 : setLnState
+    expect(gesteGrenzeText(PLAN_GESTEN.find((g) => g.id === "pl.app.istZeitEntscheiden.istZeitBestaetigen"))).toBe("Wird über einen Zustand des offenen Fensters geschrieben (App.jsx: setFin, updateWeek, setStammdaten …): kein Schreibweg außerhalb: höchstens Stufe 1");   // V6.reprise plan.r2 : setIst
     const lot = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => e.ablauf && /^V6\.plan\./.test(String(e.lot || ""))).map((e) => e.ablauf));
     const haben = new Set(PLAN_GESTEN.map((g) => `${g.ablauf}|${g.schritt}`));
     const soll = KATALOG.ablaeufe.filter((a) => lot.has(a.id)).flatMap((a) => a.schritte.map((s) => `${a.id}|${s.geste}`));

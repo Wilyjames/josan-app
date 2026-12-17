@@ -7,7 +7,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { gesteDeckel, gesteGrenzeText, gestenAlle } from "../gesten.js";
+import { gesteDeckel, gestenAlle } from "../gesten.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { VERNETZUNG_SCHALTER } from "../stufe.js";
 import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "../leser.js";
@@ -20,12 +20,14 @@ const ZUORDNUNG = JSON.parse(readFileSync(new URL("../../../../docs/ablaeufe-121
 const V6_VERW = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => /^V6\.verw\./.test(String(e.lot || ""))).map((e) => e.ablauf));
 
 describe("V6.verw.3c · ① les sept derniers pas", () => {
-  it("7 gestes sur 7 Abläufe, tous à 1, sans exécuteur ni déclencheur", () => {
+  it("7 gestes sur 7 Abläufe, 6 à 1 sans exécuteur ; Schreibrecht (rechte_setzen, plan.r2) à 4 ; aucun déclencheur", () => {
     expect(VERW_VERWALTUNG_REST_GESTEN.length).toBe(7);
     expect(new Set(VERW_VERWALTUNG_REST_GESTEN.map((g) => g.ablauf)).size).toBe(7);
     expect(VERW_VERWALTUNG_REST_AUSLOESER).toEqual([]);
-    expect(VERW_VERWALTUNG_REST_GESTEN.every((g) => !g.ausfuehren && gesteDeckel(g, {}) === 1 && g.deckelGrund)).toBe(true);
-    expect(gesteGrenzeText(VERW_VERWALTUNG_REST_GESTEN.find((g) => g.id === "st.schreibrechteSetzen"))).toBe("Wird in der Stammdaten-Fiche des offenen Fensters gespeichert (setStammdaten, App.jsx): kein Schreibweg außerhalb: höchstens Stufe 1");   // V6.reprise
+    const rest = VERW_VERWALTUNG_REST_GESTEN.filter((g) => g.id !== "st.schreibrechteSetzen");
+    expect(rest.every((g) => !g.ausfuehren && gesteDeckel(g, {}) === 1 && g.deckelGrund)).toBe(true);
+    const sr = VERW_VERWALTUNG_REST_GESTEN.find((g) => g.id === "st.schreibrechteSetzen");   // V6.reprise plan.r2 : même porte que pl.app.schreibrechte.schreibrechtUmschalten
+    expect([typeof sr.ausfuehren, typeof sr.rueckgaengig, gesteDeckel(sr, {})]).toEqual(["function", "function", 4]);
   });
 });
 

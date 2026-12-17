@@ -878,3 +878,30 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Build factice** : 139 assets, reel 0 ; aucune ligne de la reprise dans index ni vendor-start.
 - Aucune migration.
 - La fiche `vernetzung-wirkung-1217.md` reçoit aussi l'entrée V6.reprise, oubliée au LOT 36.
+
+## LOT 38 · V6.reprise · plan.r2 — les pas d'App.jsx et les befehle.*
+
+- **Base** : merge de `reprise/pose-1217-f` @ f911167e91 (commit 0f69f66580), puis `npm ci`.
+- **Plafonds de plan après r1 et r2** : 1 : 221 · 2 : 10 · 3 : 23 · 4 : 17. verw : 16 à 4 (Schreibrecht en plus).
+- **Méthode** : j'ai lu dans App.jsx chaque handler cité par le KATALOG (`beleg`). Presque tous écrivent par un setter de la fenêtre : `setFin` (Erlös, Kostenmodell, Rechnungen), `updateWeek`/`mut` (Rechnungs-Nr., Adresse, LN-Haken), `setStammdaten` (Kraftstoff-Parameter), `setLnState`, `setIst`, `setAbschluss`, `setRechnreg`, `setQualis`, `setAntraege` (le Schreiber de l'abwesenheitTor), `setP` (Zwilling übernehmen), FileReader (Import). Plafond technique 1, raison dite.
+- **Exécuteurs neufs** :
+  - à 4 avec Rückgängig :
+    - Strategie, deux écrans pour le même geste (`baremRepository.wechseln`, relu avant ; la précédente revient). « benutzerdefiniert » et une stratégie inconnue sont refusées, comme dans App.jsx.
+    - LN-Dossier : Phase setzen ↔ zurücknehmen.
+    - Schreibrecht umschalten : `rechte_setzen` par `schreibListeSetzen`, partagé avec verw `st.schreibrechteSetzen`. Gardes de StammdatenSchirm : seulement si `rechteGeladen()`, sinon refus (les droits vivent alors dans les Stammdaten de la fenêtre) ; master toujours dedans ; `schreibRechteFehler` (la Geschäftsführung garde l'écriture).
+  - à 3 (Ja) : WA-Bestätigung zurücknehmen ; LN-Phase zurücknehmen ; Plankonflikt entscheiden ; Nachtrag einreichen et entscheiden (la commande `nachtragEinreichen`, qui relit le Nachtrag du magasin et juge les droits avec le `drole` du contexte).
+- **Raisons nouvelles (techniques ou légales)** :
+  - Zugänge (aktiv, löschen, einladen, Rollen) : `callAdmin` vit dans la fenêtre et y gère le Vorführmodus (`demoAdmin`). Un exécuteur appelant admin-accounts en direct passerait outre le mode démo.
+  - Passwort (zurücksetzen, ändern) : le Zwilling ne connaît ni ne donne un mot de passe.
+  - Inventar zählen, Material ausgeben, Durchführung (befehl) : fait constaté sur place.
+  - Assistent, Josan, Relais : leurs portes sont construites dans la fenêtre (semaines, `updateWeek`).
+  - Optimierung ablehnen : le Zwilling ne refuse pas sa propre proposition.
+  - Fahrgemeinschaft (befehl) : la proposition vient de la vue ; plafond 2.
+  - Tank-Anfrage : c'est l'acte du Mitarbeiter.
+- **Décision E pour la coordination, avec recommandation** : sortir `callAdmin` dans un module, avec le Vorführmodus, sans ajouter une ligne à App.jsx (la fenêtre garde son appel). Cela permettrait : Zugang aktiv/inaktiv et Rollen (vorher_droles) à 4 ; einladen et löschen à 3 ; Passwort reste à 1. Recommandation : le faire dans un lot à part, sous une clé AUS, avec le banc du Vorführmodus.
+- **Bancs** :
+  - `wirkung-plan-reprise` : 9 tests, dont 4 pour r2 ; plus aucune raison sous 4 hors de la liste nommée ;
+  - `wirkung-plan-1` et `wirkung-verw-3c` : ajustés ;
+  - `src/lib/vernetzung` : 229/229 en UTC et en Europe/Berlin.
+- **Build factice** : 139 assets, reel 0 ; le code de la reprise est dans `geteilt-spaet`, pas au départ.
+- Aucune migration.
