@@ -725,3 +725,12 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - ligne 1 (projekte sans lecteur de niveau) : couverte par V6.projekte (LOT 29), gestes à 1 ; K.
   - ligne 50 (Bandaktion niveaux 3, 4 et 5 identiques) : le niveau 3 « exécute après accord » est une décision écrite (Z1, confirmée par C, en-tête de `bandHandeln.js`) ; E.
 - **Bilan du classement** : S 24 restantes (une faite), M 19, E 14, K 13 ; total 71 avec la ligne faite.
+
+## LOT 32 · V6.netz.3 « ROW.leitstand.autonomieMelden » et « autonomie.verlauf » — le clic qui navigue n'est plus une exécution
+
+- **Constat** : dans `Leitstand.jsx` et `LeitstandPremium.jsx`, le clic sur une option d'exception ne fait que NAVIGUER (`onGehZu`), mais il était déclaré « ausgefuehrt » / « korrigiert » à `zwilling_autonomie_melden` (sauf sous `hotfix:lesbar_1215`). Ce verlauf débloque les niveaux au-dessus de 2 (`ReglerSeite.jsx`) sans qu'aucune exécution ait eu lieu.
+- **Branché**, sous la clé neuve `vernetzung:autonomie_beleg_1217` (AUS : la règle d'avant, `!lesbarAn()`) :
+  - nouveau `zwillingRegler/leitstand/autonomieBeleg.js#autonomieKlickMelden()` ;
+  - dans les deux composants, la condition de la déclaration est changée sur place. L'import est posé sur une ligne d'import existante, sans aucune ligne ajoutée : la garde `kette-kopf-1215` ⑥ épingle `LeitstandPremium.jsx` à 236 lignes. Dans `Leitstand.jsx`, il prend la place de l'import de `lesbarAn`, devenu inutilisé (lint).
+- **Choix** : les deux lignes de la dissection se contredisent : « autonomie.verlauf » demande de déclarer même sous lesbar, et « autonomieMelden » demande de ne compter qu'une exécution réelle. Je retiens la seconde. Une navigation n'est pas une exécution ; tant qu'aucune exécution réelle n'est déclarée là où elle a lieu, les niveaux au-dessus de 2 restent fermés, ce qui est le sens prudent. Déclarer l'exécution réelle (preuve au Verlauf, comme `hebelBelegLesen`) demande une lecture serveur : M.
+- **Bancs** : `zwillingRegler/__tests__/autonomie-beleg-1217.test.js` 3 : AUS = `!lesbarAn()`, AN = jamais déclaré, garde de source sur les deux composants. Voisins (les bancs qui rendent les deux Leitstand, et les gardes qui citent `Leitstand.jsx` : design, entlasten, engpass, porte3, a11y sombre, vues du Planspiel) : 26 fichiers, 300/300 en UTC et en Europe/Berlin. Un premier passage a trouvé la garde des 236 lignes ; corrigé. Build : 139, `dist/` factice.

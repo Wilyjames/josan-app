@@ -58,3 +58,13 @@
 **Retour en arrière** : clé absente. Aucune migration, rien n'est écrit en plus.
 
 **Banc** (UTC et Europe/Berlin) : `src/modules/zwillingRegler/__tests__/frist-einheit-1217.test.js`.
+
+## `vernetzung:autonomie_beleg_1217` (LOT 32, V6.netz.3 « autonomieMelden »)
+
+**AN** : le clic sur une option d'exception du Leitstand (qui navigue seulement) n'est plus déclaré à `zwilling_autonomie_melden`.
+
+**AUS** (défaut) : comme avant : déclaré « ausgefuehrt » / « korrigiert », sauf sous `hotfix:lesbar_1215`.
+
+**Retour en arrière** : clé absente. Aucune migration.
+
+**Banc** (UTC et Europe/Berlin) : `src/modules/zwillingRegler/__tests__/autonomie-beleg-1217.test.js`.
