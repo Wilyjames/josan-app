@@ -48,7 +48,7 @@ const gardeFn = async (db) => (await db.query(
 // gardes 152700 et 152900, posées APRÈS 192700 (train 25). Train 26 (A.t24, km66) : les
 // migrations du dépôt PAS ENCORE posées (les `ausstehend` de manifest-abweichungen.json, dont
 // 209800 gf03 qui réaligne lui-même la sonde) ne sont pas la prod et n'y entrent pas.
-const PROD_VERSIONEN = new Set(JSON.parse(fs.readFileSync("supabase/baseline/manifest-produktion.json", "utf8")).migrationen);
+const PROD_VERSIONEN = new Set(JSON.parse(fs.readFileSync("supabase/baseline/manifest-produktion-vor-c17.json", "utf8")).migrationen);   // C17 : registre du train 26 figé (référence d'avant 17.12)
 // RECALAGE NOMMÉ (hotfix rouges prod, 07.11.2026 ; décision de B, à contester par A) — 20261108209800 (gf03) et
 // 20261108209810 (pj02) réalignent LA SONDE EUX-MÊMES (`dokumente_probe_wachen_angleichen()`) et ont été posés en prod : le manifeste de la prod le porte (commit bfc4d101cb). La prod
 // d'AUJOURD'HUI n'a donc plus l'écart que ① décrit. Ce banc garde ce scénario comme MODÈLE de l'état d'avant (`ohneGf03` :

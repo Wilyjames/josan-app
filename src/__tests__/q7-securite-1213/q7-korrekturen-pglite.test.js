@@ -17,7 +17,7 @@ import { fuellen } from "./_q7-fuellen.js";
 
 const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261213210000_q7_sicherheit.sql");
 const INVERSE = path.join(process.cwd(), "supabase", "rollback", "20261213210000_q7_sicherheit_inverse.sql");
-const MANIFEST = path.join(process.cwd(), "supabase", "baseline", "manifest-produktion.json");
+const MANIFEST = path.join(process.cwd(), "supabase", "baseline", "manifest-produktion-vor-c17.json");   // C17 : instantané d'avant la reprise du 17.12 (état Q7), la référence vivante a bougé
 const lies = (f) => fs.readFileSync(f, "utf8");
 
 

@@ -33,7 +33,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "./lib/migrations-bootstrap.mjs";
+import { SUPABASE_DEKOR, SUPABASE_STANDARDRECHTE, migrationsReihenfolge, ohneSupabaseExtension } from "./lib/migrations-bootstrap.mjs"; import { betriebsakteVor } from "./lib/betriebsakte.mjs";   // C17 : les actes d'exploitation de la prod (rekonstruktionPruefen seulement)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MIGRATIONS = path.join(ROOT, "supabase", "migrations");
@@ -120,12 +120,12 @@ function ordnen(zeilen) {
   return Object.fromEntries(Object.entries(m).sort(([a], [b]) => (a < b ? -1 : 1)));
 }
 
-export async function manifestPglite() {
+export async function manifestPglite({ betriebsakte = false } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(SUPABASE_DEKOR);
   await db.exec(SUPABASE_STANDARDRECHTE);
   const versionen = [];
-  for (const f of await migrationsReihenfolge(MIGRATIONS)) {
+  for (const f of await migrationsReihenfolge(MIGRATIONS)) { if (betriebsakte) await betriebsakteVor(db, f);
     try {
       await db.exec(ohneSupabaseExtension(await readFile(path.join(MIGRATIONS, f), "utf8")));
     } catch (e) {
@@ -259,7 +259,7 @@ export async function rekonstruktionPruefen({ live = false, ref = PRODUKTION_REF
   const soll = live ? await manifestLive(ref) : JSON.parse(await readFile(BASELINE, "utf8"));
   const abw = JSON.parse(await readFile(ABWEICHUNGEN, "utf8").catch(() => "{}"));
   const akz = akzeptierteAbweichungen(abw, soll);
-  const ist = await manifestPglite();
+  const ist = await manifestPglite({ betriebsakte: true });   // C17 : contre la prod, la reconstruction porte aussi les actes d'exploitation que la prod a faits (scripts/lib/betriebsakte.mjs)
   return { ...vergleichen(ist, soll, akz), akzeptiertAnzahl: Object.keys(akz).length };
 }
 
