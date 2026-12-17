@@ -79,6 +79,12 @@ window.PlanspielAdapter = (() => {
     return true;
   }
   const L = () => D.listen;
+  // PUPITRE 1217 (Chefin, K8 « les anciens Abläufe périmés complètement effacés ») : l'hôte pose window.PL_APP.ohneAlt (un Set
+  // des 53 Modelle v1, src/lib/altWeg1217.gen.json) SEULEMENT sous la clé planspiel:pupitre_1217 ; absent → les listes d'hier.
+  const ALT = () => { const s = window.PL_APP && window.PL_APP.ohneAlt; return s && typeof s.has === "function" ? s : null; };
+  const istAlt = (s, id) => s.has(String(id == null ? "" : id).replace(/^(abl|kette)\./, "").split("#")[0]);
+  const ohneAlt = (liste, idVon) => { const s = ALT(); return s && Array.isArray(liste) ? liste.filter((x) => !istAlt(s, idVon(x))) : liste; };
+  const ratOhneAlt = (r) => { const s = ALT(); if (!s || !r || !r.tabelle) return r; return { ...r, tabelle: Object.fromEntries(Object.entries(r.tabelle).map(([g, ids]) => [g, (ids || []).filter((a) => !istAlt(s, a))])) }; };
 
   // — Korrekturen : état des 15 corrections, tel que REPRISE-COORDINATION-1215 §5 le donne (base reprise/train-1215).
   const KORREKTUR = {
@@ -100,7 +106,7 @@ window.PlanspielAdapter = (() => {
       return { id: z.id, schirm: z.schirm, komponente: z.komponente, motor: z.motor, periode: z.periode, welt: z.welt, richtig: z.stand === "richtig", ziel: z.gold.anzeige, korr: n, anzeige: z.stand === "richtig" ? z.gold.anzeige : `wird korrigiert (Korrektur ${n})` }; },
     std, zahl,
     korrektur: (n) => ({ n, stand: KORREKTUR[n], fertig: korrigiert(n), text: korrigiert(n) ? null : `wird korrigiert (Korrektur ${n})` }),
-    motor: (id) => R.elemente[id] || null,
+    motor: (id) => { const s = ALT(); return s && /^(abl|kette)\./.test(String(id)) && istAlt(s, id) ? null : R.elemente[id] || null; },
     // Une ligne du catalogue (annexe du concept) : champs bruts du fichier (d, m, b, e, a, h, art, v, eig) + leurs noms lisibles.
     // null tant que le fichier n'est pas lu ou si l'id n'existe pas.
     katalogZeile: (zid) => { const z = KZ && KZ.get(zid); if (!z) return null;
@@ -126,7 +132,7 @@ window.PlanspielAdapter = (() => {
       const teile = rollen.replace(/\(.*?\)/g, "").split(/[,;]/).map((t) => t.trim()).filter((t) => t && t !== "Leitung");
       return { ok: teile.some((t) => p.startsWith(t) || t.startsWith(p)), text: rollen };
     },
-    registerListe: () => Object.entries(R.elemente),
+    registerListe: () => ohneAlt(Object.entries(R.elemente), ([k]) => (/^(abl|kette)\./.test(k) ? k : "")),
 
     // Plan A — die Kette (stundenKette.js#ketteSumme, déjà calculée par zahlen.mjs)
     kette: () => D.kette,
@@ -137,14 +143,14 @@ window.PlanspielAdapter = (() => {
     zaehler: () => L().zaehler,
     profile: () => L().profile,
     funktionen: () => L().funktionen,
-    ablaeufe: () => L().ablaeufe,
+    ablaeufe: () => ohneAlt(L().ablaeufe, (a) => a && a.id),
     signale: () => L().signale,
-    starter: () => L().starter,
+    starter: () => ohneAlt(L().starter, (x) => x && x.ablauf),
     module: () => L().module,
     ketten: () => L().ketten,
     katalog: () => L().katalog,
     schalter: () => L().schalter,
-    rattachement: () => L().rattachement,
+    rattachement: () => ratOhneAlt(L().rattachement),
   };
 })();
 

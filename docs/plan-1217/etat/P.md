@@ -24,17 +24,19 @@ P1 VOIR · P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manu
 - Vérifié : bancs pupitre 11+8 verts ; gardes planspiel-1215-garde 8 fichiers verts UTC et Berlin ; build factice 140 assets,
   0 hôte réel ; morceau spaet (chargé clé AUS) inchangé en taille ; générateur --check à jour ; echtzeit-karte et rassembler --check OK.
 
-## PRÉSENT (15:20 UTC)
-P1 : écran corrigé après captures (Stufe réglée + « wirkt als Stufe n » quand le code plafonne ; pastilles en span) ; scène
-navigateur host/pupitre/__tests__/browser/pupitre.{html,jsx} (données inventées) pour les captures 1440×900 et 390, clé AN/AUS
-(images hors dépôt, décrites dans le message LOT 1). Banc planspiel-1215-sicherheit en cours (UTC puis Berlin, long).
-Purge des 53 Modelle v1 : plan envoyé à la coordination (filtre dans les sources de la ville docs/planspiel-1215/adapter.js et
-stadt/schicht-netz.js, lu sur window.PL_APP.ohneAlt posé par l'hôte sous planspiel:pupitre_1217, régénération par
-scripts/planspiel-1215/app-bauen.mjs) ; DÉPEND de reprise/c8-k8-alt-weg-1217 (src/lib/altWeg1217.gen.json) : fusion demandée.
+## PRÉSENT (15:45 UTC)
+- Fusion de reprise/pose-1217-j (091d4d69da : K8 alt_weg, C24b) faite : 9ea47f3912 (conflit fichenIndex.json résolu par son script).
+- AUTO-MAX (B, LOT 51, en prod) écrit zwilling_ablauf_stufe et zwilling_autonomie : le pupitre lit déjà zwilling_ablauf_stufe
+  (zwilling_ablauf_stufen_lesen) → il montre les niveaux réels. Le catalogue Zwilling (zwilling_autonomie 4/5) : à ajouter en résumé.
+- PURGE v1 (WIP, commit suivant) : filtre écrit dans la SOURCE docs/planspiel-1215/adapter.js (ablaeufe, starter, rattachement,
+  registerListe, motor sur abl.*/kette.*), lu sur window.PL_APP.ohneAlt ; planspiel.gen.js RÉGÉNÉRÉ par
+  scripts/planspiel-1215/app-bauen.mjs (diff = ces seules lignes ; sans ohneAlt : comportement d'hier).
+- RESTE pour la purge : l'hôte (PlanspielTor.jsx, PlanspielBuehne) pose app.ohneAlt = new Set(altWeg1217.gen.json .alt)
+  SEULEMENT si pupitreAn() (la liste est déjà dans l'app via netzVorschlaege.js → aucun poids de plus) ; banc ; captures.
+- Banc planspiel-1215-sicherheit : en cours (lancé avant la fusion ; à relancer après la purge, UTC et Berlin).
 
 ## FUTUR
-1. P1 fin : sicherheit 8/8 UTC+Berlin, captures, message. « Purge des Modelle v1 de planspiel.gen.js » : demandée par la
-   coordination, périmètre à préciser (planspiel.gen.js est GÉNÉRÉ depuis la maquette V23 : purge par son générateur, pas à la main).
+1. P1 fin : purge v1 (hôte + banc), build factice, sicherheit 8/8 UTC+Berlin, captures, « P LOT 1 PRÊT <sha> ».
 2. P2 : par Ablauf, boutons 0..plafond (≤ 4 ; Stufe 5 non construite ; au-dessus : Schloss), Grund obligatoire, porte
    zwilling_ablauf_stufe_setzen (module de ports voisin de KettenRegler, hors planspiel1215) ; par domaine et « Alles auf
    Maximum » = maximumPlan() (paie exclue, « Lohn: manuell ») appliqué Ablauf par Ablauf, arrêt au premier refus serveur,
