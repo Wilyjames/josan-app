@@ -22,8 +22,7 @@ import { ketteVoll } from "../leitstand/kette.js";
 import { WAS_WAERE_MAX_TAGE } from "../../tagesbericht/wasWaere.js";
 import { AP, PB, VT, AA, NUR_SIMULIERT, wasWaereFuer, wocheFuer, optionenAusEinsaetzen, eingabenFuer, bereit } from "./wasWaereJeAnsicht.js";
 import { grenzenL7An } from "../grenzenL7/schalter.js";
-import { vertretungErgebnis, vertretungRechnen } from "./wasWaereRechnen.js";
-import { zwillingSchnell1216An } from "../perfVitesse1216.js";   // FIX-VITESSE 1216 (AUS : rien)
+import { vertretungErgebnis, vertretungRechnen } from "./wasWaereRechnen.js"; import { zwillingSchnell1216An } from "../perfVitesse1216.js";   // FIX-VITESSE 1216 (AUS : rien)
 
 const kopie = (x) => JSON.parse(JSON.stringify(x));
 const zahl = (x) => (x == null ? "—" : new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(x));
@@ -168,13 +167,8 @@ export default function WasWaerePanel({ view, drole = "", s = null, go = null, j
   const w = eingabenFuer(art, wahl[art], { optionen, beste: s && s.beste, drole, eintrag, funktionenNetz: netzFunktionen });
   const setW = (x) => { setWahl({ ...wahl, [art]: { ...(wahl[art] || {}), ...x } }); if (art === VT) setVt(null); };
   // le simulateur commun, sur une COPIE (une semaine, quelques millisecondes) : rien de ce que l'écran tient n'est touché
-  const rechnen = () => ((art === AP || art === PB) ? (week && bereit(w) ? simulieren(art, w, { week: kopie(week) }) : null)
-    : art === AA ? (netz && bereit(w) ? simulieren(AA, w, { netz: { ...kopie(netz), heute } }) : null) : null);
-  // FIX-VITESSE 1216 (perf:zwilling_schnell_1216) : la simulation (copie profonde de la semaine) une fois par entrée, pas à
-  // chaque rendu de la bande ; la clé de mémo = la sorte, la semaine, le réseau, le jour et les entrées (au contenu). AUS : chaque rendu.
-  const schnell1216 = zwillingSchnell1216An(); const wSig1216 = schnell1216 ? JSON.stringify(w === undefined ? null : w) : "";
-  const lokal1216 = useMemo(() => (schnell1216 ? rechnen() : undefined), [schnell1216, art, week, netz, heute, wSig1216]);   // eslint-disable-line react-hooks/exhaustive-deps -- w au contenu (wSig1216)
-  const lokal = schnell1216 ? lokal1216 : rechnen();
+  const rechnen = () => ((art === AP || art === PB) ? (week && bereit(w) ? simulieren(art, w, { week: kopie(week) }) : null) : art === AA ? (netz && bereit(w) ? simulieren(AA, w, { netz: { ...kopie(netz), heute } }) : null) : null); const schnell1216 = zwillingSchnell1216An(); const wSig1216 = schnell1216 ? JSON.stringify(w === undefined ? null : w) : "";   // FIX-VITESSE 1216 (perf:zwilling_schnell_1216) : la simulation (copie profonde de la semaine) une fois par entrée, pas à chaque rendu de la bande ; la clé de mémo = la sorte, la semaine, le réseau, le jour et les entrées (au contenu). AUS : chaque rendu.
+  const lokal1216 = useMemo(() => (schnell1216 ? rechnen() : undefined), [schnell1216, art, week, netz, heute, wSig1216]); const lokal = schnell1216 ? lokal1216 : rechnen();   // eslint-disable-line react-hooks/exhaustive-deps -- w au contenu (wSig1216)
   const ergebnis = art === VT ? vt : lokal;
   const betroffen = !ergebnis ? [] : Array.isArray(ergebnis.betroffen) && ergebnis.betroffen.length ? ergebnis.betroffen : art === VT ? (w.abwesend || []) : [];
   if (!eintrag || !arten.length) return null;

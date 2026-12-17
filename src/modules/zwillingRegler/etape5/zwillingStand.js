@@ -8,22 +8,22 @@
 //     aucune seconde bande calculée à part.
 //  AUS : la bande ne rend rien et ne dépose rien ; le stand reste null et les lecteurs ne rendent rien.
 // ============================================================
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react"; import { zwillingSchnell1216An } from "../perfVitesse1216.js";   // C22 : FIX-VITESSE 1216 dit ici (ZwillingModulBand.jsx reste à l'octet, gardes 1215)
 
-let stand = null;
+let stand = null; let loeschen1216 = false;   // C22 : effacement différé d'une microtâche sous perf:zwilling_schnell_1216
 const hoerer = new Set();
 
 /** Dépose le stand ({ profil, view, welt, band }) ; null l'efface. */
 export function zwillingMelden(x) {
-  stand = x && typeof x === "object" ? x : null;
-  for (const f of [...hoerer]) { try { f(); } catch { /* un lecteur ne casse pas les autres */ } }
-}
+  const b = x && typeof x === "object" ? x : null; if (zwillingSchnell1216An()) { if (!b) { if (!loeschen1216) { loeschen1216 = true; queueMicrotask(() => { if (loeschen1216) { loeschen1216 = false; setzen1216(null); } }); } return; } loeschen1216 = false; if (!gleich1216(stand, b)) setzen1216(b); return; } setzen1216(b);   // C22 (perf:zwilling_schnell_1216 AN, ce que C3 faisait dans la bande) : l'effacement du nettoyage attend une microtâche ; le dépôt qui suit l'annule (un réveil au lieu de deux), un dépôt identique ne réveille personne ; la bande partie, il efface. AUS : comme hier.
+} function setzen1216(b) { stand = b; for (const f of [...hoerer]) { try { f(); } catch { /* un lecteur ne casse pas les autres */ } } }
+const gleich1216 = (a, b) => !!(a && b && Object.keys(a).length === Object.keys(b).length && Object.keys(b).every((k) => a[k] === b[k]));
 /** FIX-VITESSE 1216 (perf:zwilling_schnell_1216) : dépose seulement si un champ a changé (par référence) — un dépôt identique ne
  *  réveille aucun lecteur (l'aperçu d'impact de chaque case du Wochenplan en est un). */
 export function zwillingMeldenWennNeu(x) {
   const a = stand, b = x && typeof x === "object" ? x : null;
   if (a && b && Object.keys(a).length === Object.keys(b).length && Object.keys(b).every((k) => a[k] === b[k])) return false;
-  zwillingMelden(b);
+  loeschen1216 = false; setzen1216(b);
   return true;
 }
 export const zwillingStandJetzt = () => stand;
