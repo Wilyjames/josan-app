@@ -6032,6 +6032,16 @@
       "funktion:zwilling_ablauf_kontrolle_c14roh()",
       "koerper:c14_krank_datum_an()",
       "koerper:zwilling_ablauf_kontrolle_c14roh()"
+    ],
+    "20261217410200": [
+      "funktion:c14_hand_abgelehnt(p_element text, p_schluessel text, p_ergebnis text)",
+      "funktion:c14_hand_beleg(p_element text, p_schluessel text, p_ergebnis text)",
+      "funktion:c14_hand_beweis_an()",
+      "funktion:c14_huelle(p_text text)",
+      "koerper:c14_hand_abgelehnt(p_element text, p_schluessel text, p_ergebnis text)",
+      "koerper:c14_hand_beleg(p_element text, p_schluessel text, p_ergebnis text)",
+      "koerper:c14_hand_beweis_an()",
+      "koerper:c14_huelle(p_text text)"
     ]
   },
   "jamais": {
