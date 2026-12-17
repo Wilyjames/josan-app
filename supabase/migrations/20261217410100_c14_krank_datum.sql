@@ -11,7 +11,8 @@
 --   · le corps en vigueur (20261213610000) est RENOMMÉ zwilling_ablauf_kontrolle_c14roh() (ALTER … RENAME : le corps reste
 --     à l'octet ; fermé à tout client) ; zwilling_ablauf_kontrolle() l'appelle puis filtre ;
 --   · « abwesend » n'est montré qu'à la Leitung (le champ `alles` du corps : chefin, master), au porteur lui-même
---     (traeger.ich) et au compte qui porte la Vertretung nommée (cause « vertretung », profil parmi les siens) — et sans date :
+--     (traeger.ich) et au compte qui porte la Vertretung nommée (cause « vertretung », profil parmi les siens, lus comme le
+--     corps les lit : zwilling_verteil_profile, donc le profil principal sous fix:nur_hauptprofil_1213) — et sans date :
 --     le champ `am` de la cause « abwesend » est retiré pour TOUS. Jamais de motif (le corps n'en rend aucun) ;
 --   · pour tout autre compte : les causes abwesend / keine_vertretung / vertretung sont retirées ; un constat
 --     « ohne_vertretung » (qui n'existe que par l'absence) n'est pas rendu ; les autres constats restent, avec leurs autres causes.
@@ -57,7 +58,7 @@ begin
   r := public.zwilling_ablauf_kontrolle_c14roh();
   if not public.c14_krank_datum_an() or jsonb_typeof(r -> 'befunde') is distinct from 'array' then return r; end if;   -- AUS : telle quelle
   v_alles := coalesce((r ->> 'alles')::boolean, false);
-  v_meine := coalesce(public.zwilling_konto_profile(auth.uid()), '{}'::text[]);
+  v_meine := coalesce(public.zwilling_verteil_profile(auth.uid()), '{}'::text[]);   -- comme le corps : fix:nur_hauptprofil_1213 AN → le profil principal ; AUS → l'union (zwilling_konto_profile)
   for b in select e.value from jsonb_array_elements(r -> 'befunde') e(value) loop
     if jsonb_typeof(b -> 'ursachen') is distinct from 'array'
        or not exists (select 1 from jsonb_array_elements(b -> 'ursachen') x(value) where x.value ->> 'art' = 'abwesend') then

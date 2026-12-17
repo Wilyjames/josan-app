@@ -148,4 +148,36 @@ describe("sicherheit:krank_datum_1217", () => {
     expect(await bild()).toEqual(hier.ohne);   // clé encore AN : la sortie d'hier
     await W.exec(MIG);
   });
+
+  it("⑥ fix:nur_hauptprofil_1213 : la Vertretung est lue comme le corps la lit — l'union si AUS, le profil principal si AN", async () => {
+    const HP = "fix:nur_hauptprofil_1213";
+    const [{ d: vorDroles }] = await q("select droles d from public.profiles where id = $1", [KONTEN[FREMD].sub]);
+    const erledigt = async () => { await ohne(HP); await q("update public.profiles set droles = $2 where id = $1", [KONTEN[FREMD].sub, vorDroles]); await vertretung(null); };
+    try {
+      await schalter({ [CLE]: "an", [KONTROLLE]: "an" });
+      await vertretung(VERTR);
+      await q("update public.profiles set droles = array['einsatzleiter'] where id = $1", [KONTEN[FREMD].sub]);   // le tiers porte la Vertretung en profil SECONDAIRE
+      const v = (r) => r.befunde.find((b) => b.art === "verspaetet");
+      // clé AUS : l'union des profils — le profil secondaire suffit (la règle d'hier du corps)
+      await ohne(HP);
+      let r = await bild();
+      expect(arten(v(r[FREMD]))).toEqual(["frist", "abwesend", "vertretung", "vorgaenger_spaet", "start"]);
+      for (const k of ALLE) expect(J(r[k]), k).not.toContain(T.tag(-4));
+      // clé AN : seul le profil principal compte, comme pour les autres lecteurs du Zwilling
+      await schalter({ [HP]: "an" });
+      r = await bild();
+      expect(v(r[FREMD]), "le tiers voit encore l'étape par son profil principal").toBeTruthy();
+      expect(arten(v(r[FREMD]))).toEqual(["frist", "vorgaenger_spaet", "start"]);
+      expect(arten(v(r[VERTR]))).toEqual(["frist", "abwesend", "vertretung", "vorgaenger_spaet", "start"]);
+      expect(arten(v(r.chefin))).toEqual(["frist", "abwesend", "vertretung", "vorgaenger_spaet", "start"]);
+      for (const k of ALLE) expect(J(r[k]), k).not.toContain(T.tag(-4));
+      // sous fix:nur_hauptprofil, la clé C14 AUS rend toujours la sortie du corps renommé (avec sa date)
+      await ohne(CLE);
+      const mit = await bild();
+      await W.exec(INV);
+      expect(await bild()).toEqual(mit);
+      await W.exec(MIG);
+      expect(J(mit.chefin)).toContain(T.tag(-4));
+    } finally { await erledigt(); }
+  });
 });
