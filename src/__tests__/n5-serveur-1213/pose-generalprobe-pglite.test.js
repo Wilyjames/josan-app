@@ -56,7 +56,7 @@ function ausnahme620200(src, src0112) {
     && /grant execute on function public\.netz_motor_schalter\(text\) to service_role;/.test(code)
     && !/grant[^;]*netz_motor_schalter[^;]*(anon|authenticated|public)/i.test(code.replace(/revoke[^;]*;/gi, ""))
     && !/(insert\s+into|update)\s+public\.app_config/i.test(code) && !/jsonb_set/i.test(code);
-}
+} /** C12b (17.12, décision de la coordination) : SEULE exception de paie, `netz_echt_alles_lohnwort(text)` — le détecteur des mots « Lohn » du Netz (un garde-fou), PAS un calcul de paie. 20261214121100 (lot C1 l-1215, déjà en prod) en réécrit le corps : motifs à regard séparés des motifs simples, même sortie. PREUVE : banc src/lib/zwilling/__tests__/netz-woerter-schnell-1214-pglite.test.js (lohnwort = corps 000530 sur > 25 000 textes, vrai et faux, 0 écart). Acceptée seulement si : la signature est exactement celle-là, 121100 est posée, le corps d'avant est celui que 121100 garde (md5 66b19ce5…), le corps final = le rejeu complet du dépôt, SECURITY DEFINER / search_path / droits inchangés, et 121100 ne l'ouvre à aucun client. Tout autre corps de paie reste strict. */ function ausnahmeLohnwort(sig, vor, nach, voll, src) { const code = src.split("\n").filter((l) => !/^\s*--/.test(l)).join("\n"); return /(^|\.)netz_echt_alles_lohnwort\(text\)$/.test(sig) && NEU.includes("20261214121100_netz_woerter_schnell.sql") && fs.existsSync(path.join(process.cwd(), "src/lib/zwilling/__tests__/netz-woerter-schnell-1214-pglite.test.js")) && !!vor && !!nach && !!voll && vor.h === "66b19ce5e5ad03d8734c7ccfab069133" && nach.h === voll.h && vor.sd === nach.sd && vor.cfg === nach.cfg && vor.acl === nach.acl && /create or replace function public\.netz_echt_alles_lohnwort\(p_text text\)/.test(code) && /grant execute on function public\.netz_echt_alles_lohnwort\(text\) to service_role\$w\$;/.test(code) && !/grant[^;]*netz_echt_alles_lohnwort[^;]*(anon|authenticated|public)/i.test(code.replace(/revoke[^;]*;/gi, "")); }
 const inverseVon = (f) => {
   const b = f.replace(/\.sql$/, "");
   return fs.readdirSync(RB).find((r) => r.startsWith(b + "_inverse") || r === b + ".sql") || null;
@@ -209,9 +209,9 @@ describe("répétition générale de la pose serveur du 13.12 (PGlite)", () => {
   it("paie : aucun corps de fonction de paie, aucune ligne de table de paie ne change", () => {
     const lohnFn = Object.keys(VOR.fn).filter((s) => /lohn/i.test(s));
     expect(lohnFn.length).toBeGreaterThan(0);
-    const geaendert = lohnFn.filter((s) => NACH.fn[s]?.h !== VOR.fn[s].h || NACH.fn[s]?.sd !== VOR.fn[s].sd);
+    const src121100 = lies(MIG, "20261214121100_netz_woerter_schnell.sql"); const geaendert = lohnFn.filter((s) => NACH.fn[s]?.h !== VOR.fn[s].h || NACH.fn[s]?.sd !== VOR.fn[s].sd).filter((s) => !ausnahmeLohnwort(s, VOR.fn[s], NACH.fn[s], VOLL.fn[s], src121100));   // C12b : l'exception nommée (l.59), et elle seule
     console.log("[pose] fonctions de paie dont le corps change :", geaendert.join(", "));
-    expect(geaendert).toEqual([]);
+    expect(geaendert).toEqual([]); const lw = lohnFn.find((s) => /(^|\.)netz_echt_alles_lohnwort\(text\)$/.test(s)); expect(lw && ausnahmeLohnwort(lw, VOR.fn[lw], NACH.fn[lw], VOLL.fn[lw], src121100)).toBe(NACH.fn[lw]?.h !== VOR.fn[lw]?.h); expect(lohnFn.filter((s) => s !== lw).some((s) => ausnahmeLohnwort(s, VOR.fn[s], { ...VOR.fn[s], h: "x" }, { ...VOR.fn[s], h: "x" }, src121100))).toBe(false); expect(ausnahmeLohnwort(lw, VOR.fn[lw], NACH.fn[lw], VOLL.fn[lw], src121100.replace("netz_echt_alles_lohnwort(text) to service_role$w$;", "netz_echt_alles_lohnwort(text) to service_role, authenticated$w$;"))).toBe(false);   // C12b : l'exception ne couvre que lohnwort et se refuse dès qu'un client est ouvert
     expect(NACH.lohnZeilen).toEqual(VOR.lohnZeilen);
   });
 
