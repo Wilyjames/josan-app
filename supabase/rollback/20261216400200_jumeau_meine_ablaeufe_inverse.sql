@@ -25,7 +25,7 @@ select pg_temp.jumeau_ersetzen('public.zwilling_meine_ablaeufe()'::regprocedure,
 select pg_temp.jumeau_ersetzen('public.zwilling_meine_ablaeufe()'::regprocedure,
   '        or (v_s ->> ''nr'') !~ ''^[1-9][0-9]?$'' or (v_s ->> ''nr'')::int > public.jumeau_nr_max(v_modell);   -- ADAPT-JUMEAU-2 : ancien id : 1–8, comme hier
       v_nr := (v_s ->> ''nr'')::int;
-      if v_jk then   -- ADAPT-JUMEAU-2 : le pas va au profil qui le porte (un seul ; jedes et lohn à personne)
+      if v_jk then   -- ADAPT-JUMEAU-2 : le pas va au profil qui le porte (un seul ; jedes et le profil de la paie à personne)
         v_jp := public.jumeau_schritt_profil(v_modell, v_nr);
         continue when v_jp is null or not (v_jp = any (v_meine));
         v_treffer := v_jp;

@@ -34,7 +34,7 @@ const NETZ_MIGRATION = /^(2026112[89]9\d{5}|202612\d{8})_netz_/;   // M3 train62
 // 003400 (LN Offenbach ④ : netz_plan_js_wahr de 20261204202100), 021500 (Mein Zwilling, Profil : 20261208021000 netz_frist_mindest),
 // 034000 (Mein Fokus : 20261207210500) et 034100 (qui exige 034000) — dehors avec le Netz (hier : jouées, avant qu'elles existent)
 const NETZ_ABHAENGIG = ["20261204200120_fuhrpark_adac_frist.sql", "20261208003400_ln_offenbach_signal.sql", "20261208021500_zwilling_mein_profil_schritte.sql",
-  "20261208034000_zwilling_mein_fokus.sql", "20261208034100_zwilling_mein_fokus_profil_aktiv.sql", "20261214120100_autopilot_netz.sql", "20261214120500_autopilot_glocken.sql", "20261214120600_autopilot_je_bereich.sql", "20261215121500_chiffres_regler_autopilot_einmal.sql", "20261214120700_autopilot_nk_netz.sql", "20261214170100_res_psa_netz.sql"];   // AUTO-1214 (14.12) : 120100 (r public.tagesbericht_netz_vorschlaege), 120500 et 120600 exigent le Netz — dehors avec lui (vorrat-pglite)
+  "20261208034000_zwilling_mein_fokus.sql", "20261208034100_zwilling_mein_fokus_profil_aktiv.sql", "20261214120100_autopilot_netz.sql", "20261214120500_autopilot_glocken.sql", "20261214120600_autopilot_je_bereich.sql", "20261215121500_chiffres_regler_autopilot_einmal.sql", "20261214120700_autopilot_nk_netz.sql", "20261214170100_res_psa_netz.sql", "20261216400100_jumeau_nr_grenze.sql"];   // C8 17.12 : 400100 (ADAPT-JUMEAU-2) réécrit en place netz_motor_ausfuehren & co. — dehors avec le Netz   // AUTO-1214 (14.12) : 120100 (r public.tagesbericht_netz_vorschlaege), 120500 et 120600 exigent le Netz — dehors avec lui (vorrat-pglite)
 export async function weltAufbauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);

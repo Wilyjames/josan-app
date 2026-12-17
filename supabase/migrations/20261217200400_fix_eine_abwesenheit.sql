@@ -69,6 +69,10 @@ begin
 end;
 $$;
 
+-- C8 17.12 : posée seulement si la fonction d'hier existe (prod : oui ; un monde de banc sans le Tagesbericht : rien à remplacer)
+do $g$ begin
+  if to_regprocedure('public.tagesbericht_abwesend_am(uuid, date)') is not null then
+    execute $def$
 create or replace function public.tagesbericht_abwesend_am(p_profil uuid, p_datum date)
 returns boolean
 language sql
@@ -89,6 +93,9 @@ as $$
                   where g.profil_id = p_profil and g.datum = p_datum and g.archiviert_am is null
                     and g.status in ('urlaub', 'krank', 'frei')) end;
 $$;
+$def$;
+  end if;
+end $g$;
 
 
 create table if not exists public.fix_fiche_link_journal (
@@ -159,3 +166,14 @@ end;
 $$;
 revoke all on function public.buero_fiche_vorschlag_anwenden() from public, anon, authenticated;
 grant execute on function public.buero_fiche_vorschlag_anwenden() to service_role;
+
+-- C8 17.12 : la classe de chaque table neuve (garde lot-d-feld-merge : « die Welt ist vollständig klassiert »). Métadonnée, sans effet sur l'app.
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is not null then
+    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+      ('fix_fiche_link_journal', 'system', 'FIX-PROFILS lot 5 (17.12) : Journal jedes Links Dispo-Konto → Mitarbeiter-Akte (buero_fiche_vorschlag_anwenden), nie gelöscht.', null, 0)
+    on conflict (tabelle) do nothing;
+  end if;
+end
+$kl$;
