@@ -1158,3 +1158,58 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
 - **Build factice** : 139 assets, reel 0.
 - Aucune migration.
 - **Reste à faire pour V9b** : komm (7 pas, portes partant des composants), ln (14) et projekte (9).
+
+## LOT 51 · AUTO-MAX (ordre de la Chefin : « tout selon l'autonomie la plus élevée, sauf la paie »)
+
+- **Branche** : `reprise/b51-auto-max-1217`, partie de `origin/reprise/pose-1217-i` @ f0f94a710b (contient les lots jusqu'au 49 ; le LOT 50, V9b komm, n'y est pas).
+- **Plafonds calculés depuis le code** : banc `src/lib/vernetzung/__tests__/auto-max-deckel.test.js`. Toutes les clés sont AN, chaque domaine est enregistré, et le plafond d'un Ablauf est le plus haut gesteDeckel de ses gestes. Résultat dans `src/lib/vernetzung/autoMax.gen.json` (433 Abläufe). Le banc est aussi l'alarme de dérive ; `--deckel` régénère.
+- **Migration de DONNÉES** `20261217202000_auto_max.sql` (générée par `scripts/vernetzung/auto-max-bauen.mjs`, `--check`) et son inverse.
+  - Clé neuve `vernetzung:auto_max_1217` (AUS). Fiche et entrée ETAT-CIBLE : la clé est lue par la migration.
+  - `zwilling_ablauf_deckel` : 422 Abläufe hors paie.
+  - Trigger de rabattement sur `zwilling_ablauf_stufe`, actif seulement clé AN.
+  - Clé AN au passage : ligne « eigen » = plafond pour les 168 Abläufe dont le plafond est ≥ 2 ; une ligne déjà au-dessus de son plafond est rabattue.
+  - Sauvegarde `zwilling_auto_max_vorher` au premier passage AN : migration rejouable, inverse exact.
+- **Chiffres** (Abläufe hors paie par plafond 1/2/3/4 → nombre posé) :
+
+  | domaine | 1 | 2 | 3 | 4 | posés |
+  |---|---|---|---|---|---|
+  | plan | 97 | 6 | 10 | 16 | 32 |
+  | verw | 39 | 4 | 13 | 16 | 33 |
+  | res | 31 | 1 | 22 | 7 | 30 |
+  | komm | 24 | 9 | 9 | 10 | 28 |
+  | ln | 2 | 4 | 5 | 5 | 14 |
+  | projekte | 5 | 8 | 1 | 3 | 12 |
+  | geld | 6 | 2 | 3 | 7 | 12 |
+  | terrain | 40 | 0 | 2 | 2 | 4 |
+  | notation | 0 | 0 | 1 | 2 | 3 |
+  | netz | 10 | 0 | 0 | 0 | 0 |
+
+  Avant : « Standard » (aucune ligne « eigen »), sauf les lignes déjà posées par la Leitung, qui sont sauvegardées. Après : 168 lignes ; 2 → 34, 3 → 66, 4 → 68.
+- **Paie intouchée**, 11 Abläufe :
+  - D1.app.kraftstoffAuswertung : tankbelegZuordnen, tankbelegZuordnungAufheben ;
+  - D1.app.maAntragSonstige : vorschussBeantragen ;
+  - D1.maB3.tankBeleg : tankBelegNachreichen, tankBelegSenden ;
+  - D2.dokumentation.monatArchiv : drapeau paie du catalogue ;
+  - D2.ln.tankbeleg : tankbelegAufheben, tankbelegDateiLoeschen, tankbelegDateiWiederherstellen, tankbelegZuordnungFreigeben ;
+  - D4.dateien.tankbelegPostfach : tankbelegEntfernen, tankbelegHochladen ;
+  - D4.stammdaten.austritt : lohnMelden ;
+  - fuhrpark.ablauf.schaden : abzugVorschlagen, abzugZurueckziehen ;
+  - kraftstoff.ablauf.papierkorb : tankbelegWiederherstellen ;
+  - kraftstoff.ablauf.postfachTankbeleg : tankbelegDirektAnlegen, tankbelegDirektLoeschen ;
+  - kraftstoff.ablauf.rueckforderung : lohnabzugVorschlagen.
+- **Choix notés** :
+  1. La migration est placée sous une clé AUS. Sans clé, elle s'appliquait dans chaque monde de banc et changeait 19 tests voisins. La coordination pose la clé, puis applique ou rejoue la migration.
+  2. Le catalogue du Zwilling (`zwilling_autonomie`) n'est PAS écrit. L'autopilote (AUTO-1214) le monte déjà à ≥ 4 hors paie, en gardant les décisions de la propriétaire (lignes Projekte, lignes posées par elle) que ses bancs rappellent.
+  3. Un plafond 1 reste « Standard » : rien n'est coupé.
+  4. Les plafonds suivent le code de pose-i. Une fois le LOT 50 posé, `node scripts/vernetzung/auto-max-bauen.mjs --deckel`, puis rejouer : la sauvegarde garde l'état du premier passage.
+- **Le serveur applique le plafond** :
+  - zwilling_ablauf_stufe : le trigger rabat, clé AN ;
+  - ordres : zwilling_auftrag_anlegen revérifie par vernetzung_stufe, qui lit ces lignes ;
+  - chaque pas : le client rabat à son gesteDeckel (stufeHandeln) ;
+  - catalogue : la lecture prend least(…, grenze) et le setter refuse au-dessus (23514).
+- **Bancs** :
+  - `src/__tests__/b51-auto-max/auto-max-pglite.test.js` : 5/5 en UTC et en Europe/Berlin (clé AUS = monde inchangé ; AN → plafonds, paie intouchée, rabattement serveur ; rejouable ; inverse = état prod exact) ;
+  - 9 suites voisines (kette-v4, stufe-v1, leitstand, einheitlich, regler-schnell, autopilot, l349, gesten-autonomie, feld-merge-klassen) : 84/84 ;
+  - `src/lib/vernetzung` : 275/275 dans les deux fuseaux.
+- **Build factice** : 139 assets, reel 0.
+- **Constat hors lot** : `wache1-jede-tabelle-sagt-ihre-klasse` est déjà rouge dans pose-i, à cause de la forme de 20261217200600, pas de ce lot.

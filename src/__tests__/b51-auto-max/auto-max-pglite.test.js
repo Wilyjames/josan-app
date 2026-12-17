@@ -1,0 +1,104 @@
+// ============================================================
+//  LOT 51 AUTO-MAX (17.12.2026) · 20261217202000_auto_max (PGlite, arbre entier sans 202000, carte des clés de la prod).
+//   ⓪ clé vernetzung:auto_max_1217 AUS : 202000 n'écrit AUCUNE donnée, le trigger ne rabat rien (le monde reste celui d'avant) ;
+//   ① état prod (quelques niveaux déjà posés, dont une ligne de paie) → clé AN → 202000 : chaque Ablauf hors paie au plafond ≥ 2 a sa
+//      ligne « eigen » = plafond ; une ligne au-dessus du plafond est rabattue ; la paie n'est PAS touchée (Ablauf et catalogue) ;
+//      le catalogue du Zwilling (zwilling_autonomie) n'est pas écrit (l'autopilote le sert) ; chiffres avant → après ;
+//   ② le serveur applique le plafond : un niveau posé au-dessus (insert, update, setter) est rabattu ;
+//   ③ rejouable : un second passage ne change rien ; ④ inverse : EXACTEMENT l'état prod (lignes, auteurs, dates, motifs).
+//  DONNÉES INVENTÉES. Rejoué en UTC et Europe/Berlin.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen } from "../m2-s-droits/_welt.js";
+
+const HIER = path.dirname(fileURLToPath(import.meta.url));
+const R = process.cwd();
+const PROD = JSON.parse(fs.readFileSync(path.join(HIER, "../guten-tag-1215/fixtures/carte-prod-entlasten-aus-plus5.json"), "utf8"));
+const MIG = fs.readFileSync(path.join(R, "supabase/migrations/20261217202000_auto_max.sql"), "utf8");
+const INV = fs.readFileSync(path.join(R, "supabase/rollback/20261217202000_auto_max_inverse.sql"), "utf8");
+const GEN = JSON.parse(fs.readFileSync(path.join(R, "src/lib/vernetzung/autoMax.gen.json"), "utf8")).ablaeufe;
+const J = (x) => JSON.stringify(x);
+let W;
+const q = async (sql, p) => (await W.query(sql, p)).rows;
+const bild = async () => J({
+  ablauf: await q("select ablauf_id, stufe, quelle, gesetzt_von, gesetzt_am::text, grund from public.zwilling_ablauf_stufe order by ablauf_id"),
+  katalog: await q("select katalog_id, stufe, geaendert_am::text, geaendert_von from public.zwilling_autonomie order by katalog_id"),
+});
+const eintrag = (pred) => Object.entries(GEN).find(([, a]) => pred(a))[0];
+const A4 = eintrag((a) => !a.paie && a.deckel === 4), A1 = eintrag((a) => !a.paie && a.deckel === 1), A3 = eintrag((a) => !a.paie && a.deckel === 3);
+const LOHN = "fuhrpark.ablauf.schaden";
+let PROD_BILD, LOHN_KAT, KAT2;
+
+beforeAll(async () => {
+  W = await weltAufbauen({ ohne: ["20261217202000_auto_max.sql"] });
+  await q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value`, [J(PROD)]);
+  // l'état « prod » : quelques niveaux déjà posés par la Leitung
+  await q(`insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle, gesetzt_am, grund) values
+    ($1, 1, 'eigen', '2026-12-01T08:00:00Z', 'vorsichtig'), ($2, 5, 'kette', '2026-12-02T08:00:00Z', null), ($3, 2, 'eigen', '2026-12-03T08:00:00Z', 'Lohn: von Hand')`, [A4, A1, LOHN]);
+  LOHN_KAT = (await q("select id from public.zwilling_katalog where modul = 'lohn' order by id limit 1"))[0].id;
+  KAT2 = (await q("select id from public.zwilling_katalog where coalesce(modul,'') <> 'lohn' and coalesce(domaene,'') <> 'lohn' order by id limit 1"))[0].id;
+  await q(`insert into public.zwilling_autonomie (katalog_id, stufe, geaendert_am) values ($1, 1, '2026-12-04T08:00:00Z'), ($2, 2, '2026-12-05T08:00:00Z')`, [LOHN_KAT, KAT2]);
+  PROD_BILD = await bild();
+}, 900000);
+afterAll(async () => { if (W) await W.close(); });
+
+const karte = (an) => q(`update public.app_config set value = $1::jsonb where key = 'read_from'`, [J({ ...PROD, "vernetzung:auto_max_1217": an ? "an" : "aus" })]);
+describe("LOT 51 AUTO-MAX · 202000", () => {
+  it("⓪ clé AUS : aucune donnée, trigger inerte", async () => {
+    await karte(false);
+    await W.exec(MIG);
+    expect(await bild()).toBe(PROD_BILD);
+    await q("update public.zwilling_ablauf_stufe set stufe = 5 where ablauf_id = $1", [A1]);
+    expect((await q("select stufe from public.zwilling_ablauf_stufe where ablauf_id = $1", [A1]))[0].stufe).toBe(5);
+    expect((await q("select count(*)::int n from public.zwilling_auto_max_vorher"))[0].n).toBe(0);
+    await W.exec(INV); expect(await bild()).toBe(PROD_BILD);
+  }, 900000);
+
+  it("① niveaux au plafond, paie intouchée, chiffres", async () => {
+    await karte(true);
+    const vorher = await q("select stufe, quelle, count(*)::int n from public.zwilling_ablauf_stufe group by 1, 2 order by 1, 2");
+    await W.exec(MIG);
+    const st = Object.fromEntries((await q("select ablauf_id, stufe, quelle from public.zwilling_ablauf_stufe")).map((r) => [r.ablauf_id, r]));
+    expect(st[A4]).toMatchObject({ stufe: 4, quelle: "eigen" });
+    expect(st[A3]).toMatchObject({ stufe: 3, quelle: "eigen" });
+    expect(st[A1].stufe).toBe(1);   // rabattu (5 → plafond 1)
+    expect(st[LOHN]).toMatchObject({ stufe: 2, quelle: "eigen" });   // paie : intouchée
+    const ziel = Object.entries(GEN).filter(([, a]) => !a.paie && a.deckel >= 2);
+    const da = (await q("select k.ablauf_id from public.zwilling_ablauf_kette k where not k.paie")).map((r) => r.ablauf_id);
+    const erwartet = ziel.filter(([id]) => da.includes(id));
+    expect(erwartet.length).toBeGreaterThan(150);
+    for (const [id, a] of erwartet) expect(st[id] && st[id].stufe, id).toBe(a.deckel);
+    for (const [id] of Object.entries(GEN).filter(([, a]) => a.paie)) if (id !== LOHN) expect(st[id], id).toBeUndefined();
+    expect(J(JSON.parse(await bild()).katalog)).toBe(J(JSON.parse(PROD_BILD).katalog));   // catalogue du Zwilling : intouché
+    // chiffres avant → après (rapport du lot)
+    const nachher = await q(`select coalesce(d.domaene, '(ohne)') domaene, s.stufe, count(*)::int n from public.zwilling_ablauf_stufe s left join public.zwilling_ablauf_deckel d using (ablauf_id) group by 1, 2 order by 1, 2`);
+    if (process.env.AUTO_MAX_ZAHLEN) fs.writeFileSync(process.env.AUTO_MAX_ZAHLEN, J({ vorher, nachher }, null, 1));
+    expect(nachher.length).toBeGreaterThan(3);
+  }, 900000);
+
+  it("② le serveur rabat un niveau au-dessus du plafond", async () => {
+    await q("update public.zwilling_ablauf_stufe set stufe = 5 where ablauf_id = $1", [A3]);
+    expect((await q("select stufe from public.zwilling_ablauf_stufe where ablauf_id = $1", [A3]))[0].stufe).toBe(3);
+    await q("delete from public.zwilling_ablauf_stufe where ablauf_id = $1", [A1]);
+    await q("insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle) values ($1, 4, 'eigen')", [A1]);
+    expect((await q("select stufe from public.zwilling_ablauf_stufe where ablauf_id = $1", [A1]))[0].stufe).toBe(1);
+    // remise dans l'état d'après 202000 pour la suite
+    await q("update public.zwilling_ablauf_stufe set stufe = 1, quelle = 'kette', gesetzt_am = '2026-12-02T08:00:00Z', grund = null where ablauf_id = $1", [A1]);
+  }, 900000);
+
+  it("③ rejouable : un second passage ne change rien", async () => {
+    const eins = await bild();
+    await W.exec(MIG);
+    expect(await bild()).toBe(eins);
+  }, 900000);
+
+  it("④ inverse : exactement l'état prod", async () => {
+    await W.exec(INV);
+    expect(await bild()).toBe(PROD_BILD);
+    expect((await q("select to_regclass('public.zwilling_ablauf_deckel') t, to_regclass('public.zwilling_auto_max_vorher') v"))[0]).toEqual({ t: null, v: null });
+    expect(await q("select tgname from pg_trigger where tgname = 'zwilling_ablauf_stufe_deckel'")).toEqual([]);
+  }, 900000);
+});

@@ -3862,6 +3862,16 @@
    "fiche": "docs/schalter/vernetzung-luecken-1217.md",
    "migration": "20261217120700_vernetzung_luecken.sql",
    "bemerkung": "17.12 (B5, VERNETZUNG V8 · socle) : garde du domaine notation, lue par 20261217120700_vernetzung_luecken.sql (public.vernetzung_luecken_an, EN PLUS de vernetzung:ereignis_1217, vernetzung:ausfuehrer_1217 et concept:vernetzung_1217) et par le client (src/lib/vernetzung/ereignis.js) : les suites ajoutées par les trous E1 et les fins de chaîne confirmées (E4) du domaine. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "vernetzung:auto_max_1217",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/vernetzung-auto-max-1217.md",
+   "migration": "20261217202000_auto_max.sql",
+   "bemerkung": "17.12 (B, LOT 51 AUTO-MAX) : lue par 20261217202000_auto_max.sql (public.vernetzung_auto_max_an : au passage, chaque Ablauf hors paie au plafond du code ; trigger qui rabat au plafond). Poser la clé PUIS appliquer ou rejouer la migration. Entrée ajoutée à l'état du dépôt (null = clé absente = AUS). Non vérifié en prod (aucun accès)."
   }
  ]
 }

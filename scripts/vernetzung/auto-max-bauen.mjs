@@ -1,0 +1,176 @@
+#!/usr/bin/env node
+// ============================================================
+//  LOT 51 AUTO-MAX (17.12.2026, ordre de la Chefin : « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie »).
+//  Écrit supabase/migrations/20261217202000_auto_max.sql et supabase/rollback/20261217202000_auto_max_inverse.sql depuis
+//  src/lib/vernetzung/autoMax.gen.json (plafonds calculés depuis le code par src/lib/vernetzung/__tests__/auto-max-deckel.test.js).
+//  Usage : node scripts/vernetzung/auto-max-bauen.mjs [--deckel] [--check]
+//    --deckel : régénère d'abord autoMax.gen.json (lance le banc avec AUTO_MAX_BAUEN=1) ; --check : code 1 si un fichier dérive.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const MIG = "supabase/migrations/20261217202000_auto_max.sql";
+const INV = "supabase/rollback/20261217202000_auto_max_inverse.sql";
+const GEN = "src/lib/vernetzung/autoMax.gen.json";
+const CHECK = process.argv.includes("--check");
+const sq = (v) => (v == null ? "null" : `'${String(v).replace(/'/g, "''")}'`);
+const GRUND = "AUTO-MAX 1217 (Chefin): Stufe = Grenze des Codes";
+
+if (process.argv.includes("--deckel")) {
+  const r = spawnSync("npx", ["vitest", "run", "src/lib/vernetzung/__tests__/auto-max-deckel.test.js"], { cwd: RACINE, stdio: "inherit", env: { ...process.env, AUTO_MAX_BAUEN: "1" } });
+  if (r.status !== 0) process.exit(r.status || 1);
+}
+const gen = JSON.parse(fs.readFileSync(path.join(RACINE, GEN), "utf8"));
+const alle = Object.entries(gen.ablaeufe);
+const ohnePaie = alle.filter(([, a]) => !a.paie);
+const ziel = ohnePaie.filter(([, a]) => a.deckel >= 2);
+const paie = alle.filter(([, a]) => a.paie);
+const werte = (liste) => liste.map(([id, a]) => `  (${sq(id)}, ${a.deckel}, ${sq(a.domaene)})`).join(",\n");
+
+const mig = `-- ============================================================
+--  LOT 51 AUTO-MAX (17.12.2026, B) — DONNÉES, sous la clé read_from['vernetzung:auto_max_1217'] (AUS par défaut).
+--  FICHIER GÉNÉRÉ par scripts/vernetzung/auto-max-bauen.mjs (--check).
+--  Ordre de la Chefin : « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. »
+--  ① public.zwilling_ablauf_deckel : le plafond de chaque Ablauf hors paie, CALCULÉ DEPUIS LE CODE (le plus haut plafond de
+--     ses gestes : V6.reprise + V9a/b/c ; ${GEN}). ${ohnePaie.length} Abläufe. public.vernetzung_auto_max_an() lit la clé.
+--  ② LE SERVEUR APPLIQUE LE PLAFOND (clé AN) : trigger sur public.zwilling_ablauf_stufe — un niveau au-dessus du plafond est
+--     RABATTU au plafond (insert et update, toutes les portes : zwilling_ablauf_stufe_setzen, zwilling_kette_stufe_setzen).
+--     Clé AUS : le trigger ne fait rien (comme avant).
+--  ③ CLÉ AN AU MOMENT DU PASSAGE : niveau réglé = plafond — ligne « eigen » de zwilling_ablauf_stufe pour les ${ziel.length} Abläufe
+--     hors paie dont le plafond est ≥ 2 (un plafond 1 reste « Standard » : rien de ce qui tourne aujourd'hui n'est coupé) ;
+--     une ligne déjà au-dessus de son plafond est rabattue. Clé AUS au passage : AUCUNE donnée écrite (rejouer la migration
+--     après avoir posé la clé).
+--  ④ PAIE : AUCUNE ligne touchée (${paie.length} Abläufe : drapeau paie du catalogue ou pas sur une porte de paie). Le code des calculs
+--     de paie n'est pas touché. Le catalogue du Zwilling (zwilling_autonomie) n'est PAS écrit ici : l'autopilote (AUTO-1214,
+--     sa clé) le monte déjà à ≥ 4 hors paie en gardant les décisions de la propriétaire (lignes Projekte, lignes posées par elle).
+--  SAUVEGARDE : public.zwilling_auto_max_vorher garde chaque ligne telle qu'avant le PREMIER passage AN (rejouable : un second
+--  passage ne la réécrit pas). Inverse exact : ${INV}.
+-- ============================================================
+
+create or replace function public.vernetzung_auto_max_an()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select coalesce((select (c.value ->> 'vernetzung:auto_max_1217') = 'an' from public.app_config c where c.key = 'read_from'), false);
+$$;
+revoke all on function public.vernetzung_auto_max_an() from public, anon, authenticated;
+grant execute on function public.vernetzung_auto_max_an() to service_role;
+
+create table if not exists public.zwilling_auto_max_vorher (
+  art          text not null check (art in ('ablauf')),
+  id           text not null,
+  vorher       jsonb,
+  gesichert_am timestamptz not null default now(),
+  primary key (art, id)
+);
+comment on table public.zwilling_auto_max_vorher is 'LOT 51 AUTO-MAX (17.12.2026) : la ligne d''avant (null = absente), pour l''inverse exact.';
+alter table public.zwilling_auto_max_vorher enable row level security;
+revoke all on table public.zwilling_auto_max_vorher from public, anon, authenticated;
+
+create table if not exists public.zwilling_ablauf_deckel (
+  ablauf_id text primary key references public.zwilling_ablauf_kette (ablauf_id),
+  deckel    int not null check (deckel between 0 and 4),
+  domaene   text
+);
+comment on table public.zwilling_ablauf_deckel is 'LOT 51 AUTO-MAX (17.12.2026) : plafond d''un Ablauf hors paie, calculé depuis le code. Généré.';
+alter table public.zwilling_ablauf_deckel enable row level security;
+revoke all on table public.zwilling_ablauf_deckel from public, anon, authenticated;
+insert into public.zwilling_ablauf_deckel (ablauf_id, deckel, domaene)
+select v.id, v.deckel, v.domaene from (values
+${werte(ohnePaie)}
+) v(id, deckel, domaene)
+join public.zwilling_ablauf_kette k on k.ablauf_id = v.id and not k.paie
+on conflict (ablauf_id) do update set deckel = excluded.deckel, domaene = excluded.domaene;
+
+-- la classe des deux tables (même forme que 20261217201300)
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is null then return; end if;
+  insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung)
+  select t, k, b, null, 0 from (values
+    ('zwilling_ablauf_deckel', 'referenz', 'AUTO-MAX (17.12) : Grenze je Ablauf außerhalb des Lohns, aus dem Code berechnet, Saat der Migration.'),
+    ('zwilling_auto_max_vorher', 'system', 'AUTO-MAX (17.12) : Zeilen vor dem ersten Lauf, für die genaue Umkehr.')
+  ) v(t, k, b)
+  on conflict (tabelle) do nothing;
+end $kl$;
+
+-- ② le plafond, appliqué par le serveur (clé AN) ----------------------------------------------------------------------------
+create or replace function public.zwilling_ablauf_stufe_deckeln()
+returns trigger language plpgsql security definer set search_path = '' as $$
+declare d int;
+begin
+  if not public.vernetzung_auto_max_an() then return new; end if;
+  select z.deckel into d from public.zwilling_ablauf_deckel z where z.ablauf_id = new.ablauf_id;
+  if d is not null and new.stufe > d then new.stufe := d; end if;
+  return new;
+end;
+$$;
+revoke all on function public.zwilling_ablauf_stufe_deckeln() from public, anon, authenticated;
+drop trigger if exists zwilling_ablauf_stufe_deckel on public.zwilling_ablauf_stufe;
+create trigger zwilling_ablauf_stufe_deckel before insert or update on public.zwilling_ablauf_stufe
+  for each row execute function public.zwilling_ablauf_stufe_deckeln();
+
+-- ③ clé AN : sauvegarde (premier passage seulement), puis le niveau = le plafond ----------------------------------------------
+do $am$
+begin
+  if not public.vernetzung_auto_max_an() then
+    raise notice 'AUTO-MAX : clé vernetzung:auto_max_1217 AUS — aucune donnée écrite';
+    return;
+  end if;
+  insert into public.zwilling_auto_max_vorher (art, id, vorher)
+  select 'ablauf', d.ablauf_id, (select to_jsonb(s) from public.zwilling_ablauf_stufe s where s.ablauf_id = d.ablauf_id)
+    from public.zwilling_ablauf_deckel d
+   where d.deckel >= 2
+      or exists (select 1 from public.zwilling_ablauf_stufe s where s.ablauf_id = d.ablauf_id and s.stufe > d.deckel)
+  on conflict (art, id) do nothing;
+  update public.zwilling_ablauf_stufe s set stufe = d.deckel
+    from public.zwilling_ablauf_deckel d where d.ablauf_id = s.ablauf_id and s.stufe > d.deckel;
+  insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle, gesetzt_von, gesetzt_am, grund)
+  select d.ablauf_id, d.deckel, 'eigen', null, now(), ${sq(GRUND)}
+    from public.zwilling_ablauf_deckel d where d.deckel >= 2
+  on conflict (ablauf_id) do update set stufe = excluded.stufe, quelle = 'eigen', gesetzt_von = null, gesetzt_am = excluded.gesetzt_am, grund = excluded.grund
+    where public.zwilling_ablauf_stufe.stufe is distinct from excluded.stufe or public.zwilling_ablauf_stufe.quelle <> 'eigen';
+end $am$;
+`;
+
+const inv = `-- ============================================================
+--  INVERSE de 20261217202000_auto_max (LOT 51 AUTO-MAX). FICHIER GÉNÉRÉ par scripts/vernetzung/auto-max-bauen.mjs.
+--  Remet EXACTEMENT les lignes d'avant le premier passage (public.zwilling_auto_max_vorher) : une ligne absente avant est
+--  retirée, une ligne présente est réécrite telle quelle (niveau, source, auteur, date, motif). Le trigger part AVANT, pour
+--  qu'une valeur d'avant au-dessus du plafond revienne intacte. Puis les tables et la fonction du lot sont retirées.
+-- ============================================================
+drop trigger if exists zwilling_ablauf_stufe_deckel on public.zwilling_ablauf_stufe;
+drop function if exists public.zwilling_ablauf_stufe_deckeln();
+
+do $$
+begin
+  if to_regclass('public.zwilling_auto_max_vorher') is null then return; end if;
+  delete from public.zwilling_ablauf_stufe s using public.zwilling_auto_max_vorher v
+   where v.art = 'ablauf' and v.id = s.ablauf_id and v.vorher is null;
+  insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle, gesetzt_von, gesetzt_am, grund)
+  select r.ablauf_id, r.stufe, r.quelle, r.gesetzt_von, r.gesetzt_am, r.grund
+    from public.zwilling_auto_max_vorher v, jsonb_populate_record(null::public.zwilling_ablauf_stufe, v.vorher) r
+   where v.art = 'ablauf' and v.vorher is not null
+  on conflict (ablauf_id) do update set stufe = excluded.stufe, quelle = excluded.quelle, gesetzt_von = excluded.gesetzt_von,
+    gesetzt_am = excluded.gesetzt_am, grund = excluded.grund;
+end $$;
+
+drop table if exists public.zwilling_ablauf_deckel;
+drop table if exists public.zwilling_auto_max_vorher;
+drop function if exists public.vernetzung_auto_max_an();
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is null then return; end if;
+  delete from public.tabellen_klassen where tabelle in ('zwilling_ablauf_deckel', 'zwilling_auto_max_vorher');
+end $kl$;
+`;
+
+let drift = false;
+for (const [f, t] of [[MIG, mig], [INV, inv]]) {
+  const p = path.join(RACINE, f);
+  if (CHECK) { if (!fs.existsSync(p) || fs.readFileSync(p, "utf8") !== t) { console.error("dérive : " + f); drift = true; } }
+  else fs.writeFileSync(p, t);
+}
+if (!CHECK) console.log(`écrit : ${MIG}, ${INV} — ${ohnePaie.length} plafonds, ${ziel.length} niveaux posés, ${paie.length} Abläufe de paie intouchés`);
+process.exit(drift ? 1 : 0);
