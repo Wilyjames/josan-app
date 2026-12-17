@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
-import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG } from "./schalter.js";
+import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js";
 // La ville (planspiel.gen.js, ≈ 4 Mo) n'est PAS importée ici : chargée à la première ouverture de l'onglet seulement
 // (O12 · finition : avant, elle entrait dans le morceau « tagesbericht » et pesait sur chaque « Mein Tagesbericht », clé AUS
 // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
@@ -146,7 +146,17 @@ function finitionSetzen() {
   const s = document.createElement("style"); s.id = "ps1215-finition"; s.textContent = FINITION_CSS; document.head.appendChild(s);
 }
 
-function PlanspielReiter({ Inner, props, akteur, starten, laden }) {
+// PUPITRE 1217 (clé planspiel:pupitre_1217) : le Steuerpult sous la ville, dans SON morceau (Pupitre.jsx + son relevé),
+// chargé par import() seulement clé AN : clé AUS, ce composant n'est pas rendu (null) et rien n'est téléchargé de plus.
+let PULT = null;
+const pultLaden = () => (PULT = PULT || import("./pupitre/Pupitre.jsx").catch((e) => { PULT = null; throw e; }));
+function PultPlatz({ profil, pult = null }) {
+  const [C, setC] = useState(() => pult);
+  useEffect(() => { if (C) return undefined; let lebt = true; pultLaden().then((M) => { if (lebt && M.default) setC(() => M.default); }, () => {}); return () => { lebt = false; }; }, [C]);
+  return C ? <C profil={profil} /> : null;
+}
+
+function PlanspielReiter({ Inner, props, akteur, starten, laden, pult, pultAn }) {
   const [reiter, setReiter] = useState("zwilling");
   const [zurueck] = useState(() => () => setReiter("zwilling"));
   const profil = akteur && akteur.drole;
@@ -160,16 +170,17 @@ function PlanspielReiter({ Inner, props, akteur, starten, laden }) {
         <button type="button" role="tab" aria-selected={reiter === "planspiel"} className={reiter === "planspiel" ? "on" : ""} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>
       </div>
       {reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(laden ? { laden } : {})} /> : <Inner {...props} />}
+      {reiter === "planspiel" && pultAn() ? <PultPlatz profil={profil} pult={pult} /> : null}
     </div>
   );
 }
 
-/** Enveloppe « Mein Zwilling ». `an`, `akteur`, `starten`, `laden` : les portes des bancs. */
-export function mitPlanspiel(Inner, { an = planspielAn, akteur = verlaufAkteur, starten = null, laden = null } = {}) {
+/** Enveloppe « Mein Zwilling ». `an`, `akteur`, `starten`, `laden`, `pultAn`, `pult` (PUPITRE 1217) : les portes des bancs. */
+export function mitPlanspiel(Inner, { an = planspielAn, akteur = verlaufAkteur, starten = null, laden = null, pultAn = pupitreAn, pult = null } = {}) {
   function MeinZwillingMitPlanspiel(props) {
     if (!an() || (props && props.eingebettet)) return <Inner {...props} />;
     let a = null; try { a = akteur(); } catch { a = null; }
-    return <PlanspielReiter Inner={Inner} props={props} akteur={a} starten={starten} laden={laden} />;
+    return <PlanspielReiter Inner={Inner} props={props} akteur={a} starten={starten} laden={laden} pult={pult} pultAn={pultAn} />;
   }
   return MeinZwillingMitPlanspiel;
 }

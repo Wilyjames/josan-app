@@ -1,0 +1,17 @@
+# planspiel:pupitre_1217
+
+**Clé** : `read_from["planspiel:pupitre_1217"]` = "an". AUS par défaut, côté client seulement (aucune fonction serveur neuve, aucune migration).
+Retour : clé absente ou différente de "an" → le Steuerpult n'est pas rendu, son morceau n'est pas téléchargé, aucune lecture de plus : l'onglet Planspiel d'hier, à l'octet (rendu).
+N'agit que là où `concept:planspiel_1215` est « an » (onglet « Planspiel » de « Mein Zwilling », profils du bureau).
+
+**Pourquoi** : ordre de la Chefin (17.12, plan 1217, fenêtre P) — « Tout doit se faire selon l'autonomie la plus élevée, sauf la paie. On doit le voir sur le Planspiel, et depuis le Planspiel régler tout le système, tout le moteur. »
+
+**Ce que fait la clé** (lot P1, VOIR) : sous la ville, le panneau « Steuerpult des Zwillings ».
+- Par domaine de la Vernetzung (verw, plan, terrain, res, komm, netz, geld, ln, projekte, notation) et pour chaque Ablauf du catalogue unique : la Stufe réglée et sa source (lecteur unique `src/lib/vernetzung/stufe.js` : ligne propre de l'Ablauf, chaîne, Selbstständigkeit du Bereich, défaut), le plafond que le code donne à ses pas (`gesteDeckel`, relevé `src/modules/planspiel1215/lesen/pupitre.gen.json` écrit par `node scripts/pupitre-1217/bauen.mjs`), ce qui tourne seul (ordres du Zwilling : Vorschlag, wartet auf Ja, Einspruchsfrist, ausgeführt, Rückgängig ; suites V7 ; trous comblés V8 ; chaîne), le signal de fin et ses destinataires.
+- Les clés du moteur (Vernetzung, Ausführer, Folgen, Ketten-Regler, Ausführer et Lücken par Bereich) sont montrées telles que la carte les donne.
+- Lohn : un onglet à part, « Lohn: manuell », en lecture seule ; aucun fichier de paie n'est lu (seulement le catalogue).
+- Lectures (portes existantes, chacune peut tomber seule → « nicht gemessen ») : `zwilling_ablauf_stufen_lesen` (comme « Ketten », clé `vernetzung:kette_1217` AN seulement), `autopilot_stufen_lesen` (comme le Planspiel A3, Leitung seulement), `zwilling_auftraege_lesen` (`AUFTRAG_PORTEN.lesen`, clé des exécuteurs AN seulement), `steuerungRepository.verlauf(28)`.
+
+**Ce que la clé ne fait PAS** : aucune clé du moteur allumée ou éteinte, aucune écriture au lot P1, jamais la paie.
+
+**Bancs** : `src/modules/planspiel1215/lesen/__tests__/pupitre.test.js`, `src/modules/planspiel1215/host/pupitre/__tests__/pupitre-1217.test.jsx`, gardes `planspiel-1215-garde/*` et `host/__tests__/planspiel-1215-sicherheit.test.js`, en `TZ=UTC` et `TZ=Europe/Berlin`. Relevé : `node scripts/pupitre-1217/bauen.mjs --check`.

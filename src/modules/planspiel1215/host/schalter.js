@@ -28,3 +28,14 @@ export const ABLAEUFE_V2_SCHALTER = "concept:ablaeufe_v2_1216";
 export function ablaeufeV2An(karte) {
   try { return !!karte && typeof karte === "object" && karte[ABLAEUFE_V2_SCHALTER] === "an"; } catch { return false; }
 }
+
+// ============================================================
+//  PUPITRE 1217 (planspiel:pupitre_1217) — le « Steuerpult » du Zwilling sous la ville (fenêtre P, ordre de la Chefin) :
+//  voir et régler l'autonomie de chaque Ablauf, sauf la paie (« Lohn: manuell »). Clé absente ou ≠ "an" = AUS : rien ne se
+//  monte, rien n'est lu, l'onglet Planspiel d'hier à l'octet. Fiche : docs/schalter/planspiel-pupitre-1217.md.
+// ============================================================
+export const PUPITRE_SCHALTER = "planspiel:pupitre_1217";
+/** La clé, lue comme toutes les autres (read_from). */
+export function pupitreAn(an = schalterAn) {
+  try { return an(PUPITRE_SCHALTER) === true; } catch { return false; }
+}

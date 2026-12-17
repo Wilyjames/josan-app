@@ -1,31 +1,40 @@
-# État P (fenêtre P, pupitre Planspiel 1217) — 17.12.2026
+# État P (fenêtre P, pupitre Planspiel 1217) — 17.12.2026, 14:55 UTC
 
-Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b).
+Branche : reprise/p1-pupitre-1217, depuis reprise/pose-1217-i (f0f94a710b). Sha : voir `git log -1` de la branche (commit WIP P1 qui suit ce fichier).
 
 ## Mission
-Le Planspiel (src/modules/planspiel1215/**) devient le PUPITRE du jumeau, derrière la clé neuve
-`planspiel:pupitre_1217`, livrée AUS (AUS = app identique à l'octet).
-- P1 VOIR : par Ablauf des 10 domaines (verw, plan, terrain, res, komm, netz, geld, ln, projekte, notation ; lohn à part) :
-  niveau réglé / plafond ; ce qui tourne seul (ereignis, kette, luecken, Rückgängig, attente de Ja) ; signaux et destinataires.
-  Sources : RPC existants + src/lib/vernetzung/**. « nicht gemessen » si non lu. Coordination avec V2 (lecteur « tourne seul »).
-- P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manuell), borné au plafond, portes existantes, chefin seule.
-- P3 RÉGLER le moteur (Netz-Motor, Daueraufträge, Fristen, Soll/Ziele, Kanäle) par les portes existantes.
+Le Planspiel (src/modules/planspiel1215/**) devient le PUPITRE du jumeau, clé neuve `planspiel:pupitre_1217` (AUS par défaut).
+P1 VOIR · P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manuell), borné au plafond, chefin seule · P3 RÉGLER le moteur.
 
-## Étape exacte (14:25 UTC)
-LOT P1 (VOIR) écrit, non commité ; bancs en cours (gardes + sicherheit, UTC puis Berlin).
-TRANCHÉ :
-- panneau « Steuerpult des Zwillings » SOUS la ville, onglet Planspiel, clé planspiel:pupitre_1217 (PlanspielTor.jsx → PultPlatz,
-  import() de host/pupitre/Pupitre.jsx = SON morceau : clé AUS rien téléchargé ; build factice 140 assets, 0 hôte réel) ;
-- relevé généré scripts/pupitre-1217/bauen.mjs [--check] → lesen/pupitre.gen.json (700 Abläufe, plafonds par pas via
-  gesteDeckel, Türen AUS/AN, chaînes, suites V7, trous V8, forme du signal + destinataires) ;
-- lecteur pur lesen/pupitre.js (stufeFuer du lecteur unique) ; lectures host/pupitre/pupitreDaten.js par `tor`
-  (zwilling_ablauf_stufen_lesen, autopilot_stufen_lesen), AUFTRAG_PORTEN.lesen, steuerungRepository.verlauf.
-- P2 prévu : zwilling_ablauf_stufe_setzen (par Ablauf, borné au plafond côté client ; le serveur refuse la paie),
-  par domaine / Alles auf Maximum = suite de ces appels, Grund obligatoire, chefin (darf du serveur).
+## PASSÉ
+- 08f59e707a : branche + état ; ad057753ad, 2fd513e992 : états.
+- Lu : PlanspielTor.jsx (non épinglé), gardes H4 (_regeln.js : .rpc limité au relevé 6346443653, lecteurs purs, UI, épinglés,
+  AUS-octet), gestes existants (autonomie/selbst/netz/soll/fristen), gestenBruecke A3, appDaten.jsx, quellen*.js ;
+  src/lib/vernetzung (stufe.js lecteur unique, leser.js clés V2–V8, gesten.js plafonds gesteDeckel, ausfuehren.js ordres
+  zwilling_auftraege, lauf.js, ketten/ereignisse/luecken .gen, wirkung/* 10 domaines), KettenRegler.jsx
+  (zwilling_ablauf_stufe_setzen / zwilling_kette_stufe_setzen : chefin, Grund 3–300, refuse la paie, NE borne PAS au plafond),
+  migrations 120300/120400, KATALOG.json (700 Abläufe), état de B (LOT 36–49 plafonds par domaine).
+- Décisions : panneau « Steuerpult des Zwillings » SOUS la ville (onglet Planspiel), SON morceau par import() (clé AUS : rien
+  téléchargé) ; relevé généré scripts/pupitre-1217/bauen.mjs → lesen/pupitre.gen.json ; lecteur pur lesen/pupitre.js ;
+  lectures par `tor` / AUFTRAG_PORTEN / steuerungRepository (RPC existants, servant déjà KettenRegler et appDaten).
+- Écrit (commit WIP P1) : host/PlanspielTor.jsx (PultPlatz), host/schalter.js (PUPITRE_SCHALTER, pupitreAn),
+  host/pupitre/{Pupitre.jsx, pupitreDaten.js, __tests__/pupitre-1217.test.jsx}, lesen/{pupitre.js, pupitre.gen.json,
+  __tests__/pupitre.test.js}, scripts/pupitre-1217/bauen.mjs, docs/schalter/planspiel-pupitre-1217.md, fichenIndex.json et
+  schalterManifest.json (régénérés par leurs scripts).
+- Vérifié : bancs pupitre 11+8 verts ; gardes planspiel-1215-garde 8 fichiers verts UTC et Berlin ; build factice 140 assets,
+  0 hôte réel ; morceau spaet (chargé clé AUS) inchangé en taille ; générateur --check à jour ; echtzeit-karte et rassembler --check OK.
 
-## Fichiers non commités
-src/modules/planspiel1215/host/{PlanspielTor.jsx,schalter.js}, host/pupitre/{Pupitre.jsx,pupitreDaten.js,__tests__/pupitre-1217.test.jsx},
-lesen/{pupitre.js,pupitre.gen.json,__tests__/pupitre.test.js}, scripts/pupitre-1217/bauen.mjs
+## PRÉSENT
+P1, étape : banc planspiel-1215-sicherheit (navigateur) à relancer seul (coupé à 600 s, sans verdict) en UTC et Berlin ;
+puis captures Playwright (1440×900 et 390, clé AN/AUS) ; puis « P LOT 1 PRÊT ». Aucun fichier non commité après le WIP.
+Note : 140 assets = plafond atteint (le pupitre a son morceau) — à signaler à la coordination.
 
-## Suite
-Bancs verts → fiche docs/schalter/planspiel-pupitre-1217.md + index des fiches → commit LOT 1 → captures → « P LOT 1 PRÊT ».
+## FUTUR
+1. P1 fin : sicherheit 8/8 UTC+Berlin, captures, message. « Purge des Modelle v1 de planspiel.gen.js » : demandée par la
+   coordination, périmètre à préciser (planspiel.gen.js est GÉNÉRÉ depuis la maquette V23 : purge par son générateur, pas à la main).
+2. P2 : par Ablauf, boutons 0..plafond (≤ 4 ; Stufe 5 non construite ; au-dessus : Schloss), Grund obligatoire, porte
+   zwilling_ablauf_stufe_setzen (module de ports voisin de KettenRegler, hors planspiel1215) ; par domaine et « Alles auf
+   Maximum » = maximumPlan() (paie exclue, « Lohn: manuell ») appliqué Ablauf par Ablauf, arrêt au premier refus serveur,
+   relecture ensuite ; boutons seulement si darf (serveur) et profil chefin ; Selbstständigkeit du Bereich par le geste selbst.
+3. P3 : moteur — Netz-Motor (geste netz : simulation puis anwenden), Fristen (geste fristen), Soll/Ziele (geste soll),
+   Daueraufträge et Kanäle des signaux : portes existantes à identifier (smart_dauerauftrag_setzen, netz_motor_einstellungen).
