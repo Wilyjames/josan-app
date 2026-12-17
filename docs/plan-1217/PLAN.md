@@ -114,3 +114,7 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 | C1 | 546fbaa6cd | 4 migrations 20261214120800–121100 remises dans le dépôt (déjà en prod) |
 | C2 | ef08af7b43 | TEL-PREMIUM T1/T2 rejoués |
 | B6 (V2) | 15c149b2ec | lecteurs passés par vernetzung, migration 20261217120100 écrite — prochaine pose |
+| A5 | 10b1daca95 (pointe de39631b80) | ville : envois de signaux + file du Kompass (miroir lecture seule), ponts réels ; clé planspiel:spiegel_1217 AUS — prochaine pose. **Colonne A terminée.** |
+| C3 | b329aa4cc5 | FIX-VITESSE rejoué depuis l'historique ; démarrage −8,7 % (clé AN : 139 assets) ; point 8 : 1 779 → 22 ms — prochaine pose |
+| B7–B9 (V3–V5) | 913441c5a1, 879a6f47af, 452d7877d7 | Schutz réglables, chaînes (88), exécuteurs communs niveaux 1–4 — prochaine pose (migrations 120200–120400) |
+| RÉPARTITION | — | A prend C9 (V2 : rejouer T-A/T-B vague 2 + intégrer) ; C garde C2b, C4–C8, C10 |
