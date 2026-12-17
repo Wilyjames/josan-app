@@ -33,7 +33,7 @@ const RB = path.join(process.cwd(), "supabase", "rollback");
 // --- la prod (registre de l'audit + ce qui est arrivé depuis) -------------------------------------------------
 const NIE_IN_PROD = ["20261105030100_audit_e4_verlauf_am_begrenzt.sql", "20261116100000_projektierung_kv_rechte.sql"];
 const SCHON_IN_PROD_1213 = ["20261213030000", "20261213050000", "20261213060000", "20261213080000", "20261213090000", "20261213100000"];
-const alle = migrationsListe();
+const alle = migrationsListe().filter((f) => f < "20261215");   // C12 (17.12) : la répétition est celle de la pose du 13.–14.12 ; les migrations postérieures (20261215121500 exige 20261214120600, que ce monde rejoue APRÈS) n'appartiennent pas à son monde
 /** Les migrations du 13.12 que la prod n'a pas, dans l'ordre du dépôt. */
 // 14.12 (t6, Q7ao) : + les fichiers du 14.12 (20261214110000 dépend de 775000) — le monde A les rejouait sans 775000.
 export const NEU = alle.filter((f) => (f.startsWith("20261213") || f.startsWith("20261214")) && !SCHON_IN_PROD_1213.some((v) => f.startsWith(v)));
