@@ -780,3 +780,10 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - `luecken-v8-pglite.test.js` 3 : données = générés ; clé du domaine ; plafond « kreis » au niveau 4 ; garde t12 des 10 clés ; aucun DELETE ; inverse.
   - `ereignis-v7.test.js` 7 (+1 : « kreis » plafonné à 3, et le marquage vérifié pour les 419 suites) ; `ereignis-v7-pglite.test.js` 4 : il compte les seules suites du catalogue.
 - **Vérifications** : `src/lib/vernetzung`, `vertretung-pglite` et les importeurs de Mein Zwilling, 35 fichiers, 285/285 en UTC et en Europe/Berlin ; `db-manifest vergleich` : 0 écart non accepté. Build : 139 assets (`wirkung` : 209,7 kB), `dist/` factice.
+
+## LOT 35 · Synchro avec la pose : aucun import dynamique de la Vernetzung
+
+- Repris de la pose : `f1f95502a6` (cherry-pick ; `lauf.js` importe `wirkung/index.js` statiquement).
+- `ausfuehren.js` : le Melder de V7 (`ablaufEndeMelden`) est importé statiquement. Il n'y a plus aucun import dynamique de la Vernetzung. Clé AUS : rien n'est appelé.
+- Messages de la coordination lus en retard (de 23:56 à 07:05 UTC) : le recadrage (le plafond d'un pas = ce que le code permet) est accepté. V6.reprise passe avant les lots de code V8.
+- **Bancs** : `src/lib/vernetzung`, `vertretung-pglite` et Mein Zwilling, 35 fichiers, 285/285 en UTC et en Europe/Berlin. Build : 138 assets (plus de morceau `wirkung` séparé), `dist/` factice.
