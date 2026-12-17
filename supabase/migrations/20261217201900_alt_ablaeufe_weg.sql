@@ -1,0 +1,95 @@
+-- =============================================================================
+-- 20261217201900 · C8 K8 (REPRISE, 17.12.2026) — GÉNÉRÉ par node scripts/alt-weg-1217/alt-weg.mjs (ne pas modifier à la main).
+-- Chefin (relayée par la coordination) : « les anciens Abläufe périmés, qui n'étaient pas fonctionnels, doivent être complètement
+-- effacés ». Les 53 « Modelle » v1 (katalogModelle*.gen.json) ne sont plus au catalogue jumeau_katalog_1216 ; leurs traces
+-- du moteur v1 restent dans netz_motor_aktionen, netz_motor_vorgaenge, tagesbericht_netz_vorschlaege.
+-- CLÉ hotfix:alt_weg_1217 (read_from, AUS par défaut). Ordre : allumer la clé, PUIS jouer cette migration ; clé AUS au moment
+-- où elle tourne → elle pose seulement la sauvegarde et la porte (qui ne filtre rien tant que la clé est AUS), n'efface rien.
+--  ① public.alt_ablaeufe_weg_sicherung(tabelle, id, zeile jsonb, gesichert_am) — la SAUVEGARDE ligne à ligne (to_jsonb) ;
+--  ② clé AN : pour chacune des 3 tables, les lignes dont ablauf_id est un de ces 52 ids ET absent du catalogue sont
+--     copiées dans ① puis effacées (rejouable : une ligne déjà sauvée n'est pas recopiée) ;
+--  ③ la porte alt_ablauf_weg_tor() (BEFORE INSERT sur les 3 tables) : clé AN, une ligne neuve sur un de ces ids, absent du
+--     catalogue, n'est pas écrite (le moteur v1 ne les recrée pas).
+-- Paie : monatsabschluss_lohn n'est PAS dans la liste (masqué côté client seulement ; rien d'effacé, aucun calcul touché).
+-- Monde partiel (pas de catalogue) : rien n'est effacé, la porte laisse tout passer.
+-- Inverse : supabase/rollback/20261217201900_alt_ablaeufe_weg_inverse.sql (remet chaque ligne sauvée, retire la porte).
+-- =============================================================================
+
+create table if not exists public.alt_ablaeufe_weg_sicherung (
+  tabelle      text not null check (tabelle in ('netz_motor_aktionen', 'netz_motor_vorgaenge', 'tagesbericht_netz_vorschlaege')),
+  id           uuid not null,
+  zeile        jsonb not null,
+  gesichert_am timestamptz not null default now(),
+  primary key (tabelle, id)
+);
+alter table public.alt_ablaeufe_weg_sicherung enable row level security;
+revoke all on public.alt_ablaeufe_weg_sicherung from public, anon, authenticated;
+
+create or replace function public.alt_ablauf_weg_an()
+returns boolean language sql stable security definer set search_path to 'public', 'pg_temp' as $$
+  select coalesce((select value ->> 'hotfix:alt_weg_1217' from public.app_config where key = 'read_from'), '') = 'an';
+$$;
+
+-- vrai : un ancien Modell v1 (liste générée), absent du catalogue posé ; faux sans catalogue (monde partiel)
+create or replace function public.alt_ablauf_weg(p_ablauf text)
+returns boolean language sql stable security definer set search_path to 'public', 'pg_temp' as $$
+  select to_regclass('public.jumeau_katalog_1216') is not null
+     and p_ablauf = any (array['abwesenheit_ersatz', 'altfall_klaerung', 'arbeitsunfall', 'audit_probe', 'auslagen', 'ausschreibung_angebot', 'austritt', 'baustellenende', 'eingangsrechnung', 'einsatz_zur_rechnung', 'fahrgemeinschaft_ausfall', 'fahrzeug', 'fahrzeug_nehmen', 'fahrzeug_rueckgabe', 'fahrzeug_schaden', 'fuehrerschein_kontrolle', 'jahresabschluss', 'ln_anforderung', 'material_qr', 'material_verlust', 'materialbestellung', 'mietmaterial', 'mitarbeitergespraech', 'nachtrag', 'nachweis_ablauf', 'neue_baustelle', 'neueinstellung', 'nichtkonformitaet', 'problem_baustelle', 'projekt_controlling', 'projekt_wochenstatus', 'prozess_verbesserung', 'qm_jahresbewertung', 'qualitaet_baustelle', 'rechnung_verfolgung', 'schicht_tausch', 'sicherungsplan', 'steuer_finanzamt', 'storno_ausgangsrechnung', 'strafzettel', 'tank_beleg_fehlt', 'tank_kontrolle', 'tankbeleg', 'unterkunft', 'unterkunft_auszug', 'unterkunft_einzug', 'unterkunft_problem', 'unterweisung_schulung', 'urlaub_antrag', 'ust_bwa', 'vorschuss', 'wochenplan_bestaetigung']::text[])
+     and not exists (select 1 from public.jumeau_katalog_1216 k where k.ablauf_id = p_ablauf);
+$$;
+revoke all on function public.alt_ablauf_weg_an(), public.alt_ablauf_weg(text) from public, anon, authenticated;
+
+create or replace function public.alt_ablauf_weg_tor()
+returns trigger language plpgsql security definer set search_path to 'public', 'pg_temp' as $$
+begin
+  if public.alt_ablauf_weg_an() and public.alt_ablauf_weg(new.ablauf_id) then return null; end if;
+  return new;
+end;
+$$;
+do $altwegtor$
+begin
+  if to_regclass('public.netz_motor_aktionen') is not null then
+    drop trigger if exists trg_alt_ablauf_weg on public.netz_motor_aktionen;
+    create trigger trg_alt_ablauf_weg before insert on public.netz_motor_aktionen for each row execute function public.alt_ablauf_weg_tor();
+  end if;
+  if to_regclass('public.netz_motor_vorgaenge') is not null then
+    drop trigger if exists trg_alt_ablauf_weg on public.netz_motor_vorgaenge;
+    create trigger trg_alt_ablauf_weg before insert on public.netz_motor_vorgaenge for each row execute function public.alt_ablauf_weg_tor();
+  end if;
+  if to_regclass('public.tagesbericht_netz_vorschlaege') is not null then
+    drop trigger if exists trg_alt_ablauf_weg on public.tagesbericht_netz_vorschlaege;
+    create trigger trg_alt_ablauf_weg before insert on public.tagesbericht_netz_vorschlaege for each row execute function public.alt_ablauf_weg_tor();
+  end if;
+end
+$altwegtor$;
+
+do $altweg$
+declare n int;
+begin
+  if not public.alt_ablauf_weg_an() then raise notice 'alt_ablaeufe_weg : clé hotfix:alt_weg_1217 AUS, rien effacé'; return; end if;
+  if to_regclass('public.netz_motor_aktionen') is not null then
+    insert into public.alt_ablaeufe_weg_sicherung (tabelle, id, zeile)
+      select 'netz_motor_aktionen', x.id, to_jsonb(x) from public.netz_motor_aktionen x where public.alt_ablauf_weg(x.ablauf_id)
+      on conflict (tabelle, id) do nothing;
+    delete from public.netz_motor_aktionen x where public.alt_ablauf_weg(x.ablauf_id)
+      and exists (select 1 from public.alt_ablaeufe_weg_sicherung s where s.tabelle = 'netz_motor_aktionen' and s.id = x.id);
+    get diagnostics n = row_count; raise notice 'alt_ablaeufe_weg : % → % effacée(s)', 'netz_motor_aktionen', n;
+  end if;
+  if to_regclass('public.netz_motor_vorgaenge') is not null then
+    insert into public.alt_ablaeufe_weg_sicherung (tabelle, id, zeile)
+      select 'netz_motor_vorgaenge', x.id, to_jsonb(x) from public.netz_motor_vorgaenge x where public.alt_ablauf_weg(x.ablauf_id)
+      on conflict (tabelle, id) do nothing;
+    delete from public.netz_motor_vorgaenge x where public.alt_ablauf_weg(x.ablauf_id)
+      and exists (select 1 from public.alt_ablaeufe_weg_sicherung s where s.tabelle = 'netz_motor_vorgaenge' and s.id = x.id);
+    get diagnostics n = row_count; raise notice 'alt_ablaeufe_weg : % → % effacée(s)', 'netz_motor_vorgaenge', n;
+  end if;
+  if to_regclass('public.tagesbericht_netz_vorschlaege') is not null then
+    insert into public.alt_ablaeufe_weg_sicherung (tabelle, id, zeile)
+      select 'tagesbericht_netz_vorschlaege', x.id, to_jsonb(x) from public.tagesbericht_netz_vorschlaege x where public.alt_ablauf_weg(x.ablauf_id)
+      on conflict (tabelle, id) do nothing;
+    delete from public.tagesbericht_netz_vorschlaege x where public.alt_ablauf_weg(x.ablauf_id)
+      and exists (select 1 from public.alt_ablaeufe_weg_sicherung s where s.tabelle = 'tagesbericht_netz_vorschlaege' and s.id = x.id);
+    get diagnostics n = row_count; raise notice 'alt_ablaeufe_weg : % → % effacée(s)', 'tagesbericht_netz_vorschlaege', n;
+  end if;
+end
+$altweg$;

@@ -24,6 +24,7 @@ import { lnOffenbachSchalter, lnOffenbachDraht } from "../../lib/zwilling/drahtL
 import { regelVon } from "../../lib/entscheidungen.js";
 import { AUFGABEN_KETTE_TEXT } from "../ketten/aufgabenKetteText.js";   // M40-P8 (06.12) netz-libelles-alt ③ : le titre d'une chaîne (déjà importé par zwillingKetteFusion.js)   // M40-P8 (06.12) netz-libelles-alt ② : le texte d'une règle (le titre de la décision que l'app montre déjà) ; déjà importé par vorrat.js, aucun cycle
 import { zwillingSchrittEndeAn, mitSchrittEnde } from "./zwillingSchrittEnde.js"; import { jumeauAn, jumeauVerlauf } from "../../lib/zwilling/katalogTor.js";   // ADAPT-JUMEAU-2 lot 5   // M10 (04.12) lot T1 (hier : sans)
+import { ohneAlteAblaeufe } from "../../lib/altWeg1217.js";   // C8 K8
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
 export const NETZ_GELESEN_NICHT = "Vorschläge des Netzes konnten nicht geladen werden.";
@@ -57,7 +58,7 @@ export const NETZ_ECHT_TEXT_BUERO = "Das Netz läuft im Echtbetrieb: Als „frei
 
 export const netzRepository = Object.freeze({
   /** Les propositions ouvertes (Leitung et Büro). → [Vorschlag] | { fehler, code } */
-  lesen() { return aufruf(NETZ_GELESEN_NICHT, (s) => s.rpc("tagesbericht_netz_vorschlaege_lesen", {})); },
+  lesen() { return aufruf(NETZ_GELESEN_NICHT, (s) => s.rpc("tagesbericht_netz_vorschlaege_lesen", {})).then((d) => ohneAlteAblaeufe(d)); },   // C8 K8 (hotfix:alt_weg_1217) : les anciens Modelle v1 ne sont plus proposés ; AUS : la même liste
   /** La décision de la GF (Leitung seule ; « angenommen » ne démarre rien par lui-même). → { id, stand } */
   entscheiden({ id, stand } = {}) {
     return aufruf(ENTSCHIEDEN_NICHT, (s) => s.rpc("tagesbericht_netz_vorschlag_entscheiden", { p_id: id || null, p_stand: stand || null }));
