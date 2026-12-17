@@ -536,3 +536,23 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - suites déjà automatiques : abwesenheitAbgleichen, bloeckeVerschieben, namenUmhaengen, Fahrer-Kaskaden, Plan-Folgen ;
   - écran du plan (App.jsx) ; gestes du Mitarbeiter (beantworten, Woche bestätigen, Sakra-Meldung).
 - **Bancs** : `wirkung-plan-1.test.js` couvre V6.plan.1–4 : 201 gestes, 100 Abläufe, couverture exacte. `src/lib/vernetzung` : 182/182 en UTC ; en Europe/Berlin, deux rouges sous charge (le quart de la suite complète tournait en même temps). Les deux bancs qui font le premier import du morceau `wirkung` (`wirkung-plan-1` ①, `wirkung-verw-3c` ②) dépassaient les 20 s du `testTimeout`. Ils ont reçu 60 s, la raison est écrite dans le banc, et la relance en Berlin donne 182/182. Build : 139 (`wirkung` : 77,9 kB), `dist/` factice.
+
+## LOT 24 · V6.plan.5 + 6 — domaine plan complet : Anforderungen, Einsatzsteuerung, Koordination, Anträge (31 Abläufe)
+
+- **Fichier** : `src/lib/vernetzung/wirkung/plan.js` (même clé, même morceau). 70 pas, 70 gestes ; les Abläufe D4 (anforderungen, antraege) gardent leur préfixe (`pl.anforderungen…`, `pl.antraege…`).
+- **Un déclencheur : le rappel d'une Anforderung en retard** (`D4.anforderungen.anforderungStellen`, pas `anforderungErinnern`).
+  - Faits : `anforderungenRepository.lesen()` ; une Anforderung dont `anforderungZeile` dit « ueberfaellig » (ni erledigt, ni zurückgezogen). Lecture illisible : rien.
+  - Clé : `pl.anforderungErinnern:<id>:<jour de Berlin>`, donc une proposition par jour au plus. Brouillon : l'id et le nombre de réponses ouvertes, jamais un nom ni le texte.
+  - Plafond **3** (Ja obligatoire), comme la dissection, qui ne règle ce pas qu'aux niveaux 2 et 3. Le serveur relance déjà seul deux fois (`team_anforderung_auto_erinnern` : 2 h avant la Frist, puis une fois après) ; au-delà, un humain dit Ja. Exécution : `anforderungenRepository.erinnern([id])`, avec le garde serveur de 10 minutes entre deux rappels.
+- **Tout le reste à 1, raison dite** :
+  - Koordination (Aufgaben, Berichte, Ziele, Organisation) : un humain ; Entscheidungen et Leitlinien de la GF : à la main ;
+  - Einsatzsteuerung : écran du Kasten, Planungsregeln, Steuerfall, Import, envoi du plan ; la Entfernungsmatrix passe par un service de cartes, avec un contingent, et un humain la lance ;
+  - Anträge : gestes du Mitarbeiter (Tausch beantragen, Zusage, Check-in, Status) ; Check-in korrigieren touche les heures ;
+  - **Tausch entscheiden ou umsetzen** : la propriétaire n'a pas libéré le Tausch automatique (`TAUSCH_AUTO_FREIGEGEBEN = false`, tauschAuto.js, décision DOK 14.12). Rien ne le contourne. La ligne D5 `R.autopilot.plan_tausch_4`, qui proposait d'en faire un Regler, est laissée à sa décision ;
+  - suites automatiques : Anträge entfallen, Eskalation, glockes retirées, Entfernungen veraltet.
+- **Bilan V6.plan** : 131 Abläufe, 271 gestes, 1 déclencheur, sous `vernetzung:wirkung_plan_1217` (AUS).
+- **Bancs** :
+  - `wirkung-plan-1.test.js` : couverture exacte de V6.plan.1–6, et le seul geste au-dessus de 1 est le rappel ;
+  - `wirkung-plan-5.test.js` : 2 cas : le déclencheur, avec minuit à Berlin, et les niveaux (clé AUS, plafond 3, Ja, erinnern) ;
+  - `src/lib/vernetzung`, `src/lib/autopilot` et `src/modules/anforderungen` : 312/312 en UTC et en Europe/Berlin ;
+  - build : 139 (`wirkung` : 87,9 kB), `dist/` factice.

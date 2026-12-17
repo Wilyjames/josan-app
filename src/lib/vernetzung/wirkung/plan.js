@@ -16,8 +16,15 @@
 //    - automatismes déjà en place (Wächter des AU, suites d'une décision, Plan-Folgen) : le Zwilling n'y ajoute rien.
 //  Les dissections D1 n'ont pas de champs d'autonomie (« aucun niveau lu ») : aucune règle sûre ne s'en déduit. Les
 //  sous-lots V6.plan.2–6 couvrent le reste du domaine.
+//  V6.plan.5–6 (5/6, 6/6) : Anforderungen, Einsatzsteuerung, Koordination, Anträge (31 Abläufe, 70 gestes) ; UN déclencheur :
+//  le rappel d'une Anforderung en retard (≤ 3, une proposition par jour de Berlin). Le Tausch reste humain : la propriétaire
+//  n'a pas libéré le Tausch automatique (TAUSCH_AUTO_FREIGEGEBEN = false, tauschAuto.js) — rien ne le contourne ici.
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
+import { ausloeserRegistrieren } from "../lauf.js";
+import { anforderungenRepository } from "../../../modules/anforderungen/anforderungen.js";
+import { anforderungZeile } from "../../../modules/anforderungen/dispoAnsicht.js";
+import { berlinTag } from "../../dates.js";
 
 export const D = "plan";
 const FENSTER = "Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie";
@@ -239,14 +246,108 @@ const ZEILEN = [
   ["durchfuehrung.praesenzKontrolle", "durchfuehrung.kontrolleAbschliessen", "Präsenz-Kontrolle abschließen", "Die Anwesenheit stellt nur ein Mensch vor Ort fest"],
   ["durchfuehrung.praesenzKontrolle", "durchfuehrung.kontrolleWiederOeffnen", "Präsenz-Kontrolle wieder öffnen", "Die Anwesenheit stellt nur ein Mensch vor Ort fest"],
   ["durchfuehrung.sakraMeldung", "durchfuehrung.sakraMelden", "Team vom Handy melden", MA],
+  // V6.plan.5 — Anforderungen, Einsatzsteuerung, Koordination ; V6.plan.6 — Anträge (Schichttausch, Check-in) (31 Abläufe, 70 pas)
+  ["D4.anforderungen.anforderungStellen", "anforderungen.anforderungStellen", "Anforderung an Mitarbeiter stellen", "Was angefordert wird, entscheidet nur ein Mensch"],
+  ["D4.anforderungen.anforderungStellen", "anforderungen.anforderungErinnern", "Überfällige Anforderung erinnern", "Eine weitere Erinnerung schickt der Zwilling nur nach Ja"],
+  ["D4.anforderungen.anforderungStellen", "anforderungen.anforderungZurueckziehen", "Anforderung zurückziehen", "Braucht einen Grund von einem Menschen"],
+  ["D4.anforderungen.fuerDichBeantworten", "anforderungen.anforderungBeantworten", "Anforderung beantworten", MA],
+  ["D4.antraege.tauschBeantragen", "antraege.antragStellen", "Schichttausch beantragen", MA],
+  ["D4.antraege.tauschBeantragen", "antraege.tauschZurueckziehen", "Schichttausch zurückziehen", MA],
+  ["D4.antraege.tauschKollegeZusage", "antraege.tauschKollegeAntwort", "Zusage zum Schichttausch geben", MA],
+  ["D4.antraege.tauschEntscheiden", "antraege.tauschEntscheiden", "Schichttausch entscheiden", "Den Tausch entscheidet ein Mensch (automatischer Tausch von der Eigentümerin nicht freigegeben)"],
+  ["D4.antraege.tauschEntscheiden", "antraege.tauschUmsetzen", "Schichttausch im Plan eintragen", "Den Tausch entscheidet ein Mensch (automatischer Tausch von der Eigentümerin nicht freigegeben)"],
+  ["D4.antraege.antragKorrigieren", "antraege.genehmigungZuruecknehmen", "Genehmigung zurücknehmen", ENTSCHEID],
+  ["D4.antraege.entfallenKaskade", "antraege.antraegeEntfallen", "Anträge entfallen lassen", SELBST],
+  ["D4.antraege.checkin", "antraege.checkinBuchen", "Check-in buchen", MA],
+  ["D4.antraege.checkin", "antraege.statusMelden", "Status am Schichttag melden", MA],
+  ["D4.antraege.checkinKorrigieren", "antraege.checkinKorrigieren", "Check-in korrigieren", LOHN],
+  ["einsatzsteuerung.entfernungsMatrix", "einsatzsteuerung.adressenErfassen", "Adressen erfassen", "Eine Adresse kennt nur ein Mensch"],
+  ["einsatzsteuerung.entfernungsMatrix", "einsatzsteuerung.distanzenVeralten", "Entfernungen als veraltet markieren", SELBST],
+  ["einsatzsteuerung.entfernungsMatrix", "einsatzsteuerung.matrixFuellen", "Entfernungsmatrix füllen", "Die Berechnung startet ein Mensch (Kartendienst, Kontingent)"],
+  ["einsatzsteuerung.entfernungsMatrix", "einsatzsteuerung.distanzKorrigieren", "Entfernung korrigieren", "Eine Entfernung korrigiert nur ein Mensch"],
+  ["einsatzsteuerung.mitarbeiterUmbenannt", "einsatzsteuerung.waOhneUmbenennen", "Sendeliste bei Umbenennung nachziehen", SELBST],
+  ["einsatzsteuerung.planPerWhatsapp", "einsatzsteuerung.planPerWhatsappGesendetMarkieren", "Plan als per WhatsApp gesendet markieren", "Den Plan schickt nur ein Mensch an alle"],
+  ["einsatzsteuerung.planungsregelnEinstellen", "einsatzsteuerung.strategieWaehlen", "Planungsstrategie wählen", "Planungsregeln setzt nur ein Mensch"],
+  ["einsatzsteuerung.planungsregelnEinstellen", "einsatzsteuerung.baremSpeichern", "Gewichtung speichern", "Planungsregeln setzt nur ein Mensch"],
+  ["einsatzsteuerung.planungsregelnEinstellen", "einsatzsteuerung.relaisSchicken", "Planung weiterleiten", ASSISTENT],
+  ["einsatzsteuerung.schichtDetailPflegen", "einsatzsteuerung.kastenEigentumSetzen", "Eigentum des Kastens setzen", FENSTER],
+  ["einsatzsteuerung.schichtDetailPflegen", "einsatzsteuerung.kastenKundeSetzen", "Kunden des Kastens setzen", FENSTER],
+  ["einsatzsteuerung.schichtDetailPflegen", "einsatzsteuerung.schichtKontaktPflegen", "Kontakt der Schicht pflegen", FENSTER],
+  ["einsatzsteuerung.schichtDetailPflegen", "einsatzsteuerung.materialStatusSetzen", "Material-Status setzen", FENSTER],
+  ["einsatzsteuerung.schichtDetailPflegen", "einsatzsteuerung.planAnAlleSenden", "Plan an alle senden", "Den Plan schickt nur ein Mensch an alle"],
+  ["einsatzsteuerung.steuerfall", "einsatzsteuerung.fallBeantworten", "Steuerfall beantworten", ENTSCHEID],
+  ["einsatzsteuerung.steuerfall", "einsatzsteuerung.fallAntwortZuruecknehmen", "Antwort auf den Steuerfall zurücknehmen", ENTSCHEID],
+  ["einsatzsteuerung.wochePlanenUndSenden", "einsatzsteuerung.importBestaetigen", "Import bestätigen", IMPORT],
+  ["einsatzsteuerung.wochePlanenUndSenden", "einsatzsteuerung.kastenAusSatzAnlegen", "Kasten aus einem Satz anlegen", FENSTER],
+  ["einsatzsteuerung.wochePlanenUndSenden", "einsatzsteuerung.zelleNameWaehlen", "Namen in der Zelle wählen", FENSTER],
+  ["einsatzsteuerung.wochePlanenUndSenden", "einsatzsteuerung.planAnAlleSenden", "Plan an alle senden", "Den Plan schickt nur ein Mensch an alle"],
+  ["koordination.aufgabeEskalation", "koordination.aufgabeEskalationMelden", "Überfällige Aufgabe eskalieren", SELBST],
+  ["koordination.aufgabePflegen", "koordination.aufgabeUnteraufgabeSetzen", "Unteraufgabe setzen", "Aufgaben führt nur ein Mensch"],
+  ["koordination.aufgabePflegen", "koordination.aufgabeAnhangHinzufuegen", "Anhang hinzufügen", "Aufgaben führt nur ein Mensch"],
+  ["koordination.aufgabePflegen", "koordination.aufgabeStatusSetzen", "Status einer Aufgabe setzen", "Aufgaben führt nur ein Mensch"],
+  ["koordination.aufgabePflegen", "koordination.aufgabeLoeschen", "Aufgabe löschen", "Aufgaben führt nur ein Mensch"],
+  ["koordination.aufgabePflegen", "koordination.aufgabeUrteilGlockeZurueckziehen", "Glocke des Urteils zurückziehen", SELBST],
+  ["koordination.aufgabePflegen", "koordination.aufgabeErinnerungZurueckziehen", "Erinnerung zurückziehen", SELBST],
+  ["koordination.aufgabeZuweisenUndPruefen", "koordination.aufgabeZuweisen", "Aufgabe zuweisen", "Aufgaben führt nur ein Mensch"],
+  ["koordination.aufgabeZuweisenUndPruefen", "koordination.aufgabeKommentieren", "Aufgabe kommentieren", "Aufgaben führt nur ein Mensch"],
+  ["koordination.aufgabeZuweisenUndPruefen", "koordination.aufgabePruefen", "Aufgabe abnehmen", "Aufgaben führt nur ein Mensch"],
+  ["koordination.aufgabeZuweisenUndPruefen", "koordination.aufgabePruefungAufheben", "Abnahme aufheben", "Aufgaben führt nur ein Mensch"],
+  ["koordination.befundWiederkehr", "koordination.faktenGesehen", "Wiederkehrende Fakten als gesehen markieren", "Entscheidung der Geschäftsführung: nur von Hand"],
+  ["koordination.berichtGfVerwalten", "koordination.berichtLoeschen", "Bericht löschen", "Entscheidung der Geschäftsführung: nur von Hand"],
+  ["koordination.berichtGfVerwalten", "koordination.berichtLoeschenUnbekanntProtokollieren", "Löschung eines unbekannten Berichts protokollieren", SELBST],
+  ["koordination.berichtHochmelden", "koordination.berichtSpeichern", "Bericht hochmelden", "Den Bericht schreibt die Abteilung"],
+  ["koordination.berichtLesenUndBearbeiten", "koordination.berichtAlsGelesen", "Bericht als gelesen markieren", "Berichte liest und ordnet nur ein Mensch"],
+  ["koordination.berichtLesenUndBearbeiten", "koordination.berichtStatusSetzen", "Status eines Berichts setzen", "Berichte liest und ordnet nur ein Mensch"],
+  ["koordination.berichtLesenUndBearbeiten", "koordination.berichtArchivieren", "Bericht archivieren", "Berichte liest und ordnet nur ein Mensch"],
+  ["koordination.berichtLesenUndBearbeiten", "koordination.berichtWiederherstellen", "Bericht wiederherstellen", "Berichte liest und ordnet nur ein Mensch"],
+  ["koordination.entscheidungKorrigieren", "koordination.entscheidungVertagen", "Entscheidung vertagen", "Entscheidung der Geschäftsführung: nur von Hand"],
+  ["koordination.entscheidungKorrigieren", "koordination.entscheidungAufschubZuruecknehmen", "Aufschub zurücknehmen", "Entscheidung der Geschäftsführung: nur von Hand"],
+  ["koordination.entscheidungKorrigieren", "koordination.entscheidungZuruecknehmen", "Entscheidung zurücknehmen", "Entscheidung der Geschäftsführung: nur von Hand"],
+  ["koordination.entscheidungsfeld", "koordination.entscheidungUebernehmen", "Entscheidung übernehmen", "Entscheidung der Geschäftsführung: nur von Hand"],
+  ["koordination.gfSteuerung", "koordination.gfLeitlinienSpeichern", "Leitlinien und Schwellen speichern", "Entscheidung der Geschäftsführung: nur von Hand"],
+  ["koordination.leserBreiteMerken", "koordination.leserBreiteMerken", "Breite des Lesers merken", FENSTER],
+  ["koordination.organisationAkzeptieren", "koordination.organisationAkzeptieren", "Organisation akzeptieren", "Die Organisation stimmt nur ein Mensch ab"],
+  ["koordination.organisationAkzeptieren", "koordination.organisationZuruecknehmen", "Organisation zurücknehmen", "Die Organisation stimmt nur ein Mensch ab"],
+  ["koordination.organisationVorschlagen", "koordination.organisationVorschlagen", "Organisation vorschlagen", "Die Organisation stimmt nur ein Mensch ab"],
+  ["koordination.zielRueckmelden", "koordination.zielRueckmelden", "Ziel als erledigt melden", "Die Abteilung meldet ihr Ziel selbst"],
+  ["koordination.zielSetzenUndPruefen", "koordination.zielAnlegen", "Ziel anlegen", "Ziele setzt und prüft nur ein Mensch"],
+  ["koordination.zielSetzenUndPruefen", "koordination.zielPruefen", "Ziel prüfen", "Ziele setzt und prüft nur ein Mensch"],
+  ["koordination.zielSetzenUndPruefen", "koordination.zielLoeschen", "Ziel löschen", "Ziele setzt und prüft nur ein Mensch"],
+  ["koordination.zielSetzenUndPruefen", "koordination.zielUrteilAnAdresseMelden", "Urteil zum Ziel melden", SELBST],
+  ["koordination.zielSetzenUndPruefen", "koordination.zielLoeschenUnbekanntProtokollieren", "Löschung eines unbekannten Ziels protokollieren", SELBST],
+  ["koordination.zielSetzenUndPruefen", "koordination.zielUrteilGlockeZurueckziehen", "Glocke des Urteils zurückziehen", SELBST],
+  ["koordination.zielSetzenUndPruefen", "koordination.zielAdressGlockenZurueckziehen", "Glocken der Adresse zurückziehen", SELBST],
 ];
 
-export const PLAN_GESTEN = Object.freeze(ZEILEN.map(([ablauf, schritt, text, grund]) => Object.freeze({
-  id: `pl.${ablauf}.${schritt.slice(schritt.indexOf(".") + 1)}`, ablauf: `D1.${ablauf}`, schritt, text,
-  entwurf: () => ({}), deckel: 1, deckelGrund: grund })));
-export const PLAN_AUSLOESER = Object.freeze([]);
+const txt = (v) => (v == null ? "" : String(v).trim());
+const ERINNERN = "pl.anforderungen.anforderungStellen.anforderungErinnern";
+/** Les gestes qui font plus que signaler (V6.plan.5) : le rappel d'une Anforderung en retard, après le Ja (≤ 3, comme la
+ *  dissection : pas 2 réglé aux niveaux 2 et 3 seulement). Le serveur relance déjà seul deux fois (2 h avant la Frist, puis
+ *  une fois après : team_anforderung_auto_erinnern) ; au-delà, c'est un humain qui dit Ja, une fois par jour au plus. */
+const SONDER = {
+  [ERINNERN]: { entwurf: (c) => ({ anforderung: c.anforderung, offen: c.offen }), deckel: 3,
+    deckelGrund: "Eine weitere Erinnerung schickt der Zwilling nur nach Ja",
+    ausfuehren: async (e) => { const n = await anforderungenRepository.erinnern([e.anforderung]); return { erinnert: Number(n) || 0 }; } },
+};
+export const PLAN_GESTEN = Object.freeze(ZEILEN.map(([ablauf, schritt, text, grund]) => {
+  const voll = /^D\d\./.test(ablauf) ? ablauf : `D1.${ablauf}`;
+  const id = `pl.${voll.slice(3)}.${schritt.slice(schritt.indexOf(".") + 1)}`;
+  return Object.freeze({ id, ablauf: voll, schritt, text, entwurf: () => ({}), deckel: 1, deckelGrund: grund, ...(SONDER[id] || {}) });
+}));
+export const PLAN_AUSLOESER = Object.freeze([
+  { id: ERINNERN, geste: ERINNERN, async finden(cache, jetzt = new Date()) {
+    if (!cache.has("plan:anforderungen")) cache.set("plan:anforderungen", anforderungenRepository.lesen().catch(() => null));
+    const l = await cache.get("plan:anforderungen");
+    if (!Array.isArray(l)) return [];
+    const tag = berlinTag(jetzt);
+    return l.filter((a) => a && txt(a.id)).map((a) => ({ a, z: anforderungZeile(a) })).filter(({ z }) => z.status === "ueberfaellig")
+      .map(({ a }) => ({ schluessel: `pl.anforderungErinnern:${txt(a.id)}:${tag}`,
+        ctx: { anforderung: txt(a.id), offen: String(Math.max(0, (Number(a.gesamt) || 0) - (Number(a.erledigt) || 0))) } }));
+  } },
+]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
   for (const g of PLAN_GESTEN) gesteRegistrieren(g);
+  for (const a of PLAN_AUSLOESER) { const g = PLAN_GESTEN.find((x) => x.id === a.geste); ausloeserRegistrieren({ ...a, domaene: D, ablauf: g.ablauf, schritt: g.schritt }); }
 }

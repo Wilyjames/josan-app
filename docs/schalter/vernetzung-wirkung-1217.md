@@ -32,6 +32,7 @@
 - **V6.plan.2** (`plan.js`) : 25 Abläufe D1 de plus (Kasten, Kontingent, Kostenmodell, Kraftstoff, LN, Portail du Mitarbeiter), 59 gestes tous à 1, sans déclencheur : écran du plan (App.jsx), gestes du Mitarbeiter lui-même, LN, argent.
 - **V6.plan.3** (`plan.js`) : 25 Abläufe D1 de plus (Material, Rechnungen, Zugang, Versand, Schichten, Schreibrechte, Abrechnung), 51 gestes tous à 1, sans déclencheur.
 - **V6.plan.4** (`plan.js`) : 25 Abläufe D1 de plus (Wochenplan, Zugänge, Befehle, Bestätigung, Durchführung), 50 gestes tous à 1, sans déclencheur. La relance des Unbestätigte passe par WhatsApp et la vue : le Zwilling ne la déclenche pas.
+- **V6.plan.5–6** (`plan.js`) : Anforderungen, Einsatzsteuerung, Koordination et Anträge, soit 31 Abläufe et 70 gestes. Un déclencheur : le rappel d'une Anforderung en retard, après le Ja (3 au plus, une fois par jour), en plus des deux relances du serveur. Le Tausch reste humain (TAUSCH_AUTO_FREIGEGEBEN = false). V6.plan est complet : 271 gestes.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;
