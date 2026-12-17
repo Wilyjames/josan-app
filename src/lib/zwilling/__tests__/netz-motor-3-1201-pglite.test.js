@@ -128,7 +128,7 @@ async function gfSetzen(n) {
 }
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql"] });   // C1 (17.12) : 400100 (ADAPT-JUMEAU-2) réécrit EN PLACE (pg_get_functiondef) la borne « nr < 8 » de ausfuehren et ticken : hors de la règle « posé = le fichier », écartée du monde ; assertions inchangées
   await q(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
     as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$`);
   await heute(berlinHeute());
