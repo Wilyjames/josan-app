@@ -30,20 +30,23 @@ const REFUSIERT = new Set();
 export function _freigabeZuruecksetzen() { REFUSIERT.clear(); }
 
 const akteur = () => { try { return LESER() || null; } catch { return null; } };
+// C2b 17.12 : la session Mitarbeiter se lit à son profil (App.jsx pose drole « mitarbeiter »), JAMAIS à maId :
+// sous verlauf:akteur_ma_id, un compte de BUREAU qui a une fiche porte aussi maId (App.jsx, setVerlaufAkteur du bureau).
+export const maSitzung = (a) => !!a && (a.drole === "mitarbeiter" || a.rolle === "mitarbeiter");
 const profileVon = (a) => [a.drole, ...(Array.isArray(a.droles) ? a.droles : [])].filter(Boolean).map(String);
 
 /** Session du bureau (role disposition) ? true / false ; null = inconnu (on appelle). */
 export function bueroSitzung() {
   const a = akteur();
   if (!a) return null;
-  return !a.maId;
+  return !maSitzung(a);
 }
 
 /** Le compte a-t-il un profil du bureau du Zwilling ? true / false ; null = inconnu. */
 export function zwillingBuero() {
   const a = akteur();
   if (!a) return null;
-  if (a.maId) return false;
+  if (maSitzung(a)) return false;
   return profileVon(a).some((p) => BUERO_PROFILE.includes(p));
 }
 
@@ -53,7 +56,7 @@ export function messungDarf(profil, ich = null) {
   if (Array.isArray(ich)) return ich.includes(profil);
   const a = akteur();
   if (!a) return null;
-  if (a.maId) return false;
+  if (maSitzung(a)) return false;
   return profileVon(a).filter((p) => BUERO_PROFILE.includes(p)).includes(profil);
 }
 

@@ -18,7 +18,8 @@ import { zustandLesen } from "../../zwillingZustand/laden.js";
 const CLE = "zwilling:freigabe_vorab_1216";
 const schalter = (an) => { const k = an ? { [CLE]: "an" } : {}; schalterLeserSetzen(() => k); _readFromFuerBank(k); };
 const akteur = (a) => _freigabeLeserSetzen(() => a);
-const MA = { name: "MA (erfunden)", drole: "", droles: [], maId: "ma-1" };
+const MA = { name: "MA (erfunden)", rolle: "mitarbeiter", drole: "mitarbeiter", droles: [], maId: "ma-1" };   // C2b : la forme que pose App.jsx (session MA)
+const CHEFIN_MIT_FICHE = { name: "Leitung (erfunden)", rolle: "chefin", drole: "chefin", droles: [], maId: "ma-9" };   // C2b : compte de bureau qui a une fiche (verlauf:akteur_ma_id)
 const OHNE = { name: "Konto (erfunden)", drole: "kein_profil", droles: [] };
 const LOHN_NEBEN = { name: "Konto (erfunden)", drole: "sakra", droles: ["material"] };
 const refus = () => { const e = new Error("Nur für das Büro"); e.code = "42501"; return e; };
@@ -47,6 +48,9 @@ describe("② clé AN", () => {
     akteur(MA); expect(zwillingBuero()).toBe(false); expect(bueroSitzung()).toBe(false);
     akteur(OHNE); expect(zwillingBuero()).toBe(false); expect(bueroSitzung()).toBe(true);
     akteur(LOHN_NEBEN); expect(zwillingBuero()).toBe(true);
+    akteur(CHEFIN_MIT_FICHE); expect(zwillingBuero()).toBe(true); expect(bueroSitzung()).toBe(true);   // C2b : la fiche ne fait pas d'un compte de bureau un Mitarbeiter
+    expect(messungDarf("chefin", null)).toBe(true);
+    akteur(LOHN_NEBEN);
     expect(messungDarf("material", null)).toBe(true);
     expect(messungDarf("projektmanager", null)).toBe(false);
     expect(messungDarf("material", ["chefin"])).toBe(false);   // la liste du serveur passe avant

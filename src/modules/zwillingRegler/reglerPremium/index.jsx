@@ -29,16 +29,16 @@ export const LadenHeute = () => <p className="zrg-leer" role="status">{tt("Wird 
 export const LadenPremium = () => <Zp data-regler=""><div className="zpl"><PremiumStil /><Skelett zeilen={4} /></div></Zp>;
 export function FehlerHeute({ daten, laden }) {
   return (
-    <div className="zrg-leer"><p className="zrg-meldung" data-ton="fehler" role="alert">{tt(daten.code === "55000" ? refusText(daten) : "Der Regler konnte nicht gelesen werden.")}</p>
+    <div className="zrg-leer"><p className="zrg-meldung" data-ton="fehler" role="alert">{tt((daten.code === "55000" || daten.code === "FREIGABE") ? refusText(daten) : "Der Regler konnte nicht gelesen werden.")}</p>
       <p><button type="button" className="zrg-knopf" onClick={laden}>{tt("Erneut laden")}</button></p></div>
   );
 }
 export function FehlerPremium({ daten, laden }) {
   return (
     <Zp data-regler=""><div className="zpl"><PremiumStil />
-      <Leer ton="fehler" ikon="fehler" role="alert" titel={tt(daten.code === "55000" ? refusText(daten) : "Der Regler konnte nicht gelesen werden.")}
-        text={tt(daten.code === "55000" ? "Sobald die Leitung ihn einschaltet, stehen hier Ziele, Szenarien und Selbstständigkeit." : "Die Verbindung ist gerade gestört. Nichts wurde verändert.")}
-        aktion={daten.code === "55000" ? null : <button type="button" className="zpl-knopf" data-haupt="" onClick={laden}>{tt("Erneut laden")}</button>} />
+      <Leer ton="fehler" ikon="fehler" role="alert" titel={tt((daten.code === "55000" || daten.code === "FREIGABE") ? refusText(daten) : "Der Regler konnte nicht gelesen werden.")}
+        text={tt(daten.code === "55000" ? "Sobald die Leitung ihn einschaltet, stehen hier Ziele, Szenarien und Selbstständigkeit." : daten.code === "FREIGABE" ? "Die Leitung stellt ein, wer den Regler sieht." : "Die Verbindung ist gerade gestört. Nichts wurde verändert.")}
+        aktion={(daten.code === "55000" || daten.code === "FREIGABE") ? null : <button type="button" className="zpl-knopf" data-haupt="" onClick={laden}>{tt("Erneut laden")}</button>} />
     </div></Zp>
   );
 }
