@@ -175,3 +175,10 @@ Ce fichier est mis à jour par la coordination à chaque lot (colonne « Fait »
 - Pose 1217-g ouverte : reprise/pose-1217-g (B lots 36–40 : V6.reprise verw, plan.r1, plan.r2, terrain, res, komm ; aucune migration).
 - Décisions E de B tranchées : demo.reset 1 ; rg.annehmen 3 dès porte serveur ; dc.wiederherstellen 3 ; st.arbzg plafond 4, niveau réglé inchangé.
 - En cours : C25 hotfix CSS « Anträge & Belege » (clé hotfix:antraege_css_1217) ; V2 K4 (Tagesbericht bureau seulement) ; C24 (tous les tests) en pause.
+
+## Pose 1217-g — EN PROD (17.12, 13:15)
+- Front : reprise/pose-1217-g @ 7a02de062f → index-BthBHL3s.js (B lots 36–41, aucune migration). 51 tests UTC + Berlin verts, build 139, 0 hôte.
+- Clés prod + staging AN : vernetzung:wirkung_plan_1217, wirkung_terrain_1217, wirkung_res_1217, wirkung_komm_1217 (verw déjà AN). Smoke 8/8.
+- Staging : clés alignées sur la prod (value || prod) — « Ausgeschaltet » sur staging venait d'une clé Leitstand restée AUS là seulement.
+- Décisions : Lohnbuchhaltung relancée pour son Tagesbericht (V2 K5, 201700) ; B V9a callAdmin en module, V9b brouillon structuré, V9c porte identité — après netz/geld/ln/projekte/notation, avant C5.
+- Prochaine pose h : V2 K4 31347b9f20 (201600) + K5 + C25 (hotfix CSS Anträge) + B suivants.
