@@ -1,7 +1,7 @@
 # État de la fenêtre B (SESSION B, colonne B, lots B5+) — mis à jour toutes les 10 min
 
-**Mise à jour** : 17.12.2026, 12:15 UTC.
-**Branche** : `reprise/ablaeufe-katalog-1217`. Dernier lot poussé : `de07d39b0b` (LOT 49, V9b res). ls-remote = local : OUI.
+**Mise à jour** : 17.12.2026, 12:21 UTC.
+**Branches** : `reprise/ablaeufe-katalog-1217` (lots 36 à 50 ; dernier 092f333f3d = état ; LOT 50 = ef72c8b123) et `reprise/b51-auto-max-1217` (LOT 51, partie de origin/reprise/pose-1217-i @ f0f94a710b, qui contient les lots jusqu'au 49 mais PAS le LOT 50). Dernier lot poussé : `ef72c8b123` (LOT 50, V9b komm). ls-remote = local : OUI.
 
 ## Lots faits (V6.reprise : le plafond = ce que le code permet)
 | LOT | sha | domaine | plafonds (1/2/3/4) |
@@ -20,14 +20,16 @@
 | 47 | 71e8a14e54 | V9a admin-accounts | aktiv 4, Rollen 4, einladen 3, löschen 3, Passwort 1 (clé vernetzung:admin_tuer_1217) |
 | 48 | 9a4e6eacde | V9c ich | Kanal senden 4, Hausregel 4, Dossier löschen 3, Kanal zurücknehmen 3, Doku erstellen 3, Aushang 2 (clé vernetzung:ich_1217) |
 | 49 | de07d39b0b | V9b res | 3 à 4, 16 à 3, 4 restent à 2 (clé vernetzung:entwurf_objekt_1217) |
+| 50 | ef72c8b123 | V9b komm | 5 à 4, 2 à 3 (même clé) |
 V6.reprise est TERMINÉE pour les 10 domaines. Vernetzung : 253/253 tests en UTC et en Berlin. Build factice : 139 assets, reel 0.
 Le détail de chaque lot est dans docs/stand-1217/B.md ; les comptes et les bancs dans docs/schalter/vernetzung-wirkung-1217.md.
 
-## Lot en cours : V9b komm, ln et projekte (LOT 50), début ; aucun fichier modifié
-Même mécanisme (objektTuer.js : objektEntwurf et objektAus). Pour chaque pas OBJEKT, lire sa porte et choisir 4 avec un rückweg sûr, sinon 3, sinon 2 avec la raison ZUSTAND.
-- komm, 7 pas : alleProfilRepository.setzen(a), dispoGruppeRepository.profilSetzen(meinIch, a), markiertUmschalten(roh, an), postfachAktionen.schulungZuweisen(maId, neuS, o), erledigteAufraeumen, vorschlagUebernehmen.
-- ln : 14 pas ; projekte : 9 pas.
-Après V9b : C5, sur la branche reprise/c8-c5-machbarkeit-1217.
+## Lot en cours : LOT 51 AUTO-MAX (PRIORITÉ 1), étape « exploration », aucun fichier modifié
+- Branche `reprise/b51-auto-max-1217` créée depuis pose-1217-i ; npm ci fait.
+- Constat : le niveau que lisent automatikStufe et stufeHandeln vient de `vernetzungQuellen()`, c'est-à-dire des niveaux propres des Abläufe (table `zwilling_ablauf_stufe`, V4, migration 20261217120300, lus par `zwilling_ablauf_stufen_lesen`) et des niveaux de domaine (autopilot). Aucune source par pas n'est lue par l'exécuteur : le plafond du pas (gesteDeckel) rabat déjà à l'exécution.
+- Étape suivante : lire `autonomie_einheitlich` (src/modules/zwillingRegler/leitstand/laden.js, bancs c6-fix-serveur-1217) et le schéma de zwilling_ablauf_stufe ; puis écrire `supabase/migrations/20261217202000_auto_max.sql` (données ; sauvegarde des niveaux d'avant dans une table ; inverse exact) avec un niveau par Ablauf = plafond issu du code (V6.reprise + V9 ; la paie garde son niveau) ; script générateur ; bancs pglite en UTC et en Berlin ; build.
+- Choix à poser : le plafond d'un Ablauf = le maximum des plafonds de ses pas (chaque pas reste rabattu par son propre plafond à l'exécution) ; pour V9, ce que le code de pose-i permet (V9a, V9b res, V9c ; komm V9b absent de pose-i).
+- Après : V9b ln et projekte, puis C5.
 
 ## Ensuite
 - (V9a faite, LOT 47.) V9b : brouillon structuré (objet JSON validé par la porte), sous une clé AUS ; les pas « OBJEKT » (res, komm, ln, projekte) montent à 3 ou 4 selon leur rückweg.
