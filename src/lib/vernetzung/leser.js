@@ -24,9 +24,9 @@ export const EREIGNIS_SCHALTER = "vernetzung:ereignis_1217";   // V7
 /** V8 (une clé par domaine) : les trous comblés par des données (suites ajoutées, fins de chaîne confirmées). */
 export const lueckenSchalter = (domaene) => `vernetzung:luecken_${domaene}_1217`;
 
-let karte = (k) => schalterAn(k);
+let karte = (k) => schalterAn(k); let rpcStandard = null;   // C21 (17.12) : l'appel serveur par défaut, posé par leserRpc.js (couche d'I/O de l'app) ; ce fichier n'importe plus src/supabase.js
 /** Bancs seulement : remplace le lecteur de la carte (null = le vrai). */
-export function vernetzungLeserKarteSetzen(f) { karte = typeof f === "function" ? f : (k) => schalterAn(k); }
+export function vernetzungLeserKarteSetzen(f) { karte = typeof f === "function" ? f : (k) => schalterAn(k); } export function vernetzungRpcSetzen(f) { rpcStandard = typeof f === "function" ? f : null; }   // C21
 function an(k) { try { return karte(k) === true; } catch { return false; } }
 
 /** V5 : vrai si la maîtresse ET la clé des exécuteurs communs sont « an » (src/lib/vernetzung/ausfuehren.js). */
@@ -58,7 +58,7 @@ export function schutzRegler() { return schutzReglerAn() ? schutzWerte : null; }
 /** Lit les plafonds au serveur (lignes « stufe »). Échec → null (constantes d'aujourd'hui). */
 export async function schutzReglerLaden(rpc = null) {
   try {
-    const call = rpc || (async (n, a) => { const { supabase } = await import("../../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; });
+    const call = rpc || rpcStandard;   // C21 : sans appel posé (hors app) → erreur → null, comme un échec de lecture
     const d = await call("zwilling_schutz_regler_lesen", {});
     const zeilen = d && Array.isArray(d.zeilen) ? d.zeilen : [];
     schutzReglerSetzen(Object.fromEntries(zeilen.filter((z) => z && z.art === "stufe").map((z) => [z.id, z.wert])));
@@ -84,7 +84,7 @@ export function ablaufStufen() { return ketteAn() ? ablaufWerte : null; }
 /** Lit les niveaux au serveur. Échec → null. */
 export async function ablaufStufenLaden(rpc = null) {
   try {
-    const call = rpc || (async (n, a) => { const { supabase } = await import("../../supabase.js"); const { data, error } = await supabase.rpc(n, a); if (error) throw error; return data; });
+    const call = rpc || rpcStandard;   // C21 : sans appel posé (hors app) → erreur → null, comme un échec de lecture
     const d = await call("zwilling_ablauf_stufen_lesen", {});
     ablaufStufenSetzen(d && d.stufen && typeof d.stufen === "object" ? d.stufen : null);
   } catch { ablaufStufenSetzen(null); }

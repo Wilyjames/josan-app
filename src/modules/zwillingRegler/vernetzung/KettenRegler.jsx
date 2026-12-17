@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { KETTEN } from "../../../lib/vernetzung/ketten.gen.js";
-import { ablaufStufenLaden } from "../../../lib/vernetzung/leser.js";
+import { ablaufStufenLaden } from "../../../lib/vernetzung/leser.js"; import "../../../lib/vernetzung/leserRpc.js";   // C21 : l'appel serveur par défaut
 import { ketteKopf, ketteStufe } from "./ketteHilfe.js";
 
 const FEHLER = {

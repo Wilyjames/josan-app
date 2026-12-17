@@ -9,7 +9,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { schutzReglerLaden } from "../../../lib/vernetzung/leser.js";
+import { schutzReglerLaden } from "../../../lib/vernetzung/leser.js"; import "../../../lib/vernetzung/leserRpc.js";   // C21 : l'appel serveur par défaut
 import { PLAFOND_NAME, SCHUTZ_FEHLER } from "./schutzText.js";
 
 const GRUND_MIN = 3;
