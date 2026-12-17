@@ -1,13 +1,14 @@
 // ============================================================
 //  VERNETZUNG V6.projekte (17.12.2026, B5) — BRANCHEMENT DU DOMAINE projekte : AUSHÄNGE, BAUTAGEBUCH, DOKUMENTATION,
 //  PROJEKTIERUNG, NACHTRAG (17 Abläufe D2 et le Kreislauf du Nachtrag, 18 Abläufe, 29 pas). Clé vernetzung:wirkung_projekte_1217 ; chargé par lauf.js SEULEMENT sous la clé.
-//  AUCUN déclencheur, AUCUN exécuteur : la Projektierung (Sicherungsplan, Dossier, Vier-Augen-Prüfung, Schichten) et ce qui
+//  AUCUN déclencheur ; exécuteurs depuis V6.reprise (projekteReprise.js, LOT 45) — à l'origine : la Projektierung (Sicherungsplan, Dossier, Vier-Augen-Prüfung, Schichten) et ce qui
 //  part au Auftraggeber sont humains ; le Mitarbeiter écrit son Bautagebuch et confirme ses Aushänge ; le Monatsarchiv suit
 //  le Monatsabschluss. Les Glocken de la Projektierung sont déjà automatiques. Piste notée : la relance d'un Aushang non
 //  confirmé pourrait suivre le modèle du rappel d'Anforderung (après Ja) — non posée ici.
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { zeilenGesten } from "./zeilen.js";
+import { PROJEKTE_REPRISE } from "./projekteReprise.js";   // V6.reprise (LOT 45) : le plafond = ce que la porte permet
 
 export const D = "projekte";
 const MA = "Handlung des Mitarbeiters selbst";
@@ -49,7 +50,7 @@ const ZEILEN = [
   ["projekte.ablauf.nachtragKreislauf", "projekte.nachtragStatusSetzen", "Status des Nachtrags setzen", GELD],
 ];
 
-export const PROJEKTE_GESTEN = zeilenGesten("pj", ZEILEN);
+export const PROJEKTE_GESTEN = zeilenGesten("pj", ZEILEN, PROJEKTE_REPRISE);
 export const PROJEKTE_AUSLOESER = Object.freeze([]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
