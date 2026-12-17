@@ -11,8 +11,15 @@ Le Planspiel (src/modules/planspiel1215/**) devient le PUPITRE du jumeau, derri�
 - P2 RÉGLER par Ablauf / domaine / « Alles auf Maximum » (Lohn: manuell), borné au plafond, portes existantes, chefin seule.
 - P3 RÉGLER le moteur (Netz-Motor, Daueraufträge, Fristen, Soll/Ziele, Kanäle) par les portes existantes.
 
-## Étape exacte
-Étape 0 faite (branche + ce fichier). Suivante : lecture du code (planspiel1215, vernetzung, écrans Regler/Leitstand/Netz, RPC).
+## Étape exacte (13:55 UTC)
+Lecture faite : PlanspielTor.jsx (non épinglé), gardes H4 (rpc limités au relevé 6346443653 → les RPC V4/V5 passent par des
+modules de l'app hors planspiel1215), gestes existants (autonomie, selbst, netz, soll, fristen), vernetzung (stufe.js, leser.js,
+gesten.js plafonds par pas, ausfuehren.js ordres, ketten/ereignisse/luecken .gen), KettenRegler.jsx (zwilling_ablauf_stufe_setzen,
+zwilling_kette_stufe_setzen), KATALOG.json (endSignal → destinataires).
+TRANCHÉ : panneau « Steuerpult » sous la ville dans l'onglet Planspiel (clé planspiel:pupitre_1217), chargé dans le morceau
+spaet.js (aucun asset de plus) ; lecteur pur lesen/pupitre.js ; ports d'écriture = ceux de KettenRegler (module voisin
+zwillingRegler/vernetzung/kettenPorten.js), Selbstständigkeit (geste selbst) pour le domaine.
+En cours : écriture du lot P1.
 
 ## Fichiers non commités
 aucun
