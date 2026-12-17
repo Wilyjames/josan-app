@@ -58,4 +58,4 @@ aucune tranche terminée (tranche UTC 1/4 en cours)
 4. Envoyer « C LOT 24 PRÊT <sha> » avec les résultats UTC et Berlin, le build et le tableau des rouges restants (paie, App.jsx, non résolus).
 5. Ensuite : ordres suivants de la coordination. Blocages : aucun.
 
-_Mis à jour : 2026-12-17T13:07:29Z UTC — 14:07 Berlin — branche 
+_Mis à jour : 2026-12-17T13:16:38Z UTC — 14:16 Berlin — branche 
