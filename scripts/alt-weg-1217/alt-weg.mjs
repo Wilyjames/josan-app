@@ -67,6 +67,14 @@ create table if not exists public.alt_ablaeufe_weg_sicherung (
 );
 alter table public.alt_ablaeufe_weg_sicherung enable row level security;
 revoke all on public.alt_ablaeufe_weg_sicherung from public, anon, authenticated;
+do $altwegklasse$
+begin
+  if to_regclass('public.tabellen_klassen') is null then return; end if;
+  insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung)
+  values ('alt_ablaeufe_weg_sicherung', 'system', 'C8 K8 (17.12) : Sicherung der gelöschten Spuren alter Abläufe (jsonb), für die Rücknahme; nie gelöscht.', null, 0)
+  on conflict do nothing;
+end
+$altwegklasse$;
 
 create or replace function public.alt_ablauf_weg_an()
 returns boolean language sql stable security definer set search_path to 'public', 'pg_temp' as $$
