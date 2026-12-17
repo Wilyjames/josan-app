@@ -19,10 +19,10 @@ describe("T2-k · Takt team-anforderung-auto-erinnern", () => {
     expect(u).toBeLessThan(code.indexOf("cron.schedule("));
     expect(code).toContain("from cron.job where jobname = 'team-anforderung-auto-erinnern'");
   });
-  it("vient après la fonction, et aucune autre migration ne planifie ce nom", () => {
-    expect("20261108203050" > "20261108203000").toBe(true);
-    const autres = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql") && !f.startsWith("20261108203050"))
-      .filter((f) => fs.readFileSync(path.join(MIG, f), "utf8").includes("team-anforderung-auto-erinnern"));
-    expect(autres).toEqual([]);
+  it("vient après la fonction ; seule 20261216300000 (signale_v2) touche aussi ce nom — décision du 17.12 : clé concept:signale_v2_1216 AN → '3 * * * *', AUS → */15 de 203050", () => {
+    expect("20261108203050" > "20261108203000").toBe(true); const SV2 = "20261216300000_signale_v2.sql"; const sv2 = fs.readFileSync(path.join(MIG, SV2), "utf8").split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+    const autres = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql") && !f.startsWith("20261108203050") && f !== SV2).filter((f) => fs.readFileSync(path.join(MIG, f), "utf8").includes("team-anforderung-auto-erinnern"));
+    expect(autres, "toute autre migration qui touche ce job").toEqual([]); expect(sv2).toMatch(/signale_v2_cron_takt \(job, schedule, grund\) values\s*\('team-anforderung-auto-erinnern', '3 \* \* \* \*'/);
+    expect(sv2).toMatch(/function public\.signale_v2_cron_anwenden\(\)[\s\S]*?if not public\.signale_v2_an\(\) then raise exception/); expect(sv2).toMatch(/function public\.signale_v2_cron_zurueck\(\)/); expect(sv2).toContain("'concept:signale_v2_1216'");   // AUS : zurueck rend */15 (signale_v2_cron_vorher)
   });
 });

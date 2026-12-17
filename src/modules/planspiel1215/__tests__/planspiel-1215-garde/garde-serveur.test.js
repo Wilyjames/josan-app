@@ -4,13 +4,13 @@
 //    à 6346443653 (relevé figé `fixtures/fonctions-serveur-6346443653.json`, écrit par CE fichier avec PSG_DUMP=1
 //    sur 6346443653) ; un nom non littéral échoue ; jamais une fonction de paie ;
 //  · aucun `.from(…).insert|update|delete|upsert` (ni upload/remove de stockage), aucune route /rest/v1 ;
-//  · aucune migration « planspiel ».
+//  · aucune migration « planspiel » (C20 : dans le nom ou le code SQL, pas dans un commentaire ni une donnée).
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import { pruefeAlle, bericht, serverFunktionen, WURZEL } from "./_garde.js";
-import { regelServer } from "./_regeln.js";
+import { regelServer } from "./_regeln.js"; import { migrationPlanspiel } from "./_migrationsRegel.js";   // C20 : règle resserrée (témoin : garde-serveur-temoin.test.js)
 
 const FIX = new URL("./fixtures/fonctions-serveur-6346443653.json", import.meta.url);
 const MIG = path.join(WURZEL, "supabase/migrations");
@@ -58,8 +58,8 @@ describe("H4 ③ serveur — la règle mord", () => {
 
 describe("H4 ③ serveur — tout src/modules/planspiel1215/**", () => {
   it("aucun .rpc vers une fonction absente à 6346443653, aucune écriture directe en base", () => { expect(bericht(pruefeAlle((d, q) => regelServer(d, q, FUNKTIONEN)))).toBe(""); });
-  it("aucune migration du Planspiel (aucune nouvelle fonction serveur)", () => {
-    const neu = migrationen().filter((f) => /planspiel/i.test(f) || /planspiel/i.test(fs.readFileSync(path.join(MIG, f), "utf8")));
-    expect(neu.map((f) => `supabase/migrations/${f} [migration] le Planspiel n'ajoute aucune fonction serveur`).join("\n")).toBe("");
+  it("aucune migration du Planspiel (aucune fonction serveur créée ni appelée ; commentaire et donnée ne comptent pas — C20)", () => {
+    const neu = migrationen().map((f) => [f, migrationPlanspiel(f, fs.readFileSync(path.join(MIG, f), "utf8"))]).filter(([, g]) => g.length);
+    expect(neu.map(([f, g]) => `supabase/migrations/${f} [migration] le Planspiel n'ajoute aucune fonction serveur (${g.join(" ; ")})`).join("\n")).toBe("");
   });
 });
