@@ -19,6 +19,7 @@
 
 **Branchements livrés** :
 - **V6.verw.1a** (`src/lib/vernetzung/wirkung/verw.js`) : les Abweichungen (registre `nichtkonformitaeten.js`), soit 6 Abläufe, 11 gestes (un par pas de la dissection) et 8 déclencheurs. Le tableau des plafonds est en tête du fichier. Ce qui reste humain par nature (Erklärung, Meldung du Mitarbeiter) est plafonné à 1, et c'est dit.
+- **V6.verw.1b** (`src/lib/vernetzung/wirkung/verwAudit.js`, enregistré par `verw.js`) : l'Audit-Mappe et le Nachfassen du QM, soit 2 Abläufe, 8 gestes et 5 déclencheurs. Au plus « nach Ja » : Korrektur zuweisen, erledigt melden, Mappe zurückziehen, Nachfassen. Anlegen, Umfang et Befund sont plafonnés à 1, avec leur raison dite.
 
 **Retour en arrière** :
 - clé du domaine absente → son fichier n'est pas chargé, rien n'est lu ;

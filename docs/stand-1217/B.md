@@ -221,3 +221,44 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   3. **Build** : 140 assets, la limite est atteinte. Le morceau `wirkung` est unique ; les domaines suivants s'y ajoutent sans nouveau fichier.
 - **Contrôles** : `ETAT-CIBLE` +10 ; `manifest-abweichungen` +10 ; `db-manifest` : 0 écart.
 - **Bancs** : `wirkung-verw-1a.test.js` (15) et `wirkung-v6-pglite.test.js` (4). Avec les bancs voisins (V1–V5, g6, t12, src/data, m2-s-droits, src/lib/audit, Mein Zwilling) : **1446/1446** en UTC et en Europe/Berlin.
+
+## LOT 11 · V6.verw.1b — Audit-Mappe et Nachfassen du QM
+
+- **Fichier** : `src/lib/vernetzung/wirkung/verwAudit.js`, enregistré par `verw.js`.
+  - Même clé `vernetzung:wirkung_verw_1217` et même morceau `wirkung` : aucun nouveau fichier de build (**140 assets**).
+  - Aucune migration : les deux Abläufe sont déjà rattachés à `verw` dans `zwilling_ablauf_domaene`.
+- **2 Abläufe, 8 gestes (un par pas de la dissection), 5 déclencheurs.**
+  - `D4.audit.auditMappeVorbereiten` (7 pas) :
+
+    | Pas | Plafond | Raison |
+    |---|---|---|
+    | mappeAnlegen | ≤ 1 | « Kein Auditdatum im System » : le déclencheur « N jours avant l'échéance » attend une échéance d'audit, qui n'existe pas encore |
+    | mappeUmfangSetzen | ≤ 1 | Zeitraum et Kunde ne sont écrits qu'avec le Umfang |
+    | mappeBefundSetzen | ≤ 1 | aucune source d'où reprendre un stand (dissection, niveau 4 : aucun) |
+    | parcoursKorrekturZuweisen | ≤ 3 | voir ci-dessous |
+    | parcoursKorrekturErledigt | ≤ 3 | pas de retour |
+    | parcoursWirksamkeit | ≤ 2 | la preuve d'efficacité reste au QM |
+    | mappeZurueckziehen | ≤ 3 | Rückgängig = wiederherstellen |
+
+    - **parcoursKorrekturZuweisen**, par la porte `korrekturZuweisen` :
+      - le registre : `erfassen`, puis `massnahmeHinzufuegen` ;
+      - Frist à +5 Tage ;
+      - Rückgängig = massnahmeZurueckziehen.
+  - `D4.audit.qmNachfassen` : ≤ 3 (une cloche partie ne se reprend pas). Après le Ja : `nachfassen` puis `nachfassGlockeLaeuten`.
+- **Déclencheurs** :
+  - **lacune « fehlt » sans correction vivante** :
+    - calculée sur ce que la Mappe porte (constats à la main, Gleis) ;
+    - les sources de la semaine ne sont pas rechargées (`mappeQuellenLaden` est trop lourd pour un passage) ;
+    - « nicht gemessen » n'est jamais pris pour « fehlt ».
+  - **correction « offen » dont le maillon est passé à « vorhanden »** → « erledigt melden ».
+  - **correction d'audit « erledigt, Wirksamkeit offen »** → audit.wirksamkeit. `nk.wirksamkeit` (1a) se tait pour ce dossier : un fait, un dossier.
+  - **Mappe à retirer** : la période est passée, et rien n'a été écrit depuis sa fin. Une Mappe travaillée après la période n'est pas proposée.
+  - **Tankanfrage « Überfällig »** :
+    - même lecture que la Bilanz (`kraftstoffRepository.leitstand`), avec `regardJe` et `antwortLage` ;
+    - la demande doit attendre la maison ;
+    - un seul dossier par palier et par dernier regard.
+- **Choix notés** :
+  1. La dissection autorise le niveau 4 pour « Korrektur zuweisen », mais la personne responsable du chantier n'est pas lue dans les Stammdaten, et un brouillon ne porte jamais de nom. La mesure est donc adressée à « Bauleitung der Baustelle <A-Nr.> », après le Ja : plafond 3, avec la raison dite.
+  2. Les Urlaubsanträge du Nachfassen restent hors de ce lot : leur file voisine la paie (AbwesenheitenView). Ils viendront avec V11.
+  3. Retirer une Mappe reste à « nach Ja » (dissection : 4 = aucun). Le déclencheur exige qu'il n'y ait eu aucune activité après la période, pour ne pas proposer le retrait d'un audit mené.
+- **Bancs** : `wirkung-verw-1b.test.js` (9) ; `wirkung-verw-1a.test.js` (15), qui compte maintenant 19 gestes et 13 déclencheurs pour verw. Avec les bancs voisins (V1–V6, g6, t12, src/data, m2-s-droits, src/lib/audit, src/modules/audit, Mein Zwilling) : **1660/1660** en UTC et en Europe/Berlin. Bancs qui lisent le code des portes Nachfassen, Mappe, Kraftstoff et antwortLage : 1120/1120.

@@ -21,11 +21,13 @@
 //    D4.audit.nkWirksamkeitQm     1 nkWirksamkeitPruefen → nk.wirksamkeit     (≤ 2 : la preuve reste au QM)
 //  Brouillons : des ids et des mots-clés (schwere, frist), jamais le nom d'une personne ; une mesure reprise d'un cas
 //  antérieur est relue au registre au moment d'agir.
+//  V6.verw.1b : l'Audit-Mappe et le Nachfassen du QM vivent dans verwAudit.js et sont enregistrés ici (même clé, même morceau).
 // ============================================================
 import { gesteRegistrieren } from "../gesten.js";
 import { ausloeserRegistrieren } from "../lauf.js";
 import { nichtkonformitaetenRepository as repo, nkStatus, nkSchritteVorAbschluss, nkOffeneSchritte } from "../../audit/nichtkonformitaeten.js";
 import { berlinTag, berlinTagPlus } from "../../dates.js";
+import { VERW_AUDIT_GESTEN, VERW_AUDIT_AUSLOESER, istAuditKorrektur } from "./verwAudit.js";   // V6.verw.1b : Audit-Mappe et Nachfassen QM
 
 const D = "verw";
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -140,15 +142,18 @@ export const VERW_AUSLOESER = Object.freeze([
   { id: "nk.wirksamkeit", geste: "nk.wirksamkeit", async finden(cache, jetzt = new Date()) {
     const l = await alle(cache); if (!l) return [];
     const o = nkOffeneSchritte(l, { jetzt: jetzt.toISOString() });
-    return liste(o && o.wirksamkeitOffen).map((x) => ({ schluessel: `nk.wirksamkeit:${x.id}`, ctx: { id: x.id } }));
+    //  V6.verw.1b : une correction d'Audit-Mappe « erledigt » est suivie par audit.wirksamkeit (un fait = un dossier).
+    const parcours = new Set(l.filter((n) => istAuditKorrektur(n) && nkStatus(n) === "korrektur_gemeldet").map((n) => n.id));
+    return liste(o && o.wirksamkeitOffen).filter((x) => !parcours.has(x.id)).map((x) => ({ schluessel: `nk.wirksamkeit:${x.id}`, ctx: { id: x.id } }));
   } },
 ]);
 
 /** Appelé par lauf.js (wirkungLaden) quand la clé du domaine est AN. */
 export function registrieren() {
-  for (const g of VERW_GESTEN) gesteRegistrieren(g);
-  for (const a of VERW_AUSLOESER) {
-    const g = VERW_GESTEN.find((x) => x.id === a.geste);
+  const gesten = [...VERW_GESTEN, ...VERW_AUDIT_GESTEN];
+  for (const g of gesten) gesteRegistrieren(g);
+  for (const a of [...VERW_AUSLOESER, ...VERW_AUDIT_AUSLOESER]) {
+    const g = gesten.find((x) => x.id === a.geste);
     ausloeserRegistrieren({ ...a, domaene: D, ablauf: g.ablauf, schritt: g.schritt });
   }
 }

@@ -15,6 +15,10 @@ vi.mock("../../audit/nichtkonformitaeten.js", async (orig) => {
   const tor = (name) => async (a) => { R.aufrufe.push([name, a]); if (a && a.id === "verweigert") return { refus: { code: "keine_berechtigung" } }; return name === "massnahmeHinzufuegen" ? { massnahme: { id: `${a.id}-M09` } } : { art: name }; };
   return { ...echt, nichtkonformitaetenRepository: { liste: async () => R.liste, schliessen: tor("schliessen"), wiedereroeffnen: tor("wiedereroeffnen"), bewerten: tor("bewerten"), massnahmeHinzufuegen: tor("massnahmeHinzufuegen"), massnahmeZurueckziehen: tor("massnahmeZurueckziehen") } };
 });
+//  V6.verw.1b : les sources de l'Audit-Mappe et du Nachfassen sont vides ici (leurs bancs sont dans wirkung-verw-1b).
+vi.mock("../../../data/repositories/auditMappe.js", () => ({ auditMappeRepository: { liste: async () => [] } }));
+vi.mock("../../../modules/kraftstoff/repository.js", () => ({ kraftstoffRepository: { leitstand: async () => ({ anfragen: [] }) } }));
+vi.mock("../../../modules/audit/nachfassenRepository.js", () => ({ nachfassenRepository: { regardJe: async () => ({}) }, nachfassGlockeLaeuten: async () => false }));
 import { VERNETZUNG_SCHALTER } from "../stufe.js";
 import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "../leser.js";
 import { wirkungKarteSetzen, wirkungLaden, vernetzungLauf, wirkungAn, wirkungSchalter, ausloeserAlle, _bancLaufLeeren } from "../lauf.js";
@@ -64,10 +68,11 @@ describe("V6.verw.1a · ① clés AUS", () => {
 });
 
 describe("V6.verw.1a · ② gestes et plafonds", () => {
-  it("11 gestes (11 pas de la dissection), 8 déclencheurs, chargés seulement sous la clé", async () => {
+  it("11 gestes (11 pas de la dissection), 8 déclencheurs, chargés seulement sous la clé (+ 8 et 5 de V6.verw.1b)", async () => {
     karte(ALLE);
     expect(await wirkungLaden()).toEqual(["verw"]);
-    expect(gestenAlle().length).toBe(11); expect(ausloeserAlle().length).toBe(8);
+    expect(VERW_GESTEN.length).toBe(11); expect(VERW_AUSLOESER.length).toBe(8);
+    expect(gestenAlle().length).toBe(19); expect(ausloeserAlle().length).toBe(13);
     expect(new Set(VERW_GESTEN.map((g) => g.ablauf)).size).toBe(6);
     for (const a of ausloeserAlle()) { expect(a.domaene).toBe("verw"); expect(gesteVon(a.geste)).toBeTruthy(); }
   });
