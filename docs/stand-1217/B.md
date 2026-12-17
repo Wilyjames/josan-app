@@ -1237,7 +1237,7 @@ Départ : D2 3e0fdcfe03, avec D4 ea146178c4, D5bis + D-LOHN 9408934cd1, D1 9b87a
   - NB : cette écriture directe passe outre l'exigence « historique mesuré » du setter (23P01).
 - **Bancs AUTO-1214** (`autopilot-1214-pglite`) : deux notes nomment la décision du 17.12 qui remplace « Projekte reste 2 » et « lignes de la propriétaire intouchées ». Ce banc garde l'autopilote SEUL, clé auto_max AUS. Aucun test retiré, aucune assertion changée.
 - **③** Un plafond 1 reste « Standard ».
-- **④** Le LOT 50 (ef72c8b123) est fusionné dans la branche, `--deckel` est rejoué, 202000 régénérée. komm passe à 24/7/8/13 (plafonds 1/2/3/4) ; 168 Abläufe sont toujours posés : 34 à 2, 64 à 3, 70 à 4.
+- **④** Le LOT 50 (ef72c8b123) est fusionné dans la branche, `--deckel` est rejoué, 202000 régénérée. komm passe à 24/7/8/13 (plafonds 1/2/3/4) ; 168 Abläufe sont toujours posés : 32 à 2, 65 à 3, 71 à 4.
 - **Chiffres du catalogue** (banc, carte des clés de la prod) : 1483 lignes posées sur 1535 (1480 à 4, 3 à 5) ; les lignes de paie sont intouchées. Par domaine : ablaeufe 215, kommunikation 231, konformitaet 178, planung 178, leistung 162, ressourcen 162, terrain 160, zentral 113, geld 84.
 - **Bancs** :
   - `auto-max-pglite` : 5/5 en UTC et en Europe/Berlin. Clé AUS : les deux migrations n'écrivent rien. Clé AN : plafonds, catalogue à la grenze (Projekte et Leitung comprises), paie intouchée, rien au-dessus de la grenze. Rejouable. Inverses 202100 puis 202000 = état prod exact.
